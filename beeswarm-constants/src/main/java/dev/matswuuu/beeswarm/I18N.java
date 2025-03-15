@@ -1793,6 +1793,7 @@ public class I18N {
     public final String BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_UPGRADE = "beeswarm.element.screen.amulet.upgrade.upgrade";
     public final String BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_ITEMS_FOR_UPGRADE = "beeswarm.element.screen.amulet.upgrade.items-for-upgrade";
     public final String BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_TITLE = "beeswarm.element.screen.amulet.upgrade.title";
+    public final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_OPEN_IN_GLOSSARY = "beeswarm.element.screen.hive.slot.open-in-glossary";
     public final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CONTROL_STATS = "beeswarm.element.screen.inventory.control.stats";
     public final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CONTROL_PREFERENCES = "beeswarm.element.screen.inventory.control.preferences";
     public final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CONTROL_INVENTORY = "beeswarm.element.screen.inventory.control.inventory";
@@ -1833,6 +1834,7 @@ public class I18N {
     public final String BEESWARM_DIALOGUE_AMULET_MASTER_1_TEXT = "beeswarm.dialogue.amulet-master.1.text";
     public final String BEESWARM_CHALLENGE_ANT_REWARD = "beeswarm.challenge.ant.reward";
     public final String BEESWARM_COMMAND_OPEN_GLOSSARY_SCREEN_DESCRIPTION = "beeswarm.command.open-glossary-screen.description";
+    public final String BEESWARM_CHAT_AMULET_UPGRADE_AMULET_UPGRADED = "beeswarm.chat.amulet.upgrade.amulet-upgraded";
     public final String BEESWARM_MOB_ENEMY_CAVEBEAR_LOCALIZED_NAME = "beeswarm.mob.enemy.cavebear.localized-name";
     public final String BEESWARM_MOB_ENEMY_KINGBEETLE_LOCALIZED_NAME = "beeswarm.mob.enemy.kingbeetle.localized-name";
     public final String BEESWARM_MOB_ENEMY_STUMPSNAIL_LOCALIZED_NAME = "beeswarm.mob.enemy.stumpsnail.localized-name";

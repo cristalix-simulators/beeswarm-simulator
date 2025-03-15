@@ -33,8 +33,10 @@ public class ItemUseCommand {
         if (item.getAmount() < amount) return;
         if (item instanceof Equipable) return;
 
+        log.info("{} used {}:{}", gamePlayer.getId(), itemName, amount);
+
         // todo: Replace with the real amount
-        amount = -1;
+        amount = 1;
 
         new UserActivateUsableItemEvent<>(gamePlayer, item, -amount).callEvent();
     }

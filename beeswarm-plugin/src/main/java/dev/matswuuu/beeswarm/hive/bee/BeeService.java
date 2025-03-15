@@ -33,7 +33,6 @@ public class BeeService {
     UserRepository userRepository;
     SlotManager slotManager;
     AbilityService abilityService;
-    TreeMap<Long, Integer> bondPerLevel;
 
     public Bee createBee(User user, BeeType beeType, int index) {
         var bee = createBee(beeType);
@@ -70,9 +69,9 @@ public class BeeService {
 
     public void createEntity(User user, Bee bee) {
         var index = user.getBees().indexOf(bee);
-        var texture = Utils.getProfileSkull("bee/" + bee.getBeeType().name() + "_bee");
+        var beeType = bee.getBeeType();
         ModTransferManager.get().send(
-                ModTransferChannel.HIVE_BEE_CREATE, user, index, texture);
+                ModTransferChannel.HIVE_BEE_CREATE, user, beeType.name(), index);
     }
 
     public void feed(User user, Bee bee, Treat treat, long amount) {
@@ -96,7 +95,8 @@ public class BeeService {
         var bond = isFavorite ? 50L : treat.getBond();
         increaseBond(bee, (long) (bond * amount * user.getStatMap().getValue(StatName.BOND_TREATS)));
 
-        slotManager.updateSlot(user, user.getBees().indexOf(bee));
+        var beeIndex = user.getBees().indexOf(bee);
+        slotManager.updateSlot(user, beeIndex);
     }
 
     public void giftBee(User user, Bee oldBee, Bee newBee, boolean gifted) {
@@ -133,24 +133,6 @@ public class BeeService {
 
     public void increaseBond(Bee bee, long b) {
         bee.setBond(bee.getBond() + b);
-        var bond = bee.getBond();
-
-        var floorEntry = bondPerLevel.floorEntry(bond);
-        if (floorEntry != null)
-            bee.setLevel(floorEntry.getValue());
-
-        var higherEntry = bondPerLevel.higherEntry(bond);
-        if ((higherEntry != null) && (higherEntry.getKey() <= bond))
-            bee.setLevel(higherEntry.getValue());
-    }
-
-    public long getAverage(User user) {
-//        return user.getBees().stream()
-//                .filter(Objects::nonNull)
-//                .mapToInt(Bee::getLevel)
-//                .average()
-//                .getAsDouble();
-        return 0;
     }
 
 }

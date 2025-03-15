@@ -21,23 +21,22 @@ import ru.cristalix.i18n.I18n;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class JellyModal extends GuiModal {
 
-    int beeIndex;
     DropDownList rarityDropDown;
     Toggle giftednessToggle;
     Input input;
 
     @NonFinal
+    int beeIndex;
+    @NonFinal
     String itemName;
 
-    public JellyModal(int beeIndex) {
-        this.beeIndex = beeIndex;
-
+    public JellyModal() {
         rarityDropDown = new DropDownList(
-                "beeswarm.bee.rarity.rare.localized-name",
-                "beeswarm.bee.rarity.epic.localized-name",
-                "beeswarm.bee.rarity.legendary.localized-name"
-        )
-                .setSize(new V3(204, 34))
+                BeeRarity.RARE.getLocalizedName(),
+                BeeRarity.EPIC.getLocalizedName(),
+                BeeRarity.LEGENDARY.getLocalizedName()
+        );
+        rarityDropDown.setSize(new V3(204, 34))
                 .setOriginAndAlign(Relative.TOP_RIGHT);
         val rarityContainer = settingsTexts(
                 I18N.BEESWARM_BEE_HIVE_RARITY,
@@ -107,7 +106,7 @@ public class JellyModal extends GuiModal {
                     giftednessToggle.getStatus() == Toggle.Status.ON ||
                             giftednessToggle.getStatus() == Toggle.Status.MIDDLE
             );
-            Enginex.getCurrentScreen().close();
+            close();
         });
 
         val cancelButton = new Button("beeswarm.util.deny", ButtonColor.RED)
@@ -148,7 +147,9 @@ public class JellyModal extends GuiModal {
         }
     }
 
-    public void open(String itemName, long total, boolean certainlyGifted) {
+    public void open(int beeIndex, String itemName,
+                     long total, boolean certainlyGifted) {
+        this.beeIndex = beeIndex;
         this.itemName = itemName;
         updateTotal(total);
         setCertainlyGifted(certainlyGifted);

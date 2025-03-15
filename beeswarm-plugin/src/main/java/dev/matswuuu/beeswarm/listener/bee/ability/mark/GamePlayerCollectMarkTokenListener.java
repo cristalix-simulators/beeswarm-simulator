@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
 import dev.matswuuu.beeswarm.hive.bee.ability.mark.Mark;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -45,7 +46,8 @@ public class GamePlayerCollectMarkTokenListener {
                 .build();
         Wada.get().getZoneManager().addZone(zone);
 
-        var duration = token.getDuration() + beeService.getAverage(user) * 0.4;
+        var duration = token.getDuration() +
+                ObjectUtils.getAverageLevel(user.getBees()) * 0.4;
         var uuid = user.getId();
         active.putIfAbsent(uuid, new HashMap<>());
         active.computeIfPresent(uuid, (_, v) -> {

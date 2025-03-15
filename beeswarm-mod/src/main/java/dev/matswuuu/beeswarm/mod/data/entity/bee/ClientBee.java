@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.entity.bee.EntityBee;
 import dev.matswuuu.beeswarm.mod.data.token.Token;
 import dev.matswuuu.beeswarm.mod.entity.AbstractArmorStandEntity;
 import dev.matswuuu.beeswarm.mod.entity.AbstractEntity;
+import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.beeswarm.util.V3;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
 import dev.matswuuu.sprukkit.mod.util.Location;
@@ -12,13 +13,19 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 
+import java.util.TreeMap;
+
 @SuperBuilder
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class ClientBee extends AbstractArmorStandEntity<ClientBee> implements EntityBee {
 
+    final String name;
     final int index;
+
+    long bond;
+    boolean gifted;
 
     V3 target;
     @Builder.Default
@@ -75,6 +82,10 @@ public class ClientBee extends AbstractArmorStandEntity<ClientBee> implements En
     public void show() {
         setTexture(texture);
         hidden = false;
+    }
+
+    public int getLevel() {
+        return BeeUtil.getBeeLevel(bond);
     }
 
 }

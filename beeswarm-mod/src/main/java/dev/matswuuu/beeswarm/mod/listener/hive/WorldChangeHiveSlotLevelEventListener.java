@@ -31,7 +31,7 @@ public class WorldChangeHiveSlotLevelEventListener implements EventListener<Worl
         val enabled = settingsService.getBoolean(SettingsConstants.SHOW_BEES_LEVEL);
         val isStartWorld = event.getTo().equals(WorldName.START);
 
-        for (val hiveSlot : hiveSlotService.getHiveSlots()) {
+        for (val hiveSlot : hiveSlotService.getHiveSlots().values()) {
             hiveSlot.setEnabled(enabled && isStartWorld);
         }
     }

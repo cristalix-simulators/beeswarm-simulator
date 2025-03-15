@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.hive.slot;
 
+import dev.xdark.clientapi.math.Vec3i;
 import lombok.*;
 import ru.cristalix.enginex.element.Container;
 import ru.cristalix.enginex.element.Text;
@@ -13,16 +14,15 @@ import lombok.experimental.NonFinal;
 public class HiveSlot extends Container {
 
     Text text;
+    Vec3i blockPos;
     V3 mid;
-
-    @NonFinal
-    Entity entity;
 
     public HiveSlot(V3 mid) {
         this.text = new Text()
                 .setScale(0.16)
                 .setOriginAndAlign(new V3(0.8, 0.8, 0.05));
-        this.mid = mid;
+        this.blockPos = Vec3i.of((int) mid.getX(), (int) mid.getY(), (int) mid.getZ());
+        this.mid = mid.clone().add(0.5, -0.25, 0.5);
 
         setSize(new V3(16, 16, 16));
         setOrigin(new V3(0.5, 0.5, 0.5));
@@ -30,7 +30,6 @@ public class HiveSlot extends Container {
     }
 
     public void setEntity(Entity entity) {
-        this.entity = entity;
         setRotationY(entity.getRotationYaw() + 180);
         setPos(entity.getX(), entity.getY(), entity.getZ() + 0.5 - 0.03125);
     }

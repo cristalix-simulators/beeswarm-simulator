@@ -27,7 +27,7 @@ public class BeeGlossaryRequestLoadMessageListener
     public void onPacketReceived(BeeGlossaryRequestLoad packet) {
         var player = packet.getPlayer();
         var beeType = eggManager.getBeeType(packet.getBeeName());
-        ModTransferManager.get().send(ModTransferChannel.GLOSSARY_BEE_LOAD, player, beeType);
+        ModTransferManager.get().send(ModTransferChannel.BEE_DATA_LOAD, player, beeType);
     }
 
 }

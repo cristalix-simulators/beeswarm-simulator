@@ -54,7 +54,7 @@ public class InventoryScreenManager implements Manager, HotBarBind {
 
     @Override
     public void onPress() {
-        val items = itemService.getItems(InventoryItem.Category.ALL);;
+        val items = itemService.getItems(InventoryItem.Category.ALL);
         inventoryScreen.open(items);
     }
 

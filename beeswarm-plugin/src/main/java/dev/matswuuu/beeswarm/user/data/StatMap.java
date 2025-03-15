@@ -4,6 +4,7 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.springframework.data.annotation.Transient;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -37,6 +38,14 @@ public class StatMap {
         constant.merge(key, value, Float::sum);
         var stat = dirty.get(key);
         stat.sum(value);
+    }
+
+    public Collection<Stat> values() {
+        return dirty.values();
+    }
+
+    public Collection<Map.Entry<String, Stat>> entrySet() {
+        return dirty.entrySet();
     }
 
 }

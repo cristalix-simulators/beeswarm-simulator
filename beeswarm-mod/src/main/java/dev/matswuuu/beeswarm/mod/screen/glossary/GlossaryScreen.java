@@ -21,7 +21,7 @@ import java.util.List;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GlossaryScreen extends BindGuiScreen<Image> {
 
-    List<AbstractGlossaryPage> pages = new ArrayList<>();
+    List<AbstractGlossaryPage<?>> pages = new ArrayList<>();
 
     @NonFinal
     int currentIndex;
@@ -35,7 +35,7 @@ public class GlossaryScreen extends BindGuiScreen<Image> {
         addChild(rootElement);
     }
 
-    public void addPage(AbstractGlossaryPage page) {
+    public void addPage(AbstractGlossaryPage<?> page) {
         pages.add(page);
         page.setEnabled(false);
         rootElement.addChild(page);
@@ -45,6 +45,10 @@ public class GlossaryScreen extends BindGuiScreen<Image> {
         pages.get(currentIndex).setEnabled(false);
         pages.get(index).setEnabled(true);
         currentIndex = index;
+    }
+
+    public void move(AbstractGlossaryPage<?> page) {
+        move(pages.indexOf(page));
     }
 
     @Override

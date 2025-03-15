@@ -3,9 +3,9 @@ beeswarm:
     hive:
       color: "Цвет"
       rarity: "Редкость"
-      gather-amount: "Добыча %d §a->§r %d"
-      production-amount: "Конвертация %d §a->§r %d"
-      damage: "Урон %d §a->§r %d"
+      gather-amount: "Добыча"
+      production-amount: "Конвертация"
+      damage: "Урон"
       max-gather-amount: "Добыча %d %d"
       max-production-amount: "Конвертация %d %d"
       max-damage: "Урон %d %d"

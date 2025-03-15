@@ -98,12 +98,9 @@ public class BrownBearManager {
 
         return new BearQuestData(
                 bear.getQuestNames().getFirst(),
-                "beeswarm.quest.brown.localizedname",
-                "beeswarm.quest.brown.start",
-                "beeswarm.quest.brown.during",
-                "beeswarm.quest.brown.completion",
                 0,
                 itemReward,
+                Map.of(),
                 requirements,
                 new HashMap<>()
         );

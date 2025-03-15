@@ -19,22 +19,10 @@ import java.util.stream.Collectors;
 public class BeeConfiguration {
 
     List<BeeType> beeTypes;
-    Map<Integer, Long> bondPerLevel;
 
     @Bean
     public List<BeeType> beeTypes() {
         return beeTypes;
-    }
-
-    @Bean
-    public TreeMap<Long, Integer> bondPerLevel() {
-        return bondPerLevel.entrySet().stream()
-                .collect(Collectors.toMap(
-                        Map.Entry::getValue,
-                        Map.Entry::getKey,
-                        Math::addExact,
-                        TreeMap::new)
-                );
     }
 
 }

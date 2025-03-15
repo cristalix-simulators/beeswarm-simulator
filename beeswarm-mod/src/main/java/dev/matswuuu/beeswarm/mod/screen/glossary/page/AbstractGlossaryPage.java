@@ -1,16 +1,21 @@
 package dev.matswuuu.beeswarm.mod.screen.glossary.page;
 
+import dev.matswuuu.beeswarm.mod.screen.glossary.GlossaryScreen;
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
-import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import lombok.AccessLevel;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import ru.cristalix.enginex.element.Container;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.math.V3;
 
+import java.util.concurrent.Callable;
+import java.util.function.Supplier;
+
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public abstract class AbstractGlossaryPage extends Container {
+public abstract class AbstractGlossaryPage<T> extends Container {
 
     public static final ButtonColor BROWN_TRANSPARENT = ButtonColor.createColor(
             "BROWN_TRANSPARENT",
@@ -20,10 +25,17 @@ public abstract class AbstractGlossaryPage extends Container {
             Palette2.BROWN_ULTRA_LIGHT
     );
 
+    Supplier<T> loadSupplier;
     Container leftBlock;
     Container rightBlock;
 
-    public AbstractGlossaryPage() {
+    @Setter
+    @NonFinal
+    GlossaryScreen screen;
+
+    public AbstractGlossaryPage(Supplier<T> loadSupplier) {
+        this.loadSupplier = loadSupplier;
+
         val size = new V3(402, 388 + 14 + 48);
         leftBlock = new Container()
                 .setSize(size)
@@ -39,6 +51,16 @@ public abstract class AbstractGlossaryPage extends Container {
         addChild(leftBlock, rightBlock);
     }
 
-    abstract public void load(AdvancedByteBuf data);
+    abstract protected void load(T data);
+
+    public void load() {
+        load(loadSupplier.get());
+    }
+
+    public void open() {
+        load();
+        screen.move(this);
+        screen.open();
+    }
 
 }

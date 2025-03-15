@@ -21,11 +21,6 @@ public class Jelly extends AbstractItem implements InventoryItem {
     ProbabilityMap<Bee.Rarity> rarityProbabilityMap;
     double giftedChance;
 
-    @Override
-    public InventoryItem.Category getCategory() {
-        return InventoryItem.Category.EGG;
-    }
-
     public static abstract class JellyBuilder<C extends Jelly, B extends JellyBuilder<C, B>>
             extends AbstractItem.AbstractItemBuilder<C, B> {
 

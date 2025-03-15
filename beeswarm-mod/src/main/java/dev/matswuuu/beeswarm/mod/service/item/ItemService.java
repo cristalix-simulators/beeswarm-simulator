@@ -25,7 +25,8 @@ public class ItemService implements Manager {
     }
 
     public void removeItem(String itemName) {
-        itemMap.remove(itemName);
+        val item = itemMap.remove(itemName);
+        item.setAmount(-1);
     }
 
     public void updateItem(String itemName, long amount) {

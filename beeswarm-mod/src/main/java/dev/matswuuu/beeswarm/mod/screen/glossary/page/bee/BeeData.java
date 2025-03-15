@@ -1,8 +1,10 @@
 package dev.matswuuu.beeswarm.mod.screen.glossary.page.bee;
 
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.screen.slot.BeeRarity;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.*;
 import lombok.experimental.NonFinal;
 import ru.cristalix.enginex.Enginex;
@@ -25,17 +27,10 @@ public class BeeData {
     Collection<Stat> giftedBonus;
     List<BeeAbilityData> abilities;
 
-    @Setter
-    @NonFinal
-    boolean pendingLoad;
     @Builder.Default
     @Setter
     @NonFinal
     boolean enabled = true;
-
-    public boolean isLoaded() {
-        return abilities != null;
-    }
 
     public String getLocalizedName() {
         var localizedBeeName = String.format(I18NPattern.BEE_LOCALIZED_NAME_PATTERN, name);
@@ -45,7 +40,7 @@ public class BeeData {
     }
 
     public String getLocalizedColor() {
-        return String.format(I18NPattern.BEE_RARITY_LOCALIZED_NAME_PATTERN, color.toLowerCase());
+        return String.format(I18NPattern.BEE_COLOR_LOCALIZED_NAME_PATTERN, color.toLowerCase());
     }
 
     public String getIcon() {
@@ -58,12 +53,6 @@ public class BeeData {
             map.put(stat.getLocalizedName(), stat.format(stat.getValue(), "", ""));
         }
         return map;
-    }
-
-    public BeeData load(BeeData beeData) {
-        return toBuilder()
-                .rarity(beeData.rarity)
-                .build();
     }
 
     @Value

@@ -22,9 +22,9 @@ public class HotBarBindElement extends OverlayBindElement {
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT);
 
         setSize(new V3(52, 52));
-        setColor(Palette.BLACK.alpha(0.62));
-        setOutlineColor(Palette.GREY.alpha(0.28));
-        setTooltip(description);
+        setColor(Palette.BLACK_62);
+        setOutlineColor(Palette.GREY_28);
+        setTooltip(description, true);
         addChild(image);
     }
 

@@ -10,6 +10,7 @@ import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.HoverEvent;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
+import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.gl.GLUtils;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
@@ -67,6 +68,15 @@ public class InventoryItemElement extends Button {
                 tooltip.updateTooltipPosition(GLUtils.getMousePos());
             }
         });
+        registerEvent(PreTickEvent.class, event -> {
+            val amount = item.getAmount();
+            if (amount == -1) {
+                setEnabled(false);
+            } else {
+                amountText.setValue(String.format("num(%s)", amount));
+            }
+        });
+
     }
 
 }

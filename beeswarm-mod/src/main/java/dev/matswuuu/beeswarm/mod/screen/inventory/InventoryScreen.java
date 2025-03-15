@@ -24,6 +24,7 @@ import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.HoverEvent;
 import ru.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import ru.cristalix.enginex.event.element.ButtonRightActionEvent;
+import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.util.*;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
@@ -174,11 +175,6 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
     }
 
     public void open(List<InventoryItem> items) {
-        update(items);
-        super.open();
-    }
-
-    public void update(List<InventoryItem> items) {
         itemScroll.clearChilds();
         for (val item : items) {
             val element = new InventoryItemElement(item);
@@ -189,6 +185,7 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
         controlLayout.setSelected(controlLayout.getSelected());
 
         updateCategories();
+        super.open();
     }
 
     @Override

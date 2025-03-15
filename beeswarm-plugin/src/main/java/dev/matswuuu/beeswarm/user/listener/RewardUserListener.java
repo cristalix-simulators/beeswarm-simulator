@@ -82,7 +82,6 @@ public class RewardUserListener {
             translatableComponents.addAll(getItemsComponents(i));
         }
         if (battlePoints > 0) {
-            gamePlayer.setBattlePoints(gamePlayer.getBattlePoints() + battlePoints);
             leaderboardData.merge(LeaderboardKey.BATTLE_POINTS, (double) battlePoints, Double::sum);
             new UserCompleteTaskEvent(gamePlayer, QuestRequirement.ADD_BATTLEPOINT, battlePoints).callEvent();
             translatableComponents.add(getBattlePointsComponent(battlePoints));

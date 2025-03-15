@@ -23,29 +23,30 @@ import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BeeGlossaryPage extends AbstractGlossaryPage
-        implements UpdatingElement<BeeData> {
+public class BeeGlossaryPage extends AbstractGlossaryPage<List<BeeData>> {
 
-    private static final ButtonColor GIFTED_BUTTON_COLOR = new ButtonColor(
-            Palette.WHITE, Palette.WHITE, Palette.GREY, Palette.GREY);
-    private static final ButtonColor GIFTED_BUTTON_COLOR_INACTIVE = new ButtonColor(
-            Palette.GREY, Palette.GREY, Palette.WHITE, Palette.WHITE);
+    public static BeeGlossaryPage INSTANCE;
 
-    public static final String ID = "glossary-bee";
-
-    Map<String, BeeData> beeDataMap = new LinkedHashMap<>();
+    Map<String, BeeData> beeDataMap;
 
     AbstractScrollView<GridLayout, ?> beeScroll;
     Image beeImage;
     Text beeNameText;
     AbstractScrollView<VerticalLayout, ?> scroll;
 
-    public BeeGlossaryPage() {
-        super();
+    public BeeGlossaryPage(Map<String, BeeData> beeDataMap) {
+        super(() -> new ArrayList<>(beeDataMap.values()));
+        if (INSTANCE != null) throw new IllegalStateException();
+        INSTANCE = this;
+
+        this.beeDataMap = beeDataMap;
 
         val rarityDropDown = new DropDownList(Palette2.BROWN_MIDDLE,
                 BeeRarity.COMMON.getLocalizedName(),
@@ -123,15 +124,38 @@ public class BeeGlossaryPage extends AbstractGlossaryPage
     }
 
     private void select(BeeData beeData) {
+        System.out.println(beeData);;
+
         val beeName = beeData.getName();
         beeScroll.getChilds().forEach(child -> ((Button) child).setActive(true));
         getElementById(beeName, Button.class).setActive(false);
 
-        if (beeData.isLoaded()) {
-            onUpdate(beeData);
-        } else if (!beeData.isPendingLoad()) {
-            beeData.setPendingLoad(true);
-            ModTransferManager.get().send(ModTransferChannel.GLOSSARY_BEE_REQUEST, beeName);
+        beeImage.setTexture(beeData.getIcon());
+        beeNameText.setValue(beeData.getLocalizedName());
+
+        val characteristics = CollectionUtils.<String, Object>linkedMapOf(
+                I18N.BEESWARM_BEE_HIVE_COLOR, beeData.getLocalizedColor(),
+                I18N.BEESWARM_BEE_HIVE_RARITY, beeData.getRarity().getLocalizedName(),
+                I18N.BEESWARM_BEE_HIVE_MAX_DAMAGE, beeData.getDamage(),
+                I18N.BEESWARM_BEE_HIVE_MAX_GATHER_AMOUNT, beeData.getGatherAmount(),
+                I18N.BEESWARM_BEE_HIVE_MAX_PRODUCTION_AMOUNT, beeData.getProductionAmount()
+        );
+
+        scroll.clearChilds();
+
+        val characteristicsLayout = new CharacteristicLayout(I18N.BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_CHARACTERISTICS);
+        characteristicsLayout.setCharacteristics(characteristics);
+
+        val giftedBonusLayout = new CharacteristicLayout(I18N.BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_GIFTED_BONUS);
+        giftedBonusLayout.setCharacteristics(beeData.getDisplayGiftedBonus());
+
+        scroll.addChild(characteristicsLayout, giftedBonusLayout);
+
+        val abilities = beeData.getAbilities();
+        if (!abilities.isEmpty()) {
+            val abilitiesLayout = new AbilityLayout(I18N.BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_ABILITIES);
+            abilitiesLayout.setAbilities(abilities);
+            scroll.addChild(abilitiesLayout);
         }
     }
 
@@ -142,32 +166,13 @@ public class BeeGlossaryPage extends AbstractGlossaryPage
                 .ifPresent(this::select);
     }
 
-    private Container getDescriptionElement(String key, Object value) {
-        val keyText = new Text(key)
-                .setColor(Palette2.TEXT_GRAY.alpha(0.86))
-                .setOriginAndAlign(Relative.LEFT);
-        val valueText = new Text(String.valueOf(value))
-                .setColor(Palette.GREEN_DARK_62)
-                .setOriginAndAlign(Relative.RIGHT);
-        return new Container()
-                .setSize(new V3(388, keyText.getSize().getY()))
-                .addChild(keyText, valueText);
-    }
-
     @Override
-    public void load(AdvancedByteBuf data) {
-        while (data.isReadable()) {
-            val beeName = data.readString();
-            val beeRarity = BeeRarity.values()[data.readInt()];
-            if (beeDataMap.containsKey(beeName)) continue;
+    public void load(List<BeeData> data) {
+        for (val beeData : data) {
+            val beeName = beeData.getName();
 
-            val beeData = BeeData.builder()
-                    .name(beeName)
-                    .rarity(beeRarity)
-                    .build();
-            beeDataMap.put(beeName, beeData);
-
-            val skull = SkullUtil.createSkullWithSkin(String.format(I18NPattern.BEE_ITEM_TEXTURE_PATTERN, beeName));
+            val skull = SkullUtil.createSkullWithSkin(
+                    String.format(I18NPattern.BEE_ITEM_TEXTURE_PATTERN, beeName));
             val itemRender = new ItemRender(skull)
                     .setSize(new V3(106, 106))
                     .setOriginAndAlign(Relative.CENTER);
@@ -184,47 +189,8 @@ public class BeeGlossaryPage extends AbstractGlossaryPage
         setFirst();
     }
 
-    @Override
-    public String getUniqueId() {
-        return ID;
-    }
-
-    @Override
-    public void onUpdate(BeeData value) {
-        val name = value.getName();
-        val old = beeDataMap.get(name);
-        if (!old.isLoaded()) {
-            value = value.load(old);
-            beeDataMap.put(name, value);
-        }
-
-        beeImage.setTexture(value.getIcon());
-        beeNameText.setValue(value.getLocalizedName());
-
-        val characteristics = CollectionUtils.<String, Object>linkedMapOf(
-                I18N.BEESWARM_BEE_HIVE_COLOR, value.getLocalizedColor(),
-                I18N.BEESWARM_BEE_HIVE_RARITY, value.getRarity().getLocalizedName(),
-                I18N.BEESWARM_BEE_HIVE_MAX_DAMAGE, value.getDamage(),
-                I18N.BEESWARM_BEE_HIVE_MAX_GATHER_AMOUNT, value.getGatherAmount(),
-                I18N.BEESWARM_BEE_HIVE_MAX_PRODUCTION_AMOUNT, value.getProductionAmount()
-        );
-
-        scroll.clearChilds();
-
-        val characteristicsLayout = new CharacteristicLayout(I18N.BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_CHARACTERISTICS);
-        characteristicsLayout.setCharacteristics(characteristics);
-
-        val giftedBonusLayout = new CharacteristicLayout(I18N.BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_GIFTED_BONUS);
-        giftedBonusLayout.setCharacteristics(value.getDisplayGiftedBonus());
-
-        scroll.addChild(characteristicsLayout, giftedBonusLayout);
-
-        val abilities = value.getAbilities();
-        if (!abilities.isEmpty()) {
-            val abilitiesLayout = new AbilityLayout(I18N.BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_ABILITIES);
-            abilitiesLayout.setAbilities(abilities);
-            scroll.addChild(abilitiesLayout);
-        }
+    public void select(String beeName) {
+        select(beeDataMap.get(beeName));
     }
 
 }

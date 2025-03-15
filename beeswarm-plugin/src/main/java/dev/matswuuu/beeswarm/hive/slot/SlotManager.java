@@ -44,7 +44,6 @@ public class SlotManager {
 
     List<Location> hiveBlocks = new ArrayList<>();
     GameWorldService gameWorldService;
-    SlotScreenManager slotScreenManager;
 
     @NonFinal
     World world;
@@ -109,28 +108,33 @@ public class SlotManager {
                 ModTransferChannel.HIVE_SLOTS_LOAD, event.getPlayer(), args);
     }
 
-    public void updateSlot(User user, int index) {
+    public void updateSlot(User gamePlayer, int index) {
         var location = hiveBlocks.get(index);
 
         var entity = new EntityItemFrame(WorldUtil.getNMSWorld(world));
-        entity.id = -RandomUtils.nextInt(100_000);
+        entity.id = -index * 322;
         entity.setLocation(location.getX(), location.getY(), location.getZ(),
                 location.getYaw() + 180, 0);
 
-        var bee = user.getBees().get(index);
+        var bee = gamePlayer.getBees().get(index);
         var name = bee == null ? "empty" : bee.getBeeType().name();
         var nbt = bee != null && bee.isGifted() ?
                 name + "-gifted-hive-slot" : name + "-hive-slot";
         var texture = Utils.getTexturedItemStack(nbt);
         entity.setItem(CraftItemStack.asNMSCopy(texture));
 
-        if (location.getWorld().equals(user.getPlayer().getWorld())) {
-            PlayerUtil.sendPacket(user,
+        if (bee != null) {
+            ModTransferManager.get().send(ModTransferChannel.BEE_UPDATE, gamePlayer,
+                    index, bee.getBond(), bee.isGifted());
+        }
+
+        if (location.getWorld().equals(gamePlayer.getPlayer().getWorld())) {
+            PlayerUtil.sendPacket(gamePlayer,
                     new PacketPlayOutSpawnEntity(entity, 71),
                     new PacketPlayOutEntityMetadata(entity.id, entity.getDataWatcher(), true)
             );
             ModTransferManager.get().send(ModTransferChannel.HIVE_SLOT_UPDATE,
-                    user, index, entity.id, bee == null ? -1 : bee.getLevel());
+                    gamePlayer, index, entity.id);
         }
     }
 
@@ -149,6 +153,7 @@ public class SlotManager {
         var x = location.getX();
         var y = location.getY();
         var z = location.getZ();
+
         hiveBlocks.stream()
                 .filter(l -> l.getWorld().equals(world) &&
                         l.getBlockX() == x &&
@@ -158,12 +163,9 @@ public class SlotManager {
                 .map(hiveBlocks::indexOf)
                 .ifPresent(index -> {
                     var user = GamePlayerUtil.getGamePlayer(event.getPlayer());
-                    var bees = user.getBees();
-
-                    if (bees.size() - 1 < index)
+                    if (user.getBees().size() - 1 < index) {
                         I18n.sendTranslatableMessage(user, I18N.BEESWARM_BEE_SLOT_CAN_EXPAND);
-                    else
-                        slotScreenManager.openSlot(user, index);
+                    }
                 });
     }
 

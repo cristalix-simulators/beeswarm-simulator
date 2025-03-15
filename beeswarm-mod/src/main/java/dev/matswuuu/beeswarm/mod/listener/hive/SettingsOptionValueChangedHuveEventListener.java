@@ -30,7 +30,7 @@ public class SettingsOptionValueChangedHuveEventListener implements EventListene
         if (!option.getKey().equals(SettingsConstants.SHOW_BEES_LEVEL)) return;
 
         val enabled = option.getValue().getAsBoolean();
-        for (val hiveSlot : hiveSlotService.getHiveSlots()) {
+        for (val hiveSlot : hiveSlotService.getHiveSlots().values()) {
             hiveSlot.setEnabled(enabled);
         }
     }

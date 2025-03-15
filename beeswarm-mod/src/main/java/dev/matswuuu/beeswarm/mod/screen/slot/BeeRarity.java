@@ -10,7 +10,7 @@ import ru.cristalix.enginex.util.color.Palette;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public enum BeeRarity {
-    COMMON(30, Palette.WORLD_GREY, Palette.BLACK),
+    COMMON(30, Palette.GREY, Palette.BLACK),
     RARE(35, Palette.GREY_LIGHT, Palette.GREY, Palette.GREY_MIDDLE, Palette.GREY_DARK),
     EPIC(40, Palette.YELLOW_LIGHT, Palette.YELLOW, Palette.YELLOW_MIDDLE, Palette.YELLOW_DARK),
     LEGENDARY(50, Palette.CYAN_LIGHT, Palette.CYAN, Palette.CYAN_MIDDLE, Palette.CYAN_DARK),

@@ -28,6 +28,8 @@ public class PreviewShopItemElement extends CarvedRectangle {
 
         val localizedName = String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, name);
         val nameText = new Text(localizedName)
+                .setBold(true)
+                .setUpperCase(true)
                 .setScale(1.16)
                 .setOriginAndAlign(Relative.CENTER);
         val nameMask = new Mask()

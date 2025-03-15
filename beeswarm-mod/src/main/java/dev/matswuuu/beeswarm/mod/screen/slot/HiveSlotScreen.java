@@ -1,15 +1,20 @@
 package dev.matswuuu.beeswarm.mod.screen.slot;
 
+import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
 import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.mod.element.modal.AmountModal;
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
-import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
-import dev.matswuuu.beeswarm.mod.element.text.NumericText;
-import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
-import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
+import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeData;
+import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeGlossaryPage;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
-import dev.xdark.clientapi.item.ItemStack;
+import dev.matswuuu.beeswarm.util.BeeUtil;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
+import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
+import dev.xdark.clientapi.item.Item;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;
 import gg.cristalix.particle.system.annotations.JsonParticleData;
@@ -19,210 +24,300 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
+import lombok.var;
 import ru.cristalix.enginex.animation.Animation;
+import ru.cristalix.enginex.animation.EasingFunc;
+import ru.cristalix.enginex.animation.simple.SimpleAnimation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.HoverEvent;
+import ru.cristalix.enginex.event.element.ButtonLeftActionEvent;
+import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
-import ru.cristalix.enginex.util.*;
+import ru.cristalix.enginex.util.Relative;
+import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 import ru.cristalix.i18n.I18n;
 
+import java.text.DecimalFormat;
 import java.util.List;
+import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class HiveSlotScreen extends AnimatedGuiScreen<Container> {
+public class HiveSlotScreen extends AnimatedGuiScreen<HorizontalLayout> {
 
-    int index;
-    Text emptyText;
-    HorizontalScrollView<HorizontalLayout> itemScroll;
     ConfirmationModal confirmationModal = new ConfirmationModal();
     AmountModal amountModal = new AmountModal();
-    JellyModal jellyModal;
+    JellyModal jellyModal = new JellyModal();
 
     @JsonParticleData("/particles/screen/hive-slot.json")
     @NonFinal
     ParticleData particleData;
-
     @NonFinal
     double animationStep;
 
-    public HiveSlotScreen(int index, BeeRarity beeRarity, ItemStack item, String localizedName,
-                          int level, long bond, long nextBond, List<Rectangle> descriptionElements) {
-        this.index = index;
-        this.jellyModal = new JellyModal(index);
-
-        particleData = particleData.toBuilder()
-                .color(new RandomPatternColorValue(beeRarity.getColors()))
-                .build();
-        val particleSystem = new ParticleSystem()
+    public HiveSlotScreen() {
+        rootElement = new HorizontalLayout()
+                .setSpacing(28)
                 .setOriginAndAlign(Relative.CENTER);
-        particleSystem.spawnParticleRepeat(
-                particleData, SphereParticleZone.createXY(5), new V3(), beeRarity.getParticles(), 20);
-        val beeItemRender = new ItemRender(item)
-                .setSize(new V3(250, 250))
-                .setOriginAndAlign(Relative.CENTER);
-        val beeContainer = new Container()
-                .setSize(new V3(250, 250))
-                .setOriginAndAlign(Relative.LEFT)
-                .addChild(particleSystem, beeItemRender);
-        beeItemRender.registerEvent(PreRenderEvent.class, event -> {
-            if (animationStep >= Math.PI * Math.PI * 2) animationStep = 1;
-            else animationStep += 0.05;
-            beeContainer.setPosY(Math.sin(animationStep / 3) * 0.2 * 116 + 50);
-        });
-
-        val descriptionLayout = new VerticalLayout()
-                .setOriginAndAlign(Relative.CENTER)
-                .addChild(ElementUtil.collectionToArray(descriptionElements));
-        val descriptionCarved = new Mask()
-                .setOutline(2)
-                .setOutlineColor(Palette.GREY.alpha(0.28))
-                .setSize(descriptionLayout.getSize())
-                .addChild(descriptionLayout);
-
-        val layout = new VerticalLayout(14)
-                .setPos(new V3(0, 14))
-                .setOriginAndAlign(Relative.TOP)
-                .addChild(
-                        progressBarContainer(localizedName, level, bond, nextBond),
-                        descriptionCarved
-                );
-
-        emptyText = new Text("beeswarm.inventory.empty")
-                .setScale(1.48)
-                .setOriginAndAlign(Relative.CENTER);
-
-        itemScroll = new HorizontalScrollView<>(HorizontalLayout.class)
-                .setSize(new V3(406, 88))
-                .setPos(new V3(0, 14))
-                .setColor(Palette.GREY_MIDDLE.alpha(0.62))
-                .setOriginAndAlign(Relative.TOP);
-        itemScroll.getLayout()
-                .setSpacing(14);
-        itemScroll.getHandle()
-                .setColor(Palette.GREY.alpha(0.62));
-        itemScroll.getBar()
-                .setColor(Palette.GREY_DARK.alpha(0.62))
-                .setSize(new V3(430, 4))
-                .setPos(new V3(-12, 1));
-
-        val itemCarved = new CarvedRectangle()
-                .setSize(new V3(430, 92))
-                .setPos(new V3(0, 110))
-                .setColor(Palette.GREY_DARK.alpha(0.62))
-                .setOriginAndAlign(Relative.BOTTOM)
-                .addChild(emptyText, itemScroll);
-
-        val itemBackgroundElement = new CarvedRectangle()
-                .setColor(Palette.GREY_DARK.alpha(0.62))
-                .setSize(new V3(430, layout.getSize().getY() + 28))
-                .setOriginAndAlign(Relative.RIGHT)
-                .addChild(layout, itemCarved);
-
-        rootElement = new Container()
-                .setSizeX(beeContainer.getSize().getX() + 80 + itemBackgroundElement.getSize().getX())
-                .setSizeY(600)
-                .setOriginAndAlign(Relative.CENTER)
-                .addChild(beeContainer, itemBackgroundElement);
-
         addChild(rootElement);
         addModal(confirmationModal);
         addModal(amountModal);
         addModal(jellyModal);
     }
 
-    private Container progressBarContainer(String localizedName, int level,
-                                           long bond, long nextBond) {
-        val beeNameText = new Text(localizedName)
-                .setScale(1.32)
-                .setOriginAndAlign(Relative.TOP_LEFT);
-        val levelText = new Text(I18n.of("beeswarm.bee.level", level))
-                .setPos(new V3(0, 36))
-                .setOriginAndAlign(Relative.TOP_LEFT);
-        val bondText = new NumericText(String.format("num(%s)/%s", bond, NumberFormatter.formatNumber(nextBond)))
-                .setPos(new V3(0, 36))
-                .setOriginAndAlign(Relative.TOP_RIGHT);
-        val progressBar = new ProgressBar((double) bond / nextBond)
-                .setOutline(0)
-                .setCarveSize(2)
-                .setColor(Palette.GREY_DARK)
-                .setSize(new V3(406, 10))
-                .setPos(new V3(0, 64))
-                .setOriginAndAlign(Relative.TOP_LEFT);
-        progressBar.getBar()
-                .setSizeY(12)
-                .setColor(Palette.GREEN);
-
-        return new Container()
-                .setSize(new V3(406, beeNameText.getSize().getY() + 64))
-                .addChild(beeNameText, levelText, bondText, progressBar);
+    private static Color getDarkerColor(Color color, double factor) {
+        return new Color(color.getR() * factor, color.getG() * factor, color.getB() * factor);
     }
 
-    private CarvedRectangle createItemRect(InventoryItem item, int beeIndex) {
-        val image = new Image(item.getName())
-                .setSize(new V3(48, 48))
+    private Rectangle getDescription(String text, Object value, int index) {
+        val leftText = new Text(text)
+                .setPos(new V3(10, 0))
+                .setOriginAndAlign(Relative.LEFT);
+        val rightText = new Text(String.valueOf(value))
+                .setPos(new V3(-10, 0))
+                .setOriginAndAlign(Relative.RIGHT);
+        return new Rectangle()
+                .setColor(index % 2 == 0 ? Palette.GREY_MIDDLE_62 : Palette.GREY_DARK_62)
+                .setSize(new V3(406, 32))
+                .addChild(leftText, rightText);
+    }
+
+    private int getAmount(int level, int value, double percent) {
+        return (int) (value * (1 + percent * level));
+    }
+
+    private String getUpgradeValue(int level, int value, double percent) {
+        val current = getAmount(level, value, percent);
+        val next = getAmount(level + 1, value, percent);
+        return String.format("%s §r\uE430 %s", current, next);
+    }
+
+    private Container getLeftBlock(ClientBee bee, BeeData beeData) {
+        var texture = ItemBuilder.builder(Item.of(337))
+                .tagInfo("beeswarm", "basic-hive-slot")
+                .get();
+        var beeRarity = BeeRarity.NONE;
+        if (bee != null) {
+            texture = bee.getTexture();
+            beeRarity = beeData.getRarity();
+        }
+
+        val beeItemRender = new ItemRender(texture)
+                .setSize(new V3(250, 250))
+                .setOriginAndAlign(Relative.CENTER);
+        particleData = particleData.toBuilder()
+                .color(new RandomPatternColorValue(beeRarity.getColors()))
+                .build();
+        val particleSystem = new ParticleSystem()
                 .setOriginAndAlign(Relative.CENTER)
-                .setInteractive(false);
-        val carved = new CarvedRectangle()
-                .setColor(Palette.GREY_DARK.alpha(0.62))
-                .setOutlineColor(Palette.GREY_MIDDLE.alpha(0.62))
-                .setSize(new V3(64, 64))
-                .setPos(new V3(0, 1))
-                .addChild(image);
+                .addChild(beeItemRender);
+        particleSystem.spawnParticleRepeat(
+                particleData,
+                SphereParticleZone.createXY(5),
+                new V3(),
+                beeRarity.getParticles(),
+                20
+        );
 
-        val tooltip = ItemTooltip.of(item.getName(), item.getCharacteristics(), item.getDescription());
-        carved.registerEvent(PreRenderEvent.class, event -> {
-            if (carved.isHover() && !Animation.hasAnimation(mainElement, "open-close"))
-                tooltip.render();
+        val beeContainer = new Container()
+                .setSizeX(350)
+                .setOriginAndAlign(Relative.LEFT)
+                .addChild(particleSystem);
+        beeItemRender.registerEvent(PreRenderEvent.class, event -> {
+            if (animationStep >= Math.PI * Math.PI * 2) animationStep = 1;
+            else animationStep += 0.05;
+            beeContainer.setPosY(Math.sin(animationStep / 3) * 0.2 * 116);
         });
 
-        carved.registerEvent(HoverEvent.class, event -> {
-            val hover = event.isHover();
-            val color = hover ? Palette.GREY_MIDDLE_62 : Palette.GREY_DARK_62;
-            carved.smoothChangeColor(color, 0.15);
+        return beeContainer;
+    }
 
-            Animation.play(image, "scale", 0.15, (e, progress) -> {
-                if (!hover) progress = 1 - progress;
-                val scale = 1 + 0.04 * progress;
-                image.setScale(scale);
-            });
-        });
+    private CarvedRectangle getItemScroll(int beeIndex,
+                                          List<InventoryItem> items) {
+        val emptyText = new Text(I18N.BEESWARM_INVENTORY_EMPTY)
+                .setScale(1.48)
+                .setOriginAndAlign(Relative.CENTER);
+        emptyText.setEnabled(false);
 
-        carved.registerEvent(MouseLeftClickEvent.class, event -> {
+        val oldScroll = getElementById("item-scroll", AbstractScrollView.class);
+        val itemScroll = new HorizontalScrollView<>(HorizontalLayout.class)
+                .setId("item-scroll")
+                .setScrollProgress(oldScroll == null ? 0 : oldScroll.getScrollProgress())
+                .setSize(new V3(406, 64))
+                .setPos(new V3(14, 14))
+                .setColor(Palette.GREY_DARK_62);
+        itemScroll.getLayout()
+                .setSpacing(14);
+        itemScroll.getHandle()
+                .setColor(Palette.GREY_62);
+        itemScroll.getBar()
+                .setColor(Palette.GREY_DARK_62);
+
+        for (val item : items) {
+            val element = new HiveSlotItemElement(item);
+            element.registerEvent(ButtonLeftActionEvent.class, event -> {
             val itemName = item.getName();
             val amount = item.getAmount();
 
-            switch (item.getType()) {
+            switch (item.getCategory()) {
                 case EGG:
                     confirmationModal.open("beeswarm.inventory.use2", () -> {
                         ModTransferManager.get().send(
                                 ModTransferChannel.HIVE_SLOT_ITEM_USE, beeIndex, itemName, 1L);
-                        close();
                     });
                     break;
-                case JELLY:
-                    jellyModal.open(itemName, amount, itemName.contains("star"));
+                case OTHER:
+                    jellyModal.open(beeIndex, itemName, amount, itemName.contains("star"));
                     break;
                 case TREAT:
                     amountModal.open(amount, input -> {
                         ModTransferManager.get().send(
                                 ModTransferChannel.HIVE_SLOT_ITEM_USE, beeIndex, itemName, input);
-                        close();
                     });
                     break;
             }
         });
 
-        return carved;
+            itemScroll.addChild(element);
+        }
+
+        return new CarvedRectangle()
+                .setSize(new V3(406 + 28, 14 + 64 + 10 + 4 + 14))
+                .setColor(Palette.GREY_DARK_62)
+                .setOriginAndAlign(Relative.BOTTOM)
+                .addChild(emptyText, itemScroll);
     }
 
-    public void open(List<AbstractItem> items) {
-        emptyText.setEnabled(items.isEmpty());
-        for (val i : items)
-            itemScroll.addChild(createItemRect(i, index));
+    private VerticalLayout getRightBlock(int beeIndex,
+                                         ClientBee bee,
+                                         BeeData beeData,
+                                         List<InventoryItem> items) {
+        var level = 0;
+        var bond = 0L;
+        var nextBond = 0L;
+        var localizedName = "???";
+        var rarity = BeeRarity.NONE;
+        if (bee != null) {
+            level = bee.getLevel();
+            bond = bee.getBond();
+            nextBond = BeeUtil.getNextBond(bond);
+            localizedName = beeData.getLocalizedName();
+            rarity = beeData.getRarity();
+        }
 
-        super.open();
+        val defaultColor = rarity.getColors()[0];
+        val beeNameText = new Text(localizedName)
+                .setUpperCase(true)
+                .setBold(true)
+                .setScale(1.32)
+                .setColor(defaultColor)
+                .setTooltip(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_OPEN_IN_GLOSSARY);
+        if (bee != null) {
+            beeNameText.registerEvent(HoverEvent.class, event -> {
+                val isHover = event.isHover();
+                beeNameText.setUnderlined(isHover);
+                if (isHover) {
+                    SimpleAnimation.playColor(
+                            beeNameText,
+                            getDarkerColor(defaultColor, 0.7),
+                            Animation.DEFAULT_ANIMATION_SPEED,
+                            EasingFunc.EASE_OUT_CUBIC
+                    );
+                } else {
+                    Animation.stop(beeNameText, "simple_color");
+                    beeNameText.setColor(defaultColor);
+                }
+            });
+            beeNameText.registerEvent(MouseLeftReleaseEvent.class, event -> {
+                SimpleAnimation.playColor(
+                        beeNameText,
+                        getDarkerColor(defaultColor, 0.5),
+                        Animation.DEFAULT_ANIMATION_SPEED,
+                        EasingFunc.EASE_OUT_CUBIC
+                );
+                BeeGlossaryPage.INSTANCE.open();
+                BeeGlossaryPage.INSTANCE.select(beeData.getName());
+            });
+        }
+
+        val levelText = new Text(I18n.of(I18N.BEESWARM_BEE_LEVEL, level))
+                .setOriginAndAlign(Relative.LEFT);
+        val bondText = new Text(String.format("%s/%s", NumberFormatter.formatNumber(bond), NumberFormatter.formatNumber(nextBond)))
+                .setAutoSkip(10)
+                .setOriginAndAlign(Relative.RIGHT);
+        val textContainer = new Container()
+                .setSize(new V3(406, levelText.getSize().getY()))
+                .addChild(levelText, bondText);
+        val progressBar = new ProgressBar((double) bond / nextBond)
+                .setCarveSize(2)
+                .setColor(Palette.GREY_DARK)
+                .setSize(new V3(406, 10))
+                .setOriginAndAlign(Relative.TOP_LEFT);
+        progressBar.getBar()
+                .setSizeY(8)
+                .setColor(Palette.GREEN);
+        val levelLayout = new VerticalLayout()
+                .setSpacing(8)
+                .addChild(textContainer, progressBar);
+        val decimalFormat = new DecimalFormat("#,###");
+        levelLayout.setTooltip(String.format("%s/%s",
+                decimalFormat.format(bond), decimalFormat.format(nextBond)));
+
+        Map<String, Object> characteristics;
+        if (bee == null) {
+            characteristics = CollectionUtils.linkedMapOf(
+                    I18N.BEESWARM_BEE_HIVE_COLOR, "?",
+                    I18N.BEESWARM_BEE_HIVE_RARITY, "?",
+                    I18N.BEESWARM_BEE_HIVE_DAMAGE, "?",
+                    I18N.BEESWARM_BEE_HIVE_GATHER_AMOUNT, "?",
+                    I18N.BEESWARM_BEE_HIVE_PRODUCTION_AMOUNT, "?",
+                    I18N.BEESWARM_BEE_HIVE_GIFTEDNESS, "?"
+            );
+        } else {
+            characteristics = CollectionUtils.linkedMapOf(
+                    I18N.BEESWARM_BEE_HIVE_COLOR, beeData.getLocalizedColor(),
+                    I18N.BEESWARM_BEE_HIVE_RARITY, beeData.getRarity().getLocalizedName(),
+                    I18N.BEESWARM_BEE_HIVE_DAMAGE, getUpgradeValue(level, beeData.getDamage(), 0.05),
+                    I18N.BEESWARM_BEE_HIVE_GATHER_AMOUNT, getUpgradeValue(level, beeData.getGatherAmount(), 0.1),
+                    I18N.BEESWARM_BEE_HIVE_PRODUCTION_AMOUNT, getUpgradeValue(level, beeData.getProductionAmount(), 0.1),
+                    I18N.BEESWARM_BEE_HIVE_GIFTEDNESS, bee.isGifted() ?
+                            I18N.BEESWARM_UTIL_YES_FIRST_CAPITAL_LETTER : I18N.BEESWARM_UTIL_NO_FIRST_CAPITAL_LETTER
+            );
+        }
+        val descriptionLayout = new VerticalLayout()
+                .setOutlineColor(Palette.GREY_28)
+                .addChild();
+        var index = 0;
+        for (val e : characteristics.entrySet()) {
+            val element = getDescription(e.getKey(), e.getValue(), index++);
+            descriptionLayout.addChild(element);
+        }
+        val descriptionMask = new Mask()
+                .setSize(descriptionLayout.getSize())
+                .addChild(descriptionLayout);
+
+        val topLayout =  new VerticalLayout()
+                .setInset(14)
+                .setSpacing(18)
+                .setColor(Palette.GREY_DARK_62)
+                .addChild(beeNameText, levelLayout, descriptionMask);
+
+        return new VerticalLayout()
+                .setSpacing(14)
+                .addChild(topLayout, getItemScroll(beeIndex, items));
+    }
+
+    public void update(int beeIndex,
+                       ClientBee bee,
+                       BeeData beeData,
+                       List<InventoryItem> items) {
+        val rightBlock = getRightBlock(beeIndex, bee, beeData, items);
+        val leftBlock = getLeftBlock(bee, beeData)
+                .setSizeY(rightBlock.getSize().getY());
+
+        rootElement.clearChilds();
+        rootElement.addChild(leftBlock, rightBlock);
     }
 
 }

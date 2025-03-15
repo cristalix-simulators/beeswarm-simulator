@@ -25,11 +25,12 @@ public class GamePlayerIInitializeBeeListener {
 
         for (int i = 0; i < bees.size(); i++) {
             var bee = bees.get(i);
-            slotManager.updateSlot(user, i);
 
-            if (bee != null) {
-                beeService.giftBee(user, null, bee, bee.isGifted());
+            if (bee == null) {
+                slotManager.updateSlot(user, i);
+            } else {
                 beeService.createEntity(user, bee);
+                beeService.giftBee(user, null, bee, bee.isGifted());
             }
         }
     }

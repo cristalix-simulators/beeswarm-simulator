@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.entity.bee.EntityBee;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
 import dev.matswuuu.beeswarm.item.ItemName;
+import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.beeswarm.util.V3;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -22,14 +23,16 @@ public class Bee implements EntityBee {
     long bond;
     boolean gifted;
 
-    int level = 1;
-
     float speed = EntityBee.DEFAULT_SPEED;
     V3 position;
     V3 target;
 
     private int getAmount(int value, double percent) {
-        return (int) (value * (1 + percent * level));
+        return (int) (value * (1 + percent * getLevel()));
+    }
+
+    public int getLevel() {
+        return BeeUtil.getBeeLevel(bond);
     }
 
     public int getGatherAmount() {
