@@ -1,58 +1,33 @@
 bear:
   basicBears:
     - name: blackbear
-      localizedName: beeswarm.npc.blackbear.name
       quests:
         - name: sunflowerStart
-          localizedName: beeswarm.quest.sunflowerstart.localizedname
-          start: beeswarm.quest.sunflowerstart.start
-          during: beeswarm.quest.sunflowerstart.during
-          completion: beeswarm.quest.sunflowerstart.completion
           honeyReward: 200
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               sunflower: 100
         - name: dandelionDeed
-          localizedName: beeswarm.quest.dandeliondeed.localizedname
-          start: beeswarm.quest.dandeliondeed.start
-          during: beeswarm.quest.dandeliondeed.during
-          completion: beeswarm.quest.dandeliondeed.completion
           honeyReward: 400
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               dandelion: 250
         - name: pollenFetcher
-          localizedName: beeswarm.quest.pollenfetcher.localizedname
-          start: beeswarm.quest.pollenfetcher.start
-          during: beeswarm.quest.pollenfetcher.during
-          completion: beeswarm.quest.pollenfetcher.completion
           honeyReward: 500
           requirements:
             COLLECT_ANY_POLLEN:
               VALUE: 500
         - name: redRequest
-          localizedName: beeswarm.quest.redrequest.localizedname
-          start: beeswarm.quest.redrequest.start
-          during: beeswarm.quest.redrequest.during
-          completion: beeswarm.quest.redrequest.completion
           honeyReward: 650
           requirements:
             COLLECT_RED_POLLEN:
               VALUE: 600
         - name: intoTheBlue
-          localizedName: beeswarm.quest.intotheblue.localizedname
-          start: beeswarm.quest.intotheblue.start
-          during: beeswarm.quest.intotheblue.during
-          completion: beeswarm.quest.intotheblue.completion
           honeyReward: 750
           requirements:
             COLLECT_BLUE_POLLEN:
               VALUE: 1000
         - name: varietyFetcher
-          localizedName: beeswarm.quest.varietyfetcher.localizedname
-          start: beeswarm.quest.varietyfetcher.start
-          during: beeswarm.quest.varietyfetcher.during
-          completion: beeswarm.quest.varietyfetcher.completion
           honeyReward: 1000
           itemReward:
             silver-egg: 1
@@ -62,37 +37,21 @@ bear:
               blueflower: 1000
               clover: 1000
         - name: bambooBoogie
-          localizedName: beeswarm.quest.bambooboogie.localizedname
-          start: beeswarm.quest.bambooboogie.start
-          during: beeswarm.quest.bambooboogie.during
-          completion: beeswarm.quest.bambooboogie.completion
           honeyReward: 2100
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               bamboo: 4000
         - name: redRequest2
-          localizedName: beeswarm.quest.redrequest2.localizedname
-          start: beeswarm.quest.redrequest2.start
-          during: beeswarm.quest.redrequest2.during
-          completion: beeswarm.quest.redrequest2.completion
           honeyReward: 2500
           requirements:
             COLLECT_RED_POLLEN:
               VALUE: 5000
         - name: cobwebSweeper
-          localizedName: beeswarm.quest.cobwebsweeper.localizedname
-          start: beeswarm.quest.cobwebsweeper.start
-          during: beeswarm.quest.cobwebsweeper.during
-          completion: beeswarm.quest.cobwebsweeper.completion
           honeyReward: 3200
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               spider: 6000
         - name: leisureLoot
-          localizedName: beeswarm.quest.leisureloot.localizedname
-          start: beeswarm.quest.leisureloot.start
-          during: beeswarm.quest.leisureloot.during
-          completion: beeswarm.quest.leisureloot.completion
           honeyReward: 10000
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
@@ -101,37 +60,21 @@ bear:
               mushroom: 3000
               blueflower: 3000
         - name: whitePollenWrangler
-          localizedName: beeswarm.quest.whitepollenwrangler.localizedname
-          start: beeswarm.quest.whitepollenwrangler.start
-          during: beeswarm.quest.whitepollenwrangler.during
-          completion: beeswarm.quest.whitepollenwrangler.completion
           honeyReward: 7500
           requirements:
             COLLECT_WHITE_POLLEN:
               VALUE: 10000
         - name: pineapplePicking
-          localizedName: beeswarm.quest.pineapplepicking.localizedname
-          start: beeswarm.quest.pineapplepicking.start
-          during: beeswarm.quest.pineapplepicking.during
-          completion: beeswarm.quest.pineapplepicking.completion
           honeyReward: 10500
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               pineapple: 13000
         - name: pollenFetcher2
-          localizedName: beeswarm.quest.pollenfetcher2.localizedname
-          start: beeswarm.quest.pollenfetcher2.start
-          during: beeswarm.quest.pollenfetcher2.during
-          completion: beeswarm.quest.pollenfetcher2.completion
           honeyReward: 12000
           requirements:
             COLLECT_ANY_POLLEN:
               VALUE: 16000
         - name: weedWacker
-          localizedName: beeswarm.quest.weedwacker.localizedname
-          start: beeswarm.quest.weedwacker.start
-          during: beeswarm.quest.weedwacker.during
-          completion: beeswarm.quest.weedwacker.completion
           honeyReward: 25000
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
@@ -139,10 +82,6 @@ bear:
               bamboo: 10000
               clover: 10000
         - name: redPlusBlueEqualsGold
-          localizedName: beeswarm.quest.redplusblueequalsgold.localizedname
-          start: beeswarm.quest.redplusblueequalsgold.start
-          during: beeswarm.quest.redplusblueequalsgold.during
-          completion: beeswarm.quest.redplusblueequalsgold.completion
           honeyReward: 25000
           itemReward:
             gold-egg: 1
@@ -152,39 +91,23 @@ bear:
             COLLECT_BLUE_POLLEN:
               VALUE: 25000
         - name: colorlessCollection
-          localizedName: beeswarm.quest.colorlesscollection.localizedname
-          start: beeswarm.quest.colorlesscollection.start
-          during: beeswarm.quest.colorlesscollection.during
-          completion: beeswarm.quest.colorlesscollection.completion
           honeyReward: 35000
           requirements:
             COLLECT_WHITE_POLLEN:
               VALUE: 50000
         - name: spiritofSpringtime
-          localizedName: beeswarm.quest.spiritofspringtime.localizedname
-          start: beeswarm.quest.spiritofspringtime.start
-          during: beeswarm.quest.spiritofspringtime.during
-          completion: beeswarm.quest.spiritofspringtime.completion
           honeyReward: 44000
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               sunflower: 30000
               strawberry: 30000
         - name: weedWacker2
-          localizedName: beeswarm.quest.weedwacker2.localizedname
-          start: beeswarm.quest.weedwacker2.start
-          during: beeswarm.quest.weedwacker2.during
-          completion: beeswarm.quest.weedwacker2.completion
           honeyReward: 50000
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               dandelion: 40000
               bamboo: 40000
         - name: pollenFetcher3
-          localizedName: beeswarm.quest.pollenfetcher3.localizedname
-          start: beeswarm.quest.pollenfetcher3.start
-          during: beeswarm.quest.pollenfetcher3.during
-          completion: beeswarm.quest.pollenfetcher3.completion
           honeyReward: 50000
           itemReward:
             royal-jelly: 1
@@ -192,28 +115,16 @@ bear:
             COLLECT_ANY_POLLEN:
               VALUE: 100000
         - name: luckyLandscaping
-          localizedName: beeswarm.quest.luckylandscaping.localizedname
-          start: beeswarm.quest.luckylandscaping.start
-          during: beeswarm.quest.luckylandscaping.during
-          completion: beeswarm.quest.luckylandscaping.completion
           honeyReward: 75000
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               clover: 100000
         - name: azureAdventure
-          localizedName: beeswarm.quest.azureadventure.localizedname
-          start: beeswarm.quest.azureadventure.start
-          during: beeswarm.quest.azureadventure.during
-          completion: beeswarm.quest.azureadventure.completion
           honeyReward: 100000
           requirements:
             COLLECT_BLUE_POLLEN:
               VALUE: 150000
         - name: pinkPineapples
-          localizedName: beeswarm.quest.pinkpineapples.localizedname
-          start: beeswarm.quest.pinkpineapples.start
-          during: beeswarm.quest.pinkpineapples.during
-          completion: beeswarm.quest.pinkpineapples.completion
           honeyReward: 122000
           requirements:
             COLLECT_RED_POLLEN:
@@ -221,10 +132,6 @@ bear:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               pineapple: 80000
         - name: blueMushrooms
-          localizedName: beeswarm.quest.bluemushrooms.localizedname
-          start: beeswarm.quest.bluemushrooms.start
-          during: beeswarm.quest.bluemushrooms.during
-          completion: beeswarm.quest.bluemushrooms.completion
           honeyReward: 150000
           itemReward:
             royal-jelly: 1
@@ -233,19 +140,11 @@ bear:
               blueflower: 100000
               mushroom: 100000
         - name: cobwebSweeper2
-          localizedName: beeswarm.quest.cobwebsweeper2.localizedname
-          start: beeswarm.quest.cobwebsweeper2.start
-          during: beeswarm.quest.cobwebsweeper2.during
-          completion: beeswarm.quest.cobwebsweeper2.completion
           honeyReward: 185000
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               spider: 250000
         - name: rojoAGoGo
-          localizedName: beeswarm.quest.rojoagogo.localizedname
-          start: beeswarm.quest.rojoagogo.start
-          during: beeswarm.quest.rojoagogo.during
-          completion: beeswarm.quest.rojoagogo.completion
           honeyReward: 200000
           requirements:
             COLLECT_RED_POLLEN:
@@ -253,19 +152,11 @@ bear:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               cactus: 80000
         - name: pumpkinPlower
-          localizedName: beeswarm.quest.pumpkinplower.localizedname
-          start: beeswarm.quest.pumpkinplower.start
-          during: beeswarm.quest.pumpkinplower.during
-          completion: beeswarm.quest.pumpkinplower.completion
           honeyReward: 225000
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               pumpkin: 315000
         - name: pollenFetcher4
-          localizedName: beeswarm.quest.pollenfetcher4.localizedname
-          start: beeswarm.quest.pollenfetcher4.start
-          during: beeswarm.quest.pollenfetcher4.during
-          completion: beeswarm.quest.pollenfetcher4.completion
           honeyReward: 250000
           itemReward:
             royal-jelly: 1
@@ -273,20 +164,12 @@ bear:
             COLLECT_ANY_POLLEN:
               VALUE: 375000
         - name: bouncingAroundBiomes
-          localizedName: beeswarm.quest.bouncingaroundbiomes.localizedname
-          start: beeswarm.quest.bouncingaroundbiomes.start
-          during: beeswarm.quest.bouncingaroundbiomes.during
-          completion: beeswarm.quest.bouncingaroundbiomes.completion
           honeyReward: 275000
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               pinetree: 180000
               pineapple: 180000
         - name: bluePineapples
-          localizedName: beeswarm.quest.bluepineapples.localizedname
-          start: beeswarm.quest.bluepineapples.start
-          during: beeswarm.quest.bluepineapples.during
-          completion: beeswarm.quest.bluepineapples.completion
           honeyReward: 300000
           requirements:
             COLLECT_BLUE_POLLEN:
@@ -294,19 +177,11 @@ bear:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               pinetree: 200000
         - name: roseRequest
-          localizedName: beeswarm.quest.roserequest.localizedname
-          start: beeswarm.quest.roserequest.start
-          during: beeswarm.quest.roserequest.during
-          completion: beeswarm.quest.roserequest.completion
           honeyReward: 320000
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               rose: 450000
         - name: searchForTheWhiteClover
-          localizedName: beeswarm.quest.searchforthewhiteclover.localizedname
-          start: beeswarm.quest.searchforthewhiteclover.start
-          during: beeswarm.quest.searchforthewhiteclover.during
-          completion: beeswarm.quest.searchforthewhiteclover.completion
           honeyReward: 350000
           itemReward:
             royal-jelly: 1
@@ -316,10 +191,6 @@ bear:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               clover: 200000
         - name: stompingGrounds
-          localizedName: beeswarm.quest.stompinggrounds.localizedname
-          start: beeswarm.quest.stompinggrounds.start
-          during: beeswarm.quest.stompinggrounds.during
-          completion: beeswarm.quest.stompinggrounds.completion
           honeyReward: 400000
           itemReward:
             royal-jelly: 1
@@ -330,10 +201,6 @@ bear:
               mushroom: 100000
               blueflower: 100000
         - name: collectingCliffside
-          localizedName: beeswarm.quest.collectingcliffside.localizedname
-          start: beeswarm.quest.collectingcliffside.start
-          during: beeswarm.quest.collectingcliffside.during
-          completion: beeswarm.quest.collectingcliffside.completion
           honeyReward: 450000
           itemReward:
             royal-jelly: 2
@@ -343,10 +210,6 @@ bear:
               spider: 250000
               bamboo: 250000
         - name: mountainMeandering
-          localizedName: beeswarm.quest.mountainmeandering.localizedname
-          start: beeswarm.quest.mountainmeandering.start
-          during: beeswarm.quest.mountainmeandering.during
-          completion: beeswarm.quest.mountainmeandering.completion
           honeyReward: 500000
           itemReward:
             royal-jelly: 3
@@ -358,10 +221,6 @@ bear:
               cactus: 275000
               pineapple: 275000
         - name: questOfLegends
-          localizedName: beeswarm.quest.questoflegends.localizedname
-          start: beeswarm.quest.questoflegends.start
-          during: beeswarm.quest.questoflegends.during
-          completion: beeswarm.quest.questoflegends.completion
           honeyReward: 1000000
           itemReward:
             diamond-egg: 1
@@ -373,10 +232,6 @@ bear:
             COLLECT_WHITE_POLLEN:
               VALUE: 500000
         - name: highAltitude
-          localizedName: beeswarm.quest.highaltitude.localizedname
-          start: beeswarm.quest.highaltitude.start
-          during: beeswarm.quest.highaltitude.during
-          completion: beeswarm.quest.highaltitude.completion
           honeyReward: 650000
           itemReward:
             ticket: 5
@@ -387,10 +242,6 @@ bear:
               clover: 500000
               mountain: 750000
         - name: blissfullyBlue
-          localizedName: beeswarm.quest.blissfullyblue.localizedname
-          start: beeswarm.quest.blissfullyblue.start
-          during: beeswarm.quest.blissfullyblue.during
-          completion: beeswarm.quest.blissfullyblue.completion
           honeyReward: 700000
           itemReward:
             ticket: 5
@@ -404,10 +255,6 @@ bear:
               blueflower: 500000
               pineapple: 50000
         - name: rougeRoundUp
-          localizedName: beeswarm.quest.rougeroundup.localizedname
-          start: beeswarm.quest.rougeroundup.start
-          during: beeswarm.quest.rougeroundup.during
-          completion: beeswarm.quest.rougeroundup.completion
           honeyReward: 750000
           itemReward:
             ticket: 5
@@ -421,10 +268,6 @@ bear:
               strawberry: 700000
               cactus: 400000
         - name: whiteAsSnow
-          localizedName: beeswarm.quest.whiteassnow.localizedname
-          start: beeswarm.quest.whiteassnow.start
-          during: beeswarm.quest.whiteassnow.during
-          completion: beeswarm.quest.whiteassnow.completion
           honeyReward: 800000
           itemReward:
             ticket: 5
@@ -438,10 +281,6 @@ bear:
               spider: 400000
               dandelion: 300000
         - name: soloOnTheStump
-          localizedName: beeswarm.quest.soloonthestump.localizedname
-          start: beeswarm.quest.soloonthestump.start
-          during: beeswarm.quest.soloonthestump.during
-          completion: beeswarm.quest.soloonthestump.completion
           honeyReward: 825000
           itemReward:
             ticket: 10
@@ -451,10 +290,6 @@ bear:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               stump: 1000000
         - name: colorfulCraving
-          localizedName: beeswarm.quest.colorfulcraving.localizedname
-          start: beeswarm.quest.colorfulcraving.start
-          during: beeswarm.quest.colorfulcraving.during
-          completion: beeswarm.quest.colorfulcraving.completion
           honeyReward: 850000
           itemReward:
             ticket: 5
@@ -469,10 +304,6 @@ bear:
               pinetree: 1000000
               mushroom: 600000
         - name: pumpkinsPlease
-          localizedName: beeswarm.quest.pumpkinsplease.localizedname
-          start: beeswarm.quest.pumpkinsplease.start
-          during: beeswarm.quest.pumpkinsplease.during
-          completion: beeswarm.quest.pumpkinsplease.completion
           honeyReward: 875000
           itemReward:
             ticket: 5
@@ -482,10 +313,6 @@ bear:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               pumpkin: 2000000
         - name: smorgasbord
-          localizedName: beeswarm.quest.smorgasbord.localizedname
-          start: beeswarm.quest.smorgasbord.start
-          during: beeswarm.quest.smorgasbord.during
-          completion: beeswarm.quest.smorgasbord.completion
           honeyReward: 1000000
           itemReward:
             ticket: 5
@@ -501,10 +328,6 @@ bear:
               rose: 500000
               mountain: 500000
         - name: pollenFetcher5
-          localizedName: beeswarm.quest.pollenfetcher5.localizedname
-          start: beeswarm.quest.pollenfetcher5.start
-          during: beeswarm.quest.pollenfetcher5.during
-          completion: beeswarm.quest.pollenfetcher5.completion
           honeyReward: 1150000
           itemReward:
             ticket: 5
@@ -514,10 +337,6 @@ bear:
             COLLECT_ANY_POLLEN:
               VALUE: 6000000
         - name: whiteCloverRedux
-          localizedName: beeswarm.quest.whitecloverredux.localizedname
-          start: beeswarm.quest.whitecloverredux.start
-          during: beeswarm.quest.whitecloverredux.during
-          completion: beeswarm.quest.whitecloverredux.completion
           honeyReward: 1250000
           itemReward:
             ticket: 5
@@ -528,10 +347,6 @@ bear:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               clover: 3000000
         - name: strawberryFieldForever
-          localizedName: beeswarm.quest.strawberryfieldforever.localizedname
-          start: beeswarm.quest.strawberryfieldforever.start
-          during: beeswarm.quest.strawberryfieldforever.during
-          completion: beeswarm.quest.strawberryfieldforever.completion
           honeyReward: 1500000
           itemReward:
             ticket: 5
@@ -541,10 +356,6 @@ bear:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               strawberry: 6000000
         - name: tastingTheSky
-          localizedName: beeswarm.quest.tastingthesky.localizedname
-          start: beeswarm.quest.tastingthesky.start
-          during: beeswarm.quest.tastingthesky.during
-          completion: beeswarm.quest.tastingthesky.completion
           honeyReward: 2000000
           itemReward:
             ticket: 5
@@ -557,10 +368,6 @@ bear:
               mountain: 3000000
               sunflower: 1000000
         - name: whispyandCrispy
-          localizedName: beeswarm.quest.whispyandcrispy.localizedname
-          start: beeswarm.quest.whispyandcrispy.start
-          during: beeswarm.quest.whispyandcrispy.during
-          completion: beeswarm.quest.whispyandcrispy.completion
           honeyReward: 2200000
           itemReward:
             ticket: 5
@@ -573,10 +380,6 @@ bear:
               cactus: 4750000
               dandelion: 1500000
         - name: walkThroughTheWoods
-          localizedName: beeswarm.quest.walkthroughthewoods.localizedname
-          start: beeswarm.quest.walkthroughthewoods.start
-          during: beeswarm.quest.walkthroughthewoods.during
-          completion: beeswarm.quest.walkthroughthewoods.completion
           honeyReward: 2500000
           itemReward:
             ticket: 5
@@ -589,10 +392,6 @@ bear:
               pinetree: 8000000
               bamboo: 5000000
         - name: getReady
-          localizedName: beeswarm.quest.getready.localizedname
-          start: beeswarm.quest.getready.start
-          during: beeswarm.quest.getready.during
-          completion: beeswarm.quest.getready.completion
           honeyReward: 2800000
           itemReward:
             ticket: 5
@@ -606,10 +405,6 @@ bear:
               clover: 4000000
               stump: 1500000
         - name: oneStopOnTheTipTop
-          localizedName: beeswarm.quest.onestoponthetiptop.localizedname
-          start: beeswarm.quest.onestoponthetiptop.start
-          during: beeswarm.quest.onestoponthetiptop.during
-          completion: beeswarm.quest.onestoponthetiptop.completion
           honeyReward: 3000000
           itemReward:
             ticket: 5
@@ -620,10 +415,6 @@ bear:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               mountain: 15000000
         - name: blueMushrooms2
-          localizedName: beeswarm.quest.bluemushrooms2.localizedname
-          start: beeswarm.quest.bluemushrooms2.start
-          during: beeswarm.quest.bluemushrooms2.during
-          completion: beeswarm.quest.bluemushrooms2.completion
           honeyReward: 3500000
           itemReward:
             ticket: 5
@@ -635,10 +426,6 @@ bear:
               blueflower: 6000000
               mushroom: 6000000
         - name: prettyPumpkins
-          localizedName: beeswarm.quest.prettypumpkins.localizedname
-          start: beeswarm.quest.prettypumpkins.start
-          during: beeswarm.quest.prettypumpkins.during
-          completion: beeswarm.quest.prettypumpkins.completion
           honeyReward: 4000000
           itemReward:
             ticket: 5
@@ -650,10 +437,6 @@ bear:
               pumpkin: 10000000
               rose: 12500000
         - name: blackBearWhy
-          localizedName: beeswarm.quest.blackbearwhy.localizedname
-          start: beeswarm.quest.blackbearwhy.start
-          during: beeswarm.quest.blackbearwhy.during
-          completion: beeswarm.quest.blackbearwhy.completion
           honeyReward: 4500000
           itemReward:
             ticket: 5
@@ -670,10 +453,6 @@ bear:
               spider: 6000000
               clover: 4000000
         - name: beeAStar
-          localizedName: beeswarm.quest.beeastar.localizedname
-          start: beeswarm.quest.beeastar.start
-          during: beeswarm.quest.beeastar.during
-          completion: beeswarm.quest.beeastar.completion
           honeyReward: 5000000
           itemReward:
             ticket: 5
@@ -689,14 +468,7 @@ bear:
               stump: 3000000
               pineapple: 3000000
               sunflower: 4000000
-
-
-              
         - name: bambooBoogie2
-          localizedName: beeswarm.quest.bambooboogie2.localizedname
-          start: beeswarm.quest.bambooboogie2.start
-          during: beeswarm.quest.bambooboogie2.during
-          completion: beeswarm.quest.bambooboogie2.completion
           honeyReward: 10000000
           itemReward:
             ticket: 5
@@ -708,10 +480,6 @@ bear:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               bamboo: 30000000
         - name: roseGarden
-          localizedName: beeswarm.quest.rosegarden.localizedname
-          start: beeswarm.quest.rosegarden.start
-          during: beeswarm.quest.rosegarden.during
-          completion: beeswarm.quest.rosegarden.completion
           honeyReward: 12000000
           itemReward:
             ticket: 10
@@ -726,10 +494,6 @@ bear:
               rose: 35000000
               strawberry: 15000000
         - name: mountainMaster
-          localizedName: beeswarm.quest.mountainmaster.localizedname
-          start: beeswarm.quest.mountainmaster.start
-          during: beeswarm.quest.mountainmaster.during
-          completion: beeswarm.quest.mountainmaster.completion
           honeyReward: 15000000
           itemReward:
             ticket: 15
@@ -742,10 +506,6 @@ bear:
               stump: 10000000
               pineapple: 20000000
         - name: ultimateCollector
-          localizedName: beeswarm.quest.ultimatecollector.localizedname
-          start: beeswarm.quest.ultimatecollector.start
-          during: beeswarm.quest.ultimatecollector.during
-          completion: beeswarm.quest.ultimatecollector.completion
           honeyReward: 25000000
           itemReward:
             ticket: 25
@@ -764,12 +524,7 @@ bear:
               rose: 250000000
               cactus: 250000000
               pineapple: 250000000
-
         - name: dandelionMaster2
-          localizedName: beeswarm.quest.dandelionmaster2.localizedname
-          start: beeswarm.quest.dandelionmaster2.start
-          during: beeswarm.quest.dandelionmaster2.during
-          completion: beeswarm.quest.dandelionmaster2.completion
           honeyReward: 6000000
           itemReward:
             ticket: 5
@@ -777,12 +532,7 @@ bear:
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               dandelion: 25000000
-
         - name: sunflowerSpecialist
-          localizedName: beeswarm.quest.sunflowerspecialist.localizedname
-          start: beeswarm.quest.sunflowerspecialist.start
-          during: beeswarm.quest.sunflowerspecialist.during
-          completion: beeswarm.quest.sunflowerspecialist.completion
           honeyReward: 7000000
           itemReward:
             ticket: 5
@@ -790,24 +540,14 @@ bear:
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               sunflower: 30000000
-
         - name: mushroomMaster
-          localizedName: beeswarm.quest.mushroommaster.localizedname
-          start: beeswarm.quest.mushroommaster.start
-          during: beeswarm.quest.mushroommaster.during
-          completion: beeswarm.quest.mushroommaster.completion
           honeyReward: 8000000
           itemReward:
             royal-jelly: 5
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               mushroom: 35000000
-
         - name: blueflowerBoss
-          localizedName: beeswarm.quest.blueflowerboss.localizedname
-          start: beeswarm.quest.blueflowerboss.start
-          during: beeswarm.quest.blueflowerboss.during
-          completion: beeswarm.quest.blueflowerboss.completion
           honeyReward: 9000000
           itemReward:
             ticket: 8
@@ -815,12 +555,7 @@ bear:
           requirements:
             COLLECT_BLUE_POLLEN:
               VALUE: 40000000
-
         - name: cloverChampion
-          localizedName: beeswarm.quest.cloverchampion.localizedname
-          start: beeswarm.quest.cloverchampion.start
-          during: beeswarm.quest.cloverchampion.during
-          completion: beeswarm.quest.cloverchampion.completion
           honeyReward: 10000000
           itemReward:
             ticket: 10
@@ -828,12 +563,7 @@ bear:
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               clover: 45000000
-
         - name: spiderSpecialist
-          localizedName: beeswarm.quest.spiderspecialist.localizedname
-          start: beeswarm.quest.spiderspecialist.start
-          during: beeswarm.quest.spiderspecialist.during
-          completion: beeswarm.quest.spiderspecialist.completion
           honeyReward: 12000000
           itemReward:
             ticket: 10
@@ -841,12 +571,7 @@ bear:
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               spider: 50000000
-
         - name: strawberryMaster
-          localizedName: beeswarm.quest.strawberrymaster.localizedname
-          start: beeswarm.quest.strawberrymaster.start
-          during: beeswarm.quest.strawberrymaster.during
-          completion: beeswarm.quest.strawberrymaster.completion
           honeyReward: 15000000
           itemReward:
             ticket: 10
@@ -856,12 +581,7 @@ bear:
               VALUE: 60000000
             COLLECT_ANY_POLLEN_FROM_FIELD:
               strawberry: 40000000
-
         - name: bambooExpert
-          localizedName: beeswarm.quest.bambooexpert.localizedname
-          start: beeswarm.quest.bambooexpert.start
-          during: beeswarm.quest.bambooexpert.during
-          completion: beeswarm.quest.bambooexpert.completion
           honeyReward: 18000000
           itemReward:
             ticket: 12
@@ -869,12 +589,7 @@ bear:
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               bamboo: 70000000
-
         - name: pineappleKing
-          localizedName: beeswarm.quest.pineappleking.localizedname
-          start: beeswarm.quest.pineappleking.start
-          during: beeswarm.quest.pineappleking.during
-          completion: beeswarm.quest.pineappleking.completion
           honeyReward: 20000000
           itemReward:
             ticket: 15
@@ -882,12 +597,7 @@ bear:
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               pineapple: 80000000
-
         - name: cactusKing
-          localizedName: beeswarm.quest.cactusking.localizedname
-          start: beeswarm.quest.cactusking.start
-          during: beeswarm.quest.cactusking.during
-          completion: beeswarm.quest.cactusking.completion
           honeyReward: 25000000
           itemReward:
             ticket: 15
@@ -895,12 +605,7 @@ bear:
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               cactus: 90000000
-
         - name: pumpkinKing
-          localizedName: beeswarm.quest.pumpkinking.localizedname
-          start: beeswarm.quest.pumpkinking.start
-          during: beeswarm.quest.pumpkinking.during
-          completion: beeswarm.quest.pumpkinking.completion
           honeyReward: 30000000
           itemReward:
             ticket: 20
@@ -908,12 +613,7 @@ bear:
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               pumpkin: 100000000
-
         - name: roseKing
-          localizedName: beeswarm.quest.roseking.localizedname
-          start: beeswarm.quest.roseking.start
-          during: beeswarm.quest.roseking.during
-          completion: beeswarm.quest.roseking.completion
           honeyReward: 35000000
           itemReward:
             ticket: 20
@@ -923,12 +623,7 @@ bear:
               VALUE: 120000000
             COLLECT_ANY_POLLEN_FROM_FIELD:
               rose: 80000000
-
         - name: mountainChallenger
-          localizedName: beeswarm.quest.mountainchallenger.localizedname
-          start: beeswarm.quest.mountainchallenger.start
-          during: beeswarm.quest.mountainchallenger.during
-          completion: beeswarm.quest.mountainchallenger.completion
           honeyReward: 40000000
           itemReward:
             ticket: 20
@@ -936,12 +631,7 @@ bear:
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               mountain: 150000000
-
         - name: stumpStruggle
-          localizedName: beeswarm.quest.stumpstruggle.localizedname
-          start: beeswarm.quest.stumpstruggle.start
-          during: beeswarm.quest.stumpstruggle.during
-          completion: beeswarm.quest.stumpstruggle.completion
           honeyReward: 45000000
           itemReward:
             ticket: 25
@@ -949,12 +639,7 @@ bear:
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               stump: 180000000
-
         - name: redChampion
-          localizedName: beeswarm.quest.redchampion.localizedname
-          start: beeswarm.quest.redchampion.start
-          during: beeswarm.quest.redchampion.during
-          completion: beeswarm.quest.redchampion.completion
           honeyReward: 50000000
           itemReward:
             ticket: 25
@@ -963,12 +648,7 @@ bear:
           requirements:
             COLLECT_RED_POLLEN:
               VALUE: 200000000
-
         - name: blueChampion
-          localizedName: beeswarm.quest.bluechampion.localizedname
-          start: beeswarm.quest.bluechampion.start
-          during: beeswarm.quest.bluechampion.during
-          completion: beeswarm.quest.bluechampion.completion
           honeyReward: 55000000
           itemReward:
             ticket: 25
@@ -977,12 +657,7 @@ bear:
           requirements:
             COLLECT_BLUE_POLLEN:
               VALUE: 200000000
-
         - name: whiteChampion
-          localizedName: beeswarm.quest.whitechampion.localizedname
-          start: beeswarm.quest.whitechampion.start
-          during: beeswarm.quest.whitechampion.during
-          completion: beeswarm.quest.whitechampion.completion
           honeyReward: 60000000
           itemReward:
             ticket: 25
@@ -991,12 +666,7 @@ bear:
           requirements:
             COLLECT_WHITE_POLLEN:
               VALUE: 200000000
-
         - name: fieldMastery
-          localizedName: beeswarm.quest.fieldmastery.localizedname
-          start: beeswarm.quest.fieldmastery.start
-          during: beeswarm.quest.fieldmastery.during
-          completion: beeswarm.quest.fieldmastery.completion
           honeyReward: 70000000
           itemReward:
             ticket: 30
@@ -1008,12 +678,7 @@ bear:
               sunflower: 100000000
               mushroom: 100000000
               blueflower: 100000000
-
         - name: colorMastery
-          localizedName: beeswarm.quest.colormastery.localizedname
-          start: beeswarm.quest.colormastery.start
-          during: beeswarm.quest.colormastery.during
-          completion: beeswarm.quest.colormastery.completion
           honeyReward: 80000000
           itemReward:
             ticket: 35
@@ -1027,12 +692,7 @@ bear:
               VALUE: 250000000
             COLLECT_WHITE_POLLEN:
               VALUE: 250000000
-
         - name: ultimateChallenge
-          localizedName: beeswarm.quest.ultimatechallenge.localizedname
-          start: beeswarm.quest.ultimatechallenge.start
-          during: beeswarm.quest.ultimatechallenge.during
-          completion: beeswarm.quest.ultimatechallenge.completion
           honeyReward: 100000000
           itemReward:
             ticket: 50
@@ -1046,12 +706,7 @@ bear:
               mountain: 300000000
               rose: 300000000
               stump: 300000000
-
         - name: supremeGatherer
-          localizedName: beeswarm.quest.supremegatherer.localizedname
-          start: beeswarm.quest.supremegatherer.start
-          during: beeswarm.quest.supremegatherer.during
-          completion: beeswarm.quest.supremegatherer.completion
           honeyReward: 120000000
           itemReward:
             ticket: 50
@@ -1060,12 +715,7 @@ bear:
           requirements:
             COLLECT_ANY_POLLEN:
               VALUE: 1500000000
-
         - name: redGrandmaster
-          localizedName: beeswarm.quest.redgrandmaster.localizedname
-          start: beeswarm.quest.redgrandmaster.start
-          during: beeswarm.quest.redgrandmaster.during
-          completion: beeswarm.quest.redgrandmaster.completion
           honeyReward: 150000000
           itemReward:
             ticket: 60
@@ -1077,12 +727,7 @@ bear:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               strawberry: 250000000
               rose: 250000000
-
         - name: blueGrandmaster
-          localizedName: beeswarm.quest.bluegrandmaster.localizedname
-          start: beeswarm.quest.bluegrandmaster.start
-          during: beeswarm.quest.bluegrandmaster.during
-          completion: beeswarm.quest.bluegrandmaster.completion
           honeyReward: 150000000
           itemReward:
             ticket: 60
@@ -1094,12 +739,7 @@ bear:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               blueflower: 250000000
               bamboo: 250000000
-
         - name: whiteGrandmaster
-          localizedName: beeswarm.quest.whitegrandmaster.localizedname
-          start: beeswarm.quest.whitegrandmaster.start
-          during: beeswarm.quest.whitegrandmaster.during
-          completion: beeswarm.quest.whitegrandmaster.completion
           honeyReward: 150000000
           itemReward:
             ticket: 60
@@ -1111,12 +751,7 @@ bear:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               pineapple: 250000000
               pumpkin: 250000000
-
         - name: mountainLegend
-          localizedName: beeswarm.quest.mountainlegend.localizedname
-          start: beeswarm.quest.mountainlegend.start
-          during: beeswarm.quest.mountainlegend.during
-          completion: beeswarm.quest.mountainlegend.completion
           honeyReward: 200000000
           itemReward:
             ticket: 75
@@ -1125,12 +760,7 @@ bear:
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               mountain: 750000000
-
         - name: stumpLegend
-          localizedName: beeswarm.quest.stumplegend.localizedname
-          start: beeswarm.quest.stumplegend.start
-          during: beeswarm.quest.stumplegend.during
-          completion: beeswarm.quest.stumplegend.completion
           honeyReward: 250000000
           itemReward:
             ticket: 80
@@ -1139,12 +769,7 @@ bear:
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               stump: 1000000000
-
         - name: colorLegend
-          localizedName: beeswarm.quest.colorlegend.localizedname
-          start: beeswarm.quest.colorlegend.start
-          during: beeswarm.quest.colorlegend.during
-          completion: beeswarm.quest.colorlegend.completion
           honeyReward: 300000000
           itemReward:
             ticket: 35
@@ -1158,12 +783,7 @@ bear:
               VALUE: 1000000000
             COLLECT_WHITE_POLLEN:
               VALUE: 1000000000
-
         - name: legendaryGatherer
-          localizedName: beeswarm.quest.legendarygatherer.localizedname
-          start: beeswarm.quest.legendarygatherer.start
-          during: beeswarm.quest.legendarygatherer.during
-          completion: beeswarm.quest.legendarygatherer.completion
           honeyReward: 500000000
           itemReward:
             ticket: 40
@@ -1177,12 +797,7 @@ bear:
               mountain: 1000000000
               rose: 1000000000
               stump: 1000000000
-
         - name: fieldMaster
-          localizedName: beeswarm.quest.fieldmaster.localizedname
-          start: beeswarm.quest.fieldmaster.start
-          during: beeswarm.quest.fieldmaster.during
-          completion: beeswarm.quest.fieldmaster.completion
           honeyReward: 350000000
           itemReward:
             ticket: 30
@@ -1195,12 +810,7 @@ bear:
               mushroom: 500000000
               blueflower: 500000000
               clover: 500000000
-
         - name: pollenSymphony
-          localizedName: beeswarm.quest.pollensymphony.localizedname
-          start: beeswarm.quest.pollensymphony.start
-          during: beeswarm.quest.pollensymphony.during
-          completion: beeswarm.quest.pollensymphony.completion
           honeyReward: 400000000
           itemReward:
             ticket: 32
@@ -1213,12 +823,7 @@ bear:
               VALUE: 750000000
             COLLECT_WHITE_POLLEN:
               VALUE: 750000000
-
         - name: peakPerformance
-          localizedName: beeswarm.quest.peakperformance.localizedname
-          start: beeswarm.quest.peakperformance.start
-          during: beeswarm.quest.peakperformance.during
-          completion: beeswarm.quest.peakperformance.completion
           honeyReward: 450000000
           itemReward:
             ticket: 35
@@ -1230,12 +835,7 @@ bear:
               mountain: 1000000000
               rose: 750000000
               pineapple: 750000000
-
         - name: advancedFields
-          localizedName: beeswarm.quest.advancedfields.localizedname
-          start: beeswarm.quest.advancedfields.start
-          during: beeswarm.quest.advancedfields.during
-          completion: beeswarm.quest.advancedfields.completion
           honeyReward: 475000000
           itemReward:
             ticket: 37
@@ -1246,12 +846,7 @@ bear:
               cactus: 800000000
               spider: 800000000
               pumpkin: 800000000
-
         - name: rainbowMaster
-          localizedName: beeswarm.quest.rainbowmaster.localizedname
-          start: beeswarm.quest.rainbowmaster.start
-          during: beeswarm.quest.rainbowmaster.during
-          completion: beeswarm.quest.rainbowmaster.completion
           honeyReward: 500000000
           itemReward:
             ticket: 40
@@ -1268,12 +863,7 @@ bear:
               rose: 500000000
               blueflower: 500000000
               clover: 500000000
-
         - name: fieldExplorer
-          localizedName: beeswarm.quest.fieldexplorer.localizedname
-          start: beeswarm.quest.fieldexplorer.start
-          during: beeswarm.quest.fieldexplorer.during
-          completion: beeswarm.quest.fieldexplorer.completion
           honeyReward: 550000000
           itemReward:
             ticket: 42
@@ -1285,12 +875,7 @@ bear:
               bamboo: 600000000
               pineapple: 600000000
               pinetree: 600000000
-
         - name: honeyArtist
-          localizedName: beeswarm.quest.honeyartist.localizedname
-          start: beeswarm.quest.honeyartist.start
-          during: beeswarm.quest.honeyartist.during
-          completion: beeswarm.quest.honeyartist.completion
           honeyReward: 600000000
           itemReward:
             ticket: 45
@@ -1302,12 +887,7 @@ bear:
               rose: 700000000
               mountain: 700000000
               stump: 700000000
-
         - name: mountainKing
-          localizedName: beeswarm.quest.mountainking.localizedname
-          start: beeswarm.quest.mountainking.start
-          during: beeswarm.quest.mountainking.during
-          completion: beeswarm.quest.mountainking.completion
           honeyReward: 650000000
           itemReward:
             ticket: 47
@@ -1317,12 +897,7 @@ bear:
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               mountain: 2000000000
-
         - name: pollenLegend
-          localizedName: beeswarm.quest.pollenlegend.localizedname
-          start: beeswarm.quest.pollenlegend.start
-          during: beeswarm.quest.pollenlegend.during
-          completion: beeswarm.quest.pollenlegend.completion
           honeyReward: 700000000
           itemReward:
             ticket: 50
@@ -1337,12 +912,7 @@ bear:
               VALUE: 2500000000
             COLLECT_WHITE_POLLEN:
               VALUE: 2500000000
-
         - name: seasonalMaster
-          localizedName: beeswarm.quest.seasonalmaster.localizedname
-          start: beeswarm.quest.seasonalmaster.start
-          during: beeswarm.quest.seasonalmaster.during
-          completion: beeswarm.quest.seasonalmaster.completion
           honeyReward: 750000000
           itemReward:
             ticket: 52
@@ -1354,12 +924,7 @@ bear:
               pumpkin: 1000000000
               pinetree: 1000000000
               clover: 1000000000
-
         - name: twilightSage
-          localizedName: beeswarm.quest.twilightsage.localizedname
-          start: beeswarm.quest.twilightsage.start
-          during: beeswarm.quest.twilightsage.during
-          completion: beeswarm.quest.twilightsage.completion
           honeyReward: 800000000
           itemReward:
             ticket: 55
@@ -1371,12 +936,7 @@ bear:
               rose: 2000000000
               stump: 1500000000
               spider: 1000000000
-
         - name: mysticalHarvester
-          localizedName: beeswarm.quest.mysticalharvester.localizedname
-          start: beeswarm.quest.mysticalharvester.start
-          during: beeswarm.quest.mysticalharvester.during
-          completion: beeswarm.quest.mysticalharvester.completion
           honeyReward: 850000000
           itemReward:
             ticket: 57
@@ -1391,12 +951,7 @@ bear:
               VALUE: 3000000000
             COLLECT_WHITE_POLLEN:
               VALUE: 3000000000
-
         - name: grandSymphony
-          localizedName: beeswarm.quest.grandsymphony.localizedname
-          start: beeswarm.quest.grandsymphony.start
-          during: beeswarm.quest.grandsymphony.during
-          completion: beeswarm.quest.grandsymphony.completion
           honeyReward: 900000000
           itemReward:
             ticket: 60
@@ -1411,12 +966,7 @@ bear:
               strawberry: 1500000000
               cactus: 1500000000
               pineapple: 1500000000
-
         - name: eternalHarvester
-          localizedName: beeswarm.quest.eternalharvester.localizedname
-          start: beeswarm.quest.eternalharvester.start
-          during: beeswarm.quest.eternalharvester.during
-          completion: beeswarm.quest.eternalharvester.completion
           honeyReward: 1000000000
           itemReward:
             ticket: 65

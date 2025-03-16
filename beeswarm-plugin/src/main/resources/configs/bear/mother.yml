@@ -1,13 +1,8 @@
 bear:
   basicBears:
     - name: motherbear
-      localizedName: beeswarm.npc.motherbear.name
       quests:
         - name: treatTutorial
-          localizedName: beeswarm.quest.treattutorial.localizedname
-          start: beeswarm.quest.treattutorial.start
-          during: beeswarm.quest.treattutorial.during
-          completion: beeswarm.quest.treattutorial.completion
           honeyReward: 250
           itemReward:
             treat: 3
@@ -18,10 +13,6 @@ bear:
             FEED_TREAT_TO_BEE:
               treat: 1
         - name: bondingWithBees
-          localizedName: beeswarm.quest.bondingwithbees.localizedname
-          start: beeswarm.quest.bondingwithbees.start
-          during: beeswarm.quest.bondingwithbees.during
-          completion: beeswarm.quest.bondingwithbees.completion
           honeyReward: 1000
           itemReward:
             treat: 3
@@ -33,10 +24,6 @@ bear:
             FEED_TREAT_TO_BEE:
               treat: 5
         - name: searchForASunflowerSeed
-          localizedName: beeswarm.quest.searchforasunflowerseed.localizedname
-          start: beeswarm.quest.searchforasunflowerseed.start
-          during: beeswarm.quest.searchforasunflowerseed.during
-          completion: beeswarm.quest.searchforasunflowerseed.completion
           honeyReward: 2000
           itemReward:
             treat: 3
@@ -48,10 +35,6 @@ bear:
               treat: 10
               sunflower-seed: 1
         - name: theGistOfJellies
-          localizedName: beeswarm.quest.thegistofjellies.localizedname
-          start: beeswarm.quest.thegistofjellies.start
-          during: beeswarm.quest.thegistofjellies.during
-          completion: beeswarm.quest.thegistofjellies.completion
           honeyReward: 5000
           itemReward:
             royal-jelly: 1
@@ -64,10 +47,6 @@ bear:
               treat: 15
               royal-jelly: 1
         - name: searchForStrawberries
-          localizedName: beeswarm.quest.searchforstrawberries.localizedname
-          start: beeswarm.quest.searchforstrawberries.start
-          during: beeswarm.quest.searchforstrawberries.during
-          completion: beeswarm.quest.searchforstrawberries.completion
           honeyReward: 10000
           itemReward:
             treat: 5
@@ -80,10 +59,6 @@ bear:
               treat: 20
               strawberry: 5
         - name: bingingOnBlueberries
-          localizedName: beeswarm.quest.bingingonblueberries.localizedname
-          start: beeswarm.quest.bingingonblueberries.start
-          during: beeswarm.quest.bingingonblueberries.during
-          completion: beeswarm.quest.bingingonblueberries.completion
           honeyReward: 20000
           itemReward:
             treat: 10
@@ -95,10 +70,6 @@ bear:
               treat: 30
               blueberry: 10
         - name: royalJellyJamboree
-          localizedName: beeswarm.quest.royaljellyjamboree.localizedname
-          start: beeswarm.quest.royaljellyjamboree.start
-          during: beeswarm.quest.royaljellyjamboree.during
-          completion: beeswarm.quest.royaljellyjamboree.completion
           honeyReward: 50000
           itemReward:
             treat: 20
@@ -111,10 +82,6 @@ bear:
               treat: 50
               royal-jelly: 3
         - name: searchForSunflowerSeeds
-          localizedName: beeswarm.quest.searchforsunflowerseeds.localizedname
-          start: beeswarm.quest.searchforsunflowerseeds.start
-          during: beeswarm.quest.searchforsunflowerseeds.during
-          completion: beeswarm.quest.searchforsunflowerseeds.completion
           honeyReward: 100000
           itemReward:
             treat: 30
@@ -127,10 +94,6 @@ bear:
               treat: 100
               sunflower-seed: 25
         - name: pickingOutPineapples
-          localizedName: beeswarm.quest.pickingoutpineapples.localizedname
-          start: beeswarm.quest.pickingoutpineapples.start
-          during: beeswarm.quest.pickingoutpineapples.during
-          completion: beeswarm.quest.pickingoutpineapples.completion
           honeyReward: 250000
           itemReward:
             treat: 40
@@ -145,10 +108,6 @@ bear:
               treat: 250
               pineapple: 25
         - name: sevenToSeven
-          localizedName: beeswarm.quest.seventoseven.localizedname
-          start: beeswarm.quest.seventoseven.start
-          during: beeswarm.quest.seventoseven.during
-          completion: beeswarm.quest.seventoseven.completion
           honeyReward: 500000
           itemReward:
             treat: 50
@@ -163,10 +122,6 @@ bear:
               strawberry: 25
               blueberry: 25
         - name: motherBearMidterm
-          localizedName: beeswarm.quest.motherbearmidterm.localizedname
-          start: beeswarm.quest.motherbearmidterm.start
-          during: beeswarm.quest.motherbearmidterm.during
-          completion: beeswarm.quest.motherbearmidterm.completion
           honeyReward: 1000000
           itemReward:
             treat: 100
@@ -184,10 +139,6 @@ bear:
               strawberry: 30
               blueberry: 30
         - name: eightToEight
-          localizedName: beeswarm.quest.eighttoeight.localizedname
-          start: beeswarm.quest.eighttoeight.start
-          during: beeswarm.quest.eighttoeight.during
-          completion: beeswarm.quest.eighttoeight.completion
           honeyReward: 2500000
           itemReward:
             treat: 250
@@ -201,10 +152,6 @@ bear:
               sunflower-seed: 100
               royal-jelly: 8
         - name: sightsOnTheStars
-          localizedName: beeswarm.quest.sightsonthestars.localizedname
-          start: beeswarm.quest.sightsonthestars.start
-          during: beeswarm.quest.sightsonthestars.during
-          completion: beeswarm.quest.sightsonthestars.completion
           honeyReward: 5000000
           itemReward:
             treat: 1000
@@ -217,10 +164,6 @@ bear:
               treat: 5000
               strawberry: 200
         - name: theFamilyFinal
-          localizedName: beeswarm.quest.thefamilyfinal.localizedname
-          start: beeswarm.quest.thefamilyfinal.start
-          during: beeswarm.quest.thefamilyfinal.during
-          completion: beeswarm.quest.thefamilyfinal.completion
           honeyReward: 10000000
           itemReward:
             treat: 2500

@@ -27,24 +27,20 @@ public class Bee implements EntityBee {
     V3 position;
     V3 target;
 
-    private int getAmount(int value, double percent) {
-        return (int) (value * (1 + percent * getLevel()));
-    }
-
     public int getLevel() {
         return BeeUtil.getBeeLevel(bond);
     }
 
     public int getGatherAmount() {
-        return getAmount(beeType.gatherAmount(), 0.1);
+        return BeeUtil.getGather(getLevel(), beeType.gatherAmount());
     }
 
     public int getProductionAmount() {
-        return getAmount(beeType.productionAmount(), 2.5);
+        return BeeUtil.getGather(getLevel(), beeType.productionAmount());
     }
 
     public int getDamage() {
-        return getAmount(beeType.damage(), 0.05);
+        return BeeUtil.getGather(getLevel(), beeType.damage());
     }
 
     @Override

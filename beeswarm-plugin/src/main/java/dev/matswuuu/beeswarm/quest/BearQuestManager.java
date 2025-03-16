@@ -55,7 +55,7 @@ public class BearQuestManager {
 
         for (var quest : completedQuests) {
             I18n.sendTranslatableMessage(
-                    user, I18N.BEESWARM_QUEST_COMPLETED_QUEST, quest.getLocalizedName());
+                    user, I18N.BEESWARM_QUEST_COMPLETE, quest.getLocalizedName());
         }
     }
 

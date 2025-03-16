@@ -1,4 +1,7 @@
-  beeswarm:
+beeswarm:
+  bear:
+    blackbear:
+      world-localized-name: "Чёрный медведь\n¨498ae9<Квестовик>"
   quest:
     sunflowerstart:
       localizedname: "Подсолнечное начало"

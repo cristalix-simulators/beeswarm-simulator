@@ -2,7 +2,6 @@ bear:
   brown:
     bear:
       name: brownbear
-      localizedName: beeswarm.npc.brownbear.name
       rewards:
         - questNumber: 5
           item: field-dice

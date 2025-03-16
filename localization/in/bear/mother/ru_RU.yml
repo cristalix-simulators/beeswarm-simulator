@@ -1,4 +1,6 @@
 beeswarm:
+  motherbear:
+    world-localized-name: "Мама-медведица\n¨498ae9<Квестовик>"
   quest:
     treattutorial:
       localizedname: "Учебное пособие по угощениям"

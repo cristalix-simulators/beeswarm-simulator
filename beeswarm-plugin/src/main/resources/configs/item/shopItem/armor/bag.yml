@@ -84,26 +84,3 @@ item:
               RED_POLLEN: 0.2
               BLUE_POLLEN: 0.2
               BEE_ABILITY_RATE: 0.1
-          - name: void-storage
-            part: BAG
-            buffs:
-              CAPACITY: 1500000
-              CONVERT_RATE: 5
-              INSTANT_CONVERSION: 0.25
-              WHITE_POLLEN: 1.25
-              RED_POLLEN: 0.25
-              BLUE_POLLEN: 0.25
-              BEE_ABILITY_RATE: 0.15
-              BOMB_POLLEN: 0.2
-          - name: infinity-vault
-            part: BAG
-            buffs:
-              CAPACITY: 2500000
-              CONVERT_RATE: 6
-              INSTANT_CONVERSION: 0.3
-              WHITE_POLLEN: 1.5
-              RED_POLLEN: 0.3
-              BLUE_POLLEN: 0.3
-              BEE_ABILITY_RATE: 0.2
-              BOMB_POLLEN: 0.3
-              GOO: 0.2

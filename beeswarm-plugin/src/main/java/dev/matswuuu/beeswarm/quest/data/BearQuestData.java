@@ -41,19 +41,19 @@ public class BearQuestData implements Stative {
     }
 
     public String getLocalizedName() {
-        return I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(name.toLowerCase());
+        return I18NPattern.QUEST_LOCALIZED_NAME_PATTERN.formatted(name.toLowerCase());
     }
 
     public String getStart() {
-        return I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(name.toLowerCase());
+        return I18NPattern.QUEST_START_PATTERN.formatted(name.toLowerCase());
     }
 
     public String getDuring() {
-        return I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(name.toLowerCase());
+        return I18NPattern.QUEST_DURING_PATTERN.formatted(name.toLowerCase());
     }
 
     public String getCompletion() {
-        return I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(name.toLowerCase());
+        return I18NPattern.QUEST_COMPLETION_PATTERN.formatted(name.toLowerCase());
     }
 
     @Override

@@ -123,9 +123,37 @@ public class BeeGlossaryPage extends AbstractGlossaryPage<List<BeeData>> {
         rightBlock.addChild(rightLayout);
     }
 
-    private void select(BeeData beeData) {
-        System.out.println(beeData);;
+    private void setFirst() {
+        beeDataMap.values().stream()
+                .filter(BeeData::isEnabled)
+                .findFirst()
+                .ifPresent(this::select);
+    }
 
+    @Override
+    public void load(List<BeeData> data) {
+        for (val beeData : data) {
+            val beeName = beeData.getName();
+
+            val skull = SkullUtil.createSkullWithSkin(
+                    String.format(I18NPattern.BEE_ITEM_TEXTURE_PATTERN, beeName));
+            val itemRender = new ItemRender(skull)
+                    .setSize(new V3(106, 106))
+                    .setOriginAndAlign(Relative.CENTER);
+
+            val button = new OutlineButton(AbstractGlossaryPage.BROWN_TRANSPARENT)
+                    .setId(beeName)
+                    .setSize(new V3(120, 120))
+                    .addChild(itemRender);
+            button.registerEvent(ButtonLeftActionEvent.class, event -> select(beeDataMap.get(beeName)));
+
+            beeScroll.addChild(button);
+        }
+
+        setFirst();
+    }
+
+    public void select(BeeData beeData) {
         val beeName = beeData.getName();
         beeScroll.getChilds().forEach(child -> ((Button) child).setActive(true));
         getElementById(beeName, Button.class).setActive(false);
@@ -157,36 +185,6 @@ public class BeeGlossaryPage extends AbstractGlossaryPage<List<BeeData>> {
             abilitiesLayout.setAbilities(abilities);
             scroll.addChild(abilitiesLayout);
         }
-    }
-
-    private void setFirst() {
-        beeDataMap.values().stream()
-                .filter(BeeData::isEnabled)
-                .findFirst()
-                .ifPresent(this::select);
-    }
-
-    @Override
-    public void load(List<BeeData> data) {
-        for (val beeData : data) {
-            val beeName = beeData.getName();
-
-            val skull = SkullUtil.createSkullWithSkin(
-                    String.format(I18NPattern.BEE_ITEM_TEXTURE_PATTERN, beeName));
-            val itemRender = new ItemRender(skull)
-                    .setSize(new V3(106, 106))
-                    .setOriginAndAlign(Relative.CENTER);
-
-            val button = new OutlineButton(AbstractGlossaryPage.BROWN_TRANSPARENT)
-                    .setId(beeName)
-                    .setSize(new V3(120, 120))
-                    .addChild(itemRender);
-            button.registerEvent(ButtonLeftActionEvent.class, event -> select(beeDataMap.get(beeName)));
-
-            beeScroll.addChild(button);
-        }
-
-        setFirst();
     }
 
     public void select(String beeName) {

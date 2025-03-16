@@ -274,3 +274,26 @@ sprukkit:
               type: "CLAY_BALL"
               nbt:
                 beeswarm: "moon-amulet"
+
+        # hive
+        - key: "hive-master"
+          pointLocation: "hive-master"
+          name: "beeswarm.npc.hive-master.localized-name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/hive/hive-master.png"
+          lookAtPlayer: true
+          metadata:
+            hive-info: true
+
+        # util
+        - key: "donate-npc"
+          pointLocation: "donate-npc"
+          name: "beeswarm.npc.donate-npc.localized-name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/hive/hive-master.png"
+          lookAtPlayer: true
+          metadata:
+            donate-screen: true
+        - key: "battlepass-npc"
+          pointLocation: "battlepass-npc"
+          name: "beeswarm.npc.battlepass-npc.localized-name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/hive/hive-master.png"
+          lookAtPlayer: true

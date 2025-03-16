@@ -12,14 +12,18 @@ beeswarm:
       name: "Коричневый медведь"
     polarbear:
       name: "Полярный медведь"
-    new-year-bear:
-      name: "Новогодний медведь"
     seller:
       name: "Продавец"
     guide:
-      name: "Пчеловод"
+      name: "Пчеловод\n¨498ae9<Гайд>"
+
+
+
     cupid:
-      name: "Купидон"
+      name: "Купидон\n¨498ae9<Ивентовый квестовик>"
 
     amulet-master:
       localized-name: "Мастер амулетов"
+
+    hive-master:
+      localized-name: "Мастер улья\n¨498ae9<Информация о улье>"

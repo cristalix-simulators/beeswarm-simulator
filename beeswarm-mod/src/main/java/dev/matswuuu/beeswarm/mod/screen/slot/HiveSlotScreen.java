@@ -83,13 +83,9 @@ public class HiveSlotScreen extends AnimatedGuiScreen<HorizontalLayout> {
                 .addChild(leftText, rightText);
     }
 
-    private int getAmount(int level, int value, double percent) {
-        return (int) (value * (1 + percent * level));
-    }
-
     private String getUpgradeValue(int level, int value, double percent) {
-        val current = getAmount(level, value, percent);
-        val next = getAmount(level + 1, value, percent);
+        val current = BeeUtil.getAmount(level, value, percent);
+        val next = BeeUtil.getAmount(level + 1, value, percent);
         return String.format("%s §r\uE430 %s", current, next);
     }
 
@@ -269,18 +265,18 @@ public class HiveSlotScreen extends AnimatedGuiScreen<HorizontalLayout> {
             characteristics = CollectionUtils.linkedMapOf(
                     I18N.BEESWARM_BEE_HIVE_COLOR, "?",
                     I18N.BEESWARM_BEE_HIVE_RARITY, "?",
-                    I18N.BEESWARM_BEE_HIVE_DAMAGE, "?",
                     I18N.BEESWARM_BEE_HIVE_GATHER_AMOUNT, "?",
                     I18N.BEESWARM_BEE_HIVE_PRODUCTION_AMOUNT, "?",
+                    I18N.BEESWARM_BEE_HIVE_DAMAGE, "?",
                     I18N.BEESWARM_BEE_HIVE_GIFTEDNESS, "?"
             );
         } else {
             characteristics = CollectionUtils.linkedMapOf(
                     I18N.BEESWARM_BEE_HIVE_COLOR, beeData.getLocalizedColor(),
                     I18N.BEESWARM_BEE_HIVE_RARITY, beeData.getRarity().getLocalizedName(),
-                    I18N.BEESWARM_BEE_HIVE_DAMAGE, getUpgradeValue(level, beeData.getDamage(), 0.05),
-                    I18N.BEESWARM_BEE_HIVE_GATHER_AMOUNT, getUpgradeValue(level, beeData.getGatherAmount(), 0.1),
-                    I18N.BEESWARM_BEE_HIVE_PRODUCTION_AMOUNT, getUpgradeValue(level, beeData.getProductionAmount(), 0.1),
+                    I18N.BEESWARM_BEE_HIVE_GATHER_AMOUNT, getUpgradeValue(level, beeData.getGatherAmount(), BeeUtil.GATHER),
+                    I18N.BEESWARM_BEE_HIVE_PRODUCTION_AMOUNT, getUpgradeValue(level, beeData.getProductionAmount(), BeeUtil.PRODUCTION),
+                    I18N.BEESWARM_BEE_HIVE_DAMAGE, getUpgradeValue(level, beeData.getDamage(), BeeUtil.DAMAGE),
                     I18N.BEESWARM_BEE_HIVE_GIFTEDNESS, bee.isGifted() ?
                             I18N.BEESWARM_UTIL_YES_FIRST_CAPITAL_LETTER : I18N.BEESWARM_UTIL_NO_FIRST_CAPITAL_LETTER
             );

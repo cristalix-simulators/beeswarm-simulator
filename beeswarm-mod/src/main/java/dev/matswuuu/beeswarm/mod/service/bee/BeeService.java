@@ -34,7 +34,7 @@ public class BeeService implements Manager {
     }
 
     public ClientBee getBee(int index) {
-        return bees.get(index);
+        return index >= bees.size() ? null : bees.get(index);
     }
 
     public void createBee(ClientBee bee) {

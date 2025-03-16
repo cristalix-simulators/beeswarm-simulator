@@ -201,9 +201,9 @@ bear:
           honeyReward: 260000
           itemReward:
             treat: 10
-            ticket: 2
+            ticket: 24000
           statReward:
-            CAPACITY: 14000
+            CAPACITY: 10000
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               dandelion: 80000

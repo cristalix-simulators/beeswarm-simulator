@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.bear;
 
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.quest.BearQuestManager;
 import dev.matswuuu.beeswarm.quest.data.BearQuestData;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
@@ -49,7 +50,7 @@ public class BearManager {
         var name = bear.getName();
         var npcModule = wada.getFlexibleNPCManager();
         var npc = npcModule.npcBuilder()
-                .name(bear.getLocalizedName())
+                .name(I18NPattern.NPC_WORLD_LOCALIZED_NAME_PATTERN.formatted(name))
                 .skinFromUrl(Utils.getPngStorageUrl("entity/bear/" + name))
                 .location(gameWorldService.getUniquePointLocation(name).add(0.5, 0, 0.5))
                 .build();

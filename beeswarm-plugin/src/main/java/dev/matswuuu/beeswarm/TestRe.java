@@ -1,7 +1,12 @@
 package dev.matswuuu.beeswarm;
 
+import dev.matswuuu.beeswarm.command.SocialLindCommand;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import jakarta.annotation.PostConstruct;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
+import lombok.experimental.FieldDefaults;
 import net.md_5.bungee.api.chat.*;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -13,40 +18,28 @@ import ru.cristalix.wada.Wada;
 import java.util.concurrent.TimeUnit;
 
 @Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
 public class TestRe {
 
-    private BaseComponent createLinkComponent(String text, String url) {
-        var message = new TextComponent(text);
-        message.setClickEvent(
-                new ClickEvent(ClickEvent.Action.OPEN_URL, url));
-        message.setHoverEvent(
-                new HoverEvent(HoverEvent.Action.SHOW_TEXT, new ComponentBuilder("Кликните, чтобы перейти").create()));
-
-        return message;
-    }
-
-    private void send(Player player) {
+    SocialLindCommand lindCommand;
+    
+    @PostConstruct
+    public void init() {
         Wada.get().getCustomNameTag().enable(false, true);
-
-        var comp = new ComponentBuilder("")
-                .append(new TextComponent("\n   \uE33B §7Следите за новостями в:"))
-                .append(createLinkComponent("\n   \uE0E2 §7TG §6https://t.me/cristalixbeeswarm", "https://t.me/cristalixbeeswarm"))
-                .append(createLinkComponent("\n   \uE0E4 §7Discord §6https://discord.gg/7MWRVKXbRY", "https://discord.gg/7MWRVKXbRY"))
-                .append(new TextComponent("\n"))
-                .create();
-        player.sendMessage(comp);
     }
 
     @SneakyThrows
     @GenericEventHandler
     public void msg(PlayerJoinEvent event) {
-        send(event.getPlayer());
+        lindCommand.execute(event.getPlayer(), null);
     }
 
     @Scheduled(fixedRate = 5, timeUnit = TimeUnit.MINUTES)
     public void b() {
-        for (var p : Bukkit.getOnlinePlayers())
-            send(p);
+        for (var p : Bukkit.getOnlinePlayers()) {
+            lindCommand.execute(p, null);
+        }
     }
 
 }

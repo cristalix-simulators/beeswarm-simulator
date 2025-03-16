@@ -42,14 +42,14 @@ public class GuideService {
         var guideNPC = npcList.get(npcIndex);
         guideNPC.getMarker().show(player);
         guideNPC.getNpcEntity().send(player);
-        guideNPC.getArrows().forEach(arrow -> arrow.send(player));
+        guideNPC.getArrow().send(player);
     }
 
     private void hide(Player player, int npcIndex) {
         var guideNPC = npcList.get(npcIndex);
         guideNPC.getMarker().hide(player);
         guideNPC.getNpcEntity().remove(player);
-        guideNPC.getArrows().forEach(arrow -> arrow.remove(player));
+        guideNPC.getArrow().remove(player);
     }
 
     private List<String> getMessages(int npcIndex, int branchIndex) {

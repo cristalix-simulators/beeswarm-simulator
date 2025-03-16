@@ -1,7 +1,7 @@
 beeswarm:
   quest:
     started-new-quest: "§aВы получили новое задание \"§6%a§a\""
-    completed-quest: "§aВы завершили задание \"§6%a§a\""
+    complete: "§aВы завершили задание \"§6%a§a\""
     got-reward: "\uE310 §aЗа выполнение задания Вы получили: "
     name: "%a - %a"
     requirement:

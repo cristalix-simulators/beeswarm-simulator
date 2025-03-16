@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.mod.bytebuf.readers.item.inventory.InventoryItemRea
 import dev.matswuuu.beeswarm.mod.bytebuf.readers.item.inventory.usable.RepeatableItemReader;
 import dev.matswuuu.beeswarm.mod.bytebuf.readers.item.inventory.usable.UsableItemReader;
 import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
+import dev.matswuuu.beeswarm.mod.data.item.NullItem;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
@@ -17,6 +18,8 @@ public class ItemReader implements ByteBufReader<AbstractItem> {
     private static AbstractItem.AbstractItemBuilder<?, ?> getBuilder(int index, AdvancedByteBuf byteBuf) {
         switch (index) {
             // Inventory
+            case -1:
+                return NullItem.builder();
             case InventoryItemReader.INDEX:
                 return InventoryItemReader.read(byteBuf);
             case UsableItemReader.INDEX:

@@ -1,4 +1,7 @@
 beeswarm:
+  bear:
+    brownbear:
+      world-localized-name: "Коричневый медведь\n¨498ae9<Квестовик>"
   quest:
     brown:
       localizedname: "Добыча пыльцы"

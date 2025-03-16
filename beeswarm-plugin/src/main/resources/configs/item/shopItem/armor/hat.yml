@@ -104,28 +104,3 @@ item:
               BLUE_FIELD_CAPACITY: 0.75
               DEFENSE: 0.45
               BEE_ABILITY_RATE: 0.3
-          - name: "void-mask"
-            part: "HAT"
-            buffs:
-              WHITE_POLLEN: 2
-              INSTANT_CONVERSION: 0.15
-              POLLEN: 0.45
-              CAPACITY_MULTIPLIER: 1.5
-              WHITE_FIELD_CAPACITY: 1
-              DEFENSE: 0.5
-              BEE_ABILITY_RATE: 0.35
-              BOMB_POLLEN: 0.2
-          - name: "infinity-mask"
-            part: "HAT"
-            buffs:
-              RED_POLLEN: 2
-              BLUE_POLLEN: 2
-              INSTANT_RED_CONVERSION: 0.35
-              INSTANT_BLUE_CONVERSION: 0.35
-              POLLEN: 0.45
-              CAPACITY_MULTIPLIER: 3
-              RED_FIELD_CAPACITY: 1
-              BLUE_FIELD_CAPACITY: 1
-              DEFENSE: 0.55
-              BEE_ABILITY_RATE: 0.4
-              GOO: 0.2

@@ -46,6 +46,7 @@ public class ModTransferChannel {
     public final String HIVE_CONVERT = "bss:convert";
     public final String HIVE_SLOTS_LOAD = "bss:slots-load";
     public final String HIVE_SLOT_UPDATE = "bss:update-slot";
+    public final String HIVE_INFO_SCREEN_OPEN = "bss:hive-info-screen";
     public final String HIVE_SLOT_ITEM_USE = "bss:slot_item_use";
     public final String HIVE_BEE_CREATE = "bss:create_bee";
     public final String HIVE_BEE_TOKEN_SPAWN = "bss:spawn_bee_token";

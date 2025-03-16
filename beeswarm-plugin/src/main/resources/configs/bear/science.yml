@@ -1,13 +1,8 @@
 bear:
   basicBears:
     - name: sciencebear
-      localizedName: beeswarm.npc.sciencebear.name
       quests:
         - name: preliminaryResearch
-          localizedName: beeswarm.quest.preliminaryresearch.localizedname
-          start: beeswarm.quest.preliminaryresearch.start
-          during: beeswarm.quest.preliminaryresearch.during
-          completion: beeswarm.quest.preliminaryresearch.completion
           honeyReward: 31415
           statReward:
             CAPACITY_MULTIPLIER: 8000
@@ -20,10 +15,6 @@ bear:
               strawberry: 10000
               bamboo: 10000
         - name: biologyStudy
-          localizedName: beeswarm.quest.biologystudy.localizedname
-          start: beeswarm.quest.biologystudy.start
-          during: beeswarm.quest.biologystudy.during
-          completion: beeswarm.quest.biologystudy.completion
           honeyReward: 47806
           requirements:
             DISCOVER_BEE_TYPE:
@@ -36,10 +27,6 @@ bear:
               ladybug: 8
               rhino_beetle: 8
         - name: provingTheHypothesis
-          localizedName: beeswarm.quest.provingthehypothesis.localizedname
-          start: beeswarm.quest.provingthehypothesis.start
-          during: beeswarm.quest.provingthehypothesis.during
-          completion: beeswarm.quest.provingthehypothesis.completion
           honeyReward: 57721
           requirements:
             DISCOVER_BEE_TYPE:
@@ -52,10 +39,6 @@ bear:
               rhino_beetle: 9
               mantis: 3
         - name: bearBotany
-          localizedName: beeswarm.quest.bearbotany.localizedname
-          start: beeswarm.quest.bearbotany.start
-          during: beeswarm.quest.bearbotany.during
-          completion: beeswarm.quest.bearbotany.completion
           honeyReward: 79861
           requirements:
             DISCOVER_BEE_TYPE:
@@ -67,10 +50,6 @@ bear:
             KILL_MOB:
               spider: 2
         - name: kingdomCollection
-          localizedName: beeswarm.quest.kingdomcollection.localizedname
-          start: beeswarm.quest.kingdomcollection.start
-          during: beeswarm.quest.kingdomcollection.during
-          completion: beeswarm.quest.kingdomcollection.completion
           honeyReward: 90107
           requirements:
             DISCOVER_BEE_TYPE:
@@ -81,10 +60,6 @@ bear:
             KILL_MOB:
               spider: 2
         - name: defensiveAdaptions
-          localizedName: beeswarm.quest.defensiveadaptions.localizedname
-          start: beeswarm.quest.defensiveadaptions.start
-          during: beeswarm.quest.defensiveadaptions.during
-          completion: beeswarm.quest.defensiveadaptions.completion
           honeyReward: 104693
           requirements:
             DISCOVER_BEE_TYPE:
@@ -96,10 +71,6 @@ bear:
               rhino_beetle: 6
               scorpion: 4
         - name: benefitsOfTechnology
-          localizedName: beeswarm.quest.benefitsoftechnology.localizedname
-          start: beeswarm.quest.benefitsoftechnology.start
-          during: beeswarm.quest.benefitsoftechnology.during
-          completion: beeswarm.quest.benefitsoftechnology.completion
           honeyReward: 141121
           requirements:
             DISCOVER_BEE_TYPE:
@@ -111,10 +82,6 @@ bear:
               mantis: 2
               werewolf: 1
         - name: spiderStudy
-          localizedName: beeswarm.quest.spiderstudy.localizedname
-          start: beeswarm.quest.spiderstudy.start
-          during: beeswarm.quest.spiderstudy.during
-          completion: beeswarm.quest.spiderstudy.completion
           honeyReward: 153623
           requirements:
             DISCOVER_BEE_TYPE:
@@ -124,10 +91,6 @@ bear:
             KILL_MOB:
               spider: 4
         - name: rosesAndWeeds
-          localizedName: beeswarm.quest.rosesandweeds.localizedname
-          start: beeswarm.quest.rosesandweeds.start
-          during: beeswarm.quest.rosesandweeds.during
-          completion: beeswarm.quest.rosesandweeds.completion
           honeyReward: 160669
           requirements:
             DISCOVER_BEE_TYPE:
@@ -139,10 +102,6 @@ bear:
               ladybug: 10
               werewolf: 1
         - name: blueReview
-          localizedName: beeswarm.quest.bluereview.localizedname
-          start: beeswarm.quest.bluereview.start
-          during: beeswarm.quest.bluereview.during
-          completion: beeswarm.quest.bluereview.completion
           honeyReward: 160669
           requirements:
             DISCOVER_BEE_TYPE:
@@ -154,10 +113,6 @@ bear:
               rhino_beetle: 12
               mantis: 8
         - name: ongoingProgress
-          localizedName: beeswarm.quest.ongoingprogress.localizedname
-          start: beeswarm.quest.ongoingprogress.start
-          during: beeswarm.quest.ongoingprogress.during
-          completion: beeswarm.quest.ongoingprogress.completion
           honeyReward: 173205
           requirements:
             DISCOVER_BEE_TYPE:
@@ -171,10 +126,6 @@ bear:
               scorpion: 3
               spider: 3
         - name: redorBlueDuality
-          localizedName: beeswarm.quest.redorblueduality.localizedname
-          start: beeswarm.quest.redorblueduality.start
-          during: beeswarm.quest.redorblueduality.during
-          completion: beeswarm.quest.redorblueduality.completion
           honeyReward: 229558
           itemReward:
             ticket: 1
@@ -191,10 +142,6 @@ bear:
               red-boost: 100
               blue-boost: 100
         - name: costsOfComputation
-          localizedName: beeswarm.quest.costsofcomputation.localizedname
-          start: beeswarm.quest.costsofcomputation.start
-          during: beeswarm.quest.costsofcomputation.during
-          completion: beeswarm.quest.costsofcomputation.completion
           honeyReward: 271828
           itemReward:
             ticket: 2
@@ -213,10 +160,6 @@ bear:
               scorpion: 8
               werewolf: 2
         - name: pollinationPractice
-          localizedName: beeswarm.quest.pollinationpractice.localizedname
-          start: beeswarm.quest.pollinationpractice.start
-          during: beeswarm.quest.pollinationpractice.during
-          completion: beeswarm.quest.pollinationpractice.completion
           honeyReward: 335988
           itemReward:
             ticket: 3
@@ -230,10 +173,6 @@ bear:
             KILL_MOB:
               mantis: 13
         - name: optimizingAbilities
-          localizedName: beeswarm.quest.optimizingabilities.localizedname
-          start: beeswarm.quest.optimizingabilities.start
-          during: beeswarm.quest.optimizingabilities.during
-          completion: beeswarm.quest.optimizingabilities.completion
           honeyReward: 453236
           itemReward:
             ticket: 4
@@ -252,10 +191,6 @@ bear:
               haste: 100
               focus: 100
         - name: readyForInfrared
-          localizedName: beeswarm.quest.readyforinfrared.localizedname
-          start: beeswarm.quest.readyforinfrared.start
-          during: beeswarm.quest.readyforinfrared.during
-          completion: beeswarm.quest.readyforinfrared.completion
           honeyReward: 524411
           itemReward:
             ticket: 5
@@ -273,10 +208,6 @@ bear:
             COLLECT_ABILITY:
               red-boost: 313
         - name: quantumPollen
-          localizedName: beeswarm.quest.quantumpollen.localizedname
-          start: beeswarm.quest.quantumpollen.start
-          during: beeswarm.quest.quantumpollen.during
-          completion: beeswarm.quest.quantumpollen.completion
           honeyReward: 628318
           itemReward:
             ticket: 6
@@ -291,10 +222,6 @@ bear:
             COLLECT_ABILITY:
               focus: 200
         - name: fieldTheory
-          localizedName: beeswarm.quest.fieldtheory.localizedname
-          start: beeswarm.quest.fieldtheory.start
-          during: beeswarm.quest.fieldtheory.during
-          completion: beeswarm.quest.fieldtheory.completion
           honeyReward: 785398
           itemReward:
             ticket: 7
@@ -309,10 +236,6 @@ bear:
             COLLECT_WHITE_POLLEN:
               VALUE: 2500000
         - name: bioengineering
-          localizedName: beeswarm.quest.bioengineering.localizedname
-          start: beeswarm.quest.bioengineering.start
-          during: beeswarm.quest.bioengineering.during
-          completion: beeswarm.quest.bioengineering.completion
           honeyReward: 884279
           itemReward:
             ticket: 8
@@ -328,10 +251,6 @@ bear:
               werewolf: 5
               scorpion: 15
         - name: molecularHoney
-          localizedName: beeswarm.quest.molecularhoney.localizedname
-          start: beeswarm.quest.molecularhoney.start
-          during: beeswarm.quest.molecularhoney.during
-          completion: beeswarm.quest.molecularhoney.completion
           honeyReward: 979323
           itemReward:
             ticket: 9
@@ -345,10 +264,6 @@ bear:
               red-boost: 250
               blue-boost: 250
         - name: pollenParticles
-          localizedName: beeswarm.quest.pollenparticles.localizedname
-          start: beeswarm.quest.pollenparticles.start
-          during: beeswarm.quest.pollenparticles.during
-          completion: beeswarm.quest.pollenparticles.completion
           honeyReward: 1134464
           itemReward:
             ticket: 10

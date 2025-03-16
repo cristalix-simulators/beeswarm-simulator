@@ -19,7 +19,6 @@ import java.util.*;
 @RequiredArgsConstructor
 public class GuideNPC {
 
-    NavigableMap<Integer, Location> pathLocations = new TreeMap<>();
     String name;
     /**
      * Index в листе = index ветки гада.
@@ -32,10 +31,6 @@ public class GuideNPC {
     @NonFinal
     WorldMarker marker;
     @NonFinal
-    List<PathArrow> arrows;
-
-    public void addPathLocation(int index, Location location) {
-        pathLocations.put(index, location);
-    }
+    PathArrow arrow;
 
 }

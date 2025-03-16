@@ -34,9 +34,9 @@ import java.util.Map;
 public class HiveSlotService implements Manager {
 
     HiveSlotScreen screen = new HiveSlotScreen();
-
     @Getter
     Map<Vec3i, HiveSlot> hiveSlots = new LinkedHashMap<>();
+
     BeeService beeService;
     ItemService itemService;
     SettingsService settingsService;

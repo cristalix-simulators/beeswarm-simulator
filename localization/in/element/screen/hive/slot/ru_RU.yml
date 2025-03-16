@@ -3,4 +3,4 @@ beeswarm:
     screen:
       hive:
         slot:
-          open-in-glossary: "Открыть в глоссарии"
+          open-in-glossary: " Открыть в глоссарии"
