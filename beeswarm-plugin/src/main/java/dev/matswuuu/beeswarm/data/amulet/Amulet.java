@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.data.amulet;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.stat.Stative;
 import dev.matswuuu.beeswarm.item.Equipable;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Material;
@@ -34,7 +35,7 @@ public class Amulet implements Equipable, Stative {
     }
 
     public String getLocalizedName() {
-        return I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(name);
+        return I18n.of(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(name), level);
     }
 
     public long getReceivedTime() {

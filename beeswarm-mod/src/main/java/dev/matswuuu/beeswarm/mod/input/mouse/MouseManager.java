@@ -12,6 +12,7 @@ import dev.xdark.clientapi.event.input.MousePress;
 import dev.xdark.clientapi.event.lifecycle.GameTickPost;
 import dev.xdark.clientapi.event.lifecycle.GameTickPre;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.lwjgl.input.Mouse;
@@ -19,7 +20,10 @@ import ru.cristalix.enginex.Enginex;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE)
+@RequiredArgsConstructor
 public class MouseManager implements Manager {
+
+    final SoundManager soundManager;
 
     long cooldown;
     boolean wasOnFlower;
@@ -33,9 +37,6 @@ public class MouseManager implements Manager {
     }
 
     private void playSound() {
-        // todo: change to code generation
-        val soundManager = BeanInjector.getInstance().get(SoundManager.class);
-
         CooldownUtil.execute("collect-pollen-sound", () -> {
             if (wasOnFlower) soundManager.playSound("collect-pollen");
         }, 600);

@@ -41,7 +41,6 @@ public class HiveInfoScreenOpenMessageListener
         val beeDataMap = new HashMap<ClientBee, BeeData>();
         for (val bee : bees) {
             if (bee == null) continue;
-
             val beeData = beeService.getBeeData(bee.getName());
             beeDataMap.put(bee, beeData);
         }

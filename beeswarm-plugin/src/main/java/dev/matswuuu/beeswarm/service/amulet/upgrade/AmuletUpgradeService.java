@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.data.amulet.Amulet;
 import dev.matswuuu.beeswarm.service.amulet.AmuletService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -66,7 +67,12 @@ public class AmuletUpgradeService {
         stats.replaceAll((_, value) -> value * 1.15F);
         amulet.setLevel(amulet.getLevel() + 1);
 
-        // todo: Send upgrade chat message
+        I18n.sendTranslatableMessage(
+                gamePlayer,
+                I18N.BEESWARM_CHAT_AMULET_UPGRADE_AMULET_UPGRADED,
+                amulet.getLocalizedName(),
+                amulet.getLevel()
+        );
         amuletService.equipAmulet(gamePlayer, amulet);
 
         return true;

@@ -1570,6 +1570,7 @@ public class I18N {
     public final String BEESWARM_CHAT_SOCIAL_DISCORD = "beeswarm.chat.social.discord";
     public final String BEESWARM_CHAT_SOCIAL_FOLLOW_SOCIALS = "beeswarm.chat.social.follow-socials";
     public final String BEESWARM_CHAT_SOCIAL_OPEN_URL = "beeswarm.chat.social.open-url";
+    public final String BEESWARM_CHAT_AMULET_HISTORY_AMULET_RESTORED = "beeswarm.chat.amulet.history.amulet-restored";
     public final String BEESWARM_CHAT_AMULET_UPGRADE_AMULET_UPGRADED = "beeswarm.chat.amulet.upgrade.amulet-upgraded";
     public final String BEESWARM_MOB_ENEMY_CAVEBEAR_LOCALIZED_NAME = "beeswarm.mob.enemy.cavebear.localized-name";
     public final String BEESWARM_MOB_ENEMY_KINGBEETLE_LOCALIZED_NAME = "beeswarm.mob.enemy.kingbeetle.localized-name";

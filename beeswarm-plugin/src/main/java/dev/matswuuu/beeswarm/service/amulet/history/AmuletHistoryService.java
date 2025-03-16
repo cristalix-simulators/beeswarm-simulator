@@ -1,11 +1,13 @@
 package dev.matswuuu.beeswarm.service.amulet.history;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.data.amulet.Amulet;
 import dev.matswuuu.beeswarm.service.amulet.AmuletService;
 import dev.matswuuu.beeswarm.service.donate.DonateService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -48,7 +50,7 @@ public class AmuletHistoryService {
                 .build();
         donateService.buy(gamePlayer, invoice).thenAccept(_ -> {
             lastAmulets.remove(amuletIndex);
-            // todo: Send chat message
+            I18n.sendTranslatableMessage(gamePlayer, I18N.BEESWARM_CHAT_AMULET_HISTORY_AMULET_RESTORED, amulet.getLocalizedName());
             amuletService.equipAmulet(gamePlayer, amulet);
         });
     }
