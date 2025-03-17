@@ -21,6 +21,7 @@ import dev.matswuuu.sprukkit.library.game.player.GamePlayer;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
 import dev.matswuuu.sprukkit.library.util.I18n;
+import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

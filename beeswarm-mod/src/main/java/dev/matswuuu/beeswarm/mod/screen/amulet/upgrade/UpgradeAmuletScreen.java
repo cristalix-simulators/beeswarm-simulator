@@ -10,6 +10,7 @@ import dev.matswuuu.beeswarm.mod.element.shop.ItemElement;
 import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
@@ -30,9 +31,12 @@ public class UpgradeAmuletScreen extends AnimatedGuiScreen<Container>
 
     public static final String ID = "amulet-upgrade-screen";
 
+    Map<String, Long> items;
     AbstractLayout<?> rootLayout;
 
-    public UpgradeAmuletScreen() {
+    public UpgradeAmuletScreen(Map<String, Long> items) {
+        this.items = items;
+
         val titleText = new Text(I18N.BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_TITLE)
                 .setPos(new V3(0, -28));
         rootLayout = new HorizontalLayout()
@@ -86,9 +90,17 @@ public class UpgradeAmuletScreen extends AnimatedGuiScreen<Container>
         val itemText = new Text(I18N.BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_ITEMS_FOR_UPGRADE);
         val itemLayout = new HorizontalLayout()
                 .setSpacing(14);
+        var canBuy = true;
         for (val e : upgradeItems.entrySet()) {
-            val item = new ItemElement(e.getKey(), e.getValue());
-            itemLayout.addChild(item);
+            val itemName = e.getKey();
+            val amount = e.getValue();
+            val itemElement = new ItemElement(itemName, amount);
+            itemLayout.addChild(itemElement);
+
+            val enough = items.getOrDefault(itemName, 0L) < amount;
+            if (!enough) canBuy = false;
+            val outlineColor = enough ? Palette.RED_LIGHT_62 : Palette.GREEN_LIGHT_62;
+            itemElement.getImageLayout().setOutlineColor(outlineColor);
         }
         val itemContainer = new VerticalLayout()
                 .setSpacing(14)
@@ -110,10 +122,10 @@ public class UpgradeAmuletScreen extends AnimatedGuiScreen<Container>
             upgradeButton.setText(I18N.BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_MAX_LEVEL)
                     .setActive(false);
         } else {
-            upgradeButton.setText(I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_UPGRADE, amulet.getLevel() + 1));
+            upgradeButton.setText(I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_UPGRADE, amulet.getLevel() + 1))
+                    .setActive(canBuy);
         }
 
-        // todo: check whereas player has enough items and disable button if not
         upgradeButton.registerEvent(ButtonLeftActionEvent.class, event ->
                 ModTransferManager.get().send(ModTransferChannel.AMULET_UPGRADE, amulet.getType())
         );

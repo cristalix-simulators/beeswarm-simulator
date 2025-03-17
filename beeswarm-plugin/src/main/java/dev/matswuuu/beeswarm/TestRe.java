@@ -23,10 +23,11 @@ import java.util.concurrent.TimeUnit;
 public class TestRe {
 
     SocialLindCommand lindCommand;
+    Wada wada;
     
     @PostConstruct
     public void init() {
-        Wada.get().getCustomNameTag().enable(false, true);
+        wada.getCustomNameTag().enable(false, true);
     }
 
     @SneakyThrows

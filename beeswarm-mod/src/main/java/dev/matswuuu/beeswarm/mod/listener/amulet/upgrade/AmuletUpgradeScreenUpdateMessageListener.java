@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
 import dev.matswuuu.beeswarm.mod.screen.amulet.upgrade.UpgradeAmuletScreen;
 import dev.matswuuu.beeswarm.mod.service.amulet.AmuletService;
 import dev.matswuuu.beeswarm.mod.service.element.loading.DynamicElementService;
+import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -16,6 +17,9 @@ import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.event.element.GuiScreenCloseEvent;
 
+import java.util.Map;
+import java.util.stream.Collectors;
+
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -23,10 +27,16 @@ public class AmuletUpgradeScreenUpdateMessageListener
         implements MessageListener<AdvancedByteBuf> {
 
     AmuletService amuletService;
+    ItemService itemService;
     DynamicElementService dynamicElementService;
 
+    private Map<String, Long> getItems() {
+        return itemService.getItemMap().entrySet().stream()
+                .collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().getAmount()));
+    }
+
     private void openScreen(Amulet amulet) {
-        val screen = new UpgradeAmuletScreen();
+        val screen = new UpgradeAmuletScreen(getItems());
         screen.registerEvent(GuiScreenCloseEvent.class, event ->
                 dynamicElementService.removeUpdatingElement(screen)
         );

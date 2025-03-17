@@ -27,14 +27,13 @@ public class VendingShopManager implements ShopManager<VendingShop<?>>, Listener
     public void setupShop(VendingShop<?> shop) {
         var shopName = shop.getName();
         var location = gameWorldService.getUniquePointLocation(shopName).add(0.5, 4.5, 0.5);
-        var tag = gameWorldService.getUniquePoint(shopName).getTag().split(" ");
 
         var structureManager = Wada.get().getInteractiveStructureManager();
         var structure = structureManager.structureBuilder()
                 .color(Color.LIGHT_YELLOW.alpha(0.15))
                 .location(location)
-                .size(new Vector(Double.parseDouble(tag[0]), Double.parseDouble(tag[1]), Double.parseDouble(tag[2])))
-                .rotationY(Float.parseFloat(tag[3]))
+                .size(shop.getSize())
+                .rotationY(shop.getYaw())
                 .hint(I18N.BEESWARM_SHOP_SMALL_VENDING_OPEN)
                 .hintOffset(new Vector(0, 8, 0))
                 .onInteract(player ->

@@ -35,7 +35,8 @@ public class Amulet implements Equipable, Stative {
     }
 
     public String getLocalizedName() {
-        return I18n.of(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(name), level);
+        var formatted = String.format(I18NPattern.AMULET_LEVEL_LOCALIZED_NAME, name);
+        return I18n.of(formatted, level);
     }
 
     public long getReceivedTime() {

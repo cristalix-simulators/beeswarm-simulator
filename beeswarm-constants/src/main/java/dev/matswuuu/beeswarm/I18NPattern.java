@@ -59,4 +59,6 @@ public class I18NPattern {
     public final String INVENTORY_ITEM_CATEGORY_PATTERN = "beeswarm.element.screen.inventory.category.%s";
     public final String INVENTORY_CONTROL_PATTERN = "beeswarm.element.screen.inventory.control.%s";
 
+    public final String AMULET_LEVEL_LOCALIZED_NAME = "beeswarm.amulet.%s.level-localized-name";
+
 }

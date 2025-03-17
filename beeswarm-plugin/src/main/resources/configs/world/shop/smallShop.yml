@@ -2,6 +2,8 @@ shop:
   list:
     - name: "basic-egg-shop"
       class: "dev.matswuuu.beeswarm.shop.small.vending.basicegg.BasicEggVendingShop"
+      size: [3.01, 5, 3.01]
+      yaw: 180
       itemData:
         itemName: "basic-egg"
         limit: -1
@@ -9,6 +11,8 @@ shop:
           - 1
     - name: "treat-shop"
       class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      size: [ 3.01, 5, 3.01 ]
+      yaw: 180
       itemData:
         itemName: "treat"
         honeyPrice: 100
@@ -21,6 +25,8 @@ shop:
           - 100000000
     - name: "gumdrop-shop"
       class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      size: [ 3.01, 5, 3.01 ]
+      yaw: 270
       itemData:
         itemName: "gumdrops"
         limit: -1
@@ -35,6 +41,8 @@ shop:
           - 30000
     - name: "viciousegg-shop"
       class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      size: [ 3.01, 5, 3.01 ]
+      yaw: 180
       itemData:
         itemName: "certain-egg-vicious"
         itemPrice:
@@ -43,6 +51,8 @@ shop:
           - 1
     - name: "moon-am-shop"
       class: "dev.matswuuu.beeswarm.shop.small.vending.amulet.AmuletShop"
+      size: [ 3.01, 5, 3.01 ]
+      yaw: 180
       itemData:
         itemName: "moon-amulet"
         limit: -1
@@ -52,6 +62,8 @@ shop:
           - 1
     - name: "jelly-shop"
       class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      size: [ 3.01, 5, 3.01 ]
+      yaw: 0
       itemData:
         itemName: "royal-jelly"
         limit: -1
@@ -63,6 +75,8 @@ shop:
           - 10000
     - name: "ant-pass-shop"
       class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      size: [ 5.01, 5, 5.01 ]
+      yaw: 0
       itemData:
         itemName: "ant-pass"
         limit: -1
@@ -127,6 +141,8 @@ shop:
         - 2169203229760
     - name: "ticket-sshop"
       class: "dev.matswuuu.beeswarm.shop.small.vending.ticket.TicketVendingShop"
+      size: [ 3.01, 5, 3.01 ]
+      yaw: 180
       itemData:
         itemName: "ticket"
         limit: -1

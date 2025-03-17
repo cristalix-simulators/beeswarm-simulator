@@ -71,7 +71,7 @@ public class Amulet extends AbstractArmorStandEntity<Amulet> implements Equipabl
     }
 
     public String getLocalizedName() {
-        val formatted = String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, name);
+        val formatted = String.format(I18NPattern.AMULET_LEVEL_LOCALIZED_NAME, name);
         return I18n.of(formatted, level);
     }
 

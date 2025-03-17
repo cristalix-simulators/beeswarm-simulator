@@ -86,7 +86,7 @@ public class HiveSlotScreen extends AnimatedGuiScreen<HorizontalLayout> {
     private String getUpgradeValue(int level, int value, double percent) {
         val current = BeeUtil.getAmount(level, value, percent);
         val next = BeeUtil.getAmount(level + 1, value, percent);
-        return String.format("%s §r\uE430 %s", current, next);
+        return String.format("§7%s §r\uE430 §a%s", current, next);
     }
 
     private Container getLeftBlock(ClientBee bee, BeeData beeData) {
