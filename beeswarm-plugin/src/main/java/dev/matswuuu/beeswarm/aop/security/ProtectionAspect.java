@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.annotation.security.Protecting;
 import dev.matswuuu.beeswarm.security.Protected;
 import dev.matswuuu.beeswarm.service.security.ProtectionService;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.sprukkit.library.game.cooldown.CooldownAspect;
 import dev.matswuuu.sprukkit.library.game.cooldown.annotation.Cooldown;
 import dev.matswuuu.sprukkit.library.game.player.GamePlayer;
 import dev.matswuuu.sprukkit.library.service.cooldown.CooldownService;
@@ -57,11 +58,13 @@ public class ProtectionAspect {
         var protectedObject = getProtectedObject(args);
         var allow = protectionService.isAllowed(gamePlayer, protectedObject);
         if (allow) {
-            proceedingJoinPoint.proceed();
+            return proceedingJoinPoint.proceed();
         } else {
             var player = gamePlayer.getPlayer();
             player.sendMessage(protectingAnnotation.message());
         }
+
+        return null;
     }
 
 }

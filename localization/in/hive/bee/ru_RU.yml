@@ -30,6 +30,8 @@ beeswarm:
         localized-name: "Легендарная"
       event:
         localized-name: "Ивентовая"
+      secret:
+        localized-name: "Секретная"
 
       none: # For bee glossary
         localized-name: "Все"

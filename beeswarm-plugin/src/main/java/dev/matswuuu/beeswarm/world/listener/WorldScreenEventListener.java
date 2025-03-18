@@ -22,7 +22,6 @@ import org.springframework.stereotype.Component;
 import java.util.Map;
 
 @Component
-
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class WorldScreenEventListener {

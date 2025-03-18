@@ -15,7 +15,7 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @PersistenceCreator)
-public class BearQuestData implements Stative {
+public class BearQuestData {
 
     String name;
 
@@ -54,11 +54,6 @@ public class BearQuestData implements Stative {
 
     public String getCompletion() {
         return I18NPattern.QUEST_COMPLETION_PATTERN.formatted(name.toLowerCase());
-    }
-
-    @Override
-    public Map<String, Float> getStats() {
-        return statsReward;
     }
 
     public void complete(QuestRequirement requirement, Map<String, Double> map) {

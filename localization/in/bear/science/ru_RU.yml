@@ -1,6 +1,7 @@
 beeswarm:
-  sciencebear:
-    world-localized-name: "Медведь-учёный\n¨498ae9<Квестовик>"
+  bear:
+    sciencebear:
+      world-localized-name: "Медведь-учёный\n¨498ae9<Квестовик>"
   quest:
     preliminaryresearch:
       localizedname: "Предварительные исследования"

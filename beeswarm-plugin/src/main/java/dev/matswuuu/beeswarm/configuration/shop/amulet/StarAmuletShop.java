@@ -6,6 +6,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
+import org.bukkit.Location;
 import ru.cristalix.wada.util.Color;
 
 @SuperBuilder
@@ -29,6 +30,11 @@ public class StarAmuletShop extends AmuletShop implements ZoneShop {
     @Override
     public Color getColor() {
         return Color.getByName(color);
+    }
+
+    @Override
+    public AbstractShopItemData getItem(String itemName) {
+        return null;
     }
 
 }

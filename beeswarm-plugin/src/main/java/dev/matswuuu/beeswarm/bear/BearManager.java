@@ -50,7 +50,7 @@ public class BearManager {
         var name = bear.getName();
         var npcModule = wada.getFlexibleNPCManager();
         var npc = npcModule.npcBuilder()
-                .name(I18NPattern.NPC_WORLD_LOCALIZED_NAME_PATTERN.formatted(name))
+                .name(I18NPattern.BEAR_WORLD_LOCALIZED_NAME_PATTERN.formatted(name))
                 .skinFromUrl(Utils.getPngStorageUrl("entity/bear/" + name))
                 .location(gameWorldService.getUniquePointLocation(name).add(0.5, 0, 0.5))
                 .build();

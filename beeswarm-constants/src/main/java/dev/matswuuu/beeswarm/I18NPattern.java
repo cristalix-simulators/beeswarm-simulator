@@ -37,7 +37,8 @@ public class I18NPattern {
     public final String CERTAIN_EGG_NAME_PATTERN = "certain-egg-%s";
 
     public final String NPC_NAME_PATTERN = "beeswarm.npc.%s.name";
-    public final String NPC_WORLD_LOCALIZED_NAME_PATTERN = "beeswarm.npc.%s.name";
+
+    public final String BEAR_WORLD_LOCALIZED_NAME_PATTERN = "beeswarm.bear.%s.world-localized-name";
 
     public final String STRUCTURE_NPC_NAME_PATTERN = "beeswarm.structure.%s.npc-name";
     public final String STRUCTURE_LOCALIZED_NAME_PATTERN = "beeswarm.structure.%s.localized-name";

@@ -1,6 +1,7 @@
 beeswarm:
-  pandabear:
-    world-localized-name: "Панда-медведь\n¨498ae9<Квестовик>"
+  bear:
+    pandabear:
+      world-localized-name: "Панда-медведь\n¨498ae9<Квестовик>"
   quest:
     lessononladybugs:
       localizedname: "Урок о божьих коровках"

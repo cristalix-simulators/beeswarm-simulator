@@ -1,6 +1,7 @@
 beeswarm:
-  polarbear:
-    world-localized-name: "Полярный медведь\n¨498ae9<Квестовик>"
+  bear:
+    polarbear:
+      world-localized-name: "Полярный медведь\n¨498ae9<Квестовик>"
   quest:
     polar:
       localizedname: "Полярный медведь"

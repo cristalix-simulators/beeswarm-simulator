@@ -40,8 +40,7 @@ public class WorldScreen extends BindGuiScreen<Container> {
                 .setOriginAndAlign(Relative.TOP_RIGHT);
 
         layout = new GridLayout(LayoutPriority.HORIZONTAL, -1, 3, 24)
-                .setPos(new V3(0, 78))
-                .setOriginAndAlign(Relative.TOP);
+                .setPos(new V3(0, 78));
 
         rootElement = new Container()
                 .setSize(new V3(876, 804))

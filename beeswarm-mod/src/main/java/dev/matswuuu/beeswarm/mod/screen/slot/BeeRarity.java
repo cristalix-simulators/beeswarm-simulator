@@ -15,6 +15,7 @@ public enum BeeRarity {
     EPIC(40, Palette.YELLOW_LIGHT, Palette.YELLOW, Palette.YELLOW_MIDDLE, Palette.YELLOW_DARK),
     LEGENDARY(50, Palette.CYAN_LIGHT, Palette.CYAN, Palette.CYAN_MIDDLE, Palette.CYAN_DARK),
     EVENT(60, Palette.GREEN_LIGHT, Palette.GREEN, Palette.GREEN_MIDDLE, Palette.GREEN_DARK),
+    SECRET(80, Palette.BLUE_LIGHT, Palette.BLUE, Palette.BLUE_MIDDLE, Palette.BLUE_DARK),
     NONE(30, Palette.PURPLE_LIGHT, Palette.PURPLE, Palette.PURPLE_MIDDLE, Palette.PURPLE_DARK);
 
     int particles;

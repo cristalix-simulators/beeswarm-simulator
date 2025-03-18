@@ -10,7 +10,7 @@ game:
           - "gate_15"
           - "gate_20"
           - "gate_25"
-#          - "gate_30"
+          - "gate_30"
     beeswarm:
       worlds:
         - mapName: "start"
@@ -31,5 +31,6 @@ game:
         - mapName: "gate_25"
           name: "gate_25"
           beesRequired: 25
-#        - name: gate_30
-#          beesRequired: 30
+        - mapName: "gate_30"
+          name: "gate_30"
+          beesRequired: 30

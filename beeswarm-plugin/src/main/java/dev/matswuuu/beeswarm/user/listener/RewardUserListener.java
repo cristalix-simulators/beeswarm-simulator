@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.user.listener;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.item.AbstractItem;
@@ -19,6 +20,7 @@ import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.springframework.stereotype.Component;
 
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -28,6 +30,8 @@ import java.util.stream.Collectors;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class RewardUserListener {
+
+    private static final DecimalFormat FORMAT = new DecimalFormat("#,###.##");
 
     UserRepository userRepository;
 
@@ -55,6 +59,17 @@ public class RewardUserListener {
         return new TranslatableComponent(
                 I18n.of(localizationKey, Utils.formatNumber(battlePoints)));
     }
+
+    private List<TranslatableComponent> getStatsComponents(Map<String, Float> stats) {
+        var components = new ArrayList<TranslatableComponent>();
+        for (var e : stats.entrySet()) {
+            var statLocalizedName = I18NPattern.STAT_LOCALIZED_NAME_PATTERN.formatted(e.getKey().toLowerCase());
+            var formattedValue = FORMAT.format(e.getValue());
+            components.add(new TranslatableComponent(I18n.of(I18N.BEESWARM_UTIL_REWARD_STAT, statLocalizedName, formattedValue)));
+        }
+        return components;
+    }
+
 
     @GenericEventHandler
     public void onRewardUser(RewardUserEvent event) {
@@ -89,7 +104,7 @@ public class RewardUserListener {
         if (constantStats != null && !constantStats.isEmpty()) {
             var statMap = gamePlayer.getStatMap();
             constantStats.forEach(statMap::putConstant);
-            // todo: Send message
+            translatableComponents.addAll(getStatsComponents(constantStats));
         }
 
         if (!translatableComponents.isEmpty()) {

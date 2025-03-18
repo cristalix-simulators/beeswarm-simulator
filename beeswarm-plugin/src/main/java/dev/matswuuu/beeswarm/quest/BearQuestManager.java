@@ -38,7 +38,7 @@ public class BearQuestManager {
                 .title(localizedName)
                 .focused(true)
                 .delayBeforeAnswer(0)
-                .addDialog("\uE09A", questData.getStart())
+                .addDialog(questData.getStart())
                 .onAnswer(_ ->
                         I18n.sendTranslatableMessage(
                                 player, I18N.BEESWARM_QUEST_STARTED_NEW_QUEST, localizedName))
@@ -70,14 +70,14 @@ public class BearQuestManager {
                 .title(quest.getLocalizedName())
                 .focused(true)
                 .delayBeforeAnswer(0)
-                .addDialog("\uE09A", quest.getCompletion())
+                .addDialog(quest.getCompletion())
                 .build()
                 .send(user.getPlayer());
 
         new RewardUserEvent(user, I18N.BEESWARM_QUEST_GOT_REWARD)
                 .setHoney(quest.getHoneyReward())
                 .setItems(quest.getItemReward())
-                .setConstantStats(quest.getStats())
+                .setConstantStats(quest.getStatsReward())
                 .callEvent();
 
         quest.setState(QuestState.FINISHED);
@@ -89,7 +89,7 @@ public class BearQuestManager {
                 .title(quest.getLocalizedName())
                 .focused(true)
                 .delayBeforeAnswer(0)
-                .addDialog("\uE09A", quest.getDuring())
+                .addDialog(quest.getDuring())
                 .build()
                 .send(player);
     }

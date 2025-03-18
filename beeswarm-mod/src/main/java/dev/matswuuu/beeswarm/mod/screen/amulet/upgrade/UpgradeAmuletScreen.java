@@ -97,9 +97,9 @@ public class UpgradeAmuletScreen extends AnimatedGuiScreen<Container>
             val itemElement = new ItemElement(itemName, amount);
             itemLayout.addChild(itemElement);
 
-            val enough = items.getOrDefault(itemName, 0L) < amount;
+            val enough = items.getOrDefault(itemName, 0L) > amount;
             if (!enough) canBuy = false;
-            val outlineColor = enough ? Palette.RED_LIGHT_62 : Palette.GREEN_LIGHT_62;
+            val outlineColor = enough ? Palette.GREEN_LIGHT_62 : Palette.RED_LIGHT_62;
             itemElement.getImageLayout().setOutlineColor(outlineColor);
         }
         val itemContainer = new VerticalLayout()

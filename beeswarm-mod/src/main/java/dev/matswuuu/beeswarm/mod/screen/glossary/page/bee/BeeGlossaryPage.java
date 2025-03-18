@@ -23,11 +23,9 @@ import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BeeGlossaryPage extends AbstractGlossaryPage<List<BeeData>> {
@@ -48,14 +46,10 @@ public class BeeGlossaryPage extends AbstractGlossaryPage<List<BeeData>> {
 
         this.beeDataMap = beeDataMap;
 
-        val rarityDropDown = new DropDownList(Palette2.BROWN_MIDDLE,
-                BeeRarity.COMMON.getLocalizedName(),
-                BeeRarity.RARE.getLocalizedName(),
-                BeeRarity.EPIC.getLocalizedName(),
-                BeeRarity.LEGENDARY.getLocalizedName(),
-                BeeRarity.EVENT.getLocalizedName(),
-                BeeRarity.NONE.getLocalizedName()
-        );
+        val names = Arrays.stream(BeeRarity.values())
+                .map(BeeRarity::getLocalizedName)
+                .collect(Collectors.toList());
+        val rarityDropDown = new DropDownList(Palette2.BROWN_MIDDLE, names);
 
         beeScroll = new VerticalScrollView<>(GridLayout.class)
                 .setPos(new V3(0, 38 + 14))

@@ -390,7 +390,7 @@ hive:
         flower-tsunami: 1
     - name: "love"
       color: "RED"
-      rarity: "EVENT"
+      rarity: "SECRET"
       gatherAmount: 2
       productionAmount: 30
       damage: 2

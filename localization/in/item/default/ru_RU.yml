@@ -11,6 +11,45 @@ beeswarm:
     boost-item:
       parallel-usage: " §cНевозможно применить предметы §r\"§c§l%a§r\" §cи §r\"§c§l%a§r\" §cвместе. §cДействие §r\"§c§l%a§r\" §cпрекращено!"
 
+    king-beetle-amulet:
+      localized-name: "Королевский амулет"
+
+    moon-amulet:
+      localized-name: "Лунный амулет"
+
+    bronze-ant-amulet:
+      localized-name: "Муравьиный бронзовый амулет"
+    silver-ant-amulet:
+      localized-name: "Муравьиный серебряный амулет"
+    gold-ant-amulet:
+      localized-name: "Муравьиный золотой амулет"
+    diamond-ant-amulet:
+      localized-name: "Муравьиный алмазный амулет"
+    emerald-ant-amulet:
+      localized-name: "Муравьиный изумрудный амулет"
+
+    bronze-star-amulet:
+      localized-name: "Бронзовый звездный амулет"
+    silver-star-amulet:
+      localized-name: "Серебряный звездный амулет"
+    gold-star-amulet:
+      localized-name: "Золотой звездный амулет"
+    diamond-star-amulet:
+      localized-name: "Алмазный звездный амулет"
+    emerald-star-amulet:
+      localized-name: "Изумрудный звездный амулет"
+
+    bronze-shell-amulet:
+      localized-name: "Бронзовый ракушковый амулет"
+    silver-shell-amulet:
+      localized-name: "Серебряный ракушковый амулет"
+    gold-shell-amulet:
+      localized-name: "Золотой ракушковый амулет"
+    diamond-shell-amulet:
+      localized-name: "Алмазный ракушковый амулет"
+    emerald-shell-amulet:
+      localized-name: "Изумрудный ракушковый амулет"
+
     basic-egg:
       localized-name: "Базовое яйцо"
       description: "§7Яйцо, из которого вылупляется только обычная пчела"

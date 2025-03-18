@@ -58,7 +58,8 @@ public class Bee implements EntityBee {
         RARE(true),
         EPIC(true),
         LEGENDARY(true),
-        EVENT(false);
+        EVENT(false),
+        SECRET(false);
 
         public static final Rarity[] VALUES = values();
 

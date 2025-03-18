@@ -27,3 +27,8 @@ beeswarm:
 
     hive-master:
       localized-name: "Мастер улья\n¨498ae9<Информация о улье>"
+
+    donate-npc:
+      localized-name: "\n¨498ae9<Донат магазин>"
+    battlepass-npc:
+      localized-name: "\n¨498ae9<Боевой Пропуск>"

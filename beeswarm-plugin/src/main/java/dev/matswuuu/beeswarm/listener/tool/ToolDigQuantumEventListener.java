@@ -2,7 +2,13 @@ package dev.matswuuu.beeswarm.listener.tool;
 
 import dev.matswuuu.beeswarm.event.tool.ToolDigEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import org.apache.commons.lang3.RandomUtils;
+import org.bukkit.Location;
+import org.bukkit.block.BlockFace;
 import org.springframework.stereotype.Component;
+
+import java.util.ArrayList;
+import java.util.HashSet;
 
 @Component
 public class ToolDigQuantumEventListener {
@@ -17,23 +23,22 @@ public class ToolDigQuantumEventListener {
         var patches = event.getPatches();
         var center = player.getLocation();
         var blocks = new HashSet<Location>();
-        var random = new Random();
 
         // Start with center block
         blocks.add(center.clone());
 
         while (blocks.size() < patches) {
-            var currentBlock = blocks.stream()
-                    .skip(random.nextInt(blocks.size()))
+            blocks.stream()
+                    .skip(RandomUtils.nextInt(0, blocks.size()))
                     .findFirst()
-                    .get();
-
-            BlockFace[] faces = {BlockFace.NORTH, BlockFace.SOUTH, BlockFace.EAST, BlockFace.WEST};
-            var face = faces[random.nextInt(faces.length)];
-            blocks.add(currentBlock.getBlock().getRelative(face).getLocation());
+                    .ifPresent(currentBlock -> {
+                        var faces = new BlockFace[]{BlockFace.NORTH, BlockFace.SOUTH, BlockFace.EAST, BlockFace.WEST};
+                        var face = faces[RandomUtils.nextInt(0, faces.length)];
+                        blocks.add(currentBlock.getBlock().getRelative(face).getLocation());
+                    });
         }
 
-        event.setBlocks(new ArrayList<>(blocks));
+        event.setBlocks(blocks);
     }
 
 }

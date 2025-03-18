@@ -2,7 +2,10 @@ package dev.matswuuu.beeswarm.listener.tool;
 
 import dev.matswuuu.beeswarm.event.tool.ToolDigEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import org.bukkit.Location;
 import org.springframework.stereotype.Component;
+
+import java.util.ArrayList;
 
 @Component
 public class ToolDigInfinityEventListener {

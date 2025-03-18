@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.service.amulet.upgrade;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.data.amulet.Amulet;
 import dev.matswuuu.beeswarm.service.amulet.AmuletService;
@@ -51,9 +52,14 @@ public class AmuletUpgradeService {
     }
 
     public boolean upgradeAmulet(User gamePlayer, Amulet amulet) {
-        var amuletDefinition = amuletService.getAmuletDefinition(amulet.getName());
+        var amuletName = amulet.getName();
+        var amuletLevel = amulet.getLevel();
+        var amuletDefinition = amuletService.getAmuletDefinition(amuletName);
+        var itemsList = amuletDefinition.getUpgradeItems();
+        if (amuletLevel >= itemsList.size()) return false;
+
+        var upgradeItems = amuletDefinition.getUpgradeItems().get(amuletLevel);
         var gamePlayerItems = gamePlayer.getItems();
-        var upgradeItems = amuletDefinition.getUpgradeItems().get(amulet.getLevel());
 
         for (var e : upgradeItems.entrySet()) {
             var itemName = e.getKey();
@@ -70,8 +76,8 @@ public class AmuletUpgradeService {
         I18n.sendTranslatableMessage(
                 gamePlayer,
                 I18N.BEESWARM_CHAT_AMULET_UPGRADE_AMULET_UPGRADED,
-                amulet.getLocalizedName(),
-                amulet.getLevel()
+                I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(amuletName),
+                amuletLevel
         );
         amuletService.equipAmulet(gamePlayer, amulet);
 
