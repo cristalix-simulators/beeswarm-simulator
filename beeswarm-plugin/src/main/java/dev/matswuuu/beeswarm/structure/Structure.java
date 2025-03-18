@@ -1,13 +1,16 @@
 package dev.matswuuu.beeswarm.structure;
 
+import dev.matswuuu.beeswarm.security.BeeProtected;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public abstract class Structure {
+@FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
+@RequiredArgsConstructor
+public abstract class Structure implements BeeProtected {
 
     String name;
     String id;
@@ -15,14 +18,9 @@ public abstract class Structure {
     Location location;
     long cooldown;
 
-    protected Structure(String name, String id, String answer,
-                        Location location, long cooldown) {
-        this.name = name;
-        this.id = id;
-        this.answer = answer;
-//        this.location = location.add(0.5, 0, 0.5);
-        this.location = location;
-        this.cooldown = cooldown;
+    @Override
+    public int getBeesRequired() {
+        return 0;
     }
 
 }

@@ -94,31 +94,7 @@ item:
             PATCHES_COLLECT: 49
             POLLEN_COLLECT: 3
 
-        - name: quantum-harvester
-          cooldown: 0.4
-          pattern: SURROUND
-          color: WHITE
-          buffs:
-            PATCHES_COLLECT: 35
-            POLLEN_COLLECT: 8
-            BEE_ABILITY_RATE: 0.1
-        - name: cosmic-scythe
-          cooldown: 0.35
-          pattern: LINE
-          color: RED
-          buffs:
-            PATCHES_COLLECT: 12
-            POLLEN_COLLECT: 15
-            RED_POLLEN: 0.2
-        - name: nebula-wand
-          cooldown: 0.6
-          pattern: BUBBLE
-          color: BLUE
-          buffs:
-            PATCHES_COLLECT: 25
-            POLLEN_COLLECT: 12
-            BLUE_POLLEN: 0.2
-            BEE_ABILITY_RATE: 0.15
+
 
   # not done yet
 #        - name: petal-wand

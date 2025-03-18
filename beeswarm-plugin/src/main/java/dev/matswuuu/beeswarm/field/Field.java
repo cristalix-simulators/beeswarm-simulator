@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.field;
 
 import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.field.sprout.Sprout;
+import dev.matswuuu.beeswarm.security.BeeProtected;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import dev.matswuuu.sprukkit.library.util.boundingbox.CylinderBB;
@@ -17,7 +18,7 @@ import java.util.*;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Field {
+public class Field implements BeeProtected {
 
     String name;
     String localizedName;
@@ -45,6 +46,11 @@ public class Field {
         this.value = value;
         this.itemDrop = new ProbabilityMap<>(itemDrop);
         this.colors = new ProbabilityMap<>(colors);
+    }
+
+    @Override
+    public int getBeesRequired() {
+        return beesRequired;
     }
 
     public FlowerBlock getRandomFlowerBlock() {

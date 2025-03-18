@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
+import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -37,6 +38,10 @@ public class BeeList extends ArrayList<Bee> {
     public Bee getUniqueBee(String name) {
         var bees = getBees(name);
         return bees.isEmpty() ? null : bees.getFirst();
+    }
+
+    public int getAmount() {
+        return (int) stream().filter(Objects::nonNull).count();
     }
 
 }
