@@ -1,108 +1,122 @@
 shop:
   list:
     - name: "basic-egg-shop"
-      class: "dev.matswuuu.beeswarm.shop.small.vending.basicegg.BasicEggVendingShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.vending.basicegg.BasicEggVendingShop"
       size: [3.01, 5, 3.01]
       yaw: 180
-      itemData:
-        itemName: "basic-egg"
-        limit: -1
-        amounts:
-          - 1
+      items:
+        - itemName: "basic-egg"
+          limit: -1
+          amounts:
+            - 1
     - name: "treat-shop"
-      class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.vending.VendingShopImpl"
       size: [ 3.01, 5, 3.01 ]
       yaw: 180
-      itemData:
-        itemName: "treat"
-        honeyPrice: 100
-        limit: -1
-        amounts:
-          - 1
-          - 100
-          - 10000
-          - 1000000
-          - 100000000
+      items:
+        - itemName: "treat"
+          honeyPrice: 100
+          limit: -1
+          amounts:
+            - 1
+            - 100
+            - 10000
+            - 1000000
+            - 100000000
     - name: "gumdrop-shop"
-      class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.vending.VendingShopImpl"
       size: [ 3.01, 5, 3.01 ]
       yaw: 270
-      itemData:
-        itemName: "gumdrops"
-        limit: -1
-        basicAmount: 3
-        itemPrice:
-          ticket: 1
-        amounts:
-          - 3
-          - 30
-          - 300
-          - 3000
-          - 30000
+      items:
+        - itemName: "gumdrops"
+          limit: -1
+          basicAmount: 3
+          itemPrice:
+            ticket: 1
+          amounts:
+            - 3
+            - 30
+            - 300
+            - 3000
+            - 30000
     - name: "viciousegg-shop"
-      class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.vending.VendingShopImpl"
       size: [ 3.01, 5, 3.01 ]
       yaw: 180
-      itemData:
-        itemName: "certain-egg-vicious"
-        itemPrice:
-          stinger: 250
-        amounts:
-          - 1
+      items:
+        - itemName: "certain-egg-vicious"
+          itemPrice:
+            stinger: 250
+          amounts:
+            - 1
 
     - name: "jelly-shop"
-      class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.vending.VendingShopImpl"
       size: [ 3.01, 5, 3.01 ]
       yaw: 0
-      itemData:
-        itemName: "royal-jelly"
-        limit: -1
-        honeyPrice: 100000
-        amounts:
-          - 1
-          - 100
-          - 1000
-          - 10000
+      items:
+        - itemName: "royal-jelly"
+          limit: -1
+          honeyPrice: 100000
+          amounts:
+            - 1
+            - 100
+            - 1000
+            - 10000
     - name: "ant-pass-shop"
-      class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.vending.VendingShopImpl"
       size: [ 5.01, 5, 5.01 ]
       yaw: 0
-      itemData:
-        itemName: "ant-pass"
-        limit: -1
-        itemPrice:
-          ticket: 10
-        amounts:
-          - 1
+      items:
+        - itemName: "ant-pass"
+          limit: -1
+          itemPrice:
+            ticket: 10
+          amounts:
+            - 1
     - name: "stinger-shop"
-      class: "dev.matswuuu.beeswarm.shop.small.npc.NpcSmallShop"
-      itemData:
-        itemName: "stinger"
-        limit: -1
-        itemPrice:
-          ticket: 1 # 10
-        amounts:
-          - 1
-          - 10
-          - 100
+      class: "dev.matswuuu.beeswarm.shop.configuration.npc.NpcShopImpl"
+      npcProperties:
+        key: "stinger-shop"
+        name: "beeswarm.npc.seller.name"
+        skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+        lookAtPlayer: true
+        metadata:
+          shop: "stinger-shop"
+      items:
+        - itemName: "stinger"
+          limit: -1
+          itemPrice:
+            ticket: 1 # 10
+          amounts:
+            - 1
+            - 10
+            - 100
     - name: "magicbeanshop"
-      class: "dev.matswuuu.beeswarm.shop.small.npc.NpcSmallShop"
-      itemData:
-        itemName: "magic-bean"
-        limit: -1
-        itemPrice:
-          ticket: 20
-        amounts:
-          - 1
-          - 10
-          - 100
+      class: "dev.matswuuu.beeswarm.shop.configuration.npc.NpcShopImpl"
+      npcProperties:
+        key: "magicbeanshop"
+        name: "beeswarm.npc.seller.name"
+        skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+        lookAtPlayer: true
+        metadata:
+          shop: "magicbeanshop"
+      items:
+        - itemName: "magic-bean"
+          limit: -1
+          itemPrice:
+            ticket: 20
+          amounts:
+            - 1
+            - 10
+            - 100
     - name: "hive-slot-shop"
-      class: "dev.matswuuu.beeswarm.shop.small.hiveslot.HiveSlotSmallShop"
-      itemData:
-        itemName: "hive-slot"
-        limit: 25
-        amounts:
-          - 1
+      class: "dev.matswuuu.beeswarm.shop.configuration.hiveslot.HiveSlotShop"
+      items:
+        - itemName: "hive-slot"
+          limit: 25
+          amounts:
+            - 1
       prices:
         - 3000000
         - 7750000
@@ -130,77 +144,77 @@ shop:
         - 767503162196
         - 2169203229760
     - name: "ticket-sshop"
-      class: "dev.matswuuu.beeswarm.shop.small.vending.ticket.TicketVendingShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.vending.ticket.TicketVendingShop"
       size: [ 3.01, 5, 3.01 ]
       yaw: 180
-      itemData:
-        itemName: "ticket"
-        limit: -1
-        amounts:
-          - 1
-          - 10
-          - 100
-          - 500
+      items:
+        - itemName: "ticket"
+          limit: -1
+          amounts:
+            - 1
+            - 10
+            - 100
+            - 500
 
     # amulet
     - name: "moon-am-shop"
-      class: "dev.matswuuu.beeswarm.shop.small.vending.amulet.AmuletShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.vending.amulet.moon.MoonAmuletShop"
       size: [ 3.01, 5, 3.01 ]
       yaw: 180
-      itemData:
-        itemName: "moon-amulet"
-        limit: -1
-        itemPrice:
-          moon-charm: 100
-        amounts:
-          - 1
+      items:
+        - itemName: "moon-amulet"
+          limit: -1
+          itemPrice:
+            moon-charm: 100
+          amounts:
+            - 1
     - name: "bronze-s-shop"
-      class: "dev.matswuuu.beeswarm.shop.small.vending.amulet.AmuletShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.zone.amulet.star.StarAmuletShop"
       size: 4.5
       color: "#CD7F32"
-      itemData:
-        itemName: "bronze-star-amulet"
-        limit: -1
-        honeyPrice: 1
-        amounts:
-          - 1
+      items:
+        - itemName: "bronze-star-amulet"
+          limit: -1
+          honeyPrice: 1
+          amounts:
+            - 1
     - name: "silver-s-shop"
-      class: "dev.matswuuu.beeswarm.shop.small.vending.amulet.AmuletShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.zone.amulet.star.StarAmuletShop"
       size: 4.5
       color: "#C0C0C0"
-      itemData:
-        itemName: "silver-star-amulet"
-        limit: -1
-        honeyPrice: 2
-        amounts:
+      items:
+        - itemName: "silver-star-amulet"
+          limit: -1
+          honeyPrice: 2
+          amounts:
           - 1
     - name: "gold-s-shop"
-      class: "dev.matswuuu.beeswarm.shop.small.vending.amulet.AmuletShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.zone.amulet.star.StarAmuletShop"
       size: 4.5
       color: "#FFD700"
-      itemData:
-        itemName: "gold-star-amulet"
-        limit: -1
-        honeyPrice: 2
-        amounts:
-          - 1
+      items:
+        - itemName: "gold-star-amulet"
+          limit: -1
+          honeyPrice: 2
+          amounts:
+            - 1
     - name: "diamond-s-shop"
-      class: "dev.matswuuu.beeswarm.shop.small.vending.amulet.AmuletShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.zone.amulet.star.StarAmuletShop"
       size: 4.5
       color: "#B9F2FF"
-      itemData:
-        itemName: "diamond-star-amulet"
-        limit: -1
-        honeyPrice: 2
-        amounts:
-          - 1
+      items:
+        - itemName: "diamond-star-amulet"
+          limit: -1
+          honeyPrice: 2
+          amounts:
+            - 1
     - name: "emerald-s-shop"
-      class: "dev.matswuuu.beeswarm.shop.small.vending.amulet.AmuletShop"
-      size: 4.5
+      class: "dev.matswuuu.beeswarm.shop.configuration.zone.amulet.star.StarAmuletShop"
+      size: 5
       color: "#50C878"
-      itemData:
-        itemName: "emerald-star-amulet"
-        limit: -1
-        honeyPrice: 2
-        amounts:
-          - 1
+      items:
+        - itemName: "emerald-star-amulet"
+          limit: -1
+          honeyPrice: 2
+          amounts:
+            - 1

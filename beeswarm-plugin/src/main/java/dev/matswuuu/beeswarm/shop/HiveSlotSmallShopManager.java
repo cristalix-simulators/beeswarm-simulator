@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.shop.small.hiveslot;
+package dev.matswuuu.beeswarm.shop;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
@@ -6,7 +6,7 @@ import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
 import dev.matswuuu.beeswarm.event.user.shop.UserRequestShopItemUpdateEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
 import dev.matswuuu.beeswarm.hive.slot.SlotManager;
-import dev.matswuuu.beeswarm.shop.ShopService;
+import dev.matswuuu.beeswarm.shop.configuration.hiveslot.HiveSlotShop;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.message.MessageUtil;
@@ -53,18 +53,18 @@ public class HiveSlotSmallShopManager {
         }
     }
 
-    private long getPrice(User user, HiveSlotSingleShop shop) {
+    private long getPrice(User user, HiveSlotShop shop) {
         var index = user.getBees().size() - 25;
         return index == 25 ? -1 : shop.getPrices()[index];
     }
 
     @GenericEventHandler
-    public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<HiveSlotSingleShop> event) {
+    public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<HiveSlotShop> event) {
         event.setCancelled(true);
 
         var user = event.getGamePlayer();
         var shop = event.getShop();
-        var itemData = shop.getItemData();
+        var itemData = shop.getItems().getFirst();
         var itemName = itemData.getItemName();
 
         ModTransferManager.get().send(ModTransferChannel.SMALL_SHOP_LOAD, user,
@@ -81,12 +81,12 @@ public class HiveSlotSmallShopManager {
     }
 
     @GenericEventHandler
-    public void onUserRequestShopItemUpdate(UserRequestShopItemUpdateEvent<HiveSlotSingleShop> event) {
+    public void onUserRequestShopItemUpdate(UserRequestShopItemUpdateEvent<HiveSlotShop> event) {
         event.setHoneyPrice(getPrice(event.getGamePlayer(), event.getShop()));
     }
 
     @GenericEventHandler
-    public void onUserBuyShopItem(UserBuyShopItemEvent<HiveSlotSingleShop> event) {
+    public void onUserBuyShopItem(UserBuyShopItemEvent<HiveSlotShop> event) {
         event.setCancelled(true);
 
         var user = event.getGamePlayer();

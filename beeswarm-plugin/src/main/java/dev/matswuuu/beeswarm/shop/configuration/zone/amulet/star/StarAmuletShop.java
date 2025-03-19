@@ -1,26 +1,25 @@
-package dev.matswuuu.beeswarm.shop.configuration.amulet;
+package dev.matswuuu.beeswarm.shop.configuration.zone.amulet.star;
 
-import dev.matswuuu.beeswarm.shop.configuration.ZoneShop;
+import dev.matswuuu.beeswarm.shop.configuration.Shop;
+import dev.matswuuu.beeswarm.shop.configuration.amulet.AbstractAmuletShop;
+import dev.matswuuu.beeswarm.shop.configuration.product.amulet.AmuletProduct;
+import dev.matswuuu.beeswarm.shop.configuration.zone.ZoneShop;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
+import lombok.extern.jackson.Jacksonized;
 import org.bukkit.Location;
 import ru.cristalix.wada.util.Color;
 
+@Jacksonized
 @SuperBuilder
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class StarAmuletShop extends AmuletShop implements ZoneShop {
+public class StarAmuletShop extends AbstractAmuletShop implements ZoneShop {
 
-    Location location;
     double size;
     String color;
 
     int giftedBees;
-
-    @Override
-    public Location getLocation() {
-        return location;
-    }
 
     @Override
     public double getSize() {

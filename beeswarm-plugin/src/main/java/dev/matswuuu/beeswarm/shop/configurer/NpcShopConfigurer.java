@@ -1,43 +1,36 @@
 package dev.matswuuu.beeswarm.shop.configurer;
 
-import dev.matswuuu.beeswarm.shop.configuration.NpcShop;
+import dev.matswuuu.beeswarm.shop.configuration.npc.NpcShop;
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
-import dev.matswuuu.beeswarm.shop.configuration.ZoneShop;
+import dev.matswuuu.sprukkit.library.data.wada.npc.DefaultSprukkitNPC;
+import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.library.service.wada.npc.FlexibleNpcService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.Wada;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class NpcShopConfigurer<T extends Shop & NpcShop>
+public class NpcShopConfigurer<T extends Shop<?> & NpcShop>
         implements ShopConfigurer<T> {
 
-    Wada wada;
+    GameWorldService gameWorldService;
+    FlexibleNpcService npcService;
 
     @Override
-    public boolean supports(Shop shop) {
+    public boolean supports(Shop<?> shop) {
         return shop instanceof NpcShop;
     }
 
     @Override
     public void configure(T shop) {
-        var location = shop.getLocation();
-        var size = shop.getSize();
-        var color = shop.getColor();
-
-        var zoneManager = wada.getZoneManager();
-        var zone = zoneManager.zoneBuilder()
-                .location(location)
-                .size(size)
-                .color(color)
-                .onCollisionStateChange((player, state) -> {
-
-                })
-                .build();
-        zoneManager.addZone(zone);
+        var shopName = shop.getName();
+        var npcProperties = shop.getNpcProperties();
+        var location = gameWorldService.getUniquePointLocation(shopName);
+        var npc = new DefaultSprukkitNPC(location, npcProperties);
+        npcService.addNpc(shopName, npc);
     }
 
 }

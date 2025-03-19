@@ -74,9 +74,15 @@ public class AmuletService {
                 .build();
     }
 
-    public void equipAmulet(User gamePlayer, Amulet amulet) {
-        var oldAmulet = gamePlayer.getAmulets().put(amulet.getType(), amulet);
+    public void equipAmulet(User gamePlayer, Amulet amulet, boolean history) {
+        var amuletMap = gamePlayer.getAmulets();
+        var oldAmulet = amuletMap.put(amulet.getType(), amulet);
+
         if (oldAmulet != null) {
+            if (history) {
+                amuletMap.addLastAmulet(oldAmulet);
+            }
+
             new StativeUnequippedEvent(gamePlayer, amulet).callEvent();
         }
 
@@ -101,7 +107,7 @@ public class AmuletService {
             );
         } else {
             I18n.sendTranslatableMessage(gamePlayer, I18N.BEESWARM_AMULET_EQUIP_AMULET, amulet.getLocalizedName());
-            equipAmulet(gamePlayer, amulet);
+            equipAmulet(gamePlayer, amulet, true);
         }
     }
 
@@ -115,7 +121,7 @@ public class AmuletService {
         var amulet = unconfirmedCache.getIfPresent(playerId);
         if (amulet != null) {
             unconfirmedCache.invalidate(playerId);
-            equipAmulet(gamePlayer, amulet);
+            equipAmulet(gamePlayer, amulet, true);
         }
     }
 

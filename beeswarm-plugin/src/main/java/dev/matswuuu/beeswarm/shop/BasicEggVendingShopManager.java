@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.shop.small.vending.basicegg;
+package dev.matswuuu.beeswarm.shop;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.event.user.shop.UserRequestShopItemUpdateEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
 import dev.matswuuu.beeswarm.guide.GuideService;
 import dev.matswuuu.beeswarm.item.ItemName;
+import dev.matswuuu.beeswarm.shop.configuration.vending.basicegg.BasicEggVendingShop;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.message.MessageUtil;

@@ -20,13 +20,15 @@ public class DefaultAmuletHandler implements AmuletHandler {
         buffs = randomize(buffs);
 
         var map = new HashMap<String, Float>();
+        var negativeCount = 0;
         for (int i = 0; i < amount; i++) {
             var buff = buffs.get(i);
-            var min = buff.min();
+            var min = negativeCount >= amount * 0.35 ? 0 : buff.min();
             var max = buff.max();
             var value = min >= max ?
                     max :
-                    (int) (RandomUtils.nextDouble(min, max) * 100) / 100F;
+                    (int) (min + RandomUtils.nextDouble(0, max - min) * 100) / 100F;
+            if (value < 0) negativeCount++;
             map.put(buff.name(), value);
         }
 

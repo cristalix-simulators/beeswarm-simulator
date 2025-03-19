@@ -243,21 +243,6 @@ sprukkit:
               type: "CHAINMAIL_BOOTS"
               nbt:
                 beeswarm: "gummy-boots"
-        # small shops
-        - key: "stinger-shop"
-          pointLocation: "stinger-shop"
-          name: "beeswarm.npc.seller.name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
-          lookAtPlayer: true
-          metadata:
-            shop: "stinger-shop"
-        - key: "magicbeanshop"
-          pointLocation: "magicbeanshop"
-          name: "beeswarm.npc.seller.name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
-          lookAtPlayer: true
-          metadata:
-            shop: "magicbeanshop"
 
         # amulet
         - key: "amulet-master"

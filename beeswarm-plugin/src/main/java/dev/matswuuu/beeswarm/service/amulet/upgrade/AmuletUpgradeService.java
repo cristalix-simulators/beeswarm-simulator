@@ -77,9 +77,9 @@ public class AmuletUpgradeService {
                 gamePlayer,
                 I18N.BEESWARM_CHAT_AMULET_UPGRADE_AMULET_UPGRADED,
                 I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(amuletName),
-                amuletLevel
+                amuletLevel + 1
         );
-        amuletService.equipAmulet(gamePlayer, amulet);
+        amuletService.equipAmulet(gamePlayer, amulet, false);
 
         return true;
     }

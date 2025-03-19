@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
+import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
 import dev.xdark.clientapi.gui.Screen;
@@ -93,7 +94,7 @@ public class AmuletConfirmationScreen extends AnimatedGuiScreen<Container> {
         val buffsLayout = new VerticalLayout(14)
                 .setPos(new V3(14, 178));
         for (val s : buffs) {
-            val text = new Text(s.getI18n())
+            val text = new NumericText(s.getI18n())
                     .setLineHeight(16)
                     .setAutoSkip(200)
                     .setScale(1.16);

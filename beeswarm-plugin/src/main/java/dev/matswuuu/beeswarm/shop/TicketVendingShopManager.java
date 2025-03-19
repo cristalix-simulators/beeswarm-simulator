@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.shop.small.vending.ticket;
+package dev.matswuuu.beeswarm.shop;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.event.user.shop.UserRequestShopItemUpdateEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
 import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
+import dev.matswuuu.beeswarm.shop.configuration.vending.ticket.TicketVendingShop;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
@@ -58,7 +59,7 @@ public class TicketVendingShopManager {
         }
 
         playerService.addHoney(gamePlayer, -totalPrice);
-        playerService.addItem(gamePlayer, shop.getItem().getItemName(), amount);
+//        playerService.addItem(gamePlayer, shop.getItem().getItemName(), amount);
     }
 
 }

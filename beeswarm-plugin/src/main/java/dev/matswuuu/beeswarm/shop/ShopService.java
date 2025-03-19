@@ -6,14 +6,16 @@ import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
+import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
-import dev.matswuuu.beeswarm.shop.configuration.product.AbstractProduct;
+import dev.matswuuu.beeswarm.shop.configuration.product.Product;
+import dev.matswuuu.beeswarm.shop.configurer.ShopConfigurer;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
+import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -32,9 +34,22 @@ import java.util.Map;
 @RequiredArgsConstructor(onConstructor_ = {@Autowired, @Lazy})
 public class ShopService {
 
+    Collection<ShopConfigurer<?>> configurers;
+
     ItemService itemService;
     UserRepository userRepository;
     Map<String, Shop> shops;
+
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    @PostConstruct
+    public void init() {
+        for (var shop : shops.values()) {
+            for (var configurer : configurers) {
+                if (!configurer.supports(shop)) continue;
+                ((ShopConfigurer) configurer).configure(shop);
+            }
+        }
+    }
 
     @SuppressWarnings("unchecked")
     public <T extends Shop> T getShop(String shopName, Class<T> shopClass) {
@@ -58,7 +73,7 @@ public class ShopService {
         new UserBuyShopItemEvent<>(user, getShop(shopName), itemName, amount).callEvent();
     }
 
-    public boolean validateLimitNotReached(User user, AbstractProduct itemData) {
+    public boolean validateLimitNotReached(User user, Product itemData) {
         var itemName = itemData.getItemName();
         var userLimitedItems = user.getLimitedItemsPurchased();
         if (userLimitedItems.containsKey(itemName) &&
@@ -70,7 +85,7 @@ public class ShopService {
         return true;
     }
 
-    public boolean validateEnoughHoney(User user, AbstractProduct itemData,
+    public boolean validateEnoughHoney(User user, Product itemData,
                                        long amount) {
         if (user.getHoney() < itemData.getHoneyPrice() * amount) {
             MessageUtil.sendMessage(user, I18N.BEESWARM_SHOP_NOTENOUGHHONEY);
@@ -80,7 +95,7 @@ public class ShopService {
         }
     }
 
-    public boolean validateEnoughItems(User user, AbstractProduct itemData,
+    public boolean validateEnoughItems(User user, Product itemData,
                                        long amount) {
         var userItems = user.getItems();
         var isEnoughItems = itemData.getItemPrice().entrySet().stream()
@@ -105,7 +120,7 @@ public class ShopService {
 
         if (AbstractShopItem.class.isAssignableFrom(itemService.getItemClass(itemName)) &&
                 userItems.containsKey(itemName)) {
-            var shopItem =  (AbstractShopItem) userItems.get(itemName);
+            var shopItem = (AbstractShopItem) userItems.get(itemName);
             var previousItem = user.getEquipment().get(shopItem.getPart());
 
             new UserEquipShopItemEvent<>(user, shopItem, previousItem).callEvent();

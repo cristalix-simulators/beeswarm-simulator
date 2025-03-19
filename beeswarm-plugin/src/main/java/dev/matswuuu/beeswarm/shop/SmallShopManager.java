@@ -1,11 +1,12 @@
-package dev.matswuuu.beeswarm.shop.small;
+package dev.matswuuu.beeswarm.shop;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.annotation.security.Protecting;
 import dev.matswuuu.beeswarm.event.user.shop.UserPreOpenShopEvent;
 import dev.matswuuu.beeswarm.event.user.shop.UserRequestShopItemUpdateEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
-import dev.matswuuu.beeswarm.shop.ShopService;
+import dev.matswuuu.beeswarm.shop.configuration.Shop;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
@@ -25,27 +26,37 @@ public class SmallShopManager {
 
     ShopService shopService;
 
+    private boolean isSmall(Shop<?> shop) {
+        return shop.getItems().size() == 1;
+    }
+
+    @Protecting
+    public void preOpenShop(User user, Shop<?> shop) {
+        ModTransferManager.get().send(
+                ModTransferChannel.SMALL_SHOP_PRE_OPEN, user, shop.getName());
+    }
+
     @GenericEventHandler
-    public void onUserPreOpenShop(UserPreOpenShopEvent<AbstractSingleShop<?>> event) {
+    public void onUserPreOpenShop(UserPreOpenShopEvent<Shop<?>> event) {
         var user = event.getGamePlayer();
         var shop = event.getShop();
-
-        if (ObjectUtils.countNotNull(user.getBees()) >= shop.getBeesRequired()) {
-            ModTransferManager.get().send(
-                    ModTransferChannel.SMALL_SHOP_PRE_OPEN, user, shop.getName());
-        }
+        if (isSmall(shop)) preOpenShop(user, shop);
     }
 
     @MessageHandler(ModTransferChannel.SMALL_SHOP_REQUEST_LOAD)
     public void onUserRequestSmallShopLoad(@Sender User user, String shopName) {
-        var shop = shopService.getShop(shopName, AbstractSingleShop.class);
-        new UserRequestSmallShopLoadEvent<>(user, shop).callEvent();
+        var shop = shopService.getShop(shopName, Shop.class);
+        if (isSmall(shop)) {
+            new UserRequestSmallShopLoadEvent<>(user, shop).callEvent();
+        }
     }
 
     @GenericEventHandler(priority = EventPriority.MONITOR)
-    public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<AbstractSingleShop<?>> event) {
+    public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<Shop<?>> event) {
         var shop = event.getShop();
-        var itemData = shop.getItemData();
+        if (!isSmall(shop)) return;
+
+        var itemData = shop.getItems().getFirst();
 
         if (!event.isDataSet()) {
             event.setHoneyPrices(itemData.getHoneyPrice())
@@ -76,11 +87,13 @@ public class SmallShopManager {
     }
 
     @GenericEventHandler(priority = EventPriority.MONITOR)
-    public void onUserRequestUpdateItem(UserRequestShopItemUpdateEvent<AbstractSingleShop<?>> event) {
+    public void onUserRequestUpdateItem(UserRequestShopItemUpdateEvent<Shop<?>> event) {
+        var shop = event.getShop();
+        if (!isSmall(shop)) return;
+
         var user = event.getGamePlayer();
         var userItems = user.getItems();
-        var shop = event.getShop();
-        var itemData = shop.getItemData();
+        var itemData = shop.getItems().getFirst();
         var itemName = itemData.getItemName();
 
         ModTransferManager.get().send(ModTransferChannel.SHOP_UPDATE_ITEM, user,

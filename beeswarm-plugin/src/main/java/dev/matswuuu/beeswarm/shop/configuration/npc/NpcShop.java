@@ -1,7 +1,6 @@
-package dev.matswuuu.beeswarm.shop.configuration;
+package dev.matswuuu.beeswarm.shop.configuration.npc;
 
 import dev.matswuuu.sprukkit.library.configuration.wada.npc.FlexibleNpcProperties;
-import dev.matswuuu.sprukkit.library.data.wada.npc.DefaultSprukkitNPC;
 
 public interface NpcShop {
 

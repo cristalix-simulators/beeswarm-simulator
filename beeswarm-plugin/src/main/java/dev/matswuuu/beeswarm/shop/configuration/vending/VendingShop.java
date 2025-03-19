@@ -1,4 +1,6 @@
-package dev.matswuuu.beeswarm.shop.configuration;
+package dev.matswuuu.beeswarm.shop.configuration.vending;
+
+import org.bukkit.util.Vector;
 
 public interface VendingShop {
 

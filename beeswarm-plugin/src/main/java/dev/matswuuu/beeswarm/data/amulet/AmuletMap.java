@@ -24,9 +24,7 @@ public class AmuletMap {
     }
 
     public Amulet put(String key, Amulet value) {
-        var lastAmulet = current.put(key, value);
-        if (lastAmulet != null) addLastAmulet(lastAmulet);
-        return lastAmulet;
+        return current.put(key, value);
     }
 
     public Amulet get(String key) {

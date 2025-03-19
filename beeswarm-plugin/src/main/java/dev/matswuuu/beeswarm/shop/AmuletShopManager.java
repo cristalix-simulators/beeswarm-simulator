@@ -1,10 +1,10 @@
-package dev.matswuuu.beeswarm.shop.small.vending.amulet;
+package dev.matswuuu.beeswarm.shop;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
 import dev.matswuuu.beeswarm.service.amulet.AmuletService;
-import dev.matswuuu.beeswarm.shop.ShopService;
+import dev.matswuuu.beeswarm.shop.configuration.amulet.AbstractAmuletShop;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -25,12 +25,12 @@ public class AmuletShopManager {
     AmuletService amuletService;
 
     @GenericEventHandler
-    public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<AmuletShop> event) {
+    public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<AbstractAmuletShop> event) {
         event.setCancelled(true);
 
         var user = event.getGamePlayer();
         var shop = event.getShop();
-        var itemData = (SingleProduct) shop.getItemData();
+        var itemData = shop.getItems().getFirst();
         var userLimitedItems = user.getLimitedItemsPurchased();
         var itemName = itemData.getItemName();
 
@@ -47,12 +47,12 @@ public class AmuletShopManager {
     }
 
     @GenericEventHandler
-    public void onUserBuyShopItemEvent(UserBuyShopItemEvent<AmuletShop> event) {
+    public void onUserBuyShopItemEvent(UserBuyShopItemEvent<AbstractAmuletShop> event) {
         event.setCancelled(true);
 
         var user = event.getGamePlayer();
 
-        var itemData = event.getShop().getItem();
+        var itemData = event.getShop().getItem(event.getItemName());
         if (!shopService.validateLimitNotReached(user, itemData)) return;
         if (!shopService.validateEnoughHoney(user, itemData, 1)) return;
         if (!shopService.validateEnoughItems(user, itemData, 1)) return;

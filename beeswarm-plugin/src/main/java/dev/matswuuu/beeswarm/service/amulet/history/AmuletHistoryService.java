@@ -51,7 +51,7 @@ public class AmuletHistoryService {
         donateService.buy(gamePlayer, invoice).thenAccept(_ -> {
             lastAmulets.remove(amuletIndex);
             I18n.sendTranslatableMessage(gamePlayer, I18N.BEESWARM_CHAT_AMULET_HISTORY_AMULET_RESTORED, amulet.getLocalizedName());
-            amuletService.equipAmulet(gamePlayer, amulet);
+            amuletService.equipAmulet(gamePlayer, amulet, true);
         });
     }
 
