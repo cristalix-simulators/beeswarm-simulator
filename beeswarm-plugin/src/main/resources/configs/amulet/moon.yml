@@ -2,6 +2,9 @@ beeswarm:
   amulet:
     - type: "MOON"
       name: "moon-amulet"
+      stardustAmount:
+        min: 5
+        max: 8
       guaranteedBuffs:
         - name: "CONVERT_RATE"
           min: -0.1

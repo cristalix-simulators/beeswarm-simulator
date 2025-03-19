@@ -3,6 +3,9 @@ beeswarm:
     - name: bronze-shell-amulet
       type: SHELL
       buffsAmount: 2
+      stardustAmount:
+        min: 10
+        max: 15
       buffs:
         - name: GOO
           min: -0.01
@@ -25,10 +28,28 @@ beeswarm:
         - name: TOOL_POLLEN
           min: -0.01
           max: 0.01
+      upgradeItems:
+        - stardust: 10
+        - stardust: 20
+          gumdorps: 5
+        - stardust: 35
+          gumdorps: 10
+          royal-jelly: 5
+        - stardust: 55
+          gumdorps: 15
+          royal-jelly: 10
+          slime: 3
+        - stardust: 75
+          gumdorps: 20
+          royal-jelly: 15
+          slime: 5
 
     - name: silver-shell-amulet
       type: SHELL
       buffsAmount: 2
+      stardustAmount:
+        min: 20
+        max: 28
       buffs:
         - name: GOO
           min: -0.01
@@ -55,6 +76,9 @@ beeswarm:
     - name: gold-shell-amulet
       type: SHELL
       buffsAmount: 3
+      stardustAmount:
+        min: 30
+        max: 37
       buffs:
         - name: GOO
           min: -0.05
@@ -77,3 +101,61 @@ beeswarm:
         - name: TOOL_POLLEN
           min: -0.06
           max: 0.1
+          
+    - name: diamond-shell-amulet
+      type: SHELL
+      buffsAmount: 3
+      stardustAmount:
+        min: 38
+        max: 47
+      buffs:
+        - name: GOO
+          min: -0.08
+          max: 0.1
+        - name: POLLEN
+          min: -0.03
+          max: 0.04
+        - name: WHITE_POLLEN
+          min: -0.26
+          max: 0.3
+        - name: GOO_CONVERSION
+          min: -0.06
+          max: 0.08
+        - name: DEFENSE
+          min: -0.05
+          max: 0.05
+        - name: CONVERT_RATE
+          min: -0.3
+          max: 0.4
+        - name: TOOL_POLLEN
+          min: -0.1
+          max: 0.15
+
+    - name: emerald-shell-amulet
+      type: SHELL
+      buffsAmount: 4
+      stardustAmount:
+        min: 48
+        max: 56
+      buffs:
+        - name: GOO
+          min: -0.11
+          max: 0.15
+        - name: POLLEN
+          min: -0.04
+          max: 0.05
+        - name: WHITE_POLLEN
+          min: -0.32
+          max: 0.4
+        - name: GOO_CONVERSION
+          min: -0.08
+          max: 0.1
+        - name: DEFENSE
+          min: -0.05
+          max: 0.05
+        - name: CONVERT_RATE
+          min: -0.4
+          max: 0.5
+        - name: TOOL_POLLEN
+          min: -0.16
+          max: 0.2

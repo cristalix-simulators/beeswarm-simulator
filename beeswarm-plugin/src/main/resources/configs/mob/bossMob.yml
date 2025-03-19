@@ -16,6 +16,10 @@ mob:
       battlePoints: 500
       spawnArea: stumpsnail
       itemReward:
+        - min: 2
+          max: 6
+          probability: 100
+          itemName: "slime"
         - min: 5
           max: 10
           probability: 30

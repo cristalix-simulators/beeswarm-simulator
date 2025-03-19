@@ -3,6 +3,9 @@ beeswarm:
     - name: king-beetle-amulet
       type: KING_BEETLE
       buffsAmount: 2
+      stardustAmount:
+        min: 9
+        max: 15
       possibleBuffs:
         - name: WHITE_POLLEN
           min: -0.1

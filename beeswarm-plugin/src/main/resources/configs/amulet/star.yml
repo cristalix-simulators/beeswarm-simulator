@@ -1,0 +1,181 @@
+beeswarm:
+  amulet:
+    - name: "bronze-star-amulet"
+      type: "STAR"
+      buffsAmount: 2
+      stardustAmount:
+        min: 1
+        max: 1
+      guaranteedBuffs:
+        - name: "CAPACITY_MULTIPLIER"
+          min: 0.25
+          max: 0.25
+      possibleBuffs:
+        - name: "POLLEN"
+          min: -0.05
+          max: 0.15
+        - name: "WHITE_POLLEN"
+          min: -0.1
+          max: 0.5
+        - name: "RED_POLLEN"
+          min: -0.1
+          max: 0.5
+        - name: "BLUE_POLLEN"
+          min: -0.1
+          max: 0.5
+        - name: "BEE_POLLEN"
+          min: -0.1
+          max: 0.5
+        - name: "INSTANT_CONVERSION"
+          min: -0.03
+          max: 0.1
+        - name: "BEE_ABILITY_RATE"
+          min: -0.02
+          max: 0.05
+        - name: "CRITICAL_CHANCE"
+          min: -0.03
+          max: 0.05
+
+    - name: "silver-star-amulet"
+      type: "STAR"
+      buffsAmount: 3
+      stardustAmount:
+        min: 1
+        max: 2
+      guaranteedBuffs:
+        - name: "CAPACITY_MULTIPLIER"
+          min: 0.5
+          max: 0.5
+      possibleBuffs:
+        - name: "POLLEN"
+          min: -0.05
+          max: 0.2
+        - name: "WHITE_POLLEN"
+          min: -0.2
+          max: 0.6
+        - name: "RED_POLLEN"
+          min: -0.2
+          max: 0.6
+        - name: "BLUE_POLLEN"
+          min: -0.2
+          max: 0.6
+        - name: "BEE_POLLEN"
+          min: -0.2
+          max: 0.6
+        - name: "INSTANT_CONVERSION"
+          min: -0.04
+          max: 0.5
+        - name: "BEE_ABILITY_RATE"
+          min: -0.04
+          max: 0.08
+        - name: "CRITICAL_CHANCE"
+          min: -0.04
+          max: 0.08
+
+    - name: "gold-star-amulet"
+      type: "STAR"
+      buffsAmount: 4
+      stardustAmount:
+        min: 1
+        max: 2
+      guaranteedBuffs:
+        - name: "CAPACITY_MULTIPLIER"
+          min: 0.75
+          max: 0.75
+      possibleBuffs:
+        - name: "POLLEN"
+          min: -0.1
+          max: 0.25
+        - name: "WHITE_POLLEN"
+          min: -0.3
+          max: 0.7
+        - name: "RED_POLLEN"
+          min: -0.3
+          max: 0.7
+        - name: "BLUE_POLLEN"
+          min: -0.3
+          max: 0.7
+        - name: "BEE_POLLEN"
+          min: -0.3
+          max: 0.7
+        - name: "INSTANT_CONVERSION"
+          min: -0.08
+          max: 0.15
+        - name: "BEE_ABILITY_RATE"
+          min: -0.06
+          max: 0.12
+        - name: "CRITICAL_CHANCE"
+          min: -0.06
+          max: 0.12
+
+    - name: "diamond-star-amulet"
+      type: "STAR"
+      buffsAmount: 5
+      stardustAmount:
+        min: 1
+        max: 3
+      guaranteedBuffs:
+        - name: "CAPACITY_MULTIPLIER"
+          min: 0.75
+          max: 0.75
+      possibleBuffs:
+        - name: "POLLEN"
+          min: -0.15
+          max: 0.3
+        - name: "WHITE_POLLEN"
+          min: -0.5
+          max: 0.8
+        - name: "RED_POLLEN"
+          min: -0.5
+          max: 0.8
+        - name: "BLUE_POLLEN"
+          min: -0.5
+          max: 0.8
+        - name: "BEE_POLLEN"
+          min: -0.5
+          max: 0.8
+        - name: "INSTANT_CONVERSION"
+          min: -0.12
+          max: 0.2
+        - name: "BEE_ABILITY_RATE"
+          min: -0.08
+          max: 0.15
+        - name: "CRITICAL_CHANCE"
+          min: -0.08
+          max: 0.15
+
+    - name: "emerald-star-amulet"
+      type: "STAR"
+      buffsAmount: 6
+      stardustAmount:
+        min: 2
+        max: 3
+      guaranteedBuffs:
+        - name: "CAPACITY_MULTIPLIER"
+          min: 0.75
+          max: 0.75
+      possibleBuffs:
+        - name: "POLLEN"
+          min: -0.2
+          max: 0.4
+        - name: "WHITE_POLLEN"
+          min: -0.6
+          max: 0.9
+        - name: "RED_POLLEN"
+          min: -0.6
+          max: 0.9
+        - name: "BLUE_POLLEN"
+          min: -0.6
+          max: 0.9
+        - name: "BEE_POLLEN"
+          min: -0.6
+          max: 0.9
+        - name: "INSTANT_CONVERSION"
+          min: -0.15
+          max: 0.24
+        - name: "BEE_ABILITY_RATE"
+          min: -0.1
+          max: 0.18
+        - name: "CRITICAL_CHANCE"
+          min: -0.1
+          max: 0.18
