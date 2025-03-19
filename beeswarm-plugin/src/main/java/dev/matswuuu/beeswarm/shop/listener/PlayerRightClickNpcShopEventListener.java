@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.listener.shop;
+package dev.matswuuu.beeswarm.shop.listener;
 
 import dev.matswuuu.beeswarm.event.user.shop.UserPreOpenShopEvent;
 import dev.matswuuu.beeswarm.shop.ShopService;

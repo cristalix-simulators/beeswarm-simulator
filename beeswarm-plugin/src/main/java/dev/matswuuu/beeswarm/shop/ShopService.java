@@ -6,6 +6,8 @@ import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
+import dev.matswuuu.beeswarm.shop.configuration.Shop;
+import dev.matswuuu.beeswarm.shop.configuration.product.AbstractProduct;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.message.MessageUtil;
@@ -32,19 +34,19 @@ public class ShopService {
 
     ItemService itemService;
     UserRepository userRepository;
-    Map<String, AbstractShop> shops;
+    Map<String, Shop> shops;
 
     @SuppressWarnings("unchecked")
-    public <T extends AbstractShop> T getShop(String shopName, Class<T> shopClass) {
+    public <T extends Shop> T getShop(String shopName, Class<T> shopClass) {
         return (T) shops.get(shopName);
     }
 
-    public AbstractShop getShop(String shopName) {
-        return getShop(shopName, AbstractShop.class);
+    public Shop getShop(String shopName) {
+        return getShop(shopName, Shop.class);
     }
 
     @SuppressWarnings("unchecked")
-    public <T extends AbstractShop> Collection<T> getShops(Class<T> shopClass) {
+    public <T extends Shop> Collection<T> getShops(Class<T> shopClass) {
         return (Collection<T>) shops.values().stream()
                 .filter(shopClass::isInstance)
                 .toList();
@@ -56,7 +58,7 @@ public class ShopService {
         new UserBuyShopItemEvent<>(user, getShop(shopName), itemName, amount).callEvent();
     }
 
-    public boolean validateLimitNotReached(User user, AbstractShopItemData itemData) {
+    public boolean validateLimitNotReached(User user, AbstractProduct itemData) {
         var itemName = itemData.getItemName();
         var userLimitedItems = user.getLimitedItemsPurchased();
         if (userLimitedItems.containsKey(itemName) &&
@@ -68,7 +70,7 @@ public class ShopService {
         return true;
     }
 
-    public boolean validateEnoughHoney(User user, AbstractShopItemData itemData,
+    public boolean validateEnoughHoney(User user, AbstractProduct itemData,
                                        long amount) {
         if (user.getHoney() < itemData.getHoneyPrice() * amount) {
             MessageUtil.sendMessage(user, I18N.BEESWARM_SHOP_NOTENOUGHHONEY);
@@ -78,7 +80,7 @@ public class ShopService {
         }
     }
 
-    public boolean validateEnoughItems(User user, AbstractShopItemData itemData,
+    public boolean validateEnoughItems(User user, AbstractProduct itemData,
                                        long amount) {
         var userItems = user.getItems();
         var isEnoughItems = itemData.getItemPrice().entrySet().stream()

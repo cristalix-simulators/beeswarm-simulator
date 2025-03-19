@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.configuration.shop;
+package dev.matswuuu.beeswarm.shop.configuration;
 
 import org.bukkit.Location;
 import ru.cristalix.wada.util.Color;

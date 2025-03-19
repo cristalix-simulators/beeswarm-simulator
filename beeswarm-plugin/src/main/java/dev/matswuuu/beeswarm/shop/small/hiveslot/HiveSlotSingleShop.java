@@ -1,20 +1,17 @@
-package dev.matswuuu.beeswarm.shop.small;
+package dev.matswuuu.beeswarm.shop.small.hiveslot;
 
-import dev.matswuuu.beeswarm.shop.AbstractShopItemData;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
 
-import java.util.List;
-
 @Jacksonized
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class SmallShopItemData extends AbstractShopItemData {
+public class HiveSlotSingleShop extends AbstractSingleShop<SingleProduct> {
 
-    List<Long> amounts;
+    long[] prices;
 
 }

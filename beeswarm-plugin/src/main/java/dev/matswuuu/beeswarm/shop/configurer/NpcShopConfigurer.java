@@ -1,7 +1,8 @@
-package dev.matswuuu.beeswarm.configurer.shop;
+package dev.matswuuu.beeswarm.shop.configurer;
 
-import dev.matswuuu.beeswarm.configuration.shop.ZoneShop;
-import dev.matswuuu.beeswarm.shop.AbstractShop;
+import dev.matswuuu.beeswarm.shop.configuration.NpcShop;
+import dev.matswuuu.beeswarm.shop.configuration.Shop;
+import dev.matswuuu.beeswarm.shop.configuration.ZoneShop;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -11,14 +12,14 @@ import ru.cristalix.wada.Wada;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class ZoneShopConfigurer<T extends AbstractShop & ZoneShop>
+public class NpcShopConfigurer<T extends Shop & NpcShop>
         implements ShopConfigurer<T> {
 
     Wada wada;
 
     @Override
-    public boolean supports(AbstractShop shop) {
-        return shop instanceof ZoneShop;
+    public boolean supports(Shop shop) {
+        return shop instanceof NpcShop;
     }
 
     @Override
@@ -33,7 +34,7 @@ public class ZoneShopConfigurer<T extends AbstractShop & ZoneShop>
                 .size(size)
                 .color(color)
                 .onCollisionStateChange((player, state) -> {
-                    
+
                 })
                 .build();
         zoneManager.addZone(zone);

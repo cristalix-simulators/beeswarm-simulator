@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.event.user.shop.small;
 
 import dev.matswuuu.beeswarm.event.user.shop.UserShopEvent;
-import dev.matswuuu.beeswarm.shop.small.AbstractSmallShop;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -17,7 +16,7 @@ import java.util.Map;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class UserRequestSmallShopLoadEvent<T extends AbstractSmallShop<?>> extends UserShopEvent<T> implements Cancellable {
+public class UserRequestSmallShopLoadEvent<T extends AbstractSingleShop<?>> extends UserShopEvent<T> implements Cancellable {
 
     public static final HandlerList handlers = new HandlerList();
 

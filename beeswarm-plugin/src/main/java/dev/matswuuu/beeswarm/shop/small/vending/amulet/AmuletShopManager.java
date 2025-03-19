@@ -5,7 +5,6 @@ import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
 import dev.matswuuu.beeswarm.service.amulet.AmuletService;
 import dev.matswuuu.beeswarm.shop.ShopService;
-import dev.matswuuu.beeswarm.shop.small.SmallShopItemData;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -31,7 +30,7 @@ public class AmuletShopManager {
 
         var user = event.getGamePlayer();
         var shop = event.getShop();
-        var itemData = (SmallShopItemData) shop.getItemData();
+        var itemData = (SingleProduct) shop.getItemData();
         var userLimitedItems = user.getLimitedItemsPurchased();
         var itemName = itemData.getItemName();
 

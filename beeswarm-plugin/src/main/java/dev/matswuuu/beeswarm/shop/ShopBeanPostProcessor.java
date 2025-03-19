@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.shop;
 
+import dev.matswuuu.beeswarm.shop.configuration.Shop;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -18,7 +19,7 @@ import java.util.Map;
 @RequiredArgsConstructor(onConstructor_ = {@Autowired, @Lazy})
 public class ShopBeanPostProcessor implements BeanPostProcessor {
 
-    Map<String, AbstractShop> shops;
+    Map<String, Shop> shops;
 
     @SuppressWarnings({"rawtypes", "unchecked"})
     public Object postProcessAfterInitialization(@NotNull Object bean,

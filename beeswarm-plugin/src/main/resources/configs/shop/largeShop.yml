@@ -1,7 +1,7 @@
 shop:
   list:
     - name: "ticket-shop"
-      class: "dev.matswuuu.beeswarm.shop.large.LargeShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.LargeShop"
       items:
         - itemName: "gold-egg"
           limit: -1
@@ -18,7 +18,7 @@ shop:
           itemPrice:
             ticket: 500
     - name: "noob-shop"
-      class: "dev.matswuuu.beeswarm.shop.large.LargeShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.LargeShop"
       items:
         # tools
         - itemName: "scooper"
@@ -58,7 +58,7 @@ shop:
             pineapple: 5
             moon-charm: 1
     - name: "pro-shop"
-      class: "dev.matswuuu.beeswarm.shop.large.LargeShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.LargeShop"
       items:
         # tools
         - itemName: "super-scooper"
@@ -101,7 +101,7 @@ shop:
             pineapple: 100
             moon-charm: 5
     - name: "top-shop"
-      class: "dev.matswuuu.beeswarm.shop.large.LargeShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.LargeShop"
       items:
         # tools
         - itemName: "porcelain-dipper"
@@ -131,7 +131,7 @@ shop:
             glue: 3
             glitter: 1
     - name: "blue-shop"
-      class: "dev.matswuuu.beeswarm.shop.large.LargeShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.LargeShop"
       items:
         # tools
         - itemName: "bubble-wand"
@@ -155,7 +155,7 @@ shop:
             glitter: 100
             diamond-egg: 1
     - name: "red-shop"
-      class: "dev.matswuuu.beeswarm.shop.large.LargeShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.LargeShop"
       items:
         # tools
         - itemName: "scythe"
@@ -179,7 +179,7 @@ shop:
             enzyme: 150
             glue: 100
     - name: "badge-shop"
-      class: "dev.matswuuu.beeswarm.shop.large.LargeShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.LargeShop"
       items:
         # belts
         - itemName: "honey-combelt"
@@ -197,7 +197,7 @@ shop:
             enzyme: 25
             gold-egg: 1
     - name: "sprinkler-shop"
-      class: "dev.matswuuu.beeswarm.shop.large.LargeShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.LargeShop"
       items:
         # sprinklers
         - itemName: "basic-sprinkler"
@@ -211,7 +211,7 @@ shop:
         - itemName: "emerald-sprinkler"
           honeyPrice: 55555555555
     - name: "gummy-shop"
-      class: "dev.matswuuu.beeswarm.shop.large.LargeShop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.LargeShop"
       items:
         # boots
         - itemName: "gummy-boots"

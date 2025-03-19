@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.shop.UserPreOpenShopEvent;
 import dev.matswuuu.beeswarm.event.user.shop.UserRequestShopItemUpdateEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
-import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.shop.ShopService;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -27,7 +26,7 @@ public class SmallShopManager {
     ShopService shopService;
 
     @GenericEventHandler
-    public void onUserPreOpenShop(UserPreOpenShopEvent<AbstractSmallShop<?>> event) {
+    public void onUserPreOpenShop(UserPreOpenShopEvent<AbstractSingleShop<?>> event) {
         var user = event.getGamePlayer();
         var shop = event.getShop();
 
@@ -39,12 +38,12 @@ public class SmallShopManager {
 
     @MessageHandler(ModTransferChannel.SMALL_SHOP_REQUEST_LOAD)
     public void onUserRequestSmallShopLoad(@Sender User user, String shopName) {
-        var shop = shopService.getShop(shopName, AbstractSmallShop.class);
+        var shop = shopService.getShop(shopName, AbstractSingleShop.class);
         new UserRequestSmallShopLoadEvent<>(user, shop).callEvent();
     }
 
     @GenericEventHandler(priority = EventPriority.MONITOR)
-    public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<AbstractSmallShop<?>> event) {
+    public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<AbstractSingleShop<?>> event) {
         var shop = event.getShop();
         var itemData = shop.getItemData();
 
@@ -77,7 +76,7 @@ public class SmallShopManager {
     }
 
     @GenericEventHandler(priority = EventPriority.MONITOR)
-    public void onUserRequestUpdateItem(UserRequestShopItemUpdateEvent<AbstractSmallShop<?>> event) {
+    public void onUserRequestUpdateItem(UserRequestShopItemUpdateEvent<AbstractSingleShop<?>> event) {
         var user = event.getGamePlayer();
         var userItems = user.getItems();
         var shop = event.getShop();

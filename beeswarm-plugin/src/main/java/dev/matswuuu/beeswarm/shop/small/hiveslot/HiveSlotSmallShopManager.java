@@ -53,13 +53,13 @@ public class HiveSlotSmallShopManager {
         }
     }
 
-    private long getPrice(User user, HiveSlotSmallShop shop) {
+    private long getPrice(User user, HiveSlotSingleShop shop) {
         var index = user.getBees().size() - 25;
         return index == 25 ? -1 : shop.getPrices()[index];
     }
 
     @GenericEventHandler
-    public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<HiveSlotSmallShop> event) {
+    public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<HiveSlotSingleShop> event) {
         event.setCancelled(true);
 
         var user = event.getGamePlayer();
@@ -81,12 +81,12 @@ public class HiveSlotSmallShopManager {
     }
 
     @GenericEventHandler
-    public void onUserRequestShopItemUpdate(UserRequestShopItemUpdateEvent<HiveSlotSmallShop> event) {
+    public void onUserRequestShopItemUpdate(UserRequestShopItemUpdateEvent<HiveSlotSingleShop> event) {
         event.setHoneyPrice(getPrice(event.getGamePlayer(), event.getShop()));
     }
 
     @GenericEventHandler
-    public void onUserBuyShopItem(UserBuyShopItemEvent<HiveSlotSmallShop> event) {
+    public void onUserBuyShopItem(UserBuyShopItemEvent<HiveSlotSingleShop> event) {
         event.setCancelled(true);
 
         var user = event.getGamePlayer();

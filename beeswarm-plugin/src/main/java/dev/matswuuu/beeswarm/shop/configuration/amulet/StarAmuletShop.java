@@ -1,9 +1,7 @@
-package dev.matswuuu.beeswarm.configuration.shop.amulet;
+package dev.matswuuu.beeswarm.shop.configuration.amulet;
 
-import dev.matswuuu.beeswarm.configuration.shop.ZoneShop;
-import dev.matswuuu.beeswarm.shop.AbstractShopItemData;
+import dev.matswuuu.beeswarm.shop.configuration.ZoneShop;
 import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import org.bukkit.Location;
@@ -17,6 +15,8 @@ public class StarAmuletShop extends AmuletShop implements ZoneShop {
     double size;
     String color;
 
+    int giftedBees;
+
     @Override
     public Location getLocation() {
         return location;
@@ -29,12 +29,8 @@ public class StarAmuletShop extends AmuletShop implements ZoneShop {
 
     @Override
     public Color getColor() {
-        return Color.getByName(color);
-    }
-
-    @Override
-    public AbstractShopItemData getItem(String itemName) {
-        return null;
+        var color = Color.getByName(this.color);
+        return color == null ? new Color(this.color) : color;
     }
 
 }

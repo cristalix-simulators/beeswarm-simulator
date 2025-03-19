@@ -49,17 +49,7 @@ shop:
           stinger: 250
         amounts:
           - 1
-    - name: "moon-am-shop"
-      class: "dev.matswuuu.beeswarm.shop.small.vending.amulet.AmuletShop"
-      size: [ 3.01, 5, 3.01 ]
-      yaw: 180
-      itemData:
-        itemName: "moon-amulet"
-        limit: -1
-        itemPrice:
-          moon-charm: 100
-        amounts:
-          - 1
+
     - name: "jelly-shop"
       class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
       size: [ 3.01, 5, 3.01 ]
@@ -151,29 +141,66 @@ shop:
           - 10
           - 100
           - 500
-#      staramulet:
-#        - name: starbronze
-#          localizedName: beeswarm.item.amulet.starbronze.localizedname
-#          amulet: star_bronze
-#          honeyCost: 25000000
-#          giftedRequired: 5
-#        - name: starsilver
-#          localizedName: beeswarm.item.amulet.starsilver.localizedname
-#          amulet: star_silver
-#          honeyCost: 50000000
-#          giftedRequired: 10
-#        - name: stargold
-#          localizedName: beeswarm.item.amulet.stargold.localizedname
-#          amulet: star_gold
-#          honeyCost: 250000000
-#          giftedRequired: 20
-#        - name: stardiamond
-#          localizedName: beeswarm.item.amulet.stardiamond.localizedname
-#          amulet: star_diamond
-#          honeyCost: 1000000000
-#          giftedRequired: 30
-#        - name: staremerald
-#          localizedName: beeswarm.item.amulet.staremerald.localizedname
-#          amulet: star_emerald
-#          honeyCost: 10000000000
-#          giftedRequired: 40
+
+    # amulet
+    - name: "moon-am-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.amulet.AmuletShop"
+      size: [ 3.01, 5, 3.01 ]
+      yaw: 180
+      itemData:
+        itemName: "moon-amulet"
+        limit: -1
+        itemPrice:
+          moon-charm: 100
+        amounts:
+          - 1
+    - name: "bronze-s-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.amulet.AmuletShop"
+      size: 4.5
+      color: "#CD7F32"
+      itemData:
+        itemName: "bronze-star-amulet"
+        limit: -1
+        honeyPrice: 1
+        amounts:
+          - 1
+    - name: "silver-s-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.amulet.AmuletShop"
+      size: 4.5
+      color: "#C0C0C0"
+      itemData:
+        itemName: "silver-star-amulet"
+        limit: -1
+        honeyPrice: 2
+        amounts:
+          - 1
+    - name: "gold-s-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.amulet.AmuletShop"
+      size: 4.5
+      color: "#FFD700"
+      itemData:
+        itemName: "gold-star-amulet"
+        limit: -1
+        honeyPrice: 2
+        amounts:
+          - 1
+    - name: "diamond-s-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.amulet.AmuletShop"
+      size: 4.5
+      color: "#B9F2FF"
+      itemData:
+        itemName: "diamond-star-amulet"
+        limit: -1
+        honeyPrice: 2
+        amounts:
+          - 1
+    - name: "emerald-s-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.amulet.AmuletShop"
+      size: 4.5
+      color: "#50C878"
+      itemData:
+        itemName: "emerald-star-amulet"
+        limit: -1
+        honeyPrice: 2
+        amounts:
+          - 1

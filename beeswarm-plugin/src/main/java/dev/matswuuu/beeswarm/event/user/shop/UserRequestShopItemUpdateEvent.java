@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.event.user.shop;
 
-import dev.matswuuu.beeswarm.shop.AbstractShop;
+import dev.matswuuu.beeswarm.shop.configuration.Shop;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -11,7 +11,7 @@ import org.bukkit.event.HandlerList;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class UserRequestShopItemUpdateEvent<T extends AbstractShop> extends UserShopEvent<T> {
+public class UserRequestShopItemUpdateEvent<T extends Shop> extends UserShopEvent<T> {
 
     public static final HandlerList handlers = new HandlerList();
 
