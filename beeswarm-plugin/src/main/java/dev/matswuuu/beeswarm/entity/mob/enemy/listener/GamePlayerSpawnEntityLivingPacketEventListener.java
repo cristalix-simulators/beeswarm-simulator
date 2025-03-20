@@ -16,7 +16,7 @@ import java.util.ArrayList;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class PlayerRegisterPacketHandlerListener {
+public class GamePlayerSpawnEntityLivingPacketEventListener {
 
     EventMobManager eventMobManager;
 

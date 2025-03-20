@@ -10,7 +10,7 @@ import lombok.experimental.SuperBuilder;
 public abstract class AbstractArmorStandEntity<T extends AbstractArmorStandEntity<T>> extends AbstractEntity<T, EntityArmorStand> {
 
     @Override
-    protected int getEntityId() {
+    protected int getEntityTypeId() {
         return EntityProvider.ARMOR_STAND;
     }
 

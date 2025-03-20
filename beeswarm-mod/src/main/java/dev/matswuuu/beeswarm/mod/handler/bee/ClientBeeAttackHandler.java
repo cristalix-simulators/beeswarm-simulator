@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.beeswarm.mod.utils.RandomUtils;
 import dev.matswuuu.beeswarm.util.V3;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
@@ -57,15 +58,15 @@ public class ClientBeeAttackHandler extends BeeAttackHandler {
         val beesSize = beeService.getBees().size();
         val yawBee = (yaw + 205 - (25 * beesSize) + 50 * beeIndex) % 360;
 
-        val bb = mobEntity.getEntityBoundingBox();
-        val radius = Math.abs(bb.getMaxX() - bb.getMinX());
+        val boundingBox = targetMob.getBoundingBox();
+        val radius = Math.abs(boundingBox.getMaxX() - boundingBox.getMinX());
         val multiplier = Math.max(0.8, radius / 1.4);
 
         val radians = Math.toRadians(yawBee);
         val sideOffset = new V3(-Math.sin(radians), 0, Math.cos(radians))
                 .multiply(multiplier + RandomUtils.nextDouble(0, 0.2));
         val currentX = x + sideOffset.getX();
-        val currentY = bb.getMinY() + mobEntity.getEyeHeight();
+        val currentY = boundingBox.getMinY();
         val currentZ = z + sideOffset.getZ();
         return new V3(currentX, currentY, currentZ);
     }

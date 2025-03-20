@@ -17,8 +17,6 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class AreaMobManager {
 
-    EnemyMobManager enemyMobManager;
-
     @GenericEventHandler
     public void onEnemyMobSpawn(EnemyMobSpawnEvent<AreaMob> event) {
         var user = event.getGamePlayer();
@@ -28,7 +26,6 @@ public class AreaMobManager {
 
         entity.setTarget(player);
         user.getTargetMobs().add(mob);
-        ModTransferManager.get().send(ModTransferChannel.MOB_AREA_CREATE, user, mob);
     }
 
     @GenericEventHandler

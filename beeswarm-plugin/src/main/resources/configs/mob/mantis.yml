@@ -1,0 +1,143 @@
+mob:
+  enemy:
+    - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
+      name: mantis%1
+      modelPath: "bedrock/entity/mantis.zip"
+      scale: 1.5
+      level: 4
+      maxHealth: 165
+      damage: 20
+      speed: 0.3
+      width: 0.6
+      height: 2.3
+      respawnCooldown: 1200
+      honeyReward: 250
+      battlePoints: 5
+      spawnArea: pineapple
+      itemReward:
+        - min: 1
+          max: 3
+          probability: 40
+          itemName: sunflower-seed
+        - min: 1
+          max: 7
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: blue-extract
+        - min: 1
+          max: 3
+          probability: 40
+          itemName: blueberry
+        - min: 1
+          max: 1
+          probability: 1
+          itemName: stinger
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magic-bean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal-jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+    - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
+      name: mantis%2
+      modelPath: "bedrock/entity/mantis.zip"
+      scale: 1.5
+      level: 5
+      maxHealth: 165
+      damage: 20
+      speed: 0.3
+      width: 0.6
+      height: 2.3
+      respawnCooldown: 1200
+      honeyReward: 250
+      battlePoints: 5
+      spawnArea: pinetree
+      itemReward:
+        - min: 1
+          max: 3
+          probability: 40
+          itemName: sunflower-seed
+        - min: 1
+          max: 7
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: blue-extract
+        - min: 1
+          max: 3
+          probability: 40
+          itemName: blueberry
+        - min: 1
+          max: 1
+          probability: 1
+          itemName: stinger
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magic-bean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal-jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+    - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
+      name: mantis%3
+      modelPath: "bedrock/entity/mantis.zip"
+      scale: 1.5
+      level: 6
+      maxHealth: 165
+      damage: 20
+      speed: 0.3
+      width: 0.6
+      height: 2.3
+      respawnCooldown: 1200
+      honeyReward: 250
+      battlePoints: 5
+      spawnArea: pinetree
+      itemReward:
+        - min: 1
+          max: 3
+          probability: 40
+          itemName: sunflower-seed
+        - min: 1
+          max: 7
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: blue-extract
+        - min: 1
+          max: 3
+          probability: 40
+          itemName: blueberry
+        - min: 1
+          max: 1
+          probability: 1
+          itemName: stinger
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magic-bean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal-jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops

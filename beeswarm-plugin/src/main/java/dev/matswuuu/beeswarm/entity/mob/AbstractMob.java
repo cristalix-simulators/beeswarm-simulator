@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.entity.WorldEntity;
 import dev.matswuuu.sprukkit.library.util.WorldUtil;
+import dev.matswuuu.sprukkit.library.util.boundingbox.BoundingBox;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -24,10 +25,8 @@ public abstract class AbstractMob<T extends Entity> implements WorldEntity<T> {
 
     @Builder.Default
     int entityTypeId = EntityType.ARMOR_STAND.typeId;
-    String modelPath;
     UUID uuid = UUID.randomUUID();
     String name;
-    String description;
     double speed;
     float width;
     float height;

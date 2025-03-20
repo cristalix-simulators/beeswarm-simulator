@@ -1,12 +1,16 @@
 package dev.matswuuu.beeswarm.mod.data.entity;
 
-import dev.matswuuu.beeswarm.mod.element.entity.enemy.HealthBar;
+import dev.matswuuu.beeswarm.NBTKey;
+import dev.matswuuu.beeswarm.mod.element.entity.enemy.InfoTag;
 import dev.xdark.clientapi.entity.*;
+import dev.xdark.clientapi.math.AxisAlignedBB;
+import javafx.geometry.BoundingBox;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
+import lombok.var;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.model.WorldBedrockModel;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
@@ -27,39 +31,41 @@ public class BedrockEntity extends WorldBedrockModel implements ClientEntity {
 
     @Getter
     Entity entity;
-    HealthBar healthBar;
-
-    @NonFinal
-    String currentAnimation = "idle";
+    InfoTag infoTag;
+    AxisAlignedBB boundingBox;
 
     public BedrockEntity(EntityLivingBase entity) {
         super(entity.getCustomNbt().getString("bss-model"));
         this.entity = entity;
+        this.infoTag = new InfoTag(this);
+        this.animation = "idle";
 
         entity.setRenderingEntity(HIDDEN_ENTITY);
 
         val nbt = entity.getCustomNbt();
 
-        if (nbt.hasKey("health-bar")) {
-            healthBar = new HealthBar(entity);
-            WorldContext.add(healthBar);
-        } else {
-            healthBar = null;
+        if (nbt.hasKey(NBTKey.SCALE)) {
+            val scale = nbt.getDouble(NBTKey.SCALE);
+            setScale(scale);
         }
 
-        if (nbt.hasKey("scale")) {
-            val scale = nbt.getDouble("scale");
-            setScale(scale);
-
-//            val entityScale = scale * 0.34;
-//            entity.scale(entityScale, entityScale, entityScale);
+        if (nbt.hasKey(NBTKey.BOUNDING_BOX_X_MIN)) {
+            val minX = nbt.getDouble(NBTKey.BOUNDING_BOX_X_MIN);
+            val minY = nbt.getDouble(NBTKey.BOUNDING_BOX_Y_MIN);
+            val minZ = nbt.getDouble(NBTKey.BOUNDING_BOX_Z_MIN);
+            val maxX = nbt.getDouble(NBTKey.BOUNDING_BOX_X_MAX);
+            val maxY = nbt.getDouble(NBTKey.BOUNDING_BOX_Y_MAX);
+            val maxZ = nbt.getDouble(NBTKey.BOUNDING_BOX_Z_MAX);
+            boundingBox = AxisAlignedBB.of(minX, minY, minZ, maxX, maxY, maxZ);
+        } else {
+            boundingBox = null;
         }
 
         setWorldRenderDistance(-1);
         setFrustumCulling(false);
         setOrigin(new V3(0.5, 0, 0.5));
 
-        WorldContext.add(this);
+        WorldContext.add(this, infoTag);
     }
 
     private double interpolate(double current, double last) {
@@ -78,11 +84,10 @@ public class BedrockEntity extends WorldBedrockModel implements ClientEntity {
         });
         registerEvent(PreTickEvent.class, event -> {
             val nbt = entity.getCustomNbt();
-            if (!nbt.hasKey("bss-animation")) return;
+            if (!nbt.hasKey(NBTKey.ANIMATION)) return;
 
-            val animation = nbt.getString("bss-animation");
-            if (!animation.equals(currentAnimation)) {
-                currentAnimation = animation;
+            val animation = nbt.getString(NBTKey.ANIMATION);
+            if (!animation.equals(this.animation)) {
                 setAnimation(animation);
             }
         });
@@ -90,7 +95,26 @@ public class BedrockEntity extends WorldBedrockModel implements ClientEntity {
 
     @Override
     public void remove() {
-        WorldContext.remove(this, healthBar);
+        WorldContext.remove(this, infoTag);
+    }
+
+    @Override
+    public AxisAlignedBB getBoundingBox() {
+        var entityBB = entity.getEntityBoundingBox();
+        if (boundingBox == null) {
+            return entityBB;
+        } else {
+            val entityX = entity.getX();
+            val entityY = entity.getY();
+            val entityZ = entity.getZ();
+            val minX = boundingBox.getMinX() + entityX;
+            val minY = boundingBox.getMinY() + entityY;
+            val minZ = boundingBox.getMinZ() + entityZ;
+            val maxX = boundingBox.getMaxX() + entityX;
+            val maxY = boundingBox.getMaxY() + entityY;
+            val maxZ = boundingBox.getMaxZ() + entityZ;
+            return AxisAlignedBB.of(minX, minY, minZ, maxX, maxY, maxZ);
+        }
     }
 
 }

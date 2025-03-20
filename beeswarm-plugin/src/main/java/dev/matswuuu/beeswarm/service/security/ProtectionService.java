@@ -22,17 +22,14 @@ public class ProtectionService {
     Collection<ProtectionProvider> protectionProviders;
 
     public boolean isAllowed(User gamePlayer, Protected protectedObject) {
-        var allowed = true;
-
         for (var provider : protectionProviders) {
             if (!provider.supports(protectedObject)) continue;
 
             var result = provider.getResult(gamePlayer, protectedObject);
-            allowed = result != ProtectionResult.DENIED;
-            break;
+            if (result == ProtectionResult.DENIED) return false;
         }
 
-        return allowed;
+        return true;
     }
 
 }

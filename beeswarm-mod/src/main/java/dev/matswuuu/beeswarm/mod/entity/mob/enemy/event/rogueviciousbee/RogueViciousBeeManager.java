@@ -50,10 +50,10 @@ public class RogueViciousBeeManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel(
-                ModTransferChannel.SPAWN_ROGUE_VICIOUS_BEE_CIRCLES,
-                this::spawnCircles
-        );
+//        modTransferManager.registerChannel(
+//                ModTransferChannel.SPAWN_ROGUE_VICIOUS_BEE_CIRCLES,
+//                this::spawnCircles
+//        );
     }
 
     private void spawnCircles(AdvancedByteBuf data) {

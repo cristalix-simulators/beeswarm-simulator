@@ -1,0 +1,11 @@
+beeswarm:
+  chat:
+    amulet:
+      got-stardust:
+        1: "§aВы получили %s§6§lзвездную пыль §rвместе с амулетом!"
+        2: "§aВы получили %s§6§lзвездной пыли §rвместе с амулетом!"
+
+      upgrade:
+         amulet-upgraded: "§a%a§r был улучшен до §a%s§r уровня!"
+      history:
+         amulet-restored: "§a%a§r был восстановлен!"

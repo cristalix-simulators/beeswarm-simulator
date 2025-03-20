@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.entity.mob.enemy.ant.lawnmower;
+package dev.matswuuu.beeswarm.entity.pathfinder;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;

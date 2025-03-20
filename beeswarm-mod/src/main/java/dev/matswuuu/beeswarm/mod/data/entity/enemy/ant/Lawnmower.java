@@ -22,7 +22,7 @@ public class Lawnmower extends AbstractArmorStandEntity<Lawnmower> {
     public void create() {
         val entityProvider = Enginex.getClientApi().entityProvider();
         val world = Enginex.getWorld();
-        entity = (EntityArmorStand) entityProvider.newEntity(getEntityId(), world);
+        entity = (EntityArmorStand) entityProvider.newEntity(getEntityTypeId(), world);
         entity.setSmall(true);
         entity.setNoGravity(false);
         entity.setEntityId((int) (-Math.random() * 100_000));

@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.mod.nametag;
 
-import dev.matswuuu.beeswarm.mod.entity.EntityManager;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
 
 import dev.matswuuu.sprukkit.mod.event.EventManager;
@@ -24,7 +23,6 @@ import java.util.concurrent.TimeUnit;
 public class NameTagManager implements Manager {
 
     Map<UUID, CarvedRectangle> nameTags = new HashMap<>();
-    EntityManager entityManager;
 
     private void onWorldChange(WorldChangeEvent event) {
         for (val nameTag : nameTags.values())

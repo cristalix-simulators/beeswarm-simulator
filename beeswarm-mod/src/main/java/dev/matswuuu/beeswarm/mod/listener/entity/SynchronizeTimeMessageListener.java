@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.entity;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.entity.EntityManager;
 
 import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -13,11 +12,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 
 @Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class SynchronizeTimeMessageListener implements MessageListener<Long> {
-
-    EntityManager entityManager;
 
     @Override
     public Class<Long> getObjectType() {

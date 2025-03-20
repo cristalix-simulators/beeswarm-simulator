@@ -1,10 +1,12 @@
 package dev.matswuuu.beeswarm.mod.entity;
 
+import dev.matswuuu.beeswarm.mod.data.entity.ClientEntity;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
 import dev.matswuuu.sprukkit.mod.util.Location;
 import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.item.Item;
 import dev.xdark.clientapi.item.ItemStack;
+import dev.xdark.clientapi.nbt.NBTTagCompound;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
@@ -19,7 +21,7 @@ import java.util.*;
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
 @AllArgsConstructor
-public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends Entity> {
+public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends Entity> implements ClientEntity {
 
     public static final ItemStack NULL = ItemStack.of(Item.of(0), 1, 0);
 
@@ -42,7 +44,7 @@ public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends E
     @Setter(AccessLevel.NONE)
     boolean alive;
 
-    protected abstract int getEntityId();
+    protected abstract int getEntityTypeId();
 
     public abstract ItemStack getTexture();
 
@@ -54,7 +56,7 @@ public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends E
         if (entity != null) world.removeEntity(entity);
 
         val entityProvider = Enginex.getClientApi().entityProvider();
-        entity = (E) entityProvider.newEntity(getEntityId(), world);
+        entity = (E) entityProvider.newEntity(getEntityTypeId(), world);
         entity.setNoGravity(false);
         entity.setUniqueId(uuid);
         entity.setEntityId((int) (-Math.random() * 100_000));
@@ -88,6 +90,7 @@ public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends E
         return setScale(scale, scale, scale);
     }
 
+    @Override
     public Location getLocation() {
         return location == null ? new Location(EntityUtil.getEntityV3(entity)) : location;
     }
@@ -102,6 +105,11 @@ public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends E
         return genericThis;
     }
 
+    public NBTTagCompound getNbt() {
+        return entity == null ? NBTTagCompound.of() : entity.getCustomNbt();
+    }
+
+    @Override
     public void remove() {
         entity.teleport(0, 0, 0);
         Enginex.getWorld().removeEntity(entity);

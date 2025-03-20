@@ -49,8 +49,8 @@ public class SpikeSpawnerTask implements Runnable {
                 spikes.add(spike);
             }
 
-            ModTransferManager.get().sendAll(
-                    ModTransferChannel.SPAWN_ROGUE_VICIOUS_BEE_CIRCLES, world, args.toArray());
+//            ModTransferManager.get().sendAll(
+//                    ModTransferChannel.SPAWN_ROGUE_VICIOUS_BEE_CIRCLES, world, args.toArray());
 
             tick = 0;
             return;

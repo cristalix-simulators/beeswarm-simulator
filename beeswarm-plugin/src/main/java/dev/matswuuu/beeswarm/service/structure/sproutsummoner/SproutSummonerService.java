@@ -13,6 +13,7 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import dev.matswuuu.sprukkit.library.game.player.GamePlayer;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
@@ -38,13 +39,13 @@ public class SproutSummonerService {
     SproutService sproutService;
 
     public void summon(User gamePlayer) {
-        var sproutName = RandomUtil.getRandomElement(List.of(
-                SproutName.RARE_SPROUT,
-                SproutName.EPIC_SPROUT,
-                SproutName.LEGENDARY_SPROUT,
-                SproutName.EMERALD_SPROUT,
-                SproutName.GUMMY_SPROUT
-        ));
+        var sproutName = new ProbabilityMap.Builder<String>()
+                .put(0.5, SproutName.RARE_SPROUT)
+                .put(0.3, SproutName.EPIC_SPROUT)
+                .put(0.2, SproutName.LEGENDARY_SPROUT)
+                .put(0.1, SproutName.EMERALD_SPROUT)
+                .put(0.25, SproutName.GUMMY_SPROUT)
+                .build().get();
         var beesAmount = ObjectUtils.countNotNull(gamePlayer.getBees());
         var field = fieldService.getRandomField(Field.FieldColor.ANY, beesAmount);
         sproutService.spawnSprout(sproutName, gamePlayer, field);

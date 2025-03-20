@@ -50,4 +50,8 @@ public class BeeService implements Manager {
         bees.set(bees.indexOf(bee), null);
     }
 
+    public void addTarget(ClientEntity target) {
+        targetMobs.add(target);
+    }
+
 }

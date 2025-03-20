@@ -37,9 +37,9 @@ public class EventMobManager {
         var spawnLocation = event.getSpawnLocation();
         mob.createEntity(spawnLocation);
 
-        I18n.broadcastI18NMessage(event.getSpawnMessage());
-        ModTransferManager.get().sendAll(
-                ModTransferChannel.MOB_EVENT_CREATE, spawnLocation.getWorld(), mob);
+//        I18n.broadcastI18NMessage(event.getSpawnMessage());
+//        ModTransferManager.get().sendAll(
+//                ModTransferChannel.MOB_EVENT_CREATE, spawnLocation.getWorld(), mob);
     }
 
     public EventMob getMob(UUID uuid) {
@@ -49,9 +49,9 @@ public class EventMobManager {
     @GenericEventHandler
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
         var player = event.getPlayer();
-        mobs.values().stream()
-                .filter(mob -> mob.getLocation().getWorld().equals(player.getWorld()))
-                .forEach(mob -> ModTransferManager.get().send(ModTransferChannel.MOB_EVENT_CREATE, player, mob));
+//        mobs.values().stream()
+//                .filter(mob -> mob.getLocation().getWorld().equals(player.getWorld()))
+//                .forEach(mob -> ModTransferManager.get().send(ModTransferChannel.MOB_EVENT_CREATE, player, mob));
     }
 
     @GenericEventHandler
@@ -61,15 +61,15 @@ public class EventMobManager {
                 .filter(m -> m.getField().equals(event.getField()))
                 .toList();
 
-        for (var mob : currentMobs) {
-            if (event.isIntersect()) {
-                user.getTargetMobs().add(mob);
-                ModTransferManager.get().send(ModTransferChannel.TARGET_MOB_ADD, user, mob.getUuid());
-            } else {
-                user.getTargetMobs().remove(mob);
-                ModTransferManager.get().send(ModTransferChannel.TARGET_MOB_REMOVE, user, mob.getUuid());
-            }
-        }
+//        for (var mob : currentMobs) {
+//            if (event.isIntersect()) {
+//                user.getTargetMobs().add(mob);
+//                ModTransferManager.get().send(ModTransferChannel.TARGET_MOB_ADD, user, mob.getUuid());
+//            } else {
+//                user.getTargetMobs().remove(mob);
+//                ModTransferManager.get().send(ModTransferChannel.TARGET_MOB_REMOVE, user, mob.getUuid());
+//            }
+//        }
     }
 
     private void removeMob(EventMob mob) {

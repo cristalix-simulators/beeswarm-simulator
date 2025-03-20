@@ -87,11 +87,7 @@ public class ModTransferChannel {
     public final String MOB_DAMAGE = "bss:mob-damage";
     public final String MOB_RESPAWN_TEXTS_LOAD = "bss:respawn-texts-load";
     public final String MOB_RESPAWN_TEXT_UPDATE = "bss:respawn-text-upd";
-    public final String TARGET_MOB_ADD = "bss:add-target-mob";
-    public final String TARGET_MOB_REMOVE = "bss:remove-target-mob";
-    public final String MOB_AREA_CREATE = "bss:create-area-mob";
-    public final String MOB_EVENT_CREATE = "bss:create-event-mob";
-    public final String SPAWN_ROGUE_VICIOUS_BEE_CIRCLES = "bss:vicious-circles";
+//    public final String SPAWN_ROGUE_VICIOUS_BEE_CIRCLES = "bss:vicious-circles";
 
     public final String ENTITY_SYNCHRONIZE_TIME = "bss:sync-time";
 

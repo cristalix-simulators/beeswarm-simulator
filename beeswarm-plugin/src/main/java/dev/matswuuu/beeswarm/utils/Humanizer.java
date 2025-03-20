@@ -18,6 +18,30 @@ public class Humanizer {
         return new Humanizer().amount(amount);
     }
 
+    private void setKey(String key) {
+        if (key1 == null) key1 = key;
+        if (key2 == null) key2 = key;
+        if (key3 == null) key3 = key;
+    }
+
+    public Humanizer key1(String key) {
+        setKey(key);
+        this.key1 = key;
+        return this;
+    }
+
+    public Humanizer key2(String key) {
+        setKey(key);
+        this.key2 = key;
+        return this;
+    }
+
+    public Humanizer key3(String key) {
+        setKey(key);
+        this.key3 = key;
+        return this;
+    }
+
     public String get() {
         return switch (amount) {
             case 1: yield key1;

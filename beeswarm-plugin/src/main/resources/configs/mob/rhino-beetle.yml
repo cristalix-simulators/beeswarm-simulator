@@ -1,0 +1,222 @@
+mob:
+  enemy:
+    - name: "rhino_beetle%1"
+      class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
+      scale: 1.5
+      modelPath: "bedrock/entity/rhino_beetle.zip"
+      boundingBox: [0, 0, 0, 1, 1.25, 1]
+      level: 1
+      maxHealth: 35
+      damage: 10
+      speed: 0.3
+      width: 0.6
+      height: 2.3
+      respawnCooldown: 600
+      honeyReward: 75
+      battlePoints: 1
+      spawnArea: blueflower
+      itemReward:
+        - min: 1
+          max: 5
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: blue-extract
+        - min: 1
+          max: 3
+          probability: 60
+          itemName: blueberry
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: ticket
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magic-bean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal-jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+    - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
+      name: rhino_beetle%2
+      modelPath: "bedrock/entity/rhino_beetle.zip"
+      boundingBox: [0, 0, 0, 1, 1.25, 1]
+      scale: 1.5
+      level: 2
+      maxHealth: 35
+      damage: 10
+      speed: 0.3
+      width: 0.6
+      height: 2.3
+      respawnCooldown: 600
+      honeyReward: 75
+      battlePoints: 1
+      spawnArea: clover
+      itemReward:
+        - min: 1
+          max: 5
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: blue-extract
+        - min: 1
+          max: 3
+          probability: 60
+          itemName: blueberry
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: ticket
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magic-bean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal-jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+    - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
+      name: rhino_beetle%3
+      modelPath: "bedrock/entity/rhino_beetle.zip"
+      boundingBox: [0, 0, 0, 1, 1.25, 1]
+      scale: 1.5
+      maxHealth: 35
+      damage: 10
+      speed: 0.3
+      width: 0.6
+      height: 2.3
+      respawnCooldown: 600
+      honeyReward: 75
+      battlePoints: 1
+      spawnArea: bamboo
+      level: 2
+      itemReward:
+        - min: 1
+          max: 5
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: blue-extract
+        - min: 1
+          max: 3
+          probability: 60
+          itemName: blueberry
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: ticket
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magic-bean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal-jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+    - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
+      name: rhino_beetle%4
+      modelPath: "bedrock/entity/rhino_beetle.zip"
+      boundingBox: [0, 0, 0, 1, 1.25, 1]
+      scale: 1.5
+      level: 3
+      maxHealth: 35
+      damage: 10
+      speed: 0.3
+      width: 0.6
+      height: 2.3
+      respawnCooldown: 600
+      honeyReward: 75
+      battlePoints: 1
+      itemReward:
+        - min: 1
+          max: 5
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: blue-extract
+        - min: 1
+          max: 3
+          probability: 60
+          itemName: blueberry
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: ticket
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magic-bean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal-jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+      spawnArea: bamboo
+    - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
+      name: rhino_beetle%5
+      modelPath: "bedrock/entity/rhino_beetle.zip"
+      boundingBox: [0, 0, 0, 1, 1.25, 1]
+      scale: 1.5
+      level: 5
+      maxHealth: 35
+      damage: 10
+      speed: 0.3
+      width: 0.6
+      height: 2.3
+      respawnCooldown: 600
+      honeyReward: 75
+      battlePoints: 1
+      spawnArea: pineapple
+      itemReward:
+        - min: 1
+          max: 5
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: blue-extract
+        - min: 1
+          max: 3
+          probability: 60
+          itemName: blueberry
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: ticket
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magic-bean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal-jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops

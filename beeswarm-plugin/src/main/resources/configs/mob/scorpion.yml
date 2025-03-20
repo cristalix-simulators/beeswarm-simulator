@@ -1,0 +1,96 @@
+mob:
+  enemy:
+    - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
+      name: scorpion%1
+      modelPath: "bedrock/entity/scorpion.zip"
+      scale: 1.5
+      level: 5
+      maxHealth: 220
+      damage: 25
+      speed: 0.3
+      width: 0.6
+      height: 2.3
+      respawnCooldown: 1200
+      honeyReward: 1000
+      battlePoints: 5
+      spawnArea: rose
+      itemReward:
+        - min: 1
+          max: 7
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 3
+          probability: 40
+          itemName: pineapple
+        - min: 1
+          max: 1
+          probability: 1
+          itemName: stinger
+        - min: 1
+          max: 3
+          probability: 40
+          itemName: strawberry
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magic-bean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal-jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: red-extract
+    - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
+      name: scorpion%2
+      modelPath: "bedrock/entity/scorpion.zip"
+      scale: 1.5
+      level: 6
+      maxHealth: 220
+      damage: 25
+      speed: 0.3
+      width: 0.6
+      height: 2.3
+      respawnCooldown: 1200
+      honeyReward: 1000
+      battlePoints: 5
+      spawnArea: rose
+      itemReward:
+        - min: 1
+          max: 7
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 3
+          probability: 40
+          itemName: pineapple
+        - min: 1
+          max: 1
+          probability: 1
+          itemName: stinger
+        - min: 1
+          max: 3
+          probability: 40
+          itemName: strawberry
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magic-bean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal-jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: red-extract
