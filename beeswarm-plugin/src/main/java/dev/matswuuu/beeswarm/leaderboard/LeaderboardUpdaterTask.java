@@ -35,7 +35,7 @@ public class LeaderboardUpdaterTask {
     IPermissionService permissionService;
 
     @Async
-    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.HOURS)
+    @Scheduled(fixedRate = 10, timeUnit = TimeUnit.MINUTES)
     public void update() {
         for (var leaderboard : leaderboards) {
             var board = leaderboard.getBoard();
@@ -46,7 +46,7 @@ public class LeaderboardUpdaterTask {
             var query = new Query()
                     .addCriteria(Criteria.where(mapKey).exists(true))
                     .with(Sort.by(Sort.Direction.DESC, mapKey))
-                    .limit(500);
+                    .limit(100);
 
             reactiveMongoTemplate.find(query, Document.class, mongoConfiguration.getCollectionName())
                     .collectList()

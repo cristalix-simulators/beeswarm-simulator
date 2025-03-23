@@ -18,7 +18,7 @@ public class BeeUtil {
         var factor = 2.8;
         for (var i = 1; i <= 50; i++) {
             val bond = base * Math.pow(factor, i - 1);
-            BOND_PER_LEVEL.put(Math.round(bond), i);
+            BOND_PER_LEVEL.put(Math.round(bond), i + 1);
         }
     }
 

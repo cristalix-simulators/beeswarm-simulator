@@ -3,6 +3,7 @@ mob:
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.TexturedEnemyEntity"
       name: werewolf%1
       texturePath: "werewolf-texture"
+      boundingBox: [ 0, 0, 0, 1, 2.45, 1 ]
       entityTypeId: 54
       level: 7
       maxHealth: 150

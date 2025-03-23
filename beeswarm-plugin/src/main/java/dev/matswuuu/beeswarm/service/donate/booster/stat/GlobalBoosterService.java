@@ -58,7 +58,7 @@ public class GlobalBoosterService implements BoosterService<StatBoosterData> {
                     .endMillis(boosterData.getEndTime())
                     .color(Color.LIGHT_BLUE)
                     .player(baseComponent.toLegacyText())
-                    .canThx(true)
+//                    .canThx(true)
                     .build();
             return CompletableFuture.completedFuture(booster);
         });

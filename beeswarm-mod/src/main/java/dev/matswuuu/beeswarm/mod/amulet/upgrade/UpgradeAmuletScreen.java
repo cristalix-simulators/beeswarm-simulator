@@ -55,7 +55,8 @@ public class UpgradeAmuletScreen extends AnimatedGuiScreen<AbstractElement<?>>
                 .setColor(Palette.GREY_DARK_62)
                 .setPos(new V3(0, 48))
                 .setOrigin(Relative.TOP )
-                .setAlign(Relative.BOTTOM);
+                .setAlign(Relative.BOTTOM)
+                .setEnabled(amulets.size() > 1);
         for (var amulet : amulets) {
             val itemRender = new ItemRender()
                     .setItem(amulet.getItemStack())

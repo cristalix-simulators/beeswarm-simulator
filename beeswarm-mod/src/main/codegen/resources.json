@@ -296,6 +296,11 @@
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "infinity-collector",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/item/tool/infinity-collector.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
     "location": "golden-sprinkler",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/item/sprinkler/golden-sprinkler.png"
   },
@@ -1446,6 +1451,11 @@
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "shop-bg",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/gui/shop/shop-bg.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
     "location": "ocelot-hat_layer",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/model/item/armor/hat/ocelot-hat/ocelot-hat_layer.png"
   },
@@ -1453,6 +1463,11 @@
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
     "location": "ocelot-hat",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/model/item/armor/hat/ocelot-hat/ocelot-hat.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "warden-mask",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/model/item/armor/hat/warden-mask/warden-mask.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
@@ -1503,6 +1518,11 @@
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
     "location": "demon-mask",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/model/item/armor/hat/demon-mask/demon-mask.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "wolf-hat",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/model/item/armor/hat/wolf-hat/wolf-hat.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",

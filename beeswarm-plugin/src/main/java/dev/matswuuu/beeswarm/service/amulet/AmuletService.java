@@ -83,7 +83,7 @@ public class AmuletService {
                 amuletMap.addLastAmulet(oldAmulet);
             }
 
-            new StativeUnequippedEvent(gamePlayer, amulet).callEvent();
+            new StativeUnequippedEvent(gamePlayer, oldAmulet).callEvent();
         }
 
         new StativeEquippedEvent(gamePlayer, amulet).callEvent();

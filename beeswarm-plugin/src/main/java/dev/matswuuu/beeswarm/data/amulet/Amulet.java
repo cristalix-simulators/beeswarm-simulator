@@ -11,7 +11,7 @@ import org.bukkit.Material;
 import java.util.Date;
 import java.util.Map;
 
-@Builder
+@Builder(toBuilder = true)
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -32,6 +32,11 @@ public class Amulet implements Equipable, Stative {
     @Override
     public String getTextureValue() {
         return name;
+    }
+
+    @Override
+    public Map<String, Float> getStats() {
+        return stats;
     }
 
     public String getLocalizedName() {

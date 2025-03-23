@@ -7,7 +7,7 @@ item:
           cooldown: 0.8
           pattern: LINE
           buffs:
-            PATCHES_COLLECT: 2
+            PATCHES_COLLECT: 1
             POLLEN_COLLECT: 2
         - name: noob-scooper
           cooldown: 0.7

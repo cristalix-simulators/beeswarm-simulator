@@ -29,8 +29,10 @@ public class GamePlayerUpgradeAmuletMessageListener
         var amuletType = packet.getAmuletType();
         var amulet = gamePlayer.getAmulets().get(amuletType);
 
-        var upgraded = amuletUpgradeService.upgradeAmulet(gamePlayer, amulet);
-        if (upgraded) amuletUpgradeService.updateUpgradeScreen(gamePlayer, amulet);
+        var newAmulet = amuletUpgradeService.upgradeAmulet(gamePlayer, amulet);
+        if (newAmulet != null) {
+            amuletUpgradeService.updateUpgradeScreen(gamePlayer, newAmulet);
+        }
     }
 
 }

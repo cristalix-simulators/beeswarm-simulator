@@ -31,10 +31,10 @@ public class AmuletRestorationScreen extends AnimatedGuiScreen<CarvedRectangle> 
                 .setPos(new V3(-4, 0))
                 .setColor(Palette.GREY_DARK_62);
 
-        Collections.reverse(amulets);
+//        Collections.reverse(amulets);
         for (var i = 0; i < amulets.size(); i++) {
             val amulet = amulets.get(i);
-            scroll.addChild(new RestorableAmuletElement(amulet, i, getRestorationPrice(amulet)));
+            scroll.addChild(0, new RestorableAmuletElement(amulet, i, getRestorationPrice(amulet)));
         }
 
         val emptyText = new Text(I18N.BEESWARM_ELEMENT_SCREEN_AMULET_HISTORY_EMPTY_TEXT)

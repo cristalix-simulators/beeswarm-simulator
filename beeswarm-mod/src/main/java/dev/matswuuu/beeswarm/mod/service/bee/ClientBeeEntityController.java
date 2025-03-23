@@ -37,7 +37,7 @@ public class ClientBeeEntityController extends BeeEntityController implements Ma
     @Override
     public V3 getPlayerPosition(UUID playerId) {
         val player = Enginex.getPlayer();
-        return new V3(player.getX(), player.getY(), player.getZ());
+        return player == null ? new V3() : new V3(player.getX(), player.getY(), player.getZ());
     }
 
     @Override

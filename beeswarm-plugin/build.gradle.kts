@@ -1,12 +1,12 @@
-plugins {
-    alias(libs.plugins.spring.boot)
-    alias(libs.plugins.spring.dependency.management)
-}
+    plugins {
+        alias(libs.plugins.spring.boot)
+        alias(libs.plugins.spring.dependency.management)
+    }
 
-java {
-    targetCompatibility = JavaVersion.VERSION_21
-    sourceCompatibility = JavaVersion.VERSION_21
-}
+    java {
+        targetCompatibility = JavaVersion.VERSION_21
+        sourceCompatibility = JavaVersion.VERSION_21
+    }
 
 project.ext {
     set("local-outPath", "${get("local-path")}/server/plugins")

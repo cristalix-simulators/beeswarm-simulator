@@ -7,5 +7,4 @@ sprukkit:
     realmType: "BSS"
     groupName: "BeeSwarm"
     title: "beeswarm.queue.title"
-#    subtitle: "beeswarm.queue.default-subtitle"
-    subtitle: "ВАЙП! Открытие 14:00 МСК 23.03"
+    subtitle: "beeswarm.queue.default-subtitle"

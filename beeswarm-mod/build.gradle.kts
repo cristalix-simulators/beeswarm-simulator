@@ -40,9 +40,7 @@ dependencies {
     implementation(libs.sprukkit.mod)
     implementation(libs.sprukkit.mod.addons)
 
-    implementation("ru.cristalix:enginex:4.9.5")
-//    implementation("ru.cristalix:enginex:4.9.6") // wait for new bg
-
+    implementation("ru.cristalix:enginex:4.9.6")
 }
 
 

@@ -16,6 +16,12 @@ public class DefaultAmuletHandler implements AmuletHandler {
         return buffs;
     }
 
+    private float format(double value) {
+        if (value == 0) return 0.01F;
+        if (value > -0.01 && value < 0.01) value = value / Math.abs(value) * 0.01;
+        return (int) (value * 100) / 100F;
+    }
+
     private Map<String, Float> getBuffs(List<AmuletDefinition.Buff> buffs, double amount,
                                         double total, int negativeCount) {
         if (amount >= buffs.size()) return Map.of();
@@ -28,7 +34,7 @@ public class DefaultAmuletHandler implements AmuletHandler {
             var max = buff.max();
             var value = min >= max ?
                     max :
-                    (int) ((min + RandomUtils.nextDouble(0, max - min)) * 100) / 100F;
+                    format(min + RandomUtils.nextDouble(0, max - min));
             if (value < 0) negativeCount++;
             map.put(buff.name(), value);
         }

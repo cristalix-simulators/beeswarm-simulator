@@ -47,6 +47,11 @@ public class PollenManager {
             return;
         }
 
+        if (user.getStatMap().get(StatName.POLLEN).getValue() < 0) {
+            System.out.println(user.getId());
+            System.out.println(user.getStatMap());
+        }
+
         var flowerColor = flowerBlock.getColor();
         var statMap = user.getStatMap();
         var colorPollen = "%s_POLLEN".formatted(flowerColor);
@@ -66,7 +71,7 @@ public class PollenManager {
                     collected + flowerBlock.getValue()
             );
             var beforeCrit = pollen;
-            pollen = CalculationUtil.crit(user, pollen);
+//            pollen = CalculationUtil.crit(user, pollen);
             var crit = beforeCrit != pollen;
 
             var userPollen = user.getPollen();

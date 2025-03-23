@@ -9,10 +9,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.CarvedRectangle;
-import ru.cristalix.enginex.element.HorizontalLayout;
-import ru.cristalix.enginex.element.Text;
-import ru.cristalix.enginex.element.VerticalLayout;
+import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.event.tick.PreTransformEvent;
 import ru.cristalix.enginex.util.Relative;
@@ -23,7 +20,7 @@ import ru.cristalix.enginex.util.math.V3;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InfoTag extends VerticalLayout {
 
-    NumericProgressBar healthBar = new NumericProgressBar(1, 0, Palette.RED);
+    ProgressBar healthBar = new ProgressBar(1, 0, Palette.RED);
     Text textElement = new Text();
 
     ClientEntity clientEntity;
@@ -86,7 +83,8 @@ public class InfoTag extends VerticalLayout {
 
             val color = Palette.RED.progressTo(Palette.GREEN, healthBar.getRenderProgress());
             healthBar.getBar().setColor(color.setAlpha(1));
-            healthBar.getTextElement().setValue(String.format("num(%s)/num(%s)", health, maxHealth));
+//            healthBar.getTextElement().setValue(String.format("num(%s)/num(%s)", health, maxHealth));
+            healthBar.getTextElement().setValue(String.format("%s/%s", health, maxHealth));
 
             val barSize = maxHealth > 1_000_000 ?
                     Math.min(maxHealth / 50D, 1.35) : Math.min(maxHealth / 20D, 1);

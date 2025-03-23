@@ -29,8 +29,6 @@ public class ToolManager {
     FieldService fieldService;
 
     public void dig(User gamePlayer) {
-        var tool = (Tool) gamePlayer.getEquipment().get(Equipment.TOOL);
-
         var event = new ToolDigEvent(gamePlayer);
         event.callEvent();
         if (event.isCancelled()) return;

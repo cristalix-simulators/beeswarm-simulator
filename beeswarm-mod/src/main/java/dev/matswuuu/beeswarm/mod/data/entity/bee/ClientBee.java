@@ -9,6 +9,8 @@ import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.beeswarm.util.V3;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
 import dev.matswuuu.sprukkit.mod.util.Location;
+import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
+import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.math.Rotations;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -57,6 +59,11 @@ public class ClientBee extends AbstractArmorStandEntity<ClientBee>
         setScale(0.85);
         setLocation(EntityUtil.getPlayerLocation());
         if (hidden) setTexture(AbstractEntity.NULL);
+    }
+
+    @Override
+    public ItemStack getTexture() {
+        return texture;
     }
 
     @Override

@@ -14,6 +14,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 import ru.cristalix.wada.Wada;
 
+import java.util.HashMap;
 import java.util.Map;
 
 @Service
@@ -51,12 +52,12 @@ public class AmuletUpgradeService {
                 gamePlayer, amuletType, upgradeItems);
     }
 
-    public boolean upgradeAmulet(User gamePlayer, Amulet amulet) {
+    public Amulet upgradeAmulet(User gamePlayer, Amulet amulet) {
         var amuletName = amulet.getName();
         var amuletLevel = amulet.getLevel();
         var amuletDefinition = amuletService.getAmuletDefinition(amuletName);
         var itemsList = amuletDefinition.getUpgradeItems();
-        if (amuletLevel >= itemsList.size()) return false;
+        if (amuletLevel >= itemsList.size()) return null;
 
         var upgradeItems = amuletDefinition.getUpgradeItems().get(amuletLevel);
         var gamePlayerItems = gamePlayer.getItems();
@@ -66,12 +67,16 @@ public class AmuletUpgradeService {
             var requiredAmount = e.getValue();
             var amount = gamePlayerItems.containsKey(itemName) ?
                     gamePlayerItems.get(itemName).getAmount() : 0;
-            if (amount < requiredAmount) return false;
+            if (amount < requiredAmount) return null;
         }
 
-        var stats = amulet.getStats();
+        var newAmulet = amulet.toBuilder()
+                .stats(new HashMap<>(amulet.getStats()))
+                .level(amuletLevel + 1)
+                .build();
+
+        var stats = newAmulet.getStats();
         stats.replaceAll((_, value) -> value * 1.15F);
-        amulet.setLevel(amulet.getLevel() + 1);
 
         I18n.sendTranslatableMessage(
                 gamePlayer,
@@ -79,9 +84,9 @@ public class AmuletUpgradeService {
                 I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(amuletName),
                 amuletLevel + 1
         );
-        amuletService.equipAmulet(gamePlayer, amulet, false);
+        amuletService.equipAmulet(gamePlayer, newAmulet, false);
 
-        return true;
+        return newAmulet;
     }
 
 }
