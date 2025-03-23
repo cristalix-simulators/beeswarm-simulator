@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.handler.equipable;
 
-import dev.matswuuu.beeswarm.data.stat.Stative;
+import dev.matswuuu.beeswarm.stat.Stative;
 import dev.matswuuu.beeswarm.handler.description.DescriptionHandler;
 import dev.matswuuu.beeswarm.item.Equipable;
 import dev.matswuuu.beeswarm.service.stat.StatService;

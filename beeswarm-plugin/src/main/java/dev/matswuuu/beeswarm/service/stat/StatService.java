@@ -1,9 +1,8 @@
 package dev.matswuuu.beeswarm.service.stat;
 
-import dev.matswuuu.beeswarm.creator.stat.StatCreator;
+import dev.matswuuu.beeswarm.stat.provider.StatProvider;
 import dev.matswuuu.beeswarm.user.data.PercentageStat;
 import dev.matswuuu.beeswarm.user.data.Stat;
-import dev.matswuuu.beeswarm.user.data.StatMap;
 import dev.matswuuu.beeswarm.utils.Utils;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
@@ -22,12 +21,12 @@ public class StatService {
 
     @Getter
     Map<String, Stat> defaultStatMap = new LinkedHashMap<>();
-    Collection<StatCreator> creators;
+    Collection<StatProvider> creators;
 
     @PostConstruct
     public void init() {
         for (var creator : creators) {
-            var stats = creator.createStats();
+            var stats = creator.getStats();
             stats.forEach(stat -> defaultStatMap.put(stat.getName(), stat));
         }
     }

@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.user.mongo.converter.bee;
 
-import dev.matswuuu.beeswarm.hive.bee.Bee;
+import dev.matswuuu.beeswarm.bee.data.Bee;
 import org.bson.Document;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.core.convert.converter.Converter;

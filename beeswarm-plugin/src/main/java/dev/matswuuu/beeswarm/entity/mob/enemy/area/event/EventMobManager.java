@@ -1,16 +1,14 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.area.event;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.mob.EventMobDieEvent;
 import dev.matswuuu.beeswarm.event.mob.EventMobSpawnEvent;
 import dev.matswuuu.beeswarm.event.user.field.UserIntersectFieldEvent;
 import dev.matswuuu.beeswarm.event.user.mob.UserAttackEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.event.EventMobDefeatedEvent;
 import dev.matswuuu.beeswarm.field.Field;
-import dev.matswuuu.beeswarm.hive.bee.Bee;
+import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;

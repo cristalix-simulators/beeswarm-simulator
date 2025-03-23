@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.utils;
 
-import dev.matswuuu.beeswarm.hive.bee.Bee;
-import dev.matswuuu.beeswarm.hive.bee.BeeList;
+import dev.matswuuu.beeswarm.bee.data.Bee;
+import dev.matswuuu.beeswarm.bee.data.BeeList;
 import lombok.experimental.UtilityClass;
 
 import java.util.Collection;

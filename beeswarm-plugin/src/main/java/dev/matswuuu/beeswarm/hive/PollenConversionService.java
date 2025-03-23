@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.guide.GuideService;
-import dev.matswuuu.beeswarm.hive.bee.Bee;
+import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;

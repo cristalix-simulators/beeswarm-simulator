@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.user.mongo.converter.bee;
 
-import dev.matswuuu.beeswarm.hive.bee.Bee;
-import dev.matswuuu.beeswarm.hive.bee.BeeService;
+import dev.matswuuu.beeswarm.bee.data.Bee;
+import dev.matswuuu.beeswarm.bee.service.BeeService;
 import dev.matswuuu.beeswarm.item.base.egg.EggManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -9,7 +9,6 @@ import lombok.experimental.FieldDefaults;
 import org.bson.Document;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.core.convert.converter.Converter;
-import org.springframework.data.annotation.Transient;
 import org.springframework.data.convert.ReadingConverter;
 import org.springframework.stereotype.Component;
 

@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.quest.data;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.bear.BearQuest;
-import dev.matswuuu.beeswarm.data.stat.Stative;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -63,8 +62,12 @@ public class BearQuestData {
         completedRequirements.putIfAbsent(requirement, new HashMap<>());
         var completed = completedRequirements.get(requirement);
 
-        for (var key : requirements.get(requirement).keySet())
-            if (map.containsKey(key)) completed.merge(key, map.get(key), Double::sum);
+        for (var key : requirements.get(requirement).keySet()) {
+            if (map.containsKey(key)) {
+                var value = map.get(key) + completed.getOrDefault(key, 0D);
+                completed.put(key, Math.max(value, 0));
+            }
+        }
 
         for (var e : requirements.entrySet()) {
             var r = e.getKey();

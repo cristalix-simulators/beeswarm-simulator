@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.bytebuf.writers.screen;
 
-import dev.matswuuu.beeswarm.hive.bee.BeeType;
+import dev.matswuuu.beeswarm.bee.configuration.BeeType;
 import dev.matswuuu.beeswarm.service.description.DescriptionService;
 import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;

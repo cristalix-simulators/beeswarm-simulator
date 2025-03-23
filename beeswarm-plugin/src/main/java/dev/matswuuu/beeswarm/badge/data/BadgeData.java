@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.badge.data;
 
+import dev.matswuuu.beeswarm.badge.configuration.BadgeType;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
 import lombok.AccessLevel;
 import lombok.Data;

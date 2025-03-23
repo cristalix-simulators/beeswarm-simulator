@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.handler.reward;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.reward.Reward;
-import dev.matswuuu.beeswarm.service.amulet.AmuletService;
+import dev.matswuuu.beeswarm.amulet.service.AmuletService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;

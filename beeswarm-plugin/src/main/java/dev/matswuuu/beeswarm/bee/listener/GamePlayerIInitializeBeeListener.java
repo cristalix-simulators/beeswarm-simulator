@@ -1,0 +1,38 @@
+package dev.matswuuu.beeswarm.bee.listener;
+
+import dev.matswuuu.beeswarm.bee.service.BeeService;
+import dev.matswuuu.beeswarm.hive.SlotManager;
+import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.springframework.stereotype.Component;
+
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class GamePlayerIInitializeBeeListener {
+
+    BeeService beeService;
+    SlotManager slotManager;
+
+    @GenericEventHandler
+    public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
+        var user = event.getGamePlayer();
+        var bees = user.getBees();
+
+        for (int i = 0; i < bees.size(); i++) {
+            var bee = bees.get(i);
+
+            if (bee == null) {
+                slotManager.updateSlot(user, i);
+            } else {
+                beeService.createEntity(user, bee);
+                beeService.giftBee(user, null, bee, bee.isGifted());
+            }
+        }
+    }
+
+}

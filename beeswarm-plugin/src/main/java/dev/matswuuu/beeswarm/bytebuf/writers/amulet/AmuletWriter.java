@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.bytebuf.writers.amulet;
 
-import dev.matswuuu.beeswarm.data.amulet.Amulet;
-import dev.matswuuu.beeswarm.service.amulet.AmuletService;
+import dev.matswuuu.beeswarm.amulet.data.Amulet;
 import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;

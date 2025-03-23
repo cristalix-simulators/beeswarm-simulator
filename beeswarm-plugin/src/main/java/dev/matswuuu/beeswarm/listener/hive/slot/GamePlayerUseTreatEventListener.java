@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.listener.hive.slot;
 
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
-import dev.matswuuu.beeswarm.hive.bee.BeeService;
+import dev.matswuuu.beeswarm.bee.service.BeeService;
 import dev.matswuuu.beeswarm.item.base.treat.Treat;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;

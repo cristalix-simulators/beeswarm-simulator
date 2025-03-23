@@ -1,10 +1,10 @@
 package dev.matswuuu.beeswarm.user.data;
 
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
-import dev.matswuuu.beeswarm.data.amulet.AmuletMap;
+import dev.matswuuu.beeswarm.amulet.data.AmuletMap;
 import dev.matswuuu.beeswarm.effect.EffectMap;
 import dev.matswuuu.beeswarm.guide.GuideState;
-import dev.matswuuu.beeswarm.hive.bee.BeeList;
+import dev.matswuuu.beeswarm.bee.data.BeeList;
 import dev.matswuuu.beeswarm.invoice.subscription.Subscription;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;

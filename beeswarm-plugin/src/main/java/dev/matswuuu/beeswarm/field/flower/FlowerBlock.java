@@ -103,10 +103,6 @@ public class FlowerBlock {
         }
     }
 
-    public void tick() {
-        removeGoo();
-    }
-
     public static abstract class FlowerBlockBuilder
             <C extends FlowerBlock, B extends FlowerBlockBuilder<C, B>> {
 

@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.command.screen;
 
-import dev.matswuuu.beeswarm.badge.BadgeMenuManager;
+import dev.matswuuu.beeswarm.badge.service.BadgeMenuManager;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.command.annotations.Command;
 import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;

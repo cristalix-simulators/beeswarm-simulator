@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.field;
 
+import dev.matswuuu.beeswarm.field.configuration.FieldProperties;
 import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.field.flower.InfinitiveFlowerBlock;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -18,10 +19,12 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
 
+@EnableConfigurationProperties(FieldProperties.class)
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor

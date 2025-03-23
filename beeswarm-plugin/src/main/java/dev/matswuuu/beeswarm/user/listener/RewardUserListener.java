@@ -7,7 +7,9 @@ import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.user.UserRepository;
+import dev.matswuuu.beeswarm.user.data.PercentageStat;
 import dev.matswuuu.beeswarm.utils.Humanizer;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -34,6 +36,7 @@ public class RewardUserListener {
     private static final DecimalFormat FORMAT = new DecimalFormat("#,###.##");
 
     UserRepository userRepository;
+    StatService statService;
 
     private TranslatableComponent getHoneyComponent(long honey) {
         return new TranslatableComponent(
@@ -63,13 +66,14 @@ public class RewardUserListener {
     private List<TranslatableComponent> getStatsComponents(Map<String, Float> stats) {
         var components = new ArrayList<TranslatableComponent>();
         for (var e : stats.entrySet()) {
-            var statLocalizedName = I18NPattern.STAT_LOCALIZED_NAME_PATTERN.formatted(e.getKey().toLowerCase());
-            var formattedValue = FORMAT.format(e.getValue());
-            components.add(new TranslatableComponent(I18n.of(I18N.BEESWARM_UTIL_REWARD_STAT, statLocalizedName, formattedValue)));
+            var statName = e.getKey();
+            var stat = statService.getStat(statName, e.getValue());
+            var value = stat.getDisplayValue();
+            components.add(new TranslatableComponent(I18n.of(
+                    I18N.BEESWARM_UTIL_REWARD_STAT, stat.getI18NKey(), FORMAT.format(value))));
         }
         return components;
     }
-
 
     @GenericEventHandler
     public void onRewardUser(RewardUserEvent event) {
