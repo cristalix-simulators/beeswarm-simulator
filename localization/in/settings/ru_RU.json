@@ -1,0 +1,62 @@
+{
+  "beeswarm": {
+    "mod-settings": {
+      "label": "Настройки",
+      "category": {
+        "particles": "Частицы",
+        "animations": "Анимации",
+        "other": "Прочее"
+      },
+      "options": {
+        "gumdrops-particles": {
+          "description": "Частицы липкой слизи"
+        },
+        "sprinkler-particles": {
+          "description": "Частицы от разбрызгивателей"
+        },
+        "field-boost-particles": {
+          "description": "Частицы от бустов на полях"
+        },
+        "season-particles": {
+          "description": "Сезонные частицы"
+        },
+        "enable-bomb-particle": {
+          "description": "Взрывы от бомб"
+        },
+        "enable-flower-tsunami-particle": {
+          "description": "Частицы от \"Цветочное цунами\""
+        },
+        "enable-pollen-text": {
+          "description": "Числа с пыльцой"
+        },
+        "enable-mob-damage-text": {
+          "description": "Числа с уроном пчел"
+        },
+        "enable-open-and-close-screen-animations": {
+          "description": "Анимации открытия/закрытия всех меню"
+        },
+        "hide-players": {
+          "description": "Скрыть игроков"
+        },
+        "hide-amulets": {
+          "description": "Скрыть амулеты"
+        },
+        "hide-bees": {
+          "description": "Скрыть пчёл"
+        },
+        "enable-advices": {
+          "description": "Внутриигровые советы"
+        },
+        "enable-cursor-message": {
+          "description": "Уведомления о пыльце и мёде"
+        },
+        "show-full-numbers": {
+          "description": "Показывать полные числа"
+        },
+        "show-bees-level": {
+          "description": "Показывать уровни пчел"
+        }
+      }
+    }
+  }
+}

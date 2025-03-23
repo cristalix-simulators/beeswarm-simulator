@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.shop.large;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.large.PreOpenFullItemEvent;
 import dev.matswuuu.beeswarm.mod.screen.shop.AbstractItemElement;
@@ -13,16 +14,20 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.animation.Animation;
+import ru.cristalix.enginex.element.Button;
 import ru.cristalix.enginex.element.HorizontalLayout;
 import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.event.HoverEvent;
+import ru.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import ru.cristalix.enginex.event.input.MouseLeftClickEvent;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.event.input.MouseWheelEvent;
 import ru.cristalix.enginex.event.tick.PreTransformEvent;
+import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Color;
+import ru.cristalix.enginex.util.math.V3;
 
 import java.util.Set;
 
@@ -47,6 +52,7 @@ public class LargeShopScreen extends ShopScreen {
     );
 
     final LargeShop shop;
+    final Button backButton;
     final HorizontalLayout mainLayout;
 
     PreviewShopItemElement currentElement;
@@ -92,14 +98,19 @@ public class LargeShopScreen extends ShopScreen {
 
         scroll(elements.get(0));
 
-        rootElement = new Image("small_shop")
-                .setId("background-image")
-                .setSize(ScreenUtil.getScreenSize())
-                .setOriginAndAlign(Relative.CENTER)
-                .addChild(mainLayout);
+        rootElement = mainLayout;
+
+        backButton = new Button(I18N.BEESWARM_SHOP_BUTTON_BACK_TEXT)
+                .setButtonColor(ButtonColor.ORANGE)
+                .setShadowSize(30)
+                .setPos(new V3(0, -36))
+                .setOriginAndAlign(Relative.BOTTOM)
+                .setEnabled(false)
+                .setHoverLayer(Long.MAX_VALUE);
+        backButton.registerEvent(ButtonLeftActionEvent.class, event -> setSelected(false, 0.2));
 
         setHoverLayer(2);
-        addChild(rootElement);
+        addChild(mainLayout, backButton);
     }
 
     @Override
@@ -131,6 +142,7 @@ public class LargeShopScreen extends ShopScreen {
             else ModTransferManager.get().send(
                     ModTransferChannel.LARGE_SHOP_REQUEST_FULL, shop.getName(), currentElement.getName());
         } else {
+            backButton.setEnabled(false);
             closeFull(currentElement.getFullShopItemElement(), duration);
         }
     }
@@ -161,17 +173,17 @@ public class LargeShopScreen extends ShopScreen {
     }
 
     public void openFull(AbstractItemElement item) {
-        getElementById("background-image").addChild(item);
+        addChild(item);
         Animation.play(item, "appear-hide", 0.2, (__, progress) -> item.setScale(progress));
-
-        val back = item.getElementById("back-button", Text.class);
-        back.registerEvent(MouseLeftReleaseEvent.class, __ -> setSelected(false, 0.2));
 
         Animation.play(currentElement, "play", 0.2, (__, progress) -> {
             progress = 1 - progress;
             currentElement.setAlpha(progress);
             elementsAlpha = progress;
-        }).onStop(__ -> mainLayout.getChilds().forEach(e -> e.setEnabled(false)));
+        }).onStop(__ -> {
+            backButton.setEnabled(true);
+            mainLayout.getChilds().forEach(e -> e.setEnabled(false));
+        });
     }
 
     private void closeFull(FullShopItemElement item, double duration) {
@@ -186,7 +198,7 @@ public class LargeShopScreen extends ShopScreen {
             elementsAlpha = progress;
         }).onStop(__ -> {
             fullOpened = false;
-            getElementById("background-image").removeChild(item);
+            removeChild(item);
         });
     }
 

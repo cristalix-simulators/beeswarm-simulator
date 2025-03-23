@@ -52,12 +52,14 @@ public class BadgeManager implements Manager, HotBarBind {
     }
 
     private void updateBadges(AdvancedByteBuf data) {
-        while (data.isReadable())
-            badges.get(data.readString())
+        while (data.isReadable()) {
+            val name = data.readString();
+            badges.get(name)
                     .setBuffPercent(data.readInt())
                     .setCompleted(data.readDouble())
                     .setRequired(data.readDouble())
                     .setRank(data.readString());
+        }
 
         screen.open();
     }

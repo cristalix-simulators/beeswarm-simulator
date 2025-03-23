@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.listener.amulet.upgrade;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.packet.amulet.GamePlayerUpgradeAmuletPacket;
+import dev.matswuuu.beeswarm.packet.amulet.upgrade.GamePlayerUpgradeAmuletPacket;
 import dev.matswuuu.beeswarm.service.amulet.upgrade.AmuletUpgradeService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.message.listener.MessageListener;

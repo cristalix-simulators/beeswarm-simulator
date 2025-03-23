@@ -10,7 +10,7 @@ import dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
-import dev.matswuuu.beeswarm.utils.PollenUtil;
+import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -30,7 +30,6 @@ public class GamePlayerCollectBombTokenListener {
 
     PollenManager pollenManager;
     FieldService fieldService;
-    BeeService beeService;
 
     @GenericEventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent<Bomb> event) {
@@ -55,7 +54,7 @@ public class GamePlayerCollectBombTokenListener {
             if (flowerBlock == null) continue;
             if (bombColor != Field.FlowerColor.ANY && bombColor != flowerBlock.getColor()) continue;
 
-            var collected = PollenUtil.calculate(
+            var collected = CalculationUtil.calculate(
                     gamePlayer,
                     Map.of(),
                     Set.of(StatName.BEE_POLLEN, StatName.BOMB_POLLEN),

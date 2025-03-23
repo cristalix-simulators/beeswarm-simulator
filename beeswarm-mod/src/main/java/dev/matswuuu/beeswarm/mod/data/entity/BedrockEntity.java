@@ -34,7 +34,7 @@ public class BedrockEntity extends WorldBedrockModel implements ClientEntity {
     InfoTag infoTag;
     AxisAlignedBB boundingBox;
 
-    public BedrockEntity(EntityLivingBase entity) {
+    public BedrockEntity(Entity entity) {
         super(entity.getCustomNbt().getString("bss-model"));
         this.entity = entity;
         this.infoTag = new InfoTag(this);

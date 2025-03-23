@@ -27,9 +27,7 @@ public class GamePlayerUseCertainEggEventListener {
         var item = event.getItem();
         var index = event.getIndex();
         var bees = gamePlayer.getBees();
-
         var discoveredBees = bees.getDiscoveredBees();
-        var uniqueBees = discoveredBees.size();
 
         var bee = bees.get(index);
         Bee transformedBee;
@@ -38,10 +36,10 @@ public class GamePlayerUseCertainEggEventListener {
         } else {
             transformedBee = certainEggManager.transform(item, gamePlayer, index, bee);
         }
-        discoveredBees.put(transformedBee.getBeeType().name(), transformedBee.isGifted());
+        bees.addDiscoveredBee(transformedBee.getBeeType().name(), transformedBee.isGifted());
 
         new UserCompleteTaskEvent(gamePlayer, QuestRequirement.DISCOVER_BEE_TYPE,
-                discoveredBees.size() - uniqueBees).callEvent();
+                bees.getDiscoveredBees() - discoveredBees).callEvent();
     }
 
 }

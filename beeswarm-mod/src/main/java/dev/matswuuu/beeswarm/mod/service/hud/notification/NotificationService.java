@@ -7,6 +7,7 @@ import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
+import ru.cristalix.enginex.renderer.contexts.PostOverlay;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -16,7 +17,7 @@ public class NotificationService implements Manager {
 
     @Override
     public void initialize() {
-        Overlay.add(layout);
+        PostOverlay.add(layout);
     }
 
     public void send(String message) {

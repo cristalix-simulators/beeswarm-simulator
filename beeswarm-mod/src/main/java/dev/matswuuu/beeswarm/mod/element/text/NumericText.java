@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod.element.text;
 
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import dev.matswuuu.sprukkit.mod.service.logger.LoggingService;
+import dev.xdark.clientapi.render.FontRenderer;
 import lombok.AccessLevel;
 import lombok.Setter;
 import lombok.experimental.Accessors;
@@ -11,6 +12,9 @@ import lombok.var;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
+import ru.cristalix.enginex.util.color.Color;
+import ru.cristalix.enginex.util.color.Palette;
+import ru.cristalix.enginex.util.math.V3;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -46,11 +50,13 @@ public class NumericText extends Text {
     }
 
     public NumericText(String... lines) {
-        super(lines);
-
+        setValue(lines);
+        setColor(new Color(1d, 1d, 1d, 1d));
         registerEvent(PreTickEvent.class, event -> {
-            if (keyDown != lastState)
+            val lang = Enginex.getClientApi().languageManager().getCurrentLanguage().getCode();
+            if (!lang.equals(lastLang) || keyDown != lastState) {
                 setLines(originalLines);
+            }
         });
     }
 
@@ -80,29 +86,29 @@ public class NumericText extends Text {
 
     @Override
     protected Text setLines(String... newLines) {
-        List<String> linesList = new ArrayList<>();
-
-        for (String line : newLines) {
-            line = Enginex.getClientApi().languageManager().getCurrentLocale().formatMessage(line);
-            line = extractNumbers(line);
-            if (convertAmpCodes) line = convertAmpCodes(line);
-            linesList.addAll(Arrays.asList(line.split("\\\\n|\n")));
-        }
-        this.lines = linesList.toArray(new String[0]);
+        val locale = Enginex.getClientApi().languageManager().getCurrentLocale();
+        this.lines = Arrays.stream(newLines)
+                .map(line -> extractNumbers(locale.formatMessage(line)))
+                .flatMap(line -> Arrays.stream(line.split("\\\\n|\n")))
+                .toArray(String[]::new);
 
         if (autoSkip != -1) autoSkipLines();
+
         lineWidthCache = new double[lines.length];
         val fontRenderer = Enginex.getClientApi().fontRenderer();
-
-        for (int i = 0; i < lines.length; i++)
+        for (var i = 0; i < lines.length; i++) {
             lineWidthCache[i] = fontRenderer.getStringWidth(lines[i]);
+        }
 
-        setSizeX(Arrays.stream(lineWidthCache).max().getAsDouble() * 2);
-        setSizeY((lines.length - 1) * lineHeight + 16);
+        val maxWidth = Arrays.stream(lineWidthCache).max().orElse(0);
+        val height = (lines.length - 1) * lineHeight + 16;
+
+        setSize(new V3(maxWidth * 2, height, 0));
 
         lastLang = Enginex.getClientApi().languageManager().getCurrentLanguage().getCode();
         lastState = keyDown;
         markDirty();
+
         return this;
     }
 

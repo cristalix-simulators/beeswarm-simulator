@@ -16,7 +16,7 @@ fun getValue(key: String) : String {
 
 allprojects {
     group = "dev.matswuuu.beeswarm"
-    version = "0.0.3"
+    version = "2.0.0"
 
     apply {
         plugin("java")
@@ -51,7 +51,7 @@ subprojects {
     apply {
         plugin(rootProject.libs.plugins.ssh.get().pluginId)
     }
-7
+
     fun addRemote(name: String, host: String) {
         val remote = Remote(mapOf<String, Any>(
             "name" to name,

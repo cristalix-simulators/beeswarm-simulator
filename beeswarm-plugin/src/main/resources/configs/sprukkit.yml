@@ -8,7 +8,7 @@ sprukkit:
   sound:
     command: true
   resource-pack:
-    url: "https://storage.c7x.dev/matswuuu/beeswarm/resource-pack/resource-pack-0.0.3-12.zip"
+    url: "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/resource-pack/resource-pack-2.0.0-0.zip"
   permission:
     groups:
       - name: "MODERATOR"
@@ -103,7 +103,7 @@ sprukkit:
         - key: "ticket-shop"
           pointLocation: "ticket-shop"
           name: "beeswarm.npc.seller.name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/entity/other/shop-skin.png"
           lookAtPlayer: true
           metadata:
             shop: "ticket-shop"
@@ -115,7 +115,7 @@ sprukkit:
         - key: "noob-shop"
           pointLocation: "noob-shop"
           name: "beeswarm.npc.seller.name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/entity/other/shop-skin.png"
           lookAtPlayer: true
           metadata:
             shop: "noob-shop"
@@ -135,7 +135,7 @@ sprukkit:
         - key: "pro-shop"
           pointLocation: "pro-shop"
           name: "beeswarm.npc.seller.name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/entity/other/shop-skin.png"
           lookAtPlayer: true
           metadata:
             shop: "pro-shop"
@@ -155,7 +155,7 @@ sprukkit:
         - key: "top-shop"
           pointLocation: "top-shop"
           name: "beeswarm.npc.seller.name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/entity/other/shop-skin.png"
           lookAtPlayer: true
           metadata:
             shop: "top-shop"
@@ -183,7 +183,7 @@ sprukkit:
         - key: "blue-shop"
           pointLocation: "blue-shop"
           name: "beeswarm.npc.seller.name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/entity/other/shop-skin.png"
           lookAtPlayer: true
           metadata:
             shop: "blue-shop"
@@ -199,7 +199,7 @@ sprukkit:
         - key: "red-shop"
           pointLocation: "red-shop"
           name: "beeswarm.npc.seller.name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/entity/other/shop-skin.png"
           lookAtPlayer: true
           metadata:
             shop: "red-shop"
@@ -215,7 +215,7 @@ sprukkit:
         - key: "badge-shop"
           pointLocation: "badge-shop"
           name: "beeswarm.npc.seller.name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/entity/other/shop-skin.png"
           lookAtPlayer: true
           metadata:
             shop: "badge-shop"
@@ -227,14 +227,14 @@ sprukkit:
         - key: "sprinkler-shop"
           pointLocation: "sprinkler-shop"
           name: "beeswarm.npc.seller.name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/entity/other/shop-skin.png"
           lookAtPlayer: true
           metadata:
             shop: "sprinkler-shop"
         - key: "gummy-shop"
           pointLocation: "gummy-shop"
           name: "beeswarm.npc.seller.name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/entity/other/shop-skin.png"
           lookAtPlayer: true
           metadata:
             shop: "gummy-shop"
@@ -248,7 +248,7 @@ sprukkit:
         - key: "amulet-master"
           pointLocation: "amulet-npc"
           name: "beeswarm.npc.amulet-master.localized-name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/amulet/amulet-master.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/entity/amulet/amulet-master.png"
           lookAtPlayer: true
           equipment:
             OFF_HAND:
@@ -264,7 +264,7 @@ sprukkit:
         - key: "hive-master"
           pointLocation: "hive-master"
           name: "beeswarm.npc.hive-master.localized-name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/hive/hive-master.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/npc/other/hive-master.png"
           lookAtPlayer: true
           metadata:
             hive-info: true
@@ -273,12 +273,12 @@ sprukkit:
         - key: "donate-npc"
           pointLocation: "donate-npc"
           name: "beeswarm.npc.donate-npc.localized-name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/hive/hive-master.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/npc/other/donate.png"
           lookAtPlayer: true
           metadata:
             donate-screen: true
-        - key: "battlepass-npc"
-          pointLocation: "battlepass-npc"
-          name: "beeswarm.npc.battlepass-npc.localized-name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/hive/hive-master.png"
-          lookAtPlayer: true
+#        - key: "battlepass-npc"
+#          pointLocation: "battlepass-npc"
+#          name: "beeswarm.npc.battlepass-npc.localized-name"
+#          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/entity/hive/hive-master.png"
+#          lookAtPlayer: true

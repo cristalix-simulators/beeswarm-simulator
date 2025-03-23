@@ -1,9 +1,7 @@
 package dev.matswuuu.beeswarm.entity;
 
-public interface BedrockEntity {
+public interface BedrockEntity extends BoundingBoxEntity {
 
     String getModelPath();
-
-    double[] getBoundingBox();
 
 }

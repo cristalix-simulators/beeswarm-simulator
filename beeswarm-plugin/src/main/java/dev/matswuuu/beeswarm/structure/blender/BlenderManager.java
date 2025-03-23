@@ -52,6 +52,10 @@ public class BlenderManager {
                 .orElse(0);
     }
 
+    private long getCraftTime(BlenderItem blenderItem) {
+        return getCraftingItem(blenderItem.getItemName()).craftTime().toMillis();
+    }
+
     @GenericEventHandler
     public void onUserPressStructure(UserPressStructureEvent<Blender> event) {
         var user = event.getGamePlayer();
@@ -61,9 +65,12 @@ public class BlenderManager {
             ModTransferManager.get().send(
                     ModTransferChannel.BLENDER_IS_CHOICE_SCREEN_LOADED, user);
         } else {
-            if (blenderItem.isEnded()) end(user, blenderItem.getAmount());
-            else ModTransferManager.get().send(
-                    ModTransferChannel.BLENDER_IS_CRAFT_SCREEN_LOADED, user);
+            if (blenderItem.isEnded(getCraftTime(blenderItem))) {
+                end(user, blenderItem.getAmount());
+            } else {
+                ModTransferManager.get().send(
+                        ModTransferChannel.BLENDER_IS_CRAFT_SCREEN_LOADED, user);
+            }
         }
     }
 
@@ -79,7 +86,8 @@ public class BlenderManager {
         ModTransferManager.get().send(ModTransferChannel.BLENDER_CRAFT_SCREEN_LOAD, user,
                 blenderItem.getTimeStarted(),
                 blenderItem.getItemName(),
-                blenderItem.getAmount()
+                blenderItem.getAmount(),
+                getCraftTime(blenderItem)
         );
     }
 
@@ -95,12 +103,13 @@ public class BlenderManager {
 
     @MessageHandler(ModTransferChannel.BLENDER_SPEED)
     public void onUserSpeedCraft(@Sender User user) {
-        var amount = user.getBlenderItem().getAmount();
+        var blenderItem = user.getBlenderItem();
+        var amount = blenderItem.getAmount();
         var userItems = user.getItems();
 
         if (userItems.containsKey(ItemName.TICKET) &&
                 userItems.get(ItemName.TICKET).getAmount() >= amount) {
-            var done = user.getBlenderItem().getTimeCompleted() / BlenderItem.TIME_PER_ITEM;
+            var done = blenderItem.getTimeCompleted() / getCraftTime(blenderItem);
             end(user, amount);
             userRepository.changeItemAmount(user, ItemName.TICKET, -(amount - done));
         }
@@ -108,7 +117,8 @@ public class BlenderManager {
 
     @MessageHandler(ModTransferChannel.BLENDER_END)
     public void onUserCancelCraft(@Sender User user) {
-        var done = user.getBlenderItem().getTimeCompleted() / BlenderItem.TIME_PER_ITEM;
+        var blenderItem = user.getBlenderItem();
+        var done = blenderItem.getTimeCompleted() / getCraftTime(blenderItem);
         end(user, done);
     }
 

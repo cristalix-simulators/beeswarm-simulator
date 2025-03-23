@@ -10,10 +10,10 @@ import lombok.experimental.FieldDefaults;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SmallShop extends AbstractShop {
 
-    SmallShopItemElement item;
+    SingleItemElement item;
     SmallShopScreen screen;
 
-    public SmallShop(String name, SmallShopItemElement item) {
+    public SmallShop(String name, SingleItemElement item) {
         super(name);
         this.item = item;
         this.screen = new SmallShopScreen(this);

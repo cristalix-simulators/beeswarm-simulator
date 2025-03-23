@@ -10,8 +10,6 @@ import java.time.Duration;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BlenderItem {
 
-    public static final long TIME_PER_ITEM = Duration.ofMinutes(5).toMillis();
-
     long timeStarted;
     String itemName;
     long amount;
@@ -30,8 +28,8 @@ public class BlenderItem {
         return System.currentTimeMillis() - timeStarted;
     }
 
-    public boolean isEnded() {
-        return getTimeCompleted() >= amount * TIME_PER_ITEM;
+    public boolean isEnded(long timePerItem) {
+        return getTimeCompleted() >= amount * timePerItem;
     }
 
 }

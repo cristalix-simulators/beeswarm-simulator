@@ -1,0 +1,62 @@
+{
+  "beeswarm": {
+    "command": {
+      "cooldown": "§cПерезарядка...",
+      "notenoughbees": "§cНедостаточно пчел.",
+      "create-ability-token": {
+        "description": "Создает токен пчелы на месте игрока."
+      },
+      "create-bee": {
+        "description": "Создать новую пчелу для игрока."
+      },
+      "op": {
+        "description": "Выдать §c§lВСЕ§r права игроку."
+      },
+      "all-items": {
+        "description": "Выдать все предметы."
+      },
+      "pollen": {
+        "description": "Установить количество пыльцы у игрока."
+      },
+      "honey": {
+        "description": "Установить количество меда у игрока."
+      },
+      "item": {
+        "description": "Установить количество определенного предмета у игрока."
+      },
+      "hide": {
+        "description": "Скрыть/показать всех игроков."
+      },
+      "stats": {
+        "description": "Характеристики игрока."
+      },
+      "guide": {
+        "description": "Начать гайд сначала."
+      },
+      "place-sprinkler": {
+        "description": "Установить разбрызгиватель."
+      },
+      "thx": {
+        "description": "Поблагодарить игроков, запустивших бустеры."
+      },
+      "world": {
+        "description": "Телепортироваться на локацию."
+      },
+      "open-badge-screen": {
+        "description": "Открыть меню с достижениями."
+      },
+      "open-bee-glossary-screen": {
+        "description": "Открыть глоссарий пчел."
+      },
+      "open-donate-screen": {
+        "description": "Открыть меню с донатом."
+      },
+      "open-quest-screen": {
+        "description": "Открыть меню с заданиями."
+      },
+      "open-glossary-screen": {
+        "description": "Открыть глоссарий."
+      }
+    }
+  }
+}

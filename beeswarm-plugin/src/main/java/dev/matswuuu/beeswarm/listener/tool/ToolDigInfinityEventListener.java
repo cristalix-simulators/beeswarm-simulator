@@ -22,9 +22,10 @@ public class ToolDigInfinityEventListener {
         var blocks = new ArrayList<Location>();
 
         var size = Math.sqrt(patches / 2);
-        for (var t = 0D; t < 2 * Math.PI; t += Math.PI / 16) {
-            var x = size * Math.sin(t) / (1 + Math.cos(t) * Math.cos(t));
-            var z = size * Math.sin(t) * Math.cos(t) / (1 + Math.cos(t) * Math.cos(t));
+        for (var t = 0D; t < 2 * Math.PI; t += Math.PI / 32) {
+            var v = 1 + Math.cos(t) * Math.cos(t);
+            var x = size * Math.sin(t) / v;
+            var z = size * Math.sin(t) * Math.cos(t) / v;
             blocks.add(center.clone().add(x, 0, z));
         }
 

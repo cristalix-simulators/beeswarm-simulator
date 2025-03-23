@@ -10,16 +10,18 @@ import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.message.MessageUtil;
-import dev.matswuuu.beeswarm.utils.ObjectUtils;
+import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.server.v1_12_R1.MinecraftServer;
-import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.Location;
 import org.springframework.stereotype.Service;
+
+import java.util.Map;
+import java.util.Set;
 
 @Service
 @Slf4j
@@ -30,24 +32,6 @@ public class PollenManager {
     BeeSwarmGamePlayerService playerService;
     FieldService fieldService;
 
-    public double multiplyCritical(User user, double base) {
-        var stats = user.getStatMap();
-
-        if (RandomUtils.nextDouble(0, 1) <= stats.getValue(StatName.CRITICAL_CHANCE)) {
-            base += base * stats.getValue(StatName.CRITICAL_POWER);
-        }
-        if (RandomUtils.nextDouble(0, 1) <= stats.getValue(StatName.SUPER_CRITICAL_CHANCE)) {
-            base += base * stats.getValue(StatName.SUPER_CRITICAL_POWER);
-        }
-
-        return base;
-    }
-
-    public void collectPollen(User user, Location location) {
-        var flowerBlock = fieldService.getFlowerBlock(location);
-        if (flowerBlock != null) collectPollen(user, flowerBlock, flowerBlock.getValue());
-    }
-
     public void collectPollen(User user, Location location, double collected) {
         var flowerBlock = fieldService.getFlowerBlock(location);
         if (flowerBlock != null) collectPollen(user, flowerBlock, collected);
@@ -57,7 +41,7 @@ public class PollenManager {
         var field = fieldService.getField(flowerBlock);
         if (field == null) return;
 
-        if (ObjectUtils.countNotNull(user.getBees()) < field.getBeesRequired()) {
+        if (user.getBees().getAmount() < field.getBeesRequired()) {
             log.warn("{}({}) collected pollen from unreachable field",
                     user.getPlayer().getName(), user.getId());
             return;
@@ -74,10 +58,16 @@ public class PollenManager {
         MinecraftServer.SERVER.postToMainThread(() -> {
             flowerBlock.decrease(1);
 
-            var pollen = (multiplyCritical(user, collected) + flowerBlock.getValue()) *
-                    statMap.getValue(StatName.POLLEN) *
-                    statMap.getValue(colorPollen) *
-                    fieldBoost;
+            var pollen = CalculationUtil.calculate(
+                    user,
+                    Map.of(),
+                    Set.of(StatName.POLLEN, colorPollen),
+                    Set.of(fieldBoost),
+                    collected + flowerBlock.getValue()
+            );
+            var beforeCrit = pollen;
+            pollen = CalculationUtil.crit(user, pollen);
+            var crit = beforeCrit != pollen;
 
             var userPollen = user.getPollen();
             var userCapacity = statMap.getValue(StatName.CAPACITY) * statMap.getValue(StatName.CAPACITY_MULTIPLIER);
@@ -128,7 +118,8 @@ public class PollenManager {
             ModTransferManager.get().sendBulk(ModTransferChannel.COLLECT_POLLEN_FLOWER_BLOCK, user,
                     flowerBlock.getLocation().toVector(),
                     flowerColor.name(),
-                    (int) pollen
+                    (int) pollen,
+                    crit
             );
         });
     }

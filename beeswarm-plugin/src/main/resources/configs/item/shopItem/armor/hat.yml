@@ -26,7 +26,7 @@ item:
             part: "HAT"
             buffs:
               WHITE_POLLEN: 0.75
-              INSTANT_CONVERSION: 0.05
+              INSTANT_CONVERSION: 0.1
               POLLEN: 0.25
               BEE_POLLEN: 0.25
               CAPACITY_MULTIPLIER: 0.25
@@ -75,32 +75,9 @@ item:
               GOO: 0.75
               GOO_CONVERSION: 0.1
               WHITE_POLLEN: 1.25
-              INSTANT_CONVERSION: 0.05
+              INSTANT_CONVERSION: 0.1
               POLLEN: 0.25
               CAPACITY_MULTIPLIER: 0.5
               WHITE_FIELD_CAPACITY: 0.5
               DEFENSE: 0.3
               BEE_ABILITY_RATE: 0.2
-          - name: "quantum-mask"
-            part: "HAT"
-            buffs:
-              WHITE_POLLEN: 1.5
-              INSTANT_CONVERSION: 0.1
-              POLLEN: 0.35
-              CAPACITY_MULTIPLIER: 1
-              WHITE_FIELD_CAPACITY: 0.75
-              DEFENSE: 0.4
-              BEE_ABILITY_RATE: 0.25
-          - name: "cosmic-mask"
-            part: "HAT"
-            buffs:
-              RED_POLLEN: 1.5
-              BLUE_POLLEN: 1.5
-              INSTANT_RED_CONVERSION: 0.25
-              INSTANT_BLUE_CONVERSION: 0.25
-              POLLEN: 0.35
-              CAPACITY_MULTIPLIER: 2.5
-              RED_FIELD_CAPACITY: 0.75
-              BLUE_FIELD_CAPACITY: 0.75
-              DEFENSE: 0.45
-              BEE_ABILITY_RATE: 0.3

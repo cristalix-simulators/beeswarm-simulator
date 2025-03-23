@@ -1,0 +1,74 @@
+{
+  "beeswarm": {
+    "shop": {
+      "playerquipeditem": "§aВы экипировали предмет",
+      "notenoughhoney": "§cНедостаточно мёда",
+      "limit": "§cВы уже купили максимум предметов!",
+      "item-already-equipped": "Экипировано",
+      "large": {
+        "no-buffs": "§7Предмет не имеет усиливающих эффектов",
+        "no-items-required": "§7Предмет не требует ингредиентов для покупки",
+        "item-has-no-buffs": "Этот предмет не имеет усилений.",
+        "required-items-for-purchase": "§7Предметы для покупки:"
+      },
+      "small": {
+        "required-items-for-purchase": "Предметы для покупки: ",
+        "vending": {
+          "open": "Открыть"
+        }
+      },
+      "button-back-text": " Назад",
+      "button": {
+        "equip": "Экипировать",
+        "buy": "Купить",
+        "buy-for": "Купить за %s ",
+        "limit-reached": "Максимум куплено",
+        "can-not-buy": {
+          "not-enough-honey": " Недостаточно мёда для покупки",
+          "not-enough-items": " Недостаточно предметов для покупки",
+          "not-enough-honey-and-items": " Недостаточно мёда и предметов для покупки"
+        }
+      }
+    },
+    "noob-shop": {
+      "localized-name": "Начальный магазин"
+    },
+    "pro-shop": {
+      "localized-name": "Улучшенный магазин"
+    },
+    "top-shop": {
+      "localized-name": "Лучший магазин"
+    },
+    "ticket-shop": {
+      "localized-name": "Магазин за билеты"
+    },
+    "red-shop": {
+      "localized-name": "Красный магазин"
+    },
+    "blue-shop": {
+      "localized-name": "Синий магазин"
+    },
+    "sprinkler-shop": {
+      "localized-name": "Магазин распылителей"
+    },
+    "badge-shop": {
+      "localized-name": "Медовый магазин"
+    },
+    "gummy-shop": {
+      "localized-name": "Липкий магазин"
+    },
+    "singleshop": {
+      "itemalreadypurchased": "§cПредмет уже куплен!",
+      "maxamount": "§cМаксимальное количество",
+      "notenoughitems": "§cНедостаточно предметов!",
+      "star": {
+        "notenoughgiftedbees": "§cУ Вас недостаточно одаренных пчел!",
+        "notenoughgiftedbees.name": "Недостаточно одаренных пчел %d/%d"
+      },
+      "success": "§aВы приобрели предмет!",
+      "hiveslot": {
+        "name": "§6Слот улья"
+      }
+    }
+  }
+}

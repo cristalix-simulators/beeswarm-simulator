@@ -24,7 +24,7 @@ public class PlayerPressBoosterListener {
     public void onUserPressStructure(UserPressStructureEvent<Booster> event) {
         var user = event.getGamePlayer();
         var structure = event.getStructure();
-        var beesAmount = ObjectUtils.countNotNull(user.getBees());
+        var beesAmount = user.getBees().getAmount();
 
         var field = fieldService.getRandomField(structure.getColor(), beesAmount);
         fieldEffectManager.execute(user, List.of(field), structure);

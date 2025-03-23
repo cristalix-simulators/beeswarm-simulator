@@ -5,6 +5,8 @@ import lombok.experimental.UtilityClass;
 @UtilityClass
 public class NBTKey {
 
+    public final String NAME = "bss-name";
+
     public final String MODEL = "bss-model";
     public final String ANIMATION = "bss-animation";
     public final String TEXTURE = "bss-texture";

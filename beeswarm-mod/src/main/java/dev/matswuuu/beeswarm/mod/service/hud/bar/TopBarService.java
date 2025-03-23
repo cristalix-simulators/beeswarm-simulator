@@ -13,6 +13,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
+import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.i18n.I18n;
 
 @Component
@@ -62,7 +63,8 @@ public class TopBarService implements Manager {
                 I18n.of(I18N.BEESWARM_OVERLAY_TOP_BAR_POLLEN, pollen, capacity);
         topBar.getPollenBar()
                 .setProgress(pollen / capacity)
-                .setText(text);
+                .setText(text)
+                .getBar().setColor(pollen >= capacity ? Palette.RED_LIGHT_62 : Palette.BLUE_LIGHT_62);;
         lastPollen = pollen;
     }
 

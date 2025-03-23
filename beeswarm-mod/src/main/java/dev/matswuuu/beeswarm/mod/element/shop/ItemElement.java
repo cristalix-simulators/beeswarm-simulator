@@ -40,6 +40,7 @@ public class ItemElement extends VerticalLayout {
                 .setOutlineColor(Palette.GREEN_LIGHT_62)
                 .addChild(image);
 
+        setId(itemName + "-item");
         setSpacing(4);
         addChild(imageLayout, text);
         setOriginAndAlign(Relative.TOP);

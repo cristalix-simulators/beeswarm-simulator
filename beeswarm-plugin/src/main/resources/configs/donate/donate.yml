@@ -134,9 +134,9 @@ donate:
           invoiceDescription: "white-global-boost"
           humanDescription: "Глобальный бустер белой пыльцы"
           prices:
-            1: 199
-            3: 549
-            5: 939
+            1: 99
+            3: 267
+            5: 419
         - name: "white-local-boost"
           texture: "white-local-boost"
           localizedName: "beeswarm.invoice.booster.white-local-boost"
@@ -145,9 +145,9 @@ donate:
           invoiceDescription: "white-local-booster"
           humanDescription: "Локальный бустер белой пыльцы"
           prices:
-            1: 149
-            3: 419
-            5: 709
+            1: 79
+            3: 219
+            5: 339
         - name: "red-global-boost"
           texture: "red-global-boost"
           localizedName: "beeswarm.invoice.booster.red-global-boost"
@@ -156,9 +156,9 @@ donate:
           invoiceDescription: "red-global-boost"
           humanDescription: "Глобальный бустер красной пыльцы"
           prices:
-            1: 199
-            3: 549
-            5: 939
+            1: 99
+            3: 267
+            5: 419
         - name: "red-local-boost"
           texture: "red-local-boost"
           localizedName: "beeswarm.invoice.booster.red-local-boost"
@@ -167,9 +167,9 @@ donate:
           invoiceDescription: "red-local-boost"
           humanDescription: "Локальный бустер красной пыльцы"
           prices:
-            1: 149
-            3: 419
-            5: 709
+            1: 79
+            3: 219
+            5: 339
         - name: "blue-global-boost"
           texture: "blue-global-boost"
           localizedName: "beeswarm.invoice.booster.blue-global-boost"
@@ -178,9 +178,9 @@ donate:
           invoiceDescription: "blue-global-boost"
           humanDescription: "Глобальный бустер синей пыльцы"
           prices:
-            1: 199
-            3: 549
-            5: 939
+            1: 99
+            3: 267
+            5: 419
         - name: "blue-local-boost"
           texture: "blue-local-boost"
           localizedName: "beeswarm.invoice.booster.blue-local-boost"
@@ -189,9 +189,9 @@ donate:
           invoiceDescription: "blue-local-boost"
           humanDescription: "Локальный бустер синей пыльцы"
           prices:
-            1: 149
-            3: 419
-            5: 709
+            1: 79
+            3: 219
+            5: 339
         - name: "luck-global-boost"
           texture: "luck-global-boost"
           localizedName: "beeswarm.invoice.booster.luck-global-boost"
@@ -200,9 +200,9 @@ donate:
           invoiceDescription: "luck-global-boost"
           humanDescription: "Глобальный бустер удачи"
           prices:
-            1: 159
-            3: 439
-            5: 749
+            1: 99
+            3: 267
+            5: 419
         - name: "luck-local-boost"
           texture: "luck-local-boost"
           localizedName: "beeswarm.invoice.booster.luck-local-boost"
@@ -211,9 +211,9 @@ donate:
           invoiceDescription: "luck-local-boost"
           humanDescription: "Локальный бустер удачи"
           prices:
-            1: 119
-            3: 335
-            5: 569
+            1: 79
+            3: 219
+            5: 339
         - name: "instant-conversion-global-boost"
           texture: "instant-conversion-global-boost"
           localizedName: "beeswarm.invoice.booster.instant-conversion-global-boost"
@@ -222,9 +222,9 @@ donate:
           invoiceDescription: "instant-conversion-global-boost"
           humanDescription: "Глобальный бустер моментальной конвертации"
           prices:
-            1: 199
-            3: 549
-            5: 939
+            1: 99
+            3: 267
+            5: 419
         - name: "instant-conversion-local-boost"
           texture: "instant-conversion-local-boost"
           localizedName: "beeswarm.invoice.booster.instant-conversion-local-boost"
@@ -233,9 +233,9 @@ donate:
           invoiceDescription: "instant-conversion-local-boost"
           humanDescription: "Локальный бустер моментальной конвертации"
           prices:
-            1: 149
-            3: 419
-            5: 709
+            1: 79
+            3: 219
+            5: 339
     - name: "beeswarm.invoice.group.honey"
       groupType: "SMALL"
       elements:
@@ -247,7 +247,7 @@ donate:
           invoiceDescription: "honey"
           humanDescription: "Мёд"
           prices:
-            5000: 169
-            25000: 299
-            100000: 999
-            200000: 1789
+            7000: 169
+            35000: 299
+            150000: 999
+            300000: 1789

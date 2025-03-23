@@ -47,11 +47,8 @@ public class LargeShopManager {
     public void onUserPreOpenShop(UserPreOpenShopEvent<Shop<?>> event) {
         var user = event.getGamePlayer();
         var shop = event.getShop();
-
-        if (ObjectUtils.countNotNull(user.getBees()) >= shop.getBeesRequired()) {
-            ModTransferManager.get().send(
-                    ModTransferChannel.LARGE_SHOP_PRE_OPEN, user, shop.getName());
-        }
+        ModTransferManager.get().send(
+                ModTransferChannel.LARGE_SHOP_PRE_OPEN, user, shop.getName());
     }
 
     @MessageHandler(ModTransferChannel.LARGE_SHOP_REQUEST_PREVIEW)
@@ -115,7 +112,7 @@ public class LargeShopManager {
             shopName,
             itemName,
             itemData.getHoneyPrice(),
-            statService.getCharacteristics(buffs, true),
+            statService.getStats(buffs),
             itemData.getItemPrice(),
             userLimitedItems.getOrDefault(itemName, 0L) == itemData.getLimit(),
             alreadyEquipped,

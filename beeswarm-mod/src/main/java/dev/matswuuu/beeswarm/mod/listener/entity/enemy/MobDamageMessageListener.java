@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
+import ru.cristalix.enginex.util.color.Palette;
 
 import java.util.Collection;
 
@@ -50,9 +51,13 @@ public class MobDamageMessageListener implements MessageListener<AdvancedByteBuf
         for (val data : object) {
             val beeIndex  = data.readInt();
             val damage = data.readInt();
+            val crit = data.readBoolean();
             val entity = beeService.getBee(beeIndex).getEntity();
-            val text = damage <= 0 ? I18N.BEESWARM_MOB_MISS : String.format("§c%s", damage);
-            WorldContext.add(new MobDamageText(text, entity));
+            val text = damage <= 0 ? I18N.BEESWARM_MOB_MISS : String.valueOf(damage);
+
+            val textElement = new MobDamageText(text, entity);
+            textElement.setColor(crit ? Palette.PURPLE : Palette.RED_LIGHT_62);
+            WorldContext.add(textElement);
         }
 
     }

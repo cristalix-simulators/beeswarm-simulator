@@ -36,6 +36,23 @@ badge:
         - 0.75
         - 1
         - 1.25
+    - name: "defeat-bosses"
+      imagePath: "defeat-bosses"
+      requirement: DEFEAT_BOSS
+      requirementValue: "VALUE"
+      requirementValues:
+        - 5
+        - 10
+        - 20
+        - 50
+        - 100
+      buff: HONEY_PER_POLLEN
+      buffValues:
+        - 0.02
+        - 0.04
+        - 0.06
+        - 0.08
+        - 0.1
     - name: battlepoints
       localizedName: beeswarm.badges.battlepoints.localizedname
       imagePath: "battlepoints"

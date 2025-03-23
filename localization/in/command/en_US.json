@@ -1,0 +1,62 @@
+{
+  "beeswarm": {
+    "command": {
+      "cooldown": "§cCooldown in progress...",
+      "notenoughbees": "§cNot enough bees.",
+      "create-ability-token": {
+        "description": "Creates a bee token at the player's location."
+      },
+      "create-bee": {
+        "description": "Spawns a new bee for the player."
+      },
+      "op": {
+        "description": "Grant §c§lALL§r permissions to the player."
+      },
+      "all-items": {
+        "description": "Give all items."
+      },
+      "pollen": {
+        "description": "Set the player's pollen amount."
+      },
+      "honey": {
+        "description": "Set the player's honey amount."
+      },
+      "item": {
+        "description": "Set the amount of a specific item for the player."
+      },
+      "hide": {
+        "description": "Hide/show all players."
+      },
+      "stats": {
+        "description": "Player's stats."
+      },
+      "guide": {
+        "description": "Restart the guide from the beginning."
+      },
+      "place-sprinkler": {
+        "description": "Place a sprinkler."
+      },
+      "thx": {
+        "description": "Thank players who activated boosters."
+      },
+      "world": {
+        "description": "Teleport to a location."
+      },
+      "open-badge-screen": {
+        "description": "Open the achievements menu."
+      },
+      "open-bee-glossary-screen": {
+        "description": "Open the bee glossary."
+      },
+      "open-donate-screen": {
+        "description": "Open the donation menu."
+      },
+      "open-quest-screen": {
+        "description": "Open the quests menu."
+      },
+      "open-glossary-bee-screen": {
+        "description": "Open the bee glossary."
+      }
+    }
+  }
+}

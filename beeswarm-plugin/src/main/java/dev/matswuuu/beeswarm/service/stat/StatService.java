@@ -21,13 +21,14 @@ import java.util.stream.Collectors;
 public class StatService {
 
     @Getter
-    Map<String, Stat> defaultStatMap = new HashMap<>();
+    Map<String, Stat> defaultStatMap = new LinkedHashMap<>();
     Collection<StatCreator> creators;
 
     @PostConstruct
     public void init() {
         for (var creator : creators) {
-            defaultStatMap.putAll(creator.createStatNameMap());
+            var stats = creator.createStats();
+            stats.forEach(stat -> defaultStatMap.put(stat.getName(), stat));
         }
     }
 

@@ -28,13 +28,12 @@ import java.time.Duration;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class BlenderCraftScreen extends AnimatedGuiScreen<CarvedRectangle> {
 
-    private static final long TIME_PER_ITEM = Duration.ofMinutes(5).toMillis();
-
     final ItemService itemService = BeanInjector.getInstance().get(ItemService.class);
 
     long timeStarted;
     String itemName;
     long amount;
+    long timePerItem;
 
     private void update() {
         getElementById("item-image", Image.class)
@@ -49,7 +48,7 @@ public class BlenderCraftScreen extends AnimatedGuiScreen<CarvedRectangle> {
         val current = TimeUtil.millis();
         val timeCompleted = current - timeStarted;
         getElementById("time-bar", ProgressBar.class)
-                .setTimer(current - timeCompleted, current - timeCompleted + amount * TIME_PER_ITEM);
+                .setTimer(current - timeCompleted, current - timeCompleted + amount * timePerItem);
     }
 
     public boolean isLoaded() {
@@ -89,7 +88,7 @@ public class BlenderCraftScreen extends AnimatedGuiScreen<CarvedRectangle> {
 
         registerEvent(PostTickEvent.class, event -> {
             val timeCompleted = System.currentTimeMillis() - timeStarted;
-            val timeLeft = amount * TIME_PER_ITEM - timeCompleted;
+            val timeLeft = amount * timePerItem - timeCompleted;
 
             if (timeLeft <= 0) {
                 close();
@@ -104,7 +103,7 @@ public class BlenderCraftScreen extends AnimatedGuiScreen<CarvedRectangle> {
                     .get("\uE0C4 ");
             timeBar.setText(stringTimeLeft);
 
-            val done = timeCompleted / TIME_PER_ITEM;
+            val done = timeCompleted / timePerItem;
             val left = amount - done;
             val ticket = itemService.getItem("ticket");
             val active = ticket != null && ticket.getAmount() >= left;

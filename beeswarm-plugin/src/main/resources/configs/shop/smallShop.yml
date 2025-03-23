@@ -7,8 +7,7 @@ shop:
       items:
         - itemName: "basic-egg"
           limit: -1
-          amounts:
-            - 1
+          disposable: true
     - name: "treat-shop"
       class: "dev.matswuuu.beeswarm.shop.configuration.vending.VendingShopImpl"
       size: [ 3.01, 5, 3.01 ]
@@ -17,12 +16,6 @@ shop:
         - itemName: "treat"
           honeyPrice: 100
           limit: -1
-          amounts:
-            - 1
-            - 100
-            - 10000
-            - 1000000
-            - 100000000
     - name: "gumdrop-shop"
       class: "dev.matswuuu.beeswarm.shop.configuration.vending.VendingShopImpl"
       size: [ 3.01, 5, 3.01 ]
@@ -33,12 +26,6 @@ shop:
           basicAmount: 3
           itemPrice:
             ticket: 1
-          amounts:
-            - 3
-            - 30
-            - 300
-            - 3000
-            - 30000
     - name: "viciousegg-shop"
       class: "dev.matswuuu.beeswarm.shop.configuration.vending.VendingShopImpl"
       size: [ 3.01, 5, 3.01 ]
@@ -47,9 +34,7 @@ shop:
         - itemName: "certain-egg-vicious"
           itemPrice:
             stinger: 250
-          amounts:
-            - 1
-
+          disposable: true
     - name: "jelly-shop"
       class: "dev.matswuuu.beeswarm.shop.configuration.vending.VendingShopImpl"
       size: [ 3.01, 5, 3.01 ]
@@ -58,11 +43,6 @@ shop:
         - itemName: "royal-jelly"
           limit: -1
           honeyPrice: 100000
-          amounts:
-            - 1
-            - 100
-            - 1000
-            - 10000
     - name: "ant-pass-shop"
       class: "dev.matswuuu.beeswarm.shop.configuration.vending.VendingShopImpl"
       size: [ 5.01, 5, 5.01 ]
@@ -72,8 +52,6 @@ shop:
           limit: -1
           itemPrice:
             ticket: 10
-          amounts:
-            - 1
     - name: "stinger-shop"
       class: "dev.matswuuu.beeswarm.shop.configuration.npc.NpcShopImpl"
       npcProperties:
@@ -87,11 +65,7 @@ shop:
         - itemName: "stinger"
           limit: -1
           itemPrice:
-            ticket: 1 # 10
-          amounts:
-            - 1
-            - 10
-            - 100
+            ticket: 3
     - name: "magicbeanshop"
       class: "dev.matswuuu.beeswarm.shop.configuration.npc.NpcShopImpl"
       npcProperties:
@@ -105,18 +79,13 @@ shop:
         - itemName: "magic-bean"
           limit: -1
           itemPrice:
-            ticket: 20
-          amounts:
-            - 1
-            - 10
-            - 100
+            ticket: 14
     - name: "hive-slot-shop"
       class: "dev.matswuuu.beeswarm.shop.configuration.hiveslot.HiveSlotShop"
       items:
         - itemName: "hive-slot"
           limit: 25
-          amounts:
-            - 1
+          disposable: true
       prices:
         - 3000000
         - 7750000
@@ -143,18 +112,13 @@ shop:
         - 285456003884
         - 767503162196
         - 2169203229760
-    - name: "ticket-sshop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.vending.ticket.TicketVendingShop"
-      size: [ 3.01, 5, 3.01 ]
-      yaw: 180
-      items:
-        - itemName: "ticket"
-          limit: -1
-          amounts:
-            - 1
-            - 10
-            - 100
-            - 500
+#    - name: "ticket-sshop"
+#      class: "dev.matswuuu.beeswarm.shop.configuration.vending.ticket.TicketVendingShop"
+#      size: [ 3.01, 5, 3.01 ]
+#      yaw: 180
+#      items:
+#        - itemName: "ticket"
+#          limit: -1
 
     # amulet
     - name: "moon-am-shop"
@@ -166,55 +130,54 @@ shop:
           limit: -1
           itemPrice:
             moon-charm: 100
-          amounts:
-            - 1
+          disposable: true
     - name: "bronze-s-shop"
       class: "dev.matswuuu.beeswarm.shop.configuration.zone.amulet.star.StarAmuletShop"
       size: 4.5
       color: "#CD7F32"
+      giftedBees: 3
       items:
         - itemName: "bronze-star-amulet"
           limit: -1
-          honeyPrice: 1
-          amounts:
-            - 1
+          honeyPrice: 10000000
+          disposable: true
     - name: "silver-s-shop"
       class: "dev.matswuuu.beeswarm.shop.configuration.zone.amulet.star.StarAmuletShop"
       size: 4.5
       color: "#C0C0C0"
+      giftedBees: 7
       items:
         - itemName: "silver-star-amulet"
           limit: -1
-          honeyPrice: 2
-          amounts:
-          - 1
+          honeyPrice: 25000000
+          disposable: true
     - name: "gold-s-shop"
       class: "dev.matswuuu.beeswarm.shop.configuration.zone.amulet.star.StarAmuletShop"
       size: 4.5
       color: "#FFD700"
+      giftedBees: 12
       items:
         - itemName: "gold-star-amulet"
           limit: -1
-          honeyPrice: 2
-          amounts:
-            - 1
+          honeyPrice: 75000000
+          disposable: true
     - name: "diamond-s-shop"
       class: "dev.matswuuu.beeswarm.shop.configuration.zone.amulet.star.StarAmuletShop"
       size: 4.5
       color: "#B9F2FF"
+      giftedBees: 17
       items:
         - itemName: "diamond-star-amulet"
           limit: -1
-          honeyPrice: 2
-          amounts:
-            - 1
+          honeyPrice: 250000000
+          disposable: true
     - name: "emerald-s-shop"
       class: "dev.matswuuu.beeswarm.shop.configuration.zone.amulet.star.StarAmuletShop"
       size: 5
       color: "#50C878"
+      giftedBees: 25
       items:
         - itemName: "emerald-star-amulet"
           limit: -1
-          honeyPrice: 2
-          amounts:
-            - 1
+          honeyPrice: 555000000
+          disposable: true

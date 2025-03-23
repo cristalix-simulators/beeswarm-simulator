@@ -1,0 +1,14 @@
+{
+  "beeswarm": {
+    "challenge": {
+      "ant": {
+        "not-enough-passes": "§cYou need a pass to start!",
+        "ant": {
+          "current-round": " Round §7%d",
+          "current-score": " Score §7%d",
+          "time-left": " Time remaining §7%s"
+        }
+      }
+    }
+  }
+}

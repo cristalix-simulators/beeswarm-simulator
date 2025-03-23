@@ -30,6 +30,17 @@ public class BearQuestManager {
 
     public void startQuest(User user, AbstractBear bear, BearQuestData questData) {
         var player = user.getPlayer();
+        if (questData == null) {
+            wada.getDialogModule().dialogBuilder()
+                    .title(bear.getLocalizedName())
+                    .focused(true)
+                    .delayBeforeAnswer(1)
+                    .addDialog(I18N.BEESWARM_QUEST_NO_QUESTS_AVAILABLE)
+                    .build()
+                    .send(player);
+            return;
+        }
+
         log.info("{}({}) started new quest {}",
                 player.getName(), user.getId(), questData.getName());
 

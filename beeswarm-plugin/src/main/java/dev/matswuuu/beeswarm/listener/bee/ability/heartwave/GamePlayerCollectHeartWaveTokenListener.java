@@ -3,14 +3,11 @@ package dev.matswuuu.beeswarm.listener.bee.ability.heartwave;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
 import dev.matswuuu.beeswarm.hive.bee.ability.heartwave.HeartWaveAbility;
-import dev.matswuuu.beeswarm.item.shopitem.tool.Tool;
 import dev.matswuuu.beeswarm.service.bee.ability.heartwave.HeartWaveService;
 import dev.matswuuu.beeswarm.user.PollenManager;
-import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.StatName;
-import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.util.V3;
-import dev.matswuuu.beeswarm.utils.PollenUtil;
+import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -44,7 +41,7 @@ public class GamePlayerCollectHeartWaveTokenListener {
 
         for (var location : locations) {
             var v3 = new V3(location.getX(), location.getY(), location.getZ());
-            var collected = PollenUtil.calculate(
+            var collected = CalculationUtil.calculate(
                     gamePlayer,
                     Map.of(),
                     Set.of(StatName.BEE_POLLEN),

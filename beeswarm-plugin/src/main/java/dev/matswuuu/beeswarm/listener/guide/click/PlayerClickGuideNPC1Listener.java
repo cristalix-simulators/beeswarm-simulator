@@ -11,7 +11,7 @@ public class PlayerClickGuideNPC1Listener {
     @GenericEventHandler
     public void onPlayerClickGuideNPC(UserClickGuideNPCEvent event) {
         if (event.getNpcIndex() != 1) return;
-        var bees = ObjectUtils.countNotNull(event.getGamePlayer().getBees());
+        var bees = event.getGamePlayer().getBees().getAmount();
         event.setBranchIndex(bees > 0 ? 1 : 0);
     }
 

@@ -61,7 +61,7 @@ public class WorldScreenEventListener {
 
     @MessageHandler(ModTransferChannel.WORLD_SCREEN_UPDATE)
     public void updateWorldScreen(@Sender User user) {
-        var beesAmount = ObjectUtils.countNotNull(user.getBees());
+        var beesAmount = user.getBees().getAmount();
         var states = gameWorlds.values().stream()
                 .map(w -> beesAmount < w.getBeesRequired())
                 .toList();

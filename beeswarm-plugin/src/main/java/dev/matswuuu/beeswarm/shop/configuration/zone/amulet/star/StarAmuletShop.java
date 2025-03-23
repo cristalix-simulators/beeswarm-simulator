@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.shop.configuration.amulet.AbstractAmuletShop;
 import dev.matswuuu.beeswarm.shop.configuration.product.amulet.AmuletProduct;
 import dev.matswuuu.beeswarm.shop.configuration.zone.ZoneShop;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
@@ -13,6 +14,7 @@ import ru.cristalix.wada.util.Color;
 
 @Jacksonized
 @SuperBuilder
+@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class StarAmuletShop extends AbstractAmuletShop implements ZoneShop {
 

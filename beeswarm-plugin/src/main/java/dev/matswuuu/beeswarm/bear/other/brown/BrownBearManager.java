@@ -48,7 +48,6 @@ public class BrownBearManager {
     private long getAmountRequired(int questsCompleted) {
         var min = 1_000;
         var max = 1_000_000_000_000L;
-
         return (long) Math.floor(min + ((max - min) * Math.pow(questsCompleted / 800d, 4)));
     }
 
@@ -73,7 +72,7 @@ public class BrownBearManager {
             put(QuestRequirement.COLLECT_ANY_POLLEN_FROM_FIELD, new HashMap<>());
         }};
 
-        var amount = ObjectUtils.countNotNull(user.getBees());
+        var amount = user.getBees().getAmount();
         var fieldsAmount = pattern.getFields();
         for (int i = 0; i < fieldsAmount; i++) {
             var field = fieldService.getRandomField(Field.FieldColor.ANY, amount);

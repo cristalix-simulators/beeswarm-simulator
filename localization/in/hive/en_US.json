@@ -1,0 +1,8 @@
+{
+  "beeswarm": {
+    "hive": {
+      "stopconvert": "§cConversion has stopped.",
+      "can-not-use-on-event-type": "§с You can not use this item with event bee!"
+    }
+  }
+}

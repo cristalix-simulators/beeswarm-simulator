@@ -9,7 +9,7 @@ bear:
             treat: 10
             ticket: 1
           statsReward:
-            CAPACITY: 8000
+            CAPACITY: 4000
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               spider: 90000
@@ -23,7 +23,7 @@ bear:
             treat: 10
             ticket: 1
           statsReward:
-            CAPACITY: 12000
+            CAPACITY: 6000
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               rose: 300000
@@ -35,7 +35,7 @@ bear:
             treat: 10
             ticket: 1
           statsReward:
-            CAPACITY: 11500
+            CAPACITY: 5500
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               strawberry: 120000
@@ -47,7 +47,7 @@ bear:
           itemReward:
             treat: 10
           statsReward:
-            CAPACITY: 2000
+            CAPACITY: 1000
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               sunflower: 50000
@@ -57,7 +57,7 @@ bear:
           itemReward:
             treat: 10
           statsReward:
-            CAPACITY: 8000
+            CAPACITY: 4000
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               sunflower: 60000
@@ -69,7 +69,7 @@ bear:
           itemReward:
             treat: 10
           statsReward:
-            CAPACITY: 5000
+            CAPACITY: 2500
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               dandelion: 40000
@@ -82,7 +82,7 @@ bear:
           itemReward:
             treat: 10
           statsReward:
-            CAPACITY: 7000
+            CAPACITY: 3500
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               rose: 120000
@@ -96,7 +96,7 @@ bear:
             treat: 10
             ticket: 1
           statsReward:
-            CAPACITY: 9000
+            CAPACITY: 4500
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               clover: 50000
@@ -108,7 +108,7 @@ bear:
           itemReward:
             treat: 10
           statsReward:
-            CAPACITY: 8000
+            CAPACITY: 4000
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               blueflower: 25000
@@ -120,7 +120,7 @@ bear:
           itemReward:
             treat: 10
           statsReward:
-            CAPACITY: 12000
+            CAPACITY: 6000
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               pinetree: 300000
@@ -132,7 +132,7 @@ bear:
             treat: 10
             ticket: 1
           statsReward:
-            CAPACITY: 10000
+            CAPACITY: 5000
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               mushroom: 160000
@@ -143,7 +143,7 @@ bear:
           itemReward:
             treat: 10
           statsReward:
-            CAPACITY: 2000
+            CAPACITY: 1000
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               clover: 40000
@@ -155,7 +155,7 @@ bear:
           itemReward:
             treat: 10
           statsReward:
-            CAPACITY: 7500
+            CAPACITY: 3500
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               sunflower: 180000
@@ -168,7 +168,7 @@ bear:
           itemReward:
             treat: 10
           statsReward:
-            CAPACITY: 3000
+            CAPACITY: 1500
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               spider: 80000
@@ -191,7 +191,7 @@ bear:
             treat: 10
             ticket: 1
           statsReward:
-            CAPACITY: 13000
+            CAPACITY: 9000
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               blueflower: 220000
@@ -203,7 +203,7 @@ bear:
             treat: 10
             ticket: 24000
           statsReward:
-            CAPACITY: 10000
+            CAPACITY: 6000
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               dandelion: 80000
@@ -218,7 +218,7 @@ bear:
           itemReward:
             treat: 10
           statsReward:
-            CAPACITY: 1000
+            CAPACITY: 1500
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               cactus: 430000

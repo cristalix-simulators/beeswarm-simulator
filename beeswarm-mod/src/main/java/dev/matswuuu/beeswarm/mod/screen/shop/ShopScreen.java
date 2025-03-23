@@ -2,25 +2,38 @@ package dev.matswuuu.beeswarm.mod.screen.shop;
 
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.utils.ScreenAnimationUtil;
+import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.animation.AnimationClip;
 import ru.cristalix.enginex.animation.EasingFunc;
+import ru.cristalix.enginex.animation.simple.SimpleAnimation;
+import ru.cristalix.enginex.animation.simple.SimpleAnimationBuilder;
+import ru.cristalix.enginex.element.AbstractCarvedRectangle;
 import ru.cristalix.enginex.element.AbstractElement;
 import ru.cristalix.enginex.element.Image;
+import ru.cristalix.enginex.element.VerticalLayout;
 
-public class ShopScreen extends AnimatedGuiScreen<Image> {
+@SuppressWarnings({"rawtypes", "unchecked"})
+public class ShopScreen extends AnimatedGuiScreen<AbstractElement<?>> {
+
+    public ShopScreen() {
+        setBackgroundImageResource(ResourceLocation.of("shop-background"));
+        setUseVanillaBackgroundFormat(false);
+        setHasImageBackground(true);
+    }
 
     @Override
     public void open() {
         if (Enginex.getCurrentScreen() != null) return;
 
         val clip = new AnimationClip<>(
-                rootElement,
+                (AbstractElement) rootElement,
                 ScreenAnimationUtil.OPEN_CLOSE_ID,
-                0.15,
+                Animation.DEFAULT_ANIMATION_SPEED,
                 EasingFunc.EASE_IN_CUBIC,
-                AbstractElement::setAlpha
+                (e, progress) -> e.setAlpha(Math.min(1, 0.5 + progress))
         );
         ScreenAnimationUtil.openAnimated(this, rootElement, clip);
     }
@@ -28,11 +41,11 @@ public class ShopScreen extends AnimatedGuiScreen<Image> {
     @Override
     public void close() {
         val clip = new AnimationClip<>(
-                rootElement,
+                (AbstractElement) rootElement,
                 ScreenAnimationUtil.OPEN_CLOSE_ID,
-                0.15,
+                Animation.DEFAULT_ANIMATION_SPEED,
                 EasingFunc.EASE_OUT_CUBIC,
-                (e, progress) -> e.setAlpha(1 - progress)
+                (e, progress) -> e.setAlpha(Math.min(0.5, 1 - progress))
         );
         ScreenAnimationUtil.closeAnimated(this, rootElement, clip);
     }

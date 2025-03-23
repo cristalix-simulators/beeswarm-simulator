@@ -22,6 +22,6 @@ public class Product {
     Map<String, Long> itemPrice = Map.of(); // per 1 item
     @Builder.Default
     int limit = 1;
-    List<Long> amounts;
+    boolean disposable;
 
 }

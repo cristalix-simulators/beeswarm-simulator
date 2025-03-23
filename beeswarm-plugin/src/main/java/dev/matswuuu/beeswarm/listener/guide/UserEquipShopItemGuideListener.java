@@ -18,7 +18,7 @@ public class UserEquipShopItemGuideListener {
 
     @GenericEventHandler
     public void onUserEquipShopItem(UserEquipShopItemEvent<?> event) {
-        if (!event.getCurrentItem().getName().equals(ItemName.RAKE)) return;
+        if (!event.getCurrentItem().getName().equals(ItemName.NOOB_SCOOPER)) return;
 
         var user = event.getGamePlayer();
         if (user.getGuideState().getCurrentNpc() == 4)

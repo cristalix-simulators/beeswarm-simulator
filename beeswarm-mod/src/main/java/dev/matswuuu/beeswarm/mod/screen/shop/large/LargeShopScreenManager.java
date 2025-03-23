@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.mod.screen.shop.large;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.large.PreOpenFullItemEvent;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.OpenItemEvent;
 import dev.matswuuu.beeswarm.mod.screen.shop.AbstractItemElement;
@@ -16,6 +17,8 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
+import java.util.List;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -95,19 +98,26 @@ public class LargeShopScreenManager implements Manager {
         val itemName = data.readString();
         val previewItem = shop.getPreviewItem(itemName);
 
-        val item = FullShopItemElement.builder()
-                .name(itemName)
-                .honeyPrice(data.readLong())
-                .characteristics(data.readStringList())
-                .itemPrice(data.readMap(String.class, Long.class))
-                .limitReached(data.readBoolean())
-                .alreadyEquipped(data.readBoolean())
-                .build();
-        item.setCanEquip(data.readBoolean());
+        val honeyPrice = data.readLong();
+        val stats = (List<Stat>) byteBufHandlerService.readCollection(data, Stat.class); // todo: fix sprukkit
+        val itemPrice = data.readMap(String.class, Long.class);
+        val limitReacted = data.readBoolean();
+        val alreadyEquipped = data.readBoolean();
+        val canEquip = data.readBoolean();
+
+        val item = new FullShopItemElement();
+        item.setStats(stats)
+                .setName(itemName)
+                .setHoneyPrice(honeyPrice)
+                .setItemPrice(itemPrice)
+                .setLimitReached(limitReacted)
+                .setAlreadyEquipped(alreadyEquipped)
+                .setCanEquip(canEquip);
+        item.init();
         previewItem.setFullShopItemElement(item);
 
         openFull(shop, item);
-    }
+}
 
     private void openFull(LargeShop shop, AbstractItemElement item) {
         shopService.updatePurchaseStatus(item);

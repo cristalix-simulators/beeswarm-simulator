@@ -35,11 +35,11 @@ public class HiveInfoScreen extends AnimatedGuiScreen<CarvedRectangle> {
                 I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_TOTAL_BEES, beeDataMap.size(),
                 I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_DOMINATING_COLOR, getDominatingColor(beeDataList),
                 I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_TOTAL_GATHER,
-                    getTotal(beeDataMap, BeeData::getGatherAmount, BeeUtil.GATHER),
+                    getTotal(beeDataMap, BeeData::getGatherAmount, BeeUtil.GATHER, BeeUtil.GATHER_GIFTED),
                 I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_TOTAL_PRODUCTION,
-                    getTotal(beeDataMap, BeeData::getProductionAmount, BeeUtil.PRODUCTION),
+                    getTotal(beeDataMap, BeeData::getProductionAmount, BeeUtil.PRODUCTION, BeeUtil.PRODUCTION_GIFTED),
                 I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_TOTAL_DAMAGE,
-                    getTotal(beeDataMap, BeeData::getDamage, BeeUtil.DAMAGE),
+                    getTotal(beeDataMap, BeeData::getDamage, BeeUtil.DAMAGE, BeeUtil.DAMAGE_GIFTED),
                 I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_MIN_LEVEL, getMinLevel(beeList),
                 I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_MAX_LEVEL, getMaxLevel(beeList),
                 I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_AVERAGE_LEVEL, getAverageLevel(beeList)
@@ -134,13 +134,13 @@ public class HiveInfoScreen extends AnimatedGuiScreen<CarvedRectangle> {
 
     private String getTotal(Map<ClientBee, BeeData> bees,
                          Function<BeeData, Integer> extraction,
-                         double multiplier) {
+                         double percent,
+                         double giftedPercent) {
         var total = 0;
         for (val e : bees.entrySet()) {
             val bee = e.getKey();
-            val level = bee.getLevel();
             val value = extraction.apply(e.getValue());
-            total += BeeUtil.getAmount(level, value, multiplier);
+            total += BeeUtil.getAmount(bee, value, percent, giftedPercent);
         }
         return String.format("num(%s)", total);
     }

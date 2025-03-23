@@ -1,7 +1,7 @@
 {
 	"format_version": "1.8.0",
 	"animations": {
-		"idle": {
+		"walk": {
 			"loop": true,
 			"animation_length": 1,
 			"bones": {
@@ -176,7 +176,7 @@
 				}
 			}
 		},
-		"idle2": {
+		"bite": {
 			"loop": true,
 			"animation_length": 1,
 			"bones": {

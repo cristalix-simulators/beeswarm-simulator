@@ -1,0 +1,63 @@
+mob:
+  enemy:
+    - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
+      name: stumpsnail
+      type: BOSS
+      modelPath: "bedrock/entity/snail.zip"
+      boundingBox: [0, 0, 0, 1, 4.4, 1]
+      level: 6
+      saveHealth: true
+      scale: 5
+      maxHealth: 8300000
+      damage: 30
+      speed: 0
+      width: 1
+      height: 2.3
+      respawnCooldown: 172800
+      honeyReward: 30000000
+      battlePoints: 500
+      spawnArea: stumpsnail
+      itemReward:
+        - min: 2
+          max: 6
+          probability: 100
+          itemName: "slime"
+        - min: 5
+          max: 10
+          probability: 30
+          itemName: enzyme
+        - min: 1
+          max: 5
+          probability: 30
+          itemName: oil
+        - min: 100
+          max: 100
+          probability: 100
+          itemName: ticket
+        - min: 5
+          max: 10
+          probability: 30
+          itemName: glue
+        - min: 1
+          max: 25
+          probability: 15
+          itemName: magic-bean
+        - min: 1
+          max: 5
+          probability: 40
+          itemName: glitter
+        - min: 1
+          max: 2500
+          probability: 15
+          itemName: gumdrops
+      amulets:
+        - name: "bronze-shell-amulet"
+          probability: 60
+        - name: "silver-shell-amulet"
+          probability: 40
+        - name: "gold-shell-amulet"
+          probability: 30
+        - name: "diamond-shell-amulet"
+          probability: 20
+        - name: "emerald-shell-amulet"
+          probability: 10

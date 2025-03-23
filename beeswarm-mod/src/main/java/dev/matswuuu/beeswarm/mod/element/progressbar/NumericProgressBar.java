@@ -59,7 +59,6 @@ public class NumericProgressBar extends HorizontalLayout {
 
     @Override
     public void rescale() {
-        // yes that's possible... Falmer moment
         if (bar == null || textElement == null) return;
 
         bar.setSizeX((size.getX() - inset.getX() * 2) * progress)

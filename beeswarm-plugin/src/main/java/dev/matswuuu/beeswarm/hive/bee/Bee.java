@@ -32,15 +32,25 @@ public class Bee implements EntityBee {
     }
 
     public int getGatherAmount() {
-        return BeeUtil.getGather(getLevel(), beeType.gatherAmount());
+        return BeeUtil.getGather(this, beeType.gatherAmount());
     }
 
     public int getProductionAmount() {
-        return BeeUtil.getGather(getLevel(), beeType.productionAmount());
+        return BeeUtil.getProduction(this, beeType.productionAmount());
     }
 
     public int getDamage() {
-        return BeeUtil.getGather(getLevel(), beeType.damage());
+        return BeeUtil.getDamage(this, beeType.damage());
+    }
+
+    @Override
+    public boolean isGifted() {
+        return gifted;
+    }
+
+    @Override
+    public long getBond() {
+        return bond;
     }
 
     @Override

@@ -1,6 +1,8 @@
 package dev.matswuuu.beeswarm.mod.service.entity;
 
 import dev.matswuuu.beeswarm.mod.data.entity.ClientEntity;
+import dev.matswuuu.beeswarm.mod.data.entity.Restorable;
+import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
 import dev.matswuuu.beeswarm.mod.entity.AbstractEntity;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityChangeWorldEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
@@ -23,13 +25,14 @@ import lombok.val;
 import ru.cristalix.enginex.Enginex;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class EntityService implements Manager {
 
-    Map<UUID, ClientEntity> entityMap = new HashMap<>();
+    Map<UUID, ClientEntity> entityMap = new ConcurrentHashMap<>();
     SchedulerService schedulerService;
     WorldService worldService;
 
@@ -47,9 +50,11 @@ public class EntityService implements Manager {
         eventManager.registerEventHandler(EntityChangeWorldEvent.class, event -> {
             val entity = event.getEntity();
             val world = entity.getLocation().getWorld();
-            if (world != null && !event.getTo().equals(world)) entity.remove();
-            else if (entity instanceof AbstractEntity<?, ?>) {
-                ((AbstractEntity<?, ?>) entity).create();
+
+            if (entity instanceof Restorable) {
+                ((Restorable) entity).restore();
+            } else if (!event.getTo().equals(world)) {
+                removeEntity(entity);
             }
         });
         eventManager.registerEventHandler(EntitySpawnEvent.class, event ->

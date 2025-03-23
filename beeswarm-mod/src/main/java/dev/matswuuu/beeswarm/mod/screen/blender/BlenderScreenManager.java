@@ -79,6 +79,7 @@ public class BlenderScreenManager implements Manager {
         craftScreen.setTimeStarted(data.readLong())
                 .setItemName(data.readString())
                 .setAmount(data.readLong())
+                .setTimePerItem(data.readLong())
                 .open();
     }
 

@@ -66,22 +66,6 @@ public class SmallShopScreenManager implements Manager {
         val honeyPrice = item.getHoneyPrice();
         val itemPrice = item.getItemPrice();
 
-        val amountSwitcher = item.getElementById("amount-switcher", Switcher.class);
-        amountSwitcher.setSelected(0);
-
-        val amounts = item.getAmounts();
-        for (int i = 0; i < amounts.size(); i++) {
-            val amount = amounts.get(i);
-            val isEnoughHoney = topBarService.getHoney() >= honeyPrice * amount;
-            val isEnoughItems = itemPrice.entrySet().stream()
-                    .allMatch(e -> {
-                        val inventoryItem = itemService.getItem(e.getKey());
-                        return inventoryItem != null && inventoryItem.getAmount() >= e.getValue() * amount / item.getBasicAmount();
-                    });
-
-            amountSwitcher.getElement(i).setActive(isEnoughHoney && isEnoughItems);
-        }
-
         var total = honeyPrice <= 0 ? 1 : (long) topBarService.getHoney() / honeyPrice;
         if (!itemPrice.isEmpty()) {
             total = itemPrice.entrySet().stream()

@@ -20,7 +20,7 @@ public class EggManager {
     BeeService beeService;
     List<BeeType> beeTypes;
 
-    private BeeType getRandomBeeType(Bee.Rarity rarity) {
+    public BeeType getRandomBeeType(Bee.Rarity rarity) {
         var types = beeTypes.stream()
                 .filter(t -> t.rarity().equals(rarity))
                 .toList();

@@ -66,7 +66,8 @@ public class ModTransferChannel {
     public final String AMULET_EQUIP = "bss:amulet-equip";
     public final String AMULET_HISTORY_SCREEN_OPEN = "bss:amulet-history";
     public final String AMULET_RESTORE = "bss:amulet-restore";
-    public final String AMULET_UPGRADE_SCREEN_UPDATE = "bss:amulet-upgrade-s";
+    public final String AMULET_UPGRADE_SCREEN_UPDATE = "bss:amulet-upgrade-u";
+    public final String AMULET_UPGRADE_SCREEN_SWITCH = "bss:amulet-upgrade-s";
     public final String AMULET_UPGRADE = "bss:amulet-upgrade";
 
     public final String SHOP_BUY = "bss:shop-buy";

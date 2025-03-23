@@ -1,0 +1,112 @@
+{
+  "beeswarm": {
+    "field": {
+      "notification": "§cВы должны находиться на поле!",
+      "notification1": "§cВы не можете использовать это здесь!",
+      "backpackisfull": "§cBackpack is full!",
+      "found-item": " §aWhile collecting pollen in the field, you found:",
+      "sunflower": {
+        "localizedname": "Sunflower",
+        "case": {
+          "prepositional": "Sunflower"
+        }
+      },
+      "dandelion": {
+        "localizedname": "Dandelion",
+        "case": {
+          "prepositional": "Dandelion"
+        }
+      },
+      "mushroom": {
+        "localizedname": "Mushroom",
+        "case": {
+          "prepositional": "Mushroom"
+        }
+      },
+      "blueflower": {
+        "localizedname": "Blue Flower",
+        "case": {
+          "prepositional": "Blue Flower"
+        }
+      },
+      "clover": {
+        "localizedname": "Clover",
+        "case": {
+          "prepositional": "Clover"
+        }
+      },
+      "strawberry": {
+        "localizedname": "Strawberry",
+        "case": {
+          "prepositional": "Strawberry"
+        }
+      },
+      "spider": {
+        "localizedname": "Spider",
+        "case": {
+          "prepositional": "Spider"
+        }
+      },
+      "bamboo": {
+        "localizedname": "Bamboo",
+        "case": {
+          "prepositional": "Bamboo"
+        }
+      },
+      "pineapple": {
+        "localizedname": "Pineapple",
+        "case": {
+          "prepositional": "Pineapple"
+        }
+      },
+      "stump": {
+        "localizedname": "Stump",
+        "case": {
+          "prepositional": "Stump"
+        }
+      },
+      "cactus": {
+        "localizedname": "Cactus",
+        "case": {
+          "prepositional": "Cactus"
+        }
+      },
+      "pumpkin": {
+        "localizedname": "Pumpkin",
+        "case": {
+          "prepositional": "Pumpkin"
+        }
+      },
+      "pinetree": {
+        "localizedname": "Pine Tree",
+        "case": {
+          "prepositional": "Pine Tree"
+        }
+      },
+      "rose": {
+        "localizedname": "Red Flower",
+        "case": {
+          "prepositional": "Red Flower"
+        }
+      },
+      "mountain": {
+        "localizedname": "Mountain",
+        "case": {
+          "prepositional": "Mountain"
+        }
+      },
+      "pepper": {
+        "localizedname": "Pepper",
+        "case": {
+          "prepositional": "Pepper"
+        }
+      },
+      "ant": {
+        "localizedname": "Ant",
+        "case": {
+          "prepositional": "Ant"
+        }
+      }
+    }
+  }
+}

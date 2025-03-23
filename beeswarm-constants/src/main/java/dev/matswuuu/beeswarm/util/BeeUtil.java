@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.util;
 
+import dev.matswuuu.beeswarm.entity.bee.EntityBee;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 import lombok.var;
@@ -22,8 +23,11 @@ public class BeeUtil {
     }
 
     public static final double GATHER = 0.1;
-    public static final double PRODUCTION = 2.5;
+    public static final double GATHER_GIFTED = 0.25;
+    public static final double PRODUCTION = 2;
+    public static final double PRODUCTION_GIFTED = 0.5;
     public static final double DAMAGE = 0.05;
+    public static final double DAMAGE_GIFTED = 0.5;
 
     public int getBeeLevel(long bond) {
         return BOND_PER_LEVEL.floorEntry(bond).getValue();
@@ -34,20 +38,28 @@ public class BeeUtil {
         return next == null ? Long.MAX_VALUE : next;
     }
 
-    public int getAmount(int level, int value, double percent) {
-        return (int) (value * (1 + percent * level));
+    public int getAmount(int level, boolean gifted, int value,
+                         double percent, double giftedPercent) {
+        var v = value * (1 + percent * level);
+        if (gifted) v *= (1 + giftedPercent);
+        return (int) v;
     }
 
-    public int getGather(int level, int value) {
-        return getAmount(level, value, GATHER);
+    public int getAmount(EntityBee bee, int value,
+                         double percent, double giftedPercent) {
+        return getAmount(bee.getLevel(), bee.isGifted(), value, percent, giftedPercent);
     }
 
-    public int getProduction(int level, int value) {
-        return getAmount(level, value, PRODUCTION);
+    public int getGather(EntityBee bee, int gatherAmount) {
+        return getAmount(bee, gatherAmount, GATHER, GATHER_GIFTED);
     }
 
-    public int getDamage(int level, int value) {
-        return getAmount(level, value, DAMAGE);
+    public int getProduction(EntityBee bee, int productionAmount) {
+        return getAmount(bee, productionAmount, PRODUCTION, PRODUCTION_GIFTED);
+    }
+
+    public int getDamage(EntityBee bee, int damage) {
+        return getAmount(bee, damage, DAMAGE, DAMAGE_GIFTED);
     }
 
 }

@@ -27,7 +27,7 @@ public class BasicEggVendingShopManager {
 
     private long getPrice(User user) {
         var basicEgg = user.getItems().get(ItemName.BASIC_EGG);
-        var beesAmount = ObjectUtils.countNotNull(user.getBees());
+        var beesAmount = (long) user.getBees().getAmount();
         var currentEggIndex = beesAmount - 1;
         if (basicEgg != null) currentEggIndex += basicEgg.getAmount();
 

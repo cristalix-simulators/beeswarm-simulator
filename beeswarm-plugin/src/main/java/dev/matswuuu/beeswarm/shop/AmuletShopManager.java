@@ -40,7 +40,7 @@ public class AmuletShopManager {
                 itemData.getHoneyPrice(),
                 itemData.getItemPrice(),
                 userLimitedItems.getOrDefault(itemName, 0L) == itemData.getLimit(),
-                List.of(1L),
+                itemData.isDisposable(),
                 1L,
                 false
         );

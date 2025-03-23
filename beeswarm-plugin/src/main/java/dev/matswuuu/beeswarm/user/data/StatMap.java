@@ -6,6 +6,7 @@ import org.springframework.data.annotation.Transient;
 
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 @Setter
@@ -14,7 +15,7 @@ public class StatMap {
 
     Map<String, Float> constant = new HashMap<>();
     @Transient
-    Map<String, Stat> dirty = new HashMap<>();
+    Map<String, Stat> dirty = new LinkedHashMap<>();
 
     public void put(String key, Stat stat) {
         if (constant.containsKey(key)) {

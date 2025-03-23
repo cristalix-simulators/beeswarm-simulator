@@ -47,7 +47,7 @@ public class HiveSlotSmallShopManager {
         var user = GamePlayerUtil.getGamePlayer(event.getPlayer());
         var shop = shopService.getShop("hive-slot-shop");
 
-        if (ObjectUtils.countNotNull(user.getBees()) >= shop.getBeesRequired()) {
+        if (user.getBees().getAmount() >= shop.getBeesRequired()) {
             ModTransferManager.get().send(
                     ModTransferChannel.SMALL_SHOP_PRE_OPEN, user, shop.getName());
         }
@@ -74,7 +74,7 @@ public class HiveSlotSmallShopManager {
                 Map.of(),
                 user.getLimitedItemsPurchased()
                         .getOrDefault(itemName, 0L) == itemData.getLimit(),
-                List.of(1L),
+                itemData.isDisposable(),
                 1L,
                 false
         );

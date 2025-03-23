@@ -75,7 +75,7 @@ public class SmallShopManager {
                 event.getHoneyPrices(),
                 event.getItemPrice(),
                 userLimitedItems.getOrDefault(itemName, 0L) == itemData.getLimit(),
-                itemData.getAmounts(),
+                itemData.isDisposable(),
                 itemData.getBasicAmount(),
                 userItems.containsKey(itemName) && userItems.get(itemName) instanceof AbstractShopItem
         );

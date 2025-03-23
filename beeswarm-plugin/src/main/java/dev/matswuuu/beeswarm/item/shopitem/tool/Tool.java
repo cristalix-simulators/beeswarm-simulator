@@ -19,8 +19,6 @@ public class Tool extends AbstractShopItem implements Equipable {
 
     String pattern;
     long cooldown;
-    @Builder.Default
-    Field.FlowerColor color = Field.FlowerColor.ANY;
 
     public static abstract class ToolBuilder<C extends Tool, B extends ToolBuilder<C, B>>
             extends AbstractShopItem.AbstractShopItemBuilder<C, B> {

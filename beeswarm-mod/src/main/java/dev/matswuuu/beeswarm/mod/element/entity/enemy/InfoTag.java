@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.element.entity.enemy;
 
+import dev.matswuuu.beeswarm.NBTKey;
 import dev.matswuuu.beeswarm.mod.data.entity.ClientEntity;
 import dev.matswuuu.beeswarm.mod.element.progressbar.NumericProgressBar;
 import dev.xdark.clientapi.entity.EntityLivingBase;
@@ -91,11 +92,11 @@ public class InfoTag extends VerticalLayout {
                     Math.min(maxHealth / 50D, 1.35) : Math.min(maxHealth / 20D, 1);
             healthBar.setSizeX(barSize * 30);
 
-            var name = entity.getCustomNameTag();
-            if (name.isEmpty()) name = entity.getDisplayNameForRendering();
+            var name = entity.getCustomNbt().getString(NBTKey.NAME);
+            if (name == null || name.isEmpty()) name = entity.getDisplayNameForRendering();
             textElement.setValue(name);
 
-//            setRenderSize(new V3(size.getX(), size.getY(), size.getX()));
+            setRenderSize(new V3(size.getX(), size.getY(), size.getX()));
             updatePos();
         });
     }

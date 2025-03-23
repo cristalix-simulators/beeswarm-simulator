@@ -1,0 +1,36 @@
+{
+  "beeswarm": {
+    "item": {
+      "red-global-boost": {
+        "localized-name": "Глобальный бустер красной пыльцы"
+      },
+      "red-local-boost": {
+        "localized-name": "Локальный бустер красной пыльцы"
+      },
+      "blue-global-boost": {
+        "localized-name": "Глобальный бустер синей пыльцы"
+      },
+      "blue-local-boost": {
+        "localized-name": "Локальный бустер синей пыльцы"
+      },
+      "white-global-boost": {
+        "localized-name": "Глобальный бустер белой пыльцы"
+      },
+      "white-local-boost": {
+        "localized-name": "Локальный бустер белой пыльцы"
+      },
+      "luck-global-boost": {
+        "localized-name": "Глобальный бустер удачи"
+      },
+      "luck-local-boost": {
+        "localized-name": "Локальный бустер удачи"
+      },
+      "instant-conversion-global-boost": {
+        "localized-name": "Глобальный бустер моментальной конвертации"
+      },
+      "instant-conversion-local-boost": {
+        "localized-name": "Локальный бустер моментальной конвертации"
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod.data.entity.amulet;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.mod.data.entity.Restorable;
 import dev.matswuuu.beeswarm.mod.data.equipment.Equipable;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.entity.AbstractArmorStandEntity;
@@ -29,7 +30,8 @@ import java.util.TimeZone;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Amulet extends AbstractArmorStandEntity<Amulet> implements Equipable {
+public class Amulet extends AbstractArmorStandEntity<Amulet>
+        implements Restorable, Equipable {
 
     private static final String DATE_FORMAT = "yyyy-MM-dd hh:mm:ss";
 
@@ -73,6 +75,11 @@ public class Amulet extends AbstractArmorStandEntity<Amulet> implements Equipabl
     public String getLocalizedName() {
         val formatted = String.format(I18NPattern.AMULET_LEVEL_LOCALIZED_NAME, name);
         return I18n.of(formatted, level);
+    }
+
+    @Override
+    public void restore() {
+        create();
     }
 
 }

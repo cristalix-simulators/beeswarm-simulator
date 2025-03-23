@@ -8,6 +8,7 @@ import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.beeswarm.mod.service.entity.EntityService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventListener;
+import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.entity.EntityLivingBase;
 import dev.xdark.clientapi.event.entity.EntityDataChange;
 import lombok.AccessLevel;
@@ -25,17 +26,16 @@ public class EntityDataChangeCustomEntityEventListener
     EntityService entityService;
     BeeService beeService;
 
-    private ClientEntity getClientEntity(EntityLivingBase entity) {
+    private ClientEntity getClientEntity(Entity entity) {
         val nbt = entity.getCustomNbt();
 
-        ClientEntity clientEntity = null;
         if (nbt.hasKey(NBTKey.MODEL)) {
-            clientEntity = new BedrockEntity(entity);
+            return new BedrockEntity(entity);
         } else if (nbt.hasKey(NBTKey.TEXTURE)) {
-            clientEntity = new TexturedEntity(entity);
+            return new TexturedEntity(entity);
         }
 
-        return clientEntity;
+        return null;
     }
 
     private void updateNbt(ClientEntity entity) {
@@ -63,7 +63,7 @@ public class EntityDataChangeCustomEntityEventListener
             return;
         }
 
-        clientEntity = getClientEntity((EntityLivingBase) entity);
+        clientEntity = getClientEntity(entity);
         if (clientEntity != null) {
             entityService.addEntity(clientEntity);
         }

@@ -11,8 +11,8 @@ import java.util.Map;
 @Component
 public class MoonAmuletHandler implements AmuletHandler {
 
-    private static final float STEP = 25_000F;
-    private static final float MAX = 350_000F;
+    private static final float STEP = 10_000F;
+    private static final float MAX = 200_000F;
 
     @Override
     public Map<String, Float> generate(User gamePlayer, AmuletDefinition amuletDefinition) {

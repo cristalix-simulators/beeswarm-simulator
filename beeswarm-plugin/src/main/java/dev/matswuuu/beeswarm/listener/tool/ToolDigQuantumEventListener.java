@@ -24,7 +24,6 @@ public class ToolDigQuantumEventListener {
         var center = player.getLocation();
         var blocks = new HashSet<Location>();
 
-        // Start with center block
         blocks.add(center.clone());
 
         while (blocks.size() < patches) {

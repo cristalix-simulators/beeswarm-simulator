@@ -18,7 +18,7 @@ import java.util.Collection;
 @RequiredArgsConstructor
 public class ConfigurationStatCreator implements StatCreator {
 
-    private static final String PATH = "stats";
+    private static final String[] PATH = {"beeswarm", "stats"};
 
     ObjectMapper objectMapper;
     PropertiesReader propertiesReader;

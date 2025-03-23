@@ -4,8 +4,8 @@ bear:
       quests:
         - name: preliminaryResearch
           honeyReward: 31415
-          statReward:
-            CAPACITY_MULTIPLIER: 8000
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 5
@@ -16,6 +16,8 @@ bear:
               bamboo: 10000
         - name: biologyStudy
           honeyReward: 47806
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 6
@@ -28,6 +30,8 @@ bear:
               rhino_beetle: 8
         - name: provingTheHypothesis
           honeyReward: 57721
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 7
@@ -40,6 +44,8 @@ bear:
               mantis: 3
         - name: bearBotany
           honeyReward: 79861
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 8
@@ -51,6 +57,8 @@ bear:
               spider: 2
         - name: kingdomCollection
           honeyReward: 90107
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 9
@@ -61,6 +69,8 @@ bear:
               spider: 2
         - name: defensiveAdaptions
           honeyReward: 104693
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 10
@@ -72,6 +82,8 @@ bear:
               scorpion: 4
         - name: benefitsOfTechnology
           honeyReward: 141121
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 11
@@ -83,6 +95,8 @@ bear:
               werewolf: 1
         - name: spiderStudy
           honeyReward: 153623
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 12
@@ -92,6 +106,8 @@ bear:
               spider: 4
         - name: rosesAndWeeds
           honeyReward: 160669
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 13
@@ -103,6 +119,8 @@ bear:
               werewolf: 1
         - name: blueReview
           honeyReward: 160669
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 14
@@ -114,6 +132,8 @@ bear:
               mantis: 8
         - name: ongoingProgress
           honeyReward: 173205
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 15
@@ -129,6 +149,8 @@ bear:
           honeyReward: 229558
           itemReward:
             ticket: 1
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 16
@@ -145,6 +167,8 @@ bear:
           honeyReward: 271828
           itemReward:
             ticket: 2
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 17
@@ -163,6 +187,8 @@ bear:
           honeyReward: 335988
           itemReward:
             ticket: 3
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 18
@@ -176,6 +202,8 @@ bear:
           honeyReward: 453236
           itemReward:
             ticket: 4
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 19
@@ -194,6 +222,8 @@ bear:
           honeyReward: 524411
           itemReward:
             ticket: 5
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 20
@@ -211,6 +241,8 @@ bear:
           honeyReward: 628318
           itemReward:
             ticket: 6
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 21
@@ -226,6 +258,8 @@ bear:
           itemReward:
             ticket: 7
             royal-jelly: 5
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 22
@@ -240,6 +274,8 @@ bear:
           itemReward:
             ticket: 8
             star-jelly: 1
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 23
@@ -255,6 +291,8 @@ bear:
           itemReward:
             ticket: 9
             glitter: 1
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 24
@@ -268,6 +306,8 @@ bear:
           itemReward:
             ticket: 10
             star-jelly: 2
+          statsReward:
+            CAPACITY_MULTIPLIER: 0.02
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 25

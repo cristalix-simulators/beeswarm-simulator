@@ -29,7 +29,7 @@ public class PlayerUseMagicBeanListener {
         // todo: move to config
         var beesRequired = 5;
 
-        if (ObjectUtils.countNotNull(user.getBees()) < beesRequired) {
+        if (user.getBees().getAmount() < beesRequired) {
             I18n.sendTranslatableMessage(user, I18N.BEESWARM_FIELD_SPROUT_MORE_BEES_REQUIRED, beesRequired);
             event.setAmount(0);
             return;

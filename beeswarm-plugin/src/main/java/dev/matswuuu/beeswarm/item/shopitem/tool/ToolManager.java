@@ -8,7 +8,7 @@ import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.PollenUtil;
+import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -30,7 +30,6 @@ public class ToolManager {
 
     public void dig(User gamePlayer) {
         var tool = (Tool) gamePlayer.getEquipment().get(Equipment.TOOL);
-        var color = tool.getColor();
 
         var event = new ToolDigEvent(gamePlayer);
         event.callEvent();
@@ -43,11 +42,11 @@ public class ToolManager {
             var flowerBlock = fieldService.getFlowerBlock(block);
             if (flowerBlock == null || !fieldService.isFlower(block)) continue;
 
-            var collected = PollenUtil.calculate(
+            var collected = CalculationUtil.calculate(
                     gamePlayer,
                     Map.of(),
                     Set.of(StatName.TOOL_POLLEN),
-                    Set.of(color == flowerBlock.getColor() ? 2D : 1D),
+                    Set.of(),
                     pollen
             );
             pollenManager.collectPollen(gamePlayer, flowerBlock, collected);

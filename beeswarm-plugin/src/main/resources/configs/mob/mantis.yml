@@ -3,6 +3,7 @@ mob:
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: mantis%1
       modelPath: "bedrock/entity/mantis.zip"
+      boundingBox: [0, 0, 0, 1, 1.6, 1]
       scale: 1.5
       level: 4
       maxHealth: 165
@@ -50,6 +51,7 @@ mob:
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: mantis%2
       modelPath: "bedrock/entity/mantis.zip"
+      boundingBox: [0, 0, 0, 1, 1.6, 1]
       scale: 1.5
       level: 5
       maxHealth: 165
@@ -97,6 +99,7 @@ mob:
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: mantis%3
       modelPath: "bedrock/entity/mantis.zip"
+      boundingBox: [0, 0, 0, 1, 1.6, 1]
       scale: 1.5
       level: 6
       maxHealth: 165

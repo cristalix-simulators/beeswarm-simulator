@@ -1,0 +1,55 @@
+{
+  "beeswarm": {
+    "donate": {
+      "screen": {
+        "name": "Donation store"
+      },
+      "confirmation": "Are you sure you want to purchase \"§a%a §rx§a%s§r\"?",
+      "subscription": {
+        "honey_speed": {
+          "localized-name": "Double Conversion"
+        },
+        "double_pollen": {
+          "localized-name": "Double Pollen"
+        }
+      }
+    },
+    "invoice": {
+      "purchased": "Purchased",
+      "group": {
+        "booster": "Boosters",
+        "item": "Items",
+        "honey": "Honey",
+        "subscription": "Subscriptions",
+        "bee": "Bees"
+      },
+      "booster": {
+        "whiteglobalboost": "Global white pollen boost for 1 hour",
+        "redglobalboost": "Global red pollen boost for 1 hour",
+        "blueglobalboost": "Global blue pollen boost for 1 hour",
+        "whitelocalboost": "Local white pollen boost for 1 hour",
+        "redlocalboost": "Local red pollen boost for 1 hour",
+        "bluelocalboost": "Local blue pollen boost for 1 hour"
+      },
+      "bear": {
+        "localized-name": "Bear bee egg",
+        "tooltip": "An egg of a hard-working bee that can transform you into a random bear. See the glossary for more about its characteristics and abilities."
+      },
+      "honeyspeed": {
+        "localizedName": "Double conversion",
+        "description": "Doubles the conversion speed"
+      },
+      "doublepollen": {
+        "localizedName": "Double pollen",
+        "description": "Doubles all collected pollen from bees"
+      },
+      "honey": {
+        "localized-name": "Honey",
+        "description": "Game currency %s"
+      },
+      "tooltip": {
+        "active-until-end": "§cActive until the end of the season"
+      }
+    }
+  }
+}

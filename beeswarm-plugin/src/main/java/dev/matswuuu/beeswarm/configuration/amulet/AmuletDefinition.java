@@ -22,16 +22,22 @@ public class AmuletDefinition {
     String type;
     @NotBlank
     String name;
-    @Builder.Default
-    List<Buff> guaranteedBuffs = List.of();
-    @Builder.Default
-    List<Buff> possibleBuffs = List.of();
+    List<Buff> guaranteedBuffs;
+    List<Buff> possibleBuffs;
     Range stardustAmount;
     int buffsAmount;
     List<Map<String, Long>> upgradeItems;
 
     public double getBuffsAmount() {
         return buffsAmount == 0 ? Math.ceil(possibleBuffs.size() / 2D) : buffsAmount;
+    }
+
+    public List<Buff> getGuaranteedBuffs() {
+        return guaranteedBuffs == null ? List.of() : guaranteedBuffs;
+    }
+
+    public List<Buff> getPossibleBuffs() {
+        return possibleBuffs == null ? List.of() : possibleBuffs;
     }
 
     public record Buff(String name, float min, float max) {

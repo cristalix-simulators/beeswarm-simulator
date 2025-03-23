@@ -29,20 +29,20 @@ beeswarm:
           min: -0.01
           max: 0.01
       upgradeItems:
+        - stardust: 5
         - stardust: 10
-        - stardust: 20
           gumdorps: 5
-        - stardust: 35
+        - stardust: 20
           gumdorps: 10
           royal-jelly: 5
-        - stardust: 55
+        - stardust: 25
           gumdorps: 15
+          slime: 1
           royal-jelly: 10
-          slime: 3
-        - stardust: 75
+        - stardust: 30
           gumdorps: 20
+          slime: 2
           royal-jelly: 15
-          slime: 5
 
     - name: silver-shell-amulet
       type: SHELL
@@ -72,6 +72,21 @@ beeswarm:
         - name: TOOL_POLLEN
           min: -0.03
           max: 0.06
+      upgradeItems:
+        - stardust: 7
+        - stardust: 13
+          gumdrops: 7
+        - stardust: 24
+          gumdrops: 12
+          royal-jelly: 5
+        - stardust: 30
+          gumdrops: 17
+          slime: 1
+          royal-jelly: 10
+        - stardust: 35
+          gumdrops: 22
+          slime: 2
+          royal-jelly: 15
 
     - name: gold-shell-amulet
       type: SHELL
@@ -101,7 +116,22 @@ beeswarm:
         - name: TOOL_POLLEN
           min: -0.06
           max: 0.1
-          
+      upgradeItems:
+        - stardust: 10
+        - stardust: 15
+          gumdrops: 9
+        - stardust: 25
+          gumdrops: 14
+          royal-jelly: 5
+        - stardust: 35
+          gumdrops: 19
+          slime: 1
+          royal-jelly: 10
+        - stardust: 40
+          gumdrops: 24
+          slime: 3
+          royal-jelly: 15
+
     - name: diamond-shell-amulet
       type: SHELL
       buffsAmount: 3
@@ -130,6 +160,22 @@ beeswarm:
         - name: TOOL_POLLEN
           min: -0.1
           max: 0.15
+      upgradeItems:
+        - stardust: 8
+        - stardust: 16
+          gumdrops: 11
+        - stardust: 24
+          gumdrops: 16
+          royal-jelly: 5
+        - stardust: 37
+          gumdrops: 21
+          slime: 2
+          royal-jelly: 10
+        - stardust: 54
+          gumdrops: 25
+          slime: 4
+          royal-jelly: 15
+
 
     - name: emerald-shell-amulet
       type: SHELL
@@ -159,3 +205,18 @@ beeswarm:
         - name: TOOL_POLLEN
           min: -0.16
           max: 0.2
+      upgradeItems:
+        - stardust: 10
+        - stardust: 20
+          gumdrops: 15
+        - stardust: 35
+          gumdrops: 20
+          royal-jelly: 5
+        - stardust: 55
+          gumdrops: 25
+          slime: 3
+          royal-jelly: 10
+        - stardust: 75
+          gumdrops: 30
+          slime: 5
+          royal-jelly: 15

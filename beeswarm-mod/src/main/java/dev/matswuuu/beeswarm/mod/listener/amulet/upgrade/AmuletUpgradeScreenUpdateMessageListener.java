@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.listener.amulet.upgrade;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
-import dev.matswuuu.beeswarm.mod.screen.amulet.upgrade.UpgradeAmuletScreen;
+import dev.matswuuu.beeswarm.mod.amulet.upgrade.UpgradeAmuletScreen;
 import dev.matswuuu.beeswarm.mod.service.amulet.AmuletService;
 import dev.matswuuu.beeswarm.mod.service.element.loading.DynamicElementService;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
@@ -36,7 +36,8 @@ public class AmuletUpgradeScreenUpdateMessageListener
     }
 
     private void openScreen(Amulet amulet) {
-        val screen = new UpgradeAmuletScreen(getItems());
+        val amulets = amuletService.getAmulets().values();
+        val screen = new UpgradeAmuletScreen(getItems(), amulets);
         screen.registerEvent(GuiScreenCloseEvent.class, event ->
                 dynamicElementService.removeUpdatingElement(screen)
         );

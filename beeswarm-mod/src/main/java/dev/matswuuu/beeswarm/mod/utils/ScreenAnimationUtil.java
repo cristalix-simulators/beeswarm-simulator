@@ -61,13 +61,13 @@ public class ScreenAnimationUtil {
         Enginex.setCurrentScreen(null);
     }
 
-    public <T extends AbstractElement<T>> void SCALE_ALPHA_OPEN_SCREEN(AbstractGuiScreen screen, T element) {
+    public <T extends AbstractElement> void SCALE_ALPHA_OPEN_SCREEN(AbstractGuiScreen screen, T element) {
         val clip = new AnimationClip<>(element, OPEN_CLOSE_ID, 0.13, EasingFunc.EASE_OUT_CIRC,
                 (e, progress) -> e.setScale(0.5 + 0.5 * progress).setAlpha(progress));
         openAnimated(screen, element, clip);
     }
 
-    public <T extends AbstractElement<T>> void SCALE_ALPHA_CLOSE_SCREEN(AbstractGuiScreen screen, T element) {
+    public <T extends AbstractElement> void SCALE_ALPHA_CLOSE_SCREEN(AbstractGuiScreen screen, T element) {
         val clip = new AnimationClip<>(element, OPEN_CLOSE_ID, 0.13, EasingFunc.EASE_IN_CIRC,
                 (e, progress) -> e.setScale(1 - 0.5 * progress).setAlpha(1 - progress)
         );

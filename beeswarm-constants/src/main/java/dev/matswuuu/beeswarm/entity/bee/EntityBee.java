@@ -1,10 +1,20 @@
 package dev.matswuuu.beeswarm.entity.bee;
 
+import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.beeswarm.util.V3;
 
 public interface EntityBee {
 
     float DEFAULT_SPEED = 0.032F;
+
+    long getBond();
+
+    boolean isGifted();
+
+    default int getLevel() {
+        return BeeUtil.getBeeLevel(getBond());
+    }
+
 
     float getSpeed();
 

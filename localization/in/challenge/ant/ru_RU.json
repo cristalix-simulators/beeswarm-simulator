@@ -1,0 +1,15 @@
+{
+  "beeswarm": {
+    "challenge": {
+      "ant": {
+        "reward": " §aЗа участие в \"Испытании муравьев\" Вы получили: ",
+        "not-enough-passes": "§cНет пропуска!",
+        "ant": {
+          "current-round": " Раунд §7%d",
+          "current-score": " Счёт §7%d",
+          "time-left": " Время §7%s"
+        }
+      }
+    }
+  }
+}

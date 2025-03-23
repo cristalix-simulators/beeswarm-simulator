@@ -9,6 +9,12 @@ item:
           buffs:
             PATCHES_COLLECT: 2
             POLLEN_COLLECT: 2
+        - name: noob-scooper
+          cooldown: 0.7
+          pattern: LINE
+          buffs:
+            PATCHES_COLLECT: 2
+            POLLEN_COLLECT: 2
         - name: rake
           cooldown: 0.7
           pattern: LINE
@@ -66,47 +72,72 @@ item:
         - name: bubble-wand
           cooldown: 0.8
           pattern: BUBBLE
-          color: BLUE
           buffs:
+            BLUE_POLLEN: 0.8
             PATCHES_COLLECT: 16
             POLLEN_COLLECT: 6
         - name: scythe
           cooldown: 0.47
           pattern: LINE
-          color: RED
           buffs:
+            RED_POLLEN: 0.8
             PATCHES_COLLECT: 8
             POLLEN_COLLECT: 7
-        - name: porcelain-dipper
+
+        - name: "porcelain-dipper"
           cooldown: 0.7
           pattern: SURROUND
-          color: WHITE
           buffs:
+            WHITE_POLLEN: 0.4
             PATCHES_COLLECT: 49
-            POLLEN_COLLECT: 3
+            POLLEN_COLLECT: 4
+
+        - name: "infinity-collector"
+          cooldown: 0.45
+          pattern: "INFINITY"
+          buffs:
+            WHITE_POLLEN: 0.8
+            PATCHES_COLLECT: 64
+            POLLEN_COLLECT: 4
+
+        - name: "plasma-scythe"
+          cooldown: 0.4
+          pattern: LINE
+          buffs:
+            PATCHES_COLLECT: 16
+            POLLEN_COLLECT: 12
+            RED_POLLEN: 1.2
+
+        - name: "void-vacuum"
+          cooldown: 0.5
+          pattern: SURROUND
+          buffs:
+            PATCHES_COLLECT: 81
+            POLLEN_COLLECT: 6
+            BLUE_POLLEN: 1.2
+
+        - name: "cosmic-clipper"
+          cooldown: 0.35
+          pattern: LINE
+          buffs:
+            WHITE_POLLEN: 1.2
+            PATCHES_COLLECT: 4
+            POLLEN_COLLECT: 100
+
+        - name: "quantum-collector"
+          cooldown: 0.7
+          pattern: "QUANTUM"
+          buffs:
+            PATCHES_COLLECT: 36
+            POLLEN_COLLECT: 9
+            RED_POLLEN: 0.7
+            BLUE_POLLEN: 0.7
+            WHITE_POLLEN: 0.7
 
         # event items
         - name: "love-stick"
           cooldown: 0.65
           pattern: HEART
-          color: WHITE
           buffs:
             PATCHES_COLLECT: 49
             POLLEN_COLLECT: 3
-
-
-
-  # not done yet
-#        - name: petal-wand
-#          price: 1500000000
-#          shop: petal-shop.png
-#          PATCHES_COLLECT: 49
-#          POLLEN_COLLECT: 6
-#          cooldown: 0.7
-#          pattern: SURROUND
-#          color: WHITE
-#          shopCost:
-#            star-jelly: 10
-#            glitter: 25
-#            enzyme: 75
-#            spiritpetal: 1

@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
 import dev.matswuuu.beeswarm.event.user.shop.UserRequestShopItemUpdateEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
+import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.shop.configuration.vending.ticket.TicketVendingShop;
@@ -19,15 +20,13 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class TicketVendingShopManager {
 
-    private static final String KEY = "ticket";
-
     BeeSwarmGamePlayerService playerService;
 
     private long getPrice(TicketVendingShop ticketVendingShop,
                           User gamePlayer,
                           long amount) {
         var ticketsPurchased = gamePlayer.getLimitedItemsPurchased()
-                .getOrDefault(KEY, 0L);
+                .getOrDefault(ItemName.TICKET, 0L);
         var a1 = ticketVendingShop.getA1();
         var d = ticketVendingShop.getD();
         var n = ticketsPurchased + amount;

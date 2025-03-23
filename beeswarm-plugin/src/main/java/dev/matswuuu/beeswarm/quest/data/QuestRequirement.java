@@ -31,7 +31,8 @@ public enum QuestRequirement {
     RAISE_BEE_LEVEL(Type.OTHER),
     FEED_TREAT_TO_BEE(Type.ITEM),
 
-    KILL_MOB(Type.MOB);
+    KILL_MOB(Type.MOB),
+    DEFEAT_BOSS(Type.MOB);
 
     String template;
     Type type;

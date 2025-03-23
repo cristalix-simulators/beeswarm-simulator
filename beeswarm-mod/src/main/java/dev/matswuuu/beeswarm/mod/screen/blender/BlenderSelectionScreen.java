@@ -83,7 +83,7 @@ public class BlenderSelectionScreen extends AnimatedGuiScreen<CarvedRectangle> {
             this.amount = amount;
 
             for (val e : itemPrice.entrySet()) {
-                getElementById(e.getKey() + "-carved", ItemElement.class)
+                getElementById(e.getKey() + "-item", ItemElement.class)
                         .updateAmount(amount * e.getValue());
             }
 

@@ -23,6 +23,8 @@ shop:
         # tools
         - itemName: "scooper"
           honeyPrice: 0
+        - itemName: "noob-scooper"
+          honeyPrice: 50
         - itemName: "rake"
           honeyPrice: 800
         - itemName: "clippers"
@@ -105,6 +107,8 @@ shop:
       items:
         # tools
         - itemName: "porcelain-dipper"
+          honeyPrice: 750000000
+        - itemName: "infinity-collector"
           honeyPrice: 150000000
         # bags
         - itemName: "porcelain-port-o-hive"
@@ -136,6 +140,12 @@ shop:
         # tools
         - itemName: "bubble-wand"
           honeyPrice: 3500000
+        - itemName: "void-vacuum"
+          honeyPrice: 550000000
+          itemPrice:
+            blue-extract: 20
+            enzyme: 10
+            glitter: 5
         # bags
         - itemName: "blue-port-o-hive"
           honeyPrice: 12500000
@@ -160,6 +170,12 @@ shop:
         # tools
         - itemName: "scythe"
           honeyPrice: 3500000
+        - itemName: "plasma-scythe"
+          honeyPrice: 550000000
+          itemPrice:
+            red-extract: 20
+            oil: 10
+            glitter: 5
         # bags
         - itemName: "red-port-o-hive"
           honeyPrice: 12500000
@@ -196,6 +212,11 @@ shop:
             oil: 50
             enzyme: 25
             gold-egg: 1
+        - itemName: "quantum-collector"
+          honeyPrice: 10000000000
+          itemPrice:
+            red-extract: 300
+            blue-extract: 300
     - name: "sprinkler-shop"
       class: "dev.matswuuu.beeswarm.shop.configuration.Shop"
       items:
@@ -207,15 +228,22 @@ shop:
         - itemName: "golden-sprinkler"
           honeyPrice: 333333333
         - itemName: "diamond-sprinkler"
-          honeyPrice: 4444444444
+          honeyPrice: 2444444444
         - itemName: "emerald-sprinkler"
-          honeyPrice: 55555555555
+          honeyPrice: 35555555555
     - name: "gummy-shop"
       class: "dev.matswuuu.beeswarm.shop.configuration.Shop"
       items:
+        # tools
+        - itemName: "cosmic-clipper"
+          honeyPrice: 550000000
+          itemPrice:
+            glue: 20
+            enzyme: 10
+            glitter: 5
         # boots
         - itemName: "gummy-boots"
-          honeyPrice: 100000000000
+          honeyPrice: 50000000000
           itemPrice:
             glue: 500
             glitter: 250

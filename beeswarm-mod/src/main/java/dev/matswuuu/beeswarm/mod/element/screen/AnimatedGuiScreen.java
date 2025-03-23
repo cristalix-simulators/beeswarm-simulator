@@ -13,7 +13,7 @@ import java.util.function.BiConsumer;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
-public abstract class AnimatedGuiScreen<T extends AbstractElement<T>> extends GuiScreen {
+public abstract class AnimatedGuiScreen<T extends AbstractElement<?>> extends GuiScreen {
 
     T rootElement;
 

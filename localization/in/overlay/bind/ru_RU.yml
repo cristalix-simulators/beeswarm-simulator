@@ -1,8 +1,0 @@
-beeswarm:
-  bind:
-    ungrab-cursor: "Освободить курсор"
-    world-screen: "Меню локаций"
-    inventory-screen: "Игровой инвентарь"
-    quests-screen: "Меню заданий"
-    badges-screen: "Меню достижений"
-    place-sprinkler: "Установить разбрызгиватель"

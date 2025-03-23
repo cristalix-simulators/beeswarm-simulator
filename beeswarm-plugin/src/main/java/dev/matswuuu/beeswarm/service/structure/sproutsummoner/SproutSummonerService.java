@@ -46,7 +46,7 @@ public class SproutSummonerService {
                 .put(0.1, SproutName.EMERALD_SPROUT)
                 .put(0.25, SproutName.GUMMY_SPROUT)
                 .build().get();
-        var beesAmount = ObjectUtils.countNotNull(gamePlayer.getBees());
+        var beesAmount = gamePlayer.getBees().getAmount();
         var field = fieldService.getRandomField(Field.FieldColor.ANY, beesAmount);
         sproutService.spawnSprout(sproutName, gamePlayer, field);
     }

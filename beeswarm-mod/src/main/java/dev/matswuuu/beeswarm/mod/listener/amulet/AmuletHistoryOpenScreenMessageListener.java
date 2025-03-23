@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.listener.amulet;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.screen.amulet.history.AmuletRestorationScreen;
+import dev.matswuuu.beeswarm.mod.amulet.history.AmuletRestorationScreen;
 import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;

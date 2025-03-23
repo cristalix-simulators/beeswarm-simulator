@@ -27,14 +27,28 @@ beeswarm:
           min: -0.1
           max: 0.5
         - name: "INSTANT_CONVERSION"
-          min: -0.03
-          max: 0.1
+          min: -0.01
+          max: 0.01
         - name: "BEE_ABILITY_RATE"
           min: -0.02
           max: 0.05
         - name: "CRITICAL_CHANCE"
           min: -0.03
           max: 0.05
+      upgradeItems:
+        - stardust: 5
+        - stardust: 10
+          star-essence: 1
+        - stardust: 20
+          star-essence: 5
+          royal-jelly: 5
+        - stardust: 25
+          star-essence: 7
+          royal-jelly: 10
+        - stardust: 30
+          star-essence: 10
+          glitter: 1
+          royal-jelly: 15
 
     - name: "silver-star-amulet"
       type: "STAR"
@@ -63,14 +77,30 @@ beeswarm:
           min: -0.2
           max: 0.6
         - name: "INSTANT_CONVERSION"
-          min: -0.04
-          max: 0.5
+          min: -0.02
+          max: 0.02
         - name: "BEE_ABILITY_RATE"
           min: -0.04
           max: 0.08
         - name: "CRITICAL_CHANCE"
           min: -0.04
           max: 0.08
+      upgradeItems:
+        - stardust: 7
+        - stardust: 13
+          star-essence: 3
+        - stardust: 24
+          star-essence: 6
+          royal-jelly: 5
+        - stardust: 30
+          star-essence: 10
+          glitter: 1
+          royal-jelly: 10
+        - stardust: 35
+          star-essence: 20
+          glitter: 2
+          royal-jelly: 15
+
 
     - name: "gold-star-amulet"
       type: "STAR"
@@ -99,14 +129,29 @@ beeswarm:
           min: -0.3
           max: 0.7
         - name: "INSTANT_CONVERSION"
-          min: -0.08
-          max: 0.15
+          min: -0.02
+          max: 0.02
         - name: "BEE_ABILITY_RATE"
           min: -0.06
           max: 0.12
         - name: "CRITICAL_CHANCE"
           min: -0.06
           max: 0.12
+      upgradeItems:
+        - stardust: 10
+        - stardust: 15
+          star-essence: 4
+        - stardust: 25
+          star-essence: 8
+          royal-jelly: 5
+        - stardust: 35
+          star-essence: 8
+          glitter: 1
+          royal-jelly: 10
+        - stardust: 40
+          star-essence: 13
+          glitter: 2
+          royal-jelly: 15
 
     - name: "diamond-star-amulet"
       type: "STAR"
@@ -135,14 +180,29 @@ beeswarm:
           min: -0.5
           max: 0.8
         - name: "INSTANT_CONVERSION"
-          min: -0.12
-          max: 0.2
+          min: -0.04
+          max: 0.04
         - name: "BEE_ABILITY_RATE"
           min: -0.08
           max: 0.15
         - name: "CRITICAL_CHANCE"
           min: -0.08
           max: 0.15
+      upgradeItems:
+        - stardust: 8
+        - stardust: 16
+          star-essence: 4
+        - stardust: 24
+          star-essence: 9
+          royal-jelly: 5
+        - stardust: 37
+          star-essence: 15
+          glitter: 1
+          royal-jelly: 10
+        - stardust: 54
+          star-essence: 18
+          glitter: 3
+          royal-jelly: 15
 
     - name: "emerald-star-amulet"
       type: "STAR"
@@ -171,11 +231,26 @@ beeswarm:
           min: -0.6
           max: 0.9
         - name: "INSTANT_CONVERSION"
-          min: -0.15
-          max: 0.24
+          min: -0.05
+          max: 0.05
         - name: "BEE_ABILITY_RATE"
           min: -0.1
           max: 0.18
         - name: "CRITICAL_CHANCE"
           min: -0.1
           max: 0.18
+      upgradeItems:
+        - stardust: 10
+        - stardust: 20
+          star-essence: 5
+        - stardust: 35
+          star-essence: 10
+          royal-jelly: 5
+        - stardust: 55
+          star-essence: 15
+          glitter: 1
+          royal-jelly: 10
+        - stardust: 75
+          star-essence: 20
+          glitter: 3
+          royal-jelly: 15

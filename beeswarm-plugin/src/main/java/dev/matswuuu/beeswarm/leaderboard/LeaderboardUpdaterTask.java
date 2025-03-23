@@ -17,6 +17,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.permissions.*;
 
+import java.util.Arrays;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
@@ -31,11 +32,11 @@ public class LeaderboardUpdaterTask {
     MongoConfiguration mongoConfiguration;
     ReactiveMongoTemplate reactiveMongoTemplate;
     Set<Leaderboard> leaderboards;
+    IPermissionService permissionService;
 
     @Async
-    @Scheduled(fixedRate = 60, timeUnit = TimeUnit.MINUTES)
+    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.HOURS)
     public void update() {
-        var permissionService = IPermissionService.get();
         for (var leaderboard : leaderboards) {
             var board = leaderboard.getBoard();
             var keys = leaderboard.getKeys();

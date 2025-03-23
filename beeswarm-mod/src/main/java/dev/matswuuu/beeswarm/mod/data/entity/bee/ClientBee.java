@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.mod.data.entity.bee;
 
 import dev.matswuuu.beeswarm.entity.bee.EntityBee;
+import dev.matswuuu.beeswarm.mod.data.entity.Restorable;
 import dev.matswuuu.beeswarm.mod.data.token.Token;
 import dev.matswuuu.beeswarm.mod.entity.AbstractArmorStandEntity;
 import dev.matswuuu.beeswarm.mod.entity.AbstractEntity;
@@ -19,7 +20,8 @@ import java.util.TreeMap;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class ClientBee extends AbstractArmorStandEntity<ClientBee> implements EntityBee {
+public class ClientBee extends AbstractArmorStandEntity<ClientBee>
+        implements EntityBee, Restorable {
 
     final String name;
     final int index;
@@ -32,6 +34,16 @@ public class ClientBee extends AbstractArmorStandEntity<ClientBee> implements En
     float speed = EntityBee.DEFAULT_SPEED;
     Token token;
     boolean hidden;
+
+    @Override
+    public boolean isGifted() {
+        return gifted;
+    }
+
+    @Override
+    public long getBond() {
+        return bond;
+    }
 
     private float getTargetYaw(V3 loc) {
         val dx = location.getX() - loc.getX();
@@ -84,8 +96,9 @@ public class ClientBee extends AbstractArmorStandEntity<ClientBee> implements En
         hidden = false;
     }
 
-    public int getLevel() {
-        return BeeUtil.getBeeLevel(bond);
+    @Override
+    public void restore() {
+        create();
     }
 
 }

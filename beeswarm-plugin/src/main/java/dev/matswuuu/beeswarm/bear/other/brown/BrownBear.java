@@ -28,7 +28,7 @@ public class BrownBear extends AbstractBear {
 
     @Override
     public List<String> getQuestNames() {
-        return List.of("brownQuest");
+        return List.of("brown");
     }
 
 }

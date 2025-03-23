@@ -3,72 +3,85 @@ structure:
     location: "blender"
     items:
       - itemName: "blue-extract"
+        craftTime: pt3m
         price:
-          blueberry: 50
+          blueberry: 40
           royal-jelly: 10
       - itemName: "red-extract"
+        craftTime: pt3m
         price:
-          strawberry: 50
+          strawberry: 40
           royal-jelly: 10
       - itemName: "enzyme"
+        craftTime: pt3m
         price:
-          pineapple: 50
+          pineapple: 40
           royal-jelly: 10
       - itemName: "oil"
+        craftTime: pt3m
         price:
-          sunflower-seed: 50
+          sunflower-seed: 40
           royal-jelly: 10
       - itemName: "glue"
+        craftTime: pt3m
         price:
-          gumdrops: 50
+          gumdrops: 40
           royal-jelly: 10
       - itemName: "tropical-drink"
+        craftTime: pt3m
         price:
-          coconut: 10
-          enzyme: 2
-          oil: 2
-      - itemName: "purple-potion"
-        price:
-          red-extract: 3
-          blue-extract: 3
-          glue: 3
-          neon-berry: 3
-      - itemName: "super-smoothie"
-        price:
-          neon-berry: 3
-          purple-potion: 3
-          tropical-drink: 3
-          star-jelly: 3
-      - itemName: "field-dice"
-        price:
-          blue-extract: 1
-          red-extract: 1
+          coconut: 15
           enzyme: 1
+          oil: 1
+      - itemName: "purple-potion"
+        craftTime: pt3m
+        price:
+          red-extract: 2
+          blue-extract: 2
+          glue: 2
+          neon-berry: 5
+      - itemName: "super-smoothie"
+        craftTime: pt3m
+        price:
+          neon-berry: 5
+          purple-potion: 2
+          tropical-drink: 3
+          star-jelly: 1
+      - itemName: "field-dice"
+        craftTime: pt3m
+        price:
+          blueberry: 25
+          strawberry: 25
+          pineapple: 25
+          sunflower-seed: 25
       - itemName: "smooth-dice"
+        craftTime: pt3m
         price:
           field-dice: 3
-          oil: 4
-          enzyme: 1
+          gumdrops: 20
       - itemName: "loaded-dice"
+        craftTime: pt3m
         price:
           smooth-dice: 3
-          oil: 12
-          enzyme: 25
-          glue: 3
+          glue: 2
       - itemName: "glitter"
+        craftTime: pt3m
         price:
           moon-charm: 25
           magic-bean: 1
       - itemName: "moon-charm"
+        craftTime: pt2m
         price:
-          pineapple: 5
-          gumdrops: 5
-          royal-jelly: 1
+          pineapple: 3
+          gumdrops: 3
+          royal-jelly: 3
       - itemName: "star-jelly"
+        craftTime: pt5m
         price:
           royal-jelly: 100
           glitter: 3
       - itemName: "gumdrops"
+        craftTime: pt15s
         price:
           pineapple: 3
           blueberry: 3

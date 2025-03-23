@@ -10,12 +10,9 @@ import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
-import lombok.AccessLevel;
-import lombok.Setter;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import lombok.val;
-import lombok.var;
 import ru.cristalix.enginex.Enginex;
 
 import java.util.ArrayList;
@@ -27,6 +24,7 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class AmuletService implements Manager {
 
+    @Getter
     Map<String, Amulet> amulets = new LinkedHashMap<>();
 
     @NonFinal

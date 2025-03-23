@@ -51,7 +51,7 @@ public class BeeSwarmWorldService {
         if (beeSwarmWorld == null) return false;
 
         var player = user.getPlayer();
-        var amount = ObjectUtils.countNotNull(user.getBees());
+        var amount = user.getBees().getAmount();
 
         if (player.hasPermission(PERMISSION) ||
                 amount >= beeSwarmWorld.getBeesRequired()) {
@@ -71,7 +71,7 @@ public class BeeSwarmWorldService {
     }
 
     public List<BeeSwarmWorld> getAccessibleWorlds(User user) {
-        var beesAmount = ObjectUtils.countNotNull(user.getBees());
+        var beesAmount = user.getBees().getAmount();
         return beeSwarmWorlds.values().stream()
                 .filter(w -> w.getBeesRequired() <= beesAmount)
                 .toList();

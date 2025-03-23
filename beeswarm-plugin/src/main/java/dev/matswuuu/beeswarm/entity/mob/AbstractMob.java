@@ -30,6 +30,8 @@ public abstract class AbstractMob<T extends Entity> implements WorldEntity<T> {
     double speed;
     float width;
     float height;
+    @Builder.Default
+    MobType type = MobType.UNKNOWN;
 
     @JsonIgnore
     @Transient

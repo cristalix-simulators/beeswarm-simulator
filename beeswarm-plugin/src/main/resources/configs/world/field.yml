@@ -118,11 +118,8 @@ field:
       beesRequired: 10
       value: 2
       itemDrop:
-        treat: 14
-        sunflower-seed: 25
-        pineapple: 25
-        strawberry: 25
-        blueberry: 25
+        treat: 95
+        slime: 5
       colors:
         WHITE: 19
         RED: 6

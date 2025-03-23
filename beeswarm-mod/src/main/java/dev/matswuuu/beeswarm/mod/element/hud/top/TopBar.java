@@ -11,10 +11,12 @@ import lombok.val;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
+import ru.cristalix.enginex.animation.AnimationClip;
 import ru.cristalix.enginex.animation.simple.SimpleAnimation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.util.Relative;
+import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
@@ -50,7 +52,7 @@ public class TopBar extends HorizontalLayout {
                 .addChild(honeyText)
                 .setTooltip(I18N.BEESWARM_OVERLAY_HONEY, true);
 
-        pollenBar = new NumericProgressBar(0, 0, Palette.BLUE_LIGHT.alpha(0.62)){
+        pollenBar = new NumericProgressBar(0, 0, Palette.BLUE_LIGHT_62){
             @Override
             public void rescale() {
                 if (textElement != null) {
@@ -61,8 +63,7 @@ public class TopBar extends HorizontalLayout {
         };
         pollenBar.setCarveSize(2)
                 .setOutline(2)
-                .setColor(Palette.BLACK.alpha(0.62))
-                .setOutlineColor(Palette.GREY.alpha(0.28))
+                .setColor(Palette.BLACK_62)
                 .setSize(new V3(142, 24))
                 .setOriginAndAlign(Relative.RIGHT)
                 .setTooltip(I18N.BEESWARM_OVERLAY_POLLEN, true);

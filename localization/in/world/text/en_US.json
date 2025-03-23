@@ -1,0 +1,18 @@
+{
+  "beeswarm": {
+    "world-text": {
+      "noob-shop": {
+        "text": "Noob shop"
+      },
+      "pro-shop": {
+        "text": "Pro shop"
+      },
+      "top-shop": {
+        "text": "Top shop"
+      },
+      "ticket-shop": {
+        "text": "Ticket tent"
+      }
+    }
+  }
+}

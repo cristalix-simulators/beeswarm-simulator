@@ -5,6 +5,7 @@ import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
+import lombok.val;
 
 @Component
 public class BadgeReader implements ByteBufReader<Badge> {
@@ -16,7 +17,10 @@ public class BadgeReader implements ByteBufReader<Badge> {
 
     @Override
     public Badge read(ByteBufReadContext context, AdvancedByteBuf source) {
-        return new Badge(source.readString(), source.readString(), source.readString());
+        val name = source.readString();
+        val imagePath = source.readString();
+        val buff = source.readString();
+        return new Badge(name, imagePath, buff);
     }
 
 }

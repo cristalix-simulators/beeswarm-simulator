@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.mod.element.modal.AmountModal;
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
+import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeData;
 import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeGlossaryPage;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
@@ -74,7 +75,7 @@ public class HiveSlotScreen extends AnimatedGuiScreen<HorizontalLayout> {
         val leftText = new Text(text)
                 .setPos(new V3(10, 0))
                 .setOriginAndAlign(Relative.LEFT);
-        val rightText = new Text(String.valueOf(value))
+        val rightText = new NumericText(String.valueOf(value))
                 .setPos(new V3(-10, 0))
                 .setOriginAndAlign(Relative.RIGHT);
         return new Rectangle()
@@ -83,10 +84,13 @@ public class HiveSlotScreen extends AnimatedGuiScreen<HorizontalLayout> {
                 .addChild(leftText, rightText);
     }
 
-    private String getUpgradeValue(int level, int value, double percent) {
-        val current = BeeUtil.getAmount(level, value, percent);
-        val next = BeeUtil.getAmount(level + 1, value, percent);
-        return String.format("§7%s §r\uE430 §a%s", current, next);
+    private String getUpgradeValue(ClientBee bee, int value,
+                                   double percent, double giftedPercent) {
+        val level = bee.getLevel();
+        val gifted = bee.isGifted();
+        val current = BeeUtil.getAmount(level, gifted, value, percent, giftedPercent);
+        val next = BeeUtil.getAmount(level + 1, gifted, value, percent, giftedPercent);
+        return String.format("§7num(%s) §r\uE430 §anum(%s)", current, next);
     }
 
     private Container getLeftBlock(ClientBee bee, BeeData beeData) {
@@ -274,9 +278,9 @@ public class HiveSlotScreen extends AnimatedGuiScreen<HorizontalLayout> {
             characteristics = CollectionUtils.linkedMapOf(
                     I18N.BEESWARM_BEE_HIVE_COLOR, beeData.getLocalizedColor(),
                     I18N.BEESWARM_BEE_HIVE_RARITY, beeData.getRarity().getLocalizedName(),
-                    I18N.BEESWARM_BEE_HIVE_GATHER_AMOUNT, getUpgradeValue(level, beeData.getGatherAmount(), BeeUtil.GATHER),
-                    I18N.BEESWARM_BEE_HIVE_PRODUCTION_AMOUNT, getUpgradeValue(level, beeData.getProductionAmount(), BeeUtil.PRODUCTION),
-                    I18N.BEESWARM_BEE_HIVE_DAMAGE, getUpgradeValue(level, beeData.getDamage(), BeeUtil.DAMAGE),
+                    I18N.BEESWARM_BEE_HIVE_GATHER_AMOUNT, getUpgradeValue(bee, beeData.getGatherAmount(), BeeUtil.GATHER, BeeUtil.GATHER_GIFTED),
+                    I18N.BEESWARM_BEE_HIVE_PRODUCTION_AMOUNT, getUpgradeValue(bee, beeData.getProductionAmount(), BeeUtil.PRODUCTION, BeeUtil.PRODUCTION_GIFTED),
+                    I18N.BEESWARM_BEE_HIVE_DAMAGE, getUpgradeValue(bee, beeData.getDamage(), BeeUtil.DAMAGE, BeeUtil.DAMAGE_GIFTED),
                     I18N.BEESWARM_BEE_HIVE_GIFTEDNESS, bee.isGifted() ?
                             I18N.BEESWARM_UTIL_YES_FIRST_CAPITAL_LETTER : I18N.BEESWARM_UTIL_NO_FIRST_CAPITAL_LETTER
             );

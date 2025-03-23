@@ -1,7 +1,8 @@
 mob:
   enemy:
-    - class: "dev.matswuuu.beeswarm.entity.mob.enemy.area.AreaMob"
+    - class: "dev.matswuuu.beeswarm.entity.mob.enemy.TexturedEnemyEntity"
       name: spider%1
+      texturePath: "spider-texture"
       entityTypeId: 52
       level: 4
       maxHealth: 60

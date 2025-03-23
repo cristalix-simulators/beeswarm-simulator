@@ -1,0 +1,137 @@
+{
+  "beeswarm": {
+    "guide": {
+      "npc0": {
+        "dialogue": {
+          "0": {
+            "0": "Greetings, young beekeeper! Welcome to this beautiful world.",
+            "1": "I will show and tell you how everything works here. First, note that you can change key bindings in the settings menu.",
+            "2": "Let's get acquainted with the hive - the main home of the bees.",
+            "3": "§5§oTo proceed to the next stage, enter the hive."
+          }
+        }
+      },
+      "npc1": {
+        "dialogue": {
+          "0": {
+            "0": "This is your starter hive with 25 slots. In it, bees process pollen into honey.",
+            "1": "To hatch your first bee, use an egg and an empty comb. First, press §7RMB§r on the empty comb, then §7LMB§r on the egg.",
+            "2": "Now you can view the bee's stats and use treats to improve it.",
+            "3": "§5§oTo proceed to the next stage, hatch your first bee."
+          },
+          "1": {
+            "0": "I see you've already made a bee friend!",
+            "1": "There are 25 combs here, think that's not enough? Don't worry, you can always buy more!",
+            "2": "This is where bees process pollen into honey.",
+            "3": "Now you can view the bee's stats and use treats to improve it.",
+            "4": "§5§oFollow the guide."
+          }
+        }
+      },
+      "npc2": {
+        "dialogue": {
+          "0": {
+            "0": "Pollen is collected in flower fields. Choose any field you like, stand on the flowers, and press §7LMB§r.",
+            "1": "Bees can also collect pollen, but you need to be cautious in fields where hostile monsters dwell.",
+            "2": "Only bees with levels equal to or higher than the monsters can handle them.",
+            "3": "§5§oTo proceed to the next stage, collect some pollen."
+          },
+          "1": {
+            "0": "Congratulations, you've already collected your first pollen. But let me tell you more about it.",
+            "1": "Bees can also collect pollen, but you need to be cautious in fields where hostile monsters dwell.",
+            "2": "Only bees with levels equal to or higher than the monsters can handle them.",
+            "4": "§5§oFollow the guide."
+          },
+          "2": {
+            "0": "Congratulations, you've already collected your first pollen. But let me tell you more about it.",
+            "1": "Did you know you can just hold §7LMB§r instead of clicking?",
+            "2": "Were you scared when you faced that monster? Don’t worry, you’ll defeat hundreds of thousands of them!",
+            "3": "Only bees with levels equal to or higher than the monsters can handle them.",
+            "4": "§5§oFollow the guide."
+          }
+        }
+      },
+      "npc3": {
+        "dialogue": {
+          "0": {
+            "0": "Great! You’ve collected your first pollen. As I mentioned earlier, you can process pollen into honey in the hive.",
+            "1": "To do this, stand in the designated area. Your bees will automatically start the processing.",
+            "2": "§5§oTo proceed to the next stage, convert pollen into honey."
+          },
+          "1": {
+            "0": "Great! You already know how to convert pollen.",
+            "1": "You're still far from the best, but don’t worry, you’ll catch up!",
+            "2": "Well, there's nothing else to do here. Let’s move to the next stage.",
+            "3": "§5§oFollow the guide."
+          }
+        }
+      },
+      "npc4": {
+        "dialogue": {
+          "0": {
+            "0": "This is a shop. Here you can buy various equipment: backpacks, boots, pollen-gathering shovels, and much more!",
+            "1": "Most items require honey. Some require other items, such as a sunflower seed.",
+            "2": "§5§oTo proceed to the next stage, buy the \"Pitchfork.\""
+          },
+          "1": {
+            "0": "This is a shop. Here you can buy various equipment: backpacks, boots, pollen-gathering shovels, and much more!",
+            "1": "You’ve probably noticed that most items require honey. Did you also notice some require different items?",
+            "2": "§5§oFollow the guide."
+          }
+        }
+      },
+      "npc5": {
+        "dialogue": {
+          "0": {
+            "0": "This is a small shop. It’s not the only one of its kind; there are many!",
+            "1": "Here, for example, you can buy an egg to hatch another ordinary but hardworking bee.",
+            "2": "By the way, there’s another shop near Mama Bear where you can buy treats for bees.",
+            "3": "§5§oTo proceed to the next stage, buy a basic egg."
+          },
+          "1": {
+            "0": "You must be familiar with this building if you bought that basic egg here.",
+            "1": "This shop is not the only one of its kind. Such shops are located in every area.",
+            "2": "By the way, there’s another shop near Mama Bear where you can buy treats for bees.",
+            "3": "§5§oFollow the guide."
+          }
+        }
+      },
+      "npc6": {
+        "dialogue": {
+          "0": {
+            "0": "This is a bear – your helper!",
+            "1": "He remembers all beekeepers, how they started their journey, and how they became masters of their craft.",
+            "2": "He has a big family. Each member is passionate about their field: collecting pollen, defeating mobs, studying new bees, and so on.",
+            "3": "They all give various tasks, for completing which you often receive honey or items.",
+            "4": "I advise you to pay attention to the bears’ stories as they mention many important game mechanics.",
+            "5": "§5§oFollow the guide."
+          },
+          "1": {
+            "0": "He seems familiar to you, doesn’t he? Yes, this is a bear – your helper.",
+            "1": "You’ve already talked to him, and he gave you a task to complete.",
+            "2": "For completing each task, you often receive honey or items.",
+            "3": "Do you remember what the bear told you? No? That’s a pity!",
+            "4": "I advise you to pay attention to the bears’ stories as they mention many important game mechanics.",
+            "5": "§5§oFollow the guide."
+          },
+          "2": {
+            "0": "You must have heard about the bears by now. Yes, they are your helpers.",
+            "1": "Did you know that the bears’ dialogues might reveal secret game mechanics?",
+            "2": "Yes, you heard that right! That’s why I highly recommend listening to what they tell you.",
+            "3": "§5§oFollow the guide."
+          }
+        }
+      },
+      "npc7": {
+        "dialogue": {
+          "0": {
+            "0": "Well, this concludes our brief tour. Thank you for listening so attentively!",
+            "1": "I’ve told you everything you need for a quick start.",
+            "2": "You have much to discover and learn to become a master of your craft.",
+            "3": "Your adventure begins here – get ready to gather honey and become the best beekeeper!"
+          }
+        }
+      }
+    }
+  }
+}

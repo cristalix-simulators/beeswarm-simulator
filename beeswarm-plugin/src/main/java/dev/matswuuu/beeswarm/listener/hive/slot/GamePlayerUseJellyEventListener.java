@@ -46,16 +46,19 @@ public class GamePlayerUseJellyEventListener {
         }
 
         var discoveredBees = bees.getDiscoveredBees();
-        var uniqueBees = discoveredBees.size();
 
         jellyRoll: {
             for (var i = 1; i <= amount; i++) {
                 var rolledRarity = jelly.getRarityProbabilityMap().get();
                 var isGifted = RandomUtils.nextDouble(0, 1) < jelly.getGiftedChance();
 
+                var beeType = eggManager.getRandomBeeType(rolledRarity);
+                bees.addDiscoveredBee(beeType.name(), isGifted);
+
                 if (rolledRarity.ordinal() >= rarityRequired.ordinal() && (!giftedRequired || isGifted)) {
                     amount = i;
-                    eggManager.transform(rolledRarity, gamePlayer, index, bee, isGifted);
+                    var transformedBee = eggManager.transform(rolledRarity, gamePlayer, index, bee, isGifted);
+                    bees.addDiscoveredBee(transformedBee.getBeeType().name(), transformedBee.isGifted());
                     break jellyRoll;
                 }
             }
@@ -63,7 +66,7 @@ public class GamePlayerUseJellyEventListener {
             var rolledRarity = jelly.getRarityProbabilityMap().get();
             var isGifted = RandomUtils.nextDouble(0, 1) < jelly.getGiftedChance();
             var transformedBee = eggManager.transform(rolledRarity, gamePlayer, index, bee, isGifted);
-            discoveredBees.put(transformedBee.getBeeType().name(), transformedBee.isGifted());
+            bees.addDiscoveredBee(transformedBee.getBeeType().name(), isGifted);
         }
 
         event.setAmount(-amount);
@@ -71,7 +74,7 @@ public class GamePlayerUseJellyEventListener {
         new UserCompleteTaskEvent(gamePlayer, QuestRequirement.FEED_TREAT_TO_BEE,
                 jelly.getName(), amount).callEvent();
         new UserCompleteTaskEvent(gamePlayer, QuestRequirement.DISCOVER_BEE_TYPE,
-                discoveredBees.size() - uniqueBees).callEvent();
+                bees.getDiscoveredBees() - discoveredBees).callEvent();
     }
 
 }

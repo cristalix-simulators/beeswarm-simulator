@@ -39,8 +39,12 @@ public abstract class BeeHiveHandler implements BeeHandler {
     @Override
     public V3 handle(UUID playerId, int beeIndex, EntityBee bee) {
         val map = convertingBeeMap.get(playerId);
-        if (map == null) return null;
+        if (map == null) {
+            bee.setSpeed(EntityBee.DEFAULT_SPEED);
+            return null;
+        }
         val data = map.computeIfAbsent(beeIndex, k -> new ConvertingBeeData());
+        bee.setSpeed(EntityBee.DEFAULT_SPEED + 0.02F);
 
         if (data.isMovingTowardsPlayer()) {
             if (beeEntityController.isTargetReached(bee)) {
@@ -50,7 +54,7 @@ public abstract class BeeHiveHandler implements BeeHandler {
             return beeEntityController.getPlayerPosition(playerId);
         } else {
             if (beeEntityController.isTargetReached(bee)) {
-                val yaw = data.getYaw() + 3;
+                val yaw = data.getYaw() + 7;
                 if (yaw >= 360 * 2) {
                     data.setYaw(0);
                     makeHoney(playerId, beeIndex);

@@ -24,7 +24,7 @@ public class PlayerUseDiceItemListener {
     @GenericEventHandler
     public void onUserActivateUsableItem(UserActivateUsableItemEvent<DiceItem> event) {
         var user = event.getGamePlayer();
-        var beesAmount = ObjectUtils.countNotNull(user.getBees());
+        var beesAmount = user.getBees().getAmount();
         var item = event.getItem();
 
         var fields = new ArrayList<Field>();

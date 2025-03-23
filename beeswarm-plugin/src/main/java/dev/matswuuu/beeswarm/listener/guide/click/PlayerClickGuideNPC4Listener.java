@@ -12,7 +12,7 @@ public class PlayerClickGuideNPC4Listener {
     public void onPlayerClickGuideNPC(UserClickGuideNPCEvent event) {
         if (event.getNpcIndex() != 4) return;
 
-        if (event.getGamePlayer().getItems().containsKey(ItemName.RAKE)) event.setBranchIndex(1);
+        if (event.getGamePlayer().getItems().containsKey(ItemName.NOOB_SCOOPER)) event.setBranchIndex(1);
         else event.setBranchIndex(0);
     }
 

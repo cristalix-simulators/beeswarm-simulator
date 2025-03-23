@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.badge;
 
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
 import lombok.*;
@@ -24,7 +25,7 @@ public class Badge extends AbstractLayout<Badge> {
     Text rankText;
     ProgressBar progressBar;
 
-    String localizedName;
+    String name;
     String buff;
 
     @NonFinal
@@ -32,8 +33,8 @@ public class Badge extends AbstractLayout<Badge> {
     @NonFinal
     double required;
 
-    public Badge(String imagePath, String localizedName, String buff) {
-        this.localizedName = localizedName;
+    public Badge(String name, String imagePath,  String buff) {
+        this.name = name;
         this.buff = buff;
 
         val image = new Image(imagePath)
@@ -46,7 +47,7 @@ public class Badge extends AbstractLayout<Badge> {
                 .setOriginAndAlign(Relative.TOP_LEFT)
                 .addChild(image);
 
-        val nameText = new Text(localizedName)
+        val nameText = new Text(String.format(I18NPattern.BADGE_LOCALIZED_NAME_PATTERN, name))
                 .setAutoSkip(180)
                 .setScale(1.24)
                 .setPos(new V3(76, 14))
@@ -123,6 +124,10 @@ public class Badge extends AbstractLayout<Badge> {
         );
 
         progressBar.setPosY(-(20 + completionText.getSize().getY()));
+    }
+
+    public String getLocalizedName() {
+        return String.format(I18NPattern.BADGE_LOCALIZED_NAME_PATTERN, name);
     }
 
 }

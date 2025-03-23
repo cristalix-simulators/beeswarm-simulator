@@ -42,6 +42,7 @@ public class ItemName {
     public final String DIAMOND_SPRINKLER = "diamond-sprinkler";
     public final String EMERALD_SPRINKLER = "emerald-sprinkler";
     public final String SCOOPER = "scooper";
+    public final String NOOB_SCOOPER = "noob-scooper";
     public final String RAKE = "rake";
     public final String CLIPPERS = "clippers";
     public final String MAGNET = "magnet";

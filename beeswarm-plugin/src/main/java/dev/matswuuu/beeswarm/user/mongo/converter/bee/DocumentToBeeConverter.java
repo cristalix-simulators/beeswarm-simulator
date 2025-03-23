@@ -9,6 +9,7 @@ import lombok.experimental.FieldDefaults;
 import org.bson.Document;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.core.convert.converter.Converter;
+import org.springframework.data.annotation.Transient;
 import org.springframework.data.convert.ReadingConverter;
 import org.springframework.stereotype.Component;
 

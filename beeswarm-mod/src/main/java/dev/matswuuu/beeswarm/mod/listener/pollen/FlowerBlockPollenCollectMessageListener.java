@@ -47,8 +47,9 @@ public class FlowerBlockPollenCollectMessageListener implements MessageListener<
             val v3 = byteBuf.readV3().add(0, 2, 0);
             val color = byteBuf.readString();
             val pollen = byteBuf.readInt();
+            val crit = byteBuf.readBoolean();
 
-            val data = new Data(v3, pollen);
+            val data = new Data(v3, pollen, crit);
             colors.computeIfAbsent(color, k -> new ArrayList<>()).add(data);
         }
         return colors;
@@ -71,8 +72,10 @@ public class FlowerBlockPollenCollectMessageListener implements MessageListener<
         val colors = getColors(object);
 
         for (val e : colors.entrySet()) {
-            val color = getColor(e.getKey());
-            val chunks = Lists.partition(e.getValue(), RandomUtils.nextInt(5, 10));
+            val list = e.getValue();
+            val color = list.stream().filter(Data::isCrit).count() > list.size() * 0.5 ?
+                    Palette.PURPLE : getColor(e.getKey());
+            val chunks = Lists.partition(list, RandomUtils.nextInt(5, 10));
 
             for (val chunk : chunks) {
                 val v3 = chunk.get(0).pos;
@@ -91,6 +94,7 @@ public class FlowerBlockPollenCollectMessageListener implements MessageListener<
 
         V3 pos;
         int pollen;
+        boolean crit;
 
     }
 

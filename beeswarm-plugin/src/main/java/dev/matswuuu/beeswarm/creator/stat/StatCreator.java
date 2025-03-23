@@ -8,11 +8,6 @@ import java.util.stream.Collectors;
 
 public interface StatCreator {
 
-    default Map<String, Stat> createStatNameMap() {
-        return createStats().stream()
-                .collect(Collectors.toMap(Stat::getName, v -> v));
-    }
-
     Collection<Stat> createStats();
 
 }

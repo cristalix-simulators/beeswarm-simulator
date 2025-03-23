@@ -39,19 +39,17 @@ public class BeeService implements Manager {
 
     public void createBee(ClientBee bee) {
         val index = bee.getIndex();
-        val oldBee = bees.get(index);
+        val oldBee = bees.set(index, bee);
         if (oldBee != null) new EntityDieEvent<>(oldBee).call();
-
-        bees.set(index, bee);
         new EntitySpawnEvent<>(bee).call();
     }
 
-    public void removeBee(ClientBee bee) {
-        bees.set(bees.indexOf(bee), null);
+    public void addTarget(ClientEntity target) {
+        if (!targetMobs.contains(target)) targetMobs.add(target);
     }
 
-    public void addTarget(ClientEntity target) {
-        targetMobs.add(target);
+    public void removeTarget(ClientEntity target) {
+        targetMobs.remove(target);
     }
 
 }

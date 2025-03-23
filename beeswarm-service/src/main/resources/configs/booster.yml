@@ -7,14 +7,14 @@ beeswarm:
         iconEmoji: "\uE3C7"
         secondsDuration: 3600
         boosterType: "GLOBAL"
-        percent: 1
+        percent: 2
       - class: "dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData"
         boosterName: "white-local-boost"
         buff: "WHITE_POLLEN"
         iconEmoji: "\uE3C7"
         secondsDuration: 3600
         boosterType: "LOCAL"
-        percent: 1
+        percent: 1.5
 
       - class: "dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData"
         boosterName: "red-global-boost"
@@ -22,14 +22,14 @@ beeswarm:
         iconEmoji: "\uE3C9"
         secondsDuration: 3600
         boosterType: "GLOBAL"
-        percent: 1
+        percent: 2
       - class: "dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData"
         boosterName: "red-local-boost"
         buff: "RED_POLLEN"
         iconEmoji: "\uE3C9"
         secondsDuration: 3600
         boosterType: "LOCAL"
-        percent: 1
+        percent: 1.5
 
       - class: "dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData"
         boosterName: "blue-global-boost"
@@ -37,14 +37,14 @@ beeswarm:
         iconEmoji: "\uE1B8"
         secondsDuration: 3600
         boosterType: "GLOBAL"
-        percent: 1
+        percent: 2
       - class: "dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData"
         boosterName: "blue-local-boost"
         buff: "BLUE_POLLEN"
         iconEmoji: "\uE1B8"
         secondsDuration: 3600
         boosterType: "LOCAL"
-        percent: 1
+        percent: 1.5
 
       - class: "dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData"
         boosterName: "luck-global-boost"
@@ -52,14 +52,14 @@ beeswarm:
         iconEmoji: "\uE1A6"
         secondsDuration: 3600
         boosterType: "GLOBAL"
-        percent: 0.8
+        percent: 1.2
       - class: "dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData"
         boosterName: "luck-local-boost"
         buff: "LOOT_LUCK"
         iconEmoji: "\uE1A6"
         secondsDuration: 3600
         boosterType: "LOCAL"
-        percent: 0.8
+        percent: 0.75
 
       - class: "dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData"
         boosterName: "instant-conversion-global-boost"
@@ -74,4 +74,4 @@ beeswarm:
         iconEmoji: "\uE0CE"
         secondsDuration: 3600
         boosterType: "LOCAL"
-        percent: 0.05
+        percent: 0.03

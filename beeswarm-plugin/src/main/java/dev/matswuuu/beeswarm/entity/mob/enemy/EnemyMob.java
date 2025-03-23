@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.entity.mob.enemy;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import dev.matswuuu.beeswarm.entity.mob.AbstractMob;
+import dev.matswuuu.beeswarm.entity.mob.MobType;
 import dev.matswuuu.beeswarm.entity.mob.enemy.deserializer.ProbabilityItemMapDeserializer;
 import dev.matswuuu.beeswarm.entity.mob.enemy.reward.ItemReward;
 import dev.matswuuu.beeswarm.utils.Utils;
@@ -56,8 +57,8 @@ public abstract class EnemyMob extends AbstractMob<EntityEnemyMob> {
     }
 
     public void setHealth(int health) {
-//        this.health = health;
-//        if (entity != null) entity.setHealth(health);
+        this.health = health;
+        if (entity != null) entity.setHealth(health);
     }
 
     public ItemStack getTexture() {
@@ -82,6 +83,10 @@ public abstract class EnemyMob extends AbstractMob<EntityEnemyMob> {
 
     public static abstract class EnemyMobBuilder<C extends EnemyMob, B extends EnemyMobBuilder<C, B>>
             extends AbstractMobBuilder<EntityEnemyMob, C, B>  {
+
+        public EnemyMobBuilder() {
+            type(MobType.ENEMY);
+        }
 
         public B level(int level) {
             if (maxHealth > 0 && level > 1) {

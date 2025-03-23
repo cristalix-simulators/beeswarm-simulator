@@ -1,24 +1,37 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
+import dev.matswuuu.beeswarm.utils.WrapperList;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import org.springframework.data.annotation.Transient;
 
 import java.util.*;
+import java.util.stream.Stream;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BeeList extends ArrayList<Bee> {
-
-    @Getter
-    Map<String, Boolean> discoveredBees = new HashMap<>();
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class BeeList extends WrapperList<Bee> {
 
     @Transient
-    Collection<String> appliedGiftedBonus  = new HashSet<>();
+    final Collection<String> appliedGiftedBonus = new HashSet<>();
+
+    @Setter
+    Map<String, Boolean> discoveredBees = new HashMap<>();
+
+    public void addDiscoveredBee(String beeName, boolean gifted) {
+        if (!discoveredBees.containsKey(beeName) || gifted) {
+            discoveredBees.put(beeName, gifted);
+        }
+    }
 
     public void addGiftedBonus(Bee bee) {
         appliedGiftedBonus.add(bee.getBeeType().name());
+    }
+
+    public int getDiscoveredBees() {
+        return discoveredBees.size();
     }
 
     public void removeGiftedBonus(Bee bee) {

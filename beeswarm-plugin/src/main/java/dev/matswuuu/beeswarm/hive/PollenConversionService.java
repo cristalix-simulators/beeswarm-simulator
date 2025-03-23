@@ -10,11 +10,16 @@ import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -23,26 +28,25 @@ public class PollenConversionService {
 
     GuideService guideService;
 
-    public void convert(User user, Bee bee) {
-        var statMap = user.getStatMap();
-        var hasSubscription = user.getSubscriptions().containsKey("honey_speed");
+    public void convert(User gamePlayer, Bee bee) {
+        var pollen = CalculationUtil.calculate(
+                gamePlayer,
+                Map.of(),
+                Set.of(StatName.CONVERT_RATE),
+                List.of(gamePlayer.getSubscriptions().containsKey("honey_speed") ? 2D : 1D),
+                bee.getProductionAmount()
+        );
+        pollen = Math.min(pollen, gamePlayer.getPollen());
+        instantConvert(gamePlayer, pollen);
 
-        var pollen = (long) (bee.getProductionAmount() *
-                statMap.getValue(StatName.CONVERT_RATE)) *
-                (bee.isGifted() ? 1.5 : 1) *
-                (hasSubscription ? 2 : 1);
-
-        pollen = Math.min(pollen, user.getPollen());
-        instantConvert(user, pollen);
-
-        if (user.getGuideState().getCurrentNpc() == 3) {
-            guideService.start(user, 4);
+        if (gamePlayer.getGuideState().getCurrentNpc() == 3) {
+            guideService.start(gamePlayer, 4);
         }
 
-        if (user.getPollen() < 1) {
-            user.setConverting(false);
-            ModTransferManager.get().send(ModTransferChannel.HIVE_CONVERT, user, false);
-            user.setPollen(0);
+        if (gamePlayer.getPollen() < 1) {
+            gamePlayer.setConverting(false);
+            ModTransferManager.get().send(ModTransferChannel.HIVE_CONVERT, gamePlayer, false);
+            gamePlayer.setPollen(0);
         }
     }
 

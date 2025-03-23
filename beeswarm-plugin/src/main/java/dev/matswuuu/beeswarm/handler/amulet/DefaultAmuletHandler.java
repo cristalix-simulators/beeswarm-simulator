@@ -16,18 +16,19 @@ public class DefaultAmuletHandler implements AmuletHandler {
         return buffs;
     }
 
-    private Map<String, Float> getBuffs(List<AmuletDefinition.Buff> buffs, double amount) {
+    private Map<String, Float> getBuffs(List<AmuletDefinition.Buff> buffs, double amount,
+                                        double total, int negativeCount) {
+        if (amount >= buffs.size()) return Map.of();
         buffs = randomize(buffs);
 
         var map = new HashMap<String, Float>();
-        var negativeCount = 0;
         for (int i = 0; i < amount; i++) {
             var buff = buffs.get(i);
-            var min = negativeCount >= amount * 0.35 ? 0 : buff.min();
+            var min = negativeCount >= total * 0.35 ? 0 : buff.min();
             var max = buff.max();
             var value = min >= max ?
                     max :
-                    (int) (min + RandomUtils.nextDouble(0, max - min) * 100) / 100F;
+                    (int) ((min + RandomUtils.nextDouble(0, max - min)) * 100) / 100F;
             if (value < 0) negativeCount++;
             map.put(buff.name(), value);
         }
@@ -40,10 +41,15 @@ public class DefaultAmuletHandler implements AmuletHandler {
         var guaranteedBuffs = amuletDefinition.getGuaranteedBuffs();
         var possibleBuffs = amuletDefinition.getPossibleBuffs();
 
-        var buffs = new HashMap<String, Float>();
-        buffs.putAll(getBuffs(guaranteedBuffs, Math.ceil(guaranteedBuffs.size() / 2D)));
-        buffs.putAll(getBuffs(possibleBuffs, amuletDefinition.getBuffsAmount()));
-        return buffs;
+        var guaranteedAmount = Math.ceil(guaranteedBuffs.size() / 2D);
+        var possibleAmount = amuletDefinition.getBuffsAmount();
+        var total = guaranteedAmount + possibleAmount;
+        var negativeCount = 0;
+
+        return new HashMap<>(){{
+            putAll(getBuffs(guaranteedBuffs, guaranteedAmount, total, negativeCount));
+            putAll(getBuffs(possibleBuffs, possibleAmount, total, negativeCount));
+        }};
     }
 
 }

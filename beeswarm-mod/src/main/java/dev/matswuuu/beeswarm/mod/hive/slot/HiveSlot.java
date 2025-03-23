@@ -27,6 +27,7 @@ public class HiveSlot extends Container {
         setSize(new V3(16, 16, 16));
         setOrigin(new V3(0.5, 0.5, 0.5));
         addChild(text);
+        setRenderDebugBoxIfDisabled(false);
     }
 
     public void setEntity(Entity entity) {

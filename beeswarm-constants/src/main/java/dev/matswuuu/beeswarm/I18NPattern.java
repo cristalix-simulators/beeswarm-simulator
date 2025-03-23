@@ -33,6 +33,7 @@ public class I18NPattern {
     public final String QUEST_COMPLETION_PATTERN = "beeswarm.quest.%s.completion";
 
     public final String BADGE_RANK_TEMPLATE_PATTERN = "beeswarm.badge.%s";
+    public final String BADGE_LOCALIZED_NAME_PATTERN = "beeswarm.badges.%s.localized-name";
 
     public final String CERTAIN_EGG_NAME_PATTERN = "certain-egg-%s";
 

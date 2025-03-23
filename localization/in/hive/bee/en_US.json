@@ -1,0 +1,272 @@
+{
+  "beeswarm": {
+    "bee": {
+      "hive": {
+        "color": "Color",
+        "rarity": "Rarity",
+        "gather-amount": "Gather amount %d §a->§r %d",
+        "production-amount": "Conversion amount %d §a->§r %d",
+        "damage": "Damage %d §a->§r %d",
+        "max-gather-amount": "Gather amount %d %d",
+        "max-production-amount": "Conversion amount %d %d",
+        "max-damage": "Damage %d %d",
+        "gifted": "Gifted",
+        "giftedness": "Giftedness",
+        "gifted-bonus": "Gifted bonus",
+        "bold-gifted-bonus": "§lGIFTED BONUS",
+        "abilities": "§lABILITIES",
+        "no-abilities": "This bee has no abilities"
+      },
+      "gifted-bonus": {
+        "description": "§8Gifted bonuses of the same bees do not stack.",
+        "template": "\n%a%d%"
+      },
+      "level": "Level §7%d",
+      "rarity": {
+        "common": {
+          "localized-name": "Common"
+        },
+        "rare": {
+          "localized-name": "Rare"
+        },
+        "epic": {
+          "localized-name": "Epic"
+        },
+        "legendary": {
+          "localized-name": "Legendary"
+        },
+        "event": {
+          "localized-name": "Event"
+        }
+      },
+      "color": {
+        "colorless": {
+          "localized-name": "Colorless"
+        },
+        "blue": {
+          "localized-name": "Blue"
+        },
+        "red": {
+          "localized-name": "Red"
+        }
+      },
+      "slot": {
+        "can-expand": " §aYou can expand your hive by purchasing additional bee slots at the location \"§r§lGreat Mountain§a\"",
+        "screen": {
+          "jelly": {
+            "useuntil": "Use jelly until a bee of a certain rarity hatches",
+            "useuntilgifted": "Use jelly until a gifted bee hatches",
+            "certainly-gifted": " You are using star jelly.\nThe bee will definitely become gifted."
+          }
+        }
+      },
+      "type": {
+        "basic": {
+          "localized-name": "Basic bee"
+        },
+        "bomber": {
+          "localized-name": "§7Bomber bee"
+        },
+        "brave": {
+          "localized-name": "§7Brave bee"
+        },
+        "bumble": {
+          "localized-name": "§7Bumble bee"
+        },
+        "cool": {
+          "localized-name": "§7Cool bee"
+        },
+        "hasty": {
+          "localized-name": "§7Haste bee"
+        },
+        "looker": {
+          "localized-name": "§7Looker bee"
+        },
+        "red": {
+          "localized-name": "§7Red bee"
+        },
+        "rascal": {
+          "localized-name": "§7Rascal bee"
+        },
+        "stubborn": {
+          "localized-name": "§7Stubborn bee"
+        },
+        "bubble": {
+          "localized-name": "§6Bubble bee"
+        },
+        "bucko": {
+          "localized-name": "§6Bucko bee"
+        },
+        "commander": {
+          "localized-name": "§6Commander bee"
+        },
+        "demo": {
+          "localized-name": "§6Demo bee"
+        },
+        "exhausted": {
+          "localized-name": "§6Exhausted bee"
+        },
+        "fire": {
+          "localized-name": "§6Fire bee"
+        },
+        "frosty": {
+          "localized-name": "§6Frosty bee"
+        },
+        "honey": {
+          "localized-name": "§6Honey bee"
+        },
+        "rage": {
+          "localized-name": "§6Rage bee"
+        },
+        "riley": {
+          "localized-name": "§6Riley bee"
+        },
+        "shocked": {
+          "localized-name": "§6Shocked bee"
+        },
+        "baby": {
+          "localized-name": "§bBaby bee"
+        },
+        "carpenter": {
+          "localized-name": "§bCarpenter bee"
+        },
+        "demon": {
+          "localized-name": "§bDemon bee"
+        },
+        "diamond": {
+          "localized-name": "§bDiamond bee"
+        },
+        "lion": {
+          "localized-name": "§bLion bee"
+        },
+        "music": {
+          "localized-name": "§bMusic bee"
+        },
+        "ninja": {
+          "localized-name": "§bNinja bee"
+        },
+        "shy": {
+          "localized-name": "§bShy bee"
+        },
+        "bear": {
+          "localized-name": "§aBear bee"
+        },
+        "cobalt": {
+          "localized-name": "§aCobalt bee"
+        },
+        "crimson": {
+          "localized-name": "§aCrimson bee"
+        },
+        "festive": {
+          "localized-name": "§aFestive bee"
+        },
+        "gummy": {
+          "localized-name": "§aGummy bee"
+        },
+        "photon": {
+          "localized-name": "§aPhoton bee"
+        },
+        "vicious": {
+          "localized-name": "§aVicious bee"
+        }
+      },
+      "ability": {
+        "buzz-bomb": {
+          "localized-name": "Buzz bomb",
+          "description": "The Buzz bomb collects §a%d§r pollen of all types within a radius of §a%d§r. Maximum §a%d§r effects. For each collected token, you receive: \n%a"
+        },
+        "red-bomb": {
+          "localized-name": "Red bomb",
+          "description": "The Red bomb collects §a%d§r red pollen within a radius of §a%d§r. Maximum §a%d§r effects. For each collected token, you receive: \n%a"
+        },
+        "blue-bomb": {
+          "localized-name": "Blue bomb",
+          "description": "The Blue bomb collects §a%d§r blue pollen within a radius of §a%d§r. Maximum §a%d§r effects. For each collected token, you receive: \n%a"
+        },
+        "buzz-bomb-plus": {
+          "localized-name": "Enhanced buzz bomb",
+          "description": "The Enhanced buzz bomb collects §a%d§r pollen of all types within a radius of §a%d§r. Maximum §a%d§r effects. For each collected token, you receive: \n%a"
+        },
+        "red-bomb-plus": {
+          "localized-name": "Enhanced red bomb",
+          "description": "The Enhanced red bomb collects §a%d§r blue pollen within a radius of §a%d§r. Maximum §a%d§r effects. For each collected token, you receive: \n%a"
+        },
+        "blue-bomb-plus": {
+          "localized-name": "Enhanced blue bomb",
+          "description": "The Enhanced blue bomb collects §a%d§r blue pollen within a radius of §a%d§r. Maximum §a%d§r effects. For each collected token, you receive: \n%a"
+        },
+        "red-sync-bomb": {
+          "localized-name": "Synchronized red bomb"
+        },
+        "blue-sync-bomb": {
+          "localized-name": "Synchronized blue bomb"
+        },
+        "white-boost": {
+          "localized-name": "White boost",
+          "description": "For each collected token, you receive the effect of a white boost (maximum §a%d§r), which gives: \n%a"
+        },
+        "red-boost": {
+          "localized-name": "Red boost",
+          "description": "For each collected token, you receive the effect of a red boost (maximum §a%d§r), which gives: \n%a"
+        },
+        "blue-boost": {
+          "localized-name": "Blue boost",
+          "description": "For each collected token, you receive the effect of a blue boost (maximum §a%d§r), which gives: \n%a"
+        },
+        "haste": {
+          "localized-name": "Haste",
+          "description": "For each collected token, you receive the effect of haste (maximum §a%d§r), which gives: \n%a"
+        },
+        "baby-love": {
+          "localized-name": "Baby Love",
+          "description": "For each collected token, you receive the effect of baby love (maximum §a%d§r), which gives: \n%a"
+        },
+        "focus": {
+          "localized-name": "Focus",
+          "description": "For each collected token, you receive the effect of focus (maximum §a%d§r), which gives: \n%a"
+        },
+        "rage": {
+          "localized-name": "Rage",
+          "description": "For each collected token, you receive the effect of rage (maximum §a%d§r), which gives: \n%a"
+        },
+        "melody": {
+          "localized-name": "Melody",
+          "description": "For each collected token, you receive the effect of melody (maximum §a%d§r), which gives: \n%a"
+        },
+        "inspire": {
+          "localized-name": "Inspire",
+          "description": "For each collected token, you receive the effect of inspiration (maximum §a%d§r), which gives: \n%a"
+        },
+        "bear-morph": {
+          "localized-name": "Bear morph",
+          "bear-effects": "§a%a \n%a\n",
+          "description": "For each collected token, you receive the effect of bear morphing (maximum §a%d§r), which turns you into a random bear, from which you receive different effects. \n%a"
+        },
+        "pollen-mark": {
+          "localized-name": "Pollen zone",
+          "description": "Creates a pollen zone in the field that lasts §a%d§r seconds. Entering it grants you: \n%a"
+        },
+        "token-link": {
+          "localized-name": "Token link",
+          "description": "When used, collects all active tokens at any distance."
+        },
+        "glob": {
+          "localized-name": "Glob",
+          "description": "Covers flowers within a radius of §a%d§r with sticky slime. Slime gives §a40\\%§r additional honey during collection."
+        },
+        "gumdrop-barrage": {
+          "localized-name": "Gumdrop barrage",
+          "description": "Summons a hail of sticky slime from §a%d§r sticky balls that cover the field with sticky slime in a radius of §a%d§r when they fall. Slime gives §a40\\%§r additional honey during collection."
+        },
+        "beam-storm": {
+          "localized-name": "Beam storm",
+          "description": "Calls a storm of §a%d§r + average level of your beam bees. Each beam collects pollen and doubles it. If the bee is gifted, the beams turn white and yield more pollen."
+        },
+        "impale": {
+          "localized-name": "Impale",
+          "description": "Summons a spike that pierces an enemy, dealing §a%d\\%§r of their health. Maximum damage is §a%d§r."
+        }
+      }
+    }
+  }
+}

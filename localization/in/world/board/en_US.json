@@ -1,0 +1,31 @@
+{
+  "beeswarm": {
+    "board": {
+      "player": "Player",
+      "honey": {
+        "title": "Top by honey",
+        "column2": "Honey"
+      },
+      "red-pollen": {
+        "title": "Top by red pollen",
+        "column2": "Pollen"
+      },
+      "blue-pollen": {
+        "title": "Top by blue pollen",
+        "column2": "Pollen"
+      },
+      "white-pollen": {
+        "title": "Top by white pollen",
+        "column2": "Pollen"
+      },
+      "battle-points": {
+        "title": "Top by battle points",
+        "column2": "Points"
+      },
+      "ant-score": {
+        "title": "Top by ant challenge",
+        "column2": "Max score"
+      }
+    }
+  }
+}

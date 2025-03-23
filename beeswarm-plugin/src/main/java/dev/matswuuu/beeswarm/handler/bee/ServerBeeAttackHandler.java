@@ -12,6 +12,7 @@ import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.util.V3;
+import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.service.cooldown.CooldownService;
@@ -45,7 +46,6 @@ public class ServerBeeAttackHandler extends BeeAttackHandler {
         var statMap = user.getStatMap();
         var total = (bee.getDamage() * statMap.getValue(additionalDamage) *
                 statMap.getValue(StatName.BEE_ATTACK)) * (bee.isGifted() ? 1.5 : 1);
-//            var totalDamage = (int) pollenManager.multiplyCritical(user, total);
         return (int) total;
     }
     
@@ -117,12 +117,18 @@ public class ServerBeeAttackHandler extends BeeAttackHandler {
 
             var bee = gamePlayer.getBees().get(beeIndex);
             if (bee.getLevel() < target.getLevel()) {
-                ModTransferManager.get().sendBulk(ModTransferChannel.MOB_DAMAGE, gamePlayer, beeIndex, 0);
+                ModTransferManager.get().sendBulk(ModTransferChannel.MOB_DAMAGE,
+                        gamePlayer, beeIndex, 0, false);
                 return;
             }
 
             var totalDamage = countDamage(bee, gamePlayer);
-            ModTransferManager.get().sendBulk(ModTransferChannel.MOB_DAMAGE, gamePlayer, beeIndex, totalDamage);
+            var beforeCrit = totalDamage;
+            totalDamage = (int) CalculationUtil.crit(gamePlayer, totalDamage);
+            var crit = beforeCrit != totalDamage;
+
+            ModTransferManager.get().sendBulk(ModTransferChannel.MOB_DAMAGE,
+                    gamePlayer, beeIndex, totalDamage, crit);
 
             var health = target.getHealth() - totalDamage;
             target.setHealth(health);
@@ -139,7 +145,7 @@ public class ServerBeeAttackHandler extends BeeAttackHandler {
                 target.getEntity().die();
                 gamePlayer.getTargetMobs().remove(target);
             }
-        }, RandomUtils.nextInt(1, 2), TimeUnit.SECONDS);
+        }, 2, TimeUnit.SECONDS);
     }
 
 }

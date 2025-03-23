@@ -15,7 +15,7 @@ public class PlayerClickGuideNPC5Listener {
 
         var user = event.getGamePlayer();
         if (user.getItems().containsKey(ItemName.BASIC_EGG) ||
-                ObjectUtils.countNotNull(user.getBees()) > 1) {
+                user.getBees().getAmount() > 1) {
             event.setBranchIndex(1);
         } else {
             event.setBranchIndex(0);

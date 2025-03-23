@@ -468,514 +468,362 @@ bear:
               stump: 3000000
               pineapple: 3000000
               sunflower: 4000000
-        - name: bambooBoogie2
-          honeyReward: 10000000
-          itemReward:
-            ticket: 5
-            treat: 2000
-            field-dice: 3
-            blue-extract: 1
-            royal-jelly: 3
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              bamboo: 30000000
-        - name: roseGarden
-          honeyReward: 12000000
+        - name: quantumCollector
+          honeyReward: 5500000
           itemReward:
             ticket: 10
-            treat: 2500
+            treat: 1200
+            star-jelly: 2
             glitter: 2
-            red-extract: 2
-            royal-jelly: 5
           requirements:
-            COLLECT_RED_POLLEN:
+            COLLECT_ANY_POLLEN:
               VALUE: 25000000
             COLLECT_ANY_POLLEN_FROM_FIELD:
-              rose: 35000000
-              strawberry: 15000000
-        - name: mountainMaster
-          honeyReward: 15000000
-          itemReward:
-            ticket: 15
-            treat: 3000
-            field-dice: 5
-            royal-jelly: 10
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              mountain: 50000000
-              stump: 10000000
-              pineapple: 20000000
-        - name: ultimateCollector
-          honeyReward: 25000000
-          itemReward:
-            ticket: 25
-            treat: 5000
-            glitter: 5
-            royal-jelly: 25
-          requirements:
-            COLLECT_RED_POLLEN:
-              VALUE: 500000000
-            COLLECT_BLUE_POLLEN:
-              VALUE: 500000000
-            COLLECT_WHITE_POLLEN:
-              VALUE: 500000000
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              mountain: 250000000
-              rose: 250000000
-              cactus: 250000000
-              pineapple: 250000000
-        - name: dandelionMaster2
-          honeyReward: 6000000
-          itemReward:
-            ticket: 5
-            royal-jelly: 3
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              dandelion: 25000000
-        - name: sunflowerSpecialist
-          honeyReward: 7000000
-          itemReward:
-            ticket: 5
-            treat: 1000
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              sunflower: 30000000
-        - name: mushroomMaster
-          honeyReward: 8000000
-          itemReward:
-            royal-jelly: 5
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              mushroom: 35000000
-        - name: blueflowerBoss
-          honeyReward: 9000000
+              mountain: 18000000
+              pineapple: 5000000
+              rose: 10000000
+        - name: stardustSymphony
+          honeyReward: 11000000
           itemReward:
             ticket: 8
-            blue-extract: 1
+            star-jelly: 1
+            glitter: 1
           requirements:
-            COLLECT_BLUE_POLLEN:
-              VALUE: 40000000
-        - name: cloverChampion
-          honeyReward: 10000000
-          itemReward:
-            ticket: 10
-            royal-jelly: 5
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              clover: 45000000
-        - name: spiderSpecialist
-          honeyReward: 12000000
-          itemReward:
-            ticket: 10
-            stinger: 10
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              spider: 50000000
-        - name: strawberryMaster
-          honeyReward: 15000000
-          itemReward:
-            ticket: 10
-            red-extract: 1
-          requirements:
-            COLLECT_RED_POLLEN:
+            COLLECT_ANY_POLLEN:
               VALUE: 60000000
             COLLECT_ANY_POLLEN_FROM_FIELD:
-              strawberry: 40000000
-        - name: bambooExpert
-          honeyReward: 18000000
+              mountain: 40000000
+              stump: 15000000
+        - name: dimensionalDrifter
+          honeyReward: 12500000
+          itemReward:
+            ticket: 10
+            magic-bean: 2
+            glitter: 2
+          requirements:
+            COLLECT_RED_POLLEN:
+              VALUE: 50000000
+            COLLECT_BLUE_POLLEN:
+              VALUE: 50000000
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              rose: 25000000
+              pineapple: 25000000
+        - name: celestialHarvester
+          honeyReward: 15000000
           itemReward:
             ticket: 12
-            royal-jelly: 5
+            star-jelly: 1
+            magic-bean: 2
+            glitter: 2
           requirements:
+            COLLECT_ANY_POLLEN:
+              VALUE: 100000000
             COLLECT_ANY_POLLEN_FROM_FIELD:
-              bamboo: 70000000
-        - name: pineappleKing
+              mountain: 50000000
+              stump: 20000000
+              rose: 30000000
+        - name: hyperspacePioneer
+          honeyReward: 17500000
+          itemReward:
+            ticket: 15
+            star-jelly: 2
+            magic-bean: 3
+            glitter: 3
+          requirements:
+            COLLECT_RED_POLLEN:
+              VALUE: 75000000
+            COLLECT_BLUE_POLLEN:
+              VALUE: 75000000
+            COLLECT_WHITE_POLLEN:
+              VALUE: 75000000
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              mountain: 60000000
+              rose: 40000000
+              pineapple: 30000000
+        - name: omegaCollector
           honeyReward: 20000000
           itemReward:
-            ticket: 15
-            treat: 2000
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              pineapple: 80000000
-        - name: cactusKing
-          honeyReward: 25000000
-          itemReward:
-            ticket: 15
-            stinger: 15
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              cactus: 90000000
-        - name: pumpkinKing
-          honeyReward: 30000000
-          itemReward:
-            ticket: 20
-            royal-jelly: 10
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              pumpkin: 100000000
-        - name: roseKing
-          honeyReward: 35000000
-          itemReward:
-            ticket: 20
-            red-extract: 2
-          requirements:
-            COLLECT_RED_POLLEN:
-              VALUE: 120000000
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              rose: 80000000
-        - name: mountainChallenger
-          honeyReward: 40000000
-          itemReward:
-            ticket: 20
-            treat: 2500
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              mountain: 150000000
-        - name: stumpStruggle
-          honeyReward: 45000000
-          itemReward:
-            ticket: 25
-            royal-jelly: 10
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              stump: 180000000
-        - name: redChampion
-          honeyReward: 50000000
-          itemReward:
-            ticket: 25
-            treat: 3000
-            red-extract: 2
-          requirements:
-            COLLECT_RED_POLLEN:
-              VALUE: 200000000
-        - name: blueChampion
-          honeyReward: 55000000
-          itemReward:
-            ticket: 25
-            treat: 3000
-            blue-extract: 2
-          requirements:
-            COLLECT_BLUE_POLLEN:
-              VALUE: 200000000
-        - name: whiteChampion
-          honeyReward: 60000000
-          itemReward:
-            ticket: 25
-            treat: 3000
-            royal-jelly: 15
-          requirements:
-            COLLECT_WHITE_POLLEN:
-              VALUE: 200000000
-        - name: fieldMastery
-          honeyReward: 70000000
-          itemReward:
-            ticket: 30
-            treat: 4000
-            royal-jelly: 20
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              dandelion: 100000000
-              sunflower: 100000000
-              mushroom: 100000000
-              blueflower: 100000000
-        - name: colorMastery
-          honeyReward: 80000000
-          itemReward:
-            ticket: 35
-            treat: 5000
-            red-extract: 3
-            blue-extract: 3
-          requirements:
-            COLLECT_RED_POLLEN:
-              VALUE: 250000000
-            COLLECT_BLUE_POLLEN:
-              VALUE: 250000000
-            COLLECT_WHITE_POLLEN:
-              VALUE: 250000000
-        - name: ultimateChallenge
-          honeyReward: 100000000
-          itemReward:
-            ticket: 50
-            treat: 10000
-            royal-jelly: 25
+            ticket: 18
+            star-jelly: 2
+            magic-bean: 3
             glitter: 3
           requirements:
             COLLECT_ANY_POLLEN:
-              VALUE: 1000000000
+              VALUE: 150000000
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              mountain: 75000000
+              stump: 30000000
+              rose: 50000000
+              pineapple: 40000000
+              cactus: 35000000
+        - name: universalUnifier
+          honeyReward: 25000000
+          itemReward:
+            ticket: 20
+            star-jelly: 2
+            magic-bean: 4
+            glitter: 4
+          requirements:
+            COLLECT_RED_POLLEN:
+              VALUE: 100000000
+            COLLECT_BLUE_POLLEN:
+              VALUE: 100000000
+            COLLECT_WHITE_POLLEN:
+              VALUE: 100000000
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              mountain: 100000000
+              stump: 50000000
+              rose: 75000000
+        - name: infinityMaster
+          honeyReward: 30000000
+          itemReward:
+            ticket: 25
+            star-jelly: 3
+            magic-bean: 5
+            glitter: 5
+          requirements:
+            COLLECT_ANY_POLLEN:
+              VALUE: 200000000
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              mountain: 150000000
+              stump: 75000000
+              rose: 100000000
+              pineapple: 80000000
+              cactus: 70000000
+        - name: voidVoyager
+          honeyReward: 32500000
+          itemReward:
+            ticket: 28
+            star-jelly: 2
+            magic-bean: 5
+            glitter: 5
+          requirements:
+            COLLECT_ANY_POLLEN:
+              VALUE: 250000000
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              mountain: 175000000
+              stump: 100000000
+              rose: 125000000
+        - name: cosmicConqueror
+          honeyReward: 35000000
+          itemReward:
+            ticket: 30
+            star-jelly: 2
+            magic-bean: 6
+            glitter: 6
+          requirements:
+            COLLECT_RED_POLLEN:
+              VALUE: 150000000
+            COLLECT_BLUE_POLLEN:
+              VALUE: 150000000
+            COLLECT_WHITE_POLLEN:
+              VALUE: 150000000
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              mountain: 200000000
+              stump: 125000000
+        - name: stellarSovereign
+          honeyReward: 37500000
+          itemReward:
+            ticket: 32
+            star-jelly: 3
+            magic-bean: 6
+            glitter: 6
+          requirements:
+            COLLECT_ANY_POLLEN:
+              VALUE: 300000000
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              mountain: 250000000
+              rose: 150000000
+              pineapple: 100000000
+              cactus: 100000000
+        - name: galaxyGuardian
+          honeyReward: 40000000
+          itemReward:
+            ticket: 35
+            star-jelly: 3
+            magic-bean: 7
+            glitter: 7
+          requirements:
+            COLLECT_RED_POLLEN:
+              VALUE: 200000000
+            COLLECT_BLUE_POLLEN:
+              VALUE: 200000000
+            COLLECT_WHITE_POLLEN:
+              VALUE: 200000000
             COLLECT_ANY_POLLEN_FROM_FIELD:
               mountain: 300000000
+              stump: 150000000
+              rose: 200000000
+        - name: ultimateUniversalist
+          honeyReward: 45000000
+          itemReward:
+            ticket: 40
+            star-jelly: 3
+            magic-bean: 8
+            glitter: 8
+          requirements:
+            COLLECT_ANY_POLLEN:
+              VALUE: 500000000
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              mountain: 400000000
+              stump: 200000000
+              rose: 250000000
+              pineapple: 150000000
+              cactus: 150000000
+        - name: dimensionalDominator
+          honeyReward: 47500000
+          itemReward:
+            ticket: 42
+            star-jelly: 3
+            magic-bean: 8
+            glitter: 8
+          requirements:
+            COLLECT_RED_POLLEN:
+              VALUE: 300000000
+            COLLECT_BLUE_POLLEN:
+              VALUE: 300000000
+            COLLECT_WHITE_POLLEN:
+              VALUE: 300000000
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              mountain: 450000000
+              stump: 250000000
+        - name: astralArchitect
+          honeyReward: 50000000
+          itemReward:
+            ticket: 45
+            star-jelly: 3
+            magic-bean: 9
+            glitter: 9
+          requirements:
+            COLLECT_ANY_POLLEN:
+              VALUE: 750000000
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              mountain: 500000000
               rose: 300000000
               stump: 300000000
-        - name: supremeGatherer
-          honeyReward: 120000000
+        - name: cosmicCartographer
+          honeyReward: 52500000
+          itemReward:
+            ticket: 47
+            star-jelly: 3
+            magic-bean: 9
+            glitter: 9
+          requirements:
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              mountain: 600000000
+              stump: 400000000
+              rose: 400000000
+              pineapple: 200000000
+              cactus: 200000000
+        - name: etherealEmperor
+          honeyReward: 55000000
           itemReward:
             ticket: 50
-            treat: 12000
-            royal-jelly: 30
+            star-jelly: 3
+            magic-bean: 10
+            glitter: 10
+          requirements:
+            COLLECT_RED_POLLEN:
+              VALUE: 400000000
+            COLLECT_BLUE_POLLEN:
+              VALUE: 400000000
+            COLLECT_WHITE_POLLEN:
+              VALUE: 400000000
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              mountain: 750000000
+              stump: 500000000
+        - name: transcendentTitan
+          honeyReward: 60000000
+          itemReward:
+            ticket: 55
+            star-jelly: 3
+            magic-bean: 10
+            glitter: 10
+          requirements:
+            COLLECT_ANY_POLLEN:
+              VALUE: 1000000000
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              mountain: 1000000000
+              stump: 750000000
+              rose: 500000000
+              pineapple: 300000000
+              cactus: 300000000
+        - name: omniverseOracle
+          honeyReward: 65000000
+          itemReward:
+            ticket: 60
+            star-jelly: 3
+            magic-bean: 11
+            glitter: 11
+          requirements:
+            COLLECT_RED_POLLEN:
+              VALUE: 500000000
+            COLLECT_BLUE_POLLEN:
+              VALUE: 500000000
+            COLLECT_WHITE_POLLEN:
+              VALUE: 500000000
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              mountain: 1250000000
+              stump: 1000000000
+        - name: realityReshaper
+          honeyReward: 70000000
+          itemReward:
+            ticket: 65
+            star-jelly: 3
+            magic-bean: 12
+            glitter: 12
           requirements:
             COLLECT_ANY_POLLEN:
               VALUE: 1500000000
-        - name: redGrandmaster
-          honeyReward: 150000000
-          itemReward:
-            ticket: 60
-            treat: 15000
-            red-extract: 3
-          requirements:
-            COLLECT_RED_POLLEN:
-              VALUE: 500000000
             COLLECT_ANY_POLLEN_FROM_FIELD:
-              strawberry: 250000000
-              rose: 250000000
-        - name: blueGrandmaster
-          honeyReward: 150000000
-          itemReward:
-            ticket: 60
-            treat: 15000
-            blue-extract: 3
-          requirements:
-            COLLECT_BLUE_POLLEN:
-              VALUE: 500000000
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              blueflower: 250000000
-              bamboo: 250000000
-        - name: whiteGrandmaster
-          honeyReward: 150000000
-          itemReward:
-            ticket: 60
-            treat: 15000
-            royal-jelly: 35
-          requirements:
-            COLLECT_WHITE_POLLEN:
-              VALUE: 500000000
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              pineapple: 250000000
-              pumpkin: 250000000
-        - name: mountainLegend
-          honeyReward: 200000000
-          itemReward:
-            ticket: 75
-            treat: 20000
-            royal-jelly: 40
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              mountain: 750000000
-        - name: stumpLegend
-          honeyReward: 250000000
-          itemReward:
-            ticket: 80
-            treat: 25000
-            royal-jelly: 45
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              stump: 1000000000
-        - name: colorLegend
-          honeyReward: 300000000
-          itemReward:
-            ticket: 35
-            treat: 10000
-            red-extract: 3
-            blue-extract: 3
-          requirements:
-            COLLECT_RED_POLLEN:
-              VALUE: 1000000000
-            COLLECT_BLUE_POLLEN:
-              VALUE: 1000000000
-            COLLECT_WHITE_POLLEN:
-              VALUE: 1000000000
-        - name: legendaryGatherer
-          honeyReward: 500000000
-          itemReward:
-            ticket: 40
-            treat: 12000
-            star-jelly: 3
-            royal-jelly: 25
-          requirements:
-            COLLECT_ANY_POLLEN:
-              VALUE: 5000000000
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              mountain: 1000000000
-              rose: 1000000000
-              stump: 1000000000
-        - name: fieldMaster
-          honeyReward: 350000000
-          itemReward:
-            ticket: 30
-            treat: 8000
-            royal-jelly: 20
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              sunflower: 500000000
-              dandelion: 500000000
-              mushroom: 500000000
-              blueflower: 500000000
-              clover: 500000000
-        - name: pollenSymphony
-          honeyReward: 400000000
-          itemReward:
-            ticket: 32
-            treat: 9000
-            royal-jelly: 22
-          requirements:
-            COLLECT_RED_POLLEN:
-              VALUE: 750000000
-            COLLECT_BLUE_POLLEN:
-              VALUE: 750000000
-            COLLECT_WHITE_POLLEN:
-              VALUE: 750000000
-        - name: peakPerformance
-          honeyReward: 450000000
-          itemReward:
-            ticket: 35
-            treat: 10000
-            star-jelly: 3
-            royal-jelly: 25
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              mountain: 1000000000
+              mountain: 1500000000
               rose: 750000000
-              pineapple: 750000000
-        - name: advancedFields
-          honeyReward: 475000000
+              stump: 500000000
+        - name: quantumQuester
+          honeyReward: 75000000
           itemReward:
-            ticket: 37
-            treat: 11000
-            royal-jelly: 27
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              cactus: 800000000
-              spider: 800000000
-              pumpkin: 800000000
-        - name: rainbowMaster
-          honeyReward: 500000000
-          itemReward:
-            ticket: 40
-            treat: 12000
-            royal-jelly: 30
-          requirements:
-            COLLECT_RED_POLLEN:
-              VALUE: 850000000
-            COLLECT_BLUE_POLLEN:
-              VALUE: 850000000
-            COLLECT_WHITE_POLLEN:
-              VALUE: 850000000
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              rose: 500000000
-              blueflower: 500000000
-              clover: 500000000
-        - name: fieldExplorer
-          honeyReward: 550000000
-          itemReward:
-            ticket: 42
-            treat: 13000
-            royal-jelly: 32
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              strawberry: 600000000
-              bamboo: 600000000
-              pineapple: 600000000
-              pinetree: 600000000
-        - name: honeyArtist
-          honeyReward: 600000000
-          itemReward:
-            ticket: 45
-            treat: 14000
-            royal-jelly: 35
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              sunflower: 700000000
-              rose: 700000000
-              mountain: 700000000
-              stump: 700000000
-        - name: mountainKing
-          honeyReward: 650000000
-          itemReward:
-            ticket: 47
-            treat: 15000
-            star-jelly: 4
-            royal-jelly: 37
+            ticket: 70
+            star-jelly: 3
+            magic-bean: 13
+            glitter: 13
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               mountain: 2000000000
-        - name: pollenLegend
-          honeyReward: 700000000
+              stump: 1500000000
+              rose: 1000000000
+              pineapple: 500000000
+              cactus: 500000000
+        - name: dimensionalDeity
+          honeyReward: 80000000
           itemReward:
-            ticket: 50
-            treat: 16000
-            royal-jelly: 40
+            ticket: 75
+            star-jelly: 3
+            magic-bean: 14
+            glitter: 14
           requirements:
-            COLLECT_ANY_POLLEN:
-              VALUE: 7500000000
             COLLECT_RED_POLLEN:
-              VALUE: 2500000000
+              VALUE: 750000000
             COLLECT_BLUE_POLLEN:
-              VALUE: 2500000000
+              VALUE: 750000000
             COLLECT_WHITE_POLLEN:
-              VALUE: 2500000000
-        - name: seasonalMaster
-          honeyReward: 750000000
-          itemReward:
-            ticket: 52
-            treat: 17000
-            royal-jelly: 42
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              sunflower: 1000000000
-              pumpkin: 1000000000
-              pinetree: 1000000000
-              clover: 1000000000
-        - name: twilightSage
-          honeyReward: 800000000
-          itemReward:
-            ticket: 55
-            treat: 18000
-            royal-jelly: 45
-          requirements:
+              VALUE: 750000000
             COLLECT_ANY_POLLEN_FROM_FIELD:
               mountain: 2500000000
+              stump: 2000000000
+        - name: eternityEngineer
+          honeyReward: 100000000
+          itemReward:
+            ticket: 100
+            star-jelly: 3
+            magic-bean: 15
+            glitter: 15
+          requirements:
+            COLLECT_ANY_POLLEN:
+              VALUE: 3000000000
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              mountain: 3000000000
+              stump: 2500000000
               rose: 2000000000
-              stump: 1500000000
-              spider: 1000000000
-        - name: mysticalHarvester
-          honeyReward: 850000000
-          itemReward:
-            ticket: 57
-            treat: 19000
-            royal-jelly: 47
-          requirements:
-            COLLECT_ANY_POLLEN:
-              VALUE: 10000000000
-            COLLECT_RED_POLLEN:
-              VALUE: 3000000000
-            COLLECT_BLUE_POLLEN:
-              VALUE: 3000000000
-            COLLECT_WHITE_POLLEN:
-              VALUE: 3000000000
-        - name: grandSymphony
-          honeyReward: 900000000
-          itemReward:
-            ticket: 60
-            treat: 20000
-            star-jelly: 5
-            royal-jelly: 50
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              dandelion: 1500000000
-              mushroom: 1500000000
-              bamboo: 1500000000
-              strawberry: 1500000000
-              cactus: 1500000000
-              pineapple: 1500000000
-        - name: eternalHarvester
-          honeyReward: 1000000000
-          itemReward:
-            ticket: 65
-            treat: 25000
-            royal-jelly: 55
-          requirements:
-            COLLECT_ANY_POLLEN:
-              VALUE: 15000000000
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              mountain: 5000000000
-              rose: 3000000000
-              stump: 3000000000
+              pineapple: 1000000000
+              cactus: 1000000000
+

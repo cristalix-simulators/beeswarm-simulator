@@ -33,12 +33,14 @@ public class ItemUseCommand {
         if (item.getAmount() < amount) return;
         if (item instanceof Equipable) return;
 
-        log.info("{} used {}:{}", gamePlayer.getId(), itemName, amount);
-
         // todo: Replace with the real amount
         amount = 1;
 
-        new UserActivateUsableItemEvent<>(gamePlayer, item, -amount).callEvent();
+        var event = new UserActivateUsableItemEvent<>(gamePlayer, item, -amount);
+        event.callEvent();
+        if (event.getAmount() != 0) { // If event is not cancelled
+            log.info("{} used {}:{}", gamePlayer.getId(), itemName, amount);
+        }
     }
 
 }

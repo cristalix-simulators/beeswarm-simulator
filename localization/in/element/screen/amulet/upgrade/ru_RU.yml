@@ -1,9 +1,0 @@
-beeswarm:
-  element:
-    screen:
-      amulet:
-        upgrade:
-          title: "Улучшение амулета"
-          items-for-upgrade: "Предметы для улучшения"
-          upgrade: "Улучшить до %s уровня"
-          max-level: "Максимальный уровень"
