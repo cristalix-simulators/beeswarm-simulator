@@ -12,6 +12,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import ru.cristalix.enginex.Enginex;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -34,7 +35,8 @@ public class BeeConvertingPollenStateListener implements MessageListener<Boolean
     @Override
     public void onReceived(ByteBufHandlerService context, Boolean object) {
         val handler = beeEntityController.getHandler(BeeHiveHandler.class);
-        handler.setConverting(null, object);
+        val playerId = Enginex.getPlayer().getUniqueID();
+        handler.setConverting(playerId, object);
 
         for (val bee : beeService.getBees()) {
             if (bee != null) bee.setTarget(null);

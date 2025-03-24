@@ -12,6 +12,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import ru.cristalix.enginex.Enginex;
 
 @Component
 @SuppressWarnings("rawtypes")
@@ -38,7 +39,8 @@ public class EntityChangeWorldBeeEventListener implements EventListener<EntityCh
         bee.setToken(null);
 
         val handler = beeEntityController.getHandler(BeeGatherHandler.class);
-        handler.removeData(null, bee.getIndex());
+        val playerId = Enginex.getPlayer().getUniqueID();
+        handler.removeData(playerId, bee.getIndex());
     }
 
 }

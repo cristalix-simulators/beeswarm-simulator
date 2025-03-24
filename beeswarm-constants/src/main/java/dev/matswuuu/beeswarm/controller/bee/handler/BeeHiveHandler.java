@@ -10,11 +10,12 @@ import lombok.experimental.FieldDefaults;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public abstract class BeeHiveHandler implements BeeHandler {
 
-    Map<UUID, Map<Integer, ConvertingBeeData>> convertingBeeMap = new HashMap<>();
+    Map<UUID, Map<Integer, ConvertingBeeData>> convertingBeeMap = new ConcurrentHashMap<>();
     BeeEntityController beeEntityController;
 
     protected BeeHiveHandler(BeeEntityController beeEntityController) {

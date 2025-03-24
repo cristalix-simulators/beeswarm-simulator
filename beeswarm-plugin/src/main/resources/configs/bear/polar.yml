@@ -201,7 +201,7 @@ bear:
           honeyReward: 260000
           itemReward:
             treat: 10
-            ticket: 24000
+            ticket: 1
           statsReward:
             CAPACITY: 6000
           requirements:

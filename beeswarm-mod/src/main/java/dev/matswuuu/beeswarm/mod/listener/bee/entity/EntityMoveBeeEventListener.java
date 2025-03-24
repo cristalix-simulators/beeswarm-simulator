@@ -10,6 +10,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import ru.cristalix.enginex.Enginex;
 
 @Component
 @SuppressWarnings("rawtypes")
@@ -30,7 +31,8 @@ public class EntityMoveBeeEventListener implements EventListener<EntityMoveEvent
         if (!(entity instanceof ClientBee)) return;
 
         val bee = (ClientBee) entity;
-        beeEntityController.move(null, bee.getIndex(), bee);
+        val playerId = Enginex.getPlayer().getUniqueID();
+        beeEntityController.move(playerId, bee.getIndex(), bee);
     }
 
 }

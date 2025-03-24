@@ -270,7 +270,7 @@ sprukkit:
           metadata:
             hive-info: true
 
-        # util
+#        # util
         - key: "donate-npc"
           pointLocation: "donate-npc"
           name: "beeswarm.npc.donate-npc.localized-name"

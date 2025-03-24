@@ -106,10 +106,10 @@ shop:
       class: "dev.matswuuu.beeswarm.shop.configuration.Shop"
       items:
         # tools
-        - itemName: "porcelain-dipper"
-          honeyPrice: 750000000
         - itemName: "infinity-collector"
           honeyPrice: 150000000
+        - itemName: "porcelain-dipper"
+          honeyPrice: 750000000
         # bags
         - itemName: "porcelain-port-o-hive"
           honeyPrice: 250000000

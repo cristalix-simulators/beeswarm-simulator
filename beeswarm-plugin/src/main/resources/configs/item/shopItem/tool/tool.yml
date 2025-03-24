@@ -84,20 +84,20 @@ item:
             PATCHES_COLLECT: 8
             POLLEN_COLLECT: 7
 
-        - name: "porcelain-dipper"
-          cooldown: 0.7
-          pattern: SURROUND
-          buffs:
-            WHITE_POLLEN: 0.4
-            PATCHES_COLLECT: 49
-            POLLEN_COLLECT: 4
-
         - name: "infinity-collector"
           cooldown: 0.45
           pattern: "INFINITY"
           buffs:
-            WHITE_POLLEN: 0.8
+            WHITE_POLLEN: 0.4
             PATCHES_COLLECT: 64
+            POLLEN_COLLECT: 4
+
+        - name: "porcelain-dipper"
+          cooldown: 0.7
+          pattern: SURROUND
+          buffs:
+            WHITE_POLLEN: 0.8
+            PATCHES_COLLECT: 49
             POLLEN_COLLECT: 4
 
         - name: "plasma-scythe"

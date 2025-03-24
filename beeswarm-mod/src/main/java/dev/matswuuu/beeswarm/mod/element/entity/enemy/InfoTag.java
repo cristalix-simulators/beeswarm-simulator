@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.mod.element.entity.enemy;
 import dev.matswuuu.beeswarm.NBTKey;
 import dev.matswuuu.beeswarm.mod.data.entity.ClientEntity;
 import dev.matswuuu.beeswarm.mod.element.progressbar.NumericProgressBar;
+import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import dev.xdark.clientapi.entity.EntityLivingBase;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -84,7 +85,7 @@ public class InfoTag extends VerticalLayout {
             val color = Palette.RED.progressTo(Palette.GREEN, healthBar.getRenderProgress());
             healthBar.getBar().setColor(color.setAlpha(1));
 //            healthBar.getTextElement().setValue(String.format("num(%s)/num(%s)", health, maxHealth));
-            healthBar.getTextElement().setValue(String.format("%s/%s", health, maxHealth));
+            healthBar.getTextElement().setValue(String.format("%s/%s", NumberFormatter.formatNumber(health), NumberFormatter.formatNumber(maxHealth)));
 
             val barSize = maxHealth > 1_000_000 ?
                     Math.min(maxHealth / 50D, 1.35) : Math.min(maxHealth / 20D, 1);
