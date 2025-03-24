@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.amulet.history;
+package dev.matswuuu.beeswarm.mod.amulet.element.history;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;

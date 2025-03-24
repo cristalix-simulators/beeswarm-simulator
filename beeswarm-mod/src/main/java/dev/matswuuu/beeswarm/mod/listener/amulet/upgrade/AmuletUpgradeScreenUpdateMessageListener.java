@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.mod.listener.amulet.upgrade;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
-import dev.matswuuu.beeswarm.mod.amulet.upgrade.UpgradeAmuletScreen;
-import dev.matswuuu.beeswarm.mod.service.amulet.AmuletService;
+import dev.matswuuu.beeswarm.mod.amulet.element.upgrade.UpgradeAmuletScreen;
+import dev.matswuuu.beeswarm.mod.amulet.service.AmuletService;
 import dev.matswuuu.beeswarm.mod.service.element.loading.DynamicElementService;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;

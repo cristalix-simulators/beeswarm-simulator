@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.service.amulet;
+package dev.matswuuu.beeswarm.mod.amulet.service;
 
 import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
@@ -15,8 +15,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import ru.cristalix.enginex.Enginex;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 

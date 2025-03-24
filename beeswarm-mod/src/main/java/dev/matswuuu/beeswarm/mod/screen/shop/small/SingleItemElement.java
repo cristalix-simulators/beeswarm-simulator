@@ -80,14 +80,12 @@ public class SingleItemElement extends AbstractItemElement {
 
             if (selected < basicAmount) selected = basicAmount;
             if (selected > total) {
-                selected = total;
+                selected = Math.max(1, total);
                 amountInput.playFailAnimation();
             }
 
-            text = String.valueOf(selected);
             updateButton();
-
-            event.setText(text);
+            event.setText(String.valueOf(selected));
         });
         val inputLayout = new VerticalLayout()
                 .setSpacing(8)
@@ -108,6 +106,7 @@ public class SingleItemElement extends AbstractItemElement {
 
         buyButton.registerEvent(ButtonActionEvent.class, event -> {
             new BuyItemEvent(name, selected).call();
+            amountInput.setText(String.valueOf(basicAmount));
             Enginex.getCurrentScreen().close();
         });
 

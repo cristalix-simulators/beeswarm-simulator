@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.bytebuf.readers.screen;
 
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
-import dev.matswuuu.beeswarm.mod.amulet.confirmation.AmuletConfirmationScreen;
+import dev.matswuuu.beeswarm.mod.amulet.element.confirmation.AmuletConfirmationScreen;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;

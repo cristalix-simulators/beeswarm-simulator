@@ -44,13 +44,14 @@ public class DefaultAmuletHandler implements AmuletHandler {
 
     @Override
     public Map<String, Float> generate(User gamePlayer, AmuletDefinition amuletDefinition) {
+        var oldAmulet = gamePlayer.getAmulets().get(amuletDefinition.getType());
         var guaranteedBuffs = amuletDefinition.getGuaranteedBuffs();
         var possibleBuffs = amuletDefinition.getPossibleBuffs();
 
         var guaranteedAmount = Math.ceil(guaranteedBuffs.size() / 2D);
         var possibleAmount = amuletDefinition.getBuffsAmount();
         var total = guaranteedAmount + possibleAmount;
-        var negativeCount = 0;
+        var negativeCount = oldAmulet == null ? 0 : Integer.MAX_VALUE;
 
         return new HashMap<>(){{
             putAll(getBuffs(guaranteedBuffs, guaranteedAmount, total, negativeCount));

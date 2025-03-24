@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.amulet.history;
+package dev.matswuuu.beeswarm.mod.amulet.element.history;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
@@ -10,7 +10,6 @@ import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
-import java.util.Collections;
 import java.util.List;
 
 public class AmuletRestorationScreen extends AnimatedGuiScreen<CarvedRectangle> {

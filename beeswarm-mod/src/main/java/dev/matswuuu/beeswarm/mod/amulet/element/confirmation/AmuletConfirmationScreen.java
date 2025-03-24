@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.amulet.confirmation;
+package dev.matswuuu.beeswarm.mod.amulet.element.confirmation;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
@@ -96,7 +96,7 @@ public class AmuletConfirmationScreen extends AnimatedGuiScreen<Container> {
         for (val s : buffs) {
             val text = new NumericText(s.getI18n())
                     .setLineHeight(16)
-                    .setAutoSkip(200)
+                    .setAutoSkip(300)
                     .setScale(1.16);
             buffsLayout.addChild(text);
         }

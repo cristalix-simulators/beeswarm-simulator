@@ -54,12 +54,12 @@ public class SmallShopScreenManager implements Manager {
         ModTransferManager.get().send(channel, shopName);
     }
 
-    private void load(SmallShop shop) {
+    public void load(SmallShop shop) {
         shopService.addShop(shop);
         open(shop);
     }
 
-    private void open(SmallShop shop) {
+    public void open(SmallShop shop) {
         shopService.updatePurchaseStatus(shop.getItem());
 
         val item = shop.getItem();

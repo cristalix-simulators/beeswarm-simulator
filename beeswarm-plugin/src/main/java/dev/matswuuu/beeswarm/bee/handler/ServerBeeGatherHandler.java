@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.bee.handler;
 
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeGatherHandler;
+import dev.matswuuu.beeswarm.entity.bee.EntityBee;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.StatName;

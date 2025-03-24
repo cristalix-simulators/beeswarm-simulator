@@ -70,6 +70,7 @@ public class ShopService {
     @MessageHandler(ModTransferChannel.SHOP_BUY)
     public void onUserBuyItem(@Sender User user, String shopName,
                               String itemName, long amount) {
+        if (amount < 1) return;
         new UserBuyShopItemEvent<>(user, getShop(shopName), itemName, amount).callEvent();
     }
 

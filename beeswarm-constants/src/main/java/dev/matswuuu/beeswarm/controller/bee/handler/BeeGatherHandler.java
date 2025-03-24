@@ -97,7 +97,7 @@ public abstract class BeeGatherHandler implements BeeHandler {
         bee.setPitch(pitch);
         if (pitch == 0 || pitch == 70) data.setLeans(leans);
 
-        if (leans == 2) {
+        if (leans >= 2) {
             gather(playerId, beeIndex, target);
             removeData(playerId, beeIndex);
             return null;

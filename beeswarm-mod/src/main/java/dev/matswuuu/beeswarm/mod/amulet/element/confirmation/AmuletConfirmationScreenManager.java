@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.amulet.confirmation;
+package dev.matswuuu.beeswarm.mod.amulet.element.confirmation;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;

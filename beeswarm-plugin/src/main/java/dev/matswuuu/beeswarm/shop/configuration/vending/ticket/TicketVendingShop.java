@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.shop.configuration.vending.ticket;
 
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
+import dev.matswuuu.beeswarm.shop.configuration.TicketShop;
 import dev.matswuuu.beeswarm.shop.configuration.vending.VendingShop;
 import dev.matswuuu.beeswarm.shop.configuration.product.Product;
 import lombok.AccessLevel;
@@ -13,13 +14,23 @@ import lombok.extern.jackson.Jacksonized;
 @SuperBuilder
 @Getter
 @FieldDefaults(makeFinal = true, level = AccessLevel.PRIVATE)
-public class TicketVendingShop extends Shop<Product> implements VendingShop {
+public class TicketVendingShop extends Shop<Product> implements TicketShop, VendingShop {
+
+    long start;
+    long step;
 
     double[] size;
     float yaw;
 
-    long a1 = 500_000;
-    long d = 500_000;
+    @Override
+    public long getStart() {
+        return start;
+    }
+
+    @Override
+    public long getStep() {
+        return step;
+    }
 
     @Override
     public double[] getSize() {

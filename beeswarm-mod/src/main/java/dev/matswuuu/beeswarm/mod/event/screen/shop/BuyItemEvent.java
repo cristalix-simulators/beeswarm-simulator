@@ -20,4 +20,8 @@ public class BuyItemEvent extends AbstractEvent {
         this(itemName, 1);
     }
 
+    public long getAmount() {
+        return Math.max(1, amount);
+    }
+
 }

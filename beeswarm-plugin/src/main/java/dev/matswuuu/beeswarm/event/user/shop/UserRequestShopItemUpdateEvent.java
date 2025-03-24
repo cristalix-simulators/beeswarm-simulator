@@ -6,16 +6,20 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
 
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class UserRequestShopItemUpdateEvent<T extends Shop> extends UserShopEvent<T> {
+public class UserRequestShopItemUpdateEvent<T extends Shop>
+        extends UserShopEvent<T> implements Cancellable {
 
     public static final HandlerList handlers = new HandlerList();
 
     long honeyPrice = -1;
+
+    boolean cancelled;
 
     public UserRequestShopItemUpdateEvent(User gamePlayer, T shop) {
         super(gamePlayer, shop);

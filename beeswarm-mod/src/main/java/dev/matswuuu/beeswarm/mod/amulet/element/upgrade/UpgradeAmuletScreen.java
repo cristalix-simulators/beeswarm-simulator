@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.amulet.upgrade;
+package dev.matswuuu.beeswarm.mod.amulet.element.upgrade;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;

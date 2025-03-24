@@ -69,7 +69,7 @@ public class LargeShopScreen extends ShopScreen<HorizontalLayout> {
     boolean selected;
     boolean fullOpened;
     double elementsAlpha = 1;
-    String selectedType;
+    String selectedType = "all";
 
     public LargeShopScreen(LargeShop shop) {
         this.shop = shop;
@@ -95,7 +95,7 @@ public class LargeShopScreen extends ShopScreen<HorizontalLayout> {
             });
         }
 
-        val allTypeButton = getTypeButton("ALL");
+        val allTypeButton = getTypeButton("all");
         typeLayout = new HorizontalLayout()
                 .setPos(new V3(0, 72))
                 .setSpacing(14)
@@ -150,6 +150,7 @@ public class LargeShopScreen extends ShopScreen<HorizontalLayout> {
     private Button getTypeButton(String type) {
         val typeTooltip = TooltipData.builder()
                 .autoSkip(400)
+                .title(String.format(I18NPattern.ITEM_TYPE_TITLE_PATTERN, type))
                 .linesArray(String.format(I18NPattern.ITEM_TYPE_DESCRIPTION_PATTERN, type))
                 .build();
         val typeImage = new Image(type)

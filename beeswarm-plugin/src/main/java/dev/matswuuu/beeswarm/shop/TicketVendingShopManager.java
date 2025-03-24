@@ -1,15 +1,17 @@
 package dev.matswuuu.beeswarm.shop;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
 import dev.matswuuu.beeswarm.event.user.shop.UserRequestShopItemUpdateEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
 import dev.matswuuu.beeswarm.item.ItemName;
+import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.shop.configuration.vending.ticket.TicketVendingShop;
-import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -22,25 +24,32 @@ public class TicketVendingShopManager {
 
     BeeSwarmGamePlayerService playerService;
 
-    private long getPrice(TicketVendingShop ticketVendingShop,
-                          User gamePlayer,
-                          long amount) {
-        var ticketsPurchased = gamePlayer.getLimitedItemsPurchased()
-                .getOrDefault(ItemName.TICKET, 0L);
-        var a1 = ticketVendingShop.getA1();
-        var d = ticketVendingShop.getD();
-        var n = ticketsPurchased + amount;
-        return a1 + (n - 1) * d;
-    }
 
     @GenericEventHandler
     public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<TicketVendingShop> event) {
-//        event.setHoneyPrices(getPrice(event.getGamePlayer()));
+        event.setCancelled(true);
+
+        var shop = event.getShop();
+        var gamePlayer = event.getGamePlayer();
+        ModTransferManager.get().send(ModTransferChannel.TICKET_SHOP_LOAD, gamePlayer,
+                shop.getName(),
+                shop.getStart(),
+                shop.getStep(),
+                gamePlayer.getLimitedItemsPurchased().getOrDefault(ItemName.TICKET, 0L)
+        );
     }
 
     @GenericEventHandler
     public void onUserRequestShopItemUpdate(UserRequestShopItemUpdateEvent<TicketVendingShop> event) {
-//        event.setHoneyPrice(getPrice(event.getGamePlayer()));
+        event.setCancelled(true);
+
+        var gamePlayer = event.getGamePlayer();
+        var shop = event.getShop();
+
+        ModTransferManager.get().send(ModTransferChannel.TICKET_SHOP_UPDATE_ITEM, gamePlayer,
+            shop.getName(),
+            gamePlayer.getLimitedItemsPurchased().getOrDefault(ItemName.TICKET, 0L)
+        );
     }
 
     @GenericEventHandler
@@ -50,15 +59,20 @@ public class TicketVendingShopManager {
         var gamePlayer = event.getGamePlayer();
         var shop = event.getShop();
         var amount = event.getAmount();
-        var totalPrice = getPrice(shop, gamePlayer, amount);
+
+        var limitedItems = gamePlayer.getLimitedItemsPurchased();
+        var purchased = limitedItems.getOrDefault(ItemName.TICKET, 0L);
+        var totalPrice = shop.getHoneyPrice(purchased, amount);
 
         if (gamePlayer.getHoney() < totalPrice) {
             MessageUtil.sendMessage(gamePlayer, I18N.BEESWARM_SHOP_NOTENOUGHHONEY);
             return;
         }
 
+        limitedItems.merge(ItemName.TICKET, amount, Long::sum);
+
         playerService.addHoney(gamePlayer, -totalPrice);
-//        playerService.addItem(gamePlayer, shop.getItem().getItemName(), amount);
+        playerService.addItem(gamePlayer, ItemName.TICKET, amount);
     }
 
 }

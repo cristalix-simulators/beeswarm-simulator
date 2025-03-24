@@ -5,8 +5,11 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeHiveHandler;
 import dev.matswuuu.beeswarm.message.MessageUtil;
+import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
@@ -37,6 +40,12 @@ public class HiveManager {
                 .onCollisionStateChange(this::onCollisionStateChange)
                 .build();
         wada.getZoneManager().addZone(zone);
+    }
+
+    @GenericEventHandler
+    public void onGamePlayerQuit(GamePlayerQuitEvent<User> event) {
+        var player = event.getPlayer();
+        onCollisionStateChange(player, false);
     }
 
     private void onCollisionStateChange(Player player, boolean state) {

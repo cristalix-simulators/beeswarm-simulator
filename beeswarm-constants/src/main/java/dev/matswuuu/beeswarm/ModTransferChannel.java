@@ -84,6 +84,8 @@ public class ModTransferChannel {
     public final String SMALL_SHOP_REQUEST_LOAD = "bss:sshop-req-load";
     public final String SMALL_SHOP_LOAD = "bss:sshop-load";
     public final String SMALL_SHOP_REQUEST_UPDATE_ITEM = "bss:sshop-req-upd";
+    public final String TICKET_SHOP_LOAD = "bss:tshop-load";
+    public final String TICKET_SHOP_UPDATE_ITEM = "bss:tshop-upd";
 
     public final String MOB_DAMAGE = "bss:mob-damage";
     public final String MOB_RESPAWN_TEXTS_LOAD = "bss:respawn-texts-load";

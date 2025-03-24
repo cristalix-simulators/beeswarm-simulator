@@ -43,8 +43,8 @@ public class ServerBeeEntityController extends BeeEntityController {
         var worldServer = WorldUtil.getNMSWorld(world);
         var chunkProvider = (ChunkProviderServer) worldServer.getChunkProvider();
 
-        if (chunkProvider.isLoaded(x, z)) {
-            return new Location(world, x, y, z).getBlock().getType().getId();
+        if (chunkProvider.isLoaded(x >> 4, z >> 4)) {
+            return world.getBlockAt(x, y, z).getType().getId();
         } else {
             return -1;
         }

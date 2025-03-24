@@ -68,10 +68,10 @@ public class RewardUserListener {
             var statName = e.getKey();
             var stat = statService.getStat(statName, e.getValue());
             var value = stat.getValue();
-            var formatted  = stat instanceof PercentageStat ?
-                    value * 100 + "%" : String.valueOf(value);
+            var formatted = stat instanceof PercentageStat ?
+                    FORMAT.format(value * 100) : FORMAT.format(value);
             components.add(new TranslatableComponent(I18n.of(
-                    I18N.BEESWARM_UTIL_REWARD_STAT, stat.getI18NKey(), FORMAT.format(formatted))));
+                    I18N.BEESWARM_UTIL_REWARD_STAT, stat.getI18NKey(), formatted)));
         }
         return components;
     }

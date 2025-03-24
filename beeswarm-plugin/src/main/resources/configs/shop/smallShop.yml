@@ -112,13 +112,15 @@ shop:
         - 285456003884
         - 767503162196
         - 2169203229760
-#    - name: "ticket-sshop"
-#      class: "dev.matswuuu.beeswarm.shop.configuration.vending.ticket.TicketVendingShop"
-#      size: [ 3.01, 5, 3.01 ]
-#      yaw: 180
-#      items:
-#        - itemName: "ticket"
-#          limit: -1
+    - name: "ticket-sshop"
+      class: "dev.matswuuu.beeswarm.shop.configuration.vending.ticket.TicketVendingShop"
+      start: 500000
+      step: 6400
+      size: [ 3.01, 5, 3.01 ]
+      yaw: 0
+      items:
+        - itemName: "ticket"
+          limit: -1
 
     # amulet
     - name: "moon-am-shop"

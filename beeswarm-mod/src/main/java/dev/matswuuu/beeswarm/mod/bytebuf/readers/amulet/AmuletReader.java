@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.bytebuf.readers.amulet;
 
 import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
-import dev.matswuuu.beeswarm.mod.service.amulet.AmuletService;
+import dev.matswuuu.beeswarm.mod.amulet.service.AmuletService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
@@ -13,8 +13,6 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-
-import java.util.ArrayList;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
