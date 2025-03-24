@@ -10,18 +10,15 @@ import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.Relative;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class SmallShopScreen extends ShopScreen {
-
-    SingleItemElement item;
+public class SmallShopScreen extends ShopScreen<SingleItemElement> {
 
     public SmallShopScreen(SmallShop shop) {
-        this.item = shop.getItem();
-        rootElement = item;
-        addChild(item);
+        rootElement = shop.getItem();
+        addChild(rootElement);
     }
 
     public void open(long total) {
-        item.setTotal(total);
+        rootElement.setTotal(total);
         super.open();
     }
 

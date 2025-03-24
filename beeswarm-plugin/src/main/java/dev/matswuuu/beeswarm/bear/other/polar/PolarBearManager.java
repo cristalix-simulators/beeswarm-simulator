@@ -2,9 +2,9 @@ package dev.matswuuu.beeswarm.bear.other.polar;
 
 import dev.matswuuu.beeswarm.bear.Bear;
 import dev.matswuuu.beeswarm.bear.BearManager;
-import dev.matswuuu.beeswarm.quest.service.BearQuestManager;
-import dev.matswuuu.beeswarm.quest.data.BearQuestData;
-import dev.matswuuu.beeswarm.quest.data.QuestState;
+import dev.matswuuu.beeswarm.bear.quest.service.BearQuestManager;
+import dev.matswuuu.beeswarm.bear.quest.data.BearQuestData;
+import dev.matswuuu.beeswarm.bear.quest.data.QuestState;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import jakarta.annotation.PostConstruct;

@@ -16,10 +16,10 @@ import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.element.VerticalLayout;
 
 @SuppressWarnings({"rawtypes", "unchecked"})
-public class ShopScreen extends AnimatedGuiScreen<AbstractElement<?>> {
+public class ShopScreen<T extends AbstractElement<?>> extends AnimatedGuiScreen<T> {
 
     public ShopScreen() {
-        setBackgroundImageResource(ResourceLocation.of("shop-background"));
+        setBackgroundImageResource(ResourceLocation.of("shop-bg"));
         setUseVanillaBackgroundFormat(false);
         setHasImageBackground(true);
     }

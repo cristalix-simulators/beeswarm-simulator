@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.quest.data;
+package dev.matswuuu.beeswarm.bear.quest.data;
 
 import lombok.AccessLevel;
 import lombok.Data;

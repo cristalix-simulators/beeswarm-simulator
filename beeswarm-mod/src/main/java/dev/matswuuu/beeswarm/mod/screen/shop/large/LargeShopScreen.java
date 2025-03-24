@@ -1,10 +1,13 @@
 package dev.matswuuu.beeswarm.mod.screen.shop.large;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.element.carved.button.OutlineButton;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.large.PreOpenFullItemEvent;
 import dev.matswuuu.beeswarm.mod.screen.shop.AbstractItemElement;
 import dev.matswuuu.beeswarm.mod.screen.shop.ShopScreen;
+import dev.matswuuu.beeswarm.mod.utils.Palette2;
 import dev.matswuuu.beeswarm.mod.utils.ScreenUtil;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
@@ -14,25 +17,25 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.element.Button;
-import ru.cristalix.enginex.element.HorizontalLayout;
-import ru.cristalix.enginex.element.Image;
-import ru.cristalix.enginex.element.Text;
+import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.HoverEvent;
 import ru.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import ru.cristalix.enginex.event.input.MouseLeftClickEvent;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.event.input.MouseWheelEvent;
 import ru.cristalix.enginex.event.tick.PreTransformEvent;
+import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.math.V3;
 
+import java.util.LinkedHashSet;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class LargeShopScreen extends ShopScreen {
+public class LargeShopScreen extends ShopScreen<HorizontalLayout> {
 
     private static final Set<Integer> OPEN_KEYS = CollectionUtils.setOf(
         Keyboard.KEY_SPACE,
@@ -50,26 +53,37 @@ public class LargeShopScreen extends ShopScreen {
             Keyboard.KEY_DOWN,
             Keyboard.KEY_LEFT
     );
+    private static final ButtonColor YELLOW_TRANSPARENT = ButtonColor.createColor(
+            "YELLOW_TRANSPARENT",
+            new Color("#FFA900"),
+            new Color("#D69100"),
+            new Color("#FFA900"),
+            new Color("#b07700")
+    );
 
     final LargeShop shop;
     final Button backButton;
-    final HorizontalLayout mainLayout;
+    final HorizontalLayout typeLayout;
 
     PreviewShopItemElement currentElement;
     boolean selected;
     boolean fullOpened;
     double elementsAlpha = 1;
+    String selectedType;
 
     public LargeShopScreen(LargeShop shop) {
         this.shop = shop;
 
-        mainLayout = new HorizontalLayout(10)
+        rootElement = new HorizontalLayout(10)
                 .setAlign(Relative.CENTER)
                 .setOrigin(Relative.LEFT);
 
         val elements = shop.getPreviewItems();
+        val types = new LinkedHashSet<String>();
         for (val element : elements) {
-            mainLayout.addChild(element);
+            rootElement.addChild(element);
+            types.add(element.getType());
+
             element.registerEvent(HoverEvent.class, event -> {
                 if (!currentElement.equals(element)) return;
                 element.smoothChangeColor(
@@ -81,11 +95,23 @@ public class LargeShopScreen extends ShopScreen {
             });
         }
 
-        mainLayout.registerEvent(PreTransformEvent.class, event -> {
-            val layoutOffsetX = mainLayout.getOffset().getX();
-            for (val child : mainLayout.getChilds()) {
+        val allTypeButton = getTypeButton("ALL");
+        typeLayout = new HorizontalLayout()
+                .setPos(new V3(0, 72))
+                .setSpacing(14)
+                .setOriginAndAlign(Relative.TOP)
+                .addChild(allTypeButton)
+                .setEnabled(types.size() > 2);
+        for (val type : types) {
+            if (type != null) typeLayout.addChild(getTypeButton(type));
+        }
+        allTypeButton.mouseRelease(0);
+
+        rootElement.registerEvent(PreTransformEvent.class, event -> {
+            val layoutOffsetX = rootElement.getOffset().getX();
+            for (val child : rootElement.getChilds()) {
                 if (Animation.hasAnimation(child, "play") ||
-                        (selected && child == currentElement)) continue;
+                        (selected && child == currentElement) || !child.isEnabled()) continue;
                 val offsetX = Math.abs(child.getOffset().getX() + layoutOffsetX);
                 val progress = Math.max(1 - (offsetX / 1450D), 0);
                 child.setScale(0.25 + 0.75 * progress).setAlpha(progress * elementsAlpha);
@@ -98,8 +124,6 @@ public class LargeShopScreen extends ShopScreen {
 
         scroll(elements.get(0));
 
-        rootElement = mainLayout;
-
         backButton = new Button(I18N.BEESWARM_SHOP_BUTTON_BACK_TEXT)
                 .setButtonColor(ButtonColor.ORANGE)
                 .setShadowSize(30)
@@ -110,7 +134,7 @@ public class LargeShopScreen extends ShopScreen {
         backButton.registerEvent(ButtonLeftActionEvent.class, event -> setSelected(false, 0.2));
 
         setHoverLayer(2);
-        addChild(mainLayout, backButton);
+        addChild(rootElement, typeLayout, backButton);
     }
 
     @Override
@@ -123,15 +147,46 @@ public class LargeShopScreen extends ShopScreen {
         else super.keyTyped(screen, c, code);
     }
 
+    private Button getTypeButton(String type) {
+        val typeTooltip = TooltipData.builder()
+                .autoSkip(400)
+                .linesArray(String.format(I18NPattern.ITEM_TYPE_DESCRIPTION_PATTERN, type))
+                .build();
+        val typeImage = new Image(type)
+                .setSize(new V3(48, 48))
+                .setOriginAndAlign(Relative.CENTER);
+        val typeButton = new OutlineButton(YELLOW_TRANSPARENT)
+                .setId(type + "-item-type")
+                .setSize(new V3(64, 64))
+                .setOutlineColor(new Color("#FFA900"))
+                .addChild(typeImage)
+                .setTooltip(typeTooltip);
+
+        typeButton.registerEvent(ButtonLeftActionEvent.class, event -> {
+            getElementById(selectedType + "-item-type", AbstractButton.class).setActive(true);
+            selectedType = type;
+            getElementById(selectedType + "-item-type", AbstractButton.class).setActive(false);
+
+            val elements = shop.getPreviewItems();
+            for (val element : elements) {
+                element.setEnabled(selectedType.equals("ALL") || element.getType().equals(selectedType));
+            }
+
+            scroll(0);
+        });
+
+        return typeButton;
+    }
+
     private void setSelected(boolean select, double duration) {
         if (selected == select ||
                 Animation.hasAnimation(currentElement, "play") ||
-                Animation.hasAnimation(mainLayout, "play") ||
-                Animation.hasAnimation(mainLayout, "scroll") ||
+                Animation.hasAnimation(rootElement, "play") ||
+                Animation.hasAnimation(rootElement, "scroll") ||
                 Animation.hasAnimation(this, "open-close")
         ) return;
 
-        mainLayout.rescale();
+        rootElement.rescale();
 
         selected = select;
         if (selected && !fullOpened) {
@@ -142,13 +197,16 @@ public class LargeShopScreen extends ShopScreen {
             else ModTransferManager.get().send(
                     ModTransferChannel.LARGE_SHOP_REQUEST_FULL, shop.getName(), currentElement.getName());
         } else {
+            typeLayout.setEnabled(true);
             backButton.setEnabled(false);
             closeFull(currentElement.getFullShopItemElement(), duration);
         }
     }
 
     private void scroll(int side) {
-        val elements = shop.getPreviewItems();
+        val elements = shop.getPreviewItems().stream()
+                .filter(AbstractElement::isEnabled)
+                .collect(Collectors.toList());
         val selectedIndex = Math.min(Math.max(
                 elements.indexOf(currentElement) + side, 0), elements.size() - 1);
         scroll(elements.get(selectedIndex));
@@ -158,12 +216,12 @@ public class LargeShopScreen extends ShopScreen {
         if (fullOpened) return;
         this.currentElement = element;
 
-        val layoutOffsetX = mainLayout.getOffset().getX();
+        val layoutOffsetX = rootElement.getOffset().getX();
         val needOffsetX = -element.getOffset().getX();
         val offsetDif = needOffsetX - layoutOffsetX;
 
-        Animation.play(mainLayout, "scroll", 0.2, (e, progress) ->
-                mainLayout.setOffsetX(layoutOffsetX + offsetDif * progress));
+        Animation.play(rootElement, "scroll", 0.2, (e, progress) ->
+                rootElement.setOffsetX(layoutOffsetX + offsetDif * progress));
     }
 
     public void openPreview() {
@@ -176,20 +234,22 @@ public class LargeShopScreen extends ShopScreen {
         addChild(item);
         Animation.play(item, "appear-hide", 0.2, (__, progress) -> item.setScale(progress));
 
+        typeLayout.setEnabled(false);
+
         Animation.play(currentElement, "play", 0.2, (__, progress) -> {
             progress = 1 - progress;
             currentElement.setAlpha(progress);
             elementsAlpha = progress;
         }).onStop(__ -> {
             backButton.setEnabled(true);
-            mainLayout.getChilds().forEach(e -> e.setEnabled(false));
+            rootElement.getChilds().forEach(e -> e.setEnabled(false));
         });
     }
 
     private void closeFull(FullShopItemElement item, double duration) {
         if (item != null) item.clearEventListeners(MouseLeftReleaseEvent.class);
 
-        mainLayout.getChilds().forEach(e -> e.setEnabled(true));
+        rootElement.getChilds().forEach(e -> e.setEnabled(true));
 
         Animation.play(currentElement, "play", duration, (__, progress) -> {
             if (item != null) item.setScale(1 - progress);

@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.bytebuf.writers.screen;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.bear.BearManager;
-import dev.matswuuu.beeswarm.quest.data.BearQuestData;
+import dev.matswuuu.beeswarm.bear.quest.data.BearQuestData;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.ByteBufWriter;

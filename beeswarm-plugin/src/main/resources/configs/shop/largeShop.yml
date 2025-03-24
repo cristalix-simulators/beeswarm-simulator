@@ -141,7 +141,7 @@ shop:
         - itemName: "bubble-wand"
           honeyPrice: 3500000
         - itemName: "void-vacuum"
-          honeyPrice: 550000000
+          honeyPrice: 750000000
           itemPrice:
             blue-extract: 20
             enzyme: 10
@@ -171,7 +171,7 @@ shop:
         - itemName: "scythe"
           honeyPrice: 3500000
         - itemName: "plasma-scythe"
-          honeyPrice: 550000000
+          honeyPrice: 750000000
           itemPrice:
             red-extract: 20
             oil: 10

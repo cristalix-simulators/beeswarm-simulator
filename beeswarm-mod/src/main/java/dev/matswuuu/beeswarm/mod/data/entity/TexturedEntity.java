@@ -33,11 +33,6 @@ public class TexturedEntity implements ClientEntity {
         val texture = ResourceLocation.of(nbt.getString(NBTKey.TEXTURE));
         entity.setRenderTexture(texture);
 
-        if (nbt.hasKey(NBTKey.SCALE)) {
-            val scale = nbt.getDouble(NBTKey.SCALE);
-            entity.scale(scale, scale, scale);
-        }
-
         if (nbt.hasKey(NBTKey.BOUNDING_BOX_X_MIN)) {
             val minX = nbt.getDouble(NBTKey.BOUNDING_BOX_X_MIN);
             val minY = nbt.getDouble(NBTKey.BOUNDING_BOX_Y_MIN);

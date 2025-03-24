@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.bear;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.quest.service.BearQuestManager;
-import dev.matswuuu.beeswarm.quest.data.BearQuestData;
-import dev.matswuuu.beeswarm.quest.data.QuestState;
+import dev.matswuuu.beeswarm.bear.quest.service.BearQuestManager;
+import dev.matswuuu.beeswarm.bear.quest.data.BearQuestData;
+import dev.matswuuu.beeswarm.bear.quest.data.QuestState;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;

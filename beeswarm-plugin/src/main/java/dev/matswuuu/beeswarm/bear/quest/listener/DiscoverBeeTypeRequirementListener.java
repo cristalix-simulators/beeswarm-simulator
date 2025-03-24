@@ -1,14 +1,11 @@
-package dev.matswuuu.beeswarm.quest.listener;
+package dev.matswuuu.beeswarm.bear.quest.listener;
 
-import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserStartQuestEvent;
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.bear.quest.data.QuestRequirement;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
-import java.util.Objects;
-import java.util.stream.Collectors;
 
 @Component
 public class DiscoverBeeTypeRequirementListener {

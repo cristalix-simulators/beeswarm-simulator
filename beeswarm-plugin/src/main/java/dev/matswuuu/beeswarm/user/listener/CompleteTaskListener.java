@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.user.listener;
 
 import dev.matswuuu.beeswarm.badge.service.BadgeManager;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
-import dev.matswuuu.beeswarm.quest.service.BearQuestManager;
+import dev.matswuuu.beeswarm.bear.quest.service.BearQuestManager;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

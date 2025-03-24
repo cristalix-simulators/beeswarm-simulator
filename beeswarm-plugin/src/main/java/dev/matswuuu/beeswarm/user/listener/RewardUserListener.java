@@ -1,12 +1,11 @@
 package dev.matswuuu.beeswarm.user.listener;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.bear.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.PercentageStat;
@@ -68,9 +67,11 @@ public class RewardUserListener {
         for (var e : stats.entrySet()) {
             var statName = e.getKey();
             var stat = statService.getStat(statName, e.getValue());
-            var value = stat.getDisplayValue();
+            var value = stat.getValue();
+            var formatted  = stat instanceof PercentageStat ?
+                    value * 100 + "%" : String.valueOf(value);
             components.add(new TranslatableComponent(I18n.of(
-                    I18N.BEESWARM_UTIL_REWARD_STAT, stat.getI18NKey(), FORMAT.format(value))));
+                    I18N.BEESWARM_UTIL_REWARD_STAT, stat.getI18NKey(), FORMAT.format(formatted))));
         }
         return components;
     }

@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.quest.data;
+package dev.matswuuu.beeswarm.bear.quest.data;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.sprukkit.library.util.I18n;

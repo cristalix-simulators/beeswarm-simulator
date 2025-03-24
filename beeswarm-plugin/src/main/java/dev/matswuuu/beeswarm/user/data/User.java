@@ -10,7 +10,7 @@ import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
-import dev.matswuuu.beeswarm.quest.data.QuestMap;
+import dev.matswuuu.beeswarm.bear.quest.data.QuestMap;
 import dev.matswuuu.beeswarm.structure.blender.BlenderItem;
 import dev.matswuuu.sprukkit.library.data.cooldown.Cooldownable;
 import dev.matswuuu.sprukkit.library.game.player.GamePlayer;

@@ -246,6 +246,11 @@
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "sprinkler",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/item/part/sprinkler.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
     "location": "boots",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/item/part/boots.png"
   },
@@ -253,6 +258,11 @@
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
     "location": "hat",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/item/part/hat.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "all",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/item/part/all.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",

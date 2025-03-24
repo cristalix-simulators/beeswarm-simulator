@@ -1,13 +1,13 @@
-package dev.matswuuu.beeswarm.quest.service;
+package dev.matswuuu.beeswarm.bear.quest.service;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.bear.AbstractBear;
 import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserEndQuestEvent;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserStartQuestEvent;
-import dev.matswuuu.beeswarm.quest.data.BearQuestData;
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
-import dev.matswuuu.beeswarm.quest.data.QuestState;
+import dev.matswuuu.beeswarm.bear.quest.data.BearQuestData;
+import dev.matswuuu.beeswarm.bear.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.bear.quest.data.QuestState;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;

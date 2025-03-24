@@ -25,7 +25,8 @@ public class StatService {
     public Stat getStat(String name, float value) {
         val statDefinition = defaultStatMap.get(name);
         if (statDefinition == null) {
-            throw new IllegalArgumentException("Stat '" + name + "' not found");
+//            throw new IllegalArgumentException("Stat '" + name + "' not found");
+            return Stat.builder().name("POLLEN").value(1).build();
         }
 
         return Stat.builder()
