@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.command.admin.realm;
 
 
-import dev.matswuuu.sprukkit.library.command.annotations.Command;
-import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
-import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
+import dev.matswuuu.sprukkit.command.annotations.Command;
+import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
+import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

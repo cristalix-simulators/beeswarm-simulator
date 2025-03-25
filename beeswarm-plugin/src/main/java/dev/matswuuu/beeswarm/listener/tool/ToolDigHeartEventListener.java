@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.listener.tool;
 
 import dev.matswuuu.beeswarm.event.tool.ToolDigEvent;
 import dev.matswuuu.beeswarm.service.bee.ability.heartwave.HeartWaveService;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

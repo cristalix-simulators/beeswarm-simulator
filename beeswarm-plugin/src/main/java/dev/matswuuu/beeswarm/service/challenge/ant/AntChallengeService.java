@@ -6,7 +6,7 @@ import dev.matswuuu.beeswarm.event.challenge.ant.AntChallengeRoundStartEvent;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeConfiguration;
 import dev.matswuuu.beeswarm.structure.antaccessor.PlayerAntChallengeData;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

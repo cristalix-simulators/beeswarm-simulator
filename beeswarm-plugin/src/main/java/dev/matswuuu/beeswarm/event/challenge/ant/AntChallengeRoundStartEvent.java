@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.event.challenge.ant;
 
 import dev.matswuuu.beeswarm.structure.antaccessor.PlayerAntChallengeData;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerEvent;
+import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerEvent;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

@@ -11,7 +11,7 @@ import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
-import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -66,7 +66,7 @@ public class PollenManager {
                     collected + flowerBlock.getValue()
             );
             var beforeCrit = pollen;
-//            pollen = CalculationUtil.crit(user, pollen);
+            pollen = CalculationUtil.crit(user, pollen);
             var crit = beforeCrit != pollen;
 
             var userPollen = user.getPollen();

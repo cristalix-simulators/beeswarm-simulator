@@ -6,8 +6,8 @@ import dev.matswuuu.beeswarm.hive.bee.ability.mark.Mark;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.beeswarm.utils.StatUtil;
-import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerQuitEvent;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -23,13 +23,12 @@ import java.util.Map;
 import java.util.UUID;
 
 @Component
+@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class GamePlayerCollectMarkTokenListener {
 
-    @Getter
     Map<UUID, Map<IQuadZone, Double>> active = new HashMap<>();
-    BeeService beeService;
 
     @GenericEventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent<Mark> event) {

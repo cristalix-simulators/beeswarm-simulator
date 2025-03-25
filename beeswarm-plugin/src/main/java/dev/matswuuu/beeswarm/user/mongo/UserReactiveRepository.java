@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.user.mongo;
 
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.mongodb.GamePlayerReactiveRepository;
+import dev.matswuuu.sprukkit.mongodb.GamePlayerReactiveRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository("gamePlayerReactiveRepositoryImpl")

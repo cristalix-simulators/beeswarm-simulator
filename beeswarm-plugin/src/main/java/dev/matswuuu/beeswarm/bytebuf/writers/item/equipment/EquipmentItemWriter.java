@@ -2,9 +2,9 @@ package dev.matswuuu.beeswarm.bytebuf.writers.item.equipment;
 
 import dev.matswuuu.beeswarm.bytebuf.writers.item.AbstractItemWriter;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
-import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
-import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;
-import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.ByteBufWriter;
+import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.modtransfer.bytebuf.context.ByteBufWriteContext;
+import dev.matswuuu.sprukkit.modtransfer.bytebuf.handler.ByteBufWriter;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

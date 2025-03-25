@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.listener.challenge.ant;
 import dev.matswuuu.beeswarm.event.user.pollen.GamePlayerCollectPollenEvent;
 import dev.matswuuu.beeswarm.service.challenge.ant.AntChallengeService;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeConfiguration;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

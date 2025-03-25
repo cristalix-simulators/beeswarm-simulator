@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.item.shopitem.tool;
 
 import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import org.springframework.stereotype.Component;
 
 @Component

@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.stat.listener;
 
 import dev.matswuuu.beeswarm.event.stat.StativeUnequippedEvent;
 import dev.matswuuu.beeswarm.utils.StatUtil;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import org.springframework.stereotype.Component;
 
 @Component

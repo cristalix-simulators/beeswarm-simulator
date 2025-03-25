@@ -1,11 +1,11 @@
 package dev.matswuuu.beeswarm.command.other;
 
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.command.annotations.Command;
-import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
-import dev.matswuuu.sprukkit.library.command.annotations.completer.Completer;
-import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
-import dev.matswuuu.sprukkit.library.command.tabcompleter.impl.PlayerCompleterHandler;
+import dev.matswuuu.sprukkit.command.annotations.Command;
+import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
+import dev.matswuuu.sprukkit.command.annotations.completer.Completer;
+import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
+import dev.matswuuu.sprukkit.command.tabcompleter.impl.PlayerCompleterHandler;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
 

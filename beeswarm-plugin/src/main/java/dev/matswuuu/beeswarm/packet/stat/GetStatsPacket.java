@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.packet.stat;
 
-import dev.matswuuu.sprukkit.library.message.Message;
-import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.message.Message;
+import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
 import org.bukkit.entity.Player;
 
 public class GetStatsPacket extends Message {

@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.service.bee.ability.heartwave;
 
-import dev.matswuuu.sprukkit.library.util.boundingbox.BoundingBox;
+import dev.matswuuu.sprukkit.util.boundingbox.BoundingBox;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

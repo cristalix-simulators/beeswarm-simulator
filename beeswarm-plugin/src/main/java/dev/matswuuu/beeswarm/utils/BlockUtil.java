@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.utils;
 
-import dev.matswuuu.sprukkit.library.util.PlayerUtil;
+import dev.matswuuu.sprukkit.util.PlayerUtil;
 import lombok.experimental.UtilityClass;
 import net.minecraft.server.v1_12_R1.MCUtil;
 import net.minecraft.server.v1_12_R1.PacketPlayOutBlockChange;

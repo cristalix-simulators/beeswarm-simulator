@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.field.sprout.listener;
 
 import dev.matswuuu.beeswarm.event.user.pollen.GamePlayerCollectPollenEvent;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import org.springframework.stereotype.Component;
 
 @Component

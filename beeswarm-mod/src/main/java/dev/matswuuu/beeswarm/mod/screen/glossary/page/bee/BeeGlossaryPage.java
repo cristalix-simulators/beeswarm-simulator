@@ -128,6 +128,7 @@ public class BeeGlossaryPage extends AbstractGlossaryPage<List<BeeData>> {
     public void load(List<BeeData> data) {
         for (val beeData : data) {
             val beeName = beeData.getName();
+            if (getElementById(beeName) != null) continue;
 
             val skull = SkullUtil.createSkullWithSkin(
                     String.format(I18NPattern.BEE_ITEM_TEXTURE_PATTERN, beeName));

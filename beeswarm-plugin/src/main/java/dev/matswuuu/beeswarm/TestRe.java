@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm;
 
 import dev.matswuuu.beeswarm.command.SocialLindCommand;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

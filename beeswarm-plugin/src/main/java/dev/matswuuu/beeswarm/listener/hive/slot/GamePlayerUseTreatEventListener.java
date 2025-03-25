@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.bee.service.BeeService;
 import dev.matswuuu.beeswarm.item.base.treat.Treat;
 import dev.matswuuu.beeswarm.bear.quest.data.QuestRequirement;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

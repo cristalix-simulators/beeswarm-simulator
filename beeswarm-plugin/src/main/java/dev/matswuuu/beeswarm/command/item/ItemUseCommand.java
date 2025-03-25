@@ -4,11 +4,11 @@ import dev.matswuuu.beeswarm.command.completer.item.ItemCompleter;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.item.Equipable;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.command.annotations.Command;
-import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
-import dev.matswuuu.sprukkit.library.command.annotations.SubCommand;
-import dev.matswuuu.sprukkit.library.command.annotations.completer.Completer;
-import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
+import dev.matswuuu.sprukkit.command.annotations.Command;
+import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
+import dev.matswuuu.sprukkit.command.annotations.SubCommand;
+import dev.matswuuu.sprukkit.command.annotations.completer.Completer;
+import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 

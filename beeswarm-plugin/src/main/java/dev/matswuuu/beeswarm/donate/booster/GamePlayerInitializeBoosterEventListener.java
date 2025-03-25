@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.donate.booster;
 
 import dev.matswuuu.beeswarm.service.donate.booster.BoosterServiceHandler;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.packet.amulet.upgrade.GamePlayerUpgradeAmuletPacket;
 import dev.matswuuu.beeswarm.amulet.service.upgrade.AmuletUpgradeService;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.message.listener.MessageListener;
+import dev.matswuuu.sprukkit.message.listener.MessageListener;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

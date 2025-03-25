@@ -86,3 +86,8 @@ structure:
           pineapple: 3
           blueberry: 3
           strawberry: 3
+      - itemName: "coconut"
+        craftTime: pt30s
+        price:
+          pineapple: 2
+          star-essence: 3

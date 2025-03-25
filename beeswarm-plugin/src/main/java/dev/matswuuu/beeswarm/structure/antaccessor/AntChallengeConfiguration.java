@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.sprukkit.commons.PropertiesReader;
-import dev.matswuuu.sprukkit.library.util.boundingbox.CylinderBB;
+import dev.matswuuu.sprukkit.util.boundingbox.CylinderBB;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.SneakyThrows;

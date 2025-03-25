@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.scheduled.challenge.ant;
 import dev.matswuuu.beeswarm.entity.mob.enemy.ant.fire.FireAnt;
 import dev.matswuuu.beeswarm.service.challenge.ant.AntChallengeService;
 import dev.matswuuu.beeswarm.utils.BlockUtil;
-import dev.matswuuu.sprukkit.library.util.PlayerUtil;
+import dev.matswuuu.sprukkit.util.PlayerUtil;
 import gg.cristalix.core.addon.DMaterial;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

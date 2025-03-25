@@ -19,7 +19,7 @@ public class CalculationUtil {
         var statMap = gamePlayer.getStatMap();
 
         for (var statName : gamePlayerStats) {
-            var statValue = statMap.get(statName).getValue();
+            var statValue = statMap.getValue(statName);
             statValue += stats.getOrDefault(statName, 0F);
             value *= statValue;
         }

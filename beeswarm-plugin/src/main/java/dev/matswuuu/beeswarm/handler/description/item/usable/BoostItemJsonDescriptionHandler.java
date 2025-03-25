@@ -8,7 +8,7 @@ import dev.matswuuu.beeswarm.handler.description.JsonDescriptionHandler;
 import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.beeswarm.utils.TimeFormatter;
-import dev.matswuuu.sprukkit.library.util.I18n;
+import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

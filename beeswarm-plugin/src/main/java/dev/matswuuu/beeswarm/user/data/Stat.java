@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.user.data;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.sprukkit.library.util.I18n;
+import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -47,8 +47,7 @@ public abstract class Stat implements Cloneable, Serializable {
 
     public void sum(float value) {
         this.value += value;
-
-        if (this.value < 1 && name.equals(StatName.POLLEN)) this.value = 1;
+//        if (this.value < 1 && name.equals(StatName.POLLEN)) this.value = 1;
     }
 
     @SneakyThrows

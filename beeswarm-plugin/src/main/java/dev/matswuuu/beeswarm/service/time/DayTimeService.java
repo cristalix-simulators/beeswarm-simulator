@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.service.time;
 
 import dev.matswuuu.beeswarm.event.DayTimeChangeEvent;
-import dev.matswuuu.sprukkit.library.annotation.scheduling.BukkitSync;
+import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

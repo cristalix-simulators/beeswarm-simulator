@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.bee.listener;
 
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerCreateEvent;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerCreateEvent;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import org.springframework.stereotype.Component;
 
 import java.util.Collections;

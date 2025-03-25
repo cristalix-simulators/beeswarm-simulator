@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.user.listener.donate;
 
 import dev.matswuuu.beeswarm.event.user.invoice.GamePlayerDonateEvent;
 import dev.matswuuu.beeswarm.user.UserRepository;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

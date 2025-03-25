@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.utils;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import lombok.experimental.UtilityClass;
 import ru.cristalix.core.i18n.I18n;
 

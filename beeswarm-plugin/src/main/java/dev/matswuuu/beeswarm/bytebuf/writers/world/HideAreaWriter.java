@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.bytebuf.writers.world;
 
 import dev.matswuuu.beeswarm.data.world.hidearea.HideArea;
-import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
-import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;
-import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.ByteBufWriter;
+import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.modtransfer.bytebuf.context.ByteBufWriteContext;
+import dev.matswuuu.sprukkit.modtransfer.bytebuf.handler.ByteBufWriter;
 import org.springframework.stereotype.Component;
 
 @Component

@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.user.listener;
 import dev.matswuuu.beeswarm.badge.service.BadgeManager;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.bear.quest.service.BearQuestManager;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

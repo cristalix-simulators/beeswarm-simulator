@@ -11,7 +11,7 @@ import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.beeswarm.util.V3;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
-import dev.matswuuu.sprukkit.library.util.BlockUtils;
+import dev.matswuuu.sprukkit.util.BlockUtils;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;

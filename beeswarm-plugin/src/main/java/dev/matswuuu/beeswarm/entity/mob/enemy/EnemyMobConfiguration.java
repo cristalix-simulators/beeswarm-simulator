@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.entity.mob.enemy;
 
 import com.google.gson.JsonObject;
 import dev.matswuuu.sprukkit.commons.PropertiesReader;
-import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import lombok.SneakyThrows;
 import org.bukkit.Location;
 import org.springframework.context.annotation.Bean;

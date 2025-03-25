@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.spike;
 
-import dev.matswuuu.sprukkit.library.util.WorldUtil;
+import dev.matswuuu.sprukkit.util.WorldUtil;
 import net.minecraft.server.v1_12_R1.EntityArmorStand;
 import org.bukkit.Location;
 

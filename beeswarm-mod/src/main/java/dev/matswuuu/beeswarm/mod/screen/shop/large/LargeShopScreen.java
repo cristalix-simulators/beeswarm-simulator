@@ -170,7 +170,7 @@ public class LargeShopScreen extends ShopScreen<HorizontalLayout> {
 
             val elements = shop.getPreviewItems();
             for (val element : elements) {
-                element.setEnabled(selectedType.equals("ALL") || element.getType().equals(selectedType));
+                element.setEnabled(selectedType.equals("all") || element.getType().equals(selectedType));
             }
 
             scroll(0);

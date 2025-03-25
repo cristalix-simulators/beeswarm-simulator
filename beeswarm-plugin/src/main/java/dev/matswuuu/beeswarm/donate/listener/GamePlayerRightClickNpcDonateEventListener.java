@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.donate.listener;
 
 import dev.matswuuu.beeswarm.command.screen.OpenDonateScreenCommand;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
-import dev.matswuuu.sprukkit.library.event.wada.npc.interaction.PlayerRightClickNpcEvent;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.event.wada.npc.interaction.PlayerRightClickNpcEvent;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

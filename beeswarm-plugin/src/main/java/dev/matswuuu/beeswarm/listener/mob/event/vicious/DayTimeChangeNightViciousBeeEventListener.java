@@ -7,7 +7,7 @@ import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.service.mob.event.RogueViciousBeeService;
 import dev.matswuuu.beeswarm.service.mob.event.spike.ViciousBeeSpawnSpikeService;
 import dev.matswuuu.beeswarm.service.time.DayTimeService;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

@@ -8,7 +8,7 @@ import dev.matswuuu.beeswarm.event.sprinkler.GamePlayerPlaceSprinklerEvent;
 import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import org.springframework.stereotype.Service;
 
 @Service

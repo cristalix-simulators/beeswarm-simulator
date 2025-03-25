@@ -2,12 +2,12 @@ package dev.matswuuu.beeswarm.command;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.sprukkit.library.command.annotations.Command;
-import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
-import dev.matswuuu.sprukkit.library.command.annotations.completer.Completer;
-import dev.matswuuu.sprukkit.library.command.annotations.validation.DefaultValue;
-import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
-import dev.matswuuu.sprukkit.library.command.tabcompleter.impl.PlayerCompleterHandler;
+import dev.matswuuu.sprukkit.command.annotations.Command;
+import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
+import dev.matswuuu.sprukkit.command.annotations.completer.Completer;
+import dev.matswuuu.sprukkit.command.annotations.validation.DefaultValue;
+import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
+import dev.matswuuu.sprukkit.command.tabcompleter.impl.PlayerCompleterHandler;
 import net.md_5.bungee.api.chat.*;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;

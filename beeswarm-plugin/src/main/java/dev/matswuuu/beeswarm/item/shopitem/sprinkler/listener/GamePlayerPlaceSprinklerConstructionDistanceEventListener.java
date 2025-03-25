@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.event.sprinkler.GamePlayerPlaceSprinklerEvent;
 import dev.matswuuu.beeswarm.item.shopitem.sprinkler.Sprinkler;
 import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.springframework.stereotype.Component;

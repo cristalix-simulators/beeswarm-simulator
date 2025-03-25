@@ -3,8 +3,8 @@ package dev.matswuuu.beeswarm.field.sprout.listener;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.event.user.field.sprout.UserSproutSpawnEvent;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.library.util.I18n;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.util.I18n;
 import org.springframework.stereotype.Component;
 
 @Component

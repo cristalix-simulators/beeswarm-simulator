@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.user.listener.donate;
 
 import dev.matswuuu.beeswarm.event.user.invoice.GamePlayerDonateEvent;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.invoice.TransactionCategory;
 

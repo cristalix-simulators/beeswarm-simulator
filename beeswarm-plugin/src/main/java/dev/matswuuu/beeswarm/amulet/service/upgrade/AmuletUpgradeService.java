@@ -5,9 +5,11 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.amulet.data.Amulet;
 import dev.matswuuu.beeswarm.amulet.service.AmuletService;
+import dev.matswuuu.beeswarm.item.ItemService;
+import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.library.util.I18n;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -23,6 +25,7 @@ import java.util.Map;
 public class AmuletUpgradeService {
 
     AmuletService amuletService;
+    BeeSwarmGamePlayerService playerService;
     Wada wada;
 
     public void openUpgradeScreen(User gamePlayer) {
@@ -69,6 +72,8 @@ public class AmuletUpgradeService {
                     gamePlayerItems.get(itemName).getAmount() : 0;
             if (amount < requiredAmount) return null;
         }
+
+        playerService.addItems(gamePlayer, upgradeItems, -1);
 
         var newAmulet = amulet.toBuilder()
                 .stats(new HashMap<>(amulet.getStats()))

@@ -6,7 +6,7 @@ import dev.matswuuu.beeswarm.bear.quest.data.BearQuestData;
 import dev.matswuuu.beeswarm.bear.quest.data.QuestState;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

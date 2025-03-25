@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.structure.Structure;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
-import dev.matswuuu.sprukkit.library.util.I18n;
+import dev.matswuuu.sprukkit.util.I18n;
 import org.bukkit.Location;
 
 import java.util.concurrent.TimeUnit;

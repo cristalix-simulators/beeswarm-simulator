@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.listener.tool;
 
 import dev.matswuuu.beeswarm.event.tool.ToolDigEvent;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.Location;
 import org.bukkit.block.BlockFace;

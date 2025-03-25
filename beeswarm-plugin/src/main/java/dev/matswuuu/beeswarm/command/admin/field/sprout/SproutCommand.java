@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.command.admin.field.sprout;
 
-import dev.matswuuu.sprukkit.library.command.annotations.Command;
+import dev.matswuuu.sprukkit.command.annotations.Command;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 

@@ -88,6 +88,8 @@ item:
           cooldown: 0.45
           pattern: "INFINITY"
           buffs:
+            BLUE_POLLEN: 0.2
+            RED_POLLEN: 0.2
             WHITE_POLLEN: 0.4
             PATCHES_COLLECT: 64
             POLLEN_COLLECT: 4

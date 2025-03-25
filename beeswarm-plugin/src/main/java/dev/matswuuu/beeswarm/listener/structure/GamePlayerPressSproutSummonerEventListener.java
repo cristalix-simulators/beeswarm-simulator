@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.listener.structure;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.service.structure.sproutsummoner.SproutSummonerService;
 import dev.matswuuu.beeswarm.structure.sproutsummoner.SproutSummonerStructure;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

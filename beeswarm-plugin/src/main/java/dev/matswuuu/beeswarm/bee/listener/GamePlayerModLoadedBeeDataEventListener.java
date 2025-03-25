@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.bee.listener;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.bee.configuration.BeeType;
-import dev.matswuuu.sprukkit.library.event.mod.ModLoadedEvent;
-import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.event.mod.ModLoadedEvent;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

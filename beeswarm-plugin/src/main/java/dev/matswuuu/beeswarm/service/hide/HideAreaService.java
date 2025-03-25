@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.service.hide;
 
 import dev.matswuuu.beeswarm.data.world.hidearea.HideArea;
-import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.Getter;

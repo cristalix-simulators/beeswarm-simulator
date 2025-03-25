@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.bear.quest.data;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.sprukkit.library.util.I18n;
+import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

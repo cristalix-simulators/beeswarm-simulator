@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.handler.description.JsonDescriptionHandler;
 import dev.matswuuu.beeswarm.hive.bee.ability.heartwave.HeartWaveAbility;
-import dev.matswuuu.sprukkit.library.util.I18n;
+import dev.matswuuu.sprukkit.util.I18n;
 import org.springframework.stereotype.Component;
 
 import java.util.Collection;

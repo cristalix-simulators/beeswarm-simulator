@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.ant.lawnmower;
 
 import dev.matswuuu.beeswarm.entity.pathfinder.PathfinderGoalLawnmower;
-import dev.matswuuu.sprukkit.library.util.WorldUtil;
+import dev.matswuuu.sprukkit.util.WorldUtil;
 import net.minecraft.server.v1_12_R1.*;
 import org.bukkit.Location;
 

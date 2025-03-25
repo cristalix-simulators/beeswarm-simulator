@@ -6,8 +6,8 @@ import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent
 import dev.matswuuu.beeswarm.amulet.service.AmuletService;
 import dev.matswuuu.beeswarm.shop.configuration.amulet.AbstractAmuletShop;
 import dev.matswuuu.beeswarm.user.UserRepository;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

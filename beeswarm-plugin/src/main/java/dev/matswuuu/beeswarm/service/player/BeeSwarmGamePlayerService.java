@@ -8,7 +8,7 @@ import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.bear.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.service.description.DescriptionService;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -72,16 +72,22 @@ public class BeeSwarmGamePlayerService {
         return addItem(user, item, amount);
     }
 
-    public Map<AbstractItem, Long> addItems(User user, Map<String, Long> items) {
+    public Map<AbstractItem, Long> addItems(User user,
+                                            Map<String, Long> items, int
+                                                    multiplier) {
         var map = new HashMap<AbstractItem, Long>();
         for (var e : items.entrySet()) {
             var itemName = e.getKey();
-            var amount = e.getValue();
+            var amount = e.getValue() * multiplier;
             var item = addItem(user, itemName, amount);
             map.put(item, amount);
         }
 
         return map;
+    }
+
+    public Map<AbstractItem, Long> addItems(User user, Map<String, Long> items) {
+        return addItems(user, items, 1);
     }
 
 }

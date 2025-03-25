@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.packet.bee.ability;
 
-import dev.matswuuu.sprukkit.library.message.Message;
+import dev.matswuuu.sprukkit.message.Message;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

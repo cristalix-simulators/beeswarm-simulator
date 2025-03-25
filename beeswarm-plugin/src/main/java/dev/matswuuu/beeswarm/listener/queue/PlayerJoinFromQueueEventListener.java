@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.listener.queue;
 
 import dev.matswuuu.beeswarm.utils.BSSConstants;
-import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.queue.event.PlayerJoinFromQueueEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

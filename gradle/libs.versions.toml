@@ -2,7 +2,7 @@
 lombok = "1.18.36"
 spring = "3.4.0"
 spring-dependency-management = "1.1.6"
-sprukkit = "0.0.7"
+sprukkit = "0.0.8"
 wada = "3.7.3"
 cristalix-commons = "1.4.9"
 cristalix-bundler = "6.0.6"
@@ -19,9 +19,9 @@ cristalix-bundler = { id = "gg.cristalix.bundler", version.ref="cristalix-bundle
 lombok = { group = "org.projectlombok", name = "lombok", version.ref = "lombok"}
 
 sprukkit = { group = "dev.matswuuu.sprukkit", name = "sprukkit-plugin", version.ref = "sprukkit" }
-sprukkit-service = { group = "dev.matswuuu.sprukkit", name = "sprukkit-service", version.ref = "sprukkit" }
-sprukkit-mod = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod", version = "0.0.8" }
-sprukkit-mod-addons = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod-addons", version.ref = "sprukkit" }
+sprukkit-service = { group = "dev.matswuuu.sprukkit", name = "sprukkit-service", version = "0.0.7" }
+sprukkit-mod = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod", version = "0.0.7" }
+sprukkit-mod-addons = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod-addons", version = "0.0.7" }
 sprukkit-queue-server = { group = "dev.matswuuu.sprukkit", name = "queue-server", version.ref = "sprukkit" }
 sprukkit-queue-api = { group = "dev.matswuuu.sprukkit", name = "queue-api", version.ref = "sprukkit" }
 

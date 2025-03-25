@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.listener.tool;
 
 import dev.matswuuu.beeswarm.event.tool.ToolDigEvent;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import org.springframework.stereotype.Component;
 
 @Component

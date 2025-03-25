@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.packet.amulet.GamePlayerAcceptAmuletPacket;
 import dev.matswuuu.beeswarm.packet.amulet.GamePlayerDeclineAmuletPacket;
 import dev.matswuuu.beeswarm.amulet.service.AmuletService;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
-import dev.matswuuu.sprukkit.library.message.listener.MessageListener;
+import dev.matswuuu.sprukkit.message.listener.MessageListener;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.event.bee.ability;
 
 import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericField;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericField;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

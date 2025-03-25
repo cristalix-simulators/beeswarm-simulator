@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.event.user.item.shopitem;
 import dev.matswuuu.beeswarm.event.user.stats.UserStatsChangeEvent;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericField;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericField;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

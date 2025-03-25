@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.field.listener;
 
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import net.diamondden.event.BlockFallsEvent;
 import org.bukkit.event.block.*;
 import org.springframework.stereotype.Component;

@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.event.token;
 
 import dev.matswuuu.beeswarm.entity.token.AbstractToken;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericField;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericField;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

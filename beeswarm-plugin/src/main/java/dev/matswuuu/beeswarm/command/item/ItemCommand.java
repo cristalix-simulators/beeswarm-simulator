@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.command.item;
 
 
-import dev.matswuuu.sprukkit.library.command.annotations.Command;
+import dev.matswuuu.sprukkit.command.annotations.Command;
 import org.springframework.stereotype.Component;
 
 @Command(

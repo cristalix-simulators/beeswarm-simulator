@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.event.user.pollen.GamePlayerCollectPollenEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.bear.quest.data.QuestRequirement;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import org.bukkit.event.EventPriority;
 import org.springframework.stereotype.Component;
 

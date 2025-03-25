@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.world.object;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

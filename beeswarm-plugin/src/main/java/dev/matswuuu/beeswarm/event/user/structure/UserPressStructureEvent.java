@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.event.user.structure;
 
 import dev.matswuuu.beeswarm.structure.Structure;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerEvent;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericField;
+import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerEvent;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericField;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;

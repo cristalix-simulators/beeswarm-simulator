@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.listener.guide.click;
 
 import dev.matswuuu.beeswarm.event.user.guide.UserClickGuideNPCEvent;
 import dev.matswuuu.beeswarm.guide.GuideService;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

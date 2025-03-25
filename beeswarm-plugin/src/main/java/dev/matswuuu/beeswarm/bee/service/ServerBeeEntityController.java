@@ -5,9 +5,9 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.beeswarm.util.V3;
-import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
-import dev.matswuuu.sprukkit.library.util.WorldUtil;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
+import dev.matswuuu.sprukkit.util.WorldUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -58,20 +58,24 @@ public class ServerBeeEntityController extends BeeEntityController {
             ModTransferManager.get().sendAll(ModTransferChannel.ENTITY_SYNCHRONIZE_TIME, current);
         }
 
-        for (var gamePlayer : gamePlayerService.getOnlineGamePlayers(User.class)) {
-            var playerId = gamePlayer.getId();
-            var beeList = gamePlayer.getBees();
+        try {
+            for (var gamePlayer : gamePlayerService.getOnlineGamePlayers(User.class)) {
+                var playerId = gamePlayer.getId();
+                var beeList = gamePlayer.getBees();
 
-            for (int i = 0; i < beeList.size(); i++) {
-                var bee = beeList.get(i);
-                if (bee == null) continue;
+                for (int i = 0; i < beeList.size(); i++) {
+                    var bee = beeList.get(i);
+                    if (bee == null) continue;
 
-                if (bee.getPosition() == null) {
-                    bee.setPosition(getPlayerPosition(playerId));
+                    if (bee.getPosition() == null) {
+                        bee.setPosition(getPlayerPosition(playerId));
+                    }
+
+                    move(playerId, i, bee);
                 }
-
-                move(playerId, i, bee);
             }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 

@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.amulet.listener.equip;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.packet.amulet.GamePlayerDeclineAmuletPacket;
 import dev.matswuuu.beeswarm.amulet.service.AmuletService;
-import dev.matswuuu.sprukkit.library.message.listener.MessageListener;
+import dev.matswuuu.sprukkit.message.listener.MessageListener;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

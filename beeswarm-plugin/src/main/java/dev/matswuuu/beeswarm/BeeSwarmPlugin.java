@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm;
 
 import com.destroystokyo.paper.PaperConfig;
-import dev.matswuuu.sprukkit.library.AbstractSpringPlugin;
-import dev.matswuuu.sprukkit.library.annotation.SprukkitApplication;
+import dev.matswuuu.sprukkit.AbstractSpringPlugin;
+import dev.matswuuu.sprukkit.annotation.SprukkitApplication;
 import net.cristalix.paper.DefaultChunkData;
 import net.cristalix.paper.biome.EmptyChunkBiome;
 import net.cristalix.paper.light.FixedChunkLight;

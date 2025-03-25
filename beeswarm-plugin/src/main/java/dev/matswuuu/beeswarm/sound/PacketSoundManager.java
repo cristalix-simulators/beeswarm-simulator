@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.sound;
 
-import dev.matswuuu.sprukkit.library.event.packet.AsyncGamePlayerSendPacketEvent;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.event.packet.AsyncGamePlayerSendPacketEvent;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;

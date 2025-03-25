@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.amulet.data;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.stat.Stative;
 import dev.matswuuu.beeswarm.item.Equipable;
-import dev.matswuuu.sprukkit.library.util.I18n;
+import dev.matswuuu.sprukkit.util.I18n;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Material;

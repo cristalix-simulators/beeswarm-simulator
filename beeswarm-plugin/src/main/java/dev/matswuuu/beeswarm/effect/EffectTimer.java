@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.effect;
 
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectEndEvent;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
-import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
+import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
+import dev.matswuuu.sprukkit.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

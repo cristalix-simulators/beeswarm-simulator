@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.command.completer.field;
 
 
 import dev.matswuuu.beeswarm.field.Field;
-import dev.matswuuu.sprukkit.library.command.annotations.completer.CompleterHandler;
-import dev.matswuuu.sprukkit.library.command.annotations.completer.TabCompleter;
+import dev.matswuuu.sprukkit.command.annotations.completer.CompleterHandler;
+import dev.matswuuu.sprukkit.command.annotations.completer.TabCompleter;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

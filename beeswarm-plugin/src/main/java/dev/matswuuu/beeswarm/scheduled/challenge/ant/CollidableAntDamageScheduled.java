@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.scheduled.challenge.ant;
 
 import dev.matswuuu.beeswarm.entity.mob.enemy.ant.CollidableAnt;
 import dev.matswuuu.beeswarm.service.challenge.ant.AntChallengeService;
-import dev.matswuuu.sprukkit.library.annotation.scheduling.BukkitSync;
-import dev.matswuuu.sprukkit.library.util.PlayerUtil;
+import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
+import dev.matswuuu.sprukkit.util.PlayerUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

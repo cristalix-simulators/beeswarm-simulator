@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.field.scheduled;
 
 import dev.matswuuu.beeswarm.field.Field;
-import dev.matswuuu.sprukkit.library.annotation.scheduling.BukkitSync;
+import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

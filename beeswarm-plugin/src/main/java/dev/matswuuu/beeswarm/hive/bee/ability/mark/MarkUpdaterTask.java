@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.mark;
 
 import dev.matswuuu.beeswarm.bee.ability.listener.mark.GamePlayerCollectMarkTokenListener;
-import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
+import dev.matswuuu.sprukkit.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;

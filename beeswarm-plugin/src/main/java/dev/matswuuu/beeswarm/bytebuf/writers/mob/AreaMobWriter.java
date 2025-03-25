@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.bytebuf.writers.mob;
 
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.AreaMob;
-import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
-import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;
-import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.ByteBufWriter;
+import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.modtransfer.bytebuf.context.ByteBufWriteContext;
+import dev.matswuuu.sprukkit.modtransfer.bytebuf.handler.ByteBufWriter;
 import org.springframework.stereotype.Component;
 
 @Component

@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.listener.hive.info;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.sprukkit.library.event.wada.npc.interaction.PlayerRightClickNpcEvent;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.event.wada.npc.interaction.PlayerRightClickNpcEvent;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import org.springframework.stereotype.Component;
 
 @Component

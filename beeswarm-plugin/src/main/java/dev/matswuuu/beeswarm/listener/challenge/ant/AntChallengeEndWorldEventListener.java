@@ -2,9 +2,9 @@ package dev.matswuuu.beeswarm.listener.challenge.ant;
 
 import dev.matswuuu.beeswarm.event.challenge.ant.AntChallengeEndEvent;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeConfiguration;
-import dev.matswuuu.sprukkit.library.annotation.scheduling.BukkitSync;
-import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
+import dev.matswuuu.sprukkit.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

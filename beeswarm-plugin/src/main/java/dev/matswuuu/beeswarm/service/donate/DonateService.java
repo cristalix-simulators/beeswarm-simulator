@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.service.donate;
 
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.util.I18n;
+import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

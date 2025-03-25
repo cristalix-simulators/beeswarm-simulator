@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.event.user.mob.enemy.event;
 
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMob;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericField;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericField;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

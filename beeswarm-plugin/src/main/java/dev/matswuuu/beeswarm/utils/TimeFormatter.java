@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.utils;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.sprukkit.library.util.I18n;
+import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
