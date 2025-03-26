@@ -47,7 +47,7 @@ public abstract class Stat implements Cloneable, Serializable {
 
     public void sum(float value) {
         this.value += value;
-//        if (this.value < 1 && name.equals(StatName.POLLEN)) this.value = 1;
+        if (this.value < 1 && name.equals(StatName.POLLEN)) this.value = 1;
     }
 
     @SneakyThrows

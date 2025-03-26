@@ -3,4 +3,5 @@ main: "dev.matswuuu.beeswarm.BeeSwarmPlugin"
 version: "0.0.3"
 api-version: "1.12.2"
 author: "matswuuu"
-depend: ["CoreAPI"]
+#load: STARTUP
+#depend: ["CoreAPI"]

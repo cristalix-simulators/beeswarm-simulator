@@ -54,7 +54,7 @@
                     "level": "%level",
                     "class": "%logger{36}",
                     "message": "%message",
-                    "realm": "${realm.name}",
+                    "realm": "${REALM_TYPE}-${REALM_ID}",
                     "thread": "%thread"
                     }
                 </pattern>

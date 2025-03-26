@@ -11,7 +11,7 @@
 project.ext {
     set("local-outPath", "${get("local-path")}/server/plugins")
     set("dev-outPath", "${get("dev-path")}/server/plugins")
-    set("test-outPath", "${get("test-path")}/server/plugins")
+    set("test-outPath", "${get("test-path")}/server/ plugins")
     set("prod-outPath", "${get("prod-path")}/server/plugins")
     set("fileName", "${rootProject.name}-plugin-${version}.jar")
 }
@@ -23,6 +23,13 @@ dependencies {
     implementation(libs.sprukkit.queue.api)
     implementation(libs.wada)
     implementation(libs.jgrapht)
+
+    implementation("ru.cristalix.core:unsafe:1.4.9")
+    implementation("ru.cristalix.core:public:1.5.7")
+    implementation("ru.cristalix.core:custom-blocks:1.4.8")
+    implementation("ru.cristalix.core:common:1.1.10")
+    implementation("ru.cristalix.core:brigadier:1.4.9")
+
 
     implementation("com.github.loki4j:loki-logback-appender:1.6.0")
 }

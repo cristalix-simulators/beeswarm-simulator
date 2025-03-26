@@ -13,6 +13,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+import ru.cristalix.core.BukkitCorePlugin;
+import ru.cristalix.core.realm.IRealmService;
+import ru.cristalix.core.realm.RealmInfo;
 import ru.cristalix.wada.Wada;
 
 import java.util.concurrent.TimeUnit;
@@ -24,7 +27,7 @@ public class TestRe {
 
     SocialLindCommand lindCommand;
     Wada wada;
-    
+
     @PostConstruct
     public void init() {
         wada.getCustomNameTag().enable(false, true);

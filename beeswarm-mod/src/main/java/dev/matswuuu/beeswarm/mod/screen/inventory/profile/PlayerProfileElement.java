@@ -27,8 +27,8 @@ public class PlayerProfileElement extends Container {
             val playerId = Enginex.getPlayer().getUniqueID();
             val playerInfo = Enginex.getClientConnection().getPlayerInfo(playerId);
             if (playerInfo != null) {
-                val playerName = playerInfo.getDisplayName().getFormattedText();
-                nickText.setValue(playerName);
+                val playerName = playerInfo.getDisplayName();
+                if (playerName != null) nickText.setValue(playerName.getFormattedText());
             }
         });
 

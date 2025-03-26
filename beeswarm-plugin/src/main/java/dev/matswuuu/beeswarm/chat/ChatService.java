@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.chat;
 
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
+import dev.matswuuu.sprukkit.permission.SprukkitPermissionService;
 import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -31,24 +32,29 @@ import ru.cristalix.core.realm.IRealmService;
 import java.util.HashSet;
 import java.util.stream.Collectors;
 
-@Component
+//@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class ChatService extends ru.cristalix.core.chat.ChatService implements Listener {
 
-    ISocketClient socketClient = ISocketClient.get();
+    ISocketClient socketClient;
     GamePlayerService gamePlayerService;
     String socketNamespace;
     int realmId;
 
-    @Autowired
-    public ChatService(GamePlayerService gamePlayerService, String socketNamespace) {
-        super(IPlatform.get(), IPermissionService.get());
+    public ChatService(IServerPlatform platform,
+                       SprukkitPermissionService permissionService,
+                       ISocketClient socketClient,
+                       GamePlayerService gamePlayerService,
+                       String socketNamespace,
+                       IRealmService realmService) {
+        super(platform, permissionService);
+        this.socketClient = socketClient;
         this.gamePlayerService = gamePlayerService;
         this.socketNamespace = socketNamespace;
-        this.realmId = IRealmService.get().getCurrentRealmInfo().getRealmId().getId();
+        this.realmId = realmService.getCurrentRealmInfo().getRealmId().getId();
 
         var coreApi = CoreApi.get();
-        coreApi.unregisterService(IChatService.class);
+//        coreApi.unregisterService(IChatService.class);
         coreApi.registerService(IChatService.class, this);
     }
 
