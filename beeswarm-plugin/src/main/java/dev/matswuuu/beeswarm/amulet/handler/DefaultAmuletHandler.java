@@ -51,7 +51,7 @@ public class DefaultAmuletHandler implements AmuletHandler {
         var guaranteedAmount = Math.ceil(guaranteedBuffs.size() / 2D);
         var possibleAmount = amuletDefinition.getBuffsAmount();
         var total = guaranteedAmount + possibleAmount;
-        var negativeCount = oldAmulet == null ? 0 : Integer.MAX_VALUE;
+        var negativeCount = oldAmulet == null ? Integer.MAX_VALUE : 0;
 
         return new HashMap<>(){{
             putAll(getBuffs(guaranteedBuffs, guaranteedAmount, total, negativeCount));

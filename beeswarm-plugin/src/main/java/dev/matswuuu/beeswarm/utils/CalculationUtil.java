@@ -28,7 +28,7 @@ public class CalculationUtil {
             value *= multiplier;
         }
 
-        return Math.abs(value);
+        return Math.max(0, value);
     }
 
     public double calculate(User gamePlayer,
@@ -47,7 +47,7 @@ public class CalculationUtil {
             value += value * stats.getValue(StatName.SUPER_CRITICAL_POWER);
         }
 
-        return Math.abs(value);
+        return Math.max(0, value);
     }
 
 }

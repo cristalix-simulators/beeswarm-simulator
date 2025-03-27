@@ -1,8 +1,10 @@
 package dev.matswuuu.beeswarm.chat;
 
+import dev.matswuuu.sprukkit.commons.realm.SprukkitRealmService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.permission.SprukkitPermissionService;
+import dev.matswuuu.sprukkit.realm.SprukkitBukkitRealmService;
 import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -18,6 +20,7 @@ import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.DependsOn;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.CoreApi;
 import ru.cristalix.core.IPlatform;
@@ -28,11 +31,12 @@ import ru.cristalix.core.network.Capability;
 import ru.cristalix.core.network.ISocketClient;
 import ru.cristalix.core.permissions.IPermissionService;
 import ru.cristalix.core.realm.IRealmService;
+import ru.cristalix.core.realm.RealmInfo;
 
 import java.util.HashSet;
 import java.util.stream.Collectors;
 
-//@Component
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class ChatService extends ru.cristalix.core.chat.ChatService implements Listener {
 
@@ -41,12 +45,12 @@ public final class ChatService extends ru.cristalix.core.chat.ChatService implem
     String socketNamespace;
     int realmId;
 
-    public ChatService(IServerPlatform platform,
+    public ChatService(IPlatform platform,
                        SprukkitPermissionService permissionService,
                        ISocketClient socketClient,
                        GamePlayerService gamePlayerService,
                        String socketNamespace,
-                       IRealmService realmService) {
+                       SprukkitRealmService realmService) {
         super(platform, permissionService);
         this.socketClient = socketClient;
         this.gamePlayerService = gamePlayerService;

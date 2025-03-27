@@ -75,11 +75,10 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
                 .setOriginAndAlign(Relative.CENTER);
 
         val inventory = new CarvedRectangle()
-                .setId("inventory")
                 .setCarveCorners(false, false, true, true)
                 .setSize(new V3(648, 410))
                 .setColor(Palette.GREY_DARK_62)
-                .addChild(useItemText, repeatItemText, itemScroll, emptyText);
+                .addChild(useItemText, repeatItemText, itemScroll, emptyText, statScroll);
 
         rootElement = new HorizontalLayout()
                 .setOriginAndAlign(Relative.CENTER)
@@ -105,7 +104,6 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
 //            emptyText.setEnabled(false);
 //        });
 
-        getElementById("inventory").addChild(statScroll);
         layout.addControlElement("stats", selected -> {
             emptyText.setEnabled(false);
             statScroll.setEnabled(selected);

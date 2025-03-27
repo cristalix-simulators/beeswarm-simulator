@@ -1,9 +1,7 @@
 spring:
   data:
     mongodb:
-#      uri: mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@localhost:3999/${MONGO_DATABASE}
       host: "db2.hive.c7x.dev"
-#      host: "localhost"
       port: 27017
       additionalHosts:
         - "db3.hive.c7x.dev"

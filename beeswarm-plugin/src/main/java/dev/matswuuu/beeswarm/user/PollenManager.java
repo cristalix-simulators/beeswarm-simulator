@@ -38,6 +38,10 @@ public class PollenManager {
     }
 
     public void collectPollen(User user, FlowerBlock flowerBlock, double collected) {
+        collectPollen(user, flowerBlock, collected, false);
+    }
+
+    public void collectPollen(User user, FlowerBlock flowerBlock, double collected, boolean bomb) {
         var field = fieldService.getField(flowerBlock);
         if (field == null) return;
 
@@ -94,6 +98,12 @@ public class PollenManager {
             instantHoney = pollen * statMap.getValue(instantColorPollen);
             honey += instantHoney;
             pollen -= instantHoney;
+
+            if (bomb) {
+                instantHoney = pollen * statMap.getValue(StatName.INSTANT_BOMB_CONVERSION);
+                honey += instantHoney;
+                pollen -= instantHoney;
+            }
 
             if (flowerBlock.getGooRemoveTime() != 0) {
                 instantHoney = pollen * statMap.getValue(StatName.GOO_CONVERSION);

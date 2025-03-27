@@ -60,7 +60,7 @@ public class GamePlayerCollectBombTokenListener {
                     Set.of(gamePlayer.getSubscriptions().containsKey("double_pollen") ? 2D : 1D),
                     value
             );
-            pollenManager.collectPollen(gamePlayer, flowerBlock, collected);
+            pollenManager.collectPollen(gamePlayer, flowerBlock, collected, true);
         }
 
         new UserEffectStartEvent<>(gamePlayer, token).callEvent();

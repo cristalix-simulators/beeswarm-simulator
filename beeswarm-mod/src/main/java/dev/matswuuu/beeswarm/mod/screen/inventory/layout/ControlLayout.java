@@ -39,8 +39,6 @@ public class ControlLayout extends VerticalLayout {
     }
 
     public void setSelected(ControlElement element) {
-        if (element.equals(selected)) return;
-
         if (selected != null) {
             selected.setSelected(false);
             selected.getConsumer().accept(false);

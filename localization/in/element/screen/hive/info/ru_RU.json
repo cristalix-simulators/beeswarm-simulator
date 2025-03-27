@@ -7,6 +7,7 @@
             "title": "Информация о улье",
             "description": {
               "total-bees": " Всего пчел",
+              "total-gifted-bees": "\uE0D2 Одаренных пчел",
               "dominating-color": " Цвет",
               "total-gather": " Добыча",
               "total-production": " Конвертация",
