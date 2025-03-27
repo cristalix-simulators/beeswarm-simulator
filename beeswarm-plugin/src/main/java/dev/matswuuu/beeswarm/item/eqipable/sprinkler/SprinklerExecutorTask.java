@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.item.shopitem.sprinkler;
+package dev.matswuuu.beeswarm.item.eqipable.sprinkler;
 
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.user.data.Equipment;

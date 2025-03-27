@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.handler.description.item;
 
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.handler.description.JsonDescriptionHandler;
-import dev.matswuuu.beeswarm.item.shopitem.armor.ArmorItem;
-import dev.matswuuu.beeswarm.item.shopitem.tool.Tool;
+import dev.matswuuu.beeswarm.item.eqipable.armor.ArmorItem;
+import dev.matswuuu.beeswarm.item.eqipable.tool.Tool;
 import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import lombok.AccessLevel;

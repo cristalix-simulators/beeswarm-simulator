@@ -1,7 +1,7 @@
 item:
   shopItem:
     tool:
-      class: dev.matswuuu.beeswarm.item.shopitem.tool.Tool
+      class: dev.matswuuu.beeswarm.item.eqipable.tool.Tool
       list:
         - name: scooper
           cooldown: 0.8

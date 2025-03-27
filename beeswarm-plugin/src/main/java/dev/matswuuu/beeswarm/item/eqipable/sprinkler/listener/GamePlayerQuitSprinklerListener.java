@@ -1,7 +1,7 @@
-package dev.matswuuu.beeswarm.item.shopitem.sprinkler.listener;
+package dev.matswuuu.beeswarm.item.eqipable.sprinkler.listener;
 
-import dev.matswuuu.beeswarm.item.shopitem.sprinkler.Sprinkler;
-import dev.matswuuu.beeswarm.item.shopitem.sprinkler.SprinklerService;
+import dev.matswuuu.beeswarm.item.eqipable.sprinkler.Sprinkler;
+import dev.matswuuu.beeswarm.item.eqipable.sprinkler.SprinklerService;
 import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerQuitEvent;

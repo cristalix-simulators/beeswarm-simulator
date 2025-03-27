@@ -30,7 +30,6 @@ dependencies {
     implementation("ru.cristalix.core:common:1.1.10")
     implementation("ru.cristalix.core:brigadier:1.4.9")
 
-
     implementation("com.github.loki4j:loki-logback-appender:1.6.0")
 }
 

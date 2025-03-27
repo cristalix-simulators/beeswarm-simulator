@@ -1,11 +1,9 @@
-package dev.matswuuu.beeswarm.item.shopitem.tool;
+package dev.matswuuu.beeswarm.item.eqipable.tool;
 
-import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.item.Equipable;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.user.data.Equipment;
 import lombok.AccessLevel;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;

@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.item.shopitem.tool;
+package dev.matswuuu.beeswarm.item.eqipable.tool;
 
 import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;

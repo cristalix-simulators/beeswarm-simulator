@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.item.shopitem.sprinkler.listener;
+package dev.matswuuu.beeswarm.item.eqipable.sprinkler.listener;
 
 import dev.matswuuu.beeswarm.event.sprinkler.GamePlayerPlaceSprinklerEvent;
 import dev.matswuuu.beeswarm.field.Field;

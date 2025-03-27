@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.event.tool;
 
-import dev.matswuuu.beeswarm.item.shopitem.tool.Tool;
+import dev.matswuuu.beeswarm.item.eqipable.tool.Tool;
 import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;

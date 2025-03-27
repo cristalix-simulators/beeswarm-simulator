@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.item.shopitem.armor;
+package dev.matswuuu.beeswarm.item.eqipable.armor;
 
 import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
