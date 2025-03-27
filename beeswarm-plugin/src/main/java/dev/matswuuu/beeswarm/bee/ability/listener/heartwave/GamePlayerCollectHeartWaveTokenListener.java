@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.bee.service.BeeService;
 import dev.matswuuu.beeswarm.hive.bee.ability.heartwave.HeartWaveAbility;
 import dev.matswuuu.beeswarm.service.bee.ability.heartwave.HeartWaveService;
 import dev.matswuuu.beeswarm.user.PollenManager;
-import dev.matswuuu.beeswarm.user.data.StatName;
+import dev.matswuuu.beeswarm.stat.StatName;
 import dev.matswuuu.beeswarm.util.V3;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;

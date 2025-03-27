@@ -1,0 +1,33 @@
+beeswarm:
+  npc:
+    blackbear:
+      name: "Чёрный медведь"
+    motherbear:
+      name: "Мама-медведица"
+    pandabear:
+      name: "Панда-медведь"
+    sciencebear:
+      name: "Медведь-учёный"
+    brownbear:
+      name: "Коричневый медведь"
+    polarbear:
+      name: "Полярный медведь"
+    seller:
+      name: "Продавец"
+
+    guide:
+      name: "Михалыч-Пчеловод\n¨498ae9<Гайд>"
+
+    cupid:
+      name: "Купидон\n¨498ae9<Ивентовый квестовик>"
+
+    amulet-master:
+      localized-name: "Мастер Фаренгар\n¨498ae9<Улучшение амулетов>"
+
+    hive-master:
+      localized-name: "Мастер Печкин\n¨498ae9<Информация о улье>"
+
+    donate-npc:
+      localized-name: "Роланд\n¨498ae9<Донат магазин>"
+    battlepass-npc:
+      localized-name: "Анжела\n¨498ae9<Боевой Пропуск>"

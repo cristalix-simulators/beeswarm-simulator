@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.user.data;
+package dev.matswuuu.beeswarm.stat.data;
 
 import lombok.*;
 import lombok.experimental.FieldDefaults;

@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.stat.listener;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.service.stat.StatService;
-import dev.matswuuu.beeswarm.user.data.CountableStat;
+import dev.matswuuu.beeswarm.stat.data.CountableStat;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;

@@ -7,7 +7,7 @@ import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb;
 import dev.matswuuu.beeswarm.user.PollenManager;
-import dev.matswuuu.beeswarm.user.data.StatName;
+import dev.matswuuu.beeswarm.stat.StatName;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.beeswarm.utils.Utils;

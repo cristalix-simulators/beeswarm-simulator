@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.stat.provider;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import dev.matswuuu.beeswarm.user.data.Stat;
+import dev.matswuuu.beeswarm.stat.data.Stat;
 import dev.matswuuu.beeswarm.utils.ClassProperties;
 import dev.matswuuu.sprukkit.commons.PropertiesReader;
 import lombok.AccessLevel;

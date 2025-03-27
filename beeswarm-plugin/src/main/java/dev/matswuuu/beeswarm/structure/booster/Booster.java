@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.effect.FieldEffect;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.structure.Structure;
-import dev.matswuuu.beeswarm.user.data.StatName;
+import dev.matswuuu.beeswarm.stat.StatName;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

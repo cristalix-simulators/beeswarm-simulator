@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.service.stat;
 
 import dev.matswuuu.beeswarm.stat.provider.StatProvider;
-import dev.matswuuu.beeswarm.user.data.PercentageStat;
-import dev.matswuuu.beeswarm.user.data.Stat;
+import dev.matswuuu.beeswarm.stat.data.PercentageStat;
+import dev.matswuuu.beeswarm.stat.data.Stat;
 import dev.matswuuu.beeswarm.utils.Utils;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;

@@ -8,7 +8,7 @@ import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.bear.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.user.UserRepository;
-import dev.matswuuu.beeswarm.user.data.PercentageStat;
+import dev.matswuuu.beeswarm.stat.data.PercentageStat;
 import dev.matswuuu.beeswarm.utils.Humanizer;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;

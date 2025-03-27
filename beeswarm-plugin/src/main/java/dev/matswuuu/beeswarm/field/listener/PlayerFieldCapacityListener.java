@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.field.listener;
 
 import dev.matswuuu.beeswarm.event.user.field.UserIntersectFieldEvent;
-import dev.matswuuu.beeswarm.user.data.StatName;
+import dev.matswuuu.beeswarm.stat.StatName;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import org.springframework.stereotype.Component;

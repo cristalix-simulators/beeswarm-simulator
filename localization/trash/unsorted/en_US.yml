@@ -1,0 +1,27 @@
+beeswarm:
+  honey: "Honey \uE32C"
+  success: "§aSuccess!"
+  sprinkler:
+    nosprinkler: "§cYou have no sprinkler"
+    tooclose: "§cToo close!"
+  amulet:
+    equip-amulet: "§aYou equipped a new amulet: \"§6§l%a§a\"!"
+    playerquipedamulet: "§aYou equipped a new amulet!"
+    keepold: "Keep old"
+    equipnew: "Equip new"
+  inventory:
+    name: "Inventory"
+    empty: "Inventory is empty"
+    use: "\uE3FE use item"
+    use2: "Are you sure you want to use the item?"
+    autouse: "\uE3FF toggle auto-use"
+  players:
+    shown: "§ai§r Players shown"
+    hidden: "§ci§r Players hidden"
+  boost:
+    local: "Local"
+    thx-player: "§aYou thanked player %s and received §6§l%s §a honey!"
+    thx-players: "§aYou thanked players %s and received §6§l%s §a honey!"
+    thx1: "§aPlayer %s thanked you, and you received §6§l%s §a honey!"
+
+  bond: "Bee experience §a+%s"

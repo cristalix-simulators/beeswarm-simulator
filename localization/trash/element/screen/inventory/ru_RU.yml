@@ -1,0 +1,14 @@
+beeswarm:
+  element:
+    screen:
+      inventory:
+        category:
+          inventory: "Все"
+          treat: "Угощения"
+          basic-egg: "Яйца"
+          red-extract: "Используемые предметы"
+          ticket: "Прочее"
+        control:
+          inventory: "Инвентарь"
+          preferences: "Настройки"
+          stats: "Характеристики"

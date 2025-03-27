@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.utils;
 
-import dev.matswuuu.beeswarm.user.data.StatName;
+import dev.matswuuu.beeswarm.stat.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.experimental.UtilityClass;
 import org.apache.commons.lang3.RandomUtils;

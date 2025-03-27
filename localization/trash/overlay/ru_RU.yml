@@ -1,0 +1,10 @@
+beeswarm:
+  overlay:
+    pollen: "Пыльца"
+    honey: "Мёд"
+
+    top-bar:
+      honey: "\uE32B num(%s)"
+      honey-per-second: "\uE32B num(%s) num(%s)/сек"
+      pollen: "\uE3C7 num(%s)/num(%s)"
+      pollen-per-second: "\uE3C7 num(%s)/num(%s) num(%s)/сек"

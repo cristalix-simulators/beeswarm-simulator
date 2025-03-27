@@ -1,0 +1,5 @@
+beeswarm:
+  hud:
+    settings: "Настройки"
+    donate: "Донат меню"
+    glossary: "Глоссарий"

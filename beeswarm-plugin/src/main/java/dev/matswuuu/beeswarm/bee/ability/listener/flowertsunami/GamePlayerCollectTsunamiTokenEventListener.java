@@ -7,7 +7,7 @@ import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.flower.InfinitiveFlowerBlock;
 import dev.matswuuu.beeswarm.field.flower.TsunamiFlowerBlock;
 import dev.matswuuu.beeswarm.hive.bee.ability.flowertsunami.FlowerTsunamiAbility;
-import dev.matswuuu.beeswarm.user.data.StatName;
+import dev.matswuuu.beeswarm.stat.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;

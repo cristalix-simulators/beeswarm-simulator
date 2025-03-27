@@ -106,7 +106,7 @@ item:
           pattern: LINE
           buffs:
             PATCHES_COLLECT: 16
-            POLLEN_COLLECT: 12
+            POLLEN_COLLECT: 31
             RED_POLLEN: 1.2
 
         - name: "void-vacuum"
@@ -123,17 +123,17 @@ item:
           buffs:
             WHITE_POLLEN: 1.2
             PATCHES_COLLECT: 4
-            POLLEN_COLLECT: 100
+            POLLEN_COLLECT: 124
 
         - name: "quantum-collector"
           cooldown: 0.7
           pattern: "QUANTUM"
           buffs:
-            PATCHES_COLLECT: 36
-            POLLEN_COLLECT: 9
-            RED_POLLEN: 0.7
-            BLUE_POLLEN: 0.7
-            WHITE_POLLEN: 0.7
+            PATCHES_COLLECT: 48
+            POLLEN_COLLECT: 10
+            RED_POLLEN: 1.2
+            BLUE_POLLEN: 1.2
+            WHITE_POLLEN: 1.2
 
         # event items
         - name: "love-stick"

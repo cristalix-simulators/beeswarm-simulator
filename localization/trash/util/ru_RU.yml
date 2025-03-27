@@ -1,0 +1,44 @@
+beeswarm:
+  util:
+    yes-lower-case: "да"
+    yes-first-capital-letter: "Да"
+    no-lower-case: "нет"
+    no-first-capital-letter: "Нет"
+
+    keys: "%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a"
+    hyphen: " - %a"
+    join: "%a§r \n"
+    join-by-comma: "%a§r, \n"
+
+    bold: "§l%a"
+    italic: "§o%a"
+    underline: "§n%a"
+    amount: " §c%d\n"
+    amount2: "%a §c%d\n"
+    error: "§cОшибка"
+    back: "Назад"
+    confirm: "Подтвердить"
+    deny: "Отменить"
+    amountscreen: "Количество §c(%s)"
+    yes: "Да"
+    no: "Нет"
+
+    reward:
+      honey: "\n • Мёд §6%s §r\uE32C"
+      item: "\n • %a §6%s шт."
+      amulet: "\n • %a"
+      battle-point:
+        x1: "\n • §6%s §rбоевое очко"
+        x2: "\n • §6%s §rбоевых очка"
+        x5: "\n • §6%s §rбоевых очков"
+      stat: "\n • %a§6%s"
+
+    time:
+      year: "%dг"
+      month: "%dмес"
+      week: "%dнед"
+      day: "%dд"
+      hour: "%dч"
+      minute: "%dмин"
+      second: "%dсек"
+      time-left: "%s%a %a %a %a %a %a %a"

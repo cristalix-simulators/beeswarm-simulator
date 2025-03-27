@@ -1,0 +1,49 @@
+beeswarm:
+  quest:
+    started-new-quest: "§aВы получили новое задание \"§6%a§a\""
+    complete: "§aВы завершили задание \"§6%a§a\""
+    got-reward: "\uE310 §aЗа выполнение задания Вы получили: "
+    name: "%a - %a"
+    requirement:
+      collect-any-pollen-from-field:
+        template: "Соберите §2num(%s)§r пыльцы с \"§2%a§r поле\""
+      collect-red-pollen-from-field:
+        template: "Соберите §2num(%s)§r красной пыльцы с\"§2%a§r поле\""
+      collect-blue-pollen-from-field:
+        template: "Соберите §2num(%s)§r синей пыльцы с \"§2%a§r полe\""
+      collect-white-pollen-from-field:
+        template: "Соберите §2num(%s)§r белой пыльцы с \"§2%a§r полe\""
+      collect-goo-from-field:
+        template: "Соберите §2num(%s)§r липкой слизи с \"§2%a§r полe\""
+      collect-any-pollen:
+        template: "Соберите §2num(%s)§r пыльцы"
+      collect-red-pollen:
+        template: "Соберите §2num(%s)§r красной пыльцы"
+      collect-blue-pollen:
+        template: "Соберите §2num(%s)§r синей пыльцы"
+      collect-white-pollen:
+        template: "Соберите §2num(%s)§r белой пыльцы"
+      collect-goo:
+        template: "Соберите §2num(%s)§r липкой слизи"
+      make-honey:
+        template: "Добудьте §2num(%s)§r мeда"
+      complete-quest:
+        template: "Выполните §2num(%s)§r заданий"
+      discover-bee-type:
+        template: "Откройте §2num(%s)§r разных видов пчeл"
+      collect-ability:
+        template: "Соберите §2num(%s)§r раз способность \"§2%a\""
+      raise-bee-level:
+        template1: "Повысьте уровень num(%s) пчелы до §2num(%s)"
+        template2: "Повысьте уровень num(%s) пчел до §2num(%s)"
+      feed-treat-to-bee:
+        template: "Покормите пчелу §2num(%s)§r раз с помощью \"§2%a\""
+      kill-mob:
+        template: "Убейте §2num(%s)§r раз моба \"§2%a\""
+      add-battlepoint:
+        template: "Заработайте §2num(%s)§r боевых очков"
+      playtime:
+        template: "Пробудьте в игре §2num(%s)§r часов"
+    screen:
+      done: "Завершено"
+      no-active: "Здесь пока нет активных заданий"
