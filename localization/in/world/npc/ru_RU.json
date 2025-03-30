@@ -37,8 +37,8 @@
       "donate-npc": {
         "localized-name": "Роланд\n¨498ae9<Донат магазин>"
       },
-      "battlepass-npc": {
-        "localized-name": "Анжела\n¨498ae9<Боевой Пропуск>"
+      "no-wipe-sender": {
+        "localized-name": "Анжела\n¨498ae9<Сервер без вайпов>"
       }
     }
   }

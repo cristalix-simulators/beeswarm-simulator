@@ -1,6 +1,8 @@
 spring:
   application:
     name: "beeswarm-queue"
+  main:
+    allow-bean-definition-overriding: true
 logging:
   config: "classpath:loki-log4j2.xml"
 server:

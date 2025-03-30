@@ -1,0 +1,27 @@
+spring:
+  config:
+    activate:
+      on-profile:
+        - "dev"
+        - "test"
+        - "prod"
+sprukkit:
+  wada:
+    npc:
+      properties:
+        - key: "no-wipe-sender"
+          pointLocation: "no-wipe-sender"
+          name: "beeswarm.npc.no-wipe-sender.localized-name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/entity/other/shop-skin.png"
+          lookAtPlayer: true
+          metadata:
+            no-wipe-sender: "true"
+          equipment:
+            HEAD:
+              type: "CLAY_BALL"
+              nbt:
+                beeswarm: "hat_15"
+            HAND:
+              type: "CLAY_BALL"
+              nbt:
+                beeswarm: "quantum-collector"

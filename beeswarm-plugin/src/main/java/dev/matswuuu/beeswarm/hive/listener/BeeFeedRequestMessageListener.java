@@ -34,8 +34,9 @@ public class BeeFeedRequestMessageListener implements MessageListener<BeeFeedReq
 
         long required;
         if (itemName.equals(ItemName.STAR_TREAT)) required = 1;
-        else if (bee.getBeeType().color().getFavoriteTreats().contains(itemName)) required = 8_000L;
-        else required = 0;
+        else if (bee.getBeeType().color().getFavoriteTreats().contains(itemName)
+                && bee.getBeeType().rarity().isCanBeGiftedByTreat()) required = 8_000L;
+        else required = -1;
 
         ModTransferManager.get().send(MessageChannel.HIVE_SLOT_FEED_BEE_MODAL_LOAD, gamePlayer,
                 beeIndex,

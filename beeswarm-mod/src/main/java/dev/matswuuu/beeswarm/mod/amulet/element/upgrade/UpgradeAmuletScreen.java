@@ -35,7 +35,8 @@ public class UpgradeAmuletScreen extends AnimatedGuiScreen<AbstractElement<?>>
     Map<String, Long> items;
     AbstractLayout<?> rootLayout;
 
-    public UpgradeAmuletScreen(Map<String, Long> items, Collection<Amulet> amulets) {
+    public UpgradeAmuletScreen(Map<String, Long> items,
+                               Collection<Amulet> amulets) {
         this.items = items;
 
         val titleText = new Text(I18N.BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_TITLE)
@@ -128,7 +129,7 @@ public class UpgradeAmuletScreen extends AnimatedGuiScreen<AbstractElement<?>>
             val itemElement = new ItemElement(itemName, amount);
             itemLayout.addChild(itemElement);
 
-            val enough = items.getOrDefault(itemName, 0L) > amount;
+            val enough = items.getOrDefault(itemName, 0L) >= amount;
             if (!enough) canBuy = false;
             val outlineColor = enough ? Palette.GREEN_LIGHT_62 : Palette.RED_LIGHT_62;
             itemElement.getImageLayout().setOutlineColor(outlineColor);

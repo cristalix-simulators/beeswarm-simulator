@@ -1,0 +1,260 @@
+spring:
+  config:
+    activate:
+      on-profile: "no-wipe"
+donate:
+  groups:
+    - name: "beeswarm.invoice.group.subscription"
+      groupType: "MEDIUM"
+      elements:
+        - name: "honey_speed"
+          texture: "honey_speed"
+          localizedName: "beeswarm.item.honey_speed.localized-name"
+          description: "beeswarm.invoice.honeyspeed.description"
+          tooltip: "beeswarm.invoice.tooltip.active-until-end"
+          category: "SUBSCRIPTION"
+          invoiceDescription: "honey_speed"
+          humanDescription: "Ускорение переработки меда"
+          prices:
+            1: 838
+          limit: 1
+        - name: "double_pollen"
+          texture: "double_pollen"
+          localizedName: "beeswarm.item.double_pollen.localized-name"
+          description: "beeswarm.invoice.doublepollen.description"
+          tooltip: "beeswarm.invoice.tooltip.active-until-end"
+          category: "SUBSCRIPTION"
+          invoiceDescription: "double_pollen"
+          humanDescription: "Двойная пыльца с пчел"
+          prices:
+            1: 1018
+          limit: 1
+    - name: "beeswarm.invoice.group.bee"
+      groupType: "MEDIUM"
+      elements:
+        - name: "bear"
+          texture: "certain-egg-bear"
+          localizedName: "beeswarm.invoice.bear.localized-name"
+          description: "beeswarm.invoice.bear.localized-name"
+          tooltip: "beeswarm.invoice.bear.tooltip"
+          category: PET
+          invoiceDescription: "bear-egg"
+          humanDescription: "Яйцо медвежьей пчелы"
+          prices:
+            1: 1498
+          limit: 1
+    - name: "beeswarm.invoice.group.item"
+      groupType: "LARGE"
+      elements:
+        - name: "royal-jelly"
+          texture: "royal-jelly"
+          localizedName: "beeswarm.item.royal-jelly.localized-name"
+          description: "beeswarm.item.royal-jelly.localized-name"
+          tooltip: "beeswarm.item.royal-jelly.description"
+          category: GAME_ITEM
+          invoiceDescription: "royal-jelly"
+          humanDescription: "Королевское желе"
+          prices:
+            1: 14
+            10: 109
+            100: 1069
+        - name: "ticket"
+          texture: "ticket"
+          localizedName: "beeswarm.item.ticket.localized-name"
+          description: "beeswarm.item.ticket.localized-name"
+          tooltip: "beeswarm.item.ticket.description"
+          category: GAME_ITEM
+          invoiceDescription: "ticket"
+          humanDescription: "Билет"
+          prices:
+            1: 10
+            100: 389
+            500: 1689
+        - name: "magic-bean"
+          texture: "magic-bean"
+          localizedName: "beeswarm.item.magic-bean.localized-name"
+          description: "beeswarm.item.magic-bean.localized-name"
+          tooltip: "beeswarm.item.magic-bean.description"
+          category: GAME_ITEM
+          invoiceDescription: "magic-bean"
+          humanDescription: "Магический росток"
+          prices:
+            1: 35
+            10: 226
+            100: 2069
+        - name: "night-bell"
+          texture: "night-bell"
+          localizedName: "beeswarm.item.night-bell.localized-name"
+          description: "beeswarm.item.night-bell.localized-name"
+          tooltip: "beeswarm.item.night-bell.description"
+          category: GAME_ITEM
+          invoiceDescription: "night-bell"
+          humanDescription: "Ночной колокол"
+          prices:
+            1: 59
+            3: 159
+            5: 249
+        - name: "micro-converter"
+          texture: "micro-converter"
+          localizedName: "beeswarm.item.micro-converter.localized-name"
+          description: "beeswarm.item.micro-converter.localized-name"
+          tooltip: "beeswarm.item.micro-converter.description"
+          category: GAME_ITEM
+          invoiceDescription: "micro-converter"
+          humanDescription: "Микро-конвертер"
+          prices:
+            1: 13
+            10: 119
+            100: 999
+        - name: "stardust"
+          texture: "stardust"
+          localizedName: "beeswarm.item.stardust.localized-name"
+          description: "beeswarm.item.stardust.localized-name"
+          tooltip: "beeswarm.item.stardust.description"
+          category: GAME_ITEM
+          invoiceDescription: "stardust"
+          humanDescription: "Звездная пыль"
+          prices:
+            10: 35
+            50: 149
+            250: 719
+        - name: "loaded-dice"
+          texture: "loaded-dice"
+          localizedName: "beeswarm.item.loaded-dice.localized-name"
+          description: "beeswarm.item.loaded-dice.localized-name"
+          tooltip: "beeswarm.item.loaded-dice.description"
+          category: GAME_ITEM
+          invoiceDescription: "loaded-dice"
+          humanDescription: "Нечестные кости"
+          prices:
+            1: 59
+            5: 279
+            10: 549
+    - name: "beeswarm.invoice.group.booster"
+      groupType: "LARGE"
+      elements:
+        - name: "white-global-boost"
+          texture: "white-global-boost"
+          localizedName: "beeswarm.invoice.booster.white-global-boost"
+          description: "beeswarm.invoice.booster.white-global-boost"
+          category: "BOOSTER"
+          invoiceDescription: "white-global-boost"
+          humanDescription: "Глобальный бустер белой пыльцы"
+          prices:
+            1: 99
+            3: 267
+            5: 419
+        - name: "white-local-boost"
+          texture: "white-local-boost"
+          localizedName: "beeswarm.invoice.booster.white-local-boost"
+          description: "beeswarm.invoice.booster.white-local-boost"
+          category: "BOOSTER"
+          invoiceDescription: "white-local-booster"
+          humanDescription: "Локальный бустер белой пыльцы"
+          prices:
+            1: 79
+            3: 219
+            5: 339
+        - name: "red-global-boost"
+          texture: "red-global-boost"
+          localizedName: "beeswarm.invoice.booster.red-global-boost"
+          description: "beeswarm.invoice.booster.red-global-boost"
+          category: "BOOSTER"
+          invoiceDescription: "red-global-boost"
+          humanDescription: "Глобальный бустер красной пыльцы"
+          prices:
+            1: 99
+            3: 267
+            5: 419
+        - name: "red-local-boost"
+          texture: "red-local-boost"
+          localizedName: "beeswarm.invoice.booster.red-local-boost"
+          description: "beeswarm.invoice.booster.red-local-boost"
+          category: "BOOSTER"
+          invoiceDescription: "red-local-boost"
+          humanDescription: "Локальный бустер красной пыльцы"
+          prices:
+            1: 79
+            3: 219
+            5: 339
+        - name: "blue-global-boost"
+          texture: "blue-global-boost"
+          localizedName: "beeswarm.invoice.booster.blue-global-boost"
+          description: "beeswarm.invoice.booster.blue-global-boost"
+          category: "BOOSTER"
+          invoiceDescription: "blue-global-boost"
+          humanDescription: "Глобальный бустер синей пыльцы"
+          prices:
+            1: 99
+            3: 267
+            5: 419
+        - name: "blue-local-boost"
+          texture: "blue-local-boost"
+          localizedName: "beeswarm.invoice.booster.blue-local-boost"
+          description: "beeswarm.invoice.booster.blue-local-boost"
+          category: "BOOSTER"
+          invoiceDescription: "blue-local-boost"
+          humanDescription: "Локальный бустер синей пыльцы"
+          prices:
+            1: 79
+            3: 219
+            5: 339
+        - name: "luck-global-boost"
+          texture: "luck-global-boost"
+          localizedName: "beeswarm.invoice.booster.luck-global-boost"
+          description: "beeswarm.invoice.booster.luck-global-boost"
+          category: "BOOSTER"
+          invoiceDescription: "luck-global-boost"
+          humanDescription: "Глобальный бустер удачи"
+          prices:
+            1: 99
+            3: 267
+            5: 419
+        - name: "luck-local-boost"
+          texture: "luck-local-boost"
+          localizedName: "beeswarm.invoice.booster.luck-local-boost"
+          description: "beeswarm.invoice.booster.luck-local-boost"
+          category: "BOOSTER"
+          invoiceDescription: "luck-local-boost"
+          humanDescription: "Локальный бустер удачи"
+          prices:
+            1: 79
+            3: 219
+            5: 339
+        - name: "instant-conversion-global-boost"
+          texture: "instant-conversion-global-boost"
+          localizedName: "beeswarm.invoice.booster.instant-conversion-global-boost"
+          description: "beeswarm.invoice.booster.instant-conversion-global-boost"
+          category: "BOOSTER"
+          invoiceDescription: "instant-conversion-global-boost"
+          humanDescription: "Глобальный бустер моментальной конвертации"
+          prices:
+            1: 99
+            3: 267
+            5: 419
+        - name: "instant-conversion-local-boost"
+          texture: "instant-conversion-local-boost"
+          localizedName: "beeswarm.invoice.booster.instant-conversion-local-boost"
+          description: "beeswarm.invoice.booster.instant-conversion-local-boost"
+          category: "BOOSTER"
+          invoiceDescription: "instant-conversion-local-boost"
+          humanDescription: "Локальный бустер моментальной конвертации"
+          prices:
+            1: 79
+            3: 219
+            5: 339
+    - name: "beeswarm.invoice.group.honey"
+      groupType: "SMALL"
+      elements:
+        - name: "honey"
+          texture: "honey"
+          localizedName: "beeswarm.invoice.honey.localized-name"
+          description: "beeswarm.invoice.honey.description"
+          category: "GAME_CURRENCY"
+          invoiceDescription: "honey"
+          humanDescription: "Мёд"
+          prices:
+            7000: 169
+            35000: 299
+            150000: 999
+            300000: 1789

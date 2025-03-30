@@ -13,6 +13,7 @@ project.ext {
     set("dev-outPath", "${get("dev-path")}/server/plugins")
     set("test-outPath", "${get("test-path")}/server/ plugins")
     set("prod-outPath", "${get("prod-path")}/server/plugins")
+    set("no-wipe-outPath", "${get("no-wipe-path")}/server/plugins")
     set("fileName", "${rootProject.name}-plugin-${version}.jar")
 }
 

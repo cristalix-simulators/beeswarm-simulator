@@ -35,6 +35,7 @@ import java.util.stream.Collectors;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class LargeShopScreen extends ShopScreen<HorizontalLayout> {
 
+    private static final String ALL = "all";
     private static final Set<Integer> OPEN_KEYS = CollectionUtils.setOf(
         Keyboard.KEY_SPACE,
         Keyboard.KEY_RETURN
@@ -67,7 +68,7 @@ public class LargeShopScreen extends ShopScreen<HorizontalLayout> {
     boolean selected;
     boolean fullOpened;
     double elementsAlpha = 1;
-    String selectedType = "all";
+    String selectedType = ALL;
 
     public LargeShopScreen(LargeShop shop) {
         this.shop = shop;
@@ -93,7 +94,7 @@ public class LargeShopScreen extends ShopScreen<HorizontalLayout> {
             });
         }
 
-        val allTypeButton = getTypeButton("all");
+        val allTypeButton = getTypeButton(ALL);
         typeLayout = new HorizontalLayout()
                 .setPos(new V3(0, 72))
                 .setSpacing(14)
@@ -168,7 +169,7 @@ public class LargeShopScreen extends ShopScreen<HorizontalLayout> {
 
             val elements = shop.getPreviewItems();
             for (val element : elements) {
-                element.setEnabled(selectedType.equals("all") || element.getType().equals(selectedType));
+                element.setEnabled(selectedType.equals(ALL) || element.getType().equals(selectedType));
             }
 
             scroll(0);
@@ -206,8 +207,7 @@ public class LargeShopScreen extends ShopScreen<HorizontalLayout> {
         val elements = shop.getPreviewItems().stream()
                 .filter(AbstractElement::isEnabled)
                 .collect(Collectors.toList());
-        val selectedIndex = Math.min(Math.max(
-                elements.indexOf(currentElement) + side, 0), elements.size() - 1);
+        val selectedIndex = Math.min(Math.max(elements.indexOf(currentElement) + side, 0), elements.size() - 1);
         scroll(elements.get(selectedIndex));
     }
 

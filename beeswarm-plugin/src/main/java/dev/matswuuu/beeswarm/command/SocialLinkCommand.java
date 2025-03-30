@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.command;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.sprukkit.command.annotations.Command;
 import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
 import dev.matswuuu.sprukkit.command.annotations.completer.Completer;
@@ -17,7 +16,7 @@ import org.springframework.stereotype.Component;
         aliases = {"links", "discord", "ds", "telegram", "tg", "tgk"}
 )
 @Component
-public class SocialLindCommand {
+public class SocialLinkCommand {
 
     private static final String PERMISSION = "beeswarm.admin.send-links";
 

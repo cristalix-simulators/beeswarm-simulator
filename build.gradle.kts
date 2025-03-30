@@ -46,6 +46,7 @@ subprojects {
         set("dev-path", "/home/matswuuu/beeswarm/dev")
         set("test-path", "/home/matswuuu/beeswarm/test")
         set("prod-path", "/home/matswuuu/beeswarm/prod")
+        set("no-wipe-path", "/home/matswuuu/beeswarm/no-wipe")
     }
 
     apply {
@@ -105,4 +106,5 @@ subprojects {
     addRemote("dev", "star.dedi.c7x.dev")
     addRemote("test", "star.dedi.c7x.dev")
     addRemote("prod", "new2b2t.dedi.c7x.dev")
+    addRemote("no-wipe", "new2b2t.dedi.c7x.dev")
 }

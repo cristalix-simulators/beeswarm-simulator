@@ -160,7 +160,7 @@ shop:
             blue-extract: 250
             oil: 150
             glitter: 100
-            diamond-egg: 1
+            diamond-egg: 5
         # bags
         - itemName: "blue-port-o-hive"
           honeyPrice: 12500000
@@ -187,7 +187,7 @@ shop:
         - itemName: "demon-mask"
           honeyPrice: 5000000000
           itemPrice:
-            stinger: 500
+            stinger: 200
             red-extract: 250
             enzyme: 150
             glue: 100
@@ -245,10 +245,10 @@ shop:
         - itemName: "gummy-mask"
           honeyPrice: 5000000000
           itemPrice:
-            glue: 250
-            enzyme: 100
-            oil: 100
-            glitter: 100
+            glue: 175
+            enzyme: 90
+            oil: 90
+            glitter: 90
         - itemName: "certain-egg-gummy"
           itemPrice:
             gumdrops: 2500

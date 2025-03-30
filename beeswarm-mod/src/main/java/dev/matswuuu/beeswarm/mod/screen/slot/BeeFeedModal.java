@@ -86,7 +86,21 @@ public class BeeFeedModal extends GuiModal implements LoadingElement {
     }
 
     @Override
-    public void open() {
+    public String getUniqueId() {
+        return ID;
+    }
+
+    public void load(ClientBee bee, String itemName,
+                     int treatBond, long giftedRequired, long total) {
+        this.bee = bee;
+        this.itemName = itemName;
+        this.treatBond = treatBond;
+        this.giftedRequired = giftedRequired;
+        this.total = total;
+        this.selected = 1;
+
+        clearChilds();
+
         val textLayout = new VerticalLayout()
                 .setSpacing(8);
 
@@ -147,23 +161,6 @@ public class BeeFeedModal extends GuiModal implements LoadingElement {
                 backgroundElement.setScale(1 - 0.5 * progress));
 
         update(textLayout);
-        super.open();
-    }
-
-    @Override
-    public String getUniqueId() {
-        return ID;
-    }
-
-    public void load(ClientBee bee, String itemName,
-                     int treatBond, long giftedRequired, long total) {
-        this.bee = bee;
-        this.itemName = itemName;
-        this.treatBond = treatBond;
-        this.giftedRequired = giftedRequired;
-        this.total = total;
-
-        clearChilds();
         open();
     }
 

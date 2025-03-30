@@ -1,0 +1,15 @@
+spring:
+  config:
+    activate:
+      on-profile: "no-wipe"
+sprukkit:
+  data:
+    mongodb:
+      gamePlayerClass: "dev.matswuuu.beeswarm.user.data.User"
+  whitelist:
+    applyHigherGroups: true
+    whitelistedGroups:
+      - "PLAYER"
+  queue:
+    realmType: "BSSQ"
+    realmId: 1

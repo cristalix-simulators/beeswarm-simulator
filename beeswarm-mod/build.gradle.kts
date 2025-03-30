@@ -32,6 +32,7 @@ project.ext {
     set("dev-outPath", "${get("dev-path")}/server/mods")
     set("test-outPath", "${get("test-path")}/server/mods")
     set("prod-outPath", "${get("prod-path")}/server/mods")
+    set("no-wipe-outPath", "${get("no-wipe-path")}/server/mods")
     set("fileName", "${rootProject.name}-mod-bundle-${version}.jar")
 }
 
