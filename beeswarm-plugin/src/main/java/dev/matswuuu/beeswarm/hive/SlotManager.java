@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.hive;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.WorldName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
@@ -21,7 +21,6 @@ import lombok.experimental.NonFinal;
 import net.minecraft.server.v1_12_R1.EntityItemFrame;
 import net.minecraft.server.v1_12_R1.PacketPlayOutEntityMetadata;
 import net.minecraft.server.v1_12_R1.PacketPlayOutSpawnEntity;
-import org.apache.commons.lang.math.RandomUtils;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -107,7 +106,7 @@ public class SlotManager {
                 .boxed()
                 .toArray();
         ModTransferManager.get().send(
-                ModTransferChannel.HIVE_SLOTS_LOAD, event.getPlayer(), args);
+                MessageChannel.HIVE_SLOTS_LOAD, event.getPlayer(), args);
     }
 
     public void updateSlot(User gamePlayer, int index) {
@@ -126,7 +125,7 @@ public class SlotManager {
         entity.setItem(CraftItemStack.asNMSCopy(texture));
 
         if (bee != null) {
-            ModTransferManager.get().send(ModTransferChannel.BEE_UPDATE, gamePlayer,
+            ModTransferManager.get().send(MessageChannel.BEE_UPDATE, gamePlayer,
                     index, bee.getBond(), bee.isGifted());
         }
 
@@ -135,7 +134,7 @@ public class SlotManager {
                     new PacketPlayOutSpawnEntity(entity, 71),
                     new PacketPlayOutEntityMetadata(entity.id, entity.getDataWatcher(), true)
             );
-            ModTransferManager.get().send(ModTransferChannel.HIVE_SLOT_UPDATE,
+            ModTransferManager.get().send(MessageChannel.HIVE_SLOT_UPDATE,
                     gamePlayer, index, entity.id);
         }
     }

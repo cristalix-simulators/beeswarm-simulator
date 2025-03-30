@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.item.eqipable.sprinkler.listener;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.world.construction.sprinkler.SprinklerConstruction;
 import dev.matswuuu.beeswarm.event.construction.ConstructionRemovedEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
@@ -24,7 +24,7 @@ public class ConstructionRemovedSprinklerListener {
 
         var sprinklerLocation = sprinklerConstruction.getLocation();
         var field = fieldService.getField(sprinklerLocation);
-        ModTransferManager.get().sendAll(ModTransferChannel.DESTROY_SPRINKLER,
+        ModTransferManager.get().sendAll(MessageChannel.DESTROY_SPRINKLER,
                 field.getWorld(),
                 sprinklerLocation.getX(),
                 sprinklerLocation.getY(),

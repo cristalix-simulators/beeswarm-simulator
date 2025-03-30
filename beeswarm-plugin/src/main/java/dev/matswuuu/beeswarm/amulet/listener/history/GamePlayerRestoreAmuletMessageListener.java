@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.amulet.listener.history;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.packet.amulet.GamePlayerRestoreAmuletPacket;
 import dev.matswuuu.beeswarm.amulet.service.history.AmuletHistoryService;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -20,7 +20,7 @@ public class GamePlayerRestoreAmuletMessageListener
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.AMULET_RESTORE;
+        return MessageChannel.AMULET_RESTORE;
     }
 
     @Override

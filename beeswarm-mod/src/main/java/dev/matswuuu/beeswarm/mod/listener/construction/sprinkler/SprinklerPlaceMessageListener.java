@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.construction.sprinkler;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.construction.sprinkler.Sprinkler;
 import dev.matswuuu.beeswarm.mod.data.particle.SprinklerParticleData;
 import dev.matswuuu.beeswarm.mod.service.construction.sprinkler.SprinklerService;
@@ -32,7 +32,7 @@ public class SprinklerPlaceMessageListener implements MessageListener<AdvancedBy
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.PLACE_SPRINKLER;
+        return MessageChannel.PLACE_SPRINKLER;
     }
 
     @Override

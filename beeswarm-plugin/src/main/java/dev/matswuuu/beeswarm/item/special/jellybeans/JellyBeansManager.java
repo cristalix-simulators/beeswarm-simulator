@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.item.special.jellybeans;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.token.TokenSpawnEvent;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
-import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
+import dev.matswuuu.beeswarm.event.effect.EffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
@@ -56,7 +56,7 @@ public class JellyBeansManager {
                     .build();
             beanEffect.getAvailablePlayers().add(user.getId());
 
-            ModTransferManager.get().send(ModTransferChannel.ITEM_JELLYBEANS_TOKEN_SPAWN, user,
+            ModTransferManager.get().send(MessageChannel.ITEM_JELLYBEANS_TOKEN_SPAWN, user,
                     name,
                     beanEffect.getId(),
                     location.getX(),
@@ -85,10 +85,10 @@ public class JellyBeansManager {
                     .name(bonusBean.getName())
                     .buffs(bonusBean.getBuffs())
                     .build();
-            new UserEffectStartEvent<>(ownerUser, beanEffect).callEvent();
+            new EffectStartEvent<>(ownerUser, beanEffect).callEvent();
         }
 
-        new UserEffectStartEvent<>(user, token).callEvent();
+        new EffectStartEvent<>(user, token).callEvent();
     }
 
 }

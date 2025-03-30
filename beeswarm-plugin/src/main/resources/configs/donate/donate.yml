@@ -13,6 +13,7 @@ donate:
           humanDescription: "Ускорение переработки меда"
           prices:
             1: 559
+          limit: 1
         - name: "double_pollen"
           texture: "double_pollen"
           localizedName: "beeswarm.item.double_pollen.localized-name"
@@ -23,6 +24,7 @@ donate:
           humanDescription: "Двойная пыльца с пчел"
           prices:
             1: 679
+          limit: 1
     - name: "beeswarm.invoice.group.bee"
       groupType: "MEDIUM"
       elements:
@@ -36,6 +38,7 @@ donate:
           humanDescription: "Яйцо медвежьей пчелы"
           prices:
             1: 999
+          limit: 1
     - name: "beeswarm.invoice.group.item"
       groupType: "LARGE"
       elements:

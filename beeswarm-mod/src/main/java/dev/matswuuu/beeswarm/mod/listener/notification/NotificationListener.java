@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.notification;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.service.hud.notification.NotificationService;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -24,7 +24,7 @@ public class NotificationListener implements MessageListener<String> {
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.SEND_NOTIFICATION;
+        return MessageChannel.SEND_NOTIFICATION;
     }
 
     @Override

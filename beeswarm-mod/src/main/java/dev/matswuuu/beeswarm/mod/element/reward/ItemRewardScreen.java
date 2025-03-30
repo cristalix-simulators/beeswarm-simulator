@@ -23,7 +23,7 @@ import java.util.Comparator;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ItemRewardScreen extends GuiScreenResize<CarvedRectangle>
-        implements LoadingElement<Collection<RewardItem>> {
+        implements LoadingElement {
 
     public static final String ID = "reward-screen";
 
@@ -102,8 +102,7 @@ public class ItemRewardScreen extends GuiScreenResize<CarvedRectangle>
         return ID;
     }
 
-    @Override
-    public void onLoad(Collection<RewardItem> value) {
+    public void load(Collection<? extends RewardItem> value) {
         val children = new ArrayList<>(scrollView.getChilds());
         children.addAll(value);
         children.sort(Comparator.comparing(e -> ((RewardItem) e)));

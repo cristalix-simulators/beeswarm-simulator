@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.bee;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeHiveHandler;
 import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.beeswarm.mod.service.bee.ClientBeeEntityController;
@@ -29,7 +29,7 @@ public class BeeConvertingPollenStateListener implements MessageListener<Boolean
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.HIVE_CONVERT;
+        return MessageChannel.HIVE_CONVERT;
     }
 
     @Override

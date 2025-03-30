@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.entity.mob.enemy;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.entity.mob.AbstractMob;
 import dev.matswuuu.beeswarm.entity.mob.enemy.reward.ItemReward;
 import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
@@ -115,7 +115,7 @@ public class EnemyMobManager {
         mob.getEntity().die();
         if (user.getMobs().contains(mob)) {
             var respawnCooldown = mob.getRespawnCooldown();
-            ModTransferManager.get().send(ModTransferChannel.MOB_RESPAWN_TEXT_UPDATE, user,
+            ModTransferManager.get().send(MessageChannel.MOB_RESPAWN_TEXT_UPDATE, user,
                     mob.getOriginalName(),
                     mob.getTimeCreated(),
                     (int) (respawnCooldown - respawnCooldown * user.getStatMap().getValue(StatName.MOB_RESPAWN_TIME)));

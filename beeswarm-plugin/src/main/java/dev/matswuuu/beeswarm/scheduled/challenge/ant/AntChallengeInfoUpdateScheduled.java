@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.scheduled.challenge.ant;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.service.challenge.ant.AntChallengeService;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeConfiguration;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
@@ -44,7 +44,7 @@ public class AntChallengeInfoUpdateScheduled {
                 return;
             }
 
-            ModTransferManager.get().send(ModTransferChannel.ANT_CHALLENGE_DATA_UPDATE, player,
+            ModTransferManager.get().send(MessageChannel.ANT_CHALLENGE_DATA_UPDATE, player,
                     data.getScore(), data.getCollected());
         }
     }

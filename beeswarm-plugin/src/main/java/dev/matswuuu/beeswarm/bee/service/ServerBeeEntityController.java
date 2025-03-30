@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.bee.service;
 
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.beeswarm.util.V3;
@@ -14,7 +14,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import net.minecraft.server.v1_12_R1.ChunkProviderServer;
 import org.bukkit.Bukkit;
-import org.bukkit.Location;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -55,7 +54,7 @@ public class ServerBeeEntityController extends BeeEntityController {
         var current = TimeUtil.millis();
         if (lastSync < current - TimeUnit.SECONDS.toMillis(5)) {
             lastSync = current;
-            ModTransferManager.get().sendAll(ModTransferChannel.ENTITY_SYNCHRONIZE_TIME, current);
+            ModTransferManager.get().sendAll(MessageChannel.ENTITY_SYNCHRONIZE_TIME, current);
         }
 
         try {

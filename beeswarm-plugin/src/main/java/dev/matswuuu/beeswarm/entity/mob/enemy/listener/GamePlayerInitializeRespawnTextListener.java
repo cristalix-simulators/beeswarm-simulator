@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.listener;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.stat.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
@@ -50,7 +50,7 @@ public class GamePlayerInitializeRespawnTextListener {
         }
         args.addFirst(args.size() / 7);
 
-        ModTransferManager.get().send(ModTransferChannel.MOB_RESPAWN_TEXTS_LOAD, user, args.toArray());
+        ModTransferManager.get().send(MessageChannel.MOB_RESPAWN_TEXTS_LOAD, user, args.toArray());
     }
 
 }

@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.bee.ability.listener.vicious;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.hive.bee.ability.vicious.ShootingSpike;
@@ -74,7 +74,7 @@ public class GamePlayerCollectShootingSpikeTokenListener {
             }
         }
 
-        ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_ABILITY_ACTIVATE, gamePlayer,
+        ModTransferManager.get().send(MessageChannel.HIVE_BEE_ABILITY_ACTIVATE, gamePlayer,
                 token.getName(),
                 tokenPosition,
                 directions

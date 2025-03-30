@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.hide;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.world.hidearea.HideArea;
 import dev.matswuuu.beeswarm.mod.service.hide.HideService;
 
@@ -32,7 +32,7 @@ public class HideAreaLoadListener implements MessageListener<HideArea> {
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.HIDE_AREAS_LOAD;
+        return MessageChannel.HIDE_AREAS_LOAD;
     }
 
     @Override

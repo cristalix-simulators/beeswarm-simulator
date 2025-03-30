@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.screen.blender;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
@@ -20,8 +20,6 @@ import ru.cristalix.enginex.event.element.ButtonActionEvent;
 import ru.cristalix.enginex.event.tick.PostTickEvent;
 import ru.cristalix.enginex.json.JsonContext;
 import ru.cristalix.i18n.I18n;
-
-import java.time.Duration;
 
 @Accessors(chain = true)
 @Setter
@@ -71,14 +69,14 @@ public class BlenderCraftScreen extends AnimatedGuiScreen<CarvedRectangle> {
         endButton.registerEvent(ButtonActionEvent.class, event -> {
             close();
             timeStarted = 0;
-            ModTransferManager.get().send(ModTransferChannel.BLENDER_END);
+            ModTransferManager.get().send(MessageChannel.BLENDER_END);
         });
         val speedButton = getElementById("speed-button", Button.class);
         val speedButtonX = ElementUtil.updateButtonSize(speedButton).getX();
         speedButton.registerEvent(ButtonActionEvent.class, event -> {
             close();
             timeStarted = 0;
-            ModTransferManager.get().send(ModTransferChannel.BLENDER_SPEED);
+            ModTransferManager.get().send(MessageChannel.BLENDER_SPEED);
         });
 
         getElementById("button-container").setSizeX(endButtonX + 28 + speedButtonX);

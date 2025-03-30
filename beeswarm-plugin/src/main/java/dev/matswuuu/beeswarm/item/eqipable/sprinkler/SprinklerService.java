@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.item.eqipable.sprinkler;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.world.construction.sprinkler.SprinklerConstruction;
 import dev.matswuuu.beeswarm.event.construction.ConstructionCreatedEvent;
 import dev.matswuuu.beeswarm.event.construction.ConstructionRemovedEvent;
@@ -35,7 +35,7 @@ public class SprinklerService {
                     ConstructionRemovedEvent.RemoveCause.CUSTOM).callEvent();
         }
 
-        ModTransferManager.get().sendAll(ModTransferChannel.PLACE_SPRINKLER,
+        ModTransferManager.get().sendAll(MessageChannel.PLACE_SPRINKLER,
                 sprinkler.getName(),
                 event.getField().getWorld(),
                 sprinklerLocation.getX(),

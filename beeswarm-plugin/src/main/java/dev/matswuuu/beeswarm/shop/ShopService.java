@@ -1,15 +1,15 @@
 package dev.matswuuu.beeswarm.shop;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
+import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
 import dev.matswuuu.beeswarm.item.ItemService;
-import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
 import dev.matswuuu.beeswarm.shop.configuration.product.Product;
 import dev.matswuuu.beeswarm.shop.configurer.ShopConfigurer;
+import dev.matswuuu.beeswarm.stat.Stative;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
@@ -67,7 +67,7 @@ public class ShopService {
                 .toList();
     }
 
-    @MessageHandler(ModTransferChannel.SHOP_BUY)
+    @MessageHandler(MessageChannel.SHOP_BUY)
     public void onUserBuyItem(@Sender User user, String shopName,
                               String itemName, long amount) {
         if (amount < 1) return;
@@ -119,12 +119,10 @@ public class ShopService {
         var itemName = event.getItemName();
         var userItems = user.getItems();
 
-        if (AbstractShopItem.class.isAssignableFrom(itemService.getItemClass(itemName)) &&
+        if (Stative.class.isAssignableFrom(itemService.getItemClass(itemName)) &&
                 userItems.containsKey(itemName)) {
-            var shopItem = (AbstractShopItem) userItems.get(itemName);
-            var previousItem = user.getEquipment().get(shopItem.getPart());
-
-            new UserEquipShopItemEvent<>(user, shopItem, previousItem).callEvent();
+            var shopItem = (Stative) userItems.get(itemName);
+            new StativeEquippedEvent<>(user, shopItem).callEvent();
             MessageUtil.sendMessage(user, "beeswarm.shop.playerquipeditem");
             return;
         }
@@ -146,9 +144,8 @@ public class ShopService {
         MessageUtil.sendMessage(user, I18N.BEESWARM_SUCCESS);
         log.info("{} bought {}:{}", user.getId(), itemName, amount);
 
-        if (purchasedItem instanceof AbstractShopItem shopItem) {
-            var previousItem = user.getEquipment().get(shopItem.getPart());
-            new UserEquipShopItemEvent<>(user, shopItem, previousItem).callEvent();
+        if (purchasedItem instanceof Stative shopItem) {
+            new StativeEquippedEvent<>(user, shopItem).callEvent();
         }
     }
 

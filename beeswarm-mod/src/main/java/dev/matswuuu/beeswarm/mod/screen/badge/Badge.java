@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.mod.screen.badge;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
+import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
@@ -58,11 +58,12 @@ public class Badge extends AbstractLayout<Badge> {
                 .setPos(new V3(0, -20))
                 .setOriginAndAlign(Relative.BOTTOM_LEFT);
 
-        completionText = new NumericText()
-                .setAutoSkip(150)
+        completionText = new Text();
+        completionText.setAutoSkip(150)
                 .setPos(new V3(14, -14))
                 .setColor(Palette.GREY_DARK.alpha(0.86))
-                .setOriginAndAlign(Relative.BOTTOM_LEFT);
+                .setOriginAndAlign(Relative.BOTTOM_LEFT)
+                .addFormatter(NumberTextFormatter.numberFormatter(completionText));
         rankText = new Text()
                 .setPos(new V3(-14, -14))
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT);

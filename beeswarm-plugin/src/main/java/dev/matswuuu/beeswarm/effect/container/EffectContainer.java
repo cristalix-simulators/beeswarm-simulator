@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.effect.container;
 
+import dev.matswuuu.beeswarm.stat.Stative;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -13,7 +14,7 @@ import java.util.Map;
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public class EffectContainer {
+public class EffectContainer implements Stative {
 
     String effectId;
     String localizedName;
@@ -57,6 +58,11 @@ public class EffectContainer {
 
     public boolean isEnded() {
         return System.currentTimeMillis() >= end;
+    }
+
+    @Override
+    public Map<String, Float> getStats() {
+        return buffs;
     }
 
     public static abstract class EffectContainerBuilder<C extends EffectContainer, B extends EffectContainerBuilder<C, B>> {

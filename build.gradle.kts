@@ -16,7 +16,7 @@ fun getValue(key: String) : String {
 
 allprojects {
     group = "dev.matswuuu.beeswarm"
-    version = "2.0.0"
+    version = "2.0.1"
 
     apply {
         plugin("java")

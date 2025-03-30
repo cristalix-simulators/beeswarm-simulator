@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.service.hud.bar;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.element.hud.top.TopBar;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -26,7 +26,7 @@ public class TopBarService implements Manager {
 
     double pollen;
     double honey;
-    double capacity;
+    double capacity = 1;
 
     double lastHoney = -1;
     double lastPollen = -1;
@@ -34,7 +34,7 @@ public class TopBarService implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
-                ModTransferChannel.OVERLAY_TOP_BAR_UPDATE,
+                MessageChannel.OVERLAY_TOP_BAR_UPDATE,
                 this::update
         );
     }
@@ -61,10 +61,10 @@ public class TopBarService implements Manager {
         val text = pollen > lastPollen && lastPollen != -1 ?
                 I18n.of(I18N.BEESWARM_OVERLAY_TOP_BAR_POLLEN_PER_SECOND, pollen, capacity, pollen - lastPollen) :
                 I18n.of(I18N.BEESWARM_OVERLAY_TOP_BAR_POLLEN, pollen, capacity);
-        topBar.getPollenBar()
+        val pollenBar = topBar.getPollenBar()
                 .setProgress(pollen / capacity)
-                .setText(text)
-                .getBar().setColor(pollen >= capacity ? Palette.RED_LIGHT_62 : Palette.BLUE_LIGHT_62);;
+                .setText(text);
+        pollenBar.getBar().setColor(pollen >= capacity ? Palette.RED_LIGHT_62 : Palette.BLUE_LIGHT_62);;
         lastPollen = pollen;
     }
 

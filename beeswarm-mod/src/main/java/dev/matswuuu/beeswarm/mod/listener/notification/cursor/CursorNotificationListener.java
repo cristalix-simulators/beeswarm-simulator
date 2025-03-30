@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.listener.notification.cursor;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.service.hud.notification.cursor.CursorNotificationService;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -29,7 +29,7 @@ public class CursorNotificationListener implements MessageListener<AdvancedByteB
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.SEND_CURSOR_MESSAGE;
+        return MessageChannel.SEND_CURSOR_MESSAGE;
     }
 
     @Override

@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.screen.glossary.page.bee;
 
-import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
+import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -40,9 +40,10 @@ public class CharacteristicLayout extends VerticalLayout {
         val keyText = new Text(key)
                 .setColor(Palette2.TEXT_GRAY.alpha(0.86))
                 .setOriginAndAlign(Relative.LEFT);
-        val valueText = new NumericText(String.valueOf(value))
-                .setColor(Palette.GREEN_DARK_62)
-                .setOriginAndAlign(Relative.RIGHT);
+        val valueText = new Text(String.valueOf(value));
+        valueText.setColor(Palette.GREEN_DARK_62)
+                .setOriginAndAlign(Relative.RIGHT)
+                .addFormatter(NumberTextFormatter.numberFormatter(valueText));
         return new Container()
                 .setSize(new V3(372, keyText.getSize().getY()))
                 .addChild(keyText, valueText);

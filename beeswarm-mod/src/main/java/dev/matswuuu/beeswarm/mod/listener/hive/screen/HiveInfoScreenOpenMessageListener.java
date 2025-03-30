@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.hive.screen;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
 import dev.matswuuu.beeswarm.mod.element.screen.hive.HiveInfoScreen;
 import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeData;
@@ -31,7 +31,7 @@ public class HiveInfoScreenOpenMessageListener
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.HIVE_INFO_SCREEN_OPEN;
+        return MessageChannel.HIVE_INFO_SCREEN_OPEN;
     }
 
     @Override

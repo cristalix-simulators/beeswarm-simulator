@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.shop;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
 import dev.matswuuu.beeswarm.amulet.service.AmuletService;
@@ -32,7 +32,7 @@ public class AmuletShopManager {
         var userLimitedItems = user.getLimitedItemsPurchased();
         var itemName = itemData.getItemName();
 
-        ModTransferManager.get().send(ModTransferChannel.SMALL_SHOP_LOAD, user,
+        ModTransferManager.get().send(MessageChannel.SMALL_SHOP_LOAD, user,
                 shop.getName(),
                 itemName,
                 itemData.getHoneyPrice(),

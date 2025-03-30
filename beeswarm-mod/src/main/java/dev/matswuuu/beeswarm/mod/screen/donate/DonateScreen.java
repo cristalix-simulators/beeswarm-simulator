@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.donate;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.mod.element.screen.BindGuiScreen;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
@@ -65,7 +65,7 @@ public class DonateScreen extends BindGuiScreen<CarvedRectangle> {
                         element.getLocalizedName(), NumberFormatter.formatNumber(element.getAmount()));
                 confirmationModal.open(localizedName, () -> {
                     close();
-                    ModTransferManager.get().send(ModTransferChannel.DONATE_BUY,
+                    ModTransferManager.get().send(MessageChannel.DONATE_BUY,
                             element.getName(), element.getAmount());
                 });
             });

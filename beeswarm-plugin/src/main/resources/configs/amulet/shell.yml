@@ -31,16 +31,16 @@ beeswarm:
       upgradeItems:
         - stardust: 5
         - stardust: 10
-          gumdorps: 5
+          gumdrops: 5
         - stardust: 20
-          gumdorps: 10
+          gumdrops: 10
           royal-jelly: 5
         - stardust: 25
-          gumdorps: 15
+          gumdrops: 15
           slime: 1
           royal-jelly: 10
         - stardust: 30
-          gumdorps: 20
+          gumdrops: 20
           slime: 2
           royal-jelly: 15
 

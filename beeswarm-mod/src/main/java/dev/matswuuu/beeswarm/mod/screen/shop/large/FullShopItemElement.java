@@ -5,25 +5,18 @@ import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.element.layout.SizedHorizontalLayout;
 import dev.matswuuu.beeswarm.mod.element.layout.SizedVerticalLayout;
 import dev.matswuuu.beeswarm.mod.element.shop.ItemElement;
-import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.BuyItemEvent;
 import dev.matswuuu.beeswarm.mod.screen.shop.AbstractItemElement;
-import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
-import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
+import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.event.HoverEvent;
 import ru.cristalix.enginex.event.element.ButtonActionEvent;
-import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Color;
-import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
-import ru.cristalix.i18n.I18n;
 
 import java.util.*;
 
@@ -63,8 +56,9 @@ public class FullShopItemElement extends AbstractItemElement {
                     .setSpacing(8);
 
             for (val stat : stats) {
-                val textElement = new NumericText(stat.getI18n())
-                        .setAutoSkip(330);
+                val textElement = new Text(stat.getI18n());
+                textElement.setAutoSkip(330)
+                        .addFormatter(NumberTextFormatter.numberFormatter(textElement));
                 statsLayout.addChild(textElement);
             }
 
@@ -130,21 +124,6 @@ public class FullShopItemElement extends AbstractItemElement {
         addChild(nameLayout, block);
 
         nameLayout.setSizeX(block.getSize().getX());
-    }
-
-    @Override
-    public void setCanPurchase(Set<String> missingItems,
-                               boolean isEnoughHoney) {
-        super.setCanPurchase(missingItems, isEnoughHoney);
-
-        if (honeyPrice > 0) {
-            buyButton.setText(I18n.of(I18N.BEESWARM_SHOP_BUTTON_BUY_FOR,
-                    NumberFormatter.formatNumber(honeyPrice)));
-        }
-
-        val text = buyButton.getTextElement();
-        val x = Math.min(202, 32 + text.getSize().getX());
-        buyButton.setSize(new V3(x, 38 + (text.getLines().length - 1) * 12));
     }
 
 }

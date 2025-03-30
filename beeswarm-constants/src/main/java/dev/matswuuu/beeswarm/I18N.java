@@ -597,6 +597,13 @@ public class I18N {
     public final String BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_UPGRADE = "beeswarm.element.screen.amulet.upgrade.upgrade";
     public final String BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_ITEMS_FOR_UPGRADE = "beeswarm.element.screen.amulet.upgrade.items-for-upgrade";
     public final String BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_TITLE = "beeswarm.element.screen.amulet.upgrade.title";
+    public final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BACK = "beeswarm.element.screen.hive.slot.modal.bee-level-up.back";
+    public final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_CONFIRM = "beeswarm.element.screen.hive.slot.modal.bee-level-up.confirm";
+    public final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_AMOUNT_INPUT = "beeswarm.element.screen.hive.slot.modal.bee-level-up.amount-input";
+    public final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BEE_GIFTED_CHANCE = "beeswarm.element.screen.hive.slot.modal.bee-level-up.bee-gifted-chance";
+    public final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BEE_BOND_UP = "beeswarm.element.screen.hive.slot.modal.bee-level-up.bee-bond-up";
+    public final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BEE_LEVEL_UP = "beeswarm.element.screen.hive.slot.modal.bee-level-up.bee-level-up";
+    public final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_AMOUNT_SELECTED = "beeswarm.element.screen.hive.slot.modal.bee-level-up.amount-selected";
     public final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_OPEN_IN_GLOSSARY = "beeswarm.element.screen.hive.slot.open-in-glossary";
     public final String BEESWARM_ELEMENT_SCREEN_HIVE_INFO_OPEN_IN_GLOSSARY = "beeswarm.element.screen.hive.info.open-in-glossary";
     public final String BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_AVERAGE_LEVEL = "beeswarm.element.screen.hive.info.description.average-level";

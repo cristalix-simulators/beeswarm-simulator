@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.listener.hive.slot;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
 import dev.matswuuu.beeswarm.guide.GuideService;
 import dev.matswuuu.beeswarm.packet.hive.slot.item.GamePlayerHiveSlotItemUsePaket;
@@ -20,7 +20,7 @@ public class GamePlayerHiveSlotItemUsePacketListener implements MessageListener<
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.HIVE_SLOT_ITEM_USE;
+        return MessageChannel.HIVE_SLOT_ITEM_USE;
     }
 
     @Override
@@ -33,6 +33,7 @@ public class GamePlayerHiveSlotItemUsePacketListener implements MessageListener<
 
         if (user.getGuideState().getCurrentNpc() == 1)
             guideService.start(user, 2);
+
         new UserUseSlotItemEvent<>(
                 user,
                 item,

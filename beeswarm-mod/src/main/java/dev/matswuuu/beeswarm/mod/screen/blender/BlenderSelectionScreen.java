@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.screen.blender;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.element.modal.AmountModal;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.element.shop.ItemElement;
@@ -56,7 +56,7 @@ public class BlenderSelectionScreen extends AnimatedGuiScreen<CarvedRectangle> {
                 .setValue(String.format(I18NPattern.ITEM_DESCRIPTION_PATTERN, itemName));
         getElementById("craft-button").registerEvent(MouseLeftReleaseEvent.class, event -> {
             close();
-            ModTransferManager.get().send(ModTransferChannel.BLENDER_CRAFT_START, itemName, amount);
+            ModTransferManager.get().send(MessageChannel.BLENDER_CRAFT_START, itemName, amount);
         });
 
         val itemLayout = getElementById("item-layout", HorizontalLayout.class);

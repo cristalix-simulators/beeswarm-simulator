@@ -70,17 +70,8 @@ public class PreviewShopItemElement extends SizedVerticalLayout {
         addChild(nameLayout, itemImage);
     }
 
-    /**
-     * @apiNote Ну, может быть, когда-нибудь, в далеком будущем текст
-     * избавится от солей и будет нормально работать. Но пока,
-     * на момент 2025 года 22 марта 4 утра по ВДК и версии
-     * Enginex (4.9.3) все херово, поэтому костыль
-     * @return Какой должен быть текст при включенном upper case, bold, auto skip
-     */
     public String getLocalizedName() {
-        val i18n = String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, name);
-        val formatted = Enginex.getClientApi().languageManager().getCurrentLocale().formatMessage(i18n);
-        return Arrays.stream(formatted.split(" ")).map(s -> "§l" + s).collect(Collectors.joining(" "));
+        return String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, name);
     }
 
     public boolean isFullLoaded() {

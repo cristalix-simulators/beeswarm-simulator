@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.construction.sprinkler;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.service.construction.sprinkler.SprinklerService;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -26,7 +26,7 @@ public class SprinklerDestroyMessageListener implements MessageListener<Advanced
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.DESTROY_SPRINKLER;
+        return MessageChannel.DESTROY_SPRINKLER;
     }
 
     @Override

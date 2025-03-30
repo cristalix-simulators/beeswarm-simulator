@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.util.TimeUtil;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
+import ru.cristalix.enginex.element.VerticalLayout;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.event.tick.PreTransformEvent;
 import ru.cristalix.enginex.util.Relative;
@@ -21,7 +22,7 @@ import lombok.val;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class RespawnText extends CarvedRectangle {
+public class RespawnText extends VerticalLayout {
 
     String mobId;
     String world;
@@ -36,16 +37,14 @@ public class RespawnText extends CarvedRectangle {
         this.world = world;
         this.respawnCooldown = respawnCooldown;
 
-        setCarveSize(0.5);
-        setOrigin(0.5, 0.5, 0.5);
-        setSize(30, 3, 0);
+        setInset(14);
+        setScale(0.24);
+        setOutline(16.65);
         setColor(Palette.WORLD_GREY);
-        setPos(0, 110, 0);
+        setOrigin(0.5, 0.5, 0.5);
         setWorldRenderDistance(16);
-        setScale(1.8);
 
         val text = new Text()
-                .setScale(0.16)
                 .setPos(4, 0, -0.02)
                 .setOriginAndAlign(Relative.CENTER);
         addChild(text);
@@ -57,8 +56,9 @@ public class RespawnText extends CarvedRectangle {
                     renderViewEntity.getPrevRotationYaw()
             );
 
-            if (Enginex.getGameSettings().isPlayerInThirdPersonView())
+            if (Enginex.getGameSettings().isPlayerInThirdPersonView()) {
                 rotation.add(0, 180, 0).multiply(-1, 1, 1);
+            }
 
             setRotation(new V3(rotation));
         });
@@ -77,7 +77,7 @@ public class RespawnText extends CarvedRectangle {
             text.setValue(stringTimeLeft);
 
             val textSize = text.getSize();
-            setSize(new V3(textSize.getX() + 8, textSize.getY() + 8, 0).multiply(0.16));
+//            setSize(new V3(textSize.getX() + 8, textSize.getY() + 8, 0).multiply(0.16));
             setRenderSize(new V3(size.getX(), size.getY(), size.getX()));
         });
     }

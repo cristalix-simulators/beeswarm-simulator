@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.screen.quest;
 
-import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
+import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -25,16 +25,18 @@ public class QuestRequirement extends AbstractLayout<QuestRequirement> {
         this.required = required;
         this.key = key;
 
-        requirementText = new NumericText(requirement)
-                .setAutoSkip(422)
+        requirementText = new Text(requirement);
+        requirementText.setAutoSkip(422)
                 .setPos(new V3(14, -54))
                 .setColor(Palette.GREY_DARK.alpha(0.86))
-                .setOriginAndAlign(Relative.BOTTOM_LEFT);
+                .setOriginAndAlign(Relative.BOTTOM_LEFT)
+                .addFormatter(NumberTextFormatter.numberFormatter(requirementText));
 
-        completionText = new NumericText()
-                .setPos(new V3(0, 24))
+        completionText = new Text();
+        completionText.setPos(new V3(0, 24))
                 .setColor(Palette.GREY_DARK.alpha(0.86))
-                .setOriginAndAlign(Relative.BOTTOM_LEFT);
+                .setOriginAndAlign(Relative.BOTTOM_LEFT)
+                .addFormatter(NumberTextFormatter.numberFormatter(completionText));
 
         progressBar = new ProgressBar()
                 .setCarveSize(2)

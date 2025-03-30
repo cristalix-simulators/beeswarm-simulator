@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.field.sprout;
 import com.google.gson.JsonObject;
 import com.google.gson.reflect.TypeToken;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.world.construction.sprout.SproutConstruction;
 import dev.matswuuu.beeswarm.event.construction.ConstructionCreatedEvent;
 import dev.matswuuu.beeswarm.event.construction.ConstructionRemovedEvent;
@@ -130,12 +130,12 @@ public class SproutService {
                 ConstructionRemovedEvent.RemoveCause.CUSTOM).callEvent();
         field.setSprout(null);
         Wada.get().getWorldTextModule().removeTextGlobal(sprout.getWorldText());
-        ModTransferManager.get().sendAll(ModTransferChannel.SPROUT_REMOVE, field.getName());
+        ModTransferManager.get().sendAll(MessageChannel.SPROUT_REMOVE, field.getName());
     }
 
     public void sendInfo(Player player, Field field) {
         var sprout = field.getSprout();
-        ModTransferManager.get().send(ModTransferChannel.SPROUT_SPAWN, player,
+        ModTransferManager.get().send(MessageChannel.SPROUT_SPAWN, player,
                 field.getName(),
                 field.getWorld(),
                 sprout.getWorldText().getUuid(),

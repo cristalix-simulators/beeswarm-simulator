@@ -1,6 +1,6 @@
-package dev.matswuuu.beeswarm.mod.listener.amulet.upgrade;
+package dev.matswuuu.beeswarm.mod.amulet.listener.upgrade;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
 import dev.matswuuu.beeswarm.mod.amulet.element.upgrade.UpgradeAmuletScreen;
 import dev.matswuuu.beeswarm.mod.amulet.service.AmuletService;
@@ -53,7 +53,7 @@ public class AmuletUpgradeScreenUpdateMessageListener
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.AMULET_UPGRADE_SCREEN_UPDATE;
+        return MessageChannel.AMULET_UPGRADE_SCREEN_UPDATE;
     }
 
     @Override

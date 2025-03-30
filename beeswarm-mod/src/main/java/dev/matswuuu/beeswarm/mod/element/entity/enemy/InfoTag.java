@@ -2,8 +2,7 @@ package dev.matswuuu.beeswarm.mod.element.entity.enemy;
 
 import dev.matswuuu.beeswarm.NBTKey;
 import dev.matswuuu.beeswarm.mod.data.entity.ClientEntity;
-import dev.matswuuu.beeswarm.mod.element.progressbar.NumericProgressBar;
-import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
+import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import dev.xdark.clientapi.entity.EntityLivingBase;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -30,16 +29,17 @@ public class InfoTag extends VerticalLayout {
         this.clientEntity = clientEntity;
 
         healthBar.setChangeSpeed(1)
-                .setScale(1 / 0.16)
                 .setCarveSize(0.5)
+                .setScale(6)
                 .setSize(new V3(30, 3))
                 .setColor(Palette.WORLD_GREY)
                 .setOriginAndAlign(Relative.CENTER);
         healthBar.getBar()
                 .setPosZ(-0.01);
-        healthBar.getTextElement()
-                .setScale(0.16)
-                .setPosZ(-0.016);
+        val barTextElement = healthBar.getTextElement();
+        barTextElement.setScale(0.16)
+                .setPosZ(-0.016)
+                .addFormatter(NumberTextFormatter.numberFormatter(barTextElement));
 
         textElement.setPosZ(-0.016)
                 .setOriginAndAlign(Relative.CENTER);
@@ -84,8 +84,7 @@ public class InfoTag extends VerticalLayout {
 
             val color = Palette.RED.progressTo(Palette.GREEN, healthBar.getRenderProgress());
             healthBar.getBar().setColor(color.setAlpha(1));
-//            healthBar.getTextElement().setValue(String.format("num(%s)/num(%s)", health, maxHealth));
-            healthBar.getTextElement().setValue(String.format("%s/%s", NumberFormatter.formatNumber(health), NumberFormatter.formatNumber(maxHealth)));
+            healthBar.getTextElement().setValue(String.format("num(%s)/num(%s)", health, maxHealth));
 
             val barSize = maxHealth > 1_000_000 ?
                     Math.min(maxHealth / 50D, 1.35) : Math.min(maxHealth / 20D, 1);

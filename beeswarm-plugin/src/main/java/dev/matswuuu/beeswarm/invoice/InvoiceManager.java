@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.invoice;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
@@ -27,7 +27,7 @@ public class InvoiceManager {
     Map<String, InvoiceElement> invoiceElements;
 
     public void loadScreen(User user) {
-        ModTransferManager.get().send(ModTransferChannel.DONATE_SCREEN_LOAD, user, invoiceGroups);
+        ModTransferManager.get().send(MessageChannel.DONATE_SCREEN_LOAD, user, invoiceGroups);
         openDonateScreen(user);
     }
 
@@ -40,15 +40,16 @@ public class InvoiceManager {
             var limitedItemsPurchased = user.getLimitedItemsPurchased();
             for (var group : invoiceGroups) {
                 for (var element : group.elements()) {
-                    var name = element.name();
-                    if (!limitedItemsPurchased.containsKey(name)) continue;
+                    var name = element.getName();
+                    var limit = element.getLimit();
+                    if (limitedItemsPurchased.getOrDefault(name, 0L) < limit || limit == 0) continue;
 
                     var purchased = limitedItemsPurchased.containsKey(name);
                     map.put(name, purchased);
                 }
             }
 
-            ModTransferManager.get().send(ModTransferChannel.DONATE_SCREEN_OPEN, user,
+            ModTransferManager.get().send(MessageChannel.DONATE_SCREEN_OPEN, user,
                     balanceData.getCrystals() + balanceData.getCoins(), discount, map);
         });
     }

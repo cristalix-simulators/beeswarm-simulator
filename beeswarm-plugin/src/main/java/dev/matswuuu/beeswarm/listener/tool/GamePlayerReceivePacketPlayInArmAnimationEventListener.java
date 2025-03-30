@@ -29,7 +29,7 @@ public class GamePlayerReceivePacketPlayInArmAnimationEventListener {
     public void onEvent(AsyncGamePlayerReceivePacketEvent<PacketPlayInArmAnimation> event) {
         var user = GamePlayerUtil.getGamePlayer(event.getPlayer());
         var tool = (Tool) user.getEquipment().get(Equipment.TOOL);
-        var cooldown = tool.getCooldown();
+        var cooldown = tool.getCooldown().toMillis();
         cooldownService.cacheExecute(user, ID,
                 () -> toolManager.dig(user), cooldown, TimeUnit.MILLISECONDS);
     }

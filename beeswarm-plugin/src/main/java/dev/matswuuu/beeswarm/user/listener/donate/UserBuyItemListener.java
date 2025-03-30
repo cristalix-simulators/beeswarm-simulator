@@ -19,10 +19,10 @@ public class UserBuyItemListener {
     @GenericEventHandler
     public void onUserDonate(GamePlayerDonateEvent event) {
         var element = event.getElement();
-        if (element.category() != TransactionCategory.GAME_ITEM) return;
+        if (element.getCategory() != TransactionCategory.GAME_ITEM) return;
 
         userRepository.changeItemAmount(event.getGamePlayer(),
-                element.name(), event.getAmount());
+                element.getName(), event.getAmount());
 
     }
 

@@ -13,7 +13,6 @@ import net.minecraft.server.v1_12_R1.PacketPlayOutCustomPayload;
 import net.minecraft.server.v1_12_R1.World;
 import org.bukkit.Bukkit;
 import org.spigotmc.SpigotConfig;
-import ru.cristalix.core.realm.IRealmService;
 
 @SprukkitApplication(BeeSwarmApplication.class)
 public class BeeSwarmPlugin extends AbstractSpringPlugin {
@@ -32,6 +31,7 @@ public class BeeSwarmPlugin extends AbstractSpringPlugin {
         World.DISABLE_BLOCK_PHYSICS = true;
         DefaultChunkData.chunkLight = new FixedChunkLight((byte) -1);
         DefaultChunkData.biome = new EmptyChunkBiome();
+
         super.onEnable();
     }
 

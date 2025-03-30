@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.amulet.element.history;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
 import dev.matswuuu.beeswarm.mod.element.carved.button.DonateButton;
 import dev.matswuuu.beeswarm.mod.event.element.donate.DonateConfirmEvent;
@@ -29,7 +29,7 @@ public class RestorableAmuletElement extends VerticalLayout {
                 .setConfirmationText(I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_AMULET_HISTORY_MODAL_CONFIRMATION, amulet.getLocalizedName()))
                 .setSizeX(92);
         restoreButton.registerEvent(DonateConfirmEvent.class, event -> {
-            ModTransferManager.get().send(ModTransferChannel.AMULET_RESTORE, index);
+            ModTransferManager.get().send(MessageChannel.AMULET_RESTORE, index);
             Enginex.getCurrentScreen().close();
         });
 

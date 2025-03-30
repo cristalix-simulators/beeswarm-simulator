@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.amulet.listener.equip;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.packet.amulet.GamePlayerDeclineAmuletPacket;
 import dev.matswuuu.beeswarm.amulet.service.AmuletService;
 import dev.matswuuu.sprukkit.message.listener.MessageListener;
@@ -18,7 +18,7 @@ public class GamePlayerDeclineAmuletPacketListener implements MessageListener<Ga
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.NEW_AMULET_DECLINE;
+        return MessageChannel.NEW_AMULET_DECLINE;
     }
 
     @Override

@@ -1,13 +1,12 @@
 package dev.matswuuu.beeswarm.mod.element.shop;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.mod.element.text.NumericText;
+import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.element.VerticalLayout;
@@ -29,7 +28,8 @@ public class ItemElement extends VerticalLayout {
     public ItemElement(String itemName, long amount) {
         this.itemName = itemName;
 
-        text = new NumericText();
+        text = new Text();
+        text.addFormatter(NumberTextFormatter.numberFormatter(text));
         updateAmount(amount);
         val image = new Image(itemName)
                 .setSize(new V3(42, 42));

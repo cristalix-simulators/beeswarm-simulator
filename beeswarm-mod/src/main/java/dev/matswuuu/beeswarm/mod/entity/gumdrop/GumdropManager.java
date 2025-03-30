@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.entity.gumdrop;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.item.Gumdrop;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
@@ -64,7 +64,7 @@ public class GumdropManager implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerCollectionChannel(
-                ModTransferChannel.ITEM_GUMDROP_SPAWN,
+                MessageChannel.ITEM_GUMDROP_SPAWN,
                 V3.class, this::spawn
         );
     }

@@ -1,12 +1,11 @@
 package dev.matswuuu.beeswarm.shop;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
 import dev.matswuuu.beeswarm.event.user.shop.UserRequestShopItemUpdateEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
 import dev.matswuuu.beeswarm.item.ItemName;
-import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.shop.configuration.vending.ticket.TicketVendingShop;
@@ -31,7 +30,7 @@ public class TicketVendingShopManager {
 
         var shop = event.getShop();
         var gamePlayer = event.getGamePlayer();
-        ModTransferManager.get().send(ModTransferChannel.TICKET_SHOP_LOAD, gamePlayer,
+        ModTransferManager.get().send(MessageChannel.TICKET_SHOP_LOAD, gamePlayer,
                 shop.getName(),
                 shop.getStart(),
                 shop.getStep(),
@@ -46,7 +45,7 @@ public class TicketVendingShopManager {
         var gamePlayer = event.getGamePlayer();
         var shop = event.getShop();
 
-        ModTransferManager.get().send(ModTransferChannel.TICKET_SHOP_UPDATE_ITEM, gamePlayer,
+        ModTransferManager.get().send(MessageChannel.TICKET_SHOP_UPDATE_ITEM, gamePlayer,
             shop.getName(),
             gamePlayer.getLimitedItemsPurchased().getOrDefault(ItemName.TICKET, 0L)
         );

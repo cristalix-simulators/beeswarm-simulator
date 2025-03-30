@@ -1,11 +1,11 @@
 package dev.matswuuu.beeswarm.effect;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.effect.container.EffectContainer;
 import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
 import dev.matswuuu.beeswarm.effect.container.StackableEffectContainer;
-import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectEndEvent;
-import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
+import dev.matswuuu.beeswarm.event.effect.EffectEndEvent;
+import dev.matswuuu.beeswarm.event.effect.EffectStartEvent;
 import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
@@ -33,7 +33,7 @@ public class UserEffectListener {
         var userEffects = user.getEffects();
         userEffects.entrySet().removeIf(e -> e.getValue().isEnded());
         for (var effect : userEffects.values())
-            new UserEffectStartEvent<>(user, effect).setGamePlayerInitialize(true).callEvent();
+            new EffectStartEvent<>(user, effect).setGamePlayerInitialize(true).callEvent();
     }
 
     private Collection<EffectContainer> getSimilarContainers(User user, String texture) {
@@ -52,12 +52,15 @@ public class UserEffectListener {
         var buffs = new HashMap<String, Float>();
 
         for (var container : containerList) {
-            for (var e : container.getBuffs().entrySet())
+            for (var e : container.getBuffs().entrySet()) {
                 buffs.merge(e.getKey(), e.getValue(), Float::sum);
+            }
 
-            if (container instanceof FieldEffectContainer fieldContainer)
-                for (var e : fieldContainer.getFieldBuffs().entrySet())
+            if (container instanceof FieldEffectContainer fieldContainer) {
+                for (var e : fieldContainer.getFieldBuffs().entrySet()) {
                     buffs.merge(e.getKey(), e.getValue(), Float::sum);
+                }
+            }
         }
 
         return buffs;
@@ -84,29 +87,29 @@ public class UserEffectListener {
     }
 
     @GenericEventHandler(priority = EventPriority.MONITOR)
-    public void onUserEffectStart(UserEffectStartEvent<?> event) {
+    public void onUserEffectStart(EffectStartEvent<EffectContainer> event) {
         var user = event.getGamePlayer();
-        var container = event.getEffect();
+        var container = event.getStative();
 
         user.getEffects().put(container.getEffectId(), container);
-        updateEffect(user, container, ModTransferChannel.EFFECT_ADD);
+        updateEffect(user, container, MessageChannel.EFFECT_ADD);
     }
 
     @GenericEventHandler(priority = EventPriority.HIGHEST)
-    public void onUserEffectEnd(UserEffectEndEvent<?> event) {
+    public void onUserEffectEnd(EffectEndEvent<EffectContainer> event) {
         var user = event.getGamePlayer();
-        var container = event.getEffect();
+        var container = event.getStative();
 
         user.getEffects().remove(container);
-        updateEffect(user, container, ModTransferChannel.EFFECT_REMOVE);
+        updateEffect(user, container, MessageChannel.EFFECT_REMOVE);
     }
 
     @GenericEventHandler
-    public void onUserStackableEffectStart(UserEffectStartEvent<StackableEffectContainer> event) {
+    public void onUserStackableEffectStart(EffectStartEvent<StackableEffectContainer> event) {
         if (event.isGamePlayerInitialize()) return;
 
         var user = event.getGamePlayer();
-        var container = event.getEffect();
+        var container = event.getStative();
         var effects = user.getEffects().get(container.getEffectId());
         var maxAmount = container.getMaxAmount();
 
@@ -119,7 +122,7 @@ public class UserEffectListener {
                 similarContainer.resetTime();
 
             getImminentContainer(similarContainers).ifPresent(imminent ->
-                    ModTransferManager.get().send(ModTransferChannel.EFFECT_UPDATE, user,
+                    ModTransferManager.get().send(MessageChannel.EFFECT_UPDATE, user,
                             texture,
                             imminent.getStart(),
                             imminent.getDuration()

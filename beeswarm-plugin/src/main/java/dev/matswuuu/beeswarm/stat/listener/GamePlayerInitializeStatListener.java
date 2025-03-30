@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.stat.listener;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.stat.data.CountableStat;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -42,7 +42,7 @@ public class GamePlayerInitializeStatListener {
                     value instanceof CountableStat);
         }
 
-        ModTransferManager.get().send(ModTransferChannel.STATS_LOAD, gamePlayer, args.toArray());
+        ModTransferManager.get().send(MessageChannel.STATS_LOAD, gamePlayer, args.toArray());
     }
 
 }

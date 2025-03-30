@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.field;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.field.Field;
 import dev.matswuuu.beeswarm.mod.service.field.FieldService;
 
@@ -28,7 +28,7 @@ public class FieldLoadMessageListener implements MessageListener<Field> {
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.FIELDS_LOAD;
+        return MessageChannel.FIELDS_LOAD;
     }
 
     @Override

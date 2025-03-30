@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.item.eqipable.tool;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.event.tool.ToolDigEvent;
-import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.stat.StatName;
@@ -51,14 +51,11 @@ public class ToolManager {
     }
 
     @GenericEventHandler
-    public void onUserEquipShopItem(UserEquipShopItemEvent<Tool> event) {
+    public void onUserEquipShopItem(StativeEquippedEvent<Tool> event) {
         var user = event.getGamePlayer();
-        var item = event.getPreviousItem();
-        if (item != null && user.getEquipment().containsKey(item.getPart()))
-            StatUtil.merge(user, item.getBuffs(), -1);
-
+        var tool = event.getStative();
         ModTransferManager.get().send(
-                ModTransferChannel.TOOL_COOLDOWN_UPDATE, user, event.getCurrentItem().getCooldown());
+                MessageChannel.TOOL_COOLDOWN_UPDATE, user, tool.getCooldown().toMillis());
     }
 
 }

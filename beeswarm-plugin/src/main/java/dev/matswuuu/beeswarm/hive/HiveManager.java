@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.hive;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeHiveHandler;
 import dev.matswuuu.beeswarm.message.MessageUtil;
@@ -61,7 +61,7 @@ public class HiveManager {
         user.setConverting(state);
         var handler = beeEntityController.getHandler(BeeHiveHandler.class);
         handler.setConverting(player.getUniqueId(), state);
-        ModTransferManager.get().send(ModTransferChannel.HIVE_CONVERT, user, state);
+        ModTransferManager.get().send(MessageChannel.HIVE_CONVERT, user, state);
     }
 
 }

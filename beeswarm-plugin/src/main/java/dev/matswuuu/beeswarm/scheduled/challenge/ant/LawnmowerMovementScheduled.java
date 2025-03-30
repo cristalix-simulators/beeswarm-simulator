@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.concurrent.TimeUnit;
 
-import static dev.matswuuu.beeswarm.ModTransferChannel.ANT_CHALLENGE_LAWNMOWER_PATH;
+import static dev.matswuuu.beeswarm.MessageChannel.ANT_CHALLENGE_LAWNMOWER_PATH;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

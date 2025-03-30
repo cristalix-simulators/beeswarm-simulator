@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.amulet.service;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.amulet.configuration.AmuletDefinition;
 import dev.matswuuu.beeswarm.amulet.configuration.AmuletProperties;
 import dev.matswuuu.beeswarm.amulet.data.Amulet;
@@ -18,7 +18,6 @@ import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.entity.Player;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Service;
 
@@ -74,8 +73,8 @@ public class AmuletService {
             new StativeUnequippedEvent(gamePlayer, oldAmulet).callEvent();
         }
 
-        new StativeEquippedEvent(gamePlayer, amulet).callEvent();
-        ModTransferManager.get().send(ModTransferChannel.AMULET_EQUIP, gamePlayer, amulet);
+        new StativeEquippedEvent<>(gamePlayer, amulet).callEvent();
+        ModTransferManager.get().send(MessageChannel.AMULET_EQUIP, gamePlayer, amulet);
     }
 
     public void giveAmulet(User gamePlayer, Amulet amulet) {
@@ -87,7 +86,7 @@ public class AmuletService {
         if (amuletMap.containsKey(type)) {
             var lastAmulet = amuletMap.get(type);
             unconfirmedCache.put(gamePlayer.getId(), amulet);
-            ModTransferManager.get().send(ModTransferChannel.AMULET_CONFIRMATION_SCREEN_OPEN, gamePlayer,
+            ModTransferManager.get().send(MessageChannel.AMULET_CONFIRMATION_SCREEN_OPEN, gamePlayer,
                     lastAmulet.getName(),
                     statService.getStats(lastAmulet.getStats()),
                     amulet.getName(),

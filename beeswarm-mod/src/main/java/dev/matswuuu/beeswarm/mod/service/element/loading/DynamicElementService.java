@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.mod.service.element.loading;
 import dev.matswuuu.beeswarm.mod.element.loading.LoadingElement;
 import dev.matswuuu.beeswarm.mod.element.loading.UpdatingElement;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
+import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -14,10 +15,14 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class DynamicElementService {
 
-    Map<String, LoadingElement<?>> loadingElements = new HashMap<>();
+    Map<String, LoadingElement> loadingElements = new HashMap<>();
     Map<String, UpdatingElement<?>> updatingElements = new HashMap<>();
 
-    public void addLoadingElement(LoadingElement<?> loadingElement) {
+    public static DynamicElementService get() {
+        return BeanInjector.getInstance().get(DynamicElementService.class);
+    }
+
+    public void addLoadingElement(LoadingElement loadingElement) {
         loadingElements.put(loadingElement.getUniqueId(), loadingElement);
     }
 
@@ -26,15 +31,15 @@ public class DynamicElementService {
     }
 
     @SuppressWarnings("unchecked")
-    public <T> void onLoad(String id, T value) {
-        val element = (LoadingElement<T>) loadingElements.remove(id);
-        if (element != null) element.onLoad(value);
+    public <T extends LoadingElement> T getLoadingElement(String id) {
+        return (T) loadingElements.remove(id);
     }
 
     @SuppressWarnings("unchecked")
-    public <T> void onUpdate(String id, T value) {
+    public <T> UpdatingElement<T> onUpdate(String id, T value) {
         val element = (UpdatingElement<T>) updatingElements.get(id);
         element.onUpdate(value);
+        return element;
     }
 
     public void removeUpdatingElement(String id) {

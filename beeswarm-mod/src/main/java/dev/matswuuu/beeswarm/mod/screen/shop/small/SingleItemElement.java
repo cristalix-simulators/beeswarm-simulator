@@ -4,11 +4,10 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.element.layout.SizedVerticalLayout;
 import dev.matswuuu.beeswarm.mod.element.shop.ItemElement;
-import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.BuyItemEvent;
 import dev.matswuuu.beeswarm.mod.screen.shop.AbstractItemElement;
 import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
-import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
+import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
@@ -16,10 +15,10 @@ import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.element.ButtonActionEvent;
 import ru.cristalix.enginex.event.element.InputTextUpdateEvent;
+import ru.cristalix.enginex.event.element.LayoutRescaleEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.math.V3;
-import ru.cristalix.i18n.I18n;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,7 +35,6 @@ public class SingleItemElement extends AbstractItemElement {
     Input amountInput;
 
     long total;
-    long selected = basicAmount;
 
     public void init() {
         val nameText = new Text(getLocalizedName())
@@ -62,35 +60,37 @@ public class SingleItemElement extends AbstractItemElement {
                 .setOutlineColor(new Color("#FFA900"))
                 .setEnabled(!stats.isEmpty());
         for (val stat : stats) {
-            val textElement = new NumericText(stat.getI18n());
+            val textElement = new Text(stat.getI18n());
+            textElement.addFormatter(NumberTextFormatter.numberFormatter(textElement));
             characteristicsLayout.addChild(textElement);
         }
 
-        val amountInputText = new Text(I18N.BEESWARM_ELEMENT_SCREEN_SHOP_SINGLE_AMOUNT);
         amountInput = new Input()
                 .setFilter(Input.NUMBERS_FILTER)
                 .setLimit(12)
+                .setPlaceHolder(I18N.BEESWARM_ELEMENT_SCREEN_SHOP_SINGLE_AMOUNT)
                 .setText(String.valueOf(basicAmount))
                 .setSizeX(340 - (10 + 14) * 2)
                 .setColor(new Color("#7E2D00"))
-                .setSelectOutlineColor(new Color("#D69100"));
+                .setSelectOutlineColor(new Color("#D69100"))
+                .setEnabled(!disposable);
         amountInput.registerEvent(InputTextUpdateEvent.class, event -> {
-            var text = event.getText();
-            selected = text.startsWith("0") || text.isEmpty() ? basicAmount : Long.parseLong(text);
+            val text = event.getText();
+            if (text.startsWith("0")) event.setText(String.valueOf(basicAmount));
 
-            if (selected < basicAmount) selected = basicAmount;
+            selected = text.isEmpty() ? 0 : Long.parseLong(text);
+
             if (selected > total) {
-                selected = Math.max(1, total);
                 amountInput.playFailAnimation();
+                selected = total - total % basicAmount;
+                event.setText(selected == 0 ? "" : String.valueOf(selected));
+            } else if (selected > 0) {
+                selected = Math.max(basicAmount, selected - selected % basicAmount);
+                event.setText(String.valueOf(selected));
             }
 
             updateButton();
-            event.setText(String.valueOf(selected));
         });
-        val inputLayout = new VerticalLayout()
-                .setSpacing(8)
-                .addChild(amountInputText, amountInput)
-                .setEnabled(!disposable);
 
         val itemsForPurchaseText = new Text(I18N.BEESWARM_SHOP_SMALL_REQUIRED_ITEMS_FOR_PURCHASE);
         itemLayout.setSpacing(8);
@@ -117,7 +117,7 @@ public class SingleItemElement extends AbstractItemElement {
         setColor(new Color("#3A170F"));
         setOutlineColor(new Color("#FFA900"));
         setOriginAndAlign(Relative.CENTER);
-        addChild(nameLayout, itemImage, characteristicsLayout, inputLayout, itemContainer, buyButton);
+        addChild(nameLayout, itemImage, characteristicsLayout, amountInput, itemContainer, buyButton);
     }
 
     @Override
@@ -129,12 +129,7 @@ public class SingleItemElement extends AbstractItemElement {
     @Override
     protected void updateButton() {
         super.updateButton();
-
-        if (honeyPrice > 0) {
-            buyButton.setText(I18n.of(I18N.BEESWARM_SHOP_BUTTON_BUY_FOR, NumberFormatter.formatNumber(honeyPrice * selected)));
-        }
-
-        ElementUtil.updateButtonSize(buyButton);
+        if (selected == 0) buyButton.setActive(false);
 
         if (!itemPrice.isEmpty()) {
             for (val e : itemLayout.getChilds()) {
@@ -148,7 +143,6 @@ public class SingleItemElement extends AbstractItemElement {
 
     public void setTotal(long total) {
         this.total = total;
-        if (total > 0) selected = basicAmount;
         updateButton();
     }
 

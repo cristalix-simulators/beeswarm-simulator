@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.bee.ability.listener.flowertsunami;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
@@ -81,7 +81,7 @@ public class GamePlayerCollectTsunamiTokenEventListener {
             transformedBlocks.add(tsunamiBlock);
         }
 
-        ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_ABILITY_ACTIVATE, user,
+        ModTransferManager.get().send(MessageChannel.HIVE_BEE_ABILITY_ACTIVATE, user,
                 ability.getName(),
                 location.toVector(),
                 radius,

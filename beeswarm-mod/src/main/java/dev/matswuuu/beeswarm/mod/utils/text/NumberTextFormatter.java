@@ -1,0 +1,56 @@
+package dev.matswuuu.beeswarm.mod.utils.text;
+
+import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
+import dev.matswuuu.sprukkit.mod.service.logger.LoggingService;
+import lombok.experimental.UtilityClass;
+import lombok.val;
+import lombok.var;
+import ru.cristalix.enginex.element.Text;
+import ru.cristalix.enginex.event.tick.PreRenderEvent;
+import ru.cristalix.enginex.event.tick.PreTickEvent;
+import ru.cristalix.enginex.util.text.TextFormatter;
+
+import java.text.DecimalFormat;
+import java.util.regex.Pattern;
+
+@UtilityClass
+public class NumberTextFormatter {
+
+    private static final String REGEX = "num\\((.*?)\\)";
+    private static final Pattern PATTERN = Pattern.compile(REGEX);
+
+    public boolean keyDown;
+
+    public TextFormatter numberFormatter(Text text, DecimalFormat decimalFormat) {
+        text.registerEvent(PreRenderEvent.class, event ->
+                text.setValue(text.getOriginalText())
+        );
+        return word -> {
+            val matcher = PATTERN.matcher(word);
+            val result = new StringBuilder();
+            var lastEnd = 0;
+
+            while (matcher.find()) {
+                result.append(word, lastEnd, matcher.start());
+
+                val stringNumber = matcher.group(1);
+                try {
+                    val number = Double.parseDouble(stringNumber);
+                    result.append(keyDown ?
+                            decimalFormat.format(number) :
+                            NumberFormatter.formatNumber(number));
+                } catch (NumberFormatException ignore) {
+                }
+
+                lastEnd = matcher.end();
+            }
+
+            return result.append(word.substring(lastEnd)).toString();
+        };
+    }
+
+    public TextFormatter numberFormatter(Text text) {
+        return numberFormatter(text, new DecimalFormat("#,###"));
+    }
+
+}

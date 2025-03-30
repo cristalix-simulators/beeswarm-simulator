@@ -1,11 +1,11 @@
 package dev.matswuuu.beeswarm.shop;
 
 import com.google.gson.reflect.TypeToken;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.shop.UserPreOpenShopEvent;
 import dev.matswuuu.beeswarm.item.AbstractItem;
+import dev.matswuuu.beeswarm.item.EquipableItem;
 import dev.matswuuu.beeswarm.item.ItemService;
-import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.item.eqipable.sprinkler.Sprinkler;
 import dev.matswuuu.beeswarm.item.eqipable.tool.Tool;
 import dev.matswuuu.beeswarm.service.stat.StatService;
@@ -47,10 +47,10 @@ public class LargeShopManager {
         var user = event.getGamePlayer();
         var shop = event.getShop();
         ModTransferManager.get().send(
-                ModTransferChannel.LARGE_SHOP_PRE_OPEN, user, shop.getName());
+                MessageChannel.LARGE_SHOP_PRE_OPEN, user, shop.getName());
     }
 
-    @MessageHandler(ModTransferChannel.LARGE_SHOP_REQUEST_PREVIEW)
+    @MessageHandler(MessageChannel.LARGE_SHOP_REQUEST_PREVIEW)
     public void onRequestPreview(@Sender Player player, String shopName) {
         var shop = shopService.getShop(shopName, Shop.class);
         if (!isLarge(shop)) return;
@@ -76,10 +76,10 @@ public class LargeShopManager {
         }
 
         ModTransferManager.get().send(
-                ModTransferChannel.LARGE_SHOP_OPEN_PREVIEW, player, args.toArray());
+                MessageChannel.LARGE_SHOP_OPEN_PREVIEW, player, args.toArray());
     }
 
-    @MessageHandler(ModTransferChannel.LARGE_SHOP_REQUEST_UPDATE)
+    @MessageHandler(MessageChannel.LARGE_SHOP_REQUEST_UPDATE)
     public void onRequestUpdate(@Sender User user, String shopName) {
         var shop = shopService.getShop(shopName, Shop.class);
         if (!isLarge(shop)) return;
@@ -91,10 +91,10 @@ public class LargeShopManager {
                 .toList();
 
         ModTransferManager.get().send(
-                ModTransferChannel.LARGE_SHOP_UPDATE, user, shopName, equippedItems);
+                MessageChannel.LARGE_SHOP_UPDATE, user, shopName, equippedItems);
     }
 
-    @MessageHandler(ModTransferChannel.LARGE_SHOP_REQUEST_FULL)
+    @MessageHandler(MessageChannel.LARGE_SHOP_REQUEST_FULL)
     @SneakyThrows
     public void onRequestFull(@Sender User user, String shopName, String itemName) {
         var json = itemService.getJson(itemName);
@@ -107,7 +107,7 @@ public class LargeShopManager {
         var alreadyEquipped = user.getEquipment().values().stream()
                         .anyMatch(item -> item.getName().equals(itemName));
 
-        ModTransferManager.get().send(ModTransferChannel.LARGE_SHOP_OPEN_FULL, user,
+        ModTransferManager.get().send(MessageChannel.LARGE_SHOP_OPEN_FULL, user,
             shopName,
             itemName,
             itemData.getHoneyPrice(),
@@ -115,21 +115,21 @@ public class LargeShopManager {
             itemData.getItemPrice(),
             userLimitedItems.getOrDefault(itemName, 0L) == itemData.getLimit(),
             alreadyEquipped,
-            userItems.containsKey(itemName) && userItems.get(itemName) instanceof AbstractShopItem
+            userItems.containsKey(itemName) && userItems.get(itemName) instanceof EquipableItem
         );
     }
 
-    @MessageHandler(ModTransferChannel.LARGE_SHOP_REQUEST_UPDATE_ITEM)
+    @MessageHandler(MessageChannel.LARGE_SHOP_REQUEST_UPDATE_ITEM)
     public void onRequestUpdateItem(@Sender User user, String shopName, String itemName) {
         var userItems = user.getItems();
         var userLimitedItems = user.getLimitedItemsPurchased();
         var itemData = shopService.getShop(shopName, Shop.class).getItem(itemName);
 
-        ModTransferManager.get().send(ModTransferChannel.SHOP_UPDATE_ITEM, user,
+        ModTransferManager.get().send(MessageChannel.SHOP_UPDATE_ITEM, user,
                 shopName,
                 itemName,
                 userLimitedItems.getOrDefault(itemName, 0L) == itemData.getLimit(),
-                userItems.containsKey(itemName) && userItems.get(itemName) instanceof AbstractShopItem
+                userItems.containsKey(itemName) && userItems.get(itemName) instanceof EquipableItem
         );
     }
 

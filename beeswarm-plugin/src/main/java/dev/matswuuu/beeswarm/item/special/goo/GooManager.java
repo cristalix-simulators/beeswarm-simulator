@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.item.special.goo;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.item.usable.RepeatableUsableItemActivateEvent;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
@@ -49,7 +49,7 @@ public class GooManager {
         var vectors = blocks.stream()
                 .map(b -> new Vector(b.getX(), b.getY() + RandomUtils.nextInt(4, 7), b.getZ()))
                 .toList();
-        ModTransferManager.get().send(ModTransferChannel.ITEM_GUMDROP_SPAWN, user, vectors);
+        ModTransferManager.get().send(MessageChannel.ITEM_GUMDROP_SPAWN, user, vectors);
 
         for (var b : blocks) {
             setGoo(

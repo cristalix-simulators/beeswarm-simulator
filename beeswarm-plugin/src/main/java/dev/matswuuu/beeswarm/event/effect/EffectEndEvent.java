@@ -1,7 +1,10 @@
-package dev.matswuuu.beeswarm.event.user.stats.effect;
+package dev.matswuuu.beeswarm.event.effect;
 
 import dev.matswuuu.beeswarm.effect.Effect;
 import dev.matswuuu.beeswarm.effect.container.EffectContainer;
+import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
+import dev.matswuuu.beeswarm.event.stat.StativeUnequippedEvent;
+import dev.matswuuu.beeswarm.stat.Stative;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -15,22 +18,18 @@ import java.util.Map;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class UserEffectEndEvent<T extends EffectContainer> extends UserEffectEvent<T> implements Cancellable {
+public class EffectEndEvent<T extends Stative> extends StativeUnequippedEvent<T> implements Cancellable {
 
     public static final HandlerList handlers = new HandlerList();
 
     boolean cancelled;
 
-    public UserEffectEndEvent(User user, Map<String, Float> buffs, int multiplier, T effect) {
-        super(user, buffs, multiplier, effect);
+    public EffectEndEvent(User user, Effect effect) {
+        super(user, (T) effect.getContainer());
     }
 
-    public UserEffectEndEvent(User user, T effect) {
-        super(user, -1, effect);
-    }
-
-    public UserEffectEndEvent(User user, Effect effect) {
-        super(user, -1, effect);
+    public EffectEndEvent(User user, T effect) {
+        super(user, effect);
     }
 
     public static HandlerList getHandlerList() {

@@ -1,11 +1,11 @@
 package dev.matswuuu.beeswarm.mod.input.bind.impl;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import dev.matswuuu.beeswarm.mod.input.bind.Bind;
 import dev.matswuuu.beeswarm.mod.input.bind.BindManager;
 import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
 
+import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.lifecycle.GameTickPre;
@@ -29,7 +29,8 @@ public class FullNumberBind implements Manager, Bind {
     public void initialize() {
         Enginex.registerEvent(GameTickPre.class, event -> {
             val key = bindManager.getKey(this);
-            NumericText.keyDown = settingsService.getBoolean(KEY) || Keyboard.isKeyDown(key);
+            NumberTextFormatter.keyDown =
+                    settingsService.getBoolean(KEY) || Keyboard.isKeyDown(key);
         });
     }
 

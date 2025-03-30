@@ -1,8 +1,9 @@
 package dev.matswuuu.beeswarm.item.eqipable.sprinkler.listener;
 
-import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
+import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.item.eqipable.sprinkler.Sprinkler;
 import dev.matswuuu.beeswarm.item.eqipable.sprinkler.SprinklerService;
+import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
@@ -18,11 +19,11 @@ public class GamePlayerEquipShopItemSprinklerListener {
     SprinklerService sprinklerService;
 
     @GenericEventHandler
-    public void onEvent(UserEquipShopItemEvent<Sprinkler> event) {
-        var previous = event.getPreviousItem();
+    public void onEvent(StativeEquippedEvent<Sprinkler> event) {
+        var gamePlayer = event.getGamePlayer();
+        var previous = (Sprinkler) gamePlayer.getEquipment().get(Equipment.SPRINKLER);
         if (previous != null) {
             sprinklerService.removeAll(previous);
-            StatUtil.merge(event.getGamePlayer(), previous.getBuffs(), -1);
         }
     }
 

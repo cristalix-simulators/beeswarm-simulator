@@ -1,13 +1,8 @@
 package dev.matswuuu.beeswarm.mod.entity.mob.enemy;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.data.entity.ClientEntity;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.element.entity.enemy.RespawnText;
-import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
-import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
-import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
-import dev.matswuuu.beeswarm.mod.service.entity.EntityService;
 import dev.matswuuu.beeswarm.mod.service.world.WorldService;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -15,7 +10,6 @@ import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -23,7 +17,6 @@ import lombok.experimental.FieldDefaults;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.UUID;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -45,11 +38,11 @@ public class EnemyMobManager implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerCollectionChannel(
-                ModTransferChannel.MOB_RESPAWN_TEXTS_LOAD,
+                MessageChannel.MOB_RESPAWN_TEXTS_LOAD,
                 RespawnText.class, this::loadRespawnTexts
         );
         modTransferManager.registerChannel(
-                ModTransferChannel.MOB_RESPAWN_TEXT_UPDATE,
+                MessageChannel.MOB_RESPAWN_TEXT_UPDATE,
                 this::updateRespawnText
         );
     }

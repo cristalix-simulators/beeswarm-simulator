@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.mod.screen.shop;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.element.CarvedRectangleBuilder;
+import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
@@ -16,6 +17,7 @@ import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
+import ru.cristalix.i18n.I18n;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -33,6 +35,7 @@ public class AbstractItemElement extends VerticalLayout {
     Map<String, Long> itemPrice = new HashMap<>();
     long honeyPrice;
     long basicAmount = 1;
+    long selected = basicAmount;
 
     Button buyButton = new Button(ButtonColor.GREEN);
     HorizontalLayout itemLayout = new HorizontalLayout();
@@ -42,17 +45,8 @@ public class AbstractItemElement extends VerticalLayout {
     boolean canEquip;
     boolean alreadyEquipped;
 
-    /**
-     * @apiNote Ну, может быть, когда-нибудь, в далеком будущем текст
-     * избавится от солей и будет нормально работать. Но пока,
-     * на момент 2025 года 22 марта 4 утра по ВДК и версии
-     * Enginex (4.9.3) все херово, поэтому костыль
-     * @return Какой должен быть текст при включенном upper case, bold, auto skip
-     */
     public String getLocalizedName() {
-        val i18n = String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, name);
-        val formatted = Enginex.getClientApi().languageManager().getCurrentLocale().formatMessage(i18n);
-        return Arrays.stream(formatted.split(" ")).map(s -> "§l" + s).collect(Collectors.joining(" "));
+        return String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, name);
     }
 
     protected void updateButton() {
@@ -60,6 +54,8 @@ public class AbstractItemElement extends VerticalLayout {
         if (alreadyEquipped) text = I18N.BEESWARM_SHOP_ITEM_ALREADY_EQUIPPED;
         else if (canEquip) text = I18N.BEESWARM_SHOP_BUTTON_EQUIP;
         else if (limitReached) text = I18N.BEESWARM_SHOP_BUTTON_LIMIT_REACHED;
+        else if (honeyPrice > 0) text = I18n.of(I18N.BEESWARM_SHOP_BUTTON_BUY_FOR,
+                NumberFormatter.formatNumber(honeyPrice * selected));
         else text = I18N.BEESWARM_SHOP_BUTTON_BUY;
 
         boolean active;
@@ -69,8 +65,11 @@ public class AbstractItemElement extends VerticalLayout {
         else active = canPurchase;
 
         buyButton.setText(text)
-                .setSize(new V3(166, 38 + buyButton.getTextElement().getLines().length * 12 - 12))
                 .setActive(active);
+
+        val textElement = buyButton.getTextElement();
+        val x = Math.min(202, 32 + textElement.getSize().getX());
+        buyButton.setSize(new V3(x, 38 + (textElement.getLines().length - 1) * 12));
     }
 
     public void setCanPurchase(Set<String> missingItems,
@@ -100,8 +99,8 @@ public class AbstractItemElement extends VerticalLayout {
         buyButton.setTooltip(tooltip);
     }
 
-    public AbstractItemElement setCanEquip(boolean state) {
-        this.canEquip = state;
+    public AbstractItemElement setCanEquip(boolean canEquip) {
+        this.canEquip = canEquip;
         updateButton();
         return this;
     }

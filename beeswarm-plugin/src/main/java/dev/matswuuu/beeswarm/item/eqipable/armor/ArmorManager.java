@@ -1,9 +1,7 @@
 package dev.matswuuu.beeswarm.item.eqipable.armor;
 
-import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
-import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
+import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import org.springframework.stereotype.Component;
 
@@ -11,30 +9,18 @@ import org.springframework.stereotype.Component;
 public class ArmorManager {
 
     @GenericEventHandler
-    public void onUserEquipShopItem(UserEquipShopItemEvent<ArmorItem> event) {
-        var user = event.getGamePlayer();
-        var item = event.getCurrentItem();
-        unequip(event.getPreviousItem(), user);
+    public void onUserEquipShopItem(StativeEquippedEvent<ArmorItem> event) {
+        var gamePlayer = event.getGamePlayer();
+        var armorItem = event.getStative();
+        var equipment = gamePlayer.getPlayer().getEquipment();
+        var itemStack = armorItem.getItemStack();
 
-        var player = user.getPlayer();
-        var equipment = player.getEquipment();
-        var itemStack = item.getTexture();
-        switch (item.getPart()) {
+        switch (armorItem.getPart()) {
             case HAT -> equipment.setHelmet(itemStack);
             case BAG -> equipment.setChestplate(itemStack);
             case BELT -> equipment.setLeggings(itemStack);
             case BOOTS -> equipment.setBoots(itemStack);
         }
-    }
-
-    private void unequip(AbstractShopItem item, User user) {
-        if (item == null) return;
-
-        var equipment = user.getEquipment();
-        var part = item.getPart();
-        if (!equipment.containsKey(part)) return;
-
-        StatUtil.merge(user, item.getBuffs(), -1);
     }
 
 }

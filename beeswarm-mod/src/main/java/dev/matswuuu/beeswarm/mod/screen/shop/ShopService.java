@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.shop;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.BuyItemEvent;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.OpenItemEvent;
 import dev.matswuuu.beeswarm.mod.service.hud.bar.TopBarService;
@@ -37,14 +37,14 @@ public class ShopService implements Manager {
                     .filter(v -> v.hasItem(itemName))
                     .findFirst()
                     .ifPresent(shop -> ModTransferManager.get().send(
-                            ModTransferChannel.SHOP_BUY, shop.getName(), itemName, event.getAmount()));
+                            MessageChannel.SHOP_BUY, shop.getName(), itemName, event.getAmount()));
         });
     }
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
-                ModTransferChannel.SHOP_UPDATE_ITEM,
+                MessageChannel.SHOP_UPDATE_ITEM,
                 this::updateItem
         );
     }

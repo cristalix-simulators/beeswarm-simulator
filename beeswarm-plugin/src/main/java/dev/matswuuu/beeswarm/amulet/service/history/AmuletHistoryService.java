@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.amulet.service.history;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.amulet.data.Amulet;
 import dev.matswuuu.beeswarm.amulet.service.AmuletService;
 import dev.matswuuu.beeswarm.service.donate.DonateService;
@@ -33,7 +33,7 @@ public class AmuletHistoryService {
     public void openAmuletHistory(User gamePlayer) {
         var amuletMap = gamePlayer.getAmulets();
         var lastAmulets = amuletMap.getLast();
-        ModTransferManager.get().send(ModTransferChannel.AMULET_HISTORY_SCREEN_OPEN, gamePlayer, lastAmulets);
+        ModTransferManager.get().send(MessageChannel.AMULET_HISTORY_SCREEN_OPEN, gamePlayer, lastAmulets);
     }
 
     public void restoreAmulet(User gamePlayer, int amuletIndex) {

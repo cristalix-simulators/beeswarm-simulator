@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.mod.entity.mob.enemy.event.rogueviciousbee;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.RemovalListener;
-import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
 import dev.matswuuu.beeswarm.mod.service.world.WorldService;
 

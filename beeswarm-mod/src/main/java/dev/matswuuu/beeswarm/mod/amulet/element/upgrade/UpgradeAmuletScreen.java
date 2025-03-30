@@ -1,26 +1,20 @@
 package dev.matswuuu.beeswarm.mod.amulet.element.upgrade;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.element.loading.UpdatingElement;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.element.shop.ItemElement;
-import dev.matswuuu.beeswarm.mod.element.text.NumericText;
+import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
-import dev.xdark.clientapi.event.render.RenderTickPre;
 import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.event.HoverEvent;
 import ru.cristalix.enginex.event.element.ButtonLeftActionEvent;
-import ru.cristalix.enginex.event.tick.PreRenderEvent;
-import ru.cristalix.enginex.event.tick.PreTickEvent;
-import ru.cristalix.enginex.gl.GLUtils;
 import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
@@ -73,7 +67,7 @@ public class UpgradeAmuletScreen extends AnimatedGuiScreen<AbstractElement<?>>
                     .setTooltip(tooltipData);
 
             button.registerEvent(ButtonLeftActionEvent.class, event ->
-                    ModTransferManager.get().send(ModTransferChannel.AMULET_UPGRADE_SCREEN_SWITCH, amulet.getType())
+                    ModTransferManager.get().send(MessageChannel.AMULET_UPGRADE_SCREEN_SWITCH, amulet.getType())
             );
             amuletsLayout.addChild(button);
         }
@@ -102,10 +96,10 @@ public class UpgradeAmuletScreen extends AnimatedGuiScreen<AbstractElement<?>>
             text = String.format("%s §r\uE430 %s", current, upgraded);
         }
 
-        val rightText = new NumericText(text)
-                .setDecimalFormat(new DecimalFormat("#,###.##"))
-                .setPos(new V3(-10, 0))
-                .setOriginAndAlign(Relative.RIGHT);
+        val rightText = new Text(text);
+        rightText.setPos(new V3(-10, 0))
+                .setOriginAndAlign(Relative.RIGHT)
+                .addFormatter(NumberTextFormatter.numberFormatter(rightText, new DecimalFormat("#,###.##")));
 
         return new Rectangle()
                 .setColor(index % 2 == 0 ? Palette.GREY_MIDDLE_62 : Palette.GREY_DARK_62)
@@ -164,7 +158,7 @@ public class UpgradeAmuletScreen extends AnimatedGuiScreen<AbstractElement<?>>
         }
 
         upgradeButton.registerEvent(ButtonLeftActionEvent.class, event ->
-                ModTransferManager.get().send(ModTransferChannel.AMULET_UPGRADE, amulet.getType())
+                ModTransferManager.get().send(MessageChannel.AMULET_UPGRADE, amulet.getType())
         );
 
         return new CarvedRectangle()

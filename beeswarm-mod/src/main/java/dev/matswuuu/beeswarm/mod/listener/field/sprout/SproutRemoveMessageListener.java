@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.field.sprout;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.service.field.sprout.SproutService;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -24,7 +24,7 @@ public class SproutRemoveMessageListener implements MessageListener<String> {
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.SPROUT_REMOVE;
+        return MessageChannel.SPROUT_REMOVE;
     }
 
     @Override

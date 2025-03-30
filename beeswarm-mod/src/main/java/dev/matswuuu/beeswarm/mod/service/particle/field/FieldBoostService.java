@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.service.particle.field;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.particle.FieldParticleData;
 import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
@@ -106,11 +106,11 @@ public class FieldBoostService implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
-                ModTransferChannel.FIELD_BOOST_ADD,
+                MessageChannel.FIELD_BOOST_ADD,
                 this::add
         );
         modTransferManager.registerChannel(
-                ModTransferChannel.FIELD_BOOST_REMOVE,
+                MessageChannel.FIELD_BOOST_REMOVE,
                 String.class, this::remove
         );
     }

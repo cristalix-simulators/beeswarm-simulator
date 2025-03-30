@@ -115,7 +115,7 @@ shop:
     - name: "ticket-sshop"
       class: "dev.matswuuu.beeswarm.shop.configuration.vending.ticket.TicketVendingShop"
       start: 500000
-      step: 6400
+      step: 3500
       size: [ 3.01, 5, 3.01 ]
       yaw: 0
       items:

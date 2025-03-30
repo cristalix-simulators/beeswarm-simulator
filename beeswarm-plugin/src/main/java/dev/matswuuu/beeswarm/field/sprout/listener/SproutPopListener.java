@@ -11,6 +11,7 @@ import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.Bukkit;
 import org.springframework.stereotype.Component;
@@ -18,6 +19,7 @@ import org.springframework.stereotype.Component;
 import java.util.*;
 
 @Component
+@Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class SproutPopListener {
@@ -29,6 +31,9 @@ public class SproutPopListener {
         var sprout = event.getSprout();
 
         var rewardedPlayers = sproutService.getRewardedPlayers(sprout);
+        log.info("Reward players for {} (summoner: {}) {}",
+                sprout.getName(), sprout.getSummoner(), rewardedPlayers);
+
         var collectedPollenMap = sprout.getCollectedPollenMap();
         for (var playerId : collectedPollenMap.keySet()) {
             var player = Bukkit.getPlayer(playerId);

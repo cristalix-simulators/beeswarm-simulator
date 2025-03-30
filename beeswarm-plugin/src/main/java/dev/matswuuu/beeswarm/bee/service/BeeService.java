@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.bee.service;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.bee.configuration.BeeType;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbilityService;
@@ -69,7 +69,7 @@ public class BeeService {
         var index = user.getBees().indexOf(bee);
         var beeType = bee.getBeeType();
         ModTransferManager.get().send(
-                ModTransferChannel.HIVE_BEE_CREATE, user, beeType.name(), index);
+                MessageChannel.HIVE_BEE_CREATE, user, beeType.name(), index);
     }
 
     public void feed(User user, Bee bee, Treat treat, long amount) {

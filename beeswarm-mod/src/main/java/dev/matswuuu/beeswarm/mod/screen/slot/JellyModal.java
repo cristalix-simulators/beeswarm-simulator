@@ -1,14 +1,13 @@
 package dev.matswuuu.beeswarm.mod.screen.slot;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.element.ButtonActionEvent;
 import ru.cristalix.enginex.event.element.InputTextUpdateEvent;
@@ -98,7 +97,7 @@ public class JellyModal extends GuiModal {
             val inputText = input.getText();
             if (inputText.isEmpty()) return;
 
-            ModTransferManager.get().send(ModTransferChannel.HIVE_SLOT_ITEM_USE,
+            ModTransferManager.get().send(MessageChannel.HIVE_SLOT_ITEM_USE,
                     beeIndex,
                     itemName,
                     Long.parseLong(inputText),

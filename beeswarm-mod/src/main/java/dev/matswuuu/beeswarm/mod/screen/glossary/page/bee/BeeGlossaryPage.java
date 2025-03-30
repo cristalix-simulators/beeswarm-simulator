@@ -2,15 +2,12 @@ package dev.matswuuu.beeswarm.mod.screen.glossary.page.bee;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.element.carved.button.OutlineButton;
-import dev.matswuuu.beeswarm.mod.element.loading.UpdatingElement;
 import dev.matswuuu.beeswarm.mod.screen.glossary.page.AbstractGlossaryPage;
 import dev.matswuuu.beeswarm.mod.screen.slot.BeeRarity;
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
 import dev.matswuuu.beeswarm.mod.utils.SkullUtil;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -18,13 +15,11 @@ import lombok.val;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import ru.cristalix.enginex.event.element.DropDownListSelectEvent;
-import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.*;
-import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -159,9 +154,12 @@ public class BeeGlossaryPage extends AbstractGlossaryPage<List<BeeData>> {
         val characteristics = CollectionUtils.<String, Object>linkedMapOf(
                 I18N.BEESWARM_BEE_HIVE_COLOR, beeData.getLocalizedColor(),
                 I18N.BEESWARM_BEE_HIVE_RARITY, beeData.getRarity().getLocalizedName(),
-                I18N.BEESWARM_BEE_HIVE_MAX_DAMAGE, beeData.getDamage(),
-                I18N.BEESWARM_BEE_HIVE_MAX_GATHER_AMOUNT, beeData.getGatherAmount(),
-                I18N.BEESWARM_BEE_HIVE_MAX_PRODUCTION_AMOUNT, beeData.getProductionAmount()
+                I18N.BEESWARM_BEE_HIVE_MAX_DAMAGE,
+                    BeeUtil.getAmount(1, false, beeData.getDamage(), BeeUtil.DAMAGE, BeeUtil.DAMAGE_GIFTED),
+                I18N.BEESWARM_BEE_HIVE_MAX_GATHER_AMOUNT,
+                    BeeUtil.getAmount(1, false, beeData.getGatherAmount(), BeeUtil.GATHER, BeeUtil.GATHER_GIFTED),
+                I18N.BEESWARM_BEE_HIVE_MAX_PRODUCTION_AMOUNT,
+                    BeeUtil.getAmount(1, false, beeData.getProductionAmount(), BeeUtil.PRODUCTION, BeeUtil.PRODUCTION_GIFTED)
         );
 
         scroll.clearChilds();

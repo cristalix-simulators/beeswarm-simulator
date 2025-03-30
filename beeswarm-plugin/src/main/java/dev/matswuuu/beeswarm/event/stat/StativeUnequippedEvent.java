@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.event.stat;
 import dev.matswuuu.beeswarm.stat.Stative;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerEvent;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericField;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -10,13 +11,14 @@ import org.bukkit.event.HandlerList;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class StativeUnequippedEvent extends GamePlayerEvent<User> {
+public class StativeUnequippedEvent<T extends Stative> extends GamePlayerEvent<User> {
 
     public static final HandlerList handlers = new HandlerList();
 
-    Stative stative;
+    @GenericField
+    T stative;
 
-    public StativeUnequippedEvent(User gamePlayer, Stative stative) {
+    public StativeUnequippedEvent(User gamePlayer, T stative) {
         super(gamePlayer);
         this.stative = stative;
     }

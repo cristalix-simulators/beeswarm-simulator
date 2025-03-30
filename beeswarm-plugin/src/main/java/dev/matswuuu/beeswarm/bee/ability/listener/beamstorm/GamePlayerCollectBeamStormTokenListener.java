@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.bee.ability.listener.beamstorm;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
@@ -48,7 +48,7 @@ public class GamePlayerCollectBeamStormTokenListener {
 
         var userStatMap = user.getStatMap();
         var patches = userStatMap.getValue(StatName.PATCHES_COLLECT);
-        var pollen = userStatMap.getValue(StatName.POLLEN_COLLECT) * patches * 2;
+        var pollen = userStatMap.getValue(StatName.POLLEN_COLLECT) * patches;
 
         var instantStat = user.getStatMap().get(StatName.INSTANT_CONVERSION);
         var previous = instantStat.getValue();
@@ -70,7 +70,7 @@ public class GamePlayerCollectBeamStormTokenListener {
         if (gifted) instantStat.setValue(previous);
 
         ModTransferManager.get().send(
-                ModTransferChannel.HIVE_BEE_ABILITY_ACTIVATE, user, args.toArray());
+                MessageChannel.HIVE_BEE_ABILITY_ACTIVATE, user, args.toArray());
     }
 
 }

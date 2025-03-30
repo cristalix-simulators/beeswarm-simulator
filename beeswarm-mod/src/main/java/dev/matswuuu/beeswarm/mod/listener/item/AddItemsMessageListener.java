@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.item;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 
@@ -28,7 +28,7 @@ public class AddItemsMessageListener implements MessageListener<AbstractItem> {
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.ITEMS_ADD;
+        return MessageChannel.ITEMS_ADD;
     }
 
     @Override

@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.service.hud.notification.cursor;
 
-import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import dev.matswuuu.beeswarm.mod.utils.RandomUtils;
+import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
@@ -12,6 +12,7 @@ import lombok.val;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.animation.EasingFunc;
 import ru.cristalix.enginex.element.AbstractElement;
+import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.Relative;
 
@@ -38,9 +39,10 @@ public class CursorNotificationService implements Manager {
             if (total >= LIMIT) return;
             total++;
 
-            val text = new NumericText(message)
-                    .setScale(1.16)
-                    .setOriginAndAlign(Relative.CENTER);
+            val text = new Text(message);
+            text.setScale(1.16)
+                    .setOriginAndAlign(Relative.CENTER)
+                    .addFormatter(NumberTextFormatter.numberFormatter(text));
 
             Overlay.add(text);
 

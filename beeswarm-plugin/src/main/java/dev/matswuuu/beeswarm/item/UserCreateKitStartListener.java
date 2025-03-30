@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.item;
 
-import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerCreateEvent;
@@ -36,8 +35,8 @@ public class UserCreateKitStartListener {
             var amount = e.getValue();
             var item = userRepository.changeItemAmount(user, e.getKey(), amount);
 
-            if (item instanceof AbstractShopItem shopItem) {
-                equipment.put(shopItem.getPart(), shopItem);
+            if (item instanceof EquipableItem equipableItem) {
+                equipment.put(equipableItem.getPart(), equipableItem);
                 limitedItemsPurchased.put(item.getName(), amount);
             }
         }

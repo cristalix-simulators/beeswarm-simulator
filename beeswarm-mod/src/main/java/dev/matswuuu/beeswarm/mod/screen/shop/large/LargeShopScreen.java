@@ -2,13 +2,11 @@ package dev.matswuuu.beeswarm.mod.screen.shop.large;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.element.carved.button.OutlineButton;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.large.PreOpenFullItemEvent;
 import dev.matswuuu.beeswarm.mod.screen.shop.AbstractItemElement;
 import dev.matswuuu.beeswarm.mod.screen.shop.ShopScreen;
-import dev.matswuuu.beeswarm.mod.utils.Palette2;
-import dev.matswuuu.beeswarm.mod.utils.ScreenUtil;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import dev.xdark.clientapi.gui.Screen;
@@ -196,7 +194,7 @@ public class LargeShopScreen extends ShopScreen<HorizontalLayout> {
             if (currentElement.isFullLoaded())
                 new PreOpenFullItemEvent(shop, currentElement).call();
             else ModTransferManager.get().send(
-                    ModTransferChannel.LARGE_SHOP_REQUEST_FULL, shop.getName(), currentElement.getName());
+                    MessageChannel.LARGE_SHOP_REQUEST_FULL, shop.getName(), currentElement.getName());
         } else {
             typeLayout.setEnabled(true);
             backButton.setEnabled(false);

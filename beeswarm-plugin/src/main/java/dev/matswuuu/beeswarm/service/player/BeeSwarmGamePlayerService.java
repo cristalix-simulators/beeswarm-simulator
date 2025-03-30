@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.service.player;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.ItemService;
@@ -54,11 +54,11 @@ public class BeeSwarmGamePlayerService {
         item.setAmount(itemAmount);
 
         if (itemAmount <= 0) {
-            ModTransferManager.get().send(ModTransferChannel.ITEM_REMOVE, user, itemName);
+            ModTransferManager.get().send(MessageChannel.ITEM_REMOVE, user, itemName);
         } else if (!items.containsKey(itemName)) {
-            ModTransferManager.get().send(ModTransferChannel.ITEM_ADD, user, item);
+            ModTransferManager.get().send(MessageChannel.ITEM_ADD, user, item);
         } else {
-            ModTransferManager.get().send(ModTransferChannel.ITEM_UPDATE, user, itemName, itemAmount);
+            ModTransferManager.get().send(MessageChannel.ITEM_UPDATE, user, itemName, itemAmount);
         }
 
         if (itemAmount <= 0) items.remove(itemName);

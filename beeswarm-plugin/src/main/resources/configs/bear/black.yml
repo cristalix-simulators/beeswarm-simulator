@@ -826,4 +826,12 @@ bear:
               rose: 2000000000
               pineapple: 1000000000
               cactus: 1000000000
-
+        - name: photon
+          honeyReward: 1
+          itemReward:
+            certain-egg-photon: 50
+          statsReward:
+            INSTANT_CONVERSION: 100
+          requirements:
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              mountain: 10000000000000

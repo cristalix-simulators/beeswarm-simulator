@@ -8,8 +8,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class StativeEquippedEventListener {
 
-    @GenericEventHandler
-    public void onEvent(StativeEquippedEvent event) {
+    @GenericEventHandler(inheritedEvents = true)
+    public void onEvent(StativeEquippedEvent<?> event) {
         var gamePlayer = event.getGamePlayer();
         var stative = event.getStative();
         StatUtil.merge(gamePlayer, stative.getStats(), 1);

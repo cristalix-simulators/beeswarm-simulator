@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.bee.data;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeData;
 import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -27,7 +27,7 @@ public class BeeDataLoadMessageListener implements MessageListener<BeeData> {
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.BEE_DATA_LOAD;
+        return MessageChannel.BEE_DATA_LOAD;
     }
 
     @Override

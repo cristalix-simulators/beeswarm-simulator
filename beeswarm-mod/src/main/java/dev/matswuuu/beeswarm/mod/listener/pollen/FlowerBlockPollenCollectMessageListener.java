@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.listener.pollen;
 
 import com.google.common.collect.Lists;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.element.text.ScalingText;
 import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
@@ -46,7 +46,7 @@ public class FlowerBlockPollenCollectMessageListener implements MessageListener<
         for (int i = 0; i < size; i++) {
             val v3 = byteBuf.readV3().add(0, 2, 0);
             val color = byteBuf.readString();
-            val pollen = byteBuf.readInt();
+            val pollen = byteBuf.readDouble();
             val crit = byteBuf.readBoolean();
 
             val data = new Data(v3, pollen, crit);
@@ -62,7 +62,7 @@ public class FlowerBlockPollenCollectMessageListener implements MessageListener<
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.COLLECT_POLLEN_FLOWER_BLOCK;
+        return MessageChannel.COLLECT_POLLEN_FLOWER_BLOCK;
     }
 
     @Override
@@ -80,11 +80,12 @@ public class FlowerBlockPollenCollectMessageListener implements MessageListener<
             for (val chunk : chunks) {
                 val v3 = chunk.get(0).pos;
                 val pollen = chunk.stream()
-                        .mapToInt(data -> data.pollen)
+                        .mapToDouble(data -> data.pollen)
                         .sum();
-
-                val text = new ScalingText(NumberFormatter.formatNumber(pollen), v3).setColor(color);
-                WorldContext.add(text);
+                if (pollen > 1) {
+                    val text = new ScalingText(NumberFormatter.formatNumber(pollen), v3).setColor(color);
+                    WorldContext.add(text);
+                }
             }
         }
     }
@@ -93,7 +94,7 @@ public class FlowerBlockPollenCollectMessageListener implements MessageListener<
     private static class Data {
 
         V3 pos;
-        int pollen;
+        double pollen;
         boolean crit;
 
     }

@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.field.sprout.listener;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.field.sprout.SproutService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
@@ -31,7 +31,7 @@ public class GamePlayerInteractionSproutEventListener {
                 .findFirst()
                 .ifPresent(sprout ->
                         ModTransferManager.get().sendLimited(
-                                ModTransferChannel.SPROUT_REWARDS_PREVIEW_OPEN, event.getPlayer(), 500, TimeUnit.MILLISECONDS,
+                                MessageChannel.SPROUT_REWARDS_PREVIEW_OPEN, event.getPlayer(), 500, TimeUnit.MILLISECONDS,
                                 sprout.getReward()
                         )
                 );

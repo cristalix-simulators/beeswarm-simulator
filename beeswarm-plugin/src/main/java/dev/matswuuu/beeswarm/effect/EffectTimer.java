@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.effect;
 
-import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectEndEvent;
+import dev.matswuuu.beeswarm.event.effect.EffectEndEvent;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.scheduler.Scheduler;
@@ -22,7 +22,7 @@ public class EffectTimer extends BukkitRunnable {
     public void run() {
         for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
             for (var effect : user.getEffects().values()) {
-                if (effect.isEnded()) new UserEffectEndEvent<>(user, effect).callEvent();
+                if (effect.isEnded()) new EffectEndEvent<>(user, effect).callEvent();
             }
         }
     }

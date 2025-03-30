@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.bee;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
 import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 
@@ -25,7 +25,7 @@ public class BeeCreateListener implements MessageListener<ClientBee> {
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.HIVE_BEE_CREATE;
+        return MessageChannel.HIVE_BEE_CREATE;
     }
 
     @Override

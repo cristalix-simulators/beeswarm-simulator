@@ -21,9 +21,9 @@ dependencies {
     implementation(project(":beeswarm-core-packet"))
     implementation(libs.sprukkit)
     implementation(libs.sprukkit.queue.api)
-    implementation(libs.wada)
     implementation(libs.jgrapht)
 
+    implementation(libs.wada)
     implementation("ru.cristalix.core:unsafe:1.4.9")
     implementation("ru.cristalix.core:public:1.5.7")
     implementation("ru.cristalix.core:custom-blocks:1.4.8")

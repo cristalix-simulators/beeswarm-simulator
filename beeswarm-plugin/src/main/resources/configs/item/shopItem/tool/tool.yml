@@ -4,87 +4,87 @@ item:
       class: dev.matswuuu.beeswarm.item.eqipable.tool.Tool
       list:
         - name: scooper
-          cooldown: 0.8
+          cooldown: "pt0.8s"
           pattern: LINE
           buffs:
             PATCHES_COLLECT: 1
             POLLEN_COLLECT: 2
         - name: noob-scooper
-          cooldown: 0.7
+          cooldown: pt0.7s
           pattern: LINE
           buffs:
             PATCHES_COLLECT: 2
             POLLEN_COLLECT: 2
         - name: rake
-          cooldown: 0.7
+          cooldown: pt0.7s
           pattern: LINE
           buffs:
             PATCHES_COLLECT: 3
             POLLEN_COLLECT: 2
         - name: clippers
-          cooldown: 0.6
+          cooldown: pt0.6s
           pattern: LINE
           buffs:
             PATCHES_COLLECT: 1
             POLLEN_COLLECT: 9
         - name: magnet
-          cooldown: 0.8
+          cooldown: pt0.8s
           pattern: SURROUND
           buffs:
             PATCHES_COLLECT: 9
             POLLEN_COLLECT: 2
         - name: vacuum
-          cooldown: 0.8
+          cooldown: pt0.8s
           pattern: SURROUND
           buffs:
             PATCHES_COLLECT: 13
             POLLEN_COLLECT: 2
         - name: super-scooper
-          cooldown: 0.5
+          cooldown: pt0.5s
           pattern: LINE
           buffs:
             PATCHES_COLLECT: 5
             POLLEN_COLLECT: 4
         - name: pulsar
-          cooldown: 1
+          cooldown: pt1s
           pattern: SURROUND
           buffs:
             PATCHES_COLLECT: 25
             POLLEN_COLLECT: 2
         - name: electromagnet
-          cooldown: 0.5
+          cooldown: pt0.5s
           pattern: SURROUND
           buffs:
             PATCHES_COLLECT: 9
             POLLEN_COLLECT: 4
         - name: scissors
-          cooldown: 0.5
+          cooldown: pt0.5s
           pattern: LINE
           buffs:
             PATCHES_COLLECT: 1
             POLLEN_COLLECT: 60
         - name: honey-dipper
-          cooldown: 0.9
+          cooldown: pt0.9s
           pattern: SURROUND
           buffs:
             PATCHES_COLLECT: 49
             POLLEN_COLLECT: 2
         - name: bubble-wand
-          cooldown: 0.8
+          cooldown: pt0.8s
           pattern: BUBBLE
           buffs:
             BLUE_POLLEN: 0.8
             PATCHES_COLLECT: 16
             POLLEN_COLLECT: 6
         - name: scythe
-          cooldown: 0.47
+          cooldown: pt0.47s
           pattern: LINE
           buffs:
             RED_POLLEN: 0.8
             PATCHES_COLLECT: 8
             POLLEN_COLLECT: 7
         - name: "porcelain-dipper"
-          cooldown: 0.7
+          cooldown: pt0.7s
           pattern: SURROUND
           buffs:
             WHITE_POLLEN: 0.8
@@ -92,7 +92,7 @@ item:
             POLLEN_COLLECT: 4
 
         - name: "infinity-collector"
-          cooldown: 0.45
+          cooldown: pt0.45s
           pattern: "INFINITY"
           buffs:
             BLUE_POLLEN: 0.35
@@ -102,7 +102,7 @@ item:
             POLLEN_COLLECT: 4
 
         - name: "plasma-scythe"
-          cooldown: 0.4
+          cooldown: pt0.4s
           pattern: LINE
           buffs:
             PATCHES_COLLECT: 16
@@ -110,7 +110,7 @@ item:
             RED_POLLEN: 1.2
 
         - name: "void-vacuum"
-          cooldown: 0.5
+          cooldown: pt0.5s
           pattern: SURROUND
           buffs:
             PATCHES_COLLECT: 81
@@ -118,7 +118,7 @@ item:
             BLUE_POLLEN: 1.2
 
         - name: "cosmic-clipper"
-          cooldown: 0.35
+          cooldown: pt0.35s
           pattern: LINE
           buffs:
             WHITE_POLLEN: 1.2
@@ -126,7 +126,7 @@ item:
             POLLEN_COLLECT: 124
 
         - name: "quantum-collector"
-          cooldown: 0.7
+          cooldown: pt0.7s
           pattern: "QUANTUM"
           buffs:
             PATCHES_COLLECT: 48
@@ -137,7 +137,7 @@ item:
 
         # event items
         - name: "love-stick"
-          cooldown: 0.65
+          cooldown: pt0.65s
           pattern: HEART
           buffs:
             PATCHES_COLLECT: 49

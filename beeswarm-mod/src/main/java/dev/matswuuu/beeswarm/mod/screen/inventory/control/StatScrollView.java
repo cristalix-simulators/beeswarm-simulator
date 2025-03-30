@@ -1,13 +1,13 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory.control;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.data.stat.StatDefinition;
 import dev.matswuuu.beeswarm.mod.element.loading.LoadingElement;
 import dev.matswuuu.beeswarm.mod.element.loading.UpdatingElement;
-import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import dev.matswuuu.beeswarm.mod.service.element.loading.DynamicElementService;
+import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import lombok.AccessLevel;
@@ -28,7 +28,7 @@ import java.util.HashSet;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class StatScrollView extends VerticalScrollView<GridLayout>
-        implements LoadingElement<Collection<StatDefinition>>, UpdatingElement<Collection<Stat>> {
+        implements LoadingElement, UpdatingElement<Collection<Stat>> {
 
     public static final String ID = "stats";
 
@@ -54,11 +54,11 @@ public class StatScrollView extends VerticalScrollView<GridLayout>
         val leftText = new Text(localizedName)
                 .setPos(new V3(10, 0))
                 .setOriginAndAlign(Relative.LEFT);
-        val rightText = new NumericText()
-                .setDecimalFormat(new DecimalFormat("#,###.##"))
-                .setId(name)
+        val rightText = new Text();
+        rightText.setId(name)
                 .setPos(new V3(-10, 0))
-                .setOriginAndAlign(Relative.RIGHT);
+                .setOriginAndAlign(Relative.RIGHT)
+                .addFormatter(NumberTextFormatter.numberFormatter(rightText, new DecimalFormat("#,###.##")));
         return new Rectangle()
                 .setColor(index % 2 == 0 ? Palette.GREY_MIDDLE_62 : Palette.GREY_DARK_62)
                 .setSize(new V3(606, 32))
@@ -70,8 +70,7 @@ public class StatScrollView extends VerticalScrollView<GridLayout>
         return ID;
     }
 
-    @Override
-    public void onLoad(Collection<StatDefinition> value) {
+    public void load(Collection<StatDefinition> value) {
         var i = 0;
         for (val stat : value) {
             val rectangle = getRectangle(stat, i++);
@@ -95,7 +94,7 @@ public class StatScrollView extends VerticalScrollView<GridLayout>
 
         val dynamicElementService = BeanInjector.getInstance().get(DynamicElementService.class);
         dynamicElementService.addLoadingElement(this);
-        ModTransferManager.get().send(ModTransferChannel.STATS_REQUEST);
+        ModTransferManager.get().send(MessageChannel.STATS_REQUEST);
     }
 
 }

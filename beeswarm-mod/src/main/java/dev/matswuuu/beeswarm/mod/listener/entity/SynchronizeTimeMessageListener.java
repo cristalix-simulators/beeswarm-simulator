@@ -1,14 +1,11 @@
 package dev.matswuuu.beeswarm.mod.listener.entity;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 
 import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import lombok.val;
 
 @Component
@@ -21,7 +18,7 @@ public class SynchronizeTimeMessageListener implements MessageListener<Long> {
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.ENTITY_SYNCHRONIZE_TIME;
+        return MessageChannel.ENTITY_SYNCHRONIZE_TIME;
     }
 
     @Override

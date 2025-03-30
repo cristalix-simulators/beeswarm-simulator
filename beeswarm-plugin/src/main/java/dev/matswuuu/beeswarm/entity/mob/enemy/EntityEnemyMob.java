@@ -29,8 +29,6 @@ public class EntityEnemyMob extends EntityMonster {
         setSize(enemyMob.getWidth(), enemyMob.getHeight());
         setLocation(spawnLocation.getX(), spawnLocation.getY(), spawnLocation.getZ(), 0, 0);
 
-//        setCustomNameVisible(false);
-//        setCustomName(I18n.of(I18N.BEESWARM_MOB_DISPLAY_NAME, enemyMob.getLocalizedName(), enemyMob.getLevel()));
         getAttributeInstance(GenericAttributes.maxHealth).setValue(enemyMob.getMaxHealth());
         setHealth(enemyMob.getHealth());
 
@@ -41,6 +39,7 @@ public class EntityEnemyMob extends EntityMonster {
 
     private void initNbt(EnemyMob enemyMob) {
         var nbt = getCustomNBT();
+        nbt.setBoolean(NBTKey.BEESWARM_ENTITY, true);
         nbt.setDouble(NBTKey.SCALE, enemyMob.getScale());
         nbt.setBoolean(NBTKey.ENEMY, true);
         nbt.setBoolean(NBTKey.TARGET, true);

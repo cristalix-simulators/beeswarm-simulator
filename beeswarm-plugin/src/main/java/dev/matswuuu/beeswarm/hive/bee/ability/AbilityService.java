@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.hive.bee.ability;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.service.json.JsonManager;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.bee.data.Bee;
@@ -83,7 +83,7 @@ public class AbilityService implements JsonManager {
         ability.getAvailablePlayers().add(user.getId());
         var bees = user.getBees();
 
-        ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_TOKEN_SPAWN, user,
+        ModTransferManager.get().send(MessageChannel.HIVE_BEE_TOKEN_SPAWN, user,
                 bees.indexOf(bee),
                 ability.getName(),
                 ability.getId(),

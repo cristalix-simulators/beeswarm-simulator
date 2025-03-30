@@ -1,17 +1,11 @@
 package dev.matswuuu.beeswarm.mod.screen.shop.small.ticket;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.item.ItemName;
-import dev.matswuuu.beeswarm.mod.event.screen.shop.OpenItemEvent;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.screen.shop.ShopService;
 import dev.matswuuu.beeswarm.mod.screen.shop.configuration.ClientTicketShop;
-import dev.matswuuu.beeswarm.mod.screen.shop.small.SmallShop;
-import dev.matswuuu.beeswarm.mod.screen.shop.small.SmallShopScreenManager;
 import dev.matswuuu.beeswarm.mod.service.hud.bar.TopBarService;
-import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 import dev.matswuuu.beeswarm.shop.configuration.TicketShop;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
-import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -32,11 +26,11 @@ public class TicketShopService implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
-                ModTransferChannel.TICKET_SHOP_LOAD,
+                MessageChannel.TICKET_SHOP_LOAD,
                 ClientTicketShop.class, this::load
         );
         modTransferManager.registerChannel(
-                ModTransferChannel.TICKET_SHOP_UPDATE_ITEM,
+                MessageChannel.TICKET_SHOP_UPDATE_ITEM,
                 this::update
         );
     }

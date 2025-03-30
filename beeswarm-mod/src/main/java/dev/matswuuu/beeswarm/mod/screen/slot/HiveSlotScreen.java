@@ -1,16 +1,16 @@
 package dev.matswuuu.beeswarm.mod.screen.slot;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
 import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
-import dev.matswuuu.beeswarm.mod.element.modal.AmountModal;
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
-import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeData;
 import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeGlossaryPage;
+import dev.matswuuu.beeswarm.mod.service.element.loading.DynamicElementService;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
+import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
@@ -48,7 +48,7 @@ import java.util.Map;
 public class HiveSlotScreen extends AnimatedGuiScreen<HorizontalLayout> {
 
     ConfirmationModal confirmationModal = new ConfirmationModal();
-    AmountModal amountModal = new AmountModal();
+    BeeFeedModal beeFeedModal = new BeeFeedModal();
     JellyModal jellyModal = new JellyModal();
 
     @JsonParticleData("/particles/screen/hive-slot.json")
@@ -63,7 +63,7 @@ public class HiveSlotScreen extends AnimatedGuiScreen<HorizontalLayout> {
                 .setOriginAndAlign(Relative.CENTER);
         addChild(rootElement);
         addModal(confirmationModal);
-        addModal(amountModal);
+        addModal(beeFeedModal);
         addModal(jellyModal);
     }
 
@@ -75,9 +75,10 @@ public class HiveSlotScreen extends AnimatedGuiScreen<HorizontalLayout> {
         val leftText = new Text(text)
                 .setPos(new V3(10, 0))
                 .setOriginAndAlign(Relative.LEFT);
-        val rightText = new NumericText(String.valueOf(value))
-                .setPos(new V3(-10, 0))
-                .setOriginAndAlign(Relative.RIGHT);
+        val rightText = new Text(String.valueOf(value));
+        rightText.setPos(new V3(-10, 0))
+                .setOriginAndAlign(Relative.RIGHT)
+                .addFormatter(NumberTextFormatter.numberFormatter(rightText));
         return new Rectangle()
                 .setColor(index % 2 == 0 ? Palette.GREY_MIDDLE_62 : Palette.GREY_DARK_62)
                 .setSize(new V3(406, 32))
@@ -164,17 +165,15 @@ public class HiveSlotScreen extends AnimatedGuiScreen<HorizontalLayout> {
                 case EGG:
                     confirmationModal.open("beeswarm.inventory.use2", () -> {
                         ModTransferManager.get().send(
-                                ModTransferChannel.HIVE_SLOT_ITEM_USE, beeIndex, itemName, 1L);
+                                MessageChannel.HIVE_SLOT_ITEM_USE, beeIndex, itemName, 1L);
                     });
                     break;
                 case OTHER:
                     jellyModal.open(beeIndex, itemName, amount, itemName.contains("star"));
                     break;
                 case TREAT:
-                    amountModal.open(amount, input -> {
-                        ModTransferManager.get().send(
-                                ModTransferChannel.HIVE_SLOT_ITEM_USE, beeIndex, itemName, input);
-                    });
+                    DynamicElementService.get().addLoadingElement(beeFeedModal);
+                    ModTransferManager.get().send(MessageChannel.HIVE_SLOT_FEED_BEE_MODAL_REQUEST, beeIndex, itemName);
                     break;
             }
         });

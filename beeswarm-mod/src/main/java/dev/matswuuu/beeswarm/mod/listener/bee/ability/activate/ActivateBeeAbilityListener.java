@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.bee.ability.activate;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.event.bee.ability.BeeAbilityActivateEvent;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
@@ -18,7 +18,7 @@ public class ActivateBeeAbilityListener implements MessageListener<AdvancedByteB
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.HIVE_BEE_ABILITY_ACTIVATE;
+        return MessageChannel.HIVE_BEE_ABILITY_ACTIVATE;
     }
 
     @Override

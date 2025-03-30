@@ -11,7 +11,7 @@ public class UserBuyCurrencyListener {
     @GenericEventHandler
     public void onUserDonate(GamePlayerDonateEvent event) {
         var element = event.getElement();
-        if (element.category() != TransactionCategory.GAME_CURRENCY) return;
+        if (element.getCategory() != TransactionCategory.GAME_CURRENCY) return;
 
         var user = event.getGamePlayer();
         user.setHoney(user.getHoney() + event.getAmount());

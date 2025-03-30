@@ -22,9 +22,9 @@ public class GamePlayerDonateBuyEventListener {
         var element = event.getElement();
         var socketPacket = GamePlayerBuyDonatePacket.builder()
                 .playerId(event.getGamePlayer().getId())
-                .donateKey(element.name())
+                .donateKey(element.getName())
                 .amount(event.getAmount())
-                .category(element.category())
+                .category(element.getCategory())
                 .build();
         socketClient.write(socketNamespace, socketPacket);
     }

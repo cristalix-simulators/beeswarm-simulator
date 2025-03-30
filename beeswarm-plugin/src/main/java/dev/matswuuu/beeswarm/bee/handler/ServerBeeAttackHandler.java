@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.bee.handler;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeAttackHandler;
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
@@ -117,7 +117,7 @@ public class ServerBeeAttackHandler extends BeeAttackHandler {
 
             var bee = gamePlayer.getBees().get(beeIndex);
             if (bee.getLevel() < target.getLevel()) {
-                ModTransferManager.get().sendBulk(ModTransferChannel.MOB_DAMAGE,
+                ModTransferManager.get().sendBulk(MessageChannel.MOB_DAMAGE,
                         gamePlayer, beeIndex, 0, false);
                 return;
             }
@@ -127,7 +127,7 @@ public class ServerBeeAttackHandler extends BeeAttackHandler {
             totalDamage = (int) CalculationUtil.crit(gamePlayer, totalDamage);
             var crit = beforeCrit != totalDamage;
 
-            ModTransferManager.get().sendBulk(ModTransferChannel.MOB_DAMAGE,
+            ModTransferManager.get().sendBulk(MessageChannel.MOB_DAMAGE,
                     gamePlayer, beeIndex, totalDamage, crit);
 
             var health = target.getHealth() - totalDamage;

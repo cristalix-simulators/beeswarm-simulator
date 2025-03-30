@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.effect;
 
 import dev.matswuuu.beeswarm.effect.container.EffectContainer;
+import dev.matswuuu.beeswarm.stat.Stative;
 
 import java.util.Map;
 

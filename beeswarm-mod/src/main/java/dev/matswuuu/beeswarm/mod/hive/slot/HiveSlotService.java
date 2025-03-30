@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.mod.hive.slot;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
 import dev.matswuuu.beeswarm.mod.screen.slot.HiveSlotScreen;
@@ -15,7 +14,6 @@ import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
-import dev.xdark.clientapi.entity.EntityProvider;
 import dev.xdark.clientapi.event.block.BlockRightClick;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import dev.xdark.clientapi.math.Vec3i;
@@ -59,11 +57,11 @@ public class HiveSlotService implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
-                ModTransferChannel.HIVE_SLOTS_LOAD,
+                MessageChannel.HIVE_SLOTS_LOAD,
                 this::loadHiveSlots
         );
         modTransferManager.registerChannel(
-                ModTransferChannel.HIVE_SLOT_UPDATE,
+                MessageChannel.HIVE_SLOT_UPDATE,
                 this::updateSlot
         );
     }

@@ -1,10 +1,10 @@
 package dev.matswuuu.beeswarm.item.craftable.usable.fieldboost;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.effect.FieldEffect;
 import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
-import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectEndEvent;
-import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
+import dev.matswuuu.beeswarm.event.effect.EffectEndEvent;
+import dev.matswuuu.beeswarm.event.effect.EffectStartEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -32,28 +32,28 @@ public class FieldEffectManager {
         var userEffects = user.getEffects();
         if (userEffects.containsKey(effectName))
             for (var v : Set.copyOf(userEffects.get(effectName)))
-                new UserEffectEndEvent<>(user, Map.of(), 0, v).callEvent();
+                new EffectEndEvent<>(user, v).callEvent();
 
         for (var field : fields) {
             var container = (FieldEffectContainer) fieldBoostItem.getContainer(field.getName());
-            new UserEffectStartEvent<>(user, Map.of(), 0, container).callEvent();
+            new EffectStartEvent<>(user, container).callEvent();
         }
     }
 
     @GenericEventHandler(priority = EventPriority.MONITOR)
-    public void onUserEffectStart(UserEffectStartEvent<FieldEffectContainer> event) {
-        var field = fieldService.getField(event.getEffect().getField());
+    public void onUserEffectStart(EffectStartEvent<FieldEffectContainer> event) {
+        var field = fieldService.getField(event.getStative().getField());
         var bb = field.getBoundingBox();
         var mid = bb.getMid();
-        ModTransferManager.get().send(ModTransferChannel.FIELD_BOOST_ADD, event.getGamePlayer(),
+        ModTransferManager.get().send(MessageChannel.FIELD_BOOST_ADD, event.getGamePlayer(),
                 field.getWorld(), field.getName(), bb.getRadius(),
                 mid.getBlockX(), mid.getBlockY(), mid.getBlockZ());
     }
 
     @GenericEventHandler(priority = EventPriority.MONITOR)
-    public void onUserFieldEffectEnd(UserEffectEndEvent<FieldEffectContainer> event) {
-        ModTransferManager.get().send(ModTransferChannel.FIELD_BOOST_REMOVE,
-                event.getGamePlayer(), event.getEffect().getField());
+    public void onUserFieldEffectEnd(EffectEndEvent<FieldEffectContainer> event) {
+        ModTransferManager.get().send(MessageChannel.FIELD_BOOST_REMOVE,
+                event.getGamePlayer(), event.getStative().getField());
     }
 
 }

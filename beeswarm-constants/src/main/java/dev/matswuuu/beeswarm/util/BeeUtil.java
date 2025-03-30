@@ -10,7 +10,7 @@ import java.util.TreeMap;
 @UtilityClass
 public class BeeUtil {
 
-    private static final TreeMap<Long, Integer> BOND_PER_LEVEL = new TreeMap<>();
+    public static final TreeMap<Long, Integer> BOND_PER_LEVEL = new TreeMap<>();
     static  {
         BOND_PER_LEVEL.put(0L, 1);
 

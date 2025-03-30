@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.listener.field.sprout;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.service.field.FieldService;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 
@@ -33,7 +33,7 @@ public class SproutInformationUpdateMessageListener implements MessageListener<A
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.SPROUT_INFORMATION_UPDATE;
+        return MessageChannel.SPROUT_INFORMATION_UPDATE;
     }
 
     @Override

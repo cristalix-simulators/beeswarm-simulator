@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm;
 import lombok.experimental.UtilityClass;
 
 @UtilityClass
-public class ModTransferChannel {
+public class MessageChannel {
 
     public final String TOOL_COOLDOWN_UPDATE = "bss:tool-cooldown";
 
@@ -48,6 +48,8 @@ public class ModTransferChannel {
     public final String HIVE_SLOT_UPDATE = "bss:update-slot";
     public final String HIVE_INFO_SCREEN_OPEN = "bss:hive-info-screen";
     public final String HIVE_SLOT_ITEM_USE = "bss:slot_item_use";
+    public final String HIVE_SLOT_FEED_BEE_MODAL_REQUEST = "bss:feed-bee-modal-r";
+    public final String HIVE_SLOT_FEED_BEE_MODAL_LOAD = "bss:feed-bee-modal-l";
     public final String HIVE_BEE_CREATE = "bss:create_bee";
     public final String HIVE_BEE_TOKEN_SPAWN = "bss:spawn_bee_token";
     public final String HIVE_BEE_ABILITY_ACTIVATE = "bss:bee-ability";

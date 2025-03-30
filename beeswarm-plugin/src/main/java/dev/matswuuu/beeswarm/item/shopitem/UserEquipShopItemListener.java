@@ -1,38 +1,32 @@
 package dev.matswuuu.beeswarm.item.shopitem;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
-import dev.matswuuu.beeswarm.user.UserRepository;
+import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
+import dev.matswuuu.beeswarm.event.stat.StativeUnequippedEvent;
+import dev.matswuuu.beeswarm.item.EquipableItem;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
+import org.bukkit.event.EventPriority;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 
 @Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class UserEquipShopItemListener {
 
-    UserRepository userRepository;
-
-    @GenericEventHandler(inheritedEvents = true)
-    public void onUserEquipShopItem(UserEquipShopItemEvent<?> event) {
+    @GenericEventHandler(priority = EventPriority.MONITOR)
+    public void onUserEquipShopItem(StativeEquippedEvent<EquipableItem> event) {
         var gamePlayer = event.getGamePlayer();
-        var item = event.getCurrentItem();
-        var part = item.getPart();
+        var equipableItem = event.getStative();
+        var part = equipableItem.getPart();
 
-        ModTransferManager.get().send(ModTransferChannel.ITEM_EQUIPMENT_UPDATE, gamePlayer, List.of(item.getName()));
-
-        gamePlayer.getEquipment().put(part, item);
-
-        // todo: fix
-        var equippedItem = gamePlayer.getEquipment().get(part);
-        if (!equippedItem.equals(item)) StatUtil.merge(gamePlayer, item.getBuffs(), -1);
+        ModTransferManager.get().send(MessageChannel.ITEM_EQUIPMENT_UPDATE, gamePlayer,
+                List.of(equipableItem.getName()));
+        var previous = gamePlayer.getEquipment().put(part, equipableItem);
+        if (previous != null && !equipableItem.equals(previous)) {
+            new StativeUnequippedEvent(gamePlayer, previous).callEvent();
+        }
     }
 
 }

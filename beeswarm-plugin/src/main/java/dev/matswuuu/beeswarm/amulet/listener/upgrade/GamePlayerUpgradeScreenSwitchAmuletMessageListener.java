@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.amulet.listener.upgrade;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.packet.amulet.upgrade.GamePlayerUpgradeSwitchPacket;
 import dev.matswuuu.beeswarm.amulet.service.upgrade.AmuletUpgradeService;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -20,7 +20,7 @@ public class GamePlayerUpgradeScreenSwitchAmuletMessageListener
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.AMULET_UPGRADE_SCREEN_SWITCH;
+        return MessageChannel.AMULET_UPGRADE_SCREEN_SWITCH;
     }
 
     @Override

@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.bee;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
@@ -26,7 +26,7 @@ public class BeeUpdateMessageListener
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.BEE_UPDATE;
+        return MessageChannel.BEE_UPDATE;
     }
 
     @Override

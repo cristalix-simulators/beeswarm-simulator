@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.field.sprout;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.element.hud.field.sprout.Sprout;
 import dev.matswuuu.beeswarm.mod.element.reward.ItemRewardScreen;
 import dev.matswuuu.beeswarm.mod.service.element.loading.DynamicElementService;
@@ -27,7 +27,7 @@ public class SproutRewardPreviewLoadMessageListener implements MessageListener<S
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.SPROUT_REWARDS_PREVIEW_OPEN;
+        return MessageChannel.SPROUT_REWARDS_PREVIEW_OPEN;
     }
 
     @Override
@@ -38,7 +38,7 @@ public class SproutRewardPreviewLoadMessageListener implements MessageListener<S
     @Override
     public void onCollectionReceived(ByteBufHandlerService context,
                                      Collection<Sprout.SproutRewardItem> object) {
-        dynamicElementService.onLoad(ItemRewardScreen.ID, object);
+        dynamicElementService.<ItemRewardScreen>getLoadingElement(ItemRewardScreen.ID).load(object);
     }
 
 }

@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.user.mongo.converter.item;
 
+import dev.matswuuu.beeswarm.item.EquipableItem;
 import dev.matswuuu.beeswarm.item.ItemService;
-import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -15,14 +15,14 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class DocumentToAbstractShopItemConverter implements Converter<Document, AbstractShopItem> {
+public class DocumentToAbstractShopItemConverter implements Converter<Document, EquipableItem> {
 
     ItemService itemService;
 
     @Override
-    public AbstractShopItem convert(@NotNull Document source) {
+    public EquipableItem convert(@NotNull Document source) {
         var name = source.getString("name");
-        return (AbstractShopItem) itemService.deserializeItem(name);
+        return (EquipableItem) itemService.deserializeItem(name);
     }
 
 }

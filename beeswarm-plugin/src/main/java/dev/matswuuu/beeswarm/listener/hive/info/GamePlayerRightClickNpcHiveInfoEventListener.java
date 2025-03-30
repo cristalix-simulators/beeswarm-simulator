@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.listener.hive.info;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.sprukkit.event.wada.npc.interaction.PlayerRightClickNpcEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
@@ -15,7 +15,7 @@ public class GamePlayerRightClickNpcHiveInfoEventListener {
         if (!npc.hasMetadata("hive-info")) return;
 
         var player = event.getPlayer();
-        ModTransferManager.get().send(ModTransferChannel.HIVE_INFO_SCREEN_OPEN, player);
+        ModTransferManager.get().send(MessageChannel.HIVE_INFO_SCREEN_OPEN, player);
     }
 
 }

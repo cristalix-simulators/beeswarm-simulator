@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.field.sprout;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.field.sprout.SproutPopEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.util.TimeUtil;
@@ -46,7 +46,7 @@ public class SproutUpdaterTask implements Runnable {
             var collected = sprout.getCollectedPollenMap();
             for (var player : gamePlayerService.getOnlinePlayers()) {
                 var playerId = player.getUniqueId();
-                ModTransferManager.get().send(ModTransferChannel.SPROUT_INFORMATION_UPDATE, player,
+                ModTransferManager.get().send(MessageChannel.SPROUT_INFORMATION_UPDATE, player,
                         field.getName(),
                         collected.getOrDefault(playerId, 0L).intValue(),
                         (int) total,

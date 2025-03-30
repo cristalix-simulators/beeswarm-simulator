@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.field.listener;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
@@ -23,7 +23,7 @@ public class GamePlayerInitializeFieldEventListener {
     @GenericEventHandler
     public void onEvent(GamePlayerInitializeEvent<User> event) {
         var user = event.getGamePlayer();
-        ModTransferManager.get().send(ModTransferChannel.FIELDS_LOAD, user, fields.values());
+        ModTransferManager.get().send(MessageChannel.FIELDS_LOAD, user, fields.values());
     }
 
 }

@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.screen.inventory;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
-import dev.matswuuu.beeswarm.mod.element.text.NumericText;
+import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.element.*;
@@ -38,7 +38,9 @@ public class ItemTooltip extends AbstractTooltip<CarvedRectangle> {
         val characteristicsLayout = new VerticalLayout(8)
                 .setEnabled(hasCharacteristics);
         for (val characteristic : characteristics) {
-            val text = new NumericText(characteristic).setScale(1.16);
+            val text = new Text(characteristic);
+            text.setScale(1.16)
+                    .addFormatter(NumberTextFormatter.numberFormatter(text));
             characteristicsLayout.addChild(text);
         }
 

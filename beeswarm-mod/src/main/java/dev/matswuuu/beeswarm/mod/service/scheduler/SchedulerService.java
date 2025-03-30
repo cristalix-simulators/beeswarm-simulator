@@ -29,6 +29,7 @@ public class SchedulerService implements Manager {
         scheduler.scheduleAtFixedRate(() -> {
             try {
                 val current = System.currentTimeMillis();
+
                 for (val loop : loops) {
                     if (current - loop.last >= loop.every) {
                         loop.runnable.run();

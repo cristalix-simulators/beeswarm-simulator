@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.service.hud.effect;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.element.effect.EffectElement;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -35,15 +35,15 @@ public class EffectsService implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
-                ModTransferChannel.EFFECT_ADD,
+                MessageChannel.EFFECT_ADD,
                 this::add
         );
         modTransferManager.registerChannel(
-                ModTransferChannel.EFFECT_REMOVE,
+                MessageChannel.EFFECT_REMOVE,
                 this::remove
         );
         modTransferManager.registerChannel(
-                ModTransferChannel.EFFECT_UPDATE,
+                MessageChannel.EFFECT_UPDATE,
                 this::update
         );
         modTransferManager.registerChannel(

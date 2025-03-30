@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.item.craftable.usable.boostitem;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
-import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectEndEvent;
-import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
+import dev.matswuuu.beeswarm.event.effect.EffectEndEvent;
+import dev.matswuuu.beeswarm.event.effect.EffectStartEvent;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.util.I18n;
@@ -29,18 +29,18 @@ public class PlayerUseBoostItemListener {
                 var unusableItemLocalizedName = ItemUtil.getLocalizedName(unusableItem);
                 I18n.sendTranslatableMessage(user, I18N.BEESWARM_ITEM_BOOST_ITEM_PARALLEL_USAGE,
                         itemLocalizedName, unusableItemLocalizedName, unusableItemLocalizedName);
-                new UserEffectEndEvent<>(user, effect).callEvent();
+                new EffectEndEvent<>(user, effect).callEvent();
             }
         }
 
         var itemName = item.getName();
         if (userEffects.containsKey(itemName)) {
             for (var effect : userEffects.get(itemName)) {
-                new UserEffectEndEvent<>(user, effect).callEvent();
+                new EffectEndEvent<>(user, effect).callEvent();
             }
         }
 
-        new UserEffectStartEvent<>(user, item).callEvent();
+        new EffectStartEvent<>(user, item).callEvent();
     }
 
 }

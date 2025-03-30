@@ -1,18 +1,13 @@
 package dev.matswuuu.beeswarm.listener.equipment;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
+import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.item.AbstractItem;
-import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
-import dev.matswuuu.sprukkit.event.mod.ModLoadedEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import org.bukkit.event.EventPriority;
-import org.springframework.context.event.EventListener;
-import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -24,13 +19,13 @@ public class GamePlayerInitializeEquipmentListener {
         var equipment = gamePlayer.getEquipment();
 
         for (var item : equipment.values()) {
-            new UserEquipShopItemEvent<>(gamePlayer, item).callEvent();
+            new StativeEquippedEvent<>(gamePlayer, item).callEvent();
         }
 
         var itemNames = equipment.values().stream()
                 .map(AbstractItem::getName)
                 .toList();
-        ModTransferManager.get().send(ModTransferChannel.ITEM_EQUIPMENT_UPDATE, gamePlayer, itemNames);
+        ModTransferManager.get().send(MessageChannel.ITEM_EQUIPMENT_UPDATE, gamePlayer, itemNames);
     }
 
 }

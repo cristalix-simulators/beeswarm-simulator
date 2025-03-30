@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.item;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -24,7 +24,7 @@ public class RemoveItemMessageListener implements MessageListener<String> {
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.ITEM_REMOVE;
+        return MessageChannel.ITEM_REMOVE;
     }
 
     @Override

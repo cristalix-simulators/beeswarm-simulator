@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.bee.listener;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.bee.configuration.BeeType;
 import dev.matswuuu.sprukkit.event.mod.ModLoadedEvent;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
@@ -29,7 +29,7 @@ public class GamePlayerModLoadedBeeDataEventListener
         var sorted = new ArrayList<>(beeTypes);
         beeTypes.sort(Comparator.comparing(BeeType::rarity));
 
-        ModTransferManager.get().send(ModTransferChannel.BEE_DATA_LOAD, player, sorted);
+        ModTransferManager.get().send(MessageChannel.BEE_DATA_LOAD, player, sorted);
     }
 
 }

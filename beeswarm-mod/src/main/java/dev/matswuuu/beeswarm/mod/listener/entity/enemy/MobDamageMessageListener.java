@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.listener.entity.enemy;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.element.text.MobDamageText;
 import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
 import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
@@ -35,7 +35,7 @@ public class MobDamageMessageListener implements MessageListener<AdvancedByteBuf
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.MOB_DAMAGE;
+        return MessageChannel.MOB_DAMAGE;
     }
 
     @Override

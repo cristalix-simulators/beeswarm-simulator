@@ -1,5 +1,7 @@
 package dev.matswuuu.beeswarm.bee.ability.listener.mark;
 
+import dev.matswuuu.beeswarm.event.effect.EffectEndEvent;
+import dev.matswuuu.beeswarm.event.effect.EffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.bee.service.BeeService;
 import dev.matswuuu.beeswarm.hive.bee.ability.mark.Mark;
@@ -35,18 +37,24 @@ public class GamePlayerCollectMarkTokenListener {
         var user = event.getGamePlayer();
         var token = event.getToken();
         var loc = event.getFlowerBlock().getLocation();
-        var zone = QuadZone.builder()
+        var duration = token.getDuration();
+        var zone = Wada.get().getZoneManager().zoneBuilder()
                 .location(loc)
                 .whoCanView(user.getPlayer())
                 .color(Color.WHITE)
                 .size(4.5)
-                .onCollisionStateChange((_, state) ->
-                        StatUtil.merge(user, token.getBuffs(), state ? 1 : -1))
+                .onCollisionStateChange((player, state) -> {
+                    if (!player.getUniqueId().equals(user.getId())) return;
+
+                    if (state) {
+                        new EffectStartEvent<>(user, token).callEvent();
+                    } else {
+                        new EffectEndEvent<>(user, token).callEvent();
+                    }
+                })
                 .build();
         Wada.get().getZoneManager().addZone(zone);
 
-        var duration = token.getDuration() +
-                ObjectUtils.getAverageLevel(user.getBees()) * 0.4;
         var uuid = user.getId();
         active.putIfAbsent(uuid, new HashMap<>());
         active.computeIfPresent(uuid, (_, v) -> {

@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.user;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
 import dev.matswuuu.beeswarm.event.user.pollen.GamePlayerCollectPollenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
@@ -90,6 +90,7 @@ public class PollenManager {
                 honey += pollen * statMap.getValue(StatName.GOO);
             }
 
+            var notConvertedPollen = pollen;
             var instantHoney = pollen * statMap.getValue(StatName.INSTANT_CONVERSION);
             honey += instantHoney;
             pollen -= instantHoney;
@@ -121,14 +122,14 @@ public class PollenManager {
                 playerService.addHoney(user, honey);
             }
 
-            ModTransferManager.get().sendBulk(ModTransferChannel.SEND_CURSOR_MESSAGE, user,
+            ModTransferManager.get().sendBulk(MessageChannel.SEND_CURSOR_MESSAGE, user,
                     (int) pollen,
                     (int) honey
             );
-            ModTransferManager.get().sendBulk(ModTransferChannel.COLLECT_POLLEN_FLOWER_BLOCK, user,
+            ModTransferManager.get().sendBulk(MessageChannel.COLLECT_POLLEN_FLOWER_BLOCK, user,
                     flowerBlock.getLocation().toVector(),
                     flowerColor.name(),
-                    (int) pollen,
+                    notConvertedPollen,
                     crit
             );
         });

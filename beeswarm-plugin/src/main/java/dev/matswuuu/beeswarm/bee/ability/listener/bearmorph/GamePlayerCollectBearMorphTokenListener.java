@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.bee.ability.listener.bearmorph;
 
-import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectEndEvent;
-import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
+import dev.matswuuu.beeswarm.event.effect.EffectEndEvent;
+import dev.matswuuu.beeswarm.event.effect.EffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility;
 import dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.MorphingBearEffectContainer;
@@ -25,12 +25,12 @@ public class GamePlayerCollectBearMorphTokenListener {
     public void onPlayerCollectToken(UserCollectTokenEvent<BearMorphAbility> event) {
         var user = event.getGamePlayer();
         var token = event.getToken();
-        new UserEffectStartEvent<>(user, token).callEvent();
+        new EffectStartEvent<>(user, token).callEvent();
         PlayerUtil.setSkin(user.getPlayer(), Utils.getPngStorageUrl("entity/bear/" + token.getSkin()));
     }
 
     @GenericEventHandler
-    public void onUserEffectEnd(UserEffectEndEvent<MorphingBearEffectContainer> event) {
+    public void onUserEffectEnd(EffectEndEvent<MorphingBearEffectContainer> event) {
         var player = event.getPlayer();
         gamePlayerService.setOriginalSkin(player);
     }

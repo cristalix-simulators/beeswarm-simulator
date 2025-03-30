@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.donate.listener;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.invoice.GamePlayerDonateEvent;
 import dev.matswuuu.beeswarm.invoice.InvoiceManager;
 import dev.matswuuu.beeswarm.packet.donate.GamePlayerDonateBuyPacket;
@@ -26,7 +26,7 @@ public class GamePlayerDonateBuyMessageListener implements MessageListener<GameP
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.DONATE_BUY;
+        return MessageChannel.DONATE_BUY;
     }
 
     @Override
@@ -36,7 +36,7 @@ public class GamePlayerDonateBuyMessageListener implements MessageListener<GameP
         var amount = packet.getAmount();
 
         var element = invoiceManager.getInvoiceElement(keyName);
-        var price = element.prices().get(amount);
+        var price = element.getPrices().get(amount);
         var invoice = element.getInvoice(price);
         donateService.buy(gamePlayer, invoice).thenAccept(_ ->
                 schedulerService.runTask(() ->

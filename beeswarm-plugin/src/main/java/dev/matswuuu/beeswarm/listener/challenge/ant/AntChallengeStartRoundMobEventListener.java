@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.listener.challenge.ant;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.entity.mob.enemy.ant.Ant;
 import dev.matswuuu.beeswarm.entity.mob.enemy.ant.regular.RegularAnt;
 import dev.matswuuu.beeswarm.event.challenge.ant.AntChallengeRoundStartEvent;
@@ -72,7 +72,7 @@ public class AntChallengeStartRoundMobEventListener {
             data.getAnts().addAll(ants);
 
             ModTransferManager.get().send(
-                    ModTransferChannel.ANT_CHALLENGE_ANTS_SPAWN, gamePlayer, ants);
+                    MessageChannel.ANT_CHALLENGE_ANTS_SPAWN, gamePlayer, ants);
         });
     }
 

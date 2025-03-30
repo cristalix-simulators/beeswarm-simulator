@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.shop.small;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.OpenItemEvent;
 import dev.matswuuu.beeswarm.mod.service.hud.bar.TopBarService;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
@@ -15,7 +15,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
-import ru.cristalix.enginex.element.Switcher;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -38,19 +37,19 @@ public class SmallShopScreenManager implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
-                ModTransferChannel.SMALL_SHOP_PRE_OPEN,
+                MessageChannel.SMALL_SHOP_PRE_OPEN,
                 String.class, this::preOpen
         );
         modTransferManager.registerChannel(
-                ModTransferChannel.SMALL_SHOP_LOAD,
+                MessageChannel.SMALL_SHOP_LOAD,
                 SmallShop.class, this::load
         );
     }
 
     private void preOpen(String shopName) {
         val channel = shopService.hasShop(shopName) ?
-                ModTransferChannel.SMALL_SHOP_REQUEST_UPDATE_ITEM :
-                ModTransferChannel.SMALL_SHOP_REQUEST_LOAD;
+                MessageChannel.SMALL_SHOP_REQUEST_UPDATE_ITEM :
+                MessageChannel.SMALL_SHOP_REQUEST_LOAD;
         ModTransferManager.get().send(channel, shopName);
     }
 

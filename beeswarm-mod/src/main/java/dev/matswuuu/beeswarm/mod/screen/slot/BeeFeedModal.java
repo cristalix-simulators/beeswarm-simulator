@@ -1,0 +1,170 @@
+package dev.matswuuu.beeswarm.mod.screen.slot;
+
+import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
+import dev.matswuuu.beeswarm.mod.element.loading.LoadingElement;
+import dev.matswuuu.beeswarm.mod.element.loading.UpdatingElement;
+import dev.matswuuu.beeswarm.mod.utils.V3Util;
+import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
+import dev.matswuuu.beeswarm.util.BeeUtil;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
+import lombok.*;
+import lombok.experimental.Accessors;
+import lombok.experimental.FieldDefaults;
+import ru.cristalix.enginex.animation.Animation;
+import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.event.element.ButtonLeftActionEvent;
+import ru.cristalix.enginex.event.element.InputTextUpdateEvent;
+import ru.cristalix.enginex.util.ButtonColor;
+import ru.cristalix.enginex.util.Relative;
+import ru.cristalix.enginex.util.color.Palette;
+import ru.cristalix.enginex.util.math.MathUtil;
+import ru.cristalix.enginex.util.math.V3;
+import ru.cristalix.i18n.I18n;
+
+import java.text.DecimalFormat;
+
+@Accessors(chain = true)
+@Setter
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class BeeFeedModal extends GuiModal implements LoadingElement {
+
+    private static final DecimalFormat FORMAT = new DecimalFormat("#,###.##");
+    public static final String ID = "bee-feed-modal";
+
+    ClientBee bee;
+    String itemName;
+    int treatBond;
+    long giftedRequired;
+
+    long total;
+
+    long selected = 1;
+
+    private String getAmountSelected() {
+        return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_AMOUNT_SELECTED, selected);
+    }
+
+    private String getLevelUp() {
+        val level = BeeUtil.BOND_PER_LEVEL.floorEntry(bee.getBond() + treatBond * selected).getValue();
+        val up = level - bee.getLevel();
+        return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BEE_LEVEL_UP, up);
+    }
+
+    private String getBondUp() {
+        val beeBond = bee.getBond();
+        val up = beeBond + treatBond * selected;
+        return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BEE_BOND_UP, beeBond, up);
+    }
+
+    private String getGiftedChance() {
+        double chance;
+        if (giftedRequired == -1) {
+            chance = 0;
+        } else {
+            chance = Math.min(100, selected / (double) giftedRequired * 100);
+        }
+
+        return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BEE_GIFTED_CHANCE, FORMAT.format(chance));
+    }
+
+    private void update(VerticalLayout textLayout) {
+        val texts = CollectionUtils.listOf(
+                getAmountSelected(), getLevelUp(), getBondUp());
+        if (!bee.isGifted()) {
+            texts.add(getGiftedChance());
+        }
+
+        textLayout.clearChilds();
+        for (val text : texts) {
+            val textElement = new Text(text);
+            textElement.addFormatter(NumberTextFormatter.numberFormatter(textElement));
+            textLayout.addChild(textElement);
+        }
+    }
+
+    @Override
+    public void open() {
+        val textLayout = new VerticalLayout()
+                .setSpacing(8);
+
+        val input = new Input()
+                .setPlaceHolder(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_AMOUNT_INPUT)
+                .setFilter(Input.NUMBERS_FILTER)
+                .setSize(new V3(344, 34));
+        input.registerEvent(InputTextUpdateEvent.class, event -> {
+            val text = event.getText();
+            if (text.startsWith("0")) event.setText("1");
+
+            selected = Math.max(1, text.isEmpty() ? 1 : Long.parseLong(text));
+            if (selected > total) {
+                input.playFailAnimation();
+                selected = total;
+                event.setText(String.valueOf(selected));
+            }
+
+            update(textLayout);
+        });
+
+        val layout = new VerticalLayout()
+                .setSpacing(14)
+                .addChild(textLayout, input);
+
+        val confirmButton = new MaterialButton(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_CONFIRM)
+                .setButtonColor(ButtonColor.GREEN);
+        confirmButton.registerEvent(ButtonLeftActionEvent.class, event -> {
+            close();
+            ModTransferManager.get().send(
+                    MessageChannel.HIVE_SLOT_ITEM_USE, bee.getIndex(), itemName, selected);
+        });
+        val backButton = new MaterialButton(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BACK)
+                .setButtonColor(ButtonColor.RED);
+        backButton.registerEvent(ButtonLeftActionEvent.class, event -> close());
+
+        val buttonSize =V3Util.getMax(confirmButton.getSize(), backButton.getSize());
+        confirmButton.setSize(buttonSize);
+        backButton.setSize(buttonSize);
+
+        val buttonLayout = new HorizontalLayout()
+                .setSpacing(14)
+                .addChild(confirmButton, backButton);
+
+        val backgroundElement = new VerticalLayout()
+                .setInset(14)
+                .setSpacing(14)
+                .setSize(layout.getSize())
+                .setColor(Palette.GREY_DARK_62)
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(layout, buttonLayout);
+
+        addChild(backgroundElement);
+        setCloseOnEsc(true);
+        setOpenAnimation(Animation.DEFAULT_ANIMATION_SPEED, (e, progress) ->
+                backgroundElement.setScale(0.5 + 0.5 * progress));
+        setCloseAnimation(Animation.DEFAULT_ANIMATION_SPEED, (e, progress) ->
+                backgroundElement.setScale(1 - 0.5 * progress));
+
+        update(textLayout);
+        super.open();
+    }
+
+    @Override
+    public String getUniqueId() {
+        return ID;
+    }
+
+    public void load(ClientBee bee, String itemName,
+                     int treatBond, long giftedRequired, long total) {
+        this.bee = bee;
+        this.itemName = itemName;
+        this.treatBond = treatBond;
+        this.giftedRequired = giftedRequired;
+        this.total = total;
+
+        clearChilds();
+        open();
+    }
+
+}

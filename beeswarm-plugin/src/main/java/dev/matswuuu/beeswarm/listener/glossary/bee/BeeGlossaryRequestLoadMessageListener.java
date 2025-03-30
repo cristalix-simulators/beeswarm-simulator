@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.listener.glossary.bee;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.item.base.egg.EggManager;
 import dev.matswuuu.beeswarm.packet.glossary.BeeGlossaryRequestLoad;
 import dev.matswuuu.sprukkit.message.listener.MessageListener;
@@ -20,14 +20,14 @@ public class BeeGlossaryRequestLoadMessageListener
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.GLOSSARY_BEE_REQUEST;
+        return MessageChannel.GLOSSARY_BEE_REQUEST;
     }
 
     @Override
     public void onPacketReceived(BeeGlossaryRequestLoad packet) {
         var player = packet.getPlayer();
         var beeType = eggManager.getBeeType(packet.getBeeName());
-        ModTransferManager.get().send(ModTransferChannel.BEE_DATA_LOAD, player, beeType);
+        ModTransferManager.get().send(MessageChannel.BEE_DATA_LOAD, player, beeType);
     }
 
 }

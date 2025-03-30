@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.bee.ability.listener.bomb;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
+import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.event.effect.EffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
@@ -63,9 +63,9 @@ public class GamePlayerCollectBombTokenListener {
             pollenManager.collectPollen(gamePlayer, flowerBlock, collected, true);
         }
 
-        new UserEffectStartEvent<>(gamePlayer, token).callEvent();
+        new EffectStartEvent<>(gamePlayer, token).callEvent();
 
-        ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_ABILITY_ACTIVATE, gamePlayer,
+        ModTransferManager.get().send(MessageChannel.HIVE_BEE_ABILITY_ACTIVATE, gamePlayer,
                 token.getName(), mid.getX(), mid.getY(), mid.getZ());
     }
 

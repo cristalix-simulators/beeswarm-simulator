@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.amulet.element.confirmation;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -14,7 +14,7 @@ public class AmuletConfirmationScreenManager implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
-                ModTransferChannel.AMULET_CONFIRMATION_SCREEN_OPEN,
+                MessageChannel.AMULET_CONFIRMATION_SCREEN_OPEN,
                 AmuletConfirmationScreen.class, this::open
         );
     }

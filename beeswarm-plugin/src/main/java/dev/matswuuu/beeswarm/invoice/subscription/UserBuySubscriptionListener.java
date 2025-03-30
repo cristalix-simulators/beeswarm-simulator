@@ -14,10 +14,10 @@ public class UserBuySubscriptionListener {
     @GenericEventHandler
     public void onUserDonate(GamePlayerDonateEvent event) {
         var element = event.getElement();
-        if (element.category() != TransactionCategory.SUBSCRIPTION) return;
+        if (element.getCategory() != TransactionCategory.SUBSCRIPTION) return;
 
         var user = event.getGamePlayer();
-        var name = element.name();
+        var name = element.getName();
         var subscription = new Subscription(name);
 
         user.getSubscriptions().put(name, subscription);

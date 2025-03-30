@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.hive;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.guide.GuideService;
 import dev.matswuuu.beeswarm.bee.data.Bee;
@@ -45,7 +45,7 @@ public class PollenConversionService {
 
         if (gamePlayer.getPollen() < 1) {
             gamePlayer.setConverting(false);
-            ModTransferManager.get().send(ModTransferChannel.HIVE_CONVERT, gamePlayer, false);
+            ModTransferManager.get().send(MessageChannel.HIVE_CONVERT, gamePlayer, false);
             gamePlayer.setPollen(0);
         }
     }

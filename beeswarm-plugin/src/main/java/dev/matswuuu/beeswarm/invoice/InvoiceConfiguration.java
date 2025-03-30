@@ -30,7 +30,7 @@ public class InvoiceConfiguration {
         var map = new HashMap<String, InvoiceElement>();
         for (var group : groups) {
             var m = group.elements().stream()
-                    .collect(Collectors.toMap(InvoiceElement::name, e -> e));
+                    .collect(Collectors.toMap(InvoiceElement::getName, e -> e));
             map.putAll(m);
         }
         return map;

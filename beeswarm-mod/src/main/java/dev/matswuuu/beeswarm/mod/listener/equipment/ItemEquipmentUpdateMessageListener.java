@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.equipment;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.item.equipment.EquipmentItem;
 import dev.matswuuu.beeswarm.mod.screen.inventory.profile.PlayerProfileElement;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
@@ -28,7 +28,7 @@ public class ItemEquipmentUpdateMessageListener implements MessageListener<Strin
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.ITEM_EQUIPMENT_UPDATE;
+        return MessageChannel.ITEM_EQUIPMENT_UPDATE;
     }
 
     @Override

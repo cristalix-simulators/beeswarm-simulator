@@ -1,6 +1,6 @@
-package dev.matswuuu.beeswarm.mod.listener.amulet;
+package dev.matswuuu.beeswarm.mod.amulet.listener;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
 import dev.matswuuu.beeswarm.mod.amulet.service.AmuletService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -24,7 +24,7 @@ public class AmuletEquipMessageListener implements MessageListener<Amulet> {
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.AMULET_EQUIP;
+        return MessageChannel.AMULET_EQUIP;
     }
 
     @Override

@@ -1,8 +1,7 @@
 package dev.matswuuu.beeswarm.world.listener;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorld;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import dev.matswuuu.beeswarm.WorldName;
@@ -12,6 +11,7 @@ import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.modtransfer.annotations.MessageHandler;
+import dev.matswuuu.sprukkit.scheduler.SchedulerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -27,15 +27,17 @@ import java.util.Map;
 public class WorldScreenEventListener {
 
     BeeSwarmWorldService beeSwarmWorldService;
+    SchedulerService schedulerService;
     Map<String, BeeSwarmWorld> gameWorlds;
 
     @GenericEventHandler(priority = EventPriority.LOWEST)
     public void onGamePlayerJoin(GamePlayerInitializeEvent<User> event) {
         var player = event.getPlayer();
 
-        ModTransferManager.get().send(ModTransferChannel.CHANGE_WORLD, player, WorldName.START);
+        ModTransferManager.get().send(MessageChannel.CHANGE_WORLD, player, WorldName.START);
         loadWorlds(player);
-        beeSwarmWorldService.teleportToSpawn(player, WorldName.START);
+
+        schedulerService.runTaskLater(() -> beeSwarmWorldService.teleportToSpawn(player, WorldName.START), 1);
     }
 
     @GenericEventHandler(priority = EventPriority.LOWEST)
@@ -55,11 +57,11 @@ public class WorldScreenEventListener {
                 .map(BeeSwarmWorld::getDescription)
                 .toList();
 
-        ModTransferManager.get().send(ModTransferChannel.WORLDS_LOAD, player,
+        ModTransferManager.get().send(MessageChannel.WORLDS_LOAD, player,
                 total, names, localizedNames, descriptions);
     }
 
-    @MessageHandler(ModTransferChannel.WORLD_SCREEN_UPDATE)
+    @MessageHandler(MessageChannel.WORLD_SCREEN_UPDATE)
     public void updateWorldScreen(@Sender User user) {
         var beesAmount = user.getBees().getAmount();
         var states = gameWorlds.values().stream()
@@ -67,7 +69,7 @@ public class WorldScreenEventListener {
                 .toList();
         var unlocked = states.stream().filter(state -> !state).count();
 
-        ModTransferManager.get().send(ModTransferChannel.WORLD_SCREEN_OPEN, user, unlocked, states);
+        ModTransferManager.get().send(MessageChannel.WORLD_SCREEN_OPEN, user, unlocked, states);
     }
 
 }

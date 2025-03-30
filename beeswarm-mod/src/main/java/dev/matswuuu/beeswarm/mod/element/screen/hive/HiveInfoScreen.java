@@ -3,14 +3,14 @@ package dev.matswuuu.beeswarm.mod.element.screen.hive;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
-import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeData;
 import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeGlossaryPage;
+import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
-import javafx.scene.control.Tooltip;
 import lombok.val;
 import lombok.var;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import ru.cristalix.enginex.renderer.TooltipData;
@@ -101,8 +101,9 @@ public class HiveInfoScreen extends AnimatedGuiScreen<CarvedRectangle> {
     private Container getDescriptionElement(String text, Object value) {
         val leftText = new Text(text)
                 .setOriginAndAlign(Relative.LEFT);
-        val rightText = new NumericText(String.valueOf(value))
-                .setOriginAndAlign(Relative.RIGHT);
+        val rightText = new Text(String.valueOf(value));
+        rightText.setOriginAndAlign(Relative.RIGHT)
+                .addFormatter(NumberTextFormatter.numberFormatter(rightText));
         return new Container()
                 .setSize(new V3(398, 16))
                 .addChild(leftText, rightText);
@@ -121,7 +122,7 @@ public class HiveInfoScreen extends AnimatedGuiScreen<CarvedRectangle> {
                 .build();
         val button = new Button()
                 .setButtonColor(ButtonColor.GREY_62)
-                .setOutlineGradientHeight(giftedAmount / (double) amount)
+                .setOutlineGradientHeight(giftedAmount * 2 / (double) amount)
                 .setOutlineGradientColor(Palette.YELLOW_LIGHT_62)
                 .setSize(new V3(64, 64))
                 .addChild(image, amountText)

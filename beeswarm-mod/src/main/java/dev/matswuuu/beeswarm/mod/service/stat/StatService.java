@@ -41,7 +41,7 @@ public class StatService {
             defaultStatMap.put(definition.getName(), definition);
         }
 
-        dynamicElementService.onLoad(StatScrollView.ID, definitions);
+        dynamicElementService.<StatScrollView>getLoadingElement(StatScrollView.ID).load(definitions);
     }
 
 }

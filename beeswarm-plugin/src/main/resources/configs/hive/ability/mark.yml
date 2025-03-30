@@ -7,5 +7,6 @@ hive:
         type: "POLLEN"
         mark: "pollen-mark"
         duration: 7
+        maxAmount: 10
         buffs:
           POLLEN: 0.5

@@ -1,35 +1,41 @@
 package dev.matswuuu.beeswarm.item.eqipable.tool;
 
-import dev.matswuuu.beeswarm.item.Equipable;
-import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
+import dev.matswuuu.beeswarm.item.AbstractItem;
+import dev.matswuuu.beeswarm.item.EquipableItem;
 import dev.matswuuu.beeswarm.user.data.Equipment;
+import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
+import org.bukkit.inventory.ItemFlag;
+import org.bukkit.inventory.ItemStack;
+
+import java.time.Duration;
+import java.util.Map;
 
 @Jacksonized
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Tool extends AbstractShopItem implements Equipable {
+public class Tool extends EquipableItem {
 
     String pattern;
-    long cooldown;
+    Duration cooldown;
 
-    public static abstract class ToolBuilder<C extends Tool, B extends ToolBuilder<C, B>>
-            extends AbstractShopItem.AbstractShopItemBuilder<C, B> {
+    public ItemStack getItemStack() {
+        var itemStack = Utils.getTexturedItemStack(name);
+        itemStack.setUnbreakable(true);
+        itemStack.setType(Equipment.TOOL.getMaterial());
+        itemStack.addItemFlags(ItemFlag.values());
+        return itemStack;
+    }
 
-        public ToolBuilder() {
-            super.part(Equipment.TOOL);
-        }
-
-        public ToolBuilder<C, B> cooldown(double cooldown) {
-            this.cooldown = (long) (cooldown * 1_000);
-            return self();
-        }
-
+    @Override
+    public Equipment getPart() {
+        return Equipment.TOOL;
     }
 
 }

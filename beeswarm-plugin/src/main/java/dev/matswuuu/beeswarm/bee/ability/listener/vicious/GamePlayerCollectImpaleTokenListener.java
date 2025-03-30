@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.bee.ability.listener.vicious;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.bee.handler.ServerBeeAttackHandler;
 import dev.matswuuu.beeswarm.hive.bee.ability.vicious.Impale;
@@ -35,7 +35,7 @@ public class GamePlayerCollectImpaleTokenListener {
         target.setHealth(health - damage);
 
         ModTransferManager.get().send(
-                ModTransferChannel.HIVE_BEE_ABILITY_ACTIVATE, gamePlayer, token.getName());
+                MessageChannel.HIVE_BEE_ABILITY_ACTIVATE, gamePlayer, token.getName());
     }
 
 }

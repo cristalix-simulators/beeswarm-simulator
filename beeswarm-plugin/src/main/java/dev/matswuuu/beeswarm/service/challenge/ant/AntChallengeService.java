@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.service.challenge.ant;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.challenge.ant.AntChallengeEndEvent;
 import dev.matswuuu.beeswarm.event.challenge.ant.AntChallengeRoundStartEvent;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeConfiguration;
@@ -43,21 +43,21 @@ public class AntChallengeService {
         teleportPlayer(user.getPlayer());
 
         startRound(user);
-        ModTransferManager.get().send(ModTransferChannel.ANT_CHALLENGE_START, user, duration);
+        ModTransferManager.get().send(MessageChannel.ANT_CHALLENGE_START, user, duration);
     }
 
     public void endChallenge(User user) {
         var data = active.remove(user.getId());
         if (data != null) {
             new AntChallengeEndEvent(user, data).callEvent();
-            ModTransferManager.get().send(ModTransferChannel.ANT_CHALLENGE_END, user);
+            ModTransferManager.get().send(MessageChannel.ANT_CHALLENGE_END, user);
         }
     }
 
     public void startRound(User user) {
         var data = getData(user.getId());
         new AntChallengeRoundStartEvent(user, data).callEvent();
-        ModTransferManager.get().send(ModTransferChannel.ANT_CHALLENGE_NEW_ROUND, user,
+        ModTransferManager.get().send(MessageChannel.ANT_CHALLENGE_NEW_ROUND, user,
                 data.getRound(), data.getRequired());
     }
 

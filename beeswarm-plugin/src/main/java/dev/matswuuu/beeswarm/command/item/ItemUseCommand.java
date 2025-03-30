@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.command.item;
 import dev.matswuuu.beeswarm.command.completer.item.ItemCompleter;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.item.Equipable;
+import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.command.annotations.Command;
 import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
@@ -31,7 +32,7 @@ public class ItemUseCommand {
         var item = gamePlayer.getItems().get(itemName);
         if (item == null) return;
         if (item.getAmount() < amount) return;
-        if (item instanceof Equipable) return;
+        if (!(item instanceof UsableItem)) return;
 
         // todo: Replace with the real amount
         amount = 1;

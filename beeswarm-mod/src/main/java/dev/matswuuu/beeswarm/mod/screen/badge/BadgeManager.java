@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.badge;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.mod.input.bind.overlay.hotbar.HotBarBind;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.HotBarBindElement;
@@ -32,11 +32,11 @@ public class BadgeManager implements Manager, HotBarBind {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerCollectionChannel(
-                ModTransferChannel.BADGES_ADD,
+                MessageChannel.BADGES_ADD,
                 Badge.class, this::addBadges
         );
         modTransferManager.registerChannel(
-                ModTransferChannel.BADGES_UPDATE,
+                MessageChannel.BADGES_UPDATE,
                 this::updateBadges
         );
     }

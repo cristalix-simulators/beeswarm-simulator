@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.service.entity;
 
+import dev.matswuuu.beeswarm.NBTKey;
 import dev.matswuuu.beeswarm.mod.data.entity.ClientEntity;
 import dev.matswuuu.beeswarm.mod.data.entity.Restorable;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
@@ -63,8 +64,10 @@ public class EntityService implements Manager {
                 removeEntity(event.getEntity().getEntityId()));
 
         Enginex.registerEvent(EntityDespawn.class, event -> {
-            val entityId = event.getEntity().getUniqueID();
-            removeEntity(entityId);
+            val entity = event.getEntity();
+            val beeswarm = entity.getCustomNbt().getBoolean(NBTKey.BEESWARM_ENTITY);
+            val entityId = entity.getUniqueID();
+            if (beeswarm) removeEntity(entityId);
         });
     }
 
@@ -93,7 +96,9 @@ public class EntityService implements Manager {
             entity.remove();
 
         val oldEntity = entityMap.put(entity.getEntityId(), entity);
-        if (oldEntity != null) removeEntity(oldEntity);
+        if (oldEntity != null && !oldEntity.equals(entity)) {
+            removeEntity(oldEntity);
+        }
     }
 
     public void removeEntity(UUID entityId) {

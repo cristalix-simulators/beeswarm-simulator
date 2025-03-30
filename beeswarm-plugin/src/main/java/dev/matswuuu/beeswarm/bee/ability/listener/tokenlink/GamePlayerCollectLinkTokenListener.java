@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.bee.ability.listener.tokenlink;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.entity.token.TokenService;
 import dev.matswuuu.beeswarm.hive.bee.ability.tokenlink.TokenLink;
@@ -27,7 +27,7 @@ public class GamePlayerCollectLinkTokenListener {
         tokenService.collectAll(user.getPlayer());
 
         var location = flowerBlock.getLocation();
-        ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_ABILITY_ACTIVATE, user,
+        ModTransferManager.get().send(MessageChannel.HIVE_BEE_ABILITY_ACTIVATE, user,
                 event.getToken().getName(),
                 location.getX(),
                 location.getY() + 1,

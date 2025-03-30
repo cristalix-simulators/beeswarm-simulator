@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.bee.ability;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.token.Ability;
 import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 
@@ -26,13 +26,13 @@ public class SpawnBeeAbilityListener implements MessageListener<Ability> {
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.HIVE_BEE_TOKEN_SPAWN;
+        return MessageChannel.HIVE_BEE_TOKEN_SPAWN;
     }
 
     @Override
     public void onReceived(ByteBufHandlerService context, Ability object) {
         val bee = beeService.getBee(object.getBeeIndex());
-        bee.setToken(object);
+        if (bee != null) bee.setToken(object);
     }
 
 }

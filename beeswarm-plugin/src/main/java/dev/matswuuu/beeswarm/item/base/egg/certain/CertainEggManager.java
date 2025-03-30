@@ -50,10 +50,10 @@ public class CertainEggManager {
     @GenericEventHandler
     public void onUserDonate(GamePlayerDonateEvent event) {
         var element = event.getElement();
-        if (element.category() != TransactionCategory.PET) return;
+        if (element.getCategory() != TransactionCategory.PET) return;
 
         var user = event.getGamePlayer();
-        var name = element.name();
+        var name = element.getName();
 
         var limitedItemsPurchased = user.getLimitedItemsPurchased();
         if (limitedItemsPurchased.containsKey(name)) {

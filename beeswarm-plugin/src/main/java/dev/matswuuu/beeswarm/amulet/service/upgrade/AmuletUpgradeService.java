@@ -2,10 +2,9 @@ package dev.matswuuu.beeswarm.amulet.service.upgrade;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.amulet.data.Amulet;
 import dev.matswuuu.beeswarm.amulet.service.AmuletService;
-import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
@@ -51,7 +50,7 @@ public class AmuletUpgradeService {
         var nextLevel = amulet.getLevel();
         var list = amuletDefinition.getUpgradeItems();
         var upgradeItems = nextLevel == list.size() ? Map.of() : list.get(nextLevel);
-        ModTransferManager.get().send(ModTransferChannel.AMULET_UPGRADE_SCREEN_UPDATE,
+        ModTransferManager.get().send(MessageChannel.AMULET_UPGRADE_SCREEN_UPDATE,
                 gamePlayer, amuletType, upgradeItems);
     }
 

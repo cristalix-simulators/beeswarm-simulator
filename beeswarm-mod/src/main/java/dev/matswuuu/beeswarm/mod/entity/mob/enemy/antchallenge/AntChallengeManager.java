@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.entity.mob.enemy.antchallenge;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.enemy.ant.Lawnmower;
 import dev.matswuuu.beeswarm.mod.element.entity.enemy.ant.LawnmowerPath;
 import dev.matswuuu.beeswarm.mod.element.entity.enemy.ant.AntChallengeTextInfo;
@@ -41,27 +41,27 @@ public class AntChallengeManager implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
-                ModTransferChannel.ANT_CHALLENGE_START,
+                MessageChannel.ANT_CHALLENGE_START,
                 long.class, info::start
         );
         modTransferManager.registerChannel(
-                ModTransferChannel.ANT_CHALLENGE_END,
+                MessageChannel.ANT_CHALLENGE_END,
                 __ -> Overlay.remove(info)
         );
         modTransferManager.registerChannel(
-                ModTransferChannel.ANT_CHALLENGE_NEW_ROUND,
+                MessageChannel.ANT_CHALLENGE_NEW_ROUND,
                 data -> info.startNewRound(data.readInt(), data.readLong())
         );
         modTransferManager.registerChannel(
-                ModTransferChannel.ANT_CHALLENGE_DATA_UPDATE,
+                MessageChannel.ANT_CHALLENGE_DATA_UPDATE,
                 data -> info.update(data.readInt(), data.readLong())
         );
         modTransferManager.registerChannel(
-                ModTransferChannel.ANT_CHALLENGE_LAWNMOWER_PATH,
+                MessageChannel.ANT_CHALLENGE_LAWNMOWER_PATH,
                 this::createLawnmowerPath
         );
         modTransferManager.registerChannel(
-                ModTransferChannel.ANT_CHALLENGE_LAWNMOWER_SPAWN,
+                MessageChannel.ANT_CHALLENGE_LAWNMOWER_SPAWN,
                 Lawnmower.class, lawnmower -> new EntitySpawnEvent<>(lawnmower).call()
         );
     }

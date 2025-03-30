@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.shop.large;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.large.PreOpenFullItemEvent;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.OpenItemEvent;
@@ -30,7 +30,7 @@ public class LargeShopScreenManager implements Manager {
     @Override
     public void registerEvents(EventManager eventManager) {
         eventManager.registerEventHandler(PreOpenFullItemEvent.class, event ->
-                ModTransferManager.get().send(ModTransferChannel.LARGE_SHOP_REQUEST_UPDATE_ITEM,
+                ModTransferManager.get().send(MessageChannel.LARGE_SHOP_REQUEST_UPDATE_ITEM,
                         event.getShop().getName(),
                         event.getPreviewItem().getName()
                 )
@@ -45,27 +45,27 @@ public class LargeShopScreenManager implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
-                ModTransferChannel.LARGE_SHOP_PRE_OPEN,
+                MessageChannel.LARGE_SHOP_PRE_OPEN,
                 String.class, this::preOpen
         );
         modTransferManager.registerChannel(
-                ModTransferChannel.LARGE_SHOP_UPDATE,
+                MessageChannel.LARGE_SHOP_UPDATE,
                 this::update
         );
         modTransferManager.registerChannel(
-                ModTransferChannel.LARGE_SHOP_OPEN_PREVIEW,
+                MessageChannel.LARGE_SHOP_OPEN_PREVIEW,
                 LargeShop.class, this::loadPreview
         );
         modTransferManager.registerContextChannel(
-                ModTransferChannel.LARGE_SHOP_OPEN_FULL,
+                MessageChannel.LARGE_SHOP_OPEN_FULL,
                 this::loadFull
         );
     }
 
     private void preOpen(String shopName) {
         val channel = shopService.hasShop(shopName) ?
-                ModTransferChannel.LARGE_SHOP_REQUEST_UPDATE :
-                ModTransferChannel.LARGE_SHOP_REQUEST_PREVIEW;
+                MessageChannel.LARGE_SHOP_REQUEST_UPDATE :
+                MessageChannel.LARGE_SHOP_REQUEST_PREVIEW;
         ModTransferManager.get().send(channel, shopName);
     }
 

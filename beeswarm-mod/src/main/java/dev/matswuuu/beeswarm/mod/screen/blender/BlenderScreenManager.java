@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.blender;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -25,19 +25,19 @@ public class BlenderScreenManager implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
-                ModTransferChannel.BLENDER_IS_CHOICE_SCREEN_LOADED,
+                MessageChannel.BLENDER_IS_CHOICE_SCREEN_LOADED,
                 __ -> isChoiceScreenLoaded()
         );
         modTransferManager.registerChannel(
-                ModTransferChannel.BLENDER_IS_CRAFT_SCREEN_LOADED,
+                MessageChannel.BLENDER_IS_CRAFT_SCREEN_LOADED,
                 __ -> isCraftScreenLoaded()
         );
         modTransferManager.registerCollectionChannel(
-                ModTransferChannel.BLENDER_CHOICE_SCREEN_LOAD,
+                MessageChannel.BLENDER_CHOICE_SCREEN_LOAD,
                 BlenderItem.class, this::loadChoiceScreen
         );
         modTransferManager.registerChannel(
-                ModTransferChannel.BLENDER_CRAFT_SCREEN_LOAD,
+                MessageChannel.BLENDER_CRAFT_SCREEN_LOAD,
                 this::loadCraftScreen
         );
     }
@@ -60,14 +60,14 @@ public class BlenderScreenManager implements Manager {
         if (choiceScreen.isLoaded())
             choiceScreen.open(0);
         else
-            ModTransferManager.get().send(ModTransferChannel.BLENDER_REQUEST_CHOICE_SCREEN_LOAD);
+            ModTransferManager.get().send(MessageChannel.BLENDER_REQUEST_CHOICE_SCREEN_LOAD);
     }
 
     private void isCraftScreenLoaded() {
         if (craftScreen.isLoaded())
             craftScreen.open();
         else
-            ModTransferManager.get().send(ModTransferChannel.BLENDER_REQUEST_CRAFT_SCREEN_LOAD);
+            ModTransferManager.get().send(MessageChannel.BLENDER_REQUEST_CRAFT_SCREEN_LOAD);
     }
 
     private void loadChoiceScreen(Collection<BlenderItem> items) {

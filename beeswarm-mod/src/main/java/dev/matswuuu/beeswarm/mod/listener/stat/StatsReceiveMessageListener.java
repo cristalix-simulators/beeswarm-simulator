@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.stat;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.screen.inventory.control.StatScrollView;
 import dev.matswuuu.beeswarm.mod.service.element.loading.DynamicElementService;
@@ -28,7 +28,7 @@ public class StatsReceiveMessageListener
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.STATS_RECEIVE;
+        return MessageChannel.STATS_RECEIVE;
     }
 
     @Override

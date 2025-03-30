@@ -19,20 +19,20 @@ public class InvoiceGroupWriter implements ByteBufWriter<InvoiceGroup> {
                 .writeInt(elements.size());
 
         for (var element : elements) {
-            byteBuf.writeString(element.name())
-                    .writeString(element.texture())
-                    .writeString(element.localizedName())
-                    .writeString(element.description());
+            byteBuf.writeString(element.getName())
+                    .writeString(element.getTexture())
+                    .writeString(element.getLocalizedName())
+                    .writeString(element.getDescription());
 
-            var tooltip = element.tooltip();
+            var tooltip = element.getTooltip();
             byteBuf.writeString(tooltip == null ? "" : tooltip);
 
             switch (groupType) {
                 case MEDIUM ->
-                        byteBuf.writeInt(element.prices().get(1));
+                        byteBuf.writeInt(element.getPrices().get(1));
                 case SMALL, LARGE ->
-                        byteBuf.writeIntCollection(element.prices().values())
-                                .writeIntCollection(element.prices().keySet());
+                        byteBuf.writeIntCollection(element.getPrices().values())
+                                .writeIntCollection(element.getPrices().keySet());
             }
         }
     }

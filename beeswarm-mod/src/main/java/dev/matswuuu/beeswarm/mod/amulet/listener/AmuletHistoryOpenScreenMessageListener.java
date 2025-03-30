@@ -1,6 +1,6 @@
-package dev.matswuuu.beeswarm.mod.listener.amulet;
+package dev.matswuuu.beeswarm.mod.amulet.listener;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.amulet.element.history.AmuletRestorationScreen;
 import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -20,7 +20,7 @@ public class AmuletHistoryOpenScreenMessageListener implements MessageListener<A
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.AMULET_HISTORY_SCREEN_OPEN;
+        return MessageChannel.AMULET_HISTORY_SCREEN_OPEN;
     }
 
     @Override

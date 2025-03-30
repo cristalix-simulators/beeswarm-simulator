@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory;
 
 import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
-import dev.matswuuu.beeswarm.mod.element.text.NumericText;
+import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -28,8 +28,9 @@ public class InventoryItemElement extends Button {
     public InventoryItemElement(InventoryItem item) {
         this.item = item;
 
-        amountText = new NumericText(String.format("num(%s)", item.getAmount()))
-                .setOriginAndAlign(Relative.CENTER);
+        amountText = new Text(String.format("num(%s)", item.getAmount()));
+        amountText.setOriginAndAlign(Relative.CENTER)
+                .addFormatter(NumberTextFormatter.numberFormatter(amountText));
 
         val textRectangle = new CarvedRectangle(4, 0)
                 .setCarveCorners(false, false, true, true)

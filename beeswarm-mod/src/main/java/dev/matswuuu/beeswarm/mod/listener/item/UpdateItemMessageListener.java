@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.item;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -26,7 +26,7 @@ public class UpdateItemMessageListener implements MessageListener<AdvancedByteBu
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.ITEM_UPDATE;
+        return MessageChannel.ITEM_UPDATE;
     }
 
     @Override

@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.listener.hide;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.service.hide.HideAreaService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
@@ -20,7 +20,7 @@ public class PlayerJoinHideListener {
     @GenericEventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         ModTransferManager.get().send(
-                ModTransferChannel.HIDE_AREAS_LOAD, event.getPlayer(), hideService.getAreas());
+                MessageChannel.HIDE_AREAS_LOAD, event.getPlayer(), hideService.getAreas());
     }
 
 }

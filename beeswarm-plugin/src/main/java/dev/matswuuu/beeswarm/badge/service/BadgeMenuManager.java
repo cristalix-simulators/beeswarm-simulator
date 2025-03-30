@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.badge.service;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.badge.configuration.Badge;
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.badge.configuration.BadgeType;
@@ -27,7 +27,7 @@ public class BadgeMenuManager {
                 badges.indexOf((badgeManager.getBadge((BadgeData) o))));
         sortedBadges.sort(comparator);
 
-        ModTransferManager.get().send(ModTransferChannel.BADGES_ADD, user, sortedBadges);
+        ModTransferManager.get().send(MessageChannel.BADGES_ADD, user, sortedBadges);
         updateBadges(user);
     }
 
@@ -49,7 +49,7 @@ public class BadgeMenuManager {
             ));
         }
 
-        ModTransferManager.get().send(ModTransferChannel.BADGES_UPDATE, user, args.toArray());
+        ModTransferManager.get().send(MessageChannel.BADGES_UPDATE, user, args.toArray());
     }
 
     private int getNextOrdinal(BadgeType type) {
