@@ -52,7 +52,7 @@ item:
             part: "HAT"
             buffs:
               RED_POLLEN: 1.25
-              INSTANT_RED_CONVERSION: 0.2
+              INSTANT_RED_CONVERSION: 0.25
               POLLEN: 0.25
               CAPACITY_MULTIPLIER: 0.5
               RED_FIELD_CAPACITY: 0.5
