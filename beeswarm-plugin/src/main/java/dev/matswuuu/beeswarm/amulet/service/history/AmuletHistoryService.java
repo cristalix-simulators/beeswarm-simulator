@@ -27,7 +27,7 @@ public class AmuletHistoryService {
         var stats = amulet.getStats().values();
         var positive = stats.stream().filter(v -> v > 0).count();
         var negative = stats.size() - positive;
-        return (int) (positive * 5 - negative * 2);
+        return Math.max(10, (int) (positive * 5 - negative * 2));
     }
 
     public void openAmuletHistory(User gamePlayer) {

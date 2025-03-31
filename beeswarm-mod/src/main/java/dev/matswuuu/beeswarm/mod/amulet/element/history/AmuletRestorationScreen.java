@@ -30,7 +30,6 @@ public class AmuletRestorationScreen extends AnimatedGuiScreen<CarvedRectangle> 
                 .setPos(new V3(-4, 0))
                 .setColor(Palette.GREY_DARK_62);
 
-//        Collections.reverse(amulets);
         for (var i = 0; i < amulets.size(); i++) {
             val amulet = amulets.get(i);
             scroll.addChild(0, new RestorableAmuletElement(amulet, i, getRestorationPrice(amulet)));
@@ -54,7 +53,7 @@ public class AmuletRestorationScreen extends AnimatedGuiScreen<CarvedRectangle> 
         val stats = amulet.getStats();
         val positive = stats.stream().filter(v -> v.getValue() > 0).count();
         val negative = stats.size() - positive;
-        return (int) (positive * 5 - negative * 2);
+        return Math.max(10, (int) (positive * 5 - negative * 2));
     }
 
 }
