@@ -47,6 +47,7 @@ public class I18NPattern {
     public final String STRUCTURE_INFORMATION_PATTERN = "beeswarm.structure.%s.information";
 
     public final String GUIDE_DIALOG_PATTERN = "beeswarm.guide.npc%s.dialogue.%s.%s";
+    public final String GUIDE_SCREEN_TEXT_PATTERN = "beeswarm.guide.screen.%s.description";
 
     public final String MOD_SETTINGS_DESCRIPTION_PATTERN = "beeswarm.mod-settings.options.%s.description";
 
