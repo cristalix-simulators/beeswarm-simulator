@@ -1,10 +1,7 @@
 spring:
   config:
     activate:
-      on-profile:
-        - "dev"
-        - "test"
-        - "prod"
+      on-profile: "dev,test,prod"
 sprukkit:
   wada:
     npc:
@@ -22,6 +19,17 @@ sprukkit:
               nbt:
                 beeswarm: "hat_15"
             HAND:
-              type: "CLAY_BALL"
+              type: "WOOD_SPADE"
+              nbt:
+                beeswarm: "quantum-collector"
+
+        - key: "april"
+          pointLocation: "demaster-npc"
+          name: "???"
+          skin: "https://webdata.c7x.dev/textures/skin/1b8cbd1d-71b1-11ea-acca-1cb72caa35fd"
+          lookAtPlayer: true
+          equipment:
+            HAND:
+              type: "WOOD_SPADE"
               nbt:
                 beeswarm: "quantum-collector"

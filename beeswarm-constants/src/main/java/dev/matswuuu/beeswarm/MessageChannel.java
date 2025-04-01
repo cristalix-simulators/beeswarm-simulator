@@ -123,4 +123,6 @@ public class MessageChannel {
     public final String SPROUT_REWARDS_PREVIEW_OPEN = "bss:sprout-r-load";
     public final String SPROUT_INFORMATION_UPDATE = "bss:sprout-info-upd";
 
+    public final String REWARD_SCREEN_OPEN = "bss:reward-screen";
+
 }

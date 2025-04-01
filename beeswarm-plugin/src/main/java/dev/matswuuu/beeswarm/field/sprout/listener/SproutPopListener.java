@@ -1,12 +1,14 @@
 package dev.matswuuu.beeswarm.field.sprout.listener;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.field.sprout.SproutPopEvent;
 import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.field.sprout.SproutService;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -69,6 +71,12 @@ public class SproutPopListener {
             new RewardUserEvent(GamePlayerUtil.getGamePlayer(player), I18N.BEESWARM_SPROUT_GOT_REWARD)
                     .setItems(receivedRewards)
                     .callEvent();
+
+            ModTransferManager.get().send(MessageChannel.REWARD_SCREEN_OPEN, player,
+                    I18N.BEESWARM_ELEMENT_SCREEN_REWARD_RECEIVED_TITLE_SPROUT,
+                    0L,
+                    receivedRewards
+            );
         }
     }
 

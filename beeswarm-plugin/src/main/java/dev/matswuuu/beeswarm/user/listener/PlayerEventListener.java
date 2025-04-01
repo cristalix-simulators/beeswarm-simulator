@@ -175,7 +175,6 @@ public class PlayerEventListener {
         damage -= damage * GamePlayerUtil.getGamePlayer(player).getStatMap().getValue(StatName.DEFENSE);
         if (player.getHealth() - damage <= 2) {
             event.setCancelled(true);
-            GamePlayerUtil.getGamePlayer(player).setPollen(0);
 
             var maxHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
             player.setHealth(maxHealth);

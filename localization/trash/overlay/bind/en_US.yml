@@ -1,8 +1,0 @@
-beeswarm:
-  bind:
-    ungrab-cursor: "Ungrab cursor"
-    world-screen: "Location menu"
-    inventory-screen: "Game inventory"
-    quests-screen: "Quests menu"
-    badges-screen: "Achievements menu"
-    place-sprinkler: "Place sprinkler"

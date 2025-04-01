@@ -162,8 +162,9 @@ public class SproutService {
 
         var summoner = sprout.getSummoner();
         if (summoner != null) {
-            if (map.getOrDefault(summoner, 0D) < 1)
+            if (map.getOrDefault(summoner, 0D) < 1) {
                 map.merge(summoner, 0.1, Double::sum);
+            }
         }
 
         return map;

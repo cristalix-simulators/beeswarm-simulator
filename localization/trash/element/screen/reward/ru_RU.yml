@@ -1,9 +1,0 @@
-beeswarm:
-  element:
-    screen:
-      reward-preview:
-        close-button: " Закрыть"
-        title: "Возможные награды"
-        amount-tooltip:
-          min: "Минимальное количество - %d"
-          max: "Максимальное количество - %d"

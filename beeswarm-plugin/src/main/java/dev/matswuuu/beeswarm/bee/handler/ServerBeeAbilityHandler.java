@@ -138,7 +138,9 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
         List<Location> area;
 
         public List<Location> getArea(Player player) {
-            if (area == null || TimeUtil.millis() - lastArea > 1_000) {
+            var current = TimeUtil.millis();
+            if (area == null || current - lastArea > 500) {
+                lastArea = current;
                 var playerLocation = player.getLocation();
                 area = BlockUtils.getVolume(
                         playerLocation.clone().add(-SPAWN_RADIUS, 0, -SPAWN_RADIUS),

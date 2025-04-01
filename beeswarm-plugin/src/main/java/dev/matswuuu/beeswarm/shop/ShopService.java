@@ -70,8 +70,10 @@ public class ShopService {
     @MessageHandler(MessageChannel.SHOP_BUY)
     public void onUserBuyItem(@Sender User user, String shopName,
                               String itemName, long amount) {
-        if (amount < 1) return;
-        new UserBuyShopItemEvent<>(user, getShop(shopName), itemName, amount).callEvent();
+        var shop = getShop(shopName);
+        var basicAmount = shop.getItem(itemName).getBasicAmount();
+        if (amount < basicAmount) return;
+        new UserBuyShopItemEvent<>(user, shop, itemName, amount).callEvent();
     }
 
     public boolean validateLimitNotReached(User user, Product itemData) {

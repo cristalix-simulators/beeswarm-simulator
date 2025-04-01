@@ -77,7 +77,6 @@ public class InventoryItemElement extends Button {
                 amountText.setValue(String.format("num(%s)", amount));
             }
         });
-
     }
 
 }

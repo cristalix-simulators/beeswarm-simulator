@@ -586,6 +586,10 @@ public class I18N {
     public final String BEESWARM_ELEMENT_SCREEN_REWARD_PREVIEW_AMOUNT_TOOLTIP_MIN = "beeswarm.element.screen.reward-preview.amount-tooltip.min";
     public final String BEESWARM_ELEMENT_SCREEN_REWARD_PREVIEW_TITLE = "beeswarm.element.screen.reward-preview.title";
     public final String BEESWARM_ELEMENT_SCREEN_REWARD_PREVIEW_CLOSE_BUTTON = "beeswarm.element.screen.reward-preview.close-button";
+    public final String BEESWARM_ELEMENT_SCREEN_REWARD_RECEIVED_CLOSE_BUTTON = "beeswarm.element.screen.reward.received.close-button";
+    public final String BEESWARM_ELEMENT_SCREEN_REWARD_RECEIVED_TITLE_DEFEATED_BOSS = "beeswarm.element.screen.reward.received.title.defeated-boss";
+    public final String BEESWARM_ELEMENT_SCREEN_REWARD_RECEIVED_TITLE_SPROUT = "beeswarm.element.screen.reward.received.title.sprout";
+    public final String BEESWARM_ELEMENT_SCREEN_REWARD_RECEIVED_TITLE_COMPLETED_QUEST = "beeswarm.element.screen.reward.received.title.completed-quest";
     public final String BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_ABILITIES = "beeswarm.element.screen.glossary.bee.abilities";
     public final String BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_GIFTED_BONUS = "beeswarm.element.screen.glossary.bee.gifted-bonus";
     public final String BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_CHARACTERISTICS = "beeswarm.element.screen.glossary.bee.characteristics";
@@ -843,7 +847,7 @@ public class I18N {
     public final String BEESWARM_STRUCTURE_SPROUT_SUMMONER_INFORMATION = "beeswarm.structure.sprout-summoner.information";
     public final String BEESWARM_STRUCTURE_SPROUT_SUMMONER_LOCALIZED_NAME = "beeswarm.structure.sprout-summoner.localized-name";
     public final String BEESWARM_STRUCTURE_SPROUT_SUMMONER_NPC_NAME = "beeswarm.structure.sprout-summoner.npc-name";
-    public final String BEESWARM_NPC_BATTLEPASS_NPC_LOCALIZED_NAME = "beeswarm.npc.battlepass-npc.localized-name";
+    public final String BEESWARM_NPC_NO_WIPE_SENDER_LOCALIZED_NAME = "beeswarm.npc.no-wipe-sender.localized-name";
     public final String BEESWARM_NPC_DONATE_NPC_LOCALIZED_NAME = "beeswarm.npc.donate-npc.localized-name";
     public final String BEESWARM_NPC_HIVE_MASTER_LOCALIZED_NAME = "beeswarm.npc.hive-master.localized-name";
     public final String BEESWARM_NPC_AMULET_MASTER_LOCALIZED_NAME = "beeswarm.npc.amulet-master.localized-name";
