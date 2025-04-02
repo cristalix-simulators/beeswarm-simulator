@@ -10,7 +10,7 @@ import java.nio.charset.StandardCharsets
 plugins {
     alias(libs.plugins.cristalix.bundler)
     id("io.freefair.lombok") version "8.12"
-    id("dev.matswuuu.sprukkit.sprukkit-mod-codegen") version "0.0.6"
+    id("dev.matswuuu.sprukkit.sprukkit-mod-codegen") version "0.0.8"
 }
 
 java {

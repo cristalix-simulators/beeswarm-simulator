@@ -1,0 +1,13 @@
+{
+  "beeswarm": {
+    "element": {
+      "screen": {
+        "structure": {
+          "blender": {
+            "selected-amount": "Количество: num(%s)"
+          }
+        }
+      }
+    }
+  }
+}
