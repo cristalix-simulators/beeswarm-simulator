@@ -82,20 +82,17 @@ public class StructureService {
         new UserPressStructureEvent<>(user, structure).callEvent();
     }
 
-    @SuppressWarnings("unchecked")
-    public <T extends Structure> T getSingleStructure(Class<T> structureClass) {
-        return (T) structures.values().stream()
-                .filter(structureClass::isInstance)
-                .findFirst()
-                .orElse(null);
-    }
-
     @GenericEventHandler(priority = EventPriority.MONITOR)
     public void onUserPressStructure(UserPressStructureEvent<?> event) {
         var user = event.getGamePlayer();
         var structure = event.getStructure();
         user.getCooldownMap().put(structure.getId(),
                 System.currentTimeMillis() + structure.getCooldown());
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T extends Structure> T getStructure(String structureId) {
+        return (T) structures.get(structureId);
     }
 
 }

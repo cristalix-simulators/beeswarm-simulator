@@ -96,6 +96,10 @@ public class MessageChannel {
 
     public final String ENTITY_SYNCHRONIZE_TIME = "bss:sync-time";
 
+    public final String BLENDER_OPEN_CHOICE_SCREEN = "bss:blender-open";
+    public final String BLENDER_REQUEST_ITEM = "bss:blender-req-item";
+    public final String BLENDER_LOAD_ITEM = "bss:blender-load";
+
     public final String BLENDER_IS_CHOICE_SCREEN_LOADED = "bss:blender-ch-loaded";
     public final String BLENDER_REQUEST_CHOICE_SCREEN_LOAD = "bss:blender-req-ch";
     public final String BLENDER_CHOICE_SCREEN_LOAD = "bss:blender-load-ch";

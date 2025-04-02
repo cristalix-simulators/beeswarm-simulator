@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.bytebuf.writers.screen;
+package dev.matswuuu.beeswarm.structure.blender.bytebuf.writer;
 
 import dev.matswuuu.beeswarm.structure.blender.CraftingItem;
 import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
@@ -10,9 +10,12 @@ import org.springframework.stereotype.Component;
 public class CraftingItemWriter implements ByteBufWriter<CraftingItem> {
 
     @Override
-    public void write(ByteBufWriteContext context, CraftingItem source,
+    public void write(ByteBufWriteContext context,
+                      CraftingItem source,
                       AdvancedByteBuf byteBuf) {
-        byteBuf.writeString(source.itemName()).writeMap(source.price());
+        byteBuf.writeString(source.itemName())
+                .writeLong(source.craftTime().toMillis())
+                .writeMap(source.price());
     }
 
 }
