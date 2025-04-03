@@ -14,7 +14,6 @@ import lombok.val;
 import java.util.ArrayList;
 
 @Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BeeDataReader implements ByteBufReader<BeeData> {
 
     @Override

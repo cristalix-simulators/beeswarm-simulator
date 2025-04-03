@@ -34,14 +34,12 @@ public class DescriptionService {
         return new EmptyDescriptionHandler();
     }
 
-    @Deprecated
     public String getJsonDescription(String jsonKey) {
         var json = jsonService.getJson(jsonKey);
         var handler = (JsonDescriptionHandler) getHandler(jsonKey);
         return handler.getDescription(json);
     }
 
-    @Deprecated
     public List<String> getListJsonDescription(String jsonKey) {
         var json = jsonService.getJson(jsonKey);
         var handler = (JsonDescriptionHandler) getHandler(jsonKey);
