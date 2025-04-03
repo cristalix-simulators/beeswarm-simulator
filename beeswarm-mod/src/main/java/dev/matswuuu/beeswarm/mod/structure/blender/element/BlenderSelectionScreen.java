@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.structure.blender.data.CraftingItemData;
 import dev.matswuuu.beeswarm.mod.utils.ItemUtil;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -14,6 +15,7 @@ import lombok.val;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import ru.cristalix.enginex.event.element.SliderUpdateEvent;
+import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
@@ -137,9 +139,14 @@ public class BlenderSelectionScreen extends AnimatedGuiScreen<VerticalLayout> {
                 .setSpacing(144)
                 .addChild(scrollCarved, rightBlockBlock);
 
-        val closeButton = new Button()
+        val closeButton = new Button(I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_CLOSE)
+                .setButtonColor(ButtonColor.RED);
+        closeButton.registerEvent(ButtonLeftActionEvent.class, event -> close());
         craftButton = new Button(I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFT)
                 .setOriginAndAlign(Relative.RIGHT);
+        craftButton.registerEvent(ButtonLeftActionEvent.class, event -> {
+            ModTransferManager.get().send();
+        });
         val bottomContainer = new Container()
                 .setSize(layout.getSize().setY(38))
                 .addChild(closeButton, craftButton);

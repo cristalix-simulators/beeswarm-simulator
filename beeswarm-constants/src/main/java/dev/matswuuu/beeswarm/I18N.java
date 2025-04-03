@@ -622,6 +622,7 @@ public class I18N {
     public final String BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_TOTAL_BEES = "beeswarm.element.screen.hive.info.description.total-bees";
     public final String BEESWARM_ELEMENT_SCREEN_HIVE_INFO_TITLE = "beeswarm.element.screen.hive.info.title";
     public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFT = "beeswarm.element.screen.blender.craft";
+    public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CLOSE = "beeswarm.element.screen.blender.close";
     public final String BEESWARM_ELEMENT_SCREEN_BLENDER_INGREDIENTS = "beeswarm.element.screen.blender.ingredients";
     public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_TIME = "beeswarm.element.screen.blender.crafting-time";
     public final String BEESWARM_ELEMENT_SCREEN_BLENDER_AMOUNT = "beeswarm.element.screen.blender.amount";
