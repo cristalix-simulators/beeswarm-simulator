@@ -40,12 +40,7 @@ public class OpenBlenderChoiceScreenMessageListener
         val craftingItems = (List<CraftingItemData>) context.readCollection(object, CraftingItemData.class);
         val items = itemService.getItemMap();
 
-        for (val item : craftingItems) {
-            val total = ItemUtil.getTotal(items, item.getIngredients());
-            item.setTotal(total);
-        }
-
-        new BlenderSelectionScreen(structureName, craftingItems).open();
+        new BlenderSelectionScreen(structureName, craftingItems, items).open();
     }
 
 }

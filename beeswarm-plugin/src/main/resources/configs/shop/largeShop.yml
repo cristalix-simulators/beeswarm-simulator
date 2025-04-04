@@ -254,7 +254,7 @@ shop:
             gumdrops: 2500
         # boots
         - itemName: "gummy-boots"
-          honeyPrice: 50000000000
+          honeyPrice: 100000000000
           itemPrice:
             glue: 500
             glitter: 250

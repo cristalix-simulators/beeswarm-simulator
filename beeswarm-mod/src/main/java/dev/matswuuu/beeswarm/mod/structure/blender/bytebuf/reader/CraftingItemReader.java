@@ -20,7 +20,14 @@ public class CraftingItemReader implements ByteBufReader<CraftingItemData> {
         val itemName = source.readString();
         val craftingTime = source.readLong();
         val ingredients = source.readMap(String.class, long.class);
-        return new CraftingItemData(itemName, craftingTime, ingredients);
+        val characteristics = source.readStringList();
+
+        return CraftingItemData.builder()
+                .itemName(itemName)
+                .craftingTime(craftingTime)
+                .ingredients(ingredients)
+                .characteristics(characteristics)
+                .build();
     }
 
 }

@@ -5,7 +5,9 @@
         "blender": {
           "amount": "Количество: %a",
           "crafting-time": "Время создания: %a",
-          "ingredients": "Ингредиенты"
+          "ingredients": "Ингредиенты",
+          "close": "Закрыть",
+          "craft": "Создать"
         }
       }
     }

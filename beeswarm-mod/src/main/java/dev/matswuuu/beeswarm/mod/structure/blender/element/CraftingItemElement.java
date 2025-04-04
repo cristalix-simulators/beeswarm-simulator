@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.mod.structure.blender.element;
 
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -10,14 +11,20 @@ import ru.cristalix.enginex.element.Button;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.element.Text;
+import ru.cristalix.enginex.event.tick.PreRenderEvent;
+import ru.cristalix.enginex.gl.GLUtils;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
+import java.util.List;
+
 public class CraftingItemElement extends Button {
 
-    public CraftingItemElement(String itemName, boolean canCraft) {
+    public CraftingItemElement(String itemName,
+                               List<String> characteristics,
+                               boolean canCraft) {
         val clientApi = Enginex.getClientApi();
         var localizedName = clientApi.languageManager().getCurrentLocale()
                 .formatMessage(String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, itemName));
@@ -64,6 +71,12 @@ public class CraftingItemElement extends Button {
         setOriginAndAlign(Relative.TOP);
         setSize(new V3(110, 118));
         addChild(image, textRectangle);
+
+        val tooltip = ItemTooltip.of(itemName, characteristics,
+                String.format(I18NPattern.ITEM_DESCRIPTION_PATTERN, itemName));
+        registerEvent(PreRenderEvent.class, event -> {
+            if (isHover) tooltip.updateTooltipPosition(GLUtils.getMousePos());
+        });
     }
 
 }
