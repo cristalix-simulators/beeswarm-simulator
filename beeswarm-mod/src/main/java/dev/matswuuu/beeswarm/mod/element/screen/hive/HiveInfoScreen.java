@@ -34,7 +34,7 @@ public class HiveInfoScreen extends AnimatedGuiScreen<CarvedRectangle> {
                 .setPos(new V3(0, -28));
         val description = CollectionUtils.<String, Object>linkedMapOf(
                 I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_TOTAL_BEES, beeDataMap.size(),
-                I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_TOTAL_GIFTED_BEES, getTotalGifted(beeList),
+                I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_TOTAL_GIFTED_BEES, BeeUtil.getTotalGifted(beeList),
                 I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_DOMINATING_COLOR, getDominatingColor(beeDataList),
                 I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_TOTAL_GATHER,
                     getTotal(beeDataMap, BeeData::getGatherAmount, BeeUtil.GATHER, BeeUtil.GATHER_GIFTED),
@@ -42,9 +42,10 @@ public class HiveInfoScreen extends AnimatedGuiScreen<CarvedRectangle> {
                     getTotal(beeDataMap, BeeData::getProductionAmount, BeeUtil.PRODUCTION, BeeUtil.PRODUCTION_GIFTED),
                 I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_TOTAL_DAMAGE,
                     getTotal(beeDataMap, BeeData::getDamage, BeeUtil.DAMAGE, BeeUtil.DAMAGE_GIFTED),
-                I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_MIN_LEVEL, getMinLevel(beeList),
-                I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_MAX_LEVEL, getMaxLevel(beeList),
-                I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_AVERAGE_LEVEL, getAverageLevel(beeList)
+                I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_MIN_LEVEL, BeeUtil.getMinLevel(beeList),
+                I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_MAX_LEVEL, BeeUtil.getMaxLevel(beeList),
+                I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_AVERAGE_LEVEL,
+                    new DecimalFormat("###.##").format(BeeUtil.getAverageLevel(beeList))
         );
         val descriptionLayout = new VerticalLayout()
                 .setSpacing(8);
@@ -135,10 +136,6 @@ public class HiveInfoScreen extends AnimatedGuiScreen<CarvedRectangle> {
         return button;
     }
 
-    private long getTotalGifted(Collection<ClientBee> bees) {
-        return bees.stream().filter(bee -> bee != null && bee.isGifted()).count();
-    }
-
     private String getDominatingColor(Collection<BeeData> beeDataList) {
         return beeDataList.stream()
                 .map(BeeData::getLocalizedColor)
@@ -160,30 +157,5 @@ public class HiveInfoScreen extends AnimatedGuiScreen<CarvedRectangle> {
         }
         return String.format("num(%s)", total);
     }
-    
-    private int getMinLevel(Collection<ClientBee> beeSet) {
-        return beeSet.stream()
-                .filter(Objects::nonNull)
-                .mapToInt(ClientBee::getLevel)
-                .min()
-                .orElse(1);
-    }
 
-    private int getMaxLevel(Collection<ClientBee> beeSet) {
-        return beeSet.stream()
-                .filter(Objects::nonNull)
-                .mapToInt(ClientBee::getLevel)
-                .max()
-                .orElse(1);
-    }
-
-    private String getAverageLevel(Collection<ClientBee> beeSet) {
-        val average = beeSet.stream()
-                .filter(Objects::nonNull)
-                .mapToInt(ClientBee::getLevel)
-                .average()
-                .orElse(1);
-        return new DecimalFormat("###.##").format(average);
-    }
-    
 }

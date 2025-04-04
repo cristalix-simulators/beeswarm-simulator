@@ -72,7 +72,10 @@ public class ShopService {
                               String itemName, long amount) {
         var shop = getShop(shopName);
         var basicAmount = shop.getItem(itemName).getBasicAmount();
-        if (amount < basicAmount) return;
+        if (amount < basicAmount) {
+            log.warn("Tried to buy lower amount than possible. Probably cheater {}", user.getId());
+            return;
+        }
         new UserBuyShopItemEvent<>(user, shop, itemName, amount).callEvent();
     }
 

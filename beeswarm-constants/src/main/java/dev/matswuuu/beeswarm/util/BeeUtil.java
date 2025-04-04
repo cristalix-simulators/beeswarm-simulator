@@ -5,6 +5,9 @@ import lombok.experimental.UtilityClass;
 import lombok.val;
 import lombok.var;
 
+import java.text.DecimalFormat;
+import java.util.Collection;
+import java.util.Objects;
 import java.util.TreeMap;
 
 @UtilityClass
@@ -60,6 +63,37 @@ public class BeeUtil {
 
     public int getDamage(EntityBee bee, int damage) {
         return getAmount(bee, damage, DAMAGE, DAMAGE_GIFTED);
+    }
+
+    public long getTotalGifted(Collection<? extends EntityBee> bees) {
+        return bees.stream()
+                .filter(Objects::nonNull)
+                .filter(EntityBee::isGifted)
+                .count();
+    }
+
+    public int getMinLevel(Collection<? extends EntityBee> bees) {
+        return bees.stream()
+                .filter(Objects::nonNull)
+                .mapToInt(EntityBee::getLevel)
+                .min()
+                .orElse(1);
+    }
+
+    public int getMaxLevel(Collection<? extends EntityBee> bees) {
+        return bees.stream()
+                .filter(Objects::nonNull)
+                .mapToInt(EntityBee::getLevel)
+                .max()
+                .orElse(1);
+    }
+
+    public double getAverageLevel(Collection<? extends EntityBee> bees) {
+        return bees.stream()
+                .filter(Objects::nonNull)
+                .mapToInt(EntityBee::getLevel)
+                .average()
+                .orElse(1);
     }
 
 }

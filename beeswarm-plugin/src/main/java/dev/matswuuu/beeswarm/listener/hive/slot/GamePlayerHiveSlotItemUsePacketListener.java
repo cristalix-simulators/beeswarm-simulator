@@ -9,9 +9,11 @@ import dev.matswuuu.sprukkit.message.listener.MessageListener;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 @Component
+@Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class GamePlayerHiveSlotItemUsePacketListener implements MessageListener<GamePlayerHiveSlotItemUsePaket> {
@@ -29,6 +31,10 @@ public class GamePlayerHiveSlotItemUsePacketListener implements MessageListener<
         var item = user.getItems().get(packet.getItemName());
         if (item == null) return;
 
+        var amount = packet.getAmount();
+        if (item.getAmount() < amount) {
+            log.warn("Player doesn't have that amount. Probably cheater: {}", gamePlayer.getId());
+        }
         var amount = Math.min(item.getAmount(), packet.getAmount());
 
         if (user.getGuideState().getCurrentNpc() == 1)
