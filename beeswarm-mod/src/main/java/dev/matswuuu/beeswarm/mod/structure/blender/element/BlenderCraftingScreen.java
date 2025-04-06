@@ -1,0 +1,87 @@
+package dev.matswuuu.beeswarm.mod.structure.blender.element;
+
+import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
+import dev.matswuuu.beeswarm.mod.utils.TimeFormatter;
+import dev.matswuuu.beeswarm.util.TimeUtil;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import lombok.val;
+import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.event.element.ButtonLeftActionEvent;
+import ru.cristalix.enginex.event.element.LayoutRescaleEvent;
+import ru.cristalix.enginex.event.tick.PreTickEvent;
+import ru.cristalix.enginex.util.ButtonColor;
+import ru.cristalix.enginex.util.Relative;
+import ru.cristalix.enginex.util.color.Palette;
+import ru.cristalix.enginex.util.math.V3;
+import ru.cristalix.i18n.I18n;
+
+public class BlenderCraftingScreen extends AnimatedGuiScreen<VerticalLayout> {
+
+    public BlenderCraftingScreen(String structureName, String itemName, long amount,
+                                 long startTime, long itemCraftingTime) {
+        val itemNameText = new Text(String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, itemName))
+                .setScale(1.24)
+                .setOriginAndAlign(Relative.TOP);
+        val itemImage = new Image(itemName)
+                .setSize(new V3(144, 144));
+
+        val doneText = new Text();
+        val timeLeftText = new Text();
+        val textLayout = new VerticalLayout()
+                .setSpacing(8)
+                .addChild(doneText, timeLeftText);
+
+        val cancelButton = new Button(I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_CANCEL)
+                .setButtonColor(ButtonColor.RED);
+        cancelButton.registerEvent(ButtonLeftActionEvent.class, event -> {
+            close();
+            ModTransferManager.get().send(MessageChannel.BLENDER_STOP, structureName);
+        });
+        val speedButton = new Button(I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED)
+                .setButtonColor(ButtonColor.ORANGE);
+        speedButton.registerEvent(ButtonLeftActionEvent.class, event -> {
+            close();
+            ModTransferManager.get().send(MessageChannel.BLENDER_SPEED, structureName);
+        });
+        val buttonLayout = new HorizontalLayout()
+                .setSpacing(14)
+                .addChild(cancelButton, speedButton);
+
+        rootElement = new VerticalLayout()
+                .setInset(14)
+                .setSpacing(14)
+                .setColor(Palette.GREY_DARK_62)
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(itemNameText, itemImage, textLayout, buttonLayout);
+
+        addChild(rootElement);
+
+        registerEvent(PreTickEvent.class, event -> {
+            val current = TimeUtil.millis();
+            val done = (current - startTime) / itemCraftingTime;
+            doneText.setValue(I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_DONE, done, amount));
+
+            val timeLeft = startTime + itemCraftingTime * amount - current;
+            if (timeLeft <= 1_000) close();
+
+            val stringTimeLeft = TimeFormatter.ofMilliseconds(timeLeft)
+                    .with(TimeFormatter.TimeField.YEAR)
+                    .with(TimeFormatter.TimeField.MONTH)
+                    .with(TimeFormatter.TimeField.DAY)
+                    .with(TimeFormatter.TimeField.HOUR)
+                    .with(TimeFormatter.TimeField.MINUTE)
+                    .with(TimeFormatter.TimeField.SECOND)
+                    .get();
+            timeLeftText.setValue(I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_TIME_LEFT, stringTimeLeft));
+        });
+        rootElement.registerEvent(LayoutRescaleEvent.class, event -> {
+            val x = (rootElement.getSize().getX() - 14 - 28) / 2;
+            cancelButton.setSizeX(x);
+            speedButton.setSizeX(x);
+        });
+    }
+
+}

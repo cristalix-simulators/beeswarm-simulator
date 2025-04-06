@@ -57,24 +57,20 @@ public class ServerBeeEntityController extends BeeEntityController {
             ModTransferManager.get().sendAll(MessageChannel.ENTITY_SYNCHRONIZE_TIME, current);
         }
 
-        try {
-            for (var gamePlayer : gamePlayerService.getOnlineGamePlayers(User.class)) {
-                var playerId = gamePlayer.getId();
-                var beeList = gamePlayer.getBees();
+        for (var gamePlayer : gamePlayerService.getOnlineGamePlayers(User.class)) {
+            var playerId = gamePlayer.getId();
+            var beeList = gamePlayer.getBees();
 
-                for (int i = 0; i < beeList.size(); i++) {
-                    var bee = beeList.get(i);
-                    if (bee == null) continue;
+            for (int i = 0; i < beeList.size(); i++) {
+                var bee = beeList.get(i);
+                if (bee == null) continue;
 
-                    if (bee.getPosition() == null) {
-                        bee.setPosition(getPlayerPosition(playerId));
-                    }
-
-                    move(playerId, i, bee);
+                if (bee.getPosition() == null) {
+                    bee.setPosition(getPlayerPosition(playerId));
                 }
+
+                move(playerId, i, bee);
             }
-        } catch (Exception e) {
-            e.printStackTrace();
         }
     }
 

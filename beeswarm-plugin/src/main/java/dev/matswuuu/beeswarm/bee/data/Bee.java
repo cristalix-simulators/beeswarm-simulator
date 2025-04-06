@@ -24,7 +24,6 @@ public class Bee implements EntityBee {
     long bond;
     boolean gifted;
 
-    float speed = EntityBee.DEFAULT_SPEED;
     V3 position;
     V3 target;
 

@@ -18,7 +18,7 @@ public class BeeUtil {
         BOND_PER_LEVEL.put(0L, 1);
 
         var base = 10D;
-        var factor = 2.8;
+        var factor = 2.7;
         for (var i = 1; i <= 50; i++) {
             val bond = base * Math.pow(factor, i - 1);
             BOND_PER_LEVEL.put(Math.round(bond), i + 1);
@@ -63,6 +63,10 @@ public class BeeUtil {
 
     public int getDamage(EntityBee bee, int damage) {
         return getAmount(bee, damage, DAMAGE, DAMAGE_GIFTED);
+    }
+
+    public float getSpeed(EntityBee bee) {
+        return EntityBee.DEFAULT_SPEED + bee.getLevel() / (bee.isGifted() ? 700F : 900F);
     }
 
     public long getTotalGifted(Collection<? extends EntityBee> bees) {

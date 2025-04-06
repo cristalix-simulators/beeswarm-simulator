@@ -96,19 +96,11 @@ public class MessageChannel {
 
     public final String ENTITY_SYNCHRONIZE_TIME = "bss:sync-time";
 
-    public final String BLENDER_OPEN_CHOICE_SCREEN = "bss:blender-open";
-    public final String BLENDER_REQUEST_ITEM = "bss:blender-req-item";
-    public final String BLENDER_LOAD_ITEM = "bss:blender-load";
-
-    public final String BLENDER_IS_CHOICE_SCREEN_LOADED = "bss:blender-ch-loaded";
-    public final String BLENDER_REQUEST_CHOICE_SCREEN_LOAD = "bss:blender-req-ch";
-    public final String BLENDER_CHOICE_SCREEN_LOAD = "bss:blender-load-ch";
-    public final String BLENDER_IS_CRAFT_SCREEN_LOADED = "bss:blender-cr-loaded";
-    public final String BLENDER_REQUEST_CRAFT_SCREEN_LOAD = "bss:blender-req-cr";
-    public final String BLENDER_CRAFT_SCREEN_LOAD = "bss:blender-load-cr";
-    public final String BLENDER_CRAFT_START = "bss:blender-start-cr";
+    public final String BLENDER_OPEN_CHOICE_SCREEN = "bss:blender-ch-open";
+    public final String BLENDER_OPEN_CRAFTING_SCREEN = "bss:blender-cr-open";
+    public final String BLENDER_CRAFT_ITEM = "bss:blender-craft";
+    public final String BLENDER_STOP = "bss:blender-stop";
     public final String BLENDER_SPEED = "bss:blender-speed";
-    public final String BLENDER_END = "bss:blender-cancel";
 
     public final String ANT_CHALLENGE_ANTS_SPAWN = "bss:ant-chl-ants-spawn";
     public final String ANT_CHALLENGE_START = "bss:ant-chl-start";

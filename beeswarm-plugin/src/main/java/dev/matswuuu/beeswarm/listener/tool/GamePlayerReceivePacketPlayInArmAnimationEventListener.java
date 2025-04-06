@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.listener.tool;
 
 import dev.matswuuu.beeswarm.item.eqipable.tool.Tool;
 import dev.matswuuu.beeswarm.item.eqipable.tool.ToolManager;
+import dev.matswuuu.beeswarm.stat.StatName;
 import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.packet.AsyncGamePlayerReceivePacketEvent;
@@ -29,7 +30,7 @@ public class GamePlayerReceivePacketPlayInArmAnimationEventListener {
     public void onEvent(AsyncGamePlayerReceivePacketEvent<PacketPlayInArmAnimation> event) {
         var user = GamePlayerUtil.getGamePlayer(event.getPlayer());
         var tool = (Tool) user.getEquipment().get(Equipment.TOOL);
-        var cooldown = tool.getCooldown().toMillis();
+        var cooldown = tool.getStats().get(StatName.TOOL_SPEED).longValue();
         cooldownService.cacheExecute(user, ID,
                 () -> toolManager.dig(user), cooldown, TimeUnit.MILLISECONDS);
     }

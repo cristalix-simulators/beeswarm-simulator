@@ -116,6 +116,9 @@ beeswarm:
     - name: "POLLEN_COLLECT"
       value: 0
       class: "dev.matswuuu.beeswarm.stat.data.CountableStat"
+    - name: "TOOL_SPEED"
+      value: 0
+      class: "dev.matswuuu.beeswarm.stat.data.CountableStat"
     - name: "SPRINKLER_COUNT"
       value: 0
       class: "dev.matswuuu.beeswarm.stat.data.CountableStat"

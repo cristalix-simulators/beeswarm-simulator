@@ -834,4 +834,4 @@ bear:
             INSTANT_CONVERSION: 100
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
-              mountain: 10000000000000
+              mountain: 100000000000000

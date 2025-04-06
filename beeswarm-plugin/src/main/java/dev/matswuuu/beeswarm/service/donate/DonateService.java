@@ -14,6 +14,10 @@ import ru.cristalix.core.invoice.IInvoiceService;
 import ru.cristalix.core.invoice.Invoice;
 import ru.cristalix.core.invoice.InvoiceResult;
 
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 @Service
@@ -23,7 +27,7 @@ import java.util.concurrent.CompletableFuture;
 public class DonateService {
 
     private static final String BYPASS = "beeswarm.admin.donate-bypass";
-    private static final String PROD_PROFILE = "prod";
+    private static final Collection<String> PROD_PROFILES = Set.of("prod", "no-wipe");
 
     IInvoiceService invoiceService;
     ICouponsService couponsService;
@@ -47,15 +51,16 @@ public class DonateService {
 
         var player = gamePlayer.getPlayer();
         var playerId = player.getUniqueId();
-        var isProd = ArrayUtils.contains(environment.getActiveProfiles(), PROD_PROFILE);
+        var isProd = !Collections.disjoint(
+                Arrays.stream(environment.getActiveProfiles()).toList(), PROD_PROFILES);
 
         if (player.hasPermission(BYPASS)) {
-            log.info("{} bypassing price for {}, {}", playerId, description, price);
+            log.info("{} bypassing ingredients for {}, {}", playerId, description, price);
             return CompletableFuture.completedFuture(null);
         }
 
         if (!isProd) {
-            log.info("TEST: {} bypassing price for {}, {}", playerId, description, price);
+            log.info("TEST: {} bypassing ingredients for {}, {}", playerId, description, price);
             return CompletableFuture.completedFuture(null);
         }
 
@@ -63,7 +68,7 @@ public class DonateService {
             var error = result.getError();
             if (error == null && result.getErrorMessage() == null) {
                 I18n.sendTranslatableMessage(gamePlayer, "beeswarm.success");
-                log.info("{} bought {} with price {}", playerId, description, price);
+                log.info("{} bought {} with ingredients {}", playerId, description, price);
                 return CompletableFuture.completedFuture(result);
             } else {
                 return CompletableFuture.failedFuture(new IllegalStateException(error));

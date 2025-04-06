@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.listener.challenge.ant;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.data.reward.Reward;
 import dev.matswuuu.beeswarm.event.challenge.ant.AntChallengeEndEvent;
 import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.service.reward.RewardService;
@@ -29,9 +28,8 @@ public class AntChallengeEndRewardEventListener {
         gamePlayer.getLeaderboardData().compute(
                 LeaderboardKey.ANT_CHALLENGE_SCORE, (_, v) -> v == null ? score : Math.max(v, score));
 
-        var amulet = challengeConfiguration.getRewards().floorEntry(score + 1).getValue();
-        var reward = new Reward().amulets(amulet);
-        rewardService.reward(gamePlayer, I18N.BEESWARM_CHALLENGE_ANT_REWARD, reward);
+        var rewards = challengeConfiguration.getRewards().floorEntry(score + 1).getValue();
+        rewardService.reward(gamePlayer, I18N.BEESWARM_CHALLENGE_ANT_REWARD, rewards);
     }
 
 }

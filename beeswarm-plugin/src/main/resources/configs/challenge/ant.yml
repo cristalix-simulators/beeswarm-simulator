@@ -20,8 +20,79 @@ challenge:
         regular-ant: 3
         giant-ant: 2
     rewards:
-      0: "bronze-ant-amulet"
-      25: "silver-ant-amulet"
-      50: "gold-ant-amulet"
-      100: "diamond-ant-amulet"
-      150: "emerald-ant-amulet"
+      0:
+        - name: "bronze-ant-amulet"
+          type: AMULET
+        - name: "sunflower-seed"
+          type: ITEM
+          min: 5
+          max: 10
+          probability: 0.6
+        - name: "pineapple"
+          type: ITEM
+          min: 5
+          max: 10
+          probability: 0.6
+      25:
+        - name: "silver-ant-amulet"
+          type: AMULET
+        - name: "sunflower-seed"
+          type: ITEM
+          min: 8
+          max: 15
+          probability: 0.8
+        - name: "pineapple"
+          type: ITEM
+          min: 8
+          max: 15
+          probability: 0.8
+      50:
+        - name: "gold-ant-amulet"
+          type: AMULET
+        - name: "sunflower-seed"
+          type: ITEM
+          min: 10
+          max: 17
+          probability: 0.9
+        - name: "pineapple"
+          type: ITEM
+          min: 10
+          max: 17
+          probability: 0.9
+        - name: "stinger"
+          type: ITEM
+          min: 1
+          max: 3
+          probability: 0.6
+      100:
+        - name: "diamond-ant-amulet"
+          type: AMULET
+        - name: "sunflower-seed"
+          type: ITEM
+          min: 12
+          max: 20
+        - name: "pineapple"
+          type: ITEM
+          min: 12
+          max: 20
+        - name: "stinger"
+          type: ITEM
+          min: 2
+          max: 4
+          probability: 0.8
+      150:
+        - name: "emerald-ant-amulet"
+          type: AMULET
+        - name: "sunflower-seed"
+          type: ITEM
+          min: 15
+          max: 23
+        - name: "pineapple"
+          type: ITEM
+          min: 15
+          max: 23
+        - name: "stinger"
+          type: ITEM
+          min: 3
+          max: 5
+          probability: 0.9

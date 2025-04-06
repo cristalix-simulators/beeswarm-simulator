@@ -27,21 +27,21 @@ public class GamePlayerHiveSlotItemUsePacketListener implements MessageListener<
 
     @Override
     public void onPacketReceived(GamePlayerHiveSlotItemUsePaket packet) {
-        User user = packet.getGamePlayer();
-        var item = user.getItems().get(packet.getItemName());
+        User gamePlayer = packet.getGamePlayer();
+        var item = gamePlayer.getItems().get(packet.getItemName());
         if (item == null) return;
 
         var amount = packet.getAmount();
         if (item.getAmount() < amount) {
             log.warn("Player doesn't have that amount. Probably cheater: {}", gamePlayer.getId());
+            return;
         }
-        var amount = Math.min(item.getAmount(), packet.getAmount());
 
-        if (user.getGuideState().getCurrentNpc() == 1)
-            guideService.start(user, 2);
+        if (gamePlayer.getGuideState().getCurrentNpc() == 1)
+            guideService.start(gamePlayer, 2);
 
         new UserUseSlotItemEvent<>(
-                user,
+                gamePlayer,
                 item,
                 -amount,
                 packet.getBeeIndex(),

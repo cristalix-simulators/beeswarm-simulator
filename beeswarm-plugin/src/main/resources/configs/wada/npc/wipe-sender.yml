@@ -13,6 +13,7 @@ sprukkit:
           lookAtPlayer: true
           metadata:
             no-wipe-sender: "true"
+            realm: "BSSQ-1"
           equipment:
             HEAD:
               type: "CLAY_BALL"

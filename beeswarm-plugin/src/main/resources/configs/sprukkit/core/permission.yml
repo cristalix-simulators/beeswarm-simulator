@@ -14,7 +14,7 @@ sprukkit:
           prefixColor: "¨9dc1ff"
           tabPrefixColor: "¨9dc1ff"
           chatMessageColor: "§a"
-          priority: 2050
+          priority: 2997
           staffGroup: false
           defaultGroup: false
           permissions:
@@ -35,7 +35,7 @@ sprukkit:
           prefixColor: "§c"
           tabPrefixColor: "§c"
           chatMessageColor: "§a"
-          priority: 2055
+          priority: 2998
           staffGroup: false
           defaultGroup: false
           permissions:
@@ -58,7 +58,7 @@ sprukkit:
           prefixColor: "§c"
           tabPrefixColor: "§c"
           chatMessageColor: "§a"
-          priority: 2056
+          priority: 2999
           staffGroup: false
           defaultGroup: false
           permissions:
@@ -81,7 +81,7 @@ sprukkit:
           prefixColor: "§c"
           tabPrefixColor: "§c"
           chatMessageColor: "§a"
-          priority: 2950
+          priority: 3000
           staffGroup: false
           defaultGroup: false
           cape: "https://api.minecraftcapes.net/api/gallery/7cb4483ec1423ff8f3e491ba28a861b0d62ccee00ab833702b46ef81478aedf1/download"

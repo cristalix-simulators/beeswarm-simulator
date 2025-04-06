@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.packet.amulet;
+package dev.matswuuu.beeswarm.amulet.message;
 
 import dev.matswuuu.sprukkit.message.Message;
 import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;

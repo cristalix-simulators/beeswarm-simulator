@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.amulet.listener.equip;
 
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.packet.amulet.GamePlayerDeclineAmuletPacket;
+import dev.matswuuu.beeswarm.amulet.message.GamePlayerDeclineAmuletPacket;
 import dev.matswuuu.beeswarm.amulet.service.AmuletService;
 import dev.matswuuu.sprukkit.message.listener.MessageListener;
 import lombok.AccessLevel;

@@ -3,34 +3,26 @@ package dev.matswuuu.beeswarm.structure.blender.listener;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.structure.blender.Blender;
+import dev.matswuuu.beeswarm.structure.blender.BlenderScreenService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 
 @Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
 public class GamePlayerPressStructureEventListener {
 
-
+    BlenderScreenService blenderScreenService;
 
     @GenericEventHandler
     public void onEvent(UserPressStructureEvent<Blender> event) {
         var gamePlayer = event.getGamePlayer();
-        var blenderItem = gamePlayer.getBlenderItem();
-
-        if (blenderItem == null) {
-            var blender = event.getStructure();
-            var structureName = blender.getName();
-            var items = blender.getItems();
-            ModTransferManager.get().send(
-                    MessageChannel.BLENDER_OPEN_CHOICE_SCREEN, gamePlayer, structureName, items);
-        } else {
-//            if (blenderItem.isEnded(getCraftTime(blenderItem))) {
-//                end(gamePlayer, blenderItem.getAmount());
-//            } else {
-//                ModTransferManager.get().send(
-//                        MessageChannel.BLENDER_IS_CRAFT_SCREEN_LOADED, gamePlayer);
-//            }
-        }
+        var structureName = event.getStructure().getName();
+        blenderScreenService.open(gamePlayer, structureName);
     }
 
 }

@@ -32,8 +32,6 @@ public class ClientBee extends AbstractArmorStandEntity<ClientBee>
     boolean gifted;
 
     V3 target;
-    @Builder.Default
-    float speed = EntityBee.DEFAULT_SPEED;
     Token token;
     boolean hidden;
 

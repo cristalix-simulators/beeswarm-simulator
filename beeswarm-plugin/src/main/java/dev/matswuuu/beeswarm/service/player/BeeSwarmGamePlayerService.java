@@ -73,8 +73,7 @@ public class BeeSwarmGamePlayerService {
     }
 
     public Map<AbstractItem, Long> addItems(User user,
-                                            Map<String, Long> items, int
-                                                    multiplier) {
+                                            Map<String, Long> items, int multiplier) {
         var map = new HashMap<AbstractItem, Long>();
         for (var e : items.entrySet()) {
             var itemName = e.getKey();

@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.structure.antaccessor;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
+import dev.matswuuu.beeswarm.reward.Reward;
 import dev.matswuuu.sprukkit.commons.PropertiesReader;
 import dev.matswuuu.sprukkit.util.boundingbox.CylinderBB;
 import lombok.AccessLevel;
@@ -14,6 +15,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
 import java.time.Duration;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
@@ -30,7 +32,7 @@ public class AntChallengeConfiguration {
     CylinderBB lawnmowerArea;
     int requirementPerRound;
     Map<Integer, Map<String, Integer>> waves;
-    TreeMap<Integer, String> rewards;
+    TreeMap<Integer, Collection<Reward>> rewards;
     Field antField;
 
     @Autowired

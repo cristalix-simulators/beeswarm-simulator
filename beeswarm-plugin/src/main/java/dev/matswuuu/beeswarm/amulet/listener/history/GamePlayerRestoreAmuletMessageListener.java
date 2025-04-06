@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.amulet.listener.history;
 
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.packet.amulet.GamePlayerRestoreAmuletPacket;
+import dev.matswuuu.beeswarm.amulet.message.GamePlayerRestoreAmuletPacket;
 import dev.matswuuu.beeswarm.amulet.service.history.AmuletHistoryService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.message.listener.MessageListener;

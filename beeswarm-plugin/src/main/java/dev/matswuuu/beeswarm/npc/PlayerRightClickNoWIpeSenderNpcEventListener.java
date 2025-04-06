@@ -22,9 +22,10 @@ public class PlayerRightClickNoWIpeSenderNpcEventListener {
     public void onEvent(PlayerRightClickNpcEvent event) {
         var npc = event.getNpc();
         if (!(npc.hasMetadata("no-wipe-sender"))) return;
+        var realm = RealmId.of(npc.getString("realm"));
 
         var playerId = event.getPlayer().getUniqueId();
-        transferService.transfer(playerId, RealmId.of("bss", 999));
+        transferService.transfer(playerId, realm);
     }
 
 }

@@ -1,6 +1,7 @@
-package dev.matswuuu.beeswarm.utils;
+package dev.matswuuu.beeswarm.util;
 
-import lombok.*;
+import lombok.AccessLevel;
+import lombok.Setter;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 
@@ -43,11 +44,16 @@ public class Humanizer {
     }
 
     public String get() {
-        return switch (amount) {
-            case 1: yield key1;
-            case 2, 3, 4: yield key2;
-            default: yield key3;
-        };
+        switch (amount) {
+            case 1:
+                return key1;
+            case 2:
+            case 3:
+            case 4:
+                return key2;
+            default:
+                return key3;
+        }
     }
 
 }

@@ -5,6 +5,6 @@ import java.util.Map;
 
 public record CraftingItem(String itemName,
                            Duration craftTime,
-                           Map<String, Long> price) {
+                           Map<String, Long> ingredients) {
 
 }

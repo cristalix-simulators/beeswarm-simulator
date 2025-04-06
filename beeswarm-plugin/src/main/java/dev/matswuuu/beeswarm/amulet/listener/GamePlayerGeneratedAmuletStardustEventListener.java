@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.event.amulet.AmuletGeneratedEvent;
 import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.amulet.service.AmuletService;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
-import dev.matswuuu.beeswarm.utils.Humanizer;
+import dev.matswuuu.beeswarm.util.Humanizer;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;

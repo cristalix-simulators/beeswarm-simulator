@@ -1,6 +1,8 @@
 package dev.matswuuu.beeswarm.packet.donate;
 
 import dev.matswuuu.sprukkit.message.Message;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -10,7 +12,9 @@ import org.bukkit.entity.Player;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GamePlayerDonateBuyPacket extends Message {
 
+    @NotBlank
     String keyName;
+    @Min(1)
     int amount;
 
     public GamePlayerDonateBuyPacket(Player player, String keyName, int amount) {

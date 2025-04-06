@@ -40,12 +40,8 @@ public abstract class BeeHiveHandler implements BeeHandler {
     @Override
     public V3 handle(UUID playerId, int beeIndex, EntityBee bee) {
         val map = convertingBeeMap.get(playerId);
-        if (map == null) {
-            bee.setSpeed(EntityBee.DEFAULT_SPEED);
-            return null;
-        }
+        if (map == null) return null;
         val data = map.computeIfAbsent(beeIndex, k -> new ConvertingBeeData());
-        bee.setSpeed(EntityBee.DEFAULT_SPEED + 0.02F);
 
         if (data.isMovingTowardsPlayer()) {
             if (beeEntityController.isTargetReached(bee)) {

@@ -8,6 +8,7 @@ import org.springframework.data.annotation.PersistenceCreator;
 import org.springframework.data.annotation.Transient;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 @Setter
@@ -16,7 +17,7 @@ import java.util.stream.Collectors;
 public class EffectMap {
 
     @Transient
-    Map<String, Set<EffectContainer>> dirtyEffects  = new HashMap<>();
+    Map<String, Set<EffectContainer>> dirtyEffects = new ConcurrentHashMap<>();
     Map<String, Set<EffectContainer>> effects;
 
     @PersistenceCreator

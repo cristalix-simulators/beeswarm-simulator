@@ -2,6 +2,8 @@ package dev.matswuuu.beeswarm.packet.hive.slot.item;
 
 import dev.matswuuu.sprukkit.message.Message;
 import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -13,11 +15,11 @@ import org.bukkit.entity.Player;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GamePlayerHiveSlotItemUsePaket extends Message {
 
+    @Min(0)
     int beeIndex;
+    @NotBlank
     String itemName;
-
-    @Setter
-    @NonFinal
+    @Min(1)
     long amount;
 
     public GamePlayerHiveSlotItemUsePaket(AdvancedByteBuf byteBuf, Player player,

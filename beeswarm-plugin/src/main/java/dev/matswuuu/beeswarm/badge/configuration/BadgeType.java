@@ -13,7 +13,8 @@ public enum BadgeType {
     HOTSHOT(10),
     ACE(15),
     MASTER(25),
-    GRANDMASTER(40);
+    GRANDMASTER(40),
+    IMMORTAL(50);
 
     public static final BadgeType[] VALUES = BadgeType.values();
 

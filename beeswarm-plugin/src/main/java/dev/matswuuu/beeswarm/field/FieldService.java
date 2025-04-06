@@ -51,6 +51,7 @@ public class FieldService {
                 map.put(i, i + 1.45);
             }
             var colorMap = new ProbabilityMap<>(map);
+            var possibleColors = new ProbabilityMap<>(field.getColors());
 
             var bb = gameWorldService.<CylinderBB>getUniqueBoundingBox(field.getName());
 
@@ -61,7 +62,7 @@ public class FieldService {
 
                 var flowerBlock = builder.field(field.getName())
                         .location(location)
-                        .color(field.getColors().get())
+                        .color(possibleColors.get())
                         .value(colorMap.get())
                         .build();
 

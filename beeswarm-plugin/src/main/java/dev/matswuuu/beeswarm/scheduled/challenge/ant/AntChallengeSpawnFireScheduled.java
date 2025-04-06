@@ -42,6 +42,7 @@ public class AntChallengeSpawnFireScheduled {
     private boolean updateBlock(FireBlock fireBlock) {
         var block = fireBlock.block();
         var player = Bukkit.getPlayer(fireBlock.playerId());
+        if (player == null) return true;
 
         if (fireBlock.timeRemove() < System.currentTimeMillis()) {
             BlockUtil.sendFakeBlock(player, block, DMaterial.TORCHFLOWER, 0);

@@ -542,6 +542,7 @@ public class I18N {
     public final String BEESWARM_USER_STATS_SPRINKLER_RATE = "beeswarm.user.stats.sprinkler_rate";
     public final String BEESWARM_USER_STATS_SPRINKLER_RADIUS = "beeswarm.user.stats.sprinkler_radius";
     public final String BEESWARM_USER_STATS_SPRINKLER_COUNT = "beeswarm.user.stats.sprinkler_count";
+    public final String BEESWARM_USER_STATS_TOOL_SPEED = "beeswarm.user.stats.tool_speed";
     public final String BEESWARM_USER_STATS_POLLEN_COLLECT = "beeswarm.user.stats.pollen_collect";
     public final String BEESWARM_USER_STATS_PATCHES_COLLECT = "beeswarm.user.stats.patches_collect";
     public final String BEESWARM_USER_STATS_CAPACITY = "beeswarm.user.stats.capacity";
@@ -581,7 +582,6 @@ public class I18N {
     public final String BEESWARM_USER_STATS_LOOT_LUCK = "beeswarm.user.stats.loot_luck";
     public final String BEESWARM_USER_STATS_MOB_RESPAWN_TIME = "beeswarm.user.stats.mob_respawn_time";
     public final String BEESWARM_ELEMENT_TOOLTIP_AMULET_TIME_RECEIVED = "beeswarm.element.tooltip.amulet.time-received";
-    public final String BEESWARM_ELEMENT_SCREEN_STRUCTURE_BLENDER_SELECTED_AMOUNT = "beeswarm.element.screen.structure.blender.selected-amount";
     public final String BEESWARM_ELEMENT_SCREEN_SHOP_SINGLE_AMOUNT = "beeswarm.element.screen.shop.single.amount";
     public final String BEESWARM_ELEMENT_SCREEN_REWARD_PREVIEW_AMOUNT_TOOLTIP_MAX = "beeswarm.element.screen.reward-preview.amount-tooltip.max";
     public final String BEESWARM_ELEMENT_SCREEN_REWARD_PREVIEW_AMOUNT_TOOLTIP_MIN = "beeswarm.element.screen.reward-preview.amount-tooltip.min";
@@ -621,6 +621,13 @@ public class I18N {
     public final String BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_TOTAL_GIFTED_BEES = "beeswarm.element.screen.hive.info.description.total-gifted-bees";
     public final String BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_TOTAL_BEES = "beeswarm.element.screen.hive.info.description.total-bees";
     public final String BEESWARM_ELEMENT_SCREEN_HIVE_INFO_TITLE = "beeswarm.element.screen.hive.info.title";
+    public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED_CONFIRMATION_5X = "beeswarm.element.screen.blender.crafting.speed-confirmation.5x";
+    public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED_CONFIRMATION_2X = "beeswarm.element.screen.blender.crafting.speed-confirmation.2x";
+    public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED_CONFIRMATION_1X = "beeswarm.element.screen.blender.crafting.speed-confirmation.1x";
+    public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED = "beeswarm.element.screen.blender.crafting.speed";
+    public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_CANCEL = "beeswarm.element.screen.blender.crafting.cancel";
+    public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_TIME_LEFT = "beeswarm.element.screen.blender.crafting.time-left";
+    public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_DONE = "beeswarm.element.screen.blender.crafting.done";
     public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFT = "beeswarm.element.screen.blender.craft";
     public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CLOSE = "beeswarm.element.screen.blender.close";
     public final String BEESWARM_ELEMENT_SCREEN_BLENDER_INGREDIENTS = "beeswarm.element.screen.blender.ingredients";
@@ -659,6 +666,7 @@ public class I18N {
     public final String BEESWARM_BADGES_DEFEAT_BOSSES_LOCALIZED_NAME = "beeswarm.badges.defeat-bosses.localized-name";
     public final String BEESWARM_BADGES_QUESTCOMPLETE_LOCALIZED_NAME = "beeswarm.badges.questcomplete.localized-name";
     public final String BEESWARM_BADGES_MAKEHONEY_LOCALIZED_NAME = "beeswarm.badges.makehoney.localized-name";
+    public final String BEESWARM_BADGE_IMMORTAL = "beeswarm.badge.immortal";
     public final String BEESWARM_BADGE_GRANDMASTER = "beeswarm.badge.grandmaster";
     public final String BEESWARM_BADGE_MASTER = "beeswarm.badge.master";
     public final String BEESWARM_BADGE_ACE = "beeswarm.badge.ace";
@@ -829,6 +837,7 @@ public class I18N {
     public final String BEESWARM_CHAT_SOCIAL_DISCORD = "beeswarm.chat.social.discord";
     public final String BEESWARM_CHAT_SOCIAL_FOLLOW_SOCIALS = "beeswarm.chat.social.follow-socials";
     public final String BEESWARM_CHAT_SOCIAL_OPEN_URL = "beeswarm.chat.social.open-url";
+    public final String BEESWARM_CHAT_STRUCTURE_BLENDER_NOT_ENOUGH_TICKETS = "beeswarm.chat.structure.blender.not-enough-tickets";
     public final String BEESWARM_CHAT_SHOP_AMULET_STAR_NOT_ENOUGH_BEES = "beeswarm.chat.shop.amulet.star.not-enough-bees";
     public final String BEESWARM_CHAT_AMULET_HISTORY_AMULET_RESTORED = "beeswarm.chat.amulet.history.amulet-restored";
     public final String BEESWARM_CHAT_AMULET_UPGRADE_AMULET_UPGRADED = "beeswarm.chat.amulet.upgrade.amulet-upgraded";

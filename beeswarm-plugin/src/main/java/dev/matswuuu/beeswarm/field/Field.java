@@ -26,7 +26,7 @@ public class Field implements BeeProtected {
     int beesRequired;
     int value;
     ProbabilityMap<String> itemDrop;
-    ProbabilityMap<FlowerColor> colors;
+    Map<FlowerColor, Double> colors;
     List<FlowerBlock> area = new ArrayList<>();
 
     @NonFinal
@@ -45,7 +45,7 @@ public class Field implements BeeProtected {
         this.beesRequired = beesRequired;
         this.value = value;
         this.itemDrop = new ProbabilityMap<>(itemDrop);
-        this.colors = new ProbabilityMap<>(colors);
+        this.colors = colors;
     }
 
     @Override
@@ -57,17 +57,12 @@ public class Field implements BeeProtected {
         return RandomUtil.getRandomElement(area);
     }
 
-    @Getter
-    @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-    @RequiredArgsConstructor
     public enum FieldColor {
-        RED(true),
-        BLUE(true),
-        WHITE(true),
-        INFINITIVE(false),
-        ANY(false);
-
-        boolean hasMultiplierCapacityStat;
+        RED,
+        BLUE,
+        WHITE,
+        INFINITIVE,
+        ANY;
 
         public static final FieldColor[] VALUES = FieldColor.values();
     }

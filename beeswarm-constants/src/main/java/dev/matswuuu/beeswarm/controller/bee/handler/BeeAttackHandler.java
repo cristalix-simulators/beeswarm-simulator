@@ -36,15 +36,12 @@ public abstract class BeeAttackHandler implements BeeHandler {
         val targetMobs = getTargetMobs(playerId);
 
         if (targetMobs.isEmpty()) {
-            bee.setSpeed(EntityBee.DEFAULT_SPEED);
             return null;
         } else {
-            bee.setSpeed(EntityBee.DEFAULT_SPEED + 0.1F);
-
             val targetIndex = targetMobs.firstEntry().getValue();
             val beePosition = getBeePosition(playerId, beeIndex, targetIndex);
 
-            if (bee.getPosition().squaredDistance(beePosition) <= 1.5) {
+            if (bee.getPosition().squaredDistance(beePosition) <= 2.5) {
                 attack(playerId, beeIndex);
             }
 

@@ -54,7 +54,7 @@ public class BadgeMenuManager {
 
     private int getNextOrdinal(BadgeType type) {
         if (type == BadgeType.JUNIOR) return 0;
-        else if (type == BadgeType.GRANDMASTER) return -1;
+        else if (type == BadgeType.VALUES[BadgeType.VALUES.length - 1]) return -1;
         else return type.ordinal();
     }
 

@@ -2,11 +2,15 @@ package dev.matswuuu.beeswarm.mod.structure.blender.element;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.mod.SliderUpdateEvent;
+import dev.matswuuu.beeswarm.mod.TestSlider;
 import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.structure.blender.data.CraftingItemData;
 import dev.matswuuu.beeswarm.mod.utils.ItemUtil;
+import dev.matswuuu.beeswarm.mod.utils.TimeFormatter;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -14,7 +18,6 @@ import lombok.experimental.NonFinal;
 import lombok.val;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.element.ButtonLeftActionEvent;
-import ru.cristalix.enginex.event.element.SliderUpdateEvent;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
@@ -30,7 +33,6 @@ import java.util.stream.Collectors;
 public class BlenderSelectionScreen extends AnimatedGuiScreen<VerticalLayout> {
 
     Map<String, AbstractItem> itemMap;
-    String structureName;
 
     Text itemNameText;
     Image image;
@@ -40,7 +42,7 @@ public class BlenderSelectionScreen extends AnimatedGuiScreen<VerticalLayout> {
     Button increaseButton = new Button("+");
     Text minText = new Text("1");
     Text maxText = new Text();
-    Slider slider = new Slider(1, false);
+    TestSlider slider = new TestSlider(1, false);
     Text craftingTimeText = new Text();
 
     HorizontalLayout ingredientsLayout = new HorizontalLayout();
@@ -55,7 +57,6 @@ public class BlenderSelectionScreen extends AnimatedGuiScreen<VerticalLayout> {
     public BlenderSelectionScreen(String structureName,
                                   List<CraftingItemData> items,
                                   Map<String, AbstractItem> itemMap) {
-        this.structureName = structureName;
         this.itemMap = itemMap;
 
         val itemScroll = new VerticalScrollView<>(GridLayout.class)
@@ -145,7 +146,9 @@ public class BlenderSelectionScreen extends AnimatedGuiScreen<VerticalLayout> {
         craftButton = new Button(I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFT)
                 .setOriginAndAlign(Relative.RIGHT);
         craftButton.registerEvent(ButtonLeftActionEvent.class, event -> {
-            ModTransferManager.get().send();
+            close();
+            ModTransferManager.get().send(
+                    MessageChannel.BLENDER_CRAFT_ITEM, structureName, selectedItem.getItemName(), amount);
         });
         val bottomContainer = new Container()
                 .setSize(layout.getSize().setY(38))
@@ -168,20 +171,28 @@ public class BlenderSelectionScreen extends AnimatedGuiScreen<VerticalLayout> {
         maxText.setEnabled(enabled);
         decreaseButton.setActive(enabled);
         increaseButton.setActive(enabled);
-        slider.setMoveMode(enabled);
+        slider.setActive(enabled);
 
         if (enabled) {
             val total = ItemUtil.getTotal(itemMap, selectedItem.getIngredients());
             this.amount = Math.max(1, Math.min(amount, total));
             decreaseButton.setActive(this.amount - 1 > 0);
             increaseButton.setActive(this.amount + 1 <= total);
-            craftButton.setActive(this.amount > 0);
-//        slider.setStep(amount);
+            craftButton.setActive(total > 0);
+            slider.setActive(total > 0);
+            val value = total == 0 ? 0 : (double) amount / total;
+            if (slider.getValue() != value) slider.setStep(value);
 
             amountText.setValue(I18n.of(
                     I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_AMOUNT, this.amount));
+            val craftingTime = TimeFormatter.ofMilliseconds(selectedItem.getCraftingTime() * this.amount)
+                    .with(TimeFormatter.TimeField.DAY)
+                    .with(TimeFormatter.TimeField.HOUR)
+                    .with(TimeFormatter.TimeField.MINUTE)
+                    .with(TimeFormatter.TimeField.SECOND)
+                    .get();
             craftingTimeText.setValue(I18n.of(
-                    I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_TIME, selectedItem.getCraftingTime() * this.amount));
+                    I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_TIME, craftingTime));
 
             for (val e : ingredientsLayout.getChilds()) {
                 val ingredientElement = (IngredientItemElement) e;

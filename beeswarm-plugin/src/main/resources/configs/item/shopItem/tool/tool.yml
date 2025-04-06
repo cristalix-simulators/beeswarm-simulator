@@ -4,95 +4,94 @@ item:
       class: dev.matswuuu.beeswarm.item.eqipable.tool.Tool
       list:
         - name: scooper
-          cooldown: "pt0.8s"
           pattern: LINE
           buffs:
             PATCHES_COLLECT: 1
             POLLEN_COLLECT: 2
+            TOOL_SPEED: 800
         - name: noob-scooper
-          cooldown: pt0.7s
           pattern: LINE
           buffs:
             PATCHES_COLLECT: 2
             POLLEN_COLLECT: 2
+            TOOL_SPEED: 700
         - name: rake
-          cooldown: pt0.7s
           pattern: LINE
           buffs:
             PATCHES_COLLECT: 3
             POLLEN_COLLECT: 2
+            TOOL_SPEED: 700
         - name: clippers
-          cooldown: pt0.6s
           pattern: LINE
           buffs:
             PATCHES_COLLECT: 1
             POLLEN_COLLECT: 9
+            TOOL_SPEED: 600
         - name: magnet
-          cooldown: pt0.8s
           pattern: SURROUND
           buffs:
             PATCHES_COLLECT: 9
             POLLEN_COLLECT: 2
+            TOOL_SPEED: 800
         - name: vacuum
-          cooldown: pt0.8s
           pattern: SURROUND
           buffs:
             PATCHES_COLLECT: 13
             POLLEN_COLLECT: 2
+            TOOL_SPEED: 800
         - name: super-scooper
-          cooldown: pt0.5s
           pattern: LINE
           buffs:
             PATCHES_COLLECT: 5
             POLLEN_COLLECT: 4
+            TOOL_SPEED: 500
         - name: pulsar
-          cooldown: pt1s
           pattern: SURROUND
           buffs:
             PATCHES_COLLECT: 25
             POLLEN_COLLECT: 2
+            TOOL_SPEED: 1000
         - name: electromagnet
-          cooldown: pt0.5s
           pattern: SURROUND
           buffs:
             PATCHES_COLLECT: 9
             POLLEN_COLLECT: 4
+            TOOL_SPEED: 500
         - name: scissors
-          cooldown: pt0.5s
           pattern: LINE
           buffs:
             PATCHES_COLLECT: 1
             POLLEN_COLLECT: 60
+            TOOL_SPEED: 500
         - name: honey-dipper
-          cooldown: pt0.9s
           pattern: SURROUND
           buffs:
             PATCHES_COLLECT: 49
             POLLEN_COLLECT: 2
+            TOOL_SPEED: 900
         - name: bubble-wand
-          cooldown: pt0.8s
           pattern: BUBBLE
           buffs:
-            BLUE_POLLEN: 0.8
             PATCHES_COLLECT: 16
             POLLEN_COLLECT: 6
+            TOOL_SPEED: 800
+            BLUE_POLLEN: 0.8
         - name: scythe
-          cooldown: pt0.47s
           pattern: LINE
           buffs:
-            RED_POLLEN: 0.8
             PATCHES_COLLECT: 8
             POLLEN_COLLECT: 7
+            TOOL_SPEED: 470
+            RED_POLLEN: 0.8
         - name: "porcelain-dipper"
-          cooldown: pt0.7s
           pattern: SURROUND
           buffs:
             WHITE_POLLEN: 0.8
             PATCHES_COLLECT: 49
             POLLEN_COLLECT: 4
+            TOOL_SPEED: 700
 
         - name: "infinity-collector"
-          cooldown: pt0.45s
           pattern: "INFINITY"
           buffs:
             BLUE_POLLEN: 0.35
@@ -100,33 +99,33 @@ item:
             WHITE_POLLEN: 0.35
             PATCHES_COLLECT: 64
             POLLEN_COLLECT: 4
+            TOOL_SPEED: 450
 
         - name: "plasma-scythe"
-          cooldown: pt0.4s
           pattern: LINE
           buffs:
             PATCHES_COLLECT: 16
             POLLEN_COLLECT: 31
             RED_POLLEN: 1.2
+            TOOL_SPEED: 400
 
         - name: "void-vacuum"
-          cooldown: pt0.5s
           pattern: SURROUND
           buffs:
             PATCHES_COLLECT: 81
             POLLEN_COLLECT: 6
             BLUE_POLLEN: 1.2
+            TOOL_SPEED: 500
 
         - name: "cosmic-clipper"
-          cooldown: pt0.35s
           pattern: LINE
           buffs:
             WHITE_POLLEN: 1.2
             PATCHES_COLLECT: 4
             POLLEN_COLLECT: 124
+            TOOL_SPEED: 350
 
         - name: "quantum-collector"
-          cooldown: pt0.7s
           pattern: "QUANTUM"
           buffs:
             PATCHES_COLLECT: 48
@@ -134,11 +133,12 @@ item:
             RED_POLLEN: 1.2
             BLUE_POLLEN: 1.2
             WHITE_POLLEN: 1.2
+            TOOL_SPEED: 700
 
         # event items
         - name: "love-stick"
-          cooldown: pt0.65s
           pattern: HEART
           buffs:
             PATCHES_COLLECT: 49
             POLLEN_COLLECT: 3
+            TOOL_SPEED: 650

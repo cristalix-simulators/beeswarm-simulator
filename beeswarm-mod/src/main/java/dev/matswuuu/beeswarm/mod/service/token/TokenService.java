@@ -17,6 +17,7 @@ import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 @Component
@@ -24,8 +25,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class TokenService implements Manager {
 
-    Collection<EntityPlayer> players = new HashSet<>();
-    Map<UUID, Token> tokens = new HashMap<>();
+    Map<UUID, Token> tokens = new ConcurrentHashMap<>();
 
     @Override
     public void registerEvents(EventManager eventManager) {
@@ -33,21 +33,11 @@ public class TokenService implements Manager {
             tokens.values().forEach(Token::remove);
             tokens.clear();
         });
-        Enginex.registerEvent(EntitySpawn.class, event -> {
-            val entity = event.getEntity();
-            if (entity instanceof EntityPlayer) {
-                players.add((EntityPlayer) entity);
-            }
-        });
-        Enginex.registerEvent(EntityDespawn.class, event -> {
-            val entity = event.getEntity();
-            if (entity instanceof EntityPlayer) {
-                players.remove((EntityPlayer) entity);
-            }
-        });
         Enginex.registerEvent(GameTickPost.class, event -> {
-            val currentPlayer = Enginex.getPlayer();
-            if (!players.contains(currentPlayer)) players.add(currentPlayer);
+            val players = Enginex.getWorld().getLoadedEntityList().stream()
+                    .filter(entity -> entity instanceof EntityPlayer)
+                    .map(entity -> (EntityPlayer) entity)
+                    .collect(Collectors.toSet());
 
             for (val e : new HashSet<>(tokens.entrySet())) {
                 val uuid = e.getKey();

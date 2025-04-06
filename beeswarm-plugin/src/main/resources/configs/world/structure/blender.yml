@@ -4,90 +4,90 @@ structure:
     items:
       - itemName: "blue-extract"
         craftTime: pt3m
-        price:
+        ingredients:
           blueberry: 40
           royal-jelly: 10
       - itemName: "red-extract"
         craftTime: pt3m
-        price:
+        ingredients:
           strawberry: 40
           royal-jelly: 10
       - itemName: "enzyme"
         craftTime: pt3m
-        price:
+        ingredients:
           pineapple: 40
           royal-jelly: 10
       - itemName: "oil"
         craftTime: pt3m
-        price:
+        ingredients:
           sunflower-seed: 40
           royal-jelly: 10
       - itemName: "glue"
         craftTime: pt3m
-        price:
+        ingredients:
           gumdrops: 40
           royal-jelly: 10
       - itemName: "tropical-drink"
         craftTime: pt3m
-        price:
+        ingredients:
           coconut: 15
           enzyme: 1
           oil: 1
       - itemName: "purple-potion"
         craftTime: pt3m
-        price:
+        ingredients:
           red-extract: 2
           blue-extract: 2
           glue: 2
           neon-berry: 5
       - itemName: "super-smoothie"
         craftTime: pt3m
-        price:
+        ingredients:
           neon-berry: 5
           purple-potion: 2
           tropical-drink: 3
           star-jelly: 1
       - itemName: "field-dice"
         craftTime: pt3m
-        price:
+        ingredients:
           blueberry: 25
           strawberry: 25
           pineapple: 25
           sunflower-seed: 25
       - itemName: "smooth-dice"
         craftTime: pt3m
-        price:
+        ingredients:
           field-dice: 3
           gumdrops: 20
       - itemName: "loaded-dice"
         craftTime: pt3m
-        price:
+        ingredients:
           smooth-dice: 3
           glue: 2
       - itemName: "glitter"
         craftTime: pt3m
-        price:
+        ingredients:
           moon-charm: 25
           magic-bean: 1
       - itemName: "moon-charm"
         craftTime: pt2m
-        price:
+        ingredients:
           pineapple: 3
           gumdrops: 3
           royal-jelly: 3
       - itemName: "star-jelly"
         craftTime: pt5m
-        price:
+        ingredients:
           royal-jelly: 100
           glitter: 3
       - itemName: "gumdrops"
         craftTime: pt15s
-        price:
+        ingredients:
           pineapple: 3
           blueberry: 3
           strawberry: 3
       - itemName: "coconut"
         craftTime: pt30s
-        price:
+        ingredients:
           pineapple: 2
           star-essence: 3

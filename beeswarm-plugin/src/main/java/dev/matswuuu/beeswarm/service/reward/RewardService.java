@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.service.reward;
 
-import dev.matswuuu.beeswarm.data.reward.Reward;
 import dev.matswuuu.beeswarm.handler.reward.RewardHandler;
+import dev.matswuuu.beeswarm.reward.Reward;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -20,10 +20,10 @@ public class RewardService {
 
     Collection<RewardHandler> rewardHandlers;
 
-    public void reward(User user, String i18n, Reward reward) {
+    public void reward(User user, String i18n, Collection<Reward> rewards) {
         var messageComponent = new TranslatableComponent(i18n);
         var components = rewardHandlers.stream()
-                .flatMap(handler -> handler.handle(user, reward).stream())
+                .flatMap(handler -> handler.handle(user, rewards).stream())
                 .toArray(BaseComponent[]::new);
         var result = new ComponentBuilder(messageComponent)
                 .append(components)

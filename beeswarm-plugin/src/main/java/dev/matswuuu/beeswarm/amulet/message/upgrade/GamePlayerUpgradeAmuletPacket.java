@@ -1,7 +1,8 @@
-package dev.matswuuu.beeswarm.packet.amulet.upgrade;
+package dev.matswuuu.beeswarm.amulet.message.upgrade;
 
 import dev.matswuuu.sprukkit.message.Message;
 import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -11,6 +12,7 @@ import org.bukkit.entity.Player;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GamePlayerUpgradeAmuletPacket extends Message {
 
+    @NotBlank
     String amuletType;
 
     public GamePlayerUpgradeAmuletPacket(AdvancedByteBuf byteBuf, Player player,

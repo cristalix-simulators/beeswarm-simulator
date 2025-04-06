@@ -2,12 +2,13 @@
   "beeswarm": {
     "badge": {
       "reward": "§8%a§2+%d\\%",
-      "junior": " §8Новичок",
-      "cadet": " §8Кадет",
-      "hotshot": " §8Освоившийся",
-      "ace": " §8Опытный",
-      "master": " §8Мастер",
-      "grandmaster": " §8Грандмастер"
+      "junior": "\uE1AE §8Новичок",
+      "cadet": "\uE1AF §8Кадет",
+      "hotshot": "\uE1B0 §8Освоившийся",
+      "ace": "\uE1B4 §8Опытный",
+      "master": "\uE1B1 §8Мастер",
+      "grandmaster": "\uE1B7 §8Грандмастер",
+      "immortal": "\uE1D7 §8Титан"
     },
     "badges": {
       "makehoney": {

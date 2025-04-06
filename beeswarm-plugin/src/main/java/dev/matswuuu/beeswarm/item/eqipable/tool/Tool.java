@@ -23,7 +23,6 @@ import java.util.Map;
 public class Tool extends EquipableItem {
 
     String pattern;
-    Duration cooldown;
 
     public ItemStack getItemStack() {
         var itemStack = Utils.getTexturedItemStack(name);

@@ -2,8 +2,9 @@ package dev.matswuuu.beeswarm.handler.reward;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.data.reward.Reward;
 import dev.matswuuu.beeswarm.amulet.service.AmuletService;
+import dev.matswuuu.beeswarm.reward.Reward;
+import dev.matswuuu.beeswarm.reward.RewardType;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
@@ -16,6 +17,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -24,12 +26,15 @@ public class AmuletRewardHandler implements RewardHandler {
 
     AmuletService amuletService;
 
-    @NotNull
     @Override
-    public Collection<BaseComponent> handle(User user, Reward reward) {
+    public @NotNull Collection<BaseComponent> handle(User gamePlayer, Collection<Reward> rewards) {
         var components = new ArrayList<BaseComponent>();
-        for (var amuletName : reward.getAmulets()) {
-            amuletService.giveAmulet(user, amuletName);
+        for (var reward : rewards) {
+            if (reward.getType() != RewardType.AMULET) continue;
+            if (!randomize(reward)) continue;
+
+            var amuletName = reward.getName();
+            amuletService.giveAmulet(gamePlayer, amuletName);
 
             var i18n = I18n.of(I18N.BEESWARM_UTIL_REWARD_AMULET,
                     I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(amuletName));

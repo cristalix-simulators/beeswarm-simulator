@@ -43,6 +43,7 @@ public class StatName {
     public final String CAPACITY = "CAPACITY";
     public final String PATCHES_COLLECT = "PATCHES_COLLECT";
     public final String POLLEN_COLLECT = "POLLEN_COLLECT";
+    public final String TOOL_SPEED = "TOOL_SPEED";
     public final String SPRINKLER_COUNT = "SPRINKLER_COUNT";
     public final String SPRINKLER_RADIUS = "SPRINKLER_RADIUS";
     public final String SPRINKLER_RATE = "SPRINKLER_RATE";
