@@ -1,7 +1,7 @@
 [versions]
 lombok = "1.18.36"
-spring = "3.4.0"
-spring-dependency-management = "1.1.6"
+spring = "3.4.4"
+spring-dependency-management = "1.1.7"
 sprukkit = "0.0.8"
 wada = "3.7.3"
 cristalix-commons = "1.4.9"

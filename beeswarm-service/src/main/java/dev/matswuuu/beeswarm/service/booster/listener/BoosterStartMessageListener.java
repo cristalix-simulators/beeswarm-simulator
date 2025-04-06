@@ -13,9 +13,10 @@ import org.springframework.stereotype.Component;
 @Slf4j
 public class BoosterStartMessageListener {
 
-    @KafkaListener(topics = "beeswarm-boosters")
+    @KafkaListener(topics = "beeswarm-boosters", groupId = "start")
     public void onMessage(@NotNull ConsumerRecord<String, Booster> data) {
         var booster = data.value();
+        System.out.println(booster);
     }
 
 }
