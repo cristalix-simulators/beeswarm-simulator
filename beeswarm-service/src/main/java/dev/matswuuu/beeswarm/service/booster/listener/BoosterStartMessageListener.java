@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 public class BoosterStartMessageListener {
 
     @KafkaListener(topics = "beeswarm-boosters", groupId = "start")
-    public void onMessage(@NotNull ConsumerRecord<String, Booster> data) {
+    public void onMessage(@NotNull ConsumerRecord<String, Object> data) {
         var booster = data.value();
         System.out.println(booster);
     }

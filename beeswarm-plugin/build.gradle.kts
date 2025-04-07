@@ -1,12 +1,12 @@
-    plugins {
-        alias(libs.plugins.spring.boot)
-        alias(libs.plugins.spring.dependency.management)
-    }
+plugins {
+    alias(libs.plugins.spring.boot)
+    alias(libs.plugins.spring.dependency.management)
+}
 
-    java {
-        targetCompatibility = JavaVersion.VERSION_21
-        sourceCompatibility = JavaVersion.VERSION_21
-    }
+java {
+    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_21
+}
 
 project.ext {
     set("local-outPath", "${get("local-path")}/server/plugins")
@@ -21,8 +21,10 @@ dependencies {
     implementation(project(":beeswarm-constants"))
     implementation(project(":beeswarm-core-packet"))
     implementation(libs.sprukkit)
-    implementation(libs.sprukkit.queue.api)
+//    implementation(libs.sprukkit.queue.api)
     implementation(libs.jgrapht)
+
+    implementation("org.springframework.kafka:spring-kafka")
 
     implementation(libs.wada)
     implementation("ru.cristalix.core:unsafe:1.4.9")
