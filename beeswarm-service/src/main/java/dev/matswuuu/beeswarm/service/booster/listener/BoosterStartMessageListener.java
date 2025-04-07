@@ -9,14 +9,16 @@ import org.springframework.kafka.listener.MessageListener;
 import org.springframework.kafka.support.Acknowledgment;
 import org.springframework.stereotype.Component;
 
+import java.util.UUID;
+
 @Component
 @Slf4j
 public class BoosterStartMessageListener {
 
-    @KafkaListener(topics = "beeswarm-boosters", groupId = "start")
-    public void onMessage(@NotNull ConsumerRecord<String, Object> data) {
+    @KafkaListener(topics = "beeswarm-boosters", groupId = "${REALM_TYPE}-${REALM_ID}")
+    public void onMessage(@NotNull ConsumerRecord<String, Booster> data) {
         var booster = data.value();
-        System.out.println(booster);
+        System.out.println(booster + " " + booster.getClass());
     }
 
 }

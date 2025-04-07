@@ -78,7 +78,6 @@ public class StructureService {
             return;
         }
 
-        log.info("{} user pressed structure {}", user.getId(), structure.getId());
         new UserPressStructureEvent<>(user, structure).callEvent();
     }
 

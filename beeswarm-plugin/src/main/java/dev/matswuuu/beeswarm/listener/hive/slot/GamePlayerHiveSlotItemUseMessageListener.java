@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.listener.hive.slot;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
 import dev.matswuuu.beeswarm.guide.GuideService;
-import dev.matswuuu.beeswarm.packet.hive.slot.item.GamePlayerHiveSlotItemUsePaket;
+import dev.matswuuu.beeswarm.packet.hive.slot.item.GamePlayerHiveSlotItemUseMessage;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.message.listener.MessageListener;
 import lombok.AccessLevel;
@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class GamePlayerHiveSlotItemUsePacketListener implements MessageListener<GamePlayerHiveSlotItemUsePaket> {
+public class GamePlayerHiveSlotItemUseMessageListener implements MessageListener<GamePlayerHiveSlotItemUseMessage> {
 
     GuideService guideService;
 
@@ -26,14 +26,15 @@ public class GamePlayerHiveSlotItemUsePacketListener implements MessageListener<
     }
 
     @Override
-    public void onPacketReceived(GamePlayerHiveSlotItemUsePaket packet) {
-        User gamePlayer = packet.getGamePlayer();
-        var item = gamePlayer.getItems().get(packet.getItemName());
+    public void onPacketReceived(GamePlayerHiveSlotItemUseMessage message) {
+        User gamePlayer = message.getGamePlayer();
+        var itemName = message.getItemName();
+        var item = gamePlayer.getItems().get(itemName);
         if (item == null) return;
 
-        var amount = packet.getAmount();
+        var amount = message.getAmount();
         if (item.getAmount() < amount) {
-            log.warn("Player doesn't have that amount. Probably cheater: {}", gamePlayer.getId());
+            log.warn("Player {} doesn't have {}:{}. Probably cheater", gamePlayer.getId(), itemName, amount);
             return;
         }
 
@@ -44,8 +45,8 @@ public class GamePlayerHiveSlotItemUsePacketListener implements MessageListener<
                 gamePlayer,
                 item,
                 -amount,
-                packet.getBeeIndex(),
-                packet.getByteBuf()
+                message.getBeeIndex(),
+                message.getByteBuf()
         ).callEvent();
     }
 

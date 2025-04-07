@@ -22,7 +22,9 @@ public class KafkaTest {
 
     @Scheduled(fixedDelay = 10_000)
     public void sendMessage() {
-        var booster = new Booster("test", UUID.randomUUID(), 100, Map.of());
+        var booster = Booster.builder()
+                .name("test")
+                .build();
         kafkaTemplate.send("beeswarm-boosters", booster);
     }
 
