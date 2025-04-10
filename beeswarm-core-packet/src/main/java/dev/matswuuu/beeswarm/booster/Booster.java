@@ -23,7 +23,7 @@ public class Booster {
     Type type;
     UUID buyer;
     Set<UUID> thxPlayers = new HashSet<>();
-    ElementProperties elementProperties;
+//    ElementProperties elementProperties;
 
     @NonFinal
     long startTime; // 0 if scheduled

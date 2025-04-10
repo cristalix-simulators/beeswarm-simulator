@@ -1,5 +1,7 @@
 package dev.matswuuu.beeswarm.service.kafka;
 
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.matswuuu.beeswarm.util.BoosterConstants;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -14,22 +16,7 @@ public class KafkaConfiguration {
     @Bean
     public KafkaAdmin.NewTopics boosterTopics() {
         return new KafkaAdmin.NewTopics(
-                TopicBuilder.name(BoosterConstants.BOOSTER_BUY)
-                        .partitions(1)
-                        .build(),
-                TopicBuilder.name(BoosterConstants.BOOSTER_START)
-                        .partitions(1)
-                        .build(),
-                TopicBuilder.name(BoosterConstants.BOOSTER_END)
-                        .partitions(1)
-                        .build(),
-                TopicBuilder.name(BoosterConstants.BOOSTER_EXTEND)
-                        .partitions(1)
-                        .build(),
-                TopicBuilder.name(BoosterConstants.BOOSTER_STOP)
-                        .partitions(1)
-                        .build(),
-                TopicBuilder.name(BoosterConstants.BOOSTER_THX)
+                TopicBuilder.name(BoosterConstants.BOOSTER)
                         .partitions(1)
                         .build()
         );

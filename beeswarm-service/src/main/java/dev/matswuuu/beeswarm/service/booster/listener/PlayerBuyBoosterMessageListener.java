@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.service.booster.listener;
 
 import dev.matswuuu.beeswarm.booster.Booster;
+import dev.matswuuu.beeswarm.service.booster.event.PlayerBuyBoosterEvent;
 import dev.matswuuu.beeswarm.service.booster.service.BoosterService;
 import dev.matswuuu.beeswarm.util.BoosterConstants;
 import lombok.AccessLevel;
@@ -18,13 +19,13 @@ public class PlayerBuyBoosterMessageListener {
 
     BoosterService boosterService;
 
-    @KafkaListener(
-            topics = BoosterConstants.BOOSTER_BUY,
-            groupId = "${REALM_TYPE}-${REALM_ID}"
-    )
-    public void onMessage(@NotNull ConsumerRecord<String, Booster> data) {
-        var booster = data.value();
-        boosterService.scheduleBooster(booster);
+//    @KafkaListener(
+//            topics = BoosterConstants.BOOSTER_BUY,
+//            groupId = "${REALM_TYPE}-${REALM_ID}"
+//    )
+    public void onMessage(@NotNull ConsumerRecord<String, PlayerBuyBoosterEvent> data) {
+//        var booster = data.value();
+//        boosterService.scheduleBooster(booster);
     }
 
 }

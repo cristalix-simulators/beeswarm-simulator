@@ -103,9 +103,7 @@ public class BoosterService {
         return "extended";
     }
 
-    public String thxForBooster(UUID playerId, String queueId) {
-        if (!isRunning(queueId)) return "not-found";
-
+    public String thxForBooster(@NotNull UUID playerId) {
         var answer = "already-thx";
         for (var booster : runningBoosters.values()) {
             var thxPlayers = booster.getThxPlayers();

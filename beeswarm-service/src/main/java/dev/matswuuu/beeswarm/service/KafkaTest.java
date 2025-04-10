@@ -1,12 +1,17 @@
 package dev.matswuuu.beeswarm.service;
 
 import dev.matswuuu.beeswarm.booster.Booster;
+import dev.matswuuu.beeswarm.service.booster.event.BoosterStopEvent;
+import dev.matswuuu.beeswarm.service.booster.event.PlayerBuyBoosterEvent;
+import dev.matswuuu.beeswarm.util.BoosterConstants;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+
+import java.util.UUID;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -20,7 +25,8 @@ public class KafkaTest {
         var booster = Booster.builder()
                 .name("test")
                 .build();
-        kafkaTemplate.send("beeswarm-boosters", booster);
+        kafkaTemplate.send(BoosterConstants.BOOSTER, PlayerBuyBoosterEvent.builder().booster(booster).build());
+        kafkaTemplate.send(BoosterConstants.BOOSTER, BoosterStopEvent.builder().build());
     }
 
 }
