@@ -19,13 +19,13 @@ public class ThxBoosterMessageListener {
 
     BoosterService boosterService;
 
-    @KafkaListener(
-            topics = BoosterConstants.BOOSTER_THX,
-            groupId = "${REALM_TYPE}-${REALM_ID}"
-    )
-    public void onMessage(@NotNull ConsumerRecord<String, UUID> data) {
-        var playerId = data.value();
-        boosterService.thxForBooster(playerId);
-    }
+//    @KafkaListener(
+//            topics = BoosterConstants.BOOSTER_THX,
+//            groupId = "${REALM_TYPE}-${REALM_ID}"
+//    )
+//    public void onMessage(@NotNull ConsumerRecord<String, UUID> data) {
+//        var playerId = data.value();
+//        boosterService.thxForBooster(playerId);
+//    }
 
 }

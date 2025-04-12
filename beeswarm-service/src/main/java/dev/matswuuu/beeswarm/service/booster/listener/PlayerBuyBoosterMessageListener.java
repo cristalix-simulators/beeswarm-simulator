@@ -23,9 +23,9 @@ public class PlayerBuyBoosterMessageListener {
 //            topics = BoosterConstants.BOOSTER_BUY,
 //            groupId = "${REALM_TYPE}-${REALM_ID}"
 //    )
-    public void onMessage(@NotNull ConsumerRecord<String, PlayerBuyBoosterEvent> data) {
+//    public void onMessage(@NotNull ConsumerRecord<String, PlayerBuyBoosterEvent> data) {
 //        var booster = data.value();
 //        boosterService.scheduleBooster(booster);
-    }
+//    }
 
 }
