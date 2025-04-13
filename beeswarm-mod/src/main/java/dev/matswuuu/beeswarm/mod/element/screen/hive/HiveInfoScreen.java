@@ -110,12 +110,12 @@ public class HiveInfoScreen extends AnimatedGuiScreen<CarvedRectangle> {
                 .addChild(leftText, rightText);
     }
 
-    private Button getBeeElement(BeeData beeData, int giftedAmount, int amount) {
+    private VerticalLayout getBeeElement(BeeData beeData, int giftedAmount, int amount) {
         val image = new Image(beeData.getIcon())
                 .setSize(new V3(48, 48))
                 .setOriginAndAlign(Relative.CENTER);
         val amountText = new Text(String.valueOf(amount))
-                .setPos(new V3(8, 8))
+                .setPos(new V3(8, 0))
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT);
         val tooltipData = TooltipData.builder()
                 .title(beeData.getLocalizedName())
@@ -126,14 +126,17 @@ public class HiveInfoScreen extends AnimatedGuiScreen<CarvedRectangle> {
                 .setOutlineGradientHeight(giftedAmount * 2 / (double) amount)
                 .setOutlineGradientColor(Palette.YELLOW_LIGHT_62)
                 .setSize(new V3(64, 64))
-                .addChild(image, amountText)
+                .addChild(image)
                 .setTooltip(tooltipData);
         button.registerEvent(ButtonLeftActionEvent.class, event -> {
             BeeGlossaryPage.INSTANCE.open();
             BeeGlossaryPage.INSTANCE.select(beeData);
         });
 
-        return button;
+        return new VerticalLayout()
+                .setSpacing(-8)
+                .setOriginAndAlign(Relative.TOP_RIGHT)
+                .addChild(button, amountText);
     }
 
     private String getDominatingColor(Collection<BeeData> beeDataList) {

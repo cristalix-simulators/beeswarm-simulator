@@ -26,20 +26,20 @@ import java.util.Objects;
 public class ScalingText extends CarvedRectangle {
 
     World world = Enginex.getWorld();
-    Text textElement;
+    Text textElement = new Text();
 
     @NonFinal
     double animationScale;
 
     public ScalingText(String text, V3 pos) {
-        textElement = new Text(text)
+        textElement.setValue(text)
                 .setShadow(true)
                 .setOriginAndAlign(Relative.LEFT)
                 .setPos(4, 0, -0.02);
 
         setPos(pos);
-        super.setColor(Palette.WHITE_0);
         setCarveSize(2.5);
+        setColor(Palette.WHITE_0);
         setScale(0);
         setSize(new V3(textElement.getSize().getX() + 8, textElement.getSize().getY() + 8));
         setOrigin(Relative.CENTER);
@@ -78,8 +78,7 @@ public class ScalingText extends CarvedRectangle {
         });
     }
 
-    @Override
-    public ScalingText setColor(Color color) {
+    public ScalingText setTextColor(Color color) {
         textElement.setColor(color);
         return this;
     }

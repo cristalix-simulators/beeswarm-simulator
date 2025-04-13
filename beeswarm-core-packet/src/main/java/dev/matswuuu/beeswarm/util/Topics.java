@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.util;
 import lombok.experimental.UtilityClass;
 
 @UtilityClass
-public class BoosterConstants {
+public class Topics {
 
     public final String BOOSTER_BUY = "beeswarm-booster-buy";
     public final String BOOSTER_START = "beeswarm-booster-start";
@@ -13,5 +13,6 @@ public class BoosterConstants {
     public final String BOOSTER_THX = "beeswarm-booster-thx";
 
     public final String BOOSTER = "beeswarm-booster";
+    public final String CHAT = "beeswarm-chat";
 
 }

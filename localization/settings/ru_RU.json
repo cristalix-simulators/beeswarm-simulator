@@ -32,6 +32,9 @@
         "enable-mob-damage-text": {
           "description": "Числа с уроном пчел"
         },
+        "enable-token-collect-animation": {
+          "description": "Анимация подбора токена"
+        },
         "enable-open-and-close-screen-animations": {
           "description": "Анимации открытия/закрытия всех меню"
         },

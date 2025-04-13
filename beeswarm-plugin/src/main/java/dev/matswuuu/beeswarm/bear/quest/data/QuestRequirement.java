@@ -21,6 +21,8 @@ public enum QuestRequirement {
     COLLECT_WHITE_POLLEN(Type.FIELD),
     COLLECT_GOO(Type.FIELD),
 
+    DESTROY_SPROUT(Type.OTHER),
+
     DISCOVER_BEE_TYPE(Type.OTHER),
     COLLECT_ABILITY(Type.ABILITY),
     MAKE_HONEY(Type.OTHER),

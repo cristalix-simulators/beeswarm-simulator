@@ -7,6 +7,7 @@
         "gather-amount": "Добыча",
         "production-amount": "Конвертация",
         "damage": "Урон",
+        "speed": "Скорость",
         "max-gather-amount": "Добыча %d %d",
         "max-production-amount": "Конвертация %d %d",
         "max-damage": "Урон %d %d",
@@ -14,11 +15,10 @@
         "giftedness": "Одарённость",
         "gifted-bonus": "Одарённый бонус",
         "bold-gifted-bonus": "§lОДАРЕННЫЙ БОНУС",
-        "abilities": "§lСПОСОБНОСТИ",
-        "no-abilities": "У этой пчелы нет способностей"
+        "abilities": "§lСПОСОБНОСТИ"
       },
       "gifted-bonus": {
-        "description": "§8Одарённые бонусы одинаковых пчeл не складываются.",
+        "description": "§8Одарённые бонусы одинаковых пчел не складываются.",
         "template": "\n%a%d%"
       },
       "level": "Уровень §7%d",

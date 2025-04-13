@@ -21,8 +21,6 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class BeeSwarmWorldService {
 
-    private static final String PERMISSION = "beeswarm.world.tp";
-
     GameWorldService gameWorldService;
     Map<String, BeeSwarmWorld> beeSwarmWorlds;
 
@@ -53,8 +51,7 @@ public class BeeSwarmWorldService {
         var player = user.getPlayer();
         var amount = user.getBees().getAmount();
 
-        if (player.hasPermission(PERMISSION) ||
-                amount >= beeSwarmWorld.getBeesRequired()) {
+        if (amount >= beeSwarmWorld.getBeesRequired()) {
             gameWorldService.teleportToSpawn(player, beeSwarmWorld.getMapName());
             return true;
         }

@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.amulet.listener.equip;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.amulet.message.GamePlayerDeclineAmuletPacket;
 import dev.matswuuu.beeswarm.amulet.service.AmuletService;
+import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.message.listener.MessageListener;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -23,8 +24,8 @@ public class GamePlayerDeclineAmuletPacketListener implements MessageListener<Ga
 
     @Override
     public void onPacketReceived(GamePlayerDeclineAmuletPacket packet) {
-        var playerId = packet.getPlayer().getUniqueId();
-        amuletService.declineAmulet(playerId);
+        var gamePlayer = packet.<User>getGamePlayer();
+        amuletService.declineAmulet(gamePlayer);
     }
 
 }

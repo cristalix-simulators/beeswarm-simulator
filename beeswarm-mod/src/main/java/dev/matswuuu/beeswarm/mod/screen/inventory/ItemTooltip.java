@@ -30,6 +30,7 @@ public class ItemTooltip extends AbstractTooltip<CarvedRectangle> {
                 .setPos(new V3(14, 14))
                 .setOriginAndAlign(Relative.TOP_LEFT);
         val nameCarved = new CarvedRectangle()
+                .setCarveCorners(true, true, false, false)
                 .setColor(Palette.GREY_MIDDLE)
                 .setOriginAndAlign(Relative.TOP)
                 .addChild(nameText);

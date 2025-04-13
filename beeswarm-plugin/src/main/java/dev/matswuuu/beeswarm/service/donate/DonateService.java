@@ -55,12 +55,12 @@ public class DonateService {
                 Arrays.stream(environment.getActiveProfiles()).toList(), PROD_PROFILES);
 
         if (player.hasPermission(BYPASS)) {
-            log.info("{} bypassing ingredients for {}, {}", playerId, description, price);
+            log.info("{} bypassing price for {}, {}", playerId, description, price);
             return CompletableFuture.completedFuture(null);
         }
 
         if (!isProd) {
-            log.info("TEST: {} bypassing ingredients for {}, {}", playerId, description, price);
+            log.info("TEST: {} bypassing price for {}, {}", playerId, description, price);
             return CompletableFuture.completedFuture(null);
         }
 
@@ -68,7 +68,7 @@ public class DonateService {
             var error = result.getError();
             if (error == null && result.getErrorMessage() == null) {
                 I18n.sendTranslatableMessage(gamePlayer, "beeswarm.success");
-                log.info("{} bought {} with ingredients {}", playerId, description, price);
+                log.info("{} bought {} with price {}", playerId, description, price);
                 return CompletableFuture.completedFuture(result);
             } else {
                 return CompletableFuture.failedFuture(new IllegalStateException(error));

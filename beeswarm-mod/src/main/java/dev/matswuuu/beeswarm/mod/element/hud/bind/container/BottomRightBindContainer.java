@@ -12,7 +12,7 @@ public class BottomRightBindContainer extends VerticalLayout implements OverlayB
 
     public BottomRightBindContainer() {
         setSpacing(8);
-        setPos(new V3(-16, -36));
+        setPos(new V3(-4, -36));
         setOriginAndAlign(Relative.BOTTOM_RIGHT);
     }
 

@@ -37,6 +37,9 @@
         "collect-goo": {
           "template": "Соберите §2num(%s)§r липкой слизи"
         },
+        "destroy-sprout": {
+          "template": "Уничтожьте §2num(%s)§r ростков"
+        },
         "make-honey": {
           "template": "Добудьте §2num(%s)§r мeда"
         },

@@ -9,6 +9,7 @@ import dev.matswuuu.beeswarm.mod.element.screen.BindGuiScreen;
 import dev.matswuuu.beeswarm.mod.screen.inventory.control.StatScrollView;
 import dev.matswuuu.beeswarm.mod.screen.inventory.layout.ControlLayout;
 import dev.matswuuu.beeswarm.mod.screen.inventory.layout.ItemCategoryLayout;
+import dev.matswuuu.beeswarm.mod.screen.inventory.modal.RepeatableItemConfigurationModal;
 import dev.matswuuu.beeswarm.mod.screen.inventory.profile.PlayerProfileElement;
 import dev.matswuuu.beeswarm.mod.utils.CommandUtils;
 import dev.xdark.clientapi.gui.Screen;
@@ -46,14 +47,15 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
     Text emptyText;
 
     ConfirmationModal confirmationModal = new ConfirmationModal();
+    RepeatableItemConfigurationModal repeatableItemModal = new RepeatableItemConfigurationModal();
 
     public InventoryScreen(int key) {
         super(key);
-        useItemText = new Text("beeswarm.inventory.use")
+        useItemText = new Text(I18N.BEESWARM_ELEMENT_SCREEN_INVENTORY_USE)
                 .setAlpha(0)
                 .setPos(new V3(0, 28))
                 .setOriginAndAlign(Relative.BOTTOM_LEFT);
-        repeatItemText = new Text("beeswarm.inventory.autouse")
+        repeatItemText = new Text(I18N.BEESWARM_ELEMENT_SCREEN_INVENTORY_CONFIGURE_AUTO_USE)
                 .setAlpha(0)
                 .setPos(new V3(0, 56))
                 .setOriginAndAlign(Relative.BOTTOM_LEFT);
@@ -85,6 +87,7 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
                 .addChild(PlayerProfileElement.INSTANCE, inventory);
         addChild(rootElement);
         addModal(confirmationModal);
+        addModal(repeatableItemModal);
 
         itemCategoryLayout = new ItemCategoryLayout();
         controlLayout = getControlLayout();
@@ -146,8 +149,7 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
 
             element.registerEvent(ButtonLeftActionEvent.class, event -> {
                 confirmationModal.open(I18N.BEESWARM_INVENTORY_USE2, () -> {
-                    val amount = 1; // todo: Maybe later player might choose item amount
-                    CommandUtils.sendCommand("item use", item.getName(), amount);
+                    CommandUtils.sendCommand("item use", item.getName());
                 });
             });
         }
@@ -155,20 +157,7 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
         if (item instanceof RepeatableItem) {
             val repeatableItem = (RepeatableItem) item;
             element.setOutlineColor(repeatableItem.isEnabled() ? Palette.GREEN_62 : Palette.RED_62);
-
-            element.registerEvent(ButtonRightActionEvent.class, event -> {
-                if (repeatableItem.isEnabled()) {
-                    repeatableItem.setTask(null);
-                    element.setOutlineColor(Palette.RED_62);
-                } else {
-                    val task = Enginex.getTimerManager().every(3, self -> {
-                        val amount = 1; // todo: Maybe later player might choose item amount
-                        CommandUtils.sendCommand("item use", item.getName(), amount);
-                    });
-                    repeatableItem.setTask(task);
-                    element.setOutlineColor(Palette.GREEN_62);
-                }
-            });
+            element.registerEvent(ButtonRightActionEvent.class, event -> repeatableItemModal.open(element));
         }
     }
 

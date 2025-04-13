@@ -5,7 +5,6 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
-import ru.cristalix.enginex.timer.data.ScheduledTask;
 
 @SuperBuilder
 @Setter
@@ -13,15 +12,16 @@ import ru.cristalix.enginex.timer.data.ScheduledTask;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class RepeatableItem extends UsableItem {
 
-    ScheduledTask task;
+    int usagePeriod;
+    long nextUse;
 
     public boolean isEnabled() {
-        return task != null;
+        return usagePeriod > 0;
     }
 
-    public void setTask(ScheduledTask task) {
-        if (isEnabled()) this.task.cancel();
-        this.task = task;
+    public void setUsagePeriod(int usagePeriod) {
+        this.usagePeriod = usagePeriod;
+        this.nextUse = 0;
     }
 
 }

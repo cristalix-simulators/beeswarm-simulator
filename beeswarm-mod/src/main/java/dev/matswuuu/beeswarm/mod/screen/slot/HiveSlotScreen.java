@@ -85,13 +85,17 @@ public class HiveSlotScreen extends AnimatedGuiScreen<HorizontalLayout> {
                 .addChild(leftText, rightText);
     }
 
+    private String formatUpdateValue(double current, double next) {
+        return String.format("§7num(%s) §r\uE430 §anum(%s)", current, next);
+    }
+
     private String getUpgradeValue(ClientBee bee, int value,
                                    double percent, double giftedPercent) {
         val level = bee.getLevel();
         val gifted = bee.isGifted();
         val current = BeeUtil.getAmount(level, gifted, value, percent, giftedPercent);
         val next = BeeUtil.getAmount(level + 1, gifted, value, percent, giftedPercent);
-        return String.format("§7num(%s) §r\uE430 §anum(%s)", current, next);
+        return formatUpdateValue(current, next);
     }
 
     private Container getLeftBlock(ClientBee bee, BeeData beeData) {
@@ -271,6 +275,7 @@ public class HiveSlotScreen extends AnimatedGuiScreen<HorizontalLayout> {
                     I18N.BEESWARM_BEE_HIVE_GATHER_AMOUNT, "?",
                     I18N.BEESWARM_BEE_HIVE_PRODUCTION_AMOUNT, "?",
                     I18N.BEESWARM_BEE_HIVE_DAMAGE, "?",
+                    I18N.BEESWARM_BEE_HIVE_SPEED, "?",
                     I18N.BEESWARM_BEE_HIVE_GIFTEDNESS, "?"
             );
         } else {
@@ -280,6 +285,7 @@ public class HiveSlotScreen extends AnimatedGuiScreen<HorizontalLayout> {
                     I18N.BEESWARM_BEE_HIVE_GATHER_AMOUNT, getUpgradeValue(bee, beeData.getGatherAmount(), BeeUtil.GATHER, BeeUtil.GATHER_GIFTED),
                     I18N.BEESWARM_BEE_HIVE_PRODUCTION_AMOUNT, getUpgradeValue(bee, beeData.getProductionAmount(), BeeUtil.PRODUCTION, BeeUtil.PRODUCTION_GIFTED),
                     I18N.BEESWARM_BEE_HIVE_DAMAGE, getUpgradeValue(bee, beeData.getDamage(), BeeUtil.DAMAGE, BeeUtil.DAMAGE_GIFTED),
+                    I18N.BEESWARM_BEE_HIVE_SPEED, formatUpdateValue(bee.getSpeed() * 100, BeeUtil.getSpeed(level + 1, bee.isGifted()) * 100),
                     I18N.BEESWARM_BEE_HIVE_GIFTEDNESS, bee.isGifted() ?
                             I18N.BEESWARM_UTIL_YES_FIRST_CAPITAL_LETTER : I18N.BEESWARM_UTIL_NO_FIRST_CAPITAL_LETTER
             );
@@ -307,10 +313,8 @@ public class HiveSlotScreen extends AnimatedGuiScreen<HorizontalLayout> {
                 .addChild(topLayout, getItemScroll(beeIndex, items));
     }
 
-    public void update(int beeIndex,
-                       ClientBee bee,
-                       BeeData beeData,
-                       List<InventoryItem> items) {
+    public void update(int beeIndex, ClientBee bee,
+                       BeeData beeData, List<InventoryItem> items) {
         val rightBlock = getRightBlock(beeIndex, bee, beeData, items);
         val leftBlock = getLeftBlock(bee, beeData)
                 .setSizeY(rightBlock.getSize().getY());

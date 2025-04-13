@@ -1,15 +1,16 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory;
 
 import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
+import dev.matswuuu.beeswarm.mod.data.item.inventory.usable.RepeatableItem;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.mod.input.bind.overlay.hotbar.HotBarBind;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.HotBarBindElement;
 import dev.matswuuu.beeswarm.mod.service.element.loading.DynamicElementService;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 
+import dev.matswuuu.beeswarm.mod.utils.CommandUtils;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
-import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.gui.ScreenDisplay;
 import dev.xdark.clientapi.gui.ingame.InventorySurvivalScreen;
@@ -39,6 +40,19 @@ public class InventoryScreenManager implements Manager, HotBarBind {
         val statScroll = inventoryScreen.getStatScroll();
         dynamicElementService.addLoadingElement(statScroll);
         dynamicElementService.addUpdatingElement(statScroll);
+
+        Enginex.getTimerManager().every(1, self -> {
+            val current = System.currentTimeMillis();
+            for (val item : itemService.getItemMap().values()) {
+                if (!(item instanceof RepeatableItem)) continue;
+
+                val repeatableItem = (RepeatableItem) item;
+                if (current > repeatableItem.getNextUse() && repeatableItem.isEnabled()) {
+                    CommandUtils.sendCommand("item use", item.getName());
+                    repeatableItem.setNextUse(current + repeatableItem.getUsagePeriod());
+                }
+            }
+        });
     }
 
     @Override

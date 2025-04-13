@@ -112,8 +112,13 @@ public class AmuletService {
         }
     }
 
-    public void declineAmulet(UUID playerId) {
-        unconfirmedCache.invalidate(playerId);
+    public void declineAmulet(User gamePlayer) {
+        var playerId = gamePlayer.getId();
+        var amulet = unconfirmedCache.getIfPresent(playerId);
+        if (amulet != null) {
+            unconfirmedCache.invalidate(playerId);
+            gamePlayer.getAmulets().addLastAmulet(amulet);
+        }
     }
 
 }

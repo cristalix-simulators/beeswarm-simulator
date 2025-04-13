@@ -2,8 +2,10 @@ package dev.matswuuu.beeswarm.field.sprout.listener;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.bear.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.event.field.sprout.SproutPopEvent;
 import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
+import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.field.sprout.SproutService;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
@@ -46,6 +48,9 @@ public class SproutPopListener {
             var damagePercent = String.format("%.0f", (damage / health * 100));
             I18n.sendTranslatableMessage(player, I18N.BEESWARM_FIELD_SPROUT_DAMAGE_DONE,
                     Utils.formatNumber(damage), damagePercent);
+
+            new UserCompleteTaskEvent(
+                    GamePlayerUtil.getGamePlayer(player), QuestRequirement.DESTROY_SPROUT, 1).callEvent();
 
             if (!rewardedPlayers.containsKey(playerId)) {
                 I18n.sendTranslatableMessage(player, I18N.BEESWARM_FIELD_SPROUT_NOT_REWARDED);

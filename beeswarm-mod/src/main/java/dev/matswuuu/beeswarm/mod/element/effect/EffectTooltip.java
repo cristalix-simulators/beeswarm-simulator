@@ -37,6 +37,7 @@ public class EffectTooltip extends AbstractTooltip {
                 .setPos(new V3(14, 14))
                 .setOriginAndAlign(Relative.TOP_LEFT);
         val nameCarved = new CarvedRectangle()
+                .setCarveCorners(true, true, false, false)
                 .setId("name-carved")
                 .setColor(Palette.GREY_MIDDLE)
                 .setOriginAndAlign(Relative.TOP)

@@ -65,8 +65,12 @@ public class BeeUtil {
         return getAmount(bee, damage, DAMAGE, DAMAGE_GIFTED);
     }
 
+    public float getSpeed(int level, boolean gifted) {
+        return EntityBee.DEFAULT_SPEED + level / (gifted ? 700F : 900F);
+    }
+
     public float getSpeed(EntityBee bee) {
-        return EntityBee.DEFAULT_SPEED + bee.getLevel() / (bee.isGifted() ? 700F : 900F);
+        return getSpeed(bee.getLevel(), bee.isGifted());
     }
 
     public long getTotalGifted(Collection<? extends EntityBee> bees) {

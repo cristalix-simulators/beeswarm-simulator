@@ -83,7 +83,7 @@ public class FlowerBlockPollenCollectMessageListener implements MessageListener<
                         .mapToDouble(data -> data.pollen)
                         .sum();
                 if (pollen > 1) {
-                    val text = new ScalingText(NumberFormatter.formatNumber(pollen), v3).setColor(color);
+                    val text = new ScalingText(NumberFormatter.formatNumber(pollen), v3).setTextColor(color);
                     WorldContext.add(text);
                 }
             }

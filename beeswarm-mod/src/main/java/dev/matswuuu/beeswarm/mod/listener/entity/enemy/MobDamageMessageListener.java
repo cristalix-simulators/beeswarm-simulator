@@ -56,7 +56,7 @@ public class MobDamageMessageListener implements MessageListener<AdvancedByteBuf
             val text = damage <= 0 ? I18N.BEESWARM_MOB_MISS : String.valueOf(damage);
 
             val textElement = new MobDamageText(text, entity);
-            textElement.setColor(crit ? Palette.PURPLE : Palette.RED_LIGHT_62);
+            textElement.setTextColor(crit ? Palette.PURPLE : Palette.RED_LIGHT_62);
             WorldContext.add(textElement);
         }
 

@@ -18,19 +18,18 @@ public class BottomRightBindElement extends OverlayBindElement {
 
     public BottomRightBindElement(int index, int key, String description) {
         super(index, key, description);
+
         descriptionText = new Text(description)
                 .setId("description")
                 .setShadow(true)
                 .setPos(new V3(-8, 0))
                 .setOrigin(Relative.RIGHT)
                 .setAlign(Relative.LEFT);
-
         keyText.setPos(new V3(1, 0))
-                .setColor(Palette.YELLOW)
+                .setColor(Palette.YELLOW_LIGHT)
                 .setOriginAndAlign(Relative.CENTER);
 
-        setColor(Palette.BLACK.alpha(0.62));
-        setOutlineColor(Palette.GREY.alpha(0.28));
+        setColor(Palette.BLACK_62);
         setSize(new V3(44, 26));
         addChild(descriptionText);
     }

@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.service.chat;
+package dev.matswuuu.beeswarm.service.chat.listener;
 
 import dev.matswuuu.beeswarm.chat.PlayerSendChatMessagePacket;
 import dev.matswuuu.sprukkit.commons.socket.SocketHandler;

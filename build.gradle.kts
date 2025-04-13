@@ -5,6 +5,7 @@ import org.hidetake.groovy.ssh.session.SessionHandler
 
 plugins {
     java
+    `kotlin-dsl`
     alias(libs.plugins.ssh)
 }
 
@@ -62,6 +63,7 @@ subprojects {
             "passphrase" to getValue("SSH_PASSPHRASE"),
             "knownHosts" to AllowAnyHosts.instance
         ))
+        ext["$name-remote"] = remote
 
         ssh {
             remotes {
@@ -88,23 +90,16 @@ subprojects {
         }
     }
 
-    fun addLocal(name: String) {
-        tasks {
-            register("upload-local-${name}") {
-                dependsOn(build)
-                doLast {
-                    copy {
-                        from("${buildDir}/libs/${project.ext.get("fileName")}")
-                        into(ext.get("${name}-outPath") as String + "/${project.name}.jar")
-                    }
-                }
-            }
-        }
-    }
+    val hosts: Map<String, String> = mapOf(
+        "dev" to "star.dedi.c7x.dev",
+        "test" to "star.dedi.c7x.dev",
+        "prod" to "new2b2t.dedi.c7x.dev",
+        "no-wipe" to "new2b2t.dedi.c7x.dev"
+    )
 
-    addLocal("local")
-    addRemote("dev", "star.dedi.c7x.dev")
-    addRemote("test", "star.dedi.c7x.dev")
-    addRemote("prod", "new2b2t.dedi.c7x.dev")
-    addRemote("no-wipe", "new2b2t.dedi.c7x.dev")
+    ext["hosts"] = hosts
+
+    hosts.forEach {
+        addRemote(it.key, it.value)
+    }
 }

@@ -186,6 +186,8 @@ public class BlenderSelectionScreen extends AnimatedGuiScreen<VerticalLayout> {
             amountText.setValue(I18n.of(
                     I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_AMOUNT, this.amount));
             val craftingTime = TimeFormatter.ofMilliseconds(selectedItem.getCraftingTime() * this.amount)
+                    .with(TimeFormatter.TimeField.YEAR)
+                    .with(TimeFormatter.TimeField.MONTH)
                     .with(TimeFormatter.TimeField.DAY)
                     .with(TimeFormatter.TimeField.HOUR)
                     .with(TimeFormatter.TimeField.MINUTE)

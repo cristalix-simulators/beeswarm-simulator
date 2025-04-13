@@ -23,7 +23,6 @@ public class HotBarBindElement extends OverlayBindElement {
 
         setSize(new V3(52, 52));
         setColor(Palette.BLACK_62);
-        setOutlineColor(Palette.GREY_28);
         setTooltip(description, true);
         addChild(image);
     }

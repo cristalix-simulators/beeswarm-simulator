@@ -32,6 +32,9 @@
       "playtime": {
         "localized-name": "Часов в игре"
       },
+      "sprout": {
+        "localized-name": "Уничтожитель ростков"
+      },
       "sunflower": {
         "localized-name": "Пыльца с подсолнечного поля"
       },

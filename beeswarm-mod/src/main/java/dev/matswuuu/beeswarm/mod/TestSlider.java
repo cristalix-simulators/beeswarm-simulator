@@ -165,7 +165,7 @@ public class TestSlider extends AbstractElement<TestSlider> {
         this.value = stepMode ? stepValue * finalStep : finalStep / stepsCount;
 
         updateHandle();
-        fireEvent(new SliderUpdateEvent(this, this.value)); // todo: uncomment
+        fireEvent(new SliderUpdateEvent(this, getCurrentProgress()));
 
         return this;
     }
@@ -286,7 +286,7 @@ public class TestSlider extends AbstractElement<TestSlider> {
         if (value != newValue) {
             value = newValue;
             double step = getCurrentProgress();
-            fireEvent(new SliderUpdateEvent(this, step)); // todo: uncomment
+            fireEvent(new SliderUpdateEvent(this, step));
             updateHandle();
         }
     }

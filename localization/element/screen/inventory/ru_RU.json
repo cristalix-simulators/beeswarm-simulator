@@ -3,6 +3,8 @@
     "element": {
       "screen": {
         "inventory": {
+          "use": "\uE3FE §7Использовать предмет",
+          "configure-auto-use": "\uE3FF §7Настроить автоматическое применение",
           "category": {
             "inventory": "Все",
             "treat": "Угощения",
@@ -14,6 +16,10 @@
             "inventory": "Инвентарь",
             "preferences": "Настройки",
             "stats": "Характеристики"
+          },
+          "repeatable-item-configuration-modal": {
+            "auto-use": "Автоматическое использование",
+            "use-every": "Использовать каждые §a%s§r сек."
           }
         }
       }

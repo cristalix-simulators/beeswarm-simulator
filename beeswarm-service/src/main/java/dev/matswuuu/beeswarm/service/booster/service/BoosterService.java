@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.service.booster.service;
 
 import dev.matswuuu.beeswarm.booster.Booster;
-import dev.matswuuu.beeswarm.util.BoosterConstants;
+import dev.matswuuu.beeswarm.util.Topics;
 import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
-@Service
+//@Service
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -79,7 +79,7 @@ public class BoosterService {
         booster.start();
         var queueId = booster.getQueueId();
         runningBoosters.put(queueId, booster);
-        kafkaTemplate.send(BoosterConstants.BOOSTER_START, booster);
+        kafkaTemplate.send(Topics.BOOSTER_START, booster);
 
         log.info("Start booster {}", booster);
         return "started";
@@ -88,7 +88,7 @@ public class BoosterService {
     public String stopBooster(@NotNull String queueId) {
         if (!isRunning(queueId)) return "not-found";
         var booster = runningBoosters.remove(queueId);
-        kafkaTemplate.send(BoosterConstants.BOOSTER_END, queueId);
+        kafkaTemplate.send(Topics.BOOSTER_END, queueId);
 
         log.info("Booster {} was stopped", booster);
         return "stopped";
@@ -97,7 +97,7 @@ public class BoosterService {
     public String extendBooster(@NotNull String queueId, long extendTime) {
         var booster = runningBoosters.get(queueId);
         booster.extend(extendTime);
-        kafkaTemplate.send(BoosterConstants.BOOSTER_EXTEND, booster);
+        kafkaTemplate.send(Topics.BOOSTER_EXTEND, booster);
 
         log.info("Booster {} was extended. Extend time: {}ms", booster, extendTime);
         return "extended";

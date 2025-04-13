@@ -14,6 +14,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+import ru.cristalix.core.map.BukkitWorldLoader;
+import ru.cristalix.core.map.MapService;
 import ru.cristalix.wada.Wada;
 
 import java.util.concurrent.TimeUnit;

@@ -8,16 +8,18 @@ import dev.matswuuu.beeswarm.mod.screen.settings.option.SettingsOption;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import lombok.var;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.element.SwitcherUpdateEvent;
+import ru.cristalix.enginex.util.Relative;
+import ru.cristalix.enginex.util.color.Palette;
+import ru.cristalix.enginex.util.math.V3;
 
 import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SettingsScreen extends BindGuiScreen<CarvedRectangle> {
-
-    public static final String BACKGROUND_ELEMENT_PATH = "/ui/settings/settings.json";
 
     Multimap<Integer, SettingsOption<?>> options = LinkedHashMultimap.create();
     AbstractLayout<?> textsLayout;
@@ -34,21 +36,37 @@ public class SettingsScreen extends BindGuiScreen<CarvedRectangle> {
             this.options.put(o.getCategoryIndex(), o);
         }
 
-        rootElement = Enginex.getJsonSerializer().fromJson(BACKGROUND_ELEMENT_PATH);
-        textsLayout = rootElement.getElementById("texts-layout");
-        controllersLayout = rootElement.getElementById("controllers-layout");
-
-        val switcher = rootElement.getElementById("switcher", Switcher.class);
-
+        val settingsText = new Text("beeswarm.mod-settings.label")
+                .setPos(new V3(0, -28));
+        val switcher = new Switcher(
+                "beeswarm.mod-settings.category.particles",
+                "beeswarm.mod-settings.category.animations",
+                "beeswarm.mod-settings.category.other"
+        );
+        switcher.setSize(new V3(480, 38))
+                .setColor(Palette.GREY_DARK_62);
         switcher.registerEvent(SwitcherUpdateEvent.class, event -> switchOptions(event.getIndex()));
-
-        // todo: fix problem with category size
-        for (int i = 0; i < switcher.getNames().length; i++)
+        for (var i = 0; i < switcher.getNames().length; i++) {
             switcher.getElement(i).setSizeX(160);
-        // todo: fix switcher size problem
-        switcher.setSelected(0);
+        }
+
+        textsLayout = new VerticalLayout()
+                .setPos(new V3(14, 50))
+                .setSpacing(24);
+
+        controllersLayout = new VerticalLayout()
+                .setPos(new V3(-14, 50))
+                .setSpacing(14)
+                .setOriginAndAlign(Relative.TOP_RIGHT);
+
+        rootElement = new CarvedRectangle()
+                .setSize(new V3(480, 350))
+                .setColor(Palette.GREY_DARK_62)
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(settingsText, switcher, textsLayout, controllersLayout);
 
         addChild(rootElement);
+        switchOptions(0);
     }
 
     private void switchOptions(int categoryIndex) {

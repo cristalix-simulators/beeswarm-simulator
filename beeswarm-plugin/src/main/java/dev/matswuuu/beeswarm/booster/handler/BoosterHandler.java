@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.booster.handler;
 
 import dev.matswuuu.beeswarm.booster.Booster;
-import dev.matswuuu.beeswarm.data.donate.booster.booster;
 
 import java.util.Collection;
 import java.util.UUID;
@@ -18,8 +17,8 @@ public interface BoosterHandler<T extends Booster> {
     void applyBooster(UUID playerId, T booster);
 
     default void applyBooster(Booster booster) {
-        for (var playerId : getPlayers(booster))
-            applyBooster(playerId, booster);
+//        for (var playerId : getPlayers(booster))
+//            applyBooster(playerId, booster);
     }
 
 //    @SuppressWarnings("unchecked")

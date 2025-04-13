@@ -110,15 +110,15 @@ sprout:
           itemDrop:
             - itemName: "pineapple"
               min: 5
-              max: 15
+              max: 25
               probability: 1
             - itemName: "strawberry"
-              min: 5
-              max: 15
+              min: 3
+              max: 5
               probability: 0.75
             - itemName: "blueberry"
-              min: 5
-              max: 15
+              min: 3
+              max: 5
               probability: 0.75
         - name: "stump"
           itemDrop:
@@ -172,7 +172,7 @@ sprout:
               probability: 0.85
             - itemName: "strawberry"
               min: 5
-              max: 25
+              max: 20
               probability: 1
         - name: "mountain"
           itemDrop:

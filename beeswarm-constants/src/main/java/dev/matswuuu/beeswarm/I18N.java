@@ -531,6 +531,7 @@ public class I18N {
     public final String BEESWARM_INVOICE_BOOSTER_WHITE_GLOBAL_BOOST = "beeswarm.invoice.booster.white-global-boost";
     public final String BEESWARM_MOD_SETTINGS_OPTIONS_SHOW_BEES_LEVEL_DESCRIPTION = "beeswarm.mod-settings.options.show-bees-level.description";
     public final String BEESWARM_MOD_SETTINGS_OPTIONS_SHOW_FULL_NUMBERS_DESCRIPTION = "beeswarm.mod-settings.options.show-full-numbers.description";
+    public final String BEESWARM_MOD_SETTINGS_OPTIONS_ENABLE_TOKEN_COLLECT_ANIMATION_DESCRIPTION = "beeswarm.mod-settings.options.enable-token-collect-animation.description";
     public final String BEESWARM_MOD_SETTINGS_OPTIONS_ENABLE_MOB_DAMAGE_TEXT_DESCRIPTION = "beeswarm.mod-settings.options.enable-mob-damage-text.description";
     public final String BEESWARM_MOD_SETTINGS_OPTIONS_ENABLE_POLLEN_TEXT_DESCRIPTION = "beeswarm.mod-settings.options.enable-pollen-text.description";
     public final String BEESWARM_MOD_SETTINGS_OPTIONS_ENABLE_FLOWER_TSUNAMI_PARTICLE_DESCRIPTION = "beeswarm.mod-settings.options.enable-flower-tsunami-particle.description";
@@ -624,6 +625,9 @@ public class I18N {
     public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED_CONFIRMATION_5X = "beeswarm.element.screen.blender.crafting.speed-confirmation.5x";
     public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED_CONFIRMATION_2X = "beeswarm.element.screen.blender.crafting.speed-confirmation.2x";
     public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED_CONFIRMATION_1X = "beeswarm.element.screen.blender.crafting.speed-confirmation.1x";
+    public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED_TOOLTIP_5X = "beeswarm.element.screen.blender.crafting.speed-tooltip.5x";
+    public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED_TOOLTIP_2X = "beeswarm.element.screen.blender.crafting.speed-tooltip.2x";
+    public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED_TOOLTIP_1X = "beeswarm.element.screen.blender.crafting.speed-tooltip.1x";
     public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED = "beeswarm.element.screen.blender.crafting.speed";
     public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_CANCEL = "beeswarm.element.screen.blender.crafting.cancel";
     public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_TIME_LEFT = "beeswarm.element.screen.blender.crafting.time-left";
@@ -633,6 +637,8 @@ public class I18N {
     public final String BEESWARM_ELEMENT_SCREEN_BLENDER_INGREDIENTS = "beeswarm.element.screen.blender.ingredients";
     public final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_TIME = "beeswarm.element.screen.blender.crafting-time";
     public final String BEESWARM_ELEMENT_SCREEN_BLENDER_AMOUNT = "beeswarm.element.screen.blender.amount";
+    public final String BEESWARM_ELEMENT_SCREEN_INVENTORY_REPEATABLE_ITEM_CONFIGURATION_MODAL_USE_EVERY = "beeswarm.element.screen.inventory.repeatable-item-configuration-modal.use-every";
+    public final String BEESWARM_ELEMENT_SCREEN_INVENTORY_REPEATABLE_ITEM_CONFIGURATION_MODAL_AUTO_USE = "beeswarm.element.screen.inventory.repeatable-item-configuration-modal.auto-use";
     public final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CONTROL_STATS = "beeswarm.element.screen.inventory.control.stats";
     public final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CONTROL_PREFERENCES = "beeswarm.element.screen.inventory.control.preferences";
     public final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CONTROL_INVENTORY = "beeswarm.element.screen.inventory.control.inventory";
@@ -641,6 +647,8 @@ public class I18N {
     public final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CATEGORY_BASIC_EGG = "beeswarm.element.screen.inventory.category.basic-egg";
     public final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CATEGORY_TREAT = "beeswarm.element.screen.inventory.category.treat";
     public final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CATEGORY_INVENTORY = "beeswarm.element.screen.inventory.category.inventory";
+    public final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CONFIGURE_AUTO_USE = "beeswarm.element.screen.inventory.configure-auto-use";
+    public final String BEESWARM_ELEMENT_SCREEN_INVENTORY_USE = "beeswarm.element.screen.inventory.use";
     public final String BEESWARM_ELEMENT_NOTICE_PRESS_RMB = "beeswarm.element.notice.press-rmb";
     public final String BEESWARM_BADGES_PEPPER_LOCALIZED_NAME = "beeswarm.badges.pepper.localized-name";
     public final String BEESWARM_BADGES_COCONUT_LOCALIZED_NAME = "beeswarm.badges.coconut.localized-name";
@@ -659,6 +667,7 @@ public class I18N {
     public final String BEESWARM_BADGES_MUSHROOM_LOCALIZED_NAME = "beeswarm.badges.mushroom.localized-name";
     public final String BEESWARM_BADGES_DANDELION_LOCALIZED_NAME = "beeswarm.badges.dandelion.localized-name";
     public final String BEESWARM_BADGES_SUNFLOWER_LOCALIZED_NAME = "beeswarm.badges.sunflower.localized-name";
+    public final String BEESWARM_BADGES_SPROUT_LOCALIZED_NAME = "beeswarm.badges.sprout.localized-name";
     public final String BEESWARM_BADGES_PLAYTIME_LOCALIZED_NAME = "beeswarm.badges.playtime.localized-name";
     public final String BEESWARM_BADGES_GOO_LOCALIZED_NAME = "beeswarm.badges.goo.localized-name";
     public final String BEESWARM_BADGES_ABILITY_LOCALIZED_NAME = "beeswarm.badges.ability.localized-name";
@@ -698,6 +707,7 @@ public class I18N {
     public final String BEESWARM_BEE_TYPE_FLOWER_LOCALIZED_NAME = "beeswarm.bee.type.flower.localized-name";
     public final String BEESWARM_BEE_RARITY_NONE_LOCALIZED_NAME = "beeswarm.bee.rarity.none.localized-name";
     public final String BEESWARM_BEE_RARITY_SECRET_LOCALIZED_NAME = "beeswarm.bee.rarity.secret.localized-name";
+    public final String BEESWARM_BEE_HIVE_SPEED = "beeswarm.bee.hive.speed";
     public final String BEESWARM_QUEST_SCREEN_NO_ACTIVE = "beeswarm.quest.screen.no-active";
     public final String BEESWARM_QUEST_SCREEN_DONE = "beeswarm.quest.screen.done";
     public final String BEESWARM_QUEST_REQUIREMENT_PLAYTIME_TEMPLATE = "beeswarm.quest.requirement.playtime.template";
@@ -711,6 +721,7 @@ public class I18N {
     public final String BEESWARM_QUEST_REQUIREMENT_DISCOVER_BEE_TYPE_TEMPLATE = "beeswarm.quest.requirement.discover-bee-type.template";
     public final String BEESWARM_QUEST_REQUIREMENT_COMPLETE_QUEST_TEMPLATE = "beeswarm.quest.requirement.complete-quest.template";
     public final String BEESWARM_QUEST_REQUIREMENT_MAKE_HONEY_TEMPLATE = "beeswarm.quest.requirement.make-honey.template";
+    public final String BEESWARM_QUEST_REQUIREMENT_DESTROY_SPROUT_TEMPLATE = "beeswarm.quest.requirement.destroy-sprout.template";
     public final String BEESWARM_QUEST_REQUIREMENT_COLLECT_GOO_TEMPLATE = "beeswarm.quest.requirement.collect-goo.template";
     public final String BEESWARM_QUEST_REQUIREMENT_COLLECT_WHITE_POLLEN_TEMPLATE = "beeswarm.quest.requirement.collect-white-pollen.template";
     public final String BEESWARM_QUEST_REQUIREMENT_COLLECT_BLUE_POLLEN_TEMPLATE = "beeswarm.quest.requirement.collect-blue-pollen.template";
@@ -1185,6 +1196,7 @@ public class I18N {
     public final String BEESWARM_BUFF = "beeswarm.buff";
     public final String BEESWARM_BUFF_DURATION = "beeswarm.buff-duration";
     public final String BEESWARM_KEY_VALUE = "beeswarm.key-value";
+    public final String BEESWARM_UTIL_TIME_MILLISECOND = "beeswarm.util.time.millisecond";
     public final String BEESWARM_UTIL_REWARD_STAT = "beeswarm.util.reward.stat";
     public final String BEESWARM_UTIL_REWARD_AMULET = "beeswarm.util.reward.amulet";
     public final String BEESWARM_OVERLAY_TOP_BAR_POLLEN_PER_SECOND = "beeswarm.overlay.top-bar.pollen-per-second";

@@ -3,8 +3,10 @@ package dev.matswuuu.beeswarm.mod.structure.blender.element;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.utils.TimeFormatter;
+import dev.matswuuu.beeswarm.util.Humanizer;
 import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.val;
@@ -34,6 +36,8 @@ public class BlenderCraftingScreen extends AnimatedGuiScreen<VerticalLayout> {
                 .setSpacing(8)
                 .addChild(doneText, timeLeftText);
 
+        val confirmationModal = new ConfirmationModal();
+
         val cancelButton = new Button(I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_CANCEL)
                 .setButtonColor(ButtonColor.RED);
         cancelButton.registerEvent(ButtonLeftActionEvent.class, event -> {
@@ -43,8 +47,19 @@ public class BlenderCraftingScreen extends AnimatedGuiScreen<VerticalLayout> {
         val speedButton = new Button(I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED)
                 .setButtonColor(ButtonColor.ORANGE);
         speedButton.registerEvent(ButtonLeftActionEvent.class, event -> {
-            close();
-            ModTransferManager.get().send(MessageChannel.BLENDER_SPEED, structureName);
+            val current = TimeUtil.millis();
+            val done = (current - startTime) / itemCraftingTime;
+            val required = (int) (amount - done);
+            val speedTooltip = Humanizer.of(required)
+                    .key1(I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED_CONFIRMATION_1X)
+                    .key2(I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED_CONFIRMATION_2X)
+                    .key3(I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED_CONFIRMATION_5X)
+                    .get();
+
+            confirmationModal.open(I18n.of(speedTooltip, required), () -> {
+                close();
+                ModTransferManager.get().send(MessageChannel.BLENDER_SPEED, structureName);
+            });
         });
         val buttonLayout = new HorizontalLayout()
                 .setSpacing(14)
@@ -58,6 +73,7 @@ public class BlenderCraftingScreen extends AnimatedGuiScreen<VerticalLayout> {
                 .addChild(itemNameText, itemImage, textLayout, buttonLayout);
 
         addChild(rootElement);
+        addModal(confirmationModal);
 
         registerEvent(PreTickEvent.class, event -> {
             val current = TimeUtil.millis();
@@ -76,6 +92,14 @@ public class BlenderCraftingScreen extends AnimatedGuiScreen<VerticalLayout> {
                     .with(TimeFormatter.TimeField.SECOND)
                     .get();
             timeLeftText.setValue(I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_TIME_LEFT, stringTimeLeft));
+
+            val required = (int) (amount - done);
+            val speedTooltip = Humanizer.of(required)
+                    .key1(I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED_TOOLTIP_1X)
+                    .key2(I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED_TOOLTIP_2X)
+                    .key3(I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED_TOOLTIP_5X)
+                    .get();
+            speedButton.setTooltip(I18n.of(speedTooltip, required));
         });
         rootElement.registerEvent(LayoutRescaleEvent.class, event -> {
             val x = (rootElement.getSize().getX() - 14 - 28) / 2;
