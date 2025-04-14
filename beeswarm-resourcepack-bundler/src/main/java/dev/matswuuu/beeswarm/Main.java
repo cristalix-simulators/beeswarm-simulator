@@ -123,6 +123,7 @@ public class Main {
 
         // create properties
         var files = FileUtils.listFiles(in, new String[]{"png"}, true);
+        files.addAll(FileUtils.listFiles(new File("resources/textures/donate/booster"), new String[]{"png"}, true));
         files.addAll(FileUtils.listFiles(new File("resources/textures/effect"), new String[]{"png"}, true));
         files.addAll(FileUtils.listFiles(new File("resources/textures/blocks"), new String[]{"png"}, true));
         files.addAll(FileUtils.listFiles(new File("resources/model/item/sprinkler"), new String[]{"json"}, true));

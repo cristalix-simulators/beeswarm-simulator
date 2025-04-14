@@ -18,7 +18,7 @@ public class BottomRightBindContainer extends VerticalLayout implements OverlayB
 
     @Override
     public Collection<OverlayBindElement> getBinds() {
-        return childs.stream()
+        return getChilds().stream()
                 .map(e -> (OverlayBindElement) e)
                 .collect(Collectors.toList());
     }

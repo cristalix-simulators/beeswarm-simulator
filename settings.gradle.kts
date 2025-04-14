@@ -29,4 +29,3 @@ include("beeswarm-core-packet")
 include("beeswarm-constants")
 
 include("beeswarm-resourcepack-bundler")
-include("beeswarm-booster-service")

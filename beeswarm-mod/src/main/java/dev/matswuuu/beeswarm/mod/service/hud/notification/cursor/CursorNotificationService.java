@@ -41,8 +41,8 @@ public class CursorNotificationService implements Manager {
 
             val text = new Text(message)
                     .setScale(1.16)
-                    .setOriginAndAlign(Relative.CENTER)
-                    .addFormatter(NumberTextFormatter.numberFormatter(text));
+                    .setOriginAndAlign(Relative.CENTER);
+            text.addFormatter(NumberTextFormatter.numberFormatter(text));
 
             Overlay.add(text);
 

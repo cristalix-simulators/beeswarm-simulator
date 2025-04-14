@@ -7,6 +7,7 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
+import ru.cristalix.enginex.element.AbstractElement;
 import ru.cristalix.enginex.element.HorizontalLayout;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.util.Relative;
@@ -31,7 +32,7 @@ public class ItemCategoryLayout extends HorizontalLayout {
 
     public void setShown(boolean shown) {
         this.shown = shown;
-        for (val category : childs) {
+        for (val category : getChilds()) {
             category.setEnabled(shown);
         }
     }

@@ -54,6 +54,7 @@ public class I18NPattern {
     public final String CURSOR_HONEY_PATTERN = "§6+ §r\uE32B §6num(%s)";
     public final String CURSOR_POLLEN_PATTERN = "§6+ §r\uE3C7 §6num(%s)";
 
+    public final String BOOSTER_LOCALIZED_NAME_PATTERN = "beeswarm.invoice.booster.%s";
     public final String BOOSTER_DESCRIPTION_PATTERN = "beeswarm.invoice.booster.%s";
 
     public final String WORLD_LOCALIZED_NAME_PATTERN = "beeswarm.world.%s.localized-name";

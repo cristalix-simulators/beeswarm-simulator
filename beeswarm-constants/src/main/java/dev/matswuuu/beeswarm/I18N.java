@@ -819,6 +819,7 @@ public class I18N {
     public final String BEESWARM_BEAR_MOTHERBEAR_WORLD_LOCALIZED_NAME = "beeswarm.bear.motherbear.world-localized-name";
     public final String BEESWARM_BEAR_BROWNBEAR_WORLD_LOCALIZED_NAME = "beeswarm.bear.brownbear.world-localized-name";
     public final String BEESWARM_BEAR_PANDABEAR_WORLD_LOCALIZED_NAME = "beeswarm.bear.pandabear.world-localized-name";
+    public final String BEESWARM_ALERT_BOOSTER_THX_PLAYER_SUBTITLE = "beeswarm.alert.booster.thx-player-subtitle";
     public final String BEESWARM_DIALOGUE_AMULET_MASTER_3_TEXT = "beeswarm.dialogue.amulet-master.3.text";
     public final String BEESWARM_DIALOGUE_AMULET_MASTER_2_TEXT = "beeswarm.dialogue.amulet-master.2.text";
     public final String BEESWARM_DIALOGUE_AMULET_MASTER_1_ANSWER_3 = "beeswarm.dialogue.amulet-master.1.answer.3";

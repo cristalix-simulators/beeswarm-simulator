@@ -21,9 +21,10 @@ public class NotificationLayout extends VerticalLayout {
                 e.setPosX(50 * (1 - progress)));
 
         Animation.play(notification, "waiting", 5, (e, p) -> {
-            val size = childs.size();
+            val children = getChilds();
+            val size = children.size();
 
-            if ((p == 1) || ((size > 5 && childs.indexOf(e) < size - 5))) {
+            if ((p == 1) || ((size > 5 && children.indexOf(e) < size - 5))) {
                 Animation.play(e, "play", 0.3, EasingFunc.EASE_IN_BACK, (e2, p2) -> {
                     e2.setPosX(50 * p2);
                     if (p2 == 1) removeChild(e2);

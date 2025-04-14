@@ -43,7 +43,6 @@ allprojects {
 
 subprojects {
     ext {
-        set("local-path", "/home/matswuuu/beeswarm/dev")
         set("dev-path", "/home/matswuuu/beeswarm/dev")
         set("test-path", "/home/matswuuu/beeswarm/test")
         set("prod-path", "/home/matswuuu/beeswarm/prod")

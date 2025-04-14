@@ -59,8 +59,8 @@ public class Booster {
     @Value
     public static class Element {
 
-        String textBoost;
-        String dependDescription;
+//        String textBoost;
+//        String dependDescription;
         String iconEmoji;
         String color;
 

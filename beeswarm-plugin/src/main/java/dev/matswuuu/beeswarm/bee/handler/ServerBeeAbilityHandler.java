@@ -24,6 +24,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -48,9 +49,9 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
         this.abilityService = abilityService;
     }
 
-    private Data getData(String uniqueId, int beeIndex) {
+    private Data getData(UUID playerId, int beeIndex) {
         var id = "bee-token-%s".formatted(beeIndex);
-        var cache = cacheManager.getCache(uniqueId);
+        var cache = cacheManager.getCache(playerId.toString());
         var data = cache.get(id, Data.class);
 
         if (data == null) {
@@ -66,38 +67,64 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
         data.setNext(TimeUtil.millis() + cooldown * 1_000L);
     }
 
-    private AbstractAbility.AbilityType getAbilityType(User user, List<Location> area) {
+    private AbstractAbility.AbilityType getAbilityType(User user) {
+        var field = fieldService.getField(user);
         AbstractAbility.AbilityType abilityType = null;
 
-        var field = fieldService.getField(user);
         if (field == null && !user.getTargetMobs().isEmpty()) {
-            area.removeIf(b -> {
-                var type = b.getBlock().getType();
-                return type.isSolid() || type.id >= 3_000;
-            });
             abilityType = AbstractAbility.AbilityType.ATTACK;
         } else if (field != null) {
-            area.removeIf(b -> fieldService.getFlowerBlock(b) == null);
             abilityType = user.getTargetMobs().isEmpty() ?
                     AbstractAbility.AbilityType.POLLEN :
                     AbstractAbility.AbilityType.ATTACK;
         }
 
-        if (area.size() < Math.pow(SPAWN_RADIUS, 2) - SPAWN_RADIUS * 2) return null;
-        else return abilityType;
+        return abilityType;
+
+    }
+
+    private void updateLocations(Player player, Data data) {
+        var current = TimeUtil.millis();
+        if (current - data.getLastArea() < 500) return;
+        data.setLastArea(current);
+
+        var playerLocation = player.getLocation();
+        var area = BlockUtils.getVolume(
+                playerLocation.clone().add(-SPAWN_RADIUS, 0, -SPAWN_RADIUS),
+                playerLocation.clone().add(SPAWN_RADIUS, 0, SPAWN_RADIUS)
+        );
+        var flowerBlocks = area.stream()
+                .filter(b -> fieldService.getFlowerBlock(b) != null)
+                .collect(Collectors.toList());
+        var passableBlocks = area.stream()
+                .filter(b -> {
+                    var type = b.getBlock().getType();
+                    return !type.isSolid() && type.id < 3_000;
+                })
+                .collect(Collectors.toList());
+
+        data.setFlowerBlocks(flowerBlocks);
+        data.setPassableBlocks(passableBlocks);
     }
 
     @Override
     protected V3 getToken(UUID playerId, int beeIndex) {
-        var data = getData(playerId.toString(), beeIndex);
+        var data = getData(playerId, beeIndex);
 
         if (data.getToken() != null) return data.getTarget();
         if (data.getNext() > TimeUtil.millis()) return null;
 
         var gamePlayer = GamePlayerUtil.getGamePlayer(playerId);
-        var area = data.getArea(gamePlayer.getPlayer());
-        var abilityType = getAbilityType(gamePlayer, area);
+        var abilityType = getAbilityType(gamePlayer);
         if (abilityType == null) return null;
+
+        updateLocations(gamePlayer.getPlayer(), data);
+
+        var area = abilityType == AbstractAbility.AbilityType.POLLEN ?
+                data.getFlowerBlocks() : data.getPassableBlocks();
+        if (area == null || area.size() < Math.pow(SPAWN_RADIUS, 2) - SPAWN_RADIUS * 2) {
+            return null;
+        }
 
         var bee = gamePlayer.getBees().get(beeIndex);
         var ability = abilityService.getAbility(bee, abilityType);
@@ -117,7 +144,7 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
 
     @Override
     protected void spawnToken(UUID playerId, int beeIndex) {
-        var data = getData(playerId.toString(), beeIndex);
+        var data = getData(playerId, beeIndex);
         var token = data.getToken();
         token.setTokenSpawned(true);
         token.setSpawnTime(TimeUtil.millis());
@@ -135,21 +162,8 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
         AbstractAbility token;
 
         long lastArea;
-        List<Location> area;
-
-        public List<Location> getArea(Player player) {
-            var current = TimeUtil.millis();
-            if (area == null || current - lastArea > 500) {
-                lastArea = current;
-                var playerLocation = player.getLocation();
-                area = BlockUtils.getVolume(
-                        playerLocation.clone().add(-SPAWN_RADIUS, 0, -SPAWN_RADIUS),
-                        playerLocation.clone().add(SPAWN_RADIUS, 0, SPAWN_RADIUS)
-                );
-            }
-
-            return area;
-        }
+        List<Location> flowerBlocks;
+        List<Location> passableBlocks;
 
     }
 
