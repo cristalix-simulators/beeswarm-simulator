@@ -14,6 +14,7 @@ import java.util.Map;
 @FieldDefaults(makeFinal = true, level = AccessLevel.PRIVATE)
 public class StatBooster extends Booster {
 
-    Map<String, Double> buffs;
+    String buff;
+    float value;
 
 }

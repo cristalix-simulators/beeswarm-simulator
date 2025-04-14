@@ -14,7 +14,9 @@ public interface BoosterHandler<T extends Booster> {
 
     boolean canApplyBooster(UUID playerId, Booster booster);
 
-    void applyBooster(UUID playerId, T booster);
+    void applyBooster(Collection<UUID> playerIds, T booster);
+
+    void removeBooster(Collection<UUID> playerIds, T booster);
 
     default void applyBooster(Booster booster) {
 //        for (var playerId : getPlayers(booster))

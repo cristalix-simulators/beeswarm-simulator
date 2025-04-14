@@ -39,8 +39,8 @@ public class CursorNotificationService implements Manager {
             if (total >= LIMIT) return;
             total++;
 
-            val text = new Text(message);
-            text.setScale(1.16)
+            val text = new Text(message)
+                    .setScale(1.16)
                     .setOriginAndAlign(Relative.CENTER)
                     .addFormatter(NumberTextFormatter.numberFormatter(text));
 
