@@ -99,7 +99,7 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
         val inventoryElement = layout.addControlElement("inventory", selected -> {
             itemCategoryLayout.setShown(selected);
             itemScroll.setEnabled(selected);
-            emptyText.setEnabled(itemScroll.getChilds().isEmpty());
+            emptyText.setEnabled(itemScroll.getChildren().isEmpty());
         });
         layout.setSelected(inventoryElement);
 
@@ -117,11 +117,11 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
     }
 
     private void updateCategories() {
-        val categories = itemScroll.getChilds().stream()
+        val categories = itemScroll.getChildren().stream()
                 .map(v -> ((InventoryItemElement) v).getItem().getCategory())
                 .collect(Collectors.toSet());
         itemCategoryLayout.updateCategories(categories, selectedCategory -> {
-            for (val e : itemScroll.getChilds()) {
+            for (val e : itemScroll.getChildren()) {
                 val element = (InventoryItemElement) e;
                 val enabled = selectedCategory == InventoryItem.Category.ALL ||
                         element.getItem().getCategory() == selectedCategory;
@@ -162,13 +162,13 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
     }
 
     public void open(List<InventoryItem> items) {
-        itemScroll.clearChilds();
+        itemScroll.clearChildren();
         for (val item : items) {
             val element = new InventoryItemElement(item);
             registerItemEvents(element);
             itemScroll.addChild(element);
         }
-        emptyText.setEnabled(itemScroll.getChilds().isEmpty());
+        emptyText.setEnabled(itemScroll.getChildren().isEmpty());
         controlLayout.setSelected(controlLayout.getSelected());
 
         updateCategories();

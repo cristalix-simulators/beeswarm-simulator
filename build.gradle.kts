@@ -5,7 +5,6 @@ import org.hidetake.groovy.ssh.session.SessionHandler
 
 plugins {
     java
-    `kotlin-dsl`
     alias(libs.plugins.ssh)
 }
 

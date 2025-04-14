@@ -319,7 +319,7 @@ public class HiveSlotScreen extends AnimatedGuiScreen<HorizontalLayout> {
         val leftBlock = getLeftBlock(bee, beeData)
                 .setSizeY(rightBlock.getSize().getY());
 
-        rootElement.clearChilds();
+        rootElement.clearChildren();
         rootElement.addChild(leftBlock, rightBlock);
     }
 

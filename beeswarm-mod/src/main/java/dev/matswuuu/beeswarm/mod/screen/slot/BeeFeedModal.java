@@ -77,7 +77,7 @@ public class BeeFeedModal extends GuiModal implements LoadingElement {
             texts.add(getGiftedChance());
         }
 
-        textLayout.clearChilds();
+        textLayout.clearChildren();
         for (val text : texts) {
             val textElement = new Text(text);
             textElement.addFormatter(NumberTextFormatter.numberFormatter(textElement));
@@ -99,7 +99,7 @@ public class BeeFeedModal extends GuiModal implements LoadingElement {
         this.total = total;
         this.selected = 1;
 
-        clearChilds();
+        clearChildren();
 
         val textLayout = new VerticalLayout()
                 .setSpacing(8);

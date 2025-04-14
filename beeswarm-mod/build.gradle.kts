@@ -7,6 +7,7 @@ import java.io.FileOutputStream
 import java.nio.charset.StandardCharsets
 
 plugins {
+    alias(libs.plugins.cristalix.bundler)
     id("dev.matswuuu.sprukkit.sprukkit-mod-codegen") version "0.0.8"
     id("io.freefair.lombok") version "8.12"
 }
@@ -21,7 +22,7 @@ java {
 
 apply {
     plugin("io.freefair.lombok")
-//    plugin("gg.cristalix.bundler")
+    plugin("gg.cristalix.bundler")
     plugin("dev.matswuuu.sprukkit.sprukkit-mod-codegen")
 }
 
@@ -71,8 +72,8 @@ fun generateResourcesConfig() {
             .replace("\\", "/")
 
         val clazz = when {
-            file.name.endsWith(".ogg") -> "dev.matswuuu.sprukkit.mod.data.resource.sound.SoundResource"
-            else -> "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource"
+            file.name.endsWith(".ogg") -> "dev.matswuuu.sprukkit.mod.resource.sound.SoundResource"
+            else -> "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource"
         }
 
         val obj = JsonObject().apply {
@@ -117,7 +118,7 @@ tasks {
     }
 
     compileJava {
-        options.compilerArgs.add("-Xlint:unchecked")
-        options.compilerArgs.add("-Xlint:deprecation")
+//        options.compilerArgs.add("-Xlint:unchecked")
+//        options.compilerArgs.add("-Xlint:deprecation")
     }
 }

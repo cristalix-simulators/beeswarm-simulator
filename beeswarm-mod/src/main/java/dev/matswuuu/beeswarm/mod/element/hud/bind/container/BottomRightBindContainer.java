@@ -11,6 +11,7 @@ import java.util.stream.Collectors;
 public class BottomRightBindContainer extends VerticalLayout implements OverlayBindContainer {
 
     public BottomRightBindContainer() {
+        setId("bottom-right-binds");
         setSpacing(8);
         setPos(new V3(-4, -36));
         setOriginAndAlign(Relative.BOTTOM_RIGHT);
@@ -18,7 +19,7 @@ public class BottomRightBindContainer extends VerticalLayout implements OverlayB
 
     @Override
     public Collection<OverlayBindElement> getBinds() {
-        return getChilds().stream()
+        return getChildren().stream()
                 .map(e -> (OverlayBindElement) e)
                 .collect(Collectors.toList());
     }
@@ -30,7 +31,7 @@ public class BottomRightBindContainer extends VerticalLayout implements OverlayB
 
     @Override
     public void clearBinds() {
-        clearChilds();
+        clearChildren();
     }
 
 }

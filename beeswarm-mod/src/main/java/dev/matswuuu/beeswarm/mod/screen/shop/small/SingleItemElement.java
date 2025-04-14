@@ -132,7 +132,7 @@ public class SingleItemElement extends AbstractItemElement {
         if (selected == 0) buyButton.setActive(false);
 
         if (!itemPrice.isEmpty()) {
-            for (val e : itemLayout.getChilds()) {
+            for (val e : itemLayout.getChildren()) {
                 val itemElement = ((ItemElement) e);
                 val basicPrice = itemPrice.get(itemElement.getItemName());
                 val price = basicPrice * selected / basicAmount;

@@ -103,12 +103,12 @@ public class ItemRewardScreen extends GuiScreenResize<CarvedRectangle>
     }
 
     public void load(Collection<? extends RewardItem> value) {
-        val children = new ArrayList<>(scrollView.getChilds());
+        val children = new ArrayList<>(scrollView.getChildren());
         children.addAll(value);
         children.sort(Comparator.comparing(e -> ((RewardItem) e)));
         Collections.reverse(children);
 
-        scrollView.clearChilds().addChilds(children);
+        scrollView.clearChildren().addChilds(children);
         getRootElement().setSize(layout.getSize().add(new V3(42, 28)));
     }
 

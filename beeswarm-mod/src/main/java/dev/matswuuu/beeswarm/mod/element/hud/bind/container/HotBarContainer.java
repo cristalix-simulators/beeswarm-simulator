@@ -29,7 +29,7 @@ public class HotBarContainer extends Container implements OverlayBindContainer {
 
     @Override
     public Collection<OverlayBindElement> getBinds() {
-        return layout.getChilds().stream()
+        return layout.getChildren().stream()
                 .map(e -> (OverlayBindElement) e)
                 .collect(Collectors.toList());
     }
@@ -41,7 +41,7 @@ public class HotBarContainer extends Container implements OverlayBindContainer {
 
     @Override
     public void clearBinds() {
-        layout.clearChilds();
+        layout.clearChildren();
     }
 
 }

@@ -108,7 +108,7 @@ public class LargeShopScreen extends ShopScreen<HorizontalLayout> {
 
         rootElement.registerEvent(PreTransformEvent.class, event -> {
             val layoutOffsetX = rootElement.getOffset().getX();
-            for (val child : rootElement.getChilds()) {
+            for (val child : rootElement.getChildren()) {
                 if (Animation.hasAnimation(child, "play") ||
                         (selected && child == currentElement) || !child.isEnabled()) continue;
                 val offsetX = Math.abs(child.getOffset().getX() + layoutOffsetX);
@@ -241,14 +241,14 @@ public class LargeShopScreen extends ShopScreen<HorizontalLayout> {
             elementsAlpha = progress;
         }).onStop(__ -> {
             backButton.setEnabled(true);
-            rootElement.getChilds().forEach(e -> e.setEnabled(false));
+            rootElement.getChildren().forEach(e -> e.setEnabled(false));
         });
     }
 
     private void closeFull(FullShopItemElement item, double duration) {
         if (item != null) item.clearEventListeners(MouseLeftReleaseEvent.class);
 
-        rootElement.getChilds().forEach(e -> e.setEnabled(true));
+        rootElement.getChildren().forEach(e -> e.setEnabled(true));
 
         Animation.play(currentElement, "play", duration, (__, progress) -> {
             if (item != null) item.setScale(1 - progress);

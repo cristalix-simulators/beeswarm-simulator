@@ -53,7 +53,7 @@ public class QuestScreen extends BookScreen {
         if (!quests.isEmpty()) {
             this.index = index;
 
-            layout.clearChilds();
+            layout.clearChildren();
             for (val e : quests.get(index))
                 layout.addChild(e);
         }
@@ -62,7 +62,7 @@ public class QuestScreen extends BookScreen {
     @Override
     public void clearElements() {
         quests.clear();
-        layout.clearChilds();
+        layout.clearChildren();
     }
 
     private void addQuest(Quest quest) {

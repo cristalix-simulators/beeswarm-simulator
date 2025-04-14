@@ -30,7 +30,6 @@ dependencies {
     compileOnly("com.github.loki4j:loki-logback-appender:1.6.0")
 
     compileOnly(libs.wada)
-//    implementation("ru.cristalix.core:bukkit-api:1.6.7")
     implementation("ru.cristalix.core:unsafe:1.4.9")
     implementation("ru.cristalix.core:custom-blocks:1.4.8")
     implementation("ru.cristalix.core:common:1.1.10")

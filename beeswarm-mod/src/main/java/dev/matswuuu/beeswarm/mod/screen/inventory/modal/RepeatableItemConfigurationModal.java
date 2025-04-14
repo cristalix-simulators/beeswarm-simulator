@@ -78,7 +78,7 @@ public class RepeatableItemConfigurationModal extends GuiModal {
         });
         autoUseToggle.setStatusInstant(item.isEnabled() ? Toggle.Status.ON : Toggle.Status.OFF);
 
-        rootElement.clearChilds();
+        rootElement.clearChildren();
         rootElement.addChild(autoUseContainer, sliderLayout);
 
         super.open();

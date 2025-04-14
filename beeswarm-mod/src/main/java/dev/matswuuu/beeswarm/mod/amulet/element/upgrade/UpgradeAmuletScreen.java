@@ -204,7 +204,7 @@ public class UpgradeAmuletScreen extends AnimatedGuiScreen<AbstractElement<?>>
         leftBlock.setSizeY(sizeY);
         rightBlock.setSizeY(sizeY);
 
-        rootLayout.clearChilds();
+        rootLayout.clearChildren();
         rootLayout.addChild(leftBlock, rightBlock);
         rootElement.setSize(rootLayout.getSize());
     }

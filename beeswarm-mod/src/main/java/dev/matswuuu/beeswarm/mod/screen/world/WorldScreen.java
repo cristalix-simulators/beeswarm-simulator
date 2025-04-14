@@ -62,7 +62,7 @@ public class WorldScreen extends BindGuiScreen<Container> {
     @Override
     public void open() {
         super.open();
-        layout.clearChilds();
+        layout.clearChildren();
     }
 
 }

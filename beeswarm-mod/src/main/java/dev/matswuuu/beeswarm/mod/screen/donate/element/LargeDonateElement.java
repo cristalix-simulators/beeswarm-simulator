@@ -60,7 +60,7 @@ public class LargeDonateElement extends AbstractDonateElement {
             amountsVertical.addChild(button);
         }
 
-        val firstButton = amountsVertical.getChilds().get(0);
+        val firstButton = amountsVertical.getChildren().get(0);
         firstButton.fireEvent(new MouseLeftClickEvent(firstButton));
 
         backgroundElement.setSize(new V3(364, 96 + descriptionText.getLines().length * 14))

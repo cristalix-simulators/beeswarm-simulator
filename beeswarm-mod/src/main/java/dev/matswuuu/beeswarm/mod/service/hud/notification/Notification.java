@@ -11,24 +11,32 @@ import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
+import java.util.concurrent.TimeUnit;
+
 public class Notification extends Container {
 
     public Notification(String text, Color color) {
         val textElement = new Text(text)
-                .setAutoSkip(200);
+                .setAutoSkip(400);
         val layout = new VerticalLayout()
+                .setCarveSize(2)
                 .setInset(14)
                 .setColor(Palette.BLACK_62)
                 .addChild(textElement);
 
         val progressBar = new ProgressBar(1, 0, color)
-                .setOriginAndAlign(Relative.BOTTOM);
-        progressBar.setTimer(7);
+                .setCarveSize(0)
+                .setOriginAndAlign(Relative.BOTTOM_LEFT);
+        progressBar.setTimer(TimeUnit.SECONDS.toMillis(7));
 
+        setPos(new V3(-4, -36));
+        setOriginAndAlign(Relative.BOTTOM_RIGHT);
         addChild(layout, progressBar);
 
         layout.registerEvent(LayoutRescaleEvent.class, event -> {
-            setSize(event.getElement().getSize());
+            val size = event.getElement().getSize();
+            setSize(size);
+            progressBar.setSize(new V3(size.getX(), 2));
         });
     }
 

@@ -62,7 +62,7 @@ public class BeeGlossaryPage extends AbstractGlossaryPage<List<BeeData>> {
         rarityDropDown.registerEvent(DropDownListSelectEvent.class, event -> {
             val index = event.getIndex();
 
-            for (val child : beeScroll.getChilds()) {
+            for (val child : beeScroll.getChildren()) {
                 val beeData = beeDataMap.get(child.getId());
 
                 boolean enabled;
@@ -145,7 +145,7 @@ public class BeeGlossaryPage extends AbstractGlossaryPage<List<BeeData>> {
 
     public void select(BeeData beeData) {
         val beeName = beeData.getName();
-        beeScroll.getChilds().forEach(child -> ((Button) child).setActive(true));
+        beeScroll.getChildren().forEach(child -> ((Button) child).setActive(true));
         getElementById(beeName, Button.class).setActive(false);
 
         beeImage.setTexture(beeData.getIcon());
@@ -162,7 +162,7 @@ public class BeeGlossaryPage extends AbstractGlossaryPage<List<BeeData>> {
                     BeeUtil.getAmount(1, false, beeData.getProductionAmount(), BeeUtil.PRODUCTION, BeeUtil.PRODUCTION_GIFTED)
         );
 
-        scroll.clearChilds();
+        scroll.clearChildren();
 
         val characteristicsLayout = new CharacteristicLayout(I18N.BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_CHARACTERISTICS);
         characteristicsLayout.setCharacteristics(characteristics);

@@ -70,8 +70,8 @@ public class SettingsScreen extends BindGuiScreen<CarvedRectangle> {
     }
 
     private void switchOptions(int categoryIndex) {
-        textsLayout.clearChilds();
-        controllersLayout.clearChilds();
+        textsLayout.clearChildren();
+        controllersLayout.clearChildren();
 
         for (val option : options.get(categoryIndex)) {
             textsLayout.addChild(option.getTextElement());

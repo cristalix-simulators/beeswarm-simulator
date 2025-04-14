@@ -196,7 +196,7 @@ public class BlenderSelectionScreen extends AnimatedGuiScreen<VerticalLayout> {
             craftingTimeText.setValue(I18n.of(
                     I18N.BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_TIME, craftingTime));
 
-            for (val e : ingredientsLayout.getChilds()) {
+            for (val e : ingredientsLayout.getChildren()) {
                 val ingredientElement = (IngredientItemElement) e;
                 ingredientElement.setAmount(this.amount);
             }
@@ -214,7 +214,7 @@ public class BlenderSelectionScreen extends AnimatedGuiScreen<VerticalLayout> {
         image.setTexture(itemName);
         maxText.setValue(String.valueOf(total));
 
-        ingredientsLayout.clearChilds();
+        ingredientsLayout.clearChildren();
         for (val e : selectedItem.getIngredients().entrySet()) {
             val ingredientName = e.getKey();
             val amount = itemMap.containsKey(ingredientName) ?

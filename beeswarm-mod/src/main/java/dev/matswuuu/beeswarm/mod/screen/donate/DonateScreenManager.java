@@ -45,7 +45,7 @@ public class DonateScreenManager implements Manager, BottomRightBind {
 
     private void load(Collection<DonateGroup> groups) {
         elements.clear();
-        donateScreen.getScroll().clearChilds();
+        donateScreen.getScroll().clearChildren();
 
         for (val group : groups) {
             donateScreen.addGroup(group);

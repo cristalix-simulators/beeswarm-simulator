@@ -44,7 +44,7 @@ public class BadgeScreen extends BookScreen {
         leftButton.setEnabled(index != 0);
         rightButton.setEnabled(index != badges.size() - 1);
 
-        layout.clearChilds();
+        layout.clearChildren();
         for (val e : badges.get(index))
             layout.addChild(e);
     }
@@ -52,7 +52,7 @@ public class BadgeScreen extends BookScreen {
     @Override
     public void clearElements() {
         badges.clear();
-        layout.clearChilds();
+        layout.clearChildren();
     }
 
 }

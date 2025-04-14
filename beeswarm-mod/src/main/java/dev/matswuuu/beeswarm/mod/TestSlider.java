@@ -124,7 +124,7 @@ public class TestSlider extends AbstractElement<TestSlider> {
         handle.setColor(active ? sliderColor.getHandleColor() : sliderColor.getHandleDisableColor());
         line.setColor(active ? sliderColor.getLineColor() : sliderColor.getLineDisableColor());
         Color stepColor = active ? sliderColor.getStepColor() : sliderColor.getStepDisableColor();
-        for (AbstractElement<?> child : line.getChilds()) {
+        for (AbstractElement<?> child : line.getChildren()) {
             child.setColor(stepColor);
         }
     }
@@ -179,7 +179,7 @@ public class TestSlider extends AbstractElement<TestSlider> {
     public TestSlider setStepMode(boolean isStepModeEnabled) {
         this.stepMode = isStepModeEnabled;
         if (!isStepModeEnabled) {
-            line.clearChilds();
+            line.clearChildren();
         } else {
             for (int i = 0; i <= stepsCount; i++) {
                 Rectangle rectangle = new Rectangle()

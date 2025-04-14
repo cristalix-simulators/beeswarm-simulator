@@ -32,7 +32,7 @@ public class ItemCategoryLayout extends HorizontalLayout {
 
     public void setShown(boolean shown) {
         this.shown = shown;
-        for (val category : getChilds()) {
+        for (val category : getChildren()) {
             category.setEnabled(shown);
         }
     }
@@ -50,9 +50,9 @@ public class ItemCategoryLayout extends HorizontalLayout {
 
     public void updateCategories(Collection<InventoryItem.Category> categories,
                                  Consumer<InventoryItem.Category> sortConsumer) {
-        var index = selected == null ? 0 : getChilds().indexOf(selected);
+        var index = selected == null ? 0 : getChildren().indexOf(selected);
         selected = null;
-        clearChilds();
+        clearChildren();
 
         val all = getControlElement("inventory", selected -> {
             if (selected) sortConsumer.accept(InventoryItem.Category.ALL);
@@ -68,7 +68,7 @@ public class ItemCategoryLayout extends HorizontalLayout {
             addChild(element);
         }
 
-        val children = getChilds();
+        val children = getChildren();
         if (children.size() <= index) index = 0;
         setSelected((ControlElement) children.get(index));
     }
