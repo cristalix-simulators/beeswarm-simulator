@@ -32,6 +32,7 @@ public class CursorNotificationService implements Manager {
         total--;
     }
 
+    // todo: Try to replace with WADA
     public void send(Iterable<String> messages) {
         if (!enabled) return;
 

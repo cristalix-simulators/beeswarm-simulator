@@ -1,10 +1,9 @@
 package dev.matswuuu.beeswarm.mod;
 
-import dev.matswuuu.beeswarm.mod.service.hud.notification.Notification;
+import dev.matswuuu.beeswarm.mod.service.hud.notification.element.Notification;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.chat.ChatSend;
-import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.renderer.contexts.PostOverlay;

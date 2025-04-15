@@ -10,8 +10,10 @@ import java.util.stream.Collectors;
 
 public class BottomRightBindContainer extends VerticalLayout implements OverlayBindContainer {
 
+    public static final String ID = "bottom-right-binds";
+
     public BottomRightBindContainer() {
-        setId("bottom-right-binds");
+        setId(ID);
         setSpacing(8);
         setPos(new V3(-4, -36));
         setOriginAndAlign(Relative.BOTTOM_RIGHT);
