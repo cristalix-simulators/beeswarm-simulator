@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.listener.notification.cursor;
 
 import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
-import dev.matswuuu.beeswarm.mod.service.hud.notification.cursor.CursorNotificationService;
+import dev.matswuuu.beeswarm.mod.hud.notification.cursor.CursorNotificationService;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventListener;

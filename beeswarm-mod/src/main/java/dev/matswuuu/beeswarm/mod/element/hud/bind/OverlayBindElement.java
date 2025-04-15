@@ -6,11 +6,13 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.element.CarvedRectangle;
+import ru.cristalix.enginex.element.HorizontalLayout;
 import ru.cristalix.enginex.element.Text;
+import ru.cristalix.enginex.element.VerticalLayout;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public abstract class OverlayBindElement extends CarvedRectangle {
+public abstract class OverlayBindElement extends HorizontalLayout {
 
     int index;
     String description;
@@ -29,8 +31,6 @@ public abstract class OverlayBindElement extends CarvedRectangle {
                 .build();
         this.keyText = new Text().setRenderLayer(Long.MAX_VALUE);
         setKey(keyBinding.getKeyCode());
-
-        addChild(keyText);
     }
 
     abstract public void setKey(int key);

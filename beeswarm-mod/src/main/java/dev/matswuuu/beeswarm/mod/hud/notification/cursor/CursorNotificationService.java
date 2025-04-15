@@ -1,8 +1,10 @@
-package dev.matswuuu.beeswarm.mod.service.hud.notification.cursor;
+package dev.matswuuu.beeswarm.mod.hud.notification.cursor;
 
 import dev.matswuuu.beeswarm.mod.utils.RandomUtils;
 import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -14,6 +16,7 @@ import ru.cristalix.enginex.animation.EasingFunc;
 import ru.cristalix.enginex.element.AbstractElement;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
+import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.Relative;
 
 @Component
@@ -32,7 +35,6 @@ public class CursorNotificationService implements Manager {
         total--;
     }
 
-    // todo: Try to replace with WADA
     public void send(Iterable<String> messages) {
         if (!enabled) return;
 

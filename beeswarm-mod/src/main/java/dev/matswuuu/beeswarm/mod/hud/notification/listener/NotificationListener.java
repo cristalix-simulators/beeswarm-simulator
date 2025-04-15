@@ -1,7 +1,7 @@
-package dev.matswuuu.beeswarm.mod.listener.notification;
+package dev.matswuuu.beeswarm.mod.hud.notification.listener;
 
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.mod.service.hud.notification.NotificationService;
+import dev.matswuuu.beeswarm.mod.hud.notification.service.NotificationService;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
@@ -9,6 +9,7 @@ import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import ru.cristalix.enginex.util.color.Palette;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -29,7 +30,7 @@ public class NotificationListener implements MessageListener<String> {
 
     @Override
     public void onReceived(ByteBufHandlerService context, String object) {
-        notificationService.send(object);
+        notificationService.send(object, Palette.RED);
     }
 
 }

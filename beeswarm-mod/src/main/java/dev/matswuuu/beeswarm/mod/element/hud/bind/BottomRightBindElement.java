@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
@@ -22,16 +23,21 @@ public class BottomRightBindElement extends OverlayBindElement {
         descriptionText = new Text(description)
                 .setId("description")
                 .setShadow(true)
-                .setPos(new V3(-8, 0))
+//                .setPos(new V3(-8, 0))
                 .setOrigin(Relative.RIGHT)
                 .setAlign(Relative.LEFT);
         keyText.setPos(new V3(1, 0))
                 .setColor(Palette.YELLOW_LIGHT)
                 .setOriginAndAlign(Relative.CENTER);
+        val carved = new CarvedRectangle()
+                .setCarveSize(2)
+                .setColor(Palette.BLACK_62)
+                .setSize(new V3(44, 26))
+                .addChild(keyText);
 
-        setColor(Palette.BLACK_62);
-        setSize(new V3(44, 26));
-        addChild(descriptionText);
+        setOrigin(Relative.CENTER);
+        setSpacing(8);
+        addChild(descriptionText, carved);
     }
 
     @Override

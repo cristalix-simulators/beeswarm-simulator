@@ -13,14 +13,15 @@ public class HotBarBindElement extends OverlayBindElement {
                              String description, String imagePath) {
         super(index, key, description);
 
-        val image = new Image(imagePath)
-                .setSize(new V3(30, 30))
-                .setOriginAndAlign(Relative.CENTER);
-
-        keyText.setSize(new V3(16, 16))
-                .setPos(new V3(-4, -4))
+        keyText.setPos(new V3(4, 4))
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT);
+        val image = new Image(imagePath)
+                .setSize(new V3(32, 32))
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(keyText);
 
+        setInset(10);
+        setCarveSize(2);
         setSize(new V3(52, 52));
         setColor(Palette.BLACK_62);
         setTooltip(description, true);

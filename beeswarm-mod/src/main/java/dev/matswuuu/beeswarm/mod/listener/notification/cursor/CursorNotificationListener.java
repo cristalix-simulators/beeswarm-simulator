@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.listener.notification.cursor;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.mod.service.hud.notification.cursor.CursorNotificationService;
+import dev.matswuuu.beeswarm.mod.hud.notification.cursor.CursorNotificationService;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
