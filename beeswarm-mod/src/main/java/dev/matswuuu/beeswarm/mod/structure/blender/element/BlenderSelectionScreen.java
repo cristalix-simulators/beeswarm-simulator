@@ -3,10 +3,9 @@ package dev.matswuuu.beeswarm.mod.structure.blender.element;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.mod.SliderUpdateEvent;
-import dev.matswuuu.beeswarm.mod.TestSlider;
+import dev.matswuuu.beeswarm.mod.element.slider.SliderUpdateEvent;
+import dev.matswuuu.beeswarm.mod.element.slider.TestSlider;
 import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
-import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.structure.blender.data.CraftingItemData;
 import dev.matswuuu.beeswarm.mod.utils.ItemUtil;
@@ -24,10 +23,8 @@ import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 import ru.cristalix.i18n.I18n;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BlenderSelectionScreen extends AnimatedGuiScreen<VerticalLayout> {

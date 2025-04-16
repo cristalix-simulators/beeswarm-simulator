@@ -1,11 +1,7 @@
-package dev.matswuuu.beeswarm.mod;
+package dev.matswuuu.beeswarm.mod.element.slider;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonPrimitive;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;
 

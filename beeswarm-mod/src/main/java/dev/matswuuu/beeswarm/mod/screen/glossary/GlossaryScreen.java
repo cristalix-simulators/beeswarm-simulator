@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.glossary;
 
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.element.screen.BindGuiScreen;
 import dev.matswuuu.beeswarm.mod.screen.glossary.page.AbstractGlossaryPage;
 import dev.matswuuu.beeswarm.mod.utils.ScreenAnimationUtil;
@@ -8,9 +9,13 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
+import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.animation.AnimationClip;
 import ru.cristalix.enginex.animation.EasingFunc;
+import ru.cristalix.enginex.animation.simple.SimpleAnimation;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.event.HoverEvent;
+import ru.cristalix.enginex.event.input.MouseLeftClickEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.math.V3;
 
@@ -22,6 +27,7 @@ import java.util.List;
 public class GlossaryScreen extends BindGuiScreen<Image> {
 
     List<AbstractGlossaryPage<?>> pages = new ArrayList<>();
+    HorizontalLayout markLayout;
 
     @NonFinal
     int currentIndex;
@@ -29,22 +35,73 @@ public class GlossaryScreen extends BindGuiScreen<Image> {
     public GlossaryScreen(int key) {
         super(key);
 
+         markLayout = new HorizontalLayout()
+                 .setSpacing(28)
+                 .setPos(new V3(70, 520));
+
         rootElement = new Image("book")
                 .setSize(new V3(1058, 560))
-                .setOriginAndAlign(Relative.CENTER);
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(markLayout);
         addChild(rootElement);
+    }
+
+    private Image getMarkElement(AbstractGlossaryPage<?> page) {
+        val index = pages.indexOf(page);
+        val mark = page.getMark();
+        val markIconImage = new Image(mark + "-icon")
+                .setSize(new V3(32, 32))
+                .setPos(new V3(8, 18));
+        val markImage = new Image(mark)
+                .setId(index + "-mark")
+                .setScale(1.2)
+                .setSize(new V3(48, 70))
+                .addChild(markIconImage)
+                .setTooltip(String.format(I18NPattern.GLOSSARY_MARK_TOOLTIP_PATTERN, mark));
+
+
+        markImage.registerEvent(HoverEvent.class, event -> {
+            if (currentIndex == index) return;
+            SimpleAnimation.playScale(
+                    markImage,
+                    event.isHover() ? new V3(1.2, 1.3) : new V3(1.2, 1.2),
+                    Animation.DEFAULT_ANIMATION_SPEED,
+                    Animation.DEFAULT_OUT_ANIMATION
+            );
+        });
+        markImage.registerEvent(MouseLeftClickEvent.class, event -> move(index));
+
+        return markImage;
+    }
+
+    private void select(int pageIndex, boolean selected) {
+        pages.get(pageIndex).setEnabled(selected);
+        val mark = markLayout.getElementById(pageIndex + "-mark", Image.class);
+        SimpleAnimation.playScale(
+                mark,
+                selected ? new V3(1.2, 1.38) : new V3(1.2, 1.2),
+                Animation.DEFAULT_ANIMATION_SPEED,
+                Animation.DEFAULT_OUT_ANIMATION
+        );
     }
 
     public void addPage(AbstractGlossaryPage<?> page) {
         pages.add(page);
         page.setEnabled(false);
         rootElement.addChild(page);
+
+        val mark = getMarkElement(page);
+        markLayout.addChild(mark);
     }
 
     public void move(int index) {
-        pages.get(currentIndex).setEnabled(false);
-        pages.get(index).setEnabled(true);
+        if (currentIndex == index) return;
+
+        select(index, true);
+        select(currentIndex, false);
         currentIndex = index;
+
+        pages.get(currentIndex).load();
     }
 
     public void move(AbstractGlossaryPage<?> page) {

@@ -3,6 +3,15 @@
     "element": {
       "screen": {
         "glossary": {
+          "orange_mark": {
+            "tooltip": "Пчелы"
+          },
+          "purple_mark": {
+            "tooltip": "Амулеты"
+          },
+          "green_mark": {
+            "tooltip": "Мобы"
+          },
           "bee": {
             "characteristics": "характеристики",
             "gifted-bonus": "одаренный бонус",

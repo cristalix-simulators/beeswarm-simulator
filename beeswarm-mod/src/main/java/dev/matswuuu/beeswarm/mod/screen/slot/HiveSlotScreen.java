@@ -7,7 +7,7 @@ import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeData;
-import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeGlossaryPage;
+import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.element.BeeGlossaryPage;
 import dev.matswuuu.beeswarm.mod.service.element.loading.DynamicElementService;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;

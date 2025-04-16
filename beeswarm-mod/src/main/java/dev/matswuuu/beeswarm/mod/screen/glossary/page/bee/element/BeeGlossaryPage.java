@@ -1,9 +1,10 @@
-package dev.matswuuu.beeswarm.mod.screen.glossary.page.bee;
+package dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.element;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.element.carved.button.OutlineButton;
 import dev.matswuuu.beeswarm.mod.screen.glossary.page.AbstractGlossaryPage;
+import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeData;
 import dev.matswuuu.beeswarm.mod.screen.slot.BeeRarity;
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
 import dev.matswuuu.beeswarm.mod.utils.SkullUtil;
@@ -35,7 +36,7 @@ public class BeeGlossaryPage extends AbstractGlossaryPage<List<BeeData>> {
     AbstractScrollView<VerticalLayout, ?> scroll;
 
     public BeeGlossaryPage(Map<String, BeeData> beeDataMap) {
-        super(() -> new ArrayList<>(beeDataMap.values()));
+        super(() -> new ArrayList<>(beeDataMap.values()), "orange_mark");
         if (INSTANCE != null) throw new IllegalStateException();
         INSTANCE = this;
 

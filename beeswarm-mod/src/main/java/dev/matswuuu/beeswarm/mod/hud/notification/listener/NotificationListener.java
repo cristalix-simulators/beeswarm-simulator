@@ -9,7 +9,10 @@ import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.val;
 import ru.cristalix.enginex.util.color.Palette;
+
+import java.util.Collection;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -29,8 +32,15 @@ public class NotificationListener implements MessageListener<String> {
     }
 
     @Override
-    public void onReceived(ByteBufHandlerService context, String object) {
-        notificationService.send(object, Palette.RED);
+    public boolean isCollectionListener() {
+        return true;
+    }
+
+    @Override
+    public void onCollectionReceived(ByteBufHandlerService context, Collection<String> object) {
+        for (val message : object) {
+            notificationService.send(message, Palette.RED);
+        }
     }
 
 }

@@ -16,12 +16,12 @@ public class MessageUtil {
     private static final Map<UUID, Long> cooldown = new HashMap<>();
 
     public void sendMessage(User user, String message, Object... args) {
-        var uuid = user.getId();
+        var playerId = user.getId();
         var current = System.currentTimeMillis();
-        if (cooldown.containsKey(uuid) && (current < cooldown.get(uuid))) return;
+        if (cooldown.containsKey(playerId) && (current < cooldown.get(playerId))) return;
+        cooldown.put(playerId, current + 100);
 
-        cooldown.put(uuid, current + 3_000);
-        ModTransferManager.get().send(MessageChannel.SEND_NOTIFICATION, user, I18n.of(message, args));
+        ModTransferManager.get().sendBulk(MessageChannel.SEND_NOTIFICATION, user, I18n.of(message, args));
     }
 
 }

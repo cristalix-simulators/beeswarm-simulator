@@ -67,4 +67,10 @@ public class I18NPattern {
 
     public final String AMULET_LEVEL_LOCALIZED_NAME = "beeswarm.amulet.%s.level-localized-name";
 
+
+    // ============ MOD ============
+    public final String ADVICE_PATTERN = "beeswarm.notification.advice.%s";
+
+    public final String GLOSSARY_MARK_TOOLTIP_PATTERN = "beeswarm.element.screen.glossary.%s.tooltip";
+
 }

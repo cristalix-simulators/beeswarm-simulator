@@ -1,12 +1,9 @@
-package dev.matswuuu.beeswarm.mod;
+package dev.matswuuu.beeswarm.mod.element.slider;
 
 import lombok.Getter;
-import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Color;
-import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 /**

@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.screen.glossary.page.bee;
+package dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.element;
 
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
 import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;

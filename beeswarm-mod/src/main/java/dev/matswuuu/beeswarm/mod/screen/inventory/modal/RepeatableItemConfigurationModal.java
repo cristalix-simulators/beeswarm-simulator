@@ -1,10 +1,9 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory.modal;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.mod.SliderUpdateEvent;
-import dev.matswuuu.beeswarm.mod.TestSlider;
+import dev.matswuuu.beeswarm.mod.element.slider.SliderUpdateEvent;
+import dev.matswuuu.beeswarm.mod.element.slider.TestSlider;
 import dev.matswuuu.beeswarm.mod.data.item.inventory.usable.RepeatableItem;
-import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.mod.screen.inventory.InventoryItemElement;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;

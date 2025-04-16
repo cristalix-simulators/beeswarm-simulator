@@ -60,7 +60,10 @@ public class MessageChannel {
     public final String DONATE_SCREEN_OPEN = "bss:open-donate-screen";
     public final String DONATE_BUY = "bss:donate-buy";
 
-    public final String GLOSSARY_BEE_REQUEST = "bss:g-bee-request";
+    public final String GLOSSARY_PRELOAD_REQUEST = "bss:g-preload-req";
+    public final String GLOSSARY_PRELOAD = "bss:g-preload";
+    public final String GLOSSARY_LOAD_REQUEST = "bss:g-load-req";
+    public final String GLOSSARY_LOAD = "bss:g-load";
 
     public final String AMULET_CONFIRMATION_SCREEN_OPEN = "bss:amulet-conf-open";
     public final String NEW_AMULET_CONFIRM = "bss:amulet-confirm";

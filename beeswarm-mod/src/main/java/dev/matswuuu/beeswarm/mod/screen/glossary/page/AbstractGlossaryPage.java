@@ -3,11 +3,13 @@ package dev.matswuuu.beeswarm.mod.screen.glossary.page;
 import dev.matswuuu.beeswarm.mod.screen.glossary.GlossaryScreen;
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 import ru.cristalix.enginex.element.Container;
+import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.math.V3;
 
@@ -26,15 +28,21 @@ public abstract class AbstractGlossaryPage<T> extends Container {
     );
 
     Supplier<T> loadSupplier;
+    @Getter
+    String mark;
+
     Container leftBlock;
     Container rightBlock;
 
+    @NonFinal
+    boolean loaded;
     @Setter
     @NonFinal
     GlossaryScreen screen;
 
-    public AbstractGlossaryPage(Supplier<T> loadSupplier) {
+    public AbstractGlossaryPage(Supplier<T> loadSupplier, String mark) {
         this.loadSupplier = loadSupplier;
+        this.mark = mark;
 
         val size = new V3(402, 388 + 14 + 48);
         leftBlock = new Container()
@@ -54,7 +62,8 @@ public abstract class AbstractGlossaryPage<T> extends Container {
     abstract protected void load(T data);
 
     public void load() {
-        load(loadSupplier.get());
+        if (!loaded) load(loadSupplier.get());
+        loaded = true;
     }
 
     public void open() {

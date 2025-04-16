@@ -19,6 +19,7 @@
     "hide-bees": false,
     "enable-cursor-message": true,
     "show-full-numbers": false,
-    "show-bees-level": true
+    "show-bees-level": true,
+    "enable-advices": true
   }
 ]

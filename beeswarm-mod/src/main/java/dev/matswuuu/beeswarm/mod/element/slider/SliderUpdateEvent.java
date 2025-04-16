@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod;
+package dev.matswuuu.beeswarm.mod.element.slider;
 
 import lombok.Getter;
 import ru.cristalix.enginex.event.ElementEvent;
