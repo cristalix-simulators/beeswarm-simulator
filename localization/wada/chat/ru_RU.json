@@ -1,0 +1,16 @@
+{
+  "beeswarm": {
+    "wada": {
+      "chat": {
+        "global": {
+          "display-name": "Глобальный",
+          "short-name": "Г"
+        },
+        "system": {
+          "display-name": "Системный",
+          "short-name": "С"
+        }
+      }
+    }
+  }
+}

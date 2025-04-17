@@ -32,6 +32,7 @@ import ru.cristalix.core.network.ISocketClient;
 import ru.cristalix.core.permissions.IPermissionService;
 import ru.cristalix.core.realm.IRealmService;
 import ru.cristalix.core.realm.RealmInfo;
+import ru.cristalix.wada.Wada;
 
 import java.util.HashSet;
 import java.util.stream.Collectors;
@@ -52,6 +53,7 @@ public final class ChatService extends ru.cristalix.core.chat.ChatService implem
                        String socketNamespace,
                        SprukkitRealmService realmService) {
         super(platform, permissionService);
+        Wada.get().getMultiChatManager().setAutoSendChatOnJoin();
         this.socketClient = socketClient;
         this.gamePlayerService = gamePlayerService;
         this.socketNamespace = socketNamespace;

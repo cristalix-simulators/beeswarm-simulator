@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
-//@Service
+@Service
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -75,7 +75,7 @@ public class BoosterService {
         }
     }
 
-    public String startBooster(@NotNull Booster booster) {
+    private String startBooster(@NotNull Booster booster) {
         booster.start();
         var queueId = booster.getQueueId();
         runningBoosters.put(queueId, booster);

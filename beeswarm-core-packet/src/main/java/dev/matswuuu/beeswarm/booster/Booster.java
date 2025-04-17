@@ -59,14 +59,14 @@ public class Booster {
     @Value
     public static class Element {
 
-//        String textBoost;
-//        String dependDescription;
+        String textBoost;
+        String dependDescription;
         String iconEmoji;
         String color;
 
         public Element(String boosterName, String iconEmoji, String color) {
-//            this.textBoost = I18NPattern;
-//            this.dependDescription = I18NPattern;
+            this.textBoost = I18NPattern;
+            this.dependDescription = I18NPattern;
             this.iconEmoji = iconEmoji;
             this.color = color;
         }

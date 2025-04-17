@@ -4,6 +4,7 @@ java {
 }
 
 dependencies {
+    implementation(project(":beeswarm-constants"))
     compileOnly(libs.cristalix.common)
     compileOnly("com.fasterxml.jackson.core:jackson-databind:2.18.2")
 }

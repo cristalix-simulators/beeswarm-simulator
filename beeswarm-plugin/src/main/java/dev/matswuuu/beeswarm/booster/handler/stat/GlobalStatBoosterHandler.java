@@ -48,7 +48,7 @@ public class GlobalStatBoosterHandler extends StatBoosterHandler{
             var wadaBooster = wada.getBoosterDispatcher().boosterBuilder()
                     .iconEmoji(element.getIconEmoji())
                     .textBoost((int) (booster.getValue() * 100) + "%")
-//                    .dependDescription(element.getDependDescription())
+                    .dependDescription(element.getDependDescription())
                     .startMillis(booster.getStartTime())
                     .endMillis(booster.getEndTime())
                     .color(Color.getByName(element.getColor()))

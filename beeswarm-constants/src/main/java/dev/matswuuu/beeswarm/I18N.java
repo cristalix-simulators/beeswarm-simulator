@@ -1204,4 +1204,8 @@ public class I18N {
     public final String BEESWARM_OVERLAY_TOP_BAR_POLLEN = "beeswarm.overlay.top-bar.pollen";
     public final String BEESWARM_OVERLAY_TOP_BAR_HONEY_PER_SECOND = "beeswarm.overlay.top-bar.honey-per-second";
     public final String BEESWARM_OVERLAY_TOP_BAR_HONEY = "beeswarm.overlay.top-bar.honey";
+    public final String BEESWARM_WADA_CHAT_GLOBAL_DISPLAY_NAME = "beeswarm.overlay.top-bar.honey";
+    public final String BEESWARM_WADA_CHAT_SYSTEM_DISPLAY_NAME = "beeswarm.overlay.top-bar.honey";
+    public final String BEESWARM_WADA_CHAT_GLOBAL_SHORT_NAME = "beeswarm.overlay.top-bar.honey";
+    public final String BEESWARM_WADA_CHAT_SYSTEM_SHORT_NAME = "beeswarm.overlay.top-bar.honey";
 }
