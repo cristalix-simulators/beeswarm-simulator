@@ -40,10 +40,15 @@ public class Stat {
         return String.format(I18NPattern.STAT_LOCALIZED_NAME_PATTERN, name.toLowerCase());
     }
 
-    public String format(float value, String positiveColor, String negativeColor) {
+    public String format(float value, String positiveColor,
+                         String negativeColor, String format) {
         value = getFormattedNumber(value);
         val color = getColor(positiveColor, negativeColor);
-        return String.format(countable ? "%snum(%s)" : "%snum(%s)%%", color, value);
+        return String.format(countable ? "%s" + format : "%s" + format +    "%%", color, value);
+    }
+
+    public String format(float value, String positiveColor, String negativeColor) {
+        return format(value, positiveColor, negativeColor, "num(%s)");
     }
 
     public String format(float value) {

@@ -1,9 +1,11 @@
-package dev.matswuuu.beeswarm.mod.screen.glossary;
+package dev.matswuuu.beeswarm.mod.glossary;
 
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.element.screen.BindGuiScreen;
-import dev.matswuuu.beeswarm.mod.screen.glossary.page.AbstractGlossaryPage;
+import dev.matswuuu.beeswarm.mod.glossary.page.AbstractGlossaryPage;
 import dev.matswuuu.beeswarm.mod.utils.ScreenAnimationUtil;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -26,7 +28,9 @@ import java.util.List;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GlossaryScreen extends BindGuiScreen<Image> {
 
-    List<AbstractGlossaryPage<?>> pages = new ArrayList<>();
+    public static GlossaryScreen INSTANCE;
+
+    List<AbstractGlossaryPage> pages = new ArrayList<>();
     HorizontalLayout markLayout;
 
     @NonFinal
@@ -34,6 +38,8 @@ public class GlossaryScreen extends BindGuiScreen<Image> {
 
     public GlossaryScreen(int key) {
         super(key);
+        if (INSTANCE != null) throw new IllegalStateException("Already initialized");
+        INSTANCE = this;
 
          markLayout = new HorizontalLayout()
                  .setSpacing(28)
@@ -42,11 +48,19 @@ public class GlossaryScreen extends BindGuiScreen<Image> {
         rootElement = new Image("book")
                 .setSize(new V3(1058, 560))
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(markLayout);
+//                .addChild(markLayout)
+        ;
         addChild(rootElement);
     }
 
-    private Image getMarkElement(AbstractGlossaryPage<?> page) {
+    public static void open(String pageName, String key) {
+        val page = INSTANCE.getPage(pageName);
+        INSTANCE.open();
+        INSTANCE.move(INSTANCE.pages.indexOf(page));
+        page.trySelect(key);
+    }
+
+    private Image getMarkElement(AbstractGlossaryPage page) {
         val index = pages.indexOf(page);
         val mark = page.getMark();
         val markIconImage = new Image(mark + "-icon")
@@ -58,7 +72,6 @@ public class GlossaryScreen extends BindGuiScreen<Image> {
                 .setSize(new V3(48, 70))
                 .addChild(markIconImage)
                 .setTooltip(String.format(I18NPattern.GLOSSARY_MARK_TOOLTIP_PATTERN, mark));
-
 
         markImage.registerEvent(HoverEvent.class, event -> {
             if (currentIndex == index) return;
@@ -85,7 +98,7 @@ public class GlossaryScreen extends BindGuiScreen<Image> {
         );
     }
 
-    public void addPage(AbstractGlossaryPage<?> page) {
+    public void addPage(AbstractGlossaryPage page) {
         pages.add(page);
         page.setEnabled(false);
         rootElement.addChild(page);
@@ -94,18 +107,25 @@ public class GlossaryScreen extends BindGuiScreen<Image> {
         markLayout.addChild(mark);
     }
 
-    public void move(int index) {
-        if (currentIndex == index) return;
-
-        select(index, true);
-        select(currentIndex, false);
-        currentIndex = index;
-
-        pages.get(currentIndex).load();
+    public AbstractGlossaryPage getPage(String pageName) {
+        return pages.stream()
+                .filter(p -> p.getName().equals(pageName))
+                .findFirst()
+                .orElse(null);
     }
 
-    public void move(AbstractGlossaryPage<?> page) {
-        move(pages.indexOf(page));
+    public void move(int index) {
+        select(currentIndex, false);
+        currentIndex = index;
+        openPage(pages.get(currentIndex));
+    }
+
+    public void openPage(AbstractGlossaryPage page) {
+        if (page.isPreloaded()) {
+            select(currentIndex, true);
+        } else {
+            ModTransferManager.get().send(MessageChannel.GLOSSARY_PRELOAD_REQUEST, page.getName());
+        }
     }
 
     @Override

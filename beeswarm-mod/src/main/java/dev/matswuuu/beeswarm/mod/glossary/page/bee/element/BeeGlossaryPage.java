@@ -1,14 +1,17 @@
-package dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.element;
+package dev.matswuuu.beeswarm.mod.glossary.page.bee.element;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.element.carved.button.OutlineButton;
-import dev.matswuuu.beeswarm.mod.screen.glossary.page.AbstractGlossaryPage;
-import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeData;
+import dev.matswuuu.beeswarm.mod.glossary.page.AbstractGlossaryPage;
+import dev.matswuuu.beeswarm.mod.glossary.page.CharacteristicLayout;
+import dev.matswuuu.beeswarm.mod.glossary.page.bee.BeeData;
 import dev.matswuuu.beeswarm.mod.screen.slot.BeeRarity;
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
 import dev.matswuuu.beeswarm.mod.utils.SkullUtil;
 import dev.matswuuu.beeswarm.util.BeeUtil;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -24,23 +27,19 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BeeGlossaryPage extends AbstractGlossaryPage<List<BeeData>> {
+public class BeeGlossaryPage extends AbstractGlossaryPage {
 
-    public static BeeGlossaryPage INSTANCE;
+    public static final String NAME = "bee";
 
-    Map<String, BeeData> beeDataMap;
+    Map<String, BeeData> beeDataMap = new HashMap<>();
 
     AbstractScrollView<GridLayout, ?> beeScroll;
     Image beeImage;
     Text beeNameText;
     AbstractScrollView<VerticalLayout, ?> scroll;
 
-    public BeeGlossaryPage(Map<String, BeeData> beeDataMap) {
-        super(() -> new ArrayList<>(beeDataMap.values()), "orange_mark");
-        if (INSTANCE != null) throw new IllegalStateException();
-        INSTANCE = this;
-
-        this.beeDataMap = beeDataMap;
+    public BeeGlossaryPage() {
+        super("bee", "orange_mark");
 
         val names = Arrays.stream(BeeRarity.values())
                 .map(BeeRarity::getLocalizedName)
@@ -117,14 +116,21 @@ public class BeeGlossaryPage extends AbstractGlossaryPage<List<BeeData>> {
         beeDataMap.values().stream()
                 .filter(BeeData::isEnabled)
                 .findFirst()
-                .ifPresent(this::select);
+                .map(BeeData::getName)
+                .ifPresent(this::trySelect);
     }
 
     @Override
-    public void load(List<BeeData> data) {
-        for (val beeData : data) {
-            val beeName = beeData.getName();
-            if (getElementById(beeName) != null) continue;
+    public void preload(ByteBufReadContext context, AdvancedByteBuf data) {
+        while (data.isReadable()) {
+            val beeName = data.readString();
+            val rarity = BeeRarity.valueOf(data.readString());
+
+            val beeData = BeeData.builder()
+                    .name(beeName)
+                    .rarity(rarity)
+                    .build();
+            beeDataMap.put(beeName, beeData);
 
             val skull = SkullUtil.createSkullWithSkin(
                     String.format(I18NPattern.BEE_ITEM_TEXTURE_PATTERN, beeName));
@@ -136,12 +142,19 @@ public class BeeGlossaryPage extends AbstractGlossaryPage<List<BeeData>> {
                     .setId(beeName)
                     .setSize(new V3(120, 120))
                     .addChild(itemRender);
-            button.registerEvent(ButtonLeftActionEvent.class, event -> select(beeDataMap.get(beeName)));
+            button.registerEvent(ButtonLeftActionEvent.class, event -> trySelect(beeName));
 
+            addElement(beeName);
             beeScroll.addChild(button);
         }
 
         setFirst();
+    }
+
+    @Override
+    public void load(ByteBufReadContext context, String key, AdvancedByteBuf data) {
+        val beeData = context.read(data, BeeData.class);
+        beeDataMap.put(key, beeData);
     }
 
     public void select(BeeData beeData) {
@@ -156,21 +169,20 @@ public class BeeGlossaryPage extends AbstractGlossaryPage<List<BeeData>> {
                 I18N.BEESWARM_BEE_HIVE_COLOR, beeData.getLocalizedColor(),
                 I18N.BEESWARM_BEE_HIVE_RARITY, beeData.getRarity().getLocalizedName(),
                 I18N.BEESWARM_BEE_HIVE_MAX_DAMAGE,
-                    BeeUtil.getAmount(1, false, beeData.getDamage(), BeeUtil.DAMAGE, BeeUtil.DAMAGE_GIFTED),
+                BeeUtil.getAmount(1, false, beeData.getDamage(), BeeUtil.DAMAGE, BeeUtil.DAMAGE_GIFTED),
                 I18N.BEESWARM_BEE_HIVE_MAX_GATHER_AMOUNT,
-                    BeeUtil.getAmount(1, false, beeData.getGatherAmount(), BeeUtil.GATHER, BeeUtil.GATHER_GIFTED),
+                BeeUtil.getAmount(1, false, beeData.getGatherAmount(), BeeUtil.GATHER, BeeUtil.GATHER_GIFTED),
                 I18N.BEESWARM_BEE_HIVE_MAX_PRODUCTION_AMOUNT,
-                    BeeUtil.getAmount(1, false, beeData.getProductionAmount(), BeeUtil.PRODUCTION, BeeUtil.PRODUCTION_GIFTED)
+                BeeUtil.getAmount(1, false, beeData.getProductionAmount(), BeeUtil.PRODUCTION, BeeUtil.PRODUCTION_GIFTED)
         );
 
-        scroll.clearChildren();
-
         val characteristicsLayout = new CharacteristicLayout(I18N.BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_CHARACTERISTICS);
-        characteristicsLayout.setCharacteristics(characteristics);
+        characteristicsLayout.setCharacteristics(characteristics, characteristics.size() > 1);
 
         val giftedBonusLayout = new CharacteristicLayout(I18N.BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_GIFTED_BONUS);
-        giftedBonusLayout.setCharacteristics(beeData.getDisplayGiftedBonus());
+        giftedBonusLayout.setCharacteristics(beeData.getDisplayGiftedBonus(), characteristics.size() > 1);
 
+        scroll.clearChildren();
         scroll.addChild(characteristicsLayout, giftedBonusLayout);
 
         val abilities = beeData.getAbilities();
@@ -181,8 +193,9 @@ public class BeeGlossaryPage extends AbstractGlossaryPage<List<BeeData>> {
         }
     }
 
-    public void select(String beeName) {
-        select(beeDataMap.get(beeName));
+    @Override
+    public void select(String key) {
+        select(beeDataMap.get(key));
     }
 
 }

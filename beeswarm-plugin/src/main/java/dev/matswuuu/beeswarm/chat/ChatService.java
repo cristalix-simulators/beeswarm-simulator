@@ -53,7 +53,7 @@ public final class ChatService extends ru.cristalix.core.chat.ChatService implem
                        String socketNamespace,
                        SprukkitRealmService realmService) {
         super(platform, permissionService);
-        Wada.get().getMultiChatManager().setAutoSendChatOnJoin();
+//        Wada.get().getMultiChatManager().setAutoSendChatOnJoin();
         this.socketClient = socketClient;
         this.gamePlayerService = gamePlayerService;
         this.socketNamespace = socketNamespace;

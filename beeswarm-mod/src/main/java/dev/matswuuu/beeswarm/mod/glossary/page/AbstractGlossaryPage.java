@@ -1,7 +1,11 @@
-package dev.matswuuu.beeswarm.mod.screen.glossary.page;
+package dev.matswuuu.beeswarm.mod.glossary.page;
 
-import dev.matswuuu.beeswarm.mod.screen.glossary.GlossaryScreen;
+import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.mod.glossary.GlossaryScreen;
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,15 +13,16 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 import ru.cristalix.enginex.element.Container;
-import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.math.V3;
 
-import java.util.concurrent.Callable;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Supplier;
 
+@Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public abstract class AbstractGlossaryPage<T> extends Container {
+public abstract class AbstractGlossaryPage extends Container {
 
     public static final ButtonColor BROWN_TRANSPARENT = ButtonColor.createColor(
             "BROWN_TRANSPARENT",
@@ -27,21 +32,19 @@ public abstract class AbstractGlossaryPage<T> extends Container {
             Palette2.BROWN_ULTRA_LIGHT
     );
 
-    Supplier<T> loadSupplier;
-    @Getter
+    String name;
     String mark;
 
     Container leftBlock;
     Container rightBlock;
 
-    @NonFinal
-    boolean loaded;
+    Map<String, Boolean> loadedMap = new HashMap<>();
     @Setter
     @NonFinal
-    GlossaryScreen screen;
+    boolean preloaded;
 
-    public AbstractGlossaryPage(Supplier<T> loadSupplier, String mark) {
-        this.loadSupplier = loadSupplier;
+    public AbstractGlossaryPage(String name, String mark) {
+        this.name = name;
         this.mark = mark;
 
         val size = new V3(402, 388 + 14 + 48);
@@ -59,17 +62,22 @@ public abstract class AbstractGlossaryPage<T> extends Container {
         addChild(leftBlock, rightBlock);
     }
 
-    abstract protected void load(T data);
+    abstract public void preload(ByteBufReadContext context, AdvancedByteBuf data);
 
-    public void load() {
-        if (!loaded) load(loadSupplier.get());
-        loaded = true;
+    abstract public void load(ByteBufReadContext context, String key, AdvancedByteBuf data);
+
+    abstract public void select(String key);
+
+    protected void addElement(String key) {
+        loadedMap.put(key, false);
     }
 
-    public void open() {
-        load();
-        screen.move(this);
-        screen.open();
+    public void trySelect(String key) {
+        if (loadedMap.getOrDefault(key, false)) {
+            select(key);
+        } else {
+            ModTransferManager.get().send(MessageChannel.GLOSSARY_LOAD_REQUEST, name, key);
+        }
     }
 
 }

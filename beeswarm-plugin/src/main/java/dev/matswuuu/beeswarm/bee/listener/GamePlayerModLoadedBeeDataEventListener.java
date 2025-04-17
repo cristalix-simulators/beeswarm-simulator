@@ -25,7 +25,6 @@ public class GamePlayerModLoadedBeeDataEventListener
     @Override
     public void onApplicationEvent(ModLoadedEvent event) {
         var player = event.getPlayer();
-
         var sorted = new ArrayList<>(beeTypes);
         beeTypes.sort(Comparator.comparing(BeeType::rarity));
 

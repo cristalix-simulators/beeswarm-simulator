@@ -1,6 +1,14 @@
 {
   "beeswarm": {
     "amulet": {
+      "type": {
+        "king_beetle": "Королевский",
+        "ant": "Муравьиный",
+        "moon": "Лунный",
+        "star": "Звездный",
+        "shell": "Ракушковый",
+        "all": "Все"
+      },
       "king-beetle-amulet": {
         "level-localized-name": "Королевский амулет - %s уровень"
       },

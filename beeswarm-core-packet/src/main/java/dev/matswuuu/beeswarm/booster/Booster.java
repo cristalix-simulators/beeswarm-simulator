@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.booster;
 
+import dev.matswuuu.beeswarm.I18NPattern;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Value;
@@ -65,8 +66,8 @@ public class Booster {
         String color;
 
         public Element(String boosterName, String iconEmoji, String color) {
-            this.textBoost = I18NPattern;
-            this.dependDescription = I18NPattern;
+            this.textBoost = String.format(I18NPattern.BOOSTER_LOCALIZED_NAME_PATTERN, boosterName);
+            this.dependDescription = String.format(I18NPattern.BOOSTER_LOCALIZED_NAME_PATTERN, boosterName);
             this.iconEmoji = iconEmoji;
             this.color = color;
         }

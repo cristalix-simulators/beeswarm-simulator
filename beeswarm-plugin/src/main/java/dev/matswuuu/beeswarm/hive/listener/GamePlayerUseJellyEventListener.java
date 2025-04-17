@@ -1,5 +1,5 @@
 
-package dev.matswuuu.beeswarm.listener.hive.slot;
+package dev.matswuuu.beeswarm.hive.listener;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;

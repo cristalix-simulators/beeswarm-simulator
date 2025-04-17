@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.element;
+package dev.matswuuu.beeswarm.mod.glossary.page;
 
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
 import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
@@ -7,6 +7,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.Relative;
+import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
@@ -36,23 +37,34 @@ public class CharacteristicLayout extends VerticalLayout {
         addChild(nameCarved, characteristicsLayout);
     }
 
-    private Container getDescriptionElement(String key, Object value) {
+    private CarvedRectangle getDescriptionElement(String key, Object value, boolean line) {
         val keyText = new Text(key)
+                .setAutoSkip(180)
                 .setColor(Palette2.TEXT_GRAY.alpha(0.86))
                 .setOriginAndAlign(Relative.LEFT);
         val valueText = new Text(String.valueOf(value));
         valueText.setColor(Palette.GREEN_DARK_62)
                 .setOriginAndAlign(Relative.RIGHT)
                 .addFormatter(NumberTextFormatter.numberFormatter(valueText));
-        return new Container()
-                .setSize(new V3(372, keyText.getSize().getY()))
+
+        return new CarvedRectangle()
+                .setCarveSize(0)
+                .setOutline(line ? 2 : 0)
+                .setCarveOutlines(false, false, true, false)
+                .setOutlineColor(Palette2.BROWN_MIDDLE)
+                .setColor(Palette.WHITE_0)
+                .setSize(new V3(372, keyText.getSize().getY() + 8))
                 .addChild(keyText, valueText);
     }
 
-    public void setCharacteristics(Map<String, ?> characteristics) {
+    public void addCharacteristic(String key, Object value, boolean line) {
+        val element = getDescriptionElement(key, value, line);
+        characteristicsLayout.addChild(element);
+    }
+
+    public void setCharacteristics(Map<String, ?> characteristics, boolean line) {
         for (val e : characteristics.entrySet()) {
-            val element = getDescriptionElement(e.getKey(), e.getValue());
-            characteristicsLayout.addChild(element);
+            addCharacteristic(e.getKey(), e.getValue(), line);
         }
     }
 

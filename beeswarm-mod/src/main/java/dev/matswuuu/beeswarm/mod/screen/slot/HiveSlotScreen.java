@@ -6,8 +6,9 @@ import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
 import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
-import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeData;
-import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.element.BeeGlossaryPage;
+import dev.matswuuu.beeswarm.mod.glossary.GlossaryScreen;
+import dev.matswuuu.beeswarm.mod.glossary.page.bee.BeeData;
+import dev.matswuuu.beeswarm.mod.glossary.page.bee.element.BeeGlossaryPage;
 import dev.matswuuu.beeswarm.mod.service.element.loading.DynamicElementService;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
@@ -239,8 +240,7 @@ public class HiveSlotScreen extends AnimatedGuiScreen<HorizontalLayout> {
                         Animation.DEFAULT_ANIMATION_SPEED,
                         EasingFunc.EASE_OUT_CUBIC
                 );
-                BeeGlossaryPage.INSTANCE.open();
-                BeeGlossaryPage.INSTANCE.select(beeData.getName());
+                GlossaryScreen.open(BeeGlossaryPage.NAME, beeData.getName());
             });
         }
 

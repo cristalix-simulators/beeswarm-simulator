@@ -66,6 +66,7 @@ public class I18NPattern {
     public final String INVENTORY_CONTROL_PATTERN = "beeswarm.element.screen.inventory.control.%s";
 
     public final String AMULET_LEVEL_LOCALIZED_NAME = "beeswarm.amulet.%s.level-localized-name";
+    public final String AMULET_TYPE_LOCALIZED_NAME = "beeswarm.amulet.type.%s";
 
 
     // ============ MOD ============

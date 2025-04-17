@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.mod.listener.hive.screen;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
 import dev.matswuuu.beeswarm.mod.element.screen.hive.HiveInfoScreen;
-import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeData;
+import dev.matswuuu.beeswarm.mod.glossary.page.bee.BeeData;
 import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;

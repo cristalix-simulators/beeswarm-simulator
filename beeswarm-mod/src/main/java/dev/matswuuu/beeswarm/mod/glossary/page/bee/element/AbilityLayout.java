@@ -1,7 +1,8 @@
-package dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.element;
+package dev.matswuuu.beeswarm.mod.glossary.page.bee.element;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeData;
+import dev.matswuuu.beeswarm.mod.glossary.page.CharacteristicLayout;
+import dev.matswuuu.beeswarm.mod.glossary.page.bee.BeeData;
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
 import lombok.AccessLevel;
 import lombok.Getter;

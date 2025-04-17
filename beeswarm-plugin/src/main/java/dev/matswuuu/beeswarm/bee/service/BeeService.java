@@ -20,7 +20,9 @@ import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
 
 @Service
 @Slf4j
@@ -31,6 +33,12 @@ public class BeeService {
     UserRepository userRepository;
     SlotManager slotManager;
     AbilityService abilityService;
+    List<BeeType> beeTypes;
+
+    public List<BeeType> getBeeTypes() {
+        beeTypes.sort(Comparator.comparing(BeeType::rarity));
+        return beeTypes;
+    }
 
     public Bee createBee(User user, BeeType beeType, int index) {
         var bee = createBee(beeType);

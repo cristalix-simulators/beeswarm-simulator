@@ -3,8 +3,9 @@ package dev.matswuuu.beeswarm.mod.element.screen.hive;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
-import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeData;
-import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.element.BeeGlossaryPage;
+import dev.matswuuu.beeswarm.mod.glossary.GlossaryScreen;
+import dev.matswuuu.beeswarm.mod.glossary.page.bee.BeeData;
+import dev.matswuuu.beeswarm.mod.glossary.page.bee.element.BeeGlossaryPage;
 import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
@@ -128,8 +129,7 @@ public class HiveInfoScreen extends AnimatedGuiScreen<CarvedRectangle> {
                 .addChild(image)
                 .setTooltip(tooltipData);
         button.registerEvent(ButtonLeftActionEvent.class, event -> {
-            BeeGlossaryPage.INSTANCE.open();
-            BeeGlossaryPage.INSTANCE.select(beeData);
+            GlossaryScreen.open(BeeGlossaryPage.NAME, beeData.getName());
         });
 
         return new VerticalLayout()

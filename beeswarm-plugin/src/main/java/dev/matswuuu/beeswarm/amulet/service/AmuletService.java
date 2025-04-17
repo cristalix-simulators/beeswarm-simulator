@@ -23,6 +23,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
@@ -39,6 +40,10 @@ public class AmuletService {
     StatService statService;
     AmuletProperties amuletProperties;
     List<AmuletHandler> handlers;
+
+    public Map<String, AmuletDefinition> getAmuletDefinitionMap() {
+        return amuletProperties.getAmuletMap();
+    }
 
     public AmuletDefinition getAmuletDefinition(String amuletName) {
         return amuletProperties.getAmuletMap().get(amuletName);

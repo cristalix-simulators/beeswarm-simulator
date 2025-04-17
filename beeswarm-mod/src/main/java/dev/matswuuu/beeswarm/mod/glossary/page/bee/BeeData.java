@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.screen.glossary.page.bee;
+package dev.matswuuu.beeswarm.mod.glossary.page.bee;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
