@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.element.layout.SizedHorizontalLayout;
 import dev.matswuuu.beeswarm.mod.element.layout.SizedVerticalLayout;
 import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.service.logger.LoggingService;
 import dev.xdark.clientapi.event.lifecycle.GameTickPre;
 import lombok.AccessLevel;
@@ -21,6 +22,7 @@ import ru.cristalix.enginex.event.tick.PreRenderEvent;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
+import ru.cristalix.enginex.util.math.MathUtil;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.text.DecimalFormat;
@@ -34,13 +36,14 @@ public class TopBar extends Container {
     ProgressBar pollenBar;
 
     @NonFinal
+    V3 currentPos = new V3(0, 16);
+
+    @NonFinal
     boolean previousState;
     @NonFinal
     boolean hide;
 
     public TopBar() {
-        val defaultPos = new V3(0, 16);
-
         honeyText = new Text()
                 .setShadow(true)
                 .setOriginAndAlign(Relative.CENTER);
@@ -62,7 +65,7 @@ public class TopBar extends Container {
         textProgressBar.setShadow(true)
                 .addFormatter(NumberTextFormatter.numberFormatter(textProgressBar));
 
-        setPos(defaultPos);
+        setPos(currentPos);
         setOriginAndAlign(Relative.TOP);
         addChild(honeyLayout, pollenBar);
 
@@ -83,7 +86,7 @@ public class TopBar extends Container {
                 hide = false;
                 SimpleAnimation.playPosition(
                         this,
-                        defaultPos,
+                        currentPos,
                         Animation.DEFAULT_ANIMATION_SPEED,
                         Animation.DEFAULT_OUT_ANIMATION
                 );
@@ -91,12 +94,36 @@ public class TopBar extends Container {
                 hide = true;
                 SimpleAnimation.playPosition(
                         this,
-                        new V3(defaultPos.getX(), -24),
+                        new V3(0, -24),
                         Animation.DEFAULT_ANIMATION_SPEED,
                         Animation.DEFAULT_OUT_ANIMATION
                 );
             }
         });
+    }
+
+    public void move(AdvancedByteBuf data) {
+        data.readByte();
+        val messageText = data.readString();
+        val duration = data.readDouble();
+
+        val message = new Text(messageText)
+                .setShadow(true)
+                .setScale(2)
+                .setOriginAndAlign(Relative.CENTER);
+        val sizeY = message.getSize().getY() * message.getScale().getY() + 12 + 14;
+        currentPos = new V3(0, sizeY);
+
+        SimpleAnimation.playPosition(
+                this,
+                new V3(0, sizeY),
+                Animation.DEFAULT_ANIMATION_SPEED,
+                Animation.DEFAULT_OUT_ANIMATION
+        ).playAfter(this, "wait", duration, (e, p) -> {})
+                .playAfter(this, "back", Animation.DEFAULT_ANIMATION_SPEED, Animation.DEFAULT_OUT_ANIMATION, (e, progress) -> {
+                    val pos = MathUtil.calculateDifference(this.pos, new V3(0, 16), progress);
+                    setPos(pos);
+                }).onComplete(e -> currentPos = new V3(0, 16));
     }
 
 }

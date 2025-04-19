@@ -105,12 +105,12 @@ public class FieldService {
         return flowerBlock == null ? null : getField(flowerBlock.getField());
     }
 
-    public Field getField(Block block) {
-        return getField(getFlowerBlock(block));
+    public Field getField(Location location) {
+        return getField(getFlowerBlock(location));
     }
 
-    public Field getField(Location location) {
-        return getField(location.getBlock());
+    public Field getField(Block block) {
+        return getField(block.getLocation());
     }
 
     public Field getField(Player player) {
@@ -122,11 +122,12 @@ public class FieldService {
     }
 
     public boolean isFlower(Block block) {
-        return FlowerBlock.FLOWERS.contains(block.getType());
+        return block != null && FlowerBlock.FLOWERS.contains(block.getType());
     }
 
     public boolean isFlower(Location location) {
-        return isFlower(location.getBlock());
+        var block = BlockUtils.getBlock(location);
+        return isFlower(block);
     }
 
     public Field getRandomField(Field.FieldColor fieldColor, long beesRequired, Field... except) {

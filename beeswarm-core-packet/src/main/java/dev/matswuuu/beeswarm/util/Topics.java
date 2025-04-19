@@ -14,5 +14,6 @@ public class Topics {
 
     public final String BOOSTER = "beeswarm-booster";
     public final String CHAT = "beeswarm-chat";
+    public final String RESTART = "beeswarm-restart";
 
 }

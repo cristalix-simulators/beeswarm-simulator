@@ -16,8 +16,8 @@ import org.springframework.kafka.listener.ContainerProperties;
 import org.springframework.kafka.listener.KafkaMessageListenerContainer;
 import org.springframework.kafka.requestreply.ReplyingKafkaTemplate;
 
-//@EnableKafka
-//@Configuration
+@EnableKafka
+@Configuration
 public class KafkaConfiguration {
 
     @Bean
@@ -57,6 +57,9 @@ public class KafkaConfiguration {
                         .partitions(1)
                         .build(),
                 TopicBuilder.name(Topics.CHAT)
+                        .partitions(1)
+                        .build(),
+                TopicBuilder.name(Topics.RESTART)
                         .partitions(1)
                         .build()
         );

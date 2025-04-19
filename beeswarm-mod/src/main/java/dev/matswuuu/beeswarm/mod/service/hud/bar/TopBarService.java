@@ -12,6 +12,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.i18n.I18n;
@@ -37,13 +38,17 @@ public class TopBarService implements Manager {
                 MessageChannel.OVERLAY_TOP_BAR_UPDATE,
                 this::update
         );
+        modTransferManager.registerChannel(
+                "w2:popupalert",
+                topBar::move
+        );
     }
 
     @Override
     public void initialize() {
         Overlay.add(topBar);
 
-        Enginex.getTimerManager().every(1, self -> {
+        topBar.registerEvent(PreTickEvent.class, event -> {
             updateHoney();
             updatePollen();
         });
