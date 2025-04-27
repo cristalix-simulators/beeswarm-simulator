@@ -1,0 +1,23 @@
+hive:
+  bee:
+    abilities:
+      easter-bunny:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.easterbunny.EasterBunnyAbility
+        name: "easter-bunny"
+        type: "POLLEN"
+        radius: 4
+        lifetime: 10000
+        lifetimePerLevel: 500
+        bunnies:
+          - type: "BROWN"
+            buffs:
+              POLLEN: 0.5
+              BEE_POLLEN: 0.5
+          - type: "BLACK"
+            buffs:
+              BOMB_POLLEN: 0.5
+              MOVE_SPEED: 0.2
+          - type: "GOLD"
+            buffs:
+              INSTANT_CONVERSION: 0.05
+              HONEY_PER_POLLEN: 0.03

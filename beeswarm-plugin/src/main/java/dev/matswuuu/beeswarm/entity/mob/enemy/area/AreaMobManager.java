@@ -19,7 +19,7 @@ public class AreaMobManager {
         var user = event.getGamePlayer();
         var mob = event.getMob();
         var player = user.getPlayer();
-        var entity = mob.createEntity(event.getLocation());
+        var entity = mob.createEntity(event.getLocation(), user.getId());
 
         entity.setTarget(player);
         user.getTargetMobs().add(mob);

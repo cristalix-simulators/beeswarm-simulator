@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.ant.lawnmower;
 
+import dev.matswuuu.beeswarm.NBTKey;
 import dev.matswuuu.beeswarm.entity.mob.enemy.ant.CollidableAnt;
 import dev.matswuuu.beeswarm.entity.mob.AbstractMob;
 import dev.matswuuu.beeswarm.utils.Utils;
@@ -11,6 +12,8 @@ import lombok.extern.jackson.Jacksonized;
 import net.minecraft.server.v1_12_R1.*;
 import org.bukkit.Location;
 import org.bukkit.inventory.ItemStack;
+
+import java.util.UUID;
 
 @Jacksonized
 @SuperBuilder
@@ -24,8 +27,9 @@ public class Lawnmower extends AbstractMob<LawnmowerEntity> implements Collidabl
     Location targetLocation;
 
     @Override
-    public LawnmowerEntity createEntity(Location spawnLocation) {
+    public LawnmowerEntity createEntity(Location spawnLocation, UUID playerId) {
         entity = new LawnmowerEntity(this, spawnLocation);
+        entity.getCustomNBT().setUUID(NBTKey.OWNER_ID, playerId);
         spawnEntity(spawnLocation);
         return entity;
     }

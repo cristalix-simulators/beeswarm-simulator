@@ -1,6 +1,3 @@
-import org.hidetake.groovy.ssh.core.RunHandler
-import org.hidetake.groovy.ssh.session.SessionHandler
-
 plugins {
     alias(libs.plugins.spring.boot)
     alias(libs.plugins.spring.dependency.management)
@@ -64,37 +61,5 @@ tasks {
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
         archiveFileName = project.ext.get("fileName") as String
-    }
-
-    val exclude = setOf(
-        "log4j-slf4j2-impl", // Prefer logback
-        "snakeyaml", // Paper uses older version
-        "paper", // Avoid duplication
-    )
-
-    (ext["hosts"] as Map<*, *>).keys.forEach {
-        val remote = ext["${it}-remote"]
-        register("load-libs-${it}") {
-            doLast {
-                val filteredFiles = (configurations.compileClasspath.get() - configurations.runtimeClasspath.get())
-                    .filterNot { file ->
-                        exclude.any { excludeFile ->
-                            file.name.contains(excludeFile, ignoreCase = true)
-                        }
-                    }
-
-                ssh.run(delegateClosureOf<RunHandler> {
-                    session(remote, delegateClosureOf<SessionHandler> {
-                        execute("rm -rf ${ext.get("$it-path")}/server/libs/*")
-                        put(
-                            hashMapOf(
-                                "from" to filteredFiles,
-                                "into" to "${ext.get("$it-path")}/server/libs/"
-                            )
-                        )
-                    })
-                })
-            }
-        }
     }
 }

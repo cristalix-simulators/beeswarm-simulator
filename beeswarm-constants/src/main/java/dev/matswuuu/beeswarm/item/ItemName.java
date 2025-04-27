@@ -127,5 +127,6 @@ public class ItemName {
     public final String CERTAIN_EGG_PHOTON = "certain-egg-photon";
     public final String CERTAIN_EGG_VICIOUS = "certain-egg-vicious";
     public final String CERTAIN_EGG_FLOWER = "certain-egg-flower";
+    public final String CERTAIN_EGG_EASTER = "certain-egg-easter";
 
 }

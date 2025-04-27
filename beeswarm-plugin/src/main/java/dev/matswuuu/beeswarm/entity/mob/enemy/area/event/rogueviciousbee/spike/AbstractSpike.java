@@ -11,6 +11,8 @@ import org.bukkit.Location;
 import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 
+import java.util.UUID;
+
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
@@ -19,7 +21,7 @@ public class AbstractSpike extends AbstractToken implements WorldEntity<SpikeEnt
     SpikeEntity entity;
 
     @Override
-    public SpikeEntity createEntity(Location spawnLocation) {
+    public SpikeEntity createEntity(Location spawnLocation, UUID playerId) {
         this.location = spawnLocation;
         this.entity = new SpikeEntity(location);
         return entity;

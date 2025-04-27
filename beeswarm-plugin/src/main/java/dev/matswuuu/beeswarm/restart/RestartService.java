@@ -54,6 +54,7 @@ public class RestartService {
     }
 
     public void scheduleRestart(String reason, Duration time) {
+        reason = reason == null || reason.isEmpty() ? "*" : reason;
         scheduledRestart = new RestartMessage(reason, System.currentTimeMillis() + time.toMillis());
         kafkaTemplate.send(Topics.RESTART, scheduledRestart);
     }

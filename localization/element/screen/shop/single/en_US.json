@@ -1,0 +1,13 @@
+{
+  "beeswarm": {
+    "element": {
+      "screen": {
+        "shop": {
+          "single": {
+            "amount": "Количество"
+          }
+        }
+      }
+    }
+  }
+}

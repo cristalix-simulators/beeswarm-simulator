@@ -30,9 +30,6 @@ public class TestRe {
 
     @PostConstruct
     public void init() {
-//        var itemStack =
-//        wada.getAlertManager().sendItemTitle(Bukkit.getOnlinePlayers(), "booster name", "thx <player>");
-
         wada.getCustomNameTag().enable(false, true);
     }
 

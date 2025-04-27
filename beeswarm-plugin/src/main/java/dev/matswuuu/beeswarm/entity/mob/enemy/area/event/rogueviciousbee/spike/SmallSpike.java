@@ -21,11 +21,11 @@ public class SmallSpike extends AbstractSpike {
         super(builder);
         this.field = builder.field;
 
-        createEntity(location);
+//        createEntity(location);
 //        entity.setSlot(EnumItemSlot.HEAD, CraftItemStack.asNMSCopy(itemTexture));
-        entity.getDataWatcher().register(
-                EntityDataParameters.SCALE_DATA, new EntityScaleData(0.35, 0.35, 0.35));
-        spawnEntity(location);
+//        entity.getDataWatcher().register(
+//                EntityDataParameters.SCALE_DATA, new EntityScaleData(0.35, 0.35, 0.35));
+//        spawnEntity(location);
     }
 
     public abstract static class SmallSpikeBuilder<C extends SmallSpike, B extends SmallSpikeBuilder<C, B>>

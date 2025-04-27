@@ -62,7 +62,7 @@ public class AntChallengeStartRoundMobEventListener {
                         }
 
                         var spawnLocation = RandomUtil.getRandomElement(area).getLocation();
-                        var entity = ant.createEntity(spawnLocation);
+                        var entity = ant.createEntity(spawnLocation, gamePlayer.getId());
                         entity.setTarget(player);
                         ants.add(ant);
                     }

@@ -1,58 +1,58 @@
 {
   "beeswarm": {
     "mob": {
-      "display-name": "%a\n§7%d §rlevel",
-      "miss": "§7Miss",
-      "got-reward": " §aYou received: for killing the mob",
+      "display-name": "%a\n§7%d §rуровень",
+      "miss": "§7Промах",
+      "got-reward": " §aЗа убийство моба Вы получили: ",
       "enemy": {
-        "defeated": " §aYou received §6§l[reward] §afor killing the mob!",
+        "defeated": " §aВы получили §6§l[награду] §aза убийство моба!",
         "regular-ant": {
-          "localizedname": "Regular ant"
+          "localized-name": "Обычный муравей"
         },
         "fire-ant": {
-          "localizedname": "Fire ant"
+          "localized-name": "Огненный муравей"
         },
         "army-ant": {
-          "localizedname": "Army ant"
+          "localized-name": "Армейский муравей"
         },
         "flying-ant": {
-          "localizedname": "Flying ant"
+          "localized-name": "Летучий муравей"
         },
         "giant-ant": {
-          "localizedname": "Giant ant"
+          "localized-name": "Огромный муравей"
         },
         "rhino_beetle": {
-          "localizedname": "Rhino beetle"
+          "localized-name": "Жук-носорог"
         },
         "rhinobeetle": {
-          "localizedname": "Rhino beetle"
+          "localized-name": "Жук-носорог"
         },
         "ladybug": {
-          "localizedname": "Ladybug"
+          "localized-name": "Божья коровка"
         },
         "spider": {
-          "localizedname": "Spider"
+          "localized-name": "Паук"
         },
         "mantis": {
-          "localizedname": "Mantis"
+          "localized-name": "Богомол"
         },
         "werewolf": {
-          "localizedname": "Werewolf"
+          "localized-name": "Оборотень"
         },
         "scorpion": {
-          "localizedname": "Scorpion"
+          "localized-name": "Скорпион"
         },
         "stumpsnail": {
-          "localizedname": "Stump snail"
+          "localized-name": "Пеньковая улитка"
         },
         "kingbeetle": {
-          "localizedname": "King beetle"
+          "localized-name": "Королевский жук-носорог"
         },
         "cavebear": {
-          "localizedname": "Cave bear"
+          "localized-name": "Пещерный медведь"
         },
         "rogue-vicious-bee": {
-          "localized-name": "Vicious bee"
+          "localized-name": "Злобная пчела"
         }
       }
     }

@@ -388,6 +388,8 @@ hive:
         WHITE_POLLEN: 0.1
       abilities:
         flower-tsunami: 1
+
+    # annual event bees
     - name: "love"
       color: "RED"
       rarity: "SECRET"
@@ -395,7 +397,19 @@ hive:
       productionAmount: 30
       damage: 2
       giftedBonus:
-        LOOT_LUCK: 0.25
+        RED_POLLEN: 0.05
+        BLUE_POLLEN: 0.05
       abilities:
         baby-love: 0.3
         heart-wave: 0.7
+    - name: "easter"
+      color: "COLORLESS"
+      rarity: "SECRET"
+      gatherAmount: 5
+      productionAmount: 30
+      damage: 3
+      giftedBonus:
+        LOOT_LUCK: 0.25
+      abilities:
+        easter-bunny: 0.55
+        haste: 0.45

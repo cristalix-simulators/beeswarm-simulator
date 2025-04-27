@@ -1,0 +1,9 @@
+{
+  "beeswarm": {
+    "alert": {
+      "booster": {
+        "thx-player-subtitle": "Поблагодарите игрока §6%s§r - /thx"
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.entity.mob;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.NBTKey;
 import dev.matswuuu.beeswarm.entity.WorldEntity;
 import dev.matswuuu.sprukkit.util.WorldUtil;
 import dev.matswuuu.sprukkit.util.boundingbox.BoundingBox;
@@ -40,6 +41,7 @@ public abstract class AbstractMob<T extends Entity> implements WorldEntity<T> {
 
     @Override
     public void spawnEntity(Location spawnLocation) {
+        entity.getCustomNBT().setInt(NBTKey.ENTITY_ID, entityTypeId);
         var world = WorldUtil.getNMSWorld(spawnLocation);
         world.addEntity(entity, CreatureSpawnEvent.SpawnReason.CUSTOM);
     }

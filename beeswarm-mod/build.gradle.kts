@@ -39,7 +39,7 @@ dependencies {
     implementation(libs.sprukkit.mod)
     implementation(libs.sprukkit.mod.addons)
 
-    implementation("ru.cristalix:enginex:4.11.6")
+    implementation("ru.cristalix:enginex:4.11.13")
 }
 
 val exclude = mutableSetOf(

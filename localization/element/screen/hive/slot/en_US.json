@@ -1,0 +1,24 @@
+  {
+    "beeswarm": {
+      "element": {
+        "screen": {
+          "hive": {
+            "slot": {
+              "open-in-glossary": " Открыть в глоссарии",
+              "modal": {
+                "bee-level-up": {
+                  "amount-selected": "Количество §anum(%s)",
+                  "bee-level-up": "Уровень пчелы §a+num(%s)",
+                  "bee-bond-up": "Опыт пчелы §7num(%s) §r\uE430 §anum(%s)",
+                  "bee-gifted-chance": "Шанс одаренности §a%s\\%",
+                  "amount-input": "Количество",
+                  "confirm": "Подтвердить",
+                  "back": "Назад"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }

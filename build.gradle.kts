@@ -1,11 +1,10 @@
-import org.hidetake.groovy.ssh.connection.AllowAnyHosts
-import org.hidetake.groovy.ssh.core.Remote
-import org.hidetake.groovy.ssh.core.RunHandler
-import org.hidetake.groovy.ssh.session.SessionHandler
+import dev.matswuuu.sprukkit.extension.SprukkitRemoteExtension.Remote
+import dev.matswuuu.sprukkit.task.UploadDependenciesTask
+import dev.matswuuu.sprukkit.task.UploadJarTask
 
 plugins {
     java
-    alias(libs.plugins.ssh)
+    id("dev.matswuuu.sprukkit.sprukkit-management") version "0.0.8"
 }
 
 fun getValue(key: String) : String {
@@ -16,10 +15,28 @@ fun getValue(key: String) : String {
 
 allprojects {
     group = "dev.matswuuu.beeswarm"
-    version = "2.0.1"
+    version = "2.0.2"
 
     apply {
         plugin("java")
+        plugin("dev.matswuuu.sprukkit.sprukkit-management")
+    }
+
+    ext {
+        val path = "/home/matswuuu/beeswarm"
+        set("path", path)
+        set("dev-path", "$path/dev")
+        set("test-path", "$path/test")
+        set("prod-path", "$path/prod")
+        set("no-wipe-path", "$path/no-wipe")
+    }
+
+    remote {
+        hosts = setOf(
+            Remote("dev", "star.dedi.c7x.dev"),
+            Remote("test", "star.dedi.c7x.dev"),
+            Remote("prod", "new2b2t.dedi.c7x.dev")
+        )
     }
 
     repositories {
@@ -37,67 +54,5 @@ allprojects {
     dependencies {
         compileOnly(rootProject.libs.lombok)
         annotationProcessor(rootProject.libs.lombok)
-    }
-}
-
-subprojects {
-    ext {
-        set("dev-path", "/home/matswuuu/beeswarm/dev")
-        set("test-path", "/home/matswuuu/beeswarm/test")
-        set("prod-path", "/home/matswuuu/beeswarm/prod")
-        set("no-wipe-path", "/home/matswuuu/beeswarm/no-wipe")
-    }
-
-    apply {
-        plugin(rootProject.libs.plugins.ssh.get().pluginId)
-    }
-
-    fun addRemote(name: String, host: String) {
-        val remote = Remote(mapOf<String, Any>(
-            "name" to name,
-            "host" to host,
-            "user" to getValue("SSH_USER"),
-            "identity" to file(getValue("PRIVATE_KEY")),
-            "passphrase" to getValue("SSH_PASSPHRASE"),
-            "knownHosts" to AllowAnyHosts.instance
-        ))
-        ext["$name-remote"] = remote
-
-        ssh {
-            remotes {
-                add(remote)
-            }
-        }
-
-        tasks {
-            register("upload-${name}") {
-                dependsOn(build)
-                doLast {
-                    ssh.run(delegateClosureOf<RunHandler> {
-                        session(remote, delegateClosureOf<SessionHandler> {
-                            put(
-                                hashMapOf(
-                                    "from" to "${buildDir}/libs/${project.ext.get("fileName")}",
-                                    "into" to ext.get("${name}-outPath") as String + "/${project.name}.jar"
-                                )
-                            )
-                        })
-                    })
-                }
-            }
-        }
-    }
-
-    val hosts: Map<String, String> = mapOf(
-        "dev" to "star.dedi.c7x.dev",
-        "test" to "star.dedi.c7x.dev",
-        "prod" to "new2b2t.dedi.c7x.dev",
-        "no-wipe" to "new2b2t.dedi.c7x.dev"
-    )
-
-    ext["hosts"] = hosts
-
-    hosts.forEach {
-        addRemote(it.key, it.value)
     }
 }

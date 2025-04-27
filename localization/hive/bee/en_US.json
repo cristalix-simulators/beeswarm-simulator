@@ -2,269 +2,325 @@
   "beeswarm": {
     "bee": {
       "hive": {
-        "color": "Color",
-        "rarity": "Rarity",
-        "gather-amount": "Gather amount %d §a->§r %d",
-        "production-amount": "Conversion amount %d §a->§r %d",
-        "damage": "Damage %d §a->§r %d",
-        "max-gather-amount": "Gather amount %d %d",
-        "max-production-amount": "Conversion amount %d %d",
-        "max-damage": "Damage %d %d",
-        "gifted": "Gifted",
-        "giftedness": "Giftedness",
-        "gifted-bonus": "Gifted bonus",
-        "bold-gifted-bonus": "§lGIFTED BONUS",
-        "abilities": "§lABILITIES",
-        "no-abilities": "This bee has no abilities"
+        "color": "Цвет",
+        "rarity": "Редкость",
+        "gather-amount": "Добыча",
+        "production-amount": "Конвертация",
+        "damage": "Урон",
+        "speed": "Скорость",
+        "max-gather-amount": "Добыча %d %d",
+        "max-production-amount": "Конвертация %d %d",
+        "max-damage": "Урон %d %d",
+        "gifted": "Одарённая",
+        "giftedness": "Одарённость",
+        "gifted-bonus": "Одарённый бонус",
+        "bold-gifted-bonus": "§lОДАРЕННЫЙ БОНУС",
+        "abilities": "§lСПОСОБНОСТИ"
       },
       "gifted-bonus": {
-        "description": "§8Gifted bonuses of the same bees do not stack.",
+        "description": "§8Одарённые бонусы одинаковых пчел не складываются.",
         "template": "\n%a%d%"
       },
-      "level": "Level §7%d",
+      "level": "Уровень §7%d",
       "rarity": {
         "common": {
-          "localized-name": "Common"
+          "localized-name": "Обычная"
         },
         "rare": {
-          "localized-name": "Rare"
+          "localized-name": "Редкая"
         },
         "epic": {
-          "localized-name": "Epic"
+          "localized-name": "Эпическая"
         },
         "legendary": {
-          "localized-name": "Legendary"
+          "localized-name": "Легендарная"
         },
         "event": {
-          "localized-name": "Event"
+          "localized-name": "Ивентовая"
+        },
+        "secret": {
+          "localized-name": "Секретная"
+        },
+        "none": {
+          "localized-name": "Все"
         }
       },
       "color": {
         "colorless": {
-          "localized-name": "Colorless"
+          "localized-name": "Бесцветный"
         },
         "blue": {
-          "localized-name": "Blue"
+          "localized-name": "Синий"
         },
         "red": {
-          "localized-name": "Red"
+          "localized-name": "Красный"
         }
       },
       "slot": {
-        "can-expand": " §aYou can expand your hive by purchasing additional bee slots at the location \"§r§lGreat Mountain§a\"",
+        "can-expand": " §aВы можете расширить свой улей, купив дополнительные пчелиные места на локации \"§r§lВеликая гора§a\"",
         "screen": {
           "jelly": {
-            "useuntil": "Use jelly until a bee of a certain rarity hatches",
-            "useuntilgifted": "Use jelly until a gifted bee hatches",
-            "certainly-gifted": " You are using star jelly.\nThe bee will definitely become gifted."
+            "useuntil": "Использовать желе, пока не вылупится пчела определенной редкости",
+            "useuntilgifted": "Использовать желе, пока не вылупится одарённая пчела",
+            "certainly-gifted": " Вы используете звездное желе.\nПчела определенно станет одаренной."
           }
         }
       },
       "type": {
         "basic": {
-          "localized-name": "Basic bee"
+          "localized-name": "Обычная пчела"
         },
         "bomber": {
-          "localized-name": "§7Bomber bee"
+          "localized-name": "§7Бомбовая пчела"
         },
         "brave": {
-          "localized-name": "§7Brave bee"
+          "localized-name": "§7Храбрая пчела"
         },
         "bumble": {
-          "localized-name": "§7Bumble bee"
+          "localized-name": "§7Спотыкающаяся пчела"
         },
         "cool": {
-          "localized-name": "§7Cool bee"
+          "localized-name": "§7Крутая пчела"
         },
         "hasty": {
-          "localized-name": "§7Haste bee"
+          "localized-name": "§7Скоростная пчела"
         },
         "looker": {
-          "localized-name": "§7Looker bee"
+          "localized-name": "§7Пчела-наблюдатель"
         },
         "red": {
-          "localized-name": "§7Red bee"
+          "localized-name": "§7Красная пчела"
         },
         "rascal": {
-          "localized-name": "§7Rascal bee"
+          "localized-name": "§7Пчела-мошенник"
         },
         "stubborn": {
-          "localized-name": "§7Stubborn bee"
+          "localized-name": "§7Упрямая пчела"
         },
         "bubble": {
-          "localized-name": "§6Bubble bee"
+          "localized-name": "§6Пузырчатая пчела"
         },
         "bucko": {
-          "localized-name": "§6Bucko bee"
+          "localized-name": "§6Хвастливая пчела"
         },
         "commander": {
-          "localized-name": "§6Commander bee"
+          "localized-name": "§6Командующая пчела"
         },
         "demo": {
-          "localized-name": "§6Demo bee"
+          "localized-name": "§6Демонстрационная пчела"
         },
         "exhausted": {
-          "localized-name": "§6Exhausted bee"
+          "localized-name": "§6Утомленная пчела"
         },
         "fire": {
-          "localized-name": "§6Fire bee"
+          "localized-name": "§6Огненная пчела"
         },
         "frosty": {
-          "localized-name": "§6Frosty bee"
+          "localized-name": "§6Морозная пчела"
         },
         "honey": {
-          "localized-name": "§6Honey bee"
+          "localized-name": "§6Медовая пчела"
         },
         "rage": {
-          "localized-name": "§6Rage bee"
+          "localized-name": "§6Яростная пчела"
         },
         "riley": {
-          "localized-name": "§6Riley bee"
+          "localized-name": "§6Райли-пчела"
         },
         "shocked": {
-          "localized-name": "§6Shocked bee"
+          "localized-name": "§6Шокированная пчела"
         },
         "baby": {
-          "localized-name": "§bBaby bee"
+          "localized-name": "§bМаленькая пчела"
         },
         "carpenter": {
-          "localized-name": "§bCarpenter bee"
+          "localized-name": "§bПчела-плотник"
         },
         "demon": {
-          "localized-name": "§bDemon bee"
+          "localized-name": "§bДемоническая пчела"
         },
         "diamond": {
-          "localized-name": "§bDiamond bee"
+          "localized-name": "§bАлмазная пчела"
         },
         "lion": {
-          "localized-name": "§bLion bee"
+          "localized-name": "§bЛьвиная пчела"
         },
         "music": {
-          "localized-name": "§bMusic bee"
+          "localized-name": "§bМузыкальная пчела"
         },
         "ninja": {
-          "localized-name": "§bNinja bee"
+          "localized-name": "§bНиндзя-пчела"
         },
         "shy": {
-          "localized-name": "§bShy bee"
+          "localized-name": "§bЗастенчивая пчела"
         },
         "bear": {
-          "localized-name": "§aBear bee"
+          "localized-name": "§aМедвежья пчела"
         },
         "cobalt": {
-          "localized-name": "§aCobalt bee"
+          "localized-name": "§aКобальтовая пчела"
         },
         "crimson": {
-          "localized-name": "§aCrimson bee"
+          "localized-name": "§aМалиновая пчела"
         },
         "festive": {
-          "localized-name": "§aFestive bee"
+          "localized-name": "§aКарнавальная пчела"
         },
         "gummy": {
-          "localized-name": "§aGummy bee"
+          "localized-name": "§aЛипкая пчела"
         },
         "photon": {
-          "localized-name": "§aPhoton bee"
+          "localized-name": "§aФотоновая пчела"
         },
         "vicious": {
-          "localized-name": "§aVicious bee"
+          "localized-name": "§aШипастая пчела"
+        },
+        "flower": {
+          "localized-name": "§aЦветочная пчела"
+        },
+        "love": {
+          "localized-name": "§aЛюбовная пчела"
+        },
+        "easter": {
+          "localized-name": "§aПасхальная пчела"
         }
       },
       "ability": {
         "buzz-bomb": {
-          "localized-name": "Buzz bomb",
-          "description": "The Buzz bomb collects §a%d§r pollen of all types within a radius of §a%d§r. Maximum §a%d§r effects. For each collected token, you receive: \n%a"
+          "localized-name": "Шумная бомба",
+          "description": "Шумная бомба собирает по §a%d§r пыльцы всех видов в радиусе §a%d§r. Максимум §a%d§r эффектов. За каждый собранный токен Вы получаете: \n%a"
         },
         "red-bomb": {
-          "localized-name": "Red bomb",
-          "description": "The Red bomb collects §a%d§r red pollen within a radius of §a%d§r. Maximum §a%d§r effects. For each collected token, you receive: \n%a"
+          "localized-name": "Красная бомба",
+          "description": "Красная бомба собирает по §a%d§r красной пыльцы в радиусе §a%d§r. Максимум §a%d§r эффектов. За каждый собранный токен Вы получаете: \n%a"
         },
         "blue-bomb": {
-          "localized-name": "Blue bomb",
-          "description": "The Blue bomb collects §a%d§r blue pollen within a radius of §a%d§r. Maximum §a%d§r effects. For each collected token, you receive: \n%a"
+          "localized-name": "Синяя бомба",
+          "description": "Синяя бомба собирает по §a%d§r синей пыльцы в радиусе §a%d§r. Максимум §a%d§r эффектов. За каждый собранный токен Вы получаете: \n%a"
         },
         "buzz-bomb-plus": {
-          "localized-name": "Enhanced buzz bomb",
-          "description": "The Enhanced buzz bomb collects §a%d§r pollen of all types within a radius of §a%d§r. Maximum §a%d§r effects. For each collected token, you receive: \n%a"
+          "localized-name": "Улучшенная шумная бомба",
+          "description": "Улучшенная шумная бомба собирает по §a%d§r пыльцы всех видов в радиусе §a%d§r. Максимум §a%d§r эффектов. За каждый собранный токен Вы получаете: \n%a"
         },
         "red-bomb-plus": {
-          "localized-name": "Enhanced red bomb",
-          "description": "The Enhanced red bomb collects §a%d§r blue pollen within a radius of §a%d§r. Maximum §a%d§r effects. For each collected token, you receive: \n%a"
+          "localized-name": "Улучшенная красная бомба",
+          "description": "Улучшенная красная бомба собирает по §a%d§r красной пыльцы в радиусе §a%d§r. Максимум §a%d§r эффектов. За каждый собранный токен Вы получаете: \n%a"
         },
         "blue-bomb-plus": {
-          "localized-name": "Enhanced blue bomb",
-          "description": "The Enhanced blue bomb collects §a%d§r blue pollen within a radius of §a%d§r. Maximum §a%d§r effects. For each collected token, you receive: \n%a"
+          "localized-name": "Улучшенная синяя бомба",
+          "description": "Улучшенная синяя бомба собирает по §a%d§r синей пыльцы в радиусе §a%d§r. Максимум §a%d§r эффектов. За каждый собранный токен Вы получаете: \n%a"
         },
         "red-sync-bomb": {
-          "localized-name": "Synchronized red bomb"
+          "localized-name": "Синхронная красная бомба"
         },
         "blue-sync-bomb": {
-          "localized-name": "Synchronized blue bomb"
+          "localized-name": "Синхронная синяя бомба"
         },
         "white-boost": {
-          "localized-name": "White boost",
-          "description": "For each collected token, you receive the effect of a white boost (maximum §a%d§r), which gives: \n%a"
+          "localized-name": "Белый буст",
+          "description": "За каждый собранный токен Вы получаете эффект белого буста (максимум §a%d§r), который дает: \n%a"
         },
         "red-boost": {
-          "localized-name": "Red boost",
-          "description": "For each collected token, you receive the effect of a red boost (maximum §a%d§r), which gives: \n%a"
+          "localized-name": "Красный буст",
+          "description": "За каждый собранный токен Вы получаете эффект красного буста (максимум §a%d§r), который дает: \n%a"
         },
         "blue-boost": {
-          "localized-name": "Blue boost",
-          "description": "For each collected token, you receive the effect of a blue boost (maximum §a%d§r), which gives: \n%a"
+          "localized-name": "Синий буст",
+          "description": "За каждый собранный токен Вы получаете эффект синего буста (максимум §a%d§r), который дает: \n%a"
         },
         "haste": {
-          "localized-name": "Haste",
-          "description": "For each collected token, you receive the effect of haste (maximum §a%d§r), which gives: \n%a"
+          "localized-name": "Скорость",
+          "description": "За каждый собранный токен Вы получаете эффект скорости (максимум §a%d§r), который дает: \n%a"
         },
         "baby-love": {
-          "localized-name": "Baby Love",
-          "description": "For each collected token, you receive the effect of baby love (maximum §a%d§r), which gives: \n%a"
+          "localized-name": "Маленькая любовь",
+          "description": "За каждый собранный токен Вы получаете эффект маленькой любви (максимум §a%d§r), который дает: \n%a"
         },
         "focus": {
-          "localized-name": "Focus",
-          "description": "For each collected token, you receive the effect of focus (maximum §a%d§r), which gives: \n%a"
+          "localized-name": "Фокус",
+          "description": "За каждый собранный токен Вы получаете эффект фокуса (максимум §a%d§r), который дает: \n%a"
         },
         "rage": {
-          "localized-name": "Rage",
-          "description": "For each collected token, you receive the effect of rage (maximum §a%d§r), which gives: \n%a"
+          "localized-name": "Ярость",
+          "description": "За каждый собранный токен Вы получаете эффект ярости (максимум §a%d§r), который дает: \n%a"
         },
         "melody": {
-          "localized-name": "Melody",
-          "description": "For each collected token, you receive the effect of melody (maximum §a%d§r), which gives: \n%a"
+          "localized-name": "Мелодия",
+          "description": "За каждый собранный токен Вы получаете эффект мелодии (максимум §a%d§r), который дает: \n%a"
         },
         "inspire": {
-          "localized-name": "Inspire",
-          "description": "For each collected token, you receive the effect of inspiration (maximum §a%d§r), which gives: \n%a"
+          "localized-name": "Вдохновение",
+          "description": "За каждый собранный токен Вы получаете эффект вдохновения (максимум §a%d§r), который дает: \n%a"
         },
-        "bear-morph": {
-          "localized-name": "Bear morph",
-          "bear-effects": "§a%a \n%a\n",
-          "description": "For each collected token, you receive the effect of bear morphing (maximum §a%d§r), which turns you into a random bear, from which you receive different effects. \n%a"
+        "black-bear-morph": {
+          "localized-name": "Медвежье воплощение",
+          "description": "За каждый собранный токен Вы получаете эффект медвежьего воплощения (максимум §a%d§r). Длится §a%s§r сек. Превращает Вас в черного медведя и дает: \n%a"
+        },
+        "brown-bear-morph": {
+          "localized-name": "Медвежье воплощение",
+          "description": "За каждый собранный токен Вы получаете эффект медвежьего воплощения (максимум §a%d§r). Длится §a%s§r сек. Превращает Вас в коричневого медведя и дает: \n%a"
+        },
+        "panda-bear-morph": {
+          "localized-name": "Медвежье воплощение",
+          "description": "За каждый собранный токен Вы получаете эффект медвежьего воплощения (максимум §a%d§r). Длится §a%s§r сек. Превращает Вас в панду-медведя и дает: \n%a"
+        },
+        "polar-bear-morph": {
+          "localized-name": "Медвежье воплощение",
+          "description": "За каждый собранный токен Вы получаете эффект медвежьего воплощения (максимум §a%d§r). Длится §a%s§r сек. Превращает Вас в полярного медведя и дает: \n%a"
+        },
+        "science-bear-morph": {
+          "localized-name": "Медвежье воплощение",
+          "description": "За каждый собранный токен Вы получаете эффект медвежьего воплощения (максимум §a%d§r). Длится §a%s§r сек. Превращает Вас в медведя-ученого и дает: \n%a"
         },
         "pollen-mark": {
-          "localized-name": "Pollen zone",
-          "description": "Creates a pollen zone in the field that lasts §a%d§r seconds. Entering it grants you: \n%a"
+          "localized-name": "Пыльцевая зона",
+          "description": "Создает пыльцевую зону на поле, которая существует §a%d§r секунд. Заходя в нее, Вы получаете: \n%a"
         },
         "token-link": {
-          "localized-name": "Token link",
-          "description": "When used, collects all active tokens at any distance."
+          "localized-name": "Связыватель",
+          "description": "При использовании подбирает все активные токены на любом расстоянии."
         },
         "glob": {
-          "localized-name": "Glob",
-          "description": "Covers flowers within a radius of §a%d§r with sticky slime. Slime gives §a40\\%§r additional honey during collection."
+          "localized-name": "Шарик липкой слизи",
+          "description": "Покрывает цветы в радиусе §a%d§r липкой слизью. Слизь дает §a40\\%§r к дополнительному мёду при сборе."
         },
         "gumdrop-barrage": {
-          "localized-name": "Gumdrop barrage",
-          "description": "Summons a hail of sticky slime from §a%d§r sticky balls that cover the field with sticky slime in a radius of §a%d§r when they fall. Slime gives §a40\\%§r additional honey during collection."
+          "localized-name": "Град липкой слизи",
+          "description": "Призывает град липкой слизи из §a%d§r липких шариков, которые при падении покрывают поле липкой слизью в радиусе §a%d§r. Слизь дает §a40\\%§r к дополнительному мёду при сборе."
         },
         "beam-storm": {
-          "localized-name": "Beam storm",
-          "description": "Calls a storm of §a%d§r + average level of your beam bees. Each beam collects pollen and doubles it. If the bee is gifted, the beams turn white and yield more pollen."
+          "localized-name": "Лучевой шторм",
+          "description": "Призывает шторм из §a%d§r лучей (+§a%d§r луча за каждый уровень фотоновой пчелы). Каждый луч собирает пыльцу и удваивает ее. Собираемая пыльца зависит от экипированного инструмента. Если пчела одарённая, то лучи становятся белыми и моментально перерабатывают пыльцу."
         },
         "impale": {
-          "localized-name": "Impale",
-          "description": "Summons a spike that pierces an enemy, dealing §a%d\\%§r of their health. Maximum damage is §a%d§r."
+          "localized-name": "Острый шип",
+          "description": "Призывает шип, который вонзается в самого ближайшего врага, нанося §a%d\\%§r * (уровень шипастой пчелы) от его здоровья (минимальный урон - §a%d§r, максимальный - §a%d§r)"
+        },
+        "shooting-spike": {
+          "localized-name": "Выстреливающие шипы",
+          "description": "Призывает §a%d§r * (уровень шипастой пчелы) шипов, которые разлетаются кругом в радиусе §a%d§r. При попадании в моба, шип замедляет его на §a%d§r сек. и наносит урон от §a%d§r до §a%d§r."
+        },
+        "flower-tsunami": {
+          "localized-name": "Цветочное цунами",
+          "description": "Меняет окраску цветов на красный/синий/белый в зависимости от процента этой пыльцы в радиусе §a%s§r (+§a%s§r блока за каждый уровень цветочной пчелы). Действует §a%s§r (+§a%s§r сек. за каждый уровень цветочной пчелы)"
+        },
+        "heart-wave": {
+          "localized-name": "Сердечная волна",
+          "description": "Собирает пыльцу в форме сердца. Размер сердца увеличивается на 1 за каждые §a%d§r уровня любовной пчелы. Все пчелы, которые будут в радиусе сердца, получат §a%d§r * (уровень Любовной пчелы) опыта"
+        },
+        "easter-bunny": {
+          "localized-name": "Пасхальный кролик",
+          "description": "Призывает кроликов в центре поля. Когда Вы находитесь возле любого кролика в радиусе §a%d§r блоков, Вы получаете различные эффекты. Все кролики живут §a%d§r сек. (+§a%d§r сек. за каждый уровень §aПасхальной пчелы§r) \n%a",
+          "bunny-effects": "§a%a \n%a\n",
+          "brown": "Коричневый кролик",
+          "black": "Черный кролик",
+          "gold": "Золотой кролик"
+        },
+        "festive-gift": {
+          "localized-name": "Карнавальный подарок",
+          "description": "Даёт небольшой бонус в виде угощений 5 случайным игрокам.",
+          "gift": "§aВы получили небольшой подарок от §6§l%s §aв виде §6§l[награда].",
+          "gift2": "§aВы получили небольшой подарок в виде §6§l[награда]."
         }
       }
     }

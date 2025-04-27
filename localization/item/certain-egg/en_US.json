@@ -1,0 +1,162 @@
+{
+  "beeswarm": {
+    "item": {
+      "certain-egg-basic": {
+        "localized-name": "Яйцо базовой пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-bomber": {
+        "localized-name": "Яйцо бомбовой пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-brave": {
+        "localized-name": "Яйцо храброй пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-bumble": {
+        "localized-name": "Яйцо спотыкающейся пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-cool": {
+        "localized-name": "Яйцо крутой пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-hasty": {
+        "localized-name": "Яйцо скоростной пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-looker": {
+        "localized-name": "Яйцо пчелы-наблюдателя",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-red": {
+        "localized-name": "Яйцо красной пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-rascal": {
+        "localized-name": "Яйцо пчелы-мошенника",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-stubborn": {
+        "localized-name": "Яйцо упрямой пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-bubble": {
+        "localized-name": "Яйцо пузырчатой пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-bucko": {
+        "localized-name": "Яйцо хвастливой пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-commander": {
+        "localized-name": "Яйцо командующей пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-demo": {
+        "localized-name": "Яйцо демонстрационной пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-exhausted": {
+        "localized-name": "Яйцо утомленной пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-fire": {
+        "localized-name": "Яйцо огненной пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-frosty": {
+        "localized-name": "Яйцо морозной пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-honey": {
+        "localized-name": "Яйцо медовой пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-rage": {
+        "localized-name": "Яйцо яростной пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-riley": {
+        "localized-name": "Яйцо райли-пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-shocked": {
+        "localized-name": "Яйцо шокированной пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-baby": {
+        "localized-name": "Яйцо маленькой пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-carpenter": {
+        "localized-name": "Яйцо пчелы-плотника",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-demon": {
+        "localized-name": "Яйцо демонической пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-diamond": {
+        "localized-name": "Яйцо алмазной пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-lion": {
+        "localized-name": "Яйцо львиной пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-music": {
+        "localized-name": "Яйцо музыкальной пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-ninja": {
+        "localized-name": "Яйцо ниндзя-пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-shy": {
+        "localized-name": "Яйцо застенчивой пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-bear": {
+        "localized-name": "Яйцо медвежьей пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-cobalt": {
+        "localized-name": "Яйцо кобальтовой пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-crimson": {
+        "localized-name": "Яйцо малиновой пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-festive": {
+        "localized-name": "Яйцо карнавальной пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-gummy": {
+        "localized-name": "Яйцо липкой пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-photon": {
+        "localized-name": "Яйцо фотоновой пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-vicious": {
+        "localized-name": "Яйцо шипастой пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-flower": {
+        "localized-name": "Яйцо цветочной пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-love": {
+        "localized-name": "Яйцо любовной пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-easter": {
+        "localized-name": "Яйцо пасхальной пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      }
+    }
+  }
+}

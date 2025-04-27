@@ -8,6 +8,7 @@ import dev.matswuuu.beeswarm.util.V3;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import ru.cristalix.enginex.Enginex;
 
 import java.util.UUID;
 
@@ -40,7 +41,7 @@ public class ClientBeeAbilityHandler extends BeeAbilityHandler {
         val bee = beeService.getBee(beeIndex);
         val token = bee.getToken();
         if (token != null) {
-            tokenService.spawnToken(token);
+            Enginex.getMinecraft().execute(() -> tokenService.spawnToken(token));
             bee.setToken(null);
         }
     }

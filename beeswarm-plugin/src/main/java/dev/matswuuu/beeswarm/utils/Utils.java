@@ -107,7 +107,7 @@ public class Utils {
     }
 
     public String getPngStorageUrl(String path) {
-        return "https://storage.c7x.dev/matswuuu/beeswarm/textures/" + path + ".png";
+        return "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/textures/" + path + ".png";
     }
 
 }

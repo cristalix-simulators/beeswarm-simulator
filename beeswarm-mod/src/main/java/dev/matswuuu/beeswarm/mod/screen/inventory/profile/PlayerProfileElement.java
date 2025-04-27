@@ -1,23 +1,28 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory.profile;
 
 import dev.matswuuu.beeswarm.mod.data.equipment.Equipable;
-import dev.matswuuu.beeswarm.mod.element.PlayerRenderElement;
-import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
+import dev.xdark.clientapi.entity.EntityPlayer;
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.event.tick.PreRenderEvent;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
+import ru.cristalix.enginex.util.entity.EntityUtil;
 import ru.cristalix.enginex.util.math.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PlayerProfileElement extends Container {
 
     public static final PlayerProfileElement INSTANCE = new PlayerProfileElement();
+
+    private void setItem(EntityPlayer target, EntityPlayer player, EntityEquipmentSlot slot) {
+        target.setItemInSlot(slot, player.getItemStackFromSlot(slot));
+    }
 
     private PlayerProfileElement() {
         val nickText = new Text()
@@ -38,17 +43,32 @@ public class PlayerProfileElement extends Container {
                 .setOriginAndAlign(Relative.TOP)
                 .addChild(nickText);
 
-        val playerRender = new PlayerRenderElement()
-                .setScaleFactor(144)
+        val playerInfo = Enginex.getClientConnection().getPlayerInfo(Enginex.getPlayer().getUniqueID());
+        val playerEntity = EntityUtil.createFakeEntityPlayer();
+        EntityUtil.updateProperties(playerEntity, playerInfo.getGameProfile());
+
+        val playerModel = new PlayerModel()
+                .setScaleModel(144)
+                .setYaw(35)
+                .setRotationYawHead(35)
+                .setEntityPlayer(playerEntity)
                 .setPos(new V3(0, -28))
-                .setSize(new V3(128, 384))
                 .setOriginAndAlign(Relative.BOTTOM);
+        playerModel.registerEvent(PreTickEvent.class, event -> {
+            val player = Enginex.getPlayer();
+            setItem(playerEntity, player, EntityEquipmentSlot.HEAD);
+            setItem(playerEntity, player, EntityEquipmentSlot.CHEST);
+            setItem(playerEntity, player, EntityEquipmentSlot.LEGS);
+            setItem(playerEntity, player, EntityEquipmentSlot.FEET);
+            setItem(playerEntity, player, EntityEquipmentSlot.OFFHAND);
+            setItem(playerEntity, player, EntityEquipmentSlot.MAINHAND);
+        });
 
         val skinBlock = new CarvedRectangle()
                 .setColor(Palette.GREY_DARK_62)
                 .setSize(new V3(288, 410))
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(nickBlock, playerRender);
+                .addChild(nickBlock, playerModel);
 
         val equipmentLayout = getLayout(
                 EntityEquipmentSlot.HEAD.getName(),

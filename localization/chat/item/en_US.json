@@ -1,0 +1,13 @@
+{
+  "beeswarm": {
+    "chat": {
+      "item": {
+        "usable": {
+          "micro-converter": {
+            "low-pollen": "§cСлишком мало пыльцы"
+          }
+        }
+      }
+    }
+  }
+}

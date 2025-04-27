@@ -27,7 +27,8 @@ public class AdviceService implements Manager {
     NotificationService notificationService;
 
     private void sendAdvice() {
-        val number = RandomUtils.nextInt(0, TOTAL);
+//        val number = RandomUtils.nextInt(0, TOTAL);
+        val number = RandomUtils.nextInt(1, 6);
         val advice = String.format(I18NPattern.ADVICE_PATTERN, number);
         notificationService.send(advice, Palette.GREEN);
     }

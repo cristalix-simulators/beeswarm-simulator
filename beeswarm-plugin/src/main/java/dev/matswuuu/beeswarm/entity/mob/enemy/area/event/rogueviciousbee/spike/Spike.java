@@ -16,7 +16,7 @@ public class Spike extends AbstractSpike {
 
     public Spike(SpikeBuilder<?, ?> builder) {
         super(builder);
-        createEntity(location.clone().add(0.5, 0, 0.5));
+//        createEntity(location.clone().add(0.5, 0, 0.5));
         spawnEntity(location);
     }
 

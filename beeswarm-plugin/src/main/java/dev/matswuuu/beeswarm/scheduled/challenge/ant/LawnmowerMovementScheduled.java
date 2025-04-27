@@ -78,7 +78,7 @@ public class LawnmowerMovementScheduled {
                 data.setLawnmower(lawnmower);
             } else {
                 if (lawnmower.getEntity() == null && lawnmower.getSpawnTime() <= current) {
-                    var entity = lawnmower.createEntity(lawnmower.getSpawnLocation());
+//                    var entity = lawnmower.createEntity(lawnmower.getSpawnLocation());
 //                    ModTransferManager.get().send(ModTransferChannel.ANT_CHALLENGE_LAWNMOWER_SPAWN, player,
 //                            lawnmower.getUuid(),
 //                            lawnmower.getWidth(),

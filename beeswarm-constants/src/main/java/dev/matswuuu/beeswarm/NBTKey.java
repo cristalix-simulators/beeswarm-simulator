@@ -5,6 +5,9 @@ import lombok.experimental.UtilityClass;
 @UtilityClass
 public class NBTKey {
 
+    public final String ENTITY_ID = "bss-entity-id";
+    public final String OWNER_ID = "bss-owner-id";
+
     public final String BEESWARM_ENTITY = "bss-entity";
     public final String NAME = "bss-name";
 

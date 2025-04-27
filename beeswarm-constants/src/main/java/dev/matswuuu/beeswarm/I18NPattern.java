@@ -11,7 +11,7 @@ public class I18NPattern {
     public final String ITEM_TYPE_DESCRIPTION_PATTERN = "beeswarm.item.type.%s.description";
 
     public final String BEE_ICON_TEXTURE_PATTERN = "%s_icon";
-    public final String BEE_ITEM_TEXTURE_PATTERN = "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/bee/%s_bee.png";
+    public final String BEE_ITEM_TEXTURE_PATTERN = "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/textures/entity/bee/%s_bee.png";
     public final String BEE_LOCALIZED_NAME_PATTERN = "beeswarm.bee.type.%s.localized-name";
     public final String BEE_RARITY_LOCALIZED_NAME_PATTERN = "beeswarm.bee.rarity.%s.localized-name";
     public final String BEE_COLOR_LOCALIZED_NAME_PATTERN = "beeswarm.bee.color.%s.localized-name";

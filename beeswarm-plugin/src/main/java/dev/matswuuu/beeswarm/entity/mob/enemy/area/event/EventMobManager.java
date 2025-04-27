@@ -33,7 +33,7 @@ public class EventMobManager {
         mobs.put(mob.getUuid(), mob);
 
         var spawnLocation = event.getSpawnLocation();
-        mob.createEntity(spawnLocation);
+//        mob.createEntity(spawnLocation, );
 
 //        I18n.broadcastI18NMessage(event.getSpawnMessage());
 //        ModTransferManager.get().sendAll(

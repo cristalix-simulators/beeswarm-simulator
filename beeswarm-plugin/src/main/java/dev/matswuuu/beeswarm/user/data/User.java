@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.user.data;
 
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.amulet.data.AmuletMap;
+import dev.matswuuu.beeswarm.celebration.data.CelebrationData;
 import dev.matswuuu.beeswarm.effect.EffectMap;
 import dev.matswuuu.beeswarm.guide.GuideState;
 import dev.matswuuu.beeswarm.bee.data.BeeList;
@@ -42,6 +43,7 @@ public class User extends GamePlayer implements Cooldownable {
     Map<String, Long> limitedItemsPurchased = new HashMap<>();
     Map<LeaderboardKey, Double> leaderboardData = new EnumMap<>(LeaderboardKey.class);
     EffectMap effects = new EffectMap();
+    Map<String, CelebrationData> celebrationDataMap = new HashMap<>();
 
     StatMap statMap = new StatMap();
 

@@ -1,0 +1,91 @@
+{
+  "beeswarm": {
+    "badge": {
+      "reward": "§8%a§2+%d\\%",
+      "junior": "\uE1AE §8Новичок",
+      "cadet": "\uE1AF §8Кадет",
+      "hotshot": "\uE1B0 §8Освоившийся",
+      "ace": "\uE1B4 §8Опытный",
+      "master": "\uE1B1 §8Мастер",
+      "grandmaster": "\uE1B7 §8Грандмастер",
+      "immortal": "\uE1D7 §8Титан"
+    },
+    "badges": {
+      "makehoney": {
+        "localized-name": "Добыча мeда"
+      },
+      "questcomplete": {
+        "localized-name": "Выполнение заданий"
+      },
+      "defeat-bosses": {
+        "localized-name": "Убийство боссов"
+      },
+      "battlepoints": {
+        "localized-name": "Боевые очки"
+      },
+      "ability": {
+        "localized-name": "Сбор способностей пчел"
+      },
+      "goo": {
+        "localized-name": "Сбор липкой слизи"
+      },
+      "playtime": {
+        "localized-name": "Часов в игре"
+      },
+      "sprout": {
+        "localized-name": "Уничтожитель ростков"
+      },
+      "sunflower": {
+        "localized-name": "Пыльца с подсолнечного поля"
+      },
+      "dandelion": {
+        "localized-name": "Пыльца с поля одуванчиков"
+      },
+      "mushroom": {
+        "localized-name": "Пыльца с грибного поля"
+      },
+      "blueflower": {
+        "localized-name": "Пыльца с поля синих цветов"
+      },
+      "clover": {
+        "localized-name": "Пыльца с клеверного поля"
+      },
+      "spider": {
+        "localized-name": "Пыльца с поля паука"
+      },
+      "strawberry": {
+        "localized-name": "Пыльца с клубничного поля"
+      },
+      "bamboo": {
+        "localized-name": "Пыльца с бамбукового поля"
+      },
+      "pineapple": {
+        "localized-name": "Пыльца с ананасового поля"
+      },
+      "stump": {
+        "localized-name": "Пыльца с пенькового поля"
+      },
+      "pumpkin": {
+        "localized-name": "Пыльца с тыквенного поля"
+      },
+      "cactus": {
+        "localized-name": "Пыльца с кактусового поля"
+      },
+      "rose": {
+        "localized-name": "Пыльца с поля роз"
+      },
+      "pinetree": {
+        "localized-name": "Пыльца с елового поля"
+      },
+      "mountain": {
+        "localized-name": "Пыльца с горного поля"
+      },
+      "coconut": {
+        "localized-name": "Пыльца с кокосового поля"
+      },
+      "pepper": {
+        "localized-name": "Пыльца с поля перцев"
+      }
+    }
+  }
+}

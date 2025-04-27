@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.area.event;
 
+import dev.matswuuu.beeswarm.NBTKey;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EntityEnemyMob;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.AreaMob;
@@ -24,8 +25,9 @@ public abstract class EventMob extends AreaMob {
     UUID found;
 
     @Override
-    public EntityEnemyMob createEntity(Location spawnLocation) {
+    public EntityEnemyMob createEntity(Location spawnLocation, UUID playerId) {
         entity = new EntityEventMob(this, spawnLocation);
+        entity.getCustomNBT().setUUID(NBTKey.OWNER_ID, playerId);
         spawnEntity(spawnLocation);
         return entity;
     }

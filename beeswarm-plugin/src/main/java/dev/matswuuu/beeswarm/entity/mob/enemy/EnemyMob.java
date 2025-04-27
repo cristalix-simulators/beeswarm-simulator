@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import dev.matswuuu.beeswarm.NBTKey;
 import dev.matswuuu.beeswarm.entity.mob.AbstractMob;
 import dev.matswuuu.beeswarm.entity.mob.MobType;
 import dev.matswuuu.beeswarm.entity.mob.enemy.deserializer.ProbabilityItemMapDeserializer;
@@ -14,6 +15,8 @@ import lombok.experimental.SuperBuilder;
 import org.bukkit.Location;
 import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.ItemStack;
+
+import java.util.UUID;
 
 @SuperBuilder
 @Setter
@@ -50,8 +53,9 @@ public abstract class EnemyMob extends AbstractMob<EntityEnemyMob> {
     }
 
     @Override
-    public EntityEnemyMob createEntity(Location spawnLocation) {
+    public EntityEnemyMob createEntity(Location spawnLocation, UUID playerId) {
         entity = new EntityEnemyMob(this, spawnLocation);
+        entity.getCustomNBT().setUUID(NBTKey.OWNER_ID, playerId);
         spawnEntity(spawnLocation);
         return entity;
     }

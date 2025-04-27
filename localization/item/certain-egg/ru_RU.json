@@ -152,6 +152,10 @@
       "certain-egg-love": {
         "localized-name": "Яйцо любовной пчелы",
         "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
+      },
+      "certain-egg-easter": {
+        "localized-name": "Яйцо пасхальной пчелы",
+        "description": "§7Яйцо, из которого всегда вылупляется §a%a§r"
       }
     }
   }

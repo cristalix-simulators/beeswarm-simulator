@@ -1,0 +1,25 @@
+{
+  "beeswarm": {
+    "element": {
+      "screen": {
+        "hive": {
+          "info": {
+            "title": "Информация о улье",
+            "description": {
+              "total-bees": " Всего пчел",
+              "total-gifted-bees": "\uE0D2 Одаренных пчел",
+              "dominating-color": " Цвет",
+              "total-gather": " Добыча",
+              "total-production": " Конвертация",
+              "total-damage": " Урон",
+              "min-level": " Мин. уровень",
+              "max-level": " Макс. уровень",
+              "average-level": " Ср. уровень"
+            },
+            "open-in-glossary": " Открыть в глоссарии"
+          }
+        }
+      }
+    }
+  }
+}
