@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.mod.element.hud.bind.container;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
 import ru.cristalix.enginex.element.VerticalLayout;
 import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.Collection;

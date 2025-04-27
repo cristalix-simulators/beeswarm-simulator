@@ -31,9 +31,9 @@ import java.util.stream.Collectors;
 public class ServerBeeAbilityHandler extends BeeAbilityHandler {
 
     // todo: move to config
-    private static int MIN = 10;
-    private static int MAX = 45;
-    private static int SPAWN_RADIUS = 6;
+    private static final int MIN = 10;
+    private static final int MAX = 45;
+    private static final int SPAWN_RADIUS = 6;
 
     CacheManager cacheManager;
     FieldService fieldService;

@@ -5,8 +5,6 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
-import ru.cristalix.core.datasync.EntityDataParameters;
-import ru.cristalix.core.datasync.EntityScaleData;
 
 import java.util.concurrent.TimeUnit;
 

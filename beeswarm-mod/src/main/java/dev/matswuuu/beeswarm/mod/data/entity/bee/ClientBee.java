@@ -5,18 +5,14 @@ import dev.matswuuu.beeswarm.mod.data.entity.Restorable;
 import dev.matswuuu.beeswarm.mod.data.token.Token;
 import dev.matswuuu.beeswarm.mod.entity.AbstractArmorStandEntity;
 import dev.matswuuu.beeswarm.mod.entity.AbstractEntity;
-import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.beeswarm.util.V3;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
 import dev.matswuuu.sprukkit.mod.util.Location;
-import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
 import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.math.Rotations;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
-
-import java.util.TreeMap;
 
 @SuperBuilder
 @Setter

@@ -1,13 +1,13 @@
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
+import dev.matswuuu.sprukkit.extension.SprukkitExtension
 import org.apache.commons.io.FileUtils
 import org.apache.commons.io.IOUtils
 import java.io.FileOutputStream
 import java.nio.charset.StandardCharsets
 
 plugins {
-    alias(libs.plugins.cristalix.bundler)
     id("dev.matswuuu.sprukkit.sprukkit-mod-codegen") version "0.0.8"
     id("io.freefair.lombok") version "8.12"
 }
@@ -20,17 +20,21 @@ java {
     }
 }
 
+sprukkitManagement {
+    type = SprukkitExtension.Type.MOD
+}
+
 apply {
     plugin("io.freefair.lombok")
-    plugin("gg.cristalix.bundler")
     plugin("dev.matswuuu.sprukkit.sprukkit-mod-codegen")
 }
 
 project.ext {
-    set("dev-outPath", "${get("dev-path")}/server/mods")
-    set("test-outPath", "${get("test-path")}/server/mods")
-    set("prod-outPath", "${get("prod-path")}/server/mods")
-    set("no-wipe-outPath", "${get("no-wipe-path")}/server/mods")
+    set("project-path", "/server")
+    set("dev-outPath", "${get("dev-path")}/${get("project-path")}/mods")
+    set("test-outPath", "${get("test-path")}/${get("project-path")}/mods")
+    set("prod-outPath", "${get("prod-path")}/${get("project-path")}/mods")
+    set("no-wipe-outPath", "${get("no-wipe-path")}/${get("project-path")}/mods")
     set("fileName", "${rootProject.name}-mod-bundle-${version}.jar")
 }
 
@@ -112,7 +116,7 @@ tasks {
         dependsOn(":beeswarm-constants:jar")
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-        from(configurations.getByName("runtimeClasspath").map {
+        from(configurations.runtimeClasspath.get().map {
             if (it.isDirectory) it else zipTree(it)
         })
     }

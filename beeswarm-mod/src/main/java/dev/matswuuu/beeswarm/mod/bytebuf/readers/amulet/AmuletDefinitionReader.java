@@ -6,8 +6,6 @@ import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
-import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
-import dev.xdark.clientapi.item.Item;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

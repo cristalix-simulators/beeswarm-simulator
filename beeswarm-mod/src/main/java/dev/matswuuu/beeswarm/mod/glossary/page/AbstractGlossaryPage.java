@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.mod.glossary.page;
 
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.mod.glossary.GlossaryScreen;
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -18,7 +17,6 @@ import ru.cristalix.enginex.util.math.V3;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.function.Supplier;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)

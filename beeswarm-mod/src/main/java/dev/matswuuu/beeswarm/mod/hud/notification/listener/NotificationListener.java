@@ -12,10 +12,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.util.color.Palette;
-
-import java.util.Collection;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

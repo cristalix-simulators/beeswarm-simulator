@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.beeswarm.mod.utils.RandomUtils;
 import dev.matswuuu.beeswarm.util.V3;
 import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;

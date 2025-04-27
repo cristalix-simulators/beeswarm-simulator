@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.booster.handler.stat;
 
-import dev.matswuuu.beeswarm.booster.Booster;
 import dev.matswuuu.beeswarm.booster.StatBooster;
 import dev.matswuuu.beeswarm.booster.handler.BoosterHandler;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
@@ -11,9 +10,7 @@ import lombok.experimental.FieldDefaults;
 import ru.cristalix.wada.Wada;
 
 import java.util.Collection;
-import java.util.List;
 import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
 
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 @RequiredArgsConstructor

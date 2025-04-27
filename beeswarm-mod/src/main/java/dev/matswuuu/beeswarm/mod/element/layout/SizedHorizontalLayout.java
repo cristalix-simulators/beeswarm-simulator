@@ -4,10 +4,8 @@ import lombok.AccessLevel;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.element.HorizontalLayout;
-import ru.cristalix.enginex.element.VerticalLayout;
 import ru.cristalix.enginex.util.math.V3;
 
 @Accessors(chain = true)

@@ -12,7 +12,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.command.CommandSender;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.commands.AlertCommand;
 
 import java.time.Duration;
 

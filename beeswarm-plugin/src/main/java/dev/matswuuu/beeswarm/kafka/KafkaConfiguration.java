@@ -23,7 +23,7 @@ public class KafkaConfiguration {
     @Bean
     public KafkaMessageListenerContainer<String, Object> kafkaMessageListenerContainer(
             ConsumerFactory<String, Object> consumerFactory) {
-        var containerProperties = new ContainerProperties("replies");
+        var containerProperties = new ContainerProperties(Topics.REPLIES);
         return new KafkaMessageListenerContainer<>(consumerFactory, containerProperties);
     }
 

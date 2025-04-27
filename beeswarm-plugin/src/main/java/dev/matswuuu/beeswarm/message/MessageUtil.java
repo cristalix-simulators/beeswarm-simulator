@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.message;
 
-import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;

@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.mod.service.entity;
 import dev.matswuuu.beeswarm.NBTKey;
 import dev.matswuuu.beeswarm.mod.data.entity.ClientEntity;
 import dev.matswuuu.beeswarm.mod.data.entity.Restorable;
-import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
 import dev.matswuuu.beeswarm.mod.entity.AbstractEntity;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityChangeWorldEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
@@ -18,10 +17,8 @@ import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.entity.EntityDespawn;
 import lombok.AccessLevel;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 

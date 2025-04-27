@@ -15,8 +15,6 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityTargetEvent;
 
-import java.util.Arrays;
-
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public class EntityEnemyMob extends EntityMonster {
 

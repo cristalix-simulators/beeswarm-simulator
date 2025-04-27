@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.item.eqipable.sprinkler.Sprinkler;
 import dev.matswuuu.beeswarm.item.eqipable.sprinkler.SprinklerService;
 import dev.matswuuu.beeswarm.user.data.Equipment;
-import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

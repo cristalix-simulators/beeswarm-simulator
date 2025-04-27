@@ -7,7 +7,6 @@ import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.math.V3;
 import dev.xdark.clientapi.entity.Entity;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

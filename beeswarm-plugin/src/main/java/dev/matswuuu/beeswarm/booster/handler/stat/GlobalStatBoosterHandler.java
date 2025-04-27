@@ -8,21 +8,16 @@ import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
-import org.bukkit.entity.Entity;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.i18n.I18n;
-import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.core.tab.ITabService;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.util.Color;
 import ru.cristalix.wada.util.WadaUtil;
 
 import java.util.Collection;
-import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import java.util.stream.Collectors;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

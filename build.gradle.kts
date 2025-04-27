@@ -35,7 +35,8 @@ allprojects {
         hosts = setOf(
             Remote("dev", "star.dedi.c7x.dev"),
             Remote("test", "star.dedi.c7x.dev"),
-            Remote("prod", "new2b2t.dedi.c7x.dev")
+            Remote("prod", "new2b2t.dedi.c7x.dev"),
+            Remote("no-wipe", "new2b2t.dedi.c7x.dev")
         )
     }
 
@@ -54,5 +55,21 @@ allprojects {
     dependencies {
         compileOnly(rootProject.libs.lombok)
         annotationProcessor(rootProject.libs.lombok)
+    }
+
+    afterEvaluate {
+        tasks {
+            withType(UploadJarTask::class.java).configureEach {
+                remotePath = ext.get("${remoteName.get()}-outPath") as String
+            }
+            withType(UploadDependenciesTask::class.java).configureEach {
+                remotePath = "${ext.get("${remoteName.get()}-path")}/${ext.get("project-path")}/libs"
+                exclude = setOf(
+                    "log4j-slf4j2-impl", // Prefer logback
+                    "snakeyaml", // Paper uses older version
+                    "paper", // Avoid duplication
+                )
+            }
+        }
     }
 }

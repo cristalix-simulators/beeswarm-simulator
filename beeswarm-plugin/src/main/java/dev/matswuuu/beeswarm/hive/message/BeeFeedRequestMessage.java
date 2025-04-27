@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.hive.message;
 
 import dev.matswuuu.sprukkit.message.Message;
-import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

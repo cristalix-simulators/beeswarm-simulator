@@ -2,13 +2,15 @@ package dev.matswuuu.beeswarm.item;
 
 import dev.matswuuu.beeswarm.stat.Stative;
 import dev.matswuuu.beeswarm.user.data.Equipment;
+import lombok.AccessLevel;
 import lombok.Builder;
+import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
-import lombok.extern.jackson.Jacksonized;
 
 import java.util.Map;
 
 @SuperBuilder
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public abstract class EquipableItem extends AbstractItem implements Equipable, Stative {
 
     @Builder.Default

@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.stat.data;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.stat.StatName;
 import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
 import lombok.Getter;

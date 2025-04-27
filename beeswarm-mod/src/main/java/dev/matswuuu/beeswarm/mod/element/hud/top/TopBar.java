@@ -1,18 +1,13 @@
 package dev.matswuuu.beeswarm.mod.element.hud.top;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.mod.element.layout.SizedHorizontalLayout;
-import dev.matswuuu.beeswarm.mod.element.layout.SizedVerticalLayout;
 import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
-import dev.matswuuu.sprukkit.mod.service.logger.LoggingService;
-import dev.xdark.clientapi.event.lifecycle.GameTickPre;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-import lombok.var;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
@@ -24,9 +19,6 @@ import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.MathUtil;
 import ru.cristalix.enginex.util.math.V3;
-
-import java.text.DecimalFormat;
-import java.util.regex.Pattern;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

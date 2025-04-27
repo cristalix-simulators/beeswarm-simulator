@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.entity.mob.celebration.easter;
 
 import dev.matswuuu.beeswarm.NBTKey;
 import dev.matswuuu.beeswarm.effect.container.EffectContainer;
-import dev.matswuuu.beeswarm.effect.container.StackableEffectContainer;
 import dev.matswuuu.beeswarm.entity.mob.AbstractMob;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -14,7 +13,6 @@ import net.minecraft.server.v1_12_R1.EntityRabbit;
 import org.bukkit.Location;
 import org.bukkit.entity.Rabbit;
 
-import java.util.Map;
 import java.util.UUID;
 
 @SuperBuilder

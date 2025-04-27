@@ -1,9 +1,6 @@
 package dev.matswuuu.beeswarm.service.mob.event;
 
 import dev.matswuuu.beeswarm.configuration.mob.event.RogueViciousBeeProperties;
-import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.RogueViciousBee;
-import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.spike.SmallSpikeToken;
-import dev.matswuuu.beeswarm.entity.token.TokenService;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -11,8 +8,6 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Nullable;
-import java.util.Collection;
-import java.util.Set;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

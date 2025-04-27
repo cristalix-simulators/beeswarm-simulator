@@ -10,10 +10,8 @@ import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.CoreApi;
 import ru.cristalix.core.coupons.ICouponsService;
 import ru.cristalix.core.invoice.IInvoiceService;
-import ru.cristalix.core.network.packages.CouponsDataPackage;
 
 import java.util.HashMap;
 import java.util.List;

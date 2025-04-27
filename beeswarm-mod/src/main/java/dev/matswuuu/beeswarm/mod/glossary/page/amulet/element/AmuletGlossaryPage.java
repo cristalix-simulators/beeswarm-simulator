@@ -10,8 +10,6 @@ import dev.matswuuu.beeswarm.mod.utils.Palette2;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
-import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
-import dev.xdark.clientapi.item.Item;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;

@@ -1,7 +1,5 @@
 package dev.matswuuu.beeswarm.glossary.provider;
 
-import dev.matswuuu.beeswarm.amulet.service.AmuletService;
-import dev.matswuuu.beeswarm.bee.configuration.BeeType;
 import dev.matswuuu.beeswarm.bee.service.BeeService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -10,8 +8,6 @@ import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
-import java.util.stream.Collectors;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

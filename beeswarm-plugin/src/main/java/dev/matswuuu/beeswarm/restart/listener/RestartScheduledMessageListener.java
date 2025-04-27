@@ -8,7 +8,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.Wada;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

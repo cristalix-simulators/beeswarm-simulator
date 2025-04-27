@@ -13,7 +13,6 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.element.HorizontalLayout;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

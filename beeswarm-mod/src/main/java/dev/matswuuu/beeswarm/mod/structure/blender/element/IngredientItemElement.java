@@ -1,25 +1,18 @@
 package dev.matswuuu.beeswarm.mod.structure.blender.element;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
 import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import lombok.var;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.Button;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.element.Text;
-import ru.cristalix.enginex.event.tick.PreRenderEvent;
-import ru.cristalix.enginex.gl.GLUtils;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
-
-import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class IngredientItemElement extends Button {

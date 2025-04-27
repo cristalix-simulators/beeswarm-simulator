@@ -6,7 +6,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import org.bukkit.Location;
 import ru.cristalix.wada.module.marker.WorldMarker;
 import ru.cristalix.wada.module.npc.Npc;
 import ru.cristalix.wada.module.patharrows.PathArrow;

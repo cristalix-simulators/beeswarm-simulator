@@ -10,7 +10,6 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

@@ -6,7 +6,6 @@ import lombok.var;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.animation.simple.SimpleAnimation;
-import ru.cristalix.enginex.element.GuiScreenResize;
 import ru.cristalix.enginex.element.VerticalLayout;
 import ru.cristalix.enginex.event.element.ProgressBarUpdateEvent;
 import ru.cristalix.enginex.renderer.contexts.Overlay;

@@ -6,11 +6,9 @@ sprukkit = "0.0.8"
 wada = "3.9.2"
 cristalix-commons = "1.4.9"
 cristalix-bundler = "6.0.6"
-ssh = "2.11.2"
 jgrapht = "1.5.2"
 
 [plugins]
-ssh = { id = "org.hidetake.ssh", version.ref = "ssh" }
 spring-boot = { id = "org.springframework.boot", version.ref = "spring" }
 spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "spring-dependency-management" }
 cristalix-bundler = { id = "gg.cristalix.bundler", version.ref="cristalix-bundler"}

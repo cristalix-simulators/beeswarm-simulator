@@ -1,11 +1,9 @@
 package dev.matswuuu.beeswarm.glossary.message;
 
 import dev.matswuuu.sprukkit.message.Message;
-import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
 

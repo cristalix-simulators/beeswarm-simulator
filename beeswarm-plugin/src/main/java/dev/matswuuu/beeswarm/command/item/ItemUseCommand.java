@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.command.item;
 
 import dev.matswuuu.beeswarm.command.completer.item.ItemCompleter;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
-import dev.matswuuu.beeswarm.item.Equipable;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.command.annotations.Command;

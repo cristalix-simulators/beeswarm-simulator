@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.world;
 
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;

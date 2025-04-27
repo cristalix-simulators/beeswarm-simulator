@@ -5,18 +5,10 @@ import dev.matswuuu.beeswarm.mod.utils.ScreenAnimationUtil;
 import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.TextureManager;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.animation.AnimationClip;
 import ru.cristalix.enginex.animation.EasingFunc;
-import ru.cristalix.enginex.animation.simple.SimpleAnimation;
-import ru.cristalix.enginex.animation.simple.SimpleAnimationBuilder;
-import ru.cristalix.enginex.element.AbstractCarvedRectangle;
 import ru.cristalix.enginex.element.AbstractElement;
-import ru.cristalix.enginex.element.Image;
-import ru.cristalix.enginex.element.VerticalLayout;
-import ru.cristalix.enginex.renderer.contexts.Overlay;
-import ru.cristalix.enginex.util.math.V3;
 
 @SuppressWarnings({"rawtypes", "unchecked"})
 public class ShopScreen<T extends AbstractElement<?>> extends AnimatedGuiScreen<T> {

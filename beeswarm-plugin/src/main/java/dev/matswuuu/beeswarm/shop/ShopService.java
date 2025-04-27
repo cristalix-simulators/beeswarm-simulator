@@ -71,8 +71,7 @@ public class ShopService {
     public void onUserBuyItem(@Sender User user, String shopName,
                               String itemName, long amount) {
         var shop = getShop(shopName);
-        var basicAmount = shop.getItem(itemName).getBasicAmount();
-        if (amount < basicAmount) {
+        if (amount < 1) {
             log.warn("Tried to buy lower amount than possible. Probably cheater {}", user.getId());
             return;
         }
@@ -142,8 +141,8 @@ public class ShopService {
         if (itemData.getLimit() != -1)
             user.getLimitedItemsPurchased().merge(itemName, amount, Long::sum);
 
-        user.setHoney(user.getHoney() - (double) (itemData.getHoneyPrice() * amount) / basicAmount);
-        userRepository.changeItemAmount(user, itemData.getItemPrice(), -1 * amount / basicAmount);
+        user.setHoney(user.getHoney() - (double) (itemData.getHoneyPrice() * amount) * basicAmount);
+        userRepository.changeItemAmount(user, itemData.getItemPrice(), -1 * amount * basicAmount);
         var purchasedItem = userRepository.changeItemAmount(user, itemName, amount);
 
         MessageUtil.sendMessage(user, I18N.BEESWARM_SUCCESS);

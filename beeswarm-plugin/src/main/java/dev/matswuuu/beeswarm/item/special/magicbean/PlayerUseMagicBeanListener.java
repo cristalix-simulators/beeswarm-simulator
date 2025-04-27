@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.sprout.SproutService;
 import dev.matswuuu.beeswarm.message.MessageUtil;
-import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;

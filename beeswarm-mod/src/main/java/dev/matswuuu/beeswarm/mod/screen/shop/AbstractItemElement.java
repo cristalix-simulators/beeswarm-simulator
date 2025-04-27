@@ -2,13 +2,10 @@ package dev.matswuuu.beeswarm.mod.screen.shop;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.mod.element.CarvedRectangleBuilder;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.SuperBuilder;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.AbstractCarvedRectangle;
 import ru.cristalix.enginex.element.Button;
 import ru.cristalix.enginex.element.HorizontalLayout;
@@ -19,11 +16,9 @@ import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 import ru.cristalix.i18n.I18n;
 
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 @Accessors(chain = true)
 @Setter

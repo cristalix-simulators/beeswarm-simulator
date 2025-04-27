@@ -19,8 +19,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
-import ru.cristalix.enginex.element.Image;
-import ru.cristalix.enginex.util.math.V3;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

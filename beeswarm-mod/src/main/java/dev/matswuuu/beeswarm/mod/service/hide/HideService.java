@@ -5,9 +5,7 @@ import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.xdark.clientapi.entity.AbstractClientPlayer;
 import dev.xdark.clientapi.entity.EntityPlayer;
-import dev.xdark.clientapi.entity.EntityPlayerSP;
 import dev.xdark.clientapi.event.render.EntityRender;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -18,7 +16,6 @@ import ru.cristalix.enginex.Enginex;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Objects;
-import java.util.UUID;
 
 @Component
 @Getter

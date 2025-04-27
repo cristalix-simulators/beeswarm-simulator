@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.item.eqipable.armor;
 
 import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
-import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import org.springframework.stereotype.Component;
 

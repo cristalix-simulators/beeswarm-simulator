@@ -4,11 +4,9 @@ import dev.matswuuu.beeswarm.entity.BedrockEntity;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.AreaMob;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
-import org.bukkit.block.Bed;
 
 @Jacksonized
 @SuperBuilder

@@ -2,21 +2,14 @@ package dev.matswuuu.beeswarm.mod.element.carved.button;
 
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.mod.event.element.donate.DonateConfirmEvent;
-import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
 import lombok.AccessLevel;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.CarvedRectangle;
-import ru.cristalix.enginex.element.GuiModal;
 import ru.cristalix.enginex.element.MaterialButton;
 import ru.cristalix.enginex.event.element.ButtonLeftActionEvent;
-import ru.cristalix.enginex.event.input.MouseLeftClickEvent;
-import ru.cristalix.enginex.json.annotation.EnginexJsonVar;
-import ru.cristalix.enginex.test.mod.DebugScreen;
-import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.math.V3;
 
 @Accessors(chain = true)

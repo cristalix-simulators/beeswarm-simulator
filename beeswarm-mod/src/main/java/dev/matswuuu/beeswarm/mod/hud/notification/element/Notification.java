@@ -5,7 +5,6 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-import lombok.var;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.Container;
 import ru.cristalix.enginex.element.ProgressBar;
@@ -13,9 +12,7 @@ import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.element.VerticalLayout;
 import ru.cristalix.enginex.event.element.LayoutRescaleEvent;
 import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.C7xColor;
 import ru.cristalix.enginex.util.color.Color;
-import ru.cristalix.enginex.util.color.ColorUtil;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 

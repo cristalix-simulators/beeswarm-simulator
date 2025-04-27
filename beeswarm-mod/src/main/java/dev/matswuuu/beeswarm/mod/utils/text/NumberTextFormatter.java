@@ -1,13 +1,11 @@
 package dev.matswuuu.beeswarm.mod.utils.text;
 
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
-import dev.matswuuu.sprukkit.mod.service.logger.LoggingService;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
-import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.util.text.TextFormatter;
 
 import java.text.DecimalFormat;

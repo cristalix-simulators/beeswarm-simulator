@@ -6,7 +6,6 @@ import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
 import dev.xdark.clientapi.item.Item;
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.Value;
-import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.Enginex;
 

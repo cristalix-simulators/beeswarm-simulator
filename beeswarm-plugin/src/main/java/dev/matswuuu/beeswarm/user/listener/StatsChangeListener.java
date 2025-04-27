@@ -1,7 +1,5 @@
 package dev.matswuuu.beeswarm.user.listener;
 
-import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
-import org.bukkit.event.EventPriority;
 import org.springframework.stereotype.Component;
 
 @Component

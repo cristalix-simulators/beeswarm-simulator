@@ -8,7 +8,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.event.tick.PreRenderEvent;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;

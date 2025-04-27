@@ -2,9 +2,9 @@ package dev.matswuuu.beeswarm.shop.configurer;
 
 import dev.matswuuu.beeswarm.shop.configuration.npc.NpcShop;
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
-import dev.matswuuu.sprukkit.data.wada.npc.DefaultSprukkitNPC;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.service.wada.npc.FlexibleNpcService;
+import dev.matswuuu.sprukkit.wada.npc.DefaultSprukkitNPC;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

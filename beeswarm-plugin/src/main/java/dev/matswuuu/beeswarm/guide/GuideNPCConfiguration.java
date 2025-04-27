@@ -18,7 +18,6 @@ import ru.cristalix.wada.module.marker.WorldMarker;
 import ru.cristalix.wada.module.patharrows.PathArrow;
 import ru.cristalix.wada.util.Color;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @DependsOn({"stringToLocationConverter", "wada"})

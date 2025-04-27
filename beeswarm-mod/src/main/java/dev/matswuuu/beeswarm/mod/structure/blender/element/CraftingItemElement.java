@@ -2,8 +2,6 @@ package dev.matswuuu.beeswarm.mod.structure.blender.element;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
-import lombok.AccessLevel;
-import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.Enginex;

@@ -1,12 +1,10 @@
 package dev.matswuuu.beeswarm.mod.screen.shop.element.single;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.mod.element.shop.ItemElement;
 import dev.matswuuu.beeswarm.mod.screen.shop.configuration.ClientTicketShop;
 import dev.matswuuu.beeswarm.mod.screen.shop.small.SingleItemElement;
 import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
-import dev.matswuuu.beeswarm.shop.configuration.TicketShop;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;

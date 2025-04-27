@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.listener.guide.click;
 
 import dev.matswuuu.beeswarm.event.user.guide.UserClickGuideNPCEvent;
-import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import org.springframework.stereotype.Component;
 

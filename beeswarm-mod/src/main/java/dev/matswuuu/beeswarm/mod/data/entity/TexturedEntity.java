@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.mod.data.entity;
 import dev.matswuuu.beeswarm.NBTKey;
 import dev.matswuuu.beeswarm.mod.element.entity.enemy.InfoTag;
 import dev.xdark.clientapi.entity.Entity;
-import dev.xdark.clientapi.entity.EntityLivingBase;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.AccessLevel;
@@ -11,11 +10,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.event.tick.PreRenderEvent;
-import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
-import ru.cristalix.enginex.util.math.V3;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

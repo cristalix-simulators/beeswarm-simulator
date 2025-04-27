@@ -8,10 +8,7 @@ import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import lombok.val;
-import org.lwjgl.util.glu.GLU;
-import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.event.HoverEvent;
 import ru.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import ru.cristalix.enginex.event.element.LayoutRescaleEvent;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
@@ -20,7 +17,6 @@ import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
-import ru.cristalix.i18n.I18n;
 
 import java.util.ArrayList;
 import java.util.List;

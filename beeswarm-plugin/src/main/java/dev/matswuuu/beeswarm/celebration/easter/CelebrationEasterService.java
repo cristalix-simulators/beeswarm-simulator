@@ -15,7 +15,6 @@ import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.datasync.EntityScaleData;
 import ru.cristalix.core.i18n.I18n;
-import ru.cristalix.core.util.UtilV3;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.util.Color;
 

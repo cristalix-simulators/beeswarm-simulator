@@ -1,16 +1,9 @@
 package dev.matswuuu.beeswarm.entity.mob.celebration.easter;
 
-import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.entity.pathfinder.PathfinderGoalRandomMovement;
-import dev.matswuuu.sprukkit.util.PlayerUtil;
 import dev.matswuuu.sprukkit.util.WorldUtil;
-import lombok.AccessLevel;
-import lombok.experimental.FieldDefaults;
 import net.minecraft.server.v1_12_R1.*;
 import org.bukkit.Location;
-import org.bukkit.craftbukkit.v1_12_R1.event.CraftEventFactory;
-import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityTargetEvent;
 
 public class EntityEasterBunny extends EntityRabbit {
 

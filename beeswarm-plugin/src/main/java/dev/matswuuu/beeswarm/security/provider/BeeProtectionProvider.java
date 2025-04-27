@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.security.provider;
 import dev.matswuuu.beeswarm.security.BeeProtected;
 import dev.matswuuu.beeswarm.security.ProtectionResult;
 import dev.matswuuu.beeswarm.user.data.User;
-import org.springframework.context.event.GenericApplicationListener;
 import org.springframework.stereotype.Component;
 
 @Component

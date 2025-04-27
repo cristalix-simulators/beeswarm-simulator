@@ -6,7 +6,6 @@ import dev.xdark.clientapi.entity.EntityPlayer;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.model.WorldBedrockModel;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;

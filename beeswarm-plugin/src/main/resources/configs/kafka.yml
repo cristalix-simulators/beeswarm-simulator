@@ -1,5 +1,10 @@
 spring:
   kafka:
+    topics:
+      - "beeswarm-replies"
+      - "beeswarm-booster"
+      - "beeswarm-chat"
+      - "beeswarm-restart"
     bootstrap-servers: "localhost:9092"
     consumer:
       group-id: "${REALM_TYPE}-${REALM_ID}-group"

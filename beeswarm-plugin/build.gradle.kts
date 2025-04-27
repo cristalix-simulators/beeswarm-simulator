@@ -1,3 +1,5 @@
+import dev.matswuuu.sprukkit.extension.SprukkitExtension
+
 plugins {
     alias(libs.plugins.spring.boot)
     alias(libs.plugins.spring.dependency.management)
@@ -8,12 +10,17 @@ java {
     sourceCompatibility = JavaVersion.VERSION_21
 }
 
-project.ext {
-    set("dev-outPath", "${get("dev-path")}/server/plugins")
-    set("test-outPath", "${get("test-path")}/server/plugins")
-    set("prod-outPath", "${get("prod-path")}/server/plugins")
-    set("no-wipe-outPath", "${get("no-wipe-path")}/server/plugins")
+ext {
+    set("project-path", "/server")
+    set("dev-outPath", "${get("dev-path")}/${get("project-path")}/plugins")
+    set("test-outPath", "${get("test-path")}/${get("project-path")}/plugins")
+    set("prod-outPath", "${get("prod-path")}/${get("project-path")}/plugins")
+    set("no-wipe-outPath", "${get("no-wipe-path")}/${get("project-path")}/plugins")
     set("fileName", "${rootProject.name}-plugin-${version}.jar")
+}
+
+sprukkitManagement {
+    type = SprukkitExtension.Type.PLUGIN
 }
 
 dependencies {

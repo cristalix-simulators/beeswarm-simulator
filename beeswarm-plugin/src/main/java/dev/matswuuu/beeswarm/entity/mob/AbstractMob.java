@@ -5,7 +5,6 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.NBTKey;
 import dev.matswuuu.beeswarm.entity.WorldEntity;
 import dev.matswuuu.sprukkit.util.WorldUtil;
-import dev.matswuuu.sprukkit.util.boundingbox.BoundingBox;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;

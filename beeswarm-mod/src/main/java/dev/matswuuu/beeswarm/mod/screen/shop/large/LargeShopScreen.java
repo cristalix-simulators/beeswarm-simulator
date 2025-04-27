@@ -248,8 +248,11 @@ public class LargeShopScreen extends ShopScreen<HorizontalLayout> {
     private void closeFull(FullShopItemElement item, double duration) {
         if (item != null) item.clearEventListeners(MouseLeftReleaseEvent.class);
 
-        rootElement.getChildren().forEach(e -> e.setEnabled(true));
-
+        val elements = shop.getPreviewItems();
+        for (val element : elements) {
+            element.setEnabled(selectedType.equals(ALL) || element.getType().equals(selectedType));
+        }
+        
         Animation.play(currentElement, "play", duration, (__, progress) -> {
             if (item != null) item.setScale(1 - progress);
 

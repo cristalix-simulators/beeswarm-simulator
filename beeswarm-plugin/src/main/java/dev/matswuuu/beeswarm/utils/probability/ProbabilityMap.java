@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.utils.probability;
 
 import lombok.AccessLevel;
-import lombok.Getter;
 import lombok.ToString;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;

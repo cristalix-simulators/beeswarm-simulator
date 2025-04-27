@@ -32,6 +32,8 @@ public class TopBarService implements Manager {
     double lastHoney = -1;
     double lastPollen = -1;
 
+    long nextUpdate;
+
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
@@ -48,32 +50,54 @@ public class TopBarService implements Manager {
     public void initialize() {
         Overlay.add(topBar);
 
+        Enginex.getTimerManager().every(3, self -> {
+            lastHoney = honey;
+            lastPollen = pollen;
+        });
         topBar.registerEvent(PreTickEvent.class, event -> {
             updateHoney();
             updatePollen();
         });
     }
 
+    private double getPerSecond(double last, double current) {
+        if (last == -1) return 0;
+
+        val now = System.currentTimeMillis();
+        if (nextUpdate > now) return current - last;
+        if (current > last) {
+            nextUpdate = now + 2_000;
+            return current - last;
+        }
+
+        return 0;
+    }
+
     private void updateHoney() {
-        val text = honey > lastHoney && lastHoney != -1 ?
-                I18n.of(I18N.BEESWARM_OVERLAY_TOP_BAR_HONEY_PER_SECOND, honey, honey - lastHoney) :
+        val perSecond = getPerSecond(lastHoney, honey);
+        val text = perSecond > 0 ?
+                I18n.of(I18N.BEESWARM_OVERLAY_TOP_BAR_HONEY_PER_SECOND, honey, perSecond) :
                 I18n.of(I18N.BEESWARM_OVERLAY_TOP_BAR_HONEY, honey);
+
         topBar.getHoneyText().setValue(text);
-        lastHoney = honey;
     }
 
     private void updatePollen() {
-        val text = pollen > lastPollen && lastPollen != -1 ?
+        val perSecond = getPerSecond(lastPollen, pollen);
+        val text = perSecond > 0 ?
                 I18n.of(I18N.BEESWARM_OVERLAY_TOP_BAR_POLLEN_PER_SECOND, pollen, capacity, pollen - lastPollen) :
                 I18n.of(I18N.BEESWARM_OVERLAY_TOP_BAR_POLLEN, pollen, capacity);
+
         val pollenBar = topBar.getPollenBar()
                 .setProgress(pollen / capacity)
                 .setText(text);
         pollenBar.getBar().setColor(pollen >= capacity ? Palette.RED_LIGHT_62 : Palette.BLUE_LIGHT_62);;
-        lastPollen = pollen;
     }
 
     private void update(AdvancedByteBuf data) {
+        lastHoney = honey;
+        lastPollen = pollen;
+
         honey = data.readDouble();
         pollen = data.readDouble();
         capacity = data.readFloat();

@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.item;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.utils.ItemUtil;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;

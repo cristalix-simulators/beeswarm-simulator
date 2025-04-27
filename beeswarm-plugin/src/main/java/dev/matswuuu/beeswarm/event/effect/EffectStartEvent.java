@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.event.effect;
 
 import dev.matswuuu.beeswarm.effect.Effect;
-import dev.matswuuu.beeswarm.effect.container.EffectContainer;
 import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.stat.Stative;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -11,8 +10,6 @@ import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
-
-import java.util.Map;
 
 @Setter
 @Getter

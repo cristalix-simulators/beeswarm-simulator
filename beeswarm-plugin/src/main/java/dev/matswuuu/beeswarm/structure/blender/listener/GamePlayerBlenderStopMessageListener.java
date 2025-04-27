@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.structure.blender.listener;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.structure.blender.BlenderScreenService;
 import dev.matswuuu.beeswarm.structure.blender.BlenderService;
-import dev.matswuuu.beeswarm.structure.blender.message.BlenderCraftMessage;
 import dev.matswuuu.beeswarm.structure.blender.message.BlenderStopMessage;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.message.listener.MessageListener;

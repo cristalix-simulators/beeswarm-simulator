@@ -1,7 +1,5 @@
 package dev.matswuuu.beeswarm.mod.screen.shop.configuration;
 
-import dev.matswuuu.beeswarm.mod.screen.shop.AbstractItemElement;
-import dev.matswuuu.beeswarm.mod.screen.shop.AbstractShop;
 import dev.matswuuu.beeswarm.mod.screen.shop.small.SingleItemElement;
 import dev.matswuuu.beeswarm.mod.screen.shop.small.SmallShop;
 import dev.matswuuu.beeswarm.shop.configuration.TicketShop;

@@ -1,7 +1,5 @@
 package dev.matswuuu.beeswarm.item.stardust;
 
-import dev.matswuuu.beeswarm.item.AbstractItem;
-import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.item.base.other.OtherItem;
 import lombok.AccessLevel;
 import lombok.Getter;

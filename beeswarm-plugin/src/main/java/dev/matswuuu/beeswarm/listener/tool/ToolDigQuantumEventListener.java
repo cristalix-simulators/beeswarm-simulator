@@ -7,7 +7,6 @@ import org.bukkit.Location;
 import org.bukkit.block.BlockFace;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
 import java.util.HashSet;
 
 @Component

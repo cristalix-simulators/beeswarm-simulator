@@ -13,7 +13,6 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
-import ru.cristalix.core.permissions.PermissionContext;
 import ru.cristalix.wada.Wada;
 
 import java.util.HashMap;

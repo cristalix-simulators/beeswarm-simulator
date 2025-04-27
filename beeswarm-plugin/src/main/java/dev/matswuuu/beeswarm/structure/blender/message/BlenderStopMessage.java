@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.structure.blender.message;
 
 import dev.matswuuu.sprukkit.message.Message;
-import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AccessLevel;
 import lombok.Getter;

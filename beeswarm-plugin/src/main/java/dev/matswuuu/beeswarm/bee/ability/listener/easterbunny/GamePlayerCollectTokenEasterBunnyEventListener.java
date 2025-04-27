@@ -4,16 +4,12 @@ import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.effect.container.EffectContainer;
-import dev.matswuuu.beeswarm.effect.container.StackableEffectContainer;
 import dev.matswuuu.beeswarm.entity.mob.celebration.easter.EasterBunny;
 import dev.matswuuu.beeswarm.event.effect.EffectEndEvent;
 import dev.matswuuu.beeswarm.event.effect.EffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.hive.bee.ability.easterbunny.EasterBunnyAbility;
-import dev.matswuuu.beeswarm.stat.StatName;
-import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
@@ -22,11 +18,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import net.minecraft.server.v1_12_R1.AxisAlignedBB;
 import org.bukkit.entity.EntityType;
-import org.bukkit.entity.Rabbit;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-import java.util.Map;
 import java.util.UUID;
 
 @Component
@@ -53,6 +47,11 @@ public class GamePlayerCollectTokenEasterBunnyEventListener {
 
             var playerId = bunny.getPlayerId();
             var gamePlayer = GamePlayerUtil.getGamePlayer(playerId);
+            if (gamePlayer == null) {
+                entity.die();
+                return true;
+            }
+
             var entities = bunny.getEntity().getWorld().getEntities(
                     entity, bb, v -> v.getUniqueID().equals(playerId));
 

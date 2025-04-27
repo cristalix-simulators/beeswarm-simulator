@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy;
 
-import dev.matswuuu.beeswarm.entity.BedrockEntity;
 import dev.matswuuu.beeswarm.entity.TexturedEntity;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.AreaMob;
 import lombok.AccessLevel;
@@ -8,7 +7,6 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
-import org.bukkit.entity.EntityType;
 
 @Jacksonized
 @SuperBuilder

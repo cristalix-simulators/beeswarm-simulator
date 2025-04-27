@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.shop.configuration.npc;
 
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
 import dev.matswuuu.beeswarm.shop.configuration.product.Product;
-import dev.matswuuu.sprukkit.configuration.wada.npc.FlexibleNpcProperties;
+import dev.matswuuu.sprukkit.wada.npc.configuration.FlexibleNpcProperties;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;

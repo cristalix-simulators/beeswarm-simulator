@@ -6,8 +6,6 @@ import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.entity.EntityPlayer;
-import dev.xdark.clientapi.event.entity.EntityDespawn;
-import dev.xdark.clientapi.event.entity.EntitySpawn;
 import dev.xdark.clientapi.event.lifecycle.GameTickPost;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

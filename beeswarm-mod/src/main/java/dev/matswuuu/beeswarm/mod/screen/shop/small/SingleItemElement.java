@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.mod.element.layout.SizedVerticalLayout;
 import dev.matswuuu.beeswarm.mod.element.shop.ItemElement;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.BuyItemEvent;
 import dev.matswuuu.beeswarm.mod.screen.shop.AbstractItemElement;
-import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
 import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import lombok.*;
 import lombok.experimental.Accessors;
@@ -15,7 +14,6 @@ import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.element.ButtonActionEvent;
 import ru.cristalix.enginex.event.element.InputTextUpdateEvent;
-import ru.cristalix.enginex.event.element.LayoutRescaleEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.math.V3;
@@ -50,8 +48,14 @@ public class SingleItemElement extends AbstractItemElement {
                 .setOrigin(Relative.TOP)
                 .addChild(nameText);
 
+        val basicAmountText = new Text(String.valueOf(basicAmount))
+                .setScale(1.32)
+                .setPos(new V3(-8, -8))
+                .setOriginAndAlign(Relative.BOTTOM_RIGHT);
+        basicAmountText.setEnabled(basicAmount > 1);
         val itemImage = new Image(name)
-                .setSize(new V3(160, 160));
+                .setSize(new V3(160, 160))
+                .addChild(basicAmountText);
 
         val characteristicsLayout = new SizedVerticalLayout()
                 .setMinSize(new V3(340, 0))
@@ -82,12 +86,10 @@ public class SingleItemElement extends AbstractItemElement {
 
             if (selected > total) {
                 amountInput.playFailAnimation();
-                selected = total - total % basicAmount;
-                event.setText(selected == 0 ? "" : String.valueOf(selected));
-            } else if (selected > 0) {
-                selected = Math.max(basicAmount, selected - selected % basicAmount);
-                event.setText(String.valueOf(selected));
+                selected = total;
             }
+
+            event.setText(selected == 0 ? "" : String.valueOf(selected));
 
             updateButton();
         });
@@ -135,7 +137,7 @@ public class SingleItemElement extends AbstractItemElement {
             for (val e : itemLayout.getChildren()) {
                 val itemElement = ((ItemElement) e);
                 val basicPrice = itemPrice.get(itemElement.getItemName());
-                val price = basicPrice * selected / basicAmount;
+                val price = basicPrice * selected;
                 itemElement.updateAmount(price == 0 ? basicPrice : price);
             }
         }

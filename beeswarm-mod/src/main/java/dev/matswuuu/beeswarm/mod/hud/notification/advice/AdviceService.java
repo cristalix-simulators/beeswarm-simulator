@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.mod.hud.notification.advice;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.hud.notification.service.NotificationService;
 import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
-import dev.matswuuu.beeswarm.mod.service.configuration.ConfigurationService;
 import dev.matswuuu.beeswarm.mod.utils.RandomUtils;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;

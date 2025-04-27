@@ -1,11 +1,9 @@
 package dev.matswuuu.beeswarm.structure.blender.listener;
 
-import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.structure.blender.Blender;
 import dev.matswuuu.beeswarm.structure.blender.BlenderScreenService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
