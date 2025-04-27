@@ -5,7 +5,7 @@ sprukkit:
         - key: "amulet-master"
           pointLocation: "amulet-npc"
           name: "beeswarm.npc.amulet-master.localized-name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.0/textures/entity/amulet/amulet-master.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/textures/npc/amulet-master-npc.png"
           lookAtPlayer: true
           equipment:
             OFF_HAND:

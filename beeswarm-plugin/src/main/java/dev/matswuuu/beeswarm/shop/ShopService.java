@@ -107,7 +107,7 @@ public class ShopService {
                 .allMatch(e -> {
                     var name = e.getKey();
                     return userItems.containsKey(name) &&
-                            userItems.get(name).getAmount() >= e.getValue() * amount / itemData.getBasicAmount();
+                            userItems.get(name).getAmount() >= e.getValue() * amount;
                 });
         if (isEnoughItems) {
             return true;
@@ -141,9 +141,9 @@ public class ShopService {
         if (itemData.getLimit() != -1)
             user.getLimitedItemsPurchased().merge(itemName, amount, Long::sum);
 
-        user.setHoney(user.getHoney() - (double) (itemData.getHoneyPrice() * amount) * basicAmount);
-        userRepository.changeItemAmount(user, itemData.getItemPrice(), -1 * amount * basicAmount);
-        var purchasedItem = userRepository.changeItemAmount(user, itemName, amount);
+        user.setHoney(user.getHoney() - (double) (itemData.getHoneyPrice() * amount));
+        userRepository.changeItemAmount(user, itemData.getItemPrice(), -1 * amount);
+        var purchasedItem = userRepository.changeItemAmount(user, itemName, amount * basicAmount);
 
         MessageUtil.sendMessage(user, I18N.BEESWARM_SUCCESS);
         log.info("{} bought {}:{}", user.getId(), itemName, amount);

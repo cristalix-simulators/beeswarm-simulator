@@ -1,7 +1,7 @@
 {
   "beeswarm": {
     "structure": {
-      "find-out-more": "Подробнее",
+      "close": "Закрыть",
       "cooldown": "§cПерезарядка. Осталось: %a",
       "answer": {
         "start": "Начать",

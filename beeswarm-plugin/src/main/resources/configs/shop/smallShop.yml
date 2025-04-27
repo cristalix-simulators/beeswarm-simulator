@@ -56,8 +56,8 @@ shop:
       class: "dev.matswuuu.beeswarm.shop.configuration.npc.NpcShopImpl"
       npcProperties:
         key: "stinger-shop"
-        name: "beeswarm.npc.seller.name"
-        skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+        name: "beeswarm.npc.stinger-shop-npc.localized-name"
+        skin: "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/textures/npc/shop/stinger-shop-npc.png"
         lookAtPlayer: true
         metadata:
           shop: "stinger-shop"
@@ -70,8 +70,8 @@ shop:
       class: "dev.matswuuu.beeswarm.shop.configuration.npc.NpcShopImpl"
       npcProperties:
         key: "magicbeanshop"
-        name: "beeswarm.npc.seller.name"
-        skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+        name: "beeswarm.npc.magic-bean-shop-npc.localized-name"
+        skin: "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/textures/npc/shop/magic-bean-shop-npc.png"
         lookAtPlayer: true
         metadata:
           shop: "magicbeanshop"

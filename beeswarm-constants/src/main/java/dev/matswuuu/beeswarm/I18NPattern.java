@@ -42,7 +42,7 @@ public class I18NPattern {
 
     public final String BEAR_WORLD_LOCALIZED_NAME_PATTERN = "beeswarm.bear.%s.world-localized-name";
 
-    public final String STRUCTURE_NPC_NAME_PATTERN = "beeswarm.structure.%s.npc-name";
+    public final String STRUCTURE_NPC_NAME_PATTERN = "beeswarm.npc.%s-npc.localized-name";
     public final String STRUCTURE_LOCALIZED_NAME_PATTERN = "beeswarm.structure.%s.localized-name";
     public final String STRUCTURE_INFORMATION_PATTERN = "beeswarm.structure.%s.information";
 

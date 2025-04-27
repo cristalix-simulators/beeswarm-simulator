@@ -73,7 +73,7 @@ public class SingleItemElement extends AbstractItemElement {
                 .setFilter(Input.NUMBERS_FILTER)
                 .setLimit(12)
                 .setPlaceHolder(I18N.BEESWARM_ELEMENT_SCREEN_SHOP_SINGLE_AMOUNT)
-                .setText(String.valueOf(basicAmount))
+                .setText(String.valueOf(1))
                 .setSizeX(340 - (10 + 14) * 2)
                 .setColor(new Color("#7E2D00"))
                 .setSelectOutlineColor(new Color("#D69100"))

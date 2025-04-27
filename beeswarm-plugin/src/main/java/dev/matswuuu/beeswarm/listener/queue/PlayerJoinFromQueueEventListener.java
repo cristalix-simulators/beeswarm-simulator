@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.utils.BSSConstants;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.queue.event.PlayerJoinFromQueueEvent;
+import dev.matswuuu.sprukkit.scheduler.SchedulerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -15,6 +16,7 @@ import org.springframework.stereotype.Component;
 public class PlayerJoinFromQueueEventListener {
 
     GameWorldService gameWorldService;
+    SchedulerService schedulerService;
 
     @GenericEventHandler
     public void onEvent(PlayerJoinFromQueueEvent event) {
@@ -23,7 +25,7 @@ public class PlayerJoinFromQueueEventListener {
             var locationKey = transferData.get(BSSConstants.LOCATION_KEY);
             var location = gameWorldService.locationFromUniqueKey(locationKey);
             var player = event.getPlayer();
-            player.teleport(location);
+            schedulerService.runTaskLater(() -> player.teleport(location), 60);
         }
     }
 

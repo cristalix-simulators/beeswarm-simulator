@@ -48,10 +48,12 @@ public class BeeService {
             userBees.add(bee);
         } else {
             var oldBee = userBees.get(index);
-            if (oldBee != null &&
-                    oldBee.getBeeType().rarity() == Bee.Rarity.EVENT) {
-                var eggName = I18NPattern.CERTAIN_EGG_NAME_PATTERN.formatted(oldBee.getBeeType().name());
-                userRepository.changeItemAmount(user, eggName, 1);
+            if (oldBee != null) {
+                var oldRarity = oldBee.getBeeType().rarity();
+                if (oldRarity == Bee.Rarity.EVENT || oldRarity == Bee.Rarity.SECRET) {
+                    var eggName = I18NPattern.CERTAIN_EGG_NAME_PATTERN.formatted(oldBee.getBeeType().name());
+                    userRepository.changeItemAmount(user, eggName, 1);
+                }
             }
 
             userBees.set(index, bee);

@@ -33,28 +33,24 @@ public class StructureService {
     public void createStructures() {
         for (var structure : structures.values()) {
             var name = structure.getName();
+            var id = structure.getId();
             var localizedName = I18NPattern.STRUCTURE_LOCALIZED_NAME_PATTERN.formatted(name);
 
             var dialogueModule = wada.getDialogModule();
-            var informationDialogue = dialogueModule.dialogBuilder()
-                    .title(localizedName)
-                    .focused(true)
-                    .addDialog(I18NPattern.STRUCTURE_INFORMATION_PATTERN.formatted(name))
-                    .build();
-
             var dialogue = dialogueModule.dialogBuilder()
                     .title(localizedName)
                     .focused(true)
                     .delayBeforeAnswer(0)
-                    .addAnswer(I18N.BEESWARM_STRUCTURE_FIND_OUT_MORE, informationDialogue::send)
+                    .addDialog(I18NPattern.STRUCTURE_INFORMATION_PATTERN.formatted(name))
                     .addAnswer(structure.getAnswer(), p -> playerPressStructure(p, structure))
+                    .addAnswer(I18N.BEESWARM_STRUCTURE_CLOSE, dialogueModule::closeDialog)
                     .build();
 
             var npcModule = wada.getFlexibleNPCManager();
             var npc = npcModule.npcBuilder()
-                    .name(I18NPattern.STRUCTURE_NPC_NAME_PATTERN.formatted(name))
+                    .name(I18NPattern.STRUCTURE_NPC_NAME_PATTERN.formatted(id))
                     .location(structure.getLocation().clone().add(0.5, 0, 0.5))
-                    .skinFromUrl(Utils.getPngStorageUrl("entity/other/structure-skin"))
+                    .skinFromUrl(Utils.getPngStorageUrl("npc/structure/" + id + "-npc"))
                     .onPlayerRightClick(dialogue::send)
                     .build();
             npcModule.addNpc(npc);
