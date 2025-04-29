@@ -13,7 +13,7 @@ import ru.cristalix.core.network.ISocketClient;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class ChatListener {
+public class CChatListener {
 
     ISocketClient socketClient;
     String socketNamespace;

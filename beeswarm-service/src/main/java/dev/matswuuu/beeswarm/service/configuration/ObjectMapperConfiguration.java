@@ -17,11 +17,6 @@ public class ObjectMapperConfiguration {
     @Bean
     public ObjectMapper objectMapper(JsonComponentModule jsonComponentModule) {
         var objectMapper = new ObjectMapper();
-//        objectMapper.activateDefaultTyping(
-//                objectMapper.getPolymorphicTypeValidator(),
-//                ObjectMapper.DefaultTyping.NON_FINAL,
-//                JsonTypeInfo.As.PROPERTY
-//        );
         return objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
                 .registerModule(jsonComponentModule)
                 .registerModule(new ParameterNamesModule(JsonCreator.Mode.PROPERTIES))
