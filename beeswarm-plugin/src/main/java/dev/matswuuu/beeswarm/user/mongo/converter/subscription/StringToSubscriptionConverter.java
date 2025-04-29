@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.user.mongo.converter.subscription;
 
-import dev.matswuuu.beeswarm.invoice.subscription.Subscription;
+import dev.matswuuu.beeswarm.donate.subscription.Subscription;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.data.convert.ReadingConverter;

@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.restart;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.message.MessageUtil;
+import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.restart.message.RestartMessage;
 import dev.matswuuu.beeswarm.util.Topics;
 import dev.matswuuu.sprukkit.util.I18n;

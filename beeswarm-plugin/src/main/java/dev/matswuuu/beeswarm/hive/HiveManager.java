@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeHiveHandler;
-import dev.matswuuu.beeswarm.message.MessageUtil;
+import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerQuitEvent;

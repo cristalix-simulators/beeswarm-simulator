@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.handler.reward;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
+import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.beeswarm.reward.Reward;
 import dev.matswuuu.beeswarm.reward.RewardType;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;

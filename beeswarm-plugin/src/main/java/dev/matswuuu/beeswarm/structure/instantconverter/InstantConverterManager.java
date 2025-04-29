@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.hive.PollenConversionService;
 import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.user.UserRepository;
-import dev.matswuuu.beeswarm.message.MessageUtil;
+import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

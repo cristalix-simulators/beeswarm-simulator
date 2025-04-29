@@ -48,8 +48,7 @@ public class GlossaryScreen extends BindGuiScreen<Image> {
         rootElement = new Image("book")
                 .setSize(new V3(1058, 560))
                 .setOriginAndAlign(Relative.CENTER)
-//                .addChild(markLayout)
-        ;
+                .addChild(markLayout);
         addChild(rootElement);
     }
 

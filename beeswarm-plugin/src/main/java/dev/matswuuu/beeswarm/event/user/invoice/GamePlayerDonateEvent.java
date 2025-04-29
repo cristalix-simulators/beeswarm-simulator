@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.event.user.invoice;
 
-import dev.matswuuu.beeswarm.invoice.InvoiceElement;
+import dev.matswuuu.beeswarm.donate.InvoiceElement;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerEvent;
 import lombok.AccessLevel;

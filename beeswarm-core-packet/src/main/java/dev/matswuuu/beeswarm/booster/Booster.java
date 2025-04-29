@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.booster;
 import dev.matswuuu.beeswarm.I18NPattern;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.Value;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -23,7 +24,6 @@ public class Booster {
     Type type;
     UUID buyer;
     Set<UUID> thxPlayers = new HashSet<>();
-    Element element;
 
     @NonFinal
     long startTime; // 0 if scheduled
@@ -51,26 +51,14 @@ public class Booster {
         this.endTime += extendTime;
     }
 
+    @Getter
+    @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+    @RequiredArgsConstructor
     public enum Type {
-        LOCAL,
-        GLOBAL
-    }
+        LOCAL("#18D4D4"),
+        GLOBAL("#4A8CEC");
 
-    @Value
-    public static class Element {
-
-        String textBoost;
-        String dependDescription;
-        String iconEmoji;
         String color;
-
-        public Element(String boosterName, String iconEmoji, String color) {
-            this.textBoost = String.format(I18NPattern.BOOSTER_LOCALIZED_NAME_PATTERN, boosterName);
-            this.dependDescription = String.format(I18NPattern.BOOSTER_LOCALIZED_NAME_PATTERN, boosterName);
-            this.iconEmoji = iconEmoji;
-            this.color = color;
-        }
-
     }
 
 }

@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.field.configuration.FieldProperties;
 import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.field.flower.InfinitiveFlowerBlock;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.message.MessageUtil;
+import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.LocationKey;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;

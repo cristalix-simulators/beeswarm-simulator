@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.hive.listener;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
 import dev.matswuuu.beeswarm.guide.GuideService;
-import dev.matswuuu.beeswarm.packet.hive.slot.item.GamePlayerHiveSlotItemUseMessage;
+import dev.matswuuu.beeswarm.message.item.GamePlayerHiveSlotItemUseMessage;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.message.listener.MessageListener;
 import lombok.AccessLevel;

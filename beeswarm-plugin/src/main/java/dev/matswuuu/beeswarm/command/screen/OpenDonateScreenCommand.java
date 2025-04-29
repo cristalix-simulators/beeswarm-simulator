@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.command.screen;
 
-import dev.matswuuu.beeswarm.invoice.InvoiceManager;
+import dev.matswuuu.beeswarm.donate.InvoiceManager;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.command.annotations.Command;
 import dev.matswuuu.sprukkit.command.annotations.CommandHandler;

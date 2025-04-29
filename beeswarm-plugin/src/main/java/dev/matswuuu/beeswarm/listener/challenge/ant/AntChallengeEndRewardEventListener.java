@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.listener.challenge.ant;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.challenge.ant.AntChallengeEndEvent;
-import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
+import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.beeswarm.service.reward.RewardService;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeConfiguration;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;

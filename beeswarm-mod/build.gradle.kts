@@ -1,15 +1,9 @@
-import com.google.gson.GsonBuilder
-import com.google.gson.JsonArray
-import com.google.gson.JsonObject
 import dev.matswuuu.sprukkit.extension.SprukkitExtension
-import org.apache.commons.io.FileUtils
-import org.apache.commons.io.IOUtils
-import java.io.FileOutputStream
-import java.nio.charset.StandardCharsets
 
 plugins {
     id("dev.matswuuu.sprukkit.sprukkit-mod-codegen") version "0.0.8"
     id("io.freefair.lombok") version "8.12"
+    alias(libs.plugins.cristalix.bundler)
 }
 
 java {
@@ -25,8 +19,9 @@ sprukkitManagement {
 }
 
 apply {
-    plugin("io.freefair.lombok")
     plugin("dev.matswuuu.sprukkit.sprukkit-mod-codegen")
+    plugin("io.freefair.lombok")
+    plugin("gg.cristalix.bundler")
 }
 
 project.ext {
@@ -43,60 +38,8 @@ dependencies {
     implementation(libs.sprukkit.mod)
     implementation(libs.sprukkit.mod.addons)
 
-    implementation("ru.cristalix:enginex:4.11.13")
+    implementation("ru.cristalix:enginex:4.11.29")
 }
-
-val exclude = mutableSetOf(
-    "resources/textures/blocks",
-    "resources/textures/hiveslot",
-    "resources/model/lawnmower",
-    "resources/model/amulet",
-    "resources/model/spike",
-    "resources/model/item/tool/clippers/clippers.png",
-    "resources/model/item/tool/rake/rake.png",
-    "resources/model/item/tool/scissors/scissors.json",
-    "resources/model/item/tool/vacuum/vacuum.png"
-)
-
-fun generateResourcesConfig() {
-    val assetsDir = File(projectDir.parent, "resources")
-    if (!assetsDir.exists()) return
-
-    val files = FileUtils.listFiles(assetsDir, arrayOf("png", "ogg"), true)
-    val storagePath = "https://storage.c7x.dev/matswuuu/beeswarm/v$version"
-    val gson = GsonBuilder().setPrettyPrinting().create()
-    val outJson = JsonArray()
-
-    files.forEach { file ->
-        val isExcluded = exclude.any { pattern -> file.path.contains(pattern) }
-        if (isExcluded) return@forEach
-
-        val relativePath = file.toPath().toAbsolutePath().toString()
-            .substringAfterLast("resources")
-            .replace("\\", "/")
-
-        val clazz = when {
-            file.name.endsWith(".ogg") -> "dev.matswuuu.sprukkit.mod.resource.sound.SoundResource"
-            else -> "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource"
-        }
-
-        val obj = JsonObject().apply {
-            addProperty("class", clazz)
-            addProperty("location", file.name.removeSuffix(".png").removeSuffix(".ogg"))
-            addProperty("url", "$storagePath$relativePath")
-        }
-
-        outJson.add(obj)
-    }
-
-    val outputFile = File(projectDir, "src/main/codegen/resources.json")
-    outputFile.parentFile.mkdirs()
-
-    FileOutputStream(outputFile).use { outputStream ->
-        IOUtils.write(gson.toJson(outJson), outputStream, StandardCharsets.UTF_8)
-    }
-}
-
 
 tasks {
     bundle {
@@ -107,12 +50,28 @@ tasks {
         modVersion = version.toString()
     }
 
+    generateResourcesConfig {
+        storageUrl = "https://storage.c7x.dev/matswuuu/beeswarm/v$version/"
+        assetsDir = File(projectDir.parent, "resources")
+        exclude = setOf(
+            "resources/textures/blocks",
+            "resources/textures/hiveslot",
+            "resources/model/lawnmower",
+            "resources/model/amulet",
+            "resources/model/spike",
+            "resources/model/item/tool/clippers/clippers.png",
+            "resources/model/item/tool/rake/rake.png",
+            "resources/model/item/tool/scissors/scissors.json",
+            "resources/model/item/tool/vacuum/vacuum.png"
+        )
+    }
+
     build {
-        generateResourcesConfig()
         bundle.get()
     }
 
     jar {
+        dependsOn(generateResourcesConfig)
         dependsOn(":beeswarm-constants:jar")
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE

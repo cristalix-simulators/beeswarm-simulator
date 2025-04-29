@@ -1,0 +1,59 @@
+{
+  "beeswarm": {
+    "booster": {
+      "white-global-boost": {
+        "localized-name": "Глобальный бустер белой пыльцы",
+        "emoji": "\uE3C7",
+        "description": ""
+      },
+      "white-local-boost": {
+        "localized-name": "Локальный бустер белой пыльцы",
+        "emoji": "\uE3C9",
+        "description": ""
+      },
+      "red-global-boost": {
+        "localized-name": "Глобальный бустер красной пыльцы",
+        "emoji": "\uE3C9",
+        "description": ""
+      },
+      "red-local-boost": {
+        "localized-name": "Локальный бустер красной пыльцы",
+        "emoji": "\uE3C7",
+        "description": ""
+      },
+      "blue-global-boost": {
+        "localized-name": "Глобальный бустер синей пыльцы",
+        "emoji": "\uE1B8",
+        "description": ""
+      },
+      "blue-local-boost": {
+        "localized-name": "Локальный бустер синей пыльцы",
+        "emoji": "\uE1B8",
+        "description": ""
+      },
+      "luck-global-boost": {
+        "localized-name": "Глобальный бустер удачи",
+        "emoji": "\uE1A6",
+        "description": ""
+      },
+      "luck-local-boost": {
+        "localized-name": "Локальный бустер удачи",
+        "emoji": "\uE1A6",
+        "description": ""
+      },
+      "instant-conversion-global-boost": {
+        "localized-name": "Глобальный бустер моментальной конвертации",
+        "emoji": "\uE0CE",
+        "description": ""
+      },
+      "instant-conversion-local-boost": {
+        "localized-name": "Локальный бустер моментальной конвертации",
+        "emoji": "\uE0CE",
+        "description": ""
+      },
+      "alert": {
+        "thx-player-subtitle": "Поблагодарите игрока §6%s§r - /thx"
+      }
+    }
+  }
+}

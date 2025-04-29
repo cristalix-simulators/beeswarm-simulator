@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.donate.listener;
 
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.invoice.GamePlayerDonateEvent;
-import dev.matswuuu.beeswarm.invoice.InvoiceManager;
-import dev.matswuuu.beeswarm.packet.donate.GamePlayerDonateBuyPacket;
+import dev.matswuuu.beeswarm.donate.InvoiceManager;
+import dev.matswuuu.beeswarm.message.donate.GamePlayerDonateBuyPacket;
 import dev.matswuuu.beeswarm.service.donate.DonateService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.message.listener.MessageListener;

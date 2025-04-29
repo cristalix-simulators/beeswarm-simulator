@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.bytebuf.writers.screen;
 
-import dev.matswuuu.beeswarm.invoice.InvoiceGroup;
+import dev.matswuuu.beeswarm.donate.InvoiceGroup;
 import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.modtransfer.bytebuf.context.ByteBufWriteContext;
 import dev.matswuuu.sprukkit.modtransfer.bytebuf.handler.ByteBufWriter;

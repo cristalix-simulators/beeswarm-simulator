@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.service.booster.listener;
 
-import dev.matswuuu.beeswarm.service.booster.event.BoosterEvent;
-import dev.matswuuu.beeswarm.service.booster.event.BoosterStopEvent;
-import dev.matswuuu.beeswarm.service.booster.event.PlayerBuyBoosterEvent;
-import dev.matswuuu.beeswarm.service.booster.event.PlayerThxBoosterEvent;
+import dev.matswuuu.beeswarm.booster.event.BoosterEvent;
+import dev.matswuuu.beeswarm.booster.event.BoosterStopEvent;
+import dev.matswuuu.beeswarm.booster.event.PlayerBuyBoosterEvent;
+import dev.matswuuu.beeswarm.booster.event.PlayerThxBoosterEvent;
 import dev.matswuuu.beeswarm.service.booster.service.BoosterService;
 import dev.matswuuu.beeswarm.util.Topics;
 import lombok.AccessLevel;
@@ -25,7 +25,7 @@ public class BoosterMessageListener {
             topics = Topics.BOOSTER,
             groupId = "${REALM_TYPE}-${REALM_ID}-group"
     )
-    public String onMessage(BoosterEvent event) {
+    public Object onMessage(BoosterEvent event) {
         return switch (event) {
             case PlayerBuyBoosterEvent playerBuyBoosterEvent ->
                     boosterService.scheduleBooster(playerBuyBoosterEvent.getBooster());

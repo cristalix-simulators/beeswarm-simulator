@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.booster.handler.stat;
 
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.booster.Booster;
 import dev.matswuuu.beeswarm.booster.StatBooster;
 import org.springframework.stereotype.Component;
@@ -25,18 +26,17 @@ public class LocalStatBoosterHandler extends StatBoosterHandler{
 
     @Override
     public CompletableFuture<ru.cristalix.wada.module.booster.Booster> buildBooster(StatBooster booster) {
-        var element = booster.getElement();
+        var name = booster.getName();
         var wadaBooster = wada.getBoosterDispatcher().boosterBuilder()
-                .iconEmoji(element.getIconEmoji())
+                .iconEmoji(String.format(I18NPattern.BOOSTER_EMOJI_PATTERN, name))
                 .textBoost((int) (booster.getValue() * 100) + "%")
-//                .dependDescription(element.getDependDescription())
+                .dependDescription(String.format(I18NPattern.BOOSTER_DESCRIPTION_PATTERN, name))
                 .startMillis(booster.getStartTime())
                 .endMillis(booster.getEndTime())
-                .color(Color.getByName(element.getColor()))
+                .color(Color.getByName(booster.getType().getColor()))
                 .canThx(true)
                 .build();
         return CompletableFuture.completedFuture(wadaBooster);
-
     }
 
     @Override

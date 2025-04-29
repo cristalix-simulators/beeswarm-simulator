@@ -21,7 +21,7 @@ import java.util.concurrent.CompletableFuture;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class GlobalStatBoosterHandler extends StatBoosterHandler{
+public class GlobalStatBoosterHandler extends StatBoosterHandler {
 
     ITabService tabService;
 
@@ -37,16 +37,16 @@ public class GlobalStatBoosterHandler extends StatBoosterHandler{
 
     @Override
     public CompletableFuture<ru.cristalix.wada.module.booster.Booster> buildBooster(StatBooster booster) {
-        var element = booster.getElement();
+        var name = booster.getName();
         var playerId = booster.getBuyer();
         return tabService.getTabView(playerId).getFormattedComponent(playerId).thenCompose(baseComponent -> {
             var wadaBooster = wada.getBoosterDispatcher().boosterBuilder()
-                    .iconEmoji(element.getIconEmoji())
+                    .iconEmoji(String.format(I18NPattern.BOOSTER_EMOJI_PATTERN, name))
                     .textBoost((int) (booster.getValue() * 100) + "%")
-                    .dependDescription(element.getDependDescription())
+                    .dependDescription(String.format(I18NPattern.BOOSTER_DESCRIPTION_PATTERN, name))
                     .startMillis(booster.getStartTime())
                     .endMillis(booster.getEndTime())
-                    .color(Color.getByName(element.getColor()))
+                    .color(Color.getByName(booster.getType().getColor()))
                     .player(baseComponent.toLegacyText())
                     .canThx(true)
                     .build();

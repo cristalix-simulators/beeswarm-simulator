@@ -16,6 +16,8 @@ import org.springframework.kafka.listener.ContainerProperties;
 import org.springframework.kafka.listener.KafkaMessageListenerContainer;
 import org.springframework.kafka.requestreply.ReplyingKafkaTemplate;
 
+import java.time.Duration;
+
 @EnableKafka
 @Configuration
 public class KafkaConfiguration {
@@ -31,7 +33,10 @@ public class KafkaConfiguration {
     public ReplyingKafkaTemplate<String, Object, Object> replyingKafkaTemplate(
             ProducerFactory<String, Object> producerFactory,
             KafkaMessageListenerContainer<String, Object> kafkaMessageListenerContainer) {
-        return new ReplyingKafkaTemplate<>(producerFactory, kafkaMessageListenerContainer);
+        var kafkaTemplate = new ReplyingKafkaTemplate<>(producerFactory, kafkaMessageListenerContainer);
+        kafkaTemplate.setDefaultReplyTimeout(Duration.ofSeconds(10));
+        kafkaTemplate.setSharedReplyTopic(true);
+        return kafkaTemplate;
     }
 
     @Bean
@@ -42,8 +47,7 @@ public class KafkaConfiguration {
     @Bean
     public KafkaListenerContainerFactory<ConcurrentMessageListenerContainer<String, Object>> kafkaListenerContainerFactory(
             ConsumerFactory<String, Object> consumerFactory,
-            KafkaTemplate<String, Object> kafkaTemplate
-    ) {
+            KafkaTemplate<String, Object> kafkaTemplate) {
         var factory = new ConcurrentKafkaListenerContainerFactory<String, Object>();
         factory.setConsumerFactory(consumerFactory);
         factory.setReplyTemplate(kafkaTemplate);
