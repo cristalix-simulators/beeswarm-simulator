@@ -7,12 +7,11 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.util.Color;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class PlayerUseDonateBoosterItemListener {
+public class GamePlayerUseBoosterItemListener {
 
     BoosterService boosterService;
 

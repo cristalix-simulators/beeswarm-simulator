@@ -28,6 +28,7 @@ dependencies {
     implementation(project(":beeswarm-core-packet"))
     implementation(libs.sprukkit)
     implementation(libs.sprukkit.queue.api)
+    implementation("dev.matswuuu.sprukkit:sprukkit-plugin:0.0.8")
 
     compileOnly(libs.jgrapht)
     compileOnly("org.springframework.kafka:spring-kafka")
