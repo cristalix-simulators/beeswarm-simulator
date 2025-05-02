@@ -1,41 +1,34 @@
+import dev.matswuuu.sprukkit.extension.SprukkitExtension
+
 plugins {
     alias(libs.plugins.spring.boot)
     alias(libs.plugins.spring.dependency.management)
 }
 
-project.ext {
-    set("dev-outPath", "${get("dev-path")}/service")
-    set("test-outPath", "${get("test-path")}/service")
-    set("prod-outPath", "${get("prod-path")}/service")
+ext {
+    set("project-path", "/service")
+    set("dev-outPath", "${get("dev-path")}/${get("project-path")}")
+    set("test-outPath", "${get("test-path")}/${get("project-path")}")
+    set("prod-outPath", "${get("prod-path")}/${get("project-path")}")
+    set("no-wipe-outPath", "${get("no-wipe-path")}/${get("project-path")}")
     set("fileName", "${rootProject.name}-service-${version}.jar")
+}
+
+sprukkitManagement {
+    type = SprukkitExtension.Type.SERVICE
 }
 
 dependencies {
     implementation(project(":beeswarm-core-packet"))
     implementation(libs.sprukkit.service)
+    compileOnly(libs.annotations)
+    compileOnly(libs.jgrapht)
+    compileOnly(libs.spring.kafka)
+    compileOnly(libs.loki)
 
-    implementation("org.springframework.boot:spring-boot-starter")
-    implementation("org.springframework.boot:spring-boot-starter-validation")
-    implementation("org.springframework.boot:spring-boot-starter-cache")
-    implementation("org.springframework.boot:spring-boot-configuration-processor")
-    implementation("org.springframework.kafka:spring-kafka")
-
-    implementation("org.reflections:reflections:0.10.2")
-    implementation("commons-io:commons-io:2.16.1")
-    implementation("org.apache.commons:commons-lang3:3.16.0")
-    implementation("io.netty:netty-all:4.1.115.Final")
-    implementation("com.google.guava:guava:33.3.1-jre")
-    implementation("it.unimi.dsi:fastutil:8.5.15")
-
-    implementation("com.fasterxml.jackson.core:jackson-databind:2.18.1")
-    implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-properties:2.18.1")
-    implementation("com.fasterxml.jackson.module:jackson-module-parameter-names:2.18.1")
-    implementation("com.fasterxml.jackson.module:jackson-modules-java8:2.18.1")
-    implementation("com.fasterxml.jackson.module:jackson-module-paranamer:2.18.1")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.18.1")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.1")
-
-    implementation("com.github.loki4j:loki-logback-appender:1.6.0")
+    compileOnly("io.netty:netty-all:4.2.0.Final")
+    compileOnly("it.unimi.dsi:fastutil:8.5.15")
+    compileOnly("com.google.guava:guava:33.4.8-jre")
 }
 
 tasks {

@@ -1,50 +1,31 @@
 package dev.matswuuu.beeswarm.booster.handler;
 
 import dev.matswuuu.beeswarm.booster.Booster;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+import ru.cristalix.wada.Wada;
+import ru.cristalix.wada.util.ModTransfer;
+import ru.cristalix.wada.util.WadaUtil;
 
-import java.util.Collection;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
-public interface BoosterHandler<T extends Booster> {
+public interface BoosterHandler {
 
-    Collection<UUID> getPlayers(T booster);
-
-    CompletableFuture<ru.cristalix.wada.module.booster.Booster> buildBooster(T booster);
-
-    boolean canApplyBooster(UUID playerId, Booster booster);
-
-    void applyBooster(Collection<UUID> playerIds, T booster);
-
-    void removeBooster(Collection<UUID> playerIds, T booster);
-
-    default void applyBooster(Booster booster) {
-//        for (var playerId : getPlayers(booster))
-//            applyBooster(playerId, booster);
+    default boolean match(Booster booster) {
+        return booster.getType() == getBoosterType();
     }
 
-//    @SuppressWarnings("unchecked")
-//    default void applyBooster(UUID playerId, Object booster) {
-//        if (!canApplyBooster(playerId, (booster) booster)) return;
-//
-//        var player = Bukkit.getPlayer(playerId);
-//        if (player != null && player.isOnline()) {
-//            applyBooster(playerId, (T) booster);
-//            buildBooster((T) booster).thenAccept(booster -> booster.send(player));
-//        }
-//    }
-//
-//    void removeBooster(UUID playerId, Booster booster);
-//
-//    default void removeBooster(Booster booster) {
-//        for (var playerId : getPlayers(booster))
-//            removeBooster(playerId, booster);
-//    }
-//
-//    @SuppressWarnings("unchecked")
-//    default void removeBooster(UUID playerId, Object booster) {
-//        if (canApplyBooster(playerId, (booster) booster))
-//            removeBooster(playerId, (Booster) booster);
-//    }
+    Booster.Type getBoosterType();
+
+    Collection<UUID> getPlayers(Booster booster);
+
+    CompletableFuture<ru.cristalix.wada.module.booster.Booster> buildBooster(Booster booster);
+
+    void applyBooster(Collection<Player> players, Booster booster);
+
+    void removeBooster(Collection<Player> players, Booster booster);
+
+    void extendBooster(Collection<Player> players, Booster booster, long milliseconds);
 
 }

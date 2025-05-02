@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.celebration.easter.listener;
 
-import dev.matswuuu.beeswarm.celebration.easter.CelebrationEasterService;
+import dev.matswuuu.beeswarm.celebration.easter.CelebrationEasterManager;
 import dev.matswuuu.beeswarm.celebration.easter.configuration.EasterCelebrationProperties;
 import dev.matswuuu.beeswarm.celebration.event.CelebrationStartEvent;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
@@ -17,7 +17,7 @@ import ru.cristalix.core.util.UtilV3;
 public class CelebrationStartEasterEventListener {
 
     GameWorldService gameWorldService;
-    CelebrationEasterService easterService;
+    CelebrationEasterManager easterService;
 
     @GenericEventHandler
     public void onEvent(CelebrationStartEvent<EasterCelebrationProperties> event) {

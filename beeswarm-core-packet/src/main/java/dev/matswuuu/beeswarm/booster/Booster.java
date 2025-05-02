@@ -1,10 +1,7 @@
 package dev.matswuuu.beeswarm.booster;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.Value;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
@@ -16,6 +13,7 @@ import java.util.UUID;
 
 @Jacksonized
 @SuperBuilder
+@ToString
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Booster {
@@ -24,6 +22,8 @@ public class Booster {
     Type type;
     UUID buyer;
     Set<UUID> thxPlayers = new HashSet<>();
+    String buff;
+    float value;
 
     @NonFinal
     long startTime; // 0 if scheduled
@@ -51,12 +51,16 @@ public class Booster {
         this.endTime += extendTime;
     }
 
+    public String getLocalizedName() {
+        return String.format(I18NPattern.BOOSTER_LOCALIZED_NAME_PATTERN, name);
+    }
+
     @Getter
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
     @RequiredArgsConstructor
     public enum Type {
-        LOCAL("#18D4D4"),
-        GLOBAL("#4A8CEC");
+        LOCAL("LIGHT_CIAN"),
+        GLOBAL("LIGHT_BLUE");
 
         String color;
     }

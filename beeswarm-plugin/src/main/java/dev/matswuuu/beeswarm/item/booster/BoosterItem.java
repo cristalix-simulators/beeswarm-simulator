@@ -12,14 +12,15 @@ import lombok.extern.jackson.Jacksonized;
 import java.time.Duration;
 import java.util.UUID;
 
+@Jacksonized
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public abstract class BoosterItem extends AbstractItem implements UsableItem {
+public class BoosterItem extends AbstractItem implements UsableItem {
 
     Booster.Type type;
     Duration duration;
-
-    public abstract Booster getBooster(UUID buyer);
+    String buff;
+    float value;
 
 }

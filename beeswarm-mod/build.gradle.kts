@@ -67,6 +67,7 @@ tasks {
     }
 
     build {
+        dependsOn(jar)
         bundle.get()
     }
 

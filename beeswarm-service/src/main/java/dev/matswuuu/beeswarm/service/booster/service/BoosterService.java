@@ -4,17 +4,19 @@ import dev.matswuuu.beeswarm.booster.Booster;
 import dev.matswuuu.beeswarm.booster.event.BoosterEndEvent;
 import dev.matswuuu.beeswarm.booster.event.BoosterExtendEvent;
 import dev.matswuuu.beeswarm.booster.event.BoosterStartEvent;
+import dev.matswuuu.beeswarm.booster.event.PlayerRewardForBoosterThxEvent;
 import dev.matswuuu.beeswarm.util.Topics;
-import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
 @Service
@@ -25,12 +27,12 @@ public class BoosterService {
 
     // Key - booster name (global boosters)
     // or player id + booster name (local boosters)
-    Map<String, Queue<Booster>> scheduledBoosters = new HashMap<>();
+    Map<String, Queue<Booster>> scheduledBoosters = new ConcurrentHashMap<>();
     Map<String, Booster> runningBoosters = new HashMap<>();
     KafkaTemplate<String, Object> kafkaTemplate;
 
     private boolean isRunning(String queueId) {
-        return scheduledBoosters.containsKey(queueId);
+        return runningBoosters.containsKey(queueId);
     }
 
     private boolean canExtend(String queueId) {
@@ -41,11 +43,8 @@ public class BoosterService {
     public void run() {
         runningBoosters.entrySet().stream()
                 .filter(e -> e.getValue().isFinished())
-                .forEach(e -> {
-                    var queueId = e.getKey();
-                    stopBooster(queueId);
-                    runningBoosters.remove(queueId);
-                });
+                .toList()
+                .forEach(e -> stopBooster(e.getKey()));
 
         var iterator = scheduledBoosters.entrySet().iterator();
         while (iterator.hasNext()) {
@@ -67,11 +66,15 @@ public class BoosterService {
             return extendBooster(queueId, booster.getDuration());
         }
 
-        var queue = scheduledBoosters.computeIfAbsent(queueId, _ -> new LinkedList<>());
+        var queue = scheduledBoosters.get(queueId);
 
-        if (!isRunning(queueId) && queue.isEmpty()) {
+        if (!isRunning(queueId) && queue == null) {
             return startBooster(booster);
         } else {
+            if (queue == null) {
+                queue = scheduledBoosters.computeIfAbsent(queueId, _ -> new LinkedList<>());
+            }
+
             queue.add(booster);
             log.info("Scheduled booster {}", booster);
             return "scheduled";
@@ -89,8 +92,9 @@ public class BoosterService {
     }
 
     public String stopBooster(@NotNull String queueId) {
-        if (!isRunning(queueId)) return "not-found";
         var booster = runningBoosters.remove(queueId);
+        if (booster == null) return "not-found";
+
         kafkaTemplate.send(Topics.BOOSTER, new BoosterEndEvent(booster));
 
         log.info("Booster {} was stopped", booster);
@@ -100,20 +104,20 @@ public class BoosterService {
     public String extendBooster(@NotNull String queueId, long extendTime) {
         var booster = runningBoosters.get(queueId);
         booster.extend(extendTime);
+
         kafkaTemplate.send(Topics.BOOSTER, new BoosterExtendEvent(booster));
 
         log.info("Booster {} was extended. Extend time: {}ms", booster, extendTime);
         return "extended";
     }
 
-    public String thxForBooster(@NotNull UUID playerId) {
-        var answer = "already-thx";
+    public PlayerRewardForBoosterThxEvent playerThx(@NotNull UUID playerId) {
+        var boosters = new HashSet<Booster>();
         for (var booster : runningBoosters.values()) {
             var thxPlayers = booster.getThxPlayers();
-            if (thxPlayers.add(playerId)) answer = "thx";
+            if (thxPlayers.add(playerId)) boosters.add(booster);
         }
-
-        return answer;
+        return new PlayerRewardForBoosterThxEvent(boosters);
     }
 
 }

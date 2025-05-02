@@ -1,16 +1,55 @@
 item:
   special:
     donateBooster:
-      class: "dev.matswuuu.beeswarm.item.special.donate.DonateBoosterItem"
+      class: "dev.matswuuu.beeswarm.item.booster.BoosterItem"
       list:
         - name: "white-global-boost"
+          type: "GLOBAL"
+          duration: "pt1h"
+          buff: "WHITE_POLLEN"
+          value: 2
         - name: "white-local-boost"
+          type: "GLOBAL"
+          duration: "pt1h"
+          buff: "WHITE_POLLEN"
+          value: 1.5
         - name: "red-global-boost"
+          type: "GLOBAL"
+          duration: "pt1h"
+          buff: "RED_POLLEN"
+          value: 2
         - name: "red-local-boost"
+          type: "GLOBAL"
+          duration: "pt1h"
+          buff: "RED_POLLEN"
+          value: 1.5
         - name: "blue-global-boost"
+          type: "GLOBAL"
+          duration: "pt1h"
+          buff: "BLUE_POLLEN"
+          value: 2
         - name: "blue-local-boost"
+          type: "GLOBAL"
+          duration: "pt1h"
+          buff: "BLUE_POLLEN"
+          value: 1.5
         - name: "luck-global-boost"
+          type: "GLOBAL"
+          duration: "pt1h"
+          buff: "BLUE_POLLEN"
+          value: 1
         - name: "luck-local-boost"
+          type: "GLOBAL"
+          duration: "pt1h"
+          buff: "BLUE_POLLEN"
+          value: 0.7
         - name: "instant-conversion-global-boost"
+          type: "GLOBAL"
+          duration: "pt1h"
+          buff: "BLUE_POLLEN"
+          value: 0.05
         - name: "instant-conversion-local-boost"
-
+          type: "GLOBAL"
+          duration: "pt1h"
+          buff: "BLUE_POLLEN"
+          value: 0.025

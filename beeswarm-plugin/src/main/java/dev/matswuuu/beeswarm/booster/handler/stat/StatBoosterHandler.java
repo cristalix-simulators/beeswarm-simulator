@@ -1,47 +1,38 @@
 package dev.matswuuu.beeswarm.booster.handler.stat;
 
-import dev.matswuuu.beeswarm.booster.StatBooster;
+import dev.matswuuu.beeswarm.booster.Booster;
 import dev.matswuuu.beeswarm.booster.handler.BoosterHandler;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.entity.Player;
 import ru.cristalix.wada.Wada;
 
 import java.util.Collection;
 import java.util.UUID;
 
-@FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-@RequiredArgsConstructor
-public abstract class StatBoosterHandler implements BoosterHandler<StatBooster> {
+public abstract class StatBoosterHandler implements BoosterHandler {
 
-    Wada wada;
-
-    private void changeStats(UUID playerId, StatBooster booster, int multiplier) {
-        var user = GamePlayerUtil.getGamePlayer(playerId);
+    private void changeStats(Player player, Booster booster, int multiplier) {
+        var user = GamePlayerUtil.getGamePlayer(player);
         var percent = booster.getValue();
         StatUtil.merge(user, booster.getBuff(), percent * multiplier);
     }
 
-
     @Override
-    public void applyBooster(Collection<UUID> playerIds, StatBooster booster) {
-        for (var playerId : playerIds) {
+    public void applyBooster(Collection<Player> players, Booster booster) {
+        for (var playerId : players) {
             changeStats(playerId, booster, 1);
         }
     }
 
     @Override
-    public void removeBooster(Collection<UUID> playerIds, StatBooster booster) {
-        for (var playerId : playerIds) {
+    public void removeBooster(Collection<Player> players, Booster booster) {
+        for (var playerId : players) {
             changeStats(playerId, booster, -1);
         }
     }
-
-//    @Override
-//    public void removeBooster(UUID playerId, StatBooster booster) {
-//        changeStats(playerId, booster, -1);
-//    }
 
 }

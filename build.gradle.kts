@@ -1,3 +1,4 @@
+import dev.matswuuu.sprukkit.extension.SprukkitExtension
 import dev.matswuuu.sprukkit.extension.SprukkitRemoteExtension.Remote
 import dev.matswuuu.sprukkit.task.UploadDependenciesTask
 import dev.matswuuu.sprukkit.task.UploadJarTask
@@ -64,11 +65,18 @@ allprojects {
             }
             withType(UploadDependenciesTask::class.java).configureEach {
                 remotePath = "${ext.get("${remoteName.get()}-path")}/${ext.get("project-path")}/libs"
-                exclude = setOf(
-                    "log4j-slf4j2-impl", // Prefer logback
-                    "snakeyaml", // Paper uses older version
-                    "paper", // Avoid duplication
-                )
+
+                if (sprukkitManagement.type == SprukkitExtension.Type.PLUGIN) {
+                    exclude = setOf(
+                        "log4j-slf4j2-impl", // Prefer logback
+                        "snakeyaml", // Paper uses older version
+                        "paper", // Avoid duplication
+                    )
+                } else {
+                    exclude = setOf(
+                        "log4j-slf4j2-impl", // Prefer logback
+                    )
+                }
             }
         }
     }

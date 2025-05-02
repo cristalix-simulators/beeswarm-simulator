@@ -28,24 +28,19 @@ dependencies {
     implementation(project(":beeswarm-core-packet"))
     implementation(libs.sprukkit)
     implementation(libs.sprukkit.queue.api)
-    implementation("dev.matswuuu.sprukkit:sprukkit-plugin:0.0.8")
 
     compileOnly(libs.jgrapht)
-    compileOnly("org.springframework.kafka:spring-kafka")
-    compileOnly("com.github.loki4j:loki-logback-appender:1.6.0")
+    compileOnly(libs.spring.kafka)
+    compileOnly(libs.loki)
+    implementation("ru.cristalix:wada:3.10.1-TEST-3")
 
-    compileOnly(libs.wada)
+
+//    compileOnly(libs.wada)
     implementation("ru.cristalix.core:unsafe:1.4.9")
     implementation("ru.cristalix.core:custom-blocks:1.4.8")
     implementation("ru.cristalix.core:common:1.1.10")
     implementation("ru.cristalix.core:public:1.5.7")
     implementation("ru.cristalix.core:brigadier:1.4.9")
-
-    compileOnly("ru.cristalix.core:unsafe:1.4.9")
-    compileOnly("ru.cristalix.core:custom-blocks:1.4.8")
-    compileOnly("ru.cristalix.core:common:1.1.10")
-    compileOnly("ru.cristalix.core:public:1.5.7")
-    compileOnly("ru.cristalix.core:brigadier:1.4.9")
 }
 
 tasks {

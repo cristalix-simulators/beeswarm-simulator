@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
 import dev.matswuuu.beeswarm.mod.element.loading.LoadingElement;
 import dev.matswuuu.beeswarm.mod.utils.V3Util;
+import dev.matswuuu.beeswarm.mod.utils.VipUtil;
 import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -33,11 +34,8 @@ public class BeeFeedModal extends GuiModal implements LoadingElement {
     public static final String ID = "bee-feed-modal";
 
     ClientBee bee;
-    String itemName;
     int treatBond;
     long giftedRequired;
-
-    long total;
 
     long selected = 1;
 
@@ -47,13 +45,14 @@ public class BeeFeedModal extends GuiModal implements LoadingElement {
 
     private String getLevelUp() {
         val level = BeeUtil.BOND_PER_LEVEL.floorEntry(bee.getBond() + treatBond * selected).getValue();
-        val up = level - bee.getLevel();
+        val up = VipUtil.get(level - bee.getLevel(), "\uE36A");
         return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BEE_LEVEL_UP, up);
     }
 
     private String getBondUp() {
-        val beeBond = bee.getBond();
-        val up = beeBond + treatBond * selected;
+        val bond = bee.getBond();
+        val beeBond = VipUtil.get(String.valueOf(bond), "\uE36A");
+        val up = VipUtil.get(String.valueOf(bond + treatBond * selected), "\uE36A");
         return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BEE_BOND_UP, beeBond, up);
     }
 
@@ -65,20 +64,29 @@ public class BeeFeedModal extends GuiModal implements LoadingElement {
             chance = Math.min(100, selected / (double) giftedRequired * 100);
         }
 
-        return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BEE_GIFTED_CHANCE, FORMAT.format(chance));
+        val formattedChance = VipUtil.get(FORMAT.format(chance) + "%", "\uE36A");
+        return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BEE_GIFTED_CHANCE, formattedChance);
     }
 
     private void update(VerticalLayout textLayout) {
-        val texts = CollectionUtils.listOf(
-                getAmountSelected(), getLevelUp(), getBondUp());
-        if (!bee.isGifted()) {
-            texts.add(getGiftedChance());
-        }
+        val free = CollectionUtils.listOf(
+                getAmountSelected()
+        );
+        val vip = CollectionUtils.listOf(
+                getLevelUp(),
+                getBondUp()
+        );
+        if (!bee.isGifted()) vip.add(getGiftedChance());
 
         textLayout.clearChildren();
-        for (val text : texts) {
-            val textElement = new Text(text);
-            textElement.addFormatter(NumberTextFormatter.numberFormatter(textElement));
+        for (val text : free) {
+            val textElement = NumberTextFormatter.newText(text);
+            textLayout.addChild(textElement);
+        }
+
+        for (val text : vip) {
+            val textElement = NumberTextFormatter.newText(text);
+            VipUtil.setVipTooltip(textElement);
             textLayout.addChild(textElement);
         }
     }
@@ -91,10 +99,8 @@ public class BeeFeedModal extends GuiModal implements LoadingElement {
     public void load(ClientBee bee, String itemName,
                      int treatBond, long giftedRequired, long total) {
         this.bee = bee;
-        this.itemName = itemName;
         this.treatBond = treatBond;
         this.giftedRequired = giftedRequired;
-        this.total = total;
         this.selected = 1;
 
         clearChildren();
@@ -135,7 +141,7 @@ public class BeeFeedModal extends GuiModal implements LoadingElement {
                 .setButtonColor(ButtonColor.RED);
         backButton.registerEvent(ButtonLeftActionEvent.class, event -> close());
 
-        val buttonSize =V3Util.getMax(confirmButton.getSize(), backButton.getSize());
+        val buttonSize = V3Util.getMax(confirmButton.getSize(), backButton.getSize());
         confirmButton.setSize(buttonSize);
         backButton.setSize(buttonSize);
 

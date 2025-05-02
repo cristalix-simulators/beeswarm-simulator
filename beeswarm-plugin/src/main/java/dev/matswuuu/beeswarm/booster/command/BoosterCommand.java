@@ -1,8 +1,13 @@
 package dev.matswuuu.beeswarm.booster.command;
 
+import dev.matswuuu.sprukkit.command.annotations.Command;
 import org.springframework.stereotype.Component;
 
-@Command
+@Command(
+        aliases = "booster",
+        executable = false,
+        permissions = BoosterCommand.PERMISSION
+)
 @Component
 public class BoosterCommand {
 

@@ -45,12 +45,14 @@ public class User extends GamePlayer implements Cooldownable {
     EffectMap effects = new EffectMap();
     Map<String, CelebrationData> celebrationDataMap = new HashMap<>();
 
-    StatMap statMap = new StatMap();
-
+    long vipUntil;
     double pollen;
     double honey;
     BlenderItem blenderItem;
     GuideState guideState = new GuideState();
+
+    StatMap statMap = new StatMap();
+
 
     @Transient
     List<EnemyMob> targetMobs = new ArrayList<>();

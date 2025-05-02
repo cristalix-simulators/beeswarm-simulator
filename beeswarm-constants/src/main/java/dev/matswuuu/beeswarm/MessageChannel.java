@@ -123,5 +123,6 @@ public class MessageChannel {
     public final String SPROUT_INFORMATION_UPDATE = "bss:sprout-info-upd";
 
     public final String REWARD_SCREEN_OPEN = "bss:reward-screen";
+    public final String VIP_UNTIL = "bss:vip-until";
 
 }

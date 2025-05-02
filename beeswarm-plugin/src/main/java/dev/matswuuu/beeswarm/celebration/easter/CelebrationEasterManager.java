@@ -24,7 +24,7 @@ import java.util.HashSet;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class CelebrationEasterService {
+public class CelebrationEasterManager {
 
     Collection<Integer> bunnies = new HashSet<>();
     BeeSwarmGamePlayerService playerService;

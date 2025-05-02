@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.celebration.easter.listener;
 
-import dev.matswuuu.beeswarm.celebration.easter.CelebrationEasterService;
+import dev.matswuuu.beeswarm.celebration.easter.CelebrationEasterManager;
 import dev.matswuuu.beeswarm.celebration.easter.configuration.EasterCelebrationProperties;
 import dev.matswuuu.beeswarm.celebration.event.CelebrationEndEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class CelebrationEndEasterEventListener {
 
-    CelebrationEasterService easterService;
+    CelebrationEasterManager easterService;
 
     @GenericEventHandler
     public void onEvent(CelebrationEndEvent<EasterCelebrationProperties> event) {

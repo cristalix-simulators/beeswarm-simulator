@@ -57,6 +57,7 @@ public class I18NPattern {
     public final String BOOSTER_LOCALIZED_NAME_PATTERN = "beeswarm.booster.%s.localized-name";
     public final String BOOSTER_EMOJI_PATTERN = "beeswarm.booster.%s.emoji";
     public final String BOOSTER_DESCRIPTION_PATTERN = "beeswarm.booster.%s.description";
+    public final String BOOSTER_REPLY_PATTERN = "beeswarm.booster.reply.%s";
 
     public final String WORLD_LOCALIZED_NAME_PATTERN = "beeswarm.world.%s.localized-name";
     public final String SHOP_LOCALIZED_NAME = "beeswarm.shop.%s.localized-name";

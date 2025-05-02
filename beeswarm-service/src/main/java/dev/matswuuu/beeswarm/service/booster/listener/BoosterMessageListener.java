@@ -31,12 +31,12 @@ public class BoosterMessageListener {
                     boosterService.scheduleBooster(playerBuyBoosterEvent.getBooster());
 
             case PlayerThxBoosterEvent playerThxBoosterEvent ->
-                    boosterService.thxForBooster(playerThxBoosterEvent.getPlayerId());
+                    boosterService.playerThx(playerThxBoosterEvent.getPlayerId());
 
             case BoosterStopEvent boosterStopEvent ->
-                    boosterService.stopBooster(boosterStopEvent.getBoosterName());
+                    boosterService.stopBooster(boosterStopEvent.getQueueId());
 
-            default -> throw new IllegalArgumentException("Unhandled event type: " + event.getClass());
+            default -> null;
         };
     }
 

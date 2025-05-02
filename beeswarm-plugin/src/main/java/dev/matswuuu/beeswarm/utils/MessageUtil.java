@@ -5,9 +5,11 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import lombok.experimental.UtilityClass;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.wada.util.Color;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -30,11 +32,19 @@ public class MessageUtil {
         sendMessage(user, Color.RED, message, args);
     }
 
-    public void sendAll(Color color, String message, Object... args) {
-        for (var player : Bukkit.getOnlinePlayers()) {
+    public void sendMessage(Collection<? extends Player> players, Color color, String message, Object... args) {
+        for (var player : players) {
             var gamePlayer = GamePlayerUtil.getGamePlayer(player);
             sendMessage(gamePlayer, color, message, args);
         }
+    }
+
+    public void sendMessage(Collection<? extends Player> players, String message, Object... args) {
+        sendMessage(players, Color.RED, message, args);
+    }
+
+    public void sendAll(Color color, String message, Object... args) {
+        sendMessage(Bukkit.getOnlinePlayers(), color, message, args);
     }
 
     public void sendAll(String message, Object... args) {

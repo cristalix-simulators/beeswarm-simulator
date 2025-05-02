@@ -43,6 +43,42 @@ donate:
           prices:
             1: 999
           limit: 1
+    - name: "beeswarm.invoice.group.vip"
+      groupType: "SMALL"
+      elements:
+        - name: "vip-1week"
+          texture: "vip-1week"
+          localizedName: "beeswarm.item.honey_speed.localized-name"
+          description: "beeswarm.invoice.honeyspeed.description"
+          tooltip: "beeswarm.invoice.tooltip.active-until-end"
+          category: "SUBSCRIPTION"
+          invoiceDescription: "vip-1week"
+          humanDescription: "VIP подписка на 1 неделю"
+          prices:
+            1: 559
+          limit: 1
+        - name: "vip-1month"
+          texture: "vip-1month"
+          localizedName: "beeswarm.item.honey_speed.localized-name"
+          description: "beeswarm.invoice.honeyspeed.description"
+          tooltip: "beeswarm.invoice.tooltip.active-until-end"
+          category: "SUBSCRIPTION"
+          invoiceDescription: "vip-1month"
+          humanDescription: "VIP подписка на 1 месяц"
+          prices:
+            1: 559
+          limit: 1
+        - name: "vip-3month"
+          texture: "vip-3month"
+          localizedName: "beeswarm.item.honey_speed.localized-name"
+          description: "beeswarm.invoice.honeyspeed.description"
+          tooltip: "beeswarm.invoice.tooltip.active-until-end"
+          category: "SUBSCRIPTION"
+          invoiceDescription: "vip-3month"
+          humanDescription: "VIP подписка на 3 месяца"
+          prices:
+            1: 559
+          limit: 1
     - name: "beeswarm.invoice.group.item"
       groupType: "LARGE"
       elements:

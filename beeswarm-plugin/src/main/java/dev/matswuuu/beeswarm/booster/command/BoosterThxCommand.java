@@ -1,5 +1,7 @@
-package dev.matswuuu.beeswarm.command.other;
+package dev.matswuuu.beeswarm.booster.command;
 
+import dev.matswuuu.beeswarm.booster.service.BoosterService;
+import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.command.annotations.Command;
 import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
 import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
@@ -17,14 +19,14 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class ThxCommand {
+public class BoosterThxCommand {
 
-//    BoosterManager boosterManager;
+    BoosterService boosterService;
 
     @Cooldown(value = 5, id = "thx")
     @CommandHandler
-    public void execute(@Sender Player sender) {
-//        boosterManager.thx(sender);
+    public void execute(@Sender User sender) {
+        boosterService.playerThx(sender);
     }
 
 }

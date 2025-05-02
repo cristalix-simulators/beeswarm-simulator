@@ -38,6 +38,7 @@ public class NumberTextFormatter {
                             decimalFormat.format(number) :
                             NumberFormatter.formatNumber(number));
                 } catch (NumberFormatException ignore) {
+                    result.append(stringNumber);
                 }
 
                 lastEnd = matcher.end();
@@ -49,6 +50,16 @@ public class NumberTextFormatter {
 
     public TextFormatter numberFormatter(Text text) {
         return numberFormatter(text, new DecimalFormat("#,###"));
+    }
+
+    public Text newText(String text) {
+        val textElement = new Text(text);
+        textElement.addFormatter(NumberTextFormatter.numberFormatter(textElement));
+        return textElement;
+    }
+
+    public Text newText() {
+        return newText("");
     }
 
 }

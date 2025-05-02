@@ -8,7 +8,7 @@
       },
       "white-local-boost": {
         "localized-name": "Локальный бустер белой пыльцы",
-        "emoji": "\uE3C9",
+        "emoji": "\uE3C7",
         "description": ""
       },
       "red-global-boost": {
@@ -18,7 +18,7 @@
       },
       "red-local-boost": {
         "localized-name": "Локальный бустер красной пыльцы",
-        "emoji": "\uE3C7",
+        "emoji": "\uE3C9",
         "description": ""
       },
       "blue-global-boost": {
@@ -52,7 +52,22 @@
         "description": ""
       },
       "alert": {
-        "thx-player-subtitle": "Поблагодарите игрока §6%s§r - /thx"
+        "thx-player-title": "§a%a",
+        "thx-player-subtitle": "§aПоблагодарите игрока %s§a - /thx"
+      },
+
+      "global-booster": "%a от %s",
+      "reply": {
+        "not-found": "§cБустер с ID \"%a\" не найден",
+        "scheduled": "§a%a добавлен в очередь",
+        "started": "§a%a запущен",
+        "ended": "§c%a закончился",
+        "stopped": "§c%a был остановлен",
+        "extended": "§a%a§a был продлен на %a",
+
+        "thx-it": "§aВы поблагодарили игрока %s§a и получили: %a",
+        "thx-you": "§aВас поблагодарил игрока %s§a, и Вы получили: %a",
+        "already-thx": "§сВы не можете благодарить больше 1 раза за один и тот же бустер!"
       }
     }
   }
