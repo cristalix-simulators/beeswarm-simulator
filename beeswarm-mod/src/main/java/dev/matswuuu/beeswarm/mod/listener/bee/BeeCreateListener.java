@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.listener.bee;
 
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
-import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
+import dev.matswuuu.beeswarm.mod.bee.BeeService;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;

@@ -45,14 +45,14 @@ public class BeeFeedModal extends GuiModal implements LoadingElement {
 
     private String getLevelUp() {
         val level = BeeUtil.BOND_PER_LEVEL.floorEntry(bee.getBond() + treatBond * selected).getValue();
-        val up = VipUtil.get(level - bee.getLevel(), "\uE36A");
+        val up = VipUtil.get(level - bee.getLevel(), VipUtil.VIP);
         return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BEE_LEVEL_UP, up);
     }
 
     private String getBondUp() {
         val bond = bee.getBond();
-        val beeBond = VipUtil.get(String.valueOf(bond), "\uE36A");
-        val up = VipUtil.get(String.valueOf(bond + treatBond * selected), "\uE36A");
+        val beeBond = VipUtil.get(String.valueOf(bond), VipUtil.VIP);
+        val up = VipUtil.get(String.valueOf(bond + treatBond * selected), VipUtil.VIP);
         return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BEE_BOND_UP, beeBond, up);
     }
 
@@ -64,7 +64,7 @@ public class BeeFeedModal extends GuiModal implements LoadingElement {
             chance = Math.min(100, selected / (double) giftedRequired * 100);
         }
 
-        val formattedChance = VipUtil.get(FORMAT.format(chance) + "%", "\uE36A");
+        val formattedChance = VipUtil.get(FORMAT.format(chance) + "%", VipUtil.VIP);
         return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BEE_GIFTED_CHANCE, formattedChance);
     }
 

@@ -50,7 +50,7 @@ public class BeeSwarmFindPlayerCommand {
                 message.setClickEvent(
                         new ClickEvent(
                                 ClickEvent.Action.RUN_COMMAND,
-                                "/bss-realm %d".formatted(realmId.getId())
+                                "realm %d".formatted(realmId.getId())
                         )
                 );
                 message.setHoverEvent(

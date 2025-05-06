@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.input.mouse;
 
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
+import dev.matswuuu.beeswarm.mod.bee.BeeService;
 import dev.matswuuu.beeswarm.mod.utils.CooldownUtil;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;

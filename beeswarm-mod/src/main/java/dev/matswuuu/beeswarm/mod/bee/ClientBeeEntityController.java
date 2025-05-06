@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.service.bee;
+package dev.matswuuu.beeswarm.mod.bee;
 
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.mod.hive.slot.HiveSlotService;

@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.handler.bee;
 
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeAttackHandler;
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
-import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
+import dev.matswuuu.beeswarm.mod.bee.BeeService;
 import dev.matswuuu.beeswarm.mod.utils.RandomUtils;
 import dev.matswuuu.beeswarm.util.V3;
 import lombok.AccessLevel;

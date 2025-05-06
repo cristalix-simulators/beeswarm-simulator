@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.NBTKey;
 import dev.matswuuu.beeswarm.mod.data.entity.BedrockEntity;
 import dev.matswuuu.beeswarm.mod.data.entity.ClientEntity;
 import dev.matswuuu.beeswarm.mod.data.entity.TexturedEntity;
-import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
+import dev.matswuuu.beeswarm.mod.bee.BeeService;
 import dev.matswuuu.beeswarm.mod.service.entity.EntityService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventListener;

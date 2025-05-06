@@ -1,13 +1,10 @@
 sprukkit:
   wada:
-    chat:
+    multi-chat:
+      enabled: true
       global:
-        - chatId: "${random.uuid}"
-          tag: "global"
-          displayName: "beeswarm.wada.chat.global.display-name"
-          shortName: "beeswarm.wada.chat.global.short-name"
-        - chatId: "${random.uuid}"
+        - chatId: "d5813b28-4d3b-11ed-843e-9abfc2f17b80"
           tag: "system"
-          displayName: "beeswarm.wada.chat.system.display-name"
-          shortName: "beeswarm.wada.chat.system.short-name"
+          displayName: "beeswarm.chat.system.display-name"
+          shortName: "beeswarm.chat.system.short-name"
 

@@ -24,7 +24,7 @@ apply {
     plugin("gg.cristalix.bundler")
 }
 
-project.ext {
+ext {
     set("project-path", "/server")
     set("dev-outPath", "${get("dev-path")}/${get("project-path")}/mods")
     set("test-outPath", "${get("test-path")}/${get("project-path")}/mods")
@@ -38,7 +38,7 @@ dependencies {
     implementation(libs.sprukkit.mod)
     implementation(libs.sprukkit.mod.addons)
 
-    implementation("ru.cristalix:enginex:4.11.29")
+    implementation("ru.cristalix:enginex:4.12.3")
 }
 
 tasks {

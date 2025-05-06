@@ -42,9 +42,12 @@ public class PlayerProfileElement extends Container {
                 .setOriginAndAlign(Relative.TOP)
                 .addChild(nickText);
 
-        val playerInfo = Enginex.getClientConnection().getPlayerInfo(Enginex.getPlayer().getUniqueID());
         val playerEntity = EntityUtil.createFakeEntityPlayer();
-        EntityUtil.updateProperties(playerEntity, playerInfo.getGameProfile());
+
+        val playerInfo = Enginex.getClientConnection().getPlayerInfo(Enginex.getPlayer().getUniqueID());
+        if (playerInfo != null) {
+            EntityUtil.updateProperties(playerEntity, playerInfo.getGameProfile());
+        }
 
         val playerModel = new PlayerModel()
                 .setScaleModel(144)

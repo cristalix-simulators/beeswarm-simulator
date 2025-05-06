@@ -3,5 +3,11 @@ spring:
     name: "beeswarm"
 logging:
   config: "classpath:loki-log4j2.xml"
+  level:
+    org:
+      apache:
+        kafka: WARN
+      springframework:
+        kafka: WARN
 server:
   port: "${SPRING_PORT}"

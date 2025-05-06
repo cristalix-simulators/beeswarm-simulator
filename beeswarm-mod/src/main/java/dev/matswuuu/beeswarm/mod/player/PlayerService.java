@@ -1,11 +1,9 @@
 package dev.matswuuu.beeswarm.mod.player;
 
-import dev.matswuuu.beeswarm.mod.player.data.PlayerData;
+import dev.matswuuu.beeswarm.mod.player.data.BeeSwarmGamePlayer;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
-import dev.xdark.clientapi.entity.EntityPlayer;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import ru.cristalix.enginex.Enginex;
 
 import java.util.HashMap;
@@ -16,18 +14,18 @@ import java.util.UUID;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PlayerService {
 
-    Map<UUID, PlayerData> playerMap = new HashMap<>();
+    Map<UUID, BeeSwarmGamePlayer> playerMap = new HashMap<>();
 
-    public void addPlayerData(UUID playerId, PlayerData data) {
-        playerMap.put(playerId, data);
+    public void addGamePlayer(BeeSwarmGamePlayer gamePlayer) {
+        playerMap.put(gamePlayer.getPlayerId(), gamePlayer);
     }
 
-    public PlayerData getPlayerData(UUID playerId) {
-        return playerMap.getOrDefault(playerId, new PlayerData());
+    public BeeSwarmGamePlayer getGamePlayer(UUID playerId) {
+        return playerMap.get(playerId);
     }
 
-    public PlayerData getPlayerData() {
-        return getPlayerData(Enginex.getPlayer().getUniqueID());
+    public BeeSwarmGamePlayer getGamePlayer() {
+        return getGamePlayer(Enginex.getPlayer().getUniqueID());
     }
 
 }

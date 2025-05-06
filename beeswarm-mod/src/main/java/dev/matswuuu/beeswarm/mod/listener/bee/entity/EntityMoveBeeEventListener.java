@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.listener.bee.entity;
 
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityMoveEvent;
-import dev.matswuuu.beeswarm.mod.service.bee.ClientBeeEntityController;
+import dev.matswuuu.beeswarm.mod.bee.ClientBeeEntityController;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventListener;

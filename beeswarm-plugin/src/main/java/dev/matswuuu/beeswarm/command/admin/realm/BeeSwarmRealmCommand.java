@@ -3,7 +3,9 @@ package dev.matswuuu.beeswarm.command.admin.realm;
 
 import dev.matswuuu.sprukkit.command.annotations.Command;
 import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
+import dev.matswuuu.sprukkit.command.annotations.validation.PlayerOnline;
 import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
+import dev.matswuuu.sprukkit.command.annotations.validation.ValidateWith;
 import dev.matswuuu.sprukkit.queue.Constants;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -17,8 +19,8 @@ import ru.cristalix.core.transfer.ITransferService;
 import java.util.Map;
 
 @Command(
-        aliases = "bss-realm",
-        permissions = "beeswarm.moderation.realm"
+        aliases = "realm",
+        permissions = "beeswarm.vip.realm"
 )
 @Component
 @Slf4j
@@ -32,7 +34,7 @@ public class BeeSwarmRealmCommand {
     public void execute(@Sender Player sender, int id) {
         var metadata = Map.of(Constants.TARGET_REALM_KEY, RealmId.of("BSS", id).getRealmName());
         transferService.transfer(sender.getUniqueId(), RealmId.of("BSSQ", 1), metadata);
-        log.info("{} moved to {}", sender.getName(), id);
+        log.info("{} moved to bss-{}", sender.getName(), id);
     }
 
 }

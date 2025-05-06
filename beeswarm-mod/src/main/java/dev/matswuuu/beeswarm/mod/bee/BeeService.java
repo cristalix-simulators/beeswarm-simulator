@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.service.bee;
+package dev.matswuuu.beeswarm.mod.bee;
 
 import dev.matswuuu.beeswarm.mod.data.entity.ClientEntity;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;

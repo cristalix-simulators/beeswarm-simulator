@@ -1,5 +1,7 @@
 package dev.matswuuu.beeswarm.user.data;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.google.gson.annotations.Expose;
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.amulet.data.AmuletMap;
 import dev.matswuuu.beeswarm.celebration.data.CelebrationData;
@@ -66,6 +68,10 @@ public class User extends GamePlayer implements Cooldownable {
     @Override
     public String getUniqueId() {
         return id.toString();
+    }
+
+    public boolean isVip() {
+        return vipUntil >= System.currentTimeMillis();
     }
 
 }

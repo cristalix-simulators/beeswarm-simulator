@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.service.bee.ability;
+package dev.matswuuu.beeswarm.mod.bee.ability;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;

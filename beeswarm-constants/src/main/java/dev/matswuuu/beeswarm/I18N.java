@@ -43,10 +43,6 @@ public class I18N {
     public final String SPRUKKIT_UTIL_SUCCESSFUL = "sprukkit.util.successful";
     public final String SPRUKKIT_CHAT_COOLDOWN = "sprukkit.chat.cooldown";
     public final String SPRUKKIT_CHAT_SILENCED = "sprukkit.chat.silenced";
-    public final String BEESWARM_WADA_CHAT_SYSTEM_SHORT_NAME = "beeswarm.wada.chat.system.short-name";
-    public final String BEESWARM_WADA_CHAT_SYSTEM_DISPLAY_NAME = "beeswarm.wada.chat.system.display-name";
-    public final String BEESWARM_WADA_CHAT_GLOBAL_SHORT_NAME = "beeswarm.wada.chat.global.short-name";
-    public final String BEESWARM_WADA_CHAT_GLOBAL_DISPLAY_NAME = "beeswarm.wada.chat.global.display-name";
     public final String BEESWARM_INVOICE_TOOLTIP_ACTIVE_UNTIL_END = "beeswarm.invoice.tooltip.active-until-end";
     public final String BEESWARM_INVOICE_HONEY_DESCRIPTION = "beeswarm.invoice.honey.description";
     public final String BEESWARM_INVOICE_HONEY_LOCALIZED_NAME = "beeswarm.invoice.honey.localized-name";
@@ -505,7 +501,8 @@ public class I18N {
     public final String BEESWARM_ROGUEVICIOUSBEE_FOUND = "beeswarm.rogueviciousbee.found";
     public final String BEESWARM_ROGUEVICIOUSBEE_LOCALIZEDNAME = "beeswarm.rogueviciousbee.localizedname";
     public final String BEESWARM_BOOSTER_REPLY_ALREADY_THX = "beeswarm.booster.reply.already-thx";
-    public final String BEESWARM_BOOSTER_REPLY_THX = "beeswarm.booster.reply.thx";
+    public final String BEESWARM_BOOSTER_REPLY_THX_YOU = "beeswarm.booster.reply.thx-you";
+    public final String BEESWARM_BOOSTER_REPLY_THX_IT = "beeswarm.booster.reply.thx-it";
     public final String BEESWARM_BOOSTER_REPLY_EXTENDED = "beeswarm.booster.reply.extended";
     public final String BEESWARM_BOOSTER_REPLY_STOPPED = "beeswarm.booster.reply.stopped";
     public final String BEESWARM_BOOSTER_REPLY_ENDED = "beeswarm.booster.reply.ended";
@@ -640,6 +637,10 @@ public class I18N {
     public final String BEESWARM_CHAT_AMULET_UPGRADE_AMULET_UPGRADED = "beeswarm.chat.amulet.upgrade.amulet-upgraded";
     public final String BEESWARM_CHAT_AMULET_GOT_STARDUST_2 = "beeswarm.chat.amulet.got-stardust.2";
     public final String BEESWARM_CHAT_AMULET_GOT_STARDUST_1 = "beeswarm.chat.amulet.got-stardust.1";
+    public final String BEESWARM_CHAT_SYSTEM_SHORT_NAME = "beeswarm.chat.system.short-name";
+    public final String BEESWARM_CHAT_SYSTEM_DISPLAY_NAME = "beeswarm.chat.system.display-name";
+    public final String BEESWARM_CHAT_REALM = "beeswarm.chat.realm";
+    public final String BEESWARM_CHAT_VIP = "beeswarm.chat.vip";
     public final String BEESWARM_CHAT_ITEM_USABLE_MICRO_CONVERTER_LOW_POLLEN = "beeswarm.chat.item.usable.micro-converter.low-pollen";
     public final String BEESWARM_MOB_ENEMY_ROGUE_VICIOUS_BEE_LOCALIZED_NAME = "beeswarm.mob.enemy.rogue-vicious-bee.localized-name";
     public final String BEESWARM_MOB_ENEMY_CAVEBEAR_LOCALIZED_NAME = "beeswarm.mob.enemy.cavebear.localized-name";
