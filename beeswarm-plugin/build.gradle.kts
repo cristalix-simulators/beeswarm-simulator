@@ -32,8 +32,7 @@ dependencies {
     compileOnly(libs.jgrapht)
     compileOnly(libs.spring.kafka)
     compileOnly(libs.loki)
-    implementation("ru.cristalix:wada:3.10.1-TEST-3")
-
+    implementation("ru.cristalix:wada:3.10.2")
 
 //    compileOnly(libs.wada)
     implementation("ru.cristalix.core:unsafe:1.4.9")

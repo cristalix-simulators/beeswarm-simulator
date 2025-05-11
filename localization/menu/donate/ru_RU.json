@@ -1,0 +1,13 @@
+{
+  "beeswarm": {
+    "menu": {
+      "donate": {
+        "category": {
+          "subscription": {
+            "localized-name": "Подписки"
+          }
+        }
+      }
+    }
+  }
+}

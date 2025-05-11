@@ -11,6 +11,7 @@ import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.ProgressBar;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.element.VerticalLayout;
+import ru.cristalix.enginex.event.component.SocialsUpdateStateEvent;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
@@ -31,7 +32,7 @@ public class AntChallengeTextInfo extends CarvedRectangle {
     long collected;
     @NonFinal
     long required;
-    
+
     public AntChallengeTextInfo() {
         val challengeNameText = new Text(I18N.BEESWARM_STRUCTURE_ANT_ACCESSOR_LOCALIZED_NAME)
                 .setAutoSkip(300)
@@ -63,10 +64,15 @@ public class AntChallengeTextInfo extends CarvedRectangle {
                 progressBar.getSize().getY() + 18 + 14;
 
         setSize(new V3(x, y));
-        setColor(Palette.BLACK.alpha(0.62));
+        setColor(Palette.BLACK_62);
         setPos(new V3(-16, 0));
         setOriginAndAlign(Relative.RIGHT);
         addChild(challengeNameText, informationLayout, progressBar);
+
+        registerEvent(SocialsUpdateStateEvent.class, event -> {
+            val menuOpened = event.isMenuOpened();
+            setPos(menuOpened ? new V3(-80, 0) : new V3(-16, 0));
+        });
     }
 
     private void updateProgressBar(double progress) {

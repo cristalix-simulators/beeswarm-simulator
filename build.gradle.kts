@@ -65,15 +65,14 @@ allprojects {
             }
             withType(UploadDependenciesTask::class.java).configureEach {
                 remotePath = "${ext.get("${remoteName.get()}-path")}/${ext.get("project-path")}/libs"
-
-                if (sprukkitManagement.type == SprukkitExtension.Type.PLUGIN) {
-                    exclude = setOf(
+                exclude = if (sprukkitManagement.type == SprukkitExtension.Type.PLUGIN) {
+                    setOf(
                         "log4j-slf4j2-impl", // Prefer logback
                         "snakeyaml", // Paper uses older version
                         "paper", // Avoid duplication
                     )
                 } else {
-                    exclude = setOf(
+                    setOf(
                         "log4j-slf4j2-impl", // Prefer logback
                     )
                 }

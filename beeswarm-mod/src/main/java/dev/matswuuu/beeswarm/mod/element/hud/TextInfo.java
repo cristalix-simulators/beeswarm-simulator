@@ -6,6 +6,7 @@ import lombok.val;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.element.VerticalLayout;
+import ru.cristalix.enginex.event.component.SocialsUpdateStateEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
@@ -43,6 +44,11 @@ public class TextInfo extends CarvedRectangle {
         setColor(Palette.BLACK_62);
         setOriginAndAlign(Relative.RIGHT);
         addChild(mainLayout);
+
+        registerEvent(SocialsUpdateStateEvent.class, event -> {
+            val menuOpened = event.isMenuOpened();
+            setPos(menuOpened ? new V3(-80, 0) : new V3(-16, 0));
+        });
     }
 
     public TextInfo setAutoSkip(double autoSkip) {

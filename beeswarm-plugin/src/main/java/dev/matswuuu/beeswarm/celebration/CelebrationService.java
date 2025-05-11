@@ -36,7 +36,8 @@ public class CelebrationService {
                     new CelebrationEndEvent<>(celebration).callEvent();
                 }
             } else {
-                if (celebration.getStartDate().isBefore(currentDate)) {
+                if (celebration.getStartDate().isBefore(currentDate)
+                        && celebration.getEndDate().isAfter(currentDate)) {
                     log.info("Celebration {} has started", name);
                     activeCelebrations.add(name);
                     new CelebrationStartEvent<>(celebration).callEvent();

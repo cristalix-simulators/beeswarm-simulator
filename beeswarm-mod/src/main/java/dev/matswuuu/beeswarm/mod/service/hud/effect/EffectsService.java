@@ -11,9 +11,12 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 import lombok.var;
+import org.checkerframework.checker.units.qual.A;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.animation.EasingFunc;
+import ru.cristalix.enginex.animation.simple.SimpleAnimation;
 import ru.cristalix.enginex.element.GridLayout;
+import ru.cristalix.enginex.event.component.SocialsUpdateStateEvent;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.renderer.contexts.PostOverlay;
 import ru.cristalix.enginex.util.LayoutPriority;
@@ -29,9 +32,6 @@ public class EffectsService implements Manager {
     Map<String, EffectElement> effects = new HashMap<>();
     GridLayout layout = new GridLayout(LayoutPriority.HORIZONTAL, 0, 6, 4);
 
-    @NonFinal
-    boolean wasCategoryOpened;
-
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
@@ -46,16 +46,18 @@ public class EffectsService implements Manager {
                 MessageChannel.EFFECT_UPDATE,
                 this::update
         );
-        modTransferManager.registerChannel(
-                "socials:state",
-                this::moveLayout
-        );
     }
 
     @Override
     public void initialize() {
         layout.setOriginAndAlign(Relative.TOP_RIGHT)
                 .setPos(new V3(-16, 16));
+
+        layout.registerEvent(SocialsUpdateStateEvent.class, event -> {
+            val menuOpened = event.isMenuOpened();
+            layout.setPos(menuOpened ? new V3(-80, 16) : new V3(-16, 16));
+        });
+
         Overlay.add(layout);
     }
 
@@ -114,44 +116,6 @@ public class EffectsService implements Manager {
             effectElement.setStartTime(data.readLong())
                     .setDuration(data.readDouble());
         }
-    }
-
-    private void moveLayout(AdvancedByteBuf data) {
-        val layoutPos = layout.getPos();
-        val defaultPos = new V3(-16, 16);
-
-        val opened = data.readBoolean();
-        val openedPos = new V3(-16, 78);
-
-        val duration = 0.13;
-        val function = EasingFunc.EASE_OUT_CIRC;
-
-        if (layoutPos.equals(defaultPos) && opened) {
-            Animation.play(layout, "open", duration, function, (e, progress) ->
-                    layout.setPos(openedPos.multiply(progress).add(0, 16, 0).setX(-16)));
-        } else if (!opened) {
-            Animation.play(layout, "open", duration, function, (e, progress) ->
-                    layout.setPos(openedPos.multiply(1 - progress).add(0, 16, 0).setX(-16)));
-        }
-
-        val categoryOpened = data.readBoolean();
-        val categoryOpenedPos = new V3(-386, 78);
-
-        if (!layoutPos.equals(categoryOpenedPos) && categoryOpened) {
-            layout.setPos(openedPos);
-            Animation.play(layout, "open", duration, function, (e, progress) ->
-                    layout.setPos(categoryOpenedPos.multiply(progress).add(openedPos).add(-16, 16, 0).setY(94)));
-        } else if (!categoryOpened && wasCategoryOpened) {
-            if (opened) {
-                Animation.play(layout, "open", duration, function, (e, progress) ->
-                        layout.setPos(categoryOpenedPos.multiply(1 - progress).add(openedPos.getX(), 0, 0).setY(94)));
-            } else {
-                Animation.play(layout, "open", duration, function, (e, progress) ->
-                        layout.setPos(categoryOpenedPos.multiply(1 - progress).add(-16, 16, 0)));
-            }
-        }
-
-        this.wasCategoryOpened = categoryOpened;
     }
 
 }

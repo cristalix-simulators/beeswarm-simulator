@@ -1,7 +1,9 @@
 package dev.matswuuu.beeswarm.mod.element.hud.bind.container;
 
 import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
+import lombok.val;
 import ru.cristalix.enginex.element.VerticalLayout;
+import ru.cristalix.enginex.event.component.SocialsUpdateStateEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.math.V3;
 
@@ -17,6 +19,11 @@ public class BottomRightBindContainer extends VerticalLayout implements OverlayB
         setSpacing(8);
         setPos(new V3(-4, -36));
         setOriginAndAlign(Relative.BOTTOM_RIGHT);
+
+        registerEvent(SocialsUpdateStateEvent.class, event -> {
+            val menuOpened = event.isMenuOpened();
+            setPos(menuOpened ? new V3(-80, -36) : new V3(-4, -36));
+        });
     }
 
     @Override
