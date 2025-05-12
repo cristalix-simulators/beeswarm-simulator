@@ -1,15 +1,15 @@
 package dev.matswuuu.beeswarm.command.screen;
 
-import dev.matswuuu.beeswarm.donate.InvoiceManager;
-import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.command.annotations.Command;
 import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
 import dev.matswuuu.sprukkit.command.annotations.validation.DefaultValue;
 import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.game.cooldown.annotation.Cooldown;
+import dev.matswuuu.wada.WadaAddons;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
 
 @Command(
@@ -17,18 +17,13 @@ import org.springframework.stereotype.Component;
         description = "beeswarm.command.open-donate-screen.description"
 )
 @Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class OpenDonateScreenCommand {
-
-    InvoiceManager invoiceManager;
 
     @Cooldown(value = 3, id = "donate-screen")
     @CommandHandler
-    public void execute(@Sender User sender,
-                        @DefaultValue boolean loaded) {
-        if (loaded) invoiceManager.openDonateScreen(sender);
-        else invoiceManager.loadScreen(sender);
+    public void execute(@Sender Player sender) {
+        var donateMenu = WadaAddons.get().getMenuManager().getDonateMenu();
+        donateMenu.open(sender);
     }
 
 }

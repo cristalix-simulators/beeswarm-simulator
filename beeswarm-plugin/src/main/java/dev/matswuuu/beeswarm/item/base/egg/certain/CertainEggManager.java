@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.item.base.egg.certain;
 
-import dev.matswuuu.beeswarm.event.user.invoice.GamePlayerDonateEvent;
 import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.bee.service.BeeService;
 import dev.matswuuu.beeswarm.bee.configuration.BeeType;
@@ -45,24 +44,6 @@ public class CertainEggManager {
         beeService.increaseBond(newBee, bee.getBond());
         beeService.giftBee(user, bee, newBee, false);
         return newBee;
-    }
-
-    @GenericEventHandler
-    public void onUserDonate(GamePlayerDonateEvent event) {
-        var element = event.getElement();
-        if (element.getCategory() != TransactionCategory.PET) return;
-
-        var user = event.getGamePlayer();
-        var name = element.getName();
-
-        var limitedItemsPurchased = user.getLimitedItemsPurchased();
-        if (limitedItemsPurchased.containsKey(name)) {
-            MessageUtil.sendMessage(user, "beeswarm.shop.limit");
-            return;
-        }
-
-        limitedItemsPurchased.put(name, 1L);
-        userRepository.changeItemAmount(user, "certain-egg-" + name, 1);
     }
 
 }

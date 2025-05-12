@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.donate.listener;
 
 import dev.matswuuu.beeswarm.command.screen.OpenDonateScreenCommand;
-import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.wada.npc.interaction.PlayerRightClickNpcEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
@@ -12,16 +11,15 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class GamePlayerRightClickNpcDonateEventListener {
+public class PlayerRightClickNpcDonateEventListener {
 
     OpenDonateScreenCommand donateCommand;
 
     @GenericEventHandler
     public void onEvent(PlayerRightClickNpcEvent event) {
-        if (!event.getNpc().hasMetadata("donate-screen")) return;
-
-        var gamePlayer = GamePlayerUtil.getGamePlayer(event.getPlayer());
-        donateCommand.execute(gamePlayer, false);
+        if (event.getNpc().hasMetadata("donate-screen")) {
+            donateCommand.execute(event.getPlayer());
+        }
     }
 
 }

@@ -111,6 +111,31 @@
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "white-boost",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/item/booster/white-boost.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "luck-boost",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/item/booster/luck-boost.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "red-boost",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/item/booster/red-boost.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "blue-boost",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/item/booster/blue-boost.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "instant-conversion-boost",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/item/booster/instant-conversion-boost.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "moon-charm",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/item/craftable/moon-charm.png"
   },
@@ -1513,56 +1538,6 @@
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "honey_speed",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/donate/honey_speed.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "blue-global-boost",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/donate/booster/blue-global-boost.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "red-global-boost",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/donate/booster/red-global-boost.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "luck-global-boost",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/donate/booster/luck-global-boost.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "luck-local-boost",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/donate/booster/luck-local-boost.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "white-local-boost",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/donate/booster/white-local-boost.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "instant-conversion-local-boost",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/donate/booster/instant-conversion-local-boost.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "red-local-boost",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/donate/booster/red-local-boost.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "blue-local-boost",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/donate/booster/blue-local-boost.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "white-global-boost",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/donate/booster/white-global-boost.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "instant-conversion-global-boost",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/donate/booster/instant-conversion-global-boost.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
