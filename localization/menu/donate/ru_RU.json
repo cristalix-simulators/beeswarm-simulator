@@ -5,6 +5,107 @@
         "category": {
           "subscription": {
             "localized-name": "Подписки"
+          },
+          "bee": {
+            "localized-name": "Пчелы"
+          },
+          "vip": {
+            "localized-name": "VIP"
+          },
+          "item": {
+            "localized-name": "Предметы"
+          },
+          "booster": {
+            "localized-name": "Бустеры"
+          },
+          "honey": {
+            "localized-name": "Мед"
+          }
+        },
+        "item": {
+          "honey-speed": {
+            "localized-name": "",
+            "description": ""
+          },
+          "double-pollen": {
+            "localized-name": "",
+            "description": ""
+          },
+          "bear-bee-egg": {
+            "localized-name": "",
+            "description": ""
+          },
+          "royal-jelly": {
+            "localized-name": "",
+            "description": ""
+          },
+          "ticket": {
+            "localized-name": "",
+            "description": ""
+          },
+          "magic-bean": {
+            "localized-name": "",
+            "description": ""
+          },
+          "night-bell": {
+            "localized-name": "",
+            "description": ""
+          },
+          "micro-converter": {
+            "localized-name": "",
+            "description": ""
+          },
+          "stardust": {
+            "localized-name": "",
+            "description": ""
+          },
+          "loaded-dice": {
+            "localized-name": "",
+            "description": ""
+          },
+          "white-global-booster": {
+            "localized-name": "",
+            "description": ""
+          },
+          "white-local-booster": {
+            "localized-name": "",
+            "description": ""
+          },
+          "red-global-booster": {
+            "localized-name": "",
+            "description": ""
+          },
+          "red-local-booster": {
+            "localized-name": "",
+            "description": ""
+          },
+          "blue-global-booster": {
+            "localized-name": "",
+            "description": ""
+          },
+          "blue-local-booster": {
+            "localized-name": "",
+            "description": ""
+          },
+          "luck-global-booster": {
+            "localized-name": "",
+            "description": ""
+          },
+          "luck-local-booster": {
+            "localized-name": "",
+            "description": ""
+          },
+          "instant-conversion-global-booster": {
+            "localized-name": "",
+            "description": ""
+          },
+          "instant-conversion-local-booster": {
+            "localized-name": "",
+            "description": ""
+          },
+          "honey": {
+            "localized-name": "",
+            "description": ""
           }
         }
       }

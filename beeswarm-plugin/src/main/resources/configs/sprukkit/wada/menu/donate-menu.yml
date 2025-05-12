@@ -5,7 +5,7 @@ sprukkit:
         settings:
           currencies:
             - key: "donate"
-              emoji: ""
+              emoji: ""
               tooltip: "Донат-валюта"
           categories:
             - name: "beeswarm.menu.donate.category.subscription.localized-name"
@@ -33,8 +33,400 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
+                        1: 679
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+            - name: "beeswarm.menu.donate.category.bee.localized-name"
+              items:
+                - key: "bear"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/certain-egg-bear.png"
+                  name: "beeswarm.menu.donate.item.bear.localized-name"
+                  description: "beeswarm.invoice.bear.localized-name"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: 999
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+            - name: "beeswarm.menu.donate.category.vip.localized-name"
+              items:
+                - key: "vip-1week"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/vip-1week.png"
+                  name: "beeswarm.item.honey_speed.localized-name"
+                  description: "beeswarm.invoice.honeyspeed.description"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
                         1: 559
                   amount:
                     type: "dropDown"
                     amounts:
                       - 1
+                - key: "vip-1month"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/vip-1month.png"
+                  name: "beeswarm.item.honey_speed.localized-name"
+                  description: "beeswarm.invoice.honeyspeed.description"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: 559
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+                - key: "vip-3month"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/vip-3month.png"
+                  name: "beeswarm.item.honey_speed.localized-name"
+                  description: "beeswarm.invoice.honeyspeed.description"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: 559
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+            - name: "beeswarm.menu.donate.category.item.localized-name"
+              items:
+                - key: "royal-jelly"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/royal-jelly.png"
+                  name: "beeswarm.item.royal-jelly.localized-name"
+                  description: "beeswarm.item.royal-jelly.localized-name"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: 14
+                        10: 109
+                        100: 1069
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+                      - 10
+                      - 100
+                - key: "ticket"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/ticket.png"
+                  name: "beeswarm.item.ticket.localized-name"
+                  description: "beeswarm.item.ticket.localized-name"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: 10
+                        100: 389
+                        500: 1689
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+                      - 100
+                      - 500
+                - key: "magic-bean"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/magic-bean.png"
+                  name: "beeswarm.item.magic-bean.localized-name"
+                  description: "beeswarm.item.magic-bean.localized-name"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: 35
+                        10: 226
+                        100: 2069
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+                      - 10
+                      - 100
+                - key: "night-bell"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/night-bell.png"
+                  name: "beeswarm.item.night-bell.localized-name"
+                  description: "beeswarm.item.night-bell.localized-name"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: 59
+                        3: 159
+                        5: 249
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+                      - 3
+                      - 5
+                - key: "micro-converter"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/micro-converter.png"
+                  name: "beeswarm.item.micro-converter.localized-name"
+                  description: "beeswarm.item.micro-converter.localized-name"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: 13
+                        10: 119
+                        100: 999
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+                      - 10
+                      - 100
+                - key: "stardust"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/stardust.png"
+                  name: "beeswarm.item.stardust.localized-name"
+                  description: "beeswarm.item.stardust.localized-name"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        10: 35
+                        50: 149
+                        250: 719
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 10
+                      - 50
+                      - 250
+                - key: "loaded-dice"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/loaded-dice.png"
+                  name: "beeswarm.item.loaded-dice.localized-name"
+                  description: "beeswarm.item.loaded-dice.localized-name"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: 59
+                        5: 279
+                        10: 549
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+                      - 5
+                      - 10
+            - name: "beeswarm.menu.donate.category.booster.localized-name"
+              items:
+                - key: "white-global-boost"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/white-global-boost.png"
+                  name: "beeswarm.menu.donate.item.booster.white-global-boost"
+                  description: "beeswarm.invoice.booster.white-global-boost"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: 99
+                        3: 267
+                        5: 419
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+                      - 3
+                      - 5
+                - key: "white-local-boost"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/white-local-boost.png"
+                  name: "beeswarm.menu.donate.item.booster.white-local-boost"
+                  description: "beeswarm.invoice.booster.white-local-boost"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: 79
+                        3: 219
+                        5: 339
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+                      - 3
+                      - 5
+                - key: "red-global-boost"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/red-global-boost.png"
+                  name: "beeswarm.menu.donate.item.booster.red-global-boost"
+                  description: "beeswarm.invoice.booster.red-global-boost"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: 99
+                        3: 267
+                        5: 419
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+                      - 3
+                      - 5
+                - key: "red-local-boost"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/red-local-boost.png"
+                  name: "beeswarm.menu.donate.item.booster.red-local-boost"
+                  description: "beeswarm.invoice.booster.red-local-boost"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: 79
+                        3: 219
+                        5: 339
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+                      - 3
+                      - 5
+                - key: "blue-global-boost"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/blue-global-boost.png"
+                  name: "beeswarm.menu.donate.item.booster.blue-global-boost"
+                  description: "beeswarm.invoice.booster.blue-global-boost"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: 99
+                        3: 267
+                        5: 419
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+                      - 3
+                      - 5
+                - key: "blue-local-boost"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/blue-local-boost.png"
+                  name: "beeswarm.menu.donate.item.booster.blue-local-boost"
+                  description: "beeswarm.invoice.booster.blue-local-boost"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: 79
+                        3: 219
+                        5: 339
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+                      - 3
+                      - 5
+                - key: "luck-global-boost"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/luck-global-boost.png"
+                  name: "beeswarm.menu.donate.item.booster.luck-global-boost"
+                  description: "beeswarm.invoice.booster.luck-global-boost"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: 99
+                        3: 267
+                        5: 419
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+                      - 3
+                      - 5
+                - key: "luck-local-boost"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/luck-local-boost.png"
+                  name: "beeswarm.menu.donate.item.booster.luck-local-boost"
+                  description: "beeswarm.invoice.booster.luck-local-boost"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: 79
+                        3: 219
+                        5: 339
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+                      - 3
+                      - 5
+                - key: "instant-conversion-global-boost"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/instant-conversion-global-boost.png"
+                  name: "beeswarm.menu.donate.item.booster.instant-conversion-global-boost"
+                  description: "beeswarm.invoice.booster.instant-conversion-global-boost"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: 99
+                        3: 267
+                        5: 419
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+                      - 3
+                      - 5
+                - key: "instant-conversion-local-boost"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/instant-conversion-local-boost.png"
+                  name: "beeswarm.menu.donate.item.booster.instant-conversion-local-boost"
+                  description: "beeswarm.invoice.booster.instant-conversion-local-boost"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: 79
+                        3: 219
+                        5: 339
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+                      - 3
+                      - 5
+            - name: "beeswarm.menu.donate.category.honey.localized-name"
+              items:
+                - key: "honey"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/honey.png"
+                  name: "beeswarm.menu.donate.item.honey.localized-name"
+                  description: "beeswarm.invoice.honey.description"
+                  discount: "${beeswarm.global-discount}:0"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        7000: 169
+                        35000: 299
+                        150000: 999
+                        300000: 1789
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 7000
+                      - 35000
+                      - 150000
+                      - 300000

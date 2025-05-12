@@ -1,7 +1,7 @@
 import dev.matswuuu.sprukkit.extension.SprukkitExtension
 import dev.matswuuu.sprukkit.extension.SprukkitRemoteExtension.Remote
 import dev.matswuuu.sprukkit.task.UploadDependenciesTask
-import dev.matswuuu.sprukkit.task.UploadJarTask
+import dev.matswuuu.sprukkit.task.  UploadJarTask
 
 plugins {
     java
