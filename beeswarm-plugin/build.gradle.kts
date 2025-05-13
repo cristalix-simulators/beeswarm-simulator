@@ -1,4 +1,4 @@
-import dev.matswuuu.sprukkit.extension.SprukkitExtension
+//import dev.matswuuu.sprukkit.extension.SprukkitExtension
 
 plugins {
     alias(libs.plugins.spring.boot)
@@ -19,15 +19,15 @@ ext {
     set("fileName", "${rootProject.name}-plugin-${version}.jar")
 }
 
-sprukkitManagement {
-    type = SprukkitExtension.Type.PLUGIN
-}
+//sprukkitManagement {
+//    type = SprukkitExtension.Type.PLUGIN
+//}
 
 dependencies {
     implementation(project(":beeswarm-constants"))
     implementation(project(":beeswarm-core-packet"))
     implementation(libs.sprukkit)
-    implementation(libs.sprukkit.queue.api)
+//    implementation(libs.sprukkit.queue.api)
 
     compileOnly(libs.jgrapht)
     compileOnly(libs.spring.kafka)

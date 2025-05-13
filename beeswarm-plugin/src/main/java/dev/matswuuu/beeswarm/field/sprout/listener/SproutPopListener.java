@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.field.sprout.listener;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.bear.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.event.field.sprout.SproutPopEvent;
 import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;

@@ -1,11 +1,11 @@
-import dev.matswuuu.sprukkit.extension.SprukkitExtension
-import dev.matswuuu.sprukkit.extension.SprukkitRemoteExtension.Remote
-import dev.matswuuu.sprukkit.task.UploadDependenciesTask
-import dev.matswuuu.sprukkit.task.  UploadJarTask
+//import dev.matswuuu.sprukkit.extension.SprukkitExtension
+//import dev.matswuuu.sprukkit.extension.SprukkitRemoteExtension.Remote
+//import dev.matswuuu.sprukkit.task.UploadDependenciesTask
+//import dev.matswuuu.sprukkit.task.UploadJarTask
 
 plugins {
     java
-    id("dev.matswuuu.sprukkit.sprukkit-management") version "0.0.8"
+//    id("dev.matswuuu.sprukkit.sprukkit-management") version "0.0.8"
 }
 
 fun getValue(key: String) : String {
@@ -20,7 +20,7 @@ allprojects {
 
     apply {
         plugin("java")
-        plugin("dev.matswuuu.sprukkit.sprukkit-management")
+//        plugin("dev.matswuuu.sprukkit.sprukkit-management")
     }
 
     ext {
@@ -31,15 +31,15 @@ allprojects {
         set("prod-path", "$path/prod")
         set("no-wipe-path", "$path/no-wipe")
     }
-
-    remote {
-        hosts = setOf(
-            Remote("dev", "star.dedi.c7x.dev"),
-            Remote("test", "star.dedi.c7x.dev"),
-            Remote("prod", "new2b2t.dedi.c7x.dev"),
-            Remote("no-wipe", "new2b2t.dedi.c7x.dev")
-        )
-    }
+//
+//    remote {
+//        hosts = setOf(
+//            Remote("dev", "star.dedi.c7x.dev"),
+//            Remote("test", "star.dedi.c7x.dev"),
+//            Remote("prod", "new2b2t.dedi.c7x.dev"),
+//            Remote("no-wipe", "new2b2t.dedi.c7x.dev")
+//        )
+//    }
 
     repositories {
         mavenLocal()
@@ -58,25 +58,25 @@ allprojects {
         annotationProcessor(rootProject.libs.lombok)
     }
 
-    afterEvaluate {
-        tasks {
-            withType(UploadJarTask::class.java).configureEach {
-                remotePath = ext.get("${remoteName.get()}-outPath") as String
-            }
-            withType(UploadDependenciesTask::class.java).configureEach {
-                remotePath = "${ext.get("${remoteName.get()}-path")}/${ext.get("project-path")}/libs"
-                exclude = if (sprukkitManagement.type == SprukkitExtension.Type.PLUGIN) {
-                    setOf(
-                        "log4j-slf4j2-impl", // Prefer logback
-                        "snakeyaml", // Paper uses older version
-                        "paper", // Avoid duplication
-                    )
-                } else {
-                    setOf(
-                        "log4j-slf4j2-impl", // Prefer logback
-                    )
-                }
-            }
-        }
-    }
+//    afterEvaluate {
+//        tasks {
+//            withType(UploadJarTask::class.java).configureEach {
+//                remotePath = ext.get("${remoteName.get()}-outPath") as String
+//            }
+//            withType(UploadDependenciesTask::class.java).configureEach {
+//                remotePath = "${ext.get("${remoteName.get()}-path")}/${ext.get("project-path")}/libs"
+//                exclude = if (sprukkitManagement.type == SprukkitExtension.Type.PLUGIN) {
+//                    setOf(
+//                        "log4j-slf4j2-impl", // Prefer logback
+//                        "snakeyaml", // Paper uses older version
+//                        "paper", // Avoid duplication
+//                    )
+//                } else {
+//                    setOf(
+//                        "log4j-slf4j2-impl", // Prefer logback
+//                    )
+//                }
+//            }
+//        }
+//    }
 }

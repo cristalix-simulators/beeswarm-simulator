@@ -2,10 +2,7 @@ package dev.matswuuu.beeswarm.utils;
 
 import lombok.experimental.UtilityClass;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 @UtilityClass
 public class RandomUtil {
@@ -23,6 +20,14 @@ public class RandomUtil {
 
     public <T> T getRandomElement(T[] array) {
         return array[RANDOM.nextInt(array.length)];
+    }
+
+    public <T> Set<T> getRandomElements(Collection<T> collection, int amount) {
+        var elements = new HashSet<T>();
+        for (var i = 0; i < amount; i++) {
+            elements.add(getRandomElement(collection));
+        }
+        return elements;
     }
 
 }

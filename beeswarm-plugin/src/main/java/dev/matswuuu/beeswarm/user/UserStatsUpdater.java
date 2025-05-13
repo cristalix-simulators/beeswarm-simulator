@@ -4,7 +4,7 @@ import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
-import dev.matswuuu.beeswarm.bear.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.stat.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerQuitEvent;

@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.entity.mob.enemy.area;
 import dev.matswuuu.beeswarm.entity.mob.MobType;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
-import dev.matswuuu.beeswarm.bear.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.amulet.service.AmuletService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;

@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.bear.quest.data;
+package dev.matswuuu.beeswarm.quest.data;
 
 import lombok.AccessLevel;
 import lombok.Data;
@@ -10,20 +10,19 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class QuestMap {
 
-    LinkedHashMap<String, BearQuestData> currentQuests = new LinkedHashMap<>();
+    LinkedHashMap<String, QuestData> currentQuests = new LinkedHashMap<>();
     Map<String, Integer> completedQuests = new HashMap<>();
 
-    public void putCurrentQuest(String questName, BearQuestData quest) {
+    public void putCurrentQuest(String questName, QuestData quest) {
         currentQuests.putFirst(questName, quest);
     }
 
-    public BearQuestData getCurrentQuest(String questName) {
+    public QuestData getCurrentQuest(String questName) {
         return currentQuests.get(questName);
     }
 
     public int getCompletedQuestsAmount(String bearName) {
-        var amount = completedQuests.get(bearName);
-        return amount == null ? 1 : amount;
+        return completedQuests.getOrDefault(bearName, 0);
     }
 
     public void raiseCompletedQuestAmount(String bearName) {
@@ -33,8 +32,8 @@ public class QuestMap {
     /**
      * @return Список квестов, которые завершились
      */
-    public List<BearQuestData> completeQuests(QuestRequirement requirement, Map<String, Double> map) {
-        var completedQuests = new ArrayList<BearQuestData>();
+    public List<QuestData> completeQuests(QuestRequirement requirement, Map<String, Double> map) {
+        var completedQuests = new ArrayList<QuestData>();
         for (var quest : currentQuests.values()) {
             var previousState = quest.getState();
             quest.complete(requirement, map);

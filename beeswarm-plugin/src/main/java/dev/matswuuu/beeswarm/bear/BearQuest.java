@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.bear;
 
-import dev.matswuuu.beeswarm.bear.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 
 import java.util.Map;
 

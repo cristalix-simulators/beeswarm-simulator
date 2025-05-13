@@ -6,9 +6,9 @@ import dev.matswuuu.beeswarm.bear.AbstractBear;
 import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserEndQuestEvent;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserStartQuestEvent;
-import dev.matswuuu.beeswarm.bear.quest.data.BearQuestData;
-import dev.matswuuu.beeswarm.bear.quest.data.QuestRequirement;
-import dev.matswuuu.beeswarm.bear.quest.data.QuestState;
+import dev.matswuuu.beeswarm.quest.data.QuestData;
+import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.util.I18n;
@@ -30,7 +30,7 @@ public class BearQuestManager {
     
     Wada wada;
 
-    public void startQuest(User user, AbstractBear bear, BearQuestData questData) {
+    public void startQuest(User user, AbstractBear bear, QuestData questData) {
         var player = user.getPlayer();
         if (questData == null) {
             wada.getDialogModule().dialogBuilder()
@@ -73,7 +73,7 @@ public class BearQuestManager {
     }
 
 
-    public void endQuest(User gamePlayer, AbstractBear bear, BearQuestData quest) {
+    public void endQuest(User gamePlayer, AbstractBear bear, QuestData quest) {
         log.info("{}({}) ended quest {}",
                 gamePlayer.getPlayer().getName(), gamePlayer.getId(), quest.getName());
 
@@ -107,7 +107,7 @@ public class BearQuestManager {
         new UserEndQuestEvent(gamePlayer, quest).callEvent();
     }
 
-    public void showDuring(Player player, BearQuestData quest) {
+    public void showDuring(Player player, QuestData quest) {
         wada.getDialogModule().dialogBuilder()
                 .title(quest.getLocalizedName())
                 .focused(true)

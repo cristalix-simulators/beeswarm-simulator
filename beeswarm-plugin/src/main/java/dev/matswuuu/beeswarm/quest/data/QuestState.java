@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.bear.quest.data;
+package dev.matswuuu.beeswarm.quest.data;
 
 public enum QuestState {
     IN_PROGRESS,

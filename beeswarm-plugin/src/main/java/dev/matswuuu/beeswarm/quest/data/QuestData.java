@@ -1,7 +1,8 @@
-package dev.matswuuu.beeswarm.bear.quest.data;
+package dev.matswuuu.beeswarm.quest.data;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.bear.BearQuest;
+import dev.matswuuu.beeswarm.reward.Reward;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -14,30 +15,15 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @PersistenceCreator)
-public class BearQuestData {
+public class QuestData {
 
     String name;
-
-    long honeyReward;
-    Map<String, Long> itemReward;
-    Map<String, Float> statsReward;
-
+    Reward reward;
     Map<QuestRequirement, Map<String, Long>> requirements;
     Map<QuestRequirement, Map<String, Double>> completedRequirements;
 
     @NonFinal
     QuestState state = QuestState.IN_PROGRESS;
-
-    public static BearQuestData fromQuest(BearQuest bearQuest) {
-        return new BearQuestData(
-                bearQuest.name(),
-                bearQuest.honeyReward(),
-                bearQuest.itemReward(),
-                bearQuest.statsReward(),
-                bearQuest.requirements(),
-                new HashMap<>()
-        );
-    }
 
     public String getLocalizedName() {
         return I18NPattern.QUEST_LOCALIZED_NAME_PATTERN.formatted(name.toLowerCase());

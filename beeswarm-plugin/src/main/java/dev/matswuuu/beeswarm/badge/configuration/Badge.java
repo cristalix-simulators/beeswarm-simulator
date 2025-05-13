@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.badge.configuration;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.bear.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 
 import java.util.List;
 

@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.bear;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.bear.quest.service.BearQuestManager;
-import dev.matswuuu.beeswarm.bear.quest.data.BearQuestData;
-import dev.matswuuu.beeswarm.bear.quest.data.QuestState;
+import dev.matswuuu.beeswarm.quest.data.QuestData;
+import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
@@ -65,13 +65,13 @@ public class BearManager {
                 .orElseThrow();
     }
 
-    public BearQuestData getQuest(Bear bear, int index) {
+    public QuestData getQuest(Bear bear, int index) {
         var quests = bear.getQuests();
         return index >= quests.size() ?
-                null : BearQuestData.fromQuest(quests.get(index));
+                null : QuestData.fromQuest(quests.get(index));
     }
 
-    public BearQuestData getQuest(Bear bear, String name) {
+    public QuestData getQuest(Bear bear, String name) {
         var index = bear.getQuests().stream()
                 .map(BearQuest::name)
                 .toList()

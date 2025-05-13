@@ -5,9 +5,9 @@ import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.bear.quest.service.BearQuestManager;
-import dev.matswuuu.beeswarm.bear.quest.data.BearQuestData;
-import dev.matswuuu.beeswarm.bear.quest.data.QuestRequirement;
-import dev.matswuuu.beeswarm.bear.quest.data.QuestState;
+import dev.matswuuu.beeswarm.quest.data.QuestData;
+import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import jakarta.annotation.PostConstruct;
@@ -50,7 +50,7 @@ public class BrownBearManager {
         return (long) Math.floor(min + ((max - min) * Math.pow(questsCompleted / 800d, 4)));
     }
 
-    private BearQuestData getQuest(User user) {
+    private QuestData getQuest(User user) {
         var patternsList = bear.getPatterns();
         var random = new Random();
         var pattern = patternsList.get(random.nextInt(patternsList.size()));
@@ -94,7 +94,7 @@ public class BrownBearManager {
             requirements.get(requirementColorPollen).put(QuestRequirement.EMPTY_KEY, getAmountRequired(questsCompleted));
         }
 
-        return new BearQuestData(
+        return new QuestData(
                 bear.getQuestNames().getFirst(),
                 0,
                 itemReward,

@@ -23,6 +23,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @EnableConfigurationProperties(FieldProperties.class)
 @Service
@@ -128,6 +129,13 @@ public class FieldService {
     public boolean isFlower(Location location) {
         var block = BlockUtils.getBlock(location);
         return isFlower(block);
+    }
+
+    public Set<Field> getOpenFields(User gamePlayer) {
+        var beesAmount = gamePlayer.getBees().getAmount();
+        return fields.values().stream()
+                .filter(field -> field.getBeesRequired() <= beesAmount)
+                .collect(Collectors.toSet());
     }
 
     public Field getRandomField(Field.FieldColor fieldColor, long beesRequired, Field... except) {

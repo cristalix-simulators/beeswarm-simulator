@@ -3,8 +3,8 @@ package dev.matswuuu.beeswarm.bear.other.polar;
 import dev.matswuuu.beeswarm.bear.Bear;
 import dev.matswuuu.beeswarm.bear.BearManager;
 import dev.matswuuu.beeswarm.bear.quest.service.BearQuestManager;
-import dev.matswuuu.beeswarm.bear.quest.data.BearQuestData;
-import dev.matswuuu.beeswarm.bear.quest.data.QuestState;
+import dev.matswuuu.beeswarm.quest.data.QuestData;
+import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import jakarta.annotation.PostConstruct;
@@ -35,10 +35,10 @@ public class PolarBearManager {
         bearManager.addBear(bear, this::npcClick);
     }
 
-    private BearQuestData getQuest() {
+    private QuestData getQuest() {
         var questsList = bear.getQuests();
         var bearQuest = RandomUtil.getRandomElement(questsList);
-        return BearQuestData.fromQuest(bearQuest);
+        return QuestData.fromQuest(bearQuest);
     }
 
     private void npcClick(Player player) {
