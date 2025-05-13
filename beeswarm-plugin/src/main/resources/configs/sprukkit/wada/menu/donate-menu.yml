@@ -8,7 +8,7 @@ sprukkit:
               emoji: ""
               tooltip: "Донат-валюта"
           categories:
-            - name: "beeswarm.menu.donate.category.perk.localized-name"
+            - name: "beeswarm.donate.menu.category.perk.localized-name"
               items:
                 - key: "honey_speed"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/honey_speed.png"
@@ -38,11 +38,11 @@ sprukkit:
                     type: "dropDown"
                     amounts:
                       - 1
-            - name: "beeswarm.menu.donate.category.bee.localized-name"
+            - name: "beeswarm.donate.menu.category.bee.localized-name"
               items:
-                - key: "bear"
+                - key: "certain-egg-bear"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/egg/certain-egg-bear.png"
-                  name: "beeswarm.menu.donate.item.bear.localized-name"
+                  name: "beeswarm.donate.menu.item.bear.localized-name"
                   description: "beeswarm.invoice.bear.localized-name"
                   discount: "${sprukkit.global-discount:0}"
                   price:
@@ -54,7 +54,7 @@ sprukkit:
                     type: "dropDown"
                     amounts:
                       - 1
-            - name: "beeswarm.menu.donate.category.vip.localized-name"
+            - name: "beeswarm.donate.menu.category.vip.localized-name"
               items:
                 - key: "vip-1week"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/vip-1week.png"
@@ -98,7 +98,7 @@ sprukkit:
                     type: "dropDown"
                     amounts:
                       - 1
-            - name: "beeswarm.menu.donate.category.item.localized-name"
+            - name: "beeswarm.donate.menu.category.item.localized-name"
               items:
                 - key: "royal-jelly"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/jelly/royal-jelly.png"
@@ -226,11 +226,11 @@ sprukkit:
                       - 1
                       - 5
                       - 10
-            - name: "beeswarm.menu.donate.category.booster.localized-name"
+            - name: "beeswarm.donate.menu.category.booster.localized-name"
               items:
                 - key: "white-global-booster"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/white-booster.png"
-                  name: "beeswarm.menu.donate.item.white-global-booster"
+                  name: "beeswarm.donate.menu.item.white-global-booster"
                   description: "beeswarm.invoice.booster.white-global-booster"
                   discount: "${sprukkit.global-discount:0}"
                   price:
@@ -248,7 +248,7 @@ sprukkit:
                       - 5
                 - key: "red-global-booster"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/red-booster.png"
-                  name: "beeswarm.menu.donate.item.red-global-booster"
+                  name: "beeswarm.donate.menu.item.red-global-booster"
                   description: "beeswarm.invoice.booster.red-global-booster"
                   discount: "${sprukkit.global-discount:0}"
                   price:
@@ -266,7 +266,7 @@ sprukkit:
                       - 5
                 - key: "blue-global-booster"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/blue-booster.png"
-                  name: "beeswarm.menu.donate.item.blue-global-booster"
+                  name: "beeswarm.donate.menu.item.blue-global-booster"
                   description: "beeswarm.invoice.booster.blue-global-booster"
                   discount: "${sprukkit.global-discount:0}"
                   price:
@@ -284,7 +284,7 @@ sprukkit:
                       - 5
                 - key: "luck-global-booster"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/luck-booster.png"
-                  name: "beeswarm.menu.donate.item.luck-global-booster"
+                  name: "beeswarm.donate.menu.item.luck-global-booster"
                   description: "beeswarm.invoice.booster.luck-global-booster"
                   discount: "${sprukkit.global-discount:0}"
                   price:
@@ -302,7 +302,7 @@ sprukkit:
                       - 5
                 - key: "instant-conversion-global-booster"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/instant-conversion-booster.png"
-                  name: "beeswarm.menu.donate.item.instant-conversion-global-booster"
+                  name: "beeswarm.donate.menu.item.instant-conversion-global-booster"
                   description: "beeswarm.invoice.booster.instant-conversion-global-booster"
                   discount: "${sprukkit.global-discount:0}"
                   price:
@@ -320,7 +320,7 @@ sprukkit:
                       - 5
                 - key: "white-local-booster"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/white-booster.png"
-                  name: "beeswarm.menu.donate.item.white-local-booster"
+                  name: "beeswarm.donate.menu.item.white-local-booster"
                   description: "beeswarm.invoice.booster.white-local-booster"
                   discount: "${sprukkit.global-discount:0}"
                   price:
@@ -338,7 +338,7 @@ sprukkit:
                       - 5
                 - key: "red-local-booster"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/red-booster.png"
-                  name: "beeswarm.menu.donate.item.red-local-booster"
+                  name: "beeswarm.donate.menu.item.red-local-booster"
                   description: "beeswarm.invoice.booster.red-local-booster"
                   discount: "${sprukkit.global-discount:0}"
                   price:
@@ -356,7 +356,7 @@ sprukkit:
                       - 5
                 - key: "blue-local-booster"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/blue-booster.png"
-                  name: "beeswarm.menu.donate.item.blue-local-booster"
+                  name: "beeswarm.donate.menu.item.blue-local-booster"
                   description: "beeswarm.invoice.booster.blue-local-booster"
                   discount: "${sprukkit.global-discount:0}"
                   price:
@@ -374,7 +374,7 @@ sprukkit:
                       - 5
                 - key: "luck-local-booster"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/luck-booster.png"
-                  name: "beeswarm.menu.donate.item.luck-local-booster"
+                  name: "beeswarm.donate.menu.item.luck-local-booster"
                   description: "beeswarm.invoice.booster.luck-local-booster"
                   discount: "${sprukkit.global-discount:0}"
                   price:
@@ -392,7 +392,7 @@ sprukkit:
                       - 5
                 - key: "instant-conversion-local-booster"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/instant-conversion-booster.png"
-                  name: "beeswarm.menu.donate.item.instant-conversion-local-booster"
+                  name: "beeswarm.donate.menu.item.instant-conversion-local-booster"
                   description: "beeswarm.invoice.booster.instant-conversion-local-booster"
                   discount: "${sprukkit.global-discount:0}"
                   price:
@@ -408,11 +408,11 @@ sprukkit:
                       - 1
                       - 3
                       - 5
-            - name: "beeswarm.menu.donate.category.honey.localized-name"
+            - name: "beeswarm.donate.menu.category.honey.localized-name"
               items:
                 - key: "honey"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/honey.png"
-                  name: "beeswarm.menu.donate.item.honey.localized-name"
+                  name: "beeswarm.donate.menu.item.honey.localized-name"
                   description: "beeswarm.invoice.honey.description"
                   discount: "${sprukkit.global-discount:0}"
                   price:

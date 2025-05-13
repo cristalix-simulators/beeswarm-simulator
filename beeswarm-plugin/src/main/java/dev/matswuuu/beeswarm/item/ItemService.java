@@ -36,6 +36,10 @@ public class ItemService implements JsonManager {
                 itemsJson.get(key).getValue() : null;
     }
 
+    public boolean itemExists(String itemName) {
+        return itemsJson.containsKey(itemName);
+    }
+
     @SuppressWarnings("unchecked")
     public Class<? extends AbstractItem> getItemClass(String itemName) {
         return (Class<? extends AbstractItem>) itemsJson.get(itemName).getValue();

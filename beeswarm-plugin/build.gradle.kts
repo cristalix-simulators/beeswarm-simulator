@@ -1,4 +1,4 @@
-//import dev.matswuuu.sprukkit.extension.SprukkitExtension
+import dev.matswuuu.sprukkit.extension.SprukkitExtension
 
 plugins {
     alias(libs.plugins.spring.boot)
@@ -19,22 +19,22 @@ ext {
     set("fileName", "${rootProject.name}-plugin-${version}.jar")
 }
 
-//sprukkitManagement {
-//    type = SprukkitExtension.Type.PLUGIN
-//}
+sprukkitManagement {
+    type = SprukkitExtension.Type.PLUGIN
+}
 
 dependencies {
     implementation(project(":beeswarm-constants"))
     implementation(project(":beeswarm-core-packet"))
     implementation(libs.sprukkit)
-//    implementation(libs.sprukkit.queue.api)
+    implementation(libs.sprukkit.queue.api)
 
     compileOnly(libs.jgrapht)
     compileOnly(libs.spring.kafka)
     compileOnly(libs.loki)
     implementation("ru.cristalix:wada:3.10.2")
 
-//    compileOnly(libs.wada)
+    compileOnly(libs.wada)
     implementation("ru.cristalix.core:unsafe:1.4.9")
     implementation("ru.cristalix.core:custom-blocks:1.4.8")
     implementation("ru.cristalix.core:common:1.1.10")

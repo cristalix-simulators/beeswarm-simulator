@@ -38,7 +38,8 @@ public class PolarBearManager {
     private QuestData getQuest() {
         var questsList = bear.getQuests();
         var bearQuest = RandomUtil.getRandomElement(questsList);
-        return QuestData.fromQuest(bearQuest);
+//        return QuestData.fromQuest(bearQuest);
+        return null;
     }
 
     private void npcClick(Player player) {

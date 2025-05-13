@@ -74,37 +74,37 @@ public class BearQuestManager {
 
 
     public void endQuest(User gamePlayer, AbstractBear bear, QuestData quest) {
-        log.info("{}({}) ended quest {}",
-                gamePlayer.getPlayer().getName(), gamePlayer.getId(), quest.getName());
-
-        gamePlayer.getQuests().raiseCompletedQuestAmount(bear.getName());
-
-        var honeyReward = quest.getHoneyReward();
-        var itemReward = quest.getItemReward();
-
-        wada.getDialogModule().dialogBuilder()
-                .title(quest.getLocalizedName())
-                .focused(true)
-                .delayBeforeAnswer(0)
-                .addDialog(quest.getCompletion())
-                .onAnswer(player -> {
-                    ModTransferManager.get().send(MessageChannel.REWARD_SCREEN_OPEN, player,
-                            I18N.BEESWARM_ELEMENT_SCREEN_REWARD_RECEIVED_TITLE_COMPLETED_QUEST,
-                            honeyReward,
-                            itemReward == null ? Map.of() : itemReward
-                    );
-                })
-                .build()
-                .send(gamePlayer.getPlayer());
-
-        new RewardUserEvent(gamePlayer, I18N.BEESWARM_QUEST_GOT_REWARD)
-                .setHoney(honeyReward)
-                .setItems(itemReward)
-                .setConstantStats(quest.getStatsReward())
-                .callEvent();
-
-        quest.setState(QuestState.FINISHED);
-        new UserEndQuestEvent(gamePlayer, quest).callEvent();
+//        log.info("{}({}) ended quest {}",
+//                gamePlayer.getPlayer().getName(), gamePlayer.getId(), quest.getName());
+//
+//        gamePlayer.getQuests().raiseCompletedQuestAmount(bear.getName());
+//
+//        var honeyReward = quest.getHoneyReward();
+//        var itemReward = quest.getItemReward();
+//
+//        wada.getDialogModule().dialogBuilder()
+//                .title(quest.getLocalizedName())
+//                .focused(true)
+//                .delayBeforeAnswer(0)
+//                .addDialog(quest.getCompletion())
+//                .onAnswer(player -> {
+//                    ModTransferManager.get().send(MessageChannel.REWARD_SCREEN_OPEN, player,
+//                            I18N.BEESWARM_ELEMENT_SCREEN_REWARD_RECEIVED_TITLE_COMPLETED_QUEST,
+//                            honeyReward,
+//                            itemReward == null ? Map.of() : itemReward
+//                    );
+//                })
+//                .build()
+//                .send(gamePlayer.getPlayer());
+//
+//        new RewardUserEvent(gamePlayer, I18N.BEESWARM_QUEST_GOT_REWARD)
+//                .setHoney(honeyReward)
+//                .setItems(itemReward)
+//                .setConstantStats(quest.getStatsReward())
+//                .callEvent();
+//
+//        quest.setState(QuestState.FINISHED);
+//        new UserEndQuestEvent(gamePlayer, quest).callEvent();
     }
 
     public void showDuring(Player player, QuestData quest) {

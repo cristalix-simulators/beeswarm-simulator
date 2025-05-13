@@ -44,10 +44,10 @@ public class AnyFieldQuestRequirementProvider implements QuestRequirementProvide
         var fieldsAmount = (int) Math.min(openFields.size() * hardness / 100D, MAX_FIELDS);
 
         var requirements = new HashMap<String, Double>(fieldsAmount);
-        for (var field : fields) {
-            var pollenAmount = totalHoney / POLLEN_FACTOR * beesAmount;
-            requirements.put(field.getName(), pollenAmount);
-        }
+//        for (var field : fields) {
+//            var pollenAmount = totalHoney / POLLEN_FACTOR * beesAmount;
+//            requirements.put(field.getName(), pollenAmount);
+//        }
         return requirements;
     }
 

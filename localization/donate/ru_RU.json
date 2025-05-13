@@ -1,7 +1,11 @@
 {
   "beeswarm": {
-    "menu": {
-      "donate": {
+    "donate": {
+      "message": {
+        "success": "§7Вы успешно купили §a%s§7 в количестве §a%s§7",
+        "fail": "§7Во время покупки произошла ошибка: §c%s"
+      },
+      "menu": {
         "category": {
           "perk": {
             "localized-name": "Перки"

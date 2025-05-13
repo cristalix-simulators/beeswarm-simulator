@@ -1,14 +1,12 @@
 package dev.matswuuu.beeswarm.user.data;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.google.gson.annotations.Expose;
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.amulet.data.AmuletMap;
 import dev.matswuuu.beeswarm.celebration.data.CelebrationData;
 import dev.matswuuu.beeswarm.effect.EffectMap;
 import dev.matswuuu.beeswarm.guide.GuideState;
 import dev.matswuuu.beeswarm.bee.data.BeeList;
-import dev.matswuuu.beeswarm.donate.subscription.Subscription;
+import dev.matswuuu.beeswarm.perk.Perk;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.item.EquipableItem;
@@ -41,8 +39,9 @@ public class User extends GamePlayer implements Cooldownable {
     Set<EnemyMob> mobs = new HashSet<>();
     QuestMap quests = new QuestMap();
     Map<String, BadgeData> badges = new HashMap<>();
-    Map<String, Subscription> subscriptions = new HashMap<>();
+    Map<String, Perk> subscriptions = new HashMap<>();
     Map<String, Long> limitedItemsPurchased = new HashMap<>();
+    Set<String> purchasedDonateItems = new HashSet<>();
     Map<LeaderboardKey, Double> leaderboardData = new EnumMap<>(LeaderboardKey.class);
     EffectMap effects = new EffectMap();
     Map<String, CelebrationData> celebrationDataMap = new HashMap<>();

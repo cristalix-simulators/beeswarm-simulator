@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.donate;
 
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.wada.menu.donate.data.BalanceData;
 import dev.matswuuu.wada.menu.donate.data.Currency;
 import org.springframework.context.annotation.Bean;
@@ -12,14 +13,19 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 
 @Configuration
-public class DonateConfiguration {
+public class BeeSwarmDonateConfiguration {
 
     @Bean
     public Function<UUID, CompletableFuture<BalanceData>> balanceProvider(IInvoiceService invoiceService) {
         return playerId -> invoiceService.getBalanceData(playerId).thenApply(balanceData -> {
-            var balanceMap = new HashMap<String, Integer>();
-            balanceMap.put(Currency.DONATE.getKey(), balanceData.getCrystals() + balanceData.getCoins());
-            return new BalanceData(balanceMap);
+            var gamePlayer = GamePlayerUtil.getGamePlayer(playerId);
+            var player = gamePlayer.getPlayer();
+            var purchasedItems = gamePlayer.getPurchasedDonateItems();
+            var crystals = player.hasPermission("beeswarm.admin.unlimited-balance") ? 1_000_000 : balanceData.getCrystals();
+            return new BalanceData()
+                    .setBalance(Currency.CRYSTALS.getKey(), crystals)
+                    .setBalance(Currency.COINS.getKey(), balanceData.getCoins())
+                    .setPurchasedItems(purchasedItems);
         });
     }
 

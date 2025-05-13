@@ -43,16 +43,16 @@ public class FieldQuestRequirementProvider implements QuestRequirementProvider {
         var fieldsAmount = (int) Math.min(beesAmount * hardness / 100D, MAX_REQUIREMENTS);
 
         var requirements = new HashMap<String, Double>(fieldsAmount);
-        for (var i = 0; i < fieldsAmount; i++) {
-            var pollenAmount = totalHoney / POLLEN_FACTOR * beesAmount;
-            requirements.put()
-        }
-
-        var fields = RandomUtil.getRandomElements(openFields, fieldsAmount);
-
-        for (var field : fields) {
-            requirements.put(field.getName(), pollenAmount);
-        }
+//        for (var i = 0; i < fieldsAmount; i++) {
+//            var pollenAmount = totalHoney / POLLEN_FACTOR * beesAmount;
+//            requirements.put()
+//        }
+//
+//        var fields = RandomUtil.getRandomElements(openFields, fieldsAmount);
+//
+//        for (var field : fields) {
+//            requirements.put(field.getName(), pollenAmount);
+//        }
         return requirements;
     }
 

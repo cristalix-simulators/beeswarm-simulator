@@ -94,14 +94,15 @@ public class BrownBearManager {
             requirements.get(requirementColorPollen).put(QuestRequirement.EMPTY_KEY, getAmountRequired(questsCompleted));
         }
 
-        return new QuestData(
-                bear.getQuestNames().getFirst(),
-                0,
-                itemReward,
-                Map.of(),
-                requirements,
-                new HashMap<>()
-        );
+//        return new QuestData(
+//                bear.getQuestNames().getFirst(),
+//                0,
+//                itemReward,
+//                Map.of(),
+//                requirements,
+//                new HashMap<>()
+//        );
+        return null;
     }
 
     private void npcClick(Player player) {

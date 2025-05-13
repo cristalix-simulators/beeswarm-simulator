@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.quest.listener;
 
 import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
-import dev.matswuuu.sprukkit.library.event.listener.BukkitEventListener;
-import dev.matswuuu.sprukkit.library.event.wada.npc.interaction.PlayerRightClickNpcEvent;
+import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
+import dev.matswuuu.sprukkit.event.wada.npc.interaction.PlayerRightClickNpcEvent;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -20,14 +20,14 @@ public class PlayerRightClickNpcQuestEventListener
         var gamePlayer = GamePlayerUtil.getGamePlayer(event.getPlayer());
         var quest = gamePlayer.getQuests().getCurrentQuest(questKey);
 
-        if (quest == null)
-            questService.startQuest(user, bear, getQuest(bear, 0));
-        else if (quest.getState() == QuestState.FINISHED)
-            questService.startQuest(user, bear, getQuest(bear, quest.getName()));
-        else if (quest.getState() == QuestState.COMPLETED)
-            questService.endQuest(user, bear, quest);
-        else
-            questService.showDuring(player, quest);
+//        if (quest == null)
+//            questService.startQuest(user, bear, getQuest(bear, 0));
+//        else if (quest.getState() == QuestState.FINISHED)
+//            questService.startQuest(user, bear, getQuest(bear, quest.getName()));
+//        else if (quest.getState() == QuestState.COMPLETED)
+//            questService.endQuest(user, bear, quest);
+//        else
+//            questService.showDuring(player, quest);
     }
 
 }

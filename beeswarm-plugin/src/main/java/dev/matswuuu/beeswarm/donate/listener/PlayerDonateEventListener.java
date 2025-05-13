@@ -5,16 +5,13 @@ import dev.matswuuu.wada.event.PlayerDonateEvent;
 import org.springframework.stereotype.Component;
 
 @Component
-public class PlayerDonateHoneyEventListener
+public class PlayerDonateEventListener
         implements BukkitEventListener<PlayerDonateEvent> {
 
     @Override
     public void onEvent(PlayerDonateEvent event) {
-//        var element = event.getElement();
-//        if (element.getCategory() != TransactionCategory.GAME_CURRENCY) return;
-//
-//        var user = event.getGamePlayer();
-//        user.setHoney(user.getHoney() + event.getAmount());
+        var playerId = event.getPlayer().getUniqueId();
+        event.getResult()
     }
 
 }
