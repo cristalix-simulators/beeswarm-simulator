@@ -32,14 +32,10 @@ dependencies {
     compileOnly(libs.jgrapht)
     compileOnly(libs.spring.kafka)
     compileOnly(libs.loki)
-    implementation("ru.cristalix:wada:3.10.2")
 
-    compileOnly(libs.wada)
-    implementation("ru.cristalix.core:unsafe:1.4.9")
+    implementation(libs.wada)
+    implementation("ru.cristalix.core:bukkit-api:1.8.0")
     implementation("ru.cristalix.core:custom-blocks:1.4.8")
-    implementation("ru.cristalix.core:common:1.8.0")
-    implementation("ru.cristalix.core:public:1.8.0")
-    implementation("ru.cristalix.core:brigadier:1.4.9")
 }
 
 tasks {

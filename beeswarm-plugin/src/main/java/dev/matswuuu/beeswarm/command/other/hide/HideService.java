@@ -11,7 +11,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.springframework.stereotype.Service;
-import ru.cristalix.core.tide.ITideService;
+import ru.cristalix.core.spectate.ISpectateService;
 
 import java.util.*;
 
@@ -23,7 +23,7 @@ public class HideService {
     Set<UUID> hidden = new HashSet<>();
     GamePlayerService gamePlayerService;
     AbstractSpringPlugin plugin;
-    ITideService tideService;
+    ISpectateService spectateService;
 
     public void hide(Player player, boolean hidden) {
         if (hidden) this.hidden.add(player.getUniqueId());
@@ -31,7 +31,7 @@ public class HideService {
         for (var p : gamePlayerService.getOnlinePlayers()) {
             if (hidden) {
                 player.hidePlayer(plugin, p);
-            } else if (!tideService.isVanished(p.getUniqueId())) {
+            } else if (!spectateService.isSpectating(p.getUniqueId())) {
                 player.showPlayer(plugin, p);
             }
         }

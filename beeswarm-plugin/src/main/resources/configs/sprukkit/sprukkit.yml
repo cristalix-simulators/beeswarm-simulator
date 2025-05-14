@@ -1,10 +1,4 @@
 sprukkit:
-  core:
-    service:
-      tide: true
-      spy: true
-  moderation:
-    vanish-join: true
   sound:
     command: true
   resource-pack:

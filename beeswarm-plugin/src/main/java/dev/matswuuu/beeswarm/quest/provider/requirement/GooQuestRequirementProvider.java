@@ -8,6 +8,7 @@ import dev.matswuuu.beeswarm.utils.RandomUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.apache.commons.lang3.RandomUtils;
 import org.springframework.stereotype.Component;
 
 import java.util.EnumSet;
