@@ -8,8 +8,8 @@ import java.util.Set;
 
 public interface QuestRequirementProvider {
 
-    Set<QuestRequirement> getRequirement();
+    Set<QuestRequirement> getHandleRequirements();
 
-    Map<String, Double> getRequirements(User gamePlayer, int hardness);
+    Map<QuestRequirement, Map<String, Double>> getRequirements(User gamePlayer, int hardness);
 
 }
