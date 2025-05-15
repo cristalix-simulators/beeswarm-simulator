@@ -23,7 +23,6 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.data.annotation.Transient;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import java.beans.Transient;
 import java.util.*;
 
 @Document

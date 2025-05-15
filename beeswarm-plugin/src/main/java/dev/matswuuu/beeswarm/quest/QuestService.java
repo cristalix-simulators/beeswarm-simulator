@@ -45,16 +45,16 @@ public class QuestService {
                 gamePlayer.getId(), questData.getRequirements(), questData.getReward());
 
         var questGiverName = questGiver.getLocalizedName();
-        wada.getDialogModule().dialogBuilder()
-                .title(questGiverName)
-                .focused(true)
-                .addDialog(questData.getStart())
-                .onAnswer(_ -> {
-                    MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN,
-                            I18N.BEESWARM_QUEST_STARTED_NEW_QUEST, questGiverName);
-                })
-                .build()
-                .send(player);
+//        wada.getDialogModule().dialogBuilder()
+//                .title(questGiverName)
+//                .focused(true)
+//                .addDialog(questData.getStart())
+//                .onAnswer(_ -> {
+//                    MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN,
+//                            I18N.BEESWARM_QUEST_STARTED_NEW_QUEST, questGiverName);
+//                })
+//                .build()
+//                .send(player);
     }
 
     public void endQuest() {

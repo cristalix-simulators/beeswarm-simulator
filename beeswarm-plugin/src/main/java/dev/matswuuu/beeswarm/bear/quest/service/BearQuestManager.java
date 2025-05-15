@@ -46,7 +46,7 @@ public class BearQuestManager {
         log.info("{}({}) started new quest {}",
                 player.getName(), user.getId(), questData.getName());
 
-        var localizedName = questData.getLocalizedName();
+//        var localizedName = questData.getLocalizedName();
 
 
         user.getQuests().putCurrentQuest(bear.getName(), questData);
@@ -58,8 +58,8 @@ public class BearQuestManager {
         var completedQuests = user.getQuests().completeQuests(requirement, map);
 
         for (var quest : completedQuests) {
-            I18n.sendTranslatableMessage(
-                    user, I18N.BEESWARM_QUEST_COMPLETE, quest.getLocalizedName());
+//            I18n.sendTranslatableMessage(
+//                    user, I18N.BEESWARM_QUEST_COMPLETE, quest.getLocalizedName());
         }
     }
 
@@ -99,13 +99,13 @@ public class BearQuestManager {
     }
 
     public void showDuring(Player player, QuestData quest) {
-        wada.getDialogModule().dialogBuilder()
-                .title(quest.getLocalizedName())
-                .focused(true)
-                .delayBeforeAnswer(0)
-                .addDialog(quest.getDuring())
-                .build()
-                .send(player);
+//        wada.getDialogModule().dialogBuilder()
+//                .title(quest.getLocalizedName())
+//                .focused(true)
+//                .delayBeforeAnswer(0)
+//                .addDialog(quest.getDuring())
+//                .build()
+//                .send(player);
     }
 
 }

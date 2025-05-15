@@ -1,14 +1,18 @@
 package dev.matswuuu.beeswarm.mod.input.bind;
 
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.utils.CooldownUtil;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.input.KeyPress;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import lombok.var;
+import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;
 
 import java.util.*;
@@ -36,7 +40,7 @@ public class BindManager implements Manager {
     }
 
     private void updateBinds() {
-        boolean requireUpdate;
+        var requireUpdate = false;
         for (val bind : binds) {
             val key = getKey(bind);
             val description = bind.getDescription();
@@ -49,7 +53,7 @@ public class BindManager implements Manager {
         }
 
         if (requireUpdate) {
-            ModTransferManager.get().send(MessageChannel.PLAYER_BINDS_UPDATE)
+            ModTransferManager.get().send(MessageChannel.PLAYER_BINDS_UPDATE, cache);
         }
     }
 
