@@ -10,10 +10,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 
-import java.util.EnumSet;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 @Component
 public class PollenQuestRequirementProvider implements QuestRequirementProvider {
@@ -33,15 +30,16 @@ public class PollenQuestRequirementProvider implements QuestRequirementProvider 
     }
 
     @Override
-    public Map<QuestRequirement, Map<String, Double>> getRequirements(User gamePlayer, int hardness) {
+    public Map<QuestRequirement, Map<String, Long>> getRequirements(
+            User gamePlayer, int hardness, Collection<QuestRequirement> questRequirements) {
         var beesAmount = gamePlayer.getBees().getAmount();
         var totalHoney = gamePlayer.getLeaderboardData().getOrDefault(LeaderboardKey.TOTAL_HONEY, 0D);
         var requirementsAmount = (int) Math.min(beesAmount * hardness / 100D, MAX_REQUIREMENTS);
-        var pollenAmount = Math.ceil(SCALE_FACTOR * totalHoney + MIN_POLLEN);
+        var pollenAmount = (long) Math.ceil(SCALE_FACTOR * totalHoney + MIN_POLLEN);
 
-        var requirements = new HashMap<QuestRequirement, Map<String, Double>>(requirementsAmount);
+        var requirements = new HashMap<QuestRequirement, Map<String, Long>>(requirementsAmount);
         for (var i = 0; i < requirementsAmount; i++) {
-            var requirement = RandomUtil.getRandomElement(getHandleRequirements());
+            var requirement = RandomUtil.getRandomElement(questRequirements);
             requirements.computeIfAbsent(requirement, _ -> new HashMap<>())
                     .put(QuestRequirement.EMPTY_KEY, pollenAmount);
         }

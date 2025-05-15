@@ -25,20 +25,12 @@ public class QuestData {
     @NonFinal
     QuestState state = QuestState.IN_PROGRESS;
 
-    public String getLocalizedName() {
-        return I18NPattern.QUEST_LOCALIZED_NAME_PATTERN.formatted(name.toLowerCase());
-    }
-
-    public String getStart() {
-        return I18NPattern.QUEST_START_PATTERN.formatted(name.toLowerCase());
-    }
-
-    public String getDuring() {
-        return I18NPattern.QUEST_DURING_PATTERN.formatted(name.toLowerCase());
-    }
-
-    public String getCompletion() {
-        return I18NPattern.QUEST_COMPLETION_PATTERN.formatted(name.toLowerCase());
+    @PersistenceCreator
+    public QuestData(String name, Reward reward, Map<QuestRequirement, Map<String, Long>> requirements) {
+        this.name = name;
+        this.reward = reward;
+        this.requirements = requirements;
+        this.completedRequirements = new HashMap<>();
     }
 
     public void complete(QuestRequirement requirement, Map<String, Double> map) {

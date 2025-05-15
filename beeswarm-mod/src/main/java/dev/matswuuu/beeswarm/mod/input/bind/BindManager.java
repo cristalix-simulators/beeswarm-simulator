@@ -36,14 +36,20 @@ public class BindManager implements Manager {
     }
 
     private void updateBinds() {
+        boolean requireUpdate;
         for (val bind : binds) {
             val key = getKey(bind);
             val description = bind.getDescription();
 
             if (cache.getOrDefault(description, -1) != key) {
+                requireUpdate = true;
                 cache.put(description, key);
                 bind.onKeyBindingChange(key);
             }
+        }
+
+        if (requireUpdate) {
+            ModTransferManager.get().send(MessageChannel.PLAYER_BINDS_UPDATE)
         }
     }
 

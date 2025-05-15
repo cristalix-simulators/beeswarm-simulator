@@ -6,29 +6,23 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Value;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.SuperBuilder;
+import lombok.extern.jackson.Jacksonized;
 
-import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
+@Jacksonized
+@SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class DefaultQuestGiver extends QuestGiver {
 
-    Map<Integer, QuestProperties> quests;
-    Set<QuestRequirement> possibleRequirements;
+    /**
+     * key - номер задания
+     */
+    NavigableMap<Integer, QuestProperties> quests;
 
-    public DefaultQuestGiver(String questKey,
-                             Map<Integer, QuestProperties> quests,
-                             Set<QuestRequirement> possibleRequirements) {
-        super(questKey);
-        this.quests = quests;
-        this.possibleRequirements = possibleRequirements;
-    }
-
-    public record QuestProperties(int hardness,
-                                  Reward reward,
-                                  Set<QuestRequirement> possibleRequirements) {
+    public record QuestProperties(Reward reward, SequencedSet<QuestRequirement> possibleRequirements) {
 
     }
 

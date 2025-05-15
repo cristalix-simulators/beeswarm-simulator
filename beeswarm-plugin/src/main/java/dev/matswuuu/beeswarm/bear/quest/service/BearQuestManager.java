@@ -47,16 +47,7 @@ public class BearQuestManager {
                 player.getName(), user.getId(), questData.getName());
 
         var localizedName = questData.getLocalizedName();
-        wada.getDialogModule().dialogBuilder()
-                .title(localizedName)
-                .focused(true)
-                .delayBeforeAnswer(0)
-                .addDialog(questData.getStart())
-                .onAnswer(_ ->
-                        I18n.sendTranslatableMessage(
-                                player, I18N.BEESWARM_QUEST_STARTED_NEW_QUEST, localizedName))
-                .build()
-                .send(player);
+
 
         user.getQuests().putCurrentQuest(bear.getName(), questData);
         new UserStartQuestEvent(user, questData).callEvent();

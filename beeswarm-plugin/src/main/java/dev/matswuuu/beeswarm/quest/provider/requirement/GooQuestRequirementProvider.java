@@ -11,10 +11,7 @@ import lombok.experimental.FieldDefaults;
 import org.apache.commons.lang3.RandomUtils;
 import org.springframework.stereotype.Component;
 
-import java.util.EnumSet;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -22,7 +19,6 @@ import java.util.Set;
 public class GooQuestRequirementProvider implements QuestRequirementProvider{
 
     private static final int BEES_AMOUNT = 10;
-    private static final int FIELDS = 2;
     private static final int MIN_POLLEN = 100;
     private static final double SCALE_FACTOR = 0.1;
 
@@ -37,24 +33,27 @@ public class GooQuestRequirementProvider implements QuestRequirementProvider{
     }
 
     @Override
-    public Map<QuestRequirement, Map<String, Double>> getRequirements(User gamePlayer, int hardness) {
+    public Map<QuestRequirement, Map<String, Long>> getRequirements(
+            User gamePlayer, int hardness, Collection<QuestRequirement> questRequirements) {
         if (gamePlayer.getBees().getAmount() <= BEES_AMOUNT) return Map.of();
 
         var totalHoney = gamePlayer.getLeaderboardData().getOrDefault(LeaderboardKey.TOTAL_HONEY, 0D);
-        var pollenAmount = Math.ceil(SCALE_FACTOR * totalHoney + MIN_POLLEN);
-        var requirements = new HashMap<QuestRequirement, Map<String, Double>>();
+        var pollenAmount = (long) Math.ceil(SCALE_FACTOR * totalHoney + MIN_POLLEN);
+        var requirements = new HashMap<QuestRequirement, Map<String, Long>>();
 
-        if (RandomUtils.nextBoolean()) {
+        if (RandomUtils.nextBoolean() && questRequirements.contains(QuestRequirement.COLLECT_GOO)) {
             requirements.computeIfAbsent(QuestRequirement.COLLECT_GOO, _ -> new HashMap<>())
                     .put(QuestRequirement.EMPTY_KEY, pollenAmount);
         }
 
-        var openFields = fieldService.getOpenFields(gamePlayer);
-        var fieldsAmount = (int) Math.min(openFields.size() * hardness / 1_000D, 2);
-        var fields = RandomUtil.getRandomElements(openFields, fieldsAmount);
-        for (var field : fields) {
-            requirements.computeIfAbsent(QuestRequirement.COLLECT_GOO_FROM_FIELD, _ -> new HashMap<>())
-                    .put(field.getName(), pollenAmount);
+        if (questRequirements.contains(QuestRequirement.COLLECT_GOO_FROM_FIELD)) {
+            var openFields = fieldService.getOpenFields(gamePlayer);
+            var fieldsAmount = (int) Math.min(openFields.size() * hardness / 1_000D, 2);
+            var fields = RandomUtil.getRandomElements(openFields, fieldsAmount);
+            for (var field : fields) {
+                requirements.computeIfAbsent(QuestRequirement.COLLECT_GOO_FROM_FIELD, _ -> new HashMap<>())
+                        .put(field.getName(), pollenAmount);
+            }
         }
 
         return requirements;

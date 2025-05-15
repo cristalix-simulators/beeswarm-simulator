@@ -23,6 +23,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.data.annotation.Transient;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.beans.Transient;
 import java.util.*;
 
 @Document
@@ -54,7 +55,8 @@ public class User extends GamePlayer implements Cooldownable {
 
     StatMap statMap = new StatMap();
 
-
+    @Transient
+    Map<String, Integer> bindMap = new HashMap<>();
     @Transient
     List<EnemyMob> targetMobs = new ArrayList<>();
     @Transient

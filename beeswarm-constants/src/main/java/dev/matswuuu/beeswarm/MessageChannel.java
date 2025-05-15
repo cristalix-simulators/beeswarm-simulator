@@ -120,5 +120,6 @@ public class MessageChannel {
 
     public final String REWARD_SCREEN_OPEN = "bss:reward-screen";
     public final String PLAYER_DATA_LOAD = "bss:player-data-load";
+    public final String PLAYER_BINDS_UPDATE = "bss:player-binds-upd";
 
 }

@@ -25,14 +25,15 @@ public enum QuestRequirement {
 
     DISCOVER_BEE_TYPE(Type.OTHER),
     COLLECT_ABILITY(Type.ABILITY),
+
     MAKE_HONEY(Type.OTHER),
-    ADD_BATTLEPOINT(Type.OTHER),
     COMPLETE_QUEST(Type.OTHER),
     PLAYTIME(Type.OTHER),
 
     RAISE_BEE_LEVEL(Type.OTHER),
     FEED_TREAT_TO_BEE(Type.ITEM),
 
+    ADD_BATTLEPOINT(Type.OTHER),
     KILL_MOB(Type.MOB),
     DEFEAT_BOSS(Type.MOB);
 
