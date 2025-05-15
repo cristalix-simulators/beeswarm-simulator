@@ -25,92 +25,92 @@
           "honey": {
             "localized-name": "Мед"
           }
-        }
-      },
-      "item": {
-        "honey-speed": {
-          "localized-name": "",
-          "description": ""
         },
-        "double-pollen": {
-          "localized-name": "",
-          "description": ""
-        },
-        "bear-bee-egg": {
-          "localized-name": "",
-          "description": ""
-        },
-        "royal-jelly": {
-          "localized-name": "",
-          "description": ""
-        },
-        "ticket": {
-          "localized-name": "",
-          "description": ""
-        },
-        "magic-bean": {
-          "localized-name": "",
-          "description": ""
-        },
-        "night-bell": {
-          "localized-name": "",
-          "description": ""
-        },
-        "micro-converter": {
-          "localized-name": "",
-          "description": ""
-        },
-        "stardust": {
-          "localized-name": "",
-          "description": ""
-        },
-        "loaded-dice": {
-          "localized-name": "",
-          "description": ""
-        },
-        "white-global-booster": {
-          "localized-name": "Глобальный бустер белой пыльцы",
-          "description": ""
-        },
-        "white-local-booster": {
-          "localized-name": "Локальный бустер белой пыльцы",
-          "description": ""
-        },
-        "red-global-booster": {
-          "localized-name": "Глобальный бустер красной пыльцы",
-          "description": ""
-        },
-        "red-local-booster": {
-          "localized-name": "Локальный бустер красной пыльцы",
-          "description": ""
-        },
-        "blue-global-booster": {
-          "localized-name": "Глобальный бустер синей пыльцы",
-          "description": ""
-        },
-        "blue-local-booster": {
-          "localized-name": "Локальный бустер синей пыльцы",
-          "description": ""
-        },
-        "luck-global-booster": {
-          "localized-name": "Глобальный бустер удачи",
-          "description": ""
-        },
-        "luck-local-booster": {
-          "localized-name": "Локальный бустер удачи",
-          "description": ""
-        },
-        "instant-conversion-global-booster": {
-          "localized-name": "Глобальный бустер конвертации",
-          "description": ""
-        },
-        "instant-conversion-local-booster": {
-          "localized-name": "Локальный бустер конвертации",
-          "description": ""
-        },
-        "honey": {
-          "localized-name": "",
-          "description": ""
+        "item": {
+          "honey-speed": {
+            "localized-name": "",
+            "description": ""
+          },
+          "double-pollen": {
+            "localized-name": "",
+            "description": ""
+          },
+          "bear-bee-egg": {
+            "localized-name": "",
+            "description": ""
+          },
+          "royal-jelly": {
+            "localized-name": "",
+            "description": ""
+          },
+          "ticket": {
+            "localized-name": "",
+            "description": ""
+          },
+          "magic-bean": {
+            "localized-name": "",
+            "description": ""
+          },
+          "night-bell": {
+            "localized-name": "",
+            "description": ""
+          },
+          "micro-converter": {
+            "localized-name": "",
+            "description": ""
+          },
+          "stardust": {
+            "localized-name": "",
+            "description": ""
+          },
+          "loaded-dice": {
+            "localized-name": "",
+            "description": ""
+          },
+          "white-global-booster": {
+            "localized-name": "Глобальный бустер белой пыльцы",
+            "description": ""
+          },
+          "white-local-booster": {
+            "localized-name": "Локальный бустер белой пыльцы",
+            "description": ""
+          },
+          "red-global-booster": {
+            "localized-name": "Глобальный бустер красной пыльцы",
+            "description": ""
+          },
+          "red-local-booster": {
+            "localized-name": "Локальный бустер красной пыльцы",
+            "description": ""
+          },
+          "blue-global-booster": {
+            "localized-name": "Глобальный бустер синей пыльцы",
+            "description": ""
+          },
+          "blue-local-booster": {
+            "localized-name": "Локальный бустер синей пыльцы",
+            "description": ""
+          },
+          "luck-global-booster": {
+            "localized-name": "Глобальный бустер удачи",
+            "description": ""
+          },
+          "luck-local-booster": {
+            "localized-name": "Локальный бустер удачи",
+            "description": ""
+          },
+          "instant-conversion-global-booster": {
+            "localized-name": "Глобальный бустер конвертации",
+            "description": ""
+          },
+          "instant-conversion-local-booster": {
+            "localized-name": "Локальный бустер конвертации",
+            "description": ""
+          },
+          "honey": {
+            "localized-name": "",
+            "description": ""
+          }
         }
       }
     }

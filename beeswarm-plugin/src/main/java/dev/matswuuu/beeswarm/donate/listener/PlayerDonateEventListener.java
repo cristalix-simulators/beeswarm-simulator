@@ -12,6 +12,8 @@ public class PlayerDonateEventListener
     @Override
     public void onEvent(PlayerDonateEvent event) {
         var playerId = event.getPlayer().getUniqueId();
+
+
 //        event.getResult()
     }
 
