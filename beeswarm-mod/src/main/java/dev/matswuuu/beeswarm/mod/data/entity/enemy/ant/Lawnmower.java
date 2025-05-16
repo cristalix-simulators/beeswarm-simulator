@@ -8,7 +8,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.Enginex;
 
 @SuperBuilder
 @Getter

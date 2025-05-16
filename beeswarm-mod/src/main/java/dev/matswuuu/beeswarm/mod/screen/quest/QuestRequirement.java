@@ -5,10 +5,13 @@ import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.element.*;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.math.V3;
+import gg.cristalix.enginex.element.layout.AbstractLayout;
+import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.element.carved.ProgressBar;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class QuestRequirement extends AbstractLayout<QuestRequirement> {

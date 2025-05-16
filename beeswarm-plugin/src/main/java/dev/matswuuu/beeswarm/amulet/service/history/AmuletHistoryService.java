@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.amulet.data.Amulet;
 import dev.matswuuu.beeswarm.amulet.service.AmuletService;
-import dev.matswuuu.beeswarm.service.donate.DonateService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.util.I18n;
@@ -21,7 +20,7 @@ import ru.cristalix.core.invoice.TransactionCategory;
 public class AmuletHistoryService {
 
     AmuletService amuletService;
-    DonateService donateService;
+//    DonateService donateService;
 
     public int getRestorationPrice(Amulet amulet) {
         var stats = amulet.getStats().values();
@@ -48,11 +47,11 @@ public class AmuletHistoryService {
                 .description("amulet-restoration")
                 .humanDescription("Восстановление амулета")
                 .build();
-        donateService.buy(gamePlayer, invoice).thenAccept(_ -> {
-            lastAmulets.remove(amuletIndex);
-            I18n.sendTranslatableMessage(gamePlayer, I18N.BEESWARM_CHAT_AMULET_HISTORY_AMULET_RESTORED, amulet.getLocalizedName());
-            amuletService.equipAmulet(gamePlayer, amulet, true);
-        });
+//        donateService.buy(gamePlayer, invoice).thenAccept(_ -> {
+//            lastAmulets.remove(amuletIndex);
+//            I18n.sendTranslatableMessage(gamePlayer, I18N.BEESWARM_CHAT_AMULET_HISTORY_AMULET_RESTORED, amulet.getLocalizedName());
+//            amuletService.equipAmulet(gamePlayer, amulet, true);
+//        });
     }
 
 }

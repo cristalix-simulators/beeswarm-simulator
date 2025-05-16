@@ -4,8 +4,8 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.enginex.util.color.Color;
-import ru.cristalix.enginex.util.color.Palette;
+import gg.cristalix.enginex.color.Color;
+import gg.cristalix.enginex.color.palette.Palette;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

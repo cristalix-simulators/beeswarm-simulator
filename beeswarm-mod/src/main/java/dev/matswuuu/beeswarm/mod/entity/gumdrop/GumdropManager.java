@@ -21,8 +21,8 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-import ru.cristalix.enginex.renderer.contexts.WorldContext;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.render.context.type.WorldContext;
+import gg.cristalix.enginex.math.V3;
 
 import java.util.Arrays;
 import java.util.Collection;

@@ -20,7 +20,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
-import ru.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.Enginex;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

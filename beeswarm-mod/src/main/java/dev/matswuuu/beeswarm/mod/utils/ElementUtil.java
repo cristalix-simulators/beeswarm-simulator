@@ -2,9 +2,9 @@ package dev.matswuuu.beeswarm.mod.utils;
 
 import lombok.experimental.UtilityClass;
 import lombok.val;
-import ru.cristalix.enginex.element.AbstractButton;
-import ru.cristalix.enginex.element.AbstractElement;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.element.button.AbstractButton;
+import gg.cristalix.enginex.element.AbstractElement;
+import gg.cristalix.enginex.math.V3;
 
 import java.util.Collection;
 

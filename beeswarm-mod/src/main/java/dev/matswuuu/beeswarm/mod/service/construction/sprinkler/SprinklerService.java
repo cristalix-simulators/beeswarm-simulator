@@ -18,8 +18,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.renderer.contexts.WorldContext;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.render.context.type.WorldContext;
 
 import java.util.Collection;
 import java.util.HashSet;

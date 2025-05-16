@@ -38,7 +38,7 @@ dependencies {
     implementation(libs.sprukkit.mod)
     implementation(libs.sprukkit.mod.addons)
 
-    implementation("ru.cristalix:enginex:4.12.3")
+    implementation("gg.cristalix:enginex:5.0.0-TEST-1")
 }
 
 tasks {
@@ -82,7 +82,7 @@ tasks {
     }
 
     compileJava {
-        options.compilerArgs.add("-Xlint:unchecked")
-        options.compilerArgs.add("-Xlint:deprecation")
+//        options.compilerArgs.add("-Xlint:unchecked")
+//        options.compilerArgs.add("-Xlint:deprecation")
     }
 }

@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.element;
 
 
-import ru.cristalix.enginex.element.CarvedRectangle;
+import gg.cristalix.enginex.element.carved.CarvedRectangle;
 
 public abstract class CarvedRectangleBuilder extends CarvedRectangle {
 

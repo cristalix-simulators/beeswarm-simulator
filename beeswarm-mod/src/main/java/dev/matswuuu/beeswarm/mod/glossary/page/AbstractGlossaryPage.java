@@ -11,9 +11,9 @@ import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-import ru.cristalix.enginex.element.Container;
-import ru.cristalix.enginex.util.ButtonColor;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.element.Container;
+import gg.cristalix.enginex.color.palette.ButtonColor;
+import gg.cristalix.enginex.math.V3;
 
 import java.util.HashMap;
 import java.util.Map;

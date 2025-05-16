@@ -2,9 +2,9 @@ package dev.matswuuu.beeswarm.mod.element.text;
 
 import dev.matswuuu.beeswarm.I18N;
 import lombok.val;
-import ru.cristalix.enginex.element.Text;
-import ru.cristalix.enginex.event.HoverEvent;
-import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
+import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.event.HoverEvent;
+import gg.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 
 public class CloseText extends Text {
 

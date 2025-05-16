@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.mod.element.slider;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import ru.cristalix.enginex.util.color.Color;
-import ru.cristalix.enginex.util.color.Palette;
+import gg.cristalix.enginex.color.Color;
+import gg.cristalix.enginex.color.palette.Palette;
 
 import java.util.LinkedHashMap;
 import java.util.Map;

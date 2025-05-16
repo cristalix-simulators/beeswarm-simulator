@@ -4,8 +4,8 @@ import dev.xdark.clientapi.math.AxisAlignedBB;
 import dev.xdark.clientapi.math.Vec3d;
 import lombok.experimental.UtilityClass;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.math.V3;
 
 @UtilityClass
 public class BoundingBoxUtils {

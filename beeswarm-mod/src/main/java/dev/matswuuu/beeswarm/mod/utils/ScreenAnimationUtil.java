@@ -4,13 +4,13 @@ import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import lombok.experimental.UtilityClass;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.animation.AnimationClip;
-import ru.cristalix.enginex.animation.EasingFunc;
-import ru.cristalix.enginex.element.AbstractElement;
-import ru.cristalix.enginex.element.AbstractGuiScreen;
-import ru.cristalix.enginex.event.element.GuiScreenCloseEvent;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.animation.Animation;
+import gg.cristalix.enginex.animation.AnimationClip;
+import gg.cristalix.enginex.animation.easing.EasingFunc;
+import gg.cristalix.enginex.element.AbstractElement;
+import gg.cristalix.enginex.element.screen.AbstractGuiScreen;
+import gg.cristalix.enginex.event.element.GuiScreenCloseEvent;
 
 @UtilityClass
 @SuppressWarnings({"rawtypes", "unchecked"})

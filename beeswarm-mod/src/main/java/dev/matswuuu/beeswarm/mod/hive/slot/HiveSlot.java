@@ -2,9 +2,9 @@ package dev.matswuuu.beeswarm.mod.hive.slot;
 
 import dev.xdark.clientapi.math.Vec3i;
 import lombok.*;
-import ru.cristalix.enginex.element.Container;
-import ru.cristalix.enginex.element.Text;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.element.Container;
+import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.math.V3;
 import dev.xdark.clientapi.entity.Entity;
 import lombok.experimental.FieldDefaults;
 

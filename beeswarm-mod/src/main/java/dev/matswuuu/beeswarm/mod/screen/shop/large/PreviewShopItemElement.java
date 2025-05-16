@@ -5,11 +5,14 @@ import dev.matswuuu.beeswarm.mod.element.layout.SizedVerticalLayout;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.renderer.TooltipData;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Color;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.element.*;
+import gg.cristalix.enginex.render.tooltip.custom.data.TooltipData;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.color.Color;
+import gg.cristalix.enginex.math.V3;
+import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.element.layout.type.VerticalLayout;
+import gg.cristalix.enginex.element.Image;
 
 @Setter
 @Getter

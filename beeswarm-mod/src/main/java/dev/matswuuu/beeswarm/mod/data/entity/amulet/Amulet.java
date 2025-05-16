@@ -15,7 +15,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
 import lombok.val;
-import ru.cristalix.i18n.I18n;
+import gg.cristalix.i18n.I18n;
 
 import java.text.SimpleDateFormat;
 import java.time.Instant;

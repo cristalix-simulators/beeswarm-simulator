@@ -10,7 +10,7 @@ import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import ru.cristalix.enginex.renderer.contexts.WorldContext;
+import gg.cristalix.enginex.render.context.type.WorldContext;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 

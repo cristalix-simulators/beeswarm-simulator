@@ -7,9 +7,9 @@ import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.var;
-import ru.cristalix.enginex.renderer.contexts.PostOverlay;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Color;
+import gg.cristalix.enginex.render.context.type.PostOverlay;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.color.Color;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

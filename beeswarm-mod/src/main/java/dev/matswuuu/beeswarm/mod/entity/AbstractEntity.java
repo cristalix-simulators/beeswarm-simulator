@@ -11,7 +11,7 @@ import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
-import ru.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.Enginex;
 
 import java.util.*;
 

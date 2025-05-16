@@ -6,13 +6,20 @@ import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.event.tick.PreTickEvent;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.enginex.util.entity.EntityUtil;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.element.*;
+import gg.cristalix.enginex.event.tick.PreTickEvent;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.util.EntityUtil;
+import gg.cristalix.enginex.math.V3;
+import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.element.carved.CarvedRectangle;
+import gg.cristalix.enginex.element.layout.type.VerticalLayout;
+import gg.cristalix.enginex.element.mask.Mask;
+import gg.cristalix.enginex.element.player.PlayerModel;
+import gg.cristalix.enginex.element.Rectangle;
+import gg.cristalix.enginex.element.Container;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PlayerProfileElement extends Container {
@@ -51,9 +58,9 @@ public class PlayerProfileElement extends Container {
 
         val playerModel = new PlayerModel()
                 .setScaleModel(144)
-                .setYaw(35)
-                .setRotationYawHead(35)
                 .setEntityPlayer(playerEntity)
+                .setPersonalization()
+                .setCursorFocused(true)
                 .setPos(new V3(0, -28))
                 .setOriginAndAlign(Relative.BOTTOM);
         playerModel.registerEvent(PreTickEvent.class, event -> {

@@ -5,8 +5,8 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.enginex.element.AbstractElement;
-import ru.cristalix.enginex.element.GuiScreen;
+import gg.cristalix.enginex.element.AbstractElement;
+import gg.cristalix.enginex.element.screen.type.GuiScreen;
 
 import java.util.function.BiConsumer;
 

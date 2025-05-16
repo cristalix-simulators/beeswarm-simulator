@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.mod.player.data.BeeSwarmGamePlayer;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.Enginex;
 
 import java.util.HashMap;
 import java.util.Map;

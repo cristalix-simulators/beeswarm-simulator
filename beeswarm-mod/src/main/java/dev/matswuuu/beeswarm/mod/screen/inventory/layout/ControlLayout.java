@@ -6,10 +6,10 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.element.VerticalLayout;
-import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.element.layout.type.VerticalLayout;
+import gg.cristalix.enginex.event.input.MouseLeftReleaseEvent;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.math.V3;
 
 import java.util.function.Consumer;
 

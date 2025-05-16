@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.element.slider;
 
 import lombok.Getter;
-import ru.cristalix.enginex.event.ElementEvent;
+import gg.cristalix.enginex.event.ElementEvent;
 
 @Getter
 public class SliderUpdateEvent extends ElementEvent {

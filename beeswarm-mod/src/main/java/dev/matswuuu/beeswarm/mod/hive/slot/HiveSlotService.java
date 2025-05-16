@@ -19,8 +19,8 @@ import dev.xdark.clientapi.math.AxisAlignedBB;
 import dev.xdark.clientapi.math.Vec3i;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.renderer.contexts.WorldContext;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.render.context.type.WorldContext;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;

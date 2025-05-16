@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.utils;
 
 import lombok.experimental.UtilityClass;
 import lombok.val;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.math.V3;
 
 import java.util.ArrayList;
 import java.util.Collection;

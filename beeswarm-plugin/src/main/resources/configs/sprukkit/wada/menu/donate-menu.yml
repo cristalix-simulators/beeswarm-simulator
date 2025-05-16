@@ -19,7 +19,7 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 559
+                        1: "${sprukkit.core.donate.items.honey_speed.price.1}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -33,7 +33,21 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 679
+                        1: "${sprukkit.core.donate.items.double_pollen.price.1}"
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+                - key: "fast-mob-respawn-perk"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/fast-mob-respawn-perk.png"
+                  name: "beeswarm.item.fast-mob-respawn-perk.localized-name"
+                  description: "beeswarm.donate.item.fast-mob-respawn-perk.description"
+                  discount: "${sprukkit.global-discount:0}"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: "${sprukkit.core.donate.items.fast-mob-respawn-perk.price.1}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -49,7 +63,7 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 999
+                        1: "${sprukkit.core.donate.items.certain-egg-bear.price.1}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -65,7 +79,7 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 559
+                        1: "${sprukkit.core.donate.items.vip-1week.price.1}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -79,7 +93,7 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 559
+                        1: "${sprukkit.core.donate.items.vip-1month.price.1}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -93,7 +107,7 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 559
+                        1: "${sprukkit.core.donate.items.vip-3month.price.1}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -109,9 +123,9 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 14
-                        10: 109
-                        100: 1069
+                        1: "${sprukkit.core.donate.items.royal-jelly.price.1}"
+                        10: "${sprukkit.core.donate.items.royal-jelly.price.10}"
+                        100: "${sprukkit.core.donate.items.royal-jelly.price.100}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -127,9 +141,9 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 10
-                        100: 389
-                        500: 1689
+                        1: "${sprukkit.core.donate.items.ticket.price.1}"
+                        100: "${sprukkit.core.donate.items.ticket.price.100}"
+                        500: "${sprukkit.core.donate.items.ticket.price.500}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -145,9 +159,9 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 35
-                        10: 226
-                        100: 2069
+                        1: "${sprukkit.core.donate.items.magic-bean.price.1}"
+                        10: "${sprukkit.core.donate.items.magic-bean.price.10}"
+                        100: "${sprukkit.core.donate.items.magic-bean.price.100}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -163,9 +177,9 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 59
-                        3: 159
-                        5: 249
+                        1: "${sprukkit.core.donate.items.night-bell.price.1}"
+                        3: "${sprukkit.core.donate.items.night-bell.price.3}"
+                        5: "${sprukkit.core.donate.items.night-bell.price.5}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -181,9 +195,9 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 13
-                        10: 119
-                        100: 999
+                        1: "${sprukkit.core.donate.items.micro-converter.price.1}"
+                        10: "${sprukkit.core.donate.items.micro-converter.price.10}"
+                        100: "${sprukkit.core.donate.items.micro-converter.price.100}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -199,9 +213,9 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        10: 35
-                        50: 149
-                        250: 719
+                        10: "${sprukkit.core.donate.items.stardust.price.10}"
+                        50: "${sprukkit.core.donate.items.stardust.price.50}"
+                        250: "${sprukkit.core.donate.items.stardust.price.250}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -217,9 +231,9 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 59
-                        5: 279
-                        10: 549
+                        1: "${sprukkit.core.donate.items.loaded-dice.price.1}"
+                        5: "${sprukkit.core.donate.items.loaded-dice.price.5}"
+                        10: "${sprukkit.core.donate.items.loaded-dice.price.10}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -237,9 +251,9 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 99
-                        3: 267
-                        5: 419
+                        1: "${sprukkit.core.donate.items.white-global-booster.price.1}"
+                        3: "${sprukkit.core.donate.items.white-global-booster.price.3}"
+                        5: "${sprukkit.core.donate.items.white-global-booster.price.5}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -255,9 +269,9 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 99
-                        3: 267
-                        5: 419
+                        1: "${sprukkit.core.donate.items.red-global-booster.price.1}"
+                        3: "${sprukkit.core.donate.items.red-global-booster.price.3}"
+                        5: "${sprukkit.core.donate.items.red-global-booster.price.5}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -273,9 +287,9 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 99
-                        3: 267
-                        5: 419
+                        1: "${sprukkit.core.donate.items.blue-global-booster.price.1}"
+                        3: "${sprukkit.core.donate.items.blue-global-booster.price.3}"
+                        5: "${sprukkit.core.donate.items.blue-global-booster.price.5}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -291,9 +305,9 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 99
-                        3: 267
-                        5: 419
+                        1: "${sprukkit.core.donate.items.luck-global-booster.price.1}"
+                        3: "${sprukkit.core.donate.items.luck-global-booster.price.3}"
+                        5: "${sprukkit.core.donate.items.luck-global-booster.price.5}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -309,9 +323,9 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 99
-                        3: 267
-                        5: 419
+                        1: "${sprukkit.core.donate.items.instant-conversion-global-booster.price.1}"
+                        3: "${sprukkit.core.donate.items.instant-conversion-global-booster.price.3}"
+                        5: "${sprukkit.core.donate.items.instant-conversion-global-booster.price.5}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -327,9 +341,9 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 79
-                        3: 219
-                        5: 339
+                        1: "${sprukkit.core.donate.items.white-local-booster.price.1}"
+                        3: "${sprukkit.core.donate.items.white-local-booster.price.3}"
+                        5: "${sprukkit.core.donate.items.white-local-booster.price.5}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -345,9 +359,9 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 79
-                        3: 219
-                        5: 339
+                        1: "${sprukkit.core.donate.items.red-local-booster.price.1}"
+                        3: "${sprukkit.core.donate.items.red-local-booster.price.3}"
+                        5: "${sprukkit.core.donate.items.red-local-booster.price.5}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -363,9 +377,9 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 79
-                        3: 219
-                        5: 339
+                        1: "${sprukkit.core.donate.items.blue-local-booster.price.1}"
+                        3: "${sprukkit.core.donate.items.blue-local-booster.price.3}"
+                        5: "${sprukkit.core.donate.items.blue-local-booster.price.5}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -381,9 +395,9 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 79
-                        3: 219
-                        5: 339
+                        1: "${sprukkit.core.donate.items.luck-local-booster.price.1}"
+                        3: "${sprukkit.core.donate.items.luck-local-booster.price.3}"
+                        5: "${sprukkit.core.donate.items.luck-local-booster.price.5}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -399,9 +413,9 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: 79
-                        3: 219
-                        5: 339
+                        1: "${sprukkit.core.donate.items.instant-conversion-local-booster.price.1}"
+                        3: "${sprukkit.core.donate.items.instant-conversion-local-booster.price.3}"
+                        5: "${sprukkit.core.donate.items.instant-conversion-local-booster.price.5}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -419,10 +433,10 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        7000: 169
-                        35000: 299
-                        150000: 999
-                        300000: 1789
+                        10000: "${sprukkit.core.donate.items.honey.price.10000}"
+                        50000: "${sprukkit.core.donate.items.honey.price.50000}"
+                        250000: "${sprukkit.core.donate.items.honey.price.250000}"
+                        500000: "${sprukkit.core.donate.items.honey.price.500000}"
                   amount:
                     type: "dropDown"
                     amounts:

@@ -6,13 +6,13 @@ import lombok.AccessLevel;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import ru.cristalix.enginex.element.Button;
-import ru.cristalix.enginex.element.ItemRender;
-import ru.cristalix.enginex.event.tick.PreRenderEvent;
-import ru.cristalix.enginex.gl.GLUtils;
-import ru.cristalix.enginex.util.ButtonColor;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.element.button.Button;
+import gg.cristalix.enginex.element.item.ItemRender;
+import gg.cristalix.enginex.event.tick.PreRenderEvent;
+import gg.cristalix.enginex.render.util.GLUtils;
+import gg.cristalix.enginex.color.palette.ButtonColor;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.math.V3;
 
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

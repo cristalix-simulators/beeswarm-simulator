@@ -31,9 +31,8 @@ public class PerkService {
 
         var purchasedDonateItems = gamePlayer.getPurchasedDonateItems();
         if (purchasedDonateItems.contains(perkName)) return;
-        var perks = gamePlayer.getSubscriptions();
-        if (perks.containsKey(perkName)) return;
 
+        var perks = gamePlayer.getSubscriptions();
         var perk = new Perk(perkName);
         perks.put(perkName, perk);
         purchasedDonateItems.add(perkName);

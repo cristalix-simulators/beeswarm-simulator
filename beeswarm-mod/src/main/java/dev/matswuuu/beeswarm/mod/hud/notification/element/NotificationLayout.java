@@ -3,14 +3,14 @@ package dev.matswuuu.beeswarm.mod.hud.notification.element;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.container.BottomRightBindContainer;
 import lombok.val;
 import lombok.var;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.animation.simple.SimpleAnimation;
-import ru.cristalix.enginex.element.VerticalLayout;
-import ru.cristalix.enginex.event.element.ProgressBarUpdateEvent;
-import ru.cristalix.enginex.renderer.contexts.Overlay;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.animation.Animation;
+import gg.cristalix.enginex.animation.simple.SimpleAnimation;
+import gg.cristalix.enginex.element.layout.type.VerticalLayout;
+import gg.cristalix.enginex.event.element.ProgressBarUpdateEvent;
+import gg.cristalix.enginex.render.context.type.Overlay;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.math.V3;
 
 public class NotificationLayout extends VerticalLayout {
 

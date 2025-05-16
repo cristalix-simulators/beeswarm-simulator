@@ -17,9 +17,9 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.renderer.contexts.Overlay;
-import ru.cristalix.enginex.renderer.contexts.WorldContext;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.render.context.type.Overlay;
+import gg.cristalix.enginex.render.context.type.WorldContext;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

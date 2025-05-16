@@ -1,11 +1,11 @@
 package dev.matswuuu.beeswarm.mod.element.hud.bind;
 
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.Image;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.element.Image;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.math.V3;
 
 public class HotBarBindElement extends OverlayBindElement {
 

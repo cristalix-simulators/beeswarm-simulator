@@ -15,10 +15,10 @@ import lombok.RequiredArgsConstructor;
 import lombok.Value;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.renderer.contexts.WorldContext;
-import ru.cristalix.enginex.util.color.Color;
-import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.render.context.type.WorldContext;
+import gg.cristalix.enginex.color.Color;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.math.V3;
 
 import java.util.*;
 

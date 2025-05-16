@@ -12,16 +12,16 @@ import lombok.experimental.NonFinal;
 import lombok.val;
 import lombok.var;
 import org.checkerframework.checker.units.qual.A;
-import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.animation.EasingFunc;
-import ru.cristalix.enginex.animation.simple.SimpleAnimation;
-import ru.cristalix.enginex.element.GridLayout;
-import ru.cristalix.enginex.event.component.SocialsUpdateStateEvent;
-import ru.cristalix.enginex.renderer.contexts.Overlay;
-import ru.cristalix.enginex.renderer.contexts.PostOverlay;
-import ru.cristalix.enginex.util.LayoutPriority;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.animation.Animation;
+import gg.cristalix.enginex.animation.easing.EasingFunc;
+import gg.cristalix.enginex.animation.simple.SimpleAnimation;
+import gg.cristalix.enginex.element.layout.type.GridLayout;
+import gg.cristalix.enginex.event.component.SocialsUpdateStateEvent;
+import gg.cristalix.enginex.render.context.type.Overlay;
+import gg.cristalix.enginex.render.context.type.PostOverlay;
+import gg.cristalix.enginex.element.layout.LayoutPriority;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.math.V3;
 
 import java.util.*;
 

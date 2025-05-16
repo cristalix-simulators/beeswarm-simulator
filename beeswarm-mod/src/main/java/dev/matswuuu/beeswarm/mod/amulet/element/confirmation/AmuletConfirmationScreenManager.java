@@ -5,8 +5,8 @@ import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.animation.Animation;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.animation.Animation;
 
 @Component
 public class AmuletConfirmationScreenManager implements Manager {

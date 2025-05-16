@@ -4,11 +4,11 @@ import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.utils.ScreenAnimationUtil;
 import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.animation.AnimationClip;
-import ru.cristalix.enginex.animation.EasingFunc;
-import ru.cristalix.enginex.element.AbstractElement;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.animation.Animation;
+import gg.cristalix.enginex.animation.AnimationClip;
+import gg.cristalix.enginex.animation.easing.EasingFunc;
+import gg.cristalix.enginex.element.AbstractElement;
 
 @SuppressWarnings({"rawtypes", "unchecked"})
 public class ShopScreen<T extends AbstractElement<?>> extends AnimatedGuiScreen<T> {

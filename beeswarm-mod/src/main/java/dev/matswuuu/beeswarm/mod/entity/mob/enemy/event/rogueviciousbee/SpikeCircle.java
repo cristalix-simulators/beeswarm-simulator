@@ -7,12 +7,12 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.lwjgl.opengl.GL11;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.AbstractElement;
-import ru.cristalix.enginex.event.tick.PostTickEvent;
-import ru.cristalix.enginex.renderer.contexts.WorldContext;
-import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.element.AbstractElement;
+import gg.cristalix.enginex.event.tick.PostTickEvent;
+import gg.cristalix.enginex.render.context.type.WorldContext;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.math.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SpikeCircle extends AbstractElement<SpikeCircle> {

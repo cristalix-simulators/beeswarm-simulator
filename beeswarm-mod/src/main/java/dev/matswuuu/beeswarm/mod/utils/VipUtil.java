@@ -4,9 +4,9 @@ import dev.matswuuu.beeswarm.mod.player.PlayerService;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import lombok.experimental.UtilityClass;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.AbstractElement;
-import ru.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.element.AbstractElement;
+import gg.cristalix.enginex.element.Text;
 
 @UtilityClass
 public class VipUtil {

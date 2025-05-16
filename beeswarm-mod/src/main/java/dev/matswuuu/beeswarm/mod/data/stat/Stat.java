@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import lombok.Builder;
 import lombok.Value;
 import lombok.val;
-import ru.cristalix.i18n.I18n;
+import gg.cristalix.i18n.I18n;
 
 @Builder
 @Value

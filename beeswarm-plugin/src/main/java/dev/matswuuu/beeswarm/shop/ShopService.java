@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
+import dev.matswuuu.beeswarm.item.EquipableItem;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
@@ -24,6 +25,7 @@ import org.bukkit.event.EventPriority;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
+import ru.cristalix.wada.util.Color;
 
 import java.util.Collection;
 import java.util.Map;
@@ -119,37 +121,44 @@ public class ShopService {
 
     @GenericEventHandler(priority = EventPriority.MONITOR)
     public void onUserBuyShopItemEvent(UserBuyShopItemEvent<?> event) {
-        var user = event.getGamePlayer();
+        var gamePlayer = event.getGamePlayer();
         var itemName = event.getItemName();
-        var userItems = user.getItems();
+        var userItems = gamePlayer.getItems();
 
         if (Stative.class.isAssignableFrom(itemService.getItemClass(itemName)) &&
                 userItems.containsKey(itemName)) {
             var shopItem = (Stative) userItems.get(itemName);
-            new StativeEquippedEvent<>(user, shopItem).callEvent();
-            MessageUtil.sendMessage(user, "beeswarm.shop.playerquipeditem");
+
+            if (shopItem instanceof EquipableItem equipableItem) {
+                var equippedItem = gamePlayer.getEquipment().get(equipableItem.getPart());
+                if (shopItem.equals(equippedItem)) return;
+            }
+
+            new StativeEquippedEvent<>(gamePlayer, shopItem).callEvent();
+            MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN, "beeswarm.shop.playerquipeditem");
+            log.info("{} equipped {}", gamePlayer.getId(), itemName);
             return;
         }
 
         var amount = event.getAmount();
         var itemData = event.getShop().getItem(itemName);
-        if (!validateLimitNotReached(user, itemData)) return;
-        if (!validateEnoughHoney(user, itemData, amount)) return;
-        if (!validateEnoughItems(user, itemData, amount)) return;
+        if (!validateLimitNotReached(gamePlayer, itemData)) return;
+        if (!validateEnoughHoney(gamePlayer, itemData, amount)) return;
+        if (!validateEnoughItems(gamePlayer, itemData, amount)) return;
 
         var basicAmount = itemData.getBasicAmount();
         if (itemData.getLimit() != -1)
-            user.getLimitedItemsPurchased().merge(itemName, amount, Long::sum);
+            gamePlayer.getLimitedItemsPurchased().merge(itemName, amount, Long::sum);
 
-        user.setHoney(user.getHoney() - (double) (itemData.getHoneyPrice() * amount));
-        userRepository.changeItemAmount(user, itemData.getItemPrice(), -1 * amount);
-        var purchasedItem = userRepository.changeItemAmount(user, itemName, amount * basicAmount);
+        gamePlayer.setHoney(gamePlayer.getHoney() - (double) (itemData.getHoneyPrice() * amount));
+        userRepository.changeItemAmount(gamePlayer, itemData.getItemPrice(), -1 * amount);
+        var purchasedItem = userRepository.changeItemAmount(gamePlayer, itemName, amount * basicAmount);
 
-        MessageUtil.sendMessage(user, I18N.BEESWARM_SUCCESS);
-        log.info("{} bought {}:{}", user.getId(), itemName, amount);
+        MessageUtil.sendMessage(gamePlayer, I18N.BEESWARM_SUCCESS);
+        log.info("{} bought {}:{}", gamePlayer.getId(), itemName, amount);
 
         if (purchasedItem instanceof Stative shopItem) {
-            new StativeEquippedEvent<>(user, shopItem).callEvent();
+            new StativeEquippedEvent<>(gamePlayer, shopItem).callEvent();
         }
     }
 

@@ -14,7 +14,7 @@ import java.util.List;
 @Component
 public class UserEquipShopItemListener {
 
-    @GenericEventHandler(priority = EventPriority.MONITOR)
+    @GenericEventHandler(priority = EventPriority.LOWEST)
     public void onUserEquipShopItem(StativeEquippedEvent<EquipableItem> event) {
         var gamePlayer = event.getGamePlayer();
         var equipableItem = event.getStative();
@@ -23,8 +23,8 @@ public class UserEquipShopItemListener {
         ModTransferManager.get().send(MessageChannel.ITEM_EQUIPMENT_UPDATE, gamePlayer,
                 List.of(equipableItem.getName()));
         var previous = gamePlayer.getEquipment().put(part, equipableItem);
-        if (previous != null && !equipableItem.equals(previous)) {
-            new StativeUnequippedEvent(gamePlayer, previous).callEvent();
+        if (equipableItem.equals(previous)) {
+            new StativeUnequippedEvent<>(gamePlayer, previous).callEvent();
         }
     }
 

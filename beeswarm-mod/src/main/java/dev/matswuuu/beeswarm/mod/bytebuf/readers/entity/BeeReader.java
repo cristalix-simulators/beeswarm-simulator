@@ -9,7 +9,7 @@ import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.Enginex;
 
 @Component
 public class BeeReader implements ByteBufReader<ClientBee> {

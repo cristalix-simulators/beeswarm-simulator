@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.utils;
 
 import lombok.experimental.UtilityClass;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.math.V3;
 
 @UtilityClass
 public class V3Util {

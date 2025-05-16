@@ -6,7 +6,7 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.math.V3;
 
 import java.util.Collection;
 import java.util.stream.Collectors;

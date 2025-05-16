@@ -5,11 +5,11 @@ import dev.xdark.clientapi.entity.Entity;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.event.tick.PreTransformEvent;
-import ru.cristalix.enginex.renderer.contexts.WorldContext;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.animation.Animation;
+import gg.cristalix.enginex.event.tick.PreTransformEvent;
+import gg.cristalix.enginex.render.context.type.WorldContext;
+import gg.cristalix.enginex.math.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class MobDamageText extends ScalingText {

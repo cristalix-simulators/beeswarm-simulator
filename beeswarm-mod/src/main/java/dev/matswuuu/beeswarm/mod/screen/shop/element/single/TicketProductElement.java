@@ -8,7 +8,7 @@ import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.i18n.I18n;
+import gg.cristalix.i18n.I18n;
 
 @Accessors(chain = true)
 @Setter

@@ -416,6 +416,9 @@
       "double_pollen": {
         "localized-name": "Двойная пыльца"
       },
+      "fast-mob-respawn-perk": {
+        "localized-name": "Ускоренная перезарядка мобов"
+      },
 
       "honey": {
         "localized-name": "Мед",

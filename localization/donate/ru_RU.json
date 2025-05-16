@@ -2,7 +2,7 @@
   "beeswarm": {
     "donate": {
       "message": {
-        "success": "§7Вы успешно купили §a%s§7 в количестве §a%s§7",
+        "success": "§7Вы успешно купили §a%s§7 §7x§a%s§7",
         "fail": "§7Во время покупки произошла ошибка: §c%s"
       },
       "menu": {
@@ -32,6 +32,10 @@
             "description": ""
           },
           "double-pollen": {
+            "localized-name": "",
+            "description": ""
+          },
+          "fast-mob-respawn-perk": {
             "localized-name": "",
             "description": ""
           },

@@ -5,7 +5,7 @@ import dev.xdark.clientapi.opengl.GlStateManager;
 import dev.xdark.clientapi.render.DefaultVertexFormats;
 import lombok.experimental.UtilityClass;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.Enginex;
 
 import java.util.*;
 

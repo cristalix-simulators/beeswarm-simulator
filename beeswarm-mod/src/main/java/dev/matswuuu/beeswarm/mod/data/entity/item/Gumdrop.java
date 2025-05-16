@@ -6,11 +6,11 @@ import dev.matswuuu.beeswarm.mod.utils.RandomUtils;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.animation.AnimationClip;
-import ru.cristalix.enginex.animation.EasingFunc;
-import ru.cristalix.enginex.element.Container;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.animation.Animation;
+import gg.cristalix.enginex.animation.AnimationClip;
+import gg.cristalix.enginex.animation.easing.EasingFunc;
+import gg.cristalix.enginex.element.Container;
 
 @SuperBuilder
 @Getter

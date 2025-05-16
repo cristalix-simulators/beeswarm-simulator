@@ -14,23 +14,27 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
-import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.event.HoverEvent;
-import ru.cristalix.enginex.event.element.ButtonLeftActionEvent;
-import ru.cristalix.enginex.event.input.MouseLeftClickEvent;
-import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
-import ru.cristalix.enginex.event.input.MouseWheelEvent;
-import ru.cristalix.enginex.event.tick.PreTransformEvent;
-import ru.cristalix.enginex.renderer.TooltipData;
-import ru.cristalix.enginex.util.ButtonColor;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Color;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.animation.Animation;
+import gg.cristalix.enginex.element.*;
+import gg.cristalix.enginex.event.HoverEvent;
+import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
+import gg.cristalix.enginex.event.input.MouseLeftClickEvent;
+import gg.cristalix.enginex.event.input.MouseLeftReleaseEvent;
+import gg.cristalix.enginex.event.input.MouseWheelEvent;
+import gg.cristalix.enginex.event.tick.PreTransformEvent;
+import gg.cristalix.enginex.render.tooltip.custom.data.TooltipData;
+import gg.cristalix.enginex.color.palette.ButtonColor;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.color.Color;
+import gg.cristalix.enginex.math.V3;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
+import gg.cristalix.enginex.element.button.AbstractButton;
+import gg.cristalix.enginex.element.button.Button;
+import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
+import gg.cristalix.enginex.element.Image;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class LargeShopScreen extends ShopScreen<HorizontalLayout> {
@@ -99,11 +103,13 @@ public class LargeShopScreen extends ShopScreen<HorizontalLayout> {
                 .setPos(new V3(0, 72))
                 .setSpacing(14)
                 .setOriginAndAlign(Relative.TOP)
-                .addChild(allTypeButton)
-                .setEnabled(types.size() > 2);
+                .addChild(allTypeButton);
         for (val type : types) {
-            if (type != null) typeLayout.addChild(getTypeButton(type));
+            if (type != null && !type.isEmpty()) {
+                typeLayout.addChild(getTypeButton(type));
+            }
         }
+        typeLayout.setEnabled(typeLayout.getChildCount() > 2);
         allTypeButton.mouseRelease(0);
 
         rootElement.registerEvent(PreTransformEvent.class, event -> {
@@ -197,7 +203,7 @@ public class LargeShopScreen extends ShopScreen<HorizontalLayout> {
             else ModTransferManager.get().send(
                     MessageChannel.LARGE_SHOP_REQUEST_FULL, shop.getName(), currentElement.getName());
         } else {
-            typeLayout.setEnabled(true);
+            typeLayout.setEnabled(typeLayout.getChildCount() > 2);
             backButton.setEnabled(false);
             closeFull(currentElement.getFullShopItemElement(), duration);
         }

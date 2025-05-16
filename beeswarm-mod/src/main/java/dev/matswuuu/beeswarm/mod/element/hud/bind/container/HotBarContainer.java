@@ -4,10 +4,10 @@ import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.mod.element.hud.healthbar.PlayerHealthBar;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.enginex.element.Container;
-import ru.cristalix.enginex.element.HorizontalLayout;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.element.Container;
+import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.math.V3;
 
 import java.util.Collection;
 import java.util.stream.Collectors;

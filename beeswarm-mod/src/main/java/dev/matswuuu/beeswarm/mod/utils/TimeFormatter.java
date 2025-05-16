@@ -5,7 +5,7 @@ import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.i18n.I18n;
+import gg.cristalix.i18n.I18n;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;

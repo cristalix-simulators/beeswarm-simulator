@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.mod.screen.settings.option;
 
 import com.google.gson.JsonPrimitive;
 import lombok.val;
-import ru.cristalix.enginex.element.Toggle;
-import ru.cristalix.enginex.event.element.ToggleUpdateEvent;
+import gg.cristalix.enginex.element.selector.Toggle;
+import gg.cristalix.enginex.event.element.ToggleUpdateEvent;
 
 public class BooleanSettingsOption extends SettingsOption<Toggle> {
 

@@ -13,7 +13,7 @@ import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import ru.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.Enginex;
 
 import java.util.LinkedHashMap;
 import java.util.Map;

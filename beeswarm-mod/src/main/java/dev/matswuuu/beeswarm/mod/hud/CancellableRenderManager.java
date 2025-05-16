@@ -7,8 +7,8 @@ import dev.xdark.clientapi.event.render.*;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.renderer.contexts.Overlay;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.render.context.type.Overlay;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE)

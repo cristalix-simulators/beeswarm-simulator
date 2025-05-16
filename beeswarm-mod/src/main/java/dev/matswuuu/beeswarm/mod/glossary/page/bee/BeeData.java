@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.screen.slot.BeeRarity;
 import lombok.*;
 import lombok.experimental.NonFinal;
-import ru.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.Enginex;
 
 import java.util.Collection;
 import java.util.LinkedHashMap;

@@ -5,16 +5,20 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.animation.AnimationClip;
-import ru.cristalix.enginex.animation.EasingFunc;
-import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.event.HoverEvent;
-import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.math.V3;
-import ru.cristalix.enginex.util.sound.Sound;
-import ru.cristalix.enginex.util.sound.SoundPlayer;
+import gg.cristalix.enginex.animation.Animation;
+import gg.cristalix.enginex.animation.AnimationClip;
+import gg.cristalix.enginex.animation.easing.EasingFunc;
+import gg.cristalix.enginex.element.*;
+import gg.cristalix.enginex.event.HoverEvent;
+import gg.cristalix.enginex.event.input.MouseLeftReleaseEvent;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.math.V3;
+import gg.cristalix.enginex.sound.Sound;
+import gg.cristalix.enginex.sound.SoundPlayer;
+import gg.cristalix.enginex.element.screen.type.GuiScreen;
+import gg.cristalix.enginex.element.Image;
+import gg.cristalix.enginex.element.button.Button;
+import gg.cristalix.enginex.element.Container;
 
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class BookScreen extends BindGuiScreen<Image> {

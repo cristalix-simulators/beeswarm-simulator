@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.utils;
 
 import lombok.experimental.UtilityClass;
-import ru.cristalix.enginex.util.color.Color;
+import gg.cristalix.enginex.color.Color;
 
 @UtilityClass
 public class Palette2 {

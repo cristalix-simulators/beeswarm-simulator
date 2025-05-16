@@ -1,12 +1,12 @@
 package dev.matswuuu.beeswarm.mod.utils.text;
 
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
+import gg.cristalix.enginex.util.function.TextFormatter;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 import lombok.var;
-import ru.cristalix.enginex.element.Text;
-import ru.cristalix.enginex.event.tick.PreRenderEvent;
-import ru.cristalix.enginex.util.text.TextFormatter;
+import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.event.tick.PreRenderEvent;
 
 import java.text.DecimalFormat;
 import java.util.regex.Pattern;

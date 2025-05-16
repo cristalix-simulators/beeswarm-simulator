@@ -14,7 +14,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.math.V3;
 
 import java.util.Comparator;
 

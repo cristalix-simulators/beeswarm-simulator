@@ -11,11 +11,11 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.event.tick.PreTickEvent;
-import ru.cristalix.enginex.renderer.contexts.Overlay;
-import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.i18n.I18n;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.event.tick.PreTickEvent;
+import gg.cristalix.enginex.render.context.type.Overlay;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.i18n.I18n;
 
 @Component
 @Getter

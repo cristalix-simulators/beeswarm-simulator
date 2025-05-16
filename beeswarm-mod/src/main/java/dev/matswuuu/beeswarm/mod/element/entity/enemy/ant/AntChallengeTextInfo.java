@@ -7,16 +7,16 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-import ru.cristalix.enginex.element.CarvedRectangle;
-import ru.cristalix.enginex.element.ProgressBar;
-import ru.cristalix.enginex.element.Text;
-import ru.cristalix.enginex.element.VerticalLayout;
-import ru.cristalix.enginex.event.component.SocialsUpdateStateEvent;
-import ru.cristalix.enginex.renderer.contexts.Overlay;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.enginex.util.math.V3;
-import ru.cristalix.i18n.I18n;
+import gg.cristalix.enginex.element.carved.CarvedRectangle;
+import gg.cristalix.enginex.element.carved.ProgressBar;
+import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.element.layout.type.VerticalLayout;
+import gg.cristalix.enginex.event.component.SocialsUpdateStateEvent;
+import gg.cristalix.enginex.render.context.type.Overlay;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.math.V3;
+import gg.cristalix.i18n.I18n;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class AntChallengeTextInfo extends CarvedRectangle {

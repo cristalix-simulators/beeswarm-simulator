@@ -3,17 +3,17 @@ package dev.matswuuu.beeswarm.mod.element.notice;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.element.AbstractElement;
-import ru.cristalix.enginex.element.Text;
-import ru.cristalix.enginex.element.VerticalLayout;
-import ru.cristalix.enginex.event.tick.PreRenderEvent;
-import ru.cristalix.enginex.event.tick.PreTransformEvent;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.enginex.util.math.MutableV3;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.animation.Animation;
+import gg.cristalix.enginex.element.AbstractElement;
+import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.element.layout.type.VerticalLayout;
+import gg.cristalix.enginex.event.tick.PreRenderEvent;
+import gg.cristalix.enginex.event.tick.PreTransformEvent;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.math.MutableV3;
+import gg.cristalix.enginex.math.V3;
 
 @Accessors(chain = true)
 @Setter

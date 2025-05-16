@@ -13,7 +13,7 @@ import dev.xdark.clientapi.settings.KeyBinding;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.lwjgl.input.Keyboard;
-import ru.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.Enginex;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

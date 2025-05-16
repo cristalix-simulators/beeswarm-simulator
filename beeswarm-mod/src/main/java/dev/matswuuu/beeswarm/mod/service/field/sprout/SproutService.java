@@ -17,12 +17,12 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.animation.simple.SimpleAnimation;
-import ru.cristalix.enginex.event.tick.PostTickEvent;
-import ru.cristalix.enginex.renderer.contexts.Overlay;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.animation.Animation;
+import gg.cristalix.enginex.animation.simple.SimpleAnimation;
+import gg.cristalix.enginex.event.tick.PostTickEvent;
+import gg.cristalix.enginex.render.context.type.Overlay;
+import gg.cristalix.enginex.math.V3;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

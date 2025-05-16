@@ -8,13 +8,13 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.element.Container;
-import ru.cristalix.enginex.element.Image;
-import ru.cristalix.enginex.element.Mask;
-import ru.cristalix.enginex.element.Text;
-import ru.cristalix.enginex.renderer.TooltipData;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.element.Container;
+import gg.cristalix.enginex.element.Image;
+import gg.cristalix.enginex.element.mask.Mask;
+import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.render.tooltip.custom.data.TooltipData;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.math.V3;
 
 import java.util.Collection;
 

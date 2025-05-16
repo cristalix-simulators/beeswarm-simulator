@@ -3,13 +3,13 @@ package dev.matswuuu.beeswarm.mod.element.entity.enemy.ant;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.animation.EasingFunc;
-import ru.cristalix.enginex.element.Mask;
-import ru.cristalix.enginex.renderer.contexts.WorldContext;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.animation.Animation;
+import gg.cristalix.enginex.animation.easing.EasingFunc;
+import gg.cristalix.enginex.element.mask.Mask;
+import gg.cristalix.enginex.render.context.type.WorldContext;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.math.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class LawnmowerPath extends Mask {

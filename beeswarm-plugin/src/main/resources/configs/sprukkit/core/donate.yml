@@ -1,110 +1,197 @@
 sprukkit:
   core:
-    invoice:
+    donate:
       global-discount: 0
       items:
         honey_speed:
-          category: "SUBSCRIPTION"
+          category: "GAME_ITEM"
           invoiceDescription: "honey_speed"
           humanDescription: "Ускорение переработки меда"
+          price:
+           1: 559
         double_pollen:
-          category: "SUBSCRIPTION"
+          category: "GAME_ITEM"
           invoiceDescription: "double_pollen"
           humanDescription: "Двойная пыльца с пчел"
+          price:
+            1: 679
         fast-mob-respawn-perk:
-          category: "SUBSCRIPTION"
+          category: "GAME_ITEM"
           invoiceDescription: "fast-mob-respawn-perk"
           humanDescription: "Ускоренное возрождение мобов"
+          price:
+            1: 559
 
         certain-egg-bear:
           category: "PET"
           invoiceDescription: "bear-egg"
           humanDescription: "Яйцо медвежьей пчелы"
+          price:
+            1: 999
 
         vip-1week:
           category: "SUBSCRIPTION"
           invoiceDescription: "vip-1week"
           humanDescription: "VIP подписка на 1 неделю"
+          price:
+            1: 69
         vip-1month:
           category: "SUBSCRIPTION"
           invoiceDescription: "vip-1month"
           humanDescription: "VIP подписка на 1 месяц"
+          price:
+            1: 239
         vip-3month:
           category: "SUBSCRIPTION"
           invoiceDescription: "vip-3month"
           humanDescription: "VIP подписка на 3 месяца"
+          price:
+            1: 529
 
         royal-jelly:
           category: "GAME_ITEM"
           invoiceDescription: "royal-jelly"
           humanDescription: "Королевское желе"
+          price:
+            1: 14
+            10: 109
+            100: 1069
         ticket:
           category: "GAME_ITEM"
           invoiceDescription: "ticket"
           humanDescription: "Билет"
+          price:
+            1: 10
+            100: 389
+            500: 1689
         magic-bean:
           category: "GAME_ITEM"
           invoiceDescription: "magic-bean"
           humanDescription: "Магический росток"
+          price:
+            1: 35
+            10: 226
+            100: 2069
         night-bell:
           category: "GAME_ITEM"
           invoiceDescription: "night-bell"
           humanDescription: "Ночной колокол"
+          price:
+            1: 59
+            3: 159
+            5: 249
         micro-converter:
           category: "GAME_ITEM"
           invoiceDescription: "micro-converter"
           humanDescription: "Микро-конвертер"
+          price:
+            1: 13
+            10: 119
+            100: 999
         stardust:
           category: "GAME_ITEM"
           invoiceDescription: "stardust"
           humanDescription: "Звездная пыль"
+          price:
+            10: 35
+            50: 149
+            250: 719
         loaded-dice:
           category: "GAME_ITEM"
           invoiceDescription: "loaded-dice"
           humanDescription: "Нечестные кости"
+          price:
+            1: 59
+            5: 279
+            10: 549
 
         white-global-booster:
           category: "BOOSTER"
           invoiceDescription: "white-global-boost"
           humanDescription: "Глобальный бустер белой пыльцы"
+          price:
+            1: 99
+            3: 267
+            5: 419
         red-global-booster:
           category: "BOOSTER"
           invoiceDescription: "red-global-boost"
           humanDescription: "Глобальный бустер красной пыльцы"
+          price:
+            1: 99
+            3: 267
+            5: 419
         blue-global-booster:
           category: "BOOSTER"
           invoiceDescription: "blue-global-boost"
           humanDescription: "Глобальный бустер синей пыльцы"
+          price:
+            1: 99
+            3: 267
+            5: 419
         luck-global-booster:
           category: "BOOSTER"
           invoiceDescription: "luck-global-boost"
           humanDescription: "Глобальный бустер удачи"
+          price:
+            1: 99
+            3: 267
+            5: 419
         instant-conversion-global-booster:
           category: "BOOSTER"
           invoiceDescription: "instant-conversion-global-boost"
           humanDescription: "Глобальный бустер конвертации"
+          price:
+            1: 99
+            3: 267
+            5: 419
         white-local-booster:
           category: "BOOSTER"
           invoiceDescription: "white-local-booster"
           humanDescription: "Локальный бустер белой пыльцы"
+          price:
+            1: 79
+            3: 219
+            5: 339
         red-local-booster:
           category: "BOOSTER"
           invoiceDescription: "red-local-boost"
           humanDescription: "Локальный бустер красной пыльцы"
+          price:
+            1: 79
+            3: 219
+            5: 339
         blue-local-booster:
           category: "BOOSTER"
           invoiceDescription: "blue-local-boost"
           humanDescription: "Локальный бустер синей пыльцы"
+          price:
+            1: 79
+            3: 219
+            5: 339
         luck-local-booster:
           category: "BOOSTER"
           invoiceDescription: "luck-local-boost"
           humanDescription: "Локальный бустер удачи"
+          price:
+            1: 79
+            3: 219
+            5: 339
         instant-conversion-local-booster:
           category: "BOOSTER"
           invoiceDescription: "instant-conversion-local-boost"
           humanDescription: "Локальный бустер конвертации"
+          price:
+            1: 79
+            3: 219
+            5: 339
 
         honey:
           category: "GAME_CURRENCY"
           invoiceDescription: "honey"
           humanDescription: "Мед"
+          price:
+            10000: 169
+            50000: 299
+            250000: 999
+            500000: 1789

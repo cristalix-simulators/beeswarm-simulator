@@ -14,8 +14,8 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.event.element.GuiScreenCloseEvent;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.event.element.GuiScreenCloseEvent;
 
 import java.util.Map;
 import java.util.stream.Collectors;

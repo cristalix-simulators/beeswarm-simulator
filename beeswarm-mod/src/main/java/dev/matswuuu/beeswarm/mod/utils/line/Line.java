@@ -3,8 +3,8 @@ package dev.matswuuu.beeswarm.mod.utils.line;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.enginex.util.color.Color;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.color.Color;
+import gg.cristalix.enginex.math.V3;
 
 import java.util.concurrent.TimeUnit;
 

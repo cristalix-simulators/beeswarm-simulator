@@ -5,8 +5,8 @@ import dev.xdark.clientapi.settings.KeyBinding;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.enginex.element.HorizontalLayout;
-import ru.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
+import gg.cristalix.enginex.element.Text;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)

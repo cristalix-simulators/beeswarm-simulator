@@ -10,7 +10,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
-import ru.cristalix.enginex.renderer.contexts.WorldContext;
+import gg.cristalix.enginex.render.context.type.WorldContext;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

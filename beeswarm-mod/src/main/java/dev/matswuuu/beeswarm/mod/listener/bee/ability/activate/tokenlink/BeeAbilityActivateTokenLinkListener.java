@@ -12,7 +12,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.util.color.Palette;
+import gg.cristalix.enginex.color.palette.Palette;
 
 import java.util.concurrent.TimeUnit;
 

@@ -4,13 +4,13 @@ import dev.xdark.clientapi.opengl.GlStateManager;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.CarvedRectangle;
-import ru.cristalix.enginex.event.tick.PostRenderEvent;
-import ru.cristalix.enginex.event.tick.PreRenderEvent;
-import ru.cristalix.enginex.gl.GLUtils;
-import ru.cristalix.enginex.renderer.contexts.PostOverlay;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.element.carved.CarvedRectangle;
+import gg.cristalix.enginex.event.tick.PostRenderEvent;
+import gg.cristalix.enginex.event.tick.PreRenderEvent;
+import gg.cristalix.enginex.render.util.GLUtils;
+import gg.cristalix.enginex.render.context.type.PostOverlay;
+import gg.cristalix.enginex.math.V3;
 
 @Accessors(chain = true)
 @Setter

@@ -8,7 +8,7 @@ import dev.matswuuu.beeswarm.util.V3;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.Enginex;
 
 import java.util.UUID;
 

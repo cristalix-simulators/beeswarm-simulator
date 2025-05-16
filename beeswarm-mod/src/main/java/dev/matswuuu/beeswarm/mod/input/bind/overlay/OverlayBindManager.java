@@ -7,8 +7,8 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.element.AbstractElement;
-import ru.cristalix.enginex.renderer.contexts.Overlay;
+import gg.cristalix.enginex.element.AbstractElement;
+import gg.cristalix.enginex.render.context.type.Overlay;
 
 import java.util.Collection;
 import java.util.Comparator;
@@ -35,7 +35,7 @@ public abstract class OverlayBindManager<T extends AbstractElement & OverlayBind
     private void sort() {
         val sortedBinds = bindContainer.getBinds().stream()
                 .sorted(Comparator.comparingInt(OverlayBindElement::getIndex))
-                .toArray(size -> new OverlayBindElement[size]);
+                .toArray(OverlayBindElement[]::new);
 
         bindContainer.clearBinds();
         bindContainer.addBinds(sortedBinds);

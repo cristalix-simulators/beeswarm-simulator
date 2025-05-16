@@ -13,18 +13,30 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
-import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.event.element.ButtonLeftActionEvent;
-import ru.cristalix.enginex.renderer.TooltipData;
-import ru.cristalix.enginex.util.ButtonColor;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.enginex.util.math.V3;
-import ru.cristalix.i18n.I18n;
+import gg.cristalix.enginex.element.*;
+import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
+import gg.cristalix.enginex.render.tooltip.custom.data.TooltipData;
+import gg.cristalix.enginex.color.palette.ButtonColor;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.math.V3;
+import gg.cristalix.i18n.I18n;
 
 import java.text.DecimalFormat;
 import java.util.Collection;
 import java.util.Map;
+import gg.cristalix.enginex.element.layout.AbstractLayout;
+import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.element.button.MaterialButton;
+import gg.cristalix.enginex.element.carved.CarvedRectangle;
+import gg.cristalix.enginex.element.item.ItemRender;
+import gg.cristalix.enginex.element.screen.type.GuiScreen;
+import gg.cristalix.enginex.element.layout.type.VerticalLayout;
+import gg.cristalix.enginex.element.button.Button;
+import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
+import gg.cristalix.enginex.element.Image;
+import gg.cristalix.enginex.element.Rectangle;
+import gg.cristalix.enginex.element.Container;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class UpgradeAmuletScreen extends AnimatedGuiScreen<AbstractElement<?>>

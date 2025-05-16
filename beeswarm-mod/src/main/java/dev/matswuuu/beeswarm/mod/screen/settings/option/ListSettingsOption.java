@@ -2,10 +2,10 @@ package dev.matswuuu.beeswarm.mod.screen.settings.option;
 
 import com.google.gson.JsonPrimitive;
 import lombok.val;
-import ru.cristalix.enginex.element.DropDownList;
-import ru.cristalix.enginex.event.element.DropDownListSelectEvent;
-import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.element.selector.DropDownList;
+import gg.cristalix.enginex.event.element.DropDownListSelectEvent;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.math.V3;
 
 public class ListSettingsOption extends SettingsOption<DropDownList> {
 

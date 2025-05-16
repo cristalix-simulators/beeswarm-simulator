@@ -5,8 +5,8 @@ import lombok.Setter;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import lombok.var;
-import ru.cristalix.enginex.element.HorizontalLayout;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
+import gg.cristalix.enginex.math.V3;
 
 @Accessors(chain = true)
 @Setter

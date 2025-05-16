@@ -3,7 +3,7 @@
     "notification": {
       "booster": {
         "global-booster-start": "§a%a§7 был запущен §a%s§7 на §a%a§7!",
-        "global-booster-end": "§a%a§7 от1 §a%s§7 закончился!",
+        "global-booster-end": "§a%a§7 от §a%s§7 закончился!",
         "global-booster-extended": "§a%s§7 продлил §a%a§7 на §a%a§7!",
         "local-booster-start": "§a%a§7 был запущен на §a%a§7!",
         "local-booster-end": "§a%a§7 закончился!",

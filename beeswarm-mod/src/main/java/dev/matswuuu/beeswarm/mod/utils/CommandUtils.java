@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.utils;
 
 import lombok.experimental.UtilityClass;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.Enginex;
 
 import java.util.HashMap;
 import java.util.Map;

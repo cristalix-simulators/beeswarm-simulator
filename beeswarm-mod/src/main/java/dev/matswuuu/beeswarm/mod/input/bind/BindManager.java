@@ -13,7 +13,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
 import org.lwjgl.input.Keyboard;
-import ru.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.Enginex;
 
 import java.util.*;
 
@@ -76,11 +76,6 @@ public class BindManager implements Manager {
     @Override
     public void syncInitialize() {
         registerAllBinds();
-    }
-
-    @Override
-    public void disable() {
-        binds.clear();
     }
 
     public void register(Collection<? extends Bind> binds) {

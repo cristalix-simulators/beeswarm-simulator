@@ -8,9 +8,9 @@ import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
 import lombok.val;
-import ru.cristalix.enginex.renderer.TooltipData;
-import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.i18n.I18n;
+import gg.cristalix.enginex.render.tooltip.custom.data.TooltipData;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.i18n.I18n;
 
 @Component
 public class SproutRewardItemReader implements ByteBufReader<Sprout.SproutRewardItem> {

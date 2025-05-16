@@ -1,10 +1,10 @@
 package dev.matswuuu.beeswarm.mod.element.carved.button;
 
-import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.element.Button;
-import ru.cristalix.enginex.util.ButtonColor;
-import ru.cristalix.enginex.util.color.Color;
-import ru.cristalix.enginex.util.color.Palette;
+import gg.cristalix.enginex.animation.Animation;
+import gg.cristalix.enginex.element.button.Button;
+import gg.cristalix.enginex.color.palette.ButtonColor;
+import gg.cristalix.enginex.color.Color;
+import gg.cristalix.enginex.color.palette.Palette;
 
 public class OutlineButton extends Button {
 

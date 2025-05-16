@@ -15,7 +15,7 @@ import dev.matswuuu.sprukkit.mod.util.BlockUtils;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.Enginex;
 
 import java.util.UUID;
 

@@ -4,15 +4,15 @@ import dev.matswuuu.beeswarm.mod.element.CarvedRectangleBuilder;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.SuperBuilder;
-import ru.cristalix.enginex.event.tick.PreRenderEvent;
+import gg.cristalix.enginex.event.tick.PreRenderEvent;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.enginex.element.Image;
-import ru.cristalix.enginex.element.Text;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Color;
-import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.enginex.util.math.MathUtil;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.element.Image;
+import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.color.Color;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.math.util.MathUtil;
+import gg.cristalix.enginex.math.V3;
 
 import java.util.List;
 

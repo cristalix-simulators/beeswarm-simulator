@@ -9,12 +9,12 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.animation.EasingFunc;
-import ru.cristalix.enginex.element.AbstractElement;
-import ru.cristalix.enginex.element.Text;
-import ru.cristalix.enginex.renderer.contexts.Overlay;
-import ru.cristalix.enginex.util.Relative;
+import gg.cristalix.enginex.animation.Animation;
+import gg.cristalix.enginex.animation.easing.EasingFunc;
+import gg.cristalix.enginex.element.AbstractElement;
+import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.render.context.type.Overlay;
+import gg.cristalix.enginex.math.Relative;
 
 @Component
 @Setter

@@ -6,10 +6,10 @@ import dev.xdark.clientapi.entity.EntityPlayer;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.element.model.WorldBedrockModel;
-import ru.cristalix.enginex.renderer.contexts.WorldContext;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.animation.Animation;
+import gg.cristalix.enginex.element.model.type.WorldBedrockModel;
+import gg.cristalix.enginex.render.context.type.WorldContext;
+import gg.cristalix.enginex.math.V3;
 
 import java.util.Collection;
 import java.util.HashSet;

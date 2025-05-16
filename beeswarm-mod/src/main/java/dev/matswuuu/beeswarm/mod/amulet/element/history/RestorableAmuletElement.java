@@ -7,14 +7,14 @@ import dev.matswuuu.beeswarm.mod.element.carved.button.DonateButton;
 import dev.matswuuu.beeswarm.mod.event.element.donate.DonateConfirmEvent;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.ItemRender;
-import ru.cristalix.enginex.element.VerticalLayout;
-import ru.cristalix.enginex.event.tick.PreRenderEvent;
-import ru.cristalix.enginex.gl.GLUtils;
-import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.enginex.util.math.V3;
-import ru.cristalix.i18n.I18n;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.element.item.ItemRender;
+import gg.cristalix.enginex.element.layout.type.VerticalLayout;
+import gg.cristalix.enginex.event.tick.PreRenderEvent;
+import gg.cristalix.enginex.render.util.GLUtils;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.math.V3;
+import gg.cristalix.i18n.I18n;
 
 public class RestorableAmuletElement extends VerticalLayout {
 

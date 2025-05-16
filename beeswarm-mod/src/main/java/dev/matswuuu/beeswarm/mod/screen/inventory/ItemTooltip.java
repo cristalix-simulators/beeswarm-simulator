@@ -5,16 +5,20 @@ import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import lombok.val;
 import lombok.var;
-import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.renderer.contexts.PostOverlay;
-import ru.cristalix.enginex.renderer.tooltip.AbstractTooltip;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.element.*;
+import gg.cristalix.enginex.render.context.type.PostOverlay;
+import gg.cristalix.enginex.render.tooltip.AbstractTooltip;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.math.V3;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
+import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.element.carved.CarvedRectangle;
+import gg.cristalix.enginex.element.layout.type.VerticalLayout;
+import gg.cristalix.enginex.element.Rectangle;
 
 public class ItemTooltip extends AbstractTooltip<CarvedRectangle> {
 
