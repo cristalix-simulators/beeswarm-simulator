@@ -1,8 +1,10 @@
 package dev.matswuuu.beeswarm.perk;
 
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.perk.configuration.PerkConfiguration;
 import dev.matswuuu.beeswarm.perk.configuration.PerkProperties;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -36,6 +38,11 @@ public class PerkService {
         var perk = new Perk(perkName);
         perks.put(perkName, perk);
         purchasedDonateItems.add(perkName);
+    }
+
+    public void updatePerks(User gamePlayer) {
+        var perks = gamePlayer.getSubscriptions().keySet();
+//        ModTransferManager.get().send(MessageChannel.PLAYER_DATA_LOAD)
     }
 
 }

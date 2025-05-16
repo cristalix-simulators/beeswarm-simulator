@@ -13,6 +13,7 @@ import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.stat.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerCreateEvent;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerQuitEvent;
@@ -114,11 +115,11 @@ public class EnemyMobManager {
 
         mob.getEntity().die();
         if (user.getMobs().contains(mob)) {
-            var respawnCooldown = mob.getRespawnCooldown();
             ModTransferManager.get().send(MessageChannel.MOB_RESPAWN_TEXT_UPDATE, user,
                     mob.getOriginalName(),
                     mob.getTimeCreated(),
-                    (int) (respawnCooldown - respawnCooldown * user.getStatMap().getValue(StatName.MOB_RESPAWN_TIME)));
+                    (int) GamePlayerUtil.getRespawnTime(user, mob)
+            );
         }
     }
 

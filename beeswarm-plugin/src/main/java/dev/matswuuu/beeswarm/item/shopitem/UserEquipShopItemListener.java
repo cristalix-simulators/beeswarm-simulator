@@ -23,7 +23,7 @@ public class UserEquipShopItemListener {
         ModTransferManager.get().send(MessageChannel.ITEM_EQUIPMENT_UPDATE, gamePlayer,
                 List.of(equipableItem.getName()));
         var previous = gamePlayer.getEquipment().put(part, equipableItem);
-        if (equipableItem.equals(previous)) {
+        if (!equipableItem.equals(previous)) {
             new StativeUnequippedEvent<>(gamePlayer, previous).callEvent();
         }
     }
