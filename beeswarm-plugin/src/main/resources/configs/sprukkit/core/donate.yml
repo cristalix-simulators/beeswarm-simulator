@@ -29,21 +29,21 @@ sprukkit:
           price:
             1: 999
 
-        vip-1week:
+        vip-pt7d:
           category: "SUBSCRIPTION"
-          invoiceDescription: "vip-1week"
+          invoiceDescription: "vip-pt7d"
           humanDescription: "VIP подписка на 1 неделю"
           price:
             1: 69
-        vip-1month:
+        vip-p30d:
           category: "SUBSCRIPTION"
-          invoiceDescription: "vip-1month"
+          invoiceDescription: "vip-p30d"
           humanDescription: "VIP подписка на 1 месяц"
           price:
             1: 239
-        vip-3month:
+        vip-p90d:
           category: "SUBSCRIPTION"
-          invoiceDescription: "vip-3month"
+          invoiceDescription: "vip-p90d"
           humanDescription: "VIP подписка на 3 месяца"
           price:
             1: 529

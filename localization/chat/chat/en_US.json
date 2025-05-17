@@ -7,6 +7,9 @@
       "system": {
         "display-name": "Системный",
         "short-name": "С"
+      },
+      "message": {
+        "became-vip": "§6%s§6 стал привилегированным игроком!"
       }
     }
   }

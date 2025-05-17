@@ -70,8 +70,8 @@ sprukkit:
                       - 1
             - name: "beeswarm.donate.menu.category.vip.localized-name"
               items:
-                - key: "vip-1week"
-                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/vip-1week.png"
+                - key: "vip-pt7d"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/vip-pt7d.png"
                   name: "beeswarm.item.honey_speed.localized-name"
                   description: "beeswarm.invoice.honeyspeed.description"
                   discount: "${sprukkit.global-discount:0}"
@@ -79,13 +79,13 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: "${sprukkit.core.donate.items.vip-1week.price.1}"
+                        1: "${sprukkit.core.donate.items.vip-pt7d.price.1}"
                   amount:
                     type: "dropDown"
                     amounts:
                       - 1
-                - key: "vip-1month"
-                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/vip-1month.png"
+                - key: "vip-p30d"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/vip-p30d.png"
                   name: "beeswarm.item.honey_speed.localized-name"
                   description: "beeswarm.invoice.honeyspeed.description"
                   discount: "${sprukkit.global-discount:0}"
@@ -93,13 +93,13 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: "${sprukkit.core.donate.items.vip-1month.price.1}"
+                        1: "${sprukkit.core.donate.items.vip-p30d.price.1}"
                   amount:
                     type: "dropDown"
                     amounts:
                       - 1
-                - key: "vip-3month"
-                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/vip-3month.png"
+                - key: "vip-p90d"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/donate/vip-p90d.png"
                   name: "beeswarm.item.honey_speed.localized-name"
                   description: "beeswarm.invoice.honeyspeed.description"
                   discount: "${sprukkit.global-discount:0}"
@@ -107,7 +107,7 @@ sprukkit:
                     type: "dynamic"
                     price:
                       donate:
-                        1: "${sprukkit.core.donate.items.vip-3month.price.1}"
+                        1: "${sprukkit.core.donate.items.vip-p90d.price.1}"
                   amount:
                     type: "dropDown"
                     amounts:
@@ -440,7 +440,7 @@ sprukkit:
                   amount:
                     type: "dropDown"
                     amounts:
-                      - 7000
-                      - 35000
-                      - 150000
-                      - 300000
+                      - 10000
+                      - 50000
+                      - 250000
+                      - 500000

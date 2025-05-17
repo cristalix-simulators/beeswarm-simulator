@@ -65,11 +65,11 @@ public class PlayerProfileElement extends Container {
         val playerModel = new PlayerModel()
                 .setScaleModel(144)
                 .setEntityPlayer(playerEntity)
-                .setPersonalization()
                 .setCursorFocused(true)
                 .setPos(new V3(0, -28))
                 .setOriginAndAlign(Relative.BOTTOM);
         playerModel.registerEvent(PreTickEvent.class, event -> {
+            playerModel.setPersonalization();
             val player = Enginex.getPlayer();
             setItem(playerEntity, player, EntityEquipmentSlot.HEAD);
             setItem(playerEntity, player, EntityEquipmentSlot.CHEST);
@@ -81,8 +81,9 @@ public class PlayerProfileElement extends Container {
 
         perksLayout = new HorizontalLayout()
                 .setSpacing(14)
-                .setPos(new V3(0, 46))
-                .setOriginAndAlign(Relative.BOTTOM);
+                .setPos(new V3(0, 14))
+                .setOrigin(Relative.TOP_LEFT)
+                .setAlign(Relative.BOTTOM_LEFT);
         val skinBlock = new CarvedRectangle()
                 .setColor(Palette.GREY_DARK_62)
                 .setSize(new V3(288, 410))
