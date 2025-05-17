@@ -1,19 +1,24 @@
 package dev.matswuuu.beeswarm.service.player;
 
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.PlayerData;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.ItemService;
+import dev.matswuuu.beeswarm.player.writer.PlayerDataWriter;
 import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.service.description.DescriptionService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -23,7 +28,7 @@ import java.util.Map;
 public class BeeSwarmGamePlayerService {
 
     ItemService itemService;
-    DescriptionService descriptionService;
+    Collection<PlayerDataWriter> playerDataWriters;
 
     public void addLeaderboardData(User user, LeaderboardKey key, double value) {
         var leaderboardData = user.getLeaderboardData();
@@ -87,6 +92,22 @@ public class BeeSwarmGamePlayerService {
 
     public Map<AbstractItem, Long> addItems(User user, Map<String, Long> items) {
         return addItems(user, items, 1);
+    }
+
+    public void updatePlayerData(User gamePlayer, byte... data) {
+        var buffer = new AdvancedByteBuf()
+                .writeUUID(gamePlayer.getId());
+        for (var id : data) {
+            for (var writer : playerDataWriters) {
+                if (writer.getId() == id) {
+                    buffer.writeByte(id);
+                    writer.write(gamePlayer, buffer);
+                    break;
+                }
+            }
+        }
+
+        ModTransferManager.get().send(MessageChannel.PLAYER_DATA_LOAD, gamePlayer, buffer);
     }
 
 }

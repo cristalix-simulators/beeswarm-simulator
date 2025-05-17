@@ -1,8 +1,11 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory.profile;
 
 import dev.matswuuu.beeswarm.mod.data.equipment.Equipable;
+import dev.matswuuu.beeswarm.mod.element.event.GamePlayerUpdateEvent;
+import dev.matswuuu.beeswarm.mod.player.data.BeeSwarmGamePlayer;
 import dev.xdark.clientapi.entity.EntityPlayer;
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
+import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -21,10 +24,14 @@ import gg.cristalix.enginex.element.player.PlayerModel;
 import gg.cristalix.enginex.element.Rectangle;
 import gg.cristalix.enginex.element.Container;
 
+import java.util.Collection;
+
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PlayerProfileElement extends Container {
 
     public static final PlayerProfileElement INSTANCE = new PlayerProfileElement();
+
+    HorizontalLayout perksLayout;
 
     private void setItem(EntityPlayer target, EntityPlayer player, EntityEquipmentSlot slot) {
         target.setItemInSlot(slot, player.getItemStackFromSlot(slot));
@@ -50,7 +57,6 @@ public class PlayerProfileElement extends Container {
                 .addChild(nickText);
 
         val playerEntity = EntityUtil.createFakeEntityPlayer();
-
         val playerInfo = Enginex.getClientConnection().getPlayerInfo(Enginex.getPlayer().getUniqueID());
         if (playerInfo != null) {
             EntityUtil.updateProperties(playerEntity, playerInfo.getGameProfile());
@@ -73,11 +79,15 @@ public class PlayerProfileElement extends Container {
             setItem(playerEntity, player, EntityEquipmentSlot.MAINHAND);
         });
 
+        perksLayout = new HorizontalLayout()
+                .setSpacing(14)
+                .setPos(new V3(0, 46))
+                .setOriginAndAlign(Relative.BOTTOM);
         val skinBlock = new CarvedRectangle()
                 .setColor(Palette.GREY_DARK_62)
                 .setSize(new V3(288, 410))
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(nickBlock, playerModel);
+                .addChild(nickBlock, playerModel, perksLayout);
 
         val equipmentLayout = getLayout(
                 EntityEquipmentSlot.HEAD.getName(),
@@ -94,6 +104,15 @@ public class PlayerProfileElement extends Container {
         setPos(new V3(-14, 0));
         setOriginAndAlign(Relative.LEFT);
         addChild(skinBlock, equipmentLayout, amuletsLayout);
+
+        registerEvents();
+    }
+
+    private void registerEvents() {
+        registerEvent(GamePlayerUpdateEvent.class, event -> {
+            val gamePlayer = event.getGamePlayer();
+            updatePerks(gamePlayer.getPerks());
+        });
     }
 
     private VerticalLayout getLayout(String... keys) {
@@ -103,6 +122,15 @@ public class PlayerProfileElement extends Container {
             layout.addChild(itemElement);
         }
         return layout;
+    }
+
+    private void updatePerks(Collection<String> perks) {
+        perksLayout.clearChildren();
+        for (val perk : perks) {
+            val perkImage = new Image(perk)
+                    .setSize(new V3(32, 32));
+            perksLayout.addChild(perkImage);
+        }
     }
 
     public void updateSlot(Equipable equipable) {

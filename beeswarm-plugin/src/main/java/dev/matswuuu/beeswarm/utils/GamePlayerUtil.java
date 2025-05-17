@@ -37,7 +37,6 @@ public class GamePlayerUtil {
         if (gamePlayer.getSubscriptions().containsKey("fast-mob-respawn-perk")) {
             respawnTime += 0.15F;
         }
-
         return (long) (mob.getRespawnCooldown() * (1 - respawnTime));
     }
 

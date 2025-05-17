@@ -1,10 +1,13 @@
 package dev.matswuuu.beeswarm.perk;
 
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.PlayerData;
 import dev.matswuuu.beeswarm.perk.configuration.PerkConfiguration;
 import dev.matswuuu.beeswarm.perk.configuration.PerkProperties;
+import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.modtransfer.bytebuf.handler.DefaultHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -18,6 +21,7 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class PerkService {
 
+    BeeSwarmGamePlayerService playerService;
     PerkConfiguration perkConfiguration;
 
     @Nullable
@@ -41,8 +45,7 @@ public class PerkService {
     }
 
     public void updatePerks(User gamePlayer) {
-        var perks = gamePlayer.getSubscriptions().keySet();
-//        ModTransferManager.get().send(MessageChannel.PLAYER_DATA_LOAD)
+        playerService.updatePlayerData(gamePlayer, PlayerData.PERKS);
     }
 
 }
