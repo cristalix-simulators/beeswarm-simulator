@@ -1,8 +1,9 @@
-package dev.matswuuu.beeswarm.handler.reward;
+package dev.matswuuu.beeswarm.reward.handler;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.amulet.service.AmuletService;
+import dev.matswuuu.beeswarm.reward.GivenReward;
 import dev.matswuuu.beeswarm.reward.Reward;
 import dev.matswuuu.beeswarm.reward.RewardType;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -17,6 +18,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -26,20 +28,28 @@ public class AmuletRewardHandler implements RewardHandler {
     AmuletService amuletService;
 
     @Override
-    public @NotNull Collection<BaseComponent> handle(User gamePlayer, Collection<Reward> rewards) {
-        var components = new ArrayList<BaseComponent>();
+    public @NotNull Collection<GivenReward> rewardPlayer(User gamePlayer, Collection<Reward> rewards) {
+        var givenRewards = new ArrayList<GivenReward>();
         for (var reward : rewards) {
             if (reward.getType() != RewardType.AMULET) continue;
             if (!randomize(reward)) continue;
 
             var amuletName = reward.getName();
             amuletService.giveAmulet(gamePlayer, amuletName);
+            givenRewards.add(new GivenReward(amuletName, 1));
+        }
+        return givenRewards;
+    }
 
+    @Override
+    public @NotNull Collection<BaseComponent> getMessage(Collection<GivenReward> rewards) {
+        var components = new ArrayList<BaseComponent>();
+        for (var reward : rewards) {
+            var amuletName = reward.getName();
             var i18n = I18n.of(I18N.BEESWARM_UTIL_REWARD_AMULET,
                     I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(amuletName));
             components.add(new TranslatableComponent(i18n));
         }
-
         return components;
     }
 

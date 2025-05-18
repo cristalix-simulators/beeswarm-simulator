@@ -26,6 +26,7 @@ public class I18NPattern {
     public final String STAT_LOCALIZED_NAME_PATTERN = "beeswarm.user.stats.%s";
 
     public final String SPROUT_LOCALIZED_NAME_PATTERN = "beeswarm.sprout.%s.localized-name";
+    public final String SPROUT_GENITIVE_PATTERN = "beeswarm.sprout.%s.genitive";
 
     public final String QUEST_TEMPLATE_PATTERN = "beeswarm.quest.requirement.%s.template";
     public final String QUEST_LOCALIZED_NAME_PATTERN = "beeswarm.quest.%s.localizedname";
@@ -39,8 +40,6 @@ public class I18NPattern {
     public final String CERTAIN_EGG_NAME_PATTERN = "certain-egg-%s";
 
     public final String NPC_NAME_PATTERN = "beeswarm.npc.%s.name";
-
-    public final String BEAR_WORLD_LOCALIZED_NAME_PATTERN = "beeswarm.bear.%s.world-localized-name";
 
     public final String STRUCTURE_NPC_NAME_PATTERN = "beeswarm.npc.%s-npc.localized-name";
     public final String STRUCTURE_LOCALIZED_NAME_PATTERN = "beeswarm.structure.%s.localized-name";
@@ -63,6 +62,7 @@ public class I18NPattern {
     public final String SHOP_LOCALIZED_NAME = "beeswarm.shop.%s.localized-name";
 
     public final String MOB_LOCALIZED_NAME_PATTERN = "beeswarm.mob.enemy.%s.localized-name";
+    public final String MOB_GENITIVE_PATTERN = "beeswarm.mob.enemy.%s.genitive";
 
     public final String INVENTORY_ITEM_CATEGORY_PATTERN = "beeswarm.element.screen.inventory.category.%s";
     public final String INVENTORY_CONTROL_PATTERN = "beeswarm.element.screen.inventory.control.%s";

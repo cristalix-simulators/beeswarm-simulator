@@ -50,6 +50,9 @@
         "enable-advices": {
           "description": "Внутриигровые советы"
         },
+        "reward-screen": {
+          "description": "Меню наград"
+        },
         "enable-cursor-message": {
           "description": "Уведомления о пыльце и мёде"
         },

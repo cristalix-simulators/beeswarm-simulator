@@ -486,6 +486,46 @@
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "mother-bear",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/npc/bear/mother-bear.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "brown-bear",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/npc/bear/brown-bear.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "panda-bear",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/npc/bear/panda-bear.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "science-bear",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/npc/bear/science-bear.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "cupid",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/npc/bear/cupid.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "new-year-bear",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/npc/bear/new-year-bear.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "polar-bear",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/npc/bear/polar-bear.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "black-bear",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/npc/bear/black-bear.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "donate-npc",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/npc/donate-npc.png"
   },
@@ -808,46 +848,6 @@
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "defeat-bosses",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/badge/defeat-bosses.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "polarbear",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/entity/bear/polarbear.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "sciencebear",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/entity/bear/sciencebear.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "pandabear",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/entity/bear/pandabear.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "cupid",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/entity/bear/cupid.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "blackbear",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/entity/bear/blackbear.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "new-year-bear",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/entity/bear/new-year-bear.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "brownbear",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/entity/bear/brownbear.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "motherbear",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/resources/textures/entity/bear/motherbear.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",

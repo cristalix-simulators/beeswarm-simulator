@@ -1,19 +1,20 @@
 package dev.matswuuu.beeswarm.quest;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.event.user.task.quest.UserEndQuestEvent;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserStartQuestEvent;
+import dev.matswuuu.beeswarm.quest.configuration.QuestConfiguration;
 import dev.matswuuu.beeswarm.quest.configuration.QuestGiver;
+import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.quest.provider.QuestProvider;
+import dev.matswuuu.beeswarm.reward.RewardService;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.MessageUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import ru.cristalix.core.quest.Quest;
 import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.util.Color;
 
 import java.util.Set;
 
@@ -24,25 +25,31 @@ import java.util.Set;
 @SuppressWarnings({"unchecked", "rawtypes"})
 public class QuestService {
 
+    RewardService rewardService;
+    QuestConfiguration questConfiguration;
     Set<QuestProvider<?>> questProviders;
     Wada wada;
 
-    private QuestProvider getQuestProvider(String providerKey) {
-        return questProviders.stream()
-                .filter(questProvider -> questProvider.getKey().equals(providerKey))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Unknown quest provider key: " + providerKey));
+    private QuestGiver getGuestGiver(String questKey) {
+        return questConfiguration.getGivers().get(questKey);
     }
 
-    public void startQuest(User gamePlayer, QuestGiver questGiver) {
-        var questKey = questGiver.getQuestKey();
-        var questProvider = getQuestProvider(questKey);
+    private QuestProvider getQuestProvider(Class<? extends QuestGiver> questGiverClass) {
+        return questProviders.stream()
+                .filter(questProvider -> questProvider.getHandleClass().equals(questGiverClass))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Unknown quest giver class: " + questGiverClass));
+    }
+
+    public void startQuest(User gamePlayer, String questKey) {
+        var questGiver = getGuestGiver(questKey);
+        var questProvider = getQuestProvider(questGiver.getClass());
         var questData = questProvider.getQuestData(gamePlayer, questGiver);
         gamePlayer.getQuests().putCurrentQuest(questKey, questData);
 
         new UserStartQuestEvent(gamePlayer, questData).callEvent();
         log.info("{} started new quest '{}'. Requirements: {}, reward: {}",
-                gamePlayer.getId(), questData.getRequirements(), questData.getReward());
+                gamePlayer.getId(), questKey, questData.getRequirements(), questData.getReward());
 
         var questGiverName = questGiver.getLocalizedName();
 //        wada.getDialogModule().dialogBuilder()
@@ -57,8 +64,31 @@ public class QuestService {
 //                .send(player);
     }
 
-    public void endQuest() {
+    public void endQuest(User gamePlayer, String questKey) {
+        var quest = gamePlayer.getQuests().getCurrentQuest(questKey);
+        quest.setState(QuestState.FINISHED);
 
+        var reward = quest.getReward();
+        rewardService.reward(gamePlayer,
+                I18N.BEESWARM_CHAT_REWARD_QUEST_COMPLETE,
+                I18N.BEESWARM_ELEMENT_SCREEN_REWARD_RECEIVED_TITLE_QUEST_COMPLETE,
+                reward);
+
+        new UserEndQuestEvent(gamePlayer, quest).callEvent();
+        log.info("{} ended quest '{}'. Requirements: {}, reward: {}",
+                gamePlayer.getId(), questKey, quest.getRequirements(), reward);
+
+//        rewardService.
+    }
+
+    public void showQuest(User gamePlayer, String questKey) {
+//        var dialogue = wada.getDialogModule().dialogBuilder()
+//                .title(quest.getLocalizedName())
+//                .focused(true)
+//                .delayBeforeAnswer(0)
+//                .addDialog(quest.getDuring())
+//                .build();
+//        dialogue.send(gamePlayer.getPlayer());
     }
 
 }

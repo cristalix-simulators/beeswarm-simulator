@@ -8,89 +8,104 @@ sprout:
       fields:
         - name: "sunflower"
           itemDrop:
-            - itemName: "oil"
+            - name: "oil"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.5
         - name: "mushroom"
           itemDrop:
-            - itemName: "red-extract"
+            - name: "red-extract"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.3
         - name: "blueflower"
           itemDrop:
-            - itemName: "blue-extract"
+            - name: "blue-extract"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.3
         - name: "clover"
           itemDrop:
-            - itemName: "micro-converter"
+            - name: "micro-converter"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.1
         - name: "strawberry"
           itemDrop:
-            - itemName: "red-extract"
+            - name: "red-extract"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.15
         - name: "spider"
           itemDrop:
-            - itemName: "oil"
+            - name: "oil"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.3
         - name: "bamboo"
           itemDrop:
-            - itemName: "blue-extract"
+            - name: "blue-extract"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.5
         - name: "pineapple"
           itemDrop:
-            - itemName: "enzyme"
+            - name: "enzyme"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.5
         - name: "stump"
           itemDrop:
-            - itemName: "blue-extract"
+            - name: "blue-extract"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.7
         - name: "cactus"
           itemDrop:
-            - itemName: "night-bell"
+            - name: "night-bell"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.1
         - name: "pumpkin"
           itemDrop:
-            - itemName: "blue-extract"
+            - name: "blue-extract"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.35
-            - itemName: "red-extract"
+            - name: "red-extract"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.35
         - name: "pinetree"
           itemDrop:
-            - itemName: "blue-extract"
+            - name: "blue-extract"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.65
         - name: "rose"
           itemDrop:
-            - itemName: "red-extract"
+            - name: "red-extract"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.65
         - name: "mountain"
           itemDrop:
-            - itemName: "silver-egg"
+            - name: "silver-egg"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.1

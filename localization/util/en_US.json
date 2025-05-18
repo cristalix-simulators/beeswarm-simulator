@@ -1,10 +1,10 @@
 {
   "beeswarm": {
     "util": {
-      "yes-lower-case": "yes",
-      "yes-first-capital-letter": "Yes",
-      "no-lower-case": "no",
-      "no-first-capital-letter": "No",
+      "yes-lower-case": "да",
+      "yes-first-capital-letter": "Да",
+      "no-lower-case": "нет",
+      "no-first-capital-letter": "Нет",
       "keys": "%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a",
       "hyphen": " - %a",
       "join": "%a§r \n",
@@ -14,30 +14,32 @@
       "underline": "§n%a",
       "amount": " §c%d\n",
       "amount2": "%a §c%d\n",
-      "error": "§cError",
-      "back": "Back",
-      "confirm": "Confirm",
-      "deny": "Deny",
-      "amountscreen": "Amount §c(%s)",
-      "true": "Yes",
-      "false": "No",
+      "error": "§cОшибка",
+      "back": "Назад",
+      "confirm": "Подтвердить",
+      "deny": "Отменить",
+      "true": "Да",
+      "false": "Нет",
       "reward": {
-        "honey": "\n - Honey §6%s §r",
-        "item": "\n - %a §6%s pcs.",
+        "honey": "\n - Мёд §6%s §r",
+        "item": "\n - %a §a%s§7 шт.",
+        "amulet": "\n - §a%a",
         "battle-point": {
-          "x1": "\n - §6%s §rBattle point",
-          "x2": "\n - §6%s §rBattle points",
-          "x5": "\n - §6%s §rBattle points"
-        }
+          "x1": "\n - §a%s§7 боевое очко",
+          "x2": "\n - §a%s§7 боевых очка",
+          "x5": "\n - §a%s§7 боевых очков"
+        },
+        "stat": "\n - %a§a%s"
       },
       "time": {
-        "year": "%d y",
-        "month": "%d mo",
-        "week": "%d w",
-        "day": "%d d",
-        "hour": "%d h",
-        "minute": "%d min",
-        "second": "%d sec ",
+        "year": "%dг",
+        "month": "%dмес",
+        "week": "%dнед",
+        "day": "%dд",
+        "hour": "%dч",
+        "minute": "%dмин",
+        "second": "%dсек",
+        "millisecond": "%dмс",
         "time-left": "%s%a %a %a %a %a %a %a"
       }
     }

@@ -20,6 +20,7 @@
     "enable-cursor-message": true,
     "show-full-numbers": false,
     "show-bees-level": true,
-    "enable-advices": true
+    "enable-advices": true,
+    "reward-screen": true
   }
 ]

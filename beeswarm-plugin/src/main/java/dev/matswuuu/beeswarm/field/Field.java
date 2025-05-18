@@ -2,11 +2,13 @@ package dev.matswuuu.beeswarm.field;
 
 import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.field.sprout.Sprout;
+import dev.matswuuu.beeswarm.reward.Reward;
 import dev.matswuuu.beeswarm.security.BeeProtected;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import dev.matswuuu.sprukkit.util.boundingbox.CylinderBB;
 import lombok.AccessLevel;
+import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
@@ -14,9 +16,8 @@ import lombok.experimental.NonFinal;
 
 import java.util.*;
 
-@Setter
-@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@Data
 public class Field implements BeeProtected {
 
     String name;
@@ -24,7 +25,7 @@ public class Field implements BeeProtected {
     FieldColor fieldColor;
     int beesRequired;
     int value;
-    ProbabilityMap<String> itemDrop;
+    Collection<Reward> itemDrop;
     Map<FlowerColor, Double> colors;
     List<FlowerBlock> area = new ArrayList<>();
 
@@ -36,16 +37,6 @@ public class Field implements BeeProtected {
     @NonFinal
     Sprout sprout;
 
-    public Field(String name, String localizedName, FieldColor fieldColor, int beesRequired,
-                 int value, Map<String, Double> itemDrop, Map<FlowerColor, Double> colors) {
-        this.name = name;
-        this.localizedName = localizedName;
-        this.fieldColor = fieldColor;
-        this.beesRequired = beesRequired;
-        this.value = value;
-        this.itemDrop = new ProbabilityMap<>(itemDrop);
-        this.colors = colors;
-    }
 
     @Override
     public int getBeesRequired() {

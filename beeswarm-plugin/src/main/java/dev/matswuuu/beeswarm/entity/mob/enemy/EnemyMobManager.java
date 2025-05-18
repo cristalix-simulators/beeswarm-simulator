@@ -78,49 +78,4 @@ public class EnemyMobManager {
         mob.getEntity().die();
     }
 
-    @GenericEventHandler
-    public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent<?> event) {
-        var user = event.getGamePlayer();
-        var mob = event.getMob();
-
-        var rewards = new HashSet<ItemReward>();
-        var itemReward = mob.getItemReward();
-        if (itemReward != null) {
-            var size = itemReward.size();
-            for (int i = 0; i < size / 3; i++)
-                rewards.add(itemReward.get());
-        }
-
-        var items = new HashMap<String, Long>();
-        for (var i : rewards) {
-            var min = i.getMin();
-            var max = i.getMax();
-            var amount = min >= max ? max : RandomUtils.nextLong(min, max);
-            items.put(i.getItemName(), amount);
-        }
-
-        var honeyReward = mob.getHoneyReward();
-        var battlePoints = mob.getBattlePoints();
-        if (honeyReward > 0 || !items.isEmpty() || battlePoints > 0) {
-            new RewardUserEvent(user, I18N.BEESWARM_MOB_GOT_REWARD)
-                    .setHoney(honeyReward)
-                    .setItems(items)
-                    .setBattlePoints(battlePoints)
-                    .callEvent();
-        }
-
-        var mobName = mob.getName();
-        new UserCompleteTaskEvent(user, QuestRequirement.KILL_MOB, mobName, 1).callEvent();
-        log.info("{} killed {}", user.getId(), mobName);
-
-        mob.getEntity().die();
-        if (user.getMobs().contains(mob)) {
-            ModTransferManager.get().send(MessageChannel.MOB_RESPAWN_TEXT_UPDATE, user,
-                    mob.getOriginalName(),
-                    mob.getTimeCreated(),
-                    (int) GamePlayerUtil.getRespawnTime(user, mob)
-            );
-        }
-    }
-
 }

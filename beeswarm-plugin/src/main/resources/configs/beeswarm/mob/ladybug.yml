@@ -12,38 +12,41 @@ mob:
       width: 0.6
       height: 2.3
       respawnCooldown: 600
-      honeyReward: 75
-      battlePoints: 1
       spawnArea: mushroom
-      itemReward:
-        - min: 1
+      reward:
+        - name: "BATTLE_POINTS"
+          type: "LEADERBOARD_DATA"
+          min: 1
+          max: 1
+        - name: "treat"
+          type: "ITEM"
+          min: 1
           max: 5
-          probability: 80
-          itemName: treat
-        - min: 1
-          max: 1
-          probability: 3
-          itemName: ticket
-        - min: 1
+        - name: "strawberry"
+          type: "ITEM"
+          min: 1
+          max: 5
+          probability: 0.6
+        - name: "gumdrops"
+          type: "ITEM"
+          min: 1
           max: 3
-          probability: 60
-          itemName: strawberry
-        - min: 1
-          max: 1
-          probability: 0
-          itemName: magic-bean
-        - min: 1
+          probability: 0.45
+        - name: "royal-jelly"
+          type: "ITEM"
+          min: 1
           max: 2
-          probability: 30
-          itemName: royal-jelly
-        - min: 1
-          max: 3
-          probability: 15
-          itemName: gumdrops
-        - min: 1
+          probability: 0.3
+        - name: "red-extract"
+          type: "ITEM"
+          min: 1
           max: 1
-          probability: 5
-          itemName: red-extract
+          probability: 0.2
+        - name: "magic-bean"
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.05
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: ladybug%2
       modelPath: "bedrock/entity/ladybug.zip"
@@ -56,38 +59,41 @@ mob:
       width: 0.6
       height: 2.3
       respawnCooldown: 600
-      honeyReward: 75
-      battlePoints: 1
       spawnArea: clover
-      itemReward:
-        - min: 1
+      reward:
+        - name: "BATTLE_POINTS"
+          type: "LEADERBOARD_DATA"
+          min: 1
+          max: 1
+        - name: "treat"
+          type: "ITEM"
+          min: 1
           max: 5
-          probability: 80
-          itemName: treat
-        - min: 1
-          max: 1
-          probability: 3
-          itemName: ticket
-        - min: 1
+        - name: "strawberry"
+          type: "ITEM"
+          min: 1
+          max: 5
+          probability: 0.6
+        - name: "gumdrops"
+          type: "ITEM"
+          min: 1
           max: 3
-          probability: 60
-          itemName: strawberry
-        - min: 1
-          max: 1
-          probability: 0
-          itemName: magic-bean
-        - min: 1
+          probability: 0.45
+        - name: "royal-jelly"
+          type: "ITEM"
+          min: 1
           max: 2
-          probability: 30
-          itemName: royal-jelly
-        - min: 1
-          max: 3
-          probability: 15
-          itemName: gumdrops
-        - min: 1
+          probability: 0.3
+        - name: "red-extract"
+          type: "ITEM"
+          min: 1
           max: 1
-          probability: 5
-          itemName: red-extract
+          probability: 0.2
+        - name: "magic-bean"
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.05
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: ladybug%3
       modelPath: "bedrock/entity/ladybug.zip"
@@ -100,38 +106,41 @@ mob:
       width: 0.6
       height: 2.3
       respawnCooldown: 600
-      honeyReward: 75
-      battlePoints: 1
       spawnArea: strawberry
-      itemReward:
-        - min: 1
+      reward:
+        - name: "BATTLE_POINTS"
+          type: "LEADERBOARD_DATA"
+          min: 1
+          max: 1
+        - name: "treat"
+          type: "ITEM"
+          min: 1
           max: 5
-          probability: 80
-          itemName: treat
-        - min: 1
-          max: 1
-          probability: 3
-          itemName: ticket
-        - min: 1
+        - name: "strawberry"
+          type: "ITEM"
+          min: 1
+          max: 5
+          probability: 0.6
+        - name: "gumdrops"
+          type: "ITEM"
+          min: 1
           max: 3
-          probability: 60
-          itemName: strawberry
-        - min: 1
-          max: 1
-          probability: 0
-          itemName: magic-bean
-        - min: 1
+          probability: 0.45
+        - name: "royal-jelly"
+          type: "ITEM"
+          min: 1
           max: 2
-          probability: 30
-          itemName: royal-jelly
-        - min: 1
-          max: 3
-          probability: 15
-          itemName: gumdrops
-        - min: 1
+          probability: 0.3
+        - name: "red-extract"
+          type: "ITEM"
+          min: 1
           max: 1
-          probability: 5
-          itemName: red-extract
+          probability: 0.2
+        - name: "magic-bean"
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.05
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: ladybug%4
       modelPath: "bedrock/entity/ladybug.zip"
@@ -144,35 +153,38 @@ mob:
       width: 0.6
       height: 2.3
       respawnCooldown: 600
-      honeyReward: 75
-      battlePoints: 1
       spawnArea: strawberry
-      itemReward:
-        - min: 1
+      reward:
+        - name: "BATTLE_POINTS"
+          type: "LEADERBOARD_DATA"
+          min: 1
+          max: 1
+        - name: "treat"
+          type: "ITEM"
+          min: 1
           max: 5
-          probability: 80
-          itemName: treat
-        - min: 1
-          max: 1
-          probability: 3
-          itemName: ticket
-        - min: 1
+        - name: "strawberry"
+          type: "ITEM"
+          min: 1
+          max: 5
+          probability: 0.6
+        - name: "gumdrops"
+          type: "ITEM"
+          min: 1
           max: 3
-          probability: 60
-          itemName: strawberry
-        - min: 1
-          max: 1
-          probability: 0
-          itemName: magic-bean
-        - min: 1
+          probability: 0.45
+        - name: "royal-jelly"
+          type: "ITEM"
+          min: 1
           max: 2
-          probability: 30
-          itemName: royal-jelly
-        - min: 1
-          max: 3
-          probability: 15
-          itemName: gumdrops
-        - min: 1
+          probability: 0.3
+        - name: "red-extract"
+          type: "ITEM"
+          min: 1
           max: 1
-          probability: 5
-          itemName: red-extract
+          probability: 0.2
+        - name: "magic-bean"
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.05

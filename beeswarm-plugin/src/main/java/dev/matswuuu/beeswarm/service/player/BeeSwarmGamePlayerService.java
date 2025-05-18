@@ -49,6 +49,11 @@ public class BeeSwarmGamePlayerService {
         }
     }
 
+    public void addBattlePoints(User gamePlayer, double battlePoints) {
+        addLeaderboardData(gamePlayer, LeaderboardKey.BATTLE_POINTS, battlePoints);
+        new UserCompleteTaskEvent(gamePlayer, QuestRequirement.ADD_BATTLEPOINT, battlePoints).callEvent();
+    }
+
     public AbstractItem addItem(User user, AbstractItem item, long amount) {
         if (amount == 0) return item;
 

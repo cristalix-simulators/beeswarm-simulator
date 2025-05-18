@@ -10,6 +10,7 @@ import dev.matswuuu.beeswarm.event.construction.ConstructionRemovedEvent;
 import dev.matswuuu.beeswarm.event.field.sprout.SproutRemoveEvent;
 import dev.matswuuu.beeswarm.event.user.field.sprout.UserSproutSpawnEvent;
 import dev.matswuuu.beeswarm.field.Field;
+import dev.matswuuu.beeswarm.reward.Reward;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.beeswarm.utils.BlockUtil;
@@ -86,9 +87,9 @@ public class SproutService {
         var fieldName = field.getName();
         var jsonObject = sproutsJson.get(sproutName);
 
-        Set<Sprout.SproutRewardItem> items = GlobalSerializers.fromJson(
+        Set<Reward> items = GlobalSerializers.fromJson(
                 jsonObject.getAsJsonObject("reward").get(fieldName),
-                new TypeToken<Set<Sprout.SproutRewardItem>>(){}.getType()
+                new TypeToken<Set<Reward>>(){}.getType()
         );
 
         var boundingBox = (AxisAlignedBB) uniqueBoundingBoxes.get(sproutName);

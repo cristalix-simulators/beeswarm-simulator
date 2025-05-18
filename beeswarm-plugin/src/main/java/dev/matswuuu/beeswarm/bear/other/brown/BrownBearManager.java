@@ -39,11 +39,6 @@ public class BrownBearManager {
     @NonFinal
     BrownBear bear;
 
-    @PostConstruct
-    public void init() {
-        bearManager.addBear(bear, this::npcClick);
-    }
-
     private long getAmountRequired(int questsCompleted) {
         var min = 1_000;
         var max = 1_000_000_000_000L;

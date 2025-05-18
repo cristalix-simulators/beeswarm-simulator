@@ -8,91 +8,108 @@ sprout:
       fields:
         - name: "dandelion"
           itemDrop:
-            - itemName: "enzyme"
+            - name: "enzyme"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.3
         - name: "strawberry"
           itemDrop:
-            - itemName: "star-jelly"
+            - name: "star-jelly"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.05
         - name: "spider"
           itemDrop:
-            - itemName: "star-jelly"
+            - name: "star-jelly"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.05
         - name: "bamboo"
           itemDrop:
-            - itemName: "star-jelly"
+            - name: "star-jelly"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.05
         - name: "pineapple"
           itemDrop:
-            - itemName: "star-jelly"
+            - name: "star-jelly"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.15
         - name: "stump"
           itemDrop:
-            - itemName: "star-jelly"
+            - name: "star-jelly"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.15
         - name: "cactus"
           itemDrop:
-            - itemName: "field-dice"
+            - name: "field-dice"
+              type: "ITEM"
               min: 1
               max: 3
               probability: 0.4
-            - itemName: "star-jelly"
+            - name: "star-jelly"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.35
         - name: "pumpkin"
           itemDrop:
-            - itemName: "field-dice"
+            - name: "field-dice"
+              type: "ITEM"
               min: 1
               max: 3
               probability: 0.4
-            - itemName: "star-jelly"
+            - name: "star-jelly"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.35
         - name: "pinetree"
           itemDrop:
-            - itemName: "field-dice"
+            - name: "field-dice"
+              type: "ITEM"
               min: 1
               max: 3
               probability: 0.4
-            - itemName: "star-jelly"
+            - name: "star-jelly"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.35
         - name: "rose"
           itemDrop:
-            - itemName: "field-dice"
+            - name: "field-dice"
+              type: "ITEM"
               min: 1
               max: 3
               probability: 0.4
-            - itemName: "star-jelly"
+            - name: "star-jelly"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.35
         - name: "mountain"
           itemDrop:
-            - itemName: "gold-egg"
+            - name: "gold-egg"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.1
-            - itemName: "field-dice"
+            - name: "field-dice"
+              type: "ITEM"
               min: 1
               max: 3
               probability: 0.6
-            - itemName: "star-jelly"
+            - name: "star-jelly"
+              type: "ITEM"
               min: 1
               max: 1
               probability: 0.5

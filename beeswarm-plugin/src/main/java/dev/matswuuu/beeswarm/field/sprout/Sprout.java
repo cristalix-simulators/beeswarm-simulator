@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.field.sprout;
 
 import dev.matswuuu.beeswarm.data.world.construction.sprout.SproutConstruction;
+import dev.matswuuu.beeswarm.reward.Reward;
 import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
@@ -23,7 +24,7 @@ public class Sprout {
     String name;
     UUID summoner;
     long health;
-    Collection<SproutRewardItem> reward;
+    Collection<Reward> reward;
     WorldText worldText;
     SproutConstruction construction;
 
@@ -40,10 +41,6 @@ public class Sprout {
             collectedPollenMap.merge(playerId, pollen, Long::sum);
             total += pollen;
         }
-    }
-
-    public record SproutRewardItem(String itemName, int min,
-                                   int max, double probability) {
     }
 
 }

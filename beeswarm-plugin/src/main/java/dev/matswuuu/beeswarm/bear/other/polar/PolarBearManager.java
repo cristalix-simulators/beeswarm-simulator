@@ -30,11 +30,6 @@ public class PolarBearManager {
     @NonFinal
     Bear bear;
 
-    @PostConstruct
-    public void init() {
-        bearManager.addBear(bear, this::npcClick);
-    }
-
     private QuestData getQuest() {
         var questsList = bear.getQuests();
         var bearQuest = RandomUtil.getRandomElement(questsList);

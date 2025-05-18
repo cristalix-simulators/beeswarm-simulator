@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.quest.provider;
 
 import dev.matswuuu.beeswarm.quest.configuration.DefaultQuestGiver;
+import dev.matswuuu.beeswarm.quest.configuration.QuestGiver;
 import dev.matswuuu.beeswarm.quest.data.QuestData;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.quest.provider.requirement.QuestRequirementProvider;
@@ -22,8 +23,8 @@ public class DefaultQuestProvider implements QuestProvider<DefaultQuestGiver> {
     Set<QuestRequirementProvider> requirementsProviders;
 
     @Override
-    public String getKey() {
-        return "default";
+    public Class<? extends QuestGiver> getHandleClass() {
+        return DefaultQuestGiver.class;
     }
 
     @Override

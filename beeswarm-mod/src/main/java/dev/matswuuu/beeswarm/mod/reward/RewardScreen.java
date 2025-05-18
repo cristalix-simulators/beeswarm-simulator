@@ -34,7 +34,7 @@ import gg.cristalix.enginex.element.Rectangle;
 
 public class RewardScreen extends AnimatedGuiScreen<VerticalLayout> {
 
-    public RewardScreen(String title, long honey, Map<String, Long> reward) {
+    public RewardScreen(String title, Map<String, GivenReward> items) {
         val scroll = new HorizontalScrollView<>(HorizontalLayout.class);
         val scrollLayout = scroll.getLayout()
                 .setSpacing(14);
@@ -43,14 +43,18 @@ public class RewardScreen extends AnimatedGuiScreen<VerticalLayout> {
         scrollLayout.registerEvent(LayoutRescaleEvent.class, event ->
                 scroll.setSize(event.getElement().getSize()));
 
-        if (honey > 0) {
-            scroll.addChild(getItemElement("honey", honey, new ArrayList<>()));
+        val honey = items.get("HONEY");
+        if (honey != null) {
+            scroll.addChild(getItemElement("honey", honey.getAmount(), new ArrayList<>()));
         }
-        for (val e : reward.entrySet()) {
+        val itemService = BeanInjector.getInstance().get(ItemService.class);
+        for (val e : items.entrySet()) {
             val itemName = e.getKey();
-            val itemAmount = e.getValue();
-            val item = BeanInjector.getInstance().get(ItemService.class).getItem(itemName);
-            val itemElement = getItemElement(itemName, itemAmount, item.getCharacteristics());
+            val givenItem = e.getValue();
+            val item = itemService.getItem(itemName);
+            if (item == null) continue;
+
+            val itemElement = getItemElement(itemName, givenItem.getAmount(), item.getCharacteristics());
             scroll.addChild(itemElement);
         }
 

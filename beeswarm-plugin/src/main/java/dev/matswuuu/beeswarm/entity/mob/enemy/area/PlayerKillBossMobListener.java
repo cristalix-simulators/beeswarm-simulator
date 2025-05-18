@@ -22,10 +22,6 @@ public class PlayerKillBossMobListener {
     public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent<AreaMob> event) {
         var mob = event.getMob();
         var gamePlayer = event.getGamePlayer();
-        var amulets = mob.getAmulets();
-        if (amulets != null) {
-            amuletService.giveAmulet(gamePlayer, amulets.get().getName());
-        }
 
         if (mob.getType() == MobType.BOSS) {
             new UserCompleteTaskEvent(gamePlayer, QuestRequirement.DEFEAT_BOSS, QuestRequirement.EMPTY_KEY, 1).callEvent();

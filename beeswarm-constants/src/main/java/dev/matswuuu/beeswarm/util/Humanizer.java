@@ -19,6 +19,10 @@ public class Humanizer {
         return new Humanizer().amount(amount);
     }
 
+    public static Humanizer of(long amount) {
+        return of((int) amount);
+    }
+
     private void setKey(String key) {
         if (key1 == null) key1 = key;
         if (key2 == null) key2 = key;

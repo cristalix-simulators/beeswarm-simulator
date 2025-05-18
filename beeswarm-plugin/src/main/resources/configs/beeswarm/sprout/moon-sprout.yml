@@ -2,185 +2,223 @@ sprout:
   type:
     moonsprout:
       name: "moonsprout"
+      type: "ITEM"
       min: 2500000
       max: 10000000
       itemDrop:
-        - itemName: "treat"
+        - name: "treat"
+          type: "ITEM"
           min: 30
           max: 20
           probability: 1
-        - itemName: "ticket"
+        - name: "ticket"
+          type: "ITEM"
           min: 3
           max: 2
           probability: 0.15
       fields:
         - name: "sunflower"
           itemDrop:
-            - itemName: "moon-charm"
+            - name: "moon-charm"
+              type: "ITEM"
               min: 3
               max: 6
               probability: 1
         - name: "dandelion"
           itemDrop:
-            - itemName: "moon-charm"
+            - name: "moon-charm"
+              type: "ITEM"
               min: 3
               max: 6
               probability: 1
         - name: "mushroom"
           itemDrop:
-            - itemName: "moon-charm"
+            - name: "moon-charm"
+              type: "ITEM"
               min: 3
               max: 6
               probability: 1
         - name: "blueflower"
           itemDrop:
-            - itemName: "moon-charm"
+            - name: "moon-charm"
+              type: "ITEM"
               min: 3
               max: 6
               probability: 1
         - name: "clover"
           itemDrop:
-            - itemName: "moon-charm"
+            - name: "moon-charm"
+              type: "ITEM"
               min: 3
               max: 6
               probability: 1
         - name: "strawberry"
           itemDrop:
-            - itemName: "star-essence"
+            - name: "star-essence"
+              type: "ITEM"
               min: 1
               max: 3
               probability: 0.6
-            - itemName: "glitter"
+            - name: "glitter"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.2
-            - itemName: "moon-charm"
+            - name: "moon-charm"
+              type: "ITEM"
               min: 2
               max: 5
               probability: 1
         - name: "spider"
           itemDrop:
-            - itemName: "star-essence"
+            - name: "star-essence"
+              type: "ITEM"
               min: 1
               max: 3
               probability: 0.6
-            - itemName: "glitter"
+            - name: "glitter"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.2
-            - itemName: "moon-charm"
+            - name: "moon-charm"
+              type: "ITEM"
               min: 2
               max: 5
               probability: 1
         - name: "bamboo"
           itemDrop:
-            - itemName: "star-essence"
+            - name: "star-essence"
+              type: "ITEM"
               min: 1
               max: 3
               probability: 0.6
-            - itemName: "glitter"
+            - name: "glitter"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.2
-            - itemName: "moon-charm"
+            - name: "moon-charm"
+              type: "ITEM"
               min: 2
               max: 5
               probability: 1
         - name: "pineapple"
           itemDrop:
-            - itemName: "star-essence"
+            - name: "star-essence"
+              type: "ITEM"
               min: 2
               max: 4
               probability: 0.6
-            - itemName: "glitter"
+            - name: "glitter"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.35
-            - itemName: "moon-charm"
+            - name: "moon-charm"
+              type: "ITEM"
               min: 3
               max: 7
               probability: 1
         - name: "stump"
           itemDrop:
-            - itemName: "star-essence"
+            - name: "star-essence"
+              type: "ITEM"
               min: 2
               max: 4
               probability: 0.6
-            - itemName: "glitter"
+            - name: "glitter"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.35
-            - itemName: "moon-charm"
+            - name: "moon-charm"
+              type: "ITEM"
               min: 3
               max: 7
               probability: 1
         - name: "cactus"
           itemDrop:
-            - itemName: "star-essence"
+            - name: "star-essence"
+              type: "ITEM"
               min: 2
               max: 6
               probability: 0.75
-            - itemName: "glitter"
+            - name: "glitter"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.55
-            - itemName: "moon-charm"
+            - name: "moon-charm"
+              type: "ITEM"
               min: 3
               max: 9
               probability: 1
         - name: "pumpkin"
           itemDrop:
-            - itemName: "star-essence"
+            - name: "star-essence"
+              type: "ITEM"
               min: 2
               max: 6
               probability: 0.75
-            - itemName: "glitter"
+            - name: "glitter"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.55
-            - itemName: "moon-charm"
+            - name: "moon-charm"
+              type: "ITEM"
               min: 3
               max: 9
               probability: 1
         - name: "pinetree"
           itemDrop:
-            - itemName: "star-essence"
+            - name: "star-essence"
+              type: "ITEM"
               min: 2
               max: 6
               probability: 0.75
-            - itemName: "glitter"
+            - name: "glitter"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.55
-            - itemName: "moon-charm"
+            - name: "moon-charm"
+              type: "ITEM"
               min: 3
               max: 9
               probability: 1
         - name: "rose"
           itemDrop:
-            - itemName: "star-essence"
+            - name: "star-essence"
+              type: "ITEM"
               min: 2
               max: 6
               probability: 0.75
-            - itemName: "glitter"
+            - name: "glitter"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.55
-            - itemName: "moon-charm"
+            - name: "moon-charm"
+              type: "ITEM"
               min: 3
               max: 9
               probability: 1
         - name: "mountain"
           itemDrop:
-            - itemName: "star-essence"
+            - name: "star-essence"
+              type: "ITEM"
               min: 2
               max: 8
               probability: 0.9
-            - itemName: "glitter"
+            - name: "glitter"
+              type: "ITEM"
               min: 1
               max: 3
               probability: 0.7
-            - itemName: "moon-charm"
+            - name: "moon-charm"
+              type: "ITEM"
               min: 4
               max: 11
               probability: 1

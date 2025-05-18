@@ -5,142 +5,169 @@ sprout:
       min: 4000000
       max: 15000000
       itemDrop:
-        - itemName: "treat"
+        - name: "treat"
+          type: "ITEM"
           min: 10
           max: 20
           probability: 1
-        - itemName: "ticket"
+        - name: "ticket"
+          type: "ITEM"
           min: 1
           max: 2
           probability: 0.15
       fields:
         - name: "sunflower"
           itemDrop:
-            - itemName: "gumdrops"
+            - name: "gumdrops"
+              type: "ITEM"
               min: 2
               max: 10
               probability: 1
         - name: "dandelion"
           itemDrop:
-            - itemName: "gumdrops"
+            - name: "gumdrops"
+              type: "ITEM"
               min: 2
               max: 10
               probability: 1
         - name: "mushroom"
           itemDrop:
-            - itemName: "gumdrops"
+            - name: "gumdrops"
+              type: "ITEM"
               min: 2
               max: 10
               probability: 1
         - name: "blueflower"
           itemDrop:
-            - itemName: "gumdrops"
+            - name: "gumdrops"
+              type: "ITEM"
               min: 2
               max: 10
               probability: 1
         - name: "clover"
           itemDrop:
-            - itemName: "gumdrops"
+            - name: "gumdrops"
+              type: "ITEM"
               min: 2
               max: 10
               probability: 1
         - name: "strawberry"
           itemDrop:
-            - itemName: "glue"
+            - name: "glue"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.2
-            - itemName: "gumdrops"
+            - name: "gumdrops"
+              type: "ITEM"
               min: 4
               max: 15
               probability: 1
         - name: "spider"
           itemDrop:
-            - itemName: "glue"
+            - name: "glue"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.2
-            - itemName: "gumdrops"
+            - name: "gumdrops"
+              type: "ITEM"
               min: 4
               max: 15
               probability: 1
         - name: "bamboo"
           itemDrop:
-            - itemName: "glue"
+            - name: "glue"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.2
-            - itemName: "gumdrops"
+            - name: "gumdrops"
+              type: "ITEM"
               min: 4
               max: 15
               probability: 1
         - name: "pineapple"
           itemDrop:
-            - itemName: "glue"
+            - name: "glue"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.45
-            - itemName: "gumdrops"
+            - name: "gumdrops"
+              type: "ITEM"
               min: 4
               max: 20
               probability: 1
         - name: "stump"
           itemDrop:
-            - itemName: "glue"
+            - name: "glue"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.45
-            - itemName: "gumdrops"
+            - name: "gumdrops"
+              type: "ITEM"
               min: 4
               max: 20
               probability: 1
         - name: "cactus"
           itemDrop:
-            - itemName: "glue"
+            - name: "glue"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.6
-            - itemName: "gumdrops"
+            - name: "gumdrops"
+              type: "ITEM"
               min: 8
               max: 25
               probability: 1
         - name: "pumpkin"
           itemDrop:
-            - itemName: "glue"
+            - name: "glue"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.6
-            - itemName: "gumdrops"
+            - name: "gumdrops"
+              type: "ITEM"
               min: 8
               max: 25
               probability: 1
         - name: "pinetree"
           itemDrop:
-            - itemName: "glue"
+            - name: "glue"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.6
-            - itemName: "gumdrops"
+            - name: "gumdrops"
+              type: "ITEM"
               min: 8
               max: 25
               probability: 1
         - name: "rose"
           itemDrop:
-            - itemName: "glue"
+            - name: "glue"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.6
-            - itemName: "gumdrops"
+            - name: "gumdrops"
+              type: "ITEM"
               min: 8
               max: 25
               probability: 1
         - name: "mountain"
           itemDrop:
-            - itemName: "glue"
+            - name: "glue"
+              type: "ITEM"
               min: 1
               max: 2
               probability: 0.8
-            - itemName: "gumdrops"
+            - name: "gumdrops"
+              type: "ITEM"
               min: 12
               max: 30
               probability: 1

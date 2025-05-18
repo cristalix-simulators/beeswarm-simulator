@@ -3,56 +3,62 @@
     "mob": {
       "display-name": "%a\n§7%d §rуровень",
       "miss": "§7Промах",
-      "got-reward": " §aЗа убийство моба Вы получили: ",
       "enemy": {
-        "defeated": " §aВы получили §6§l[награду] §aза убийство моба!",
         "regular-ant": {
-          "localized-name": "Обычный муравей"
+          "localized-name": "Обычный муравей",
+          "genitive": "Обычного муравья"
         },
         "fire-ant": {
-          "localized-name": "Огненный муравей"
+          "localized-name": "Огненный муравей",
+          "genitive": "Огненного муравья"
         },
         "army-ant": {
-          "localized-name": "Армейский муравей"
+          "localized-name": "Армейский муравей",
+          "genitive": "Армейского муравья"
         },
         "flying-ant": {
-          "localized-name": "Летучий муравей"
+          "localized-name": "Летучий муравей",
+          "genitive": "Летучего муравья"
         },
         "giant-ant": {
-          "localized-name": "Огромный муравей"
+          "localized-name": "Огромный муравей",
+          "genitive": "Огромного муравья"
         },
         "rhino_beetle": {
-          "localized-name": "Жук-носорог"
-        },
-        "rhinobeetle": {
-          "localized-name": "Жук-носорог"
+          "localized-name": "Жук-носорог",
+          "genitive": "Жука-носорога"
         },
         "ladybug": {
-          "localized-name": "Божья коровка"
+          "localized-name": "Божья коровка",
+          "genitive": "Божьей коровки"
         },
         "spider": {
-          "localized-name": "Паук"
+          "localized-name": "Паук",
+          "genitive": "Паука"
         },
         "mantis": {
-          "localized-name": "Богомол"
+          "localized-name": "Богомол",
+          "genitive": "Богомола"
         },
         "werewolf": {
-          "localized-name": "Оборотень"
+          "localized-name": "Оборотень",
+          "genitive": "Оборотня"
         },
         "scorpion": {
-          "localized-name": "Скорпион"
+          "localized-name": "Скорпион",
+          "genitive": "Скорпиона"
         },
         "stumpsnail": {
-          "localized-name": "Пеньковая улитка"
+          "localized-name": "Пеньковая улитка",
+          "genitive": "Пеньковой улитки"
         },
         "kingbeetle": {
-          "localized-name": "Королевский жук-носорог"
+          "localized-name": "Королевский жук-носорог",
+          "genitive": "Королевского жука-носорога"
         },
         "cavebear": {
-          "localized-name": "Пещерный медведь"
-        },
-        "rogue-vicious-bee": {
-          "localized-name": "Злобная пчела"
+          "localized-name": "Пещерный медведь",
+          "genitive": "Обычного муравья"
         }
       }
     }

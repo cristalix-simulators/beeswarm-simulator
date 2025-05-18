@@ -1,0 +1,49 @@
+sprukkit:
+  wada:
+    npc:
+      properties:
+        - key: "black-bear-npc"
+          pointLocation: "black-bear"
+          name: "beeswarm.bear.blackbear.world-localized-name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/textures/npc/bear/black-bear.png"
+          lookAtPlayer: true
+          metadata:
+            quest-giver: "black-bear"
+        - key: "mother-bear-npc"
+          pointLocation: "mother-bear"
+          name: "beeswarm.bear.motherbear.world-localized-name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/textures/npc/bear/mother-bear.png"
+          lookAtPlayer: true
+          metadata:
+            quest-giver: "mother-bear"
+        - key: "brown-bear-npc"
+          pointLocation: "brown-bear"
+          name: "beeswarm.bear.brownbear.world-localized-name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/textures/npc/bear/brown-bear.png"
+          lookAtPlayer: true
+          metadata:
+            quest-giver: "brown-bear"
+
+        - key: "panda-bear-npc"
+          pointLocation: "panda-bear"
+          name: "beeswarm.bear.pandabear.world-localized-name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/textures/npc/bear/panda-bear.png"
+          lookAtPlayer: true
+          metadata:
+            quest-giver: "panda-bear"
+
+        - key: "science-bear-npc"
+          pointLocation: "science-bear"
+          name: "beeswarm.bear.sciencebear.world-localized-name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/textures/npc/bear/science-bear.png"
+          lookAtPlayer: true
+          metadata:
+            quest-giver: "science-bear"
+
+        - key: "polar-bear-npc"
+          pointLocation: "polar-bear"
+          name: "beeswarm.bear.polarbear.world-localized-name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/textures/npc/bear/polar-bear.png"
+          lookAtPlayer: true
+          metadata:
+            quest-giver: "polar-bear"

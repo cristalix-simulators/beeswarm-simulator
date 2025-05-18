@@ -41,9 +41,9 @@ public class SproutConfiguration {
         for (var field : json.getAsJsonArray("fields")) {
             var fieldDrop = field.getAsJsonObject().getAsJsonArray("itemDrop");
             for (var e : itemDrop) {
-                var itemName = e.getAsJsonObject().get("itemName").getAsString();
+                var name = e.getAsJsonObject().get("name").getAsString();
                 var copy = fieldDrop.asList().stream()
-                        .noneMatch(v -> v.getAsJsonObject().get("itemName").getAsString().equals(itemName));
+                        .noneMatch(v -> v.getAsJsonObject().get("name").getAsString().equals(name));
 
                 if (copy) fieldDrop.add(e);
             }
@@ -58,9 +58,9 @@ public class SproutConfiguration {
         var childList = child.asList();
 
         for (var item : parent) {
-            var itemName = item.getAsJsonObject().get("itemName").getAsString();
+            var name = item.getAsJsonObject().get("name").getAsString();
             var copy = childList.stream()
-                    .noneMatch(v -> v.getAsJsonObject().get("itemName").getAsString().equals(itemName));
+                    .noneMatch(v -> v.getAsJsonObject().get("name").getAsString().equals(name));
 
             if (copy) child.add(item);
         }

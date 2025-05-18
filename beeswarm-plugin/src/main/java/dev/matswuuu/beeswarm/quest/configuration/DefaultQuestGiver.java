@@ -22,7 +22,8 @@ public class DefaultQuestGiver extends QuestGiver {
      */
     NavigableMap<Integer, QuestProperties> quests;
 
-    public record QuestProperties(Reward reward, SequencedSet<QuestRequirement> possibleRequirements) {
+    public record QuestProperties(List<Reward> reward,
+                                  SequencedSet<QuestRequirement> possibleRequirements) {
 
     }
 

@@ -6,7 +6,7 @@ import dev.matswuuu.beeswarm.user.data.User;
 
 public interface QuestProvider<T extends QuestGiver> {
 
-    String getKey();
+    Class<? extends QuestGiver> getHandleClass();
 
     QuestData getQuestData(User gamePlayer, T questGiver);
 

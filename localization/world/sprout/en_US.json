@@ -1,31 +1,37 @@
 {
   "beeswarm": {
     "sprout": {
-      "can-not-spawn-on-this-field": "§cYou cannot summon a sprout on this field!",
-      "got-reward": " §aYou received a reward for destroying the sprout: ",
-      "playerspawned": " §aPlayer §6§l%s §asummoned §6§l%a §aon §6§l%a §afield!",
-      "spawned": " §6§l%a §ahas appeared on §6§l%a §afield!",
-      "hasalreadyspawned": "§cThere is already a sprout on this field!",
+      "can-not-spawn-on-this-field": "§cВы не можете призвать росток на этом поле!",
+      "playerspawned": "§7Игрок §a%s§7 призвал §a%a§a7 на §a%a§7 поле!",
+      "spawned": "§a%a§7 появился на §a%a§7 поле!",
+      "hasalreadyspawned": "§cНа этом поле уже есть росток!",
       "commonsprout": {
-        "localized-name": "Common sprout"
+        "localized-name": "Обычный росток",
+        "genitive": "Обычного ростка"
       },
       "raresprout": {
-        "localized-name": "Rare sprout"
+        "localized-name": "Редкий росток",
+        "genitive": "Редкого ростка"
       },
       "epicsprout": {
-        "localized-name": "Epic sprout"
+        "localized-name": "Эпический росток",
+        "genitive": "Эпического ростка"
       },
       "legendarysprout": {
-        "localized-name": "Legendary sprout"
+        "localized-name": "Легендарный росток",
+        "genitive": "Легендарного ростка"
       },
       "emeraldsprout": {
-        "localized-name": "Emerald sprout"
+        "localized-name": "Изумрудный росток",
+        "genitive": "Изумрудного ростка"
       },
       "gummysprout": {
-        "localized-name": "Gummy sprout"
+        "localized-name": "Мармеладный росток",
+        "genitive": "Мармеладного ростка"
       },
       "moonsprout": {
-        "localized-name": "Moon sprout"
+        "localized-name": "Лунный росток",
+        "genitive": "Лунного ростка"
       }
     }
   }

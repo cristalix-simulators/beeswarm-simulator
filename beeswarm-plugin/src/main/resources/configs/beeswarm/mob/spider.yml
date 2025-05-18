@@ -12,51 +12,43 @@ mob:
       width: 0.6
       height: 2.8
       respawnCooldown: 600
-      honeyReward: 75
-      battlePoints: 5
       spawnArea: spider
-      itemReward:
-        - min: 1
+      reward:
+        - name: "BATTLE_POINTS"
+          type: "LEADERBOARD_DATA"
+          min: 5
           max: 5
-          probability: 40
-          itemName: sunflower-seed
-        - min: 1
-          max: 10
-          probability: 80
-          itemName: treat
-        - min: 1
+        - name: "treat"
+          type: "ITEM"
+          min: 1
           max: 5
-          probability: 40
-          itemName: blueberry
-        - min: 1
-          max: 5
-          probability: 40
-          itemName: pineapple
-        - min: 1
-          max: 1
-          probability: 5
-          itemName: ticket
-        - min: 1
-          max: 1
-          probability: 5
-          itemName: glue
-        - min: 1
+        - name: "sunflower-seed"
+          type: "ITEM"
+          min: 1
           max: 3
-          probability: 1
-          itemName: stinger
-        - min: 1
-          max: 5
-          probability: 40
-          itemName: strawberry
-        - min: 1
+          probability: 0.6
+        - name: "pineapple"
+          type: "ITEM"
+          min: 1
+          max: 3
+          probability: 0.6
+        - name: "royal-jelly"
+          type: "ITEM"
+          min: 1
+          max: 3
+          probability: 0.3
+        - name: "magic-bean"
+          type: "ITEM"
+          min: 1
           max: 1
-          probability: 3
-          itemName: magic-bean
-        - min: 1
-          max: 2
-          probability: 30
-          itemName: royal-jelly
-        - min: 1
-          max: 5
-          probability: 15
-          itemName: gumdrops
+          probability: 0.1
+        - name: "ticket"
+          type: "ITEM"
+          min: 1
+          max: 3
+          probability: 0.1
+        - name: "stinger"
+          type: "ITEM"
+          min: 1
+          max: 3
+          probability: 0.05

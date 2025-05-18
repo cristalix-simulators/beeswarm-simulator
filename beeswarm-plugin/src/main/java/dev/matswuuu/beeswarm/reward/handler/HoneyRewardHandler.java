@@ -1,6 +1,7 @@
-package dev.matswuuu.beeswarm.handler.reward;
+package dev.matswuuu.beeswarm.reward.handler;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.reward.GivenReward;
 import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.beeswarm.reward.Reward;
 import dev.matswuuu.beeswarm.reward.RewardType;
@@ -18,6 +19,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -27,22 +29,31 @@ public class HoneyRewardHandler implements RewardHandler {
     BeeSwarmGamePlayerService playerService;
 
     @Override
-    public @NotNull Collection<BaseComponent> handle(User gamePlayer, Collection<Reward> rewards) {
-        var components = new ArrayList<BaseComponent>();
+    public @NotNull Collection<GivenReward> rewardPlayer(User gamePlayer, Collection<Reward> rewards) {
+        var givenRewards = new ArrayList<GivenReward>();
         for (var reward : rewards) {
             if (reward.getType() != RewardType.LEADERBOARD_DATA) continue;
             if (!randomize(reward)) continue;
 
-            var key = LeaderboardKey.valueOf(reward.getName());
+            var rewardName = reward.getName();
+            var key = LeaderboardKey.valueOf(rewardName);
             if (key != LeaderboardKey.HONEY) continue;
 
             var honey = randomizeAmount(reward);
             playerService.addHoney(gamePlayer, honey);
+            givenRewards.add(new GivenReward(rewardName, honey));
+        }
+        return givenRewards;
+    }
 
+    @Override
+    public @NotNull Collection<BaseComponent> getMessage(Collection<GivenReward> rewards) {
+        var components = new ArrayList<BaseComponent>();
+        for (var reward : rewards) {
+            var honey = reward.getAmount();
             var i18n = I18n.of(I18N.BEESWARM_UTIL_REWARD_HONEY, Utils.formatNumber(honey));
             components.add(new TranslatableComponent(i18n));
         }
-
         return components;
     }
 

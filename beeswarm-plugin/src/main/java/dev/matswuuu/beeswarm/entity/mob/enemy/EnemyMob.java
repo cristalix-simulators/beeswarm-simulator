@@ -4,8 +4,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import dev.matswuuu.beeswarm.NBTKey;
 import dev.matswuuu.beeswarm.entity.mob.AbstractMob;
 import dev.matswuuu.beeswarm.entity.mob.MobType;
-import dev.matswuuu.beeswarm.entity.mob.enemy.deserializer.ProbabilityItemMapDeserializer;
 import dev.matswuuu.beeswarm.entity.mob.enemy.reward.ItemReward;
+import dev.matswuuu.beeswarm.reward.Reward;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import lombok.*;
@@ -16,6 +16,8 @@ import org.bukkit.Location;
 import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @SuperBuilder
@@ -25,15 +27,13 @@ import java.util.UUID;
 public abstract class EnemyMob extends AbstractMob<EntityEnemyMob> {
 
     int damage;
-    int battlePoints;
     int respawnCooldown;
-    long honeyReward;
     int basicMaxHealth;
-    @JsonDeserialize(using = ProbabilityItemMapDeserializer.class)
-    ProbabilityMap<ItemReward> itemReward;
     boolean saveHealth;
     @Builder.Default
     double scale = 1;
+    @Builder.Default
+    List<Reward> reward = List.of();
 
     @NonFinal
     int level;

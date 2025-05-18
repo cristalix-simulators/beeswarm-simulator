@@ -1,7 +1,8 @@
-package dev.matswuuu.beeswarm.handler.reward;
+package dev.matswuuu.beeswarm.reward.handler;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.reward.GivenReward;
 import dev.matswuuu.beeswarm.reward.Reward;
 import dev.matswuuu.beeswarm.reward.RewardType;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
@@ -18,6 +19,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -27,8 +29,8 @@ public class ItemRewardHandler implements RewardHandler {
     BeeSwarmGamePlayerService playerService;
 
     @Override
-    public @NotNull Collection<BaseComponent> handle(User gamePlayer, Collection<Reward> rewards) {
-        var components = new ArrayList<BaseComponent>();
+    public @NotNull Collection<GivenReward> rewardPlayer(User gamePlayer, Collection<Reward> rewards) {
+        var givenRewards = new ArrayList<GivenReward>();
         for (var reward : rewards) {
             if (reward.getType() != RewardType.ITEM) continue;
             if (!randomize(reward)) continue;
@@ -36,15 +38,23 @@ public class ItemRewardHandler implements RewardHandler {
             var itemName = reward.getName();
             var amount = randomizeAmount(reward);
             playerService.addItem(gamePlayer, itemName, amount);
+            givenRewards.add(new GivenReward(itemName, amount));
+        }
+        return givenRewards;
+    }
 
+    @Override
+    public @NotNull Collection<BaseComponent> getMessage(Collection<GivenReward> rewards) {
+        var components = new ArrayList<BaseComponent>();
+        for (var reward : rewards) {
+            var itemName = reward.getName();
+            var amount = reward.getAmount();
             var i18n = I18n.of(I18N.BEESWARM_UTIL_REWARD_ITEM,
                     I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(itemName),
                     Utils.formatNumber(amount)
             );
-
             components.add(new TranslatableComponent(i18n));
         }
-
         return components;
     }
 

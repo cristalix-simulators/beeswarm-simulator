@@ -6,8 +6,16 @@ field:
       beesRequired: 0
       value: 0
       itemDrop:
-        treat: 20
-        sunflower-seed: 80
+        - name: treat
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.2
+        - name: sunflower-seed
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.8
       colors:
         WHITE: 68
         RED: 17
@@ -18,9 +26,21 @@ field:
       beesRequired: 0
       value: 0
       itemDrop:
-        treat: 60
-        sunflower-seed: 20
-        pineapple: 20
+        - name: treat
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.6
+        - name: sunflower-seed
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.2
+        - name: pineapple
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.2
       colors:
         WHITE: 85
         RED: 1
@@ -31,8 +51,16 @@ field:
       beesRequired: 0
       value: 0
       itemDrop:
-        treat: 30
-        strawberry: 70
+        - name: treat
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.3
+        - name: strawberry
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.7
       colors:
         WHITE: 31
         RED: 69
@@ -43,8 +71,16 @@ field:
       beesRequired: 0
       value: 0
       itemDrop:
-        treat: 30
-        blueberry: 70
+        - name: treat
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.3
+        - name: blueberry
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.7
       colors:
         WHITE: 27
         RED: 0
@@ -55,9 +91,21 @@ field:
       beesRequired: 0
       value: 0
       itemDrop:
-        treat: 15
-        strawberry: 35
-        blueberry: 35
+        - name: treat
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.15
+        - name: strawberry
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.35
+        - name: blueberry
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.35
       colors:
         WHITE: 32
         RED: 35
@@ -68,8 +116,16 @@ field:
       beesRequired: 5
       value: 1
       itemDrop:
-        treat: 20
-        strawberry: 80
+        - name: treat
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.2
+        - name: strawberry
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.8
       colors:
         WHITE: 31
         RED: 69
@@ -80,10 +136,26 @@ field:
       beesRequired: 5
       value: 1
       itemDrop:
-        treat: 15
-        pineapple: 42
-        sunflower-seed: 42
-        ticket: 1
+        - name: treat
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.15
+        - name: pineapple
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.42
+        - name: sunflower-seed
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.42
+        - name: ticket
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.01
       colors:
         WHITE: 100
         RED: 0
@@ -94,8 +166,16 @@ field:
       beesRequired: 5
       value: 1
       itemDrop:
-        treat: 40
-        blueberry: 60
+        - name: treat
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.4
+        - name: blueberry
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.6
       colors:
         WHITE: 25
         RED: 0
@@ -106,8 +186,16 @@ field:
       beesRequired: 10
       value: 2
       itemDrop:
-        treat: 20
-        pineapple: 80
+        - name: treat
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.2
+        - name: pineapple
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.8
       colors:
         WHITE: 89
         RED: 6
@@ -118,8 +206,16 @@ field:
       beesRequired: 10
       value: 2
       itemDrop:
-        treat: 95
-        slime: 5
+        - name: treat
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.95
+        - name: slime
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.05
       colors:
         WHITE: 19
         RED: 6
@@ -130,9 +226,21 @@ field:
       beesRequired: 15
       value: 2
       itemDrop:
-        treat: 20
-        sunflower-seed: 40
-        blueberry: 40
+        - name: treat
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.2
+        - name: sunflower-seed
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.4
+        - name: blueberry
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.4
       colors:
         WHITE: 7
         RED: 43
@@ -143,9 +251,21 @@ field:
       beesRequired: 15
       value: 2
       itemDrop:
-        treat: 20
-        sunflower-seed: 40
-        strawberry: 40
+        - name: treat
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.2
+        - name: sunflower-seed
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.4
+        - name: strawberry
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.4
       colors:
         WHITE: 57
         RED: 22
@@ -156,9 +276,21 @@ field:
       beesRequired: 15
       value: 2
       itemDrop:
-        treat: 20
-        pineapple: 40
-        blueberry: 40
+        - name: treat
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.2
+        - name: pineapple
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.4
+        - name: blueberry
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.4
       colors:
         WHITE: 16
         RED: 0
@@ -169,9 +301,21 @@ field:
       beesRequired: 15
       value: 2
       itemDrop:
-        treat: 20
-        pineapple: 40
-        strawberry: 40
+        - name: treat
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.2
+        - name: pineapple
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.4
+        - name: strawberry
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.4
       colors:
         WHITE: 18
         RED: 82
@@ -182,8 +326,16 @@ field:
       beesRequired: 20
       value: 1
       itemDrop:
-        treat: 99
-        ant-pass: 1
+        - name: treat
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.99
+        - name: ant-pass
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.01
       colors:
         WHITE: 2
         RED: 35
@@ -194,10 +346,26 @@ field:
       beesRequired: 25
       value: 2
       itemDrop:
-        treat: 17
-        neon-berry: 3
-        strawberry: 40
-        blueberry: 40
+        - name: treat
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.17
+        - name: neon-berry
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.03
+        - name: strawberry
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.4
+        - name: blueberry
+          type: "ITEM"
+          min: 1
+          max: 1
+          probability: 0.4
       colors:
         WHITE: 0
         RED: 49

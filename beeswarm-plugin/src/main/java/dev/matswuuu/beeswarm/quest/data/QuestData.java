@@ -8,6 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.springframework.data.annotation.PersistenceCreator;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -18,7 +19,7 @@ import java.util.Map;
 public class QuestData {
 
     String name;
-    Reward reward;
+    Collection<Reward> reward;
     Map<QuestRequirement, Map<String, Long>> requirements;
     Map<QuestRequirement, Map<String, Double>> completedRequirements;
 
@@ -26,7 +27,7 @@ public class QuestData {
     QuestState state = QuestState.IN_PROGRESS;
 
     @PersistenceCreator
-    public QuestData(String name, Reward reward, Map<QuestRequirement, Map<String, Long>> requirements) {
+    public QuestData(String name, Collection<Reward> reward, Map<QuestRequirement, Map<String, Long>> requirements) {
         this.name = name;
         this.reward = reward;
         this.requirements = requirements;

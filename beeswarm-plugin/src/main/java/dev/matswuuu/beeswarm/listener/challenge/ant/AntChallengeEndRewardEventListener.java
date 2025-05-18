@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.listener.challenge.ant;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.challenge.ant.AntChallengeEndEvent;
 import dev.matswuuu.beeswarm.user.LeaderboardKey;
-import dev.matswuuu.beeswarm.service.reward.RewardService;
+import dev.matswuuu.beeswarm.reward.RewardService;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeConfiguration;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
@@ -29,7 +29,10 @@ public class AntChallengeEndRewardEventListener {
                 LeaderboardKey.ANT_CHALLENGE_SCORE, (_, v) -> v == null ? score : Math.max(v, score));
 
         var rewards = challengeConfiguration.getRewards().floorEntry(score + 1).getValue();
-        rewardService.reward(gamePlayer, I18N.BEESWARM_CHALLENGE_ANT_REWARD, rewards);
+        rewardService.reward(gamePlayer,
+                I18N.BEESWARM_CHAT_REWARD_ANT_CHALLENGE,
+                I18N.BEESWARM_ELEMENT_SCREEN_REWARD_RECEIVED_TITLE_ANT_CHALLENGE,
+                rewards);
     }
 
 }

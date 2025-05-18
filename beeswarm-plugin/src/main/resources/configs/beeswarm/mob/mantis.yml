@@ -12,42 +12,40 @@ mob:
       width: 0.6
       height: 2.3
       respawnCooldown: 1200
-      honeyReward: 250
-      battlePoints: 5
       spawnArea: pineapple
-      itemReward:
-        - min: 1
-          max: 3
-          probability: 40
-          itemName: sunflower-seed
-        - min: 1
+      reward:
+        - name: "BATTLE_POINTS"
+          type: "LEADERBOARD_DATA"
+          min: 5
+          max: 5
+        - name: "treat"
+          type: "ITEM"
+          min: 1
+          max: 10
+        - name: "blueberry"
+          type: "ITEM"
+          min: 1
           max: 7
-          probability: 80
-          itemName: treat
-        - min: 1
+        - name: "gumdrops"
+          type: "ITEM"
+          min: 1
+          max: 5
+          probability: 0.7
+        - name: "royal-jelly"
+          type: "ITEM"
+          min: 1
+          max: 4
+          probability: 0.6
+        - name: "blue-extract"
+          type: "ITEM"
+          min: 1
           max: 1
-          probability: 3
-          itemName: blue-extract
-        - min: 1
-          max: 3
-          probability: 40
-          itemName: blueberry
-        - min: 1
+          probability: 0.3
+        - name: "magic-bean"
+          type: "ITEM"
+          min: 1
           max: 1
-          probability: 1
-          itemName: stinger
-        - min: 1
-          max: 1
-          probability: 3
-          itemName: magic-bean
-        - min: 1
-          max: 2
-          probability: 30
-          itemName: royal-jelly
-        - min: 1
-          max: 3
-          probability: 15
-          itemName: gumdrops
+          probability: 0.1
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: mantis%2
       modelPath: "bedrock/entity/mantis.zip"
@@ -60,42 +58,40 @@ mob:
       width: 0.6
       height: 2.3
       respawnCooldown: 1200
-      honeyReward: 250
-      battlePoints: 5
       spawnArea: pinetree
-      itemReward:
-        - min: 1
-          max: 3
-          probability: 40
-          itemName: sunflower-seed
-        - min: 1
+      reward:
+        - name: "BATTLE_POINTS"
+          type: "LEADERBOARD_DATA"
+          min: 5
+          max: 5
+        - name: "treat"
+          type: "ITEM"
+          min: 1
+          max: 10
+        - name: "blueberry"
+          type: "ITEM"
+          min: 1
           max: 7
-          probability: 80
-          itemName: treat
-        - min: 1
+        - name: "gumdrops"
+          type: "ITEM"
+          min: 1
+          max: 5
+          probability: 0.7
+        - name: "royal-jelly"
+          type: "ITEM"
+          min: 1
+          max: 4
+          probability: 0.6
+        - name: "blue-extract"
+          type: "ITEM"
+          min: 1
           max: 1
-          probability: 3
-          itemName: blue-extract
-        - min: 1
-          max: 3
-          probability: 40
-          itemName: blueberry
-        - min: 1
+          probability: 0.3
+        - name: "magic-bean"
+          type: "ITEM"
+          min: 1
           max: 1
-          probability: 1
-          itemName: stinger
-        - min: 1
-          max: 1
-          probability: 3
-          itemName: magic-bean
-        - min: 1
-          max: 2
-          probability: 30
-          itemName: royal-jelly
-        - min: 1
-          max: 3
-          probability: 15
-          itemName: gumdrops
+          probability: 0.1
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: mantis%3
       modelPath: "bedrock/entity/mantis.zip"
@@ -108,39 +104,37 @@ mob:
       width: 0.6
       height: 2.3
       respawnCooldown: 1200
-      honeyReward: 250
-      battlePoints: 5
       spawnArea: pinetree
-      itemReward:
-        - min: 1
-          max: 3
-          probability: 40
-          itemName: sunflower-seed
-        - min: 1
+      reward:
+        - name: "BATTLE_POINTS"
+          type: "LEADERBOARD_DATA"
+          min: 5
+          max: 5
+        - name: "treat"
+          type: "ITEM"
+          min: 1
+          max: 10
+        - name: "blueberry"
+          type: "ITEM"
+          min: 1
           max: 7
-          probability: 80
-          itemName: treat
-        - min: 1
+        - name: "gumdrops"
+          type: "ITEM"
+          min: 1
+          max: 5
+          probability: 0.7
+        - name: "royal-jelly"
+          type: "ITEM"
+          min: 1
+          max: 4
+          probability: 0.6
+        - name: "blue-extract"
+          type: "ITEM"
+          min: 1
           max: 1
-          probability: 3
-          itemName: blue-extract
-        - min: 1
-          max: 3
-          probability: 40
-          itemName: blueberry
-        - min: 1
+          probability: 0.3
+        - name: "magic-bean"
+          type: "ITEM"
+          min: 1
           max: 1
-          probability: 1
-          itemName: stinger
-        - min: 1
-          max: 1
-          probability: 3
-          itemName: magic-bean
-        - min: 1
-          max: 2
-          probability: 30
-          itemName: royal-jelly
-        - min: 1
-          max: 3
-          probability: 15
-          itemName: gumdrops
+          probability: 0.1

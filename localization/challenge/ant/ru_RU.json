@@ -2,7 +2,6 @@
   "beeswarm": {
     "challenge": {
       "ant": {
-        "reward": " §aЗа участие в \"Испытании муравьев\" Вы получили: ",
         "not-enough-passes": "§cНет пропуска!",
         "ant": {
           "current-round": " Раунд §7%d",
