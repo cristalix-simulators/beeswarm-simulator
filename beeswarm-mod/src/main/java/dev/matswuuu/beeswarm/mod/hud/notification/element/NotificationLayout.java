@@ -28,7 +28,8 @@ public class NotificationLayout extends VerticalLayout {
 
     public void addNotification(Notification notification) {
         val bindsContainer = Overlay.get()
-                .getElementById(BottomRightBindContainer.ID, VerticalLayout.class);
+                .getElementById(BottomRightBindContainer.ID, BottomRightBindContainer.class);
+        bindsContainer.setCollapsed(true);
 
         val children = getChildren();
         if (children.isEmpty()) {
@@ -78,13 +79,13 @@ public class NotificationLayout extends VerticalLayout {
             if (!getChildren().isEmpty()) return;
 
             val bindsContainer = Overlay.get()
-                    .getElementById(BottomRightBindContainer.ID, VerticalLayout.class);
+                    .getElementById(BottomRightBindContainer.ID, BottomRightBindContainer.class);
             SimpleAnimation.playPosition(
                     bindsContainer,
                     new V3(-4, -36),
                     Animation.DEFAULT_ANIMATION_SPEED,
                     Animation.DEFAULT_OUT_ANIMATION
-            );
+            ).onComplete(e2 -> bindsContainer.setCollapsed(false));
         });
     }
 
