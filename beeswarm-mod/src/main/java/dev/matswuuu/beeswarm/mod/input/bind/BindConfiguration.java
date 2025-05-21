@@ -11,7 +11,6 @@ import dev.matswuuu.beeswarm.mod.input.bind.overlay.hotbar.HotBarManager;
 import dev.matswuuu.beeswarm.mod.utils.CommandUtils;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import gg.cristalix.enginex.Enginex;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

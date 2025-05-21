@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.reward.Reward;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.Value;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;

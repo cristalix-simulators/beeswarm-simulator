@@ -1,8 +1,6 @@
 package dev.matswuuu.beeswarm.chat;
 
-import dev.matswuuu.beeswarm.I18N;
 import lombok.experimental.UtilityClass;
-import net.md_5.bungee.api.chat.*;
 
 import java.util.UUID;
 

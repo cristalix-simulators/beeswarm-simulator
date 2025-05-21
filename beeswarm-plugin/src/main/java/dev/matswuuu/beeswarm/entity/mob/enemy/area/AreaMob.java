@@ -1,9 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.area;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
-import dev.matswuuu.beeswarm.entity.mob.enemy.reward.AmuletReward;
-import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import dev.matswuuu.sprukkit.util.boundingbox.BoundingBox;
 import lombok.AccessLevel;
 import lombok.Getter;

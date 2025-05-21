@@ -13,10 +13,8 @@ import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.V3;
 import gg.cristalix.i18n.I18n;
 import gg.cristalix.enginex.element.layout.AbstractLayout;
-import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.carved.ProgressBar;
 import gg.cristalix.enginex.element.mask.Mask;
-import gg.cristalix.enginex.element.Image;
 
 @Accessors(chain = true)
 @Setter

@@ -5,7 +5,6 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.event.user.field.sprout.UserSproutSpawnEvent;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.util.I18n;
 import org.springframework.stereotype.Component;
 import ru.cristalix.wada.util.Color;
 

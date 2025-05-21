@@ -16,7 +16,6 @@ import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.V3;
 import gg.cristalix.i18n.I18n;
-import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.selector.DropDownList;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.screen.type.GuiModal;
@@ -24,9 +23,7 @@ import gg.cristalix.enginex.element.selector.Toggle;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
-import gg.cristalix.enginex.element.Rectangle;
 import gg.cristalix.enginex.element.input.Input;
-import gg.cristalix.enginex.element.Container;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class JellyModal extends GuiModal {

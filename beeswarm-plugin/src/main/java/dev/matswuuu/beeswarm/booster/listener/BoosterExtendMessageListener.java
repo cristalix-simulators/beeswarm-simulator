@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.booster.listener;
 
 import dev.matswuuu.beeswarm.booster.event.BoosterEvent;
 import dev.matswuuu.beeswarm.booster.event.BoosterExtendEvent;
-import dev.matswuuu.beeswarm.booster.event.BoosterStartEvent;
 import dev.matswuuu.beeswarm.booster.service.BoosterService;
 import dev.matswuuu.beeswarm.util.Topics;
 import lombok.AccessLevel;

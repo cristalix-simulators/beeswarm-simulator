@@ -15,10 +15,9 @@ import gg.cristalix.enginex.math.V3;
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
-import gg.cristalix.enginex.element.Text;
+
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
-import gg.cristalix.enginex.element.Rectangle;
 
 public class ItemTooltip extends AbstractTooltip<CarvedRectangle> {
 

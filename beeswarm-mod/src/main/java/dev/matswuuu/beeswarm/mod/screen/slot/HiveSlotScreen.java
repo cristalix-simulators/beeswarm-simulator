@@ -44,19 +44,15 @@ import gg.cristalix.i18n.I18n;
 import java.text.DecimalFormat;
 import java.util.List;
 import java.util.Map;
-import gg.cristalix.enginex.element.Text;
+
 import gg.cristalix.enginex.element.scrollview.AbstractScrollView;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.item.ItemRender;
-import gg.cristalix.enginex.element.screen.type.GuiScreen;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.carved.ProgressBar;
 import gg.cristalix.enginex.element.scrollview.type.HorizontalScrollView;
-import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.mask.Mask;
-import gg.cristalix.enginex.element.Rectangle;
-import gg.cristalix.enginex.element.Container;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class HiveSlotScreen extends AnimatedGuiScreen<HorizontalLayout> {

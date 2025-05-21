@@ -71,7 +71,7 @@ public class RewardUserListener {
             var formatted = stat instanceof PercentageStat ?
                     FORMAT.format(value * 100) : FORMAT.format(value);
             components.add(new TranslatableComponent(I18n.of(
-                    I18N.BEESWARM_UTIL_REWARD_STAT, stat.getI18NKey(), formatted)));
+                    I18N.BEESWARM_UTIL_REWARD_STAT, stat.getLocalizedName(), formatted)));
         }
         return components;
     }

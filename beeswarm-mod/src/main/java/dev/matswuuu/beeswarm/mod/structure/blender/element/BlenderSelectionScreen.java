@@ -25,18 +25,13 @@ import gg.cristalix.i18n.I18n;
 
 import java.util.List;
 import java.util.Map;
-import gg.cristalix.enginex.element.Text;
+
 import gg.cristalix.enginex.element.scrollview.type.VerticalScrollView;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.layout.type.GridLayout;
-import gg.cristalix.enginex.element.screen.type.GuiScreen;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
-import gg.cristalix.enginex.element.selector.Slider;
 import gg.cristalix.enginex.element.button.Button;
-import gg.cristalix.enginex.element.Image;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
-import gg.cristalix.enginex.element.Rectangle;
-import gg.cristalix.enginex.element.Container;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BlenderSelectionScreen extends AnimatedGuiScreen<VerticalLayout> {

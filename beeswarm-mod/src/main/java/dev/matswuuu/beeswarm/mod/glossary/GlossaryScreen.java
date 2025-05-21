@@ -23,8 +23,7 @@ import gg.cristalix.enginex.math.V3;
 
 import java.util.ArrayList;
 import java.util.List;
-import gg.cristalix.enginex.element.screen.type.GuiScreen;
-import gg.cristalix.enginex.element.Image;
+
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 
 @Getter

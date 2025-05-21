@@ -3,9 +3,6 @@ package dev.matswuuu.beeswarm;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @UtilityClass
 public class PlayerData {
 

@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.core.donate.event.PlayerFailedDonateEvent;
-import dev.matswuuu.sprukkit.core.donate.event.PlayerSucceedDonateEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;

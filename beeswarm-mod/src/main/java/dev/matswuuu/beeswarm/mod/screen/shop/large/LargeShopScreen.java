@@ -34,7 +34,6 @@ import java.util.stream.Collectors;
 import gg.cristalix.enginex.element.button.AbstractButton;
 import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
-import gg.cristalix.enginex.element.Image;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class LargeShopScreen extends ShopScreen<HorizontalLayout> {

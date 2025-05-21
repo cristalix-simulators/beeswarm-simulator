@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.donate.listener;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.core.donate.event.PlayerSucceedDonateEvent;

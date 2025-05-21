@@ -5,12 +5,10 @@ import dev.matswuuu.beeswarm.field.sprout.Sprout;
 import dev.matswuuu.beeswarm.reward.Reward;
 import dev.matswuuu.beeswarm.security.BeeProtected;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
-import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import dev.matswuuu.sprukkit.util.boundingbox.CylinderBB;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.Getter;
-import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 

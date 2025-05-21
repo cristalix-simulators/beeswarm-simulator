@@ -53,7 +53,7 @@ public class GamePlayerCollectHeartWaveTokenListener {
             for (var bee : bees) {
                 if (bee == null) continue;
                 var beePosition = bee.getPosition();
-                if (beePosition.squaredDistance(v3) <= 0.1) beeService.increaseBond(bee, bond);
+                if (beePosition.squaredDistance(v3) <= 0.1) beeService.feedBee(gamePlayer, bee, bond);
             }
         }
     }

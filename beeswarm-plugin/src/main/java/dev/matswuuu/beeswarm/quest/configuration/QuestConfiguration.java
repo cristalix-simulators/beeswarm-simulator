@@ -2,16 +2,13 @@ package dev.matswuuu.beeswarm.quest.configuration;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.matswuuu.sprukkit.commons.PropertiesReader;
-import dev.matswuuu.sprukkit.util.MapCleaner;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 

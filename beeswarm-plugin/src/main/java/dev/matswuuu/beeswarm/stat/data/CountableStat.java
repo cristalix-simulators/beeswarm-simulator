@@ -9,6 +9,16 @@ public class CountableStat extends Stat {
     }
 
     @Override
+    protected String getSuffix() {
+        return "";
+    }
+
+    @Override
+    protected float getFormattedNumber(float value) {
+        return (int) (value * 100) / 100F;
+    }
+
+    @Override
     public String getI18NStateKey(boolean active) {
         return active ? I18N.BEESWARM_STAT : I18N.BEESWARM_STAT_INACTIVE;
     }

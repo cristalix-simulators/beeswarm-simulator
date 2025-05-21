@@ -9,7 +9,6 @@ import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import net.md_5.bungee.api.chat.BaseComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
@@ -51,24 +50,25 @@ public class GlobalStatBoosterHandler extends StatBoosterHandler {
     public CompletableFuture<ru.cristalix.wada.module.booster.Booster> buildBooster(Booster booster) {
         var name = booster.getName();
         var playerId = booster.getBuyer();
-        return tabService.getTabView(playerId).getFormattedComponent(playerId).thenApply(baseComponent ->
-                ru.cristalix.wada.module.booster.Booster.builder()
-                        .iconEmoji(String.format(I18NPattern.BOOSTER_EMOJI_PATTERN, name))
-                        .textBoost((int) (booster.getValue() * 100) + "%")
-                        .dependDescription(String.format(I18NPattern.BOOSTER_DESCRIPTION_PATTERN, name))
-                        .startMillis(booster.getStartTime())
-                        .endMillis(booster.getEndTime())
-                        .color(Color.getByName(booster.getType().getColor()))
-                        .player(baseComponent.toLegacyText())
-                        .canThx(true)
-                        .build()
-        );
+        return tabService.getDefaultTabView().getFormattedComponent(playerId).thenApply(baseComponent -> {
+            var wadaBooster = ru.cristalix.wada.module.booster.Booster.builder()
+                    .iconEmoji(String.format(I18NPattern.BOOSTER_EMOJI_PATTERN, name))
+                    .textBoost((int) (booster.getValue() * 100) + "%")
+                    .dependDescription(String.format(I18NPattern.BOOSTER_DESCRIPTION_PATTERN, name))
+                    .startMillis(booster.getStartTime())
+                    .endMillis(booster.getEndTime())
+                    .color(Color.getByName(booster.getType().getColor()))
+                    .player(baseComponent.toLegacyText())
+                    .canThx(true)
+                    .build();
+            wadaBooster.thxPlayer(playerId);
+            return wadaBooster;
+        });
     }
 
     @Override
     public void applyBooster(Collection<Player> players, Booster booster) {
         super.applyBooster(players, booster);
-
         getPlayerName(booster.getBuyer()).thenAccept(playerName -> {
             var boosterName = booster.getName();
             var localizedName = booster.getLocalizedName();

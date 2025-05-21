@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -112,11 +113,11 @@ public class BoosterService {
     }
 
     public PlayerRewardForBoosterThxEvent playerThx(@NotNull UUID playerId) {
-        var boosters = new HashSet<Booster>();
-        for (var booster : runningBoosters.values()) {
-            var thxPlayers = booster.getThxPlayers();
-            if (thxPlayers.add(playerId)) boosters.add(booster);
-        }
+        var boosters = runningBoosters.values().stream()
+                .filter(booster -> booster.getType() == Booster.Type.GLOBAL)
+                .filter(booster -> !booster.getBuyer().equals(playerId))
+                .filter(booster -> booster.getThxPlayers().add(playerId))
+                .collect(Collectors.toSet());
         return new PlayerRewardForBoosterThxEvent(boosters);
     }
 

@@ -1,10 +1,7 @@
 package dev.matswuuu.beeswarm.field.listener;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.event.user.pollen.GamePlayerCollectPollenEvent;
-import dev.matswuuu.beeswarm.reward.GivenReward;
-import dev.matswuuu.beeswarm.reward.Reward;
 import dev.matswuuu.beeswarm.reward.RewardService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.service.cooldown.CooldownService;
@@ -14,8 +11,6 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventPriority;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
-import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 @Component

@@ -10,9 +10,6 @@ import gg.cristalix.enginex.render.tooltip.custom.data.TooltipData;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.color.Color;
 import gg.cristalix.enginex.math.V3;
-import gg.cristalix.enginex.element.Text;
-import gg.cristalix.enginex.element.layout.type.VerticalLayout;
-import gg.cristalix.enginex.element.Image;
 
 @Setter
 @Getter

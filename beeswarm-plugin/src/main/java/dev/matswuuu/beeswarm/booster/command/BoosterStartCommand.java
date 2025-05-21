@@ -10,7 +10,6 @@ import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
 import dev.matswuuu.sprukkit.command.annotations.SubCommand;
 import dev.matswuuu.sprukkit.command.annotations.completer.Completer;
 import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
-import dev.matswuuu.sprukkit.command.tabcompleter.impl.PlayerCompleterHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

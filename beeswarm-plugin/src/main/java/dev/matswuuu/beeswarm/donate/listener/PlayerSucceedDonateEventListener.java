@@ -1,18 +1,12 @@
 package dev.matswuuu.beeswarm.donate.listener;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.item.ItemService;
-import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.core.donate.event.PlayerSucceedDonateEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.invoice.TransactionCategory;
 import ru.cristalix.wada.util.Color;
 
 @Component

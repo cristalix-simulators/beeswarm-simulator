@@ -10,7 +10,6 @@ import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
 
 import java.time.Duration;
-import java.util.UUID;
 
 @Jacksonized
 @SuperBuilder

@@ -9,6 +9,17 @@ public class PercentageStat extends Stat {
     }
 
     @Override
+    protected String getSuffix() {
+        return "%%";
+    }
+
+    @Override
+    protected float getFormattedNumber(float value) {
+        value *= 100;
+        return (int) (value * 100) / 100F;
+    }
+
+    @Override
     public float getDisplayValue() {
         return super.getDisplayValue() * 100;
     }

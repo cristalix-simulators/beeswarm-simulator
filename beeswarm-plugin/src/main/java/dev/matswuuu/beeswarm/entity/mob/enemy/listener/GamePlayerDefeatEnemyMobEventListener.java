@@ -32,7 +32,7 @@ public class GamePlayerDefeatEnemyMobEventListener {
 
         rewardService.reward(gamePlayer,
                 I18n.of(I18N.BEESWARM_CHAT_REWARD_MOB_DEFEAT, I18NPattern.MOB_GENITIVE_PATTERN.formatted(mob.getName())),
-                I18N.BEESWARM_CHAT_REWARD_MOB_DEFEAT,
+                I18N.BEESWARM_ELEMENT_SCREEN_REWARD_RECEIVED_TITLE_MOB_DEFEAT,
                 mob.getReward());
 
         var mobName = mob.getName();

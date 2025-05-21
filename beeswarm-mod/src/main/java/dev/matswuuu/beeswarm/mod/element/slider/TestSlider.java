@@ -6,10 +6,7 @@ import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.color.Color;
 import gg.cristalix.enginex.math.V3;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
-import gg.cristalix.enginex.element.selector.Slider;
 import gg.cristalix.enginex.element.mask.Mask;
-import gg.cristalix.enginex.element.Image;
-import gg.cristalix.enginex.element.Rectangle;
 
 /**
  * Slider представляет собой графический элемент, который позволяет пользователю выбирать значение

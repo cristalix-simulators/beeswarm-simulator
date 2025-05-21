@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.core.donate.event.PlayerSucceedDonateEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
-import dev.matswuuu.sprukkit.game.player.GamePlayer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

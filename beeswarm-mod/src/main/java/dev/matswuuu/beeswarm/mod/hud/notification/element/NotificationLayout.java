@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.mod.hud.notification.element;
 
 import dev.matswuuu.beeswarm.mod.element.hud.bind.container.BottomRightBindContainer;
+import gg.cristalix.enginex.event.component.SocialsUpdateStateEvent;
 import lombok.val;
 import lombok.var;
 import gg.cristalix.enginex.Enginex;
@@ -18,6 +19,11 @@ public class NotificationLayout extends VerticalLayout {
         setSpacing(14);
         setPos(new V3(-4, -36));
         setOriginAndAlign(Relative.BOTTOM_RIGHT);
+
+        registerEvent(SocialsUpdateStateEvent.class, event -> {
+            val menuOpened = event.isMenuOpened();
+            setPos(menuOpened ? new V3(-80, -36) : new V3(-4, -36));
+        });
     }
 
     private int getMax() {
@@ -35,7 +41,7 @@ public class NotificationLayout extends VerticalLayout {
         if (children.isEmpty()) {
             SimpleAnimation.playPosition(
                     bindsContainer,
-                    new V3(4 + bindsContainer.getSize().getX(), -36),
+                    new V3(Math.abs(bindsContainer.getPos().getX()) + bindsContainer.getSize().getX(), -36),
                     Animation.DEFAULT_ANIMATION_SPEED,
                     Animation.DEFAULT_OUT_ANIMATION
             );
@@ -82,7 +88,7 @@ public class NotificationLayout extends VerticalLayout {
                     .getElementById(BottomRightBindContainer.ID, BottomRightBindContainer.class);
             SimpleAnimation.playPosition(
                     bindsContainer,
-                    new V3(-4, -36),
+                    Enginex.getGameSettings().isSocialsMenuOpened() ? new V3(-80, -36) : new V3(-4, -36),
                     Animation.DEFAULT_ANIMATION_SPEED,
                     Animation.DEFAULT_OUT_ANIMATION
             ).onComplete(e2 -> bindsContainer.setCollapsed(false));

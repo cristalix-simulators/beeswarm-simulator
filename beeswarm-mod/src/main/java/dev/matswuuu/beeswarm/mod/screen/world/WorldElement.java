@@ -11,10 +11,7 @@ import gg.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.V3;
-import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
-import gg.cristalix.enginex.element.Image;
-import gg.cristalix.enginex.element.Rectangle;
 
 public class WorldElement extends CarvedRectangle {
 

@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.player.vip;
 
-import lombok.experimental.FieldDefaults;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.chat.HoverEvent;

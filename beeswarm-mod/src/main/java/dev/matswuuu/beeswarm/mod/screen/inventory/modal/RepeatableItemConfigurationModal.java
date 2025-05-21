@@ -14,12 +14,9 @@ import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.V3;
 import gg.cristalix.i18n.I18n;
-import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.screen.type.GuiModal;
 import gg.cristalix.enginex.element.selector.Toggle;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
-import gg.cristalix.enginex.element.selector.Slider;
-import gg.cristalix.enginex.element.Container;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class RepeatableItemConfigurationModal extends GuiModal {

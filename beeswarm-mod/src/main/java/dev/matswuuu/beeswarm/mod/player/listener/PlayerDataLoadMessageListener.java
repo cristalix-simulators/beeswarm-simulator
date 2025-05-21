@@ -5,7 +5,6 @@ import dev.matswuuu.beeswarm.PlayerData;
 import dev.matswuuu.beeswarm.mod.element.event.GamePlayerUpdateEvent;
 import dev.matswuuu.beeswarm.mod.player.PlayerService;
 import dev.matswuuu.beeswarm.mod.player.data.BeeSwarmGamePlayer;
-import dev.matswuuu.beeswarm.mod.screen.inventory.profile.PlayerProfileElement;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;

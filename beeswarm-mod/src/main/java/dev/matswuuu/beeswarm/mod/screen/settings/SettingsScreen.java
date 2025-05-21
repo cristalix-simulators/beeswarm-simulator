@@ -18,12 +18,9 @@ import gg.cristalix.enginex.math.V3;
 import java.util.List;
 import gg.cristalix.enginex.element.layout.AbstractLayout;
 import gg.cristalix.enginex.element.selector.DropDownList;
-import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
-import gg.cristalix.enginex.element.screen.type.GuiScreen;
 import gg.cristalix.enginex.element.selector.Switcher;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
-import gg.cristalix.enginex.element.Rectangle;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SettingsScreen extends BindGuiScreen<CarvedRectangle> {

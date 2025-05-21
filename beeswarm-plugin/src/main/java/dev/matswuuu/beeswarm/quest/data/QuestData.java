@@ -1,7 +1,5 @@
 package dev.matswuuu.beeswarm.quest.data;
 
-import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.bear.BearQuest;
 import dev.matswuuu.beeswarm.reward.Reward;
 import lombok.*;
 import lombok.experimental.FieldDefaults;

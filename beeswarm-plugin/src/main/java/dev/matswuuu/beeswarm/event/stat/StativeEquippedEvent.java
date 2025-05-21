@@ -6,10 +6,7 @@ import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericField;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.Setter;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
-import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
 
 @Getter

@@ -26,7 +26,6 @@ import gg.cristalix.enginex.math.V3;
 import java.util.*;
 import java.util.stream.Collectors;
 import gg.cristalix.enginex.element.selector.DropDownList;
-import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.scrollview.type.VerticalScrollView;
 import gg.cristalix.enginex.element.scrollview.AbstractScrollView;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
@@ -34,9 +33,6 @@ import gg.cristalix.enginex.element.layout.type.GridLayout;
 import gg.cristalix.enginex.element.item.ItemRender;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.button.Button;
-import gg.cristalix.enginex.element.Image;
-import gg.cristalix.enginex.element.mask.Mask;
-import gg.cristalix.enginex.element.Rectangle;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BeeGlossaryPage extends AbstractGlossaryPage {

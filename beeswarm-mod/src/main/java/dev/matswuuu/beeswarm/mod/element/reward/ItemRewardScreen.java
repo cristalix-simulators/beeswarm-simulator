@@ -10,7 +10,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import gg.cristalix.enginex.animation.Animation;
 import gg.cristalix.enginex.animation.AnimationClip;
-import gg.cristalix.enginex.element.*;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.util.MathUtil;
 import gg.cristalix.enginex.math.V3;
@@ -20,14 +19,11 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import gg.cristalix.enginex.element.layout.AbstractLayout;
-import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.scrollview.type.VerticalScrollView;
 import gg.cristalix.enginex.element.screen.type.GuiScreenResize;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.layout.type.GridLayout;
-import gg.cristalix.enginex.element.screen.type.GuiScreen;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
-import gg.cristalix.enginex.element.Rectangle;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

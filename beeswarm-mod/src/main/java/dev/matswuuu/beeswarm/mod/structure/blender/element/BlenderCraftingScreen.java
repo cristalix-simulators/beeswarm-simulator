@@ -19,11 +19,8 @@ import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.V3;
 import gg.cristalix.i18n.I18n;
-import gg.cristalix.enginex.element.Text;
-import gg.cristalix.enginex.element.screen.type.GuiScreen;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.button.Button;
-import gg.cristalix.enginex.element.Image;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 
 public class BlenderCraftingScreen extends AnimatedGuiScreen<VerticalLayout> {

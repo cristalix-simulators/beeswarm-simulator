@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.booster.command;
 
-import dev.matswuuu.beeswarm.booster.Booster;
 import dev.matswuuu.beeswarm.booster.command.completer.BoosterNameCompleter;
 import dev.matswuuu.beeswarm.booster.service.BoosterService;
 import dev.matswuuu.sprukkit.command.annotations.Command;
@@ -8,7 +7,6 @@ import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
 import dev.matswuuu.sprukkit.command.annotations.SubCommand;
 import dev.matswuuu.sprukkit.command.annotations.completer.Completer;
 import dev.matswuuu.sprukkit.command.annotations.validation.DefaultValue;
-import dev.matswuuu.sprukkit.command.annotations.validation.NotArg;
 import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

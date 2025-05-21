@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.hive;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.WorldName;
+import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
@@ -137,6 +138,11 @@ public class SlotManager {
             ModTransferManager.get().send(MessageChannel.HIVE_SLOT_UPDATE,
                     gamePlayer, index, entity.id);
         }
+    }
+
+    public void updateSlot(User gamePlayer, Bee bee) {
+        var beeIndex = gamePlayer.getBees().indexOf(bee);
+        updateSlot(gamePlayer, beeIndex);
     }
 
     public void createNewSlot(User user, int index) {

@@ -21,11 +21,11 @@ public class StatService {
 
     @Getter
     Map<String, Stat> defaultStatMap = new LinkedHashMap<>();
-    Collection<StatProvider> creators;
+    Collection<StatProvider> providers;
 
     @PostConstruct
     public void init() {
-        for (var creator : creators) {
+        for (var creator : providers) {
             var stats = creator.getStats();
             stats.forEach(stat -> defaultStatMap.put(stat.getName(), stat));
         }
@@ -43,13 +43,13 @@ public class StatService {
                 .map(e -> {
                     var stat = defaultStatMap.get(e.getKey());
                     var number = e.getValue() * (stat instanceof PercentageStat ? 100 : 1);
-                    return stat.i18nOf(active, stat.getI18NKey(), Utils.formatNumber(number));
+                    return stat.i18nOf(active, stat.getLocalizedName(), Utils.formatNumber(number));
                 })
                 .collect(Collectors.toList());
     }
 
     public String getLocalizedName(String statName) {
-        return defaultStatMap.get(statName).getI18NKey();
+        return defaultStatMap.get(statName).getLocalizedName();
     }
 
     public Stat getStat(String name, float value) {

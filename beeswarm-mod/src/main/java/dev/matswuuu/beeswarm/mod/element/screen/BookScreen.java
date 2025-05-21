@@ -15,10 +15,6 @@ import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 import gg.cristalix.enginex.sound.Sound;
 import gg.cristalix.enginex.sound.SoundPlayer;
-import gg.cristalix.enginex.element.screen.type.GuiScreen;
-import gg.cristalix.enginex.element.Image;
-import gg.cristalix.enginex.element.button.Button;
-import gg.cristalix.enginex.element.Container;
 
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class BookScreen extends BindGuiScreen<Image> {

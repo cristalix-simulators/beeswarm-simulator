@@ -41,7 +41,7 @@ public class Stat {
                          String negativeColor, String format) {
         value = getFormattedNumber(value);
         val color = getColor(positiveColor, negativeColor);
-        return String.format(countable ? "%s" + format : "%s" + format +    "%%", color, value);
+        return String.format(countable ? "%s" + format : "%s" + format + "%%", color, value);
     }
 
     public String format(float value, String positiveColor, String negativeColor) {

@@ -1,11 +1,7 @@
 package dev.matswuuu.beeswarm.booster.handler;
 
 import dev.matswuuu.beeswarm.booster.Booster;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.util.ModTransfer;
-import ru.cristalix.wada.util.WadaUtil;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;

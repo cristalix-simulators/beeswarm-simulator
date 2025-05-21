@@ -1,13 +1,10 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import dev.matswuuu.beeswarm.NBTKey;
 import dev.matswuuu.beeswarm.entity.mob.AbstractMob;
 import dev.matswuuu.beeswarm.entity.mob.MobType;
-import dev.matswuuu.beeswarm.entity.mob.enemy.reward.ItemReward;
 import dev.matswuuu.beeswarm.reward.Reward;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -16,7 +13,6 @@ import org.bukkit.Location;
 import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 

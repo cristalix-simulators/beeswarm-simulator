@@ -15,7 +15,6 @@ import java.util.Collection;
 import java.util.Map;
 import java.util.stream.Collectors;
 import gg.cristalix.enginex.element.layout.AbstractLayout;
-import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.layout.type.GridLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 

@@ -12,10 +12,8 @@ import gg.cristalix.enginex.math.V3;
 
 import java.util.Map;
 import gg.cristalix.enginex.element.layout.AbstractLayout;
-import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
-import gg.cristalix.enginex.element.Rectangle;
 
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public class CharacteristicLayout extends VerticalLayout {

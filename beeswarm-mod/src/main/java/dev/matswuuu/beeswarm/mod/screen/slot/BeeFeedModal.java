@@ -14,7 +14,6 @@ import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import gg.cristalix.enginex.animation.Animation;
-import gg.cristalix.enginex.element.*;
 import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import gg.cristalix.enginex.event.element.InputTextUpdateEvent;
 import gg.cristalix.enginex.color.palette.ButtonColor;
@@ -24,11 +23,10 @@ import gg.cristalix.enginex.math.V3;
 import gg.cristalix.i18n.I18n;
 
 import java.text.DecimalFormat;
-import gg.cristalix.enginex.element.Text;
+
 import gg.cristalix.enginex.element.button.MaterialButton;
 import gg.cristalix.enginex.element.screen.type.GuiModal;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
-import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.input.Input;
 

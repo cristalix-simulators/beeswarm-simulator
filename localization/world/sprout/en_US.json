@@ -2,7 +2,7 @@
   "beeswarm": {
     "sprout": {
       "can-not-spawn-on-this-field": "§cВы не можете призвать росток на этом поле!",
-      "playerspawned": "§7Игрок §a%s§7 призвал §a%a§a7 на §a%a§7 поле!",
+      "playerspawned": "§7Игрок §a%s§7 призвал §a%a§7 на §a%a§7 поле!",
       "spawned": "§a%a§7 появился на §a%a§7 поле!",
       "hasalreadyspawned": "§cНа этом поле уже есть росток!",
       "commonsprout": {

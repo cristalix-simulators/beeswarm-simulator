@@ -1,6 +1,9 @@
 package dev.matswuuu.beeswarm.booster.service;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.bee.data.Bee;
+import dev.matswuuu.beeswarm.bee.service.BeeService;
 import dev.matswuuu.beeswarm.booster.Booster;
 import dev.matswuuu.beeswarm.booster.event.BoosterStopEvent;
 import dev.matswuuu.beeswarm.booster.event.PlayerBuyBoosterEvent;
@@ -10,19 +13,21 @@ import dev.matswuuu.beeswarm.booster.handler.BoosterHandler;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.util.Topics;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
+import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.SoundUtil;
-import dev.matswuuu.sprukkit.game.player.GamePlayer;
+import dev.matswuuu.sprukkit.util.NumberFormatter;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.apache.kafka.clients.producer.ProducerRecord;
-import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.springframework.kafka.requestreply.ReplyingKafkaTemplate;
 import org.springframework.stereotype.Service;
+import ru.cristalix.core.tab.ITabService;
 import ru.cristalix.wada.Wada;
+import ru.cristalix.wada.util.Color;
 import ru.cristalix.wada.util.ModTransfer;
 import ru.cristalix.wada.util.WadaUtil;
 
@@ -37,16 +42,46 @@ public class BoosterService {
     @Getter
     Map<String, Booster> runningBoosters = new HashMap<>();
     Map<String, UUID> wadaBoosters = new HashMap<>();
+    BeeService beeService;
+    ITabService tabService;
     ReplyingKafkaTemplate<String, Object, Object> kafkaTemplate;
     Set<BoosterHandler> boosterHandlers;
     Wada wada;
 
-    private void thxBuyer(User gamePlayer, Booster booster) {
-
+    private long feedBeesForThx(User gamePlayer, double multiplier) {
+        var bees = gamePlayer.getBees();
+        var totalBond = bees.stream().mapToLong(Bee::getBond).sum();
+        var bond = (long) (totalBond * multiplier);
+        for (var bee : bees) {
+            beeService.feedBee(gamePlayer, bee, bond);
+        }
+        return bond;
     }
 
-    private void thx(User gamePlayer, Booster booster) {
+    private void thxBuyer(User buyer, UUID thankedPlayer) {
+        tabService.getTabView(thankedPlayer).getFormattedComponent(thankedPlayer).thenAccept(component -> {
+            var multiplier = 0.002;
+            var bond = feedBeesForThx(buyer, multiplier);
+            MessageUtil.sendMessage(
+                    buyer,
+                    Color.LIGHT_GREEN,
+                    I18N.BEESWARM_CHAT_BOOSTER_THX_YOU,
+                    component.toLegacyText(), multiplier * 100, NumberFormatter.formatNumber(bond)
+            );
+        });
+    }
 
+    private void thx(User thankedPlayer, UUID buyer) {
+        tabService.getTabView(buyer).getFormattedComponent(buyer).thenAccept(component -> {
+            var multiplier = 0.02;
+            var bond = feedBeesForThx(thankedPlayer, multiplier);
+            MessageUtil.sendMessage(
+                    thankedPlayer,
+                    Color.LIGHT_GREEN,
+                    I18N.BEESWARM_CHAT_BOOSTER_THX_IT,
+                    component.toLegacyText(), (int) (multiplier * 100), NumberFormatter.formatNumber(bond)
+            );
+        });
     }
 
     public void startBooster(Booster booster) {
@@ -60,15 +95,16 @@ public class BoosterService {
                 .thenApply(response -> String.format(I18NPattern.BOOSTER_REPLY_PATTERN, response.value()));
     }
 
-    public void playerThx(GamePlayer gamePlayer) {
+    public void playerThx(User gamePlayer) {
         var event = new PlayerThxBoosterEvent(gamePlayer.getId());
         kafkaTemplate.sendAndReceive(new ProducerRecord<>(Topics.BOOSTER, event)).thenAccept(response -> {
             var e = (PlayerRewardForBoosterThxEvent) response.value();
             var boosters = e.getBoosters();
 
             for (var booster : boosters) {
+                thx(gamePlayer, booster.getBuyer());
                 var buyer = GamePlayerUtil.getGamePlayer(booster.getBuyer());
-                if (buyer != null) thxBuyer(buyer, booster);
+                if (buyer != null) thxBuyer(buyer, gamePlayer.getId());
             }
         });
     }
@@ -120,6 +156,8 @@ public class BoosterService {
     public void extendBooster(Booster booster) {
         var queueId = booster.getQueueId();
         var oldBooster = runningBoosters.put(queueId, booster);
+        if (oldBooster == null) return;
+
         var milliseconds = booster.getEndTime() - oldBooster.getEndTime();
 
         for (var handler : boosterHandlers) {

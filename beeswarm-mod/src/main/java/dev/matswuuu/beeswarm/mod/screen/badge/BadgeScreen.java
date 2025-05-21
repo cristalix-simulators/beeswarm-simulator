@@ -5,14 +5,12 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
-import gg.cristalix.enginex.element.*;
 import gg.cristalix.enginex.element.layout.LayoutPriority;
 import gg.cristalix.enginex.math.V3;
 
 import java.util.ArrayList;
 import java.util.List;
 import gg.cristalix.enginex.element.layout.type.GridLayout;
-import gg.cristalix.enginex.element.button.Button;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BadgeScreen extends BookScreen {

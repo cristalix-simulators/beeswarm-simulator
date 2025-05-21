@@ -101,10 +101,7 @@ public class BeeService {
         }
 
         var bond = isFavorite ? 50L : treat.getBond();
-        increaseBond(bee, (long) (bond * amount * user.getStatMap().getValue(StatName.BOND_TREATS)));
-
-        var beeIndex = user.getBees().indexOf(bee);
-        slotManager.updateSlot(user, beeIndex);
+        feedBee(user, bee, bond * amount);
     }
 
     public void giftBee(User user, Bee oldBee, Bee newBee, boolean gifted) {
@@ -123,10 +120,9 @@ public class BeeService {
             }
         }
 
-        var newBeeIndex = userBees.indexOf(newBee);
         if (gifted && userBees.isGiftedBonusApplied(newBee)) {
             newBee.setGifted(true);
-            slotManager.updateSlot(user, newBeeIndex);
+            slotManager.updateSlot(user, newBee);
             return;
         }
 
@@ -136,11 +132,19 @@ public class BeeService {
         }
 
         newBee.setGifted(gifted);
-        slotManager.updateSlot(user, newBeeIndex);
+        slotManager.updateSlot(user, newBee);
     }
 
     public void increaseBond(Bee bee, long b) {
         bee.setBond(bee.getBond() + b);
+    }
+
+    public void feedBee(User gamePlayer, Bee bee, long bond) {
+        var statMap = gamePlayer.getStatMap();
+        bond = (long) (bond * statMap.getValue(StatName.BOND_TREATS));
+        bee.setBond(bee.getBond() + bond);
+
+        slotManager.updateSlot(gamePlayer, bee);
     }
 
 }

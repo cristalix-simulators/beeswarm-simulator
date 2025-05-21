@@ -1,55 +1,55 @@
 item:
   special:
-    donateBooster:
+    donateboosterer:
       class: "dev.matswuuu.beeswarm.item.booster.BoosterItem"
       list:
-        - name: "white-global-boost"
+        - name: "white-global-booster"
           type: "GLOBAL"
           duration: "pt1h"
           buff: "WHITE_POLLEN"
           value: 2
-        - name: "white-local-boost"
-          type: "GLOBAL"
+        - name: "white-local-booster"
+          type: "LOCAL"
           duration: "pt1h"
           buff: "WHITE_POLLEN"
           value: 1.5
-        - name: "red-global-boost"
+        - name: "red-global-booster"
           type: "GLOBAL"
           duration: "pt1h"
           buff: "RED_POLLEN"
           value: 2
-        - name: "red-local-boost"
-          type: "GLOBAL"
+        - name: "red-local-booster"
+          type: "LOCAL"
           duration: "pt1h"
           buff: "RED_POLLEN"
           value: 1.5
-        - name: "blue-global-boost"
+        - name: "blue-global-booster"
           type: "GLOBAL"
           duration: "pt1h"
           buff: "BLUE_POLLEN"
           value: 2
-        - name: "blue-local-boost"
-          type: "GLOBAL"
+        - name: "blue-local-booster"
+          type: "LOCAL"
           duration: "pt1h"
           buff: "BLUE_POLLEN"
           value: 1.5
-        - name: "luck-global-boost"
+        - name: "luck-global-booster"
           type: "GLOBAL"
           duration: "pt1h"
           buff: "BLUE_POLLEN"
           value: 1
-        - name: "luck-local-boost"
-          type: "GLOBAL"
+        - name: "luck-local-booster"
+          type: "LOCAL"
           duration: "pt1h"
           buff: "BLUE_POLLEN"
           value: 0.7
-        - name: "instant-conversion-global-boost"
+        - name: "instant-conversion-global-booster"
           type: "GLOBAL"
           duration: "pt1h"
           buff: "BLUE_POLLEN"
           value: 0.05
-        - name: "instant-conversion-local-boost"
-          type: "GLOBAL"
+        - name: "instant-conversion-local-booster"
+          type: "LOCAL"
           duration: "pt1h"
           buff: "BLUE_POLLEN"
           value: 0.025

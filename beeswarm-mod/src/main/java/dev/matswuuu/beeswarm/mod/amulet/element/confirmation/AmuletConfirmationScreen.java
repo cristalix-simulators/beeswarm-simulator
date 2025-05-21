@@ -24,12 +24,10 @@ import gg.cristalix.enginex.math.V3;
 
 import java.time.Duration;
 import java.util.List;
-import gg.cristalix.enginex.element.Text;
+
 import gg.cristalix.enginex.element.item.ItemRender;
-import gg.cristalix.enginex.element.screen.type.GuiScreen;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.button.Button;
-import gg.cristalix.enginex.element.Container;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class AmuletConfirmationScreen extends AnimatedGuiScreen<Container> {

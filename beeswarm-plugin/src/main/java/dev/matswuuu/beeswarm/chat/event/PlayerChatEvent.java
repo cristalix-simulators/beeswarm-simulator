@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.chat.event;
 
 import dev.matswuuu.sprukkit.data.MetadataContainer;
 import lombok.*;
-import lombok.experimental.FieldDefaults;
 import lombok.extern.jackson.Jacksonized;
 
 import java.util.Map;

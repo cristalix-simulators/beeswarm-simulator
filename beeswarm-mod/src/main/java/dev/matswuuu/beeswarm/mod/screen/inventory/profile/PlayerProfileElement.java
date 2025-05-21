@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.screen.inventory.profile;
 
 import dev.matswuuu.beeswarm.mod.data.equipment.Equipable;
 import dev.matswuuu.beeswarm.mod.element.event.GamePlayerUpdateEvent;
-import dev.matswuuu.beeswarm.mod.player.data.BeeSwarmGamePlayer;
+import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import dev.xdark.clientapi.entity.EntityPlayer;
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
@@ -16,15 +16,13 @@ import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.util.EntityUtil;
 import gg.cristalix.enginex.math.V3;
-import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.mask.Mask;
 import gg.cristalix.enginex.element.player.PlayerModel;
-import gg.cristalix.enginex.element.Rectangle;
-import gg.cristalix.enginex.element.Container;
 
 import java.util.Collection;
+import java.util.UUID;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PlayerProfileElement extends Container {
@@ -57,20 +55,27 @@ public class PlayerProfileElement extends Container {
                 .addChild(nickText);
 
         val playerEntity = EntityUtil.createFakeEntityPlayer();
-        val playerInfo = Enginex.getClientConnection().getPlayerInfo(Enginex.getPlayer().getUniqueID());
-        if (playerInfo != null) {
-            EntityUtil.updateProperties(playerEntity, playerInfo.getGameProfile());
-        }
-
         val playerModel = new PlayerModel()
                 .setScaleModel(144)
                 .setEntityPlayer(playerEntity)
                 .setCursorFocused(true)
                 .setPos(new V3(0, -28))
                 .setOriginAndAlign(Relative.BOTTOM);
+
+        val player = Enginex.getPlayer();
+        val playerId = player.getUniqueID();
+        val textures = CollectionUtils.<String, String>mapOf(
+                "skinURL", "https://webdata.c7x.dev/textures/skin/" + playerId,
+                "skinDigest", UUID.randomUUID().toString(),
+                "cloakURL", "https://webdata.c7x.dev/textures/cape/" + playerId,
+                "cloakDigest", UUID.randomUUID().toString()
+        );
+
+        val profile = EntityUtil.createFakeGameProfile(textures);
+        EntityUtil.updateProperties(playerEntity, profile);
+
         playerModel.registerEvent(PreTickEvent.class, event -> {
             playerModel.setPersonalization();
-            val player = Enginex.getPlayer();
             setItem(playerEntity, player, EntityEquipmentSlot.HEAD);
             setItem(playerEntity, player, EntityEquipmentSlot.CHEST);
             setItem(playerEntity, player, EntityEquipmentSlot.LEGS);

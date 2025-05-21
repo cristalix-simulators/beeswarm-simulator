@@ -11,12 +11,10 @@ import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.V3;
 
 import java.util.List;
-import gg.cristalix.enginex.element.Text;
+
 import gg.cristalix.enginex.element.scrollview.type.VerticalScrollView;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.layout.type.GridLayout;
-import gg.cristalix.enginex.element.screen.type.GuiScreen;
-import gg.cristalix.enginex.element.Rectangle;
 
 public class AmuletRestorationScreen extends AnimatedGuiScreen<CarvedRectangle> {
 

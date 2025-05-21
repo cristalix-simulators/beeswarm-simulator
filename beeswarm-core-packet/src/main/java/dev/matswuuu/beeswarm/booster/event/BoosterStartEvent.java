@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.booster.event;
 
 import dev.matswuuu.beeswarm.booster.Booster;
 import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

@@ -4,14 +4,9 @@ import dev.matswuuu.beeswarm.booster.Booster;
 import dev.matswuuu.beeswarm.booster.handler.BoosterHandler;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.StatUtil;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
-import ru.cristalix.wada.Wada;
 
 import java.util.Collection;
-import java.util.UUID;
 
 public abstract class StatBoosterHandler implements BoosterHandler {
 
