@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.bear.quest.listener;
+package dev.matswuuu.beeswarm.quest.listener;
 
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserStartQuestEvent;
@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 import java.util.Map;
 
 @Component
-public class RaiseBeeLevelRequirementListener {
+public class GamePlayerStatQuestRaiseBeeLevelEventListener {
 
     @GenericEventHandler
     public void onUserStartQuest(UserStartQuestEvent event) {

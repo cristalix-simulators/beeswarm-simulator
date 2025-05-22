@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.quest.data;
 
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.reward.Reward;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -30,6 +31,18 @@ public class QuestData {
         this.reward = reward;
         this.requirements = requirements;
         this.completedRequirements = new HashMap<>();
+    }
+
+    public String getLocalizedName() {
+        return I18NPattern.QUEST_LOCALIZED_NAME_PATTERN.formatted(name);
+    }
+
+    public String getStartDialogue() {
+        return I18NPattern.QUEST_START_PATTERN.formatted(name);
+    }
+
+    public String getDuringDialogue() {
+        return I18NPattern.QUEST_DURING_PATTERN.formatted(name);
     }
 
     public void complete(QuestRequirement requirement, Map<String, Double> map) {

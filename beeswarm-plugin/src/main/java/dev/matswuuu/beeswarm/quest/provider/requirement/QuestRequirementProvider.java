@@ -12,6 +12,6 @@ public interface QuestRequirementProvider {
     Set<QuestRequirement> getHandleRequirements();
 
     Map<QuestRequirement, Map<String, Long>> getRequirements(
-            User gamePlayer, int hardness, Collection<QuestRequirement> questRequirements);
+            User gamePlayer, int hardness, Set<QuestRequirement> questRequirements);
 
 }

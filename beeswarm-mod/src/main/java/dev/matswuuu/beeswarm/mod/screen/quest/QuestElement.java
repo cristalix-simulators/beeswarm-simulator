@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.quest;
 
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -20,16 +21,17 @@ import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Quest extends AbstractLayout<Quest> {
+public class QuestElement extends AbstractLayout<QuestElement> {
 
-    Map<String, QuestRequirement> requirements;
+    Map<String, QuestRequirementElement> requirements;
     Text nameText;
     GridLayout requirementsLayout;
 
-    public Quest(String localizedName, Collection<QuestRequirement> requirements) {
+    public QuestElement(String questKey, Collection<QuestRequirementElement> requirements) {
         this.requirements = requirements.stream()
-                .collect(Collectors.toMap(QuestRequirement::getKey, v -> v));
+                .collect(Collectors.toMap(QuestRequirementElement::getKey, v -> v));
 
+        val localizedName = String.format(I18NPattern.QUEST_LOCALIZED_NAME_PATTERN, questKey);
         nameText = new Text(localizedName)
                 .setAutoSkip(300)
                 .setScale(1.24)

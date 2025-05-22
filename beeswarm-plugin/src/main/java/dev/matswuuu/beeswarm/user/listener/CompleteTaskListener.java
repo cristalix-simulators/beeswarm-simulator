@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.user.listener;
 
 import dev.matswuuu.beeswarm.badge.service.BadgeManager;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
-import dev.matswuuu.beeswarm.bear.quest.service.BearQuestManager;
+import dev.matswuuu.beeswarm.quest.QuestService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -15,16 +15,16 @@ import org.springframework.stereotype.Component;
 public class CompleteTaskListener {
 
     BadgeManager badgeManager;
-    BearQuestManager bearQuestManager;
+    QuestService questService;
 
     @GenericEventHandler
     public void onUserCompleteTask(UserCompleteTaskEvent event) {
-        var user = event.getGamePlayer();
+        var gamePlayer = event.getGamePlayer();
         var requirement = event.getRequirement();
         var map = event.getMap();
 
-        badgeManager.completeBadges(user, requirement, map);
-        bearQuestManager.completeQuests(user, requirement, map);
+        badgeManager.completeBadges(gamePlayer, requirement, map);
+        questService.completeQuests(gamePlayer, requirement, map);
     }
 
 }

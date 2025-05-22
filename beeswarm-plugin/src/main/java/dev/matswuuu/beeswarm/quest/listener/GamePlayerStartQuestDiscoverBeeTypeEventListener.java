@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.bear.quest.listener;
+package dev.matswuuu.beeswarm.quest.listener;
 
 import dev.matswuuu.beeswarm.event.user.task.quest.UserStartQuestEvent;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 import java.util.Map;
 
 @Component
-public class DiscoverBeeTypeRequirementListener {
+public class GamePlayerStartQuestDiscoverBeeTypeEventListener {
 
     @GenericEventHandler
     public void onUserStartQuest(UserStartQuestEvent event) {

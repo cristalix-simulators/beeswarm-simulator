@@ -1,7 +1,7 @@
 {
   "beeswarm": {
     "chat": {
-      "vip": "\uE36A §6§lVIP\n\uE3FE Купить",
+      "vip": "\uE36A §6§lVIP§r\n\uE3FE Купить",
       "realm": "Подсервер, на котором находится игрок",
 
       "system": {

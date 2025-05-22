@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class OpenQuestScreenCommand {
 
-    @Cooldown(value = 3, id = "quests-screen")
+    @Cooldown(value = 1, id = "quests-screen")
     @CommandHandler
     public void execute(@Sender User sender) {
         var quests = sender.getQuests().getCurrentQuests().values().stream()

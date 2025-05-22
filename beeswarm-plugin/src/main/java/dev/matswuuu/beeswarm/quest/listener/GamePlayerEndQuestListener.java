@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.bear.quest.listener;
+package dev.matswuuu.beeswarm.quest.listener;
 
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserEndQuestEvent;
@@ -7,7 +7,7 @@ import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import org.springframework.stereotype.Component;
 
 @Component
-public class UserEndQuestListener {
+public class GamePlayerEndQuestListener {
 
     @GenericEventHandler
     public void onUserEndQuest(UserEndQuestEvent event) {

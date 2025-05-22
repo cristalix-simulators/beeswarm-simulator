@@ -29,17 +29,15 @@ public class I18NPattern {
     public final String SPROUT_GENITIVE_PATTERN = "beeswarm.sprout.%s.genitive";
 
     public final String QUEST_TEMPLATE_PATTERN = "beeswarm.quest.requirement.%s.template";
-    public final String QUEST_LOCALIZED_NAME_PATTERN = "beeswarm.quest.%s.localizedname";
-    public final String QUEST_START_PATTERN = "beeswarm.quest.%s.start";
-    public final String QUEST_DURING_PATTERN = "beeswarm.quest.%s.during";
-    public final String QUEST_COMPLETION_PATTERN = "beeswarm.quest.%s.completion";
+    public final String QUEST_LOCALIZED_NAME_PATTERN = "beeswarm.quest.giver.%s.localized-name";
+    public final String QUEST_GENITIVE_PATTERN = "beeswarm.quest.giver.%s.genitive";
+    public final String QUEST_START_PATTERN = "beeswarm.quest.giver.%s.start";
+    public final String QUEST_DURING_PATTERN = "beeswarm.quest.giver.%s.during";
 
     public final String BADGE_RANK_TEMPLATE_PATTERN = "beeswarm.badge.%s";
     public final String BADGE_LOCALIZED_NAME_PATTERN = "beeswarm.badges.%s.localized-name";
 
     public final String CERTAIN_EGG_NAME_PATTERN = "certain-egg-%s";
-
-    public final String NPC_NAME_PATTERN = "beeswarm.npc.%s.name";
 
     public final String STRUCTURE_NPC_NAME_PATTERN = "beeswarm.npc.%s-npc.localized-name";
     public final String STRUCTURE_LOCALIZED_NAME_PATTERN = "beeswarm.structure.%s.localized-name";

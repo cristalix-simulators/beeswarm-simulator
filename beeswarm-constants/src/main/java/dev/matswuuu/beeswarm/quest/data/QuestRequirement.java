@@ -1,11 +1,11 @@
 package dev.matswuuu.beeswarm.quest.data;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.val;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -44,22 +44,30 @@ public enum QuestRequirement {
 
     QuestRequirement(Type type) {
         this.type = type;
-        var key = name().toLowerCase().replace("_", "-");
-        this.template = I18NPattern.QUEST_TEMPLATE_PATTERN.formatted(key);
+        val key = name().toLowerCase().replace("_", "-");
+        this.template = String.format(I18NPattern.QUEST_TEMPLATE_PATTERN, key);
     }
 
     private String getLocalizedName(String object) {
         if (object.equals(EMPTY_KEY)) return object;
+        switch (type) {
+            case FIELD:
+            case ITEM:
+            case ABILITY:
+                return String.format(type.getTemplate(), object);
 
-        return switch (type) {
-            case FIELD, ITEM, ABILITY -> type.getTemplate().formatted(object);
-            case MOB -> {
-                object = object.contains("%") ?
-                        object.substring(0, object.length() - 2) : object;
-                yield type.getTemplate().formatted(object);
-            }
-            case OTHER -> object;
-        };
+            case MOB:
+                if (object.contains("%")) {
+                    object = object.substring(0, object.length() - 2);
+                }
+                return String.format(type.getTemplate(), object);
+
+            case OTHER:
+                return object;
+
+            default:
+                throw new IllegalArgumentException("Unknown type: " + type);
+        }
     }
 
     public String applyTemplate(String key, long value) {

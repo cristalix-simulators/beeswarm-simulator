@@ -34,7 +34,7 @@ public class GooQuestRequirementProvider implements QuestRequirementProvider{
 
     @Override
     public Map<QuestRequirement, Map<String, Long>> getRequirements(
-            User gamePlayer, int hardness, Collection<QuestRequirement> questRequirements) {
+            User gamePlayer, int hardness, Set<QuestRequirement> questRequirements) {
         if (gamePlayer.getBees().getAmount() <= BEES_AMOUNT) return Map.of();
 
         var totalHoney = gamePlayer.getLeaderboardData().getOrDefault(LeaderboardKey.TOTAL_HONEY, 0D);

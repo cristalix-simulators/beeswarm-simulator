@@ -1,21 +1,27 @@
 package dev.matswuuu.beeswarm.quest;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserEndQuestEvent;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserStartQuestEvent;
 import dev.matswuuu.beeswarm.quest.configuration.QuestConfiguration;
 import dev.matswuuu.beeswarm.quest.configuration.QuestGiver;
+import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.quest.provider.QuestProvider;
 import dev.matswuuu.beeswarm.reward.RewardService;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.MessageUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.wada.Wada;
+import ru.cristalix.wada.util.Color;
 
+import java.util.Map;
 import java.util.Set;
 
 @Service
@@ -38,7 +44,7 @@ public class QuestService {
         return questProviders.stream()
                 .filter(questProvider -> questProvider.getHandleClass().equals(questGiverClass))
                 .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Unknown quest giver class: " + questGiverClass));
+                .orElseThrow(() -> new IllegalArgumentException("Unknown quest giver class: %s".formatted(questGiverClass)));
     }
 
     public void startQuest(User gamePlayer, String questKey) {
@@ -51,21 +57,26 @@ public class QuestService {
         log.info("{} started new quest '{}'. Requirements: {}, reward: {}",
                 gamePlayer.getId(), questKey, questData.getRequirements(), questData.getReward());
 
-        var questGiverName = questGiver.getLocalizedName();
-//        wada.getDialogModule().dialogBuilder()
-//                .title(questGiverName)
-//                .focused(true)
-//                .addDialog(questData.getStart())
-//                .onAnswer(_ -> {
-//                    MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN,
-//                            I18N.BEESWARM_QUEST_STARTED_NEW_QUEST, questGiverName);
-//                })
-//                .build()
-//                .send(player);
+        var dialogue = wada.getDialogModule().dialogBuilder()
+                .title(questData.getLocalizedName())
+                .focused(true)
+                .addDialog(questData.getStartDialogue())
+                .onAnswer(_ ->
+                    MessageUtil.sendMessage(
+                            gamePlayer,
+                            Color.LIGHT_GREEN,
+                            I18N.BEESWARM_QUEST_STARTED_NEW_QUEST,
+                            I18NPattern.QUEST_GENITIVE_PATTERN.formatted(questKey)
+                    )
+                )
+                .build();
+        dialogue.send(gamePlayer.getPlayer());
     }
 
-    public void endQuest(User gamePlayer, String questKey) {
-        var quest = gamePlayer.getQuests().getCurrentQuest(questKey);
+    public void finishQuest(User gamePlayer, String questKey) {
+        var questMap = gamePlayer.getQuests();
+        questMap.raiseCompletedQuestAmount(questKey);
+        var quest = questMap.getCurrentQuest(questKey);
         quest.setState(QuestState.FINISHED);
 
         var reward = quest.getReward();
@@ -77,18 +88,26 @@ public class QuestService {
         new UserEndQuestEvent(gamePlayer, quest).callEvent();
         log.info("{} ended quest '{}'. Requirements: {}, reward: {}",
                 gamePlayer.getId(), questKey, quest.getRequirements(), reward);
-
-//        rewardService.
     }
 
     public void showQuest(User gamePlayer, String questKey) {
-//        var dialogue = wada.getDialogModule().dialogBuilder()
-//                .title(quest.getLocalizedName())
-//                .focused(true)
-//                .delayBeforeAnswer(0)
-//                .addDialog(quest.getDuring())
-//                .build();
-//        dialogue.send(gamePlayer.getPlayer());
+        var questData = gamePlayer.getQuests().getCurrentQuest(questKey);
+        var dialogue = wada.getDialogModule().dialogBuilder()
+                .title(questData.getLocalizedName())
+                .focused(true)
+                .delayBeforeAnswer(0)
+                .addDialog(questData.getDuringDialogue())
+                .build();
+        dialogue.send(gamePlayer.getPlayer());
+    }
+
+    public void completeQuests(User gamePlayer, QuestRequirement requirement,
+                               Map<String, Double> map) {
+        var completedQuests = gamePlayer.getQuests().completeQuests(requirement, map);
+        for (var quest : completedQuests) {
+            MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN,
+                    I18N.BEESWARM_QUEST_COMPLETE, quest.getLocalizedName());
+        }
     }
 
 }

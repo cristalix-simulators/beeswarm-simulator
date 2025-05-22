@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod.screen.quest;
 
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
 import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
+import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -13,7 +14,7 @@ import gg.cristalix.enginex.element.layout.AbstractLayout;
 import gg.cristalix.enginex.element.carved.ProgressBar;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class QuestRequirement extends AbstractLayout<QuestRequirement> {
+public class QuestRequirementElement extends AbstractLayout<QuestRequirementElement> {
 
     Text requirementText;
     Text completionText;
@@ -23,20 +24,20 @@ public class QuestRequirement extends AbstractLayout<QuestRequirement> {
     String key;
     long required;
 
-    public QuestRequirement(String key, long required, String requirement) {
+    public QuestRequirementElement(QuestRequirement requirement, String key, long required) {
         this.required = required;
         this.key = key;
 
-        requirementText = new Text(requirement);
+        requirementText = new Text(requirement.applyTemplate(key, required));
         requirementText.setAutoSkip(422)
                 .setPos(new V3(14, -54))
-                .setColor(Palette.GREY_DARK.alpha(0.86))
+                .setColor(Palette.GREY_DARK_86)
                 .setOriginAndAlign(Relative.BOTTOM_LEFT)
                 .addFormatter(NumberTextFormatter.numberFormatter(requirementText));
 
         completionText = new Text();
         completionText.setPos(new V3(0, 24))
-                .setColor(Palette.GREY_DARK.alpha(0.86))
+                .setColor(Palette.GREY_DARK_86)
                 .setOriginAndAlign(Relative.BOTTOM_LEFT)
                 .addFormatter(NumberTextFormatter.numberFormatter(completionText));
 

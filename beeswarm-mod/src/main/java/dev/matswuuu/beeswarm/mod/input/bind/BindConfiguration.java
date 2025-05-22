@@ -28,10 +28,9 @@ public class BindConfiguration implements Manager {
     HotBarManager hotBarManager;
     BottomRightManager bottomRightManager;
 
-    @Override
-    public void syncInitialize() {
-        val donateElement = new BottomRightBindElement(1, Keyboard.KEY_I, I18N.BEESWARM_HUD_DONATE);
-        val donateBind = new BottomRightBind() {
+    private BottomRightBind getDonateBind() {
+        val element = new BottomRightBindElement(1, Keyboard.KEY_I, I18N.BEESWARM_HUD_DONATE);
+        return new BottomRightBind() {
             @Override
             public void onPress() {
                 CommandUtils.sendCommand("donate");
@@ -39,12 +38,29 @@ public class BindConfiguration implements Manager {
 
             @Override
             public OverlayBindElement getElement() {
-                return donateElement;
+                return element;
             }
         };
+    }
 
+    private HotBarBind getQuestsBind() {
+        val element = new HotBarBindElement(2, Keyboard.KEY_2, I18N.BEESWARM_BIND_QUESTS_SCREEN, "quests");
+        return new HotBarBind() {
+            @Override
+            public void onPress() {
+                CommandUtils.sendCommand("quests");
+            }
+
+            @Override
+            public OverlayBindElement getElement() {
+                return element;
+            }
+        };
+    }
+
+    private HotBarBind getSprinklerBind() {
         val sprinklerElement = new HotBarBindElement(4, Keyboard.KEY_4, I18N.BEESWARM_BIND_PLACE_SPRINKLER, "sprinkler");
-        val sprinklerBind = new HotBarBind() {
+        return new HotBarBind() {
             @Override
             public void onPress() {
                 CommandUtils.sendCommand("placesprinkler");
@@ -55,9 +71,16 @@ public class BindConfiguration implements Manager {
                 return sprinklerElement;
             }
         };
+    }
 
-        bindManager.register(Arrays.asList(donateBind, sprinklerBind));
-        hotBarManager.register(Arrays.asList(sprinklerBind));
+    @Override
+    public void syncInitialize() {
+        val donateBind = getDonateBind();
+        val questsBind = getQuestsBind();
+        val sprinklerBind = getSprinklerBind();
+
+        bindManager.register(Arrays.asList(donateBind, questsBind, sprinklerBind));
+        hotBarManager.register(Arrays.asList(questsBind, sprinklerBind));
         bottomRightManager.register(Arrays.asList(donateBind));
     }
 

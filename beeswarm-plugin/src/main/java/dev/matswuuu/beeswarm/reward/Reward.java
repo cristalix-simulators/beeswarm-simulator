@@ -3,10 +3,11 @@ package dev.matswuuu.beeswarm.reward;
 import lombok.Builder;
 import lombok.RequiredArgsConstructor;
 import lombok.Value;
+import lombok.extern.jackson.Jacksonized;
 
+@Jacksonized
 @Builder
 @Value
-@RequiredArgsConstructor
 public class Reward {
 
     String name;

@@ -33,7 +33,7 @@ public class BeeTypeQuestRequirementProvider implements QuestRequirementProvider
 
     @Override
     public Map<QuestRequirement, Map<String, Long>> getRequirements(
-            User gamePlayer, int hardness, Collection<QuestRequirement> questRequirements) {
+            User gamePlayer, int hardness, Set<QuestRequirement> questRequirements) {
         var required = (long) Math.min(gamePlayer.getBees().getDiscoveredBees() + 1, getTotalBeeTypes());
         var requirements = Map.of(QuestRequirement.EMPTY_KEY, required);
         return Map.of(QuestRequirement.DISCOVER_BEE_TYPE, requirements);

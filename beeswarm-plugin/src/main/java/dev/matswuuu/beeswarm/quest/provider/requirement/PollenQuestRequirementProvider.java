@@ -27,10 +27,10 @@ public class PollenQuestRequirementProvider implements QuestRequirementProvider 
 
     @Override
     public Map<QuestRequirement, Map<String, Long>> getRequirements(
-            User gamePlayer, int hardness, Collection<QuestRequirement> questRequirements) {
+            User gamePlayer, int hardness, Set<QuestRequirement> questRequirements) {
         var beesAmount = gamePlayer.getBees().getAmount();
         var totalHoney = gamePlayer.getLeaderboardData().getOrDefault(LeaderboardKey.TOTAL_HONEY, 0D);
-        var requirementsAmount = (int) Math.min(beesAmount * hardness / 100D, MAX_REQUIREMENTS);
+        var requirementsAmount = (int) Math.min(Math.ceil(beesAmount * hardness / 100D), MAX_REQUIREMENTS);
         var pollenAmount = (long) Math.ceil(SCALE_FACTOR * totalHoney + MIN_POLLEN);
 
         var requirements = new HashMap<QuestRequirement, Map<String, Long>>(requirementsAmount);

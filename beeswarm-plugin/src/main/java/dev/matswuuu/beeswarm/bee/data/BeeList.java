@@ -39,6 +39,10 @@ public class BeeList extends WrapperList<Bee> {
         return appliedGiftedBonus.contains(bee.getBeeType().name());
     }
 
+    public List<Bee> getNotNullBees() {
+        return stream().filter(Objects::nonNull).toList();
+    }
+
     public List<Bee> getBees(String typeName) {
         return stream()
                 .filter(b -> (b != null) && b.getBeeType().name().equals(typeName))

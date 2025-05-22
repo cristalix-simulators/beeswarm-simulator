@@ -30,7 +30,7 @@ public class PlayerRightClickNpcQuestEventListener
         if (quest == null || quest.getState() == QuestState.FINISHED) {
             questService.startQuest(gamePlayer, questKey);
         } else if (quest.getState() == QuestState.COMPLETED) {
-            questService.endQuest(gamePlayer, questKey);
+            questService.finishQuest(gamePlayer, questKey);
         } else {
             questService.showQuest(gamePlayer, questKey);
         }

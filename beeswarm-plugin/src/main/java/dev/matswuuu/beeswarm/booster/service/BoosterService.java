@@ -49,9 +49,9 @@ public class BoosterService {
     Wada wada;
 
     private long feedBeesForThx(User gamePlayer, double multiplier) {
-        var bees = gamePlayer.getBees();
+        var bees = gamePlayer.getBees().getNotNullBees();
         var totalBond = bees.stream().mapToLong(Bee::getBond).sum();
-        var bond = (long) (totalBond * multiplier);
+        var bond = (long) (totalBond * multiplier) / bees.size();
         for (var bee : bees) {
             beeService.feedBee(gamePlayer, bee, bond);
         }
@@ -66,7 +66,7 @@ public class BoosterService {
                     buyer,
                     Color.LIGHT_GREEN,
                     I18N.BEESWARM_CHAT_BOOSTER_THX_YOU,
-                    component.toLegacyText(), multiplier * 100, NumberFormatter.formatNumber(bond)
+                    component.toLegacyText(), multiplier * 100, "", NumberFormatter.formatNumber(bond)
             );
         });
     }
@@ -79,7 +79,7 @@ public class BoosterService {
                     thankedPlayer,
                     Color.LIGHT_GREEN,
                     I18N.BEESWARM_CHAT_BOOSTER_THX_IT,
-                    component.toLegacyText(), (int) (multiplier * 100), NumberFormatter.formatNumber(bond)
+                    component.toLegacyText(), (int) (multiplier * 100), "", NumberFormatter.formatNumber(bond)
             );
         });
     }
@@ -142,6 +142,7 @@ public class BoosterService {
         var queueId = booster.getQueueId();
         runningBoosters.remove(queueId);
         var wadaBoosterId = wadaBoosters.remove(queueId);
+        if (wadaBoosterId == null) return;
 
         for (var handler : boosterHandlers) {
             if (!handler.match(booster)) continue;

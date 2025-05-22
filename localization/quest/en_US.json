@@ -1,9 +1,8 @@
 {
   "beeswarm": {
     "quest": {
-      "started-new-quest": "§7Вы получили новое задание от \"§a%a§7\". Чтобы узнать подробнее, нажмите [§a%s§7]",
+      "started-new-quest": "§7Вы получили новое задание от \"§a%a§7\". Для подробностей откройте меню заданий",
       "complete": "§aВы завершили задание \"§6%a§a\"",
-      "no-quests-available": "На данный момент у меня нет доступных заданий. Возможно, они появятся позже...",
       "name": "%a - %a",
       "requirement": {
         "collect-any-pollen-from-field": {
@@ -74,6 +73,43 @@
       "screen": {
         "done": "Завершено",
         "no-active": "Здесь пока нет активных заданий"
+      },
+      "giver": {
+        "black-bear": {
+          "localized-name": "Черный медведь",
+          "genitive": "Черного медведя",
+          "start": "",
+          "during": ""
+        },
+        "brown-bear": {
+          "localized-name": "Коричневый медведь",
+          "genitive": "Коричневого медведя",
+          "start": "",
+          "during": ""
+        },
+        "mother-bear": {
+          "localized-name": "Мама-медведица",
+          "genitive": "Мамы-медведицы",
+          "start": "",
+          "during": ""
+        },
+        "panda-bear": {
+          "localized-name": "Панда-медведь",
+          "genitive": "Панды-медведя",
+          "start": "",
+          "during": ""
+        },
+        "science-bear": {
+          "localized-name": "Медведь-ученый",
+          "genitive": "Медведя-ученого",
+          "start": "",
+          "during": ""
+        },
+        "polar-bear": {
+          "localized-name": "Полярный медведь",
+          "start": "",
+          "during": ""
+        }
       }
     }
   }

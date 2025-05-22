@@ -1,0 +1,24 @@
+{
+  "beeswarm": {
+    "bear": {
+      "blackbear": {
+        "world-localized-name": "Чёрный медведь\n¨498ae9<Квестовик>"
+      },
+      "brownbear": {
+        "world-localized-name": "Коричневый медведь\n¨498ae9<Квестовик>"
+      },
+      "motherbear": {
+        "world-localized-name": "Мама-медведица\n¨498ae9<Квестовик>"
+      },
+      "pandabear": {
+        "world-localized-name": "Панда-медведь\n¨498ae9<Квестовик>"
+      },
+      "sciencebear": {
+        "world-localized-name": "Медведь-ученый\n¨498ae9<Квестовик>"
+      },
+      "polarbear": {
+        "world-localized-name": "Полярный медведь\n¨498ae9<Квестовик>"
+      }
+    }
+  }
+}

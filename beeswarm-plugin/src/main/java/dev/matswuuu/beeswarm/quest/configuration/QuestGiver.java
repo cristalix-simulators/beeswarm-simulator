@@ -18,8 +18,5 @@ public abstract class QuestGiver {
 
     String questKey;
 
-    public String getLocalizedName() {
-        return "";
-    }
 
 }

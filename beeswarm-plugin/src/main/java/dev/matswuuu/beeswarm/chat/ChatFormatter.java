@@ -13,7 +13,7 @@ public interface ChatFormatter {
         var realmId = (int) metadata.get(ChatConstant.REALM);
         return new ComponentBuilder(new TextComponent(" §8[#%s]".formatted(realmId)))
                 .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
-                        new BaseComponent[]{new TextComponent(I18N.BEESWARM_CHAT_REALM)}))
+                        new BaseComponent[]{new TranslatableComponent(I18N.BEESWARM_CHAT_REALM)}))
                 .event(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/realm " + realmId))
                 .create();
     };
@@ -24,7 +24,7 @@ public interface ChatFormatter {
         } else {
             return new ComponentBuilder(new TextComponent("\uE36A "))
                     .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
-                            new BaseComponent[]{new TextComponent(I18N.BEESWARM_CHAT_VIP)}))
+                            new BaseComponent[]{new TranslatableComponent(I18N.BEESWARM_CHAT_VIP)}))
                     .event(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/donate"))
                     .create();
         }

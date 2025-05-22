@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.quest.provider;
 
+import com.google.common.collect.Sets;
 import dev.matswuuu.beeswarm.quest.configuration.DefaultQuestGiver;
 import dev.matswuuu.beeswarm.quest.configuration.QuestGiver;
 import dev.matswuuu.beeswarm.quest.data.QuestData;
@@ -19,6 +20,7 @@ import java.util.*;
 public class DefaultQuestProvider implements QuestProvider<DefaultQuestGiver> {
 
     private static final int HARDNESS_FACTOR = 8;
+    private static final int MAX_REQUIREMENTS = 8;
 
     Set<QuestRequirementProvider> requirementsProviders;
 
@@ -33,18 +35,18 @@ public class DefaultQuestProvider implements QuestProvider<DefaultQuestGiver> {
         var completedQuests = gamePlayer.getQuests().getCompletedQuestsAmount(questKey);
         var questProperties = questGiver.getQuests().floorEntry(completedQuests).getValue();
 
-        var hardness = completedQuests / HARDNESS_FACTOR;
-        var questRequirements = new ArrayList<>(questProperties.possibleRequirements());
-        Collections.shuffle(questRequirements);
+        var hardness = Math.max(1, completedQuests / HARDNESS_FACTOR);
+        var questRequirements = questProperties.possibleRequirements();
         var totalRequirements = new HashMap<QuestRequirement, Map<String, Long>>();
 
         for (var requirementsProvider : requirementsProviders) {
             var handleRequirements = requirementsProvider.getHandleRequirements();
-            if (!Collections.disjoint(questRequirements, handleRequirements)) continue;
+            if (Collections.disjoint(questRequirements, handleRequirements)) continue;
+            var intersection = Sets.intersection(questRequirements, handleRequirements);
 
-            var requirements = requirementsProvider.getRequirements(gamePlayer, hardness, questRequirements);
-            if (totalRequirements.size() == 8) break;
-            if (totalRequirements.size() + requirements.size() >= 8) break;
+            var requirements = requirementsProvider.getRequirements(gamePlayer, hardness, intersection);
+            if (totalRequirements.size() == MAX_REQUIREMENTS) break;
+            if (totalRequirements.size() + requirements.size() >= MAX_REQUIREMENTS) break;
             totalRequirements.putAll(requirements);
         }
 

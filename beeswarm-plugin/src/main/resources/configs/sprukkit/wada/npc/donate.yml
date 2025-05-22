@@ -5,7 +5,7 @@ sprukkit:
         - key: "donate-npc"
           pointLocation: "donate-npc"
           name: "beeswarm.npc.donate-npc.localized-name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/textures/npc/donate-npc.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/textures/npc/donate-npc.png"
           lookAtPlayer: true
           metadata:
             donate-screen: true

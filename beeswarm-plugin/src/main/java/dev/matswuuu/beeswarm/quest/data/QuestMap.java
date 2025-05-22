@@ -21,12 +21,12 @@ public class QuestMap {
         return currentQuests.get(questName);
     }
 
-    public int getCompletedQuestsAmount(String bearName) {
-        return completedQuests.getOrDefault(bearName, 0);
+    public int getCompletedQuestsAmount(String questKey) {
+        return completedQuests.getOrDefault(questKey, 0);
     }
 
-    public void raiseCompletedQuestAmount(String bearName) {
-        completedQuests.compute(bearName, (_, v) -> v == null ? 1 : v + 1);
+    public void raiseCompletedQuestAmount(String questKey) {
+        completedQuests.merge(questKey, 1, Integer::sum);
     }
 
     /**

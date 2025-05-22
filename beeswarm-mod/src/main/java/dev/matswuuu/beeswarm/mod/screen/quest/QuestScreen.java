@@ -21,11 +21,11 @@ import gg.cristalix.enginex.element.layout.type.GridLayout;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class QuestScreen extends BookScreen {
 
-    List<List<Quest>> quests = new ArrayList<>();
+    List<List<QuestElement>> quests = new ArrayList<>();
     GridLayout layout;
     Text noQuestsText;
 
-    public QuestScreen(int key, Collection<Quest> quests) {
+    public QuestScreen(int key, Collection<QuestElement> quests) {
         super(key);
 
         layout = new GridLayout(LayoutPriority.HORIZONTAL, 1, 2, 120)
@@ -67,7 +67,7 @@ public class QuestScreen extends BookScreen {
         layout.clearChildren();
     }
 
-    private void addQuest(Quest quest) {
+    private void addQuest(QuestElement quest) {
         if (quests.isEmpty()) quests.add(new ArrayList<>());
 
         var list = quests.get(quests.size() - 1);

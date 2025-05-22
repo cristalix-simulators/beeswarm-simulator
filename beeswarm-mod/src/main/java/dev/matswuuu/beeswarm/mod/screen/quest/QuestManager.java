@@ -27,11 +27,11 @@ public class QuestManager implements Manager, HotBarBind {
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerCollectionChannel(
                 MessageChannel.QUEST_SCREEN_OPEN,
-                Quest.class, this::openScreen
+                QuestElement.class, this::openScreen
         );
     }
 
-    private void openScreen(Collection<Quest> quests) {
+    private void openScreen(Collection<QuestElement> quests) {
         new QuestScreen(getKey(), quests).open();
     }
 

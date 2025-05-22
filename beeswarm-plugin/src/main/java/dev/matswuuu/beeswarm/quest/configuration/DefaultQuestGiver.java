@@ -17,7 +17,7 @@ import java.util.*;
 public class DefaultQuestGiver extends QuestGiver {
 
     /**
-     * key - номер задания
+     * Key - номер задания
      */
     NavigableMap<Integer, QuestProperties> quests;
 
