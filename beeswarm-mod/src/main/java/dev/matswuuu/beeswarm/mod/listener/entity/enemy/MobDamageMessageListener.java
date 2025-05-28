@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.mod.listener.entity.enemy;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.element.text.MobDamageText;
-import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
+import dev.matswuuu.beeswarm.mod.settings.SettingsService;
 import dev.matswuuu.beeswarm.mod.bee.BeeService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;

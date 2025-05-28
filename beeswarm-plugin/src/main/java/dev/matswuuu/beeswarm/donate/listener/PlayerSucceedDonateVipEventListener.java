@@ -35,11 +35,9 @@ public class PlayerSucceedDonateVipEventListener
         gamePlayer.setVipUntil(vipUntil + duration);
 
         var playerId = gamePlayer.getId();
-        tabService.getTabView(playerId).getFormattedComponent(playerId).thenAccept(component -> {
-            var legacy = component.toLegacyText();
-            MessageUtil.sendAll(Color.LIGHT_ORANGE, I18N.BEESWARM_CHAT_MESSAGE_BECAME_VIP, legacy);
-            I18n.broadcastTranslatableMessage(I18N.BEESWARM_CHAT_MESSAGE_BECAME_VIP, legacy);
-        });
+        tabService.getTabView(playerId).getFormattedComponent(playerId).thenAccept(component ->
+                MessageUtil.sendAll(Color.LIGHT_ORANGE, I18N.BEESWARM_CHAT_MESSAGE_BECAME_VIP, component.toLegacyText())
+        );
     }
 
 }

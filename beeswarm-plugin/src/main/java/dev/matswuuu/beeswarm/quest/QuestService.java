@@ -105,8 +105,12 @@ public class QuestService {
                                Map<String, Double> map) {
         var completedQuests = gamePlayer.getQuests().completeQuests(requirement, map);
         for (var quest : completedQuests) {
-            MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN,
-                    I18N.BEESWARM_QUEST_COMPLETE, quest.getLocalizedName());
+            MessageUtil.sendMessage(
+                    gamePlayer,
+                    Color.LIGHT_GREEN,
+                    I18N.BEESWARM_QUEST_COMPLETE,
+                    I18NPattern.QUEST_GENITIVE_PATTERN.formatted(quest.getName())
+            );
         }
     }
 

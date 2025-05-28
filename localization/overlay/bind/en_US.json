@@ -1,12 +1,11 @@
 {
   "beeswarm": {
     "bind": {
-      "ungrab-cursor": "Ungrab cursor",
-      "world-screen": "Location menu",
-      "inventory-screen": "Game inventory",
-      "quests-screen": "Quests menu",
-      "badges-screen": "Achievements menu",
-      "place-sprinkler": "Place sprinkler"
+      "world-screen": "Меню локаций",
+      "inventory-screen": "Игровой инвентарь",
+      "quests-screen": "Меню заданий",
+      "badges-screen": "Меню достижений",
+      "place-sprinkler": "Установить разбрызгиватель"
     }
   }
 }

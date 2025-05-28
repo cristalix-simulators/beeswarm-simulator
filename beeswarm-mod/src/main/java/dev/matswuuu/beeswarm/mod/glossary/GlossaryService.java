@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.glossary;
 
+import dev.matswuuu.beeswarm.Binds;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.BottomRightBindElement;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
@@ -39,6 +40,11 @@ public class GlossaryService implements Manager, BottomRightBind {
         for (val provider : beanInjector.getAll(GlossaryPageProvider.class)) {
             addPage(provider.getPage());
         }
+    }
+
+    @Override
+    public String getId() {
+        return Binds.OPEN_GLOSSARY;
     }
 
     @Override

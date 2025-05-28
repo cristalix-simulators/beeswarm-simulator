@@ -8,13 +8,13 @@ import java.util.Map;
 @UtilityClass
 public class Binds {
 
-    private static final Map<String, Integer> DEFAULT_BINDS = new HashMap<>();
+    public static final String OPEN_INVENTORY = "open-inventory";
+    public static final String OPEN_WORLDS = "open-worlds";
+    public static final String OPEN_QUESTS = "open-quests";
+    public static final String OPEN_BADGES = "open-badges";
+    public static final String PLACE_SPRINKLER = "place-sprinkler";
 
-    public static final String OPEN_QUESTS = registerBind("open-quests", 0x03); // 2
-
-    public String registerBind(String id, int defaultKey) {
-        DEFAULT_BINDS.put(id, defaultKey);
-        return id;
-    }
+    public static final String OPEN_DONATE = "open-donate";
+    public static final String OPEN_GLOSSARY = "open-glossary";
 
 }

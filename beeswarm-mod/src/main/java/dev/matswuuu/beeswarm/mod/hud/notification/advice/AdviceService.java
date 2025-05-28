@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.mod.hud.notification.advice;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.hud.notification.service.NotificationService;
-import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
 import dev.matswuuu.beeswarm.mod.utils.RandomUtils;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -22,7 +21,6 @@ public class AdviceService implements Manager {
 
     private static final int TOTAL = 0;
 
-    SettingsService settingsService;
     NotificationService notificationService;
 
     private void sendAdvice() {
@@ -35,7 +33,7 @@ public class AdviceService implements Manager {
     @Override
     public void initialize() {
         Enginex.getTimerManager().every(TimeUnit.MINUTES.toSeconds(3), self -> {
-            if (settingsService.getBoolean("enable-advices")) sendAdvice();
+            sendAdvice();
         });
     }
 

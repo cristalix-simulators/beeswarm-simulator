@@ -2,6 +2,7 @@ sprukkit:
   wada:
     menu:
       donate:
+        enabled: true
         settings:
           currencies:
             - key: "donate"
@@ -243,7 +244,7 @@ sprukkit:
             - name: "beeswarm.donate.menu.category.booster.localized-name"
               items:
                 - key: "white-global-booster"
-                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/white-booster.png"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/white-global-booster.png"
                   name: "beeswarm.donate.menu.item.white-global-booster"
                   description: "beeswarm.invoice.booster.white-global-booster"
                   discount: "${sprukkit.global-discount:0}"
@@ -261,7 +262,7 @@ sprukkit:
                       - 3
                       - 5
                 - key: "red-global-booster"
-                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/red-booster.png"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/red-global-booster.png"
                   name: "beeswarm.donate.menu.item.red-global-booster"
                   description: "beeswarm.invoice.booster.red-global-booster"
                   discount: "${sprukkit.global-discount:0}"
@@ -279,7 +280,7 @@ sprukkit:
                       - 3
                       - 5
                 - key: "blue-global-booster"
-                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/blue-booster.png"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/blue-global-booster.png"
                   name: "beeswarm.donate.menu.item.blue-global-booster"
                   description: "beeswarm.invoice.booster.blue-global-booster"
                   discount: "${sprukkit.global-discount:0}"
@@ -297,7 +298,7 @@ sprukkit:
                       - 3
                       - 5
                 - key: "luck-global-booster"
-                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/luck-booster.png"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/luck-global-booster.png"
                   name: "beeswarm.donate.menu.item.luck-global-booster"
                   description: "beeswarm.invoice.booster.luck-global-booster"
                   discount: "${sprukkit.global-discount:0}"
@@ -315,7 +316,7 @@ sprukkit:
                       - 3
                       - 5
                 - key: "instant-conversion-global-booster"
-                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/instant-conversion-booster.png"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/instant-conversion-global-booster.png"
                   name: "beeswarm.donate.menu.item.instant-conversion-global-booster"
                   description: "beeswarm.invoice.booster.instant-conversion-global-booster"
                   discount: "${sprukkit.global-discount:0}"
@@ -333,7 +334,7 @@ sprukkit:
                       - 3
                       - 5
                 - key: "white-local-booster"
-                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/white-booster.png"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/white-local-booster.png"
                   name: "beeswarm.donate.menu.item.white-local-booster"
                   description: "beeswarm.invoice.booster.white-local-booster"
                   discount: "${sprukkit.global-discount:0}"
@@ -351,7 +352,7 @@ sprukkit:
                       - 3
                       - 5
                 - key: "red-local-booster"
-                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/red-booster.png"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/red-local-booster.png"
                   name: "beeswarm.donate.menu.item.red-local-booster"
                   description: "beeswarm.invoice.booster.red-local-booster"
                   discount: "${sprukkit.global-discount:0}"
@@ -369,7 +370,7 @@ sprukkit:
                       - 3
                       - 5
                 - key: "blue-local-booster"
-                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/blue-booster.png"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/blue-local-booster.png"
                   name: "beeswarm.donate.menu.item.blue-local-booster"
                   description: "beeswarm.invoice.booster.blue-local-booster"
                   discount: "${sprukkit.global-discount:0}"
@@ -387,7 +388,7 @@ sprukkit:
                       - 3
                       - 5
                 - key: "luck-local-booster"
-                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/luck-booster.png"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/luck-local-booster.png"
                   name: "beeswarm.donate.menu.item.luck-local-booster"
                   description: "beeswarm.invoice.booster.luck-local-booster"
                   discount: "${sprukkit.global-discount:0}"
@@ -405,7 +406,7 @@ sprukkit:
                       - 3
                       - 5
                 - key: "instant-conversion-local-booster"
-                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/instant-conversion-booster.png"
+                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/item/booster/instant-conversion-local-booster.png"
                   name: "beeswarm.donate.menu.item.instant-conversion-local-booster"
                   description: "beeswarm.invoice.booster.instant-conversion-local-booster"
                   discount: "${sprukkit.global-discount:0}"

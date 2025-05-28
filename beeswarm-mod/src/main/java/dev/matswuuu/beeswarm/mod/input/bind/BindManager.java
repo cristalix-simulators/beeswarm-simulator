@@ -20,7 +20,7 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BindManager implements Manager {
 
-    Collection<Bind> binds = new HashSet<>();
+    Map<String, Bind> binds = new HashMap<>();
     Map<String, Integer> cache = new HashMap<>();
 
     private void registerAllBinds() {
@@ -30,7 +30,7 @@ public class BindManager implements Manager {
     }
 
     private void pressBind(int key) {
-        binds.stream()
+        binds.values().stream()
                 .filter(v -> getKey(v) == key)
                 .findFirst()
                 .ifPresent(bind ->
@@ -40,7 +40,7 @@ public class BindManager implements Manager {
 
     private void updateBinds() {
         var requireUpdate = false;
-        for (val bind : binds) {
+        for (val bind : binds.values()) {
             val key = getKey(bind);
             val description = bind.getDescription();
 
@@ -54,6 +54,10 @@ public class BindManager implements Manager {
         if (requireUpdate) {
             ModTransferManager.get().send(MessageChannel.PLAYER_BINDS_UPDATE, cache);
         }
+    }
+
+    public Bind getBind(String id) {
+        return binds.get(id);
     }
 
     public int getKey(Bind bind) {
@@ -80,7 +84,7 @@ public class BindManager implements Manager {
     public void register(Collection<? extends Bind> binds) {
         val settingsManager = Enginex.getClientApi().settingsManager();
         for (val bind : binds) {
-            this.binds.add(bind);
+            this.binds.put(bind.getId(), bind);
             if (settingsManager.getBindingByName(bind.getDescription()) == null) {
                 settingsManager.registerBinding(bind.buildKeyBinding());
             }

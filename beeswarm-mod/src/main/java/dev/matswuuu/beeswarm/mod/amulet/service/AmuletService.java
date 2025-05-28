@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
 import dev.matswuuu.beeswarm.mod.screen.inventory.profile.PlayerProfileElement;
+import dev.matswuuu.beeswarm.mod.settings.option.SettingsOption;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -34,7 +35,7 @@ public class AmuletService implements Manager {
     public void registerEvents(EventManager eventManager) {
         eventManager.registerEventHandler(SettingsOptionValueChangedEvent.class, event -> {
             val option = event.getOption();
-            if (!option.getKey().equals("hide-amulets")) return;
+            if (!option.getName().equals(SettingsOption.HIDE_AMULETS)) return;
 
             hide = option.getValue().getAsBoolean();
             if (hide) amulets.values().forEach(a -> a.getEntity().teleport(0, 0, 0));

@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.donate.listener;
 
-import dev.matswuuu.beeswarm.command.screen.OpenDonateScreenCommand;
 import dev.matswuuu.sprukkit.event.wada.npc.interaction.PlayerRightClickNpcEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.wada.menu.donate.commad.DonateMenuCommand;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -13,12 +13,12 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class PlayerRightClickNpcDonateEventListener {
 
-    OpenDonateScreenCommand donateCommand;
+    DonateMenuCommand donateMenuCommand;
 
     @GenericEventHandler
     public void onEvent(PlayerRightClickNpcEvent event) {
         if (event.getNpc().hasMetadata("donate-screen")) {
-            donateCommand.execute(event.getPlayer());
+            donateMenuCommand.execute(event.getPlayer());
         }
     }
 

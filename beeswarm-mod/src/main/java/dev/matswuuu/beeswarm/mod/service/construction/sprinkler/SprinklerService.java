@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
 import dev.matswuuu.beeswarm.mod.service.world.WorldService;
 
+import dev.matswuuu.beeswarm.mod.settings.option.SettingsOption;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -43,8 +44,10 @@ public class SprinklerService implements Manager {
     public void registerEvents(EventManager eventManager) {
         eventManager.registerEventHandler(SettingsOptionValueChangedEvent.class, event -> {
             val option = event.getOption();
-            if (option.getKey().equals("sprinkler-particles"))
-                particles = option.getValue().getAsInt();
+            if (option.getName().equals(SettingsOption.SPRINKLER_PARTICLES)) {
+                val index = option.getValue().getAsInt();
+                particles = SettingsOption.getParticlesAmount(140, index);
+            }
         });
     }
 

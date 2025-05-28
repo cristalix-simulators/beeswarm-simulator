@@ -1,0 +1,6 @@
+beeswarm:
+  quest:
+    giver:
+      - questKey: "black-bear"
+        type: "sequenced"
+        quests:

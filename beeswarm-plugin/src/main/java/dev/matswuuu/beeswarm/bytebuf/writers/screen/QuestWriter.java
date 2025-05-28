@@ -9,6 +9,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 
+import java.util.Map;
+
 @Component
 public class QuestWriter implements ByteBufWriter<QuestData> {
 
@@ -29,21 +31,17 @@ public class QuestWriter implements ByteBufWriter<QuestData> {
             for (var e2 : e.getValue().entrySet()) {
                 var requirement = e.getKey();
                 var key = e2.getKey();
-                var value = e2.getValue();
-
-                byteBuf.writeInt(requirement.)
-
-                byteBuf.writeString(requirement + key)
-                        .writeLong(value)
-                        .writeString(requirement.applyTemplate(key, value));
-
+                var required = e2.getValue();
                 var completed = 0D;
                 if (completedRequirements.containsKey(requirement) &&
                         completedRequirements.get(requirement).containsKey(key)) {
                     completed = completedRequirements.get(requirement).get(key);
                 }
 
-                byteBuf.writeDouble(completed);
+                byteBuf.writeInt(requirement.ordinal())
+                        .writeString(key)
+                        .writeLong(required)
+                        .writeDouble(completed);
             }
         }
     }

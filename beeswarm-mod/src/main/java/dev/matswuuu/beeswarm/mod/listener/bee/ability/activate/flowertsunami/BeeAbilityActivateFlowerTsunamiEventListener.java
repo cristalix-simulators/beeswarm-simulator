@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.listener.bee.ability.activate.flowertsunami;
 
 import dev.matswuuu.beeswarm.mod.event.bee.ability.BeeAbilityActivateEvent;
-import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
+import dev.matswuuu.beeswarm.mod.settings.SettingsService;
 import dev.matswuuu.beeswarm.mod.bee.ability.FlowerTsunamiAbilityService;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;

@@ -9,7 +9,9 @@ import lombok.experimental.SuperBuilder;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
 @JsonSubTypes({
-        @JsonSubTypes.Type(value = DefaultQuestGiver.class, name = "default")
+        @JsonSubTypes.Type(value = DefaultQuestGiver.class, name = "default"),
+        @JsonSubTypes.Type(value = SequencedQuestGiver.class, name = "sequenced"),
+        @JsonSubTypes.Type(value = RandomQuestGiver.class, name = "random")
 })
 @SuperBuilder
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -17,6 +19,5 @@ import lombok.experimental.SuperBuilder;
 public abstract class QuestGiver {
 
     String questKey;
-
 
 }

@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.badge;
 
+import dev.matswuuu.beeswarm.Binds;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.mod.input.bind.overlay.hotbar.HotBarBind;
@@ -62,6 +63,11 @@ public class BadgeManager implements Manager, HotBarBind {
         }
 
         screen.open();
+    }
+
+    @Override
+    public String getId() {
+        return Binds.OPEN_BADGES;
     }
 
     @Override

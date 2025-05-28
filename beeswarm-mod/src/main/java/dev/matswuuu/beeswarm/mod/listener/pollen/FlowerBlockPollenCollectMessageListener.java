@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.mod.listener.pollen;
 import com.google.common.collect.Lists;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.element.text.ScalingText;
-import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
+import dev.matswuuu.beeswarm.mod.settings.SettingsService;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import dev.matswuuu.beeswarm.mod.utils.RandomUtils;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;

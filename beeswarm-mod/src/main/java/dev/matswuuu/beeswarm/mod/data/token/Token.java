@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.data.token;
 
-import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
+import dev.matswuuu.beeswarm.mod.settings.SettingsService;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.xdark.clientapi.entity.EntityPlayer;
 import lombok.*;

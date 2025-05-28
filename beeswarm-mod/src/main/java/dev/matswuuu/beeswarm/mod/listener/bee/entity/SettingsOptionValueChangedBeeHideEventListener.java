@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.mod.listener.bee.entity;
 import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
 import dev.matswuuu.beeswarm.mod.bee.BeeService;
 
+import dev.matswuuu.beeswarm.mod.settings.option.SettingsOption;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventListener;
 import lombok.AccessLevel;
@@ -16,8 +17,6 @@ import lombok.val;
 @SuppressWarnings("rawtypes")
 public class SettingsOptionValueChangedBeeHideEventListener implements EventListener<SettingsOptionValueChangedEvent> {
 
-    private static final String SETTINGS_KEY = "hide-bees";
-
     BeeService beeService;
 
     @Override
@@ -28,7 +27,7 @@ public class SettingsOptionValueChangedBeeHideEventListener implements EventList
     @Override
     public void onEvent(SettingsOptionValueChangedEvent event) {
         val option = event.getOption();
-        if (!option.getKey().equals(SETTINGS_KEY)) return;
+        if (!option.getName().equals(SettingsOption.HIDE_BEES)) return;
 
         val hide = option.getValue().getAsBoolean();
         for (val bee : beeService.getBees()) {

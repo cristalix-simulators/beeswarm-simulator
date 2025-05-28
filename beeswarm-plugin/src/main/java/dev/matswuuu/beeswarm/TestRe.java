@@ -7,6 +7,7 @@ import dev.matswuuu.sprukkit.command.annotations.validation.DefaultValue;
 import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.command.tabcompleter.impl.PlayerCompleterHandler;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.wada.WadaAddons;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -19,6 +20,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+import ru.cristalix.wada.Wada;
 
 import java.util.concurrent.TimeUnit;
 

@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChange
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
 import dev.matswuuu.beeswarm.mod.service.world.WorldService;
 
+import dev.matswuuu.beeswarm.mod.settings.option.SettingsOption;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -86,9 +87,10 @@ public class FieldBoostService implements Manager {
 
     private void onSettingsOptionValueChanged(SettingsOptionValueChangedEvent<?> event) {
         val option = event.getOption();
-        if (!option.getKey().equals("field-boost-particles")) return;
+        if (!option.getName().equals(SettingsOption.FIELD_BOOST_PARTICLES)) return;
 
-        particles = option.getValue().getAsInt();
+        val index = option.getValue().getAsInt();
+        particles = SettingsOption.getParticlesAmount(40, index);
 
         for (val v : active.values())
             for (val v2 : v.values())

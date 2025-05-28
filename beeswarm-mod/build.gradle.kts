@@ -38,7 +38,7 @@ dependencies {
     implementation(libs.sprukkit.mod)
     implementation(libs.sprukkit.mod.addons)
 
-    implementation("gg.cristalix:enginex:5.0.0")
+    implementation("gg.cristalix:enginex:5.0.1")
 }
 
 tasks {

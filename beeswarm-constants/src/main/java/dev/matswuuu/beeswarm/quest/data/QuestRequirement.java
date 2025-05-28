@@ -48,7 +48,7 @@ public enum QuestRequirement {
         this.template = String.format(I18NPattern.QUEST_TEMPLATE_PATTERN, key);
     }
 
-    private String getLocalizedName(String object) {
+    public String getLocalizedName(String object) {
         if (object.equals(EMPTY_KEY)) return object;
         switch (type) {
             case FIELD:
@@ -68,13 +68,6 @@ public enum QuestRequirement {
             default:
                 throw new IllegalArgumentException("Unknown type: " + type);
         }
-    }
-
-    public String applyTemplate(String key, long value) {
-        var localizedName = getLocalizedName(key);
-        var template = this == RAISE_BEE_LEVEL ?
-                this.template + (value == 1 ? 1 : 2) : this.template;
-        return I18n.of(template, value, localizedName);
     }
 
     @Getter

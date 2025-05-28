@@ -111,28 +111,53 @@
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "white-boost",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/item/booster/white-boost.png"
+    "location": "blue-global-booster",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/item/booster/blue-global-booster.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "luck-boost",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/item/booster/luck-boost.png"
+    "location": "instant-conversion-local-booster",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/item/booster/instant-conversion-local-booster.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "red-boost",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/item/booster/red-boost.png"
+    "location": "white-global-booster",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/item/booster/white-global-booster.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "blue-boost",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/item/booster/blue-boost.png"
+    "location": "red-local-booster",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/item/booster/red-local-booster.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "instant-conversion-boost",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/item/booster/instant-conversion-boost.png"
+    "location": "instant-conversion-global-booster",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/item/booster/instant-conversion-global-booster.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "red-global-booster",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/item/booster/red-global-booster.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "luck-local-booster",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/item/booster/luck-local-booster.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "white-local-booster",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/item/booster/white-local-booster.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "blue-local-booster",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/item/booster/blue-local-booster.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "luck-global-booster",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/item/booster/luck-global-booster.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
@@ -1543,6 +1568,11 @@
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "honey",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/donate/honey.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "settings",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/gui/settings.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",

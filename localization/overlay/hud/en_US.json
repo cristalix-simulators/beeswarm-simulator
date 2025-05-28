@@ -1,9 +1,9 @@
 {
   "beeswarm": {
     "hud": {
-      "settings": "Settings",
-      "donate": "Donation store",
-      "glossary": "Glossary"
+      "settings": "Настройки",
+      "donate": "Донат меню",
+      "glossary": "Глоссарий"
     }
   }
 }

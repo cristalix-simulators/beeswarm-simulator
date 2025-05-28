@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.world;
 
+import dev.matswuuu.beeswarm.Binds;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.mod.input.bind.overlay.hotbar.HotBarBind;
@@ -58,6 +59,11 @@ public class WorldScreenManager implements Manager, HotBarBind {
         for (int i = 0; i < states.size(); i++)
             worldScreen.addWorld(states.get(i), names.get(i),
                     localizedNames.get(i), descriptionNames.get(i));
+    }
+
+    @Override
+    public String getId() {
+        return Binds.OPEN_WORLDS;
     }
 
     @Override

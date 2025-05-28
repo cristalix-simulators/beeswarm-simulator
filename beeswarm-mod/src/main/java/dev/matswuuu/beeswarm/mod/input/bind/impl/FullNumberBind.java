@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.mod.input.bind.impl;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.input.bind.Bind;
 import dev.matswuuu.beeswarm.mod.input.bind.BindManager;
-import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
+import dev.matswuuu.beeswarm.mod.settings.SettingsService;
 
 import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -32,6 +32,11 @@ public class FullNumberBind implements Manager, Bind {
             NumberTextFormatter.keyDown =
                     settingsService.getBoolean(KEY) || Keyboard.isKeyDown(key);
         });
+    }
+
+    @Override
+    public String getId() {
+        return KEY;
     }
 
     @Override

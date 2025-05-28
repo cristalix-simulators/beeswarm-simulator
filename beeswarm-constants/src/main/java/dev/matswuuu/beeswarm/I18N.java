@@ -15,7 +15,13 @@ public final class I18N {
 
     public static final String BEESWARM_OVERLAY_HONEY = "beeswarm.overlay.honey";
 
-    public static final String BEESWARM_BIND_UNGRAB_CURSOR = "beeswarm.bind.ungrab-cursor";
+    public static final String BEESWARM_OVERLAY_TOP_BAR_HONEY = "beeswarm.overlay.top-bar.honey";
+
+    public static final String BEESWARM_OVERLAY_TOP_BAR_HONEY_PER_SECOND = "beeswarm.overlay.top-bar.honey-per-second";
+
+    public static final String BEESWARM_OVERLAY_TOP_BAR_POLLEN = "beeswarm.overlay.top-bar.pollen";
+
+    public static final String BEESWARM_OVERLAY_TOP_BAR_POLLEN_PER_SECOND = "beeswarm.overlay.top-bar.pollen-per-second";
 
     public static final String BEESWARM_BIND_WORLD_SCREEN = "beeswarm.bind.world-screen";
 
@@ -26,14 +32,6 @@ public final class I18N {
     public static final String BEESWARM_BIND_BADGES_SCREEN = "beeswarm.bind.badges-screen";
 
     public static final String BEESWARM_BIND_PLACE_SPRINKLER = "beeswarm.bind.place-sprinkler";
-
-    public static final String BEESWARM_OVERLAY_TOP_BAR_HONEY = "beeswarm.overlay.top-bar.honey";
-
-    public static final String BEESWARM_OVERLAY_TOP_BAR_HONEY_PER_SECOND = "beeswarm.overlay.top-bar.honey-per-second";
-
-    public static final String BEESWARM_OVERLAY_TOP_BAR_POLLEN = "beeswarm.overlay.top-bar.pollen";
-
-    public static final String BEESWARM_OVERLAY_TOP_BAR_POLLEN_PER_SECOND = "beeswarm.overlay.top-bar.pollen-per-second";
 
     public static final String BEESWARM_HUD_SETTINGS = "beeswarm.hud.settings";
 
@@ -1119,7 +1117,7 @@ public final class I18N {
 
     public static final String BEESWARM_SINGLESHOP_HIVESLOT_NAME = "beeswarm.singleshop.hiveslot.name";
 
-    public static final String BEESWARM_STRUCTURE_FIND_OUT_MORE = "beeswarm.structure.find-out-more";
+    public static final String BEESWARM_STRUCTURE_CLOSE = "beeswarm.structure.close";
 
     public static final String BEESWARM_STRUCTURE_COOLDOWN = "beeswarm.structure.cooldown";
 
@@ -1142,26 +1140,6 @@ public final class I18N {
     public static final String BEESWARM_STRUCTURE_BLENDER_LOCALIZED_NAME = "beeswarm.structure.blender.localized-name";
 
     public static final String BEESWARM_STRUCTURE_BLENDER_INFORMATION = "beeswarm.structure.blender.information";
-
-    public static final String BEESWARM_STRUCTURE_BLENDER_CRAFT = "beeswarm.structure.blender.craft";
-
-    public static final String BEESWARM_STRUCTURE_BLENDER_CRAFT_N = "beeswarm.structure.blender.craft-n";
-
-    public static final String BEESWARM_STRUCTURE_BLENDER_NOT_ENOUGH_ITEMS = "beeswarm.structure.blender.not-enough-items";
-
-    public static final String BEESWARM_STRUCTURE_BLENDER_INGREDIENTS = "beeswarm.structure.blender.ingredients";
-
-    public static final String BEESWARM_STRUCTURE_BLENDER_CANCEL = "beeswarm.structure.blender.cancel";
-
-    public static final String BEESWARM_STRUCTURE_BLENDER_END = "beeswarm.structure.blender.end";
-
-    public static final String BEESWARM_STRUCTURE_BLENDER_END2 = "beeswarm.structure.blender.end2";
-
-    public static final String BEESWARM_STRUCTURE_BLENDER_SPEED = "beeswarm.structure.blender.speed";
-
-    public static final String BEESWARM_STRUCTURE_BLENDER_SPEED2 = "beeswarm.structure.blender.speed2";
-
-    public static final String BEESWARM_STRUCTURE_BLENDER_NOT_ENOUGH_TICKET_TO_SPEED = "beeswarm.structure.blender.not-enough-ticket-to-speed";
 
     public static final String BEESWARM_STRUCTURE_BOOSTER_NPC_NAME = "beeswarm.structure.booster.npc-name";
 
@@ -1186,8 +1164,6 @@ public final class I18N {
     public static final String BEESWARM_STRUCTURE_DISPENSER_INFORMATION = "beeswarm.structure.dispenser.information";
 
     public static final String BEESWARM_STRUCTURE_DISPENSER_GOT_ITEMS = "beeswarm.structure.dispenser.got-items";
-
-    public static final String BEESWARM_STRUCTURE_CLOSE = "beeswarm.structure.close";
 
     public static final String BEESWARM_STRUCTURE_SPROUT_SUMMONER_NPC_NAME = "beeswarm.structure.sprout-summoner.npc-name";
 
@@ -1438,22 +1414,6 @@ public final class I18N {
     public static final String BEESWARM_NOTIFICATION_ADVICE_6 = "beeswarm.notification.advice.6";
 
     public static final String BEESWARM_NOTIFICATION_ADVICE_7 = "beeswarm.notification.advice.7";
-
-    public static final String BEESWARM_NOTIFICATION_BOOSTER_GLOBAL_BOOSTER_START = "beeswarm.notification.booster.global-booster-start";
-
-    public static final String BEESWARM_NOTIFICATION_BOOSTER_GLOBAL_BOOSTER_END = "beeswarm.notification.booster.global-booster-end";
-
-    public static final String BEESWARM_NOTIFICATION_BOOSTER_GLOBAL_BOOSTER_EXTENDED = "beeswarm.notification.booster.global-booster-extended";
-
-    public static final String BEESWARM_NOTIFICATION_BOOSTER_LOCAL_BOOSTER_START = "beeswarm.notification.booster.local-booster-start";
-
-    public static final String BEESWARM_NOTIFICATION_BOOSTER_LOCAL_BOOSTER_END = "beeswarm.notification.booster.local-booster-end";
-
-    public static final String BEESWARM_NOTIFICATION_BOOSTER_LOCAL_BOOSTER_EXTENDED = "beeswarm.notification.booster.local-booster-extended";
-
-    public static final String BEESWARM_NOTIFICATION_BOOSTER_THX_BUYER = "beeswarm.notification.booster.thx-buyer";
-
-    public static final String BEESWARM_NOTIFICATION_BOOSTER_THX = "beeswarm.notification.booster.thx";
 
     public static final String BEESWARM_NOTIFICATION_RESTART_LEFT_UNTIL = "beeswarm.notification.restart.left-until";
 
@@ -2301,25 +2261,11 @@ public final class I18N {
 
     public static final String BEESWARM_AMULET_EMERALD_SHELL_AMULET_LEVEL_LOCALIZED_NAME = "beeswarm.amulet.emerald-shell-amulet.level-localized-name";
 
-    public static final String BEESWARM_MOD_SETTINGS_LABEL = "beeswarm.mod-settings.label";
+    public static final String BEESWARM_MOD_SETTINGS_PARTICLES_ALL = "beeswarm.mod-settings.particles.all";
 
-    public static final String BEESWARM_MOD_SETTINGS_CATEGORY_PARTICLES = "beeswarm.mod-settings.category.particles";
+    public static final String BEESWARM_MOD_SETTINGS_PARTICLES_LESS = "beeswarm.mod-settings.particles.less";
 
-    public static final String BEESWARM_MOD_SETTINGS_CATEGORY_ANIMATIONS = "beeswarm.mod-settings.category.animations";
-
-    public static final String BEESWARM_MOD_SETTINGS_CATEGORY_OTHER = "beeswarm.mod-settings.category.other";
-
-    public static final String BEESWARM_MOD_SETTINGS_OPTIONS_GUMDROPS_PARTICLES_DESCRIPTION = "beeswarm.mod-settings.options.gumdrops-particles.description";
-
-    public static final String BEESWARM_MOD_SETTINGS_OPTIONS_SPRINKLER_PARTICLES_DESCRIPTION = "beeswarm.mod-settings.options.sprinkler-particles.description";
-
-    public static final String BEESWARM_MOD_SETTINGS_OPTIONS_FIELD_BOOST_PARTICLES_DESCRIPTION = "beeswarm.mod-settings.options.field-boost-particles.description";
-
-    public static final String BEESWARM_MOD_SETTINGS_OPTIONS_SEASON_PARTICLES_DESCRIPTION = "beeswarm.mod-settings.options.season-particles.description";
-
-    public static final String BEESWARM_MOD_SETTINGS_OPTIONS_ENABLE_BOMB_PARTICLE_DESCRIPTION = "beeswarm.mod-settings.options.enable-bomb-particle.description";
-
-    public static final String BEESWARM_MOD_SETTINGS_OPTIONS_ENABLE_FLOWER_TSUNAMI_PARTICLE_DESCRIPTION = "beeswarm.mod-settings.options.enable-flower-tsunami-particle.description";
+    public static final String BEESWARM_MOD_SETTINGS_PARTICLES_NO = "beeswarm.mod-settings.particles.no";
 
     public static final String BEESWARM_MOD_SETTINGS_OPTIONS_ENABLE_POLLEN_TEXT_DESCRIPTION = "beeswarm.mod-settings.options.enable-pollen-text.description";
 
@@ -2335,8 +2281,6 @@ public final class I18N {
 
     public static final String BEESWARM_MOD_SETTINGS_OPTIONS_HIDE_BEES_DESCRIPTION = "beeswarm.mod-settings.options.hide-bees.description";
 
-    public static final String BEESWARM_MOD_SETTINGS_OPTIONS_ENABLE_ADVICES_DESCRIPTION = "beeswarm.mod-settings.options.enable-advices.description";
-
     public static final String BEESWARM_MOD_SETTINGS_OPTIONS_REWARD_SCREEN_DESCRIPTION = "beeswarm.mod-settings.options.reward-screen.description";
 
     public static final String BEESWARM_MOD_SETTINGS_OPTIONS_ENABLE_CURSOR_MESSAGE_DESCRIPTION = "beeswarm.mod-settings.options.enable-cursor-message.description";
@@ -2344,6 +2288,16 @@ public final class I18N {
     public static final String BEESWARM_MOD_SETTINGS_OPTIONS_SHOW_FULL_NUMBERS_DESCRIPTION = "beeswarm.mod-settings.options.show-full-numbers.description";
 
     public static final String BEESWARM_MOD_SETTINGS_OPTIONS_SHOW_BEES_LEVEL_DESCRIPTION = "beeswarm.mod-settings.options.show-bees-level.description";
+
+    public static final String BEESWARM_MOD_SETTINGS_OPTIONS_GUMDROPS_PARTICLES_DESCRIPTION = "beeswarm.mod-settings.options.gumdrops-particles.description";
+
+    public static final String BEESWARM_MOD_SETTINGS_OPTIONS_SPRINKLER_PARTICLES_DESCRIPTION = "beeswarm.mod-settings.options.sprinkler-particles.description";
+
+    public static final String BEESWARM_MOD_SETTINGS_OPTIONS_FIELD_BOOST_PARTICLES_DESCRIPTION = "beeswarm.mod-settings.options.field-boost-particles.description";
+
+    public static final String BEESWARM_MOD_SETTINGS_OPTIONS_SEASON_PARTICLES_DESCRIPTION = "beeswarm.mod-settings.options.season-particles.description";
+
+    public static final String BEESWARM_MOD_SETTINGS_OPTIONS_BOMB_PARTICLE_DESCRIPTION = "beeswarm.mod-settings.options.bomb-particle.description";
 
     public static final String BEESWARM_DONATE_SCREEN_NAME = "beeswarm.donate.screen.name";
 
@@ -2526,8 +2480,6 @@ public final class I18N {
     public static final String BEESWARM_QUEST_STARTED_NEW_QUEST = "beeswarm.quest.started-new-quest";
 
     public static final String BEESWARM_QUEST_COMPLETE = "beeswarm.quest.complete";
-
-    public static final String BEESWARM_QUEST_NAME = "beeswarm.quest.name";
 
     public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_ANY_POLLEN_FROM_FIELD_TEMPLATE = "beeswarm.quest.requirement.collect-any-pollen-from-field.template";
 

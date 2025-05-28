@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.mod.element.reward;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.element.loading.LoadingElement;
 import dev.matswuuu.beeswarm.mod.element.text.CloseText;
+import dev.matswuuu.beeswarm.mod.settings.option.SettingsOption;
 import dev.matswuuu.beeswarm.mod.utils.ScreenAnimationUtil;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -29,8 +30,6 @@ import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ItemRewardScreen extends GuiScreenResize<CarvedRectangle>
         implements LoadingElement {
-
-    public static final String ID = "reward-screen";
 
     AbstractLayout<?> layout;
     VerticalScrollView<GridLayout> scrollView;
@@ -104,7 +103,7 @@ public class ItemRewardScreen extends GuiScreenResize<CarvedRectangle>
 
     @Override
     public String getUniqueId() {
-        return ID;
+        return SettingsOption.ENABLE_REWARD_SCREEN;
     }
 
     public void load(Collection<? extends RewardItem> value) {
@@ -113,7 +112,7 @@ public class ItemRewardScreen extends GuiScreenResize<CarvedRectangle>
         children.sort(Comparator.comparing(e -> ((RewardItem) e)));
         Collections.reverse(children);
 
-        scrollView.clearChildren().addChilds(children);
+        scrollView.clearChildren().addChild(children);
         getRootElement().setSize(layout.getSize().add(new V3(42, 28)));
     }
 

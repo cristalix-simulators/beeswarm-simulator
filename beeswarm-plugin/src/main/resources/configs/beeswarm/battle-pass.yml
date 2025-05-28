@@ -1,0 +1,96 @@
+beeswarm:
+  battle-pass:
+    reward:
+      0:
+
+    missions:
+      # hourly
+      - type: "LOG_IN"
+        experience: 10
+        updateTime: "pt1h"
+        requirements:
+          VALUE: 1
+      - type: "EQUIP_ITEM"
+        experience: 10
+        updateTime: "pt1h"
+        requirements:
+          noob-scooper: 1
+      - type: "FEED_BEE"
+        experience: 10
+        updateTime: "pt1h"
+        requirements:
+          strawberry: 2
+      - type: "FEED_BEE"
+        experience: 10
+        updateTime: "pt1h"
+        requirements:
+          blueberry: 2
+      - type: "BUY_ITEM"
+        experience: 15
+        updateTime: "pt1h"
+        requirements:
+          treat: 100
+      - type: "KILL_MOB"
+        updateTime: "pt1h"
+        experience: 15
+        requirements:
+          ladybug: 2
+      - type: "KILL_MOB"
+        experience: 15
+        updateTime: "pt1h"
+        requirements:
+          rhino-beetle: 2
+
+      # daily
+      - type: "USE_ITEM"
+        experience: 25
+        updateTime: "p1d"
+        requirements:
+          red-extract: 3
+      - type: "USE_ITEM"
+        experience: 25
+        updateTime: "p1d"
+        requirements:
+          blue-extract: 3
+      - type: "KILL_MOB"
+        experience: 20
+        updateTime: "p1d"
+        requirements:
+          spider: 5
+      - type: "KILL_MOB"
+        experience: 20
+        updateTime: "p1d"
+        requirements:
+          spider: 5
+      - type: "POP_SPROUT"
+        experience: 20
+        updateTime: "p1d"
+        requirements:
+          VALUE: 5
+      - type: "REACH_ANT_CHALLENGE_SCORE"
+        experience: 30
+        updateTime: "p1d"
+        requirements:
+          VALUE: 500
+
+      # season
+      - type: "COLLECT_POLLEN"
+        experience: 3000
+        updateTime: "pt-1s"
+        requirements:
+          VALUE: 3000000000
+      - type: "CRAFT_ITEM"
+        experience: 3000
+        updateTime: "pt-1s"
+        requirements:
+          glue: 350
+      - type: "KILL_MOB"
+        experience: 3500
+        updateTime: "pt-1s"
+        requirements:
+          snail: 10
+      - type: "COMPLETE_QUEST"
+        experience: 2500
+        updateTime: "pt-1s"
+        requirements:
+          VALUE: 75

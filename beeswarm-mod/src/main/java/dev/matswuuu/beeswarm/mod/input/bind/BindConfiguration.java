@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.input.bind;
 
+import dev.matswuuu.beeswarm.Binds;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.BottomRightBindElement;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.HotBarBindElement;
@@ -32,6 +33,11 @@ public class BindConfiguration implements Manager {
         val element = new BottomRightBindElement(1, Keyboard.KEY_I, I18N.BEESWARM_HUD_DONATE);
         return new BottomRightBind() {
             @Override
+            public String getId() {
+                return Binds.OPEN_DONATE;
+            }
+
+            @Override
             public void onPress() {
                 CommandUtils.sendCommand("donate");
             }
@@ -47,6 +53,11 @@ public class BindConfiguration implements Manager {
         val element = new HotBarBindElement(2, Keyboard.KEY_2, I18N.BEESWARM_BIND_QUESTS_SCREEN, "quests");
         return new HotBarBind() {
             @Override
+            public String getId() {
+                return Binds.OPEN_QUESTS;
+            }
+
+            @Override
             public void onPress() {
                 CommandUtils.sendCommand("quests");
             }
@@ -61,6 +72,11 @@ public class BindConfiguration implements Manager {
     private HotBarBind getSprinklerBind() {
         val sprinklerElement = new HotBarBindElement(4, Keyboard.KEY_4, I18N.BEESWARM_BIND_PLACE_SPRINKLER, "sprinkler");
         return new HotBarBind() {
+            @Override
+            public String getId() {
+                return Binds.PLACE_SPRINKLER;
+            }
+
             @Override
             public void onPress() {
                 CommandUtils.sendCommand("placesprinkler");

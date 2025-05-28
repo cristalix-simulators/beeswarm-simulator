@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory;
 
+import dev.matswuuu.beeswarm.Binds;
 import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.mod.data.item.inventory.usable.RepeatableItem;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
@@ -64,6 +65,11 @@ public class InventoryScreenManager implements Manager, HotBarBind {
                 event.setCancelled(true);
             }
         });
+    }
+
+    @Override
+    public String getId() {
+        return Binds.OPEN_INVENTORY;
     }
 
     @Override

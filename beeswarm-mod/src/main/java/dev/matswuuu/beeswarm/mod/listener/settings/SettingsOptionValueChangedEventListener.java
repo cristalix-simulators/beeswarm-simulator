@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.listener.settings;
 
 import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
-import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
+import dev.matswuuu.beeswarm.mod.settings.SettingsService;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventListener;
@@ -26,7 +26,7 @@ public class SettingsOptionValueChangedEventListener implements EventListener<Se
     @Override
     public void onEvent(SettingsOptionValueChangedEvent event) {
         val option = event.getOption();
-        settingsService.setValue(option.getKey(), option.getValue());
+        settingsService.setValue(option.getName(), option.getValue());
     }
 
 }

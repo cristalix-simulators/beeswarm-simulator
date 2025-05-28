@@ -60,6 +60,7 @@ public class ServerBeeEntityController extends BeeEntityController {
         for (var gamePlayer : gamePlayerService.getOnlineGamePlayers(User.class)) {
             var playerId = gamePlayer.getId();
             var beeList = gamePlayer.getBees();
+            if (beeList == null) continue; // Somehow that's possible
 
             for (int i = 0; i < beeList.size(); i++) {
                 var bee = beeList.get(i);

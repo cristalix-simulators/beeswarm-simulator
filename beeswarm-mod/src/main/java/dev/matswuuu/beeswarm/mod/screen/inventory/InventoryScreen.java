@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.mod.data.item.inventory.usable.RepeatableItem;
 import dev.matswuuu.beeswarm.mod.data.item.inventory.usable.UsableItem;
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.mod.element.screen.BindGuiScreen;
+import dev.matswuuu.beeswarm.mod.screen.inventory.control.SettingsScrollView;
 import dev.matswuuu.beeswarm.mod.screen.inventory.control.StatScrollView;
 import dev.matswuuu.beeswarm.mod.screen.inventory.layout.ControlLayout;
 import dev.matswuuu.beeswarm.mod.screen.inventory.layout.ItemCategoryLayout;
@@ -44,6 +45,7 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
 
     @Getter
     StatScrollView statScroll = new StatScrollView();
+    SettingsScrollView settingsScrollView = new SettingsScrollView();
     VerticalScrollView<GridLayout> itemScroll;
     Text useItemText;
     Text repeatItemText;
@@ -83,7 +85,7 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
                 .setCarveCorners(false, false, true, true)
                 .setSize(new V3(648, 410))
                 .setColor(Palette.GREY_DARK_62)
-                .addChild(useItemText, repeatItemText, itemScroll, emptyText, statScroll);
+                .addChild(useItemText, repeatItemText, itemScroll, emptyText, statScroll, settingsScrollView);
 
         rootElement = new HorizontalLayout()
                 .setOriginAndAlign(Relative.CENTER)
@@ -106,9 +108,11 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
         });
         layout.setSelected(inventoryElement);
 
-//        layout.addControlElement("preferences", selected -> {
-//            emptyText.setEnabled(false);
-//        });
+        layout.addControlElement("settings", selected -> {
+            emptyText.setEnabled(false);
+            settingsScrollView.setEnabled(selected);
+            if (selected) settingsScrollView.update();
+        });
 
         layout.addControlElement("stats", selected -> {
             emptyText.setEnabled(false);

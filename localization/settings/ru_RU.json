@@ -1,31 +1,12 @@
 {
   "beeswarm": {
     "mod-settings": {
-      "label": "Настройки",
-      "category": {
-        "particles": "Частицы",
-        "animations": "Анимации",
-        "other": "Прочее"
+      "particles": {
+        "all": "Все",
+        "less": "Меньше",
+        "no": "Нет"
       },
       "options": {
-        "gumdrops-particles": {
-          "description": "Частицы липкой слизи"
-        },
-        "sprinkler-particles": {
-          "description": "Частицы от разбрызгивателей"
-        },
-        "field-boost-particles": {
-          "description": "Частицы от бустов на полях"
-        },
-        "season-particles": {
-          "description": "Сезонные частицы"
-        },
-        "enable-bomb-particle": {
-          "description": "Взрывы от бомб"
-        },
-        "enable-flower-tsunami-particle": {
-          "description": "Частицы от \"Цветочное цунами\""
-        },
         "enable-pollen-text": {
           "description": "Числа с пыльцой"
         },
@@ -47,20 +28,33 @@
         "hide-bees": {
           "description": "Скрыть пчёл"
         },
-        "enable-advices": {
-          "description": "Внутриигровые советы"
-        },
-        "reward-screen": {
+        "enable-reward-screen": {
           "description": "Меню наград"
         },
         "enable-cursor-message": {
           "description": "Уведомления о пыльце и мёде"
         },
         "show-full-numbers": {
-          "description": "Показывать полные числа"
+          "description": "Полные числа"
         },
         "show-bees-level": {
-          "description": "Показывать уровни пчел"
+          "description": "Уровни пчел"
+        },
+
+        "gumdrops-particles": {
+          "description": "Частицы липкой слизи"
+        },
+        "sprinkler-particles": {
+          "description": "Частицы от разбрызгивателей"
+        },
+        "field-boost-particles": {
+          "description": "Частицы от бустов на полях"
+        },
+        "season-particles": {
+          "description": "Сезонные частицы"
+        },
+        "bomb-particle": {
+          "description": "Взрывы от бомб"
         }
       }
     }

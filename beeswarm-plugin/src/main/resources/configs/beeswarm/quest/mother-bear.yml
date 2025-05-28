@@ -1,0 +1,301 @@
+beeswarm:
+  quest:
+    giver:
+      - questKey: "brown-bear"
+        type: "default"
+        quests:
+          0:
+            reward:
+              - name: "HONEY"
+                type: "LEADERBOARD_DATA"
+                min: 250
+                max: 250
+              - name: "treat"
+                type: "ITEM"
+                min: 3
+                max: 3
+              - name: "ticket"
+                type: "ITEM"
+                min: 1
+                max: 1
+            possibleRequirements:
+              - FEED_TREAT_TO_BEE
+              - RAISE_BEE_LEVEL
+          1:
+            reward:
+              - name: "HONEY"
+                type: "LEADERBOARD_DATA"
+                min: 1000
+                max: 1000
+              - name: "treat"
+                type: "ITEM"
+                min: 3
+                max: 3
+              - name: "ticket"
+                type: "ITEM"
+                min: 1
+                max: 1
+            possibleRequirements:
+              - FEED_TREAT_TO_BEE
+              - RAISE_BEE_LEVEL
+          2:
+            reward:
+              - name: "HONEY"
+                type: "LEADERBOARD_DATA"
+                min: 2000
+                max: 2000
+              - name: "treat"
+                type: "ITEM"
+                min: 3
+                max: 3
+              - name: "ticket"
+                type: "ITEM"
+                min: 2
+                max: 2
+            possibleRequirements:
+              - FEED_TREAT_TO_BEE
+              - RAISE_BEE_LEVEL
+          3:
+            reward:
+              - name: "HONEY"
+                type: "LEADERBOARD_DATA"
+                min: 5000
+                max: 5000
+              - name: "royal-jelly"
+                type: "ITEM"
+                min: 1
+                max: 1
+              - name: "treat"
+                type: "ITEM"
+                min: 5
+                max: 5
+              - name: "ticket"
+                type: "ITEM"
+                min: 2
+                max: 2
+            possibleRequirements:
+              - FEED_TREAT_TO_BEE
+              - RAISE_BEE_LEVEL
+          4:
+            reward:
+              - name: "HONEY"
+                type: "LEADERBOARD_DATA"
+                min: 10000
+                max: 10000
+              - name: "treat"
+                type: "ITEM"
+                min: 5
+                max: 5
+              - name: "ticket"
+                type: "ITEM"
+                min: 3
+                max: 3
+            possibleRequirements:
+              - FEED_TREAT_TO_BEE
+              - RAISE_BEE_LEVEL
+          5:
+            reward:
+              - name: "HONEY"
+                type: "LEADERBOARD_DATA"
+                min: 20000
+                max: 20000
+              - name: "treat"
+                type: "ITEM"
+                min: 10
+                max: 10
+              - name: "ticket"
+                type: "ITEM"
+                min: 3
+                max: 3
+            possibleRequirements:
+              - FEED_TREAT_TO_BEE
+              - RAISE_BEE_LEVEL
+          6:
+            reward:
+              - name: "HONEY"
+                type: "LEADERBOARD_DATA"
+                min: 50000
+                max: 50000
+              - name: "treat"
+                type: "ITEM"
+                min: 20
+                max: 20
+              - name: "ticket"
+                type: "ITEM"
+                min: 3
+                max: 3
+            possibleRequirements:
+              - FEED_TREAT_TO_BEE
+              - RAISE_BEE_LEVEL
+          7:
+            reward:
+              - name: "HONEY"
+                type: "LEADERBOARD_DATA"
+                min: 100000
+                max: 100000
+              - name: "treat"
+                type: "ITEM"
+                min: 30
+                max: 30
+              - name: "ticket"
+                type: "ITEM"
+                min: 4
+                max: 4
+              - name: "royal-jelly"
+                type: "ITEM"
+                min: 1
+                max: 1
+            possibleRequirements:
+              - FEED_TREAT_TO_BEE
+              - RAISE_BEE_LEVEL
+          8:
+            reward:
+              - name: "HONEY"
+                type: "LEADERBOARD_DATA"
+                min: 250000
+                max: 250000
+              - name: "treat"
+                type: "ITEM"
+                min: 40
+                max: 40
+              - name: "ticket"
+                type: "ITEM"
+                min: 5
+                max: 5
+              - name: "royal-jelly"
+                type: "ITEM"
+                min: 1
+                max: 1
+            possibleRequirements:
+              - FEED_TREAT_TO_BEE
+              - RAISE_BEE_LEVEL
+          9:
+            reward:
+              - name: "HONEY"
+                type: "LEADERBOARD_DATA"
+                min: 500000
+                max: 500000
+              - name: "treat"
+                type: "ITEM"
+                min: 50
+                max: 50
+              - name: "ticket"
+                type: "ITEM"
+                min: 6
+                max: 6
+              - name: "royal-jelly"
+                type: "ITEM"
+                min: 1
+                max: 1
+              - name: "star-jelly"
+                type: "ITEM"
+                min: 1
+                max: 1
+            possibleRequirements:
+              - FEED_TREAT_TO_BEE
+              - RAISE_BEE_LEVEL
+          10:
+            reward:
+              - name: "HONEY"
+                type: "LEADERBOARD_DATA"
+                min: 1000000
+                max: 1000000
+              - name: "treat"
+                type: "ITEM"
+                min: 100
+                max: 100
+              - name: "ticket"
+                type: "ITEM"
+                min: 7
+                max: 7
+              - name: "royal-jelly"
+                type: "ITEM"
+                min: 2
+                max: 2
+            possibleRequirements:
+              - FEED_TREAT_TO_BEE
+              - RAISE_BEE_LEVEL
+          11:
+            reward:
+              - name: "HONEY"
+                type: "LEADERBOARD_DATA"
+                min: 2500000
+                max: 2500000
+              - name: "treat"
+                type: "ITEM"
+                min: 250
+                max: 250
+              - name: "ticket"
+                type: "ITEM"
+                min: 8
+                max: 8
+              - name: "royal-jelly"
+                type: "ITEM"
+                min: 3
+                max: 3
+            possibleRequirements:
+              - FEED_TREAT_TO_BEE
+              - RAISE_BEE_LEVEL
+          12:
+            reward:
+              - name: "HONEY"
+                type: "LEADERBOARD_DATA"
+                min: 5000000
+                max: 5000000
+              - name: "treat"
+                type: "ITEM"
+                min: 1000
+                max: 1000
+              - name: "ticket"
+                type: "ITEM"
+                min: 9
+                max: 9
+              - name: "royal-jelly"
+                type: "ITEM"
+                min: 4
+                max: 4
+            possibleRequirements:
+              - FEED_TREAT_TO_BEE
+              - RAISE_BEE_LEVEL
+          13:
+            reward:
+              - name: "HONEY"
+                type: "LEADERBOARD_DATA"
+                min: 10000000
+                max: 10000000
+              - name: "treat"
+                type: "ITEM"
+                min: 2500
+                max: 2500
+              - name: "ticket"
+                type: "ITEM"
+                min: 10
+                max: 10
+              - name: "royal-jelly"
+                type: "ITEM"
+                min: 5
+                max: 5
+              - name: "star-treat"
+                type: "ITEM"
+                min: 1
+                max: 1
+            possibleRequirements:
+              - FEED_TREAT_TO_BEE
+              - RAISE_BEE_LEVEL
+          14:
+            reward:
+              - name: "HONEY"
+                type: "LEADERBOARD_DATA"
+                min: 10000000
+                max: 13000000
+              - name: "treat"
+                type: "ITEM"
+                min: 2500
+                max: 5000
+              - name: "royal-jelly"
+                type: "ITEM"
+                min: 5
+                max: 10
+            possibleRequirements:
+              - FEED_TREAT_TO_BEE
+              - RAISE_BEE_LEVEL

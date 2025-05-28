@@ -1,0 +1,15 @@
+beeswarm:
+  quest:
+    giver:
+      - questKey: "black-bear"
+        type: "default"
+        quests:
+          0:
+            reward:
+              - name: "HONEY"
+                type: "LEADERBOARD_DATA"
+                min: 50
+                max: 50
+            possibleRequirements:
+              - "COLLECT_ANY_POLLEN_FROM_FIELD"
+              - "COLLECT_ANY_POLLEN"

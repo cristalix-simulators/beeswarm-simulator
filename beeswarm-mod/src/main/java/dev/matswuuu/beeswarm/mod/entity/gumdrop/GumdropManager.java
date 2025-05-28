@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.mod.data.entity.item.Gumdrop;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
+import dev.matswuuu.beeswarm.mod.settings.option.SettingsOption;
 import dev.matswuuu.beeswarm.mod.utils.RandomUtils;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
@@ -45,8 +46,10 @@ public class GumdropManager implements Manager {
     public void registerEvents(EventManager eventManager) {
         eventManager.registerEventHandler(SettingsOptionValueChangedEvent.class, event -> {
             val option = event.getOption();
-            if (option.getKey().equals("gumdrops-particles"))
-                particles = option.getValue().getAsInt();
+            if (option.getName().equals(SettingsOption.GUMDROPS_PARTICLES)) {
+                val index = option.getValue().getAsInt();
+                particles = SettingsOption.getParticlesAmount(80, index);
+            }
         });
 
         eventManager.registerEventHandler(EntityDieEvent.class, event -> {

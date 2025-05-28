@@ -6,6 +6,8 @@ public interface Bind {
 
     String CATEGORY = "Настройки BeeSwarm";
 
+    String getId();
+
     KeyBinding buildKeyBinding();
 
     void onPress();
