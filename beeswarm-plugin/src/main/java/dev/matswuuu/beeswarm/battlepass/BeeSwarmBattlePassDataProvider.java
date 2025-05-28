@@ -24,8 +24,6 @@ public class BeeSwarmBattlePassDataProvider implements BattlePassDataProvider {
         var gamePlayer = GamePlayerUtil.getGamePlayer(player);
 
 
-        new BattlePassData()
-
 
         return null;
     }

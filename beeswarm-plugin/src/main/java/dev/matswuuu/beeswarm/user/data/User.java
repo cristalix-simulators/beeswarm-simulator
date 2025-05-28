@@ -16,6 +16,7 @@ import dev.matswuuu.beeswarm.stat.data.StatMap;
 import dev.matswuuu.beeswarm.structure.blender.BlenderItem;
 import dev.matswuuu.sprukkit.data.cooldown.Cooldownable;
 import dev.matswuuu.sprukkit.game.player.GamePlayer;
+import dev.matswuuu.wada.menu.battlepass.data.BattlePassData;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -45,6 +46,7 @@ public class User extends GamePlayer implements Cooldownable {
     Map<LeaderboardKey, Double> leaderboardData = new EnumMap<>(LeaderboardKey.class);
     EffectMap effects = new EffectMap();
     Map<String, CelebrationData> celebrationDataMap = new HashMap<>();
+    BattlePassData battlePassData = new BattlePassData();
 
     long vipUntil;
     double pollen;
@@ -54,8 +56,8 @@ public class User extends GamePlayer implements Cooldownable {
 
     StatMap statMap = new StatMap();
 
-    @Transient
-    Map<String, Integer> bindMap = new HashMap<>();
+//    @Transient
+//    Map<String, Integer> bindMap = new HashMap<>();
     @Transient
     List<EnemyMob> targetMobs = new ArrayList<>();
     @Transient
