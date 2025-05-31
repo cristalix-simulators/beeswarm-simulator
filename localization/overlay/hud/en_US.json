@@ -1,7 +1,7 @@
 {
   "beeswarm": {
     "hud": {
-      "settings": "Настройки",
+      "battle-pass": "Боевой пропуск",
       "donate": "Донат меню",
       "glossary": "Глоссарий"
     }

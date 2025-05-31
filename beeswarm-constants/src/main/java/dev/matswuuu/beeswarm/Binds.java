@@ -14,6 +14,7 @@ public class Binds {
     public static final String OPEN_BADGES = "open-badges";
     public static final String PLACE_SPRINKLER = "place-sprinkler";
 
+    public static final String OPEN_BATTLE_PASS = "open-battle-pass";
     public static final String OPEN_DONATE = "open-donate";
     public static final String OPEN_GLOSSARY = "open-glossary";
 

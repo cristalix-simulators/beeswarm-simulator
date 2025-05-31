@@ -2,6 +2,8 @@ package dev.matswuuu.beeswarm.listener.challenge.ant;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.challenge.ant.AntChallengeEndEvent;
+import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
+import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.beeswarm.reward.RewardService;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeConfiguration;
@@ -33,6 +35,8 @@ public class AntChallengeEndRewardEventListener {
                 I18N.BEESWARM_CHAT_REWARD_ANT_CHALLENGE,
                 I18N.BEESWARM_ELEMENT_SCREEN_REWARD_RECEIVED_TITLE_ANT_CHALLENGE,
                 rewards);
+
+        new UserCompleteTaskEvent(gamePlayer, QuestRequirement.REACH_ANT_CHALLENGE_SCORE, score).callEvent();
     }
 
 }

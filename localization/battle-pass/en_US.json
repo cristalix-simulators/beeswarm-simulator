@@ -1,0 +1,17 @@
+{
+  "beeswarm": {
+    "battle-pass": {
+      "reward": {
+        "item-name": "§a%a§7 - x§a%s"
+      },
+      "period": {
+        "HOURLY": "Ежечасные",
+        "DAILY": "Ежедневные",
+        "SEASONAL": "Сезонные"
+      },
+      "notification": {
+        "claimed-reward": "§7Вы получили: "
+      }
+    }
+  }
+}

@@ -32,7 +32,7 @@ public class QuestRequirementElement extends AbstractLayout<QuestRequirementElem
         this.key = key;
 
         val localizedName = requirement.getLocalizedName(key);
-        var template = requirement.getTemplate();
+        var template = requirement.getQuestTemplate();
         template = requirement == QuestRequirement.RAISE_BEE_LEVEL ?
                  template + (required == 1 ? 1 : 2) : template;
         val i18n = I18n.of(template, required, localizedName);

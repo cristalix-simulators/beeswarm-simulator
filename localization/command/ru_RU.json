@@ -27,9 +27,6 @@
       "hide": {
         "description": "Скрыть/показать всех игроков."
       },
-      "stats": {
-        "description": "Характеристики игрока."
-      },
       "guide": {
         "description": "Начать гайд сначала."
       },
@@ -47,9 +44,6 @@
       },
       "open-bee-glossary-screen": {
         "description": "Открыть глоссарий пчел."
-      },
-      "open-donate-screen": {
-        "description": "Открыть меню с донатом."
       },
       "open-quest-screen": {
         "description": "Открыть меню с заданиями."

@@ -5,10 +5,10 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
 public enum QuestRequirement {
     COLLECT_ANY_POLLEN_FROM_FIELD(Type.FIELD),
     COLLECT_RED_POLLEN_FROM_FIELD(Type.FIELD),
@@ -28,24 +28,33 @@ public enum QuestRequirement {
 
     MAKE_HONEY(Type.OTHER),
     COMPLETE_QUEST(Type.OTHER),
+
+    BUY_ITEM(Type.ITEM),
+    USE_ITEM(Type.ITEM),
+    CRAFT_ITEM(Type.ITEM),
+    EQUIP_ITEM(Type.ITEM),
+
+    LOG_IN(Type.OTHER),
     PLAYTIME(Type.OTHER),
 
     RAISE_BEE_LEVEL(Type.OTHER),
     FEED_TREAT_TO_BEE(Type.ITEM),
 
     ADD_BATTLEPOINT(Type.OTHER),
+    REACH_ANT_CHALLENGE_SCORE(Type.OTHER),
     KILL_MOB(Type.MOB),
     DEFEAT_BOSS(Type.MOB);
 
-    String template;
     Type type;
 
     public static final String EMPTY_KEY = "VALUE";
 
-    QuestRequirement(Type type) {
-        this.type = type;
-        val key = name().toLowerCase().replace("_", "-");
-        this.template = String.format(I18NPattern.QUEST_TEMPLATE_PATTERN, key);
+    public String getQuestTemplate() {
+        return String.format(I18NPattern.QUEST_TEMPLATE_PATTERN, name());
+    }
+
+    public String getBattlePassTemplate() {
+        return String.format(I18NPattern.BATTLE_PASS_TEMPLATE_PATTERN, name());
     }
 
     public String getLocalizedName(String object) {

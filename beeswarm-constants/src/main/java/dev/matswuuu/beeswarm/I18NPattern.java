@@ -68,6 +68,8 @@ public class I18NPattern {
     public final String AMULET_LEVEL_LOCALIZED_NAME = "beeswarm.amulet.%s.level-localized-name";
     public final String AMULET_TYPE_LOCALIZED_NAME = "beeswarm.amulet.type.%s";
 
+    public final String BATTLE_PASS_PERIOD = "beeswarm.battle-pass.period.%s";
+    public final String BATTLE_PASS_TEMPLATE_PATTERN = "beeswarm.quest.requirement.%s.battle-pass";
 
     // ============ MOD ============
     public final String ADVICE_PATTERN = "beeswarm.notification.advice.%s";

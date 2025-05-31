@@ -4,8 +4,10 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
+import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.item.EquipableItem;
 import dev.matswuuu.beeswarm.item.ItemService;
+import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
 import dev.matswuuu.beeswarm.shop.configuration.product.Product;
@@ -135,6 +137,8 @@ public class ShopService {
             }
 
             new StativeEquippedEvent<>(gamePlayer, shopItem).callEvent();
+            new UserCompleteTaskEvent(gamePlayer, QuestRequirement.EQUIP_ITEM, itemName, 1).callEvent();
+
             MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN, "beeswarm.shop.playerquipeditem");
             log.info("{} equipped {}", gamePlayer.getId(), itemName);
             return;
@@ -147,14 +151,17 @@ public class ShopService {
         if (!validateEnoughItems(gamePlayer, itemData, amount)) return;
 
         var basicAmount = itemData.getBasicAmount();
-        if (itemData.getLimit() != -1)
+        if (itemData.getLimit() != -1) {
             gamePlayer.getLimitedItemsPurchased().merge(itemName, amount, Long::sum);
+        }
 
         gamePlayer.setHoney(gamePlayer.getHoney() - (double) (itemData.getHoneyPrice() * amount));
         userRepository.changeItemAmount(gamePlayer, itemData.getItemPrice(), -1 * amount);
         var purchasedItem = userRepository.changeItemAmount(gamePlayer, itemName, amount * basicAmount);
 
-        MessageUtil.sendMessage(gamePlayer, I18N.BEESWARM_SUCCESS);
+        new UserCompleteTaskEvent(gamePlayer, QuestRequirement.BUY_ITEM, itemName, amount).callEvent();
+
+        MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN, I18N.BEESWARM_SUCCESS);
         log.info("{} bought {}:{}", gamePlayer.getId(), itemName, amount);
 
         if (purchasedItem instanceof Stative shopItem) {

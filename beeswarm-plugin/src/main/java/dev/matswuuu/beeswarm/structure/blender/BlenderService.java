@@ -1,7 +1,9 @@
 package dev.matswuuu.beeswarm.structure.blender;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.item.ItemName;
+import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.structure.StructureService;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -70,6 +72,7 @@ public class BlenderService {
         }
 
         gamePlayer.setBlenderItem(null);
+        new UserCompleteTaskEvent(gamePlayer, QuestRequirement.CRAFT_ITEM, itemName, done).callEvent();
         log.info("Player {} ended craft {}:{}", gamePlayer.getId(), itemName, done);
     }
 

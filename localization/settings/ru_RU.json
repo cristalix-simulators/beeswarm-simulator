@@ -53,7 +53,7 @@
         "season-particles": {
           "description": "Сезонные частицы"
         },
-        "bomb-particle": {
+        "bomb-particles": {
           "description": "Взрывы от бомб"
         }
       }

@@ -1,6 +1,6 @@
 item:
   special:
-    donateboosterer:
+    donatebooster:
       class: "dev.matswuuu.beeswarm.item.booster.BoosterItem"
       list:
         - name: "white-global-booster"

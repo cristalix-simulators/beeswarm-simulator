@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.user.listener;
 
 import dev.matswuuu.beeswarm.badge.service.BadgeManager;
+import dev.matswuuu.beeswarm.battlepass.BattlePassService;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.quest.QuestService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
@@ -16,6 +17,7 @@ public class CompleteTaskListener {
 
     BadgeManager badgeManager;
     QuestService questService;
+    BattlePassService battlePassService;
 
     @GenericEventHandler
     public void onUserCompleteTask(UserCompleteTaskEvent event) {
@@ -25,6 +27,7 @@ public class CompleteTaskListener {
 
         badgeManager.completeBadges(gamePlayer, requirement, map);
         questService.completeQuests(gamePlayer, requirement, map);
+        battlePassService.completeMissions(gamePlayer, requirement, map);
     }
 
 }

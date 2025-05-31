@@ -2,7 +2,9 @@ package dev.matswuuu.beeswarm.command.item;
 
 import dev.matswuuu.beeswarm.command.completer.item.ItemCompleter;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
+import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
+import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.command.annotations.Command;
 import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
@@ -36,6 +38,7 @@ public class ItemUseCommand {
         var event = new UserActivateUsableItemEvent<>(gamePlayer, item, -1);
         event.callEvent();
         if (event.getAmount() != 0) { // If event is not cancelled
+            new UserCompleteTaskEvent(gamePlayer, QuestRequirement.USE_ITEM, itemName, 1);
             log.info("{} used {}:{}", gamePlayer.getId(), itemName, 1);
         }
     }

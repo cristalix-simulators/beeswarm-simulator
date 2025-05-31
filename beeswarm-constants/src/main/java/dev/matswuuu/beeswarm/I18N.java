@@ -33,7 +33,7 @@ public final class I18N {
 
     public static final String BEESWARM_BIND_PLACE_SPRINKLER = "beeswarm.bind.place-sprinkler";
 
-    public static final String BEESWARM_HUD_SETTINGS = "beeswarm.hud.settings";
+    public static final String BEESWARM_HUD_BATTLE_PASS = "beeswarm.hud.battle-pass";
 
     public static final String BEESWARM_HUD_DONATE = "beeswarm.hud.donate";
 
@@ -645,6 +645,16 @@ public final class I18N {
 
     public static final String BEESWARM_ITEM_INSTANT_CONVERSION_LOCAL_BOOSTER_LOCALIZED_NAME = "beeswarm.item.instant-conversion-local-booster.localized-name";
 
+    public static final String BEESWARM_BATTLE_PASS_REWARD_ITEM_NAME = "beeswarm.battle-pass.reward.item-name";
+
+    public static final String BEESWARM_BATTLE_PASS_PERIOD_HOURLY = "beeswarm.battle-pass.period.HOURLY";
+
+    public static final String BEESWARM_BATTLE_PASS_PERIOD_DAILY = "beeswarm.battle-pass.period.DAILY";
+
+    public static final String BEESWARM_BATTLE_PASS_PERIOD_SEASONAL = "beeswarm.battle-pass.period.SEASONAL";
+
+    public static final String BEESWARM_BATTLE_PASS_NOTIFICATION_CLAIMED_REWARD = "beeswarm.battle-pass.notification.claimed-reward";
+
     public static final String BEESWARM_GUIDE_NPC0_DIALOGUE_0_0 = "beeswarm.guide.npc0.dialogue.0.0";
 
     public static final String BEESWARM_GUIDE_NPC0_DIALOGUE_0_1 = "beeswarm.guide.npc0.dialogue.0.1";
@@ -684,6 +694,8 @@ public final class I18N {
     public static final String BEESWARM_GUIDE_NPC2_DIALOGUE_1_1 = "beeswarm.guide.npc2.dialogue.1.1";
 
     public static final String BEESWARM_GUIDE_NPC2_DIALOGUE_1_2 = "beeswarm.guide.npc2.dialogue.1.2";
+
+    public static final String BEESWARM_GUIDE_NPC2_DIALOGUE_1_3 = "beeswarm.guide.npc2.dialogue.1.3";
 
     public static final String BEESWARM_GUIDE_NPC2_DIALOGUE_1_4 = "beeswarm.guide.npc2.dialogue.1.4";
 
@@ -778,8 +790,6 @@ public final class I18N {
     public static final String BEESWARM_GUIDE_NPC7_DIALOGUE_0_2 = "beeswarm.guide.npc7.dialogue.0.2";
 
     public static final String BEESWARM_GUIDE_NPC7_DIALOGUE_0_3 = "beeswarm.guide.npc7.dialogue.0.3";
-
-    public static final String BEESWARM_GUIDE_NPC2_DIALOGUE_1_3 = "beeswarm.guide.npc2.dialogue.1.3";
 
     public static final String BEESWARM_WORLD_START_LOCALIZED_NAME = "beeswarm.world.start.localized-name";
 
@@ -1367,8 +1377,6 @@ public final class I18N {
 
     public static final String BEESWARM_COMMAND_HIDE_DESCRIPTION = "beeswarm.command.hide.description";
 
-    public static final String BEESWARM_COMMAND_STATS_DESCRIPTION = "beeswarm.command.stats.description";
-
     public static final String BEESWARM_COMMAND_GUIDE_DESCRIPTION = "beeswarm.command.guide.description";
 
     public static final String BEESWARM_COMMAND_PLACE_SPRINKLER_DESCRIPTION = "beeswarm.command.place-sprinkler.description";
@@ -1381,11 +1389,7 @@ public final class I18N {
 
     public static final String BEESWARM_COMMAND_OPEN_BEE_GLOSSARY_SCREEN_DESCRIPTION = "beeswarm.command.open-bee-glossary-screen.description";
 
-    public static final String BEESWARM_COMMAND_OPEN_DONATE_SCREEN_DESCRIPTION = "beeswarm.command.open-donate-screen.description";
-
     public static final String BEESWARM_COMMAND_OPEN_QUEST_SCREEN_DESCRIPTION = "beeswarm.command.open-quest-screen.description";
-
-    public static final String BEESWARM_COMMAND_OPEN_GLOSSARY_BEE_SCREEN_DESCRIPTION = "beeswarm.command.open-glossary-bee-screen.description";
 
     public static final String BEESWARM_COMMAND_OPEN_GLOSSARY_SCREEN_DESCRIPTION = "beeswarm.command.open-glossary-screen.description";
 
@@ -2281,7 +2285,7 @@ public final class I18N {
 
     public static final String BEESWARM_MOD_SETTINGS_OPTIONS_HIDE_BEES_DESCRIPTION = "beeswarm.mod-settings.options.hide-bees.description";
 
-    public static final String BEESWARM_MOD_SETTINGS_OPTIONS_REWARD_SCREEN_DESCRIPTION = "beeswarm.mod-settings.options.reward-screen.description";
+    public static final String BEESWARM_MOD_SETTINGS_OPTIONS_ENABLE_REWARD_SCREEN_DESCRIPTION = "beeswarm.mod-settings.options.enable-reward-screen.description";
 
     public static final String BEESWARM_MOD_SETTINGS_OPTIONS_ENABLE_CURSOR_MESSAGE_DESCRIPTION = "beeswarm.mod-settings.options.enable-cursor-message.description";
 
@@ -2297,7 +2301,7 @@ public final class I18N {
 
     public static final String BEESWARM_MOD_SETTINGS_OPTIONS_SEASON_PARTICLES_DESCRIPTION = "beeswarm.mod-settings.options.season-particles.description";
 
-    public static final String BEESWARM_MOD_SETTINGS_OPTIONS_BOMB_PARTICLE_DESCRIPTION = "beeswarm.mod-settings.options.bomb-particle.description";
+    public static final String BEESWARM_MOD_SETTINGS_OPTIONS_BOMB_PARTICLES_DESCRIPTION = "beeswarm.mod-settings.options.bomb-particles.description";
 
     public static final String BEESWARM_DONATE_SCREEN_NAME = "beeswarm.donate.screen.name";
 
@@ -2481,49 +2485,71 @@ public final class I18N {
 
     public static final String BEESWARM_QUEST_COMPLETE = "beeswarm.quest.complete";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_ANY_POLLEN_FROM_FIELD_TEMPLATE = "beeswarm.quest.requirement.collect-any-pollen-from-field.template";
+    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_ANY_POLLEN_FROM_FIELD_TEMPLATE = "beeswarm.quest.requirement.COLLECT_ANY_POLLEN_FROM_FIELD.template";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_RED_POLLEN_FROM_FIELD_TEMPLATE = "beeswarm.quest.requirement.collect-red-pollen-from-field.template";
+    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_RED_POLLEN_FROM_FIELD_TEMPLATE = "beeswarm.quest.requirement.COLLECT_RED_POLLEN_FROM_FIELD.template";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_BLUE_POLLEN_FROM_FIELD_TEMPLATE = "beeswarm.quest.requirement.collect-blue-pollen-from-field.template";
+    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_BLUE_POLLEN_FROM_FIELD_TEMPLATE = "beeswarm.quest.requirement.COLLECT_BLUE_POLLEN_FROM_FIELD.template";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_WHITE_POLLEN_FROM_FIELD_TEMPLATE = "beeswarm.quest.requirement.collect-white-pollen-from-field.template";
+    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_WHITE_POLLEN_FROM_FIELD_TEMPLATE = "beeswarm.quest.requirement.COLLECT_WHITE_POLLEN_FROM_FIELD.template";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_GOO_FROM_FIELD_TEMPLATE = "beeswarm.quest.requirement.collect-goo-from-field.template";
+    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_GOO_FROM_FIELD_TEMPLATE = "beeswarm.quest.requirement.COLLECT_GOO_FROM_FIELD.template";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_ANY_POLLEN_TEMPLATE = "beeswarm.quest.requirement.collect-any-pollen.template";
+    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_ANY_POLLEN_TEMPLATE = "beeswarm.quest.requirement.COLLECT_ANY_POLLEN.template";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_RED_POLLEN_TEMPLATE = "beeswarm.quest.requirement.collect-red-pollen.template";
+    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_ANY_POLLEN_BATTLE_PASS = "beeswarm.quest.requirement.COLLECT_ANY_POLLEN.battle-pass";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_BLUE_POLLEN_TEMPLATE = "beeswarm.quest.requirement.collect-blue-pollen.template";
+    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_RED_POLLEN_TEMPLATE = "beeswarm.quest.requirement.COLLECT_RED_POLLEN.template";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_WHITE_POLLEN_TEMPLATE = "beeswarm.quest.requirement.collect-white-pollen.template";
+    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_BLUE_POLLEN_TEMPLATE = "beeswarm.quest.requirement.COLLECT_BLUE_POLLEN.template";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_GOO_TEMPLATE = "beeswarm.quest.requirement.collect-goo.template";
+    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_WHITE_POLLEN_TEMPLATE = "beeswarm.quest.requirement.COLLECT_WHITE_POLLEN.template";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_DESTROY_SPROUT_TEMPLATE = "beeswarm.quest.requirement.destroy-sprout.template";
+    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_GOO_TEMPLATE = "beeswarm.quest.requirement.COLLECT_GOO.template";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_MAKE_HONEY_TEMPLATE = "beeswarm.quest.requirement.make-honey.template";
+    public static final String BEESWARM_QUEST_REQUIREMENT_DESTROY_SPROUT_TEMPLATE = "beeswarm.quest.requirement.DESTROY_SPROUT.template";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_COMPLETE_QUEST_TEMPLATE = "beeswarm.quest.requirement.complete-quest.template";
+    public static final String BEESWARM_QUEST_REQUIREMENT_DESTROY_SPROUT_BATTLE_PASS = "beeswarm.quest.requirement.DESTROY_SPROUT.battle-pass";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_DISCOVER_BEE_TYPE_TEMPLATE = "beeswarm.quest.requirement.discover-bee-type.template";
+    public static final String BEESWARM_QUEST_REQUIREMENT_MAKE_HONEY_TEMPLATE = "beeswarm.quest.requirement.MAKE_HONEY.template";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_ABILITY_TEMPLATE = "beeswarm.quest.requirement.collect-ability.template";
+    public static final String BEESWARM_QUEST_REQUIREMENT_COMPLETE_QUEST_TEMPLATE = "beeswarm.quest.requirement.COMPLETE_QUEST.template";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_RAISE_BEE_LEVEL_TEMPLATE1 = "beeswarm.quest.requirement.raise-bee-level.template1";
+    public static final String BEESWARM_QUEST_REQUIREMENT_COMPLETE_QUEST_BATTLE_PASS = "beeswarm.quest.requirement.COMPLETE_QUEST.battle-pass";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_RAISE_BEE_LEVEL_TEMPLATE2 = "beeswarm.quest.requirement.raise-bee-level.template2";
+    public static final String BEESWARM_QUEST_REQUIREMENT_BUY_ITEM_BATTLE_PASS = "beeswarm.quest.requirement.BUY_ITEM.battle-pass";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_FEED_TREAT_TO_BEE_TEMPLATE = "beeswarm.quest.requirement.feed-treat-to-bee.template";
+    public static final String BEESWARM_QUEST_REQUIREMENT_USE_ITEM_BATTLE_PASS = "beeswarm.quest.requirement.USE_ITEM.battle-pass";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_KILL_MOB_TEMPLATE = "beeswarm.quest.requirement.kill-mob.template";
+    public static final String BEESWARM_QUEST_REQUIREMENT_CRAFT_ITEM_BATTLE_PASS = "beeswarm.quest.requirement.CRAFT_ITEM.battle-pass";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_DEFEAT_BOSS_TEMPLATE = "beeswarm.quest.requirement.defeat-boss.template";
+    public static final String BEESWARM_QUEST_REQUIREMENT_EQUIP_ITEM_BATTLE_PASS = "beeswarm.quest.requirement.EQUIP_ITEM.battle-pass";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_ADD_BATTLEPOINT_TEMPLATE = "beeswarm.quest.requirement.add-battlepoint.template";
+    public static final String BEESWARM_QUEST_REQUIREMENT_DISCOVER_BEE_TYPE_TEMPLATE = "beeswarm.quest.requirement.DISCOVER_BEE_TYPE.template";
 
-    public static final String BEESWARM_QUEST_REQUIREMENT_PLAYTIME_TEMPLATE = "beeswarm.quest.requirement.playtime.template";
+    public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_ABILITY_TEMPLATE = "beeswarm.quest.requirement.COLLECT_ABILITY.template";
+
+    public static final String BEESWARM_QUEST_REQUIREMENT_RAISE_BEE_LEVEL_TEMPLATE1 = "beeswarm.quest.requirement.RAISE_BEE_LEVEL.template1";
+
+    public static final String BEESWARM_QUEST_REQUIREMENT_RAISE_BEE_LEVEL_TEMPLATE2 = "beeswarm.quest.requirement.RAISE_BEE_LEVEL.template2";
+
+    public static final String BEESWARM_QUEST_REQUIREMENT_FEED_TREAT_TO_BEE_TEMPLATE = "beeswarm.quest.requirement.FEED_TREAT_TO_BEE.template";
+
+    public static final String BEESWARM_QUEST_REQUIREMENT_FEED_TREAT_TO_BEE_BATTLE_PASS = "beeswarm.quest.requirement.FEED_TREAT_TO_BEE.battle-pass";
+
+    public static final String BEESWARM_QUEST_REQUIREMENT_KILL_MOB_TEMPLATE = "beeswarm.quest.requirement.KILL_MOB.template";
+
+    public static final String BEESWARM_QUEST_REQUIREMENT_KILL_MOB_BATTLE_PASS = "beeswarm.quest.requirement.KILL_MOB.battle-pass";
+
+    public static final String BEESWARM_QUEST_REQUIREMENT_DEFEAT_BOSS_TEMPLATE = "beeswarm.quest.requirement.DEFEAT_BOSS.template";
+
+    public static final String BEESWARM_QUEST_REQUIREMENT_ADD_BATTLEPOINT_TEMPLATE = "beeswarm.quest.requirement.ADD_BATTLEPOINT.template";
+
+    public static final String BEESWARM_QUEST_REQUIREMENT_REACH_ANT_CHALLENGE_SCORE_BATTLE_PASS = "beeswarm.quest.requirement.REACH_ANT_CHALLENGE_SCORE.battle-pass";
+
+    public static final String BEESWARM_QUEST_REQUIREMENT_LOG_IN_BATTLE_PASS = "beeswarm.quest.requirement.LOG_IN.battle-pass";
+
+    public static final String BEESWARM_QUEST_REQUIREMENT_PLAYTIME_TEMPLATE = "beeswarm.quest.requirement.PLAYTIME.template";
 
     public static final String BEESWARM_QUEST_SCREEN_DONE = "beeswarm.quest.screen.done";
 

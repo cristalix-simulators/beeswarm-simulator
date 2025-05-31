@@ -29,6 +29,26 @@ public class BindConfiguration implements Manager {
     HotBarManager hotBarManager;
     BottomRightManager bottomRightManager;
 
+    private BottomRightBind getBattlePassBind() {
+        val element = new BottomRightBindElement(2, Keyboard.KEY_B, I18N.BEESWARM_HUD_BATTLE_PASS);
+        return new BottomRightBind() {
+            @Override
+            public String getId() {
+                return Binds.OPEN_BATTLE_PASS;
+            }
+
+            @Override
+            public void onPress() {
+                CommandUtils.sendCommand("bp");
+            }
+
+            @Override
+            public OverlayBindElement getElement() {
+                return element;
+            }
+        };
+    }
+
     private BottomRightBind getDonateBind() {
         val element = new BottomRightBindElement(1, Keyboard.KEY_I, I18N.BEESWARM_HUD_DONATE);
         return new BottomRightBind() {
@@ -91,13 +111,14 @@ public class BindConfiguration implements Manager {
 
     @Override
     public void syncInitialize() {
+        val battlePassBind = getBattlePassBind();
         val donateBind = getDonateBind();
         val questsBind = getQuestsBind();
         val sprinklerBind = getSprinklerBind();
 
-        bindManager.register(Arrays.asList(donateBind, questsBind, sprinklerBind));
+        bindManager.register(Arrays.asList(battlePassBind, donateBind, questsBind, sprinklerBind));
         hotBarManager.register(Arrays.asList(questsBind, sprinklerBind));
-        bottomRightManager.register(Arrays.asList(donateBind));
+        bottomRightManager.register(Arrays.asList(battlePassBind, donateBind));
     }
 
 }

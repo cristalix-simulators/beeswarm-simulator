@@ -1,96 +1,596 @@
 beeswarm:
   battle-pass:
-    reward:
-      0:
-
+    endDate: "2025-08-31"
+    requiredExperience: 1500
     missions:
       # hourly
       - type: "LOG_IN"
         experienceReward: 10
-        updateTime: "pt1h"
+        updatePeriod: "HOURLY"
         key: "VALUE"
         required: 1
       - type: "EQUIP_ITEM"
         experienceReward: 10
-        updateTime: "pt1h"
+        updatePeriod: "HOURLY"
         key: "noob-scooper"
         required: 1
-      - type: "FEED_BEE"
+      - type: "FEED_TREAT_TO_BEE"
         experienceReward: 10
-        updateTime: "pt1h"
+        updatePeriod: "HOURLY"
         key: "strawberry"
         required: 3
-      - type: "FEED_BEE"
+      - type: "FEED_TREAT_TO_BEE"
         experienceReward: 10
-        updateTime: "pt1h"
+        updatePeriod: "HOURLY"
         key: "blueberry"
         required: 3
       - type: "BUY_ITEM"
         experienceReward: 15
-        updateTime: "pt1h"
+        updatePeriod: "HOURLY"
         key: "treat"
         required: 100
       - type: "KILL_MOB"
-        updateTime: "pt1h"
+        updatePeriod: "HOURLY"
         experienceReward: 15
         key: "ladybug"
         required: 2
       - type: "KILL_MOB"
         experienceReward: 15
-        updateTime: "pt1h"
-        key: rhino-beetle
+        updatePeriod: "HOURLY"
+        key: "rhino_beetle"
         required: 2
 
       # daily
       - type: "USE_ITEM"
         experienceReward: 25
-        updateTime: "p1d"
-        requirements:
-          red-extract: 3
+        updatePeriod: "DAILY"
+        key: "red-extract"
+        required: 3
       - type: "USE_ITEM"
         experienceReward: 25
-        updateTime: "p1d"
-        requirements:
-          blue-extract: 3
+        updatePeriod: "DAILY"
+        key: "blue-extract"
+        required: 3
       - type: "KILL_MOB"
         experienceReward: 20
-        updateTime: "p1d"
-        requirements:
-          spider: 5
+        updatePeriod: "DAILY"
+        key: "spider"
+        required: 5
       - type: "KILL_MOB"
         experienceReward: 20
-        updateTime: "p1d"
-        requirements:
-          spider: 5
-      - type: "POP_SPROUT"
+        updatePeriod: "DAILY"
+        key: "spider"
+        required: 5
+      - type: "DESTROY_SPROUT"
         experienceReward: 20
-        updateTime: "p1d"
-        requirements:
-          VALUE: 5
+        updatePeriod: "DAILY"
+        key: "VALUE"
+        required: 5
       - type: "REACH_ANT_CHALLENGE_SCORE"
         experienceReward: 30
-        updateTime: "p1d"
-        requirements:
-          VALUE: 500
+        updatePeriod: "DAILY"
+        key: "VALUE"
+        required: 500
 
       # season
-      - type: "COLLECT_POLLEN"
+      - type: "COLLECT_ANY_POLLEN"
         experienceReward: 3000
-        updateTime: "pt-1s"
-        requirements:
-          VALUE: 3000000000
+        updatePeriod: "SEASONAL"
+        key: "VALUE"
+        required: 3000000000
       - type: "CRAFT_ITEM"
         experienceReward: 3000
-        updateTime: "pt-1s"
-        requirements:
-          glue: 350
+        updatePeriod: "SEASONAL"
+        key: "glue"
+        required: 350
       - type: "KILL_MOB"
         experienceReward: 3500
-        updateTime: "pt-1s"
-        requirements:
-          snail: 10
+        updatePeriod: "SEASONAL"
+        key: "stumpsnail"
+        required: 10
       - type: "COMPLETE_QUEST"
         experienceReward: 2500
-        updateTime: "pt-1s"
-        requirements:
-          VALUE: 75
+        updatePeriod: "SEASONAL"
+        key: "VALUE"
+        required: 75
+    levels:
+      - free: # 1
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 2
+          name: "white-local-booster"
+          type: "ITEM"
+          min: 1
+          max: 1
+        donate:
+          name: "ticket"
+          type: "ITEM"
+          min: 10
+          max: 10
+      - free: # 3
+          name: "field-dice"
+          type: "ITEM"
+          min: 2
+          max: 2
+        donate:
+          name: "smooth-dice"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 4
+          name: "red-local-booster"
+          type: "ITEM"
+          min: 1
+          max: 1
+        donate:
+          name: "night-bell"
+          type: "ITEM"
+          min: 4
+          max: 4
+      - free: # 5
+          name: "royal-jelly"
+          type: "ITEM"
+          min: 5
+          max: 5
+        donate:
+          name: "star-jelly"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 6
+          name: "luck-local-booster"
+          type: "LEADERBOARD_DATA"
+          min: 1
+          max: 1
+        donate:
+          name: "micro-converter"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 7
+          name: "field-dice"
+          type: "ITEM"
+          min: 2
+          max: 2
+        donate:
+          name: "smooth-dice"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 8
+          name: "blue-local-booster"
+          type: "ITEM"
+          min: 1
+          max: 1
+        donate:
+          name: "ticket"
+          type: "ITEM"
+          min: 10
+          max: 10
+      - free: # 9
+          name: "neon-berry"
+          type: "ITEM"
+          min: 10
+          max: 10
+        donate:
+          name: "glitter"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 10
+          name: "magic-bean"
+          type: "ITEM"
+          min: 5
+          max: 5
+        donate:
+          name: "star-treat"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 11
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 12
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 13
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 14
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 15
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 16
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 17
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 18
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 19
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 20
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 21
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 22
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 23
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 24
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 25
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 26
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 27
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 28
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 29
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 30
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 31
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 32
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 33
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 34
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 35
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 36
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 37
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 38
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 39
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 40
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 41
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 42
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 43
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 44
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 45
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 46
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 47
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 48
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 49
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
+      - free: # 50
+          name: "HONEY"
+          type: "LEADERBOARD_DATA"
+          min: 20
+          max: 20
+        donate:
+          name: "diamond-egg"
+          type: "ITEM"
+          min: 1
+          max: 1
