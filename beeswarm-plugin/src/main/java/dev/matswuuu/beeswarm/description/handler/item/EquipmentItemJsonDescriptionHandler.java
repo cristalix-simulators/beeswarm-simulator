@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.description.handler.JsonDescriptionHandler;
 import dev.matswuuu.beeswarm.item.eqipable.armor.ArmorItem;
 import dev.matswuuu.beeswarm.item.eqipable.tool.Tool;
-import dev.matswuuu.beeswarm.service.stat.StatService;
+import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

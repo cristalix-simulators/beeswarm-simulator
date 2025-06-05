@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.stat;
 
-import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.sprukkit.command.annotations.completer.CompleterHandler;
 import dev.matswuuu.sprukkit.command.annotations.completer.TabCompleter;
 import lombok.AccessLevel;

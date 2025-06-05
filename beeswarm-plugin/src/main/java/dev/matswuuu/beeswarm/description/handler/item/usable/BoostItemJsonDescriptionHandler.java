@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.item.craftable.usable.boostitem.BoostItem;
 import dev.matswuuu.beeswarm.item.special.buffitem.BuffItem;
 import dev.matswuuu.beeswarm.description.handler.JsonDescriptionHandler;
-import dev.matswuuu.beeswarm.service.stat.StatService;
+import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.beeswarm.utils.TimeFormatter;
 import dev.matswuuu.sprukkit.util.I18n;

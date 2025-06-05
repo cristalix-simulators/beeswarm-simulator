@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.item.craftable.usable.fieldboost;
 import dev.matswuuu.beeswarm.effect.FieldEffect;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
-import dev.matswuuu.beeswarm.stat.StatName;
+import dev.matswuuu.beeswarm.StatName;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

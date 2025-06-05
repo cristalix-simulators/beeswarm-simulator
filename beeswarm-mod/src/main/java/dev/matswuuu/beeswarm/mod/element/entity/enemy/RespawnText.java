@@ -25,16 +25,18 @@ public class RespawnText extends VerticalLayout {
 
     String mobId;
     String world;
+    long originalRespawn;
 
     @NonFinal
-    int respawnCooldown;
+    long respawnCooldown;
     @NonFinal
     long timeCreated;
 
-    public RespawnText(String mobId, String world, int respawnCooldown) {
+    public RespawnText(String mobId, String world, long originalRespawn) {
         this.mobId = mobId;
         this.world = world;
-        this.respawnCooldown = respawnCooldown;
+        this.originalRespawn = originalRespawn;
+        this.respawnCooldown = originalRespawn;
 
         setInset(14);
         setScale(0.24);
@@ -62,7 +64,7 @@ public class RespawnText extends VerticalLayout {
             setRotation(new V3(rotation));
         });
         registerEvent(PreTickEvent.class, event -> {
-            val timeLeft = timeCreated + respawnCooldown - TimeUtil.millis();
+            val timeLeft = timeCreated + originalRespawn - TimeUtil.millis();
             val enabled = timeLeft > 1_000;
             setEnabled(enabled);
             if (!enabled) return;
@@ -76,9 +78,13 @@ public class RespawnText extends VerticalLayout {
             text.setValue(stringTimeLeft);
 
             val textSize = text.getSize();
-//            setSize(new V3(textSize.getX() + 8, textSize.getY() + 8, 0).multiply(0.16));
+            setSize(new V3(textSize.getX() + 8, textSize.getY() + 8, 0).multiply(0.16));
             setRenderSize(new V3(size.getX(), size.getY(), size.getX()));
         });
+    }
+
+    public void updateTime(float mobRespawnSpeed) {
+        respawnCooldown = (long) (originalRespawn * (1 - mobRespawnSpeed));
     }
 
 }

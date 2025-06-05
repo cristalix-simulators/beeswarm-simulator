@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.hive.bee.ability.mark.Mark;
 import dev.matswuuu.beeswarm.description.handler.JsonDescriptionHandler;
-import dev.matswuuu.beeswarm.service.stat.StatService;
+import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.utils.I18nUtil;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.util.I18n;

@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.bytebuf.writers.screen;
 
 import dev.matswuuu.beeswarm.badge.service.BadgeManager;
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
-import dev.matswuuu.beeswarm.service.stat.StatService;
+import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.modtransfer.bytebuf.context.ByteBufWriteContext;
 import dev.matswuuu.sprukkit.modtransfer.bytebuf.handler.ByteBufWriter;

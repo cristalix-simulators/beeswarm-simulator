@@ -112,6 +112,8 @@ public class BoosterService {
     }
 
     public void playerThx(User gamePlayer) {
+        wada.getBoosterDispatcher().thx(gamePlayer.getPlayer());
+
         var event = new PlayerThxBoosterEvent(gamePlayer.getId());
         kafkaTemplate.send(new ProducerRecord<>(Topics.BOOSTER, event));
     }
@@ -130,8 +132,6 @@ public class BoosterService {
 
             if (wadaBoosters.containsKey(queueId)) {
                 var wadaBooster = wadaBoosters.get(queueId);
-                System.out.println(wadaBooster);
-                System.out.println(wadaBooster.getThxPlayers());
                 wadaBooster.send(players);
             } else {
                 handler.buildBooster(booster).thenAccept(wadaBooster -> {
@@ -190,6 +190,9 @@ public class BoosterService {
         var oldBooster = runningBoosters.put(queueId, booster);
         if (oldBooster == null) return;
 
+        var wadaBooster = wadaBoosters.get(queueId);
+        if (wadaBooster == null) return;
+
         updateBooster(booster);
 
         var milliseconds = booster.getEndTime() - oldBooster.getEndTime();
@@ -202,7 +205,6 @@ public class BoosterService {
             handler.extendBooster(players, booster, milliseconds);
             SoundUtil.playSound(players, Sound.ENTITY_EXPERIENCE_ORB_PICKUP);
 
-            var wadaBooster = wadaBoosters.get(queueId);
             wadaBooster.extendEndTime(seconds, players);
         }
     }

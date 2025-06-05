@@ -8,7 +8,7 @@ import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
-import dev.matswuuu.beeswarm.stat.StatName;
+import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;

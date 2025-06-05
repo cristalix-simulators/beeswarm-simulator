@@ -6,7 +6,7 @@ import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.ability.beamstorm.BeamStorm;
 import dev.matswuuu.beeswarm.user.PollenManager;
-import dev.matswuuu.beeswarm.stat.StatName;
+import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;

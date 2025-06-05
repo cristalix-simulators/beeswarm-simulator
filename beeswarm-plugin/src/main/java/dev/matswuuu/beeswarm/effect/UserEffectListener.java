@@ -6,7 +6,7 @@ import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
 import dev.matswuuu.beeswarm.effect.container.StackableEffectContainer;
 import dev.matswuuu.beeswarm.event.effect.EffectEndEvent;
 import dev.matswuuu.beeswarm.event.effect.EffectStartEvent;
-import dev.matswuuu.beeswarm.service.stat.StatService;
+import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;

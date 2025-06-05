@@ -8,7 +8,7 @@ import dev.matswuuu.beeswarm.item.EquipableItem;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.eqipable.sprinkler.Sprinkler;
 import dev.matswuuu.beeswarm.item.eqipable.tool.Tool;
-import dev.matswuuu.beeswarm.service.stat.StatService;
+import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
 import dev.matswuuu.beeswarm.shop.configuration.product.Product;
 import dev.matswuuu.beeswarm.user.data.Equipment;

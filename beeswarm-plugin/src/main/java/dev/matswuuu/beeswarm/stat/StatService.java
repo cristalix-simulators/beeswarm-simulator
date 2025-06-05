@@ -1,9 +1,15 @@
-package dev.matswuuu.beeswarm.service.stat;
+package dev.matswuuu.beeswarm.stat;
 
+import com.google.common.collect.HashMultimap;
+import com.google.common.collect.Multimap;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.stat.provider.StatProvider;
 import dev.matswuuu.beeswarm.stat.data.PercentageStat;
 import dev.matswuuu.beeswarm.stat.data.Stat;
+import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -22,6 +28,7 @@ public class StatService {
     @Getter
     Map<String, Stat> defaultStatMap = new LinkedHashMap<>();
     Collection<StatProvider> providers;
+    Multimap<UUID, String> subscriberMap = HashMultimap.create();
 
     @PostConstruct
     public void init() {
@@ -56,6 +63,35 @@ public class StatService {
         var stat = defaultStatMap.get(name).clone();
         stat.setValue(value);
         return stat;
+    }
+
+    public void mergeStats(User gamePlayer, Map<String, Float> stats, int multiplier) {
+        var updatedStats = new HashMap<String, Float>();
+        for (var e : stats.entrySet()) {
+            var statName = e.getKey();
+            var value = e.getValue();
+            var stat = StatUtil.merge(gamePlayer, statName, value, multiplier);
+            updatedStats.put(statName, stat.getValue());
+        }
+        invokeSubscriber(gamePlayer.getId(), updatedStats);
+    }
+
+    public void subscribe(UUID playerId, String statName) {
+        subscriberMap.put(playerId, statName);
+    }
+
+    public void unsubscribe(UUID playerId) {
+        subscriberMap.removeAll(playerId);
+    }
+
+    public void invokeSubscriber(UUID playerId, Map<String, Float> updatedStats) {
+        var stats = subscriberMap.get(playerId);
+        var filtered = updatedStats.entrySet().stream()
+                .filter(e -> stats.contains(e.getKey()))
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+        if (filtered.isEmpty()) return;
+
+        ModTransferManager.get().send(MessageChannel.STAT_UPDATE, playerId, filtered);
     }
 
 }

@@ -10,7 +10,7 @@ import dev.matswuuu.beeswarm.hive.SlotManager;
 import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.item.base.treat.Treat;
 import dev.matswuuu.beeswarm.user.UserRepository;
-import dev.matswuuu.beeswarm.stat.StatName;
+import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;

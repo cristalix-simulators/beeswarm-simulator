@@ -6,7 +6,7 @@ import dev.matswuuu.beeswarm.event.construction.ConstructionCreatedEvent;
 import dev.matswuuu.beeswarm.event.construction.ConstructionRemovedEvent;
 import dev.matswuuu.beeswarm.event.sprinkler.GamePlayerPlaceSprinklerEvent;
 import dev.matswuuu.beeswarm.user.data.Equipment;
-import dev.matswuuu.beeswarm.stat.StatName;
+import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import org.springframework.stereotype.Service;

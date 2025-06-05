@@ -12,6 +12,7 @@
       "bold": "§l%a",
       "italic": "§o%a",
       "underline": "§n%a",
+      "amounts": "Количество",
       "amount": " §c%d\n",
       "amount2": "%a §c%d\n",
       "error": "§cОшибка",

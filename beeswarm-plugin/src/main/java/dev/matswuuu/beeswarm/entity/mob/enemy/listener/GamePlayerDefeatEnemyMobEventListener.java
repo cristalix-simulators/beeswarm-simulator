@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.entity.mob.enemy.listener;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.entity.mob.EnemyMobService;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
@@ -24,6 +25,7 @@ import ru.cristalix.core.i18n.I18n;
 public class GamePlayerDefeatEnemyMobEventListener {
 
     RewardService rewardService;
+    EnemyMobService enemyMobService;
 
     @GenericEventHandler
     public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent<?> event) {
@@ -41,11 +43,7 @@ public class GamePlayerDefeatEnemyMobEventListener {
 
         mob.getEntity().die();
         if (gamePlayer.getMobs().contains(mob)) {
-            ModTransferManager.get().send(MessageChannel.MOB_RESPAWN_TEXT_UPDATE, gamePlayer,
-                    mob.getOriginalName(),
-                    mob.getTimeCreated(),
-                    (int) GamePlayerUtil.getRespawnTime(gamePlayer, mob)
-            );
+            enemyMobService.updateMobInfo(gamePlayer, mob);
         }
     }
 

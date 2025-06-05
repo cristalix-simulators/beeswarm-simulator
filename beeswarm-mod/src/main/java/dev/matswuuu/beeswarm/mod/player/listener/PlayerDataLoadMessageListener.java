@@ -30,7 +30,7 @@ public class PlayerDataLoadMessageListener implements MessageListener<AdvancedBy
 
     @Override
     public String getChannel() {
-        return MessageChannel.PLAYER_DATA_LOAD;
+        return MessageChannel.PLAYER_DATA_UPDATE;
     }
 
     @Override

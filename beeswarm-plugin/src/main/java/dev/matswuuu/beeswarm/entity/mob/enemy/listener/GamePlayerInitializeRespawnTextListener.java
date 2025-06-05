@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.listener;
 
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.entity.mob.EnemyMobService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
@@ -23,31 +24,14 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class GamePlayerInitializeRespawnTextListener {
 
-    GameWorldService gameWorldService;
-    Map<String, Location> enemyMobsSpawnPoints;
+    EnemyMobService enemyMobService;
 
     @GenericEventHandler(priority = EventPriority.MONITOR)
     public void onEvent(GamePlayerInitializeEvent<User> event) {
-        var user = event.getGamePlayer();
-        var args = new ArrayList<>();
-        for (var mob : user.getMobs()) {
-            var mobId = mob.getOriginalName();
-            var spawnLocation = enemyMobsSpawnPoints.get(mobId);
-            var gameWorld = gameWorldService.getGameWorld(spawnLocation.getWorld());
-
-            Collections.addAll(args,
-                    mobId,
-                    gameWorld.getName(),
-                    (int) GamePlayerUtil.getRespawnTime(user, mob),
-                    mob.getTimeCreated(),
-                    spawnLocation.getX(),
-                    spawnLocation.getY() + 2,
-                    spawnLocation.getZ()
-            );
+        var gamePlayer = event.getGamePlayer();
+        for (var mob : gamePlayer.getMobs()) {
+            enemyMobService.updateMobInfo(gamePlayer, mob);
         }
-        args.addFirst(args.size() / 7);
-
-        ModTransferManager.get().send(MessageChannel.MOB_RESPAWN_TEXTS_LOAD, user, args.toArray());
     }
 
 }

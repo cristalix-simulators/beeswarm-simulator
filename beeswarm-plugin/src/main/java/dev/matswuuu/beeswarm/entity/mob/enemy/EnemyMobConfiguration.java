@@ -32,14 +32,4 @@ public class EnemyMobConfiguration {
         return map;
     }
 
-    @Bean
-    public Map<String, Location> enemyMobsSpawnPoints(GameWorldService gameWorldService,
-                                                      Map<String, Map.Entry<Class<?>, JsonObject>> jsonEnemyMobs) {
-        return jsonEnemyMobs.keySet().stream()
-                .collect(Collectors.toMap(
-                        mobId -> mobId,
-                        mobId -> gameWorldService.getUniquePointLocation(new String[]{"enemy-mob", mobId})
-                ));
-    }
-
 }

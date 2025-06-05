@@ -26,8 +26,6 @@ public class MessageUtil {
     public void sendMessage(User user, Color color, String message, Object... args) {
         var playerId = user.getId();
         var current = System.currentTimeMillis();
-        if (current < cooldown.getOrDefault(playerId, 0L)) return;
-        cooldown.put(playerId, current + 250);
 
         var i18n = I18n.of(message, args);
         Wada.get().getMultiChatManager().sendChatMessage(
@@ -35,6 +33,10 @@ public class MessageUtil {
                 new BaseComponent[]{new TranslatableComponent(i18n)},
                 user.getPlayer()
         );
+
+        if (current < cooldown.getOrDefault(playerId, 0L)) return;
+        cooldown.put(playerId, current + 250);
+
         ModTransferManager.get().sendBulk(MessageChannel.SEND_NOTIFICATION, user, color, i18n);
     }
 

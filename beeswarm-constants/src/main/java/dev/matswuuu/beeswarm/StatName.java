@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.stat;
+package dev.matswuuu.beeswarm;
 
 import lombok.experimental.UtilityClass;
 

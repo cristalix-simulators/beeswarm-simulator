@@ -11,12 +11,12 @@ import java.util.concurrent.CompletableFuture;
 
 public class VipTabPrefix extends TabTextComponent {
 
-    private static final BaseComponent[] component = new ComponentBuilder("\uE36A")
+    private static final BaseComponent[] COMPONENT = new ComponentBuilder("\uE36A")
             .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new BaseComponent[]{new TextComponent("§6§lVIP")}))
             .create();
 
     public VipTabPrefix() {
-        super(0, TextFormat.NONE, null, _ -> CompletableFuture.completedFuture(component));
+        super(0, TextFormat.NONE, null, _ -> CompletableFuture.completedFuture(COMPONENT));
     }
 
 }

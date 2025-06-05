@@ -39,9 +39,7 @@ public class PerkService {
         var perk = new Perk(perkName);
         perks.put(perkName, perk);
         purchasedDonateItems.add(perkName);
-    }
 
-    public void updatePerks(User gamePlayer) {
         playerService.updatePlayerData(gamePlayer, PlayerData.PERKS);
     }
 

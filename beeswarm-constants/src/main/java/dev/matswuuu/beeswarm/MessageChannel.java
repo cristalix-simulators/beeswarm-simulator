@@ -89,8 +89,7 @@ public class MessageChannel {
     public final String TICKET_SHOP_UPDATE_ITEM = "bss:tshop-upd";
 
     public final String MOB_DAMAGE = "bss:mob-damage";
-    public final String MOB_RESPAWN_TEXTS_LOAD = "bss:respawn-texts-load";
-    public final String MOB_RESPAWN_TEXT_UPDATE = "bss:respawn-text-upd";
+    public final String MOB_INFO_UPDATE = "bss:mob-info-update";
 //    public final String SPAWN_ROGUE_VICIOUS_BEE_CIRCLES = "bss:vicious-circles";
 
     public final String ENTITY_SYNCHRONIZE_TIME = "bss:sync-time";
@@ -119,7 +118,10 @@ public class MessageChannel {
     public final String SPROUT_INFORMATION_UPDATE = "bss:sprout-info-upd";
 
     public final String REWARD_SCREEN_OPEN = "bss:reward-screen";
-    public final String PLAYER_DATA_LOAD = "bss:player-data-load";
+    public final String PLAYER_DATA_UPDATE = "bss:player-data-load";
     public final String PLAYER_BINDS_UPDATE = "bss:player-binds-upd";
+
+    public final String STAT_SUBSCRIBERS = "bss:stat-subscribers";
+    public final String STAT_UPDATE = "bss:stat-update";
 
 }

@@ -1,8 +1,11 @@
 package dev.matswuuu.beeswarm.mod.entity.mob.enemy;
 
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.mod.element.entity.enemy.RespawnText;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
+import dev.matswuuu.beeswarm.mod.player.PlayerService;
+import dev.matswuuu.beeswarm.mod.service.stat.StatService;
 import dev.matswuuu.beeswarm.mod.service.world.WorldService;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -14,7 +17,6 @@ import gg.cristalix.enginex.render.context.type.WorldContext;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -25,45 +27,60 @@ public class EnemyMobManager implements Manager {
 
     Map<String, RespawnText> respawnTexts = new HashMap<>();
     WorldService worldService;
+    PlayerService playerService;
+    StatService statService;
 
     @Override
     public void registerEvents(EventManager eventManager) {
         eventManager.registerEventHandler(WorldChangeEvent.class, event -> {
             val to = event.getTo();
             for (val respawnText : respawnTexts.values())
-                updateRespawnText(to, respawnText);
+                updateMobInfo(to, respawnText);
         });
     }
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerCollectionChannel(
-                MessageChannel.MOB_RESPAWN_TEXTS_LOAD,
-                RespawnText.class, this::loadRespawnTexts
-        );
         modTransferManager.registerChannel(
-                MessageChannel.MOB_RESPAWN_TEXT_UPDATE,
-                this::updateRespawnText
+                MessageChannel.MOB_INFO_UPDATE,
+                this::updateMobInfo
         );
     }
 
-    private void updateRespawnText(String world, RespawnText respawnText) {
-        if (world.equals(respawnText.getWorld())) WorldContext.add(respawnText);
-        else WorldContext.remove(respawnText);
+    @Override
+    public void initialize() {
+        statService.subscribe(StatName.MOB_RESPAWN_TIME, value -> {
+            val perks = playerService.getGamePlayer().getPerks();
+            if (perks.contains("fast-mob-respawn-perk")) value += 0.15F;
+
+            for (val respawnText : respawnTexts.values()) {
+                respawnText.updateTime(value);
+            }
+        });
     }
 
-    private void loadRespawnTexts(Collection<RespawnText> respawnTexts) {
-        for (val respawnText : respawnTexts) {
-            this.respawnTexts.put(respawnText.getMobId(), respawnText);
-            updateRespawnText(worldService.getWorldName(), respawnText);
+    private void updateMobInfo(String world, RespawnText respawnText) {
+        if (world.equals(respawnText.getWorld())) {
+            WorldContext.add(respawnText);
+        } else {
+            WorldContext.remove(respawnText);
         }
     }
 
-    private void updateRespawnText(AdvancedByteBuf data) {
-        val respawnText = respawnTexts.get(data.readString());
-        respawnText.setTimeCreated(data.readLong());
-        respawnText.setRespawnCooldown(data.readInt());
-        WorldContext.add(respawnText);
+    private void updateMobInfo(AdvancedByteBuf data) {
+        val mobId = data.readString();
+        val worldName = data.readString();
+        val respawnTime = data.readLong();
+        var timeSpawned = data.readLong();
+        val location = data.readV3();
+
+        val respawnText = new RespawnText(mobId, worldName, respawnTime);
+        respawnText.setPos(location);
+        respawnText.setTimeCreated(timeSpawned);
+        val oldText = respawnTexts.put(mobId, respawnText);
+        WorldContext.remove(oldText);
+
+        updateMobInfo(worldService.getWorldName(), respawnText);
     }
 
 }

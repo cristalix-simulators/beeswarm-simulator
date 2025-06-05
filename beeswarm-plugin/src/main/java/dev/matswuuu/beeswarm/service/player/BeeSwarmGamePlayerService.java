@@ -92,10 +92,6 @@ public class BeeSwarmGamePlayerService {
         return map;
     }
 
-    public Map<AbstractItem, Long> addItems(User user, Map<String, Long> items) {
-        return addItems(user, items, 1);
-    }
-
     public void updatePlayerData(User gamePlayer, byte... data) {
         var buffer = new AdvancedByteBuf()
                 .writeUUID(gamePlayer.getId());
@@ -109,7 +105,7 @@ public class BeeSwarmGamePlayerService {
             }
         }
 
-        ModTransferManager.get().send(MessageChannel.PLAYER_DATA_LOAD, gamePlayer, buffer);
+        ModTransferManager.get().send(MessageChannel.PLAYER_DATA_UPDATE, gamePlayer, buffer);
     }
 
 }
