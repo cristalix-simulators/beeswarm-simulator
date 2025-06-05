@@ -35,6 +35,7 @@ public class NotificationLayout extends VerticalLayout {
     public void addNotification(Notification notification) {
         val bindsContainer = Overlay.get()
                 .getElementById(BottomRightBindContainer.ID, BottomRightBindContainer.class);
+        if (bindsContainer == null) return;
         bindsContainer.setCollapsed(true);
 
         val children = getChildren();

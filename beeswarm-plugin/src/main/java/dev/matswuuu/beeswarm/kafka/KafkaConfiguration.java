@@ -17,14 +17,11 @@ import org.springframework.kafka.listener.ContainerProperties;
 import org.springframework.kafka.listener.KafkaMessageListenerContainer;
 import org.springframework.kafka.requestreply.ReplyingKafkaTemplate;
 
+import java.time.Duration;
+
 @EnableKafka
 @Configuration
 public class KafkaConfiguration {
-
-    @Bean
-    public CommonErrorHandler commonErrorHandler() {
-        return new KafkaErrorHandler();
-    }
 
     @Bean
     public KafkaMessageListenerContainer<String, Object> kafkaMessageListenerContainer(
@@ -37,7 +34,10 @@ public class KafkaConfiguration {
     public ReplyingKafkaTemplate<String, Object, Object> replyingKafkaTemplate(
             ProducerFactory<String, Object> producerFactory,
             KafkaMessageListenerContainer<String, Object> kafkaMessageListenerContainer) {
-        return new ReplyingKafkaTemplate<>(producerFactory, kafkaMessageListenerContainer);
+        var kafkaTemplate = new ReplyingKafkaTemplate<>(producerFactory, kafkaMessageListenerContainer);
+        kafkaTemplate.setDefaultReplyTimeout(Duration.ofSeconds(10));
+        kafkaTemplate.setSharedReplyTopic(true);
+        return kafkaTemplate;
     }
 
     @Bean
@@ -48,29 +48,17 @@ public class KafkaConfiguration {
     @Bean
     public KafkaListenerContainerFactory<ConcurrentMessageListenerContainer<String, Object>> kafkaListenerContainerFactory(
             ConsumerFactory<String, Object> consumerFactory,
-            KafkaTemplate<String, Object> kafkaTemplate,
-            CommonErrorHandler commonErrorHandler
+            ReplyingKafkaTemplate<String, Object, Object> replyingKafkaTemplate
     ) {
         var factory = new ConcurrentKafkaListenerContainerFactory<String, Object>();
         factory.setConsumerFactory(consumerFactory);
-        factory.setReplyTemplate(kafkaTemplate);
-        factory.setCommonErrorHandler(commonErrorHandler);
+        factory.setReplyTemplate(replyingKafkaTemplate);
         return factory;
     }
 
     @Bean
-    public KafkaAdmin.NewTopics boosterTopics() {
-        return new KafkaAdmin.NewTopics(
-                TopicBuilder.name(Topics.BOOSTER)
-                        .partitions(1)
-                        .build(),
-                TopicBuilder.name(Topics.CHAT)
-                        .partitions(1)
-                        .build(),
-                TopicBuilder.name(Topics.RESTART)
-                        .partitions(1)
-                        .build()
-        );
+    public CommonErrorHandler errorHandler() {
+        return new KafkaErrorHandler();
     }
 
 }

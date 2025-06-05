@@ -5,11 +5,13 @@ import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import dev.matswuuu.beeswarm.WorldName;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.scheduler.SchedulerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import net.minecraft.server.v1_12_R1.EntityMonster;
 import net.minecraft.server.v1_12_R1.GenericAttributes;
+import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.craftbukkit.v1_12_R1.entity.CraftEntity;
@@ -36,6 +38,7 @@ import java.util.Set;
 public class PlayerEventListener {
 
     BeeSwarmWorldService beeSwarmWorldService;
+    SchedulerService schedulerService;
     Set<EntityDamageEvent.DamageCause> enabledDamageCauses = EnumSet.of(
             EntityDamageEvent.DamageCause.FIRE,
             EntityDamageEvent.DamageCause.FIRE_TICK,
@@ -155,7 +158,8 @@ public class PlayerEventListener {
         var cancelled = event.getCause() == EntityDamageEvent.DamageCause.VOID;
         if (cancelled && event.getEntity() instanceof Player player) {
             event.setCancelled(true);
-            beeSwarmWorldService.teleportToSpawn(player, WorldName.START);
+            schedulerService.runTaskLater(() ->
+                    beeSwarmWorldService.teleportToSpawn(player, WorldName.START), 1);
             return true;
         } else {
             return false;

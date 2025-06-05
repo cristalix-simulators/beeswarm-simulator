@@ -14,7 +14,7 @@
           },
           "control": {
             "inventory": "Инвентарь",
-            "preferences": "Настройки",
+            "settings": "Настройки",
             "stats": "Характеристики"
           },
           "repeatable-item-configuration-modal": {

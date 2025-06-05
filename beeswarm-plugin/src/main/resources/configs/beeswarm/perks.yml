@@ -4,3 +4,4 @@ beeswarm:
       - name: "honey_speed"
       - name: "double_pollen"
       - name: "fast-mob-respawn-perk"
+      - name: "speed-walk"

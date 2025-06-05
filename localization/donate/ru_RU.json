@@ -28,92 +28,53 @@
         },
         "item": {
           "honey-speed": {
-            "localized-name": "",
-            "description": ""
+            "description": "Ускоряет конвертацию меда в улье каждой пчелы в 2 раза"
           },
           "double-pollen": {
-            "localized-name": "",
-            "description": ""
+            "description": "Удваивает всю пыльцу, которая добыта с помощью пчел. Действует на все способности пчел"
           },
           "fast-mob-respawn-perk": {
-            "localized-name": "",
-            "description": ""
+            "description": "Ускоряет возрождение всех враждебных мобов на 15\\%"
+          },
+          "speed-walk": {
+            "description": "Увеличивает скорость ходьбы на 15\\%. Переумножается на характеристику \"Скорость\""
           },
           "bear-bee-egg": {
-            "localized-name": "",
-            "description": ""
+            "description": "Яйцо ивентовой пчелы, которое можно получить только через донат. Имеет способность, которая превращает Вас в различных медведей и дает дополнительные баффы на определенное время\nПодробно о способностях можно почитать в глоссарии"
+          },
+          "vip-7d": {
+            "localized-name": "VIP на неделю",
+            "description": "Возможности VIP-привилегированных: \n- Быстрый заход из очереди \n- Стильный тег в чате и табе \n- И многое другое!"
+          },
+          "vip-30d": {
+            "localized-name": "VIP на месяц"
+          },
+          "vip-90d": {
+            "localized-name": "VIP на 3 месяца"
           },
           "royal-jelly": {
-            "localized-name": "",
-            "description": ""
+            "description": "Предмет, который используется для смены типа пчелы на случайный. Сбрасывает одаренность текущей пчелы"
           },
           "ticket": {
-            "localized-name": "",
-            "description": ""
+            "description": "Одна из валют, за которую можно приобрести различные яйца ивентовых пчел, магические ростки, шипы и т.д."
           },
           "magic-bean": {
-            "localized-name": "",
-            "description": ""
+            "description": "При применении призывает магический росток на поле. Его здоровье зависит от поле, где он был призван. Чем больше пчел требуется для доступа к полю, тем выше здоровье. Урон наносится при добывании пыльцы на этом же поле. Игроки, нанесшие наибольший урон, получают награду в виде предметов, которую можно предварительно посмотреть, нажав ПКМ по ростку"
           },
           "night-bell": {
-            "localized-name": "",
-            "description": ""
+            "description": "Мгновенно меняет время суток на ночь"
           },
           "micro-converter": {
-            "localized-name": "",
-            "description": ""
+            "description": "Конвертирует всю пыльцу в мед без надобности ходить в улей. Имеет возможность включить авто-применение и настроить временной промежуток его срабатывания"
           },
           "stardust": {
-            "localized-name": "",
-            "description": ""
+            "description": "Используется для улучшения всех амулетов у Мастера амулетов"
           },
           "loaded-dice": {
-            "localized-name": "",
-            "description": ""
-          },
-          "white-global-booster": {
-            "localized-name": "Глобальный бустер белой пыльцы",
-            "description": ""
-          },
-          "white-local-booster": {
-            "localized-name": "Локальный бустер белой пыльцы",
-            "description": ""
-          },
-          "red-global-booster": {
-            "localized-name": "Глобальный бустер красной пыльцы",
-            "description": ""
-          },
-          "red-local-booster": {
-            "localized-name": "Локальный бустер красной пыльцы",
-            "description": ""
-          },
-          "blue-global-booster": {
-            "localized-name": "Глобальный бустер синей пыльцы",
-            "description": ""
-          },
-          "blue-local-booster": {
-            "localized-name": "Локальный бустер синей пыльцы",
-            "description": ""
-          },
-          "luck-global-booster": {
-            "localized-name": "Глобальный бустер удачи",
-            "description": ""
-          },
-          "luck-local-booster": {
-            "localized-name": "Локальный бустер удачи",
-            "description": ""
-          },
-          "instant-conversion-global-booster": {
-            "localized-name": "Глобальный бустер конвертации",
-            "description": ""
-          },
-          "instant-conversion-local-booster": {
-            "localized-name": "Локальный бустер конвертации",
-            "description": ""
+            "description": "При применении случайным образом дает бафф в виде 300\\% к пыльце на доступных полях на 15 минут"
           },
           "honey": {
-            "localized-name": "",
-            "description": ""
+            "description": "Главная валюта данной игры. Используется для покупки различных предметов: экипировки, пчелиных яиц, угощений и т.д."
           }
         }
       }

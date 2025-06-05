@@ -5,6 +5,7 @@ spring:
       - "beeswarm-booster"
       - "beeswarm-chat"
       - "beeswarm-restart"
+      - "beeswarm-battle-pass"
     bootstrap-servers: "localhost:9092"
     consumer:
       group-id: "${REALM_TYPE}-${REALM_ID}-group"

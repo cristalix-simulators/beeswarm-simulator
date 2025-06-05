@@ -49,8 +49,8 @@ public class GlobalStatBoosterHandler extends StatBoosterHandler {
     @Override
     public CompletableFuture<ru.cristalix.wada.module.booster.Booster> buildBooster(Booster booster) {
         var name = booster.getName();
-        var playerId = booster.getBuyer();
-        return tabService.getDefaultTabView().getFormattedComponent(playerId).thenApply(baseComponent -> {
+        var buyer = booster.getBuyer();
+        return tabService.getDefaultTabView().getFormattedComponent(buyer).thenApply(baseComponent -> {
             var wadaBooster = ru.cristalix.wada.module.booster.Booster.builder()
                     .iconEmoji(String.format(I18NPattern.BOOSTER_EMOJI_PATTERN, name))
                     .textBoost((int) (booster.getValue() * 100) + "%")
@@ -61,7 +61,7 @@ public class GlobalStatBoosterHandler extends StatBoosterHandler {
                     .player(baseComponent.toLegacyText())
                     .canThx(true)
                     .build();
-            wadaBooster.thxPlayer(playerId);
+            wadaBooster.thxPlayer(buyer);
             return wadaBooster;
         });
     }

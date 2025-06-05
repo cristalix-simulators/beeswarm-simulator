@@ -21,6 +21,7 @@ public class Booster {
     String name;
     Type type;
     UUID buyer;
+    @Builder.Default
     Set<UUID> thxPlayers = new HashSet<>();
     String buff;
     float value;
@@ -43,12 +44,15 @@ public class Booster {
     }
 
     public void start() {
-        this.startTime = System.currentTimeMillis();
-        this.endTime += startTime;
+        thxPlayers.add(buyer);
+        startTime = System.currentTimeMillis();
+        endTime += startTime;
     }
 
     public void extend(long extendTime) {
-        this.endTime += extendTime;
+        endTime += extendTime;
+        thxPlayers.clear();
+        thxPlayers.add(buyer);
     }
 
     public String getLocalizedName() {

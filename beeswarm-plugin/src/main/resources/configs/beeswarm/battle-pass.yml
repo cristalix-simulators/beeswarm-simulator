@@ -1,3 +1,7 @@
+spring:
+  config:
+    activate:
+      on-profile: "dev,test,prod"
 beeswarm:
   battle-pass:
     endDate: "2025-08-31"
@@ -95,10 +99,10 @@ beeswarm:
         required: 75
     levels:
       - free: # 1
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
+          name: "treat"
+          type: "ITEM"
+          min: 5
+          max: 5
         donate:
           name: "diamond-egg"
           type: "ITEM"
@@ -146,7 +150,7 @@ beeswarm:
           max: 1
       - free: # 6
           name: "luck-local-booster"
-          type: "LEADERBOARD_DATA"
+          type: "ITEM"
           min: 1
           max: 1
         donate:
@@ -194,403 +198,405 @@ beeswarm:
           type: "ITEM"
           min: 1
           max: 1
-      - free: # 11
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
+
+      - free: # 1
+          name: "strawberry"
+          type: "ITEM"
+          min: 500
+          max: 500
         donate:
-          name: "diamond-egg"
+          name: "loaded-dice"
+          type: "ITEM"
+          min: 2
+          max: 2
+      - free: # 2
+          name: "white-local-booster"
           type: "ITEM"
           min: 1
           max: 1
-      - free: # 12
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
         donate:
-          name: "diamond-egg"
+          name: "ticket"
+          type: "ITEM"
+          min: 10
+          max: 10
+      - free: # 3
+          name: "field-dice"
+          type: "ITEM"
+          min: 2
+          max: 2
+        donate:
+          name: "smooth-dice"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 4
+          name: "red-local-booster"
           type: "ITEM"
           min: 1
           max: 1
-      - free: # 13
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
         donate:
-          name: "diamond-egg"
+          name: "night-bell"
+          type: "ITEM"
+          min: 4
+          max: 4
+      - free: # 5
+          name: "royal-jelly"
+          type: "ITEM"
+          min: 5
+          max: 5
+        donate:
+          name: "star-jelly"
           type: "ITEM"
           min: 1
           max: 1
-      - free: # 14
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
+      - free: # 6
+          name: "luck-local-booster"
           type: "ITEM"
           min: 1
           max: 1
-      - free: # 15
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
         donate:
-          name: "diamond-egg"
+          name: "micro-converter"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 7
+          name: "field-dice"
+          type: "ITEM"
+          min: 2
+          max: 2
+        donate:
+          name: "smooth-dice"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 8
+          name: "blue-local-booster"
           type: "ITEM"
           min: 1
           max: 1
-      - free: # 16
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
         donate:
-          name: "diamond-egg"
+          name: "ticket"
+          type: "ITEM"
+          min: 10
+          max: 10
+      - free: # 9
+          name: "neon-berry"
+          type: "ITEM"
+          min: 10
+          max: 10
+        donate:
+          name: "glitter"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 10
+          name: "magic-bean"
+          type: "ITEM"
+          min: 8
+          max: 8
+        donate:
+          name: "super-smoothie"
+          type: "ITEM"
+          min: 2
+          max: 2
+
+      - free: # 1
+          name: "blueberry"
+          type: "ITEM"
+          min: 750
+          max: 750
+        donate:
+          name: "loaded-dice"
+          type: "ITEM"
+          min: 2
+          max: 2
+      - free: # 2
+          name: "white-local-booster"
           type: "ITEM"
           min: 1
           max: 1
-      - free: # 17
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
         donate:
-          name: "diamond-egg"
+          name: "ticket"
+          type: "ITEM"
+          min: 10
+          max: 10
+      - free: # 3
+          name: "field-dice"
+          type: "ITEM"
+          min: 2
+          max: 2
+        donate:
+          name: "smooth-dice"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 4
+          name: "red-local-booster"
           type: "ITEM"
           min: 1
           max: 1
-      - free: # 18
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
         donate:
-          name: "diamond-egg"
+          name: "night-bell"
+          type: "ITEM"
+          min: 4
+          max: 4
+      - free: # 5
+          name: "royal-jelly"
+          type: "ITEM"
+          min: 5
+          max: 5
+        donate:
+          name: "star-jelly"
           type: "ITEM"
           min: 1
           max: 1
-      - free: # 19
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
+      - free: # 6
+          name: "luck-local-booster"
           type: "ITEM"
           min: 1
           max: 1
-      - free: # 20
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
         donate:
-          name: "diamond-egg"
+          name: "micro-converter"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 7
+          name: "field-dice"
+          type: "ITEM"
+          min: 2
+          max: 2
+        donate:
+          name: "smooth-dice"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 8
+          name: "blue-local-booster"
           type: "ITEM"
           min: 1
           max: 1
-      - free: # 21
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
         donate:
-          name: "diamond-egg"
+          name: "ticket"
+          type: "ITEM"
+          min: 10
+          max: 10
+      - free: # 9
+          name: "neon-berry"
+          type: "ITEM"
+          min: 10
+          max: 10
+        donate:
+          name: "glitter"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 10
+          name: "magic-bean"
+          type: "ITEM"
+          min: 10
+          max: 10
+        donate:
+          name: "super-smoothie"
+          type: "ITEM"
+          min: 2
+          max: 2
+
+      - free: # 1
+          name: "blueberry"
+          type: "ITEM"
+          min: 750
+          max: 750
+        donate:
+          name: "loaded-dice"
+          type: "ITEM"
+          min: 2
+          max: 2
+      - free: # 2
+          name: "white-local-booster"
           type: "ITEM"
           min: 1
           max: 1
-      - free: # 22
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
         donate:
-          name: "diamond-egg"
+          name: "ticket"
+          type: "ITEM"
+          min: 15
+          max: 15
+      - free: # 3
+          name: "field-dice"
+          type: "ITEM"
+          min: 2
+          max: 2
+        donate:
+          name: "smooth-dice"
+          type: "ITEM"
+          min: 5
+          max: 5
+      - free: # 4
+          name: "red-local-booster"
           type: "ITEM"
           min: 1
           max: 1
-      - free: # 23
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
         donate:
-          name: "diamond-egg"
+          name: "night-bell"
+          type: "ITEM"
+          min: 4
+          max: 4
+      - free: # 5
+          name: "royal-jelly"
+          type: "ITEM"
+          min: 5
+          max: 5
+        donate:
+          name: "star-jelly"
+          type: "ITEM"
+          min: 2
+          max: 2
+      - free: # 6
+          name: "luck-local-booster"
           type: "ITEM"
           min: 1
           max: 1
-      - free: # 24
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
         donate:
-          name: "diamond-egg"
+          name: "micro-converter"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 7
+          name: "field-dice"
+          type: "ITEM"
+          min: 2
+          max: 2
+        donate:
+          name: "smooth-dice"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 8
+          name: "blue-local-booster"
           type: "ITEM"
           min: 1
           max: 1
-      - free: # 25
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
         donate:
-          name: "diamond-egg"
+          name: "ticket"
+          type: "ITEM"
+          min: 15
+          max: 15
+      - free: # 9
+          name: "neon-berry"
+          type: "ITEM"
+          min: 10
+          max: 10
+        donate:
+          name: "glitter"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 10
+          name: "magic-bean"
+          type: "ITEM"
+          min: 13
+          max: 13
+        donate:
+          name: "super-smoothie"
+          type: "ITEM"
+          min: 3
+          max: 3
+
+      - free: # 1
+          name: "gumdrops"
+          type: "ITEM"
+          min: 250
+          max: 250
+        donate:
+          name: "loaded-dice"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 2
+          name: "white-local-booster"
           type: "ITEM"
           min: 1
           max: 1
-      - free: # 26
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
         donate:
-          name: "diamond-egg"
+          name: "ticket"
+          type: "ITEM"
+          min: 15
+          max: 15
+      - free: # 3
+          name: "field-dice"
+          type: "ITEM"
+          min: 2
+          max: 2
+        donate:
+          name: "smooth-dice"
+          type: "ITEM"
+          min: 5
+          max: 5
+      - free: # 4
+          name: "red-local-booster"
           type: "ITEM"
           min: 1
           max: 1
-      - free: # 27
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
         donate:
-          name: "diamond-egg"
+          name: "night-bell"
+          type: "ITEM"
+          min: 4
+          max: 4
+      - free: # 5
+          name: "royal-jelly"
+          type: "ITEM"
+          min: 15
+          max: 15
+        donate:
+          name: "star-jelly"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 6
+          name: "luck-local-booster"
           type: "ITEM"
           min: 1
           max: 1
-      - free: # 28
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
         donate:
-          name: "diamond-egg"
+          name: "micro-converter"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 7
+          name: "field-dice"
+          type: "ITEM"
+          min: 2
+          max: 2
+        donate:
+          name: "smooth-dice"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 8
+          name: "blue-local-booster"
           type: "ITEM"
           min: 1
           max: 1
-      - free: # 29
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
         donate:
-          name: "diamond-egg"
+          name: "ticket"
           type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 30
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
+          min: 15
+          max: 15
+      - free: # 9
+          name: "neon-berry"
+          type: "ITEM"
+          min: 10
+          max: 10
         donate:
-          name: "diamond-egg"
+          name: "glitter"
           type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 31
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
+          min: 3
+          max: 3
+      - free: # 10
+          clazz: "p13n"
+          name: "free-p13n"
+          modelId: "6dc67d4e-6498-4d6c-ac21-c7b734ad56ee"
         donate:
-          name: "diamond-egg"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 32
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 33
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 34
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 35
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 36
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 37
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 38
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 39
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 40
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 41
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 42
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 43
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 44
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 45
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 46
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 47
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 48
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 49
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 50
-          name: "HONEY"
-          type: "LEADERBOARD_DATA"
-          min: 20
-          max: 20
-        donate:
-          name: "diamond-egg"
-          type: "ITEM"
-          min: 1
-          max: 1
+          clazz: "p13n"
+          name: "donate-p13n"
+          modelId: "6c53c2c4-a450-4d12-b8f0-65a314f6d0d6"

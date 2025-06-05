@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.field.sprout;
 
 import dev.matswuuu.beeswarm.data.world.construction.sprout.SproutConstruction;
-import dev.matswuuu.beeswarm.reward.Reward;
+import dev.matswuuu.beeswarm.reward.configuration.Reward;
 import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;

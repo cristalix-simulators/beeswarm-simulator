@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.mod.screen.inventory;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
+import gg.cristalix.enginex.color.palette.MinecraftColor;
 import lombok.val;
 import lombok.var;
 import gg.cristalix.enginex.element.*;
@@ -49,7 +50,9 @@ public class ItemTooltip extends AbstractTooltip<CarvedRectangle> {
         }
 
         val hasDescription = !description.isEmpty();
-        val descriptionText = new Text(description).setAutoSkip(290);
+        val descriptionText = new Text(description)
+                .setAutoSkip(290)
+                .setColor(MinecraftColor.MINECRAFT_7);
         if (hasCharacteristics) descriptionText.setPos(new V3(0, 8));
 
         val layout = new VerticalLayout(8)

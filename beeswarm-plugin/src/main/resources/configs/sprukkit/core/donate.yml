@@ -21,6 +21,12 @@ sprukkit:
           humanDescription: "Ускоренное возрождение мобов"
           price:
             1: 559
+        speed-walk:
+          category: "GAME_ITEM"
+          invoiceDescription: "speed-walk"
+          humanDescription: "Быстрая ходьба"
+          price:
+            1: 129
 
         certain-egg-bear:
           category: "PET"
@@ -29,9 +35,9 @@ sprukkit:
           price:
             1: 999
 
-        vip-pt7d:
+        vip-p7d:
           category: "SUBSCRIPTION"
-          invoiceDescription: "vip-pt7d"
+          invoiceDescription: "vip-p7d"
           humanDescription: "VIP подписка на 1 неделю"
           price:
             1: 69
@@ -195,3 +201,71 @@ sprukkit:
             50000: 299
             250000: 999
             500000: 1789
+
+        donate-battle-pass:
+          category: "BATTLE_PASS"
+          invoiceDescription: "donate-battle-pass"
+          humanDescription: "Премиальный Боевой пропуск"
+          price:
+            1: 549
+        gift-donate-battle-pass:
+          category: "BATTLE_PASS"
+          invoiceDescription: "gift-donate-battle-pass"
+          humanDescription: "Подаренный Боевой пропуск"
+          price:
+            1: 489
+        skip-battle-pass-level:
+          category: "BATTLE_PASS"
+          invoiceDescription: "skip-battle-pass-level"
+          humanDescription: "Пропуск уровня Боевого пропуска"
+          price:
+            1: 155
+            2: 310
+            3: 465
+            4: 620
+            5: 775
+            6: 930
+            7: 1085
+            8: 1240
+            9: 1395
+            10: 1550
+            11: 1705
+            12: 1860
+            13: 2015
+            14: 2170
+            15: 2325
+            16: 2480
+            17: 2635
+            18: 2790
+            19: 2945
+            20: 3100
+            21: 3255
+            22: 3410
+            23: 3565
+            24: 3720
+            25: 3875
+            26: 4030
+            27: 4185
+            28: 4340
+            29: 4495
+            30: 4650
+            31: 4805
+            32: 4960
+            33: 5115
+            34: 5270
+            35: 5425
+            36: 5580
+            37: 5735
+            38: 5890
+            39: 6045
+            40: 6200
+            41: 6355
+            42: 6510
+            43: 6665
+            44: 6820
+            45: 6975
+            46: 7130
+            47: 7285
+            48: 7440
+            49: 7595
+            50: 7750

@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.stat.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
@@ -47,16 +48,16 @@ public class UserStatsUpdater implements Runnable, Listener {
     @Override
     public void run() {
         for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
-            var userStatName = user.getStatMap();
+            var statMap = user.getStatMap();
 
-            user.getPlayer().setWalkSpeed(Math.min(1, userStatName.getValue(StatName.MOVE_SPEED)));
+            user.getPlayer().setWalkSpeed(user.getWalkSpeed());
 
             updatePlayTime(user);
 
             var uuid = user.getId();
             var pollen = user.getPollen();
             var honey = user.getHoney();
-            var capacity = userStatName.getValue(StatName.CAPACITY) * userStatName.getValue(StatName.CAPACITY_MULTIPLIER);
+            var capacity = statMap.getValue(StatName.CAPACITY) * statMap.getValue(StatName.CAPACITY_MULTIPLIER);
 
             var data = new LastData(pollen, honey, capacity);
 

@@ -46,7 +46,7 @@ allprojects {
     remote {
         hosts = setOf(
             Remote("dev", "star.dedi.c7x.dev"),
-            Remote("test", "star.dedi.c7x.dev"),
+            Remote("test", "new2b2t.dedi.c7x.dev"),
             Remote("prod", "new2b2t.dedi.c7x.dev"),
             Remote("no-wipe", "new2b2t.dedi.c7x.dev")
         )

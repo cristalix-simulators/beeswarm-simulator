@@ -9,6 +9,7 @@ import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
 
 import java.util.Set;
+import java.util.UUID;
 
 @Jacksonized
 @SuperBuilder
@@ -17,6 +18,7 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class PlayerRewardForBoosterThxEvent extends BoosterEvent {
 
+    UUID target;
     Set<Booster> boosters;
 
 }

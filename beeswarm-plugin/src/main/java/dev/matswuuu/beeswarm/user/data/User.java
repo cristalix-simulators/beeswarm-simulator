@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.user.data;
 
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.amulet.data.AmuletMap;
+import dev.matswuuu.beeswarm.battlepass.configuration.BattlePassConfiguration;
 import dev.matswuuu.beeswarm.celebration.data.CelebrationData;
 import dev.matswuuu.beeswarm.effect.EffectMap;
 import dev.matswuuu.beeswarm.guide.GuideState;
@@ -10,10 +11,12 @@ import dev.matswuuu.beeswarm.perk.Perk;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.item.EquipableItem;
+import dev.matswuuu.beeswarm.stat.StatName;
 import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.beeswarm.quest.data.QuestMap;
 import dev.matswuuu.beeswarm.stat.data.StatMap;
 import dev.matswuuu.beeswarm.structure.blender.BlenderItem;
+import dev.matswuuu.sprukkit.core.donate.configuration.DonateConfiguration;
 import dev.matswuuu.sprukkit.data.cooldown.Cooldownable;
 import dev.matswuuu.sprukkit.game.player.GamePlayer;
 import dev.matswuuu.wada.menu.battlepass.data.BattlePassData;
@@ -56,15 +59,19 @@ public class User extends GamePlayer implements Cooldownable {
 
     StatMap statMap = new StatMap();
 
-//    @Transient
-//    Map<String, Integer> bindMap = new HashMap<>();
+    @Transient
+    Map<String, Integer> bindMap = new HashMap<>();
     @Transient
     List<EnemyMob> targetMobs = new ArrayList<>();
     @Transient
     boolean converting;
 
+    @Transient
+    Map<String, Integer> fakeBalance = new HashMap<>();
+
     public User(UUID id) {
         super(id);
+        battlePassData.getTiers().add(BattlePassConfiguration.FREE_TIER);
     }
 
     @Override
@@ -74,6 +81,12 @@ public class User extends GamePlayer implements Cooldownable {
 
     public boolean isVip() {
         return vipUntil >= System.currentTimeMillis();
+    }
+
+    public float getWalkSpeed() {
+        var multiplier = subscriptions.containsKey("speed-walk") ? 1.15 : 1;
+        var speed = statMap.getValue(StatName.MOVE_SPEED) * multiplier;
+        return (float) Math.min(1, speed);
     }
 
 }

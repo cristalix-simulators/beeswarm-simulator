@@ -20,7 +20,7 @@ import org.springframework.stereotype.Component;
         parent = ItemCommand.class,
         value = @Command(
                 aliases = "add",
-                permissions = "beeswarm.admin"
+                permissions = "beeswarm.item.add"
         )
 )
 @Component

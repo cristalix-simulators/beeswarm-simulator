@@ -43,7 +43,7 @@ public class GlossaryScreen extends BindGuiScreen<Image> {
         if (INSTANCE != null) throw new IllegalStateException("Already initialized");
         INSTANCE = this;
 
-         markLayout = new HorizontalLayout()
+        markLayout = new HorizontalLayout()
                  .setSpacing(28)
                  .setPos(new V3(70, 520));
 
@@ -64,7 +64,7 @@ public class GlossaryScreen extends BindGuiScreen<Image> {
     private Image getMarkElement(AbstractGlossaryPage page) {
         val index = pages.indexOf(page);
         val mark = page.getMark();
-        val markIconImage = new Image(mark + "-icon")
+        val markIconImage = new Image(page.getName() + "-icon")
                 .setSize(new V3(32, 32))
                 .setPos(new V3(8, 18));
         val markImage = new Image(mark)

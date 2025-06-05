@@ -23,7 +23,7 @@ import java.util.Set;
         parent = ItemCommand.class,
         value = @Command(
                 aliases = "clear-all",
-                permissions = "beeswarm.admin"
+                permissions = "beeswarm.item.clear-all"
         )
 )
 @Component

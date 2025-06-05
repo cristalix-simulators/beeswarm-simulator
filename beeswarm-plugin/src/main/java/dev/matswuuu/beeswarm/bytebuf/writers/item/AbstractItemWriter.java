@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.bytebuf.writers.item;
 
 import dev.matswuuu.beeswarm.item.AbstractItem;
-import dev.matswuuu.beeswarm.service.description.DescriptionService;
+import dev.matswuuu.beeswarm.description.DescriptionService;
 import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

@@ -20,8 +20,4 @@ public class Sprout {
     int health;
     long timeRemove;
 
-    public static class SproutRewardItem extends RewardItem {
-
-    }
-
 }

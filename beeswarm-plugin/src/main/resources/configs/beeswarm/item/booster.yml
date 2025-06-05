@@ -36,20 +36,20 @@ item:
         - name: "luck-global-booster"
           type: "GLOBAL"
           duration: "pt1h"
-          buff: "BLUE_POLLEN"
+          buff: "LOOT_LUCK"
           value: 1
         - name: "luck-local-booster"
           type: "LOCAL"
           duration: "pt1h"
-          buff: "BLUE_POLLEN"
+          buff: "LOOT_LUCK"
           value: 0.7
         - name: "instant-conversion-global-booster"
           type: "GLOBAL"
           duration: "pt1h"
-          buff: "BLUE_POLLEN"
+          buff: "INSTANT_CONVERSION"
           value: 0.05
         - name: "instant-conversion-local-booster"
           type: "LOCAL"
           duration: "pt1h"
-          buff: "BLUE_POLLEN"
+          buff: "INSTANT_CONVERSION"
           value: 0.025

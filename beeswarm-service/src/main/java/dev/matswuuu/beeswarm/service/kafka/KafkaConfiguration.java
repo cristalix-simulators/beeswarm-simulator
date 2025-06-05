@@ -58,13 +58,4 @@ public class KafkaConfiguration {
         return new KafkaErrorHandler();
     }
 
-    @Bean
-    public KafkaAdmin.NewTopics boosterTopics() {
-        return new KafkaAdmin.NewTopics(
-                TopicBuilder.name(Topics.BOOSTER)
-                        .partitions(1)
-                        .build()
-        );
-    }
-
 }

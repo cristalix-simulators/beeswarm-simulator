@@ -18,7 +18,6 @@ public class BeeSwarmApplication {
 
     public static void main(String[] args) {
         ServiceInitializer.initialize(BeeSwarmApplication.class, args);
-//        CacheBuilder
     }
 
 }

@@ -17,7 +17,6 @@ import java.util.List;
 @RequiredArgsConstructor
 public class CertainEggManager {
 
-    UserRepository userRepository;
     BeeService beeService;
     List<BeeType> beeTypes;
 

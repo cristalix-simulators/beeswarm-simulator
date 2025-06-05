@@ -3,8 +3,9 @@ package dev.matswuuu.beeswarm.booster.command;
 import dev.matswuuu.beeswarm.booster.Booster;
 import dev.matswuuu.beeswarm.booster.command.completer.BoosterNameCompleter;
 import dev.matswuuu.beeswarm.booster.command.completer.BoosterTypeCompleter;
-import dev.matswuuu.beeswarm.booster.service.BoosterService;
+import dev.matswuuu.beeswarm.booster.BoosterService;
 import dev.matswuuu.beeswarm.stat.StatNameCompleter;
+import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.command.annotations.Command;
 import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
 import dev.matswuuu.sprukkit.command.annotations.SubCommand;
@@ -24,7 +25,7 @@ import java.util.UUID;
         parent = BoosterCommand.class,
         value = @Command(
                 aliases = "start",
-                permissions = BoosterCommand.PERMISSION
+                permissions = BoosterCommand.PERMISSION + ".start"
         )
 )
 @Component
@@ -35,7 +36,7 @@ public class BoosterStartCommand {
     BoosterService boosterService;
 
     @CommandHandler
-    public void execute(@Sender Player player,
+    public void execute(@Sender User gamePlayer,
                         @Completer(BoosterNameCompleter.class) String boosterName,
                         @Completer(BoosterTypeCompleter.class) Booster.Type boosterType,
                         Duration boosterDuration,
@@ -45,12 +46,12 @@ public class BoosterStartCommand {
         var booster = Booster.builder()
                 .name(boosterName)
                 .type(boosterType)
-                .buyer(buyer == null ? player.getUniqueId() : buyer)
+                .buyer(buyer == null ? gamePlayer.getId() : buyer)
                 .endTime(boosterDuration.toMillis())
                 .buff(buff)
                 .value(value)
                 .build();
-        boosterService.startBooster(booster);
+        boosterService.startBooster(gamePlayer, booster);
     }
 
 }

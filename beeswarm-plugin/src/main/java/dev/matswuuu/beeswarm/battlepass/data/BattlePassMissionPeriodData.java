@@ -21,7 +21,8 @@ public class BattlePassMissionPeriodData extends BattlePassMissionPeriod {
     public BattlePassMissionPeriodData setUpdatePeriod(BattlePassUpdatePeriod updatePeriod) {
         this.updatePeriod = updatePeriod;
         setText(updatePeriod.localizedName());
-        setUpdateTime(System.currentTimeMillis() + updatePeriod.getTime().toMillis());
+        var update = updatePeriod.getTime().toMillis();
+        if (update > 0) setUpdateTime(System.currentTimeMillis() + update);
         return this;
     }
 

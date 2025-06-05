@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.booster.listener;
 
-import dev.matswuuu.beeswarm.booster.service.BoosterService;
+import dev.matswuuu.beeswarm.booster.BoosterService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;

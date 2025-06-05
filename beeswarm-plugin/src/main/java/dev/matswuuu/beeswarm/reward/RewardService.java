@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.reward;
 
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.chat.ChatConstant;
+import dev.matswuuu.beeswarm.reward.configuration.Reward;
 import dev.matswuuu.beeswarm.reward.handler.RewardHandler;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;

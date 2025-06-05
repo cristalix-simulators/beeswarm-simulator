@@ -1,110 +1,109 @@
 {
   "beeswarm": {
     "field": {
-      "notification": "§cВы должны находиться на поле!",
-      "notification1": "§cВы не можете использовать это здесь!",
-      "backpackisfull": "§cBackpack is full!",
-      "found-item": " §aWhile collecting pollen in the field, you found:",
+      "notification": "§cВы должны находиться на поле",
+      "backpackisfull": "§cРюкзак полный!",
+      "found-item": "§7Добывая пыльцу на поле, Вы нашли:",
       "sunflower": {
-        "localizedname": "Sunflower",
+        "localizedname": "Подсолнечное",
         "case": {
-          "prepositional": "Sunflower"
+          "prepositional": "Подсолнечном"
         }
       },
       "dandelion": {
-        "localizedname": "Dandelion",
+        "localizedname": "Одуванчиковое",
         "case": {
-          "prepositional": "Dandelion"
+          "prepositional": "Одуванчиковом"
         }
       },
       "mushroom": {
-        "localizedname": "Mushroom",
+        "localizedname": "Грибное",
         "case": {
-          "prepositional": "Mushroom"
+          "prepositional": "Грибном"
         }
       },
       "blueflower": {
-        "localizedname": "Blue Flower",
+        "localizedname": "Сине-цветочное",
         "case": {
-          "prepositional": "Blue Flower"
+          "prepositional": "Сине-цветочном"
         }
       },
       "clover": {
-        "localizedname": "Clover",
+        "localizedname": "Клеверное",
         "case": {
-          "prepositional": "Clover"
+          "prepositional": "Клеверном"
         }
       },
       "strawberry": {
-        "localizedname": "Strawberry",
+        "localizedname": "Клубничное",
         "case": {
-          "prepositional": "Strawberry"
+          "prepositional": "Клубничном"
         }
       },
       "spider": {
-        "localizedname": "Spider",
+        "localizedname": "Паучье",
         "case": {
-          "prepositional": "Spider"
+          "prepositional": "Паучьем"
         }
       },
       "bamboo": {
-        "localizedname": "Bamboo",
+        "localizedname": "Бамбуковое",
         "case": {
-          "prepositional": "Bamboo"
+          "prepositional": "Бамбуковом"
         }
       },
       "pineapple": {
-        "localizedname": "Pineapple",
+        "localizedname": "Ананасовое",
         "case": {
-          "prepositional": "Pineapple"
+          "prepositional": "Ананасовом"
         }
       },
       "stump": {
-        "localizedname": "Stump",
+        "localizedname": "Пеньковое",
         "case": {
-          "prepositional": "Stump"
+          "prepositional": "Пеньковом"
         }
       },
       "cactus": {
-        "localizedname": "Cactus",
+        "localizedname": "Кактусовое",
         "case": {
-          "prepositional": "Cactus"
+          "prepositional": "Кактусовом"
         }
       },
       "pumpkin": {
-        "localizedname": "Pumpkin",
+        "localizedname": "Тыквенное",
         "case": {
-          "prepositional": "Pumpkin"
+          "prepositional": "Тыквенном"
         }
       },
       "pinetree": {
-        "localizedname": "Pine Tree",
+        "localizedname": "Еловое",
         "case": {
-          "prepositional": "Pine Tree"
+          "prepositional": "Еловом"
         }
       },
       "rose": {
-        "localizedname": "Red Flower",
+        "localizedname": "Красно-цветочное",
         "case": {
-          "prepositional": "Red Flower"
+          "prepositional": "Красно-цветочном"
         }
       },
       "mountain": {
-        "localizedname": "Mountain",
+        "localizedname": "Горное",
         "case": {
-          "prepositional": "Mountain"
+          "prepositional": "Горном"
         }
       },
       "pepper": {
-        "localizedname": "Pepper",
+        "localizedname": "Перцовое",
         "case": {
-          "prepositional": "Pepper"
+          "prepositional": "Перцовом"
         }
       },
       "ant": {
-        "localizedname": "Ant",
+        "localizedname": "Муравьиное",
         "case": {
-          "prepositional": "Ant"
+          "prepositional": "Муравьином"
         }
       }
     }

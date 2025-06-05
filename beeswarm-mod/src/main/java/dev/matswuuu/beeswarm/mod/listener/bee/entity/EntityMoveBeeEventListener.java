@@ -31,7 +31,9 @@ public class EntityMoveBeeEventListener implements EventListener<EntityMoveEvent
         if (!(entity instanceof ClientBee)) return;
 
         val bee = (ClientBee) entity;
-        val playerId = Enginex.getPlayer().getUniqueID();
+        val player = Enginex.getPlayer();
+        if (player == null) return;
+        val playerId = player.getUniqueID();
         beeEntityController.move(playerId, bee.getIndex(), bee);
     }
 

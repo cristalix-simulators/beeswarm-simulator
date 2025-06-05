@@ -125,161 +125,85 @@ public final class I18N {
 
     public static final String BEESWARM_FIELD_POLLEN = "beeswarm.field-pollen";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_BASIC_LOCALIZED_NAME = "beeswarm.item.certain-egg-basic.localized-name";
+    public static final String BEESWARM_ITEM_CERTAIN_EGG_DESCRIPTION = "beeswarm.item.certain-egg.description";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_BASIC_DESCRIPTION = "beeswarm.item.certain-egg-basic.description";
+    public static final String BEESWARM_ITEM_CERTAIN_EGG_BASIC_LOCALIZED_NAME = "beeswarm.item.certain-egg-basic.localized-name";
 
     public static final String BEESWARM_ITEM_CERTAIN_EGG_BOMBER_LOCALIZED_NAME = "beeswarm.item.certain-egg-bomber.localized-name";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_BOMBER_DESCRIPTION = "beeswarm.item.certain-egg-bomber.description";
-
     public static final String BEESWARM_ITEM_CERTAIN_EGG_BRAVE_LOCALIZED_NAME = "beeswarm.item.certain-egg-brave.localized-name";
-
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_BRAVE_DESCRIPTION = "beeswarm.item.certain-egg-brave.description";
 
     public static final String BEESWARM_ITEM_CERTAIN_EGG_BUMBLE_LOCALIZED_NAME = "beeswarm.item.certain-egg-bumble.localized-name";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_BUMBLE_DESCRIPTION = "beeswarm.item.certain-egg-bumble.description";
-
     public static final String BEESWARM_ITEM_CERTAIN_EGG_COOL_LOCALIZED_NAME = "beeswarm.item.certain-egg-cool.localized-name";
-
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_COOL_DESCRIPTION = "beeswarm.item.certain-egg-cool.description";
 
     public static final String BEESWARM_ITEM_CERTAIN_EGG_HASTY_LOCALIZED_NAME = "beeswarm.item.certain-egg-hasty.localized-name";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_HASTY_DESCRIPTION = "beeswarm.item.certain-egg-hasty.description";
-
     public static final String BEESWARM_ITEM_CERTAIN_EGG_LOOKER_LOCALIZED_NAME = "beeswarm.item.certain-egg-looker.localized-name";
-
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_LOOKER_DESCRIPTION = "beeswarm.item.certain-egg-looker.description";
 
     public static final String BEESWARM_ITEM_CERTAIN_EGG_RED_LOCALIZED_NAME = "beeswarm.item.certain-egg-red.localized-name";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_RED_DESCRIPTION = "beeswarm.item.certain-egg-red.description";
-
     public static final String BEESWARM_ITEM_CERTAIN_EGG_RASCAL_LOCALIZED_NAME = "beeswarm.item.certain-egg-rascal.localized-name";
-
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_RASCAL_DESCRIPTION = "beeswarm.item.certain-egg-rascal.description";
 
     public static final String BEESWARM_ITEM_CERTAIN_EGG_STUBBORN_LOCALIZED_NAME = "beeswarm.item.certain-egg-stubborn.localized-name";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_STUBBORN_DESCRIPTION = "beeswarm.item.certain-egg-stubborn.description";
-
     public static final String BEESWARM_ITEM_CERTAIN_EGG_BUBBLE_LOCALIZED_NAME = "beeswarm.item.certain-egg-bubble.localized-name";
-
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_BUBBLE_DESCRIPTION = "beeswarm.item.certain-egg-bubble.description";
 
     public static final String BEESWARM_ITEM_CERTAIN_EGG_BUCKO_LOCALIZED_NAME = "beeswarm.item.certain-egg-bucko.localized-name";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_BUCKO_DESCRIPTION = "beeswarm.item.certain-egg-bucko.description";
-
     public static final String BEESWARM_ITEM_CERTAIN_EGG_COMMANDER_LOCALIZED_NAME = "beeswarm.item.certain-egg-commander.localized-name";
-
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_COMMANDER_DESCRIPTION = "beeswarm.item.certain-egg-commander.description";
 
     public static final String BEESWARM_ITEM_CERTAIN_EGG_DEMO_LOCALIZED_NAME = "beeswarm.item.certain-egg-demo.localized-name";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_DEMO_DESCRIPTION = "beeswarm.item.certain-egg-demo.description";
-
     public static final String BEESWARM_ITEM_CERTAIN_EGG_EXHAUSTED_LOCALIZED_NAME = "beeswarm.item.certain-egg-exhausted.localized-name";
-
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_EXHAUSTED_DESCRIPTION = "beeswarm.item.certain-egg-exhausted.description";
 
     public static final String BEESWARM_ITEM_CERTAIN_EGG_FIRE_LOCALIZED_NAME = "beeswarm.item.certain-egg-fire.localized-name";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_FIRE_DESCRIPTION = "beeswarm.item.certain-egg-fire.description";
-
     public static final String BEESWARM_ITEM_CERTAIN_EGG_FROSTY_LOCALIZED_NAME = "beeswarm.item.certain-egg-frosty.localized-name";
-
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_FROSTY_DESCRIPTION = "beeswarm.item.certain-egg-frosty.description";
 
     public static final String BEESWARM_ITEM_CERTAIN_EGG_HONEY_LOCALIZED_NAME = "beeswarm.item.certain-egg-honey.localized-name";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_HONEY_DESCRIPTION = "beeswarm.item.certain-egg-honey.description";
-
     public static final String BEESWARM_ITEM_CERTAIN_EGG_RAGE_LOCALIZED_NAME = "beeswarm.item.certain-egg-rage.localized-name";
-
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_RAGE_DESCRIPTION = "beeswarm.item.certain-egg-rage.description";
 
     public static final String BEESWARM_ITEM_CERTAIN_EGG_RILEY_LOCALIZED_NAME = "beeswarm.item.certain-egg-riley.localized-name";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_RILEY_DESCRIPTION = "beeswarm.item.certain-egg-riley.description";
-
     public static final String BEESWARM_ITEM_CERTAIN_EGG_SHOCKED_LOCALIZED_NAME = "beeswarm.item.certain-egg-shocked.localized-name";
-
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_SHOCKED_DESCRIPTION = "beeswarm.item.certain-egg-shocked.description";
 
     public static final String BEESWARM_ITEM_CERTAIN_EGG_BABY_LOCALIZED_NAME = "beeswarm.item.certain-egg-baby.localized-name";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_BABY_DESCRIPTION = "beeswarm.item.certain-egg-baby.description";
-
     public static final String BEESWARM_ITEM_CERTAIN_EGG_CARPENTER_LOCALIZED_NAME = "beeswarm.item.certain-egg-carpenter.localized-name";
-
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_CARPENTER_DESCRIPTION = "beeswarm.item.certain-egg-carpenter.description";
 
     public static final String BEESWARM_ITEM_CERTAIN_EGG_DEMON_LOCALIZED_NAME = "beeswarm.item.certain-egg-demon.localized-name";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_DEMON_DESCRIPTION = "beeswarm.item.certain-egg-demon.description";
-
     public static final String BEESWARM_ITEM_CERTAIN_EGG_DIAMOND_LOCALIZED_NAME = "beeswarm.item.certain-egg-diamond.localized-name";
-
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_DIAMOND_DESCRIPTION = "beeswarm.item.certain-egg-diamond.description";
 
     public static final String BEESWARM_ITEM_CERTAIN_EGG_LION_LOCALIZED_NAME = "beeswarm.item.certain-egg-lion.localized-name";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_LION_DESCRIPTION = "beeswarm.item.certain-egg-lion.description";
-
     public static final String BEESWARM_ITEM_CERTAIN_EGG_MUSIC_LOCALIZED_NAME = "beeswarm.item.certain-egg-music.localized-name";
-
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_MUSIC_DESCRIPTION = "beeswarm.item.certain-egg-music.description";
 
     public static final String BEESWARM_ITEM_CERTAIN_EGG_NINJA_LOCALIZED_NAME = "beeswarm.item.certain-egg-ninja.localized-name";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_NINJA_DESCRIPTION = "beeswarm.item.certain-egg-ninja.description";
-
     public static final String BEESWARM_ITEM_CERTAIN_EGG_SHY_LOCALIZED_NAME = "beeswarm.item.certain-egg-shy.localized-name";
-
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_SHY_DESCRIPTION = "beeswarm.item.certain-egg-shy.description";
 
     public static final String BEESWARM_ITEM_CERTAIN_EGG_BEAR_LOCALIZED_NAME = "beeswarm.item.certain-egg-bear.localized-name";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_BEAR_DESCRIPTION = "beeswarm.item.certain-egg-bear.description";
-
     public static final String BEESWARM_ITEM_CERTAIN_EGG_COBALT_LOCALIZED_NAME = "beeswarm.item.certain-egg-cobalt.localized-name";
-
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_COBALT_DESCRIPTION = "beeswarm.item.certain-egg-cobalt.description";
 
     public static final String BEESWARM_ITEM_CERTAIN_EGG_CRIMSON_LOCALIZED_NAME = "beeswarm.item.certain-egg-crimson.localized-name";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_CRIMSON_DESCRIPTION = "beeswarm.item.certain-egg-crimson.description";
-
     public static final String BEESWARM_ITEM_CERTAIN_EGG_FESTIVE_LOCALIZED_NAME = "beeswarm.item.certain-egg-festive.localized-name";
-
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_FESTIVE_DESCRIPTION = "beeswarm.item.certain-egg-festive.description";
 
     public static final String BEESWARM_ITEM_CERTAIN_EGG_GUMMY_LOCALIZED_NAME = "beeswarm.item.certain-egg-gummy.localized-name";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_GUMMY_DESCRIPTION = "beeswarm.item.certain-egg-gummy.description";
-
     public static final String BEESWARM_ITEM_CERTAIN_EGG_PHOTON_LOCALIZED_NAME = "beeswarm.item.certain-egg-photon.localized-name";
-
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_PHOTON_DESCRIPTION = "beeswarm.item.certain-egg-photon.description";
 
     public static final String BEESWARM_ITEM_CERTAIN_EGG_VICIOUS_LOCALIZED_NAME = "beeswarm.item.certain-egg-vicious.localized-name";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_VICIOUS_DESCRIPTION = "beeswarm.item.certain-egg-vicious.description";
-
     public static final String BEESWARM_ITEM_CERTAIN_EGG_FLOWER_LOCALIZED_NAME = "beeswarm.item.certain-egg-flower.localized-name";
-
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_FLOWER_DESCRIPTION = "beeswarm.item.certain-egg-flower.description";
 
     public static final String BEESWARM_ITEM_CERTAIN_EGG_LOVE_LOCALIZED_NAME = "beeswarm.item.certain-egg-love.localized-name";
 
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_LOVE_DESCRIPTION = "beeswarm.item.certain-egg-love.description";
-
     public static final String BEESWARM_ITEM_CERTAIN_EGG_EASTER_LOCALIZED_NAME = "beeswarm.item.certain-egg-easter.localized-name";
-
-    public static final String BEESWARM_ITEM_CERTAIN_EGG_EASTER_DESCRIPTION = "beeswarm.item.certain-egg-easter.description";
 
     public static final String BEESWARM_ITEM_TYPE_ALL_TITLE = "beeswarm.item.type.all.title";
 
@@ -621,31 +545,51 @@ public final class I18N {
 
     public static final String BEESWARM_ITEM_FAST_MOB_RESPAWN_PERK_LOCALIZED_NAME = "beeswarm.item.fast-mob-respawn-perk.localized-name";
 
+    public static final String BEESWARM_ITEM_SPEED_WALK_LOCALIZED_NAME = "beeswarm.item.speed-walk.localized-name";
+
     public static final String BEESWARM_ITEM_HONEY_LOCALIZED_NAME = "beeswarm.item.honey.localized-name";
 
     public static final String BEESWARM_ITEM_HONEY_DESCRIPTION = "beeswarm.item.honey.description";
 
     public static final String BEESWARM_ITEM_RED_GLOBAL_BOOSTER_LOCALIZED_NAME = "beeswarm.item.red-global-booster.localized-name";
 
+    public static final String BEESWARM_ITEM_RED_GLOBAL_BOOSTER_DESCRIPTION = "beeswarm.item.red-global-booster.description";
+
     public static final String BEESWARM_ITEM_RED_LOCAL_BOOSTER_LOCALIZED_NAME = "beeswarm.item.red-local-booster.localized-name";
+
+    public static final String BEESWARM_ITEM_RED_LOCAL_BOOSTER_DESCRIPTION = "beeswarm.item.red-local-booster.description";
 
     public static final String BEESWARM_ITEM_BLUE_GLOBAL_BOOSTER_LOCALIZED_NAME = "beeswarm.item.blue-global-booster.localized-name";
 
+    public static final String BEESWARM_ITEM_BLUE_GLOBAL_BOOSTER_DESCRIPTION = "beeswarm.item.blue-global-booster.description";
+
     public static final String BEESWARM_ITEM_BLUE_LOCAL_BOOSTER_LOCALIZED_NAME = "beeswarm.item.blue-local-booster.localized-name";
+
+    public static final String BEESWARM_ITEM_BLUE_LOCAL_BOOSTER_DESCRIPTION = "beeswarm.item.blue-local-booster.description";
 
     public static final String BEESWARM_ITEM_WHITE_GLOBAL_BOOSTER_LOCALIZED_NAME = "beeswarm.item.white-global-booster.localized-name";
 
+    public static final String BEESWARM_ITEM_WHITE_GLOBAL_BOOSTER_DESCRIPTION = "beeswarm.item.white-global-booster.description";
+
     public static final String BEESWARM_ITEM_WHITE_LOCAL_BOOSTER_LOCALIZED_NAME = "beeswarm.item.white-local-booster.localized-name";
+
+    public static final String BEESWARM_ITEM_WHITE_LOCAL_BOOSTER_DESCRIPTION = "beeswarm.item.white-local-booster.description";
 
     public static final String BEESWARM_ITEM_LUCK_GLOBAL_BOOSTER_LOCALIZED_NAME = "beeswarm.item.luck-global-booster.localized-name";
 
+    public static final String BEESWARM_ITEM_LUCK_GLOBAL_BOOSTER_DESCRIPTION = "beeswarm.item.luck-global-booster.description";
+
     public static final String BEESWARM_ITEM_LUCK_LOCAL_BOOSTER_LOCALIZED_NAME = "beeswarm.item.luck-local-booster.localized-name";
+
+    public static final String BEESWARM_ITEM_LUCK_LOCAL_BOOSTER_DESCRIPTION = "beeswarm.item.luck-local-booster.description";
 
     public static final String BEESWARM_ITEM_INSTANT_CONVERSION_GLOBAL_BOOSTER_LOCALIZED_NAME = "beeswarm.item.instant-conversion-global-booster.localized-name";
 
+    public static final String BEESWARM_ITEM_INSTANT_CONVERSION_GLOBAL_BOOSTER_DESCRIPTION = "beeswarm.item.instant-conversion-global-booster.description";
+
     public static final String BEESWARM_ITEM_INSTANT_CONVERSION_LOCAL_BOOSTER_LOCALIZED_NAME = "beeswarm.item.instant-conversion-local-booster.localized-name";
 
-    public static final String BEESWARM_BATTLE_PASS_REWARD_ITEM_NAME = "beeswarm.battle-pass.reward.item-name";
+    public static final String BEESWARM_ITEM_INSTANT_CONVERSION_LOCAL_BOOSTER_DESCRIPTION = "beeswarm.item.instant-conversion-local-booster.description";
 
     public static final String BEESWARM_BATTLE_PASS_PERIOD_HOURLY = "beeswarm.battle-pass.period.HOURLY";
 
@@ -653,7 +597,27 @@ public final class I18N {
 
     public static final String BEESWARM_BATTLE_PASS_PERIOD_SEASONAL = "beeswarm.battle-pass.period.SEASONAL";
 
+    public static final String BEESWARM_BATTLE_PASS_MENU_BUY_MODAL_INFO_TEXT = "beeswarm.battle-pass.menu.buy-modal.info-text";
+
+    public static final String BEESWARM_BATTLE_PASS_MENU_GIFT_MODAL_INFO_TEXT = "beeswarm.battle-pass.menu.gift-modal.info-text";
+
+    public static final String BEESWARM_BATTLE_PASS_MENU_SKIP_LEVEL_MODAL_INFO_TEXT = "beeswarm.battle-pass.menu.skip-level-modal.info-text";
+
     public static final String BEESWARM_BATTLE_PASS_NOTIFICATION_CLAIMED_REWARD = "beeswarm.battle-pass.notification.claimed-reward";
+
+    public static final String BEESWARM_BATTLE_PASS_NOTIFICATION_ALREADY_YOU = "beeswarm.battle-pass.notification.already-you";
+
+    public static final String BEESWARM_BATTLE_PASS_NOTIFICATION_CAN_NOT_GIVE_YOURSELF = "beeswarm.battle-pass.notification.can-not-give-yourself";
+
+    public static final String BEESWARM_BATTLE_PASS_NOTIFICATION_PLAYER_NOT_FOUND = "beeswarm.battle-pass.notification.player-not-found";
+
+    public static final String BEESWARM_BATTLE_PASS_NOTIFICATION_ALREADY_HAS = "beeswarm.battle-pass.notification.already-has";
+
+    public static final String BEESWARM_BATTLE_PASS_NOTIFICATION_GIFT_BATTLE_PASS = "beeswarm.battle-pass.notification.gift-battle-pass";
+
+    public static final String BEESWARM_BATTLE_PASS_NOTIFICATION_YOU_GIFT_BATTLE_PASS = "beeswarm.battle-pass.notification.you-gift-battle-pass";
+
+    public static final String BEESWARM_BATTLE_PASS_NOTIFICATION_RECEIVE_BATTLE_PASS = "beeswarm.battle-pass.notification.receive-battle-pass";
 
     public static final String BEESWARM_GUIDE_NPC0_DIALOGUE_0_0 = "beeswarm.guide.npc0.dialogue.0.0";
 
@@ -863,8 +827,6 @@ public final class I18N {
 
     public static final String BEESWARM_FIELD_NOTIFICATION = "beeswarm.field.notification";
 
-    public static final String BEESWARM_FIELD_NOTIFICATION1 = "beeswarm.field.notification1";
-
     public static final String BEESWARM_FIELD_BACKPACKISFULL = "beeswarm.field.backpackisfull";
 
     public static final String BEESWARM_FIELD_FOUND_ITEM = "beeswarm.field.found-item";
@@ -936,10 +898,6 @@ public final class I18N {
     public static final String BEESWARM_FIELD_ANT_LOCALIZEDNAME = "beeswarm.field.ant.localizedname";
 
     public static final String BEESWARM_FIELD_ANT_CASE_PREPOSITIONAL = "beeswarm.field.ant.case.prepositional";
-
-    public static final String BEESWARM_FIELD_NOTIFICATION_MUST_BE_ON_FIELD = "beeswarm.field.notification.must-be-on-field";
-
-    public static final String BEESWARM_FIELD_NOTIFICATION_CAN_NOT_USE_HERE = "beeswarm.field.notification.can-not-use-here";
 
     public static final String BEESWARM_FIELD_SPROUT_MORE_BEES_REQUIRED = "beeswarm.field.sprout.more-bees-required";
 
@@ -1361,20 +1319,6 @@ public final class I18N {
 
     public static final String BEESWARM_COMMAND_NOTENOUGHBEES = "beeswarm.command.notenoughbees";
 
-    public static final String BEESWARM_COMMAND_CREATE_ABILITY_TOKEN_DESCRIPTION = "beeswarm.command.create-ability-token.description";
-
-    public static final String BEESWARM_COMMAND_CREATE_BEE_DESCRIPTION = "beeswarm.command.create-bee.description";
-
-    public static final String BEESWARM_COMMAND_OP_DESCRIPTION = "beeswarm.command.op.description";
-
-    public static final String BEESWARM_COMMAND_ALL_ITEMS_DESCRIPTION = "beeswarm.command.all-items.description";
-
-    public static final String BEESWARM_COMMAND_POLLEN_DESCRIPTION = "beeswarm.command.pollen.description";
-
-    public static final String BEESWARM_COMMAND_HONEY_DESCRIPTION = "beeswarm.command.honey.description";
-
-    public static final String BEESWARM_COMMAND_ITEM_DESCRIPTION = "beeswarm.command.item.description";
-
     public static final String BEESWARM_COMMAND_HIDE_DESCRIPTION = "beeswarm.command.hide.description";
 
     public static final String BEESWARM_COMMAND_GUIDE_DESCRIPTION = "beeswarm.command.guide.description";
@@ -1387,11 +1331,7 @@ public final class I18N {
 
     public static final String BEESWARM_COMMAND_OPEN_BADGE_SCREEN_DESCRIPTION = "beeswarm.command.open-badge-screen.description";
 
-    public static final String BEESWARM_COMMAND_OPEN_BEE_GLOSSARY_SCREEN_DESCRIPTION = "beeswarm.command.open-bee-glossary-screen.description";
-
     public static final String BEESWARM_COMMAND_OPEN_QUEST_SCREEN_DESCRIPTION = "beeswarm.command.open-quest-screen.description";
-
-    public static final String BEESWARM_COMMAND_OPEN_GLOSSARY_SCREEN_DESCRIPTION = "beeswarm.command.open-glossary-screen.description";
 
     public static final String BEESWARM_CHALLENGE_ANT_NOT_ENOUGH_PASSES = "beeswarm.challenge.ant.not-enough-passes";
 
@@ -1499,23 +1439,11 @@ public final class I18N {
 
     public static final String BEESWARM_BOOSTER_REPLY_EXTENDED = "beeswarm.booster.reply.extended";
 
-    public static final String BEESWARM_CHAT_BOOSTER_EFFECT_REWARD = "beeswarm.chat.booster.effect-reward";
-
     public static final String BEESWARM_CHAT_BOOSTER_THX_IT = "beeswarm.chat.booster.thx-it";
 
     public static final String BEESWARM_CHAT_BOOSTER_THX_YOU = "beeswarm.chat.booster.thx-you";
 
     public static final String BEESWARM_CHAT_BOOSTER_ALREADY_THX = "beeswarm.chat.booster.already-thx";
-
-    public static final String BEESWARM_ROGUEVICIOUSBEE_LOCALIZEDNAME = "beeswarm.rogueviciousbee.localizedname";
-
-    public static final String BEESWARM_ROGUEVICIOUSBEE_FOUND = "beeswarm.rogueviciousbee.found";
-
-    public static final String BEESWARM_ROGUEVICIOUSBEE_LEFT = "beeswarm.rogueviciousbee.left";
-
-    public static final String BEESWARM_ROGUEVICIOUSBEE_DEFEATED = "beeswarm.rogueviciousbee.defeated";
-
-    public static final String BEESWARM_ROGUEVICIOUSBEE_REWARD = "beeswarm.rogueviciousbee.reward";
 
     public static final String BEESWARM_DIALOGUE_AMULET_MASTER_1_TEXT = "beeswarm.dialogue.amulet-master.1.text";
 
@@ -1991,7 +1919,7 @@ public final class I18N {
 
     public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CONTROL_INVENTORY = "beeswarm.element.screen.inventory.control.inventory";
 
-    public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CONTROL_PREFERENCES = "beeswarm.element.screen.inventory.control.preferences";
+    public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CONTROL_SETTINGS = "beeswarm.element.screen.inventory.control.settings";
 
     public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CONTROL_STATS = "beeswarm.element.screen.inventory.control.stats";
 
@@ -2054,6 +1982,8 @@ public final class I18N {
     public static final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_OPEN_IN_GLOSSARY = "beeswarm.element.screen.hive.slot.open-in-glossary";
 
     public static final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_AMOUNT_SELECTED = "beeswarm.element.screen.hive.slot.modal.bee-level-up.amount-selected";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BOND_PER_TREAT = "beeswarm.element.screen.hive.slot.modal.bee-level-up.bond-per-treat";
 
     public static final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BEE_LEVEL_UP = "beeswarm.element.screen.hive.slot.modal.bee-level-up.bee-level-up";
 
@@ -2393,97 +2323,45 @@ public final class I18N {
 
     public static final String BEESWARM_DONATE_MENU_CATEGORY_HONEY_LOCALIZED_NAME = "beeswarm.donate.menu.category.honey.localized-name";
 
-    public static final String BEESWARM_DONATE_MENU_ITEM_HONEY_SPEED_LOCALIZED_NAME = "beeswarm.donate.menu.item.honey-speed.localized-name";
-
     public static final String BEESWARM_DONATE_MENU_ITEM_HONEY_SPEED_DESCRIPTION = "beeswarm.donate.menu.item.honey-speed.description";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_DOUBLE_POLLEN_LOCALIZED_NAME = "beeswarm.donate.menu.item.double-pollen.localized-name";
 
     public static final String BEESWARM_DONATE_MENU_ITEM_DOUBLE_POLLEN_DESCRIPTION = "beeswarm.donate.menu.item.double-pollen.description";
 
-    public static final String BEESWARM_DONATE_MENU_ITEM_FAST_MOB_RESPAWN_PERK_LOCALIZED_NAME = "beeswarm.donate.menu.item.fast-mob-respawn-perk.localized-name";
-
     public static final String BEESWARM_DONATE_MENU_ITEM_FAST_MOB_RESPAWN_PERK_DESCRIPTION = "beeswarm.donate.menu.item.fast-mob-respawn-perk.description";
 
-    public static final String BEESWARM_DONATE_MENU_ITEM_BEAR_BEE_EGG_LOCALIZED_NAME = "beeswarm.donate.menu.item.bear-bee-egg.localized-name";
+    public static final String BEESWARM_DONATE_MENU_ITEM_SPEED_WALK_DESCRIPTION = "beeswarm.donate.menu.item.speed-walk.description";
 
     public static final String BEESWARM_DONATE_MENU_ITEM_BEAR_BEE_EGG_DESCRIPTION = "beeswarm.donate.menu.item.bear-bee-egg.description";
 
-    public static final String BEESWARM_DONATE_MENU_ITEM_ROYAL_JELLY_LOCALIZED_NAME = "beeswarm.donate.menu.item.royal-jelly.localized-name";
+    public static final String BEESWARM_DONATE_MENU_ITEM_VIP_7D_LOCALIZED_NAME = "beeswarm.donate.menu.item.vip-7d.localized-name";
+
+    public static final String BEESWARM_DONATE_MENU_ITEM_VIP_7D_DESCRIPTION = "beeswarm.donate.menu.item.vip-7d.description";
+
+    public static final String BEESWARM_DONATE_MENU_ITEM_VIP_30D_LOCALIZED_NAME = "beeswarm.donate.menu.item.vip-30d.localized-name";
+
+    public static final String BEESWARM_DONATE_MENU_ITEM_VIP_90D_LOCALIZED_NAME = "beeswarm.donate.menu.item.vip-90d.localized-name";
 
     public static final String BEESWARM_DONATE_MENU_ITEM_ROYAL_JELLY_DESCRIPTION = "beeswarm.donate.menu.item.royal-jelly.description";
 
-    public static final String BEESWARM_DONATE_MENU_ITEM_TICKET_LOCALIZED_NAME = "beeswarm.donate.menu.item.ticket.localized-name";
-
     public static final String BEESWARM_DONATE_MENU_ITEM_TICKET_DESCRIPTION = "beeswarm.donate.menu.item.ticket.description";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_MAGIC_BEAN_LOCALIZED_NAME = "beeswarm.donate.menu.item.magic-bean.localized-name";
 
     public static final String BEESWARM_DONATE_MENU_ITEM_MAGIC_BEAN_DESCRIPTION = "beeswarm.donate.menu.item.magic-bean.description";
 
-    public static final String BEESWARM_DONATE_MENU_ITEM_NIGHT_BELL_LOCALIZED_NAME = "beeswarm.donate.menu.item.night-bell.localized-name";
-
     public static final String BEESWARM_DONATE_MENU_ITEM_NIGHT_BELL_DESCRIPTION = "beeswarm.donate.menu.item.night-bell.description";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_MICRO_CONVERTER_LOCALIZED_NAME = "beeswarm.donate.menu.item.micro-converter.localized-name";
 
     public static final String BEESWARM_DONATE_MENU_ITEM_MICRO_CONVERTER_DESCRIPTION = "beeswarm.donate.menu.item.micro-converter.description";
 
-    public static final String BEESWARM_DONATE_MENU_ITEM_STARDUST_LOCALIZED_NAME = "beeswarm.donate.menu.item.stardust.localized-name";
-
     public static final String BEESWARM_DONATE_MENU_ITEM_STARDUST_DESCRIPTION = "beeswarm.donate.menu.item.stardust.description";
 
-    public static final String BEESWARM_DONATE_MENU_ITEM_LOADED_DICE_LOCALIZED_NAME = "beeswarm.donate.menu.item.loaded-dice.localized-name";
-
     public static final String BEESWARM_DONATE_MENU_ITEM_LOADED_DICE_DESCRIPTION = "beeswarm.donate.menu.item.loaded-dice.description";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_WHITE_GLOBAL_BOOSTER_LOCALIZED_NAME = "beeswarm.donate.menu.item.white-global-booster.localized-name";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_WHITE_GLOBAL_BOOSTER_DESCRIPTION = "beeswarm.donate.menu.item.white-global-booster.description";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_WHITE_LOCAL_BOOSTER_LOCALIZED_NAME = "beeswarm.donate.menu.item.white-local-booster.localized-name";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_WHITE_LOCAL_BOOSTER_DESCRIPTION = "beeswarm.donate.menu.item.white-local-booster.description";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_RED_GLOBAL_BOOSTER_LOCALIZED_NAME = "beeswarm.donate.menu.item.red-global-booster.localized-name";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_RED_GLOBAL_BOOSTER_DESCRIPTION = "beeswarm.donate.menu.item.red-global-booster.description";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_RED_LOCAL_BOOSTER_LOCALIZED_NAME = "beeswarm.donate.menu.item.red-local-booster.localized-name";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_RED_LOCAL_BOOSTER_DESCRIPTION = "beeswarm.donate.menu.item.red-local-booster.description";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_BLUE_GLOBAL_BOOSTER_LOCALIZED_NAME = "beeswarm.donate.menu.item.blue-global-booster.localized-name";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_BLUE_GLOBAL_BOOSTER_DESCRIPTION = "beeswarm.donate.menu.item.blue-global-booster.description";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_BLUE_LOCAL_BOOSTER_LOCALIZED_NAME = "beeswarm.donate.menu.item.blue-local-booster.localized-name";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_BLUE_LOCAL_BOOSTER_DESCRIPTION = "beeswarm.donate.menu.item.blue-local-booster.description";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_LUCK_GLOBAL_BOOSTER_LOCALIZED_NAME = "beeswarm.donate.menu.item.luck-global-booster.localized-name";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_LUCK_GLOBAL_BOOSTER_DESCRIPTION = "beeswarm.donate.menu.item.luck-global-booster.description";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_LUCK_LOCAL_BOOSTER_LOCALIZED_NAME = "beeswarm.donate.menu.item.luck-local-booster.localized-name";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_LUCK_LOCAL_BOOSTER_DESCRIPTION = "beeswarm.donate.menu.item.luck-local-booster.description";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_INSTANT_CONVERSION_GLOBAL_BOOSTER_LOCALIZED_NAME = "beeswarm.donate.menu.item.instant-conversion-global-booster.localized-name";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_INSTANT_CONVERSION_GLOBAL_BOOSTER_DESCRIPTION = "beeswarm.donate.menu.item.instant-conversion-global-booster.description";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_INSTANT_CONVERSION_LOCAL_BOOSTER_LOCALIZED_NAME = "beeswarm.donate.menu.item.instant-conversion-local-booster.localized-name";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_INSTANT_CONVERSION_LOCAL_BOOSTER_DESCRIPTION = "beeswarm.donate.menu.item.instant-conversion-local-booster.description";
-
-    public static final String BEESWARM_DONATE_MENU_ITEM_HONEY_LOCALIZED_NAME = "beeswarm.donate.menu.item.honey.localized-name";
 
     public static final String BEESWARM_DONATE_MENU_ITEM_HONEY_DESCRIPTION = "beeswarm.donate.menu.item.honey.description";
 
     public static final String BEESWARM_QUEST_STARTED_NEW_QUEST = "beeswarm.quest.started-new-quest";
 
     public static final String BEESWARM_QUEST_COMPLETE = "beeswarm.quest.complete";
+
+    public static final String BEESWARM_QUEST_NO_QUESTS = "beeswarm.quest.no-quests";
 
     public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_ANY_POLLEN_FROM_FIELD_TEMPLATE = "beeswarm.quest.requirement.COLLECT_ANY_POLLEN_FROM_FIELD.template";
 
@@ -2597,7 +2475,11 @@ public final class I18N {
 
     public static final String BEESWARM_QUEST_GIVER_POLAR_BEAR_LOCALIZED_NAME = "beeswarm.quest.giver.polar-bear.localized-name";
 
+    public static final String BEESWARM_QUEST_GIVER_POLAR_BEAR_GENITIVE = "beeswarm.quest.giver.polar-bear.genitive";
+
     public static final String BEESWARM_QUEST_GIVER_POLAR_BEAR_START = "beeswarm.quest.giver.polar-bear.start";
 
     public static final String BEESWARM_QUEST_GIVER_POLAR_BEAR_DURING = "beeswarm.quest.giver.polar-bear.during";
+
+    public static final String BEESWARM_VIP_AVAILABLE = "beeswarm.vip.available";
 }

@@ -1,0 +1,31 @@
+package dev.matswuuu.beeswarm.description.handler.bee.ability.vicious;
+
+import com.google.gson.JsonObject;
+import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.hive.bee.ability.vicious.Impale;
+import dev.matswuuu.beeswarm.description.handler.JsonDescriptionHandler;
+import dev.matswuuu.sprukkit.util.I18n;
+import org.springframework.stereotype.Component;
+
+import java.util.Collection;
+import java.util.List;
+
+@Component
+public class ImpaleJsonDescriptionHandler implements JsonDescriptionHandler {
+
+    @Override
+    public Collection<Class<?>> getTargets() {
+        return List.of(Impale.class);
+    }
+
+    @Override
+    public String getDescription(JsonObject jsonObject) {
+        var descriptionKey = I18NPattern.BEE_ABILITY_DESCRIPTION_PATTERN.formatted(
+                jsonObject.get("name").getAsString());
+        var damagePercent = jsonObject.get("damagePercent").getAsDouble() * 100;
+        var minDamage = jsonObject.get("minDamage").getAsInt();
+        var maxDamage = jsonObject.get("maxDamage").getAsInt();
+        return I18n.of(descriptionKey, damagePercent, minDamage, maxDamage);
+    }
+
+}

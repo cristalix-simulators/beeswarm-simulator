@@ -6,16 +6,20 @@ import dev.matswuuu.beeswarm.battlepass.data.BattlePassMissionData;
 import dev.matswuuu.beeswarm.battlepass.data.BattlePassMissionPeriodData;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.reward.RewardService;
+import dev.matswuuu.beeswarm.reward.configuration.P13nReward;
+import dev.matswuuu.beeswarm.reward.configuration.Reward;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
 import dev.matswuuu.wada.menu.battlepass.data.mission.BattlePassMissionPeriod;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang.ArrayUtils;
+import org.springframework.core.env.Environment;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import ru.cristalix.core.p13n.IP13nService;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -27,16 +31,10 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class BattlePassService {
 
-    GamePlayerService gamePlayerService;
     RewardService rewardService;
+    IP13nService p13nService;
+    Environment environment;
     BattlePassConfiguration configuration;
-
-    @Scheduled(fixedRate = 15, timeUnit = TimeUnit.SECONDS)
-    public void updatePlayersMissions() {
-        for (var gamePlayer : gamePlayerService.getOnlineGamePlayers(User.class)) {
-            updateMissions(gamePlayer);
-        }
-    }
 
     private BattlePassMissionPeriod getNewMissionPeriod(BattlePassUpdatePeriod period) {
         var missions = configuration.getMissions().stream()
@@ -50,12 +48,12 @@ public class BattlePassService {
 
     public void initMissions(User gamePlayer) {
         var battlePassData = gamePlayer.getBattlePassData();
-        if (battlePassData.getMissionPeriods().isEmpty()) {
-            var periods = Arrays.stream(BattlePassUpdatePeriod.values())
-                    .map(this::getNewMissionPeriod)
-                    .collect(Collectors.toList());
-            battlePassData.setMissionPeriods(periods);
-        }
+        if (!battlePassData.getMissionPeriods().isEmpty()) return;
+
+        var periods = Arrays.stream(BattlePassUpdatePeriod.values())
+                .map(this::getNewMissionPeriod)
+                .collect(Collectors.toList());
+        battlePassData.setMissionPeriods(periods);
     }
 
     public void updateMissions(User gamePlayer) {
@@ -129,13 +127,27 @@ public class BattlePassService {
     }
 
     public void rewardPlayer(User gamePlayer, int level, String tier) {
+        var battlePassData = gamePlayer.getBattlePassData();
+        battlePassData.getClaimedRewards().computeIfAbsent(level, _ -> new HashSet<>()).add(tier);
+
+        log.info("Rewarded player {} for battle pass tier {} and level {}",
+                gamePlayer.getId(), tier, level);
+
         var reward = configuration.getLevels().get(level).get(tier);
-        rewardService.reward(
-                gamePlayer,
-                I18N.BEESWARM_BATTLE_PASS_NOTIFICATION_CLAIMED_REWARD,
-                null,
-                Set.of(reward)
-        );
+        if (reward instanceof Reward defaultReward) {
+            rewardService.reward(
+                    gamePlayer,
+                    I18N.BEESWARM_BATTLE_PASS_NOTIFICATION_CLAIMED_REWARD,
+                    null,
+                    Set.of(defaultReward)
+            );
+        } else if (reward instanceof P13nReward p13nReward) {
+            if (ArrayUtils.contains(environment.getActiveProfiles(), "prod")) {
+                p13nService.giveModel(gamePlayer.getId(), p13nReward.getModelId());
+            } else {
+                gamePlayer.getPlayer().sendMessage("Personalization reward is disabled on the test server");
+            }
+        }
     }
 
 }

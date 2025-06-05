@@ -14,7 +14,7 @@ import java.util.Arrays;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public enum BattlePassUpdatePeriod {
-    HOURLY(Duration.ofMinutes(2)),
+    HOURLY(Duration.ofHours(1)),
     DAILY(Duration.ofDays(1)),
     SEASONAL(Duration.ofSeconds(-1));
 

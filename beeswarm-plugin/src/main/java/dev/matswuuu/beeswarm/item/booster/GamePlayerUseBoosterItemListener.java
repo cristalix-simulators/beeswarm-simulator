@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.item.booster;
 
 import dev.matswuuu.beeswarm.booster.Booster;
-import dev.matswuuu.beeswarm.booster.service.BoosterService;
+import dev.matswuuu.beeswarm.booster.BoosterService;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
@@ -18,18 +18,18 @@ public class GamePlayerUseBoosterItemListener {
 
     @GenericEventHandler
     public void onUserActivateUsableItem(UserActivateUsableItemEvent<BoosterItem> event) {
-        var playerId = event.getGamePlayer().getId();
+        var gamePlayer = event.getGamePlayer();
         var item = event.getItem();
         var booster = Booster.builder()
                 .name(item.getName())
                 .type(item.getType())
-                .buyer(playerId)
+                .buyer(gamePlayer.getId())
                 .endTime(item.getDuration().toMillis())
                 .buff(item.getBuff())
                 .value(item.getValue())
                 .build();
 
-        boosterService.startBooster(booster);
+        boosterService.startBooster(gamePlayer, booster);
     }
 
 }

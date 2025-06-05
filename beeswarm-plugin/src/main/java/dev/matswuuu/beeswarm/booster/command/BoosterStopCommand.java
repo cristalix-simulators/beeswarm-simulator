@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.booster.command;
 
 import dev.matswuuu.beeswarm.booster.command.completer.BoosterNameCompleter;
-import dev.matswuuu.beeswarm.booster.service.BoosterService;
+import dev.matswuuu.beeswarm.booster.BoosterService;
 import dev.matswuuu.sprukkit.command.annotations.Command;
 import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
 import dev.matswuuu.sprukkit.command.annotations.SubCommand;
@@ -20,7 +20,7 @@ import java.util.UUID;
         parent = BoosterCommand.class,
         value = @Command(
                 aliases = "stop",
-                permissions = BoosterCommand.PERMISSION
+                permissions = BoosterCommand.PERMISSION + ".stop"
         )
 )
 @Component

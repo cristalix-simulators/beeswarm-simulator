@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.mod.bytebuf.readers.field.sprout;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.element.hud.field.sprout.Sprout;
+import dev.matswuuu.beeswarm.mod.element.reward.RewardItem;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
@@ -13,15 +14,15 @@ import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.i18n.I18n;
 
 @Component
-public class SproutRewardItemReader implements ByteBufReader<Sprout.SproutRewardItem> {
+public class SproutRewardItemReader implements ByteBufReader<RewardItem> {
 
     @Override
     public Class<?> getType() {
-        return Sprout.SproutRewardItem.class;
+        return RewardItem.class;
     }
 
     @Override
-    public Sprout.SproutRewardItem read(ByteBufReadContext context, AdvancedByteBuf source) {
+    public RewardItem read(ByteBufReadContext context, AdvancedByteBuf source) {
         val itemName = source.readString();
         val min = source.readInt();
         val max = source.readInt();
@@ -35,7 +36,7 @@ public class SproutRewardItemReader implements ByteBufReader<Sprout.SproutReward
                 )
                 .build();
 
-        return (Sprout.SproutRewardItem) new Sprout.SproutRewardItem()
+        return (RewardItem) new RewardItem()
                 .setTexture(itemName)
                 .setProbability(probability)
                 .setTooltip(tooltipData);

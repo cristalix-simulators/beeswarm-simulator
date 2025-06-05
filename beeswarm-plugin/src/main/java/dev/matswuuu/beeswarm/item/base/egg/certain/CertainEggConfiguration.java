@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.item.base.egg.certain;
 
 import com.google.gson.JsonObject;
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.bee.configuration.BeeType;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,7 +22,7 @@ public class CertainEggConfiguration {
             jsonObject.addProperty("name", name);
             jsonObject.addProperty("localizedName", name);
             jsonObject.addProperty("description",
-                    I18n.of("beeswarm.item.%s.description".formatted(name), type.localizedName()));
+                    I18n.of(I18N.BEESWARM_ITEM_CERTAIN_EGG_DESCRIPTION, type.localizedName()));
             jsonObject.addProperty("beeType", type.name());
             itemsJson.put(name, Map.entry(jsonObject, CertainEgg.class));
         }

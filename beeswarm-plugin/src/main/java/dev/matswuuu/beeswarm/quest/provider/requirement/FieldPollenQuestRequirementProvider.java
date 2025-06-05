@@ -20,7 +20,7 @@ public class FieldPollenQuestRequirementProvider implements QuestRequirementProv
 
     private static final int MAX_FIELDS = 4;
     private static final int MIN_POLLEN = 100;
-    private static final double SCALE_FACTOR = 0.14;
+    private static final double SCALE_FACTOR = 0.1;
 
     FieldService fieldService;
 

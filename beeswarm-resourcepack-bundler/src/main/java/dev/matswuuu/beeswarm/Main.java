@@ -135,8 +135,12 @@ public class Main {
 
             var properties = new Properties();
 
+
             var items = "clay_ball";
             var filePath = file.getPath();
+
+            if (filePath.contains("textures/item/tool")) continue;
+
             if (filePath.contains("armor")) {
                 if (filePath.contains("hat")) items = "chainmail_helmet";
                 else if (filePath.contains("belt")) items = "chainmail_leggings";
@@ -156,8 +160,10 @@ public class Main {
             } else if (filePath.contains("tool")) {
                 items = "wooden_shovel";
 
-                if (new File(file.getParent(), file.getName().replace("png", "json")).exists())
+                var model = new File(file.getParent(), file.getName().replace("png", "json"));
+                if (model.exists()) {
                     properties.setProperty("model", name + ".json");
+                }
             } else if (filePath.contains("model")) {
                 if (new File(file.getParent(), file.getName().replace("png", "json")).exists())
                     properties.setProperty("model", name + ".json");

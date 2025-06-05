@@ -6,19 +6,14 @@ sprukkit:
         - key: "ticket-shop"
           pointLocation: "ticket-shop"
           name: "beeswarm.npc.ticket-shop-npc.localized-name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/textures/npc/shop/ticket-shop-npc.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/shop/ticket-shop-npc.png"
           lookAtPlayer: true
           metadata:
             shop: "ticket-shop"
-          equipment:
-            HAND:
-              type: "CLAY_BALL"
-              nbt:
-                other: "bag1"
         - key: "noob-shop"
           pointLocation: "noob-shop"
           name: "beeswarm.npc.noob-shop-npc.localized-name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/textures/npc/shop/noob-shop-npc.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/shop/noob-shop-npc.png"
           lookAtPlayer: true
           metadata:
             shop: "noob-shop"
@@ -38,7 +33,7 @@ sprukkit:
         - key: "pro-shop"
           pointLocation: "pro-shop"
           name: "beeswarm.npc.pro-shop-npc.localized-name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/textures/npc/shop/pro-shop-npc.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/shop/pro-shop-npc.png"
           lookAtPlayer: true
           metadata:
             shop: "pro-shop"
@@ -58,7 +53,7 @@ sprukkit:
         - key: "top-shop"
           pointLocation: "top-shop"
           name: "beeswarm.npc.top-shop-npc.localized-name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/textures/npc/shop/top-shop-npc.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/shop/top-shop-npc.png"
           lookAtPlayer: true
           metadata:
             shop: "top-shop"
@@ -86,7 +81,7 @@ sprukkit:
         - key: "blue-shop"
           pointLocation: "blue-shop"
           name: "beeswarm.npc.blue-shop-npc.localized-name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/textures/npc/shop/blue-shop-npc.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/shop/blue-shop-npc.png"
           lookAtPlayer: true
           metadata:
             shop: "blue-shop"
@@ -102,7 +97,7 @@ sprukkit:
         - key: "red-shop"
           pointLocation: "red-shop"
           name: "beeswarm.npc.red-shop-npc.localized-name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/textures/npc/shop/red-shop-npc.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/shop/red-shop-npc.png"
           lookAtPlayer: true
           metadata:
             shop: "red-shop"
@@ -118,7 +113,7 @@ sprukkit:
         - key: "badge-shop"
           pointLocation: "badge-shop"
           name: "beeswarm.npc.badge-shop-npc.localized-name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/textures/npc/shop/badge-shop-npc.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/shop/badge-shop-npc.png"
           lookAtPlayer: true
           metadata:
             shop: "badge-shop"
@@ -130,14 +125,14 @@ sprukkit:
         - key: "sprinkler-shop"
           pointLocation: "sprinkler-shop"
           name: "beeswarm.npc.sprinkler-shop-npc.localized-name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/textures/npc/shop/sprinkler-shop-npc.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/shop/sprinkler-shop-npc.png"
           lookAtPlayer: true
           metadata:
             shop: "sprinkler-shop"
         - key: "gummy-shop"
           pointLocation: "gummy-shop"
           name: "beeswarm.npc.gummy-shop-npc.localized-name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/textures/npc/shop/gummy-shop-npc.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/shop/gummy-shop-npc.png"
           lookAtPlayer: true
           metadata:
             shop: "gummy-shop"

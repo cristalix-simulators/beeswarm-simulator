@@ -1,0 +1,210 @@
+package dev.matswuuu.beeswarm.booster;
+
+import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.bee.data.Bee;
+import dev.matswuuu.beeswarm.bee.service.BeeService;
+import dev.matswuuu.beeswarm.booster.event.BoosterStopEvent;
+import dev.matswuuu.beeswarm.booster.event.PlayerBuyBoosterEvent;
+import dev.matswuuu.beeswarm.booster.event.PlayerThxBoosterEvent;
+import dev.matswuuu.beeswarm.booster.handler.BoosterHandler;
+import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.util.Topics;
+import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.beeswarm.utils.SoundUtil;
+import dev.matswuuu.sprukkit.game.player.GamePlayer;
+import dev.matswuuu.sprukkit.util.NumberFormatter;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.apache.kafka.clients.producer.ProducerRecord;
+import org.bukkit.Sound;
+import org.bukkit.entity.Player;
+import org.springframework.kafka.requestreply.ReplyingKafkaTemplate;
+import org.springframework.stereotype.Service;
+import ru.cristalix.core.i18n.I18n;
+import ru.cristalix.core.tab.ITabService;
+import ru.cristalix.wada.Wada;
+import ru.cristalix.wada.util.Color;
+import ru.cristalix.wada.util.ModTransfer;
+import ru.cristalix.wada.util.WadaUtil;
+
+import java.util.*;
+import java.util.concurrent.CompletableFuture;
+
+@Service
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class BoosterService {
+
+    @Getter
+    Map<String, Booster> runningBoosters = new HashMap<>();
+    Map<String, ru.cristalix.wada.module.booster.Booster> wadaBoosters = new HashMap<>();
+    BeeService beeService;
+    ITabService tabService;
+    ReplyingKafkaTemplate<String, Object, Object> kafkaTemplate;
+    Set<BoosterHandler> boosterHandlers;
+    Wada wada;
+
+    private static void reply(User gamePlayer, Booster booster, String key) {
+        var i18n = String.format(I18NPattern.BOOSTER_REPLY_PATTERN, key);
+        var reply = switch (key) {
+            case "scheduled": {
+                yield I18n.of(i18n, booster.getLocalizedName());
+            }
+            default:
+                yield null;
+        };
+
+        if (reply != null) {
+            MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN, reply);
+        }
+    }
+
+    private long feedBeesForThx(User gamePlayer, double multiplier) {
+        var bees = gamePlayer.getBees().getNotNullBees();
+        var totalBond = bees.stream().mapToLong(Bee::getBond).sum();
+        var bond = (long) (totalBond * multiplier) / bees.size() + 100;
+        for (var bee : bees) {
+            beeService.feedBee(gamePlayer, bee, bond);
+        }
+        return bond;
+    }
+
+    public void thxBuyer(User buyer, UUID thankedPlayer) {
+        tabService.getTabView(thankedPlayer).getFormattedComponent(thankedPlayer).thenAccept(component -> {
+            var multiplier = 0.002;
+            var bond = feedBeesForThx(buyer, multiplier);
+            MessageUtil.sendMessage(
+                    buyer,
+                    Color.LIGHT_GREEN,
+                    I18N.BEESWARM_CHAT_BOOSTER_THX_YOU,
+                    component.toLegacyText(), multiplier * 100, "", NumberFormatter.formatNumber(bond)
+            );
+        });
+    }
+
+    public void thx(User thankedPlayer, UUID buyer) {
+        tabService.getTabView(buyer).getFormattedComponent(buyer).thenAccept(component -> {
+            var multiplier = 0.02;
+            var bond = feedBeesForThx(thankedPlayer, multiplier);
+            MessageUtil.sendMessage(
+                    thankedPlayer,
+                    Color.LIGHT_GREEN,
+                    I18N.BEESWARM_CHAT_BOOSTER_THX_IT,
+                    component.toLegacyText(), (int) (multiplier * 100), "", NumberFormatter.formatNumber(bond)
+            );
+        });
+    }
+
+    public void startBooster(User gamePlayer, Booster booster) {
+        var event = new PlayerBuyBoosterEvent(booster);
+        kafkaTemplate.sendAndReceive(new ProducerRecord<>(Topics.BOOSTER, event))
+                .thenAccept(response -> reply(gamePlayer, booster, (String) response.value()));
+    }
+
+    public CompletableFuture<String> stopBooster(String queueId) {
+        var event = new BoosterStopEvent(queueId);
+        return kafkaTemplate.sendAndReceive(new ProducerRecord<>(Topics.BOOSTER, event))
+                .thenApply(response -> String.format(I18NPattern.BOOSTER_REPLY_PATTERN, response.value()));
+    }
+
+    public void playerThx(User gamePlayer) {
+        var event = new PlayerThxBoosterEvent(gamePlayer.getId());
+        kafkaTemplate.send(new ProducerRecord<>(Topics.BOOSTER, event));
+    }
+
+    public void applyBooster(Booster booster, Collection<Player> players) {
+        var queueId = booster.getQueueId();
+        var ids = WadaUtil.playersToUUIDCollection(players);
+
+        for (var handler : boosterHandlers) {
+            if (!handler.match(booster)) continue;
+            var relevantPlayers = handler.getPlayers(booster);
+            if (!relevantPlayers.containsAll(ids)) continue;
+
+            handler.applyBooster(players, booster);
+            SoundUtil.playSound(players, Sound.ENTITY_EXPERIENCE_ORB_PICKUP);
+
+            if (wadaBoosters.containsKey(queueId)) {
+                var wadaBooster = wadaBoosters.get(queueId);
+                System.out.println(wadaBooster);
+                System.out.println(wadaBooster.getThxPlayers());
+                wadaBooster.send(players);
+            } else {
+                handler.buildBooster(booster).thenAccept(wadaBooster -> {
+                    wadaBoosters.put(queueId, wadaBooster);
+                    wadaBooster.send(players);
+                });
+            }
+        }
+    }
+
+    public void updateBooster(Booster booster) {
+        var queueId = booster.getQueueId();
+        runningBoosters.put(queueId, booster);
+
+        var wadaBooster = wadaBoosters.get(queueId);
+        if (wadaBooster != null) {
+            var thxPlayers = wadaBooster.getThxPlayers();
+            var canThx = new ArrayList<>(thxPlayers);
+            thxPlayers.clear();
+            thxPlayers.addAll(booster.getThxPlayers());
+
+            canThx.removeAll(thxPlayers);
+            var players = WadaUtil.UUIDToPlayersCollection(canThx);
+            wadaBooster.showThx(players);
+        }
+    }
+
+    public void applyBooster(Booster booster) {
+        runningBoosters.put(booster.getQueueId(), booster);
+        for (var handler : boosterHandlers) {
+            if (!handler.match(booster)) continue;
+
+            var players = WadaUtil.UUIDToPlayersCollection(handler.getPlayers(booster));
+            applyBooster(booster, players);
+        }
+    }
+
+    public void removeBooster(Booster booster) {
+        var queueId = booster.getQueueId();
+        runningBoosters.remove(queueId);
+        var wadaBooster = wadaBoosters.remove(queueId);
+        if (wadaBooster == null) return;
+
+        for (var handler : boosterHandlers) {
+            if (!handler.match(booster)) continue;
+
+            var players = WadaUtil.UUIDToPlayersCollection(handler.getPlayers(booster));
+            wadaBooster.remove(players);
+            handler.removeBooster(players, booster);
+            SoundUtil.playSound(players, Sound.ENTITY_EXPERIENCE_ORB_PICKUP);
+        }
+    }
+
+    public void extendBooster(Booster booster) {
+        var queueId = booster.getQueueId();
+        var oldBooster = runningBoosters.put(queueId, booster);
+        if (oldBooster == null) return;
+
+        updateBooster(booster);
+
+        var milliseconds = booster.getEndTime() - oldBooster.getEndTime();
+        var seconds = milliseconds / 1_000;
+
+        for (var handler : boosterHandlers) {
+            if (!handler.match(booster)) continue;
+
+            var players = WadaUtil.UUIDToPlayersCollection(handler.getPlayers(booster));
+            handler.extendBooster(players, booster, milliseconds);
+            SoundUtil.playSound(players, Sound.ENTITY_EXPERIENCE_ORB_PICKUP);
+
+            var wadaBooster = wadaBoosters.get(queueId);
+            wadaBooster.extendEndTime(seconds, players);
+        }
+    }
+
+}

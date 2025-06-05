@@ -5,7 +5,7 @@ sprukkit:
         - key: "hive-master"
           pointLocation: "hive-master"
           name: "beeswarm.npc.hive-master.localized-name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/textures/npc/hive-master-npc.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/hive-master-npc.png"
           lookAtPlayer: true
           metadata:
             hive-info: true

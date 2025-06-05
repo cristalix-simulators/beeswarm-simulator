@@ -1,7 +1,9 @@
 package dev.matswuuu.beeswarm.mod.utils;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.player.PlayerService;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
+import gg.cristalix.enginex.util.TextUtil;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 import gg.cristalix.enginex.Enginex;
@@ -26,14 +28,14 @@ public class VipUtil {
     }
 
     public void setVipTooltip(AbstractElement<?> element) {
-        if (!isVip()) {
-            element.setTooltip("available with vip subscription");
+        if (isVip()) return;
 
-            if (element instanceof Text) {
-                val text = (Text) element;
-                val i18n = Enginex.getClientApi().languageManager().getCurrentLocale().formatMessage(text.getValue());
-                text.setValue("§6" + i18n);
-            }
+        element.setTooltip(I18N.BEESWARM_VIP_AVAILABLE);
+
+        if (element instanceof Text) {
+            val text = (Text) element;
+            val i18n = TextUtil.getLocalizedText(text.getValue());
+            text.setValue("§6" + i18n);
         }
     }
 

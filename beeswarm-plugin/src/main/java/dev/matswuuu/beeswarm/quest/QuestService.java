@@ -51,6 +51,17 @@ public class QuestService {
         var questGiver = getGuestGiver(questKey);
         var questProvider = getQuestProvider(questGiver.getClass());
         var questData = questProvider.getQuestData(gamePlayer, questGiver);
+
+        if (questData == null) {
+            var dialogue = wada.getDialogModule().dialogBuilder()
+                    .title(I18NPattern.QUEST_LOCALIZED_NAME_PATTERN.formatted(questKey))
+                    .focused(true)
+                    .addDialog(I18N.BEESWARM_QUEST_NO_QUESTS)
+                    .build();
+            dialogue.send(gamePlayer.getPlayer());
+            return;
+        }
+
         gamePlayer.getQuests().putCurrentQuest(questKey, questData);
 
         new UserStartQuestEvent(gamePlayer, questData).callEvent();

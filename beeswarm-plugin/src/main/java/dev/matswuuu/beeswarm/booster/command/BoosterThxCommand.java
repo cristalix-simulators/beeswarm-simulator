@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.booster.command;
 
-import dev.matswuuu.beeswarm.booster.service.BoosterService;
+import dev.matswuuu.beeswarm.booster.BoosterService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.command.annotations.Command;
 import dev.matswuuu.sprukkit.command.annotations.CommandHandler;

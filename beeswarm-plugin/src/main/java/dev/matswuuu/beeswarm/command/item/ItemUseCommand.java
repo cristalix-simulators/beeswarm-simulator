@@ -38,7 +38,7 @@ public class ItemUseCommand {
         var event = new UserActivateUsableItemEvent<>(gamePlayer, item, -1);
         event.callEvent();
         if (event.getAmount() != 0) { // If event is not cancelled
-            new UserCompleteTaskEvent(gamePlayer, QuestRequirement.USE_ITEM, itemName, 1);
+            new UserCompleteTaskEvent(gamePlayer, QuestRequirement.USE_ITEM, itemName, 1).callEvent();
             log.info("{} used {}:{}", gamePlayer.getId(), itemName, 1);
         }
     }

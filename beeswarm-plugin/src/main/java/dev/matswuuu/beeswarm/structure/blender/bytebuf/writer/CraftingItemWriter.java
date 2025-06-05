@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.structure.blender.bytebuf.writer;
 
-import dev.matswuuu.beeswarm.service.description.DescriptionService;
+import dev.matswuuu.beeswarm.description.DescriptionService;
 import dev.matswuuu.beeswarm.structure.blender.CraftingItem;
 import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.modtransfer.bytebuf.context.ByteBufWriteContext;

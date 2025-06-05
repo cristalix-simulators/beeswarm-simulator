@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.booster.event.BoosterEvent;
 import dev.matswuuu.beeswarm.booster.event.BoosterStopEvent;
 import dev.matswuuu.beeswarm.booster.event.PlayerBuyBoosterEvent;
 import dev.matswuuu.beeswarm.booster.event.PlayerThxBoosterEvent;
-import dev.matswuuu.beeswarm.service.booster.service.BoosterService;
+import dev.matswuuu.beeswarm.service.booster.BoosterService;
 import dev.matswuuu.beeswarm.util.Topics;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -35,7 +35,6 @@ public class BoosterMessageListener {
 
             case BoosterStopEvent boosterStopEvent ->
                     boosterService.stopBooster(boosterStopEvent.getQueueId());
-
             default -> null;
         };
     }

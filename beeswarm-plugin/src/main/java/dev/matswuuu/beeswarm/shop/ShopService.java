@@ -160,6 +160,7 @@ public class ShopService {
         var purchasedItem = userRepository.changeItemAmount(gamePlayer, itemName, amount * basicAmount);
 
         new UserCompleteTaskEvent(gamePlayer, QuestRequirement.BUY_ITEM, itemName, amount).callEvent();
+        new UserCompleteTaskEvent(gamePlayer, QuestRequirement.EQUIP_ITEM, itemName, 1).callEvent();
 
         MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN, I18N.BEESWARM_SUCCESS);
         log.info("{} bought {}:{}", gamePlayer.getId(), itemName, amount);

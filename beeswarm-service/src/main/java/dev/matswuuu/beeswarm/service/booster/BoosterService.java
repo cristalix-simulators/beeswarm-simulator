@@ -1,0 +1,131 @@
+package dev.matswuuu.beeswarm.service.booster;
+
+import dev.matswuuu.beeswarm.booster.Booster;
+import dev.matswuuu.beeswarm.booster.event.BoosterEndEvent;
+import dev.matswuuu.beeswarm.booster.event.BoosterExtendEvent;
+import dev.matswuuu.beeswarm.booster.event.BoosterStartEvent;
+import dev.matswuuu.beeswarm.booster.event.PlayerRewardForBoosterThxEvent;
+import dev.matswuuu.beeswarm.util.Topics;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
+import org.jetbrains.annotations.NotNull;
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Service;
+
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
+
+@Service
+@Slf4j
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class BoosterService {
+
+    // Key - booster name (global boosters)
+    // or player id + booster name (local boosters)
+    Map<String, Queue<Booster>> scheduledBoosters = new ConcurrentHashMap<>();
+    Map<String, Booster> runningBoosters = new HashMap<>();
+    KafkaTemplate<String, Object> kafkaTemplate;
+
+    private boolean isRunning(String queueId) {
+        return runningBoosters.containsKey(queueId);
+    }
+
+    private boolean canExtend(Booster booster) {
+        var queueId = booster.getQueueId();
+        var runningBooster = runningBoosters.get(queueId);
+        if (runningBooster == null) return false;
+
+        return runningBooster.getBuyer().equals(booster.getBuyer()) &&
+                !scheduledBoosters.containsKey(queueId);
+    }
+
+    @Scheduled(fixedRate = 2, timeUnit = TimeUnit.SECONDS)
+    public void run() {
+        runningBoosters.entrySet().stream()
+                .filter(e -> e.getValue().isFinished())
+                .toList()
+                .forEach(e -> stopBooster(e.getKey()));
+
+        var iterator = scheduledBoosters.entrySet().iterator();
+        while (iterator.hasNext()) {
+            var e = iterator.next();
+            if (runningBoosters.containsKey(e.getKey())) continue;
+
+            var queue = e.getValue();
+            var booster = queue.poll();
+            assert booster != null : "queue booster is null";
+            startBooster(booster);
+
+            if (queue.isEmpty()) iterator.remove();
+        }
+    }
+
+    public String scheduleBooster(@NotNull Booster booster) {
+        var queueId = booster.getQueueId();
+        if (canExtend(booster)) {
+            return extendBooster(queueId, booster.getDuration());
+        }
+
+        var queue = scheduledBoosters.get(queueId);
+
+        if (!isRunning(queueId) && queue == null) {
+            return startBooster(booster);
+        } else {
+            if (queue == null) {
+                queue = scheduledBoosters.computeIfAbsent(queueId, _ -> new LinkedList<>());
+            }
+
+            queue.add(booster);
+            log.info("Scheduled booster {}", booster);
+            return "scheduled";
+        }
+    }
+
+    private String startBooster(@NotNull Booster booster) {
+        booster.start();
+        var queueId = booster.getQueueId();
+        runningBoosters.put(queueId, booster);
+        kafkaTemplate.send(Topics.BOOSTER, new BoosterStartEvent(booster));
+
+        log.info("Start booster {}", booster);
+        return "started";
+    }
+
+    public String stopBooster(@NotNull String queueId) {
+        var booster = runningBoosters.remove(queueId);
+        if (booster == null) return "not-found";
+
+        kafkaTemplate.send(Topics.BOOSTER, new BoosterEndEvent(booster));
+
+        log.info("Booster {} was stopped", booster);
+        return "stopped";
+    }
+
+    public String extendBooster(@NotNull String queueId, long extendTime) {
+        var booster = runningBoosters.get(queueId);
+        booster.extend(extendTime);
+
+        kafkaTemplate.send(Topics.BOOSTER, new BoosterExtendEvent(booster));
+
+        log.info("Booster {} was extended. Extend time: {}ms", booster, extendTime);
+        return "extended";
+    }
+
+    public String playerThx(@NotNull UUID playerId) {
+        var boosters = runningBoosters.values().stream()
+                .filter(booster -> booster.getType() == Booster.Type.GLOBAL)
+                .filter(booster -> booster.getThxPlayers().add(playerId))
+                .collect(Collectors.toSet());
+
+        log.info("{} thanked for boosters {}", playerId, boosters);
+        kafkaTemplate.send(Topics.BOOSTER, new PlayerRewardForBoosterThxEvent(playerId, boosters));
+        return boosters.isEmpty() ? "no-thx" : "thx";
+    }
+
+}

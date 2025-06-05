@@ -13,7 +13,8 @@ import lombok.experimental.SuperBuilder;
 
         @JsonSubTypes.Type(value = BoosterStartEvent.class, name = "start"),
         @JsonSubTypes.Type(value = BoosterEndEvent.class, name = "end"),
-        @JsonSubTypes.Type(value = BoosterExtendEvent.class, name = "extend")
+        @JsonSubTypes.Type(value = BoosterExtendEvent.class, name = "extend"),
+        @JsonSubTypes.Type(value = PlayerRewardForBoosterThxEvent.class, name = "thx-reward")
 })
 @SuperBuilder
 @NoArgsConstructor

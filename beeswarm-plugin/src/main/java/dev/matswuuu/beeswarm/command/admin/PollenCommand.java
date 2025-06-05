@@ -15,7 +15,7 @@ import java.math.BigDecimal;
 
 @Command(
         aliases = "pollen",
-        permissions = "beeswarm.admin",
+        permissions = "beeswarm.pollen",
         executable = false
 )
 @Component
@@ -26,7 +26,7 @@ public class PollenCommand {
             parent = PollenCommand.class,
             value = @Command(
                     aliases = "set",
-                    permissions = "beeswarm.admin"
+                    permissions = "beeswarm.pollen"
             )
     )
     public void set(@Sender CommandSender sender,
@@ -40,7 +40,7 @@ public class PollenCommand {
             parent = PollenCommand.class,
             value = @Command(
                     aliases = "get",
-                    permissions = "beeswarm.admin"
+                    permissions = "beeswarm.pollen"
             )
     )
     public void get(@Sender CommandSender sender,

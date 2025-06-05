@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.hive.listener;
 
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.bee.service.BeeService;
 import dev.matswuuu.beeswarm.hive.message.BeeFeedRequestMessage;
 import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.item.base.treat.Treat;
@@ -38,10 +39,14 @@ public class BeeFeedRequestMessageListener implements MessageListener<BeeFeedReq
                 && bee.getBeeType().rarity().isCanBeGiftedByTreat()) required = 8_000L;
         else required = -1;
 
+        var favoriteTreats = bee.getBeeType().color().getFavoriteTreats();
+        var isFavorite = favoriteTreats.contains(itemName);
+        var bond = isFavorite ? treat.getBond() * 2 : treat.getBond();
+
         ModTransferManager.get().send(MessageChannel.HIVE_SLOT_FEED_BEE_MODAL_LOAD, gamePlayer,
                 beeIndex,
                 itemName,
-                treat.getBond(),
+                bond,
                 required
         );
     }

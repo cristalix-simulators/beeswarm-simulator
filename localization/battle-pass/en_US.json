@@ -1,16 +1,33 @@
 {
   "beeswarm": {
     "battle-pass": {
-      "reward": {
-        "item-name": "§a%a§7 - x§a%s"
-      },
       "period": {
         "HOURLY": "Ежечасные",
         "DAILY": "Ежедневные",
         "SEASONAL": "Сезонные"
       },
+      "menu": {
+        "buy-modal": {
+          "info-text": "Вы уверены, что хотите купить премиальный Боевой пропуск за %s \uE03A?"
+        },
+        "gift-modal": {
+          "info-text": "Подарить премиальный Боевой пропуск за %s \uE03A"
+        },
+        "skip-level-modal": {
+          "info-text": "%s ур.: %s\uE03A \nСкидка: %s\\% \nИтого: %s\uE03A"
+        }
+      },
       "notification": {
-        "claimed-reward": "§7Вы получили: "
+        "claimed-reward": "§7За пройденный уровень §aБоевого пропуска§7 Вы получили: ",
+
+        "already-you": "§cУ Вас уже есть премиальный Боевой пропуск!",
+
+        "can-not-give-yourself": "§cВы не можете подарить премиальный Боевой пропуск самому себе",
+        "player-not-found": "§cИгрок %s не найден или не в сети",
+        "already-has": "§cИгрок %s уже имеет премиальный Боевой пропуск",
+        "gift-battle-pass": "§7%s подарил §aБоевой пропуск§7 %s",
+        "you-gift-battle-pass": "§7Вы подарили §aБоевой пропуск§7 %s",
+        "receive-battle-pass": "§7Вы получили §aБоевой пропуск§7 в подарок от %s"
       }
     }
   }

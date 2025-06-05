@@ -19,7 +19,7 @@ import java.math.BigDecimal;
 
 @Command(
         aliases = "honey",
-        permissions = "beeswarm.admin",
+        permissions = "beeswarm.honey",
         executable = false
 )
 @Component
@@ -34,7 +34,7 @@ public class HoneyCommand {
             parent = HoneyCommand.class,
             value = @Command(
                     aliases = "add",
-                    permissions = "beeswarm.admin"
+                    permissions = "beeswarm.honey"
             )
     )
     public void set(@Sender CommandSender sender,
@@ -48,7 +48,7 @@ public class HoneyCommand {
             parent = HoneyCommand.class,
             value = @Command(
                     aliases = "direct-set",
-                    permissions = "beeswarm.admin"
+                    permissions = "beeswarm.honey"
             )
     )
     public void directSet(@Sender CommandSender sender,
@@ -62,7 +62,7 @@ public class HoneyCommand {
             parent = HoneyCommand.class,
             value = @Command(
                     aliases = "get",
-                    permissions = "beeswarm.admin"
+                    permissions = "beeswarm.honey"
             )
     )
     public void get(@Sender CommandSender sender,

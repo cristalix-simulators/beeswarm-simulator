@@ -8,7 +8,7 @@ import dev.matswuuu.beeswarm.user.data.User;
 import org.springframework.stereotype.Component;
 
 @Component
-public class SequencedQuestProvider implements QuestProvider<RandomQuestGiver> {
+public class SequencedQuestProvider implements QuestProvider<SequencedQuestGiver> {
 
     @Override
     public Class<? extends QuestGiver> getHandleClass() {
@@ -16,10 +16,15 @@ public class SequencedQuestProvider implements QuestProvider<RandomQuestGiver> {
     }
 
     @Override
-    public QuestData getQuestData(User gamePlayer, RandomQuestGiver questGiver) {
+    public QuestData getQuestData(User gamePlayer, SequencedQuestGiver questGiver) {
         var questKey = questGiver.getQuestKey();
+        var quests = questGiver.getQuests();
         var questIndex = gamePlayer.getQuests().getCompletedQuestsAmount(questKey);
-        var questProperties = questGiver.getQuests().get(questIndex);
+        if (questIndex >= quests.size()) {
+            return null;
+        }
+
+        var questProperties = quests.get(questIndex);
         return new QuestData(questKey, questProperties.reward(), questProperties.requirements());
     }
 

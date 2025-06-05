@@ -410,6 +410,7 @@
       "hive-slot": {
         "localized-name": "Слот улья"
       },
+
       "honey_speed": {
         "localized-name": "Двойная конвертация"
       },
@@ -417,7 +418,10 @@
         "localized-name": "Двойная пыльца"
       },
       "fast-mob-respawn-perk": {
-        "localized-name": "Ускоренная перезарядка мобов"
+        "localized-name": "Ускоренное возрождение"
+      },
+      "speed-walk": {
+        "localized-name": "Быстрая ходьба"
       },
 
       "honey": {

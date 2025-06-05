@@ -48,6 +48,10 @@ public class BeeFeedModal extends GuiModal implements LoadingElement {
         return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_AMOUNT_SELECTED, selected);
     }
 
+    private String getBondPerTreat() {
+        return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BOND_PER_TREAT, treatBond);
+    }
+
     private String getLevelUp() {
         val level = BeeUtil.BOND_PER_LEVEL.floorEntry(bee.getBond() + treatBond * selected).getValue();
         val up = VipUtil.get(level - bee.getLevel(), VipUtil.VIP);
@@ -75,7 +79,8 @@ public class BeeFeedModal extends GuiModal implements LoadingElement {
 
     private void update(VerticalLayout textLayout) {
         val free = CollectionUtils.listOf(
-                getAmountSelected()
+                getAmountSelected(),
+                getBondPerTreat()
         );
         val vip = CollectionUtils.listOf(
                 getLevelUp(),
@@ -114,7 +119,7 @@ public class BeeFeedModal extends GuiModal implements LoadingElement {
                 .setSpacing(8);
 
         val input = new Input()
-                .setPlaceHolder(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_AMOUNT_INPUT)
+                .setPlaceholder(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_AMOUNT_INPUT)
                 .setFilter(Input.NUMBERS_FILTER)
                 .setSize(new V3(344, 34));
         input.registerEvent(InputTextUpdateEvent.class, event -> {

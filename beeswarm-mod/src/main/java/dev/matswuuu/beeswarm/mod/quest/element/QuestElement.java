@@ -13,6 +13,7 @@ import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.V3;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import gg.cristalix.enginex.element.layout.AbstractLayout;
@@ -23,13 +24,12 @@ import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class QuestElement extends AbstractLayout<QuestElement> {
 
-    Map<String, QuestRequirementElement> requirements;
+    List<QuestRequirementElement> requirements;
     Text nameText;
     GridLayout requirementsLayout;
 
-    public QuestElement(String questKey, Collection<QuestRequirementElement> requirements) {
-        this.requirements = requirements.stream()
-                .collect(Collectors.toMap(QuestRequirementElement::getKey, v -> v));
+    public QuestElement(String questKey, List<QuestRequirementElement> requirements) {
+        this.requirements = requirements;
 
         val localizedName = String.format(I18NPattern.QUEST_LOCALIZED_NAME_PATTERN, questKey);
         nameText = new Text(localizedName)

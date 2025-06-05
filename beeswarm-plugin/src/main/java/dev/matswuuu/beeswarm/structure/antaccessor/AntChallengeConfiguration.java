@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.structure.antaccessor;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.reward.Reward;
+import dev.matswuuu.beeswarm.reward.configuration.Reward;
 import dev.matswuuu.sprukkit.commons.PropertiesReader;
 import dev.matswuuu.sprukkit.util.boundingbox.CylinderBB;
 import lombok.AccessLevel;

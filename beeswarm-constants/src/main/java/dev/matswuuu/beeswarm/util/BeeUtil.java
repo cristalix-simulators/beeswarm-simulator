@@ -12,13 +12,15 @@ import java.util.TreeMap;
 @UtilityClass
 public class BeeUtil {
 
+    public static final int MAX_LEVEL = 50;
+
     public static final TreeMap<Long, Integer> BOND_PER_LEVEL = new TreeMap<>();
     static  {
         BOND_PER_LEVEL.put(0L, 1);
 
         var base = 10D;
         var factor = 2.7;
-        for (var i = 1; i <= 50; i++) {
+        for (var i = 1; i <= MAX_LEVEL; i++) {
             val bond = base * Math.pow(factor, i - 1);
             BOND_PER_LEVEL.put(Math.round(bond), i + 1);
         }
@@ -32,7 +34,8 @@ public class BeeUtil {
     public static final double DAMAGE_GIFTED = 0.5;
 
     public int getBeeLevel(long bond) {
-        return BOND_PER_LEVEL.floorEntry(bond).getValue();
+        val entry = BOND_PER_LEVEL.floorEntry(bond);
+        return entry == null ? MAX_LEVEL : entry.getValue();
     }
 
     public long getNextBond(long bond) {

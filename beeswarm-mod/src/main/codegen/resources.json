@@ -501,6 +501,11 @@
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "battle-pass-npc",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/npc/battle-pass-npc.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "amulet-master-npc",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/npc/amulet-master-npc.png"
   },
@@ -1566,8 +1571,23 @@
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "vip",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/donate/vip.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "honey",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/donate/honey.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "fast-mob-respawn-perk",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/donate/fast-mob-respawn-perk.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "speed-walk",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/donate/speed-walk.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
@@ -1633,6 +1653,16 @@
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "playtime",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/gui/badge/playtime.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "amulet-icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/gui/glossary/amulet-icon.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "bee-icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/gui/glossary/bee-icon.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",

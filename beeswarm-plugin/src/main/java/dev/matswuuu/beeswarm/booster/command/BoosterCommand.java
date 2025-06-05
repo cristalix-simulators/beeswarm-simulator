@@ -11,6 +11,6 @@ import org.springframework.stereotype.Component;
 @Component
 public class BoosterCommand {
 
-    public static final String PERMISSION = "beeswarm.admin.booster";
+    public static final String PERMISSION = "beeswarm.booster";
 
 }

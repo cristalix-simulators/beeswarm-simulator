@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.entity.mob.enemy;
 import dev.matswuuu.beeswarm.NBTKey;
 import dev.matswuuu.beeswarm.entity.mob.AbstractMob;
 import dev.matswuuu.beeswarm.entity.mob.MobType;
-import dev.matswuuu.beeswarm.reward.Reward;
+import dev.matswuuu.beeswarm.reward.configuration.Reward;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
