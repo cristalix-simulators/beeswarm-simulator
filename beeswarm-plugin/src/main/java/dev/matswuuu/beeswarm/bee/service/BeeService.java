@@ -23,6 +23,7 @@ import org.springframework.stereotype.Service;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @Slf4j
@@ -109,11 +110,10 @@ public class BeeService {
 
         if (oldBee != null && oldBee.isGifted()) { // если была одаренной
             var beeType = oldBee.getBeeType();
-            var isAnyGifted = userBees.stream().anyMatch(b ->
-                    b != null &&
-                            !b.equals(oldBee) &&
-                            b.getBeeType().name().equals(beeType.name()) &&
-                            b.isGifted());
+            var isAnyGifted = userBees.stream()
+                    .filter(Objects::nonNull)
+                    .filter(b -> !b.equals(oldBee))
+                    .anyMatch(b -> b.getBeeType().name().equals(beeType.name()) && b.isGifted());
             if (!isAnyGifted) {
                 userBees.removeGiftedBonus(oldBee);
                 StatUtil.merge(user, beeType.giftedBonus(), -1);

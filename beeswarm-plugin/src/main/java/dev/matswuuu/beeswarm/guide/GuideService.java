@@ -40,14 +40,12 @@ public class GuideService {
         if (previousIndex >= 0) hide(player, previousIndex);
 
         var guideNPC = npcList.get(npcIndex);
-        guideNPC.getMarker().show(player);
         guideNPC.getNpcEntity().send(player);
         guideNPC.getArrow().send(player);
     }
 
     private void hide(Player player, int npcIndex) {
         var guideNPC = npcList.get(npcIndex);
-        guideNPC.getMarker().hide(player);
         guideNPC.getNpcEntity().remove(player);
         guideNPC.getArrow().remove(player);
     }

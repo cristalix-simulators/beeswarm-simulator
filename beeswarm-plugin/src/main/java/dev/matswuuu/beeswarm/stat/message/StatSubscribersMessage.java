@@ -9,15 +9,14 @@ import org.bukkit.entity.Player;
 
 import java.util.Set;
 
-@Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class StatSubscribersMessage extends Message {
 
-    Set<String> stats;
+    public StatSubscribersMessage(AdvancedByteBuf byteBuf, Player player) {
+        super(byteBuf, player);
+    }
 
-    public StatSubscribersMessage(Player player, Set<String> stats) {
-        super(null, player);
-        this.stats = stats;
+    public Set<String> getStats() {
+        return byteBuf.readStringSet();
     }
 
 }

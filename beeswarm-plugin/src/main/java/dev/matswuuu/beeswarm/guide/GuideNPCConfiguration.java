@@ -29,12 +29,6 @@ public class GuideNPCConfiguration {
 
     List<GuideNPC> npcs;
 
-    private void setMarker(GuideNPC guideNPC, Location location) {
-        var lastLocation = location.clone().add(0, 2.65, 0);
-        var marker = new WorldMarker(lastLocation, "honey", Color.YELLOW);
-        guideNPC.setMarker(marker);
-    }
-
    private void setNpcEntity(GuideNPC guideNPC, Location location) {
        var npcEntity = Wada.get().getNpcModule().createNpc(
                location,
@@ -57,7 +51,6 @@ public class GuideNPCConfiguration {
         for (var i = 0; i < npcs.size(); i++) {
             var guideNPC = npcs.get(i);
             var location = gameWorldService.getUniquePointLocation("guide-%s".formatted(i));
-            setMarker(guideNPC, location);
             setNpcEntity(guideNPC, location);
             setPath(guideNPC, location);
         }

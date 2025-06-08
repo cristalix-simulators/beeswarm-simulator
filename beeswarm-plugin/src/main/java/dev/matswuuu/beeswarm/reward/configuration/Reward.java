@@ -12,18 +12,7 @@ import lombok.extern.jackson.Jacksonized;
 public class Reward extends AbstractReward {
 
     RewardType type;
-    int min;
-    int max;
-
-    // Default values
-    // Lombok @Builder.Default doesn't work
-
-    public int getMin() {
-        return Math.max(1, min);
-    }
-
-    public int getMax() {
-        return Math.max(1, max);
-    }
+    double min;
+    double max;
 
 }

@@ -15,7 +15,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import java.time.Duration;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @ConfigurationProperties("sprout")

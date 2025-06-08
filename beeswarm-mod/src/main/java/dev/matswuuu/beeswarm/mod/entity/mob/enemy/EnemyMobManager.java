@@ -13,6 +13,7 @@ import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.render.context.type.WorldContext;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -31,15 +32,6 @@ public class EnemyMobManager implements Manager {
     StatService statService;
 
     @Override
-    public void registerEvents(EventManager eventManager) {
-        eventManager.registerEventHandler(WorldChangeEvent.class, event -> {
-            val to = event.getTo();
-            for (val respawnText : respawnTexts.values())
-                updateMobInfo(to, respawnText);
-        });
-    }
-
-    @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
                 MessageChannel.MOB_INFO_UPDATE,
@@ -49,38 +41,43 @@ public class EnemyMobManager implements Manager {
 
     @Override
     public void initialize() {
-        statService.subscribe(StatName.MOB_RESPAWN_TIME, value -> {
-            val perks = playerService.getGamePlayer().getPerks();
-            if (perks.contains("fast-mob-respawn-perk")) value += 0.15F;
+        statService.subscribe(StatName.MOB_RESPAWN_TIME, v -> {});
 
+        Enginex.getTimerManager().every(1, self -> {
             for (val respawnText : respawnTexts.values()) {
-                respawnText.updateTime(value);
+                update(respawnText);
             }
         });
     }
 
-    private void updateMobInfo(String world, RespawnText respawnText) {
-        if (world.equals(respawnText.getWorld())) {
-            WorldContext.add(respawnText);
-        } else {
-            WorldContext.remove(respawnText);
-        }
+    private void update(RespawnText respawnText) {
+        val gamePlayer = playerService.getGamePlayer();
+        val perks = gamePlayer.getPerks();
+        var mobRespawnTime = gamePlayer.getStatMap().getOrDefault(StatName.MOB_RESPAWN_TIME, 0F);
+        if (perks.contains("fast-mob-respawn-perk")) mobRespawnTime += 0.15F;
+
+        respawnText.updateTime(mobRespawnTime);
     }
 
     private void updateMobInfo(AdvancedByteBuf data) {
-        val mobId = data.readString();
-        val worldName = data.readString();
-        val respawnTime = data.readLong();
-        var timeSpawned = data.readLong();
-        val location = data.readV3();
+        val count = data.readInt();
+        for (var i = 0; i < count; i++) {
+            val mobId = data.readString();
+            val worldName = data.readString();
+            val respawnCooldown = data.readInt();
+            var timeSpawned = data.readLong();
+            val pos = data.readV3();
 
-        val respawnText = new RespawnText(mobId, worldName, respawnTime);
-        respawnText.setPos(location);
-        respawnText.setTimeCreated(timeSpawned);
-        val oldText = respawnTexts.put(mobId, respawnText);
-        WorldContext.remove(oldText);
+            val respawnText = new RespawnText(mobId, worldName, respawnCooldown);
+            respawnText.setPos(pos.add(0, 2, 0))
+                    .setEnabled(worldService.getWorldName().equals(worldName));
+            respawnText.setTimeCreated(timeSpawned);
+            update(respawnText);
+            WorldContext.add(respawnText);
 
-        updateMobInfo(worldService.getWorldName(), respawnText);
+            val oldText = respawnTexts.put(mobId, respawnText);
+            WorldContext.remove(oldText);
+        }
     }
 
 }

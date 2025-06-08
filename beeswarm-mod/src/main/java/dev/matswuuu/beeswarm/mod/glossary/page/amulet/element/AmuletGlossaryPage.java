@@ -82,7 +82,7 @@ public class AmuletGlossaryPage extends AbstractGlossaryPage {
                 elementMap.put(amuletName, enabled);
             }
 
-            setFirst();
+            selectFirst();
         });
         typeDropDown.setSelected(typeDropDown.getElements().length - 1);
 
@@ -118,7 +118,7 @@ public class AmuletGlossaryPage extends AbstractGlossaryPage {
         rightBlock.addChild(rightLayout);
     }
 
-    private void setFirst() {
+    private void selectFirst() {
         amuletMap.values().stream()
                 .filter(v -> elementMap.get(v.getName()))
                 .findFirst()
@@ -128,6 +128,8 @@ public class AmuletGlossaryPage extends AbstractGlossaryPage {
 
     @Override
     public void preload(ByteBufReadContext context, AdvancedByteBuf data) {
+        if (!amuletScroll.getChildren().isEmpty()) return;
+
         while (data.isReadable()) {
             val amuletType = data.readString();
             val amuletName = data.readString();
@@ -153,6 +155,8 @@ public class AmuletGlossaryPage extends AbstractGlossaryPage {
                 .map(type -> String.format(I18NPattern.AMULET_TYPE_LOCALIZED_NAME, type.toLowerCase()))
                 .toArray(String[]::new);
         typeDropDown.setElements(localizedTypes);
+
+        selectFirst();
     }
 
     @Override

@@ -28,7 +28,7 @@ ext {
     set("project-path", "/server")
     set("dev-outPath", "${get("dev-path")}/${get("project-path")}/mods")
     set("test-outPath", "${get("test-path")}/${get("project-path")}/mods")
-    set("prod-outPath", "${get("prod-path")}/${get("project-path")}/mods")
+    set("prod-outPath", "${get("prod-path")}/${get("project-path")}2/mods")
     set("no-wipe-outPath", "${get("no-wipe-path")}/${get("project-path")}/mods")
     set("fileName", "${rootProject.name}-mod-bundle-${version}.jar")
 }

@@ -6,9 +6,11 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.modtransfer.bytebuf.handler.DefaultHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.Location;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -18,15 +20,20 @@ public class EnemyMobService {
 
     GameWorldService gameWorldService;
 
+    public Location getSpawnLocation(EnemyMob mob) {
+        var path = new String[]{"enemy-mob", mob.getOriginalName()};
+        return gameWorldService.getUniquePointLocation(path);
+    }
+
     public void updateMobInfo(User gamePlayer, EnemyMob mob) {
         var mobId = mob.getOriginalName();
-        var spawnLocation = gameWorldService.getUniquePointLocation(new String[]{"enemy-mob", mobId});
+        var spawnLocation = getSpawnLocation(mob);
         var gameWorld = gameWorldService.getGameWorld(spawnLocation.getWorld());
 
         ModTransferManager.get().sendBulk(MessageChannel.MOB_INFO_UPDATE, gamePlayer,
             mobId,
             gameWorld.getName(),
-            GamePlayerUtil.getRespawnTime(gamePlayer, mob),
+            mob.getRespawnCooldown(),
             mob.getTimeCreated(),
             spawnLocation.toVector()
         );

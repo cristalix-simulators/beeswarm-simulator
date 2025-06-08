@@ -53,7 +53,7 @@ public class BattlePassConfiguration {
 
         if (reward instanceof Reward defaultReward) {
             itemStack = NBTUtils.setString(itemStack, "beeswarm", name);
-            itemStack = NBTUtils.setInt(itemStack, "amount", defaultReward.getMin());
+            itemStack = NBTUtils.setInt(itemStack, "amount", (int) defaultReward.getMin());
         } else if (reward instanceof P13nReward p13nReward) {
             itemStack = NBTUtils.setString(itemStack, "p13nModelId", p13nReward.getModelId().toString());
         }

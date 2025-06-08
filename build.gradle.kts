@@ -45,7 +45,7 @@ allprojects {
 
     remote {
         hosts = setOf(
-            Remote("dev", "star.dedi.c7x.dev"),
+            Remote("dev", "new2b2t.dedi.c7x.dev"),
             Remote("test", "new2b2t.dedi.c7x.dev"),
             Remote("prod", "new2b2t.dedi.c7x.dev"),
             Remote("no-wipe", "new2b2t.dedi.c7x.dev")
@@ -79,7 +79,7 @@ allprojects {
                 exclude = if (sprukkitManagement.type.get() == SprukkitExtension.Type.PLUGIN) {
                     setOf(
                         "log4j-slf4j2-impl", // Prefer logback
-                        "snakeyaml", // Paper uses older version
+                        "snakeyaml", // Paper uses old version
                         "paper", // Avoid duplication
                     )
                 } else {

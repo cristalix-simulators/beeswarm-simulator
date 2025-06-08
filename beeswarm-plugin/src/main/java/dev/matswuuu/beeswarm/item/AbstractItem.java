@@ -17,26 +17,14 @@ public abstract class AbstractItem {
 
     final String name;
 
-    String localizedName;
-    String description;
-
     long amount;
 
     protected AbstractItem(AbstractItemBuilder<?, ?> builder) {
         this.name = builder.name;
-        this.localizedName = builder.localizedName;
-        this.description = builder.description;
     }
 
-    public static abstract class AbstractItemBuilder<C extends AbstractItem, B extends AbstractItemBuilder<C, B>> {
-
-        public B name(String name) {
-            this.name = name;
-            this.localizedName = I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(name);
-            this.description = I18NPattern.ITEM_DESCRIPTION_PATTERN.formatted(name);
-            return self();
-        }
-
+    public String getLocalizedName() {
+        return I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(name);
     }
 
 }

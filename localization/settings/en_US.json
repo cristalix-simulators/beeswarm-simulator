@@ -40,6 +40,9 @@
         "show-bees-level": {
           "description": "Уровни пчел"
         },
+        "merge-chats": {
+          "description": "Объединить чаты"
+        },
 
         "gumdrops-particles": {
           "description": "Частицы липкой слизи"

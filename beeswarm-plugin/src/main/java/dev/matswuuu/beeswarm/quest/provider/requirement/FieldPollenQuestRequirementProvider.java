@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.quest.provider.requirement;
 
 import com.google.common.collect.Sets;
+import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.LeaderboardKey;
@@ -39,7 +40,10 @@ public class FieldPollenQuestRequirementProvider implements QuestRequirementProv
             User gamePlayer, int hardness, Set<QuestRequirement> questRequirements) {
         var totalHoney = gamePlayer.getLeaderboardData().getOrDefault(LeaderboardKey.TOTAL_HONEY, 0D);
         var pollenAmount = (long) Math.ceil(SCALE_FACTOR * totalHoney + MIN_POLLEN);
-        var openFields = fieldService.getOpenFields(gamePlayer);
+        var openFields = fieldService.getOpenFields(gamePlayer).stream()
+                .filter(field -> field.getFieldColor() != Field.FieldColor.INFINITIVE)
+                .toList();
+
         var fieldsAmount = (int) Math.min(Math.ceil(openFields.size() * hardness / 100D), MAX_FIELDS);
         var fields = RandomUtil.getRandomElements(openFields, fieldsAmount);
 

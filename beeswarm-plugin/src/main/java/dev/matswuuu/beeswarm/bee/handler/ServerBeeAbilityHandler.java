@@ -12,10 +12,13 @@ import dev.matswuuu.beeswarm.util.V3;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.sprukkit.util.BlockUtils;
+import dev.matswuuu.sprukkit.util.WorldUtil;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import net.minecraft.server.v1_12_R1.MCUtil;
+import net.minecraft.server.v1_12_R1.Vec3D;
 import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -96,10 +99,12 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
         var flowerBlocks = area.stream()
                 .filter(b -> fieldService.getFlowerBlock(b) != null)
                 .collect(Collectors.toList());
+        var playerVec = new Vec3D(playerLocation.getX(), playerLocation.getY() + player.getEyeHeight(), playerLocation.getZ());
         var passableBlocks = area.stream()
-                .filter(b -> {
-                    var type = b.getBlock().getType();
-                    return !type.isSolid() && type.id < 3_000;
+                .filter(location -> {
+                    var nmsWorld = WorldUtil.getNMSWorld(location.getWorld());
+                    var v2 = new Vec3D(location.getX(), location.getY(), location.getZ());
+                    return nmsWorld.rayTrace(playerVec, v2, false, true, false) == null;
                 })
                 .collect(Collectors.toList());
 

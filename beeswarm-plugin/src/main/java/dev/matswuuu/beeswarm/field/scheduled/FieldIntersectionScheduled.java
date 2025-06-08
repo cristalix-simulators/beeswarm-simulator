@@ -19,7 +19,6 @@ import java.util.*;
 @RequiredArgsConstructor
 public class FieldIntersectionScheduled {
 
-    Map<Field, Set<UUID>> intersected = new HashMap<>();
     GamePlayerService gamePlayerService;
     Map<String, Field> fields;
 
@@ -31,16 +30,15 @@ public class FieldIntersectionScheduled {
             var playerLocation = player.getLocation();
 
             for (var field : fields.values()) {
-                intersected.putIfAbsent(field, new HashSet<>());
-                var set = intersected.get(field);
+                var fieldPlayers = field.getPlayers();
                 var isOnArea = field.getBoundingBox().contains(playerLocation);
 
-                if (isOnArea && !set.contains(uuid)) {
+                if (isOnArea && !fieldPlayers.contains(uuid)) {
                     new UserIntersectFieldEvent(user, field, true).callEvent();
-                    set.add(uuid);
-                } else if (!isOnArea && set.contains(uuid)) {
+                    fieldPlayers.add(uuid);
+                } else if (!isOnArea && fieldPlayers.contains(uuid)) {
                     new UserIntersectFieldEvent(user, field, false).callEvent();
-                    set.remove(uuid);
+                    fieldPlayers.remove(uuid);
                 }
             }
         }
@@ -50,9 +48,11 @@ public class FieldIntersectionScheduled {
     public void onGamePlayerQuit(GamePlayerQuitEvent<User> event) {
         var user = event.getGamePlayer();
         var uuid = user.getId();
-        for (var e : intersected.entrySet()) {
-            if (e.getValue().remove(uuid))
-                new UserIntersectFieldEvent(user, e.getKey(), false).callEvent();
+        for (var field : fields.values()) {
+            var intersected = field.getPlayers().remove(uuid);
+            if (intersected) {
+                new UserIntersectFieldEvent(user, field, false).callEvent();
+            }
         }
     }
 

@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.area;
 
+import dev.matswuuu.beeswarm.entity.mob.EnemyMobService;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobDieEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobSpawnEvent;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -22,7 +23,7 @@ import java.util.Map;
 public class AreaMobSpawnTask extends BukkitRunnable {
 
     GamePlayerService gamePlayerService;
-    Map<String, Location> enemyMobsSpawnPoints;
+    EnemyMobService enemyMobService;
 
     @Override
     public void run() {
@@ -44,7 +45,7 @@ public class AreaMobSpawnTask extends BukkitRunnable {
                     areaMob.setAlive(true);
                     areaMob.setTimeCreated(current);
 
-                    var spawnLocation = enemyMobsSpawnPoints.get(areaMob.getOriginalName());
+                    var spawnLocation = enemyMobService.getSpawnLocation(mob);
                     new EnemyMobSpawnEvent<>(user, areaMob, spawnLocation).callEvent();
                 }
             }

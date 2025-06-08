@@ -11,8 +11,8 @@ import lombok.experimental.SuperBuilder;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class TsunamiFlowerBlock extends FlowerBlock {
 
-    Field.FlowerColor originalColor;
-    long removeTime;
+    private final Field.FlowerColor originalColor;
+    private final long removeTime;
 
     public FlowerBlock getOriginal() {
         return FlowerBlock.builder()

@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.util.V3;
 
 public interface EntityBee {
 
-    float DEFAULT_SPEED = 0.036F;
+    float DEFAULT_SPEED = 0.04F;
 
     long getBond();
 

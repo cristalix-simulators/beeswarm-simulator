@@ -126,8 +126,8 @@ hive:
       giftedBonus:
         CRITICAL_CHANCE: 0.03
       abilities:
-        focus: 0.4
-        buzz-bomb: 0.6
+        focus: 0.6
+        buzz-bomb: 0.4
     - name: demo
       color: COLORLESS
       rarity: EPIC
@@ -135,7 +135,7 @@ hive:
       productionAmount: 50
       damage: 3
       giftedBonus:
-        BOMB_POLLEN: 0.25
+        BOMB_POLLEN: 0.15
       abilities:
         buzz-bomb-plus: 1
     - name: exhausted
@@ -156,7 +156,7 @@ hive:
       productionAmount: 20
       damage: 4
       giftedBonus:
-        RED_POLLEN: 0.15
+        RED_POLLEN: 0.2
       abilities:
         red-bomb-plus: 1
     - name: frosty
@@ -168,16 +168,16 @@ hive:
       giftedBonus:
         BOMB_POLLEN: 0.25
       abilities:
-        blue-bomb-plus: 0.3
-        blue-boost: 0.7
+        blue-bomb-plus: 0.2
+        blue-boost: 0.8
     - name: honey
       color: COLORLESS
       rarity: EPIC
       gatherAmount: 2
-      productionAmount: 180
+      productionAmount: 140
       damage: 1
       giftedBonus:
-        HONEY_PER_POLLEN: 0.05
+        HONEY_PER_POLLEN: 0.03
       abilities:
         pollen-mark: 1
     - name: rage
@@ -260,7 +260,7 @@ hive:
       productionAmount: 80
       damage: 9
       giftedBonus:
-        BEE_COLORLESS_ATTACK: 2
+        BEE_COLORLESS_ATTACK: 1.4
       abilities:
         buzz-bomb-plus: 1
     - name: music

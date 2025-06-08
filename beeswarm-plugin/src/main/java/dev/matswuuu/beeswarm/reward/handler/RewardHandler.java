@@ -12,7 +12,11 @@ import java.util.Collection;
 public interface RewardHandler {
 
     default int randomizeAmount(Reward reward) {
-        return RandomUtils.nextInt(reward.getMin(), reward.getMax());
+        return RandomUtils.nextInt((int) reward.getMin(), (int) reward.getMax());
+    }
+
+    default double randomizeAmountDouble(Reward reward) {
+        return RandomUtils.nextDouble(reward.getMin(), reward.getMax());
     }
 
     default boolean randomize(Reward reward) {

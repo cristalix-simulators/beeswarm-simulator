@@ -28,8 +28,6 @@ public class GuideNPC {
     @NonFinal
     Npc npcEntity;
     @NonFinal
-    WorldMarker marker;
-    @NonFinal
     PathArrow arrow;
 
 }

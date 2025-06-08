@@ -13,8 +13,8 @@ public class RewardWriter implements ByteBufWriter<Reward> {
     @Override
     public void write(ByteBufWriteContext context, Reward source, AdvancedByteBuf byteBuf) {
         byteBuf.writeString(source.getName())
-                .writeInt(source.getMin())
-                .writeInt(source.getMax())
+                .writeInt((int) source.getMin())
+                .writeInt((int) source.getMax())
                 .writeDouble(source.getProbability());
     }
 

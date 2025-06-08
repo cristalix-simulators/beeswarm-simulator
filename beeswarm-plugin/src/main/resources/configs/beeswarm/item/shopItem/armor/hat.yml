@@ -26,12 +26,12 @@ item:
             part: "HAT"
             buffs:
               WHITE_POLLEN: 0.75
-              INSTANT_CONVERSION: 0.1
+              INSTANT_CONVERSION: 0.05
               POLLEN: 0.25
               BEE_POLLEN: 0.25
               CAPACITY_MULTIPLIER: 0.25
               BEE_ABILITY_RATE: 0.15
-              DEFENSE: 0.3
+              DEFENSE: 0.2
           - name: "fire-mask"
             part: "HAT"
             buffs:
@@ -39,7 +39,7 @@ item:
               INSTANT_RED_CONVERSION: 0.15
               CAPACITY_MULTIPLIER: 0.25
               BEE_POLLEN: 0.15
-              DEFENSE: 0.35
+              DEFENSE: 0.3
           - name: "bubble-mask"
             part: "HAT"
             buffs:
@@ -47,7 +47,7 @@ item:
               INSTANT_BLUE_CONVERSION: 0.15
               CAPACITY_MULTIPLIER: 0.25
               BEE_POLLEN: 0.15
-              DEFENSE: 0.35
+              DEFENSE: 0.2
           - name: "demon-mask"
             part: "HAT"
             buffs:
@@ -57,7 +57,7 @@ item:
               CAPACITY_MULTIPLIER: 0.5
               RED_FIELD_CAPACITY: 0.5
               BEE_ATTACK: 0.25
-              DEFENSE: 0.35
+              DEFENSE: 0.4
               BEE_ABILITY_RATE: 0.2
           - name: "diamond-mask"
             part: "HAT"
@@ -65,17 +65,17 @@ item:
               BLUE_POLLEN: 1.25
               INSTANT_BLUE_CONVERSION: 0.15
               POLLEN: 0.25
-              CAPACITY_MULTIPLIER: 2
+              CAPACITY_MULTIPLIER: 1.5
               BLUE_FIELD_CAPACITY: 0.5
               DEFENSE: 0.3
               BEE_ABILITY_RATE: 0.2
           - name: "gummy-mask"
             part: "HAT"
             buffs:
+              WHITE_POLLEN: 1.25
               GOO: 0.75
               GOO_CONVERSION: 0.1
-              WHITE_POLLEN: 1.25
-              INSTANT_CONVERSION: 0.1
+              INSTANT_CONVERSION: 0.05
               POLLEN: 0.25
               CAPACITY_MULTIPLIER: 0.5
               WHITE_FIELD_CAPACITY: 0.5

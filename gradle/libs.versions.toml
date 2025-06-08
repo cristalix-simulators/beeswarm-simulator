@@ -19,7 +19,7 @@ cristalix-bundler = { id = "gg.cristalix.bundler", version.ref = "cristalix-bund
 lombok = { group = "org.projectlombok", name = "lombok", version.ref = "lombok" }
 annotations = { group = "org.jetbrains", name = "annotations", version.ref = "annotations" }
 
-spring-kafka = { group = "org.springframework.kafka", name = "spring-kafka", version = "3.3.5" }
+spring-kafka = { group = "org.springframework.kafka", name = "spring-kafka", version = "4.0.0-M2" }
 
 sprukkit = { group = "dev.matswuuu.sprukkit", name = "sprukkit-plugin", version.ref = "sprukkit" }
 sprukkit-service = { group = "dev.matswuuu.sprukkit", name = "sprukkit-service", version.ref = "sprukkit" }

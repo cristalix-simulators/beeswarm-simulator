@@ -51,7 +51,7 @@ public class BattlePointRewardHandler implements RewardHandler {
         var components = new ArrayList<BaseComponent>();
         for (var reward : rewards) {
             var battlePoints = reward.getAmount();
-            var localizationKey = Humanizer.of(battlePoints)
+            var localizationKey = Humanizer.of((int) battlePoints)
                     .key1(I18N.BEESWARM_UTIL_REWARD_BATTLE_POINT_X1)
                     .key2(I18N.BEESWARM_UTIL_REWARD_BATTLE_POINT_X2)
                     .key3(I18N.BEESWARM_UTIL_REWARD_BATTLE_POINT_X5)

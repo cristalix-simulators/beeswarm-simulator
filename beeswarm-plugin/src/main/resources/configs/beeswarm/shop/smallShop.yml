@@ -79,7 +79,7 @@ shop:
         - itemName: "magic-bean"
           limit: -1
           itemPrice:
-            ticket: 14
+            ticket: 18
     - name: "hive-slot-shop"
       class: "dev.matswuuu.beeswarm.shop.configuration.hiveslot.HiveSlotShop"
       items:
@@ -115,7 +115,7 @@ shop:
     - name: "ticket-sshop"
       class: "dev.matswuuu.beeswarm.shop.configuration.vending.ticket.TicketVendingShop"
       start: 500000
-      step: 3500
+      step: 4100
       size: [ 3.01, 5, 3.01 ]
       yaw: 0
       items:
@@ -131,7 +131,7 @@ shop:
         - itemName: "moon-amulet"
           limit: -1
           itemPrice:
-            moon-charm: 100
+            moon-charm: 110
           disposable: true
     - name: "bronze-s-shop"
       class: "dev.matswuuu.beeswarm.shop.configuration.zone.amulet.star.StarAmuletShop"
@@ -161,7 +161,7 @@ shop:
       items:
         - itemName: "gold-star-amulet"
           limit: -1
-          honeyPrice: 75000000
+          honeyPrice: 100000000
           disposable: true
     - name: "diamond-s-shop"
       class: "dev.matswuuu.beeswarm.shop.configuration.zone.amulet.star.StarAmuletShop"
@@ -171,7 +171,7 @@ shop:
       items:
         - itemName: "diamond-star-amulet"
           limit: -1
-          honeyPrice: 250000000
+          honeyPrice: 300000000
           disposable: true
     - name: "emerald-s-shop"
       class: "dev.matswuuu.beeswarm.shop.configuration.zone.amulet.star.StarAmuletShop"

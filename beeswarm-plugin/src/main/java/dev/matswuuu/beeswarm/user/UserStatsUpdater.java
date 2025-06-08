@@ -42,6 +42,8 @@ public class UserStatsUpdater implements Runnable, Listener {
             var hours = 1D / 60 / 60;
             new UserCompleteTaskEvent(user, QuestRequirement.PLAYTIME, hours).callEvent();
         }
+
+        new UserCompleteTaskEvent(user, QuestRequirement.LOG_IN, 1).callEvent();
     }
 
     @Override

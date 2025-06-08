@@ -10,7 +10,10 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import ru.cristalix.wada.module.worldtext.WorldText;
 
-import java.util.*;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 @Builder
 @Setter
@@ -29,6 +32,7 @@ public class Sprout {
     SproutConstruction construction;
 
     @NonFinal
+    private
     long total;
 
     public void addCollected(UUID playerId, long pollen) {

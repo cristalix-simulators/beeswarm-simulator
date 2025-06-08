@@ -47,6 +47,7 @@ public class SettingsService implements Manager {
                 new ToggleSettingsOption(SettingsOption.HIDE_BEES, Toggle.Status.OFF),
                 new ToggleSettingsOption(SettingsOption.SHOW_FULL_NUMBERS, Toggle.Status.OFF),
                 new ToggleSettingsOption(SettingsOption.SHOW_BEES_LEVEL, Toggle.Status.ON),
+//                new ToggleSettingsOption(SettingsOption.MERGE_CHATS, Toggle.Status.ON),
 
                 new ToggleSettingsOption(SettingsOption.ENABLE_CURSOR_MESSAGE, Toggle.Status.ON),
                 new ToggleSettingsOption(SettingsOption.ENABLE_REWARD_SCREEN, Toggle.Status.ON),

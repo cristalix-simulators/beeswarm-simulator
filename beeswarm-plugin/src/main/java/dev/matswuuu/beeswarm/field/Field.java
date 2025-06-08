@@ -26,6 +26,7 @@ public class Field implements BeeProtected {
     Collection<Reward> itemDrop;
     Map<FlowerColor, Double> colors;
     List<FlowerBlock> area = new ArrayList<>();
+    Set<UUID> players = new HashSet<>();
 
     @NonFinal
     String world;
@@ -34,7 +35,6 @@ public class Field implements BeeProtected {
 
     @NonFinal
     Sprout sprout;
-
 
     @Override
     public int getBeesRequired() {

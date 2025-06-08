@@ -36,6 +36,7 @@ public class PlayerDataLoadMessageListener implements MessageListener<AdvancedBy
     @Override
     public void onReceived(ByteBufHandlerService context, AdvancedByteBuf object) {
         val playerId = object.readUUID();
+
         var gamePlayer = playerService.getGamePlayer(playerId);
         if (gamePlayer == null) {
             gamePlayer = new BeeSwarmGamePlayer(playerId);

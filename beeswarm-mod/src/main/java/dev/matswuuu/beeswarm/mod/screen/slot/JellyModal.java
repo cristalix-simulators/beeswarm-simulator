@@ -129,7 +129,7 @@ public class JellyModal extends GuiModal {
     }
 
     private void updateTotal(long total) {
-        input.setPlaceHolder(I18n.of("beeswarm.util.amountscreen", NumberFormatter.formatNumber(total)))
+        input.setPlaceholder(I18n.of("beeswarm.util.amounts", NumberFormatter.formatNumber(total)))
                 .setText("");
 
         input.clearEventListeners(InputTextUpdateEvent.class);

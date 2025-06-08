@@ -2,6 +2,8 @@ package dev.matswuuu.beeswarm.hive;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
+import dev.matswuuu.beeswarm.controller.bee.handler.BeeHiveHandler;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.guide.GuideService;
 import dev.matswuuu.beeswarm.bee.data.Bee;
@@ -26,6 +28,7 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class PollenConversionService {
 
+    BeeEntityController beeEntityController;
     GuideService guideService;
 
     public void convert(User gamePlayer, Bee bee) {
@@ -44,8 +47,9 @@ public class PollenConversionService {
         }
 
         if (gamePlayer.getPollen() < 1) {
-            gamePlayer.setConverting(false);
-            ModTransferManager.get().send(MessageChannel.HIVE_CONVERT, gamePlayer, false);
+            var handler = beeEntityController.getHandler(BeeHiveHandler.class);
+            handler.setConverting(gamePlayer.getId(), false);
+            MessageUtil.sendMessage(gamePlayer, I18N.BEESWARM_HIVE_STOPCONVERT);
             gamePlayer.setPollen(0);
         }
     }

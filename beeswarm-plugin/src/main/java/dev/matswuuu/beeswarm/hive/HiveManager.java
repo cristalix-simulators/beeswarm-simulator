@@ -49,19 +49,17 @@ public class HiveManager {
     }
 
     private void onCollisionStateChange(Player player, boolean state) {
-        var user = GamePlayerUtil.getGamePlayer(player);
+        var gamePlayer = GamePlayerUtil.getGamePlayer(player);
 
-        if (state && user.getPollen() < 1) {
-            MessageUtil.sendMessage(user, I18N.BEESWARM_STRUCTURE_INSTANT_CONVERTER_NOT_ENOUGH_POLLEN);
+        if (state && gamePlayer.getPollen() < 1) {
+            MessageUtil.sendMessage(gamePlayer, I18N.BEESWARM_STRUCTURE_INSTANT_CONVERTER_NOT_ENOUGH_POLLEN);
             return;
-        } else if (!state && user.isConverting()) {
-            MessageUtil.sendMessage(user, I18N.BEESWARM_HIVE_STOPCONVERT);
+        } else if (!state) {
+            MessageUtil.sendMessage(gamePlayer, I18N.BEESWARM_HIVE_STOPCONVERT);
         }
 
-        user.setConverting(state);
         var handler = beeEntityController.getHandler(BeeHiveHandler.class);
-        handler.setConverting(player.getUniqueId(), state);
-        ModTransferManager.get().send(MessageChannel.HIVE_CONVERT, user, state);
+        handler.setConverting(gamePlayer.getId(), state);
     }
 
 }

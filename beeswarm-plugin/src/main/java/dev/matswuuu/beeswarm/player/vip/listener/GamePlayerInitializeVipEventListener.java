@@ -20,7 +20,7 @@ public class GamePlayerInitializeVipEventListener
     @Override
     public void onEvent(GamePlayerInitializeEvent<User> event) {
         var gamePlayer = event.getGamePlayer();
-        if (!gamePlayer.isVip()) vipService.initVip(gamePlayer);
+        if (gamePlayer.isVip()) vipService.initVip(gamePlayer);
     }
 
 }

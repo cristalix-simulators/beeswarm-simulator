@@ -90,7 +90,6 @@ public class MessageChannel {
 
     public final String MOB_DAMAGE = "bss:mob-damage";
     public final String MOB_INFO_UPDATE = "bss:mob-info-update";
-//    public final String SPAWN_ROGUE_VICIOUS_BEE_CIRCLES = "bss:vicious-circles";
 
     public final String ENTITY_SYNCHRONIZE_TIME = "bss:sync-time";
 

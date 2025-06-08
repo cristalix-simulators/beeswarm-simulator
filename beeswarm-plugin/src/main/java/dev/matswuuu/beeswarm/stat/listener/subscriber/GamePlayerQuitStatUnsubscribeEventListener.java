@@ -19,8 +19,8 @@ public class GamePlayerQuitStatUnsubscribeEventListener
 
     @Override
     public void onEvent(GamePlayerQuitEvent<User> event) {
-        var gamePlayer = event.getPlayer();
-        statService.unsubscribe(gamePlayer.getUniqueId());
+        var player = event.getPlayer();
+        statService.unsubscribe(player.getUniqueId());
     }
 
 }

@@ -1,11 +1,13 @@
 package dev.matswuuu.beeswarm.bee.handler;
 
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeHiveHandler;
 import dev.matswuuu.beeswarm.hive.PollenConversionService;
 import dev.matswuuu.beeswarm.hive.SlotManager;
 import dev.matswuuu.beeswarm.util.V3;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
@@ -38,6 +40,12 @@ public class ServerBeeHiveHandler extends BeeHiveHandler {
         var user = GamePlayerUtil.getGamePlayer(playerId);
         var bee = user.getBees().get(beeIndex);
         conversionService.convert(user, bee);
+    }
+
+    @Override
+    public void setConverting(UUID playerId, boolean converting) {
+        super.setConverting(playerId, converting);
+        ModTransferManager.get().send(MessageChannel.HIVE_CONVERT, playerId, converting);
     }
 
 }

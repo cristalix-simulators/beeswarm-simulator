@@ -33,7 +33,8 @@ public class AntChallengeSpawnFireScheduled {
 
         for (var e : antChallengeService.getActive().entrySet()) {
             var player = Bukkit.getPlayer(e.getKey());
-            for (var ant : e.getValue().getAnts()) {
+            var ants = Set.copyOf(e.getValue().getAnts());
+            for (var ant : ants) {
                 if (ant instanceof FireAnt) createBlocks(player, ant.getEntity());
             }
         }

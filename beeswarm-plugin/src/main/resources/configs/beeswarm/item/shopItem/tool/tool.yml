@@ -107,7 +107,7 @@ item:
             PATCHES_COLLECT: 16
             POLLEN_COLLECT: 31
             RED_POLLEN: 1.2
-            TOOL_SPEED: 400
+            TOOL_SPEED: 450
 
         - name: "void-vacuum"
           pattern: SURROUND

@@ -14,7 +14,7 @@ ext {
     set("project-path", "/server")
     set("dev-outPath", "${get("dev-path")}/${get("project-path")}/plugins")
     set("test-outPath", "${get("test-path")}/${get("project-path")}/plugins")
-    set("prod-outPath", "${get("prod-path")}/${get("project-path")}/plugins")
+    set("prod-outPath", "${get("prod-path")}/${get("project-path")}2/plugins")
     set("no-wipe-outPath", "${get("no-wipe-path")}/${get("project-path")}/plugins")
     set("fileName", "${rootProject.name}-plugin-${version}.jar")
 }
@@ -29,13 +29,19 @@ dependencies {
     implementation(libs.sprukkit)
     implementation(libs.sprukkit.queue.api)
 
+    // For overriding old mongo version in Core
+    compileOnly("org.mongodb:mongodb-driver-core:5.4.0")
+    compileOnly("org.mongodb:mongodb-driver-reactivestreams:5.4.0")
+
     compileOnly(libs.jgrapht)
     compileOnly(libs.spring.kafka)
+    compileOnly("org.apache.kafka:kafka-clients:4.0.0")
     compileOnly(libs.loki)
 
     implementation(libs.wada)
-    implementation("ru.cristalix.core:bukkit-api:1.8.0")
+    implementation("ru.cristalix.core:bukkit-api:1.8.3")
     implementation("ru.cristalix.core:custom-blocks:1.4.8")
+    compileOnly("ru.cristalix.core:custom-blocks:1.4.8")
 }
 
 tasks {

@@ -21,8 +21,6 @@ public class CertainEggConfiguration {
             var name = I18NPattern.CERTAIN_EGG_NAME_PATTERN.formatted(type.name());
             jsonObject.addProperty("name", name);
             jsonObject.addProperty("localizedName", name);
-            jsonObject.addProperty("description",
-                    I18n.of(I18N.BEESWARM_ITEM_CERTAIN_EGG_DESCRIPTION, type.localizedName()));
             jsonObject.addProperty("beeType", type.name());
             itemsJson.put(name, Map.entry(jsonObject, CertainEgg.class));
         }

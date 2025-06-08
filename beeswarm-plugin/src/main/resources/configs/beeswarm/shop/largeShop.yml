@@ -6,17 +6,17 @@ shop:
         - itemName: "gold-egg"
           limit: -1
           itemPrice:
-            ticket: 100
+            ticket: 50
         - itemName: "star-treat"
           limit: -1
           itemPrice:
             ticket: 1000
         - itemName: "certain-egg-photon"
           itemPrice:
-            ticket: 500
+            ticket: 650
         - itemName: "certain-egg-flower"
           itemPrice:
-            ticket: 500
+            ticket: 450
     - name: "noob-shop"
       class: "dev.matswuuu.beeswarm.shop.configuration.Shop"
       items:
@@ -28,11 +28,11 @@ shop:
         - itemName: "rake"
           honeyPrice: 800
         - itemName: "clippers"
-          honeyPrice: 2200
+          honeyPrice: 1800
         - itemName: "magnet"
-          honeyPrice: 5500
+          honeyPrice: 4500
         - itemName: "vacuum"
-          honeyPrice: 14000
+          honeyPrice: 9000
         # hats
         - itemName: "helmet"
           honeyPrice: 30000
@@ -47,7 +47,7 @@ shop:
         - itemName: "backpack"
           honeyPrice: 5500
         - itemName: "canister"
-          honeyPrice: 14000
+          honeyPrice: 12000
         # belts
         - itemName: "belt-pocket"
           honeyPrice: 14000
@@ -64,25 +64,25 @@ shop:
       items:
         # tools
         - itemName: "super-scooper"
-          honeyPrice: 40000
+          honeyPrice: 25000
         - itemName: "pulsar"
-          honeyPrice: 125000
+          honeyPrice: 85000
         - itemName: "electromagnet"
-          honeyPrice: 300000
+          honeyPrice: 150000
         - itemName: "scissors"
-          honeyPrice: 850000
+          honeyPrice: 450000
         - itemName: "honey-dipper"
-          honeyPrice: 1500000
+          honeyPrice: 1600000
         # hats
         - itemName: "ocelot-hat"
-          honeyPrice: 2500000
+          honeyPrice: 2100000
           itemPrice:
             gumdrops: 25
             pineapple: 100
             moon-charm: 5
         # bags
         - itemName: "mega-jug"
-          honeyPrice: 50000
+          honeyPrice: 35000
         - itemName: "compressor"
           honeyPrice: 160000
         - itemName: "elite-barrel"
@@ -107,9 +107,9 @@ shop:
       items:
         # tools
         - itemName: "infinity-collector"
-          honeyPrice: 150000000
+          honeyPrice: 160000000
         - itemName: "porcelain-dipper"
-          honeyPrice: 500000000
+          honeyPrice: 550000000
         # hats
         - itemName: "beekeepers-mask"
           honeyPrice: 20000000
@@ -139,7 +139,7 @@ shop:
       items:
         # tools
         - itemName: "bubble-wand"
-          honeyPrice: 5000000
+          honeyPrice: 5500000
         - itemName: "void-vacuum"
           honeyPrice: 750000000
           itemPrice:
@@ -159,8 +159,8 @@ shop:
           itemPrice:
             blue-extract: 250
             oil: 150
-            glitter: 100
-            diamond-egg: 5
+            glitter: 150
+            diamond-egg: 3
         # bags
         - itemName: "blue-port-o-hive"
           honeyPrice: 12500000
@@ -169,7 +169,7 @@ shop:
       items:
         # tools
         - itemName: "scythe"
-          honeyPrice: 5000000
+          honeyPrice: 5500000
         - itemName: "plasma-scythe"
           honeyPrice: 750000000
           itemPrice:
@@ -187,8 +187,8 @@ shop:
         - itemName: "demon-mask"
           honeyPrice: 5000000000
           itemPrice:
-            stinger: 200
             red-extract: 250
+            stinger: 150
             enzyme: 150
             glue: 100
         # bags
@@ -206,7 +206,7 @@ shop:
             enzyme: 25
             gold-egg: 1
         - itemName: "quantum-collector"
-          honeyPrice: 10000000000
+          honeyPrice: 25000000000
           itemPrice:
             red-extract: 300
             blue-extract: 300
@@ -245,13 +245,13 @@ shop:
         - itemName: "gummy-mask"
           honeyPrice: 5000000000
           itemPrice:
-            glue: 175
-            enzyme: 90
-            oil: 90
-            glitter: 90
+            glue: 250
+            enzyme: 100
+            oil: 100
+            glitter: 100
         - itemName: "certain-egg-gummy"
           itemPrice:
-            gumdrops: 2500
+            gumdrops: 2700
         # boots
         - itemName: "gummy-boots"
           honeyPrice: 100000000000

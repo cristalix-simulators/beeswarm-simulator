@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import gg.cristalix.enginex.Enginex;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -25,6 +26,7 @@ public class WorldService implements Manager {
     }
 
     private void changeWorld(String currentWorldName) {
+        Enginex.getComponentManager().fireComponentEvent(new dev.matswuuu.beeswarm.mod.event.WorldChangeEvent(worldName, currentWorldName));
         new WorldChangeEvent(worldName, currentWorldName).call();
         worldName = currentWorldName;
     }

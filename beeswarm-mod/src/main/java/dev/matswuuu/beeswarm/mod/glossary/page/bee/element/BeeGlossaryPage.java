@@ -62,7 +62,7 @@ public class BeeGlossaryPage extends AbstractGlossaryPage {
                 .setRows(-1)
                 .setColumns(3);
         beeScroll.getHandle()
-                .setColor(Palette2.BROWN_LIGHT.alpha(0.62));
+                .setColor(Palette2.BROWN_LIGHT);
         beeScroll.getBar()
                 .setColor(Palette2.BROWN_DARK.alpha(0.62));
         leftBlock.addChild(rarityDropDown, beeScroll);
@@ -130,6 +130,8 @@ public class BeeGlossaryPage extends AbstractGlossaryPage {
 
     @Override
     public void preload(ByteBufReadContext context, AdvancedByteBuf data) {
+        if (!beeScroll.getChildren().isEmpty()) return;
+
         while (data.isReadable()) {
             val beeName = data.readString();
             val rarity = BeeRarity.valueOf(data.readString());

@@ -6,6 +6,6 @@ import lombok.Value;
 public class GivenReward {
 
     String name;
-    long amount;
+    double amount;
 
 }

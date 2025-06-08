@@ -12,7 +12,7 @@ public class GivenRewardWriter implements ByteBufWriter<GivenReward> {
     @Override
     public void write(ByteBufWriteContext context, GivenReward source, AdvancedByteBuf byteBuf) {
         byteBuf.writeString(source.getName())
-                .writeLong(source.getAmount());
+                .writeLong((long) source.getAmount());
     }
 
 }

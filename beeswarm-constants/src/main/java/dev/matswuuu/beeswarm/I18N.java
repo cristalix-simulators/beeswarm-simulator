@@ -61,6 +61,8 @@ public final class I18N {
 
     public static final String BEESWARM_UTIL_UNDERLINE = "beeswarm.util.underline";
 
+    public static final String BEESWARM_UTIL_AMOUNTS = "beeswarm.util.amounts";
+
     public static final String BEESWARM_UTIL_AMOUNT = "beeswarm.util.amount";
 
     public static final String BEESWARM_UTIL_AMOUNT2 = "beeswarm.util.amount2";

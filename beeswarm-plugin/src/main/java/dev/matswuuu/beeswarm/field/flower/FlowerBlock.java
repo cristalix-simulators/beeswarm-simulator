@@ -28,13 +28,14 @@ public class FlowerBlock {
     public static final Material GOO = Material.WOOL;
     public static final Set<Material> FLOWERS = Set.of(FLOWER, INFINITIVE_FLOWER);
 
-    String field;
-    Location location;
-    BlockState underBlockState;
-    int value;
-    Field.FlowerColor color;
+    protected final String field;
+    protected final Location location;
+    protected final BlockState underBlockState;
+    protected final int value;
+    protected final Field.FlowerColor color;
 
     @NonFinal
+    protected
     long gooRemoveTime;
 
     public Block getBlock() {
@@ -63,7 +64,7 @@ public class FlowerBlock {
         var block = getBlock();
         var blockType = block.getType();
         if (blockType != FLOWER && blockType != NO_FLOWER) return;
-        
+
         var state = block.getState();
         var data = state.getRawData();
 

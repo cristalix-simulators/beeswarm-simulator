@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.element.entity.enemy;
 
+import dev.matswuuu.beeswarm.mod.event.WorldChangeEvent;
 import dev.matswuuu.beeswarm.mod.utils.TimeFormatter;
 import dev.matswuuu.beeswarm.util.TimeUtil;
 import gg.cristalix.enginex.Enginex;
@@ -11,6 +12,7 @@ import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.MutableV3;
 import gg.cristalix.enginex.math.V3;
+import gg.cristalix.enginex.render.context.type.WorldContext;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -26,6 +28,8 @@ public class RespawnText extends VerticalLayout {
     String mobId;
     String world;
     long originalRespawn;
+
+    Text text;
 
     @NonFinal
     long respawnCooldown;
@@ -45,11 +49,15 @@ public class RespawnText extends VerticalLayout {
         setOrigin(0.5, 0.5, 0.5);
         setWorldRenderDistance(16);
 
-        val text = new Text()
+        text = new Text()
                 .setPos(4, 0, -0.02)
                 .setOriginAndAlign(Relative.CENTER);
         addChild(text);
 
+        registerEvents();
+    }
+
+    private void registerEvents() {
         registerEvent(PreTransformEvent.class, event -> {
             val renderViewEntity = Enginex.getMinecraft().getRenderViewEntity();
             val rotation = new MutableV3(
@@ -64,10 +72,11 @@ public class RespawnText extends VerticalLayout {
             setRotation(new V3(rotation));
         });
         registerEvent(PreTickEvent.class, event -> {
-            val timeLeft = timeCreated + originalRespawn - TimeUtil.millis();
-            val enabled = timeLeft > 1_000;
-            setEnabled(enabled);
-            if (!enabled) return;
+            val timeLeft = timeCreated + respawnCooldown - TimeUtil.millis();
+            if (timeLeft <= 1_000) {
+                setEnabled(false);
+                return;
+            }
 
             val stringTimeLeft = TimeFormatter.ofMilliseconds(timeLeft)
                     .with(TimeFormatter.TimeField.DAY)
@@ -81,6 +90,7 @@ public class RespawnText extends VerticalLayout {
             setSize(new V3(textSize.getX() + 8, textSize.getY() + 8, 0).multiply(0.16));
             setRenderSize(new V3(size.getX(), size.getY(), size.getX()));
         });
+        registerEvent(WorldChangeEvent.class, event -> setEnabled(event.getTo().equals(world)));
     }
 
     public void updateTime(float mobRespawnSpeed) {

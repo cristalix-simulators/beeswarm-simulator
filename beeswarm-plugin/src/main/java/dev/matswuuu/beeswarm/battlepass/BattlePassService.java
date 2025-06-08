@@ -104,8 +104,12 @@ public class BattlePassService {
                 if (!missionData.isCanGetReward()) continue;
                 if (missionData.getType() != requirement) continue;
 
+                var currentProgress = mission.getProgress();
+                var required = missionData.getRequired();
+                if (currentProgress >= required) continue;
+
                 var progress = map.getOrDefault(missionData.getKey(), 0D).longValue();
-                mission.setProgress(mission.getProgress() + progress);
+                mission.setProgress(Math.min(currentProgress + progress, required));
             }
         }
     }

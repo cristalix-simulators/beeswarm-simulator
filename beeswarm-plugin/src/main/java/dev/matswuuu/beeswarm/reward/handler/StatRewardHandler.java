@@ -16,6 +16,7 @@ import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Component;
+import ru.cristalix.core.invoice.InvoiceService;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -40,8 +41,8 @@ public class StatRewardHandler implements RewardHandler {
             if (!randomize(reward)) continue;
 
             var statName = reward.getName();
-            var value = randomizeAmount(reward);
-            statMap.putConstant(statName, value);
+            var value = randomizeAmountDouble(reward);
+            statMap.putConstant(statName, (float) value);
 
             givenRewards.add(new GivenReward(statName, value));
         }
@@ -52,13 +53,9 @@ public class StatRewardHandler implements RewardHandler {
     public @NotNull Collection<BaseComponent> getMessage(Collection<GivenReward> rewards) {
         var components = new ArrayList<BaseComponent>();
         for (var reward : rewards) {
-            var honey = reward.getAmount();
-            var i18n = I18n.of(I18N.BEESWARM_UTIL_REWARD_HONEY, Utils.formatNumber(honey));
-            components.add(new TranslatableComponent(i18n));
-
             var statName = reward.getName();
             var value = reward.getAmount();
-            var stat = statService.getStat(statName, value);
+            var stat = statService.getStat(statName, (float) value);
             var formatted = stat instanceof PercentageStat ?
                     FORMAT.format(value * 100) : FORMAT.format(value);
             components.add(new TranslatableComponent(I18n.of(

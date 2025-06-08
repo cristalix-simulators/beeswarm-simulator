@@ -62,8 +62,6 @@ public class User extends GamePlayer implements Cooldownable {
     Map<String, Integer> bindMap = new HashMap<>();
     @Transient
     List<EnemyMob> targetMobs = new ArrayList<>();
-    @Transient
-    boolean converting;
 
     @Transient
     Map<String, Integer> fakeBalance = new HashMap<>();

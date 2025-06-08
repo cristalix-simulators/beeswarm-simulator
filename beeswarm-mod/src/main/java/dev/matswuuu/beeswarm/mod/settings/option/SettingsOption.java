@@ -19,6 +19,7 @@ public abstract class SettingsOption {
     public static final String HIDE_BEES = "hide-bees";
     public static final String SHOW_FULL_NUMBERS = "show-full-numbers";
     public static final String SHOW_BEES_LEVEL = "show-bees-level";
+    public static final String MERGE_CHATS = "merge-chats";
 
     public static final String ENABLE_CURSOR_MESSAGE = "enable-cursor-message";
     public static final String ENABLE_REWARD_SCREEN = "enable-reward-screen";

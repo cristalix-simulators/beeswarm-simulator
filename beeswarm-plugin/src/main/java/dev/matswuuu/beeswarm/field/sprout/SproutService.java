@@ -89,7 +89,8 @@ public class SproutService {
 
         Set<Reward> items = GlobalSerializers.fromJson(
                 jsonObject.getAsJsonObject("reward").get(fieldName),
-                new TypeToken<Set<Reward>>(){}.getType()
+                new TypeToken<Set<Reward>>() {
+                }.getType()
         );
 
         var boundingBox = (AxisAlignedBB) uniqueBoundingBoxes.get(sproutName);

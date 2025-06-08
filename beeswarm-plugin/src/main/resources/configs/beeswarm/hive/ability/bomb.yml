@@ -9,8 +9,8 @@ hive:
         sound: "bomb"
         maxAmount: 10
         buffs:
-          BOMB_POLLEN: 0.10
-        pollenAmount: 3
+          BOMB_POLLEN: 0.08
+        pollenAmount: 5
         pollenBlocks: 9
         color: ANY
       red-bomb:
@@ -22,7 +22,7 @@ hive:
         maxAmount: 10
         buffs:
           BOMB_POLLEN: 0.10
-        pollenAmount: 5
+        pollenAmount: 3
         pollenBlocks: 9
         color: RED
       blue-bomb:
@@ -34,7 +34,7 @@ hive:
         maxAmount: 10
         buffs:
           BOMB_POLLEN: 0.10
-        pollenAmount: 5
+        pollenAmount: 3
         pollenBlocks: 9
         color: BLUE
       buzz-bomb-plus:
@@ -45,7 +45,7 @@ hive:
         sound: "bomb"
         maxAmount: 10
         buffs:
-          BOMB_POLLEN: 0.15
+          BOMB_POLLEN: 0.12
         pollenAmount: 5
         pollenBlocks: 25
         color: ANY
@@ -58,7 +58,7 @@ hive:
         maxAmount: 10
         buffs:
           BOMB_POLLEN: 0.15
-        pollenAmount: 7
+        pollenAmount: 4
         pollenBlocks: 25
         color: RED
       blue-bomb-plus:
@@ -70,6 +70,6 @@ hive:
         maxAmount: 10
         buffs:
           BOMB_POLLEN: 0.15
-        pollenAmount: 7
+        pollenAmount: 4
         pollenBlocks: 25
         color: BLUE
