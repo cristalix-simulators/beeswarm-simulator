@@ -2,6 +2,7 @@
   "beeswarm": {
     "field": {
       "notification": "§cВы должны находиться на поле",
+      "notification1": "§cВы не можете использовать это здесь",
       "backpackisfull": "§cРюкзак полный!",
       "found-item": "§7Добывая пыльцу на поле, Вы нашли:",
       "sunflower": {
