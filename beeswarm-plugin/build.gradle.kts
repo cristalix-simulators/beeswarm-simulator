@@ -14,7 +14,7 @@ ext {
     set("project-path", "/server")
     set("dev-outPath", "${get("dev-path")}/${get("project-path")}/plugins")
     set("test-outPath", "${get("test-path")}/${get("project-path")}/plugins")
-    set("prod-outPath", "${get("prod-path")}/${get("project-path")}2/plugins")
+    set("prod-outPath", "${get("prod-path")}/${get("project-path")}/plugins")
     set("no-wipe-outPath", "${get("no-wipe-path")}/${get("project-path")}/plugins")
     set("fileName", "${rootProject.name}-plugin-${version}.jar")
 }

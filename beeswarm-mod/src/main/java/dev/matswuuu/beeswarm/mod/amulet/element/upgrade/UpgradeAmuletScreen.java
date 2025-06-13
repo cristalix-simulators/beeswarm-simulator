@@ -2,12 +2,12 @@ package dev.matswuuu.beeswarm.mod.amulet.element.upgrade;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
+import dev.matswuuu.beeswarm.mod.amulet.Amulet;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.element.loading.UpdatingElement;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.element.shop.ItemElement;
-import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
+import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -100,7 +100,7 @@ public class UpgradeAmuletScreen extends AnimatedGuiScreen<AbstractElement<?>>
             text = stat.format(value, "§a", "§c");
         } else {
             val current = stat.format(value, "§7", "§7");
-            val upgraded = stat.format(value * 1.1F, "§a", "§c");
+            val upgraded = stat.format(value * 1.15F, "§a", "§c");
             text = String.format("%s §r\uE430 %s", current, upgraded);
         }
 

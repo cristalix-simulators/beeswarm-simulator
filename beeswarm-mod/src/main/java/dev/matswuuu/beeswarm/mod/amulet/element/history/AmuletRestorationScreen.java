@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.amulet.element.history;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
+import dev.matswuuu.beeswarm.mod.amulet.Amulet;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import lombok.val;
 import lombok.var;
@@ -36,7 +36,7 @@ public class AmuletRestorationScreen extends AnimatedGuiScreen<CarvedRectangle> 
 
         for (var i = 0; i < amulets.size(); i++) {
             val amulet = amulets.get(i);
-            scroll.addChild(0, new RestorableAmuletElement(amulet, i, getRestorationPrice(amulet)));
+            scroll.addChild(0, new RestorableAmuletElement(amulet, i, 15));
         }
 
         val emptyText = new Text(I18N.BEESWARM_ELEMENT_SCREEN_AMULET_HISTORY_EMPTY_TEXT)
@@ -51,13 +51,6 @@ public class AmuletRestorationScreen extends AnimatedGuiScreen<CarvedRectangle> 
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(titleText, scroll, emptyText);
         addChild(rootElement);
-    }
-
-    private int getRestorationPrice(Amulet amulet) {
-        val stats = amulet.getStats();
-        val positive = stats.stream().filter(v -> v.getValue() > 0).count();
-        val negative = stats.size() - positive;
-        return Math.max(10, (int) (positive * 5 - negative * 2));
     }
 
 }

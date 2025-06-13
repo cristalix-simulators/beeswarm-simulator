@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.screen.badge;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
-import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
+import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import gg.cristalix.enginex.math.Relative;
 import lombok.*;
 import lombok.experimental.Accessors;

@@ -4,7 +4,7 @@
       "screen": {
         "hive": {
           "info": {
-            "title": "Информация о улье",
+            "title": "Информация об улье",
             "description": {
               "total-bees": " Всего пчел",
               "total-gifted-bees": "\uE0D2 Одаренных пчел",
@@ -12,6 +12,7 @@
               "total-gather": " Добыча",
               "total-production": " Конвертация",
               "total-damage": " Урон",
+              "discovered-bees": "\uE345 Открыто пчел",
               "min-level": " Мин. уровень",
               "max-level": " Макс. уровень",
               "average-level": " Ср. уровень"

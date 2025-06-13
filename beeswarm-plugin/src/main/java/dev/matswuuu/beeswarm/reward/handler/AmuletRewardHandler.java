@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.amulet.service.AmuletService;
 import dev.matswuuu.beeswarm.reward.GivenReward;
+import dev.matswuuu.beeswarm.reward.configuration.AbstractReward;
 import dev.matswuuu.beeswarm.reward.configuration.Reward;
 import dev.matswuuu.beeswarm.reward.RewardType;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -18,6 +19,10 @@ import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
+import java.util.Set;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -28,16 +33,12 @@ public class AmuletRewardHandler implements RewardHandler {
 
     @Override
     public @NotNull Collection<GivenReward> rewardPlayer(User gamePlayer, Collection<Reward> rewards) {
-        var givenRewards = new ArrayList<GivenReward>();
-        for (var reward : rewards) {
-            if (reward.getType() != RewardType.AMULET) continue;
-            if (!randomize(reward)) continue;
+        var amulets = rewards.stream()
+                .filter(reward -> reward.getType() == RewardType.AMULET)
+                .collect(Collectors.toMap(AbstractReward::getName, AbstractReward::getProbability));
 
-            var amuletName = reward.getName();
-            amuletService.giveAmulet(gamePlayer, amuletName);
-            givenRewards.add(new GivenReward(amuletName, 1));
-        }
-        return givenRewards;
+        var amulet = amuletService.giveAmulet(gamePlayer, amulets);
+        return Set.of(new GivenReward(amulet.getName(), 1));
     }
 
     @Override

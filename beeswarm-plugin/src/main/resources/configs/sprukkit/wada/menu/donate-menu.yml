@@ -14,7 +14,7 @@ sprukkit:
                 - key: "honey_speed"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/donate/honey_speed.png"
                   name: "beeswarm.item.honey_speed.localized-name"
-                  description: "beeswarm.donate.menu.item.honey-speed.description"
+                  description: "beeswarm.item.honey_speed.description"
                   discount: "${sprukkit.global-discount:0}"
                   price:
                     type: "dynamic"
@@ -28,7 +28,7 @@ sprukkit:
                 - key: "double_pollen"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/donate/double_pollen.png"
                   name: "beeswarm.item.double_pollen.localized-name"
-                  description: "beeswarm.donate.menu.item.double-pollen.description"
+                  description: "beeswarm.item.double_pollen.description"
                   discount: "${sprukkit.global-discount:0}"
                   price:
                     type: "dynamic"
@@ -42,7 +42,7 @@ sprukkit:
                 - key: "fast-mob-respawn-perk"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/donate/fast-mob-respawn-perk.png"
                   name: "beeswarm.item.fast-mob-respawn-perk.localized-name"
-                  description: "beeswarm.donate.menu.item.fast-mob-respawn-perk.description"
+                  description: "beeswarm.item.fast-mob-respawn-perk.description"
                   discount: "${sprukkit.global-discount:0}"
                   price:
                     type: "dynamic"
@@ -56,7 +56,7 @@ sprukkit:
                 - key: "speed-walk"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/donate/speed-walk.png"
                   name: "beeswarm.item.speed-walk.localized-name"
-                  description: "beeswarm.donate.menu.item.speed-walk.description"
+                  description: "beeswarm.item.speed-walk.description"
                   discount: "${sprukkit.global-discount:0}"
                   price:
                     type: "dynamic"

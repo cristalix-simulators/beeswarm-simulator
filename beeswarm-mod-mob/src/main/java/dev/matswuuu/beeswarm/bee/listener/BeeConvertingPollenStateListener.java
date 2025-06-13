@@ -1,0 +1,46 @@
+package dev.matswuuu.beeswarm.bee.listener;
+
+import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.controller.bee.handler.BeeHiveHandler;
+import dev.matswuuu.beeswarm.bee.BeeService;
+import dev.matswuuu.beeswarm.bee.ClientBeeEntityController;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
+import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+import gg.cristalix.enginex.Enginex;
+
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class BeeConvertingPollenStateListener implements MessageListener<Boolean> {
+
+    BeeService beeService;
+    ClientBeeEntityController beeEntityController;
+
+    @Override
+    public Class<Boolean> getObjectType() {
+        return Boolean.class;
+    }
+
+    @Override
+    public String getChannel() {
+        return MessageChannel.HIVE_CONVERT;
+    }
+
+    @Override
+    public void onReceived(ByteBufHandlerService context, Boolean object) {
+        val handler = beeEntityController.getHandler(BeeHiveHandler.class);
+        val playerId = Enginex.getPlayer().getUniqueID();
+        handler.setConverting(playerId, object);
+
+        for (val bee : beeService.getBees()) {
+            if (bee != null) bee.setTarget(null);
+        }
+    }
+
+}

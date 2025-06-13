@@ -69,6 +69,15 @@ allprojects {
         annotationProcessor(rootProject.libs.lombok)
     }
 
+    tasks {
+        compileJava {
+            options.encoding = "UTF-8"
+            options.compilerArgs.add("-Xlint:-options")
+            options.compilerArgs.add("-Xlint:unchecked")
+            options.compilerArgs.add("-Xlint:deprecation")
+        }
+    }
+
     afterEvaluate {
         tasks {
             withType(UploadJarTask::class.java).configureEach {

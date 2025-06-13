@@ -28,17 +28,13 @@ ext {
     set("project-path", "/server")
     set("dev-outPath", "${get("dev-path")}/${get("project-path")}/mods")
     set("test-outPath", "${get("test-path")}/${get("project-path")}/mods")
-    set("prod-outPath", "${get("prod-path")}/${get("project-path")}2/mods")
+    set("prod-outPath", "${get("prod-path")}/${get("project-path")}/mods")
     set("no-wipe-outPath", "${get("no-wipe-path")}/${get("project-path")}/mods")
     set("fileName", "${rootProject.name}-mod-bundle-${version}.jar")
 }
 
 dependencies {
-    implementation(project(":beeswarm-constants"))
-    implementation(libs.sprukkit.mod)
-    implementation(libs.sprukkit.mod.addons)
-
-    implementation("gg.cristalix:enginex:5.1.0")
+    implementation(project(":beeswarm-mod-common"))
 }
 
 tasks {
@@ -73,16 +69,11 @@ tasks {
 
     jar {
         dependsOn(generateResourcesConfig)
-        dependsOn(":beeswarm-constants:jar")
+        dependsOn(":beeswarm-mod-common:jar")
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
         from(configurations.runtimeClasspath.get().map {
             if (it.isDirectory) it else zipTree(it)
         })
-    }
-
-    compileJava {
-//        options.compilerArgs.add("-Xlint:unchecked")
-//        options.compilerArgs.add("-Xlint:deprecation")
     }
 }

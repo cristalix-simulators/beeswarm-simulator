@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.booster.command;
 
+import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.booster.Booster;
 import dev.matswuuu.beeswarm.booster.command.completer.BoosterNameCompleter;
 import dev.matswuuu.beeswarm.booster.command.completer.BoosterTypeCompleter;
@@ -42,7 +43,10 @@ public class BoosterStartCommand {
                         Duration boosterDuration,
                         @Completer(StatNameCompleter.class) String buff,
                         float value,
-                        @DefaultValue UUID buyer) {
+                        @DefaultValue UUID buyer,
+                        @DefaultValue String localizedName,
+                        @DefaultValue String emoji,
+                        @DefaultValue String description) {
         var booster = Booster.builder()
                 .name(boosterName)
                 .type(boosterType)
@@ -50,6 +54,9 @@ public class BoosterStartCommand {
                 .endTime(boosterDuration.toMillis())
                 .buff(buff)
                 .value(value)
+                .localizedName(localizedName.replace("_", " "))
+                .emoji(emoji)
+                .description(description.replace("_", " "))
                 .build();
         boosterService.startBooster(gamePlayer, booster);
     }

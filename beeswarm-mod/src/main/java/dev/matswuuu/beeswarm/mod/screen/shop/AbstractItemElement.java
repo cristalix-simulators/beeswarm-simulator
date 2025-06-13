@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.screen.shop;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
+import dev.matswuuu.beeswarm.util.NumberFormatter;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;

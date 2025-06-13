@@ -1,13 +1,14 @@
 package dev.matswuuu.beeswarm.mod.hive.slot;
 
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.mod.BeeService;
 import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.mod.settings.SettingsService;
 import dev.matswuuu.beeswarm.mod.screen.slot.HiveSlotScreen;
-import dev.matswuuu.beeswarm.mod.bee.BeeService;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 
 import dev.matswuuu.beeswarm.mod.settings.option.SettingsOption;
+import dev.matswuuu.beeswarm.settings.Settings;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -67,7 +68,7 @@ public class HiveSlotService implements Manager {
     }
 
     private void loadHiveSlots(AdvancedByteBuf data) {
-        val enabled = settingsService.getBoolean(SettingsOption.SHOW_BEES_LEVEL);
+        val enabled = settingsService.getBoolean(Settings.SHOW_BEES_LEVEL);
 
         while (data.isReadable()) {
             val v3 = data.readV3();

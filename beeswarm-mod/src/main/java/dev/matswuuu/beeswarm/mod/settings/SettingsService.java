@@ -1,16 +1,22 @@
 package dev.matswuuu.beeswarm.mod.settings;
 
+import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
-import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.mod.service.configuration.ConfigurationService;
 
+import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.settings.option.DropDownSettingsOption;
 import dev.matswuuu.beeswarm.mod.settings.option.SettingsOption;
 import dev.matswuuu.beeswarm.mod.settings.option.ToggleSettingsOption;
+import dev.matswuuu.beeswarm.settings.ConfigurationService;
+import dev.matswuuu.beeswarm.settings.Settings;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.matswuuu.sprukkit.mod.util.JsonUtils;
 import gg.cristalix.enginex.element.selector.Toggle;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -42,26 +48,28 @@ public class SettingsService implements Manager {
         );
 
         val options = Arrays.asList(
-                new ToggleSettingsOption(SettingsOption.HIDE_PLAYERS, Toggle.Status.OFF),
-                new ToggleSettingsOption(SettingsOption.HIDE_AMULETS, Toggle.Status.OFF),
-                new ToggleSettingsOption(SettingsOption.HIDE_BEES, Toggle.Status.OFF),
-                new ToggleSettingsOption(SettingsOption.SHOW_FULL_NUMBERS, Toggle.Status.OFF),
-                new ToggleSettingsOption(SettingsOption.SHOW_BEES_LEVEL, Toggle.Status.ON),
-//                new ToggleSettingsOption(SettingsOption.MERGE_CHATS, Toggle.Status.ON),
+                new ToggleSettingsOption(Settings.HIDE_PLAYERS, Toggle.Status.OFF),
+                new ToggleSettingsOption(Settings.HIDE_AMULETS, Toggle.Status.OFF),
+                new ToggleSettingsOption(Settings.HIDE_BEES, Toggle.Status.OFF),
+                new ToggleSettingsOption(Settings.SHOW_FULL_NUMBERS, Toggle.Status.OFF),
+                new ToggleSettingsOption(Settings.SHOW_BEES_LEVEL, Toggle.Status.ON),
+//                new ToggleSettingsOption(Settings.MERGE_CHATS, Toggle.Status.ON),
+                new ToggleSettingsOption(Settings.HIDE_ADVICES, Toggle.Status.ON),
 
-                new ToggleSettingsOption(SettingsOption.ENABLE_CURSOR_MESSAGE, Toggle.Status.ON),
-                new ToggleSettingsOption(SettingsOption.ENABLE_REWARD_SCREEN, Toggle.Status.ON),
-                new ToggleSettingsOption(SettingsOption.ENABLE_POLLEN_TEXT, Toggle.Status.ON),
-                new ToggleSettingsOption(SettingsOption.ENABLE_MOB_DAMAGE_TEXT, Toggle.Status.ON),
-                new ToggleSettingsOption(SettingsOption.ENABLE_TOKEN_COLLECT_ANIMATION, Toggle.Status.ON),
-                new ToggleSettingsOption(SettingsOption.ENABLE_OPEN_AND_CLOSE_SCREEN_ANIMATIONS, Toggle.Status.ON),
+                new ToggleSettingsOption(Settings.ENABLE_CURSOR_MESSAGE, Toggle.Status.ON),
+                new ToggleSettingsOption(Settings.ENABLE_REWARD_SCREEN, Toggle.Status.ON),
+                new ToggleSettingsOption(Settings.ENABLE_POLLEN_TEXT, Toggle.Status.ON),
+                new ToggleSettingsOption(Settings.ENABLE_MOB_DAMAGE_TEXT, Toggle.Status.ON),
+                new ToggleSettingsOption(Settings.ENABLE_TOKEN_COLLECT_ANIMATION, Toggle.Status.ON),
+                new ToggleSettingsOption(Settings.ENABLE_OPEN_AND_CLOSE_SCREEN_ANIMATIONS, Toggle.Status.ON),
 
-                new DropDownSettingsOption(SettingsOption.GUMDROPS_PARTICLES, particlesNames),
-                new DropDownSettingsOption(SettingsOption.SPRINKLER_PARTICLES, particlesNames),
-                new DropDownSettingsOption(SettingsOption.FIELD_BOOST_PARTICLES, particlesNames),
-                new DropDownSettingsOption(SettingsOption.SEASON_PARTICLES, particlesNames),
-                new DropDownSettingsOption(SettingsOption.BOMB_PARTICLES, particlesNames)
+                new DropDownSettingsOption(Settings.GUMDROPS_PARTICLES, particlesNames),
+                new DropDownSettingsOption(Settings.SPRINKLER_PARTICLES, particlesNames),
+                new DropDownSettingsOption(Settings.FIELD_BOOST_PARTICLES, particlesNames),
+                new DropDownSettingsOption(Settings.SEASON_PARTICLES, particlesNames),
+                new DropDownSettingsOption(Settings.BOMB_PARTICLES, particlesNames)
         );
+
         for (val option : options) {
             registerOption(option);
         }
@@ -81,6 +89,19 @@ public class SettingsService implements Manager {
                 option.setValue(e.getValue());
             }
         }
+    }
+
+    private void syncSetting(String key, JsonElement value) {
+
+
+        val byteBuf = new AdvancedByteBuf();
+        for (val e : options.entrySet()) {
+            val v = e.getValue();
+            byteBuf.writeString(e.getKey())
+                    .writeInt()
+                    .writeString(JsonUtils.GSON.toJson(v));
+        }
+        ModTransferManager.get().sendToMod(MessageChannel.SETTINGS_SYNC, byteBuf);
     }
 
     @Override
@@ -103,6 +124,7 @@ public class SettingsService implements Manager {
 
     public void setValue(String key, JsonElement value) {
         settingsValuesJson.add(key, value);
+        syncSetting(key, value);
     }
 
     public boolean getBoolean(String key) {

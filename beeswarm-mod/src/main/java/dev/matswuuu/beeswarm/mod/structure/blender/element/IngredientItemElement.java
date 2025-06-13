@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.structure.blender.element;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
+import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;

@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.bee.data;
 
 import dev.matswuuu.beeswarm.utils.WrapperList;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import org.springframework.data.annotation.Transient;
@@ -15,11 +16,12 @@ public class BeeList extends WrapperList<Bee> {
     final Collection<String> appliedGiftedBonus = new HashSet<>();
 
     @Setter
-    Map<String, Boolean> discoveredBees = new HashMap<>();
+    @Getter
+    Map<String, Boolean> discoveredBeesMap = new HashMap<>();
 
     public void addDiscoveredBee(String beeName, boolean gifted) {
-        if (!discoveredBees.containsKey(beeName) || gifted) {
-            discoveredBees.put(beeName, gifted);
+        if (!discoveredBeesMap.containsKey(beeName) || gifted) {
+            discoveredBeesMap.put(beeName, gifted);
         }
     }
 
@@ -28,7 +30,7 @@ public class BeeList extends WrapperList<Bee> {
     }
 
     public int getDiscoveredBees() {
-        return discoveredBees.size();
+        return discoveredBeesMap.size();
     }
 
     public void removeGiftedBonus(Bee bee) {

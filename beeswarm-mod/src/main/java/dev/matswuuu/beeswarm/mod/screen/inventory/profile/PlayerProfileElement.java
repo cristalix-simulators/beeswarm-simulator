@@ -2,11 +2,15 @@ package dev.matswuuu.beeswarm.mod.screen.inventory.profile;
 
 import dev.matswuuu.beeswarm.mod.data.equipment.Equipable;
 import dev.matswuuu.beeswarm.mod.element.event.GamePlayerUpdateEvent;
+import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import dev.xdark.clientapi.entity.EntityPlayer;
 import dev.xdark.clientapi.entity.EntityPlayerSP;
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
+import gg.cristalix.enginex.event.tick.PreRenderEvent;
+import gg.cristalix.enginex.render.util.GLUtils;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -24,6 +28,7 @@ import gg.cristalix.enginex.element.mask.Mask;
 import gg.cristalix.enginex.element.player.PlayerModel;
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.UUID;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -134,7 +139,16 @@ public class PlayerProfileElement extends Container {
         perksLayout.clearChildren();
         for (val perk : perks) {
             val perkImage = new Image(perk)
-                    .setSize(new V3(32, 32));
+                    .setSize(new V3(32, 32))
+                    .setInteractive(true);
+
+            val tooltip = ItemTooltip.of(perk);
+            registerEvent(PreRenderEvent.class, event -> {
+                if (perkImage.isHover()) {
+                    tooltip.updateTooltipPosition(GLUtils.getMousePos());
+                }
+            });
+
             perksLayout.addChild(perkImage);
         }
     }

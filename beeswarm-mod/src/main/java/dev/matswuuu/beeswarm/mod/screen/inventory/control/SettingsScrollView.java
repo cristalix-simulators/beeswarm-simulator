@@ -4,21 +4,13 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.settings.SettingsService;
 import dev.matswuuu.beeswarm.mod.settings.option.SettingsOption;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
-import gg.cristalix.enginex.Enginex;
-import gg.cristalix.enginex.animation.Animation;
 import gg.cristalix.enginex.color.palette.Palette;
-import gg.cristalix.enginex.element.AbstractElement;
 import gg.cristalix.enginex.element.Container;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.scrollview.type.VerticalScrollView;
-import gg.cristalix.enginex.event.element.ScrollViewLayoutElementHiddenEvent;
-import gg.cristalix.enginex.event.tick.PostRenderEvent;
-import gg.cristalix.enginex.manager.InteractionManager;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
-import gg.cristalix.enginex.render.util.GLUtils;
-import gg.cristalix.enginex.util.function.TriConsumer;
 import lombok.val;
 
 public class SettingsScrollView extends VerticalScrollView<VerticalLayout> {

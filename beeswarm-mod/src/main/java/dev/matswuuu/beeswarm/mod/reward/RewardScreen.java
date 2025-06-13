@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
-import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
+import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import lombok.val;
 import gg.cristalix.enginex.element.*;

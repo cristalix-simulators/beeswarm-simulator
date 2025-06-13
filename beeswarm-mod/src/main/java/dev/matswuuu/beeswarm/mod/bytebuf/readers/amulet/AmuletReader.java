@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.mod.bytebuf.readers.amulet;
 
-import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
+import dev.matswuuu.beeswarm.mod.amulet.Amulet;
+import dev.matswuuu.beeswarm.mod.amulet.AmuletService;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
-import dev.matswuuu.beeswarm.mod.amulet.service.AmuletService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
@@ -33,9 +33,6 @@ public class AmuletReader implements ByteBufReader<Amulet> {
         val receivedTime = byteBuf.readLong();
         val stats = context.readCollection(byteBuf, Stat.class);
         val level = byteBuf.readInt();
-        val texture = ItemBuilder.builder(Item.of(337))
-                .tagInfo("beeswarm", amuletName)
-                .get();
 
         return Amulet.builder()
                 .type(type)
@@ -43,7 +40,6 @@ public class AmuletReader implements ByteBufReader<Amulet> {
                 .receivedTime(receivedTime)
                 .stats(stats)
                 .index(amuletService.getAmuletIndex(type))
-                .texture(texture)
                 .level(level)
                 .build();
     }

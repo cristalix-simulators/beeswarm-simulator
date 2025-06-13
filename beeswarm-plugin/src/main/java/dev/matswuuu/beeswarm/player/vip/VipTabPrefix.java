@@ -4,6 +4,8 @@ import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
+import ru.cristalix.core.permissions.CustomProfile;
+import ru.cristalix.core.permissions.IPermissionService;
 import ru.cristalix.core.tab.TabTextComponent;
 import ru.cristalix.core.text.TextFormat;
 
@@ -16,7 +18,21 @@ public class VipTabPrefix extends TabTextComponent {
             .create();
 
     public VipTabPrefix() {
-        super(0, TextFormat.NONE, null, _ -> CompletableFuture.completedFuture(COMPONENT));
+        super(
+                0,
+                TextFormat.NONE,
+                null,
+                _ -> CompletableFuture.completedFuture(COMPONENT),
+                (playerId) -> IPermissionService.get().getPermissionContext(playerId).thenApply(context -> {
+                    var customProfile = context.getCustomProfile();
+                    var tabPriority = context.getDisplayGroup().getPriority();
+                    if (customProfile.getTabPriority() != 0) {
+                        tabPriority = customProfile.getTabPriority();
+                    }
+
+                    return '\ufffe' - tabPriority;
+                })
+        );
     }
 
 }

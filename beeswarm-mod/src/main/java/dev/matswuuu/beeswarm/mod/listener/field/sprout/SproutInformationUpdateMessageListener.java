@@ -3,8 +3,8 @@ package dev.matswuuu.beeswarm.mod.listener.field.sprout;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.service.field.FieldService;
-import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 
+import dev.matswuuu.beeswarm.util.NumberFormatter;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;

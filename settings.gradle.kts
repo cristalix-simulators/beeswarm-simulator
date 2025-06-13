@@ -21,11 +21,16 @@ pluginManagement {
 
 rootProject.name = "beeswarm"
 include("beeswarm-plugin")
-include("beeswarm-mod")
 include("beeswarm-service")
 include("beeswarm-queue")
+
+include("beeswarm-mod")
+include("beeswarm-mod-mob")
+include("beeswarm-mod-common")
 
 include("beeswarm-core-packet")
 include("beeswarm-constants")
 
 include("beeswarm-resourcepack-bundler")
+
+include("beeswarm-mod-ui")

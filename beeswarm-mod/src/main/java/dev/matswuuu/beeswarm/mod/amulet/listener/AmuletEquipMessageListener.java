@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.mod.amulet.listener;
 
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
-import dev.matswuuu.beeswarm.mod.amulet.service.AmuletService;
+import dev.matswuuu.beeswarm.mod.amulet.Amulet;
+import dev.matswuuu.beeswarm.mod.amulet.AmuletService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;

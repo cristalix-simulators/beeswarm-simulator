@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod.listener.settings;
 
 import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
 import dev.matswuuu.beeswarm.mod.settings.option.SettingsOption;
+import dev.matswuuu.beeswarm.settings.Settings;
 import dev.matswuuu.sprukkit.mod.addons.service.particle.SeasonParticleService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventListener;
@@ -26,9 +27,9 @@ public class SettingsOptionValueChangedSeasonParticleEventListener implements Ev
     @Override
     public void onEvent(SettingsOptionValueChangedEvent event) {
         val option = event.getOption();
-        if (option.getName().equals(SettingsOption.SEASON_PARTICLES)) {
+        if (option.getName().equals(Settings.SEASON_PARTICLES)) {
             val index = option.getValue().getAsInt();
-            val particles = SettingsOption.getParticlesAmount(12, index);
+            val particles = Settings.getParticlesAmount(12, index);
             particleService.setAmount(particles);
         }
     }

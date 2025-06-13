@@ -32,6 +32,7 @@ public class PollenQuestRequirementProvider implements QuestRequirementProvider 
         var totalHoney = gamePlayer.getLeaderboardData().getOrDefault(LeaderboardKey.TOTAL_HONEY, 0D);
         var requirementsAmount = (int) Math.min(Math.ceil(beesAmount * hardness / 100D), MAX_REQUIREMENTS);
         var pollenAmount = (long) Math.ceil(SCALE_FACTOR * totalHoney + MIN_POLLEN);
+        pollenAmount = Math.min(pollenAmount, 90_000_000L);
 
         var requirements = new HashMap<QuestRequirement, Map<String, Long>>(requirementsAmount);
         for (var i = 0; i < requirementsAmount; i++) {

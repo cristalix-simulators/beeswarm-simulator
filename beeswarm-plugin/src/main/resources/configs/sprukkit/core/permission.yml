@@ -13,7 +13,7 @@ sprukkit:
           staffGroup: false
           defaultGroup: false
           permissions:
-            - "beeswarm.moderation.realm"
+            - "beeswarm.vip.realm"
             - "beeswarm.moderation.find"
             - "minecraft.command.clear"
             - "minecraft.command.tp"
@@ -35,7 +35,7 @@ sprukkit:
           staffGroup: false
           defaultGroup: false
           permissions:
-            - "beeswarm.moderation.realm"
+            - "beeswarm.vip.realm"
             - "beeswarm.moderation.find"
             - "beeswarm.command.moderation.get.pollen"
             - "beeswarm.command.moderation.get.honey"
@@ -59,7 +59,7 @@ sprukkit:
           staffGroup: false
           defaultGroup: false
           permissions:
-            - "beeswarm.moderation.realm"
+            - "beeswarm.vip.realm"
             - "beeswarm.moderation.find"
             - "beeswarm.command.moderation.get.pollen"
             - "beeswarm.command.moderation.get.honey"

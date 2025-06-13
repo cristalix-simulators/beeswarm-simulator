@@ -391,3 +391,21 @@ beeswarm:
               - COLLECT_ABILITY
               - COLLECT_ANY_POLLEN
               - DISCOVER_BEE_TYPE
+          22:
+            reward:
+              - name: "HONEY"
+                type: "LEADERBOARD_DATA"
+                min: 2979323
+                max: 2979323
+              - name: "ticket"
+                type: "ITEM"
+                min: 3
+                max: 3
+              - name: "glitter"
+                type: "ITEM"
+                min: 1
+                max: 1
+            possibleRequirements:
+              - COLLECT_ABILITY
+              - COLLECT_ANY_POLLEN
+              - DISCOVER_BEE_TYPE

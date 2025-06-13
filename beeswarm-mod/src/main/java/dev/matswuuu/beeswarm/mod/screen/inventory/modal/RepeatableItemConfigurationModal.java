@@ -1,10 +1,10 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory.modal;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.mod.element.slider.SliderUpdateEvent;
-import dev.matswuuu.beeswarm.mod.element.slider.TestSlider;
 import dev.matswuuu.beeswarm.mod.data.item.inventory.usable.RepeatableItem;
 import dev.matswuuu.beeswarm.mod.screen.inventory.InventoryItemElement;
+import gg.cristalix.enginex.element.selector.Slider;
+import gg.cristalix.enginex.event.element.SliderUpdateEvent;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -53,7 +53,7 @@ public class RepeatableItemConfigurationModal extends GuiModal {
                 .addChild(autoUseText, autoUseToggle);
 
         val periodText = new Text();
-        val periodSlider = new TestSlider(MAX, false)
+        val periodSlider = new Slider(MAX, false)
                 .setSize(new V3(x, 26));
         val minPeriodText = new Text(String.valueOf(MIN))
                 .setOriginAndAlign(Relative.TOP_LEFT);
@@ -74,7 +74,6 @@ public class RepeatableItemConfigurationModal extends GuiModal {
 
         autoUseToggle.registerEvent(ToggleUpdateEvent.class, event -> {
             val enabled = event.getStatus() == Toggle.Status.ON;
-            periodSlider.setActive(enabled);
             item.setUsagePeriod(enabled ? 1_000 : 0);
             element.setOutlineColor(enabled ? Palette.GREEN_62 : Palette.RED_62);
         });

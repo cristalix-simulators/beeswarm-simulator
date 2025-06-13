@@ -43,6 +43,9 @@
         "merge-chats": {
           "description": "Объединить чаты"
         },
+        "hide-advices": {
+          "description": "Скрыть внутриигровые советы"
+        },
 
         "gumdrops-particles": {
           "description": "Частицы липкой слизи"

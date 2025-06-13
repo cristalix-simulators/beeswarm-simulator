@@ -7,6 +7,8 @@ import java.util.Map;
 
 public interface AmuletHandler {
 
-    Map<String, Float> generate(User gamePlayer, AmuletDefinition amuletDefinition);
+    boolean match(Map<AmuletDefinition, Double> amulets);
+
+    AmuletDefinition getRandom(User gamePlayer, Map<AmuletDefinition, Double> amulets);
 
 }

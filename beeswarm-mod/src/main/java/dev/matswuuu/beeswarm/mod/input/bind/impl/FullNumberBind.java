@@ -3,9 +3,9 @@ package dev.matswuuu.beeswarm.mod.input.bind.impl;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.input.bind.Bind;
 import dev.matswuuu.beeswarm.mod.input.bind.BindManager;
-import dev.matswuuu.beeswarm.mod.settings.SettingsService;
+import dev.matswuuu.beeswarm.mod.settings.option.SettingsService;
 
-import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
+import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.lifecycle.GameTickPre;

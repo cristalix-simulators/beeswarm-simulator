@@ -1,10 +1,8 @@
 package dev.matswuuu.beeswarm.mod.listener.hive.screen;
 
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
-import dev.matswuuu.beeswarm.mod.element.screen.hive.HiveInfoScreen;
-import dev.matswuuu.beeswarm.mod.glossary.page.bee.BeeData;
-import dev.matswuuu.beeswarm.mod.bee.BeeService;
+import dev.matswuuu.beeswarm.mod.BeeService;
+import dev.matswuuu.beeswarm.mod.hive.element.HiveInfoScreen;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -14,7 +12,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 
-import java.util.*;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -36,16 +35,11 @@ public class HiveInfoScreenOpenMessageListener
 
     @Override
     public void onReceived(ByteBufHandlerService context, AdvancedByteBuf object) {
-        val bees = beeService.getBees();
-
-        val beeDataMap = new HashMap<ClientBee, BeeData>();
-        for (val bee : bees) {
-            if (bee == null) continue;
-            val beeData = beeService.getBeeData(bee.getName());
-            beeDataMap.put(bee, beeData);
-        }
-
-        new HiveInfoScreen(bees, beeDataMap).open();
+        val bees = beeService.getBees().stream()
+                .filter(Objects::nonNull)
+                .collect(Collectors.toList());
+        val discoveredBees = object.readStringSet();
+        new HiveInfoScreen(beeService.getBeeDataMap(), bees, discoveredBees).open();
     }
 
 }

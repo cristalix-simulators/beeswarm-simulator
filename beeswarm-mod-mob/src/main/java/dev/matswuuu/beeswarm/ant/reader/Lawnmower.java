@@ -1,0 +1,38 @@
+package dev.matswuuu.beeswarm.ant.reader;
+
+import dev.matswuuu.beeswarm.entity.AbstractArmorStandEntity;
+import dev.xdark.clientapi.entity.EntityArmorStand;
+import dev.xdark.clientapi.entity.EntityLivingBase;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.experimental.FieldDefaults;
+import lombok.experimental.SuperBuilder;
+import lombok.val;
+import gg.cristalix.enginex.Enginex;
+
+@SuperBuilder
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public class Lawnmower extends AbstractArmorStandEntity<Lawnmower> {
+
+    double scale;
+    EntityLivingBase originalEntity;
+
+    @Override
+    public void create() {
+        val entityProvider = Enginex.getClientApi().entityProvider();
+        val world = Enginex.getWorld();
+        entity = (EntityArmorStand) entityProvider.newEntity(getEntityTypeId(), world);
+        entity.setSmall(true);
+        entity.setNoGravity(false);
+        entity.setEntityId((int) (-Math.random() * 100_000));
+        entity.setInvisible(true);
+        originalEntity.setInvisible(true);
+        setTexture(texture);
+        setScale(scale);
+
+        world.spawnEntity(entity);
+        alive = true;
+    }
+
+}

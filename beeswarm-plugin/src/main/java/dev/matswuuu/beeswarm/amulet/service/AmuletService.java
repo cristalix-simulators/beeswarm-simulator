@@ -7,10 +7,12 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.amulet.configuration.AmuletDefinition;
 import dev.matswuuu.beeswarm.amulet.configuration.AmuletProperties;
 import dev.matswuuu.beeswarm.amulet.data.Amulet;
+import dev.matswuuu.beeswarm.amulet.handler.AmuletHandler;
+import dev.matswuuu.beeswarm.amulet.handler.DefaultAmuletHandler;
 import dev.matswuuu.beeswarm.event.amulet.AmuletGeneratedEvent;
 import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.event.stat.StativeUnequippedEvent;
-import dev.matswuuu.beeswarm.amulet.handler.AmuletHandler;
+import dev.matswuuu.beeswarm.amulet.handler.stat.AmuletStatHandler;
 import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
@@ -40,6 +42,7 @@ public class AmuletService {
     StatService statService;
     AmuletProperties amuletProperties;
     List<AmuletHandler> handlers;
+    List<AmuletStatHandler> statHandlers;
 
     public Map<String, AmuletDefinition> getAmuletDefinitionMap() {
         return amuletProperties.getAmuletMap();
@@ -49,18 +52,29 @@ public class AmuletService {
         return amuletProperties.getAmuletMap().get(amuletName);
     }
 
-    public Amulet generate(User gamePlayer, String amuletName) {
-        var amuletDefinition = getAmuletDefinition(amuletName);
+    public Amulet generate(User gamePlayer, Map<String, Double> amulets) {
+        var definitionMap = new HashMap<AmuletDefinition, Double>();
+        for (var e : amulets.entrySet()) {
+            var definition = getAmuletDefinition(e.getKey());
+            var probability = e.getValue();
+            definitionMap.put(definition, probability);
+        }
+
+        var amuletDefinition = handlers.stream()
+                .filter(handler -> handler.match(definitionMap))
+                .map(handler -> handler.getRandom(gamePlayer, definitionMap))
+                .findFirst()
+                .orElse(new DefaultAmuletHandler().getRandom(gamePlayer, definitionMap));
 
         var totalBuffs = new HashMap<String, Float>();
-        for (var generator : handlers) {
+        for (var generator : statHandlers) {
                 generator.generate(gamePlayer, amuletDefinition)
                     .forEach((key, value) -> totalBuffs.merge(key, value, Float::sum));
         }
 
         return Amulet.builder()
                 .type(amuletDefinition.getType())
-                .name(amuletName)
+                .name(amuletDefinition.getName())
                 .stats(totalBuffs)
                 .receivedTime(System.currentTimeMillis())
                 .build();
@@ -103,9 +117,10 @@ public class AmuletService {
         }
     }
 
-    public void giveAmulet(User gamePlayer, String amuletName) {
-        var amulet = generate(gamePlayer, amuletName);
+    public Amulet giveAmulet(User gamePlayer, Map<String, Double> amulets) {
+        var amulet = generate(gamePlayer, amulets);
         giveAmulet(gamePlayer, amulet);
+        return amulet;
     }
 
     public void confirmAmulet(User gamePlayer) {

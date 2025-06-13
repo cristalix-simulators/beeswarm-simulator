@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.screen.inventory;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
-import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
+import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import gg.cristalix.enginex.color.palette.MinecraftColor;
 import lombok.val;
 import lombok.var;
@@ -14,6 +14,7 @@ import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.V3;
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -92,6 +93,11 @@ public class ItemTooltip extends AbstractTooltip<CarvedRectangle> {
                                  String description) {
         val characteristics = stats.stream().map(Stat::getI18n).collect(Collectors.toList());
         return of(itemName, characteristics, description);
+    }
+
+    public static ItemTooltip of(String itemName) {
+        val description = String.format(I18NPattern.ITEM_DESCRIPTION_PATTERN, itemName);
+        return of(itemName, Collections.<String>emptyList(), description);
     }
 
 }

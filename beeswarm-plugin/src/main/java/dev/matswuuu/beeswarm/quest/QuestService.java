@@ -12,6 +12,8 @@ import dev.matswuuu.beeswarm.quest.provider.QuestProvider;
 import dev.matswuuu.beeswarm.reward.RewardService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -123,6 +125,11 @@ public class QuestService {
                     I18NPattern.QUEST_GENITIVE_PATTERN.formatted(quest.getName())
             );
         }
+    }
+
+    @GenericEventHandler
+    public void costyl2(GamePlayerInitializeEvent<User> event) {
+        event.getGamePlayer().getQuests().getCurrentQuests().values().forEach(quest -> quest.costyl());
     }
 
 }

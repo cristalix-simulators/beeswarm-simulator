@@ -1325,20 +1325,29 @@ beeswarm:
                 max: 100000000
               - name: "ticket"
                 type: "ITEM"
-                min: 100
-                max: 100
+                min: 10
+                max: 10
               - name: "star-jelly"
                 type: "ITEM"
                 min: 3
                 max: 3
               - name: "magic-bean"
                 type: "ITEM"
-                min: 15
-                max: 15
+                min: 2
+                max: 2
               - name: "glitter"
                 type: "ITEM"
-                min: 15
-                max: 15
+                min: 2
+                max: 2
             possibleRequirements:
               - COLLECT_ANY_POLLEN
               - COLLECT_ANY_POLLEN_FROM_FIELD
+        78:
+          reward:
+            - name: "micro-converter"
+              type: "ITEM"
+              min: 2
+              max: 2
+          possibleRequirements:
+            - COLLECT_ANY_POLLEN
+            - COLLECT_ANY_POLLEN_FROM_FIELD

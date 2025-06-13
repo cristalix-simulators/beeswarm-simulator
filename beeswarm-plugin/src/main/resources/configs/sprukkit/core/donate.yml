@@ -202,6 +202,13 @@ sprukkit:
             250000: 999
             500000: 1789
 
+        amulet-restoration:
+          category: "GAME_ITEM"
+          invoiceDescription: "amulet-restoration"
+          humanDescription: "Восстановление амулета"
+          price:
+            1: 15
+
         donate-battle-pass:
           category: "BATTLE_PASS"
           invoiceDescription: "donate-battle-pass"

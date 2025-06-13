@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.modtransfer.bytebuf.handler.DefaultHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -29,12 +28,12 @@ public class EnemyMobService {
         var mobId = mob.getOriginalName();
         var spawnLocation = getSpawnLocation(mob);
         var gameWorld = gameWorldService.getGameWorld(spawnLocation.getWorld());
+        var respawnCooldown = GamePlayerUtil.getRespawnCooldown(gamePlayer, mob);
 
         ModTransferManager.get().sendBulk(MessageChannel.MOB_INFO_UPDATE, gamePlayer,
             mobId,
             gameWorld.getName(),
-            mob.getRespawnCooldown(),
-            mob.getTimeCreated(),
+            respawnCooldown,
             spawnLocation.toVector()
         );
     }

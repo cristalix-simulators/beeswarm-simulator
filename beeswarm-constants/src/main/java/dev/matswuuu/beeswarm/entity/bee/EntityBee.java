@@ -3,7 +3,12 @@ package dev.matswuuu.beeswarm.entity.bee;
 import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.beeswarm.util.V3;
 
+import java.util.Arrays;
+import java.util.List;
+
 public interface EntityBee {
+
+    List<Integer> POLLEN_ID = Arrays.asList(38, 3154);
 
     float DEFAULT_SPEED = 0.04F;
 

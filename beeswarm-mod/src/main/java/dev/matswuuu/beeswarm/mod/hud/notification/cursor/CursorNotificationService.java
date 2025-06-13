@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.hud.notification.cursor;
 
-import dev.matswuuu.beeswarm.mod.utils.RandomUtils;
-import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
+import dev.matswuuu.beeswarm.util.RandomUtils;
+import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;

@@ -120,7 +120,7 @@ public class MessageChannel {
     public final String PLAYER_DATA_UPDATE = "bss:player-data-load";
     public final String PLAYER_BINDS_UPDATE = "bss:player-binds-upd";
 
-    public final String STAT_SUBSCRIBERS = "bss:stat-subscribers";
-    public final String STAT_UPDATE = "bss:stat-update";
+    // mod
+    public final String SETTINGS_SYNC = "bss:settings-sync";
 
 }

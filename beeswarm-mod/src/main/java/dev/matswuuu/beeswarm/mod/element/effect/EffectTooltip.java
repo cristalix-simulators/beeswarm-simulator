@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.element.effect;
 
 import dev.matswuuu.beeswarm.mod.element.AbstractTooltip;
-import dev.matswuuu.beeswarm.mod.utils.TimeFormatter;
+import dev.matswuuu.beeswarm.util.TimeFormatter;
 import dev.matswuuu.beeswarm.util.TimeUtil;
 import lombok.AccessLevel;
 import lombok.Setter;

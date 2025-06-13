@@ -2,11 +2,11 @@ package dev.matswuuu.beeswarm.mod.screen.slot;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
+import dev.matswuuu.beeswarm.mod.ClientBee;
 import dev.matswuuu.beeswarm.mod.element.loading.LoadingElement;
 import dev.matswuuu.beeswarm.mod.utils.V3Util;
 import dev.matswuuu.beeswarm.mod.utils.VipUtil;
-import dev.matswuuu.beeswarm.mod.utils.text.NumberTextFormatter;
+import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;

@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.screen.shop.configuration.ClientTicketShop;
 import dev.matswuuu.beeswarm.mod.screen.shop.small.SingleItemElement;
 import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
-import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
+import dev.matswuuu.beeswarm.util.NumberFormatter;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;

@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.amulet.element.history;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
+import dev.matswuuu.beeswarm.mod.amulet.Amulet;
 import dev.matswuuu.beeswarm.mod.element.carved.button.DonateButton;
 import dev.matswuuu.beeswarm.mod.event.element.donate.DonateConfirmEvent;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;

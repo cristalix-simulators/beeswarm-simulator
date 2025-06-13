@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.utils;
 
-import dev.matswuuu.beeswarm.mod.settings.SettingsService;
+import dev.matswuuu.beeswarm.mod.settings.option.SettingsService;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import lombok.experimental.UtilityClass;
 import lombok.val;

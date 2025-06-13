@@ -1,0 +1,49 @@
+package dev.matswuuu.beeswarm.ant;
+
+import dev.matswuuu.beeswarm.ant.reader.Lawnmower;
+import dev.matswuuu.beeswarm.world.WorldService;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
+import dev.matswuuu.sprukkit.mod.util.EntityUtil;
+import dev.xdark.clientapi.entity.EntityLivingBase;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+import gg.cristalix.enginex.Enginex;
+
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class LawnmowerReader implements ByteBufReader<Lawnmower> {
+
+    WorldService worldService;
+
+    @Override
+    public Class<?> getType() {
+        return Lawnmower.class;
+    }
+    
+    @Override
+    public Lawnmower read(ByteBufReadContext context, AdvancedByteBuf source) {
+        val uuid = source.readUUID();
+        val width = source.readFloat();
+        val height = source.readFloat();
+        val texture = source.readItem();
+        val scale = source.readDouble();
+        val originalEntity = (EntityLivingBase) Enginex.getWorld().getEntity(source.readInt());
+
+        return Lawnmower.builder()
+                .uuid(uuid)
+                .width(width)
+                .height(height)
+                .texture(texture)
+                .scale(scale)
+                .location(EntityUtil.getEntityLocation(worldService.getWorldName(), originalEntity))
+                .originalEntity(originalEntity)
+                .build();
+    }
+    
+}

@@ -7,9 +7,4 @@ import org.springframework.stereotype.Repository;
 @Repository("gamePlayerReactiveRepositoryImpl")
 public interface UserReactiveRepository extends GamePlayerReactiveRepository<User> {
 
-    @Override
-    default Class<User> getGamePlayerClass() {
-        return User.class;
-    }
-
 }

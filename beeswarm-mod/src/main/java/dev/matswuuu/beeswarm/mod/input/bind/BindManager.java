@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.input.bind;
 
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.mod.utils.CooldownUtil;
+import dev.matswuuu.beeswarm.util.CooldownUtil;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;

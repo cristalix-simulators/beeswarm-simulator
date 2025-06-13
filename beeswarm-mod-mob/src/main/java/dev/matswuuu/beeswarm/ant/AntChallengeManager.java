@@ -1,0 +1,68 @@
+package dev.matswuuu.beeswarm.ant;
+
+import dev.matswuuu.beeswarm.MessageChannel;
+
+import dev.matswuuu.beeswarm.ant.reader.Lawnmower;
+import dev.matswuuu.beeswarm.element.ant.AntChallengeTextInfo;
+import dev.matswuuu.beeswarm.element.ant.LawnmowerPath;
+import dev.matswuuu.beeswarm.event.EntitySpawnEvent;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.mod.module.Manager;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+import gg.cristalix.enginex.render.context.type.Overlay;
+import gg.cristalix.enginex.render.context.type.WorldContext;
+
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class AntChallengeManager implements Manager {
+
+    AntChallengeTextInfo info = new AntChallengeTextInfo();
+
+    @Override
+    public void registerChannels(ModTransferManager modTransferManager) {
+        modTransferManager.registerChannel(
+                MessageChannel.ANT_CHALLENGE_START,
+                long.class, duration -> {
+                    info.start(duration);
+                    Overlay.add(info);
+                }
+        );
+        modTransferManager.registerChannel(
+                MessageChannel.ANT_CHALLENGE_END,
+                __ -> Overlay.remove(info)
+        );
+        modTransferManager.registerChannel(
+                MessageChannel.ANT_CHALLENGE_NEW_ROUND,
+                data -> info.startNewRound(data.readInt(), data.readLong())
+        );
+        modTransferManager.registerChannel(
+                MessageChannel.ANT_CHALLENGE_DATA_UPDATE,
+                data -> info.update(data.readInt(), data.readLong())
+        );
+
+        modTransferManager.registerChannel(
+                MessageChannel.ANT_CHALLENGE_LAWNMOWER_PATH,
+                this::createLawnmowerPath
+        );
+        modTransferManager.registerChannel(
+                MessageChannel.ANT_CHALLENGE_LAWNMOWER_SPAWN,
+                Lawnmower.class, lawnmower -> new EntitySpawnEvent<>(lawnmower).call()
+        );
+    }
+
+    private void createLawnmowerPath(AdvancedByteBuf data) {
+        val pos1 = data.readV3().add(0, 1, 0);
+        val pos2 = data.readV3().add(0, 1, 0);
+        val duration = data.readDouble();
+        val path = new LawnmowerPath(pos1, pos2);
+        path.appear(duration);
+        WorldContext.add(path);
+    }
+
+}

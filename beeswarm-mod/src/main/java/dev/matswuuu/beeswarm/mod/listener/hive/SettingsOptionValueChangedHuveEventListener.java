@@ -27,7 +27,7 @@ public class SettingsOptionValueChangedHuveEventListener implements EventListene
     @Override
     public void onEvent(SettingsOptionValueChangedEvent event) {
         val option = event.getOption();
-        if (!option.getName().equals(SettingsOption.SHOW_BEES_LEVEL)) return;
+        if (!option.getName().equals(Settings.SHOW_BEES_LEVEL)) return;
 
         val enabled = option.getValue().getAsBoolean();
         for (val hiveSlot : hiveSlotService.getHiveSlots().values()) {

@@ -1,0 +1,12 @@
+{
+  "size": 0.3,
+  "velocityX": [-0.15, 0.15],
+  "velocityZ": [-0.15, 0.15],
+  "rotation": [0, 360],
+  "lookAtPlayer": true,
+  "lifeTicks": 20,
+  "textureStorage": [
+    "BUBBLE_POP_0",
+    "BUBBLE_POP_1"
+  ]
+}

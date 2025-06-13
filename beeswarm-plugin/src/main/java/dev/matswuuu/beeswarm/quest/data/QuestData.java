@@ -45,20 +45,21 @@ public class QuestData {
         return I18NPattern.QUEST_DURING_PATTERN.formatted(name);
     }
 
-    public void complete(QuestRequirement requirement, Map<String, Double> map) {
-        if (state != QuestState.IN_PROGRESS ||
-                !requirements.containsKey(requirement)) return;
-
-        completedRequirements.putIfAbsent(requirement, new HashMap<>());
-        var completed = completedRequirements.get(requirement);
-
-        for (var key : requirements.get(requirement).keySet()) {
-            if (map.containsKey(key)) {
-                var value = map.get(key) + completed.getOrDefault(key, 0D);
-                completed.put(key, Math.max(value, 0));
+    public void costyl() {
+        for (var e : requirements.entrySet()) {
+            var map = e.getValue();
+            for (Map.Entry<String, Long> e2 : map.entrySet()) {
+                var v = Math.min(90_000_000L, e2.getValue());
+                map.put(e2.getKey(), v);
             }
         }
 
+        if (state != QuestState.FINISHED) {
+            updateState();
+        }
+    }
+
+    private void updateState() {
         for (var e : requirements.entrySet()) {
             var r = e.getKey();
             var c = completedRequirements.get(r);
@@ -74,6 +75,23 @@ public class QuestData {
         }
 
         state = QuestState.COMPLETED;
+    }
+
+    public void complete(QuestRequirement requirement, Map<String, Double> map) {
+        if (state != QuestState.IN_PROGRESS ||
+                !requirements.containsKey(requirement)) return;
+
+        completedRequirements.putIfAbsent(requirement, new HashMap<>());
+        var completed = completedRequirements.get(requirement);
+
+        for (var key : requirements.get(requirement).keySet()) {
+            if (map.containsKey(key)) {
+                var value = map.get(key) + completed.getOrDefault(key, 0D);
+                completed.put(key, Math.max(value, 0));
+            }
+        }
+
+        updateState();
     }
 
 }

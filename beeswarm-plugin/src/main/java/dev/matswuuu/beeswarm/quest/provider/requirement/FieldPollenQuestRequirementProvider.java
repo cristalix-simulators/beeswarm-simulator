@@ -40,6 +40,8 @@ public class FieldPollenQuestRequirementProvider implements QuestRequirementProv
             User gamePlayer, int hardness, Set<QuestRequirement> questRequirements) {
         var totalHoney = gamePlayer.getLeaderboardData().getOrDefault(LeaderboardKey.TOTAL_HONEY, 0D);
         var pollenAmount = (long) Math.ceil(SCALE_FACTOR * totalHoney + MIN_POLLEN);
+        pollenAmount = Math.min(pollenAmount, 90_000_000L);
+
         var openFields = fieldService.getOpenFields(gamePlayer).stream()
                 .filter(field -> field.getFieldColor() != Field.FieldColor.INFINITIVE)
                 .toList();

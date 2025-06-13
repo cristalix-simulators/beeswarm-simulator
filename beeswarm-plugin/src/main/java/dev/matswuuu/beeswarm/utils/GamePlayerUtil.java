@@ -30,7 +30,7 @@ public class GamePlayerUtil {
         player.playSound(player.getLocation(), sound, 1, 1);
     }
 
-    public long getRespawnTime(User gamePlayer, EnemyMob mob) {
+    public long getRespawnCooldown(User gamePlayer, EnemyMob mob) {
         var respawnTime = gamePlayer.getStatMap().getValue(StatName.MOB_RESPAWN_TIME);
         if (gamePlayer.getSubscriptions().containsKey("fast-mob-respawn-perk")) {
             respawnTime += 0.15F;

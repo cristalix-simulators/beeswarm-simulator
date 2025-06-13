@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.mod.data.field.Field;
 import dev.matswuuu.beeswarm.mod.element.hud.field.sprout.Sprout;
 import dev.matswuuu.beeswarm.mod.service.element.notice.NoticeService;
 import dev.matswuuu.beeswarm.mod.service.field.FieldService;
-import dev.matswuuu.beeswarm.mod.service.world.WorldService;
+import dev.matswuuu.beeswarm.world.WorldService;
 import dev.matswuuu.beeswarm.util.TimeUtil;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;

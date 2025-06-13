@@ -9,6 +9,8 @@ import dev.matswuuu.beeswarm.reward.RewardService;
 import dev.matswuuu.beeswarm.reward.configuration.P13nReward;
 import dev.matswuuu.beeswarm.reward.configuration.Reward;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.beeswarm.utils.SoundUtil;
 import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
 import dev.matswuuu.wada.menu.battlepass.data.mission.BattlePassMissionPeriod;
 import lombok.AccessLevel;
@@ -16,10 +18,12 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.ArrayUtils;
+import org.bukkit.Sound;
 import org.springframework.core.env.Environment;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.p13n.IP13nService;
+import ru.cristalix.wada.util.Color;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -68,6 +72,9 @@ public class BattlePassService {
 
                     log.info("Updating period '{}' for player {}",
                             updatePeriod, gamePlayer.getId());
+                    MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN,
+                            I18N.BEESWARM_BATTLE_PASS_NOTIFICATION_MISSIONS_UPDATE, updatePeriod.localizedName());
+                    SoundUtil.playSound(gamePlayer.getPlayer(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP);
 
                     return getNewMissionPeriod(updatePeriod);
                 })
@@ -109,14 +116,29 @@ public class BattlePassService {
                 if (currentProgress >= required) continue;
 
                 var progress = map.getOrDefault(missionData.getKey(), 0D).longValue();
-                mission.setProgress(Math.min(currentProgress + progress, required));
+                var totalProgress = Math.min(currentProgress + progress, required);
+                mission.setProgress(totalProgress);
+
+                if (totalProgress >= required) {
+                    MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN,
+                            I18N.BEESWARM_BATTLE_PASS_NOTIFICATION_MISSION_COMPLETE);
+                    SoundUtil.playSound(gamePlayer.getPlayer(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP);
+                }
             }
         }
     }
 
     public void addMissionXp(User gamePlayer, BattlePassMissionData missionData) {
         var battlePassData = gamePlayer.getBattlePassData();
-        var currentXp = battlePassData.getExperience() + missionData.getExperienceReward();
+        var experienceReward = missionData.getExperienceReward();
+        if (gamePlayer.isVip()) {
+            experienceReward += (int) (experienceReward * 0.1);
+        }
+        if (battlePassData.getTiers().contains(BattlePassConfiguration.DONATE_TIER)) {
+            experienceReward += (int) (experienceReward * 0.2);
+        }
+
+        var currentXp = battlePassData.getExperience() + experienceReward;
         var level = battlePassData.getLevel();
         var nextLevel = configuration.getRequiredExperience();
         var maxLevel = configuration.getLevels().size();

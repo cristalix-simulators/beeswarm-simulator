@@ -1,16 +1,21 @@
 package dev.matswuuu.beeswarm.amulet.service.history;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.amulet.data.Amulet;
 import dev.matswuuu.beeswarm.amulet.service.AmuletService;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.sprukkit.core.donate.DonateService;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.invoice.Invoice;
 import ru.cristalix.core.invoice.TransactionCategory;
+import ru.cristalix.wada.util.Color;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -18,7 +23,7 @@ import ru.cristalix.core.invoice.TransactionCategory;
 public class AmuletHistoryService {
 
     AmuletService amuletService;
-//    DonateService donateService;
+    DonateService donateService;
 
     public int getRestorationPrice(Amulet amulet) {
         var stats = amulet.getStats().values();
@@ -38,18 +43,12 @@ public class AmuletHistoryService {
         if (amuletIndex >= lastAmulets.size()) return;
 
         var amulet = lastAmulets.get(amuletIndex);
-        var invoice = Invoice.builder()
-                .price(getRestorationPrice(amulet))
-                .category(TransactionCategory.GAME_ITEM)
-                .allowBonuses(true)
-                .description("amulet-restoration")
-                .humanDescription("Восстановление амулета")
-                .build();
-//        donateService.buy(gamePlayer, invoice).thenAccept(_ -> {
-//            lastAmulets.remove(amuletIndex);
-//            I18n.sendTranslatableMessage(gamePlayer, I18N.BEESWARM_CHAT_AMULET_HISTORY_AMULET_RESTORED, amulet.getLocalizedName());
-//            amuletService.equipAmulet(gamePlayer, amulet, true);
-//        });
+        donateService.buy(gamePlayer.getId(), "amulet-restoration", 1).thenAccept(_ -> {
+            lastAmulets.remove(amuletIndex);
+            MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN,
+                    I18N.BEESWARM_CHAT_AMULET_HISTORY_AMULET_RESTORED, amulet.getLocalizedName());
+            amuletService.equipAmulet(gamePlayer, amulet, true);
+        });
     }
 
 }

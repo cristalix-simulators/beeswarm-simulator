@@ -26,6 +26,10 @@ public class Booster {
     String buff;
     float value;
 
+    String localizedName;
+    String emoji;
+    String description;
+
     @NonFinal
     long startTime; // 0 if scheduled
     @NonFinal
@@ -56,7 +60,18 @@ public class Booster {
     }
 
     public String getLocalizedName() {
-        return String.format(I18NPattern.BOOSTER_LOCALIZED_NAME_PATTERN, name);
+        return localizedName == null || localizedName.isEmpty() ?
+                String.format(I18NPattern.BOOSTER_LOCALIZED_NAME_PATTERN, name): localizedName;
+    }
+
+    public String getDescription() {
+        return description == null || description.isEmpty() ?
+                String.format(I18NPattern.BOOSTER_DESCRIPTION_PATTERN, name) : description;
+    }
+
+    public String getEmoji() {
+        return emoji == null || emoji.isEmpty() ?
+                String.format(I18NPattern.BOOSTER_EMOJI_PATTERN, name) : emoji;
     }
 
     @Getter

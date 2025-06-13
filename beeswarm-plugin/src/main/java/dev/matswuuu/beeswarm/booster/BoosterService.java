@@ -107,7 +107,7 @@ public class BoosterService {
 
     public CompletableFuture<String> stopBooster(String queueId) {
         var event = new BoosterStopEvent(queueId);
-        return kafkaTemplate.sendAndReceive(new ProducerRecord<>(Topics.BOOSTER, event))
+        return kafkaTemplate.sendAndReceive(new ProducerRecord<>    (Topics.BOOSTER, event))
                 .thenApply(response -> String.format(I18NPattern.BOOSTER_REPLY_PATTERN, response.value()));
     }
 

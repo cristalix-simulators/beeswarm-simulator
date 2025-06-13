@@ -27,7 +27,7 @@ public class SettingsOptionValueChangedCursorNotificationListener implements Eve
     @Override
     public void onEvent(SettingsOptionValueChangedEvent event) {
         val option = event.getOption();
-        if (option.getName().equals(SettingsOption.ENABLE_CURSOR_MESSAGE)) {
+        if (option.getName().equals(Settings.ENABLE_CURSOR_MESSAGE)) {
             cursorNotificationService.setEnabled(option.getValue().getAsBoolean());
         }
     }

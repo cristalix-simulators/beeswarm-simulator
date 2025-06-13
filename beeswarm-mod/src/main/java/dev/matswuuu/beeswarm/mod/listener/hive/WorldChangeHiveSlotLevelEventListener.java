@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.mod.listener.hive;
 
 import dev.matswuuu.beeswarm.WorldName;
-import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
+import dev.matswuuu.beeswarm.world.event.WorldChangeEvent;
 import dev.matswuuu.beeswarm.mod.hive.slot.HiveSlotService;
-import dev.matswuuu.beeswarm.mod.settings.SettingsService;
+import dev.matswuuu.beeswarm.mod.settings.option.SettingsService;
 
 import dev.matswuuu.beeswarm.mod.settings.option.SettingsOption;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -28,7 +28,7 @@ public class WorldChangeHiveSlotLevelEventListener implements EventListener<Worl
 
     @Override
     public void onEvent(WorldChangeEvent event) {
-        val enabled = settingsService.getBoolean(SettingsOption.SHOW_BEES_LEVEL);
+        val enabled = settingsService.getBoolean(Settings.SHOW_BEES_LEVEL);
         val isStartWorld = event.getTo().equals(WorldName.START);
 
         for (val hiveSlot : hiveSlotService.getHiveSlots().values()) {

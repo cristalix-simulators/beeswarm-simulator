@@ -10,11 +10,8 @@ import dev.matswuuu.sprukkit.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.Location;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.springframework.stereotype.Component;
-
-import java.util.Map;
 
 @Scheduler(period = 20)
 @Component
@@ -41,7 +38,7 @@ public class AreaMobSpawnTask extends BukkitRunnable {
                 if (alive && !isOnArea) {
                     new EnemyMobDieEvent<>(user, areaMob).callEvent();
                 } else if (!alive && isOnArea &&
-                        mob.getTimeCreated() < System.currentTimeMillis() - GamePlayerUtil.getRespawnTime(user, mob)) {
+                        mob.getTimeCreated() < System.currentTimeMillis() - GamePlayerUtil.getRespawnCooldown(user, mob)) {
                     areaMob.setAlive(true);
                     areaMob.setTimeCreated(current);
 

@@ -25,6 +25,7 @@ public class PlayerUseBoostItemListener {
                 var unusableItemLocalizedName = I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(unusableItem);
                 I18n.sendTranslatableMessage(user, I18N.BEESWARM_ITEM_BOOST_ITEM_PARALLEL_USAGE,
                         itemLocalizedName, unusableItemLocalizedName, unusableItemLocalizedName);
+                event.setAmount(0);
                 return;
             }
         }

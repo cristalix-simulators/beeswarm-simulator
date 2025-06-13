@@ -1,0 +1,58 @@
+package dev.matswuuu.beeswarm.element;
+
+import dev.matswuuu.beeswarm.util.RandomUtils;
+import dev.xdark.clientapi.entity.Entity;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.animation.Animation;
+import gg.cristalix.enginex.event.tick.PreTransformEvent;
+import gg.cristalix.enginex.math.V3;
+import gg.cristalix.enginex.render.context.type.WorldContext;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public class EntityDamageText extends ScalingText {
+
+    Entity entity;
+
+    public EntityDamageText(String text, Entity entity) {
+        super(text, new V3());
+        this.entity = entity;
+    }
+
+    @Override
+    public V3 getPos() {
+        val bb = entity.getEntityBoundingBox();
+        val entityHeight = bb.getMaxY() - bb.getMinY();
+        val x = entity.getX();
+        val y = entity.getY() + entityHeight * 0.7 + entityHeight;
+        val z = entity.getZ();
+        val pos = new V3(x, y, z);
+        setPos(pos);
+        return pos;
+    }
+
+    @Override
+    public void registerPreTransform() {
+        val y = RandomUtils.nextDouble(0, 0.05);
+        registerEvent(PreTransformEvent.class, event -> {
+            val player = Enginex.getPlayer().getRenderingEntity();
+            setRotation(new V3(-player.getRotationPitch(), player.getRotationYaw(), rotation.getZ()));
+
+            setOffsetY(offset.getY() + y * (double) Enginex.getPartialTicks());
+            val distance = Enginex.getGameSettings().getInterpolatedPlayerPos().clone()
+                    .add(0, player.getEyeHeight(), 0).distance(getPos());
+            setScale(distance * 0.05 * animationScale);
+        });
+    }
+
+    @Override
+    public void playAnimation() {
+        animationScale = 1;
+        Animation.play(this, "scale", RandomUtils.nextDouble(0.4, 1.2), (element, progress) ->
+                animationScale = 1 - progress + 0.5
+        ).onComplete(WorldContext::remove);
+    }
+
+}

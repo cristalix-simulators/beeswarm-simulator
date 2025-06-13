@@ -30,33 +30,7 @@ import java.util.function.Consumer;
 public class StatService implements Manager {
 
     Map<String, StatDefinition> defaultStatMap = new HashMap<>();
-    Multimap<String, Consumer<Float>> subscribers = HashMultimap.create();
     DynamicElementService dynamicElementService;
-    PlayerService playerService;
-
-    private void invokeSubscribers(Map<String, Float> stats) {
-        val playerStatMap = playerService.getGamePlayer().getStatMap();
-        for (val e : stats.entrySet()) {
-            val statName = e.getKey();
-            val value = e.getValue();
-            playerStatMap.put(statName, value);
-            subscribers.get(statName).forEach(consumer -> consumer.accept(value));
-        }
-    }
-
-    @Override
-    public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel(
-                MessageChannel.STAT_UPDATE,
-                data -> invokeSubscribers(data.readMap(String.class, float.class))
-        );
-    }
-
-    @Override
-    public void registerEvents(EventManager eventManager) {
-        eventManager.registerEventHandler(ModInitializedEvent.class, event ->
-                ModTransferManager.get().send(MessageChannel.STAT_SUBSCRIBERS, subscribers.keySet()));
-    }
 
     public Stat getStat(String name, float value) {
         val statDefinition = defaultStatMap.get(name);
@@ -78,10 +52,6 @@ public class StatService implements Manager {
         }
 
         dynamicElementService.<StatScrollView>getLoadingElement(StatScrollView.ID).load(definitions);
-    }
-
-    public void subscribe(String statName, Consumer<Float> consumer) {
-        subscribers.put(statName, consumer);
     }
 
 }

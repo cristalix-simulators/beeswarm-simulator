@@ -29,11 +29,10 @@ public class LocalStatBoosterHandler extends StatBoosterHandler{
 
     @Override
     public CompletableFuture<ru.cristalix.wada.module.booster.Booster> buildBooster(Booster booster) {
-        var name = booster.getName();
         var wadaBooster = ru.cristalix.wada.module.booster.Booster.builder()
-                .iconEmoji(String.format(I18NPattern.BOOSTER_EMOJI_PATTERN, name))
+                .iconEmoji(booster.getEmoji())
                 .textBoost((int) (booster.getValue() * 100) + "%")
-                .dependDescription(String.format(I18NPattern.BOOSTER_DESCRIPTION_PATTERN, name))
+                .dependDescription(booster.getDescription())
                 .startMillis(booster.getStartTime())
                 .endMillis(booster.getEndTime())
                 .color(Color.getByName(booster.getType().getColor()))
