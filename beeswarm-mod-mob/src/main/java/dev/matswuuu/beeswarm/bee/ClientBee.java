@@ -98,7 +98,7 @@ public class ClientBee extends AbstractArmorStandEntity<ClientBee>
     }
 
     @Override
-    public void restore() {
+    public void restore(String worldName) {
         create();
     }
 

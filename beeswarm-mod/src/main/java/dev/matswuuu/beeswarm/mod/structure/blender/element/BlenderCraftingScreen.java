@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
-import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
+import dev.matswuuu.beeswarm.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.util.TimeFormatter;
 import dev.matswuuu.beeswarm.util.Humanizer;
 import dev.matswuuu.beeswarm.util.TimeUtil;

@@ -17,8 +17,6 @@ import java.util.*;
 @RequiredArgsConstructor
 public class BeeService implements Manager {
 
-    public static final List<Integer> POLLEN_ID = Arrays.asList(38, 3154);
-
     Map<String, BeeData> beeDataMap = new LinkedHashMap<>();
     List<ClientBee> bees = new ArrayList<>(Collections.nCopies(50, null));
 

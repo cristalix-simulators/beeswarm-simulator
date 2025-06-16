@@ -30,7 +30,7 @@ public class SprinklerExecutorTask {
     @BukkitSync
     @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void tick() {
-        for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
+        for (var user : gamePlayerService.<User>getOnlineGamePlayers()) {
             var sprinkler = (Sprinkler) user.getEquipment().get(Equipment.SPRINKLER);
             var userStatName = user.getStatMap();
             if (sprinkler == null || tick % userStatName.getValue(StatName.SPRINKLER_RATE) != 0) continue;

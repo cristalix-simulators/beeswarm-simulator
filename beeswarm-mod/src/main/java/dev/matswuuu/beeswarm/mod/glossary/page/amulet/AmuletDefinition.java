@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
 import dev.xdark.clientapi.item.Item;
 import dev.xdark.clientapi.item.ItemStack;
+import dev.xdark.clientapi.item.Items;
 import lombok.Value;
 import lombok.var;
 import gg.cristalix.enginex.Enginex;
@@ -19,7 +20,7 @@ public class AmuletDefinition {
     List<Buff> buffs;
 
     public ItemStack getItemStack() {
-        return ItemBuilder.builder(Item.of(337))
+        return ItemBuilder.builder(Items.CLAY_BALL)
                 .tagInfo("beeswarm", name)
                 .get();
     }

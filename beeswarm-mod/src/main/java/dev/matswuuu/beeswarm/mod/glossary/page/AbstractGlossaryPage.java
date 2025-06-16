@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.glossary.page;
 
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.mod.utils.Palette2;
+import dev.matswuuu.beeswarm.util.Palette2;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;

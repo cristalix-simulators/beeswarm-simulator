@@ -48,7 +48,7 @@ public class UserStatsUpdater implements Runnable, Listener {
 
     @Override
     public void run() {
-        for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
+        for (var user : gamePlayerService.<User>getOnlineGamePlayers()) {
             var statMap = user.getStatMap();
 
             user.getPlayer().setWalkSpeed(user.getWalkSpeed());

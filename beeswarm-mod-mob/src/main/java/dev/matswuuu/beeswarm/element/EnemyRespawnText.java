@@ -28,7 +28,6 @@ public class EnemyRespawnText extends WorldRotatableElement {
 
     public EnemyRespawnText(String mobId, String world, long respawnTime) {
         super();
-
         this.mobId = mobId;
         this.world = world;
         this.respawnTime = respawnTime;

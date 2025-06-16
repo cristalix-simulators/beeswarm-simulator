@@ -2,11 +2,11 @@ package dev.matswuuu.beeswarm.mod.glossary.page.amulet.element;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.mod.element.carved.button.OutlineButton;
+import dev.matswuuu.beeswarm.OutlineButton;
 import dev.matswuuu.beeswarm.mod.glossary.page.AbstractGlossaryPage;
 import dev.matswuuu.beeswarm.mod.glossary.page.CharacteristicLayout;
 import dev.matswuuu.beeswarm.mod.glossary.page.amulet.AmuletDefinition;
-import dev.matswuuu.beeswarm.mod.utils.Palette2;
+import dev.matswuuu.beeswarm.util.Palette2;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;

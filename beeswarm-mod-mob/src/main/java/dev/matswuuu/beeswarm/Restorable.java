@@ -2,6 +2,6 @@ package dev.matswuuu.beeswarm;
 
 public interface Restorable {
 
-    void restore();
+    void restore(String worldName);
 
 }

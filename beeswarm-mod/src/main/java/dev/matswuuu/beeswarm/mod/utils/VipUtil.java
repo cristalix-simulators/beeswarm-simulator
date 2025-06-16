@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod.utils;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.player.PlayerService;
+import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import gg.cristalix.enginex.util.TextUtil;
 import lombok.experimental.UtilityClass;
@@ -15,8 +16,13 @@ public class VipUtil {
 
     public static final String VIP = "§r\uE36A";
 
+    public long getVipUntil() {
+        val gamePlayer = BeanInjector.getInstance().get(PlayerService.class).getGamePlayer();
+        return gamePlayer.getVipUntil();
+    }
+
     public boolean isVip() {
-        return BeanInjector.getInstance().get(PlayerService.class).getGamePlayer().isVip();
+        return getVipUntil() > TimeUtil.millis();
     }
 
     public <T> T get(T ifVip, T ifNotVip) {

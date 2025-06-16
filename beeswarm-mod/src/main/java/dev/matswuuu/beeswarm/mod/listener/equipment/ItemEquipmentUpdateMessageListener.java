@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.listener.equipment;
 
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.data.item.equipment.EquipmentItem;
-import dev.matswuuu.beeswarm.mod.screen.inventory.profile.PlayerProfileElement;
+import dev.matswuuu.beeswarm.mod.inventory.profile.PlayerProfileElement;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;

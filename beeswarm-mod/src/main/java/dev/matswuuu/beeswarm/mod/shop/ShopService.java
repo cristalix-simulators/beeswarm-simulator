@@ -1,0 +1,92 @@
+package dev.matswuuu.beeswarm.mod.shop;
+
+import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.mod.event.screen.shop.BuyItemEvent;
+import dev.matswuuu.beeswarm.mod.event.screen.shop.OpenItemEvent;
+import dev.matswuuu.beeswarm.mod.service.hud.bar.TopBarService;
+import dev.matswuuu.beeswarm.mod.service.item.ItemService;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
+import dev.matswuuu.sprukkit.mod.event.EventManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.mod.module.Manager;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class ShopService implements Manager {
+
+    Map<String, AbstractShop> shops = new HashMap<>();
+    ItemService itemService;
+    TopBarService topBarService;
+
+    @Override
+    public void registerEvents(EventManager eventManager) {
+        eventManager.registerEventHandler(BuyItemEvent.class, event -> {
+            val itemName = event.getItemName();
+            shops.values().stream()
+                    .filter(v -> v.hasItem(itemName))
+                    .findFirst()
+                    .ifPresent(shop -> ModTransferManager.get().send(
+                            MessageChannel.SHOP_BUY, shop.getName(), itemName, event.getAmount()));
+        });
+    }
+
+    @Override
+    public void registerChannels(ModTransferManager modTransferManager) {
+        modTransferManager.registerChannel(
+                MessageChannel.SHOP_UPDATE_ITEM,
+                this::updateItem
+        );
+    }
+
+    private void updateItem(AdvancedByteBuf data) {
+        val shop = shops.get(data.readString());
+        val itemName = data.readString();
+        val item = shop.getItem(itemName);
+        item.setLimitReached(data.readBoolean());
+        item.setCanEquip(data.readBoolean());
+        if (data.isReadable()) item.setHoneyPrice(data.readLong());
+
+        new OpenItemEvent<>(shop, itemName).call();
+    }
+
+    public void addShop(AbstractShop shop) {
+        shops.put(shop.getName(), shop);
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T extends AbstractShop> T getShop(String shopName) {
+        return (T) shops.get(shopName);
+    }
+
+    public boolean hasShop(String shopName) {
+        return shops.containsKey(shopName);
+    }
+
+    public void updatePurchaseStatus(AbstractItemElement item) {
+        val itemPrice = item.getItemPrice();
+        val userItems = itemService.getItemMap();
+        val missingItems = itemPrice.entrySet().stream()
+                .filter(e -> {
+                    val itemName = e.getKey();
+                    return !userItems.containsKey(itemName) ||
+                            userItems.get(itemName).getAmount() < e.getValue();
+                })
+                .map(Map.Entry::getKey)
+                .collect(Collectors.toSet());
+
+        val isEnoughHoney = topBarService.getHoney() >= item.getHoneyPrice();
+        item.setCanPurchase(missingItems, isEnoughHoney);
+    }
+
+}

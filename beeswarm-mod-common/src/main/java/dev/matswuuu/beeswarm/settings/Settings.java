@@ -49,7 +49,11 @@ public class Settings {
         );
         return (int) Math.ceil(multipliers.get(index) * allParticles);
     }
-    
+
+    public int getSettingsType(Class<? extends JsonElement> type) {
+        return TYPES.get(type);
+    }
+
     public Class<? extends JsonElement> getSettingJson(int type) {
         for (val e : TYPES.entrySet()) {
             if (e.getValue() == type) return e.getKey();

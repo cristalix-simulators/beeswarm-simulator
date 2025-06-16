@@ -59,3 +59,53 @@ sprukkit:
           skin: "https://webdata.c7x.dev/textures/skin/cfd1efb9-db1b-11eb-acca-1cb72caa35fd"
           lookAtPlayer: true
 
+        - key: "xreez1k_"
+          pointLocation: "xreez1k_-ch"
+          name: "xReez1k_"
+          skin: "https://webdata.c7x.dev/textures/skin/c0c176fa-0600-11eb-acca-1cb72caa35fd"
+          lookAtPlayer: true
+        - key: "HedRed228"
+          pointLocation: "hedred228-ch"
+          name: "HedRed228"
+          skin: "https://webdata.c7x.dev/textures/skin/8ae1e143-e8dd-11e8-8374-1cb72caa35fd"
+          lookAtPlayer: true
+        - key: "ShadowTimeHD"
+          pointLocation: "shadowtimehd-ch"
+          name: "ShadowTimeHD"
+          skin: "https://webdata.c7x.dev/textures/skin/275ff042-4cec-11eb-acca-1cb72caa35fd"
+          lookAtPlayer: true
+        - key: "1234ivan123"
+          pointLocation: "1234ivan123-ch"
+          name: "1234ivan123"
+          skin: "https://webdata.c7x.dev/textures/skin/90b24808-9001-11eb-acca-1cb72caa35fd"
+          lookAtPlayer: true
+        - key: "vlad22323221"
+          pointLocation: "vlad22323221-ch"
+          name: "vlad22323221"
+          skin: "https://webdata.c7x.dev/textures/skin/30351ec7-2c69-11e8-b5ea-1cb72caa35fd"
+          lookAtPlayer: true
+        - key: "sv4ch"
+          pointLocation: "sv4ch-ch"
+          name: "sv4ch"
+          skin: "https://webdata.c7x.dev/textures/skin/71c55d6c-e961-11e8-8374-1cb72caa35fd"
+          lookAtPlayer: true
+        - key: "Vsevolod17"
+          pointLocation: "vsevolod17-ch"
+          name: "Vsevolod17"
+          skin: "https://webdata.c7x.dev/textures/skin/c5e9f081-04db-11e9-8374-1cb72caa35fd"
+          lookAtPlayer: true
+        - key: "xKeEpeR_"
+          pointLocation: "xkeeper_-ch"
+          name: "xKeEpeR_"
+          skin: "https://webdata.c7x.dev/textures/skin/feed452a-6dc1-11e9-8374-1cb72caa35fd"
+          lookAtPlayer: true
+        - key: "AIchemist"
+          pointLocation: "aichemist-ch"
+          name: "AIchemist"
+          skin: "https://webdata.c7x.dev/textures/skin/bce897ea-4780-11f0-b142-1cb72cb014ae"
+          lookAtPlayer: true
+        - key: "Maximerth"
+          pointLocation: "maximerth-ch"
+          name: "Maximerth"
+          skin: "https://webdata.c7x.dev/textures/skin/acbfe7c1-ce1c-11ec-bc0d-1cb72caa35fd"
+          lookAtPlayer: true

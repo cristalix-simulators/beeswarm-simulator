@@ -1,10 +1,8 @@
 package dev.matswuuu.beeswarm.mod.glossary;
 
-import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.mod.element.screen.BindGuiScreen;
+import dev.matswuuu.beeswarm.*;
 import dev.matswuuu.beeswarm.mod.glossary.page.AbstractGlossaryPage;
-import dev.matswuuu.beeswarm.mod.utils.ScreenAnimationUtil;
+import dev.matswuuu.beeswarm.util.ScreenAnimationUtil;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -38,8 +36,8 @@ public class GlossaryScreen extends BindGuiScreen<Image> {
     @NonFinal
     int currentIndex;
 
-    public GlossaryScreen(int key) {
-        super(key);
+    public GlossaryScreen() {
+        super(Bind.GLOSSARY_BIND.getKeyCode());
         if (INSTANCE != null) throw new IllegalStateException("Already initialized");
         INSTANCE = this;
 
@@ -131,6 +129,7 @@ public class GlossaryScreen extends BindGuiScreen<Image> {
 
     @Override
     public void open() {
+        this.key = Bind.GLOSSARY_BIND.getKeyCode();
         val clip = new AnimationClip<>(
                 rootElement,
                 ScreenAnimationUtil.OPEN_CLOSE_ID,

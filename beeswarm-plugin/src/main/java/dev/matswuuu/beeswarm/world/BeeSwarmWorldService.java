@@ -2,12 +2,16 @@ package dev.matswuuu.beeswarm.world;
 
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.util.WorldUtil;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import net.minecraft.server.v1_12_R1.MinecraftServer;
+import net.minecraft.server.v1_12_R1.WorldServer;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
+import org.bukkit.craftbukkit.v1_12_R1.CraftServer;
 import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Service;
@@ -25,9 +29,12 @@ public class BeeSwarmWorldService {
 
     @PostConstruct
     public void initialize() {
-        Bukkit.getWorlds().forEach(world -> {
-            ((CraftWorld) world).getHandle().fullSavingDisabled = true;
-        });
+        var craftServer = (CraftServer) Bukkit.getServer();
+        var world = craftServer.worlds.remove("world");
+        var handle = ((CraftWorld) world).getHandle();
+        MinecraftServer.SERVER.worlds.remove(handle);
+
+        Bukkit.getWorlds().forEach(w -> ((CraftWorld) w).getHandle().fullSavingDisabled = true);
     }
 
     public BeeSwarmWorld getBeeSwarmWorld(String name) {

@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.event.screen.shop;
 
-import dev.matswuuu.beeswarm.mod.screen.shop.AbstractShop;
+import dev.matswuuu.beeswarm.mod.shop.AbstractShop;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

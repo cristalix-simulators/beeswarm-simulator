@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.bytebuf.readers.screen.shop;
 
-import dev.matswuuu.beeswarm.mod.screen.shop.large.LargeShop;
-import dev.matswuuu.beeswarm.mod.screen.shop.large.PreviewShopItemElement;
+import dev.matswuuu.beeswarm.mod.shop.large.LargeShop;
+import dev.matswuuu.beeswarm.mod.shop.large.PreviewShopItemElement;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;

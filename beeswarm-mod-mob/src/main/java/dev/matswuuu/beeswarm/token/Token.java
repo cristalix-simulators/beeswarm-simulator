@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.token;
 
 import dev.matswuuu.beeswarm.settings.Settings;
-import dev.matswuuu.beeswarm.settings.SettingsService;
+import dev.matswuuu.beeswarm.settings.SettingsServiceImpl;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.xdark.clientapi.entity.EntityPlayer;
 import lombok.*;
@@ -65,7 +65,7 @@ public class Token extends WorldBedrockModel {
     }
 
     public void onCollect(EntityPlayer player) {
-        val animate = BeanInjector.getInstance().get(SettingsService.class).getBoolean(Settings.ENABLE_TOKEN_COLLECT_ANIMATION);
+        val animate = BeanInjector.getInstance().get(SettingsServiceImpl.class).getBoolean(Settings.ENABLE_TOKEN_COLLECT_ANIMATION);
         if (animate) {
             setAnimation("collect");
             Animation.play(this, "collect", 1.5, (e, progress) -> {})

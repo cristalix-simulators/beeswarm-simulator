@@ -12,7 +12,7 @@ import java.util.TreeMap;
 @Component
 public class ShellAmuletHandler implements AmuletHandler {
 
-    private static final double MULTIPLIER = 1.7;
+    private static final double MULTIPLIER = 0.7;
 
     @Override
     public boolean match(Map<AmuletDefinition, Double> amulets) {
@@ -32,21 +32,21 @@ public class ShellAmuletHandler implements AmuletHandler {
         }
 
         var amulet = gamePlayer.getAmulets().get("SHELL");
-        double minProbability;
+        double maxProbability;
         if (amulet == null) {
-            minProbability = 0;
+            maxProbability = 1;
         } else {
             var amuletDefinition = m.get(amulet.getName());
-            minProbability = amulets.get(amuletDefinition);
+            maxProbability = amulets.get(amuletDefinition);
         }
 
-        var next = tree.higherKey(minProbability);
+        var next = tree.lowerKey(maxProbability);
         if (next == null) {
-            return tree.get(minProbability);
+            return tree.get(maxProbability);
         } else {
-            var maxProbability = (next - minProbability) * MULTIPLIER;
+            var minProbability = next * MULTIPLIER;
             var probability = RandomUtils.nextDouble(minProbability, maxProbability);
-            return tree.get(probability);
+            return tree.ceilingEntry(probability).getValue();
         }
     }
 

@@ -1,0 +1,24 @@
+{
+  "size": 0.1,
+  "velocityY": 0.1,
+  "velocityXCurve": {
+    "0": 0,
+    "0.5": 0.15,
+    "1": 1
+  },
+  "velocityYCurve": {
+    "0": 0,
+    "1": 1
+  },
+  "velocityZCurve": {
+    "0": 0,
+    "0.5": 0.15,
+    "1": 1
+  },
+  "lookAtPlayer": true,
+  "textureStorage": [
+    "SNOW_0",
+    "SNOW_1",
+    "SNOW_2"
+  ]
+}

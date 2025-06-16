@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.structure.blender.element;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
+import dev.matswuuu.beeswarm.mod.inventory.ItemTooltip;
 import lombok.val;
 import lombok.var;
 import gg.cristalix.enginex.Enginex;

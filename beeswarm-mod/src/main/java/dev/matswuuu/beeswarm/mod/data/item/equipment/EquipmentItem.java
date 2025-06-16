@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.data.item.equipment;
 
 import dev.matswuuu.beeswarm.mod.data.equipment.Equipable;
 import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
-import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
+import dev.matswuuu.beeswarm.mod.inventory.ItemTooltip;
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.Getter;

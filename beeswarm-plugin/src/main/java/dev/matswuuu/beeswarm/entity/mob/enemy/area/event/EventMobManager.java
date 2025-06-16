@@ -93,7 +93,7 @@ public class EventMobManager {
     }
 
     public int countMobHealth(Field field, int health) {
-        for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
+        for (var user : gamePlayerService.<User>getOnlineGamePlayers()) {
             var bees = user.getBees();
             var total = bees.stream()
                     .filter(Objects::nonNull)

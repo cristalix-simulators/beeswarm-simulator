@@ -13,11 +13,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 
 @Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class AmuletReader implements ByteBufReader<Amulet> {
-
-    AmuletService amuletService;
 
     @Override
     public Class<?> getType() {
@@ -26,13 +22,14 @@ public class AmuletReader implements ByteBufReader<Amulet> {
 
     @Override
     public Amulet read(ByteBufReadContext context, AdvancedByteBuf byteBuf) {
-        byteBuf.readString();
+        val amuletType = byteBuf.readString();
         val amuletName = byteBuf.readString();
         val texture = ItemBuilder.builder(Items.CLAY_BALL)
                 .tagInfo("beeswarm", amuletName)
                 .get();
 
         return Amulet.builder()
+                .type(amuletType)
                 .name(amuletName)
                 .texture(texture)
                 .build();

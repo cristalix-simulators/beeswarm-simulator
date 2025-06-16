@@ -59,6 +59,7 @@ public class EntityInfoTag extends WorldRotatableElement {
 
     @Override
     protected void registerEvents() {
+        super.registerEvents();
         registerEvent(PreTransformEvent.class, event -> updatePos());
         registerEvent(PreTickEvent.class, event -> {
             val entity = (EntityLivingBase) clientEntity.getEntity();

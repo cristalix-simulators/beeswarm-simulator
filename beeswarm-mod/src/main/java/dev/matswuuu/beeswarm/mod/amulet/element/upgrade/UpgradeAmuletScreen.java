@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.amulet.Amulet;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.element.loading.UpdatingElement;
-import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
+import dev.matswuuu.beeswarm.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.element.shop.ItemElement;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;

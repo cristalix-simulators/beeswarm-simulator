@@ -15,8 +15,7 @@ import java.util.Collection;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class StatsLoadMessageListener
-        implements MessageListener<StatDefinition> {
+public class StatsLoadMessageListener implements MessageListener<StatDefinition> {
 
     StatService statService;
 

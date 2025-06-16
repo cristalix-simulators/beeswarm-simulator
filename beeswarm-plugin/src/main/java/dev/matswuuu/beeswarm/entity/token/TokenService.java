@@ -37,7 +37,7 @@ public class TokenService {
     FieldService fieldService;
 
     private User getNearestPlayer(AbstractToken token) {
-        var gamePlayers = gamePlayerService.getOnlineGamePlayers(User.class);
+        var gamePlayers = gamePlayerService.<User>getOnlineGamePlayers();
         var tokenWorld = token.getLocation().getWorld();
         var tokenBB = token.getBoundingBox();
 

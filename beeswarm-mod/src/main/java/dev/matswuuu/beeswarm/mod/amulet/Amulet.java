@@ -4,10 +4,11 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.data.equipment.Equipable;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
-import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
+import dev.matswuuu.beeswarm.mod.inventory.ItemTooltip;
+import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
-import dev.xdark.clientapi.item.Item;
 import dev.xdark.clientapi.item.ItemStack;
+import dev.xdark.clientapi.item.Items;
 import gg.cristalix.i18n.I18n;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -17,13 +18,8 @@ import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
 import lombok.val;
 
-import java.text.SimpleDateFormat;
-import java.time.Instant;
-import java.time.ZoneId;
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
-import java.util.TimeZone;
 
 @SuperBuilder
 @Setter
@@ -53,22 +49,15 @@ public class Amulet implements Equipable {
 
     @Override
     public ItemStack getItemStack() {
-        return ItemBuilder.builder(Item.of(337))
+        return ItemBuilder.builder(Items.CLAY_BALL)
                 .tagInfo("beeswarm", name)
                 .get();
     }
 
     @Override
     public ItemTooltip getTooltip() {
-        val zone = ZoneId.of("Europe/Moscow");
-        val instant = Instant.ofEpochMilli(receivedTime).atZone(zone);
-        val date = Date.from(instant.toInstant());
-
-        val formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-        formatter.setTimeZone(TimeZone.getTimeZone(zone));
-        val formattedDate = formatter.format(date);
-
-        val description = I18n.of(I18N.BEESWARM_ELEMENT_TOOLTIP_AMULET_TIME_RECEIVED, formattedDate);
+        val description = I18n.of(I18N.BEESWARM_ELEMENT_TOOLTIP_AMULET_TIME_RECEIVED,
+                TimeUtil.getMoscowTime(receivedTime));
         return new ItemTooltip(getLocalizedName(), stats, description);
     }
 

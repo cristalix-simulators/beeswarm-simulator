@@ -26,7 +26,7 @@ public class AreaMobSpawnTask extends BukkitRunnable {
     public void run() {
         var current = System.currentTimeMillis();
 
-        for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
+        for (var user : gamePlayerService.<User>getOnlineGamePlayers()) {
             var player = user.getPlayer();
 
             for (var mob : user.getMobs()) {

@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.amulet.element.history;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.amulet.Amulet;
-import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
+import dev.matswuuu.beeswarm.AnimatedGuiScreen;
 import lombok.val;
 import lombok.var;
 import gg.cristalix.enginex.element.*;

@@ -3,14 +3,14 @@ package dev.matswuuu.beeswarm.mod.structure.blender.element;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.mod.element.slider.SliderUpdateEvent;
-import dev.matswuuu.beeswarm.mod.element.slider.TestSlider;
 import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
-import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
+import dev.matswuuu.beeswarm.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.structure.blender.data.CraftingItemData;
 import dev.matswuuu.beeswarm.mod.utils.ItemUtil;
 import dev.matswuuu.beeswarm.util.TimeFormatter;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import gg.cristalix.enginex.element.selector.Slider;
+import gg.cristalix.enginex.event.element.SliderUpdateEvent;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -46,7 +46,7 @@ public class BlenderSelectionScreen extends AnimatedGuiScreen<VerticalLayout> {
     Button increaseButton = new Button("+");
     Text minText = new Text("1");
     Text maxText = new Text();
-    TestSlider slider = new TestSlider(1, false);
+    Slider slider = new Slider(1, false);
     Text craftingTimeText = new Text();
 
     HorizontalLayout ingredientsLayout = new HorizontalLayout();
@@ -110,6 +110,8 @@ public class BlenderSelectionScreen extends AnimatedGuiScreen<VerticalLayout> {
         increaseButton.registerEvent(ButtonLeftActionEvent.class, event -> updateControls(amount + 1));
         slider.addChild(amountText, craftingTimeText);
         slider.registerEvent(SliderUpdateEvent.class, event -> {
+            if (selectedItem == null) return;
+
             val progress = event.getProgress();
             val total = ItemUtil.getTotal(itemMap, selectedItem.getIngredients());
             updateControls((long) Math.ceil(progress * total));
@@ -175,7 +177,6 @@ public class BlenderSelectionScreen extends AnimatedGuiScreen<VerticalLayout> {
         maxText.setEnabled(enabled);
         decreaseButton.setActive(enabled);
         increaseButton.setActive(enabled);
-        slider.setActive(enabled);
 
         if (enabled) {
             val total = ItemUtil.getTotal(itemMap, selectedItem.getIngredients());
@@ -183,7 +184,6 @@ public class BlenderSelectionScreen extends AnimatedGuiScreen<VerticalLayout> {
             decreaseButton.setActive(this.amount - 1 > 0);
             increaseButton.setActive(this.amount + 1 <= total);
             craftButton.setActive(total > 0);
-            slider.setActive(total > 0);
             val value = total == 0 ? 0 : (double) amount / total;
             if (slider.getValue() != value) slider.setStep(value);
 

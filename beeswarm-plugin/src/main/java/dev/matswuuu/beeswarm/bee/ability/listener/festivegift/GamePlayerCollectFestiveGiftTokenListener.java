@@ -37,7 +37,7 @@ public class GamePlayerCollectFestiveGiftTokenListener {
         player.sendMessage(component);
 
         var userName = player.getName();
-        var onlineUsers = new ArrayList<>(gamePlayerService.getOnlineGamePlayers(User.class));
+        var onlineUsers = new ArrayList<>(gamePlayerService.<User>getOnlineGamePlayers());
         Collections.shuffle(onlineUsers);
         for (int i = 0; i < token.getPlayers(); i++) {
             var u = onlineUsers.get(i);

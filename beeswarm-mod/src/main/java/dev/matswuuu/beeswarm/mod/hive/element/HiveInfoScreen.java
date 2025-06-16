@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.hive.element;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.ClientBee;
-import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
+import dev.matswuuu.beeswarm.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.glossary.GlossaryScreen;
 import dev.matswuuu.beeswarm.mod.glossary.page.bee.BeeData;
 import dev.matswuuu.beeswarm.mod.glossary.page.bee.element.BeeGlossaryPage;

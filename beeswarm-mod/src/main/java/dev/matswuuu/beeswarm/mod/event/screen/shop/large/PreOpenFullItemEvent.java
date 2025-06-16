@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.event.screen.shop.large;
 
-import dev.matswuuu.beeswarm.mod.screen.shop.large.LargeShop;
-import dev.matswuuu.beeswarm.mod.screen.shop.large.PreviewShopItemElement;
+import dev.matswuuu.beeswarm.mod.shop.large.LargeShop;
+import dev.matswuuu.beeswarm.mod.shop.large.PreviewShopItemElement;
 import dev.matswuuu.sprukkit.mod.event.AbstractEvent;
 import lombok.AccessLevel;
 import lombok.Getter;

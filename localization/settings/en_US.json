@@ -8,59 +8,74 @@
       },
       "options": {
         "enable-pollen-text": {
-          "description": "Числа с пыльцой"
+          "localized-name": "Числа с пыльцой",
+          "description": "Числа с пыльцой, которые появляются на поле"
         },
         "enable-mob-damage-text": {
-          "description": "Числа с уроном пчел"
+          "localized-name": "Числа с уроном пчел",
+          "description": "Числа с уроном, которые появляются вокруг моба при атаке"
         },
         "enable-token-collect-animation": {
-          "description": "Анимация подбора токена"
+          "localized-name": "Анимация подбора токена",
+          "description": "Если включено, то при подборе будет плавная анимация. Если выключено, то токен сразу пропадет"
         },
         "enable-open-and-close-screen-animations": {
-          "description": "Анимации открытия/закрытия всех меню"
+          "localized-name": "Анимации открытия/закрытия всех меню"
         },
         "hide-players": {
-          "description": "Скрыть игроков"
+          "localized-name": "Скрыть игроков"
         },
         "hide-amulets": {
-          "description": "Скрыть амулеты"
+          "localized-name": "Скрыть амулеты",
+          "description": "Скрытие амулетов, которые летают возле головы"
         },
         "hide-bees": {
-          "description": "Скрыть пчёл"
+          "localized-name": "Скрыть пчёл"
         },
         "enable-reward-screen": {
-          "description": "Меню наград"
+          "localized-name": "Меню наград",
+          "description": "Меню наград, которое открывается при убийстве моба и выполнении задания"
         },
         "enable-cursor-message": {
-          "description": "Уведомления о пыльце и мёде"
+          "localized-name": "Уведомления о пыльце и мёде",
+          "description": "Числа с добытой пыльцой и медом на экране"
         },
         "show-full-numbers": {
-          "description": "Полные числа"
+          "localized-name": "Полные числа",
+          "description": "Преобразует числа \"10K\", \"5M\", \"333.8B\" и т.д. в \"10,000\", \"5,000,000\", \"333,800,000,000\""
         },
         "show-bees-level": {
-          "description": "Уровни пчел"
+          "localized-name": "Уровни пчел",
+          "description": "Показывает уровни пчелы, которые написаны на сотах в улье"
         },
         "merge-chats": {
-          "description": "Объединить чаты"
+          "localized-name": "Объединить чаты",
+          "description": "Объединяет все чаты в один"
         },
         "hide-advices": {
-          "description": "Скрыть внутриигровые советы"
+          "localized-name": "Скрыть внутриигровые советы",
+          "description": "Советы, которые показываются каждые несколько минут"
         },
 
         "gumdrops-particles": {
-          "description": "Частицы липкой слизи"
+          "localized-name": "Частицы липкой слизи",
+          "description": "Частицы, которые появляются при падении липкой слизи"
         },
         "sprinkler-particles": {
-          "description": "Частицы от разбрызгивателей"
+          "localized-name": "Частицы от разбрызгивателей",
+          "description": "Частицы, которые появляются при работе разбрызгивателей"
         },
         "field-boost-particles": {
-          "description": "Частицы от бустов на полях"
+          "localized-name": "Частицы от бустов на полях",
+          "description": "Частицы, которые появляются при использовании игральных костей или волшебного порошка"
         },
         "season-particles": {
-          "description": "Сезонные частицы"
+          "localized-name": "Сезонные частицы",
+          "description": "Частицы, которые меняются с временем года: снежинки, листики и т.п."
         },
         "bomb-particles": {
-          "description": "Взрывы от бомб"
+          "localized-name": "Взрывы от бомб",
+          "description": "Частицы, которые появляются при подборе токенов бомб"
         }
       }
     }

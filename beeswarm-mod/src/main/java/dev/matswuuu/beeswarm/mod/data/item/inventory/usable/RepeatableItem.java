@@ -12,12 +12,10 @@ import lombok.experimental.SuperBuilder;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class RepeatableItem extends UsableItem {
 
+    boolean enabled;
+
     int usagePeriod;
     long nextUse;
-
-    public boolean isEnabled() {
-        return usagePeriod > 0;
-    }
 
     public void setUsagePeriod(int usagePeriod) {
         this.usagePeriod = usagePeriod;

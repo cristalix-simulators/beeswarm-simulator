@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.screen.slot;
 
 import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
-import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
+import dev.matswuuu.beeswarm.mod.inventory.ItemTooltip;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;

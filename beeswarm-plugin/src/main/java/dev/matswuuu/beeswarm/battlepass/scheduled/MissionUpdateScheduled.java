@@ -23,7 +23,7 @@ public class MissionUpdateScheduled {
     @BukkitSync
     @Scheduled(fixedRate = 15, timeUnit = TimeUnit.SECONDS)
     public void updatePlayersMissions() {
-        for (var gamePlayer : gamePlayerService.getOnlineGamePlayers(User.class)) {
+        for (var gamePlayer : gamePlayerService.<User>getOnlineGamePlayers()) {
             battlePassService.updateMissions(gamePlayer);
         }
     }

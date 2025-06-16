@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.amulet;
 
-import dev.matswuuu.beeswarm.mod.screen.inventory.profile.PlayerProfileElement;
+import dev.matswuuu.beeswarm.mod.inventory.profile.PlayerProfileElement;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;

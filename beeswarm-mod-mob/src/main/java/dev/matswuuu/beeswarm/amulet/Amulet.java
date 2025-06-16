@@ -30,10 +30,11 @@ public class Amulet extends AbstractArmorStandEntity<Amulet> implements Restorab
 
     private static final String DATE_FORMAT = "yyyy-MM-dd hh:mm:ss";
 
+    String type;
     String name;
 
     @Override
-    public void restore() {
+    public void restore(String worldName) {
         create();
     }
 

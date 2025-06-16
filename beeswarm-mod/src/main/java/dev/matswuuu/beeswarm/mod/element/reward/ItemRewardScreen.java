@@ -2,8 +2,7 @@ package dev.matswuuu.beeswarm.mod.element.reward;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.element.loading.LoadingElement;
-import dev.matswuuu.beeswarm.mod.settings.option.SettingsOption;
-import dev.matswuuu.beeswarm.mod.utils.ScreenAnimationUtil;
+import dev.matswuuu.beeswarm.util.ScreenAnimationUtil;
 import dev.matswuuu.beeswarm.settings.Settings;
 import gg.cristalix.enginex.element.Text;
 import lombok.AccessLevel;

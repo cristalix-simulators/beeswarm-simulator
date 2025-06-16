@@ -101,7 +101,7 @@ beeswarm:
           min: -0.01
           max: 0.02
         - name: CRITICAL_POWER
-          min: -0.7
+          min: -0.07
           max: 0.21
         - name: MOVE_SPEED
           min: -0.02

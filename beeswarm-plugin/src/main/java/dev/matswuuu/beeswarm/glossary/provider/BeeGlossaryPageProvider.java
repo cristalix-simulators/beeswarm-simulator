@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.glossary.provider;
 
-import dev.matswuuu.beeswarm.bee.service.BeeService;
+import dev.matswuuu.beeswarm.bee.BeeService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

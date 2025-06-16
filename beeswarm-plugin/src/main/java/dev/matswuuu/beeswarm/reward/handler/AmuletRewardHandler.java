@@ -17,10 +17,7 @@ import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
@@ -37,8 +34,12 @@ public class AmuletRewardHandler implements RewardHandler {
                 .filter(reward -> reward.getType() == RewardType.AMULET)
                 .collect(Collectors.toMap(AbstractReward::getName, AbstractReward::getProbability));
 
-        var amulet = amuletService.giveAmulet(gamePlayer, amulets);
-        return Set.of(new GivenReward(amulet.getName(), 1));
+        if (amulets.isEmpty()) {
+            return List.of();
+        } else {
+            var amulet = amuletService.giveAmulet(gamePlayer, amulets);
+            return Set.of(new GivenReward(amulet.getName(), 1));
+        }
     }
 
     @Override

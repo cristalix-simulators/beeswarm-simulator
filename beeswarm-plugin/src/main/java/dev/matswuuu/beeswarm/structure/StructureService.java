@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.structure;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
+import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.TimeFormatter;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
@@ -70,7 +71,7 @@ public class StructureService {
                     .with(TimeFormatter.TimeField.MINUTE)
                     .with(TimeFormatter.TimeField.SECOND)
                     .get();
-            I18n.sendTranslatableMessage(player, I18N.BEESWARM_STRUCTURE_COOLDOWN, timeLeft);
+            MessageUtil.sendMessage(user, I18N.BEESWARM_STRUCTURE_COOLDOWN, timeLeft);
             return;
         }
 

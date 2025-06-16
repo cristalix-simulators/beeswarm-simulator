@@ -28,10 +28,10 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.*;
 
-@Document
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@Document("${MONGO_COLLECTION}")
 @Setter
 @Getter
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class User extends GamePlayer implements Cooldownable {
 
     Map<Equipment, EquipableItem> equipment = new EnumMap<>(Equipment.class);

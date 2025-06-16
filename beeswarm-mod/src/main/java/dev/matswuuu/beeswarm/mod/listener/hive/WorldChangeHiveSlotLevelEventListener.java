@@ -1,11 +1,11 @@
 package dev.matswuuu.beeswarm.mod.listener.hive;
 
 import dev.matswuuu.beeswarm.WorldName;
+import dev.matswuuu.beeswarm.mod.settings.SettingsServiceImpl;
+import dev.matswuuu.beeswarm.settings.Settings;
 import dev.matswuuu.beeswarm.world.event.WorldChangeEvent;
 import dev.matswuuu.beeswarm.mod.hive.slot.HiveSlotService;
-import dev.matswuuu.beeswarm.mod.settings.option.SettingsService;
 
-import dev.matswuuu.beeswarm.mod.settings.option.SettingsOption;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventListener;
 import lombok.AccessLevel;
@@ -19,7 +19,7 @@ import lombok.val;
 public class WorldChangeHiveSlotLevelEventListener implements EventListener<WorldChangeEvent> {
 
     HiveSlotService hiveSlotService;
-    SettingsService settingsService;
+    SettingsServiceImpl settingsService;
 
     @Override
     public Class<WorldChangeEvent> getEventClass() {

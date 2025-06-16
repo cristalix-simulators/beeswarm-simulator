@@ -2397,6 +2397,8 @@ public final class I18N {
 
     public static final String BEESWARM_QUEST_GIVER_POLAR_BEAR_DURING = "beeswarm.quest.giver.polar-bear.during";
 
+    public static final String BEESWARM_VIP_VALID_UNTIL = "beeswarm.vip.valid-until";
+
     public static final String BEESWARM_VIP_AVAILABLE = "beeswarm.vip.available";
 
     public static final String BEESWARM_VIP_COMMAND_ONLY_VIP = "beeswarm.vip.command.only-vip";

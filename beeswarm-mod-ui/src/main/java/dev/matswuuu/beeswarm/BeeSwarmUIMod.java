@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm;
 
-public class BeeSwarmUIMod extends AbstractSprukkitMod {
+import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 
+public class BeeSwarmUIMod extends AbstractSprukkitMod {
 
 }

@@ -1,11 +1,18 @@
 package dev.matswuuu.beeswarm.util;
 
+import dev.matswuuu.beeswarm.Bind;
+import dev.matswuuu.beeswarm.settings.Settings;
+import dev.matswuuu.beeswarm.settings.SettingsService;
+import dev.matswuuu.sprukkit.mod.module.BeanInjector;
+import dev.xdark.clientapi.event.lifecycle.GameTickPre;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.util.function.TextFormatter;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 import lombok.var;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.event.tick.PreRenderEvent;
+import org.lwjgl.input.Keyboard;
 
 import java.text.DecimalFormat;
 import java.util.regex.Pattern;
@@ -17,6 +24,18 @@ public class NumberTextFormatter {
     private static final Pattern PATTERN = Pattern.compile(REGEX);
 
     public boolean keyDown;
+
+    static {
+        Enginex.registerEvent(GameTickPre.class, event -> {
+            val showFull = BeanInjector.getInstance().get(SettingsService.class)
+                    .getBoolean(Settings.SHOW_FULL_NUMBERS);
+            if (showFull) {
+                keyDown = true;
+            } else {
+                keyDown = Keyboard.isKeyDown(Bind.FULL_NUMBER_BIND.getKeyCode());
+            }
+        });
+    }
 
     public TextFormatter numberFormatter(Text text, DecimalFormat decimalFormat) {
         text.registerEvent(PreRenderEvent.class, event ->

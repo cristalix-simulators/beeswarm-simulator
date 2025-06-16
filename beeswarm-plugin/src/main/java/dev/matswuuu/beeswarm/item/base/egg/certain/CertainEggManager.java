@@ -1,9 +1,8 @@
 package dev.matswuuu.beeswarm.item.base.egg.certain;
 
 import dev.matswuuu.beeswarm.bee.data.Bee;
-import dev.matswuuu.beeswarm.bee.service.BeeService;
+import dev.matswuuu.beeswarm.bee.BeeService;
 import dev.matswuuu.beeswarm.bee.configuration.BeeType;
-import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

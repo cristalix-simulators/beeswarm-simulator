@@ -37,7 +37,7 @@ public class EnemyMobManager implements Manager {
         for (var i = 0; i < count; i++) {
             val mobId = data.readString();
             val worldName = data.readString();
-            val respawnTime = TimeUtil.millis() + data.readLong();
+            val respawnTime = data.readLong();
             val pos = data.readV3();
 
             val respawnText = new EnemyRespawnText(mobId, worldName, respawnTime);

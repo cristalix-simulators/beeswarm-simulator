@@ -34,6 +34,18 @@ sprukkit:
           humanDescription: "Яйцо медвежьей пчелы"
           price:
             1: 999
+        certain-egg-love:
+          category: "PET"
+          invoiceDescription: "love-egg"
+          humanDescription: "Яйцо любовной пчелы"
+          price:
+            1: 333
+        certain-egg-easter:
+          category: "PET"
+          invoiceDescription: "easter-egg"
+          humanDescription: "Яйцо пасхальной пчелы"
+          price:
+            1: 333
 
         vip-p7d:
           category: "SUBSCRIPTION"

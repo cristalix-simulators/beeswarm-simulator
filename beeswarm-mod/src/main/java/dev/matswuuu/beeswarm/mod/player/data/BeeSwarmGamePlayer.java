@@ -16,8 +16,4 @@ public class BeeSwarmGamePlayer {
     List<String> perks = new ArrayList<>();
     long vipUntil;
 
-    public boolean isVip() {
-        return vipUntil > System.currentTimeMillis();
-    }
-
 }

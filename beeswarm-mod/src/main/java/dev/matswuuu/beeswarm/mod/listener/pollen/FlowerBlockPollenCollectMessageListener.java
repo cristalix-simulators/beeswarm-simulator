@@ -3,7 +3,8 @@ package dev.matswuuu.beeswarm.mod.listener.pollen;
 import com.google.common.collect.Lists;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.element.text.ScalingText;
-import dev.matswuuu.beeswarm.mod.settings.option.SettingsService;
+import dev.matswuuu.beeswarm.mod.settings.SettingsServiceImpl;
+import dev.matswuuu.beeswarm.settings.Settings;
 import dev.matswuuu.beeswarm.util.RandomUtils;
 import dev.matswuuu.beeswarm.util.NumberFormatter;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -27,9 +28,7 @@ import java.util.*;
 @RequiredArgsConstructor
 public class FlowerBlockPollenCollectMessageListener implements MessageListener<AdvancedByteBuf> {
 
-    private static final String KEY = "enable-pollen-text";
-    
-    SettingsService settingsService;
+    SettingsServiceImpl settingsService;
     
     private static Color getColor(String color) {
         switch (color) {
@@ -67,7 +66,7 @@ public class FlowerBlockPollenCollectMessageListener implements MessageListener<
 
     @Override
     public void onReceived(ByteBufHandlerService context, AdvancedByteBuf object) {
-        if (!settingsService.getBoolean(KEY)) return;
+        if (!settingsService.getBoolean(Settings.ENABLE_POLLEN_TEXT)) return;
         
         val colors = getColors(object);
 

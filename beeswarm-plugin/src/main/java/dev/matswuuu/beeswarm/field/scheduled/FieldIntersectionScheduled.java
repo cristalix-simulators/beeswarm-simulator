@@ -24,21 +24,21 @@ public class FieldIntersectionScheduled {
 
     @Scheduled(fixedRate = 50)
     public void run() {
-        for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
+        for (var user : gamePlayerService.<User>getOnlineGamePlayers()) {
             var player = user.getPlayer();
-            var uuid = user.getId();
+            var playerId = user.getId();
             var playerLocation = player.getLocation();
 
             for (var field : fields.values()) {
                 var fieldPlayers = field.getPlayers();
                 var isOnArea = field.getBoundingBox().contains(playerLocation);
 
-                if (isOnArea && !fieldPlayers.contains(uuid)) {
+                if (isOnArea && !fieldPlayers.contains(playerId)) {
                     new UserIntersectFieldEvent(user, field, true).callEvent();
-                    fieldPlayers.add(uuid);
-                } else if (!isOnArea && fieldPlayers.contains(uuid)) {
+                    fieldPlayers.add(playerId);
+                } else if (!isOnArea && fieldPlayers.contains(playerId)) {
                     new UserIntersectFieldEvent(user, field, false).callEvent();
-                    fieldPlayers.remove(uuid);
+                    fieldPlayers.remove(playerId);
                 }
             }
         }

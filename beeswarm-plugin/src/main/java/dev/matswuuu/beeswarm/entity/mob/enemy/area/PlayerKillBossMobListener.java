@@ -12,11 +12,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 
 @Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class PlayerKillBossMobListener {
-
-    AmuletService amuletService;
 
     @GenericEventHandler
     public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent<AreaMob> event) {

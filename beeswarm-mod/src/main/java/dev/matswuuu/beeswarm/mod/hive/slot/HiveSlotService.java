@@ -3,11 +3,10 @@ package dev.matswuuu.beeswarm.mod.hive.slot;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.BeeService;
 import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
-import dev.matswuuu.beeswarm.mod.settings.SettingsService;
+import dev.matswuuu.beeswarm.mod.settings.SettingsServiceImpl;
 import dev.matswuuu.beeswarm.mod.screen.slot.HiveSlotScreen;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 
-import dev.matswuuu.beeswarm.mod.settings.option.SettingsOption;
 import dev.matswuuu.beeswarm.settings.Settings;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
@@ -38,7 +37,7 @@ public class HiveSlotService implements Manager {
 
     BeeService beeService;
     ItemService itemService;
-    SettingsService settingsService;
+    SettingsServiceImpl settingsService;
 
     @Override
     public void registerEvents(EventManager eventManager) {

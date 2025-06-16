@@ -1,8 +1,7 @@
 spring:
   config:
     activate:
-      on-profile: "disabled"
-#      on-profile: "dev,test,prod"
+      on-profile: "dev,test,prod"
 sprukkit:
   wada:
     npc:

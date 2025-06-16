@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.ClientBee;
 import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
-import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
+import dev.matswuuu.beeswarm.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.glossary.GlossaryScreen;
 import dev.matswuuu.beeswarm.mod.glossary.page.bee.BeeData;
 import dev.matswuuu.beeswarm.mod.glossary.page.bee.element.BeeGlossaryPage;
@@ -17,6 +17,7 @@ import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
 import dev.xdark.clientapi.item.Item;
+import dev.xdark.clientapi.item.Items;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;
 import gg.cristalix.particle.system.annotations.JsonParticleData;
@@ -109,7 +110,7 @@ public class HiveSlotScreen extends AnimatedGuiScreen<HorizontalLayout> {
     }
 
     private Container getLeftBlock(ClientBee bee, BeeData beeData) {
-        var texture = ItemBuilder.builder(Item.of(337))
+        var texture = ItemBuilder.builder(Items.CLAY_BALL)
                 .tagInfo("beeswarm", "basic-hive-slot")
                 .get();
         var beeRarity = BeeRarity.NONE;

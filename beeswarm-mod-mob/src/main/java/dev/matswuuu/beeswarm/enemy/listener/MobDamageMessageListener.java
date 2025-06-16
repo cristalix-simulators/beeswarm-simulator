@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.bee.BeeService;
 import dev.matswuuu.beeswarm.element.EntityDamageText;
-import dev.matswuuu.beeswarm.settings.SettingsService;
+import dev.matswuuu.beeswarm.settings.SettingsServiceImpl;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -25,7 +25,7 @@ public class MobDamageMessageListener implements MessageListener<AdvancedByteBuf
 
     private static final String KEY = "enable-mob-damage-text";
 
-    SettingsService settingsService;
+    SettingsServiceImpl settingsService;
     BeeService beeService;
 
     @Override

@@ -39,7 +39,7 @@ dependencies {
 
 tasks {
     bundle {
-        modName = "BeeSwarm-mob"
+        modName = "BeeSwarm-ui"
         mainClass = "dev.matswuuu.beeswarm.BeeSwarmUIMod"
         author = "matswuuu"
         asyncModLoad = true

@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.hive.listener;
 
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.bee.service.BeeService;
 import dev.matswuuu.beeswarm.hive.message.BeeFeedRequestMessage;
 import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.item.base.treat.Treat;

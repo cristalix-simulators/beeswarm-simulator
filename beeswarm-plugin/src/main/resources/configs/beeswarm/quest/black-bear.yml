@@ -1342,12 +1342,12 @@ beeswarm:
             possibleRequirements:
               - COLLECT_ANY_POLLEN
               - COLLECT_ANY_POLLEN_FROM_FIELD
-        78:
-          reward:
-            - name: "micro-converter"
-              type: "ITEM"
-              min: 2
-              max: 2
-          possibleRequirements:
-            - COLLECT_ANY_POLLEN
-            - COLLECT_ANY_POLLEN_FROM_FIELD
+          78:
+            reward:
+              - name: "micro-converter"
+                type: "ITEM"
+                min: 2
+                max: 2
+            possibleRequirements:
+              - COLLECT_ANY_POLLEN
+              - COLLECT_ANY_POLLEN_FROM_FIELD

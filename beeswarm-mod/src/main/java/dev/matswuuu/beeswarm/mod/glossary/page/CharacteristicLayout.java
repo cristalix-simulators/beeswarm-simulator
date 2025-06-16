@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.glossary.page;
 
-import dev.matswuuu.beeswarm.mod.utils.Palette2;
+import dev.matswuuu.beeswarm.util.Palette2;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;

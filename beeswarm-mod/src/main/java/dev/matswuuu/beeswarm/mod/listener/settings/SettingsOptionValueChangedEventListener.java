@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.listener.settings;
 
 import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
 
-import dev.matswuuu.beeswarm.mod.settings.SettingsService;
+import dev.matswuuu.beeswarm.mod.settings.SettingsServiceImpl;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventListener;
 import lombok.AccessLevel;
@@ -16,7 +16,7 @@ import lombok.val;
 @SuppressWarnings("rawtypes")
 public class SettingsOptionValueChangedEventListener implements EventListener<SettingsOptionValueChangedEvent> {
 
-    SettingsService settingsService;
+    SettingsServiceImpl settingsService;
 
     @Override
     public Class<SettingsOptionValueChangedEvent> getEventClass() {

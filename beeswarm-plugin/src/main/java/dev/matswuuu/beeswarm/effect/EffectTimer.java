@@ -20,7 +20,7 @@ public class EffectTimer extends BukkitRunnable {
 
     @Override
     public void run() {
-        for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
+        for (var user : gamePlayerService.<User>getOnlineGamePlayers()) {
             for (var effect : user.getEffects().values()) {
                 if (effect.isEnded()) new EffectEndEvent<>(user, effect).callEvent();
             }

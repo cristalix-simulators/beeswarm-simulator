@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.data.equipment;
 
-import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
+import dev.matswuuu.beeswarm.mod.inventory.ItemTooltip;
 import dev.xdark.clientapi.item.ItemStack;
 
 public interface Equipable {

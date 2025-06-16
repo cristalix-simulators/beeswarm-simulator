@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.EntityDieEvent;
 import dev.matswuuu.beeswarm.event.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.settings.Settings;
-import dev.matswuuu.beeswarm.settings.SettingsService;
+import dev.matswuuu.beeswarm.settings.SettingsServiceImpl;
 import dev.matswuuu.beeswarm.util.RandomUtils;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
@@ -36,7 +36,7 @@ public class GumdropManager implements Manager {
 
     final List<Integer> ids = Arrays.asList(2, 5, 10);
 
-    final SettingsService settingsService;
+    final SettingsServiceImpl settingsService;
 
     @JsonParticleData("/particles/gumdrop.json")
     @NonFinal

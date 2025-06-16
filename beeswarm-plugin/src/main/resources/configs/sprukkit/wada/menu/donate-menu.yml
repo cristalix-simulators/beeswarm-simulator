@@ -83,12 +83,40 @@ sprukkit:
                     type: "dropDown"
                     amounts:
                       - 1
+#                - key: "certain-egg-love"
+#                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/item/egg/certain-egg-love.png"
+#                  name: "beeswarm.item.certain-egg-love.localized-name"
+#                  description: "beeswarm.donate.menu.item.love-bee-egg.description"
+#                  discount: "${sprukkit.global-discount:0}"
+#                  price:
+#                    type: "dynamic"
+#                    price:
+#                      donate:
+#                        1: "${sprukkit.core.donate.items.certain-egg-love.price.1}"
+#                  amount:
+#                    type: "dropDown"
+#                    amounts:
+#                      - 1
+#                - key: "certain-egg-easter"
+#                  image: "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/item/egg/certain-egg-easter.png"
+#                  name: "beeswarm.item.certain-egg-easter.localized-name"
+#                  description: "beeswarm.donate.menu.item.easter-bee-egg.description"
+#                  discount: "${sprukkit.global-discount:0}"
+#                  price:
+#                    type: "dynamic"
+#                    price:
+#                      donate:
+#                        1: "${sprukkit.core.donate.items.certain-egg-easter.price.1}"
+#                  amount:
+#                    type: "dropDown"
+#                    amounts:
+#                      - 1
             - name: "beeswarm.donate.menu.category.vip.localized-name"
               items:
                 - key: "vip-p7d"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/donate/vip.png"
                   name: "beeswarm.donate.menu.item.vip-7d.localized-name"
-                  description: "beeswarm.donate.menu.item.vip-7d.description"
+                  description: "beeswarm.item.vip.description"
                   discount: "${sprukkit.global-discount:0}"
                   price:
                     type: "dynamic"
@@ -102,7 +130,7 @@ sprukkit:
                 - key: "vip-p30d"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/donate/vip.png"
                   name: "beeswarm.donate.menu.item.vip-30d.localized-name"
-                  description: "beeswarm.donate.menu.item.vip-7d.description"
+                  description: "beeswarm.item.vip.description"
                   discount: "${sprukkit.global-discount:0}"
                   price:
                     type: "dynamic"
@@ -116,7 +144,7 @@ sprukkit:
                 - key: "vip-p90d"
                   image: "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/donate/vip.png"
                   name: "beeswarm.donate.menu.item.vip-90d.localized-name"
-                  description: "beeswarm.donate.menu.item.vip-7d.description"
+                  description: "beeswarm.item.vip.description"
                   discount: "${sprukkit.global-discount:0}"
                   price:
                     type: "dynamic"

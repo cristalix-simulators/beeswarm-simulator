@@ -13,6 +13,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 
+import java.util.Map;
+
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -49,15 +51,15 @@ public class AmuletShopManager {
         event.setCancelled(true);
 
         var user = event.getGamePlayer();
-
-        var itemData = event.getShop().getItem(event.getItemName());
+        var amuletName = event.getItemName();
+        var itemData = event.getShop().getItem(amuletName);
         if (!shopService.validateLimitNotReached(user, itemData)) return;
         if (!shopService.validateEnoughHoney(user, itemData, 1)) return;
         if (!shopService.validateEnoughItems(user, itemData, 1)) return;
 
         user.setHoney(user.getHoney() - (double) (itemData.getHoneyPrice()));
         userRepository.changeItemAmount(user, itemData.getItemPrice(), -1);
-        amuletService.giveAmulet(user, event.getItemName());
+        amuletService.giveAmulet(user, Map.of(amuletName, 1D));
     }
 
 }
