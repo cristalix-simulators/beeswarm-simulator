@@ -79,9 +79,6 @@ public class AmuletUpgradeService {
                 .level(amuletLevel + 1)
                 .build();
 
-        var stats = newAmulet.getStats();
-        stats.replaceAll((_, value) -> value * 1.15F);
-
         I18n.sendTranslatableMessage(
                 gamePlayer,
                 I18N.BEESWARM_CHAT_AMULET_UPGRADE_AMULET_UPGRADED,

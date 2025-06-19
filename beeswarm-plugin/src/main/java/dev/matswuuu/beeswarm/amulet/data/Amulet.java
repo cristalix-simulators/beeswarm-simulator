@@ -8,6 +8,7 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Material;
 
+import java.util.HashMap;
 import java.util.Map;
 
 @Builder(toBuilder = true)
@@ -35,6 +36,13 @@ public class Amulet implements Equipable, Stative {
 
     @Override
     public Map<String, Float> getStats() {
+        var upgradedStats = new HashMap<>(stats);
+        var multiplier = Math.max(1, Math.pow(1.15F, level - 1));
+        upgradedStats.replaceAll((_, value) -> (float) (value * multiplier));
+        return upgradedStats;
+    }
+
+    public Map<String, Float> getOriginalStats() {
         return stats;
     }
 

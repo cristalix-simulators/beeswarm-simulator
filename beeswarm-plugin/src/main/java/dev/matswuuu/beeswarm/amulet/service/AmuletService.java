@@ -23,10 +23,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Service;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 @EnableConfigurationProperties(AmuletProperties.class)
@@ -89,7 +86,7 @@ public class AmuletService {
                 amuletMap.addLastAmulet(oldAmulet);
             }
 
-            new StativeUnequippedEvent(gamePlayer, oldAmulet).callEvent();
+            new StativeUnequippedEvent<>(gamePlayer, oldAmulet).callEvent();
         }
 
         new StativeEquippedEvent<>(gamePlayer, amulet).callEvent();
@@ -138,6 +135,32 @@ public class AmuletService {
         if (amulet != null) {
             unconfirmedCache.invalidate(playerId);
             gamePlayer.getAmulets().addLastAmulet(amulet);
+        }
+    }
+
+    private Map<String, AmuletDefinition.Buff> getStatsRangeMap(AmuletDefinition definition) {
+        var buffs = new ArrayList<AmuletDefinition.Buff>(){{
+            addAll(definition.getGuaranteedBuffs());
+            addAll(definition.getPossibleBuffs());
+        }};
+
+        var minStats = new HashMap<String, AmuletDefinition.Buff>();
+        for (var buff : buffs) {
+            minStats.put(buff.name(), buff);
+        }
+        return minStats;
+    }
+
+    public void normalizeAmulets(User gamePlayer) {
+        var amulets = gamePlayer.getAmulets().values();
+        for (var amulet : amulets) {
+            var definition = getAmuletDefinition(amulet.getName());
+            var rangeMap = getStatsRangeMap(definition);
+            amulet.getOriginalStats().replaceAll((k, v) -> {
+                var buff = rangeMap.get(k);
+                if (buff == null) return v; // In case with moon amulet (CAPACITY)
+                return Math.max(buff.min(), Math.min(buff.max(), v));
+            });
         }
     }
 
