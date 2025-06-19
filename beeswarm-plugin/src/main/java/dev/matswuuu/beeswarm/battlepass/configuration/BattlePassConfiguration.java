@@ -25,6 +25,7 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.format.annotation.DateTimeFormat;
 import ru.cristalix.wada.util.Color;
 
+import java.time.Instant;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
@@ -65,7 +66,7 @@ public class BattlePassConfiguration {
 
     @Primary
     @Bean
-    public BattlePassSettings battlePassSettings(DonateService donateService) {
+    public BattlePassSettings battlePassSettings() {
         var levels = new ArrayList<BattlePassLevel>();
         for (var levelProperties : this.levels) {
             var level = new BattlePassLevel()

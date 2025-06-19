@@ -29,7 +29,7 @@ public class DefaultAmuletStatHandler implements AmuletStatHandler {
         var map = new HashMap<String, Float>();
         for (int i = 0; i < amount; i++) {
             var buff = buffs.get(i);
-            var min = negativeCount >= total * 0.35 ? 0 : buff.min();
+            var min = negativeCount >= total * 0.35 ? Math.max(0, buff.min()) : buff.min();
             var max = buff.max();
             var value = min >= max ?
                     max :

@@ -62,7 +62,6 @@ public class BattlePassService {
 
     public void updateMissions(User gamePlayer) {
         var battlePassData = gamePlayer.getBattlePassData();
-
         var periods = battlePassData.getMissionPeriods().stream()
                 .map(period -> {
                     var periodData = (BattlePassMissionPeriodData) period;

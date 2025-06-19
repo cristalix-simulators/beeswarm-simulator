@@ -25,8 +25,6 @@ public class GamePlayerInitializeConstantBeeEventListener
     @Async("taskExecutor")
     @Override
     public void onEvent(GamePlayerInitializeEvent<User> event) {
-        System.out.println(Thread.currentThread());
-
         var gamePlayer = event.getGamePlayer();
         var playerId = gamePlayer.getId();
         var purchasedItems = gamePlayer.getPurchasedDonateItems();

@@ -49,7 +49,8 @@ public class EntityService implements Manager {
             val world = entity.getLocation().getWorld();
 
             if (entity instanceof Restorable) {
-                ((Restorable) entity).restore();
+                val currentWorld = worldService.getWorldName();
+                ((Restorable) entity).restore(currentWorld);
             } else if (!event.getTo().equals(world)) {
                 removeEntity(entity);
             }
