@@ -139,14 +139,11 @@ public class AmuletService {
     }
 
     private Map<String, AmuletDefinition.Buff> getStatsRangeMap(AmuletDefinition definition) {
-        var buffs = new ArrayList<AmuletDefinition.Buff>(){{
-            addAll(definition.getGuaranteedBuffs());
-            addAll(definition.getPossibleBuffs());
-        }};
+        var buffs = definition.getBuffs();
 
         var minStats = new HashMap<String, AmuletDefinition.Buff>();
         for (var buff : buffs) {
-            minStats.put(buff.name(), buff);
+            minStats.put(buff.getName(), buff);
         }
         return minStats;
     }
@@ -159,7 +156,7 @@ public class AmuletService {
             amulet.getOriginalStats().replaceAll((k, v) -> {
                 var buff = rangeMap.get(k);
                 if (buff == null) return v; // In case with moon amulet (CAPACITY)
-                return Math.max(buff.min(), Math.min(buff.max(), v));
+                return Math.max(buff.getMin(), Math.min(buff.getMax(), v));
             });
         }
     }

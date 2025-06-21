@@ -28,7 +28,7 @@ public class EnemyMobService {
         var mobId = mob.getOriginalName();
         var spawnLocation = getSpawnLocation(mob);
         var gameWorld = gameWorldService.getGameWorld(spawnLocation.getWorld());
-        var respawnCooldown = mob.getTimeCreated() + GamePlayerUtil.getRespawnCooldown(gamePlayer, mob);
+        var respawnCooldown = mob.getDeathTime() + GamePlayerUtil.getRespawnCooldown(gamePlayer, mob);
 
         ModTransferManager.get().sendBulk(MessageChannel.MOB_INFO_UPDATE, gamePlayer,
             mobId,

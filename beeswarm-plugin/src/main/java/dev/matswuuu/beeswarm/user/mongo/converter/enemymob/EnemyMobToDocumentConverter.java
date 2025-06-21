@@ -15,7 +15,7 @@ public class EnemyMobToDocumentConverter implements Converter<EnemyMob, Document
     public Document convert(@NotNull EnemyMob source) {
         var document = new Document();
         document.put("name", source.getOriginalName());
-        document.put("timeCreated", source.getTimeCreated());
+        document.put("deathTime", source.getDeathTime());
         if (source.isSaveHealth()) document.put("health", source.getHealth());
         return document;
     }

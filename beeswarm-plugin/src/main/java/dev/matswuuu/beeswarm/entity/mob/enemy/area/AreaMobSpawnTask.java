@@ -24,8 +24,6 @@ public class AreaMobSpawnTask extends BukkitRunnable {
 
     @Override
     public void run() {
-        var current = System.currentTimeMillis();
-
         for (var user : gamePlayerService.<User>getOnlineGamePlayers()) {
             var player = user.getPlayer();
 
@@ -38,9 +36,8 @@ public class AreaMobSpawnTask extends BukkitRunnable {
                 if (alive && !isOnArea) {
                     new EnemyMobDieEvent<>(user, areaMob).callEvent();
                 } else if (!alive && isOnArea &&
-                        mob.getTimeCreated() < System.currentTimeMillis() - GamePlayerUtil.getRespawnCooldown(user, mob)) {
+                        mob.getDeathTime() < System.currentTimeMillis() - GamePlayerUtil.getRespawnCooldown(user, mob)) {
                     areaMob.setAlive(true);
-                    areaMob.setTimeCreated(current);
 
                     var spawnLocation = enemyMobService.getSpawnLocation(mob);
                     new EnemyMobSpawnEvent<>(user, areaMob, spawnLocation).callEvent();

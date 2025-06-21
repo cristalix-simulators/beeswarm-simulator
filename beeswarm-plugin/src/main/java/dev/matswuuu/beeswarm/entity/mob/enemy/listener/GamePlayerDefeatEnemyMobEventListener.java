@@ -2,15 +2,12 @@ package dev.matswuuu.beeswarm.entity.mob.enemy.listener;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.entity.mob.EnemyMobService;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.reward.RewardService;
-import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -31,6 +28,8 @@ public class GamePlayerDefeatEnemyMobEventListener {
     public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent<?> event) {
         var gamePlayer = event.getGamePlayer();
         var mob = event.getMob();
+        mob.setAlive(false);
+        mob.setDeathTime(System.currentTimeMillis());
 
         rewardService.reward(gamePlayer,
                 I18n.of(I18N.BEESWARM_CHAT_REWARD_MOB_DEFEAT, I18NPattern.MOB_GENITIVE_PATTERN.formatted(mob.getName())),

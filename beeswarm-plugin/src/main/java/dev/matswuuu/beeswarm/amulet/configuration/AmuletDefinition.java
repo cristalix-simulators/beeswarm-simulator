@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.utils.Range;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AccessLevel;
 import lombok.Builder;
+import lombok.Data;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.springframework.validation.annotation.Validated;
@@ -20,25 +21,24 @@ public class AmuletDefinition {
     String type;
     @NotBlank
     String name;
-    List<Buff> guaranteedBuffs;
-    List<Buff> possibleBuffs;
+    List<Buff> buffs;
     Range stardustAmount;
     int buffsAmount;
     List<Map<String, Long>> upgradeItems;
 
-    public double getBuffsAmount() {
-        return buffsAmount == 0 ? Math.ceil(possibleBuffs.size() / 2D) : buffsAmount;
+    public int getBuffsAmount() {
+        return buffsAmount == 0 ? (int) Math.ceil(buffs.size() / 2D) : buffsAmount;
     }
 
-    public List<Buff> getGuaranteedBuffs() {
-        return guaranteedBuffs == null ? List.of() : guaranteedBuffs;
-    }
+    @FieldDefaults(level = AccessLevel.PRIVATE)
+    @Data
+    public static class Buff {
 
-    public List<Buff> getPossibleBuffs() {
-        return possibleBuffs == null ? List.of() : possibleBuffs;
-    }
+        String name;
+        float min;
+        float max;
+        double probability;
 
-    public record Buff(String name, float min, float max) {
     }
 
 }

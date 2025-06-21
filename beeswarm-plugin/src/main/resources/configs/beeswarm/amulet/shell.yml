@@ -2,11 +2,11 @@ beeswarm:
   amulet:
     - name: bronze-shell-amulet
       type: SHELL
-      possibleBuffsAmount: 2
+      buffsAmount: 2
       stardustAmount:
         min: 10
         max: 15
-      possibleBuffs:
+      buffs:
         - name: GOO
           min: -0.01
           max: 0.02
@@ -46,11 +46,11 @@ beeswarm:
 
     - name: silver-shell-amulet
       type: SHELL
-      possibleBuffsAmount: 2
+      buffsAmount: 2
       stardustAmount:
         min: 20
         max: 28
-      possibleBuffs:
+      buffs:
         - name: GOO
           min: -0.01
           max: 0.03
@@ -90,11 +90,11 @@ beeswarm:
 
     - name: gold-shell-amulet
       type: SHELL
-      possibleBuffsAmount: 3
+      buffsAmount: 3
       stardustAmount:
         min: 30
         max: 37
-      possibleBuffs:
+      buffs:
         - name: GOO
           min: -0.05
           max: 0.08
@@ -134,11 +134,11 @@ beeswarm:
 
     - name: diamond-shell-amulet
       type: SHELL
-      possibleBuffsAmount: 3
+      buffsAmount: 3
       stardustAmount:
         min: 38
         max: 47
-      possibleBuffs:
+      buffs:
         - name: GOO
           min: -0.08
           max: 0.1
@@ -179,11 +179,11 @@ beeswarm:
 
     - name: emerald-shell-amulet
       type: SHELL
-      possibleBuffsAmount: 4
+      buffsAmount: 4
       stardustAmount:
         min: 48
         max: 56
-      possibleBuffs:
+      buffs:
         - name: GOO
           min: -0.11
           max: 0.15

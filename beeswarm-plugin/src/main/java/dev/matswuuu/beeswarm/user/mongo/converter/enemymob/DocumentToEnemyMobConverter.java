@@ -30,7 +30,7 @@ public class DocumentToEnemyMobConverter implements Converter<Document, EnemyMob
         var name = source.getString("name");
         var entry = jsonEnemyMobs.get(name);
         var mob = (EnemyMob) objectMapper.readValue(entry.getValue().toString(), entry.getKey());
-        mob.setTimeCreated(source.getLong("timeCreated"));
+        mob.setDeathTime(source.get("deathTime", 0L));
         if (mob.isSaveHealth()) mob.setHealth(source.getInteger("health"));
         return mob;
     }

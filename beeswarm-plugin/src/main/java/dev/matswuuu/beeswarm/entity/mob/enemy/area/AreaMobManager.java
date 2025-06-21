@@ -30,9 +30,4 @@ public class AreaMobManager {
         event.getMob().restore();
     }
 
-    @GenericEventHandler
-    public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent<AreaMob> event) {
-        event.getMob().setAlive(false);
-    }
-
 }

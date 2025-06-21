@@ -38,7 +38,7 @@ public abstract class EnemyMob extends AbstractMob<EntityEnemyMob> {
     @NonFinal
     int health;
     @NonFinal
-    long timeCreated;
+    long deathTime;
     @NonFinal
     boolean alive;
 
@@ -76,7 +76,7 @@ public abstract class EnemyMob extends AbstractMob<EntityEnemyMob> {
     }
 
     public void restore() {
-        timeCreated = 0;
+        deathTime = 0;
         alive = false;
         if (!saveHealth) health = maxHealth;
     }

@@ -75,7 +75,7 @@ public class AmuletUpgradeService {
         playerService.addItems(gamePlayer, upgradeItems, -1);
 
         var newAmulet = amulet.toBuilder()
-                .stats(new HashMap<>(amulet.getStats()))
+                .stats(new HashMap<>(amulet.getOriginalStats()))
                 .level(amuletLevel + 1)
                 .build();
 

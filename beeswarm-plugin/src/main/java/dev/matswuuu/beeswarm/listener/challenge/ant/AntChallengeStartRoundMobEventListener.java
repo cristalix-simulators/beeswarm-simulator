@@ -51,7 +51,7 @@ public class AntChallengeStartRoundMobEventListener {
                     for (int i = 0; i < e2.getValue(); i++) {
                         Ant ant = mobService.createMob(antClass, json);
                         ant.setLevel(round / 3 + 1);
-                        ant.setTimeCreated(System.currentTimeMillis());
+                        ant.setDeathTime(System.currentTimeMillis());
 
                         // add before entity spawn to be able to change
                         // entity id in spawn packet

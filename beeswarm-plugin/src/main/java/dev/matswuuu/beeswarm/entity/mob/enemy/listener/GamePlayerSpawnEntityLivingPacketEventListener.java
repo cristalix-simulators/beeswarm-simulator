@@ -17,11 +17,7 @@ import org.springframework.stereotype.Component;
 import java.util.ArrayList;
 
 @Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class GamePlayerSpawnEntityLivingPacketEventListener {
-
-    EventMobManager eventMobManager;
 
     @GenericEventHandler
     public void onAsyncGamePlayerSendPacket(AsyncGamePlayerSendPacketEvent<PacketPlayOutSpawnEntityLiving> event) {

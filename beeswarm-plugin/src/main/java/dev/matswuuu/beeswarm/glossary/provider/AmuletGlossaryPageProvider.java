@@ -42,12 +42,10 @@ public class AmuletGlossaryPageProvider implements GlossaryPageProvider {
         var args = new ArrayList<>();
 
         Collections.addAll(args, amuletDefinition.getType(), key);
-        var buffs = new ArrayList<AmuletDefinition.Buff>();
-        buffs.addAll(amuletDefinition.getGuaranteedBuffs());
-        buffs.addAll(amuletDefinition.getPossibleBuffs());
+        var buffs = amuletDefinition.getBuffs();
         Collections.addAll(args, buffs.size());
         for (var buff : buffs) {
-            Collections.addAll(args, buff.name(), buff.min(), buff.max());
+            Collections.addAll(args, buff.getName(), buff.getMin(), buff.getMax());
         }
 
         return args.toArray();

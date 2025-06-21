@@ -10,10 +10,15 @@ import java.util.*;
 @Component
 public class DefaultAmuletStatHandler implements AmuletStatHandler {
 
-    private List<AmuletDefinition.Buff> randomize(List<AmuletDefinition.Buff> buffs) {
-        buffs = new ArrayList<>(buffs);
-        Collections.shuffle(buffs);
-        return buffs;
+    private Collection<AmuletDefinition.Buff> randomize(List<AmuletDefinition.Buff> buffs, int amount) {
+        var list = new ArrayList<>(buffs);
+        Collections.shuffle(list);
+        var selectedBuffs = new HashSet<>(list.subList(0, amount));
+        var additionalBuffs = buffs.stream()
+                .filter(buff -> RandomUtils.nextDouble(0, 1) <= buff.getProbability())
+                .toList();
+        selectedBuffs.addAll(additionalBuffs);
+        return selectedBuffs;
     }
 
     private float format(double value) {
@@ -22,20 +27,19 @@ public class DefaultAmuletStatHandler implements AmuletStatHandler {
         return (int) (value * 100) / 100F;
     }
 
-    private Map<String, Float> getBuffs(List<AmuletDefinition.Buff> buffs, double amount,
-                                        double total, int negativeCount) {
-        buffs = randomize(buffs);
+    private Map<String, Float> getBuffs(List<AmuletDefinition.Buff> buffs, int amount,
+                                        int negativeCount) {
+        var randomBuffs = randomize(buffs, amount);
+        var negative = 0;
 
         var map = new HashMap<String, Float>();
-        for (int i = 0; i < amount; i++) {
-            var buff = buffs.get(i);
-            var min = negativeCount >= total * 0.35 ? Math.max(0, buff.min()) : buff.min();
-            var max = buff.max();
+        for (var buff : randomBuffs) {
+            var min = negative >= negativeCount ? Math.max(0, buff.getMin()) : buff.getMin();
+            var max = buff.getMax();
             var value = min >= max ?
-                    max :
-                    format(min + RandomUtils.nextDouble(0, max - min));
-            if (value < 0) negativeCount++;
-            map.put(buff.name(), value);
+                    max : format(min + RandomUtils.nextDouble(0, max - min));
+            if (value < 0) negative++;
+            map.put(buff.getName(), value);
         }
 
         return map;
@@ -44,18 +48,10 @@ public class DefaultAmuletStatHandler implements AmuletStatHandler {
     @Override
     public Map<String, Float> generate(User gamePlayer, AmuletDefinition amuletDefinition) {
         var oldAmulet = gamePlayer.getAmulets().get(amuletDefinition.getType());
-        var guaranteedBuffs = amuletDefinition.getGuaranteedBuffs();
-        var possibleBuffs = amuletDefinition.getPossibleBuffs();
-
-        var guaranteedAmount = guaranteedBuffs.size();
-        var possibleAmount = amuletDefinition.getBuffsAmount();
-        var total = guaranteedAmount + possibleAmount;
-        var negativeCount = oldAmulet == null ? Integer.MAX_VALUE : 0;
-
-        return new HashMap<>(){{
-            putAll(getBuffs(guaranteedBuffs, guaranteedAmount, total, negativeCount));
-            putAll(getBuffs(possibleBuffs, possibleAmount, total, negativeCount));
-        }};
+        var buffs = amuletDefinition.getBuffs();
+        var buffsAmount = amuletDefinition.getBuffsAmount();
+        var negativeCount = oldAmulet == null ? 0 : (int) (buffsAmount * 0.35);
+        return getBuffs(buffs, buffsAmount, negativeCount);
     }
 
 }

@@ -17,7 +17,7 @@ public class StarAmuletShopManager {
         var gamePlayer = event.getGamePlayer();
         var required = event.getShop().getGiftedBees();
         var playerGiftedBees = gamePlayer.getBees().stream()
-                .filter(Bee::isGifted)
+                .filter(bee -> bee != null && bee.isGifted())
                 .count();
 
         if (playerGiftedBees < required) {
