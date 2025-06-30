@@ -24,8 +24,7 @@ public class AbilityReader implements ByteBufReader<Ability> {
         val lifetime = source.readLong();
         val availablePlayers = source.readUUIDSet();
 
-        val token = new Ability(name, uuid, lifetime, beeIndex);
-        token.setPos(pos);
+        val token = new Ability(name, uuid, lifetime, pos, beeIndex);
         token.setAvailablePlayers(availablePlayers);
         return token;
     }

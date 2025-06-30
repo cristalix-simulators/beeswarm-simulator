@@ -10,7 +10,7 @@ import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.i18n.I18n;
 
-@Component
+@Component("infoProvider")
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class BeeSwarmBattlePassInfoProvider implements BattlePassInfoProvider {

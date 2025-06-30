@@ -15,6 +15,7 @@ import dev.matswuuu.beeswarm.event.stat.StativeUnequippedEvent;
 import dev.matswuuu.beeswarm.amulet.handler.stat.AmuletStatHandler;
 import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
@@ -22,6 +23,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Service;
+import ru.cristalix.wada.util.Color;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -109,7 +111,8 @@ public class AmuletService {
                     statService.getStats(amulet.getStats())
             );
         } else {
-            I18n.sendTranslatableMessage(gamePlayer, I18N.BEESWARM_AMULET_EQUIP_AMULET, amulet.getLocalizedName());
+            MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN,
+                    I18N.BEESWARM_AMULET_EQUIP_AMULET, amulet.getLocalizedName());
             equipAmulet(gamePlayer, amulet, true);
         }
     }

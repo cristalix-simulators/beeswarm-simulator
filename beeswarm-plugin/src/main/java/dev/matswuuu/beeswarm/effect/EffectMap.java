@@ -43,10 +43,11 @@ public class EffectMap {
     }
 
     public void put(String effectId, EffectContainer value) {
-        dirtyEffects.compute(effectId, (_, v) -> v == null ? new HashSet<>() : v).add(value);
+        dirtyEffects.computeIfAbsent(effectId, _ -> new HashSet<>()).add(value);
 
-        if (value.isShouldBeSaved())
-            effects.compute(effectId, (_, v) -> v == null ? new HashSet<>() : v).add(value);
+        if (value.isShouldBeSaved()) {
+            effects.computeIfAbsent(effectId, _ -> new HashSet<>()).add(value);
+        }
     }
 
     public Set<EffectContainer> get(String effectId) {
@@ -74,12 +75,14 @@ public class EffectMap {
 
     @NotNull
     public Collection<EffectContainer> values() {
-        return dirtyEffects.values().stream().flatMap(Collection::stream).toList();
+        return Set.copyOf(dirtyEffects.values()).stream()
+                .flatMap(Collection::stream)
+                .toList();
     }
 
     @NotNull
     public Set<Map.Entry<String, EffectContainer>> entrySet() {
-        return dirtyEffects.entrySet().stream()
+        return Set.copyOf(dirtyEffects.entrySet()).stream()
                 .flatMap(e -> e.getValue().stream()
                         .map(v -> Map.entry(e.getKey(), v)))
                 .collect(Collectors.toSet());

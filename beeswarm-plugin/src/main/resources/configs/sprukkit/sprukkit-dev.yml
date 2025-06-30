@@ -13,3 +13,6 @@ sprukkit:
       - "JUNIOR_DEVELOPER"
     blacklistedGroups:
       - "YOUTUBE"
+  resource-pack:
+    autoDownload: false
+

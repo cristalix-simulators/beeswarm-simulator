@@ -11,16 +11,15 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 import lombok.var;
-import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.event.tick.PreTickEvent;
-import gg.cristalix.enginex.render.context.type.PostOverlay;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.V3;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -30,9 +29,11 @@ import java.util.stream.Collectors;
 public class EffectTooltip extends AbstractTooltip<VerticalLayout> {
 
     Text nameText;
-    CarvedRectangle nameContainer;
+    CarvedRectangle nameCarved;
     VerticalLayout characteristicsLayout;
     Text timeLeftText;
+
+    VerticalLayout mainLayout;
 
     @NonFinal
     long startTime;
@@ -42,10 +43,11 @@ public class EffectTooltip extends AbstractTooltip<VerticalLayout> {
     public EffectTooltip() {
         super(new VerticalLayout());
         nameText = new Text()
-                .setScale(1.24)
+                .setUpperCase(true)
+                .setBold(true)
                 .setPos(new V3(14, 14))
                 .setOriginAndAlign(Relative.TOP_LEFT);
-        nameContainer = new CarvedRectangle()
+        nameCarved = new CarvedRectangle()
                 .setCarveCorners(true, true, false, false)
                 .setColor(Palette.GREY_MIDDLE)
                 .addChild(nameText);
@@ -55,7 +57,7 @@ public class EffectTooltip extends AbstractTooltip<VerticalLayout> {
         timeLeftText = new Text()
                 .setAutoSkip(290);
 
-        val mainLayout = new VerticalLayout()
+        mainLayout = new VerticalLayout()
                 .setInset(14)
                 .setSpacing(14)
                 .addChild(characteristicsLayout, timeLeftText);
@@ -63,7 +65,7 @@ public class EffectTooltip extends AbstractTooltip<VerticalLayout> {
         element.setShadowSize(36)
                 .setColor(Palette.GREY_DARK)
                 .setEnabled(false)
-                .addChild(nameContainer, mainLayout);
+                .addChild(nameCarved, mainLayout);
 
         registerEvents();
     }
@@ -85,27 +87,14 @@ public class EffectTooltip extends AbstractTooltip<VerticalLayout> {
     }
 
     private void resize() {
-        val hasCharacteristics = characteristicsLayout.getChildCount() != 0;
-
-//        val layout = element.getElementById("main-layout");
-        val layout = element;
-        var x = (nameText.getSize().getX() + 14) * 1.24;
-        x = Math.max((layout.getSize().getX() + 14) * 1.16, x);
-        x += 14;
-
-        val nameCarvedY = 28 + nameText.getLines().length * 24;
-        nameContainer.setSize(new V3(x, nameCarvedY));
-//        element.getElementById("main-layout").setPos(new V3(14, 10 + nameCarvedY));
-
-        element.setSize(new V3(x, nameCarvedY + 10 + layout.getSize().getY() +
-                18 + (hasCharacteristics ? 18 : 0)));
-
+        val x = Math.max(nameText.getSize().getX(), mainLayout.getSize().getX());
+        nameCarved.setSize(new V3(x + 28, nameText.getSize().getY() + 28));
         timeLeftText.setAutoSkip(x - 28);
     }
 
     public EffectTooltip setLocalizedNames(List<String> localizedNames) {
         val formattedNames = localizedNames.stream()
-                .map(v -> "§l" + TextUtil.getLocalizedText(v).toUpperCase())
+                .map(TextUtil::getLocalizedText)
                 .collect(Collectors.joining(",\n"));
         nameText.setValue(formattedNames);
         resize();
@@ -115,7 +104,7 @@ public class EffectTooltip extends AbstractTooltip<VerticalLayout> {
     public EffectTooltip setCharacteristics(List<String> characteristics) {
         characteristicsLayout.clearChildren();
         for (val s : characteristics) {
-            val text = new Text(s).setScale(1.16);
+            val text = new Text(s);
             characteristicsLayout.addChild(text);
         }
         resize();

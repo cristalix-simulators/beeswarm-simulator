@@ -23,8 +23,7 @@ public class TokenReader implements ByteBufReader<Token> {
         val lifetime = source.readLong();
         val availablePlayers = source.readUUIDSet();
 
-        val token = new Token(name, uuid, lifetime);
-        token.setPos(pos);
+        val token = new Token(name, uuid, lifetime, pos);
         token.setAvailablePlayers(availablePlayers);
         return token;
     }

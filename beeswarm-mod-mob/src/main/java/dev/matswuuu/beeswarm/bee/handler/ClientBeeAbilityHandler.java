@@ -32,8 +32,8 @@ public class ClientBeeAbilityHandler extends BeeAbilityHandler {
         val token = bee.getToken();
         if (token == null) return null;
 
-        val v3 = token.getPos();
-        return new V3(v3.getX(), v3.getY(), v3.getZ());
+        val pos = token.getPos();
+        return new V3(pos.getX(), pos.getY(), pos.getZ());
     }
 
     @Override

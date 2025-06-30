@@ -37,7 +37,9 @@ public class Sprinkler extends AbstractArmorStandEntity<Sprinkler> implements Re
 
     @Override
     public void restore(String worldName) {
-        if (worldName.equals(location.getWorld())) create();
+        if (worldName.equals(location.getWorld())) {
+            create();
+        }
     }
 
 }

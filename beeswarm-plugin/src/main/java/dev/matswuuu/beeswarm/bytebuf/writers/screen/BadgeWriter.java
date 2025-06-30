@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.bytebuf.writers.screen;
 
-import dev.matswuuu.beeswarm.badge.service.BadgeManager;
+import dev.matswuuu.beeswarm.badge.service.BadgeService;
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
@@ -17,13 +17,13 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @Lazy)
 public class BadgeWriter implements ByteBufWriter<BadgeData> {
 
-    BadgeManager badgeManager;
+    BadgeService badgeService;
     StatService statService;
 
     @Override
     public void write(ByteBufWriteContext context, BadgeData source,
                       AdvancedByteBuf byteBuf) {
-        var badge = badgeManager.getBadge(source);
+        var badge = badgeService.getBadge(source);
         byteBuf.writeString(badge.name())
                 .writeString(badge.imagePath())
                 .writeString(statService.getLocalizedName(badge.buff()));

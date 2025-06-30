@@ -57,11 +57,17 @@ public class TokenService implements Manager {
         });
     }
 
+    @Override
+    public void disable() {
+        tokens.values().forEach(Token::remove);
+        tokens.clear();
+    }
+
     public void spawnToken(Token token) {
         val previous = tokens.put(token.getUuid(), token);
         if (previous != null) previous.remove();
         token.setSpawnTime(System.currentTimeMillis());
-        WorldContext.add(token);
+        token.spawn();
     }
 
     public void removeToken(UUID uuid) {

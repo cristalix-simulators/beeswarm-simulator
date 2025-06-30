@@ -24,6 +24,8 @@ public class CollidableAntDamageScheduled {
         for (var e : antChallengeService.getActive().entrySet()) {
             var data = e.getValue();
             var player = Bukkit.getPlayer(e.getKey());
+            if (player == null) continue;
+
             var playerBoundingBox = PlayerUtil.getEntity(player).getBoundingBox();
 
             for (var ant : data.getAnts()) {
@@ -32,8 +34,9 @@ public class CollidableAntDamageScheduled {
             }
 
             var lawnmower = data.getLawnmower();
-            if (lawnmower != null && lawnmower.intersectPlayer(playerBoundingBox))
+            if (lawnmower != null && lawnmower.intersectPlayer(playerBoundingBox)) {
                 player.damage(lawnmower.getDamage());
+            }
         }
     }
 

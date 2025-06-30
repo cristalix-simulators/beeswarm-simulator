@@ -18,13 +18,13 @@ import java.util.*;
 @RequiredArgsConstructor
 public class BadgeMenuManager {
 
-    BadgeManager badgeManager;
+    BadgeService badgeService;
     List<Badge> badges;
 
     public void sendBadges(User user) {
         var sortedBadges = new ArrayList<>(user.getBadges().values());
         var comparator = Comparator.comparing(o ->
-                badges.indexOf((badgeManager.getBadge((BadgeData) o))));
+                badges.indexOf((badgeService.getBadge((BadgeData) o))));
         sortedBadges.sort(comparator);
 
         ModTransferManager.get().send(MessageChannel.BADGES_ADD, user, sortedBadges);
@@ -35,7 +35,7 @@ public class BadgeMenuManager {
         var args = new ArrayList<>();
 
         for (var badgeData : user.getBadges().values()) {
-            var badge = badgeManager.getBadge(badgeData);
+            var badge = badgeService.getBadge(badgeData);
             var type = badgeData.getType();
             var ordinal = getNextOrdinal(type);
 

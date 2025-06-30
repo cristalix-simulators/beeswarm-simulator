@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.user.listener;
 
-import dev.matswuuu.beeswarm.badge.service.BadgeManager;
+import dev.matswuuu.beeswarm.badge.service.BadgeService;
 import dev.matswuuu.beeswarm.battlepass.BattlePassService;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.quest.QuestService;
@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class CompleteTaskListener {
 
-    BadgeManager badgeManager;
+    BadgeService badgeService;
     QuestService questService;
     BattlePassService battlePassService;
 
@@ -25,7 +25,7 @@ public class CompleteTaskListener {
         var requirement = event.getRequirement();
         var map = event.getMap();
 
-        badgeManager.completeBadges(gamePlayer, requirement, map);
+        badgeService.completeBadges(gamePlayer, requirement, map);
         questService.completeQuests(gamePlayer, requirement, map);
         battlePassService.completeMissions(gamePlayer, requirement, map);
     }

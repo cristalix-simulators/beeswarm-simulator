@@ -83,45 +83,6 @@ public class PlayerGiftBattlePassEventListener
                 });
             });
         });
-
-//        Mono.fromFuture(accountService.getUuidByName(target))
-//                .switchIfEmpty(Mono.fromRunnable(() ->
-//                        MessageUtil.sendMessage(giverPlayer, I18N.BEESWARM_BATTLE_PASS_NOTIFICATION_PLAYER_NOT_FOUND, target))
-//                )
-//                .flatMap(targetId ->
-//                        gamePlayerService.<User>getOfflinePlayer(targetId)
-//                                .switchIfEmpty(Mono.fromRunnable(() ->
-//                                        MessageUtil.sendMessage(giverPlayer, I18N.BEESWARM_BATTLE_PASS_NOTIFICATION_PLAYER_NOT_FOUND, target))
-//                                )
-//                                .flatMap(targetPlayer -> {
-//                                    var battlePassData = targetPlayer.getBattlePassData();
-//                                    if (battlePassData.getTiers().contains(BattlePassConfiguration.DONATE_TIER)) {
-//                                        MessageUtil.sendMessage(GamePlayerUtil.getGamePlayer(giver),
-//                                                I18N.BEESWARM_BATTLE_PASS_NOTIFICATION_ALREADY_HAS, target);
-//                                        return Mono.empty();
-//                                    }
-//
-//                                    return Mono.fromFuture(donateService.buy(giver, "gift-donate-battle-pass", 1))
-//                                            .filter(invoiceResult -> invoiceResult == null || invoiceResult.isSuccess())
-//                                            .flatMap(_ -> {
-//                                                var e = new dev.matswuuu.beeswarm.battlepass.event.PlayerGiftBattlePassEvent(giver.getDisplayName(), targetId);
-//                                                return Mono.fromFuture(kafkaTemplate.sendAndReceive(new ProducerRecord<>(Topics.BATTLE_PASS, e)))
-//                                                        .flatMap(record -> {
-//                                                            var result = (dev.matswuuu.beeswarm.battlepass.event.PlayerGiftBattlePassEvent) record.value();
-//
-//                                                            MessageUtil.sendMessage(giverPlayer, Color.LIGHT_GREEN,
-//                                                                    I18N.BEESWARM_BATTLE_PASS_NOTIFICATION_YOU_GIFT_BATTLE_PASS, target);
-//
-//                                                            if (result.isGiven()) {
-//                                                                return Mono.empty();
-//                                                            } else {
-//                                                                return gamePlayerService.<User>updatePlayer(targetId, gamePlayer ->
-//                                                                        gamePlayer.getBattlePassData().getTiers().add(BattlePassConfiguration.DONATE_TIER));
-//                                                            }
-//                                                        });
-//                                            });
-//                                }))
-//                .subscribe();
     }
 
 }

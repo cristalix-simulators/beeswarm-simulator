@@ -22,7 +22,7 @@ import java.util.Map;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class BadgeManager {
+public class BadgeService {
 
     UserRepository userRepository;
     List<Badge> badges;
