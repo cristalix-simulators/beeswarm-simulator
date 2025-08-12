@@ -56,7 +56,7 @@ public class SettingsServiceImpl implements Manager, SettingsService {
                 new ToggleSettingsOption(Settings.HIDE_BEES, Toggle.Status.OFF),
                 new ToggleSettingsOption(Settings.SHOW_FULL_NUMBERS, Toggle.Status.OFF),
                 new ToggleSettingsOption(Settings.SHOW_BEES_LEVEL, Toggle.Status.ON),
-//                new ToggleSettingsOption(Settings.MERGE_CHATS, Toggle.Status.ON),
+                new ToggleSettingsOption(Settings.MERGE_CHATS, Toggle.Status.OFF),
                 new ToggleSettingsOption(Settings.HIDE_ADVICES, Toggle.Status.ON),
 
                 new ToggleSettingsOption(Settings.ENABLE_CURSOR_MESSAGE, Toggle.Status.ON),
@@ -111,14 +111,12 @@ public class SettingsServiceImpl implements Manager, SettingsService {
                 return Unpooled.copiedBuffer(byteBuf);
             }
         });
-//        ModTransferManager.get().sendToMod(MessageChannel.SETTINGS_SYNC, byteBuf);
     }
 
     @Override
     public void initialize() {
         createOptions();
         loadSettingsValues();
-
         Enginex.getTimerManager().every(5, self -> syncSettings());
     }
 

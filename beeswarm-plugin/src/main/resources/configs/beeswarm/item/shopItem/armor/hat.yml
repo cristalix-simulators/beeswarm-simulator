@@ -37,6 +37,7 @@ item:
             buffs:
               RED_POLLEN: 1
               INSTANT_RED_CONVERSION: 0.15
+              INSTANT_FLAME_CONVERSION: 0.5
               CAPACITY_MULTIPLIER: 0.25
               BEE_POLLEN: 0.15
               DEFENSE: 0.3
@@ -45,6 +46,8 @@ item:
             buffs:
               BLUE_POLLEN: 1
               INSTANT_BLUE_CONVERSION: 0.15
+              BUBBLE_POLLEN: 0.25
+              INSTANT_BUBBLE_CONVERSION: 0.15
               CAPACITY_MULTIPLIER: 0.25
               BEE_POLLEN: 0.15
               DEFENSE: 0.2
@@ -53,7 +56,9 @@ item:
             buffs:
               RED_POLLEN: 1.25
               INSTANT_RED_CONVERSION: 0.25
+              FLAME_POLLEN: 0.25
               POLLEN: 0.25
+              INSTANT_FLAME_CONVERSION: 0.5
               CAPACITY_MULTIPLIER: 0.5
               RED_FIELD_CAPACITY: 0.5
               BEE_ATTACK: 0.25
@@ -64,6 +69,8 @@ item:
             buffs:
               BLUE_POLLEN: 1.25
               INSTANT_BLUE_CONVERSION: 0.15
+              BUBBLE_POLLEN: 0.5
+              INSTANT_BUBBLE_CONVERSION: 0.2
               POLLEN: 0.25
               CAPACITY_MULTIPLIER: 1.5
               BLUE_FIELD_CAPACITY: 0.5

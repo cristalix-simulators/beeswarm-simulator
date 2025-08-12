@@ -51,6 +51,12 @@ beeswarm:
     - name: "TOOL_POLLEN"
       value: 1
       class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
+    - name: "FLAME_POLLEN"
+      value: 1
+      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
+    - name: "BUBBLE_POLLEN"
+      value: 1
+      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
     - name: "INSTANT_CONVERSION"
       value: 0
       class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
@@ -64,6 +70,12 @@ beeswarm:
       value: 0
       class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
     - name: "INSTANT_BOMB_CONVERSION"
+      value: 0
+      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
+    - name: "INSTANT_FLAME_CONVERSION"
+      value: 0
+      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
+    - name: "INSTANT_BUBBLE_CONVERSION"
       value: 0
       class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
     - name: "GOO"

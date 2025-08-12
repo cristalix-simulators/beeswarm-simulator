@@ -22,8 +22,9 @@ public class CancellableRenderManager implements Manager {
             survival = !Enginex.getPlayer().isCreative();
             val debugHidden = Enginex.getGameSettings().isDebugInfoHidden();
 
-            for (val element : Overlay.get().getChildren())
+            for (val element : Overlay.get().getChildren()) {
                 element.setEnabled(survival && debugHidden);
+            }
         });
 
         Enginex.registerEvent(ItemNameRender.class, event -> event.setCancelled(survival));

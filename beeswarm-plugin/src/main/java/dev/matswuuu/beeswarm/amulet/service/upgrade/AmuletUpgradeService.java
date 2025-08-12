@@ -9,11 +9,12 @@ import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.util.I18n;
+import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.component.dialog.data.Dialog;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
-import ru.cristalix.wada.Wada;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -30,11 +31,11 @@ public class AmuletUpgradeService {
     public void openUpgradeScreen(User gamePlayer) {
         var amuletMap = gamePlayer.getAmulets();
         if (amuletMap.isEmpty()) {
-            var dialogue = wada.getDialogModule().dialogBuilder()
-                    .focused(true)
-                    .addDialog(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_3_TEXT)
+            var dialog = Dialog.builder()
+                    .focused(false)
+                    .addDialogLine(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_3_TEXT)
                     .build();
-            dialogue.send(gamePlayer.getPlayer());
+            wada.getDialogManager().show(dialog, gamePlayer.getPlayer());
             return;
         }
 

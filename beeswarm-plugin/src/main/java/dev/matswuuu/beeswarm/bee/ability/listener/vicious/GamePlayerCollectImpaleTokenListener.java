@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.bee.ability.listener.vicious;
 
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.bee.handler.ServerBeeAttackHandler;
+import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.hive.bee.ability.vicious.Impale;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;

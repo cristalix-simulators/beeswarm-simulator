@@ -5,12 +5,12 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
 import dev.matswuuu.beeswarm.event.user.shop.UserRequestShopItemUpdateEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
-import dev.matswuuu.beeswarm.hive.SlotManager;
+import dev.matswuuu.beeswarm.hive.slot.HiveSlotService;
 import dev.matswuuu.beeswarm.shop.configuration.hiveslot.HiveSlotShop;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
+import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
@@ -30,7 +30,7 @@ public class HiveSlotSmallShopManager {
 
     UserRepository userRepository;
     ShopService shopService;
-    SlotManager slotManager;
+    HiveSlotService hiveSlotService;
 
     @GenericEventHandler
     public void onPlayerArmorStandManipulate(PlayerInteractAtEntityEvent event) {
@@ -98,7 +98,7 @@ public class HiveSlotSmallShopManager {
         }
 
         userRepository.changeHoneyAmount(user, -price);
-        slotManager.createNewSlot(user, user.getBees().size());
+        hiveSlotService.createNewSlot(user, user.getBees().size());
     }
 
 }

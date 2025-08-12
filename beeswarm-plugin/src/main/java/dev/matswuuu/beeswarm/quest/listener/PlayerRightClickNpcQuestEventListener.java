@@ -4,7 +4,8 @@ import dev.matswuuu.beeswarm.quest.QuestService;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
-import dev.matswuuu.sprukkit.event.wada.npc.interaction.PlayerRightClickNpcEvent;
+import gg.cristalix.wada.common.mouse.MouseButton;
+import gg.cristalix.wada.component.flexiblenpc.event.PlayerFlexibleNpcInteractEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -14,12 +15,14 @@ import org.springframework.stereotype.Component;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class PlayerRightClickNpcQuestEventListener
-        implements BukkitEventListener<PlayerRightClickNpcEvent> {
+        implements BukkitEventListener<PlayerFlexibleNpcInteractEvent> {
 
     QuestService questService;
 
     @Override
-    public void onEvent(PlayerRightClickNpcEvent event) {
+    public void onEvent(PlayerFlexibleNpcInteractEvent event) {
+        if (event.getMouseButton() != MouseButton.RIGHT) return;
+
         var npc = event.getNpc();
         if (!npc.hasMetadata("quest-giver")) return;
 

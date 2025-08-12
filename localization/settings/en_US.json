@@ -15,7 +15,7 @@
           "localized-name": "Числа с уроном пчел",
           "description": "Числа с уроном, которые появляются вокруг моба при атаке"
         },
-        "enable-token-collect-animation": {a
+        "enable-token-collect-animation": {
           "localized-name": "Анимация подбора токена",
           "description": "Если включено, то при подборе будет плавная анимация. Если выключено, то токен сразу пропадет"
         },

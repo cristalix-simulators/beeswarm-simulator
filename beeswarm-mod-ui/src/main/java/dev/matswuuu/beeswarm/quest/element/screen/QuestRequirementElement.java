@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.quest.element.screen;
 
+import dev.matswuuu.beeswarm.data.quest.QuestData;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.util.Palette2;
@@ -19,17 +20,18 @@ import lombok.var;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class QuestRequirementElement extends AbstractLayout<QuestRequirementElement> {
 
+    QuestData.Requirement requirementData;
+
     Text requirementText;
     Text completionText;
     ProgressBar progressBar;
 
-    @Getter
-    String key;
-    long required;
+    public QuestRequirementElement(QuestData.Requirement requirementData) {
+        this.requirementData = requirementData;
 
-    public QuestRequirementElement(QuestRequirement requirement, String key, long required) {
-        this.required = required;
-        this.key = key;
+        val key = requirementData.getKey();
+        val requirement = requirementData.getRequirement();
+        val required = requirementData.getRequired();
 
         val localizedName = requirement.getLocalizedName(key);
         var template = requirement.getQuestTemplate();
@@ -66,14 +68,15 @@ public class QuestRequirementElement extends AbstractLayout<QuestRequirementElem
         addChild(requirementText, progressBar);
     }
 
-    public void setCompleted(double completed) {
-        completionText.setValue(String.format("num(%s)/num(%s)", completed, required));
-        progressBar.setProgressInstant(completed / required);
-    }
-
     @Override
     protected void rescale() {
         setSize(new V3(446, 24 + 36 + requirementText.getSize().getY() + progressBar.getSize().getY()));
+    }
+
+    public void updateProgress(double completed) {
+        val required = requirementData.getRequired();
+        progressBar.setProgress(completed / required);
+        completionText.setValue(String.format("num(%s)/num(%s)", completed, required));
     }
 
 }

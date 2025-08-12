@@ -140,7 +140,7 @@ public class PlayerProfileElement extends Container {
         }
 
         val vipUntil = VipUtil.getVipUntil();
-        if (vipUntil > 0) {
+        if (vipUntil > 0 && vipUntil > System.currentTimeMillis()) {
             val characteristics = CollectionUtils.listOf(
                     I18n.of(I18N.BEESWARM_VIP_VALID_UNTIL, TimeUtil.getMoscowTime(vipUntil))
             );

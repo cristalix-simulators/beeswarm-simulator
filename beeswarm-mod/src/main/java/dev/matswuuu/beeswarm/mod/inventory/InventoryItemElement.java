@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod.inventory;
 
 import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
+import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -34,7 +35,8 @@ public class InventoryItemElement extends Button {
         amountText.setOriginAndAlign(Relative.CENTER)
                 .addFormatter(NumberTextFormatter.numberFormatter(amountText));
 
-        val textRectangle = new CarvedRectangle(4, 0)
+        val textRectangle = new CarvedRectangle()
+                .setOutline(0)
                 .setCarveCorners(false, false, true, true)
                 .setSize(new V3(106, 36))
                 .setPos(new V3(0, -2))
@@ -44,11 +46,12 @@ public class InventoryItemElement extends Button {
                 .setInteractive(false);
 
         val name = item.getName();
-        val image = new Image(name)
+        val image = new Image()
                 .setSize(new V3(64, 64))
                 .setPos(new V3(0, 8))
                 .setOriginAndAlign(Relative.TOP)
                 .setInteractive(false);
+        ImageUtil.setTexture(image, name);
 
         setActive(false);
         setButtonColor(ButtonColor.GREY_62);

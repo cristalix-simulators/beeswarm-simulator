@@ -5,19 +5,21 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
+import dev.matswuuu.beeswarm.guide.GuideService;
 import dev.matswuuu.beeswarm.item.EquipableItem;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
-import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
 import dev.matswuuu.beeswarm.shop.configuration.product.Product;
 import dev.matswuuu.beeswarm.shop.configurer.ShopConfigurer;
 import dev.matswuuu.beeswarm.stat.Stative;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.annotations.MessageHandler;
+import gg.cristalix.wada.color.palette.Palette;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -27,7 +29,6 @@ import org.bukkit.event.EventPriority;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
-import ru.cristalix.wada.util.Color;
 
 import java.util.Collection;
 import java.util.Map;
@@ -42,7 +43,8 @@ public class ShopService {
 
     ItemService itemService;
     UserRepository userRepository;
-    Map<String, Shop> shops;
+    GuideService guideService;
+    Map<String, Shop<?>> shops;
 
     @SuppressWarnings({"rawtypes", "unchecked"})
     @PostConstruct
@@ -56,16 +58,16 @@ public class ShopService {
     }
 
     @SuppressWarnings("unchecked")
-    public <T extends Shop> T getShop(String shopName, Class<T> shopClass) {
+    public <T extends Shop<?>> T getShop(String shopName, Class<T> shopClass) {
         return (T) shops.get(shopName);
     }
 
-    public Shop getShop(String shopName) {
+    public Shop<?> getShop(String shopName) {
         return getShop(shopName, Shop.class);
     }
 
     @SuppressWarnings("unchecked")
-    public <T extends Shop> Collection<T> getShops(Class<T> shopClass) {
+    public <T extends Shop<?>> Collection<T> getShops(Class<T> shopClass) {
         return (Collection<T>) shops.values().stream()
                 .filter(shopClass::isInstance)
                 .toList();
@@ -139,8 +141,13 @@ public class ShopService {
             new StativeEquippedEvent<>(gamePlayer, shopItem).callEvent();
             new UserCompleteTaskEvent(gamePlayer, QuestRequirement.EQUIP_ITEM, itemName, 1).callEvent();
 
-            MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN, "beeswarm.shop.playerquipeditem");
+            MessageUtil.sendMessage(gamePlayer, Palette.GREEN_LIGHT, "beeswarm.shop.playerquipeditem");
             log.info("{} equipped {}", gamePlayer.getId(), itemName);
+
+            if (gamePlayer.getGuideState().getIndex() == 4) {
+                guideService.progress(gamePlayer, 0, 1);
+            }
+
             return;
         }
 
@@ -162,8 +169,12 @@ public class ShopService {
         new UserCompleteTaskEvent(gamePlayer, QuestRequirement.BUY_ITEM, itemName, amount).callEvent();
         new UserCompleteTaskEvent(gamePlayer, QuestRequirement.EQUIP_ITEM, itemName, 1).callEvent();
 
-        MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN, I18N.BEESWARM_SUCCESS);
+        MessageUtil.sendMessage(gamePlayer, Palette.GREEN_LIGHT, I18N.BEESWARM_SUCCESS);
         log.info("{} bought {}:{}", gamePlayer.getId(), itemName, amount);
+
+        if (gamePlayer.getGuideState().getIndex() == 4) {
+            guideService.progress(gamePlayer, 0, 1);
+        }
 
         if (purchasedItem instanceof Stative shopItem) {
             new StativeEquippedEvent<>(gamePlayer, shopItem).callEvent();

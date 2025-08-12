@@ -16,8 +16,8 @@ public class PlayerHealthBar extends ProgressBar {
         setSize(new V3(292, 24));
         setOriginAndAlign(Relative.TOP);
 
-        val textElement = getTextElement();
-        textElement.setShadow(true);
+        val textElement = getTextElement()
+                .setShadow(true);
 
         registerEvent(PreTickEvent.class, event -> {
             val player = Enginex.getPlayer();

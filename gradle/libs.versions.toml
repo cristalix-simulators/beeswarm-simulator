@@ -1,13 +1,11 @@
 [versions]
 lombok = "1.18.36"
 annotations = "26.0.2"
-spring = "3.4.4"
+spring = "3.5.3"
 spring-dependency-management = "1.1.7"
 sprukkit = "0.0.8"
-wada = "3.12.2-TEST-2"
 cristalix-bundler = "6.0.6"
 jgrapht = "1.5.2"
-loki = "1.6.0"
 
 [plugins]
 spring-boot = { id = "org.springframework.boot", version.ref = "spring" }
@@ -27,7 +25,4 @@ sprukkit-mod-addons = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod-ad
 sprukkit-queue-server = { group = "dev.matswuuu.sprukkit", name = "queue-server", version = "0.0.7" }
 sprukkit-queue-api = { group = "dev.matswuuu.sprukkit", name = "queue-api", version.ref = "sprukkit" }
 
-wada = { group = "ru.cristalix", name = "wada", version.ref = "wada" }
-
 jgrapht = { group = "org.jgrapht", name = "jgrapht-core", version.ref = "jgrapht" }
-loki = { group = "com.github.loki4j", name = "loki-logback-appender", version.ref = "loki" }

@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.bee.listener;
 
 import dev.matswuuu.beeswarm.bee.BeeService;
-import dev.matswuuu.beeswarm.hive.SlotManager;
+import dev.matswuuu.beeswarm.hive.slot.HiveSlotService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
 public class GamePlayerIInitializeBeeListener {
 
     BeeService beeService;
-    SlotManager slotManager;
+    HiveSlotService hiveSlotService;
 
     @GenericEventHandler
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
@@ -27,7 +27,7 @@ public class GamePlayerIInitializeBeeListener {
             var bee = bees.get(i);
 
             if (bee == null) {
-                slotManager.updateSlot(user, i);
+                hiveSlotService.updateSlot(user, i);
             } else {
                 beeService.createEntity(user, bee);
                 beeService.giftBee(user, null, bee, bee.isGifted());

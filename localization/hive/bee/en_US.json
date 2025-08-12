@@ -57,132 +57,125 @@
         }
       },
       "slot": {
-        "can-expand": " §aВы можете расширить свой улей, купив дополнительные пчелиные места на локации \"§r§lВеликая гора§a\"",
-        "screen": {
-          "jelly": {
-            "useuntil": "Использовать желе, пока не вылупится пчела определенной редкости",
-            "useuntilgifted": "Использовать желе, пока не вылупится одарённая пчела",
-            "certainly-gifted": " Вы используете звездное желе.\nПчела определенно станет одаренной."
-          }
-        }
+        "can-expand": " §aВы можете расширить свой улей, купив дополнительные пчелиные места на локации \"§r§lВеликая гора§a\""
       },
       "type": {
         "basic": {
           "localized-name": "Обычная пчела"
         },
         "bomber": {
-          "localized-name": "§7Бомбовая пчела"
+          "localized-name": "Бомбовая пчела"
         },
         "brave": {
-          "localized-name": "§7Храбрая пчела"
+          "localized-name": "Храбрая пчела"
         },
         "bumble": {
-          "localized-name": "§7Спотыкающаяся пчела"
+          "localized-name": "Спотыкающаяся пчела"
         },
         "cool": {
-          "localized-name": "§7Крутая пчела"
+          "localized-name": "Крутая пчела"
         },
         "hasty": {
-          "localized-name": "§7Скоростная пчела"
+          "localized-name": "Скоростная пчела"
         },
         "looker": {
-          "localized-name": "§7Пчела-наблюдатель"
+          "localized-name": "Пчела-наблюдатель"
         },
         "red": {
-          "localized-name": "§7Красная пчела"
+          "localized-name": "Красная пчела"
         },
         "rascal": {
-          "localized-name": "§7Пчела-мошенник"
+          "localized-name": "Пчела-мошенник"
         },
         "stubborn": {
-          "localized-name": "§7Упрямая пчела"
+          "localized-name": "Упрямая пчела"
         },
         "bubble": {
-          "localized-name": "§6Пузырчатая пчела"
+          "localized-name": "Пузырчатая пчела"
         },
         "bucko": {
-          "localized-name": "§6Хвастливая пчела"
+          "localized-name": "Хвастливая пчела"
         },
         "commander": {
-          "localized-name": "§6Командующая пчела"
+          "localized-name": "Командующая пчела"
         },
         "demo": {
-          "localized-name": "§6Демонстрационная пчела"
+          "localized-name": "Демонстрационная пчела"
         },
         "exhausted": {
-          "localized-name": "§6Утомленная пчела"
+          "localized-name": "Утомленная пчела"
         },
         "fire": {
-          "localized-name": "§6Огненная пчела"
+          "localized-name": "Огненная пчела"
         },
         "frosty": {
-          "localized-name": "§6Морозная пчела"
+          "localized-name": "Морозная пчела"
         },
         "honey": {
-          "localized-name": "§6Медовая пчела"
+          "localized-name": "Медовая пчела"
         },
         "rage": {
-          "localized-name": "§6Яростная пчела"
+          "localized-name": "Яростная пчела"
         },
         "riley": {
-          "localized-name": "§6Райли-пчела"
+          "localized-name": "Райли-пчела"
         },
         "shocked": {
-          "localized-name": "§6Шокированная пчела"
+          "localized-name": "Шокированная пчела"
         },
         "baby": {
-          "localized-name": "§bМаленькая пчела"
+          "localized-name": "Маленькая пчела"
         },
         "carpenter": {
-          "localized-name": "§bПчела-плотник"
+          "localized-name": "Пчела-плотник"
         },
         "demon": {
-          "localized-name": "§bДемоническая пчела"
+          "localized-name": "Демоническая пчела"
         },
         "diamond": {
-          "localized-name": "§bАлмазная пчела"
+          "localized-name": "Алмазная пчела"
         },
         "lion": {
-          "localized-name": "§bЛьвиная пчела"
+          "localized-name": "Львиная пчела"
         },
         "music": {
-          "localized-name": "§bМузыкальная пчела"
+          "localized-name": "Музыкальная пчела"
         },
         "ninja": {
-          "localized-name": "§bНиндзя-пчела"
+          "localized-name": "Ниндзя-пчела"
         },
         "shy": {
-          "localized-name": "§bЗастенчивая пчела"
+          "localized-name": "Застенчивая пчела"
         },
         "bear": {
-          "localized-name": "§aМедвежья пчела"
+          "localized-name": "Медвежья пчела"
         },
         "cobalt": {
-          "localized-name": "§aКобальтовая пчела"
+          "localized-name": "Кобальтовая пчела"
         },
         "crimson": {
-          "localized-name": "§aМалиновая пчела"
+          "localized-name": "Малиновая пчела"
         },
         "festive": {
-          "localized-name": "§aКарнавальная пчела"
+          "localized-name": "Карнавальная пчела"
         },
         "gummy": {
-          "localized-name": "§aЛипкая пчела"
+          "localized-name": "Липкая пчела"
         },
         "photon": {
-          "localized-name": "§aФотоновая пчела"
+          "localized-name": "Фотоновая пчела"
         },
         "vicious": {
-          "localized-name": "§aШипастая пчела"
+          "localized-name": "Шипастая пчела"
         },
         "flower": {
-          "localized-name": "§aЦветочная пчела"
+          "localized-name": "Цветочная пчела"
         },
         "love": {
-          "localized-name": "§aЛюбовная пчела"
+          "localized-name": "Любовная пчела"
         },
         "easter": {
-          "localized-name": "§aПасхальная пчела"
+          "localized-name": "Пасхальная пчела"
         }
       },
       "ability": {

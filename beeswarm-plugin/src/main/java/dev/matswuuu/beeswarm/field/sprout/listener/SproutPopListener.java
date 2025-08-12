@@ -12,13 +12,13 @@ import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.util.I18n;
+import gg.cristalix.wada.color.palette.Palette;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.Bukkit;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.util.Color;
 
 @Component
 @Slf4j
@@ -46,21 +46,21 @@ public class SproutPopListener {
             var health = sprout.getHealth();
             var damage = (double) Math.min(collectedPollenMap.get(playerId), health);
             var damagePercent = String.format("%.0f", (damage / health * 100));
-            MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN, I18N.BEESWARM_FIELD_SPROUT_DAMAGE_DONE,
+            MessageUtil.sendMessage(gamePlayer, Palette.GREEN_LIGHT, I18N.BEESWARM_FIELD_SPROUT_DAMAGE_DONE,
                     Utils.formatNumber(damage), damagePercent);
 
             new UserCompleteTaskEvent(
                     GamePlayerUtil.getGamePlayer(player), QuestRequirement.DESTROY_SPROUT, 1).callEvent();
 
             if (!rewardedPlayers.containsKey(playerId)) {
-                MessageUtil.sendMessage(gamePlayer, Color.RED, I18N.BEESWARM_FIELD_SPROUT_NOT_REWARDED);
+                MessageUtil.sendMessage(gamePlayer, Palette.RED, I18N.BEESWARM_FIELD_SPROUT_NOT_REWARDED);
                 continue;
             }
 
             var rewardPercent = rewardedPlayers.get(playerId);
 
             if (playerId.equals(sprout.getSummoner()) && rewardPercent < 1) {
-                MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN, I18N.BEESWARM_FIELD_SPROUT_ADDITIONAL_REWARD);
+                MessageUtil.sendMessage(gamePlayer, Palette.GREEN_LIGHT, I18N.BEESWARM_FIELD_SPROUT_ADDITIONAL_REWARD);
             }
 
             rewardService.reward(gamePlayer,

@@ -8,9 +8,9 @@ import dev.matswuuu.beeswarm.item.EquipableItem;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.eqipable.sprinkler.Sprinkler;
 import dev.matswuuu.beeswarm.item.eqipable.tool.Tool;
-import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
 import dev.matswuuu.beeswarm.shop.configuration.product.Product;
+import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
@@ -26,7 +26,10 @@ import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.GlobalSerializers;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 
 @Component
 @Slf4j

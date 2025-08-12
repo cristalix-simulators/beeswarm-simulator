@@ -16,3 +16,6 @@ sprukkit:
   resource-pack:
     autoDownload: false
 
+  queue:
+    realmType: "BSSQ"
+    realmId: 1

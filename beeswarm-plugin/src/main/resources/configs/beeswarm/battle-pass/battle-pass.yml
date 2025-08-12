@@ -43,6 +43,16 @@ beeswarm:
         updatePeriod: "HOURLY"
         key: "rhino_beetle"
         required: 2
+      - type: "KILL_MOB"
+        experienceReward: 30
+        updatePeriod: "HOURLY"
+        key: "giant-ant"
+        required: 3
+      - type: "DESTROY_SPROUT"
+        experienceReward: 15
+        updatePeriod: "HOURLY"
+        key: "VALUE"
+        required: 1
 
       # daily
       - type: "USE_ITEM"
@@ -75,6 +85,11 @@ beeswarm:
         updatePeriod: "DAILY"
         key: "VALUE"
         required: 500
+      - type: "KILL_MOB"
+        experienceReward: 100
+        updatePeriod: "DAILY"
+        key: "kingbeetle"
+        required: 1
 
       # season
       - type: "COLLECT_ANY_POLLEN"

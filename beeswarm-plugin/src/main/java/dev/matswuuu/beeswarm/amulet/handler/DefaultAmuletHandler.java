@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.amulet.handler;
 import dev.matswuuu.beeswarm.amulet.configuration.AmuletDefinition;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
-import org.springframework.stereotype.Component;
 
 import java.util.Map;
 

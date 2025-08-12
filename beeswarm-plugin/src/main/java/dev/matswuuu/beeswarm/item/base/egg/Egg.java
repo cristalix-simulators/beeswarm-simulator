@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.item.base.egg;
 
 import dev.matswuuu.beeswarm.bee.data.Bee;
+import dev.matswuuu.beeswarm.data.item.ItemCategory;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.InventoryItem;
 import lombok.AccessLevel;
@@ -18,8 +19,8 @@ public class Egg extends AbstractItem implements InventoryItem {
     Bee.Rarity rarity;
 
     @Override
-    public InventoryItem.Category getCategory() {
-        return InventoryItem.Category.EGG;
+    public ItemCategory getCategory() {
+        return ItemCategory.EGG;
     }
 
 }

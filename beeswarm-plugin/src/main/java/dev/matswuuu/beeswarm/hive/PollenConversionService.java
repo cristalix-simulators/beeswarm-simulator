@@ -1,19 +1,18 @@
 package dev.matswuuu.beeswarm.hive;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.StatName;
+import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeHiveHandler;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.guide.GuideService;
-import dev.matswuuu.beeswarm.bee.data.Bee;
-import dev.matswuuu.beeswarm.user.LeaderboardKey;
-import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
-import dev.matswuuu.beeswarm.StatName;
+import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
+import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
-import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.beeswarm.utils.MessageUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -28,6 +27,7 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class PollenConversionService {
 
+    BeeSwarmGamePlayerService playerService;
     BeeEntityController beeEntityController;
     GuideService guideService;
 
@@ -41,10 +41,6 @@ public class PollenConversionService {
         );
         pollen = Math.min(pollen, gamePlayer.getPollen());
         instantConvert(gamePlayer, pollen);
-
-        if (gamePlayer.getGuideState().getCurrentNpc() == 3) {
-            guideService.start(gamePlayer, 4);
-        }
 
         if (gamePlayer.getPollen() < 1) {
             var handler = beeEntityController.getHandler(BeeHiveHandler.class);
@@ -62,9 +58,12 @@ public class PollenConversionService {
 
         var honey = pollen * user.getStatMap().getValue(StatName.HONEY_PER_POLLEN);
 
+        if (user.getGuideState().getIndex() == 3) {
+            guideService.progress(user, 0, (int) honey);
+        }
+
         new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
-        var userLeaderboardData = user.getLeaderboardData();
-        userLeaderboardData.merge(LeaderboardKey.TOTAL_HONEY, honey, Double::sum);
+        playerService.addLeaderboardData(user, LeaderboardKey.TOTAL_HONEY, honey);
 
         user.setHoney(user.getHoney() + honey);
         user.setPollen(Math.max(user.getPollen() - pollen, 0));

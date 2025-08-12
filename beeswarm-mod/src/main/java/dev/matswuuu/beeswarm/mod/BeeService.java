@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.mod;
 
-import dev.matswuuu.beeswarm.mod.glossary.page.bee.BeeData;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
@@ -17,17 +16,7 @@ import java.util.*;
 @RequiredArgsConstructor
 public class BeeService implements Manager {
 
-    Map<String, BeeData> beeDataMap = new LinkedHashMap<>();
     List<ClientBee> bees = new ArrayList<>(Collections.nCopies(50, null));
-
-    public void addBeeData(BeeData beeData) {
-        val name = beeData.getName();
-        beeDataMap.put(name, beeData);
-    }
-
-    public BeeData getBeeData(String beeName) {
-        return beeDataMap.get(beeName);
-    }
 
     public ClientBee getBee(int index) {
         return index >= bees.size() ? null : bees.get(index);

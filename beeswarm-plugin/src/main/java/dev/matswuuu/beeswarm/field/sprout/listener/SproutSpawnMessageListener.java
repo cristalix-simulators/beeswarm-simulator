@@ -5,8 +5,8 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.event.user.field.sprout.UserSproutSpawnEvent;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import gg.cristalix.wada.color.palette.Palette;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.util.Color;
 
 @Component
 public class SproutSpawnMessageListener {
@@ -18,10 +18,10 @@ public class SproutSpawnMessageListener {
         var sproutName = I18NPattern.SPROUT_LOCALIZED_NAME_PATTERN.formatted(event.getSprout().getName());
 
         if (summoner == null) {
-            MessageUtil.sendAll(Color.LIGHT_GREEN, I18N.BEESWARM_SPROUT_SPAWNED,
+            MessageUtil.sendAll(Palette.GREEN_LIGHT, I18N.BEESWARM_SPROUT_SPAWNED,
                     sproutName, fieldName);
         } else {
-            MessageUtil.sendAll(Color.LIGHT_GREEN, I18N.BEESWARM_SPROUT_PLAYERSPAWNED,
+            MessageUtil.sendAll(Palette.GREEN_LIGHT, I18N.BEESWARM_SPROUT_PLAYERSPAWNED,
                     summoner.getPlayer().getName(), sproutName, fieldName);
         }
     }

@@ -8,6 +8,7 @@ import dev.matswuuu.beeswarm.mod.element.shop.ItemElement;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.BuyItemEvent;
 import dev.matswuuu.beeswarm.mod.shop.AbstractItemElement;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
+import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
@@ -89,10 +90,11 @@ public class FullShopItemElement extends AbstractItemElement {
             descriptionLayout.addChild(itemContainer);
         }
 
-        val itemImage = new Image(name)
+        val itemImage = new Image()
                 .setSize(new V3(114, 114))
                 .setPos(new V3(0, 14))
                 .setOriginAndAlign(Relative.TOP);
+        ImageUtil.setTexture(itemImage, name);
 
         buyButton.setPos(new V3(0, -14))
                 .setOriginAndAlign(Relative.BOTTOM)

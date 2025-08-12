@@ -37,7 +37,7 @@ public class HoneyCommand {
                     permissions = "beeswarm.honey"
             )
     )
-    public void set(@Sender CommandSender sender,
+    public void add(@Sender CommandSender sender,
                     @Completer(PlayerCompleterHandler.class) @PlayerOnline User target,
                     double amount) {
         pollenConversionService.instantConvert(target, amount);

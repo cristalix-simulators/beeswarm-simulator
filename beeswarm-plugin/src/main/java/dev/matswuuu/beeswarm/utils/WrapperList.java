@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import org.jetbrains.annotations.NotNull;
+
 import java.util.*;
 import java.util.stream.Stream;
 
@@ -106,7 +107,6 @@ public class WrapperList<T> implements Iterable<T> {
     public @NotNull List<T> subList(int fromIndex, int toIndex) {
         return list.subList(fromIndex, toIndex);
     }
-
 
     public Stream<T> stream() {
         return list.stream();

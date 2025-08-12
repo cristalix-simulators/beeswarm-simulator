@@ -41,7 +41,7 @@ public class TopBarService implements Manager {
                 this::update
         );
         modTransferManager.registerChannel(
-                "w2:popupalert",
+                "w4:p8t",
                 topBar::move
         );
     }

@@ -3,12 +3,15 @@ package dev.matswuuu.beeswarm.structure;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.TimeFormatter;
-import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.util.I18n;
+import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.component.dialog.data.Dialog;
+import gg.cristalix.wada.component.dialog.data.DialogAnswer;
+import gg.cristalix.wada.component.flexiblenpc.common.FlexibleNPC;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -17,7 +20,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
 import org.springframework.stereotype.Service;
-import ru.cristalix.wada.Wada;
 
 import java.util.Map;
 
@@ -37,24 +39,33 @@ public class StructureService {
             var id = structure.getId();
             var localizedName = I18NPattern.STRUCTURE_LOCALIZED_NAME_PATTERN.formatted(name);
 
-            var dialogueModule = wada.getDialogModule();
-            var dialogue = dialogueModule.dialogBuilder()
+            var dialog = Dialog.builder()
                     .title(localizedName)
                     .focused(true)
-                    .delayBeforeAnswer(0)
-                    .addDialog(I18NPattern.STRUCTURE_INFORMATION_PATTERN.formatted(name))
-                    .addAnswer(structure.getAnswer(), p -> playerPressStructure(p, structure))
-                    .addAnswer(I18N.BEESWARM_STRUCTURE_CLOSE, dialogueModule::closeDialog)
+                    .answerDelay(0)
+                    .addDialogLine(I18NPattern.STRUCTURE_INFORMATION_PATTERN.formatted(name))
+                    .addAnswerOption(
+                            DialogAnswer.builder()
+                                    .text(structure.getAnswer())
+                                    .onPlayerChoice(p -> playerPressStructure(p, structure))
+                                    .build()
+                    )
+                    .addAnswerOption(
+                            DialogAnswer.builder()
+                                    .text(I18N.BEESWARM_STRUCTURE_CLOSE)
+                                    .onPlayerChoice(p -> wada.getDialogManager().remove(p))
+                                    .build()
+                    )
                     .build();
 
             var npcModule = wada.getFlexibleNPCManager();
-            var npc = npcModule.npcBuilder()
-                    .name(I18NPattern.STRUCTURE_NPC_NAME_PATTERN.formatted(id))
+            var npc = FlexibleNPC.builder()
+                    .customName(I18NPattern.STRUCTURE_NPC_NAME_PATTERN.formatted(id))
                     .location(structure.getLocation().clone().add(0.5, 0, 0.5))
                     .skinFromUrl(Utils.getPngStorageUrl("npc/structure/" + id + "-npc"))
-                    .onPlayerRightClick(dialogue::send)
+                    .onPlayerRightClick((p, _) -> wada.getDialogManager().show(dialog, p))
                     .build();
-            npcModule.addNpc(npc);
+            npcModule.add(npc);
         }
     }
 

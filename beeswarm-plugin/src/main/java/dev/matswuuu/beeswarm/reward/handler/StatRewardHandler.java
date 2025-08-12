@@ -7,7 +7,6 @@ import dev.matswuuu.beeswarm.reward.configuration.Reward;
 import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.stat.data.PercentageStat;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +15,6 @@ import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.invoice.InvoiceService;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -32,7 +30,9 @@ public class StatRewardHandler implements RewardHandler {
     StatService statService;
 
     @Override
-    public @NotNull Collection<GivenReward> rewardPlayer(User gamePlayer, Collection<Reward> rewards) {
+    public @NotNull Collection<GivenReward> rewardPlayer(User gamePlayer,
+                                                         Collection<Reward> rewards,
+                                                         double rewardMultiplier) {
         var statMap = gamePlayer.getStatMap();
 
         var givenRewards = new ArrayList<GivenReward>();

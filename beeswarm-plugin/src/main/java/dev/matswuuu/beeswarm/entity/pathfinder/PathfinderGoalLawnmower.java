@@ -2,7 +2,10 @@ package dev.matswuuu.beeswarm.entity.pathfinder;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import net.minecraft.server.v1_12_R1.*;
+import net.minecraft.server.v1_12_R1.BlockPosition;
+import net.minecraft.server.v1_12_R1.EntityCreature;
+import net.minecraft.server.v1_12_R1.MCUtil;
+import net.minecraft.server.v1_12_R1.PathfinderGoalRandomStroll;
 import org.bukkit.Location;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

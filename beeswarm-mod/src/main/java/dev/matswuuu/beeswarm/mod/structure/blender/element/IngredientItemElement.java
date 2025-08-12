@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod.structure.blender.element;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
+import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -37,11 +38,12 @@ public class IngredientItemElement extends Button {
                 .setOriginAndAlign(Relative.BOTTOM)
                 .addChild(itemAmountText);
 
-        val image = new Image(itemName)
+        val image = new Image()
                 .setSize(new V3(64, 64))
                 .setPos(new V3(0, 8))
                 .setOriginAndAlign(Relative.TOP)
                 .setInteractive(false);
+        ImageUtil.setTexture(image, itemName);
 
         setId(itemName + "-item");
         setButtonColor(ButtonColor.GREY_62);

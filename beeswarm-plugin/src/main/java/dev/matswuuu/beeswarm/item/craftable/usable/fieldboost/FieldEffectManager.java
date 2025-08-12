@@ -16,7 +16,8 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventPriority;
 import org.springframework.stereotype.Component;
 
-import java.util.*;
+import java.util.Collection;
+import java.util.Set;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

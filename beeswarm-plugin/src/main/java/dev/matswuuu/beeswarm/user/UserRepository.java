@@ -17,10 +17,6 @@ public class UserRepository {
 
     BeeSwarmGamePlayerService playerService;
 
-    public AbstractItem changeItemAmount(User user, AbstractItem item, long amount) {
-        return playerService.addItem(user, item, amount);
-    }
-
     public AbstractItem changeItemAmount(User user, String itemName, long amount) {
         return playerService.addItem(user, itemName, amount);
     }

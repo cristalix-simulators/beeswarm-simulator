@@ -46,28 +46,4 @@ public class DescriptionService {
         return handler.getListDescription(json);
     }
 
-    @SuppressWarnings("unchecked")
-    public <S> String getDescription(S value) {
-        var handler = (DescriptionHandler<S>) getHandler(value);
-        return handler.getDescription(value);
-    }
-
-    @SuppressWarnings("unchecked")
-    public <S> String getDescription(Object key, S value) {
-        var handler = (DescriptionHandler<S>) getHandler(key);
-        return handler.getDescription(value);
-    }
-
-    @SuppressWarnings("unchecked")
-    public <S> List<String> getListDescription(S value) {
-        var handler = (DescriptionHandler<S>) getHandler(value);
-        return handler.getListDescription(value);
-    }
-
-    @SuppressWarnings("unchecked")
-    public <S> List<String> getListDescription(Object key, S value) {
-        var handler = (DescriptionHandler<S>) getHandler(key);
-        return handler.getListDescription(value);
-    }
-
 }

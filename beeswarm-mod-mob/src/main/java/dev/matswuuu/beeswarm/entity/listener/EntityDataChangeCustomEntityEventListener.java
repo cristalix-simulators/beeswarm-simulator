@@ -11,6 +11,7 @@ import dev.matswuuu.sprukkit.mod.event.EventListener;
 import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.entity.EntityLivingBase;
 import dev.xdark.clientapi.event.entity.EntityDataChange;
+import dev.xdark.feder.network.Packet;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -43,6 +44,8 @@ public class EntityDataChangeCustomEntityEventListener
 
         if (nbt.getBoolean(NBTKey.TARGET)) {
             beeService.addTarget(entity);
+        } else {
+            beeService.removeTarget(entity);
         }
     }
 

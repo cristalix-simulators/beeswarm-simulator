@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.shop.configuration.vending.ticket;
 
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
 import dev.matswuuu.beeswarm.shop.configuration.TicketShop;
-import dev.matswuuu.beeswarm.shop.configuration.vending.VendingShop;
 import dev.matswuuu.beeswarm.shop.configuration.product.Product;
+import dev.matswuuu.beeswarm.shop.configuration.vending.VendingShop;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

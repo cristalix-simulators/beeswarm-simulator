@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.chat;
 
 import dev.matswuuu.beeswarm.I18N;
 import net.md_5.bungee.api.chat.*;
-import ru.cristalix.wada.Wada;
 
 import java.util.Map;
 import java.util.UUID;

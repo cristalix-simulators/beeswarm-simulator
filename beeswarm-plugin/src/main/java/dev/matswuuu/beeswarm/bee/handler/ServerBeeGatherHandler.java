@@ -1,13 +1,15 @@
 package dev.matswuuu.beeswarm.bee.handler;
 
+import dev.matswuuu.beeswarm.StatName;
+import dev.matswuuu.beeswarm.bee.event.BeeGatherEvent;
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeGatherHandler;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.user.PollenManager;
-import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.util.V3;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
+import dev.matswuuu.sprukkit.scheduler.SchedulerService;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
@@ -23,13 +25,16 @@ public class ServerBeeGatherHandler extends BeeGatherHandler {
 
     FieldService fieldService;
     PollenManager pollenManager;
+    SchedulerService schedulerService;
 
     public ServerBeeGatherHandler(BeeEntityController beeEntityController,
                                   FieldService fieldService,
-                                  PollenManager pollenManager) {
+                                  PollenManager pollenManager,
+                                  SchedulerService schedulerService) {
         super(beeEntityController);
         this.fieldService = fieldService;
         this.pollenManager = pollenManager;
+        this.schedulerService = schedulerService;
     }
 
     @Override
@@ -41,6 +46,8 @@ public class ServerBeeGatherHandler extends BeeGatherHandler {
         var location = new Location(world, block.getX(), block.getY(), block.getZ());
         var flowerBlock = fieldService.getFlowerBlock(location);
         if (flowerBlock == null) return;
+
+        schedulerService.runTask(() -> new BeeGatherEvent(gamePlayer, bee, flowerBlock).callEvent());
 
         var collected = CalculationUtil.calculate(
                 gamePlayer,

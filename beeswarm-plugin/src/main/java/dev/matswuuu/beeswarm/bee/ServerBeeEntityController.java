@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.bee;
 
-import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.beeswarm.util.V3;

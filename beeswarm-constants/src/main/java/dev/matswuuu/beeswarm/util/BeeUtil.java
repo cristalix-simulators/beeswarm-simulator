@@ -1,13 +1,15 @@
 package dev.matswuuu.beeswarm.util;
 
+import dev.matswuuu.beeswarm.data.bee.BeeData;
+import dev.matswuuu.beeswarm.data.bee.BeeTypeData;
 import dev.matswuuu.beeswarm.entity.bee.EntityBee;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 import lombok.var;
 
-import java.util.Collection;
-import java.util.Objects;
-import java.util.TreeMap;
+import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @UtilityClass
 public class BeeUtil {
@@ -15,7 +17,8 @@ public class BeeUtil {
     public static final int MAX_LEVEL = 50;
 
     public static final TreeMap<Long, Integer> BOND_PER_LEVEL = new TreeMap<>();
-    static  {
+
+    static {
         BOND_PER_LEVEL.put(0L, 1);
 
         var base = 10D;
@@ -32,6 +35,8 @@ public class BeeUtil {
     public static final double PRODUCTION_GIFTED = 0.5;
     public static final double DAMAGE = 0.05;
     public static final double DAMAGE_GIFTED = 0.5;
+    public static final double SPEED = 0.04;
+    public static final double SPEED_GIFTED = 0.08;
 
     public int getBeeLevel(long bond) {
         val entry = BOND_PER_LEVEL.floorEntry(bond);
@@ -75,35 +80,61 @@ public class BeeUtil {
         return getSpeed(bee.getLevel(), bee.isGifted());
     }
 
-    public long getTotalGifted(Collection<? extends EntityBee> bees) {
+    public long getTotalGifted(Collection<BeeData> bees) {
         return bees.stream()
                 .filter(Objects::nonNull)
-                .filter(EntityBee::isGifted)
+                .filter(BeeData::isGifted)
                 .count();
     }
 
-    public int getMinLevel(Collection<? extends EntityBee> bees) {
+    public int getMinLevel(Collection<BeeData> bees) {
         return bees.stream()
                 .filter(Objects::nonNull)
-                .mapToInt(EntityBee::getLevel)
+                .mapToInt(BeeData::getLevel)
                 .min()
                 .orElse(1);
     }
 
-    public int getMaxLevel(Collection<? extends EntityBee> bees) {
+    public int getMaxLevel(Collection<BeeData> bees) {
         return bees.stream()
                 .filter(Objects::nonNull)
-                .mapToInt(EntityBee::getLevel)
+                .mapToInt(BeeData::getLevel)
                 .max()
                 .orElse(1);
     }
 
-    public double getAverageLevel(Collection<? extends EntityBee> bees) {
+    public double getAverageLevel(Collection<BeeData> bees) {
         return bees.stream()
                 .filter(Objects::nonNull)
-                .mapToInt(EntityBee::getLevel)
+                .mapToInt(BeeData::getLevel)
                 .average()
                 .orElse(1);
+    }
+
+    public String getDominatingColor(List<BeeData> beeList, Map<String, BeeTypeData> typeDataMap) {
+        return beeList.stream()
+                .filter(Objects::nonNull)
+                .map(bee -> typeDataMap.get(bee.getName()))
+                .map(v -> v.getColor().getLocalizedName())
+                .collect(Collectors.toMap(color -> color, color -> 1, Integer::sum)).entrySet().stream()
+                .max(Map.Entry.comparingByValue())
+                .map(Map.Entry::getKey)
+                .orElse("?");
+    }
+
+    public int getTotal(List<BeeData> bees,
+                        Map<String, BeeTypeData> typeDataMap,
+                        Function<BeeTypeData, Integer> extraction,
+                        double percent,
+                        double giftedPercent) {
+        var total = 0;
+        for (val bee : bees) {
+            if (bee == null) continue;
+            var beeData = typeDataMap.get(bee.getName());
+            val value = extraction.apply(beeData);
+            total += BeeUtil.getAmount(bee.getLevel(), bee.isGifted(), value, percent, giftedPercent);
+        }
+        return total;
     }
 
 }

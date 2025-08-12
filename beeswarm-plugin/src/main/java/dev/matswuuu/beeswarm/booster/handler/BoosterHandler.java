@@ -3,7 +3,8 @@ package dev.matswuuu.beeswarm.booster.handler;
 import dev.matswuuu.beeswarm.booster.Booster;
 import org.bukkit.entity.Player;
 
-import java.util.*;
+import java.util.Collection;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 public interface BoosterHandler {
@@ -16,7 +17,7 @@ public interface BoosterHandler {
 
     Collection<UUID> getPlayers(Booster booster);
 
-    CompletableFuture<ru.cristalix.wada.module.booster.Booster> buildBooster(Booster booster);
+    CompletableFuture<gg.cristalix.wada.component.booster.data.Booster> buildBooster(Booster booster);
 
     void applyBooster(Collection<Player> players, Booster booster);
 

@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.amulet.data;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.stat.Stative;
 import dev.matswuuu.beeswarm.item.Equipable;
+import dev.matswuuu.beeswarm.stat.Stative;
 import dev.matswuuu.sprukkit.util.I18n;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -12,6 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Builder(toBuilder = true)
+@ToString
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)

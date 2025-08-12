@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.event.user.field.sprout;
 
-import dev.matswuuu.beeswarm.event.user.field.UserFieldEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.sprout.Sprout;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -9,7 +8,6 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import org.bukkit.event.HandlerList;
 
 @Setter

@@ -6,10 +6,10 @@ import dev.matswuuu.beeswarm.battlepass.event.PlayerGiftBattlePassEvent;
 import dev.matswuuu.beeswarm.util.Topics;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
+import gg.cristalix.wada.color.palette.Palette;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.util.Color;
 
 @Component
 public class PlayerGiftBattlePassKafkaListener {
@@ -21,7 +21,7 @@ public class PlayerGiftBattlePassKafkaListener {
         if (target != null) {
             var battlePassData = target.getBattlePassData();
             battlePassData.getTiers().add(BattlePassConfiguration.DONATE_TIER);
-            MessageUtil.sendMessage(target, Color.LIGHT_GREEN, I18N.BEESWARM_BATTLE_PASS_NOTIFICATION_RECEIVE_BATTLE_PASS, event.getGiverName());
+            MessageUtil.sendMessage(target, Palette.GREEN_LIGHT, I18N.BEESWARM_BATTLE_PASS_NOTIFICATION_RECEIVE_BATTLE_PASS, event.getGiverName());
             event.setGiven(true);
         }
         return event;

@@ -38,6 +38,7 @@ public class BindConfiguration implements Manager {
     BottomRightManager bottomRightManager;
 
     // bottom right
+    BottomRightBind tutorialBind = buildTutorialBind();
     BottomRightBind glossaryBind = buildGlossaryBind();
     BottomRightBind donateBind = buildDonateBind();
     BottomRightBind battlePassBind = buildBattlePassBind();
@@ -52,8 +53,28 @@ public class BindConfiguration implements Manager {
     // not overlay
     Bind fullNumberBind = buildFullNumberBind();
 
+    private BottomRightBind buildTutorialBind() {
+        val element = new BottomRightBindElement(0, Bind.TUTORIAL_BIND);
+        return new BottomRightBind() {
+            @Override
+            public String getId() {
+                return Binds.OPEN_TUTORIAL;
+            }
+
+            @Override
+            public void onPress() {
+                CommandUtils.sendCommand("tutorial");
+            }
+
+            @Override
+            public OverlayBindElement getElement() {
+                return element;
+            }
+        };
+    }
+
     private BottomRightBind buildGlossaryBind() {
-        val element = new BottomRightBindElement(0, Bind.GLOSSARY_BIND);
+        val element = new BottomRightBindElement(1, Bind.GLOSSARY_BIND);
         return new BottomRightBind() {
             @Override
             public String getId() {
@@ -73,7 +94,7 @@ public class BindConfiguration implements Manager {
     }
 
     private BottomRightBind buildDonateBind() {
-        val element = new BottomRightBindElement(1, Bind.DONATE_BIND);
+        val element = new BottomRightBindElement(2, Bind.DONATE_BIND);
         return new BottomRightBind() {
             @Override
             public String getId() {
@@ -93,7 +114,7 @@ public class BindConfiguration implements Manager {
     }
 
     private BottomRightBind buildBattlePassBind() {
-        val element = new BottomRightBindElement(2, Bind.BATTLE_PASS_BIND);
+        val element = new BottomRightBindElement(3, Bind.BATTLE_PASS_BIND);
         return new BottomRightBind() {
             @Override
             public String getId() {
@@ -142,7 +163,7 @@ public class BindConfiguration implements Manager {
 
             @Override
             public void onPress() {
-                ModTransferManager.get().send(MessageChannel.WORLD_SCREEN_UPDATE);
+                CommandUtils.sendCommand("world-menu");
             }
 
             @Override
@@ -234,7 +255,7 @@ public class BindConfiguration implements Manager {
     @Override
     public void syncInitialize() {
         bindManager.register(Arrays.asList(
-                glossaryBind, donateBind, battlePassBind,
+                tutorialBind, glossaryBind, donateBind, battlePassBind,
                 inventoryBind, worldsBind, questsBind, badgesBind, sprinklerBind,
                 fullNumberBind
         ));
@@ -242,7 +263,7 @@ public class BindConfiguration implements Manager {
                 inventoryBind, worldsBind, questsBind, badgesBind, sprinklerBind
         ));
         bottomRightManager.register(Arrays.asList(
-                glossaryBind, donateBind, battlePassBind
+                tutorialBind, glossaryBind, donateBind, battlePassBind
         ));
     }
 

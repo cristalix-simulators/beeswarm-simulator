@@ -42,6 +42,9 @@
       "battle-pass-npc": {
         "localized-name": "Алиса\n¨498ae9<Боевой пропуск>"
       },
+      "tutorial-npc": {
+        "localized-name": "Юдзуха\n¨498ae9<Игровые механики>"
+      },
 
       "noob-shop-npc": {
         "localized-name": "Арси\n¨498ae9<Магазин>"

@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.event.tool;
 
+import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.item.eqipable.tool.Tool;
 import dev.matswuuu.beeswarm.user.data.Equipment;
-import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerEvent;
 import lombok.AccessLevel;

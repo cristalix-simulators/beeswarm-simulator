@@ -2,12 +2,12 @@ package dev.matswuuu.beeswarm.hive.bee.ability.mark;
 
 import dev.matswuuu.beeswarm.bee.ability.listener.mark.GamePlayerCollectMarkTokenListener;
 import dev.matswuuu.sprukkit.scheduler.Scheduler;
+import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.component.zone.data.Zone;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.zone.IQuadZone;
 
 import java.util.Map;
 import java.util.UUID;
@@ -17,7 +17,7 @@ import java.util.UUID;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class MarkUpdaterTask implements Runnable {
 
-    Map<UUID, Map<IQuadZone, Double>> active;
+    Map<UUID, Map<Zone, Double>> active;
     Wada wada;
 
     @Autowired
@@ -41,7 +41,7 @@ public class MarkUpdaterTask implements Runnable {
                 if (entry.getValue() > current) continue;
 
                 iterator1.remove();
-                zoneManager.removeZone(entry.getKey());
+                zoneManager.remove(entry.getKey());
             }
 
             if (map.isEmpty()) iterator.remove();

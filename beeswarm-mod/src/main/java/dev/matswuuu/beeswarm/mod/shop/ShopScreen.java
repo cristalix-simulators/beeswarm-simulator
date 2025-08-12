@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod.shop;
 
 import dev.matswuuu.beeswarm.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.util.ScreenAnimationUtil;
+import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.val;
 import gg.cristalix.enginex.Enginex;
@@ -14,7 +15,7 @@ import gg.cristalix.enginex.element.AbstractElement;
 public class ShopScreen<T extends AbstractElement<?>> extends AnimatedGuiScreen<T> {
 
     public ShopScreen() {
-        setBackgroundImageResource(ResourceLocation.of("shop-bg"));
+        ImageUtil.setBackgroundImage(this, "shop-bg");
         setUseVanillaBackgroundFormat(false);
         setHasImageBackground(true);
     }

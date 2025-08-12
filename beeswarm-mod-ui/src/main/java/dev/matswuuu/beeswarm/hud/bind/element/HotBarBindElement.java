@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hud.bind.element;
 
+import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import dev.xdark.clientapi.settings.KeyBinding;
 import lombok.val;
 import gg.cristalix.enginex.Enginex;
@@ -15,10 +16,11 @@ public class HotBarBindElement extends OverlayBindElement {
 
         keyText.setPos(new V3(4, 4))
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT);
-        val image = new Image(imagePath)
+        val image = new Image()
                 .setSize(new V3(32, 32))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(keyText);
+        ImageUtil.setTexture(image, imagePath);
 
         setInset(10);
         setCarveSize(2);

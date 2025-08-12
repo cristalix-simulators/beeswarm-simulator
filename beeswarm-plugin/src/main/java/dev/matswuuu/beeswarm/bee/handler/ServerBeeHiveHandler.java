@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeHiveHandler;
 import dev.matswuuu.beeswarm.hive.PollenConversionService;
-import dev.matswuuu.beeswarm.hive.SlotManager;
+import dev.matswuuu.beeswarm.hive.slot.HiveSlotService;
 import dev.matswuuu.beeswarm.util.V3;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
@@ -18,20 +18,20 @@ import java.util.UUID;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ServerBeeHiveHandler extends BeeHiveHandler {
 
-    SlotManager slotManager;
+    HiveSlotService hiveSlotService;
     PollenConversionService conversionService;
 
     public ServerBeeHiveHandler(BeeEntityController beeEntityController,
-                                SlotManager slotManager,
+                                HiveSlotService hiveSlotService,
                                 PollenConversionService conversionService) {
         super(beeEntityController);
-        this.slotManager = slotManager;
+        this.hiveSlotService = hiveSlotService;
         this.conversionService = conversionService;
     }
 
     @Override
     public V3 getHiveSlotPosition(int beeIndex) {
-        var location = slotManager.getHiveSlot(beeIndex);
+        var location = hiveSlotService.getHiveSlot(beeIndex);
         return new V3(location.getX(), location.getY(), location.getZ());
     }
 

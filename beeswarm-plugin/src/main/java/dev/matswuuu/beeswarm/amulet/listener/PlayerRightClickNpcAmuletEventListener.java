@@ -4,13 +4,16 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.amulet.service.history.AmuletHistoryService;
 import dev.matswuuu.beeswarm.amulet.service.upgrade.AmuletUpgradeService;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
-import dev.matswuuu.sprukkit.event.wada.npc.interaction.PlayerRightClickNpcEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.common.mouse.MouseButton;
+import gg.cristalix.wada.component.dialog.data.Dialog;
+import gg.cristalix.wada.component.dialog.data.DialogAnswer;
+import gg.cristalix.wada.component.flexiblenpc.event.PlayerFlexibleNpcInteractEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.Wada;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -22,31 +25,47 @@ public class PlayerRightClickNpcAmuletEventListener {
     Wada wada;
 
     @GenericEventHandler
-    public void onEvent(PlayerRightClickNpcEvent event) {
-        var npc = event.getNpc();
-        if (!npc.getKey().equals("amulet-master")) return;
+    public void onEvent(PlayerFlexibleNpcInteractEvent event) {
+        if (event.getMouseButton() != MouseButton.RIGHT) return;
 
-        var dialogManager = wada.getDialogModule();
-        var dialogue = dialogManager.dialogBuilder()
+        var npc = event.getNpc();
+        if (!npc.hasMetadata("amulet-master")) return;
+
+        var dialog = Dialog.builder()
                 .focused(true)
-                .addDialog(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_1_TEXT)
-                .addAnswer(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_1_ANSWER_1, player -> {
-                    dialogManager.dialogBuilder()
-                            .focused(true)
-                            .addDialog(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_2_TEXT)
-                            .build()
-                            .send(player);
-                })
-                .addAnswer(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_1_ANSWER_2, player -> {
-                    var gamePlayer = GamePlayerUtil.getGamePlayer(player);
-                    amuletHistoryService.openAmuletHistory(gamePlayer);
-                })
-                .addAnswer(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_1_ANSWER_3, player -> {
-                    var gamePlayer = GamePlayerUtil.getGamePlayer(player);
-                    amuletUpgradeService.openUpgradeScreen(gamePlayer);
-                })
+                .addDialogLine(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_1_TEXT)
+                .addAnswerOption(
+                        DialogAnswer.builder()
+                                .text(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_1_ANSWER_1)
+                                .onPlayerChoice(player -> {
+                                    var dialog2 = Dialog.builder()
+                                            .focused(true)
+                                            .addDialogLine(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_2_TEXT)
+                                            .build();
+                                    wada.getDialogManager().show(dialog2, player);
+                                })
+                                .build()
+                )
+                .addAnswerOption(
+                        DialogAnswer.builder()
+                                .text(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_1_ANSWER_2)
+                                .onPlayerChoice(player -> {
+                                    var gamePlayer = GamePlayerUtil.getGamePlayer(player);
+                                    amuletHistoryService.openAmuletHistory(gamePlayer);
+                                })
+                                .build()
+                )
+                .addAnswerOption(
+                        DialogAnswer.builder()
+                                .text(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_1_ANSWER_3)
+                                .onPlayerChoice(player -> {
+                                    var gamePlayer = GamePlayerUtil.getGamePlayer(player);
+                                    amuletUpgradeService.openUpgradeScreen(gamePlayer);
+                                })
+                                .build()
+                )
                 .build();
-        dialogue.send(event.getPlayer());
+        wada.getDialogManager().show(dialog, event.getPlayer());
     }
 
 }

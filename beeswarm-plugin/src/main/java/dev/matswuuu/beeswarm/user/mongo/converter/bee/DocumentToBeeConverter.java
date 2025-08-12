@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.user.mongo.converter.bee;
 
-import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.bee.BeeService;
+import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.item.base.egg.EggManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

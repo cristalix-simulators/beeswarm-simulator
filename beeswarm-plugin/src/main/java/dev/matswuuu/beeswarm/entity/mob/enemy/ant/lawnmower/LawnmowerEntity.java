@@ -2,7 +2,9 @@ package dev.matswuuu.beeswarm.entity.mob.enemy.ant.lawnmower;
 
 import dev.matswuuu.beeswarm.entity.pathfinder.PathfinderGoalLawnmower;
 import dev.matswuuu.sprukkit.util.WorldUtil;
-import net.minecraft.server.v1_12_R1.*;
+import net.minecraft.server.v1_12_R1.EntityMonster;
+import net.minecraft.server.v1_12_R1.GenericAttributes;
+import net.minecraft.server.v1_12_R1.PathfinderGoalFloat;
 import org.bukkit.Location;
 
 public class LawnmowerEntity extends EntityMonster {

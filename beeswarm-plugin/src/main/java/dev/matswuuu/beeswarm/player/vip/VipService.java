@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.player.vip;
 
-import dev.matswuuu.beeswarm.PlayerData;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

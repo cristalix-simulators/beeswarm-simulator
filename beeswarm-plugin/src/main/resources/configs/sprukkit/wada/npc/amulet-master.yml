@@ -7,6 +7,8 @@ sprukkit:
           name: "beeswarm.npc.amulet-master.localized-name"
           skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/amulet-master-npc.png"
           lookAtPlayer: true
+          metadata:
+            amulet-master: true
           equipment:
             OFF_HAND:
               type: "CLAY_BALL"

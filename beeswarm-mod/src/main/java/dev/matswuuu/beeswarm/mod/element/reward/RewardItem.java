@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.element.reward;
 
+import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -60,7 +61,7 @@ public class RewardItem extends Container implements Comparable<RewardItem> {
     }
 
     public RewardItem setTexture(String texture) {
-        image.setTexture(texture);
+        ImageUtil.setTexture(image, texture);
         return this;
     }
 

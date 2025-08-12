@@ -14,15 +14,13 @@ public class ShopConfiguration {
 
     @SneakyThrows
     @Bean
-    public Map<String, Shop> shops(PropertiesReader propertiesReader,
-                                   ObjectMapper objectMapper) {
-        var shops = new HashMap<String, Shop>();
+    public Map<String, Shop<?>> shops(PropertiesReader propertiesReader, ObjectMapper objectMapper) {
+        var shops = new HashMap<String, Shop<?>>();
 
         for (var json : propertiesReader.getJsonArray("shop", "list")) {
             var jsonObject = json.getAsJsonObject();
             var shopClass = Class.forName(jsonObject.get("class").getAsString());
-            var shop = (Shop) objectMapper.readValue(
-                    jsonObject.toString(), shopClass);
+            var shop = (Shop<?>) objectMapper.readValue(jsonObject.toString(), shopClass);
             shops.put(shop.getName(), shop);
         }
 

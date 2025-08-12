@@ -23,8 +23,14 @@ public class EntityModelMover {
             var out = new File(relative, "%s.zip".formatted(name));
             FileUtils.createParentDirectories(out);
 
-            var model = new File(dir, "model.json");
-            if (!model.exists()) continue;
+            var model = new File(dir, "model.model");
+            if (model.exists()) {
+                FileUtils.copyFile(model, out);
+                continue;
+            }
+
+            var json = new File(dir, "model.json");
+            if (!json.exists()) continue;
 
             try (var zip = new ZipFile(out)) {
                 zip.addFile(new File(dir, "model.json"));

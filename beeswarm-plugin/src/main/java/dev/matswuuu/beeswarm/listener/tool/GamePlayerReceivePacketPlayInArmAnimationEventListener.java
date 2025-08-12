@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.listener.tool;
 
+import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.item.eqipable.tool.Tool;
 import dev.matswuuu.beeswarm.item.eqipable.tool.ToolManager;
-import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.packet.AsyncGamePlayerReceivePacketEvent;

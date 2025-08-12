@@ -75,7 +75,7 @@ public class DropDownSettingsOption extends SettingsOption {
         if (index >= dropDownList.getElements().length) {
             index = 0;
         }
-        dropDownList.setSelected(index);
+        dropDownList.setSelected(index, false);
     }
 
 }

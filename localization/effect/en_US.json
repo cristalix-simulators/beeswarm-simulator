@@ -1,0 +1,9 @@
+{
+  "beeswarm": {
+    "effect": {
+      "flame-heat": {
+        "localized-name": "Тепло пламени"
+      }
+    }
+  }
+}

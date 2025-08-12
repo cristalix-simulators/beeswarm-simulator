@@ -5,14 +5,16 @@ import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.player.writer.PlayerDataWriter;
-import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.statistic.StatisticService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -21,15 +23,19 @@ import java.util.Map;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
+@RequiredArgsConstructor(onConstructor_ = @Lazy)
 public class BeeSwarmGamePlayerService {
 
     ItemService itemService;
     Collection<PlayerDataWriter> playerDataWriters;
+    StatisticService statisticService;
 
     public void addLeaderboardData(User user, LeaderboardKey key, double value) {
         var leaderboardData = user.getLeaderboardData();
         leaderboardData.merge(key, value, Double::sum);
+
+        var playerId = user.getId();
+        statisticService.addStatistic(playerId, key.name(), value);
     }
 
     public void addPollen(User user, double pollen) {
@@ -38,7 +44,6 @@ public class BeeSwarmGamePlayerService {
 
     public void addHoney(User user, double honey) {
         user.setHoney(user.getHoney() + honey);
-        addLeaderboardData(user, LeaderboardKey.HONEY, honey);
 
         if (honey > 0) {
             new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();

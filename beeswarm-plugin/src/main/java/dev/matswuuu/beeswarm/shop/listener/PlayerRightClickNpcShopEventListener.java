@@ -3,8 +3,9 @@ package dev.matswuuu.beeswarm.shop.listener;
 import dev.matswuuu.beeswarm.event.user.shop.UserPreOpenShopEvent;
 import dev.matswuuu.beeswarm.shop.ShopService;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
-import dev.matswuuu.sprukkit.event.wada.npc.interaction.PlayerRightClickNpcEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import gg.cristalix.wada.common.mouse.MouseButton;
+import gg.cristalix.wada.component.flexiblenpc.event.PlayerFlexibleNpcInteractEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -18,7 +19,9 @@ public class PlayerRightClickNpcShopEventListener {
     ShopService shopService;
 
     @GenericEventHandler
-    public void onEvent(PlayerRightClickNpcEvent event) {
+    public void onEvent(PlayerFlexibleNpcInteractEvent event) {
+        if (event.getMouseButton() != MouseButton.RIGHT) return;
+
         var npc = event.getNpc();
         var shopName = npc.getMetadata("shop");
         if (shopName != null) {

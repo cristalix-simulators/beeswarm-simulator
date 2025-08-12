@@ -35,7 +35,7 @@ public class EntityEnemyMob extends EntityMonster {
         getAttributeInstance(GenericAttributes.FOLLOW_RANGE).setValue(Double.MAX_VALUE);
     }
 
-    private void initNbt(EnemyMob enemyMob) {
+    protected void initNbt(EnemyMob enemyMob) {
         var nbt = getCustomNBT();
         nbt.setBoolean(NBTKey.BEESWARM_ENTITY, true);
         nbt.setDouble(NBTKey.SCALE, enemyMob.getScale());

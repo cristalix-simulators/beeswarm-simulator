@@ -1,10 +1,10 @@
 package dev.matswuuu.beeswarm.reward.configuration;
 
 import dev.matswuuu.beeswarm.reward.RewardType;
-import lombok.*;
+import lombok.AccessLevel;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.SuperBuilder;
-import lombok.extern.jackson.Jacksonized;
 
 @EqualsAndHashCode(callSuper = true)
 @Data

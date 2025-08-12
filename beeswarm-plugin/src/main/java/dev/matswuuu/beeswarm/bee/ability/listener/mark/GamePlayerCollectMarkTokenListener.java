@@ -7,14 +7,15 @@ import dev.matswuuu.beeswarm.hive.bee.ability.mark.Mark;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.color.palette.Palette;
+import gg.cristalix.wada.common.world.collision.data.CollisionState;
+import gg.cristalix.wada.component.zone.data.Zone;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.zone.IQuadZone;
-import ru.cristalix.wada.util.Color;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -26,7 +27,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class GamePlayerCollectMarkTokenListener {
 
-    Map<UUID, Map<IQuadZone, Double>> active = new HashMap<>();
+    Map<UUID, Map<Zone, Double>> active = new HashMap<>();
 
     @GenericEventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent<Mark> event) {
@@ -34,22 +35,23 @@ public class GamePlayerCollectMarkTokenListener {
         var token = event.getToken();
         var loc = event.getFlowerBlock().getLocation();
         var duration = token.getDuration();
-        var zone = Wada.get().getZoneManager().zoneBuilder()
+
+        var zone = Zone.builder()
                 .location(loc)
                 .whoCanView(user.getPlayer())
-                .color(Color.WHITE)
+                .color(Palette.WHITE)
                 .size(4.5)
-                .onCollisionStateChange((player, state) -> {
+                .onPlayerCollision((player, state, _) -> {
                     if (!player.getUniqueId().equals(user.getId())) return;
 
-                    if (state) {
+                    if (state == CollisionState.JOIN) {
                         new EffectStartEvent<>(user, token).callEvent();
                     } else {
                         new EffectEndEvent<>(user, token).callEvent();
                     }
                 })
                 .build();
-        Wada.get().getZoneManager().addZone(zone);
+        Wada.get().getZoneManager().add(zone);
 
         var uuid = user.getId();
         active.putIfAbsent(uuid, new HashMap<>());
@@ -67,7 +69,7 @@ public class GamePlayerCollectMarkTokenListener {
 
         var zoneManager = Wada.get().getZoneManager();
         for (var k : active.get(uuid).keySet())
-            zoneManager.removeZone(k);
+            zoneManager.remove(k);
 
         active.remove(uuid);
     }

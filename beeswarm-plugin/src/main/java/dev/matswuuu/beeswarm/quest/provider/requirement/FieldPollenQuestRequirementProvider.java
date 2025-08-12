@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.quest.provider.requirement;
 
-import com.google.common.collect.Sets;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
@@ -12,7 +11,10 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 
-import java.util.*;
+import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -46,7 +48,7 @@ public class FieldPollenQuestRequirementProvider implements QuestRequirementProv
                 .filter(field -> field.getFieldColor() != Field.FieldColor.INFINITIVE)
                 .toList();
 
-        var fieldsAmount = (int) Math.min(Math.ceil(openFields.size() * hardness / 100D), MAX_FIELDS);
+        var fieldsAmount = (int) Math.min(1 + Math.ceil(openFields.size() * hardness / 100D), MAX_FIELDS);
         var fields = RandomUtil.getRandomElements(openFields, fieldsAmount);
 
         var requirements = new HashMap<QuestRequirement, Map<String, Long>>(fieldsAmount);

@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.shop;
 
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.amulet.service.AmuletService;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
-import dev.matswuuu.beeswarm.amulet.service.AmuletService;
 import dev.matswuuu.beeswarm.shop.configuration.amulet.AbstractAmuletShop;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;

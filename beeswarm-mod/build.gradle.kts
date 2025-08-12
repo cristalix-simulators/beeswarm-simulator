@@ -48,17 +48,20 @@ tasks {
 
     generateResourcesConfig {
         storageUrl = "https://storage.c7x.dev/matswuuu/beeswarm/v$version/"
-        assetsDir = File(projectDir.parent, "resources")
-        exclude = setOf(
-            "resources/textures/blocks",
-            "resources/textures/hiveslot",
-            "resources/model/lawnmower",
-            "resources/model/amulet",
-            "resources/model/spike",
-            "resources/model/item/tool/clippers/clippers.png",
-            "resources/model/item/tool/rake/rake.png",
-            "resources/model/item/tool/scissors/scissors.json",
-            "resources/model/item/tool/vacuum/vacuum.png"
+        assets = setOf(
+            File(projectDir.parent, "resources/sound/"),
+            File(projectDir.parent, "resources/textures/amulet"),
+            File(projectDir.parent, "resources/textures/badge"),
+            File(projectDir.parent, "resources/textures/beeicon"),
+            File(projectDir.parent, "resources/textures/donate"),
+            File(projectDir.parent, "resources/textures/effect"),
+            File(projectDir.parent, "resources/textures/entity/enemy/"),
+            File(projectDir.parent, "resources/textures/gui"),
+            File(projectDir.parent, "resources/textures/hotbar"),
+            File(projectDir.parent, "resources/textures/item"),
+            File(projectDir.parent, "resources/textures/model"),
+            File(projectDir.parent, "resources/textures/world"),
+            File(projectDir.parent, "resources/model/item")
         )
     }
 

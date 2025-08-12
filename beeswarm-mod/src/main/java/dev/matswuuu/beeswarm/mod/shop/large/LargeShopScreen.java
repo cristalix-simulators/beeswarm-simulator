@@ -9,6 +9,7 @@ import dev.matswuuu.beeswarm.mod.shop.AbstractItemElement;
 import dev.matswuuu.beeswarm.mod.shop.ShopScreen;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
+import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import dev.xdark.clientapi.gui.Screen;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -157,9 +158,10 @@ public class LargeShopScreen extends ShopScreen<HorizontalLayout> {
                 .title(String.format(I18NPattern.ITEM_TYPE_TITLE_PATTERN, type))
                 .linesArray(String.format(I18NPattern.ITEM_TYPE_DESCRIPTION_PATTERN, type))
                 .build();
-        val typeImage = new Image(type)
+        val typeImage = new Image()
                 .setSize(new V3(48, 48))
                 .setOriginAndAlign(Relative.CENTER);
+        ImageUtil.setTexture(typeImage, type);
         val typeButton = new OutlineButton(YELLOW_TRANSPARENT)
                 .setId(type + "-item-type")
                 .setSize(new V3(64, 64))

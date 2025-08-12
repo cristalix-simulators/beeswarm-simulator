@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.quest.provider.requirement;
 
-import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.bee.BeeService;
+import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
@@ -9,7 +9,10 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 
-import java.util.*;
+import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -27,7 +30,7 @@ public class BeeTypeQuestRequirementProvider implements QuestRequirementProvider
 
     private int getTotalBeeTypes() {
         return beeService.getBeeTypes().stream()
-                .filter(beeType -> BEE_RARITIES.contains(beeType.rarity()))
+                .filter(beeType -> BEE_RARITIES.contains(beeType.getRarity()))
                 .toList()
                 .size();
     }

@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.description.handler.item;
 
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.item.base.treat.Treat;
 import dev.matswuuu.beeswarm.description.handler.JsonDescriptionHandler;
+import dev.matswuuu.beeswarm.item.base.treat.Treat;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.util.I18n;
 import org.springframework.stereotype.Service;

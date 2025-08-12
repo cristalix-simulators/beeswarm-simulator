@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.badge.service;
 
 import dev.matswuuu.beeswarm.badge.configuration.Badge;
-import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.badge.configuration.BadgeType;
+import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.quest.data.QuestState;

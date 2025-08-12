@@ -1,16 +1,11 @@
 package dev.matswuuu.beeswarm.item;
 
+import dev.matswuuu.beeswarm.data.item.ItemCategory;
+
 public interface InventoryItem {
 
-    default Category getCategory() {
-        return Category.OTHER;
-    }
-
-    enum Category {
-        EGG,
-        TREAT,
-        USABLE,
-        OTHER
+    default ItemCategory getCategory() {
+        return ItemCategory.OTHER;
     }
 
 }

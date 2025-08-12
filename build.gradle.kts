@@ -2,6 +2,7 @@ import dev.matswuuu.sprukkit.extension.SprukkitExtension
 import dev.matswuuu.sprukkit.extension.SprukkitRemoteExtension.Remote
 import dev.matswuuu.sprukkit.task.UploadDependenciesTask
 import dev.matswuuu.sprukkit.task.UploadJarTask
+import org.gradle.kotlin.dsl.assign
 
 plugins {
     java
@@ -27,7 +28,7 @@ tasks {
 
 allprojects {
     group = "dev.matswuuu.beeswarm"
-    version = "3.0.0"
+    version = "3.1.1"
 
     apply {
         plugin("java")
@@ -89,17 +90,7 @@ allprojects {
             }
             withType(UploadDependenciesTask::class.java).configureEach {
                 remotePath = "${ext.get("${remoteName.get()}-path")}/${ext.get("project-path")}/libs"
-                exclude = if (sprukkitManagement.type.get() == SprukkitExtension.Type.PLUGIN) {
-                    setOf(
-                        "log4j-slf4j2-impl", // Prefer logback
-                        "snakeyaml", // Paper uses old version
-                        "paper", // Avoid duplication
-                    )
-                } else {
-                    setOf(
-                        "log4j-slf4j2-impl", // Prefer logback
-                    )
-                }
+                exclude = setOf("log4j-to-slf4j", "logback")
             }
         }
     }

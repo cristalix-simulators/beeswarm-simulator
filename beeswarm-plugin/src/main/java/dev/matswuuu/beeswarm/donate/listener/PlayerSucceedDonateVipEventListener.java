@@ -8,14 +8,13 @@ import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.core.donate.event.PlayerSucceedDonateEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
-import dev.matswuuu.sprukkit.util.I18n;
+import gg.cristalix.wada.color.palette.Palette;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.invoice.TransactionCategory;
 import ru.cristalix.core.tab.ITabService;
-import ru.cristalix.wada.util.Color;
 
 import java.time.Duration;
 
@@ -44,7 +43,7 @@ public class PlayerSucceedDonateVipEventListener
 
         var playerId = gamePlayer.getId();
         tabService.getTabView(playerId).getFormattedComponent(playerId).thenAccept(component ->
-                MessageUtil.sendAll(Color.LIGHT_ORANGE, I18N.BEESWARM_CHAT_MESSAGE_BECAME_VIP, component.toLegacyText())
+                MessageUtil.sendAll(Palette.ORANGE_LIGHT, I18N.BEESWARM_CHAT_MESSAGE_BECAME_VIP, component.toLegacyText())
         );
     }
 

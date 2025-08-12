@@ -43,8 +43,6 @@ public class I18NPattern {
     public final String STRUCTURE_LOCALIZED_NAME_PATTERN = "beeswarm.structure.%s.localized-name";
     public final String STRUCTURE_INFORMATION_PATTERN = "beeswarm.structure.%s.information";
 
-    public final String GUIDE_DIALOG_PATTERN = "beeswarm.guide.npc%s.dialogue.%s.%s";
-
     public final String MOD_SETTINGS_NAME_PATTERN = "beeswarm.mod-settings.options.%s.localized-name";
     public final String MOD_SETTINGS_DESCRIPTION_PATTERN = "beeswarm.mod-settings.options.%s.description";
 
@@ -75,5 +73,6 @@ public class I18NPattern {
     public final String ADVICE_PATTERN = "beeswarm.notification.advice.%s";
 
     public final String GLOSSARY_MARK_TOOLTIP_PATTERN = "beeswarm.element.screen.glossary.%s.tooltip";
+    public final String GLOSSARY_BEE_PASSIVE_PATTERN = "beeswarm.element.screen.glossary.bee.passive.%s";
 
 }

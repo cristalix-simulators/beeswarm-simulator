@@ -12,7 +12,7 @@ import java.util.Collection;
 public interface RewardHandler {
 
     default int randomizeAmount(Reward reward) {
-        return RandomUtils.nextInt((int) reward.getMin(), (int) reward.getMax());
+        return RandomUtils.nextInt((int) reward.getMin(), (int) reward.getMax() + 1);
     }
 
     default double randomizeAmountDouble(Reward reward) {
@@ -24,7 +24,9 @@ public interface RewardHandler {
     }
 
     @NotNull
-    Collection<GivenReward> rewardPlayer(User gamePlayer, Collection<Reward> rewards);
+    Collection<GivenReward> rewardPlayer(User gamePlayer,
+                                         Collection<Reward> rewards,
+                                         double rewardMultiplier);
 
     @NotNull
     Collection<BaseComponent> getMessage(Collection<GivenReward> rewards);

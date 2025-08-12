@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.amulet.handler.stat;
 
-import dev.matswuuu.beeswarm.amulet.configuration.AmuletDefinition;
 import dev.matswuuu.beeswarm.StatName;
+import dev.matswuuu.beeswarm.amulet.configuration.AmuletDefinition;
 import dev.matswuuu.beeswarm.user.data.User;
 import org.apache.commons.lang3.RandomUtils;
 import org.springframework.stereotype.Component;

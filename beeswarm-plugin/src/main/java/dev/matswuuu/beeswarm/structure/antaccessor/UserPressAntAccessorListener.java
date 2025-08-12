@@ -1,17 +1,18 @@
 package dev.matswuuu.beeswarm.structure.antaccessor;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.challenge.ant.AntChallengeService;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.item.ItemName;
-import dev.matswuuu.beeswarm.service.challenge.ant.AntChallengeService;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.component.counting.data.Counting;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.Wada;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -33,8 +34,10 @@ public class UserPressAntAccessorListener {
 
         userRepository.changeItemAmount(user, ItemName.ANT_PASS, -1);
 
-        Wada.get().getCountingModule()
-                .counting(user.getPlayer(), "§e3", "§62", "§c1", "§cSTART!");
+        var counting = Counting.builder()
+                .messages("§e3", "§62", "§c1", "§cSTART!")
+                .build();
+        Wada.get().getCountingManager().show(counting, user.getPlayer());
         antChallengeService.startChallenge(user);
     }
 

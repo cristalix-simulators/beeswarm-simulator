@@ -78,8 +78,8 @@ public class Booster {
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
     @RequiredArgsConstructor
     public enum Type {
-        LOCAL("LIGHT_CIAN"),
-        GLOBAL("LIGHT_BLUE");
+        LOCAL("CYAN_LIGHT"),
+        GLOBAL("BLUE_LIGHT");
 
         String color;
     }

@@ -9,6 +9,7 @@ import dev.matswuuu.beeswarm.mod.structure.blender.data.CraftingItemData;
 import dev.matswuuu.beeswarm.mod.utils.ItemUtil;
 import dev.matswuuu.beeswarm.util.TimeFormatter;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import gg.cristalix.enginex.element.selector.Slider;
 import gg.cristalix.enginex.event.element.SliderUpdateEvent;
 import lombok.AccessLevel;
@@ -165,7 +166,7 @@ public class BlenderSelectionScreen extends AnimatedGuiScreen<VerticalLayout> {
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(layout, bottomContainer);
 
-        setHasImageBackground(true);
+        setBlur(4);
         addChild(rootElement);
 
         select(items.get(0));
@@ -215,7 +216,7 @@ public class BlenderSelectionScreen extends AnimatedGuiScreen<VerticalLayout> {
         updateControls(1);
 
         itemNameText.setValue(String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, itemName));
-        image.setTexture(itemName);
+        ImageUtil.setTexture(image, itemName);
         maxText.setValue(String.valueOf(total));
 
         ingredientsLayout.clearChildren();

@@ -2,9 +2,9 @@ package dev.matswuuu.beeswarm.entity.mob.enemy.ant.regular;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import dev.matswuuu.beeswarm.NBTKey;
-import dev.matswuuu.beeswarm.entity.mob.enemy.ant.CollidableAnt;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EntityEnemyMob;
 import dev.matswuuu.beeswarm.entity.mob.enemy.ant.Ant;
+import dev.matswuuu.beeswarm.entity.mob.enemy.ant.CollidableAnt;
 import lombok.AccessLevel;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;

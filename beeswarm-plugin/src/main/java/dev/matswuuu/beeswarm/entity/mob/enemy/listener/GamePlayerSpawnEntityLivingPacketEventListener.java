@@ -2,13 +2,9 @@ package dev.matswuuu.beeswarm.entity.mob.enemy.listener;
 
 import dev.matswuuu.beeswarm.NBTKey;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
-import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMobManager;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.packet.AsyncGamePlayerSendPacketEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import net.minecraft.server.v1_12_R1.Entity;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import net.minecraft.server.v1_12_R1.PacketPlayOutSpawnEntityLiving;
@@ -25,7 +21,7 @@ public class GamePlayerSpawnEntityLivingPacketEventListener {
         var packet = event.getPacket();
         if (packet.c != -1) return;
 
-        var nbtWatcher = packet.watcherItems.stream()
+        var nbtWatcher = packet.n.stream()
                 .filter(v -> v.a().equals(Entity.CUSTOM_NBT))
                 .findFirst()
                 .orElse(null);
@@ -47,16 +43,16 @@ public class GamePlayerSpawnEntityLivingPacketEventListener {
         }
 
         // set entity type id so the client could recognize it
-        var mobs = new ArrayList<>(user.getMobs());
-        mobs.addAll(user.getTargetMobs());
-        mobs.stream()
-                .filter(mob -> mob.getUuid().equals(packet.b))
-                .map(EnemyMob::getEntityTypeId)
-                .findFirst()
-                .ifPresentOrElse(
-                        entityTypeId -> packet.c = entityTypeId,
-                        () -> event.setCancelled(true)
-                );
+//        var mobs = new ArrayList<>(user.getMobs());
+//        mobs.addAll(user.getTargetMobs());
+//        mobs.stream()
+//                .filter(mob -> mob.getUuid().equals(packet.b))
+//                .map(EnemyMob::getEntityTypeId)
+//                .findFirst()
+//                .ifPresentOrElse(
+//                        entityTypeId -> packet.c = entityTypeId,
+//                        () -> event.setCancelled(true)
+//                );
     }
 
 }

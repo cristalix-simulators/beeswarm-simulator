@@ -11,6 +11,7 @@ import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.scrollview.type.VerticalScrollView;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
+import gg.cristalix.enginex.render.tooltip.custom.data.TooltipData;
 import gg.cristalix.enginex.util.TextUtil;
 import lombok.val;
 
@@ -32,7 +33,13 @@ public class SettingsScrollView extends VerticalScrollView<VerticalLayout> {
         val description = TextUtil.getLocalizedText(String.format(I18NPattern.MOD_SETTINGS_DESCRIPTION_PATTERN, name));
         val nameText = new Text(String.format(I18NPattern.MOD_SETTINGS_NAME_PATTERN, name))
                 .setOriginAndAlign(Relative.LEFT);
-        if (!description.startsWith("i18n")) nameText.setTooltip(description);
+        if (!TextUtil.getLocalizedText(description).isEmpty()) {
+            val tooltip = TooltipData.builder()
+                    .linesArray(description)
+                    .autoSkip(300)
+                    .build();
+            nameText.setTooltip(tooltip);
+        }
         val optionElement = option.getElement();
         optionElement.setOriginAndAlign(Relative.RIGHT);
 

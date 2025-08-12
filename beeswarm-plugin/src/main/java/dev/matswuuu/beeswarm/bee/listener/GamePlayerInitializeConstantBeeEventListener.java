@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.bee.listener;
 
-import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;

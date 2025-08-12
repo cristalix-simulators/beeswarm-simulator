@@ -1,13 +1,6 @@
 spring:
   kafka:
-#    topics:
-#      - "beeswarm-replies"
-#      - "beeswarm-booster"
-#      - "beeswarm-chat"
-#      - "beeswarm-restart"
-#      - "beeswarm-battle-pass"
-#    bootstrap-servers: "${KAFKA_SERVER}"
-    bootstrap-servers: "localhost:9092"
+    bootstrap-servers: "${KAFKA_SERVER:localhost:9092}"
     consumer:
       group-id: "${REALM_TYPE}-${REALM_ID}-group"
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer

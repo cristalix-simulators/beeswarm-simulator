@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.bee.handler;
 
-import dev.matswuuu.beeswarm.controller.bee.handler.BeeAbilityHandler;
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
+import dev.matswuuu.beeswarm.controller.bee.handler.BeeAbilityHandler;
 import dev.matswuuu.beeswarm.event.token.TokenSpawnEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbilityService;
@@ -17,8 +17,6 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
-import net.minecraft.server.v1_12_R1.MCUtil;
-import net.minecraft.server.v1_12_R1.MinecraftServer;
 import net.minecraft.server.v1_12_R1.Vec3D;
 import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.Location;
@@ -106,11 +104,8 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
         var passableBlocks = area.stream()
                 .filter(location -> {
                     var nmsWorld = WorldUtil.getNMSWorld(location.getWorld());
-                    nmsWorld.captureTreeGeneration = false; // Prevent concurrent modification
                     var v2 = new Vec3D(location.getX(), location.getY(), location.getZ());
                     var result = nmsWorld.rayTrace(playerVec, v2, false, true, false);
-                    nmsWorld.captureTreeGeneration = true;
-
                     return result == null;
                 })
                 .collect(Collectors.toList());

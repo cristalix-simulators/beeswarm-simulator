@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.shop.configuration.vending.basicegg;
 
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
-import dev.matswuuu.beeswarm.shop.configuration.vending.VendingShop;
 import dev.matswuuu.beeswarm.shop.configuration.product.Product;
+import dev.matswuuu.beeswarm.shop.configuration.vending.VendingShop;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
 

@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.bee.ability.listener;
 import dev.matswuuu.beeswarm.bee.ability.event.BeeAbilityActivateEvent;
 import dev.matswuuu.beeswarm.line.Line;
 import dev.matswuuu.beeswarm.line.LineDrawer;
+import dev.matswuuu.beeswarm.util.RandomUtils;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -14,7 +15,6 @@ import lombok.val;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.V3;
-import ru.cristalix.enginex.utils.RandomUtils;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;

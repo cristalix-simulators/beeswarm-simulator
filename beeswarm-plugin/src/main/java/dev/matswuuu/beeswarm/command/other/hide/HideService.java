@@ -13,7 +13,9 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.spectate.ISpectateService;
 
-import java.util.*;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

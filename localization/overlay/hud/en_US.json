@@ -3,7 +3,8 @@
     "hud": {
       "battle-pass": "Боевой пропуск",
       "donate": "Донат меню",
-      "glossary": "Глоссарий"
+      "glossary": "Глоссарий",
+      "tutorial": "Механики"
     }
   }
 }

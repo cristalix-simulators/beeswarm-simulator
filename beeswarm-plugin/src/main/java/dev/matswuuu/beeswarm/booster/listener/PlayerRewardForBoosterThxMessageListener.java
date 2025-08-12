@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.booster.listener;
 
 import dev.matswuuu.beeswarm.booster.BoosterService;
 import dev.matswuuu.beeswarm.booster.event.BoosterEvent;
-import dev.matswuuu.beeswarm.booster.event.BoosterStartEvent;
 import dev.matswuuu.beeswarm.booster.event.PlayerRewardForBoosterThxEvent;
 import dev.matswuuu.beeswarm.util.Topics;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;

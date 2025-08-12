@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.booster.command;
 
-import dev.matswuuu.beeswarm.booster.command.completer.BoosterNameCompleter;
 import dev.matswuuu.beeswarm.booster.BoosterService;
+import dev.matswuuu.beeswarm.booster.command.completer.BoosterNameCompleter;
 import dev.matswuuu.sprukkit.command.annotations.Command;
 import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
 import dev.matswuuu.sprukkit.command.annotations.SubCommand;

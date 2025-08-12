@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.description.handler;
 
-import dev.matswuuu.beeswarm.stat.Stative;
 import dev.matswuuu.beeswarm.item.Equipable;
 import dev.matswuuu.beeswarm.stat.StatService;
+import dev.matswuuu.beeswarm.stat.Stative;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

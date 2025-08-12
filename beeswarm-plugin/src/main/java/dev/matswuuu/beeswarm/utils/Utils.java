@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.utils;
 
+import gg.cristalix.wada.util.PlayerProfileUtil;
 import lombok.experimental.UtilityClass;
 import net.minecraft.server.v1_12_R1.NBTBase;
 import org.bukkit.Location;
@@ -9,7 +10,6 @@ import org.bukkit.block.Block;
 import org.bukkit.craftbukkit.v1_12_R1.inventory.CraftItemStack;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
-import ru.cristalix.wada.util.PlayerProfileUtil;
 
 import java.text.DecimalFormat;
 import java.util.*;

@@ -3,7 +3,8 @@ package dev.matswuuu.beeswarm.sprinkler;
 import dev.matswuuu.beeswarm.Restorable;
 import dev.matswuuu.beeswarm.entity.AbstractArmorStandEntity;
 import dev.matswuuu.beeswarm.util.TimeUtil;
-import gg.cristalix.particle.system.values.number.NumberValue;
+import gg.cristalix.particle.system.values.IDoubleValue;
+import gg.cristalix.particle.system.values.IIntValue;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -17,8 +18,8 @@ public class Sprinkler extends AbstractArmorStandEntity<Sprinkler> implements Re
 
     int hashId;
 
-    NumberValue velocity;
-    NumberValue lifeTicks;
+    IDoubleValue velocity;
+    IIntValue lifeTicks;
     long rate;
 
     @NonFinal

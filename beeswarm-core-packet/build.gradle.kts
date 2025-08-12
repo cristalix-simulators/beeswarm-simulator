@@ -6,6 +6,7 @@ java {
 dependencies {
     implementation(project(":beeswarm-constants"))
     compileOnly("com.fasterxml.jackson.core:jackson-databind:2.18.2")
+    compileOnly("ru.cristalix.core:bukkit-api:1.10.1")
 }
 
 tasks {

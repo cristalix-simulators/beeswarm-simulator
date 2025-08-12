@@ -1,7 +1,7 @@
 sprukkit:
   core:
     donate:
-      global-discount: 0
+      globalDiscount: 0
       items:
         honey_speed:
           category: "GAME_ITEM"
@@ -122,6 +122,14 @@ sprukkit:
             1: 59
             5: 279
             10: 549
+        super-smoothie:
+          category: "GAME_ITEM"
+          invoiceDescription: "super-smoothie"
+          humanDescription: "Супер-смузи"
+          price:
+            1: 89
+            3: 229
+            5: 409
 
         white-global-booster:
           category: "BOOSTER"

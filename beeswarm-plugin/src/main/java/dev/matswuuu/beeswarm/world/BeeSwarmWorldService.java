@@ -1,23 +1,23 @@
 package dev.matswuuu.beeswarm.world;
 
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.world.configuration.BeeSwarmWorldConfiguration;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.util.WorldUtil;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import net.minecraft.server.v1_12_R1.MinecraftServer;
-import net.minecraft.server.v1_12_R1.WorldServer;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
-import org.bukkit.craftbukkit.v1_12_R1.CraftServer;
+import org.bukkit.block.BlockState;
 import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -25,30 +25,61 @@ import java.util.Map;
 public class BeeSwarmWorldService {
 
     GameWorldService gameWorldService;
-    Map<String, BeeSwarmWorld> beeSwarmWorlds;
+    BeeSwarmWorldConfiguration worldConfiguration;
 
     @PostConstruct
     public void initialize() {
-        var craftServer = (CraftServer) Bukkit.getServer();
-        var world = craftServer.worlds.remove("world");
-        var handle = ((CraftWorld) world).getHandle();
-        MinecraftServer.SERVER.worlds.remove(handle);
+        WorldUtil.disableWorld("world");
+        try {
+            WorldUtil.unloadWorld("world_nether");
+            WorldUtil.unloadWorld("world_the_end");
+        } catch (Exception ignored) {
 
-        Bukkit.getWorlds().forEach(w -> ((CraftWorld) w).getHandle().fullSavingDisabled = true);
+        }
+
+        Bukkit.getWorlds().forEach(w -> {
+            var craftWorld = ((CraftWorld) w);
+            craftWorld.getHandle().fullSavingDisabled = true;
+            var nmsWorld = WorldUtil.getNMSWorld(w);
+
+            var list = new CopyOnWriteArrayList<BlockState>();
+            nmsWorld.capturedBlockStates = new ArrayList<>() {
+
+                @Override
+                public @NotNull Iterator<BlockState> iterator() {
+                    return new RemovableCopyOnWriteArrayIterator<>(list);
+                }
+
+                @Override
+                public boolean add(BlockState blockState) {
+                    for (var blockState1 : this) {
+                        if (blockState1.getLocation().equals(blockState.getLocation())) {
+                            return false;
+                        }
+                    }
+
+                    return list.add(blockState);
+                }
+            };
+        });
     }
 
     public BeeSwarmWorld getBeeSwarmWorld(String name) {
-        return beeSwarmWorlds.values().stream()
+        return worldConfiguration.getWorlds().values().stream()
                 .filter(v -> v.getName().equals(name) || v.getMapName().equals(name))
                 .findFirst()
                 .orElse(null);
     }
 
     public BeeSwarmWorld getBeeSwarmWorld(World world) {
-        return beeSwarmWorlds.values().stream()
+        return worldConfiguration.getWorlds().values().stream()
                 .filter(w -> gameWorldService.getGameWorld(w.getMapName()).getWorld().equals(world))
                 .findFirst()
                 .orElse(null);
+    }
+
+    public SequencedMap<String, BeeSwarmWorld> getWorlds() {
+        return worldConfiguration.getWorlds();
     }
 
     public boolean teleportToSpawn(User user, BeeSwarmWorld beeSwarmWorld) {
@@ -75,7 +106,7 @@ public class BeeSwarmWorldService {
 
     public List<BeeSwarmWorld> getAccessibleWorlds(User user) {
         var beesAmount = user.getBees().getAmount();
-        return beeSwarmWorlds.values().stream()
+        return worldConfiguration.getWorlds().values().stream()
                 .filter(w -> w.getBeesRequired() <= beesAmount)
                 .toList();
     }

@@ -1,16 +1,20 @@
 package dev.matswuuu.beeswarm.bee.data;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.entity.bee.EntityBee;
 import dev.matswuuu.beeswarm.bee.configuration.BeeType;
+import dev.matswuuu.beeswarm.entity.bee.EntityBee;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
 import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.beeswarm.util.V3;
-import lombok.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 
-import java.util.*;
+import java.util.List;
+import java.util.Map;
 
 @Setter
 @Getter
@@ -32,15 +36,15 @@ public class Bee implements EntityBee {
     }
 
     public int getGatherAmount() {
-        return BeeUtil.getGather(this, beeType.gatherAmount());
+        return BeeUtil.getGather(this, beeType.getGatherAmount());
     }
 
     public int getProductionAmount() {
-        return BeeUtil.getProduction(this, beeType.productionAmount());
+        return BeeUtil.getProduction(this, beeType.getProductionAmount());
     }
 
     public int getDamage() {
-        return BeeUtil.getDamage(this, beeType.damage());
+        return BeeUtil.getDamage(this, beeType.getDamage());
     }
 
     @Override

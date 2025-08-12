@@ -10,18 +10,15 @@ import dev.matswuuu.sprukkit.core.donate.DonateService;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
 import dev.matswuuu.wada.event.battlepass.PlayerGiftBattlePassEvent;
+import gg.cristalix.wada.color.palette.Palette;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.apache.commons.lang3.StringUtils;
 import org.apache.kafka.clients.producer.ProducerRecord;
-import org.bukkit.entity.Player;
 import org.springframework.kafka.requestreply.ReplyingKafkaTemplate;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
-import reactor.core.publisher.Mono;
 import ru.cristalix.core.account.IAccountService;
-import ru.cristalix.wada.util.Color;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -73,7 +70,7 @@ public class PlayerGiftBattlePassEventListener
                 kafkaTemplate.sendAndReceive(record).thenAccept(response -> {
                     var result = (dev.matswuuu.beeswarm.battlepass.event.PlayerGiftBattlePassEvent) response.value();
 
-                    MessageUtil.sendMessage(giverPlayer, Color.LIGHT_GREEN,
+                    MessageUtil.sendMessage(giverPlayer, Palette.GREEN_LIGHT,
                             I18N.BEESWARM_BATTLE_PASS_NOTIFICATION_YOU_GIFT_BATTLE_PASS, target);
 
                     if (!result.isGiven()) {

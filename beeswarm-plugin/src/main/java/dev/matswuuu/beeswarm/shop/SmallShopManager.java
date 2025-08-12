@@ -1,11 +1,11 @@
 package dev.matswuuu.beeswarm.shop;
 
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.item.EquipableItem;
-import dev.matswuuu.beeswarm.security.annotation.Protecting;
 import dev.matswuuu.beeswarm.event.user.shop.UserPreOpenShopEvent;
 import dev.matswuuu.beeswarm.event.user.shop.UserRequestShopItemUpdateEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
+import dev.matswuuu.beeswarm.item.EquipableItem;
+import dev.matswuuu.beeswarm.security.annotation.Protecting;
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.command.annotations.validation.Sender;

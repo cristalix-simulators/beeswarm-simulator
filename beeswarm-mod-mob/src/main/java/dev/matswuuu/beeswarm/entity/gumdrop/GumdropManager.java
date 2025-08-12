@@ -13,9 +13,16 @@ import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.Location;
 import dev.xdark.clientapi.item.Item;
 import dev.xdark.clientapi.item.ItemStack;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.particle.system.Curve;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;
-import gg.cristalix.particle.system.annotations.JsonParticleData;
+import gg.cristalix.particle.system.texture.ParticleTextures;
+import gg.cristalix.particle.system.texture.RandomTexture;
+import gg.cristalix.particle.system.values.RandomDoubleValue;
+import gg.cristalix.particle.system.values.RandomIntValue;
+import gg.cristalix.particle.system.values.RandomPatternColorValue;
+import gg.cristalix.particle.system.values.StableDoubleValue;
 import gg.cristalix.particle.system.zone.PointParticleZone;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -38,9 +45,57 @@ public class GumdropManager implements Manager {
 
     final SettingsServiceImpl settingsService;
 
-    @JsonParticleData("/particles/gumdrop.json")
-    @NonFinal
-    ParticleData particleData;
+    ParticleData particleData = ParticleData.builder()
+            .size(new StableDoubleValue(0.07))
+            .sizeYCurve(
+                    Curve.builder()
+                            .addPoint(0, 3)
+                            .addPoint(0.25, 2)
+                            .addPoint(0.65, 1)
+                            .addPoint(1, 0)
+                            .build()
+            )
+            .velocityX(new RandomDoubleValue(-0.085, 0.085))
+            .velocityY(new RandomDoubleValue(0, 0.17))
+            .velocityZ(new RandomDoubleValue(-0.085, 0.085))
+            .velocityXCurve(
+                    Curve.builder()
+                            .addPoint(0, 0)
+                            .addPoint(0.2, 0)
+                            .addPoint(0.3, 0.7)
+                            .addPoint(0.4, 0.9)
+                            .addPoint(0.6, 1.3)
+                            .addPoint(0.7, 1.5)
+                            .addPoint(0.8, 2)
+                            .addPoint(1, 3)
+                            .build()
+            )
+            .velocityZCurve(
+                    Curve.builder()
+                            .addPoint(0, 0)
+                            .addPoint(0.2, 0)
+                            .addPoint(0.3, 0.7)
+                            .addPoint(0.4, 0.9)
+                            .addPoint(0.6, 1.3)
+                            .addPoint(0.7, 1.5)
+                            .addPoint(0.8, 2)
+                            .addPoint(1, 3)
+                            .build()
+            )
+            .lookAtPlayer(true)
+            .lifeTicks(new RandomIntValue(5, 10))
+            .rotation(new RandomDoubleValue(0, 360))
+            .color(new RandomPatternColorValue(
+                    Palette.PINK_LIGHT,
+                    Palette.GREEN_LIGHT
+            ))
+            .textureStorage(new RandomTexture(
+                    ParticleTextures.GENERIC_1,
+                    ParticleTextures.GENERIC_3,
+                    ParticleTextures.GENERIC_5,
+                    ParticleTextures.GENERIC_7
+            ))
+            .build();
     ParticleSystem particleSystem;
 
     @Override
@@ -53,7 +108,7 @@ public class GumdropManager implements Manager {
 
                 val v3 = entity.getLocation().getV3().add(0.5, 0, 0.5);
                 val scale = ((Gumdrop) entity).getScale();
-                val zone = new PointParticleZone();
+                val zone = new PointParticleZone(new V3());
 
                 particleSystem.spawnParticles(particleData, zone, v3, (int) (scale * particles));
             }

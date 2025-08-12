@@ -1,7 +1,10 @@
 package dev.matswuuu.beeswarm.effect.container;
 
 import dev.matswuuu.beeswarm.stat.Stative;
-import lombok.*;
+import lombok.AccessLevel;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.ToString;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;

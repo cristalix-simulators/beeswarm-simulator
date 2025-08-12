@@ -16,7 +16,8 @@ import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Map;
 
 @Component
 @Slf4j
@@ -54,7 +55,8 @@ public class EnemyMobManager {
     @GenericEventHandler
     public void onGamePlayerQuit(GamePlayerQuitEvent<User> event) {
         var user = event.getGamePlayer();
-        for (var mob : new ArrayList<>(user.getTargetMobs()))
+        var targets = new ArrayList<>(user.getTargetMobs());
+        for (var mob : targets)
             new EnemyMobDieEvent<>(user, mob).callEvent();
     }
 

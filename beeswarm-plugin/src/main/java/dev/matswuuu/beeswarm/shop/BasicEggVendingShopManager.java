@@ -65,8 +65,8 @@ public class BasicEggVendingShopManager {
             return;
         }
 
-        if (user.getGuideState().getCurrentNpc() == 5)
-            guideService.start(user, 6);
+        if (user.getGuideState().getIndex() == 5)
+            guideService.progress(user, 0, 1);
 
         userRepository.changeHoneyAmount(user, -price);
         userRepository.changeItemAmount(user, ItemName.BASIC_EGG, 1);

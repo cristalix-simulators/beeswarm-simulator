@@ -4,24 +4,25 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.field.sprout.SproutPopEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.util.TimeUtil;
+import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
-import dev.matswuuu.sprukkit.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
-@Scheduler(period = 20)
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class SproutUpdaterTask implements Runnable {
+public class SproutUpdaterTask {
 
     Map<String, Field> fields;
     SproutService sproutService;
@@ -31,7 +32,8 @@ public class SproutUpdaterTask implements Runnable {
     @NonFinal
     long nextSpawned;
 
-    @Override
+    @BukkitSync
+    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void run() {
         var current = TimeUtil.millis();
         spawnRandom();

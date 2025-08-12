@@ -1,15 +1,15 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.ant.lawnmower;
 
 import dev.matswuuu.beeswarm.NBTKey;
-import dev.matswuuu.beeswarm.entity.mob.enemy.ant.CollidableAnt;
 import dev.matswuuu.beeswarm.entity.mob.AbstractMob;
+import dev.matswuuu.beeswarm.entity.mob.enemy.ant.CollidableAnt;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
-import net.minecraft.server.v1_12_R1.*;
+import net.minecraft.server.v1_12_R1.MCUtil;
 import org.bukkit.Location;
 import org.bukkit.inventory.ItemStack;
 

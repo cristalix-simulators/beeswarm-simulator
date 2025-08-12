@@ -8,9 +8,14 @@ import dev.matswuuu.beeswarm.world.WorldService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import gg.cristalix.enginex.math.V3;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;
-import gg.cristalix.particle.system.annotations.JsonParticleData;
+import gg.cristalix.particle.system.texture.ParticleTextures;
+import gg.cristalix.particle.system.texture.RandomTexture;
+import gg.cristalix.particle.system.values.RandomDoubleValue;
+import gg.cristalix.particle.system.values.StableDoubleValue;
+import gg.cristalix.particle.system.values.StableIntValue;
 import gg.cristalix.particle.system.zone.PointParticleZone;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -33,10 +38,6 @@ public class SprinklerService implements Manager {
     WorldService worldService;
     SettingsServiceImpl settingsService;
 
-    @JsonParticleData("/particles/sprinkler.json")
-    @NonFinal
-    ParticleData particleData;
-
     @Override
     public void initialize() {
         val particleSystem = new ParticleSystem();
@@ -55,14 +56,21 @@ public class SprinklerService implements Manager {
                 if (!location.getWorld().equals(currentWorld)) continue;
 
                 val velocity = sprinkler.getVelocity();
-                val data = particleData.toBuilder()
+                val data = ParticleData.builder()
+                        .size(new StableDoubleValue(0.3))
                         .velocityX(velocity)
                         .velocityZ(velocity)
+                        .rotation(new RandomDoubleValue(0, 360))
+                        .lookAtPlayer(true)
                         .lifeTicks(sprinkler.getLifeTicks())
+                        .textureStorage(new RandomTexture(
+                                ParticleTextures.BUBBLE_POP_0,
+                                ParticleTextures.BUBBLE_POP_1
+                        ))
                         .build();
                 val pos = location.getV3().clone().add(0, 2.25, 0);
 
-                particleSystem.spawnParticles(data, new PointParticleZone(), pos, particles);
+                particleSystem.spawnParticles(data, new PointParticleZone(new V3()), pos, particles);
                 sprinkler.updateTime();
             }
         });

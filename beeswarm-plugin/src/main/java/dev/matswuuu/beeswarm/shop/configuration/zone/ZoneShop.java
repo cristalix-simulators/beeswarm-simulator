@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.shop.configuration.zone;
 
-import ru.cristalix.wada.util.Color;
+import gg.cristalix.wada.color.Color;
 
 public interface ZoneShop {
 

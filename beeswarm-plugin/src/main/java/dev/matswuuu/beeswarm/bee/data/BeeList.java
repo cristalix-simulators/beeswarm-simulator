@@ -26,7 +26,7 @@ public class BeeList extends WrapperList<Bee> {
     }
 
     public void addGiftedBonus(Bee bee) {
-        appliedGiftedBonus.add(bee.getBeeType().name());
+        appliedGiftedBonus.add(bee.getBeeType().getName());
     }
 
     public int getDiscoveredBees() {
@@ -34,11 +34,11 @@ public class BeeList extends WrapperList<Bee> {
     }
 
     public void removeGiftedBonus(Bee bee) {
-        appliedGiftedBonus.remove(bee.getBeeType().name());
+        appliedGiftedBonus.remove(bee.getBeeType().getName());
     }
 
     public boolean isGiftedBonusApplied(Bee bee) {
-        return appliedGiftedBonus.contains(bee.getBeeType().name());
+        return appliedGiftedBonus.contains(bee.getBeeType().getName());
     }
 
     public List<Bee> getNotNullBees() {
@@ -47,7 +47,7 @@ public class BeeList extends WrapperList<Bee> {
 
     public List<Bee> getBees(String typeName) {
         return stream()
-                .filter(b -> (b != null) && b.getBeeType().name().equals(typeName))
+                .filter(b -> (b != null) && b.getBeeType().getName().equals(typeName))
                 .toList();
     }
 

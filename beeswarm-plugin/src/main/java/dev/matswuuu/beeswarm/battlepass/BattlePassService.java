@@ -11,8 +11,8 @@ import dev.matswuuu.beeswarm.reward.configuration.Reward;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.SoundUtil;
-import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
 import dev.matswuuu.wada.menu.battlepass.data.mission.BattlePassMissionPeriod;
+import gg.cristalix.wada.color.palette.Palette;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -20,13 +20,13 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.ArrayUtils;
 import org.bukkit.Sound;
 import org.springframework.core.env.Environment;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.p13n.IP13nService;
-import ru.cristalix.wada.util.Color;
 
-import java.util.*;
-import java.util.concurrent.TimeUnit;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -71,13 +71,14 @@ public class BattlePassService {
 
                     log.info("Updating period '{}' for player {}",
                             updatePeriod, gamePlayer.getId());
-                    MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN,
+                    MessageUtil.sendMessage(gamePlayer, Palette.GREEN_LIGHT,
                             I18N.BEESWARM_BATTLE_PASS_NOTIFICATION_MISSIONS_UPDATE, updatePeriod.localizedName());
                     SoundUtil.playSound(gamePlayer.getPlayer(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP);
 
                     return getNewMissionPeriod(updatePeriod);
                 })
                 .toList();
+
         battlePassData.setMissionPeriods(periods);
     }
 
@@ -106,6 +107,8 @@ public class BattlePassService {
         var battlePassData = gamePlayer.getBattlePassData();
         for (var period : battlePassData.getMissionPeriods()) {
             for (var mission : period.getMissions()) {
+                if (mission == null) continue;
+
                 var missionData = (BattlePassMissionData) mission;
                 if (!missionData.isCanGetReward()) continue;
                 if (missionData.getType() != requirement) continue;
@@ -119,7 +122,7 @@ public class BattlePassService {
                 mission.setProgress(totalProgress);
 
                 if (totalProgress >= required) {
-                    MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN,
+                    MessageUtil.sendMessage(gamePlayer, Palette.GREEN_LIGHT,
                             I18N.BEESWARM_BATTLE_PASS_NOTIFICATION_MISSION_COMPLETE);
                     SoundUtil.playSound(gamePlayer.getPlayer(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP);
                 }

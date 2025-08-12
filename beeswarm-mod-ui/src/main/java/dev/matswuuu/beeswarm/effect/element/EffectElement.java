@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.effect.element;
 
+import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.render.context.type.PostOverlay;
 import gg.cristalix.enginex.render.util.GLUtils;
@@ -44,11 +45,12 @@ public class EffectElement extends CarvedRectangle {
                 .setInteractive(false);
         setAmount(amount);
 
-        val image = new Image(texture)
+        val image = new Image()
                 .setSize(new V3(32, 32))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(text)
                 .setInteractive(false);
+        ImageUtil.setTexture(image, texture);
 
         setCarveSize(2);
         setSize(new V3(44, 44));

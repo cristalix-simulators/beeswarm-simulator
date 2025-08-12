@@ -22,12 +22,10 @@ public class RandomUtil {
         return array[RANDOM.nextInt(array.length)];
     }
 
-    public <T> Set<T> getRandomElements(Collection<T> collection, int amount) {
-        var elements = new HashSet<T>();
-        for (var i = 0; i < amount; i++) {
-            elements.add(getRandomElement(collection));
-        }
-        return elements;
+    public <T> List<T> getRandomElements(Collection<T> collection, int amount) {
+        var copy = new ArrayList<>(collection);
+        Collections.shuffle(copy);
+        return copy.subList(0, amount - 1);
     }
 
 }

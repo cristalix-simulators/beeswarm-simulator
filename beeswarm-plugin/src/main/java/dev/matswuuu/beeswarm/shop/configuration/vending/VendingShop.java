@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.shop.configuration.vending;
 
-import org.bukkit.util.Vector;
+import gg.cristalix.wada.math.V3;
 
 public interface VendingShop {
 
@@ -8,9 +8,9 @@ public interface VendingShop {
 
     float getYaw();
 
-    default Vector getVector() {
+    default V3 getVector() {
         var size = getSize();
-        return new Vector(size[0], size[1], size[2]);
+        return new V3(size[0], size[1], size[2]);
     }
 
 

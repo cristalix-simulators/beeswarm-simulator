@@ -2,12 +2,13 @@ package dev.matswuuu.beeswarm.shop.configuration.zone.amulet.star;
 
 import dev.matswuuu.beeswarm.shop.configuration.amulet.AbstractAmuletShop;
 import dev.matswuuu.beeswarm.shop.configuration.zone.ZoneShop;
+import gg.cristalix.wada.color.Color;
+import gg.cristalix.wada.color.palette.Palette;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
-import ru.cristalix.wada.util.Color;
 
 @Jacksonized
 @SuperBuilder
@@ -27,7 +28,7 @@ public class StarAmuletShop extends AbstractAmuletShop implements ZoneShop {
 
     @Override
     public Color getColor() {
-        var color = Color.getByName(this.color);
+        var color = Palette.getByName(this.color);
         return color == null ? new Color(this.color) : color;
     }
 

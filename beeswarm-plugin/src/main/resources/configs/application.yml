@@ -2,12 +2,27 @@ spring:
   application:
     name: "beeswarm"
 logging:
-  config: "classpath:log4j2-spring.xml"
   level:
     org:
       apache:
         kafka: WARN
     springframework:
       kafka: WARN
+
 server:
-  port: "${SPRING_PORT}"
+  port: "${SERVER_PORT:8080}"
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    enable:
+      jvm: true
+      process: true
+      system: true
+    tags:
+      application: "beeswarm"

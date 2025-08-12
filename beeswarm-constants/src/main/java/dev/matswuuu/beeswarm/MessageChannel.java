@@ -24,14 +24,15 @@ public class MessageChannel {
     public final String DESTROY_SPRINKLER = "bss:remove_sprinkler";
 
     public final String CHANGE_WORLD = "bss:change_world";
-    public final String WORLDS_LOAD = "bss:load-worlds";
-    public final String WORLD_SCREEN_OPEN = "bss:open-world-screen";
-    public final String WORLD_SCREEN_UPDATE = "bss:update-worlds";
+    public final String WORLD_MENU_OPEN = "bss:open-world-screen";
 
     public final String BADGES_ADD = "bss:add-badges";
     public final String BADGES_UPDATE = "bss:update-badges";
 
-    public final String QUEST_SCREEN_OPEN = "bss:quests-screen";
+    public final String QUEST_MENU_OPEN = "bss:quest-open";
+    public final String QUEST_ADD = "bss:quest-add";
+    public final String QUEST_REMOVE = "bss:quest-remove";
+    public final String QUEST_UPDATE = "bss:quest-update";
 
     public final String STATS_LOAD = "bss:stats-load";
     public final String STATS_REQUEST = "bss:stats-request";
@@ -44,20 +45,20 @@ public class MessageChannel {
     public final String FIELD_BOOST_REMOVE = "bss:field_boost_rem";
 
     public final String HIVE_CONVERT = "bss:convert";
+    public final String HIVE_SLOT_MENU_OPEN = "bss:slot-menu-open";
     public final String HIVE_SLOTS_LOAD = "bss:slots-load";
     public final String HIVE_SLOT_UPDATE = "bss:update-slot";
-    public final String HIVE_INFO_SCREEN_OPEN = "bss:hive-info-screen";
     public final String HIVE_SLOT_ITEM_USE = "bss:slot_item_use";
     public final String HIVE_SLOT_FEED_BEE_MODAL_REQUEST = "bss:feed-bee-modal-r";
     public final String HIVE_SLOT_FEED_BEE_MODAL_LOAD = "bss:feed-bee-modal-l";
+    public final String HIVE_INFO_SCREEN_OPEN = "bss:hive-info-screen";
+    public final String HIVE_INFO_MENU_SHARE = "bss:hive-info-share";
     public final String HIVE_BEE_CREATE = "bss:create_bee";
     public final String HIVE_BEE_TOKEN_SPAWN = "bss:spawn_bee_token";
     public final String HIVE_BEE_ABILITY_ACTIVATE = "bss:bee-ability";
     public final String BEE_UPDATE = "bss:bee-update";
-    public final String BEE_DATA_LOAD = "bss:bee-data-load";
 
-    public final String GLOSSARY_PRELOAD_REQUEST = "bss:g-preload-req";
-    public final String GLOSSARY_PRELOAD = "bss:g-preload";
+    public final String GLOSSARY_OPEN_MENU = "bss:g-open";
     public final String GLOSSARY_LOAD_REQUEST = "bss:g-load-req";
     public final String GLOSSARY_LOAD = "bss:g-load";
 
@@ -120,7 +121,14 @@ public class MessageChannel {
     public final String PLAYER_DATA_UPDATE = "bss:player-data-load";
     public final String PLAYER_BINDS_UPDATE = "bss:player-binds-upd";
 
-    // mod
     public final String SETTINGS_SYNC = "bss:settings-sync";
+    public final String CHAT_MERGE = "bss:chat-merge";
+
+    public final String REALM_SELECTION_MENU_OPEN = "bss:realm-selection";
+
+    public final String FLAME_SPAWN = "bss:flame-spawn";
+    public final String BUBBLE_SPAWN = "bss:bubble-spawn";
+
+    public final String ROGUE_VICIOUS_BEE_SPAWN_SPIKES = "bss:rvb-spikes";
 
 }

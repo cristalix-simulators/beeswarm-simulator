@@ -21,10 +21,7 @@ public class BoosterMessageListener {
     BoosterService boosterService;
 
     @SendTo
-    @KafkaListener(
-            topics = Topics.BOOSTER,
-            groupId = "${REALM_TYPE}-${REALM_ID}-group"
-    )
+    @KafkaListener(topics = Topics.BOOSTER, groupId = "booster-group")
     public Object onMessage(BoosterEvent event) {
         return switch (event) {
             case PlayerBuyBoosterEvent playerBuyBoosterEvent ->

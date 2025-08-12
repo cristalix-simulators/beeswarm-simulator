@@ -11,7 +11,8 @@ import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
 import dev.matswuuu.sprukkit.mod.util.Location;
 import dev.xdark.clientapi.item.Items;
-import gg.cristalix.particle.system.values.number.NumberValue;
+import gg.cristalix.particle.system.values.RandomDoubleValue;
+import gg.cristalix.particle.system.values.StableIntValue;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -47,8 +48,8 @@ public class SprinklerPlaceMessageListener implements MessageListener<AdvancedBy
 
         val multiplier = (5 - rate) / 5D;
         val velocity = 0.15 + 0.15 * multiplier;
-        val velocityValue = new NumberValue(velocity * -1, velocity);
-        val lifeTicks = new NumberValue((int) (20 + 2 * multiplier));
+        val velocityValue = new RandomDoubleValue(velocity * -1, velocity);
+        val lifeTicks = new StableIntValue((int) (20 + 2 * multiplier));
 
         val texture = ItemBuilder.builder(Items.CLAY_BALL)
                 .count(1)

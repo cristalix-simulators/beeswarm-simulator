@@ -1,0 +1,75 @@
+package dev.matswuuu.beeswarm.hive.slot.listener;
+
+import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.data.bee.BeeData;
+import dev.matswuuu.beeswarm.hive.slot.payload.BeeFeedModalLoadPayload;
+import dev.matswuuu.beeswarm.hive.slot.payload.BeeFeedModalRequestLoadPayload;
+import dev.matswuuu.beeswarm.item.ItemName;
+import dev.matswuuu.beeswarm.item.base.treat.Treat;
+import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
+import dev.matswuuu.sprukkit.message.MessageService;
+import dev.matswuuu.sprukkit.message.PayloadListener;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
+import org.bukkit.entity.Player;
+import org.springframework.stereotype.Component;
+
+@Slf4j
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class BeeFeedRequestLoadPayloadListener implements PayloadListener<BeeFeedModalRequestLoadPayload> {
+
+    MessageService messageService;
+
+    @Override
+    public String getChannel() {
+        return MessageChannel.HIVE_SLOT_FEED_BEE_MODAL_REQUEST;
+    }
+
+    @Override
+    public void onMessage(Player player, BeeFeedModalRequestLoadPayload payload) {
+        var gamePlayer = GamePlayerUtil.getGamePlayer(player);
+        var beeIndex = payload.getBeeIndex();
+        var bee = gamePlayer.getBees().get(beeIndex);
+        if (bee == null) {
+            log.error("Unexpected value. Probably cheater {}", gamePlayer.getId());
+            return;
+        }
+
+        var itemName = payload.getItemName();
+        var treat = (Treat) gamePlayer.getItems().get(itemName);
+
+        long required;
+        if (itemName.equals(ItemName.STAR_TREAT)) required = 1;
+        else if (bee.getBeeType().getColor().getFavoriteTreats().contains(itemName)
+                && bee.getBeeType().getRarity().isCanBeGiftedByTreat()) required = 8_000L;
+        else required = -1;
+
+        var favoriteTreats = bee.getBeeType().getColor().getFavoriteTreats();
+        var isFavorite = favoriteTreats.contains(itemName);
+        var bond = isFavorite ? treat.getBond() * 2 : treat.getBond();
+
+        var beeData = BeeData.builder()
+                .name(bee.getBeeType().getName())
+                .level(bee.getLevel())
+                .bond(bee.getBond())
+                .gifted(bee.isGifted())
+                .build();
+        var sendPayload = BeeFeedModalLoadPayload.builder()
+                .beeIndex(beeIndex)
+                .beeData(beeData)
+                .vip(gamePlayer.isVip())
+                .itemName(itemName)
+                .totalItem(treat.getAmount())
+                .treatBond(bond)
+                .giftedRequired(required)
+                .build();
+        messageService.send(player, MessageChannel.HIVE_SLOT_FEED_BEE_MODAL_LOAD, sendPayload);
+    }
+
+}

@@ -104,7 +104,10 @@ hive:
       productionAmount: 40
       damage: 3
       giftedBonus:
-        BLUE_POLLEN: 0.15
+        BLUE_POLLEN: 0.1
+        BUBBLE_POLLEN: 0.25
+      passives:
+        - GATHERING_BUBBLE
       abilities:
         blue-bomb: 1
     - name: bucko
@@ -155,8 +158,11 @@ hive:
       gatherAmount: 2
       productionAmount: 20
       damage: 4
+      passives:
+        - GATHERING_FLAME
       giftedBonus:
-        RED_POLLEN: 0.2
+        FLAME_POLLEN: 0.25
+        RED_POLLEN: 0.1
       abilities:
         red-bomb-plus: 1
     - name: frosty
@@ -238,6 +244,8 @@ hive:
       gatherAmount: 9
       productionAmount: 15
       damage: 8
+      passives:
+        - GATHERING_FLAME
       giftedBonus:
         INSTANT_BOMB_CONVERSION: 0.15
       abilities:
@@ -252,7 +260,10 @@ hive:
       giftedBonus:
         CONVERT_RATE: 0.2
       abilities:
-        blue-boost: 1
+        blue-bomb: 0.7
+        blue-boost: 0.3
+      passives:
+        - GATHERING_BUBBLE
     - name: lion
       color: COLORLESS
       rarity: LEGENDARY

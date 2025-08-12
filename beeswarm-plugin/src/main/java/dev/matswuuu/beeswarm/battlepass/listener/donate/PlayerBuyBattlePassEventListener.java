@@ -10,7 +10,6 @@ import dev.matswuuu.wada.event.battlepass.PlayerBuyBattlePassEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 
 @Component

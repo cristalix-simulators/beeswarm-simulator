@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.item.base.treat;
 
+import dev.matswuuu.beeswarm.data.item.ItemCategory;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.InventoryItem;
 import lombok.AccessLevel;
@@ -17,8 +18,8 @@ public class Treat extends AbstractItem implements InventoryItem {
     int bond;
 
     @Override
-    public InventoryItem.Category getCategory() {
-        return InventoryItem.Category.TREAT;
+    public ItemCategory getCategory() {
+        return ItemCategory.TREAT;
     }
 
 }

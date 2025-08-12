@@ -2,10 +2,10 @@ package dev.matswuuu.beeswarm.reward.handler;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.reward.GivenReward;
-import dev.matswuuu.beeswarm.user.LeaderboardKey;
-import dev.matswuuu.beeswarm.reward.configuration.Reward;
 import dev.matswuuu.beeswarm.reward.RewardType;
+import dev.matswuuu.beeswarm.reward.configuration.Reward;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
+import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.util.I18n;
@@ -28,7 +28,9 @@ public class HoneyRewardHandler implements RewardHandler {
     BeeSwarmGamePlayerService playerService;
 
     @Override
-    public @NotNull Collection<GivenReward> rewardPlayer(User gamePlayer, Collection<Reward> rewards) {
+    public @NotNull Collection<GivenReward> rewardPlayer(User gamePlayer,
+                                                         Collection<Reward> rewards,
+                                                         double rewardMultiplier) {
         var givenRewards = new ArrayList<GivenReward>();
         for (var reward : rewards) {
             if (reward.getType() != RewardType.LEADERBOARD_DATA) continue;
@@ -38,7 +40,9 @@ public class HoneyRewardHandler implements RewardHandler {
             var key = LeaderboardKey.valueOf(rewardName);
             if (key != LeaderboardKey.HONEY) continue;
 
-            var honey = randomizeAmount(reward);
+            var honey = randomizeAmount(reward) * rewardMultiplier;
+            if (honey < 1) continue;
+
             playerService.addHoney(gamePlayer, honey);
             givenRewards.add(new GivenReward(rewardName, honey));
         }

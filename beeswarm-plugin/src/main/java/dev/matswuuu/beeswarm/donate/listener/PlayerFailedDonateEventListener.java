@@ -5,9 +5,9 @@ import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.core.donate.event.PlayerFailedDonateEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
+import gg.cristalix.wada.color.palette.Palette;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.util.Color;
 
 @Component
 @Slf4j
@@ -18,7 +18,7 @@ public class PlayerFailedDonateEventListener
     public void onEvent(PlayerFailedDonateEvent event) {
         var player = event.getPlayer();
         var gamePlayer = GamePlayerUtil.getGamePlayer(player);
-        MessageUtil.sendMessage(gamePlayer, Color.RED,
+        MessageUtil.sendMessage(gamePlayer, Palette.RED,
                 I18N.BEESWARM_DONATE_MESSAGE_FAIL, event.getErrorMessage());
     }
 

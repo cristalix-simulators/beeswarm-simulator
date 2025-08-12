@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.description.handler.bee.ability.beamstorm;
 
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.hive.bee.ability.beamstorm.BeamStorm;
 import dev.matswuuu.beeswarm.description.handler.JsonDescriptionHandler;
+import dev.matswuuu.beeswarm.hive.bee.ability.beamstorm.BeamStorm;
 import dev.matswuuu.sprukkit.util.I18n;
 import org.springframework.stereotype.Component;
 

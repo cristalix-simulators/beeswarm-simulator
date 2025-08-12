@@ -1,8 +1,11 @@
 package dev.matswuuu.beeswarm.chat.event;
 
-import dev.matswuuu.sprukkit.data.MetadataContainer;
-import lombok.*;
+import gg.cristalix.wada.common.world.holder.MetadataHolder;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Value;
 import lombok.extern.jackson.Jacksonized;
+import net.md_5.bungee.chat.BaseComponentSerializer;
 
 import java.util.Map;
 import java.util.UUID;
@@ -11,12 +14,14 @@ import java.util.UUID;
 @Builder
 @Value
 @AllArgsConstructor
-public class PlayerChatEvent implements MetadataContainer {
+public class PlayerChatEvent implements MetadataHolder {
 
     UUID playerId;
     UUID chatId;
     String message;
     Map<String, Object> metadata;
+
+    String json;
 
     @Override
     public Map<String, Object> getMetadata() {

@@ -14,7 +14,8 @@ public enum BadgeType {
     ACE(15),
     MASTER(25),
     GRANDMASTER(40),
-    IMMORTAL(55);
+    IMMORTAL(55),
+    ARCHON(100);
 
     public static final BadgeType[] VALUES = BadgeType.values();
 

@@ -1,9 +1,8 @@
 package dev.matswuuu.beeswarm.particle;
 
 import dev.matswuuu.beeswarm.settings.Settings;
-import dev.matswuuu.beeswarm.settings.SettingsService;
 import dev.matswuuu.beeswarm.settings.SettingsServiceImpl;
-import dev.matswuuu.sprukkit.mod.addons.service.particle.SeasonParticleService;
+import dev.matswuuu.sprukkit.mod.addons.particle.SeasonParticleService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import gg.cristalix.enginex.Enginex;

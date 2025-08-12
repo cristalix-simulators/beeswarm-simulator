@@ -3,9 +3,14 @@ package dev.matswuuu.beeswarm.celebration.easter;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.celebration.easter.data.CelebrationEasterData;
 import dev.matswuuu.beeswarm.item.ItemName;
-import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
+import dev.matswuuu.beeswarm.utils.MessageUtil;
+import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.color.palette.Palette;
+import gg.cristalix.wada.component.alert.data.HotBarMessage;
+import gg.cristalix.wada.component.flexiblenpc.common.FlexibleNPC;
+import gg.cristalix.wada.math.V3;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -13,10 +18,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.datasync.EntityScaleData;
 import ru.cristalix.core.i18n.I18n;
-import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.util.Color;
 
 import java.util.Collection;
 import java.util.HashSet;
@@ -38,44 +40,48 @@ public class CelebrationEasterManager {
         var key = location.toBlockKey();
 
         if (found.contains(key)) {
-            wada.getAlertManager()
-                    .sendHotBarMessage(player, I18N.BEESWARM_CELEBRATION_EASTER_ALERT_ALREADY_FOUND);
+            var message = HotBarMessage.builder()
+                    .message(I18N.BEESWARM_CELEBRATION_EASTER_ALERT_ALREADY_FOUND)
+                    .build();
+            wada.getAlertManager().sendHotBarMessage(message, player);
         } else {
             found.add(key);
             var foundCount = found.size();
             var total = bunnies.size();
 
-            wada.getAlertManager()
-                    .sendHotBarMessage(player, I18n.of(I18N.BEESWARM_CELEBRATION_EASTER_ALERT_FOUND, foundCount, total));
+            var message = HotBarMessage.builder()
+                    .message(I18n.of(I18N.BEESWARM_CELEBRATION_EASTER_ALERT_FOUND, foundCount, total))
+                    .build();
+            wada.getAlertManager().sendHotBarMessage(message, player);
 
             if (total == foundCount) {
-                MessageUtil.sendMessage(gamePlayer, Color.GREEN, I18N.BEESWARM_CELEBRATION_EASTER_NOTIFICATION_GOT_REWARD);
+                MessageUtil.sendMessage(gamePlayer, Palette.GREEN, I18N.BEESWARM_CELEBRATION_EASTER_NOTIFICATION_GOT_REWARD);
                 playerService.addItem(gamePlayer, ItemName.CERTAIN_EGG_EASTER, 1);
             } else {
-                MessageUtil.sendMessage(gamePlayer, Color.GREEN, I18N.BEESWARM_CELEBRATION_EASTER_NOTIFICATION_FIND_ALL);
+                MessageUtil.sendMessage(gamePlayer, Palette.GREEN, I18N.BEESWARM_CELEBRATION_EASTER_NOTIFICATION_FIND_ALL);
             }
         }
     }
 
     public void spawnBunny(Location location) {
-        var npcManager = wada.getFlexibleNPCManager();
-        var bunnyNpc = npcManager.npcBuilder()
-                .name("\uE320")
+        var bunnyNpc = FlexibleNPC.builder()
+                .customName("\uE320")
                 .entityType(EntityType.RABBIT)
-                .entityScaleData(new EntityScaleData(0.8, 0.8, 0.8))
+                .entityScaleData(new V3(0.8, 0.8, 0.8))
                 .location(location)
-                .lookAtPlayer(true)
-                .onPlayerRightClick(player -> onPlayerFound(player, location))
+                .shouldLookAtPlayer(true)
+                .onPlayerRightClick((player, _) -> onPlayerFound(player, location))
                 .build();
-        npcManager.addNpc(bunnyNpc);
-        bunnies.add(bunnyNpc.getEntityId());
+
+        wada.getFlexibleNPCManager().add(bunnyNpc);
+        bunnies.add(bunnyNpc.getNpcData().getEntityId());
     }
 
     public void removeBunnies() {
         var npcManager = wada.getFlexibleNPCManager();
         for (var bunnyId : bunnies) {
             var npc = npcManager.getNpc(bunnyId);
-            npcManager.removeNpc(npc);
+            npcManager.remove(npc);
         }
         bunnies.clear();
     }

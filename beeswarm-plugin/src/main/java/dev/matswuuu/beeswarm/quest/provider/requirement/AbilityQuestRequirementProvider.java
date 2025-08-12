@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.quest.provider.requirement;
 
-import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.bee.BeeService;
+import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
@@ -40,8 +40,8 @@ public class AbilityQuestRequirementProvider implements QuestRequirementProvider
             User gamePlayer, int hardness, Set<QuestRequirement> questRequirements) {
         var bees = gamePlayer.getBees();
         var abilities = beeService.getBeeTypes().stream()
-                .filter(beeType -> BEE_RARITIES.contains(beeType.rarity()))
-                .flatMap(bee -> bee.abilities().keySet().stream())
+                .filter(beeType -> BEE_RARITIES.contains(beeType.getRarity()))
+                .flatMap(bee -> bee.getAbilities().keySet().stream())
                 .toList();
 
         var count = RandomUtils.nextInt(1, MAX_ABILITIES);

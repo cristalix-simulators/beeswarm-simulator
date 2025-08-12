@@ -2,7 +2,13 @@ package dev.matswuuu.beeswarm.world;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.util.CommandUtils;
-import lombok.val;
+import dev.matswuuu.sprukkit.mod.util.ImageUtil;
+import gg.cristalix.enginex.animation.simple.SimpleAnimation;
+import gg.cristalix.enginex.color.palette.MinecraftColor;
+import gg.cristalix.enginex.element.layout.type.VerticalLayout;
+import gg.cristalix.enginex.element.mask.Mask;
+import lombok.*;
+import lombok.experimental.FieldDefaults;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.animation.Animation;
 import gg.cristalix.enginex.element.*;
@@ -13,68 +19,75 @@ import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.V3;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 
-public class WorldElement extends CarvedRectangle {
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public class WorldElement extends VerticalLayout {
 
-    public WorldElement(boolean locked, String name, String locationName,
-                        String locationDescription) {
-        val imageText = new Text(locked ? "\uE346" : I18N.BEESWARM_WORLD_SCREEN_TELEPORT)
+    boolean unlocked;
+
+    public WorldElement(String name,
+                        String localizedName,
+                        String description,
+                        boolean unlocked) {
+        this.unlocked = unlocked;
+
+        val imageText = new Text(unlocked ? I18N.BEESWARM_WORLD_SCREEN_TELEPORT : "\uE346")
                 .setScale(1.64)
                 .setOriginAndAlign(Relative.CENTER)
-                .setEnabled(locked)
+                .setEnabled(!unlocked)
                 .setInteractive(false);
         val imageCarved = new CarvedRectangle()
-                .setColor(Palette.BLACK.alpha(0.1))
+                .setColor(Palette.BLACK_0)
                 .setSize(new V3(278, 144))
                 .addChild(imageText);
-        val image = new Image(name + "-world-preview")
+        val image = new Image()
                 .setCarveSize(4)
                 .setOutline(2)
-                .setOutlineColor(Palette.GREY_MIDDLE.alpha(0.62))
+                .setOutlineColor(Palette.GREY_MIDDLE_62)
                 .setSize(new V3(278, 144))
-                .setOrigin(Relative.CENTER)
-                .setAlign(new V3(0.5, 0.3))
+                .setOriginAndAlign(Relative.CENTER)
                 .addChild(imageCarved);
+        ImageUtil.setTexture(image, name + "-world-preview");
 
         image.registerEvent(HoverEvent.class, event -> {
-            Animation.stop(image, "scale");
+            val hover = event.isHover();
+            imageCarved.smoothChangeColor(hover ? Palette.BLACK_62 : Palette.BLACK_0, Animation.DEFAULT_ANIMATION_SPEED);
+            SimpleAnimation.playScale(
+                    image,
+                    hover ? new V3(1.04, 1.04) : new V3(1, 1),
+                    Animation.DEFAULT_ANIMATION_SPEED,
+                    Animation.DEFAULT_OUT_ANIMATION
+            );
+
             if (event.isHover()) {
-                imageCarved.smoothChangeColor(Palette.BLACK.alpha(0.62), 0.15);
-                Animation.play(image, "scale", 0.15, (e, progress) -> e.setScale(1 + 0.04 * progress));
-                Animation.play(imageText, "text", 0.2, (e, progress) -> {
-                    if (!locked) e.setEnabled(true).setAlpha(progress);
+                Animation.play(imageText, "text", 0.13, (e, progress) -> {
+                    if (unlocked) e.setEnabled(true).setAlpha(progress);
                 });
             } else {
-                imageCarved.smoothChangeColor(Palette.BLACK.alpha(0.1), 0.15);
-                Animation.play(image, "scale", 0.15, (e, progress) -> e.setScale(1 + 0.04 * (1 - progress)));
-                Animation.play(imageText, "text", 0.2, (e, progress) -> {
-                    if (!locked) imageText.setAlpha(1 - progress);
-                }).onComplete(e -> imageText.setEnabled(locked));
+                Animation.play(imageText, "text", 0.13, (e, progress) -> {
+                    if (unlocked) imageText.setAlpha(1 - progress);
+                }).onComplete(e -> imageText.setEnabled(!unlocked));
             }
         });
-        if (!locked) {
+        if (unlocked) {
             image.registerEvent(MouseLeftReleaseEvent.class, event -> {
                 Enginex.getCurrentScreen().close();
                 CommandUtils.sendCommand("world", name);
             });
         }
 
-        val locationNameText = new Text(locationName)
-                .setPos(new V3(2, 160))
-                .setOriginAndAlign(Relative.TOP_LEFT);
-        val descriptionText = new Text(locationDescription)
-                .setPos(new V3(2, 184))
-                .setColor(Palette.GREY_LIGHT)
-                .setOriginAndAlign(Relative.TOP_LEFT);
-
-        val smallLockText = new Text(locked ? "\uE347" : "\uE0EB")
-                .setPos(new V3(-2, 184))
+        val locationNameText = new Text(localizedName);
+        val descriptionText = new Text(description)
+                .setColor(MinecraftColor.MINECRAFT_7);
+        val smallLockText = new Text(unlocked ? "\uE0EB" : "\uE347")
                 .setOriginAndAlign(Relative.TOP_RIGHT);
 
-        setColor(Palette.WHITE.alpha(0));
-        setSize(new V3(278, 208));
-        setPos(new V3(0, 1));
-        setOriginAndAlign(Relative.TOP);
-        addChild(image, locationNameText, descriptionText, smallLockText);
+        val textContainer = new Container()
+                .setSize(new V3(278, 16))
+                .addChild(descriptionText, smallLockText);
+
+        setSpacing(14);
+        addChild(image, locationNameText, textContainer);
     }
 
 }

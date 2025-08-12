@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.item.base.egg;
 
-import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.bee.BeeService;
 import dev.matswuuu.beeswarm.bee.configuration.BeeType;
+import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import lombok.AccessLevel;
@@ -22,7 +22,7 @@ public class EggManager {
 
     public BeeType getRandomBeeType(Bee.Rarity rarity) {
         var types = beeTypes.stream()
-                .filter(t -> t.rarity().equals(rarity))
+                .filter(t -> t.getRarity().equals(rarity))
                 .toList();
         return RandomUtil.getRandomElement(types);
     }
@@ -33,7 +33,7 @@ public class EggManager {
 
     public BeeType getBeeType(String beeType) {
         return beeTypes.stream()
-                .filter(t -> t.name().equals(beeType))
+                .filter(t -> t.getName().equals(beeType))
                 .findFirst()
                 .orElse(null);
     }

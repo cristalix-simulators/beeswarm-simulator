@@ -4,11 +4,15 @@ import dev.matswuuu.beeswarm.bee.ability.event.BeeAbilityActivateEvent;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventListener;
+import gg.cristalix.enginex.math.V3;
+import gg.cristalix.particle.system.Curve;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;
-import gg.cristalix.particle.system.annotations.JsonParticleData;
+import gg.cristalix.particle.system.texture.ParticleTextures;
+import gg.cristalix.particle.system.texture.RandomTexture;
 import gg.cristalix.particle.system.values.StableColorValue;
-import gg.cristalix.particle.system.values.number.NumberValue;
+import gg.cristalix.particle.system.values.StableDoubleValue;
+import gg.cristalix.particle.system.values.StableIntValue;
 import gg.cristalix.particle.system.zone.PointParticleZone;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -25,10 +29,6 @@ public class BeeAbilityActivateFlowerTsunamiEventListener implements EventListen
 
     ParticleSystem particleSystem = new ParticleSystem();
 
-    @JsonParticleData("/particles/bee/ability/flower-tsunami.json")
-    @NonFinal
-    ParticleData particleData;
-
     @Override
     public Class<BeeAbilityActivateEvent> getEventClass() {
         return BeeAbilityActivateEvent.class;
@@ -43,14 +43,42 @@ public class BeeAbilityActivateFlowerTsunamiEventListener implements EventListen
         val radius = data.readDouble();
         val color = Palette.getByName(data.readString());
 
-        val particleZone = new PointParticleZone();
+        val particleZone = new PointParticleZone(new V3());
 
         for (var d = 0; d <= 90; d++) {
-            val particle = particleData.toBuilder()
-                    .velocityX(new NumberValue(Math.cos(d)))
-                    .velocityZ(new NumberValue(Math.sin(d)))
+            val particle = ParticleData.builder()
+                    .size(new StableDoubleValue(0.1))
+                    .velocityX(new StableDoubleValue(Math.cos(d)))
+                    .velocityY(new StableDoubleValue(0.1))
+                    .velocityZ(new StableDoubleValue(Math.sin(d)))
+                    .velocityXCurve(
+                            Curve.builder()
+                                    .addPoint(0, 0)
+                                    .addPoint(0.5, 0.15)
+                                    .addPoint(1, 1)
+                                    .build()
+                    )
+                    .velocityYCurve(
+                            Curve.builder()
+                                    .addPoint(0, 1)
+                                    .addPoint(1, 1)
+                                    .build()
+                    )
+                    .velocityZCurve(
+                            Curve.builder()
+                                    .addPoint(0, 0)
+                                    .addPoint(0.5, 0.15)
+                                    .addPoint(1, 1)
+                                    .build()
+                    )
+                    .lookAtPlayer(true)
                     .color(new StableColorValue(color))
-                    .lifeTicks(new NumberValue((int) (8 + 2 * radius)))
+                    .lifeTicks(new StableIntValue((int) (8 + 2 * radius)))
+                    .textureStorage(new RandomTexture(
+                            ParticleTextures.SNOW_0,
+                            ParticleTextures.SNOW_1,
+                            ParticleTextures.SNOW_2
+                    ))
                     .build();
             particleSystem.spawnParticles(particle, particleZone, pos, 10);
         }

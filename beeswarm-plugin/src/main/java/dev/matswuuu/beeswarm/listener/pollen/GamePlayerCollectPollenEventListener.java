@@ -2,14 +2,22 @@ package dev.matswuuu.beeswarm.listener.pollen;
 
 import dev.matswuuu.beeswarm.event.user.pollen.GamePlayerCollectPollenEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
-import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
+import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventPriority;
 import org.springframework.stereotype.Component;
 
 @Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
 public class GamePlayerCollectPollenEventListener {
+
+    BeeSwarmGamePlayerService playerService;
 
     @GenericEventHandler(priority = EventPriority.MONITOR)
     public void onEvent(GamePlayerCollectPollenEvent event) {
@@ -31,8 +39,8 @@ public class GamePlayerCollectPollenEventListener {
             new UserCompleteTaskEvent(gamePlayer, QuestRequirement.COLLECT_GOO, pollen).callEvent();
         }
 
-        var userLeaderboardData = gamePlayer.getLeaderboardData();
-        userLeaderboardData.merge(LeaderboardKey.valueOf("%s_POLLEN".formatted(flowerColor)), pollen, Double::sum);
+        var key = LeaderboardKey.valueOf("%s_POLLEN".formatted(flowerColor));
+        playerService.addLeaderboardData(gamePlayer, key, pollen);
     }
 
 }

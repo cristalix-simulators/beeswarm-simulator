@@ -1,7 +1,9 @@
 package dev.matswuuu.beeswarm.effect;
 
 import dev.matswuuu.beeswarm.effect.container.EffectContainer;
-import lombok.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.data.annotation.PersistenceCreator;

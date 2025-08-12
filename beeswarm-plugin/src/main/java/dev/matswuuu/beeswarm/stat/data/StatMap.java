@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.stat.data;
 
-import lombok.*;
+import lombok.AccessLevel;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import org.springframework.data.annotation.Transient;
 

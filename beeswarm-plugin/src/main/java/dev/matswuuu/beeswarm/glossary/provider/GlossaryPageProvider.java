@@ -4,8 +4,6 @@ public interface GlossaryPageProvider {
 
     String getPage();
 
-    Object[] preload();
-
-    Object[] load(String key);
+    Object load();
 
 }

@@ -20,7 +20,11 @@ public class ConfigurationService implements Manager {
 
     private static final ClientPath CONFIGURATION_PATH = ClientPath.of("beeswarm-settings.json");
 
-    JsonObject json;
+    JsonObject json = new JsonObject();
+
+    public ConfigurationService() {
+        load();
+    }
 
     private void load() {
         try {

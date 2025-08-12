@@ -4,7 +4,6 @@ import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
-import ru.cristalix.core.permissions.CustomProfile;
 import ru.cristalix.core.permissions.IPermissionService;
 import ru.cristalix.core.tab.TabTextComponent;
 import ru.cristalix.core.text.TextFormat;

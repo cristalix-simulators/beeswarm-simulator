@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.mod.BeeService;
 import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.mod.settings.SettingsServiceImpl;
-import dev.matswuuu.beeswarm.mod.screen.slot.HiveSlotScreen;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 
 import dev.matswuuu.beeswarm.settings.Settings;
@@ -31,28 +30,11 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class HiveSlotService implements Manager {
 
-    HiveSlotScreen screen = new HiveSlotScreen();
     @Getter
     Map<Vec3i, HiveSlot> hiveSlots = new LinkedHashMap<>();
 
     BeeService beeService;
-    ItemService itemService;
     SettingsServiceImpl settingsService;
-
-    @Override
-    public void registerEvents(EventManager eventManager) {
-        Enginex.registerEvent(BlockRightClick.class, event -> {
-            if (Enginex.getCurrentScreen() != null) return;
-
-            val pos = event.getPosition();
-            val hiveSlot = hiveSlots.get(pos);
-            if (hiveSlot == null) return;
-            if (EntityUtil.getPlayerV3().squaredDistance(hiveSlot.getPos()) > 25) return;
-
-            updateScreen(getHiveSlotIndex(hiveSlot));
-            screen.open();
-        });
-    }
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
@@ -82,7 +64,6 @@ public class HiveSlotService implements Manager {
     private void updateSlot(AdvancedByteBuf data) {
         val index = data.readInt();
         if (index >= hiveSlots.size()) return;
-        if (Enginex.getCurrentScreen() instanceof HiveSlotScreen) updateScreen(index);
 
         val entityId = data.readInt();
         val entity = Enginex.getWorld().getEntity(entityId);
@@ -101,31 +82,8 @@ public class HiveSlotService implements Manager {
         }
     }
 
-    private void updateScreen(int beeIndex) {
-        val bee = beeService.getBee(beeIndex);
-        if (bee == null) {
-            val items = itemService.getItems(InventoryItem.Category.EGG);
-            screen.update(beeIndex, null, null, items);
-        } else {
-            val items = itemService.getItems(InventoryItem.Category.EGG, InventoryItem.Category.TREAT);
-
-            // todo: Remove costyl
-            val jelly = itemService.getItem("royal-jelly");
-            val starJelly = itemService.getItem("star-jelly");
-            if (jelly != null) items.add((InventoryItem) jelly);
-            if (starJelly != null) items.add((InventoryItem) starJelly);
-
-            val beeData = beeService.getBeeData(bee.getName());
-            screen.update(beeIndex, bee, beeData, items);
-        }
-    }
-
     public HiveSlot getHiveSlot(int beeIndex) {
         return new ArrayList<>(hiveSlots.values()).get(beeIndex);
-    }
-
-    public int getHiveSlotIndex(HiveSlot hiveSlot) {
-        return new ArrayList<>(hiveSlots.values()).indexOf(hiveSlot);
     }
 
 }

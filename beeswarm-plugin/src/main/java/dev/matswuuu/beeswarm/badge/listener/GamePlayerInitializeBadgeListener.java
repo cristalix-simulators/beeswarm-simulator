@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.badge.listener;
 
 import dev.matswuuu.beeswarm.badge.configuration.Badge;
-import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.badge.configuration.BadgeType;
+import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;

@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.reward.writer;
 
-import dev.matswuuu.beeswarm.reward.GivenReward;
 import dev.matswuuu.beeswarm.reward.configuration.Reward;
 import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.modtransfer.bytebuf.context.ByteBufWriteContext;

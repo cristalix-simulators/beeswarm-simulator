@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.listener.challenge.ant;
 
-import dev.matswuuu.beeswarm.service.challenge.ant.AntChallengeService;
+import dev.matswuuu.beeswarm.challenge.ant.AntChallengeService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;

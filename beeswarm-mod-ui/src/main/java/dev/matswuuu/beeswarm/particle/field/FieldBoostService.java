@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.settings.SettingsService;
 import dev.matswuuu.beeswarm.settings.SettingsServiceImpl;
 import dev.matswuuu.beeswarm.world.WorldService;
 import dev.matswuuu.beeswarm.world.event.WorldChangeEvent;
+import dev.matswuuu.sprukkit.mod.addons.particle.SphereParticleZone;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -14,11 +15,15 @@ import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.Location;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import gg.cristalix.enginex.Enginex;
+import gg.cristalix.particle.system.Curve;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;
-import gg.cristalix.particle.system.annotations.JsonParticleData;
+import gg.cristalix.particle.system.texture.ParticleTextures;
+import gg.cristalix.particle.system.texture.RandomTexture;
+import gg.cristalix.particle.system.values.RandomDoubleValue;
+import gg.cristalix.particle.system.values.RandomIntValue;
+import gg.cristalix.particle.system.values.StableDoubleValue;
 import gg.cristalix.particle.system.zone.PointParticleZone;
-import gg.cristalix.particle.system.zone.SphereParticleZone;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -38,10 +43,31 @@ public class FieldBoostService implements Manager {
     Map<String, FieldParticleData> fieldParticleMap = new HashMap<>();
     SettingsServiceImpl settingsService;
     WorldService worldService;
-
-    @JsonParticleData("/particles/field-boost.json")
-    @NonFinal
-    ParticleData particleData;
+    ParticleData particleData = ParticleData.builder()
+            .size(new StableDoubleValue(0.1))
+            .velocityY(new StableDoubleValue(0.005))
+            .rotationZ(new RandomDoubleValue(0, 360))
+            .rotationZVelocity(new RandomDoubleValue(-2, 2))
+            .rotationZVelocityCurve(
+                    Curve.builder()
+                            .addPoint(0, 1)
+                            .addPoint(0.5, -1)
+                            .addPoint(1, 1)
+                            .build()
+            )
+            .lookAtPlayer(true)
+            .lifeTicks(new RandomIntValue(15, 25))
+            .textureStorage(new RandomTexture(
+                    ParticleTextures.GLITTER_0,
+                    ParticleTextures.GLITTER_1,
+                    ParticleTextures.GLITTER_2,
+                    ParticleTextures.GLITTER_3,
+                    ParticleTextures.GLITTER_4,
+                    ParticleTextures.GLITTER_5,
+                    ParticleTextures.GLITTER_6,
+                    ParticleTextures.GLITTER_7
+            ))
+            .build();
 
     private void add(AdvancedByteBuf data) {
         val world = data.readString();

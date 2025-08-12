@@ -2,10 +2,10 @@ package dev.matswuuu.beeswarm.structure.booster;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.effect.FieldEffect;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.structure.Structure;
-import dev.matswuuu.beeswarm.StatName;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

@@ -1,0 +1,37 @@
+{
+  "beeswarm": {
+    "element": {
+      "screen": {
+        "glossary": {
+          "orange_mark": {
+            "tooltip": "Пчелы"
+          },
+          "purple_mark": {
+            "tooltip": "Амулеты"
+          },
+          "green_mark": {
+            "tooltip": "Мобы"
+          },
+          "light_blue_mark": {
+            "tooltip": "Ростки"
+          },
+          "bee": {
+            "all": "Все",
+            "characteristics": "характеристики",
+            "gifted-bonus": "одаренный бонус",
+            "abilities": "способности",
+            "passives": "пассивные способности",
+            "passive": {
+              "GATHERING_FLAME": "Может призвать пламя, когда добывает пыльцу",
+              "GATHERING_BUBBLE": "Может призвать пузырек, когда добывает пыльцу"
+            }
+          },
+          "amulet": {
+            "buffs": "характеристики",
+            "from-to": "от %s¨044816 до %s"
+          }
+        }
+      }
+    }
+  }
+}

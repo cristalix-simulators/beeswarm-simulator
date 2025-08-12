@@ -5,14 +5,11 @@ import dev.matswuuu.beeswarm.reward.configuration.AbstractReward;
 import dev.matswuuu.beeswarm.reward.configuration.P13nReward;
 import dev.matswuuu.beeswarm.reward.configuration.Reward;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
-import dev.matswuuu.sprukkit.core.donate.DonateService;
-import dev.matswuuu.sprukkit.core.donate.configuration.DonateConfiguration;
 import dev.matswuuu.sprukkit.util.NBTUtils;
 import dev.matswuuu.wada.menu.battlepass.BattlePassDataProvider;
 import dev.matswuuu.wada.menu.battlepass.data.BattlePassItem;
 import dev.matswuuu.wada.menu.battlepass.data.BattlePassLevel;
 import dev.matswuuu.wada.menu.battlepass.data.BattlePassSettings;
-import dev.matswuuu.wada.menu.donate.data.DonateSettings;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
@@ -21,11 +18,8 @@ import org.bukkit.inventory.ItemStack;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Primary;
 import org.springframework.format.annotation.DateTimeFormat;
-import ru.cristalix.wada.util.Color;
 
-import java.time.Instant;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
@@ -61,12 +55,12 @@ public class BattlePassConfiguration {
 
         return new BattlePassItem()
                 .setItem(itemStack)
-                .setColor(tier.equals(DONATE_TIER) ? new Color(224, 118, 20, 0.62) : null);
+//                .setColor(tier.equals(DONATE_TIER) ? new Color(224, 118, 20, 0.62) : null)
+                ;
     }
 
-    @Primary
     @Bean
-    public BattlePassSettings battlePassSettings() {
+    public BattlePassSettings beeSwarmBattlePassSettings() {
         var levels = new ArrayList<BattlePassLevel>();
         for (var levelProperties : this.levels) {
             var level = new BattlePassLevel()
@@ -78,7 +72,8 @@ public class BattlePassConfiguration {
         }
 
         return new BattlePassSettings()
-                .setEndDate(endDate.getTime())
+                .setEndDate(-1)
+//                .setEndDate(endDate.getTime())
                 .setLevels(levels);
     }
 
@@ -86,6 +81,9 @@ public class BattlePassConfiguration {
     public BattlePassDataProvider dataProvider() {
         return player -> {
             var gamePlayer = GamePlayerUtil.getGamePlayer(player);
+            for (var missionPeriod : gamePlayer.getBattlePassData().getMissionPeriods()) {
+                missionPeriod.getMissions().removeIf(Objects::isNull);
+            }
             return CompletableFuture.completedFuture(gamePlayer.getBattlePassData());
         };
     }

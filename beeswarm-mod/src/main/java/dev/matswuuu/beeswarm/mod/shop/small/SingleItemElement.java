@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.mod.element.shop.ItemElement;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.BuyItemEvent;
 import dev.matswuuu.beeswarm.mod.shop.AbstractItemElement;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
+import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
@@ -55,9 +56,10 @@ public class SingleItemElement extends AbstractItemElement {
                 .setPos(new V3(-8, -8))
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT);
         basicAmountText.setEnabled(basicAmount > 1);
-        val itemImage = new Image(name)
+        val itemImage = new Image()
                 .setSize(new V3(160, 160))
                 .addChild(basicAmountText);
+        ImageUtil.setTexture(itemImage, name);
 
         val characteristicsLayout = new SizedVerticalLayout()
                 .setMinSize(new V3(340, 0))

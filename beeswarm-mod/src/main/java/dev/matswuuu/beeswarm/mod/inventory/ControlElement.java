@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.inventory;
 
+import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -39,9 +40,10 @@ public class ControlElement extends CarvedRectangle {
         this.selectedSize = selectedSize;
         this.hiddenSize = hiddenSize;
 
-        val image = new Image(imagePath)
+        val image = new Image()
                 .setSize(new V3(28, 28))
                 .setOriginAndAlign(Relative.CENTER);
+        ImageUtil.setTexture(image, imagePath);
 
         setSize(defaultSize);
         setColor(Palette.GREY_DARK_62);

@@ -24,7 +24,6 @@ dependencies {
     compileOnly(libs.annotations)
     compileOnly(libs.jgrapht)
     compileOnly(libs.spring.kafka)
-    compileOnly(libs.loki)
 
     compileOnly("io.netty:netty-all:4.2.0.Final")
     compileOnly("it.unimi.dsi:fastutil:8.5.15")

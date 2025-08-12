@@ -1,13 +1,14 @@
 package dev.matswuuu.beeswarm.user;
 
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
 import dev.matswuuu.beeswarm.event.user.pollen.GamePlayerCollectPollenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.field.flower.InfinitiveFlowerBlock;
+import dev.matswuuu.beeswarm.guide.GuideService;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
-import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
@@ -19,6 +20,8 @@ import net.minecraft.server.v1_12_R1.MinecraftServer;
 import org.bukkit.Location;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -30,6 +33,7 @@ public class PollenManager {
 
     BeeSwarmGamePlayerService playerService;
     FieldService fieldService;
+    GuideService guideService;
 
     public void collectPollen(User user, Location location, double collected) {
         var flowerBlock = fieldService.getFlowerBlock(location);
@@ -37,10 +41,10 @@ public class PollenManager {
     }
 
     public void collectPollen(User user, FlowerBlock flowerBlock, double collected) {
-        collectPollen(user, flowerBlock, collected, false);
+        collectPollen(user, flowerBlock, collected, List.of());
     }
 
-    public void collectPollen(User user, FlowerBlock flowerBlock, double collected, boolean bomb) {
+    public void collectPollen(User user, FlowerBlock flowerBlock, double collected, List<String> instantStats) {
         var field = fieldService.getField(flowerBlock);
         if (field == null) return;
 
@@ -73,7 +77,7 @@ public class PollenManager {
             var crit = beforeCrit != pollen;
 
             var userPollen = user.getPollen();
-            var userCapacity = statMap.getValue(StatName.CAPACITY) * statMap.getValue(StatName.CAPACITY_MULTIPLIER);
+            var userCapacity = user.getCapacity();
             if (!(flowerBlock instanceof InfinitiveFlowerBlock) && userPollen + pollen > userCapacity) {
                 user.setPollen(Math.max(userPollen, userCapacity));
                 return;
@@ -98,8 +102,8 @@ public class PollenManager {
             honey += instantHoney;
             pollen -= instantHoney;
 
-            if (bomb) {
-                instantHoney = pollen * statMap.getValue(StatName.INSTANT_BOMB_CONVERSION);
+            for (var instantStat : instantStats) {
+                instantHoney = pollen * statMap.getValue(instantStat);
                 honey += instantHoney;
                 pollen -= instantHoney;
             }
@@ -130,6 +134,10 @@ public class PollenManager {
                     notConvertedPollen,
                     crit
             );
+
+            if (user.getGuideState().getIndex() == 2) {
+                guideService.progress(user, 0, (int) notConvertedPollen);
+            }
         });
     }
 

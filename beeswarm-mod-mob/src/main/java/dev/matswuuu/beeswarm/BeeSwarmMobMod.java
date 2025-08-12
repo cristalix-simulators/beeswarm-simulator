@@ -8,4 +8,9 @@ import java.util.Collection;
 
 public class BeeSwarmMobMod extends AbstractSprukkitMod {
 
+    public BeeSwarmMobMod() {
+        super();
+        setModNamespace("bss2");
+    }
+
 }

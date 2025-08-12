@@ -2,14 +2,14 @@ package dev.matswuuu.beeswarm.world.object;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
+import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.component.worldtext.data.WorldText;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.worldtext.WorldText;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -28,13 +28,13 @@ public class WorldTextManager {
                 .scale(3)
                 .lookAtPlayerX(false)
                 .lookAtPlayerY(false)
-                .worldRenderDistance(48)
+                .renderDistance(48)
                 .build();
     }
 
     @PostConstruct
     public void createBanners() {
-        var worldTextModule = wada.getWorldTextModule();
+        var worldTextManager = wada.getWorldTextManager();
         var points = gameWorldService.getAllPoints(POINT_NAME).entrySet();
 
         for (var e : points) {
@@ -52,7 +52,7 @@ public class WorldTextManager {
             );
             var worldText = createWorldText(tag[0], location);
 
-            worldTextModule.addTextGlobal(worldText);
+            worldTextManager.add(worldText);
         }
     }
 

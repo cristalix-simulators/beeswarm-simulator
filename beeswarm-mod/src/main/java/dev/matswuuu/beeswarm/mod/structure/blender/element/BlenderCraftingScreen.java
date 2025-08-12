@@ -9,6 +9,7 @@ import dev.matswuuu.beeswarm.util.TimeFormatter;
 import dev.matswuuu.beeswarm.util.Humanizer;
 import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import lombok.val;
 import gg.cristalix.enginex.element.*;
 import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
@@ -30,8 +31,9 @@ public class BlenderCraftingScreen extends AnimatedGuiScreen<VerticalLayout> {
         val itemNameText = new Text(String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, itemName))
                 .setScale(1.24)
                 .setOriginAndAlign(Relative.TOP);
-        val itemImage = new Image(itemName)
+        val itemImage = new Image()
                 .setSize(new V3(144, 144));
+        ImageUtil.setTexture(itemImage, itemName);
 
         val doneText = new Text();
         val timeLeftText = new Text();

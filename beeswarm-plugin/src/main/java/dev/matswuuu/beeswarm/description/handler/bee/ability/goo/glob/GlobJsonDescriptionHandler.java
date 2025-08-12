@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.description.handler.bee.ability.goo.glob;
 
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.hive.bee.ability.goo.Glob;
 import dev.matswuuu.beeswarm.description.handler.JsonDescriptionHandler;
+import dev.matswuuu.beeswarm.hive.bee.ability.goo.Glob;
 import dev.matswuuu.sprukkit.util.I18n;
 import org.springframework.stereotype.Component;
 

@@ -22,11 +22,15 @@ public class StatName {
     public final String BOMB_POLLEN = "BOMB_POLLEN";
     public final String BEE_POLLEN = "BEE_POLLEN";
     public final String TOOL_POLLEN = "TOOL_POLLEN";
+    public final String FLAME_POLLEN = "FLAME_POLLEN";
+    public final String BUBBLE_POLLEN = "BUBBLE_POLLEN";
     public final String INSTANT_CONVERSION = "INSTANT_CONVERSION";
     public final String INSTANT_WHITE_CONVERSION = "INSTANT_WHITE_CONVERSION";
     public final String INSTANT_RED_CONVERSION = "INSTANT_RED_CONVERSION";
     public final String INSTANT_BLUE_CONVERSION = "INSTANT_BLUE_CONVERSION";
     public final String INSTANT_BOMB_CONVERSION = "INSTANT_BOMB_CONVERSION";
+    public final String INSTANT_FLAME_CONVERSION = "INSTANT_FLAME_CONVERSION";
+    public final String INSTANT_BUBBLE_CONVERSION = "INSTANT_BUBBLE_CONVERSION";
     public final String GOO = "GOO";
     public final String GOO_CONVERSION = "GOO_CONVERSION";
     public final String MOVE_SPEED = "MOVE_SPEED";

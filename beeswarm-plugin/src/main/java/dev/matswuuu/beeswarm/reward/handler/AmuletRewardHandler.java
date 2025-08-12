@@ -4,9 +4,9 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.amulet.service.AmuletService;
 import dev.matswuuu.beeswarm.reward.GivenReward;
+import dev.matswuuu.beeswarm.reward.RewardType;
 import dev.matswuuu.beeswarm.reward.configuration.AbstractReward;
 import dev.matswuuu.beeswarm.reward.configuration.Reward;
-import dev.matswuuu.beeswarm.reward.RewardType;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
@@ -17,8 +17,10 @@ import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Component;
 
-import java.util.*;
-import java.util.stream.Collector;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Component
@@ -29,7 +31,9 @@ public class AmuletRewardHandler implements RewardHandler {
     AmuletService amuletService;
 
     @Override
-    public @NotNull Collection<GivenReward> rewardPlayer(User gamePlayer, Collection<Reward> rewards) {
+    public @NotNull Collection<GivenReward> rewardPlayer(User gamePlayer,
+                                                         Collection<Reward> rewards,
+                                                         double rewardMultiplier) {
         var amulets = rewards.stream()
                 .filter(reward -> reward.getType() == RewardType.AMULET)
                 .collect(Collectors.toMap(AbstractReward::getName, AbstractReward::getProbability));

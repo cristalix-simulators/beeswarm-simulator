@@ -2,13 +2,13 @@ package dev.matswuuu.beeswarm.field.sprout;
 
 import dev.matswuuu.beeswarm.data.world.construction.sprout.SproutConstruction;
 import dev.matswuuu.beeswarm.reward.configuration.Reward;
+import gg.cristalix.wada.component.worldtext.data.WorldText;
 import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import ru.cristalix.wada.module.worldtext.WorldText;
 
 import java.util.Collection;
 import java.util.HashMap;

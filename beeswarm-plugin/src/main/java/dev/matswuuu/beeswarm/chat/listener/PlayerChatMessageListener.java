@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.chat.listener;
 import dev.matswuuu.beeswarm.chat.ChatFormatter;
 import dev.matswuuu.beeswarm.chat.event.PlayerChatEvent;
 import dev.matswuuu.beeswarm.util.Topics;
+import gg.cristalix.wada.Wada;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -10,14 +11,17 @@ import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.chat.TextComponent;
+import net.md_5.bungee.chat.ComponentSerializer;
 import org.bukkit.entity.Entity;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.chat.*;
+import ru.cristalix.core.chat.ChatContext;
+import ru.cristalix.core.chat.IChatService;
 import ru.cristalix.core.formatting.Formatting;
-import ru.cristalix.wada.Wada;
 
-import java.util.*;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
@@ -50,15 +54,24 @@ public class PlayerChatMessageListener {
     )
     public void onMessageReceived(PlayerChatEvent event) {
         var chatManager = wada.getMultiChatManager();
+        var chatId = event.getChatId() == null || chatManager.getChatById(event.getChatId()) == null ?
+                chatManager.getGlobalChat().getChatId() : event.getChatId();
+
+        var chatPlayers = chatManager.getChatPlayers(chatId);
+
+        var json = event.getJson();
+        if (json != null) {
+            var components = ComponentSerializer.parse(json);
+            chatManager.sendChatMessage(chatId, components, chatPlayers);
+            return;
+        }
+
         var playerId = event.getPlayerId();
         var metadata = event.getMetadata();
-        var chatId = chatManager.getChatById(event.getChatId()) == null ?
-                chatManager.getGlobalChat().getChatId() : event.getChatId();
         var legacy = ChatColor.stripColor(event.getMessage());
         var chatView = chatService.getChatView(playerId);
         var global = legacy.charAt(0) == '!';
 
-        var chatPlayers = chatManager.getChatPlayers(chatId);
         var recipients = chatPlayers.stream()
                 .map(Entity::getUniqueId)
                 .collect(Collectors.toSet());

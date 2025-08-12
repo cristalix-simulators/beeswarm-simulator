@@ -19,6 +19,8 @@ import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.util.boundingbox.AxisAlignedBB;
 import dev.matswuuu.sprukkit.util.boundingbox.BoundingBox;
+import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.component.worldtext.data.WorldText;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -29,8 +31,6 @@ import org.bukkit.entity.Player;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.GlobalSerializers;
-import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.util.Color;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -46,6 +46,7 @@ public class SproutService {
     Map<String, JsonObject> sproutsJson;
     Map<String, BoundingBox> uniqueBoundingBoxes;
     Map<String, Field> fields;
+    Wada wada;
 
     private String getRandomSproutName() {
         var time = Bukkit.getWorlds().getFirst().getTime();
@@ -98,15 +99,13 @@ public class SproutService {
         mid.setY(boundingBox.getMinY());
 
         var fieldMid = field.getBoundingBox().getMid().clone().add(0, 15, 0);
-        var worldTextModule = Wada.get().getWorldTextModule();
-        var worldText = worldTextModule.createWorldText(
-                "0/%s".formatted(Utils.formatNumber(required)),
-                fieldMid,
-                true,
-                Color.WORLD_GREY,
-                15
-        );
-        worldTextModule.addTextGlobal(worldText);
+
+        var worldText = WorldText.builder()
+                .text("0/%s".formatted(Utils.formatNumber(required)))
+                .location(fieldMid)
+                .scale(15)
+                .build();
+        wada.getWorldTextManager().add(worldText);
 
         var construction = createConstruction(field, mid, sproutName);
         var sprout = Sprout.builder()
@@ -131,7 +130,8 @@ public class SproutService {
         new ConstructionRemovedEvent(sprout.getConstruction(),
                 ConstructionRemovedEvent.RemoveCause.CUSTOM).callEvent();
         field.setSprout(null);
-        Wada.get().getWorldTextModule().removeTextGlobal(sprout.getWorldText());
+
+        wada.getWorldTextManager().remove(sprout.getWorldText());
         ModTransferManager.get().sendAll(MessageChannel.SPROUT_REMOVE, field.getName());
     }
 

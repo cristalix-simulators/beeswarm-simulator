@@ -5,7 +5,10 @@ import dev.matswuuu.beeswarm.reward.configuration.P13nReward;
 import dev.matswuuu.beeswarm.reward.configuration.Reward;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import org.springframework.boot.context.properties.bind.*;
+import org.springframework.boot.context.properties.bind.AbstractBindHandler;
+import org.springframework.boot.context.properties.bind.BindContext;
+import org.springframework.boot.context.properties.bind.BindHandler;
+import org.springframework.boot.context.properties.bind.Bindable;
 import org.springframework.boot.context.properties.source.ConfigurationPropertyName;
 
 import java.util.HashMap;

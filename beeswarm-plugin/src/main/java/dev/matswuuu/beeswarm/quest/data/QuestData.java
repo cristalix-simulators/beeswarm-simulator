@@ -2,7 +2,10 @@ package dev.matswuuu.beeswarm.quest.data;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.reward.configuration.Reward;
-import lombok.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.springframework.data.annotation.PersistenceCreator;
@@ -81,8 +84,7 @@ public class QuestData {
         if (state != QuestState.IN_PROGRESS ||
                 !requirements.containsKey(requirement)) return;
 
-        completedRequirements.putIfAbsent(requirement, new HashMap<>());
-        var completed = completedRequirements.get(requirement);
+        var completed = completedRequirements.computeIfAbsent(requirement, _ -> new HashMap<>());
 
         for (var key : requirements.get(requirement).keySet()) {
             if (map.containsKey(key)) {

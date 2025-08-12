@@ -60,7 +60,7 @@ public class SproutInformationUpdateMessageListener implements MessageListener<A
         textInfo.updateText(I18N.BEESWARM_FIELD_SPROUT_INFO_HEALTH,
                 NumberFormatter.formatNumber(sprout.getHealth()));
 
-        ModTransferManager.get().sendToMod("w2:wtext_update",
+        ModTransferManager.get().sendToMod("w4:w15r:text",
                 (byte) 1,
                 sprout.getId(),
                 String.format("%s/%s",

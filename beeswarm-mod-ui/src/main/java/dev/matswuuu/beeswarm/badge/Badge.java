@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.badge;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.beeswarm.util.Palette2;
+import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import gg.cristalix.enginex.math.Relative;
 import lombok.*;
 import lombok.experimental.Accessors;
@@ -40,9 +41,10 @@ public class Badge extends AbstractLayout<Badge> {
         this.name = name;
         this.buff = buff;
 
-        val image = new Image(imagePath)
+        val image = new Image()
                 .setSize(new V3(32, 32))
                 .setOriginAndAlign(Relative.CENTER);
+        ImageUtil.setTexture(image, imagePath);
         imageMask = new Mask()
                 .setSize(new V3(48, 48))
                 .setPos(new V3(14, 14))

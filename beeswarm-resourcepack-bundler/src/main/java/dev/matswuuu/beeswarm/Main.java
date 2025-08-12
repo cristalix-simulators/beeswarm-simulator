@@ -64,6 +64,21 @@ public class Main {
 
         itemFrame();
 
+//        for (var file : FileUtils.listFiles(new File("resources/textures"), new String[]{"png", "jpg"}, true)) {
+//            var o = new File("beeswarm-resourcepack-bundler/cache/minecraft/textures", file.getName());
+//            if (o.exists()) {
+//                throw new IllegalStateException("File %s already exists. Duplicate: %s".formatted(file.getName(), file));
+//            }
+//            FileUtils.copyFile(file, o);
+//        }
+//        for (var file : FileUtils.listFiles(new File("resources/model/item"), new String[]{"png", "jpg"}, true)) {
+//            var o = new File("beeswarm-resourcepack-bundler/cache/minecraft/textures", file.getName());
+//            if (o.exists()) {
+//                continue;
+//            }
+//            FileUtils.copyFile(file, o);
+//        }
+
         // create hive slots
         FileUtils.copyFile(new File("resources/model/hiveslot/empty_hive_slot.json"), new File(out, "empty_hive_slot.json"));
         FileUtils.copyFile(new File("resources/model/hiveslot/empty_hive_slot.png"), new File(out, "empty_hive_slot.png"));
@@ -75,7 +90,7 @@ public class Main {
         }};
         writeProperties(outPath, "empty_hive_slot", emptyProperties);
 
-        for (var iconFile : new File("./resources/textures/hiveslot").listFiles()) {
+        for (var iconFile : new File("./resources/hiveslot").listFiles()) {
             var name = iconFile.getName().replace(".png", "").toLowerCase();
             var bee = name.replace("_icon", "");
             FileUtils.copyFile(iconFile, new File(out, iconFile.getName()));

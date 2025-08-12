@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.item.eqipable.sprinkler;
 
+import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.user.data.Equipment;
-import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;

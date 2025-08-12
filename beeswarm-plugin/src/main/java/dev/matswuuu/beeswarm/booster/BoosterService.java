@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.booster;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.bee.BeeService;
+import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.booster.event.BoosterStopEvent;
 import dev.matswuuu.beeswarm.booster.event.PlayerBuyBoosterEvent;
 import dev.matswuuu.beeswarm.booster.event.PlayerThxBoosterEvent;
@@ -13,6 +13,10 @@ import dev.matswuuu.beeswarm.util.Topics;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.SoundUtil;
 import dev.matswuuu.sprukkit.util.NumberFormatter;
+import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.color.palette.Palette;
+import gg.cristalix.wada.transfer.ModTransfer;
+import gg.cristalix.wada.util.WadaUtil;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -20,13 +24,12 @@ import lombok.experimental.FieldDefaults;
 import org.apache.kafka.clients.producer.ProducerRecord;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.kafka.requestreply.ReplyingKafkaTemplate;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.core.tab.ITabService;
-import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.util.Color;
-import ru.cristalix.wada.util.WadaUtil;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -36,14 +39,14 @@ import java.util.concurrent.CompletableFuture;
 @RequiredArgsConstructor
 public class BoosterService {
 
+    private static final Logger log = LoggerFactory.getLogger(BoosterService.class);
     @Getter
     Map<String, Booster> runningBoosters = new HashMap<>();
-    Map<String, ru.cristalix.wada.module.booster.Booster> wadaBoosters = new HashMap<>();
+    Map<String, gg.cristalix.wada.component.booster.data.Booster> wadaBoosters = new HashMap<>();
     BeeService beeService;
     ITabService tabService;
     ReplyingKafkaTemplate<String, Object, Object> kafkaTemplate;
     Set<BoosterHandler> boosterHandlers;
-    Wada wada;
 
     private static void reply(User gamePlayer, Booster booster, String key) {
         var i18n = String.format(I18NPattern.BOOSTER_REPLY_PATTERN, key);
@@ -56,8 +59,25 @@ public class BoosterService {
         };
 
         if (reply != null) {
-            MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN, reply);
+            MessageUtil.sendMessage(gamePlayer, Palette.GREEN_LIGHT, reply);
         }
+    }
+
+    private void broadcastBoosterEnable(Collection<? extends Player> players, gg.cristalix.wada.component.booster.data.Booster booster) {
+        for (Player player : players) {
+            new ModTransfer()
+                    .writeByte(2)
+                    .modify(booster::serialize)
+                    .writeBoolean(booster.isThanking(player))
+                    .send("w4:b12r:enable", player);
+        }
+    }
+
+    private void broadcastBoosterDisable(Collection<? extends Player> players, gg.cristalix.wada.component.booster.data.Booster booster) {
+        new ModTransfer()
+                .writeByte(1)
+                .writeUUID(booster.getUuid())
+                .send("w4:b12r:disable", players);
     }
 
     private long feedBeesForThx(User gamePlayer, double multiplier) {
@@ -76,7 +96,7 @@ public class BoosterService {
             var bond = feedBeesForThx(buyer, multiplier);
             MessageUtil.sendMessage(
                     buyer,
-                    Color.LIGHT_GREEN,
+                    Palette.GREEN_LIGHT,
                     I18N.BEESWARM_CHAT_BOOSTER_THX_YOU,
                     component.toLegacyText(), multiplier * 100, "", NumberFormatter.formatNumber(bond)
             );
@@ -89,7 +109,7 @@ public class BoosterService {
             var bond = feedBeesForThx(thankedPlayer, multiplier);
             MessageUtil.sendMessage(
                     thankedPlayer,
-                    Color.LIGHT_GREEN,
+                    Palette.GREEN_LIGHT,
                     I18N.BEESWARM_CHAT_BOOSTER_THX_IT,
                     component.toLegacyText(), (int) (multiplier * 100), "", NumberFormatter.formatNumber(bond)
             );
@@ -109,8 +129,6 @@ public class BoosterService {
     }
 
     public void playerThx(User gamePlayer) {
-        wada.getBoosterDispatcher().thx(gamePlayer.getPlayer());
-
         var event = new PlayerThxBoosterEvent(gamePlayer.getId());
         kafkaTemplate.send(new ProducerRecord<>(Topics.BOOSTER, event));
     }
@@ -129,31 +147,22 @@ public class BoosterService {
 
             if (wadaBoosters.containsKey(queueId)) {
                 var wadaBooster = wadaBoosters.get(queueId);
-                wadaBooster.send(players);
+                broadcastBoosterEnable(players, wadaBooster);
             } else {
                 handler.buildBooster(booster).thenAccept(wadaBooster -> {
                     wadaBoosters.put(queueId, wadaBooster);
-                    wadaBooster.send(players);
+                    broadcastBoosterEnable(players, wadaBooster);
                 });
             }
         }
     }
 
-    public void updateBooster(Booster booster) {
+    public Booster updateBooster(Booster booster) {
         var queueId = booster.getQueueId();
-        runningBoosters.put(queueId, booster);
-
-        var wadaBooster = wadaBoosters.get(queueId);
-        if (wadaBooster != null) {
-            var thxPlayers = wadaBooster.getThxPlayers();
-            var canThx = new ArrayList<>(thxPlayers);
-            thxPlayers.clear();
-            thxPlayers.addAll(booster.getThxPlayers());
-
-            canThx.removeAll(thxPlayers);
-            var players = WadaUtil.UUIDToPlayersCollection(canThx);
-            wadaBooster.showThx(players);
-        }
+        new ModTransfer()
+                .writeByte(1)
+                .send("w4:b12r:thx:visual", WadaUtil.UUIDToPlayersCollection(booster.getThxPlayers()));
+        return runningBoosters.put(queueId, booster);
     }
 
     public void applyBooster(Booster booster) {
@@ -176,7 +185,7 @@ public class BoosterService {
             if (!handler.match(booster)) continue;
 
             var players = WadaUtil.UUIDToPlayersCollection(handler.getPlayers(booster));
-            wadaBooster.remove(players);
+            broadcastBoosterDisable(players, wadaBooster);
             handler.removeBooster(players, booster);
             SoundUtil.playSound(players, Sound.ENTITY_EXPERIENCE_ORB_PICKUP);
         }
@@ -184,17 +193,13 @@ public class BoosterService {
 
     public void extendBooster(Booster booster) {
         var queueId = booster.getQueueId();
-        var oldBooster = runningBoosters.put(queueId, booster);
+        var oldBooster = updateBooster(booster);
         if (oldBooster == null) return;
 
         var wadaBooster = wadaBoosters.get(queueId);
         if (wadaBooster == null) return;
 
-        updateBooster(booster);
-
         var milliseconds = booster.getEndTime() - oldBooster.getEndTime();
-        var seconds = milliseconds / 1_000;
-
         for (var handler : boosterHandlers) {
             if (!handler.match(booster)) continue;
 
@@ -202,7 +207,11 @@ public class BoosterService {
             handler.extendBooster(players, booster, milliseconds);
             SoundUtil.playSound(players, Sound.ENTITY_EXPERIENCE_ORB_PICKUP);
 
-            wadaBooster.extendEndTime(seconds, players);
+            new ModTransfer()
+                    .writeByte(1)
+                    .writeUUID(wadaBooster.getUuid())
+                    .writeLong(booster.getEndTime())
+                    .send("w4:b12r:time:end", players);
         }
     }
 

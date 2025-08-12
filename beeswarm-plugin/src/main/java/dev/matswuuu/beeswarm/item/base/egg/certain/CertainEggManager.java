@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.item.base.egg.certain;
 
-import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.bee.BeeService;
 import dev.matswuuu.beeswarm.bee.configuration.BeeType;
+import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +22,7 @@ public class CertainEggManager {
     private BeeType getBeeType(CertainEgg egg) {
         var name = egg.getBeeType();
         return beeTypes.stream()
-                .filter(type -> type.name().equals(name))
+                .filter(type -> type.getName().equals(name))
                 .findFirst()
                 .orElse(null);
     }

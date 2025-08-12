@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod.element.shop;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
+import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -31,8 +32,9 @@ public class ItemElement extends VerticalLayout {
         text = new Text();
         text.addFormatter(NumberTextFormatter.numberFormatter(text));
         updateAmount(amount);
-        val image = new Image(itemName)
+        val image = new Image()
                 .setSize(new V3(42, 42));
+        ImageUtil.setTexture(image, itemName);
         imageLayout = new VerticalLayout()
                 .setInset(8)
                 .setId(itemName + "-carved")

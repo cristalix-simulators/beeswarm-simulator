@@ -59,6 +59,10 @@
         "cavebear": {
           "localized-name": "Пещерный медведь",
           "genitive": "Пещерного медведя"
+        },
+        "rogue-vicious-bee": {
+          "localized-name": "Злобная пчела",
+          "genitive": "Злобную пчелу"
         }
       }
     }

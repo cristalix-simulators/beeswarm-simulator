@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.mod.inventory.ItemTooltip;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
+import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import lombok.val;
 import gg.cristalix.enginex.element.*;
 import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
@@ -88,11 +89,12 @@ public class RewardScreen extends AnimatedGuiScreen<VerticalLayout> {
                 .addChild(amountText)
                 .setInteractive(false);
 
-        val image = new Image(itemName)
+        val image = new Image()
                 .setSize(new V3(64, 64))
                 .setPos(new V3(0, 8))
                 .setOriginAndAlign(Relative.TOP)
                 .setInteractive(false);
+        ImageUtil.setTexture(image, itemName);
 
         val button = new Button()
                 .setButtonColor(ButtonColor.GREY_62)

@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod.shop.large;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.element.layout.SizedVerticalLayout;
+import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -50,9 +51,10 @@ public class PreviewShopItemElement extends SizedVerticalLayout {
             nameText.setTooltip(typeTooltip);
         }
 
-        val itemImage = new Image(name)
+        val itemImage = new Image()
                 .setSize(new V3(220, 220))
                 .setOriginAndAlign(Relative.TOP);
+        ImageUtil.setTexture(itemImage, name);
 
         setMinSize(new V3(330, 0));
         setInset(new V3(0, 24));

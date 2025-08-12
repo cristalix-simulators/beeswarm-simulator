@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm;
 
 import dev.matswuuu.beeswarm.util.ScreenAnimationUtil;
+import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -28,9 +29,10 @@ public abstract class BookScreen extends BindGuiScreen<Image> {
     public BookScreen(int key) {
         super(key);
 
-        leftButton = new Image("book_left")
+        leftButton = new Image()
                 .setSize(new V3(46, 34))
                 .setOriginAndAlign(Relative.CENTER);
+        ImageUtil.setTexture(leftButton, "book_left");
         leftButton.registerEvent(MouseLeftReleaseEvent.class, event -> {
             SoundPlayer.play(Sound.RANDOM_CLICK);
             move(index - 1);
@@ -42,9 +44,10 @@ public abstract class BookScreen extends BindGuiScreen<Image> {
                 .setAlign(new V3(0.07, 0.812))
                 .addChild(leftButton);
 
-        rightButton = new Image("book_right")
+        rightButton = new Image()
                 .setSize(new V3(46, 34))
                 .setOriginAndAlign(Relative.CENTER);
+        ImageUtil.setTexture(rightButton, "book_right");
         rightButton.registerEvent(MouseLeftReleaseEvent.class, event -> {
             SoundPlayer.play(Sound.RANDOM_CLICK);
             move(index + 1);
@@ -56,10 +59,11 @@ public abstract class BookScreen extends BindGuiScreen<Image> {
                 .setAlign(new V3(0.89, 0.812))
                 .addChild(rightButton);
 
-        rootElement = new Image("book")
+        rootElement = new Image()
                 .setSize(new V3(1058, 560))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(leftButtonContainer, rightButtonContainer);
+        ImageUtil.setTexture(rootElement, "book");
 
         addChild(rootElement);
     }

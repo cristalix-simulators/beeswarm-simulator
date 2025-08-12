@@ -8,7 +8,8 @@ import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.util.boundingbox.AxisAlignedBB;
 import dev.matswuuu.sprukkit.util.boundingbox.BoundingBox;
 import dev.matswuuu.sprukkit.util.boundingbox.PolygonBB;
-import lombok.*;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.boot.jackson.JsonComponent;
 

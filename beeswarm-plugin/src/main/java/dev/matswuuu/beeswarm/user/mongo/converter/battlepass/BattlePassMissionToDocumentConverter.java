@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.user.mongo.converter.battlepass;
 
 import dev.matswuuu.beeswarm.battlepass.data.BattlePassMissionData;
-import dev.matswuuu.beeswarm.bee.data.Bee;
 import org.bson.Document;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.core.convert.converter.Converter;

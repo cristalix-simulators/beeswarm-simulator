@@ -7,9 +7,12 @@ import org.lwjgl.input.Keyboard;
 
 public interface Bind {
 
+    String CATEGORY = "Настройки BeeSwarm";
+
     KeyBinding BATTLE_PASS_BIND = getKeyBinding(Keyboard.KEY_B, I18N.BEESWARM_HUD_BATTLE_PASS);
     KeyBinding DONATE_BIND = getKeyBinding(Keyboard.KEY_I, I18N.BEESWARM_HUD_DONATE);
     KeyBinding GLOSSARY_BIND = getKeyBinding(Keyboard.KEY_G, I18N.BEESWARM_HUD_GLOSSARY);
+    KeyBinding TUTORIAL_BIND = getKeyBinding(Keyboard.KEY_U, I18N.BEESWARM_HUD_TUTORIAL);
 
     KeyBinding INVENTORY_BIND = getKeyBinding(Keyboard.KEY_E, I18N.BEESWARM_BIND_INVENTORY_SCREEN);
     KeyBinding WORLDS_BIND = getKeyBinding(Keyboard.KEY_1, I18N.BEESWARM_BIND_WORLD_SCREEN);
@@ -17,7 +20,7 @@ public interface Bind {
     KeyBinding BADGES_BIND = getKeyBinding(Keyboard.KEY_3, I18N.BEESWARM_BIND_BADGES_SCREEN);
     KeyBinding SPRINKLER_BIND = getKeyBinding(Keyboard.KEY_4, I18N.BEESWARM_BIND_PLACE_SPRINKLER);
 
-    KeyBinding FULL_NUMBER_BIND = getKeyBinding(Keyboard.KEY_J, I18N.BEESWARM_MOD_SETTINGS_OPTIONS_SHOW_FULL_NUMBERS_DESCRIPTION);
+    KeyBinding FULL_NUMBER_BIND = getKeyBinding(Keyboard.KEY_J, I18N.BEESWARM_MOD_SETTINGS_OPTIONS_SHOW_FULL_NUMBERS_LOCALIZED_NAME);
 
 
     static KeyBinding getKeyBinding(int key, String description) {
@@ -26,12 +29,10 @@ public interface Bind {
 
         return KeyBinding.Builder.builder()
                 .keyCode(key)
-                .category(Bind.CATEGORY)
+                .category(CATEGORY)
                 .description(description)
                 .build();
     }
-
-    String CATEGORY = "Настройки BeeSwarm";
 
     String getId();
 

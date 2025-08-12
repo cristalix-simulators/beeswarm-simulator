@@ -7,7 +7,10 @@ import lombok.Data;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.List;
 
 @Accessors(chain = true)
 @FieldDefaults(level = AccessLevel.PRIVATE)

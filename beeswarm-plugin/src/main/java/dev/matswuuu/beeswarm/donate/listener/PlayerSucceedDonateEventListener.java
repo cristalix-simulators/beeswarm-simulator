@@ -5,9 +5,9 @@ import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.core.donate.event.PlayerSucceedDonateEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
+import gg.cristalix.wada.color.palette.Palette;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.util.Color;
 
 @Component
 @Slf4j
@@ -22,7 +22,7 @@ public class PlayerSucceedDonateEventListener
         log.info("{} bought {}, amount: {}", player.getUniqueId(), event.getItemKey(), amount);
 
         var humanDescription = event.getItemProperties().getHumanDescription();
-        MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN,
+        MessageUtil.sendMessage(gamePlayer, Palette.GREEN_LIGHT,
                 I18N.BEESWARM_DONATE_MESSAGE_SUCCESS, humanDescription, amount);
     }
 

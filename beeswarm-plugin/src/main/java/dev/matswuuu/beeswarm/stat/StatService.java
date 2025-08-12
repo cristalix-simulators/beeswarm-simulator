@@ -1,15 +1,11 @@
 package dev.matswuuu.beeswarm.stat;
 
-import com.google.common.collect.HashMultimap;
-import com.google.common.collect.Multimap;
-import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.stat.provider.StatProvider;
 import dev.matswuuu.beeswarm.stat.data.PercentageStat;
 import dev.matswuuu.beeswarm.stat.data.Stat;
+import dev.matswuuu.beeswarm.stat.provider.StatProvider;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.Getter;

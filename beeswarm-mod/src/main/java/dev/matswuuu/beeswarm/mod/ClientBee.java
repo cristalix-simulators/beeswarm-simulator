@@ -60,9 +60,4 @@ public class ClientBee implements EntityBee {
         return bond;
     }
 
-    public ItemStack getTexture() {
-        val url = String.format(I18NPattern.BEE_ITEM_TEXTURE_PATTERN, name);
-        return SkullUtil.createSkullWithSkin(url);
-    }
-
 }

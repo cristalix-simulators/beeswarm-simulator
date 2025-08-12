@@ -1,10 +1,10 @@
 package dev.matswuuu.beeswarm.item.special.microconverter;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.hive.PollenConversionService;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
-import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -21,8 +21,7 @@ public class PlayerUseMicroConverterListener {
     @GenericEventHandler
     public void onUserActivateUsableItem(UserActivateUsableItemEvent<MicroConverter> event) {
         var gamePlayer = event.getGamePlayer();
-        var statMap = gamePlayer.getStatMap();
-        var capacity = statMap.getValue(StatName.CAPACITY) * statMap.getValue(StatName.CAPACITY_MULTIPLIER);
+        var capacity = gamePlayer.getCapacity();
 
         if (gamePlayer.getPollen() < capacity * 0.8) {
             event.setAmount(0);

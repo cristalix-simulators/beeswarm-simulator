@@ -1,15 +1,15 @@
 package dev.matswuuu.beeswarm.bee.ability.listener.bomb;
 
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.event.effect.EffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb;
 import dev.matswuuu.beeswarm.user.PollenManager;
-import dev.matswuuu.beeswarm.StatName;
-import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
+import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
@@ -19,6 +19,7 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -60,7 +61,8 @@ public class GamePlayerCollectBombTokenListener {
                     Set.of(gamePlayer.getSubscriptions().containsKey("double_pollen") ? 2D : 1D),
                     value
             );
-            pollenManager.collectPollen(gamePlayer, flowerBlock, collected, true);
+            pollenManager.collectPollen(gamePlayer, flowerBlock, collected,
+                    List.of(StatName.INSTANT_BOMB_CONVERSION));
         }
 
         new EffectStartEvent<>(gamePlayer, token).callEvent();

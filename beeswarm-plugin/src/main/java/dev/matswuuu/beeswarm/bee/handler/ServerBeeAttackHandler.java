@@ -1,15 +1,15 @@
 package dev.matswuuu.beeswarm.bee.handler;
 
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.controller.bee.handler.BeeAttackHandler;
+import dev.matswuuu.beeswarm.StatName;
+import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
+import dev.matswuuu.beeswarm.controller.bee.handler.BeeAttackHandler;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
-import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMob;
+import dev.matswuuu.beeswarm.entity.mob.event.event.EventMobDefeatedEvent;
+import dev.matswuuu.beeswarm.entity.mob.event.EventMob;
 import dev.matswuuu.beeswarm.event.user.mob.UserAttackEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
-import dev.matswuuu.beeswarm.event.user.mob.enemy.event.EventMobDefeatedEvent;
-import dev.matswuuu.beeswarm.bee.data.Bee;
-import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.util.V3;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
@@ -37,7 +37,7 @@ public class ServerBeeAttackHandler extends BeeAttackHandler {
     }
 
     private int countDamage(Bee bee, User user) {
-        var additionalDamage = switch (bee.getBeeType().color()) {
+        var additionalDamage = switch (bee.getBeeType().getColor()) {
             case COLORLESS -> StatName.BEE_COLORLESS_ATTACK;
             case BLUE -> StatName.BEE_BLUE_ATTACK;
             case RED -> StatName.BEE_RED_ATTACK;
@@ -134,9 +134,14 @@ public class ServerBeeAttackHandler extends BeeAttackHandler {
             target.setHealth(health);
             new UserAttackEnemyMobEvent<>(gamePlayer, target, totalDamage).callEvent();
 
+            if (target instanceof EventMob eventMob) {
+                var dealtDamageMap = eventMob.getDealtDamageMap();
+                dealtDamageMap.merge(gamePlayer.getId(), totalDamage, Integer::sum);
+            }
+
             if (health <= 0) {
                 if (target instanceof EventMob eventMob) {
-                    new EventMobDefeatedEvent<>(eventMob).callEvent();
+                    new EventMobDefeatedEvent(eventMob).callEvent();
                 } else {
                     new UserDefeatEnemyMobEvent<>(gamePlayer, target).callEvent();
                 }

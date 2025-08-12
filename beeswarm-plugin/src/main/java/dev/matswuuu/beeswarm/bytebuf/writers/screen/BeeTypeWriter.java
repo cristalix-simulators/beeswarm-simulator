@@ -24,21 +24,21 @@ public class BeeTypeWriter implements ByteBufWriter<BeeType> {
     @Override
     public void write(ByteBufWriteContext context, BeeType source,
                       AdvancedByteBuf byteBuf) {
-        byteBuf.writeString(source.name())
-                .writeInt(source.rarity().ordinal())
-                .writeString(source.color().name())
-                .writeInt(source.damage())
-                .writeInt(source.gatherAmount())
-                .writeInt(source.productionAmount());
+        byteBuf.writeString(source.getName())
+                .writeInt(source.getRarity().ordinal())
+                .writeString(source.getColor().name())
+                .writeInt(source.getDamage())
+                .writeInt(source.getGatherAmount())
+                .writeInt(source.getProductionAmount());
 
-        var giftedBonus = source.giftedBonus();
+        var giftedBonus = source.getGiftedBonus();
         byteBuf.writeInt(giftedBonus.size());
         for (var e : giftedBonus.entrySet()) {
             var stat = statService.getStat(e.getKey(), e.getValue());
             context.write(byteBuf, stat);
         }
 
-        var abilities = source.abilities();
+        var abilities = source.getAbilities();
         byteBuf.writeInt(abilities.size());
         for (var ability : abilities.keySet()) {
             byteBuf.writeString(ability)

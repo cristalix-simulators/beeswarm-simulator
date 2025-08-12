@@ -3,8 +3,9 @@ package dev.matswuuu.beeswarm.listener.queue;
 import com.mojang.authlib.properties.Property;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.WorldName;
+import dev.matswuuu.beeswarm.restart.event.PreRestartEvent;
 import dev.matswuuu.beeswarm.utils.BSSConstants;
-import dev.matswuuu.sprukkit.configuration.ContextPreShutdownEvent;
+import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.queue.Constants;
@@ -13,27 +14,19 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import net.minecraft.server.v1_12_R1.MinecraftServer;
-import org.jetbrains.annotations.NotNull;
-import org.springframework.context.ApplicationListener;
-import org.springframework.core.Ordered;
 import org.springframework.stereotype.Component;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class ContextPreShutdownQueuePlayerMetadataEventListener
-        implements Ordered, ApplicationListener<ContextPreShutdownEvent> {
+        implements BukkitEventListener<PreRestartEvent> {
 
     GamePlayerService gamePlayerService;
     GameWorldService gameWorldService;
 
     @Override
-    public int getOrder() {
-        return Ordered.LOWEST_PRECEDENCE;
-    }
-
-    @Override
-    public void onApplicationEvent(@NotNull ContextPreShutdownEvent event) {
+    public void onEvent(PreRestartEvent event) {
         for (var player : gamePlayerService.getOnlinePlayers()) {
             var locationKey = gameWorldService.getUniqueKey(player.getLocation());
             var properties = PlayerUtil.getGameProfile(player).properties;

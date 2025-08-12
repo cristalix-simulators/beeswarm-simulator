@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.user.listener;
 
 import dev.matswuuu.beeswarm.StatName;
+import dev.matswuuu.beeswarm.WorldName;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
-import dev.matswuuu.beeswarm.WorldName;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.scheduler.SchedulerService;
 import lombok.AccessLevel;

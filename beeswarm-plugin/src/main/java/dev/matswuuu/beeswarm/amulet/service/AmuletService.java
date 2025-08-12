@@ -2,6 +2,8 @@ package dev.matswuuu.beeswarm.amulet.service;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
+import com.google.common.cache.RemovalCause;
+import com.google.common.cache.RemovalListener;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.amulet.configuration.AmuletDefinition;
@@ -9,23 +11,26 @@ import dev.matswuuu.beeswarm.amulet.configuration.AmuletProperties;
 import dev.matswuuu.beeswarm.amulet.data.Amulet;
 import dev.matswuuu.beeswarm.amulet.handler.AmuletHandler;
 import dev.matswuuu.beeswarm.amulet.handler.DefaultAmuletHandler;
+import dev.matswuuu.beeswarm.amulet.handler.stat.AmuletStatHandler;
 import dev.matswuuu.beeswarm.event.amulet.AmuletGeneratedEvent;
 import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.event.stat.StativeUnequippedEvent;
-import dev.matswuuu.beeswarm.amulet.handler.stat.AmuletStatHandler;
 import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.util.I18n;
+import gg.cristalix.wada.color.palette.Palette;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Service;
-import ru.cristalix.wada.util.Color;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 @EnableConfigurationProperties(AmuletProperties.class)
@@ -36,6 +41,11 @@ public class AmuletService {
 
     Cache<UUID, Amulet> unconfirmedCache = CacheBuilder.newBuilder()
             .expireAfterWrite(5, TimeUnit.MINUTES)
+            .removalListener((RemovalListener<UUID, Amulet>) notification -> {
+                if (notification.getCause() != RemovalCause.EXPIRED) return;
+                var gamePlayer = GamePlayerUtil.getGamePlayer(notification.getKey());
+                gamePlayer.getAmulets().addLastAmulet(notification.getValue());
+            })
             .build();
 
     StatService statService;
@@ -111,7 +121,7 @@ public class AmuletService {
                     statService.getStats(amulet.getStats())
             );
         } else {
-            MessageUtil.sendMessage(gamePlayer, Color.LIGHT_GREEN,
+            MessageUtil.sendMessage(gamePlayer, Palette.GREEN_LIGHT,
                     I18N.BEESWARM_AMULET_EQUIP_AMULET, amulet.getLocalizedName());
             equipAmulet(gamePlayer, amulet, true);
         }

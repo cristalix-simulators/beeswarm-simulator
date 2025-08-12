@@ -3,31 +3,32 @@ package dev.matswuuu.beeswarm.user;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
-import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.scheduler.Scheduler;
-import lombok.*;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Statistic;
 import org.bukkit.event.Listener;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
-@Scheduler(period = 30)
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class UserStatsUpdater implements Runnable, Listener {
+public class UserStatsUpdater {
 
-    Cache<UUID, LastData> cache = new CacheBuilder<>()
+    Cache<UUID, LastData> cache = CacheBuilder.newBuilder()
             .expireAfterWrite(1, TimeUnit.MINUTES)
             .build();
     GamePlayerService gamePlayerService;
@@ -46,19 +47,16 @@ public class UserStatsUpdater implements Runnable, Listener {
         new UserCompleteTaskEvent(user, QuestRequirement.LOG_IN, 1).callEvent();
     }
 
-    @Override
+    @Scheduled(fixedRate = 500)
     public void run() {
         for (var user : gamePlayerService.<User>getOnlineGamePlayers()) {
-            var statMap = user.getStatMap();
-
             user.getPlayer().setWalkSpeed(user.getWalkSpeed());
-
             updatePlayTime(user);
 
             var uuid = user.getId();
             var pollen = user.getPollen();
             var honey = user.getHoney();
-            var capacity = statMap.getValue(StatName.CAPACITY) * statMap.getValue(StatName.CAPACITY_MULTIPLIER);
+            var capacity = user.getCapacity();
 
             var data = new LastData(pollen, honey, capacity);
 

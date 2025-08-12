@@ -1,9 +1,8 @@
 package dev.matswuuu.beeswarm.structure.dispenser;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
-import dev.matswuuu.beeswarm.user.UserRepository;
+import dev.matswuuu.beeswarm.reward.RewardService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -19,13 +18,13 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class UserPressDispenserListener {
 
-    UserRepository userRepository;
+    RewardService rewardService;
 
     @GenericEventHandler
     public void onUserPressStructure(UserPressStructureEvent<Dispenser> event) {
-        new RewardUserEvent(event.getGamePlayer(), I18N.BEESWARM_STRUCTURE_DISPENSER_GOT_ITEMS)
-                .setItems(event.getStructure().getItems())
-                .callEvent();
+        var gamePlayer = event.getGamePlayer();
+        var structure = event.getStructure();
+        rewardService.reward(gamePlayer, I18N.BEESWARM_STRUCTURE_DISPENSER_GOT_ITEMS, null, structure.getRewards());
     }
 
 }

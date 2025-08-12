@@ -1,10 +1,9 @@
 package dev.matswuuu.beeswarm.booster.command;
 
-import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.booster.Booster;
+import dev.matswuuu.beeswarm.booster.BoosterService;
 import dev.matswuuu.beeswarm.booster.command.completer.BoosterNameCompleter;
 import dev.matswuuu.beeswarm.booster.command.completer.BoosterTypeCompleter;
-import dev.matswuuu.beeswarm.booster.BoosterService;
 import dev.matswuuu.beeswarm.stat.StatNameCompleter;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.command.annotations.Command;
@@ -15,7 +14,6 @@ import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.entity.Player;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 import org.springframework.stereotype.Component;
 
