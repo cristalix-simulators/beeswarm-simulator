@@ -269,11 +269,12 @@ hive:
       rarity: LEGENDARY
       gatherAmount: 5
       productionAmount: 80
-      damage: 9
+      damage: 8
       giftedBonus:
-        BEE_COLORLESS_ATTACK: 1.4
+        BEE_COLORLESS_ATTACK: 1.2
       abilities:
-        buzz-bomb-plus: 1
+        haste: 0.2
+        buzz-bomb-plus: 0.8
     - name: music
       color: COLORLESS
       rarity: LEGENDARY

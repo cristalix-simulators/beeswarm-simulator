@@ -245,10 +245,10 @@ shop:
         - itemName: "gummy-mask"
           honeyPrice: 5000000000
           itemPrice:
-            glue: 250
-            enzyme: 100
-            oil: 100
-            glitter: 100
+            glue: 350
+            enzyme: 130
+            oil: 120
+            glitter: 110
         - itemName: "certain-egg-gummy"
           itemPrice:
             gumdrops: 2700

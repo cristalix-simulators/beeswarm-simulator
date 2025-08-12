@@ -9,6 +9,7 @@ import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.service.logger.LoggingService;
 import dev.matswuuu.sprukkit.mod.util.JsonUtils;
 import dev.xdark.clientapi.io.ClientPath;
+import gg.cristalix.enginex.Enginex;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -30,7 +31,7 @@ public class ConfigurationService implements Manager {
         try {
             json = JsonUtils.load(CONFIGURATION_PATH, JsonObject.class, new JsonObject());
         } catch (Exception e) {
-            LoggingService.error("Using default configuration file");
+            Enginex.log("Using default configuration file");
             json = new JsonObject();
         }
     }
@@ -39,7 +40,8 @@ public class ConfigurationService implements Manager {
         try {
             JsonUtils.save(CONFIGURATION_PATH, json);
         } catch (Exception e) {
-            LoggingService.error("Failed to save configuration", e);
+            Enginex.log("Failed to save configuration file");
+            e.printStackTrace();
         }
     }
 

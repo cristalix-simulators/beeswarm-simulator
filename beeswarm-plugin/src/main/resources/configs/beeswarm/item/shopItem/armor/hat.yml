@@ -27,7 +27,7 @@ item:
             buffs:
               WHITE_POLLEN: 0.75
               INSTANT_CONVERSION: 0.05
-              POLLEN: 0.25
+              POLLEN: 0.2
               BEE_POLLEN: 0.25
               CAPACITY_MULTIPLIER: 0.25
               BEE_ABILITY_RATE: 0.15

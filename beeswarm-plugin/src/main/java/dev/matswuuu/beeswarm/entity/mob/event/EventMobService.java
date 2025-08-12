@@ -61,6 +61,9 @@ public class EventMobService {
 
     public void removeMob(EventMob mob) {
         mobs.remove(mob);
+        for (var gamePlayer : gamePlayerService.<User>getOnlineGamePlayers()) {
+            gamePlayer.getTargetMobs().remove(mob);
+        }
     }
 
 }
