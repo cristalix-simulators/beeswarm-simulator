@@ -11,7 +11,7 @@ plugins {
 
 fun getValue(key: String) : String {
     var value = System.getenv(key)
-    if (value == null) value = project.findProperty(key) as String
+    if (value == null) value = findProperty(key) as String
     return value
 }
 

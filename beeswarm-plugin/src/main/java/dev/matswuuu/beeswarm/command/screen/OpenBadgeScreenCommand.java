@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.command.screen;
 
-import dev.matswuuu.beeswarm.badge.service.BadgeMenuManager;
+import dev.matswuuu.beeswarm.badge.BadgeMenu;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.command.annotations.Command;
 import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
@@ -21,14 +21,12 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class OpenBadgeScreenCommand {
 
-    BadgeMenuManager badgeMenuManager;
+    BadgeMenu badgeMenu;
 
-    @Cooldown(value = 3, id = "badge-screen")
+    @Cooldown(value = 1, id = "badge-menu")
     @CommandHandler
-    public void execute(@Sender User sender,
-                        @DefaultValue boolean loaded) {
-        if (loaded) badgeMenuManager.updateBadges(sender);
-        else badgeMenuManager.sendBadges(sender);
+    public void execute(@Sender User sender) {
+        badgeMenu.open(sender);
     }
 
 }

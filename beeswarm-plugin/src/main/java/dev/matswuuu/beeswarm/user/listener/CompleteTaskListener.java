@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.user.listener;
 
-import dev.matswuuu.beeswarm.badge.service.BadgeService;
+import dev.matswuuu.beeswarm.badge.BadgeService;
 import dev.matswuuu.beeswarm.battlepass.BattlePassService;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.quest.QuestService;

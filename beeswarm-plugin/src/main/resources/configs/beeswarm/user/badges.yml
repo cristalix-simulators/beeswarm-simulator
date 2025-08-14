@@ -362,6 +362,7 @@ badge:
         - 25000000
         - 250000000
         - 5000000000
+        - 50000000000
         - 500000000000
       buff: INSTANT_WHITE_CONVERSION
       buffValues:

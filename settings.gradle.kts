@@ -1,5 +1,5 @@
 pluginManagement {
-    fun getValue(key: String): String {
+    fun getEnv(key: String): String {
         var value = System.getenv(key)
         if (value == null) value = settings.extra[key] as String
         return value
@@ -12,8 +12,8 @@ pluginManagement {
         maven {
             url = uri("https://repo.c7x.dev/repository/maven-public/")
             credentials {
-                username = getValue("C7X_USERNAME")
-                password = getValue("C7X_PASSWORD")
+                username = getEnv("C7X_USERNAME")
+                password = getEnv("C7X_PASSWORD")
             }
         }
     }

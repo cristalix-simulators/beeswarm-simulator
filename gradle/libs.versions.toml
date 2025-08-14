@@ -22,7 +22,7 @@ sprukkit = { group = "dev.matswuuu.sprukkit", name = "sprukkit-plugin", version 
 sprukkit-service = { group = "dev.matswuuu.sprukkit", name = "sprukkit-service", version.ref = "sprukkit" }
 sprukkit-mod = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod", version.ref = "sprukkit" }
 sprukkit-mod-addons = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod-addons", version.ref = "sprukkit" }
-sprukkit-queue-server = { group = "dev.matswuuu.sprukkit", name = "queue-server", version = "0.0.7" }
+sprukkit-queue-server = { group = "dev.matswuuu.sprukkit", name = "queue-server", version.ref = "sprukkit" }
 sprukkit-queue-api = { group = "dev.matswuuu.sprukkit", name = "queue-api", version.ref = "sprukkit" }
 
 jgrapht = { group = "org.jgrapht", name = "jgrapht-core", version.ref = "jgrapht" }

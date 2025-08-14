@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.badge;
 
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.data.badge.BadgeData;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.beeswarm.util.Palette2;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
@@ -29,22 +30,11 @@ public class Badge extends AbstractLayout<Badge> {
     Text rankText;
     ProgressBar progressBar;
 
-    String name;
-    String buff;
-
-    @NonFinal
-    double completed;
-    @NonFinal
-    double required;
-
-    public Badge(String name, String imagePath,  String buff) {
-        this.name = name;
-        this.buff = buff;
-
+    public Badge(BadgeData badgeData) {
         val image = new Image()
                 .setSize(new V3(32, 32))
                 .setOriginAndAlign(Relative.CENTER);
-        ImageUtil.setTexture(image, imagePath);
+        ImageUtil.setTexture(image, badgeData.getImagePath());
         imageMask = new Mask()
                 .setSize(new V3(48, 48))
                 .setPos(new V3(14, 14))
@@ -52,13 +42,16 @@ public class Badge extends AbstractLayout<Badge> {
                 .setOriginAndAlign(Relative.TOP_LEFT)
                 .addChild(image);
 
-        val nameText = new Text(String.format(I18NPattern.BADGE_LOCALIZED_NAME_PATTERN, name))
+        val nameText = new Text(badgeData.getLocalizedName())
                 .setAutoSkip(180)
                 .setScale(1.24)
                 .setPos(new V3(76, 14))
                 .setColor(Palette.GREY_DARK.alpha(0.86))
                 .setOriginAndAlign(Relative.TOP_LEFT);
-        buffText = new Text()
+
+        val buff = badgeData.getLocalizedBuff();
+        val buffPercent = (int) badgeData.getBuffValue() * 100;
+        buffText = new Text(I18n.of("beeswarm.badge.reward", buff, buffPercent))
                 .setAutoSkip(374)
                 .setPos(new V3(0, -20))
                 .setOriginAndAlign(Relative.BOTTOM_LEFT);
@@ -69,7 +62,7 @@ public class Badge extends AbstractLayout<Badge> {
                 .setColor(Palette.GREY_DARK.alpha(0.86))
                 .setOriginAndAlign(Relative.BOTTOM_LEFT)
                 .addFormatter(NumberTextFormatter.numberFormatter(completionText));
-        rankText = new Text()
+        rankText = new Text(badgeData.getLocalizedRank())
                 .setPos(new V3(-14, -14))
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT);
 
@@ -86,38 +79,16 @@ public class Badge extends AbstractLayout<Badge> {
         setOutline(2);
         setOutlineColor(Palette2.BROWN_MIDDLE.alpha(0.62));
         addChild(imageMask, nameText, completionText, rankText, progressBar);
-    }
 
-    public Badge setBuffPercent(int buffPercent) {
-        buffText.setValue(I18n.of("beeswarm.badge.reward", buff, buffPercent));
-        return this;
-    }
-
-    private void update() {
+        val required = badgeData.getRequired();
+        val completed = badgeData.getCompleted();
         if (required > 0) {
-            progressBar.setProgressInstant(completed / required);
+            progressBar.setProgressInstant((double) completed / required);
             completionText.setValue(String.format("num(%s)/num(%s)", completed, required));
         } else {
             progressBar.setProgressInstant(1);
             completionText.setValue(String.format("num(%s)", completed));
         }
-    }
-
-    public Badge setCompleted(double completed) {
-        this.completed = completed;
-        update();
-        return this;
-    }
-
-    public Badge setRequired(double required) {
-        this.required = required;
-        update();
-        return this;
-    }
-
-    public Badge setRank(String rank) {
-        rankText.setValue(rank);
-        return this;
     }
 
     @Override
@@ -130,10 +101,6 @@ public class Badge extends AbstractLayout<Badge> {
         );
 
         progressBar.setPosY(-(20 + completionText.getSize().getY()));
-    }
-
-    public String getLocalizedName() {
-        return String.format(I18NPattern.BADGE_LOCALIZED_NAME_PATTERN, name);
     }
 
 }

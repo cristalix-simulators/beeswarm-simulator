@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.stat.calculator;
 
-import dev.matswuuu.beeswarm.badge.service.BadgeService;
+import dev.matswuuu.beeswarm.badge.BadgeService;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

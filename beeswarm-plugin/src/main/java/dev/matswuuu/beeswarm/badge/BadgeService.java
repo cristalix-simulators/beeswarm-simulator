@@ -1,7 +1,7 @@
-package dev.matswuuu.beeswarm.badge.service;
+package dev.matswuuu.beeswarm.badge;
 
 import dev.matswuuu.beeswarm.badge.configuration.Badge;
-import dev.matswuuu.beeswarm.badge.configuration.BadgeType;
+import dev.matswuuu.beeswarm.data.badge.BadgeRank;
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
@@ -10,6 +10,7 @@ import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
@@ -25,6 +26,7 @@ import java.util.Map;
 public class BadgeService {
 
     UserRepository userRepository;
+    @Getter
     List<Badge> badges;
 
     public Badge getBadge(String name) {
@@ -59,12 +61,13 @@ public class BadgeService {
     private BadgeData nextBadge(BadgeData badgeData) {
         var currentOrdinal = badgeData.getType().ordinal();
 
-        if (currentOrdinal == BadgeType.VALUES.length - 1) {
+        var values = BadgeRank.values();
+        if (currentOrdinal == values.length - 1) {
             badgeData.setState(QuestState.FINISHED);
             return badgeData;
         }
 
-        var nextType = BadgeType.VALUES[currentOrdinal + 1];
+        var nextType = values[currentOrdinal + 1];
         return new BadgeData(badgeData.getName(), nextType);
     }
 
@@ -86,7 +89,7 @@ public class BadgeService {
         var ordinal = type.ordinal();
         if (ordinal > 0) StatUtil.merge(user, buff, -buffValues.get(ordinal - 1));
         StatUtil.merge(user, buff, buffValues.get(ordinal));
-        userRepository.changeItemAmount(user, ItemName.TICKET, type.getTickets());
+        userRepository.changeItemAmount(user, ItemName.TICKET, 10);
     }
 
     public void completeBadges(User user, QuestRequirement requirement, Map<String, Double> map) {

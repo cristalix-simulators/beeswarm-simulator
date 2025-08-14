@@ -84,15 +84,6 @@ public class TokenService {
         active.add(token);
     }
 
-    public void addToken(AbstractToken token) {
-        active.add(token);
-    }
-
-    public void removeToken(AbstractToken token) {
-        active.remove(token);
-        if (token instanceof Public publicToken) publicToken.remove();
-    }
-
     public void collectAll(Player player) {
         var playerId = player.getUniqueId();
         var gamePlayer = GamePlayerUtil.getGamePlayer(player);

@@ -26,8 +26,7 @@ public class MessageChannel {
     public final String CHANGE_WORLD = "bss:change_world";
     public final String WORLD_MENU_OPEN = "bss:open-world-screen";
 
-    public final String BADGES_ADD = "bss:add-badges";
-    public final String BADGES_UPDATE = "bss:update-badges";
+    public final String BADGES_MENU_OPEN = "bss:badges-menu-o";
 
     public final String QUEST_MENU_OPEN = "bss:quest-open";
     public final String QUEST_ADD = "bss:quest-add";

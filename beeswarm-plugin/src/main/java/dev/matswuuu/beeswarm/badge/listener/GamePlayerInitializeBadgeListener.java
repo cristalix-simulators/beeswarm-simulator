@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.badge.listener;
 
 import dev.matswuuu.beeswarm.badge.configuration.Badge;
-import dev.matswuuu.beeswarm.badge.configuration.BadgeType;
+import dev.matswuuu.beeswarm.data.badge.BadgeRank;
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.StatUtil;
@@ -28,10 +28,10 @@ public class GamePlayerInitializeBadgeListener {
 
         for (var badge : badges) {
             var name = badge.name();
-            var badgeData = map.computeIfAbsent(name, _ -> new BadgeData(name, BadgeType.JUNIOR));
+            var badgeData = map.computeIfAbsent(name, _ -> new BadgeData(name, BadgeRank.JUNIOR));
 
             var type = badgeData.getType();
-            if (type != BadgeType.JUNIOR) {
+            if (type != BadgeRank.JUNIOR) {
                 var value = badge.buffValues().get(type.ordinal() - 1);
                 StatUtil.merge(user, badge.buff(), value);
             }
