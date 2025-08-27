@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.bubble;
 
+import dev.matswuuu.beeswarm.world.ElementWorldChangeEvent;
 import dev.xdark.clientapi.opengl.GlStateManager;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.Color;

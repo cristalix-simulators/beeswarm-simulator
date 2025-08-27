@@ -26,6 +26,7 @@ sprukkitManagement {
 dependencies {
     implementation(project(":beeswarm-constants"))
     implementation(project(":beeswarm-core-packet"))
+    implementation("dev.matswuuu.twindetector:server:1.0.0")
     implementation(libs.sprukkit)
     implementation(libs.sprukkit.queue.api)
 

@@ -154,7 +154,7 @@ public class HiveInfoMenu {
         var discoveredBees = gamePlayer.getBees().getDiscoveredBees();
         var textBuilder = new ComponentBuilder("")
                 .append(getKey(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_TOTAL_BEES,
-                        beeList.size(), false))
+                        beeList.stream().filter(Objects::nonNull).count(), false))
                 .append(getKey(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_TOTAL_GIFTED_BEES,
                         BeeUtil.getTotalGifted(beeList), false))
                 .append(getKey(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_DOMINATING_COLOR,

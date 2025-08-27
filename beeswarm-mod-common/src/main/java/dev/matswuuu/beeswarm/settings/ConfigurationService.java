@@ -30,6 +30,7 @@ public class ConfigurationService implements Manager {
     private void load() {
         try {
             json = JsonUtils.load(CONFIGURATION_PATH, JsonObject.class, new JsonObject());
+            if (json == null) json = new JsonObject();
         } catch (Exception e) {
             Enginex.log("Using default configuration file");
             json = new JsonObject();

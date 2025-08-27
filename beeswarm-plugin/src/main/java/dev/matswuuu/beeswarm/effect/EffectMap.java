@@ -24,7 +24,7 @@ public class EffectMap {
 
     @PersistenceCreator
     public EffectMap(Map<String, Set<EffectContainer>> effects) {
-        this.effects = effects;
+        this.effects = Collections.synchronizedMap(effects);
         dirtyEffects.putAll(effects);
     }
 
@@ -46,7 +46,6 @@ public class EffectMap {
 
     public void put(String effectId, EffectContainer value) {
         dirtyEffects.computeIfAbsent(effectId, _ -> new HashSet<>()).add(value);
-
         if (value.isShouldBeSaved()) {
             effects.computeIfAbsent(effectId, _ -> new HashSet<>()).add(value);
         }

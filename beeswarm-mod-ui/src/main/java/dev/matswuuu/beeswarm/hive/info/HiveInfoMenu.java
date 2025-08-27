@@ -60,7 +60,7 @@ public class HiveInfoMenu extends GuiScreenResize<CarvedRectangle> {
                 .setPos(new V3(0, -28));
         val description = CollectionUtils.<String, Object>linkedMapOf(
                 I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_TOTAL_BEES,
-                    beeList.size(),
+                beeList.stream().filter(Objects::nonNull).count(),
                 I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_TOTAL_GIFTED_BEES,
                     BeeUtil.getTotalGifted(beeList),
                 I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_DOMINATING_COLOR,

@@ -7,7 +7,7 @@ sprukkit:
           sortingKey: "leaderboardData.TOTAL_HONEY"
           columns:
             - format: "$player($db(_id))"
-            - format: "$formatting-number($db(leaderboardData.TOTAL_HONEY))"
+            - format: "$formatting-number($db(value))"
         board-daily-honey:
           collectionName: "${MONGO_COLLECTION}"
           sortingKey: "TOTAL_HONEY"
@@ -19,31 +19,31 @@ sprukkit:
           sortingKey: "leaderboardData.RED_POLLEN"
           columns:
             - format: "$player($db(_id))"
-            - format: "$formatting-number($db(leaderboardData.RED_POLLEN))"
+            - format: "$formatting-number($db(value))"
         board-blue-pollen:
           collectionName: "${MONGO_COLLECTION}"
           sortingKey: "leaderboardData.BLUE_POLLEN"
           columns:
             - format: "$player($db(_id))"
-            - format: "$formatting-number($db(leaderboardData.BLUE_POLLEN))"
+            - format: "$formatting-number($db(value))"
         board-white-pollen:
           collectionName: "${MONGO_COLLECTION}"
           sortingKey: "leaderboardData.WHITE_POLLEN"
           columns:
             - format: "$player($db(_id))"
-            - format: "$formatting-number($db(leaderboardData.WHITE_POLLEN))"
+            - format: "$formatting-number($db(value))"
         board-battle-points:
           collectionName: "${MONGO_COLLECTION}"
           sortingKey: "leaderboardData.BATTLE_POINTS"
           columns:
             - format: "$player($db(_id))"
-            - format: "$formatting-number($db(leaderboardData.BATTLE_POINTS))"
+            - format: "$formatting-number($db(value))"
         board-ant-challenge-score:
           collectionName: "${MONGO_COLLECTION}"
           sortingKey: "leaderboardData.ANT_CHALLENGE_SCORE"
           columns:
             - format: "$player($db(_id))"
-            - format: "$formatting-number($db(leaderboardData.ANT_CHALLENGE_SCORE))"
+            - format: "$formatting-number($db(value))"
 
   wada:
     boards:

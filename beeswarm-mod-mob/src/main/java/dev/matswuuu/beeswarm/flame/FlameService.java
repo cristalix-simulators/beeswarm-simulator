@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.flame;
 
+import dev.matswuuu.beeswarm.world.ElementWorldChangeEvent;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -49,6 +50,7 @@ public class FlameService implements Manager {
                 i++;
             }
         });
+        particleSystem.registerEvent(ElementWorldChangeEvent.class, event -> flames.clear());
     }
 
     public void spawnFlame(Flame flame) {

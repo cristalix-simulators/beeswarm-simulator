@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.bubble;
 
 import dev.matswuuu.beeswarm.flame.Flame;
+import dev.matswuuu.beeswarm.world.ElementWorldChangeEvent;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -56,6 +57,10 @@ public class BubbleService implements Manager {
 
     public void spawnBubble(Bubble bubble) {
         bubbles.add(bubble);
+        bubble.registerEvent(ElementWorldChangeEvent.class, event -> {
+            bubbles.remove(bubble);
+            WorldContext.remove(bubble);
+        });
         WorldContext.add(bubble);
     }
 

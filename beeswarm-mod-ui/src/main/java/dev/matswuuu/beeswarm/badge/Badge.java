@@ -50,7 +50,7 @@ public class Badge extends AbstractLayout<Badge> {
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
         val buff = badgeData.getLocalizedBuff();
-        val buffPercent = (int) badgeData.getBuffValue() * 100;
+        val buffPercent = (int) (badgeData.getBuffValue() * 100);
         buffText = new Text(I18n.of("beeswarm.badge.reward", buff, buffPercent))
                 .setAutoSkip(374)
                 .setPos(new V3(0, -20))

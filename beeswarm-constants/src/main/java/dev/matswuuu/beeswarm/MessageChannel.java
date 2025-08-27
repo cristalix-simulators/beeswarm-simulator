@@ -5,6 +5,8 @@ import lombok.experimental.UtilityClass;
 @UtilityClass
 public class MessageChannel {
 
+    public final String CLIENT_INFO = "mtsw:info";
+
     public final String TOOL_COOLDOWN_UPDATE = "bss:tool-cooldown";
 
     public final String SEND_NOTIFICATION = "bss:notify";

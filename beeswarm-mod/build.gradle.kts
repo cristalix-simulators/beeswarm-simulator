@@ -35,6 +35,7 @@ ext {
 
 dependencies {
     implementation(project(":beeswarm-mod-common"))
+    implementation("dev.matswuuu.twindetector:mod:1.0.0")
 }
 
 tasks {
