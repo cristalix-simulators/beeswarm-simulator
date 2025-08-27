@@ -137,13 +137,13 @@ badge:
       requirement: PLAYTIME
       requirementValue: "VALUE"
       requirementValues:
-        - 8
+        - 4
         - 24
-        - 168
-        - 336
-        - 720
-        - 1040
-        - 1440
+        - 36
+        - 72
+        - 144
+        - 292
+        - 360
       buff: MOVE_SPEED
       buffValues:
         - 0.03
