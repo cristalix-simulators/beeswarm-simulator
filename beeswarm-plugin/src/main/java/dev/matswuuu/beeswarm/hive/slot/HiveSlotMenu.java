@@ -33,6 +33,10 @@ public class HiveSlotMenu {
     DescriptionService descriptionService;
     MessageService messageService;
 
+    private static final Set<Class<?>> EMPTY_ITEM_CLASSES = Set.of(
+            Egg.class,
+            CertainEgg.class
+    );
     private static final Set<Class<?>> ITEM_CLASSES = Set.of(
             Egg.class,
             CertainEgg.class,
@@ -66,9 +70,11 @@ public class HiveSlotMenu {
         var playerItems = new ArrayList<>(gamePlayer.getItems().values());
         playerItems.sort(Comparator.comparing(o -> o.getClass().getName()));
 
+        var classes = bee == null ? EMPTY_ITEM_CLASSES : ITEM_CLASSES;
+
         var items = new ArrayList<ItemData>();
         for (var item : playerItems) {
-            if (ITEM_CLASSES.stream().noneMatch(className -> className.isAssignableFrom(item.getClass()))) continue;
+            if (classes.stream().noneMatch(className -> className.isAssignableFrom(item.getClass()))) continue;
 
             var itemName = item.getName();
             var itemData = ItemData.builder()

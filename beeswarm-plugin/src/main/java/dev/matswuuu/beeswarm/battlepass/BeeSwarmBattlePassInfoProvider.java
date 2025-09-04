@@ -5,8 +5,11 @@ import dev.matswuuu.sprukkit.core.donate.DonateService;
 import dev.matswuuu.wada.menu.battlepass.BattlePassInfoProvider;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import org.bukkit.entity.Player;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.i18n.I18n;
 
@@ -16,6 +19,11 @@ import ru.cristalix.core.i18n.I18n;
 public class BeeSwarmBattlePassInfoProvider implements BattlePassInfoProvider {
 
     DonateService donateService;
+
+    @Value("${sprukkit.core.donate.globalDiscount}")
+    @Setter
+    @NonFinal
+    double globalDiscount;
 
     @Override
     public String getBuyModalText(Player player) {
@@ -37,12 +45,15 @@ public class BeeSwarmBattlePassInfoProvider implements BattlePassInfoProvider {
 
         if (levels > 0) {
             var donateProperties = donateService.getDonateItem("skip-battle-pass-level");
-            originalPrice = donateProperties.getPrice(1) * levels;
-            price = donateProperties.getPrice(levels);
-            discount = ((originalPrice - price) / originalPrice) * 100;
+            var m = 1 - globalDiscount;
+            originalPrice = (int) (donateProperties.getPrice(1) * levels * m);
+            price = (int) (donateProperties.getPrice(levels) * m);
+            discount = (int) (((originalPrice - price) / (double) originalPrice) * 100);
         }
 
-        return I18n.of(I18N.BEESWARM_BATTLE_PASS_MENU_SKIP_LEVEL_MODAL_INFO_TEXT, levels, originalPrice, discount, price);
+        var formatted = globalDiscount > 0 ? discount + " + " + ((int) (globalDiscount * 100)) : discount;
+
+        return I18n.of(I18N.BEESWARM_BATTLE_PASS_MENU_SKIP_LEVEL_MODAL_INFO_TEXT, levels, originalPrice, formatted, price);
     }
 
 }
