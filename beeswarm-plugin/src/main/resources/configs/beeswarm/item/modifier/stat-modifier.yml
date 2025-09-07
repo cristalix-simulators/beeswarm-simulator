@@ -1,0 +1,17 @@
+beeswarm:
+  item:
+    modifier:
+      stat-modifiers:
+        0:
+          rarity: COMMON
+          type: TOOL
+          amount:
+            min: 1
+            max: 2
+          level-multiplier:
+            min: 1.1
+            max: 1.2
+          stats:
+            TOOL_POLLEN:
+              min: 0.2
+              max: 0.3

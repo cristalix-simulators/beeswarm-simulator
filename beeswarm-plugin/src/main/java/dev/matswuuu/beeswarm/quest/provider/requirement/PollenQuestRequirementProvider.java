@@ -16,7 +16,7 @@ public class PollenQuestRequirementProvider implements QuestRequirementProvider 
 
     private static final int MAX_REQUIREMENTS = 2;
     private static final int MIN_POLLEN = 200;
-    private static final double SCALE_FACTOR = 0.15;
+    private static final double SCALE_FACTOR = 0.1;
 
     @Override
     public Set<QuestRequirement> getHandleRequirements() {
@@ -35,7 +35,6 @@ public class PollenQuestRequirementProvider implements QuestRequirementProvider 
         var totalHoney = gamePlayer.getLeaderboardData().getOrDefault(LeaderboardKey.TOTAL_HONEY, 0D);
         var requirementsAmount = (int) Math.min(1 + Math.ceil(beesAmount * hardness / 100D), MAX_REQUIREMENTS);
         var pollenAmount = (long) Math.ceil(SCALE_FACTOR * totalHoney + MIN_POLLEN);
-        pollenAmount = Math.min(pollenAmount, 90_000_000L);
 
         var requirements = new HashMap<QuestRequirement, Map<String, Long>>(requirementsAmount);
         for (var i = 0; i < requirementsAmount; i++) {

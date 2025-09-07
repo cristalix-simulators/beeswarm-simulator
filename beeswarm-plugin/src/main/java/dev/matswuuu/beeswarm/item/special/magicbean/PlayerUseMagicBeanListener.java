@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.item.special.magicbean;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.data.item.usable.MagicBean;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;

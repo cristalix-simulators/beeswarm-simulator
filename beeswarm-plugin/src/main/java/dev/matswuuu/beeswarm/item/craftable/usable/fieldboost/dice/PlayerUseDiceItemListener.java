@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.dice;
 
+import dev.matswuuu.beeswarm.data.item.usable.field.DiceItem;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;

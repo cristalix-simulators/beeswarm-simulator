@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.utils.probability;
+package dev.matswuuu.beeswarm.util.probability;
 
 public interface Probable {
 

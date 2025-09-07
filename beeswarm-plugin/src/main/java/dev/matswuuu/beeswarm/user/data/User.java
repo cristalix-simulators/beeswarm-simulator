@@ -6,18 +6,19 @@ import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.battlepass.configuration.BattlePassConfiguration;
 import dev.matswuuu.beeswarm.bee.data.BeeList;
 import dev.matswuuu.beeswarm.celebration.data.CelebrationData;
+import dev.matswuuu.beeswarm.data.item.equipable.Equipment;
 import dev.matswuuu.beeswarm.effect.EffectMap;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.field.Field;
-import dev.matswuuu.beeswarm.guide.GuideState;
-import dev.matswuuu.beeswarm.item.AbstractItem;
-import dev.matswuuu.beeswarm.item.EquipableItem;
+import dev.matswuuu.beeswarm.data.item.AbstractItem;
+import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
 import dev.matswuuu.beeswarm.perk.Perk;
 import dev.matswuuu.beeswarm.quest.data.QuestMap;
 import dev.matswuuu.beeswarm.stat.data.StatMap;
 import dev.matswuuu.beeswarm.structure.blender.BlenderItem;
 import dev.matswuuu.beeswarm.user.LeaderboardKey;
-import dev.matswuuu.beeswarm.utils.StatUtil;
+import dev.matswuuu.guide.GuideState;
+import dev.matswuuu.guide.player.GuidePlayer;
 import dev.matswuuu.sprukkit.data.cooldown.Cooldownable;
 import dev.matswuuu.sprukkit.game.player.GamePlayer;
 import dev.matswuuu.wada.menu.battlepass.data.BattlePassData;
@@ -34,7 +35,7 @@ import java.util.*;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class User extends GamePlayer implements Cooldownable {
+public class User extends GamePlayer implements Cooldownable, GuidePlayer {
 
     Map<Equipment, EquipableItem> equipment = new EnumMap<>(Equipment.class);
     Map<String, AbstractItem> items = new HashMap<>();
@@ -105,4 +106,13 @@ public class User extends GamePlayer implements Cooldownable {
                 (statMap.getValue(StatName.CAPACITY_MULTIPLIER) + fieldMultiplier);
     }
 
+    @Override
+    public GuideState getGuideState() {
+        return guideState;
+    }
+
+    @Override
+    public void setGuideState(GuideState guideState) {
+        this.guideState = guideState;
+    }
 }

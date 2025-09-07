@@ -1,7 +1,7 @@
 item:
   base:
     other:
-      class: dev.matswuuu.beeswarm.item.stardust.StardustItem
+      type: stardust
       list:
         - name: "stardust"
           experience: 1

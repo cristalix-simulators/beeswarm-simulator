@@ -1,9 +1,7 @@
-package dev.matswuuu.beeswarm.data;
+package dev.matswuuu.beeswarm.data.stat;
 
-import dev.matswuuu.beeswarm.I18NPattern;
 import lombok.Builder;
 import lombok.Value;
-import lombok.val;
 
 @Builder
 @Value

@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.quest.QuestData;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserEndQuestEvent;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserStartQuestEvent;
-import dev.matswuuu.beeswarm.guide.GuideService;
 import dev.matswuuu.beeswarm.quest.configuration.QuestConfiguration;
 import dev.matswuuu.beeswarm.quest.configuration.QuestGiver;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
@@ -50,21 +49,21 @@ public class QuestService {
 
     RewardService rewardService;
     MessageService messageService;
-    GuideService guideService;
+//    GuideService guideService;
     QuestConfiguration questConfiguration;
     Set<QuestProvider<?>> questProviders;
     Wada wada;
 
     public QuestData getQuestData(dev.matswuuu.beeswarm.quest.data.QuestData quest) {
-        val requirements = new ArrayList<QuestData.Requirement>();
-        for (val e : quest.getRequirements().entrySet()) {
-            val requirement = e.getKey();
-            val map = e.getValue();
-            for (val e2 : map.entrySet()) {
-                val key = e2.getKey();
-                val required = e2.getValue();
-                val completed = quest.getCompletedRequirements().getOrDefault(requirement, Map.of()).getOrDefault(key, 0D);
-                val requirementData = QuestData.Requirement.builder()
+        var requirements = new ArrayList<QuestData.Requirement>();
+        for (var e : quest.getRequirements().entrySet()) {
+            var requirement = e.getKey();
+            var map = e.getValue();
+            for (var e2 : map.entrySet()) {
+                var key = e2.getKey();
+                var required = e2.getValue();
+                var completed = quest.getCompletedRequirements().getOrDefault(requirement, Map.of()).getOrDefault(key, 0D);
+                var requirementData = QuestData.Requirement.builder()
                         .requirement(requirement)
                         .key(key)
                         .required(required)
@@ -170,15 +169,10 @@ public class QuestService {
                     I18NPattern.QUEST_GENITIVE_PATTERN.formatted(quest.getName())
             );
 
-            if (gamePlayer.getGuideState().getIndex() == 6) {
-                guideService.progress(gamePlayer, 0, 1);
-            }
+//            if (gamePlayer.getGuideState().getIndex() == 6) {
+//                guideService.progress(gamePlayer, 0, 1);
+//            }
         }
-    }
-
-    @GenericEventHandler
-    public void costyl2(GamePlayerInitializeEvent<User> event) {
-        event.getGamePlayer().getQuests().getCurrentQuests().values().forEach(quest -> quest.costyl());
     }
 
 }

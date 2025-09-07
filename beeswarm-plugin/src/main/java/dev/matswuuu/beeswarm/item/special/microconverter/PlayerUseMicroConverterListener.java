@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.item.special.microconverter;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.StatName;
+import dev.matswuuu.beeswarm.data.item.usable.MicroConverter;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.hive.PollenConversionService;
 import dev.matswuuu.beeswarm.utils.MessageUtil;

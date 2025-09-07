@@ -2,7 +2,7 @@ item:
   shopItem:
     armor:
       bag:
-        class: dev.matswuuu.beeswarm.item.eqipable.armor.ArmorItem
+        type: armor
         list:
           - name: pouch
             part: BAG

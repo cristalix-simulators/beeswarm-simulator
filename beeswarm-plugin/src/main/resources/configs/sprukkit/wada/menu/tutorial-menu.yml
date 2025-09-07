@@ -19,6 +19,39 @@ sprukkit:
                       subtitle: beeswarm.tutorial.pollen-and-honey.page.1.subtitle
                       text: >
                         $i18n(beeswarm.tutorial.pollen-and-honey.page.1.text)
+                - id: "inventory"
+                  title: "beeswarm.tutorial.inventory.title"
+                  pages:
+                    - image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/tutorial/core/flame.png"
+                      text: >
+                        $i18n(beeswarm.tutorial.inventory.page.0.text)
+                - id: "world"
+                  title: "beeswarm.tutorial.world.title"
+                  pages:
+                    - image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/tutorial/core/flame.png"
+                      text: >
+                        $i18n(beeswarm.tutorial.world.page.0.text)
+                - id: "quest"
+                  title: "beeswarm.tutorial.quest.title"
+                  pages:
+                    - image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/tutorial/core/flame.png"
+                      text: >
+                        $i18n(beeswarm.tutorial.quest.page.0.text)
+                - id: "badge"
+                  title: "beeswarm.tutorial.badge.title"
+                  pages:
+                    - image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/tutorial/core/flame.png"
+                      subtitle: beeswarm.tutorial.badge.page.0.subtitle
+                      text: >
+                        $i18n(beeswarm.tutorial.badge.page.0.text)
+                    - image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/tutorial/core/flame.png"
+                      subtitle: beeswarm.tutorial.badge.page.1.subtitle
+                      text: >
+                        $i18n(beeswarm.tutorial.badge.page.1.text)
+                    - image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/tutorial/core/flame.png"
+                      subtitle: beeswarm.tutorial.badge.page.2.subtitle
+                      text: >
+                        $i18n(beeswarm.tutorial.badge.page.2.text)
                 - id: "flame"
                   title: "beeswarm.tutorial.flame.title"
                   pages:

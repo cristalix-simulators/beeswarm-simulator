@@ -38,10 +38,6 @@ public class QuestService implements Manager {
         Overlay.add(hudLayout);
     }
 
-    private void load() {
-
-    }
-
     private void pin(String questKey) {
         questMenu.pin(questKey);
         hudLayout.pin(questKey);

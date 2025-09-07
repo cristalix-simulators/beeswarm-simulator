@@ -1,20 +1,19 @@
-package dev.matswuuu.beeswarm.utils.probability;
+package dev.matswuuu.beeswarm.util.probability;
 
 import lombok.AccessLevel;
+import lombok.Data;
 import lombok.ToString;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import org.apache.commons.lang3.RandomUtils;
+import lombok.var;
 
 import java.util.*;
 
-@ToString
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@Data
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class ProbabilityMap<T> {
 
     NavigableMap<Double, T> objects = new TreeMap<>();
-
-    @NonFinal
     double sum;
 
     @SuppressWarnings("unchecked")
@@ -39,7 +38,7 @@ public class ProbabilityMap<T> {
     }
 
     public T get() {
-        var index = RandomUtils.nextDouble(0, sum);
+        var index = new Random().nextDouble(0, sum);
         var view = objects.headMap(index);
 
         if (view.isEmpty()) return objects.higherEntry(0D).getValue();
@@ -60,7 +59,7 @@ public class ProbabilityMap<T> {
         var entry = objects.entrySet().stream()
                 .filter(e -> e.getValue().equals(requiredObject))
                 .findFirst()
-                .orElseThrow();
+                .orElseThrow(IllegalStateException::new);
 
         return amount >= 100 / entry.getKey() ? entry.getValue() : get();
     }

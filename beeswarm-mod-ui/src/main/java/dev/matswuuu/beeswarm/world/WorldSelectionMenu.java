@@ -3,16 +3,15 @@ package dev.matswuuu.beeswarm.world;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.BindGuiScreen;
 import dev.matswuuu.beeswarm.Bind;
+import dev.matswuuu.beeswarm.tutorial.TutorialService;
 import gg.cristalix.enginex.color.palette.MinecraftColor;
 import lombok.AccessLevel;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.val;
 import gg.cristalix.enginex.element.*;
 import gg.cristalix.enginex.element.layout.LayoutPriority;
 import gg.cristalix.enginex.math.Relative;
-import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.V3;
 import gg.cristalix.i18n.I18n;
 import gg.cristalix.enginex.element.layout.type.GridLayout;
@@ -57,13 +56,16 @@ public class WorldSelectionMenu extends BindGuiScreen<Container> {
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(locationText, descriptionText, totalLocationsText, layout);
 
-        addChild(rootElement);
+        val button = TutorialService.get().infoButton("world");
+        addChild(rootElement, button);
+        addModal(TutorialService.get().tutorialModal(this));
     }
 
     @Override
     public void open() {
         this.key = bind.getKey();
         super.open();
+        TutorialService.get().open("world", false);
     }
 
 }

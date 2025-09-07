@@ -1,7 +1,7 @@
 item:
   base:
     treat:
-      class: dev.matswuuu.beeswarm.item.base.treat.Treat
+      type: treat
       list:
         - name: sunflower-seed
           bond: 25
@@ -19,3 +19,5 @@ item:
           bond: 10
         - name: star-treat
           bond: 1000
+        - name: moon-charm
+          bond: 25

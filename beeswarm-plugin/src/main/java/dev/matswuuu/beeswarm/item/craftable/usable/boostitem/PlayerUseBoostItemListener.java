@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.item.craftable.usable.boostitem;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.data.item.usable.StatBoosterItem;
 import dev.matswuuu.beeswarm.event.effect.EffectEndEvent;
 import dev.matswuuu.beeswarm.event.effect.EffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
@@ -13,7 +14,7 @@ import org.springframework.stereotype.Component;
 public class PlayerUseBoostItemListener {
 
     @GenericEventHandler
-    public void onUserActivateUsableItem(UserActivateUsableItemEvent<BoostItem> event) {
+    public void onUserActivateUsableItem(UserActivateUsableItemEvent<StatBoosterItem> event) {
         var user = event.getGamePlayer();
         var item = event.getItem();
         var userEffects = user.getEffects();

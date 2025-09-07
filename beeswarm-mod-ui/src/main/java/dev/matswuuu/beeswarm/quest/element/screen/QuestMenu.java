@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.BookScreen;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.data.quest.QuestData;
 import dev.matswuuu.beeswarm.quest.QuestService;
-import dev.matswuuu.beeswarm.quest.element.hud.QuestHudElement;
+import dev.matswuuu.beeswarm.tutorial.TutorialService;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.layout.LayoutPriority;
@@ -45,6 +45,10 @@ public class QuestMenu extends BookScreen {
 
         rootElement.setSize(new V3(1248, 660))
                 .addChild(layout, noQuestsText);
+
+        addModal(TutorialService.get().tutorialModal(this));
+        val button = TutorialService.get().infoButton("quest");
+        addChild(button);
     }
 
     @Override
@@ -64,7 +68,9 @@ public class QuestMenu extends BookScreen {
     }
 
     @Override
-    public void clearElements() {
+    public void open() {
+        super.open();
+        TutorialService.get().open("quest", false);
     }
 
     private void update() {

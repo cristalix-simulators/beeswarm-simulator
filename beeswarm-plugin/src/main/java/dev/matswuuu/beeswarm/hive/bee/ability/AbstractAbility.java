@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.hive.bee.ability;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.entity.token.AbstractToken;
-import dev.matswuuu.beeswarm.utils.probability.Probable;
+import dev.matswuuu.beeswarm.util.probability.Probable;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;

@@ -1,7 +1,7 @@
 item:
   shopItem:
     sprinkler:
-      class: "dev.matswuuu.beeswarm.item.eqipable.sprinkler.Sprinkler"
+      type: sprinkler
       list:
         - name: "basic-sprinkler"
           buffs:

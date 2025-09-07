@@ -8,7 +8,7 @@ import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.service.json.JsonManager;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.util.V3;
-import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
+import dev.matswuuu.beeswarm.util.probability.ProbabilityMap;
 import dev.matswuuu.sprukkit.game.sound.SoundManager;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;

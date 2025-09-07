@@ -1,9 +1,7 @@
 package dev.matswuuu.beeswarm.realm.configuration;
 
-import dev.matswuuu.beeswarm.utils.Range;
 import lombok.AccessLevel;
 import lombok.Data;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;

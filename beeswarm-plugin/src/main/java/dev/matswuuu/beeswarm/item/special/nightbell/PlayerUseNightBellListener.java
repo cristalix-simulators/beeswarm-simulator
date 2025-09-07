@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.item.special.nightbell;
 
+import dev.matswuuu.beeswarm.data.item.usable.NightBell;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.service.time.DayTimeService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;

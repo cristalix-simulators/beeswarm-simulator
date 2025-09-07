@@ -43,7 +43,8 @@ public class TestRe {
     @GenericEventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         IPermissionService.get().setPlayerPermissions(playerId -> {
-            if (ArrayUtils.contains(environment.getActiveProfiles(), "test") || ArrayUtils.contains(environment.getActiveProfiles(), "dev")) {
+            if (ArrayUtils.contains(environment.getActiveProfiles(), "test") ||
+                    ArrayUtils.contains(environment.getActiveProfiles(), "dev")) {
                 return Set.of(
                         "sprukkit.donate.bypass",
                         "beeswarm.item.add-all",

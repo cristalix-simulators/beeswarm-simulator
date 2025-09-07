@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.user.mongo.converter.item;
 
-import dev.matswuuu.beeswarm.item.AbstractItem;
+import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import org.bson.Document;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.data.convert.WritingConverter;

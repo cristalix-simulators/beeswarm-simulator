@@ -1,7 +1,7 @@
 item:
   shopItem:
     tool:
-      class: dev.matswuuu.beeswarm.item.eqipable.tool.Tool
+      type: tool
       list:
         - name: scooper
           pattern: LINE
