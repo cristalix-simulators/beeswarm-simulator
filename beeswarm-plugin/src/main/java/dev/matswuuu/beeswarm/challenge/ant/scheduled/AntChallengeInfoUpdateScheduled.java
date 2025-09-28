@@ -13,7 +13,9 @@ import org.bukkit.Bukkit;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
+import java.util.HashSet;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 @Component
@@ -35,17 +37,25 @@ public class AntChallengeInfoUpdateScheduled {
     @BukkitSync
     @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void update() {
-        for (var e : Map.copyOf(antChallengeService.getActive()).entrySet()) {
-            var player = Bukkit.getPlayer(e.getKey());
+        // Avoid underlying ConcurrentModificationException
+        var removed = new HashSet<UUID>();
+
+        for (var e : antChallengeService.getActive().entrySet()) {
+            var playerId = e.getKey();
+            var player = Bukkit.getPlayer(playerId);
             var data = e.getValue();
 
-            if (data.isEnded() || !area.contains(player.getLocation())) {
-                antChallengeService.endChallenge(GamePlayerUtil.getGamePlayer(player));
-                return;
+            if (data.isEnded() || player == null || !area.contains(player.getLocation())) {
+                removed.add(playerId);
+                continue;
             }
 
             ModTransferManager.get().send(MessageChannel.ANT_CHALLENGE_DATA_UPDATE, player,
                     data.getScore(), data.getCollected());
+        }
+
+        for (var playerId : removed) {
+            antChallengeService.endChallenge(playerId);
         }
     }
 

@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.description.handler.item.usable;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.description.handler.JsonDescriptionHandler;
-import dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.FieldBoostItem;
+import dev.matswuuu.beeswarm.data.item.usable.field.FieldBoostItem;
 import dev.matswuuu.beeswarm.utils.TimeFormatter;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.util.I18n;

@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.entity.mob.celebration.easter;
 
 import dev.matswuuu.beeswarm.NBTKey;
-import dev.matswuuu.beeswarm.effect.container.EffectContainer;
+import dev.matswuuu.beeswarm.data.effect.container.EffectContainer;
 import dev.matswuuu.beeswarm.entity.mob.AbstractMob;
 import lombok.AccessLevel;
 import lombok.Getter;

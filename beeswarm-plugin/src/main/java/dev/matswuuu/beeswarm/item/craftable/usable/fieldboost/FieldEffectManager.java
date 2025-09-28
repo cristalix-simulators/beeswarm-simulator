@@ -1,8 +1,9 @@
 package dev.matswuuu.beeswarm.item.craftable.usable.fieldboost;
 
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.effect.FieldEffect;
-import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
+import dev.matswuuu.beeswarm.data.effect.FieldEffect;
+import dev.matswuuu.beeswarm.data.effect.container.FieldEffectContainer;
+import dev.matswuuu.beeswarm.effect.EffectService;
 import dev.matswuuu.beeswarm.event.effect.EffectEndEvent;
 import dev.matswuuu.beeswarm.event.effect.EffectStartEvent;
 import dev.matswuuu.beeswarm.field.Field;
@@ -25,19 +26,22 @@ import java.util.Set;
 public class FieldEffectManager {
 
     FieldService fieldService;
+    EffectService effectService;
 
-    public void execute(User user, Collection<Field> fields,
+    public void execute(User gamePlayer, Collection<Field> fields,
                         FieldEffect fieldBoostItem) {
         var effectName = fieldBoostItem.getEffectId();
 
-        var userEffects = user.getEffects();
-        if (userEffects.containsKey(effectName))
-            for (var v : Set.copyOf(userEffects.get(effectName)))
-                new EffectEndEvent<>(user, v).callEvent();
+        var userEffects = gamePlayer.getEffects();
+        if (userEffects.containsKey(effectName)) {
+            for (var v : Set.copyOf(userEffects.get(effectName))) {
+                effectService.removeEffect(gamePlayer, v);
+            }
+        }
 
         for (var field : fields) {
             var container = (FieldEffectContainer) fieldBoostItem.getContainer(field.getName());
-            new EffectStartEvent<>(user, container).callEvent();
+            new EffectStartEvent<>(gamePlayer, container).callEvent();
         }
     }
 

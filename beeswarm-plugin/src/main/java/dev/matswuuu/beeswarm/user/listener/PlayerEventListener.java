@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.user.listener;
 
-import dev.matswuuu.beeswarm.StatName;
+import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.WorldName;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
@@ -175,7 +175,8 @@ public class PlayerEventListener {
         if (!(event.getEntity() instanceof Player player)) return;
 
         var damage = event.getDamage();
-        damage -= damage * GamePlayerUtil.getGamePlayer(player).getStatMap().getValue(StatName.DEFENSE);
+        var gamePlayer = GamePlayerUtil.getGamePlayer(player);
+        damage -= damage * gamePlayer.getStatMap().getValue(StatName.DEFENSE);
         if (player.getHealth() - damage <= 2) {
             event.setCancelled(true);
 

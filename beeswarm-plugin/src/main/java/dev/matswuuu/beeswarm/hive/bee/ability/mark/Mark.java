@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.mark;
 
-import dev.matswuuu.beeswarm.effect.container.EffectContainer;
-import dev.matswuuu.beeswarm.effect.container.StackableEffectContainer;
+import dev.matswuuu.beeswarm.data.effect.container.EffectContainer;
+import dev.matswuuu.beeswarm.data.effect.container.StackableEffectContainer;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractBoostAbility;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -15,16 +15,15 @@ import lombok.extern.jackson.Jacksonized;
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public class Mark extends AbstractBoostAbility {
 
-    EffectContainer container = StackableEffectContainer.builder()
-            .effectId(getEffectId())
-            .texture(getTexture())
-            .localizedName(getLocalizedName())
-            .buffs(getBuffs())
-            .duration(getDuration())
-            .isRestoringDuration(isRestoringDuration())
-            .shouldBeSaved(shouldBeSaved())
-            .maxAmount(getMaxAmount())
-            .build();
+    EffectContainer container = new StackableEffectContainer()
+            .setMaxAmount(getMaxAmount())
+            .setEffectId(getEffectId())
+            .setTexture(getTexture())
+            .setLocalizedName(getLocalizedName())
+            .setBuffs(getBuffs())
+            .setDuration(getDuration() * 1000)
+            .setRestoringDuration(isRestoringDuration())
+            .setShouldBeSaved(shouldBeSaved());
 
     @Override
     public EffectContainer getContainer() {

@@ -45,9 +45,9 @@
         "patches_collect": "Площадь добычи пыльцы ",
         "pollen_collect": "Пыльцы за цветок ",
         "tool_speed": "Скорость добычи ",
-        "sprinkler_count": "Количество ",
-        "sprinkler_radius": "Радиус ",
-        "sprinkler_rate": "Частота ",
+        "sprinkler_count": "Количество разбрызгивателей ",
+        "sprinkler_radius": "Радиус разбрызгивателя ",
+        "sprinkler_rate": "Частота разбрызгивателя ",
         "duration": "Длительность ",
         "field-pollen": "Пыльца на поле "
       }

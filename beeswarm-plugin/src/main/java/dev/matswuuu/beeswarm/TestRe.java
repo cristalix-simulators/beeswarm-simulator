@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm;
 
 import dev.matswuuu.beeswarm.command.SocialLinkCommand;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.core.donate.DonateService;
 import dev.matswuuu.sprukkit.core.donate.DonateServiceImpl;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;

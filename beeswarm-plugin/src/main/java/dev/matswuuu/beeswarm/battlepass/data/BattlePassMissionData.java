@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.battlepass.data;
 import com.google.gson.annotations.Expose;
 import dev.matswuuu.beeswarm.battlepass.BattlePassUpdatePeriod;
 import dev.matswuuu.beeswarm.battlepass.configuration.BattlePassMissionProperties;
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.sprukkit.util.I18n;
 import dev.matswuuu.sprukkit.util.NumberFormatter;
 import dev.matswuuu.wada.menu.battlepass.data.mission.BattlePassMission;

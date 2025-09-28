@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.stat.provider;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import dev.matswuuu.beeswarm.stat.data.Stat;
+import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.utils.ClassProperties;
 import dev.matswuuu.sprukkit.commons.PropertiesReader;
 import lombok.AccessLevel;
@@ -18,7 +18,7 @@ import java.util.Collection;
 @RequiredArgsConstructor
 public class ConfigurationStatProvider implements StatProvider {
 
-    private static final String[] PATH = {"beeswarm", "stats"};
+    private static final String[] PATH = {"beeswarm", "stat", "values"};
 
     ObjectMapper objectMapper;
     PropertiesReader propertiesReader;
@@ -28,9 +28,9 @@ public class ConfigurationStatProvider implements StatProvider {
     public Collection<Stat> getStats() {
         var collection = new ArrayList<Stat>();
         for (var json : propertiesReader.getJsonArray(PATH)) {
-            var properties = new ClassProperties(json);
-            var stat = (Stat) objectMapper.readValue(
-                    properties.toString(), properties.getClazz());
+            var obj = json.getAsJsonObject();
+            var type = Stat.TYPE_MAP.get(obj.get("type").getAsString());
+            var stat = (Stat) objectMapper.readValue(obj.toString(), type);
             collection.add(stat);
         }
         return collection;

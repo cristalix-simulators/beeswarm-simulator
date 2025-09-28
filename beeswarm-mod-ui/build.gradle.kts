@@ -35,6 +35,8 @@ ext {
 
 dependencies {
     implementation(project(":beeswarm-mod-common"))
+    implementation("dev.matswuuu.wada:tutorial:0.0.1")
+    implementation("dev.matswuuu.twindetector:mod:1.0.0")
 }
 
 tasks {
@@ -48,7 +50,21 @@ tasks {
 
     generateResourcesConfig {
         storageUrl = "https://storage.c7x.dev/matswuuu/beeswarm/v$version/"
-        assetsDir = File(projectDir.parent, "resources/sound")
+        assets = setOf(
+            File(projectDir.parent, "resources/sound/"),
+            File(projectDir.parent, "resources/textures/amulet"),
+            File(projectDir.parent, "resources/textures/badge"),
+            File(projectDir.parent, "resources/textures/beeicon"),
+            File(projectDir.parent, "resources/textures/donate"),
+            File(projectDir.parent, "resources/textures/effect"),
+            File(projectDir.parent, "resources/textures/entity/enemy/"),
+            File(projectDir.parent, "resources/textures/gui"),
+            File(projectDir.parent, "resources/textures/hotbar"),
+            File(projectDir.parent, "resources/textures/item"),
+            File(projectDir.parent, "resources/textures/model"),
+            File(projectDir.parent, "resources/textures/world"),
+            File(projectDir.parent, "resources/model/item")
+        )
     }
 
     build {

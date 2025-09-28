@@ -1,5 +1,7 @@
 package dev.matswuuu.beeswarm.item;
 
+import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
+import dev.matswuuu.beeswarm.item.modifier.ItemModifierService;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerCreateEvent;
@@ -22,6 +24,7 @@ import java.util.Map;
 public class UserCreateKitStartListener {
 
     UserRepository userRepository;
+    ItemModifierService itemModifierService;
 
     @NonFinal
     Map<String, Long> items;
@@ -29,17 +32,19 @@ public class UserCreateKitStartListener {
     @GenericEventHandler
     public void onGamePlayerCreate(GamePlayerCreateEvent<User> event) {
         var user = event.getGamePlayer();
-        var equipment = user.getEquipment();
         var limitedItemsPurchased = user.getLimitedItemsPurchased();
         for (var e : items.entrySet()) {
             var amount = e.getValue();
             var item = userRepository.changeItemAmount(user, e.getKey(), amount);
 
             if (item instanceof EquipableItem equipableItem) {
-                equipment.put(equipableItem.getPart(), equipableItem);
+                user.setEquipment(equipableItem.getPart(), equipableItem);
                 limitedItemsPurchased.put(item.getName(), amount);
             }
         }
+
+        var modifier = itemModifierService.createModifier("start-modifier");
+        user.getItems().put(modifier.getName(), modifier);
     }
 
 }

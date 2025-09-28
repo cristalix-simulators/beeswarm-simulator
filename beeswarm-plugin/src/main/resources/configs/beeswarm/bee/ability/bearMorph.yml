@@ -2,61 +2,104 @@ hive:
   bee:
     abilities:
       black-bear-morph:
-        class: "dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility"
-        name: "black-bear-morph"
-        sound: "black-bear-morph"
-        type: "POLLEN"
+        class: dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility
+        name: black-bear-morph
+        sound: black-bear-morph
+        type: POLLEN
         duration: 30
         maxAmount: 1
-        skin: "blackbear"
+        skin: blackbear
         buffs:
-          POLLEN: 1
-          BEE_POLLEN: 1
-          TOOL_POLLEN: 1
+          POLLEN:
+            name: POLLEN
+            type: percentage
+            value: 1
+          BEE_POLLEN:
+            name: BEE_POLLEN
+            type: percentage
+            value: 1
+          TOOL_POLLEN:
+            name: TOOL_POLLEN
+            type: percentage
+            value: 1
       brown-bear-morph:
-        class: "dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility"
-        name: "brown-bear-morph"
-        sound: "bear-morph"
-        type: "POLLEN"
+        class: dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility
+        name: brown-bear-morph
+        sound: bear-morph
+        type: POLLEN
         duration: 30
         maxAmount: 1
-        skin: "brownbear"
+        skin: brownbear
         buffs:
-          POLLEN: 1
-          BOMB_POLLEN: 1
-          TOOL_POLLEN: 1
+          POLLEN:
+            name: POLLEN
+            type: percentage
+            value: 1
+          BOMB_POLLEN:
+            name: BOMB_POLLEN
+            type: percentage
+            value: 1
+          TOOL_POLLEN:
+            name: TOOL_POLLEN
+            type: percentage
+            value: 1
       panda-bear-morph:
-        class: "dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility"
-        name: "panda-bear-morph"
-        sound: "bear-morph"
-        type: "ATTACK"
+        class: dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility
+        name: panda-bear-morph
+        sound: bear-morph
+        type: ATTACK
         duration: 30
         maxAmount: 1
-        skin: "pandabear"
+        skin: pandabear
         buffs:
-          MOVE_SPEED: 0.07
-          DEFENSE: 0.5
-          BEE_ATTACK: 1
+          MOVE_SPEED:
+            name: MOVE_SPEED
+            type: percentage
+            value: 0.07
+          DEFENSE:
+            name: DEFENSE
+            type: progressive
+            value: 0.5
+          BEE_ATTACK:
+            name: BEE_ATTACK
+            type: percentage
+            value: 1
       polar-bear-morph:
-        class: "dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility"
-        name: "polar-bear-morph"
-        sound: "bear-morph"
-        type: "ATTACK"
+        class: dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility
+        name: polar-bear-morph
+        sound: bear-morph
+        type: ATTACK
         duration: 30
         maxAmount: 1
-        skin: "polarbear"
+        skin: polarbear
         buffs:
-          CRITICAL_CHANCE: 0.1
-          CRITICAL_POWER: 1
+          CRITICAL_CHANCE:
+            name: CRITICAL_CHANCE
+            type: percentage
+            value: 0.1
+          CRITICAL_POWER:
+            name: CRITICAL_POWER
+            type: percentage
+            value: 1
       science-bear-morph:
-        class: "dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility"
-        name: "science-bear-morph"
-        sound: "bear-morph"
-        type: "POLLEN"
+        class: dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility
+        name: science-bear-morph
+        sound: bear-morph
+        type: POLLEN
         duration: 30
         maxAmount: 1
-        skin: "sciencebear"
+        skin: sciencebear
         buffs:
-          INSTANT_CONVERSION: 0.1
-          INSTANT_BOMB_CONVERSION: 0.1
-          POLLEN: 1.5
+          INSTANT_CONVERSION:
+            name: INSTANT_CONVERSION
+            type: percentage
+            value: 0.1
+          INSTANT_BOMB_CONVERSION:
+            name: INSTANT_BOMB_CONVERSION
+            type: percentage
+            value: 0.1
+          POLLEN:
+            name: POLLEN
+            type: percentage
+            value: 1.5
+

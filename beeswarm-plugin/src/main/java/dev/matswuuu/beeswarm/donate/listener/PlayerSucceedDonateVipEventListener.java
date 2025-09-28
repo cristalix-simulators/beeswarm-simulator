@@ -1,9 +1,7 @@
 package dev.matswuuu.beeswarm.donate.listener;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.PlayerData;
 import dev.matswuuu.beeswarm.player.vip.VipService;
-import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.core.donate.event.PlayerSucceedDonateEvent;
@@ -25,7 +23,6 @@ public class PlayerSucceedDonateVipEventListener
         implements BukkitEventListener<PlayerSucceedDonateEvent> {
 
     VipService vipService;
-    BeeSwarmGamePlayerService playerService;
     ITabService tabService;
 
     @Override
@@ -39,7 +36,6 @@ public class PlayerSucceedDonateVipEventListener
         gamePlayer.setVipUntil(vipUntil + duration);
 
         vipService.initVip(gamePlayer);
-        playerService.updatePlayerData(gamePlayer, PlayerData.VIP);
 
         var playerId = gamePlayer.getId();
         tabService.getTabView(playerId).getFormattedComponent(playerId).thenAccept(component ->

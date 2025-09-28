@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.entity.mob.EnemyMobService;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.reward.RewardService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;

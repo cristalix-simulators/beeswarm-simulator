@@ -43,7 +43,7 @@ public class EasterBunnyJsonDescriptionHandler implements JsonDescriptionHandler
             var obj = json.getAsJsonObject();
             var name = obj.get("type").getAsString().toLowerCase();
             name = "beeswarm.bee.ability.easter-bunny.%s".formatted(name);
-            var buffs = StatUtil.fromJson(obj.get("buffs").getAsJsonObject());
+            var buffs = StatUtil.fromJson(obj.get("buffs"));
             var joinedBuffs = I18nUtil.join(I18N.BEESWARM_UTIL_HYPHEN,
                     statService.getCharacteristics(buffs, true));
 

@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.celebration.easter;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.celebration.easter.data.CelebrationEasterData;
-import dev.matswuuu.beeswarm.item.ItemName;
+import dev.matswuuu.beeswarm.data.item.ItemName;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.MessageUtil;

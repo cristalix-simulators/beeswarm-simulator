@@ -36,7 +36,7 @@ public class BombJsonDescriptionHandler implements JsonDescriptionHandler {
         var pollenAmount = jsonObject.get("pollenAmount");
         var pollenBlocks = (int) Math.sqrt(jsonObject.get("pollenBlocks").getAsInt());
         var maxAmount = jsonObject.get("maxAmount").getAsInt();
-        var buffs = StatUtil.fromJson(jsonObject.get("buffs").getAsJsonObject());
+        var buffs = StatUtil.fromJson(jsonObject.get("buffs"));
         var joinedBuffs = I18nUtil.join(I18N.BEESWARM_UTIL_HYPHEN,
                 statService.getCharacteristics(buffs, true));
 

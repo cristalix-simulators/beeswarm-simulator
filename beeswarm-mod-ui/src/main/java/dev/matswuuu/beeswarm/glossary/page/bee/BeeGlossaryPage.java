@@ -4,15 +4,14 @@ import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.OutlineButton;
-import dev.matswuuu.beeswarm.data.bee.BeeRarity;
-import dev.matswuuu.beeswarm.data.bee.BeeTypeData;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeTypeData;
 import dev.matswuuu.beeswarm.glossary.page.AbstractGlossaryPage;
 import dev.matswuuu.beeswarm.glossary.page.CharacteristicLayout;
 import dev.matswuuu.beeswarm.glossary.payload.bee.GlossaryBeePageLoadPayload;
 import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.beeswarm.util.Palette2;
 import dev.matswuuu.beeswarm.util.SkullUtil;
-import dev.matswuuu.beeswarm.util.StatFormatter;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import dev.matswuuu.sprukkit.mod.util.JsonUtils;
@@ -157,8 +156,8 @@ public class BeeGlossaryPage extends AbstractGlossaryPage {
 
         val map = new LinkedHashMap<String, String>();
         for (val stat : beeData.getGiftedBonus()) {
-            val localizedName = StatFormatter.getLocalizedName(stat);
-            val formatted = StatFormatter.format(stat, "", "");
+            val localizedName = stat.getLocalizedName();
+            val formatted = stat.formatValue("", "");
             map.put(localizedName, formatted);
         }
         val giftedBonusLayout = new CharacteristicLayout(I18N.BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_GIFTED_BONUS);

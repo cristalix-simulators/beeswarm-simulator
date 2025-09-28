@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.bee.ability.listener.activate.bomb;
 
+import dev.matswuuu.beeswarm.ald.settings.SettingsServiceImpl;
 import dev.matswuuu.beeswarm.bee.ability.event.BeeAbilityActivateEvent;
 import dev.matswuuu.beeswarm.settings.Settings;
-import dev.matswuuu.beeswarm.settings.SettingsServiceImpl;
 import dev.matswuuu.beeswarm.util.RandomUtils;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventListener;

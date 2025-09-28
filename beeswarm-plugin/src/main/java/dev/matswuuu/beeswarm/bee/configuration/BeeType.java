@@ -1,8 +1,10 @@
 package dev.matswuuu.beeswarm.bee.configuration;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.data.bee.BeePassive;
+import dev.matswuuu.beeswarm.data.PassiveAbility;
 import dev.matswuuu.beeswarm.bee.data.Bee;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
+import dev.matswuuu.beeswarm.data.stat.Stat;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
@@ -16,13 +18,13 @@ public class BeeType {
 
     String name;
     Bee.Color color;
-    Bee.Rarity rarity;
+    BeeRarity rarity;
     int gatherAmount;
     int productionAmount;
     int damage;
-    Set<BeePassive> passives = Set.of();
+    Set<PassiveAbility> passives = Set.of();
     Map<String, Double> abilities = Map.of();
-    Map<String, Float> giftedBonus = Map.of();
+    Map<String, Stat> giftedBonus = Map.of();
 
     public String localizedName() {
         return I18NPattern.BEE_LOCALIZED_NAME_PATTERN.formatted(name);

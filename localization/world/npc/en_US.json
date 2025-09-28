@@ -35,6 +35,9 @@
       "hive-master": {
         "localized-name": "Мистер Печкин\n¨498ae9<Информация об улье>"
       },
+      "blacksmith": {
+        "localized-name": "Ванер\n¨498ae9<Кузнец>"
+      },
 
       "donate-npc": {
         "localized-name": "Роланд\n¨498ae9<Донат магазин>"

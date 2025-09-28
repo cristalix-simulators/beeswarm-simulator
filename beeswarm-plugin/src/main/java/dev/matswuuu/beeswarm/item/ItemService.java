@@ -1,8 +1,15 @@
 package dev.matswuuu.beeswarm.item;
 
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.MapperFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.cfg.MapperBuilder;
+import com.fasterxml.jackson.databind.json.JsonMapper;
 import com.google.gson.JsonObject;
-import dev.matswuuu.beeswarm.item.base.NullItem;
+import dev.matswuuu.beeswarm.data.item.AbstractItem;
+import dev.matswuuu.beeswarm.data.item.UndefinedItem;
+import dev.matswuuu.beeswarm.description.DescriptionService;
 import dev.matswuuu.beeswarm.service.json.JsonManager;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
@@ -12,7 +19,10 @@ import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.lang.reflect.Array;
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 
 @Service
@@ -21,6 +31,7 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class ItemService implements JsonManager {
 
+    DescriptionService descriptionService;
     ObjectMapper objectMapper;
     Map<String, Map.Entry<JsonObject, Class<?>>> itemsJson;
 
@@ -46,12 +57,26 @@ public class ItemService implements JsonManager {
     }
 
     @SneakyThrows
+    public AbstractItem deserializeItem(String itemName, JsonObject json, Class<?> itemClass) {
+        var mapper = objectMapper.copy();
+        mapper.getDeserializationConfig().without(MapperFeature.USE_ANNOTATIONS);
+        var item = (AbstractItem) mapper.readValue(json.toString(), itemClass);
+
+        var characteristics = descriptionService.getListJsonDescription(itemName);
+        if (!characteristics.isEmpty()) item.setCharacteristics(List.of(characteristics));
+
+        return item;
+    }
+
+    @SneakyThrows
     public AbstractItem deserializeItem(String itemName) {
-        if (!itemsJson.containsKey(itemName))
-            return NullItem.builder().name(itemName).build();
+        if (!itemsJson.containsKey(itemName)) {
+            log.error("No item found for {}", itemName);
+            return new UndefinedItem().setName(itemName);
+        }
 
         var entry = itemsJson.get(itemName);
-        return (AbstractItem) objectMapper.readValue(entry.getKey().toString(), entry.getValue());
+        return deserializeItem(itemName, entry.getKey(), entry.getValue());
     }
 
     @SuppressWarnings("unchecked")

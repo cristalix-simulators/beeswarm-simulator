@@ -1,6 +1,11 @@
 package dev.matswuuu.beeswarm.item;
 
-import dev.matswuuu.beeswarm.data.item.ItemData;
+import dev.matswuuu.beeswarm.data.item.AbstractItem;
+import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
+import dev.matswuuu.beeswarm.data.item.modifier.ItemModifier;
+import dev.matswuuu.beeswarm.data.stat.Stative;
+import dev.matswuuu.beeswarm.util.NumberTextFormatter;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.MinecraftColor;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Text;
@@ -18,6 +23,12 @@ import lombok.experimental.NonFinal;
 import lombok.val;
 import lombok.var;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
+
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ItemTooltip extends AbstractTooltip<VerticalLayout> {
 
@@ -30,9 +41,6 @@ public class ItemTooltip extends AbstractTooltip<VerticalLayout> {
 
     AbstractLayout<?> layout;
     Text descriptionText;
-
-    @NonFinal
-    ItemData itemData;
 
     static {
         PostOverlay.add(INSTANCE.getElement());
@@ -51,7 +59,7 @@ public class ItemTooltip extends AbstractTooltip<VerticalLayout> {
                 .setColor(Palette.GREY_MIDDLE)
                 .addChild(nameText);
         characteristicsLayout = new VerticalLayout()
-                .setSpacing(8);
+                .setSpacing(14);
         descriptionText = new Text()
                 .setColor(MinecraftColor.MINECRAFT_7);
 
@@ -66,8 +74,24 @@ public class ItemTooltip extends AbstractTooltip<VerticalLayout> {
                 .addChild(nameCarved, layout);
     }
 
-    public static void update(ItemData itemData) {
-        INSTANCE.setItem(itemData);
+    public static void update(AbstractItem item) {
+        val localizedName = item.getLocalizedName();
+        val characteristics = item.getCharacteristics();
+        val description = item.getDescription();
+        _update(localizedName, characteristics, description);
+    }
+
+    public static void update(String localizedName,
+                              List<String> characteristics,
+                              String description) {
+        _update(localizedName, Collections.singletonList(characteristics), description);
+    }
+
+    public static void _update(String localizedName,
+                               List<List<String>> characteristics,
+                               String description) {
+        if (localizedName.isEmpty()) return;
+        INSTANCE.set(localizedName, characteristics, description);
         INSTANCE.updateTooltipPosition(GLUtils.getMousePos());
     }
 
@@ -79,18 +103,26 @@ public class ItemTooltip extends AbstractTooltip<VerticalLayout> {
         descriptionText.setAutoSkip(x);
     }
 
-    public void setItem(ItemData itemData) {
-        if (this.itemData == itemData) return;
-        this.itemData = itemData;
-
-        nameText.setValue(itemData.getLocalizedName());
+    private void set(String localizedName,
+                     List<List<String>> characteristics,
+                     String description) {
+        nameText.setValue(localizedName);
         characteristicsLayout.clearChildren();
-        for (val characteristic : itemData.getCharacteristics()) {
-            val text = new Text(characteristic);
-            characteristicsLayout.addChild(text);
+
+        var hasText = false;
+        for (val list : characteristics) {
+            val layout = new VerticalLayout()
+                    .setSpacing(8);
+            characteristicsLayout.addChild(layout);
+            for (val characteristic : list) {
+                if (!characteristic.isEmpty()) hasText = true;
+                val text = NumberTextFormatter.newText(characteristic);
+                layout.addChild(text);
+            }
         }
-        characteristicsLayout.setEnabled(characteristicsLayout.getChildCount() > 0);
-        descriptionText.setValue(itemData.getDescription());
+
+        characteristicsLayout.setEnabled(hasText);
+        descriptionText.setValue(description).setEnabled(!description.isEmpty());
 
         resize();
     }

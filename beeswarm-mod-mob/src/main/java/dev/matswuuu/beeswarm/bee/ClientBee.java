@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.bee;
 
 import dev.matswuuu.beeswarm.Restorable;
-import dev.matswuuu.beeswarm.entity.bee.EntityBee;
+import dev.matswuuu.beeswarm.data.entity.bee.EntityBee;
 import dev.matswuuu.beeswarm.entity.AbstractArmorStandEntity;
 import dev.matswuuu.beeswarm.entity.AbstractEntity;
 import dev.matswuuu.beeswarm.token.Token;
@@ -26,6 +26,9 @@ public class ClientBee extends AbstractArmorStandEntity<ClientBee>
 
     long bond;
     boolean gifted;
+
+    @Builder.Default
+    V3 prevPosition = new V3();
 
     V3 target;
     Token token;
@@ -75,6 +78,16 @@ public class ClientBee extends AbstractArmorStandEntity<ClientBee>
         val z = position.getZ();
         val yaw = getTargetYaw(position);
         setLocation(new Location(x, y, z, yaw, 0));
+    }
+
+    @Override
+    public V3 getPrevPosition() {
+        return prevPosition;
+    }
+
+    @Override
+    public void setPrevPosition(V3 prevPosition) {
+        this.prevPosition = prevPosition;
     }
 
     @Override

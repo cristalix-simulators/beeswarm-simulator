@@ -1,7 +1,8 @@
 package dev.matswuuu.beeswarm.item.special.jellybeans;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.effect.StackableEffect;
+import dev.matswuuu.beeswarm.data.effect.StackableEffect;
+import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.entity.token.AbstractToken;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -21,7 +22,7 @@ public class BeanEffect extends AbstractToken implements StackableEffect {
     double duration = 30;
     int maxAmount = 3;
 
-    Map<String, Float> buffs;
+    Map<String, Stat> buffs;
     UUID ownerUuid;
 
     @Override
@@ -32,6 +33,11 @@ public class BeanEffect extends AbstractToken implements StackableEffect {
     @Override
     public String getTexture() {
         return name;
+    }
+
+    @Override
+    public Map<String, Stat> getStats() {
+        return buffs;
     }
 
     public static abstract class BeanEffectBuilder<C extends BeanEffect, B extends BeanEffectBuilder<C, B>>

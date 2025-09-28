@@ -1,10 +1,19 @@
 package dev.matswuuu.beeswarm.item;
 
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
+import dev.matswuuu.beeswarm.data.item.inventoriable.DonateBoosterItem;
+import dev.matswuuu.beeswarm.item.special.jellybeans.JellyBeans;
+import dev.matswuuu.beeswarm.item.sprinkler.Sprinkler;
 import dev.matswuuu.sprukkit.commons.PropertiesReader;
 import lombok.SneakyThrows;
+import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.util.Assert;
+
+import static dev.matswuuu.beeswarm.data.item.AbstractItem.TYPE_MAP;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -12,6 +21,11 @@ import java.util.Map;
 
 @Configuration
 public class ItemConfiguration {
+
+    static {
+        TYPE_MAP.put("jelly-beans", JellyBeans.class);
+        TYPE_MAP.put("sprinkler", Sprinkler.class);
+    }
 
     @Bean
     public Map<String, Map.Entry<JsonObject, Class<?>>> itemsJson(PropertiesReader propertiesReader) {
@@ -35,11 +49,12 @@ public class ItemConfiguration {
 
     @SneakyThrows
     private Map<String, Map.Entry<JsonObject, Class<?>>> createItems(JsonObject jsonObject) {
-        var itemClass = Class.forName(jsonObject.get("class").getAsString());
         var map = new HashMap<String, Map.Entry<JsonObject, Class<?>>>();
 
         for (var itemJson : jsonObject.get("list").getAsJsonArray()) {
             var obj = itemJson.getAsJsonObject();
+            var type = obj.get("type").getAsString();
+            var itemClass = TYPE_MAP.get(type);
             var name = obj.get("name").getAsString();
             map.put(name, Map.entry(obj, itemClass));
         }

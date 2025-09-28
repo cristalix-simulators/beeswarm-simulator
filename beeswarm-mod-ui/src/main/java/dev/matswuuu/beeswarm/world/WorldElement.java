@@ -7,6 +7,7 @@ import gg.cristalix.enginex.animation.simple.SimpleAnimation;
 import gg.cristalix.enginex.color.palette.MinecraftColor;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.mask.Mask;
+import gg.cristalix.enginex.manager.InteractionManager;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import gg.cristalix.enginex.Enginex;
@@ -52,12 +53,6 @@ public class WorldElement extends VerticalLayout {
         image.registerEvent(HoverEvent.class, event -> {
             val hover = event.isHover();
             imageCarved.smoothChangeColor(hover ? Palette.BLACK_62 : Palette.BLACK_0, Animation.DEFAULT_ANIMATION_SPEED);
-            SimpleAnimation.playScale(
-                    image,
-                    hover ? new V3(1.04, 1.04) : new V3(1, 1),
-                    Animation.DEFAULT_ANIMATION_SPEED,
-                    Animation.DEFAULT_OUT_ANIMATION
-            );
 
             if (event.isHover()) {
                 Animation.play(imageText, "text", 0.13, (e, progress) -> {

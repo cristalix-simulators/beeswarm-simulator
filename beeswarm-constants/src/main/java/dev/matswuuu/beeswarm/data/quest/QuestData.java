@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.data.quest;
 
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import lombok.Builder;
 import lombok.Value;
 

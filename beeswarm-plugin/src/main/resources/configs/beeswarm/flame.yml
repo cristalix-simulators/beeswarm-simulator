@@ -16,7 +16,11 @@ beeswarm:
       texture: "flame-heat"
       localized-name: "beeswarm.effect.flame-heat.localized-name"
       buffs:
-        RED_POLLEN: 0.1
-        BEE_ATTACK: 0.02
+        - RED_POLLEN:
+            name: RED_POLLEN
+            value: 0.1
+        - BEE_ATTACK:
+            name: BEE_ATTACK
+            value: 0.02
       duration: 3s
       maxAmount: 20

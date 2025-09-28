@@ -76,10 +76,12 @@ allprojects {
 
     tasks {
         compileJava {
-            options.encoding = "UTF-8"
-            options.compilerArgs.add("-Xlint:-options")
-            options.compilerArgs.add("-Xlint:unchecked")
-            options.compilerArgs.add("-Xlint:deprecation")
+            options.apply {
+                encoding = "UTF-8"
+                compilerArgs.add("-Xlint:-options")
+                compilerArgs.add("-Xlint:unchecked")
+                compilerArgs.add("-Xlint:deprecation")
+            }
         }
     }
 

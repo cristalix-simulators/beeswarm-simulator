@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.event.user.item.usable;
 
 import dev.matswuuu.beeswarm.event.user.item.ItemAmountChangeEvent;
-import dev.matswuuu.beeswarm.item.AbstractItem;
+import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.user.data.User;
 import org.bukkit.event.HandlerList;
 

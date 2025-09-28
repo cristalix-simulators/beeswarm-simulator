@@ -2,14 +2,16 @@ package dev.matswuuu.beeswarm.bee;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.StatName;
+import dev.matswuuu.beeswarm.data.stat.StatName;
+import dev.matswuuu.beeswarm.bee.configuration.BeeConfiguration;
 import dev.matswuuu.beeswarm.bee.configuration.BeeType;
 import dev.matswuuu.beeswarm.bee.data.Bee;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
 import dev.matswuuu.beeswarm.hive.slot.HiveSlotService;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbilityService;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
-import dev.matswuuu.beeswarm.item.ItemName;
-import dev.matswuuu.beeswarm.item.base.treat.Treat;
+import dev.matswuuu.beeswarm.data.item.ItemName;
+import dev.matswuuu.beeswarm.data.item.treat.Treat;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.StatUtil;
@@ -18,6 +20,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.RandomUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.Comparator;
@@ -35,6 +38,7 @@ public class BeeService {
     HiveSlotService hiveSlotService;
     AbilityService abilityService;
     List<BeeType> beeTypes;
+    BeeConfiguration beeConfiguration;
 
     public List<BeeType> getBeeTypes() {
         beeTypes.sort(Comparator.comparing(BeeType::getRarity));
@@ -51,7 +55,7 @@ public class BeeService {
             var oldBee = userBees.get(index);
             if (oldBee != null) {
                 var oldRarity = oldBee.getBeeType().getRarity();
-                if (oldRarity == Bee.Rarity.EVENT || oldRarity == Bee.Rarity.SECRET) {
+                if (oldRarity == BeeRarity.EVENT || oldRarity == BeeRarity.SECRET) {
                     var eggName = I18NPattern.CERTAIN_EGG_NAME_PATTERN.formatted(oldBee.getBeeType().getName());
                     userRepository.changeItemAmount(user, eggName, 1);
                 }
@@ -95,13 +99,14 @@ public class BeeService {
         var isFavorite = favoriteTreats.contains(treatName);
         if (treatName.equals(ItemName.STAR_TREAT)) {
             giftBee(user, bee, bee, true);
-        } else if (beeType.getRarity().isCanBeGiftedByTreat()) {
-            if (isFavorite && amount / 8_000D >= Math.random()) { // 0.0125% (100 / 0.0125)
+        } else if (canBeGiftedWithTreat(bee.getBeeType().getRarity())) {
+            if (isFavorite && (double) amount / getTreatGiftAmount() >= RandomUtils.nextDouble(0, 1)) { // 0.0125% (100 / 0.0125)
                 giftBee(user, bee, bee, true);
             }
         }
 
-        var bond = isFavorite ? 50L : treat.getBond();
+        var bond = treat.getBond();
+        if (isFavorite) bond *= beeConfiguration.getFavouriteTreatMultiplier();
         feedBee(user, bee, bond * amount);
     }
 
@@ -145,6 +150,14 @@ public class BeeService {
         bee.setBond(bee.getBond() + bond);
 
         hiveSlotService.updateSlot(gamePlayer, bee);
+    }
+
+    public boolean canBeGiftedWithTreat(BeeRarity rarity) {
+        return beeConfiguration.getTreatGiftable().contains(rarity);
+    }
+
+    public int getTreatGiftAmount() {
+        return beeConfiguration.getTreatGiftAmount();
     }
 
 }

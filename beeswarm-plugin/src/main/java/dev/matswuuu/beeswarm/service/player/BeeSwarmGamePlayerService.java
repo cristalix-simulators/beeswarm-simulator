@@ -1,15 +1,11 @@
 package dev.matswuuu.beeswarm.service.player;
 
-import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
-import dev.matswuuu.beeswarm.item.AbstractItem;
+import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.ItemService;
-import dev.matswuuu.beeswarm.player.writer.PlayerDataWriter;
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.statistic.StatisticService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -17,7 +13,6 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -27,7 +22,6 @@ import java.util.Map;
 public class BeeSwarmGamePlayerService {
 
     ItemService itemService;
-    Collection<PlayerDataWriter> playerDataWriters;
     StatisticService statisticService;
 
     public void addLeaderboardData(User user, LeaderboardKey key, double value) {
@@ -66,15 +60,10 @@ public class BeeSwarmGamePlayerService {
         item.setAmount(itemAmount);
 
         if (itemAmount <= 0) {
-            ModTransferManager.get().send(MessageChannel.ITEM_REMOVE, user, itemName);
-        } else if (!items.containsKey(itemName)) {
-            ModTransferManager.get().send(MessageChannel.ITEM_ADD, user, item);
+            items.remove(itemName);
         } else {
-            ModTransferManager.get().send(MessageChannel.ITEM_UPDATE, user, itemName, itemAmount);
+            items.put(itemName, item);
         }
-
-        if (itemAmount <= 0) items.remove(itemName);
-        else items.put(itemName, item);
 
         return item;
     }
@@ -85,7 +74,7 @@ public class BeeSwarmGamePlayerService {
     }
 
     public Map<AbstractItem, Long> addItems(User user,
-                                            Map<String, Long> items, int multiplier) {
+                                            Map<String, Long> items, long multiplier) {
         var map = new HashMap<AbstractItem, Long>();
         for (var e : items.entrySet()) {
             var itemName = e.getKey();
@@ -95,22 +84,6 @@ public class BeeSwarmGamePlayerService {
         }
 
         return map;
-    }
-
-    public void updatePlayerData(User gamePlayer, byte... data) {
-        var buffer = new AdvancedByteBuf()
-                .writeUUID(gamePlayer.getId());
-        for (var id : data) {
-            for (var writer : playerDataWriters) {
-                if (writer.getId() == id) {
-                    buffer.writeByte(id);
-                    writer.write(gamePlayer, buffer);
-                    break;
-                }
-            }
-        }
-
-        ModTransferManager.get().send(MessageChannel.PLAYER_DATA_UPDATE, gamePlayer, buffer);
     }
 
 }

@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.flame.listener;
 
 import dev.matswuuu.beeswarm.bee.event.BeeGatherEvent;
-import dev.matswuuu.beeswarm.data.bee.BeePassive;
+import dev.matswuuu.beeswarm.data.PassiveAbility;
 import dev.matswuuu.beeswarm.flame.FlameService;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import lombok.AccessLevel;
@@ -21,7 +21,7 @@ public class BeeGatherFlameEventListener
     @Override
     public void onEvent(BeeGatherEvent event) {
         var bee = event.getBee();
-        if (!bee.getBeeType().getPassives().contains(BeePassive.GATHERING_FLAME)) return;
+        if (!bee.getBeeType().getPassives().contains(PassiveAbility.GATHERING_FLAME)) return;
 
         if (RandomUtils.nextDouble(0, 1) <= flameService.getGatherSpawnProbability()) {
             var gamePlayer = event.getGamePlayer();

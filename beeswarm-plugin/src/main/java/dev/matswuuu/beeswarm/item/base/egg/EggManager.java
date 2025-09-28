@@ -3,6 +3,8 @@ package dev.matswuuu.beeswarm.item.base.egg;
 import dev.matswuuu.beeswarm.bee.BeeService;
 import dev.matswuuu.beeswarm.bee.configuration.BeeType;
 import dev.matswuuu.beeswarm.bee.data.Bee;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
+import dev.matswuuu.beeswarm.data.item.egg.Egg;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import lombok.AccessLevel;
@@ -20,7 +22,7 @@ public class EggManager {
     BeeService beeService;
     List<BeeType> beeTypes;
 
-    public BeeType getRandomBeeType(Bee.Rarity rarity) {
+    public BeeType getRandomBeeType(BeeRarity rarity) {
         var types = beeTypes.stream()
                 .filter(t -> t.getRarity().equals(rarity))
                 .toList();
@@ -52,7 +54,7 @@ public class EggManager {
         return newBee;
     }
 
-    public Bee transform(Bee.Rarity rarity, User user, int index, Bee bee, boolean gifted) {
+    public Bee transform(BeeRarity rarity, User user, int index, Bee bee, boolean gifted) {
         var beeType = getRandomBeeType(rarity);
         var newBee = beeService.createBee(user, beeType, index);
         newBee.setGifted(gifted);

@@ -179,16 +179,16 @@ public class AmuletGlossaryPage extends AbstractGlossaryPage {
 
             if (min == max) {
                 buffsLayout.addCharacteristic(
-                        StatFormatter.getLocalizedName(stat),
-                        StatFormatter.format(stat, min, "¨044816", "§4", "num(%s)"),
+                        stat.getLocalizedName(),
+                        StatFormatter.formatValue(stat, min, "¨044816", "§4", "num(%s)"),
                         true
                 );
             } else {
                 buffsLayout.addCharacteristic(
-                        StatFormatter.getLocalizedName(stat),
+                        stat.getLocalizedName(),
                         I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_GLOSSARY_AMULET_FROM_TO,
-                                StatFormatter.format(stat, min, "¨044816", "§4", "num((%s))"),
-                                StatFormatter.format(stat, max, "¨044816", "§4", "num((%s))")
+                                StatFormatter.formatValue(stat, min, "¨044816", "§4", "num((%s))"),
+                                StatFormatter.formatValue(stat, max, "¨044816", "§4", "num((%s))")
                         ),
                         true
                 );

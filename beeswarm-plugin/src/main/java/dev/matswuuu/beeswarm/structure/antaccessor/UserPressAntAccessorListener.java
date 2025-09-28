@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.structure.antaccessor;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.challenge.ant.AntChallengeService;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
-import dev.matswuuu.beeswarm.item.ItemName;
+import dev.matswuuu.beeswarm.data.item.ItemName;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;

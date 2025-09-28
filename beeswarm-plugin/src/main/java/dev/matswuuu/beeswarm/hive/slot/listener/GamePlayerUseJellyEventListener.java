@@ -2,14 +2,14 @@
 package dev.matswuuu.beeswarm.hive.slot.listener;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.bee.data.Bee;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.item.base.egg.EggManager;
-import dev.matswuuu.beeswarm.item.base.jelly.Jelly;
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.data.item.jelly.Jelly;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
+import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -33,14 +33,14 @@ public class GamePlayerUseJellyEventListener {
         var jelly = event.getItem();
         var amount = Math.abs(event.getAmount());
         var data = event.getData();
-        var rarityRequired = Bee.Rarity.valueOf(data.readString());
+        var rarityRequired = BeeRarity.valueOf(data.readString());
         var giftedRequired = data.readBoolean();
 
         var bees = gamePlayer.getBees();
         var bee = bees.get(index);
-        if (bee.getBeeType().getRarity() == Bee.Rarity.EVENT) {
+        if (!jelly.getAvailableRarities().contains(bee.getBeeType().getRarity())) {
             event.setAmount(0);
-            I18n.sendTranslatableMessage(gamePlayer, I18N.BEESWARM_HIVE_CAN_NOT_USE_ON_EVENT_TYPE);
+            MessageUtil.sendMessage(gamePlayer, I18N.BEESWARM_HIVE_CAN_NOT_USE_ON_EVENT_TYPE);
             return;
         }
 

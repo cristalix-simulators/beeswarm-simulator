@@ -44,8 +44,11 @@ tasks {
     }
 
     compileJava {
-        options.compilerArgs.add("--enable-preview")
-        options.compilerArgs.add("-Xlint:-options")
+        options.compilerArgs.apply {
+            add("--enable-preview")
+            add("-Xlint:-options")
+            add("-parameters")
+        }
     }
 
     jar {

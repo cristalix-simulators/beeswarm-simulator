@@ -1,8 +1,7 @@
 package dev.matswuuu.beeswarm.quest.provider.requirement;
 
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
-import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.RandomUtil;

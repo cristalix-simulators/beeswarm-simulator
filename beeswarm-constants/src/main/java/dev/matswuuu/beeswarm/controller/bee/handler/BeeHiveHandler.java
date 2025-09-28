@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.controller.bee.handler;
 
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.controller.bee.BeeHandler;
-import dev.matswuuu.beeswarm.entity.bee.EntityBee;
+import dev.matswuuu.beeswarm.data.entity.bee.EntityBee;
 import dev.matswuuu.beeswarm.util.V3;
 import lombok.*;
 import lombok.experimental.FieldDefaults;

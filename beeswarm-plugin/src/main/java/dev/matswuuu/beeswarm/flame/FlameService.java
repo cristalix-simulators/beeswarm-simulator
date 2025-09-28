@@ -1,11 +1,9 @@
 package dev.matswuuu.beeswarm.flame;
 
-import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.StatName;
+import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.bee.data.Bee;
-import dev.matswuuu.beeswarm.effect.container.EffectContainer;
-import dev.matswuuu.beeswarm.effect.container.StackableEffectContainer;
+import dev.matswuuu.beeswarm.data.effect.container.StackableEffectContainer;
 import dev.matswuuu.beeswarm.event.effect.EffectStartEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.flame.configuration.FlameConfiguration;
@@ -66,16 +64,15 @@ public class FlameService {
                 playerLocation.distanceSquared(flameLocation) > 2) return;
 
         var flameHeatProperties = flameConfiguration.getFlameHeat();
-        var effect = StackableEffectContainer.builder()
-                .effectId("flame-heat")
-                .texture(flameHeatProperties.getTexture())
-                .localizedName(flameHeatProperties.getLocalizedName())
-                .buffs(flameHeatProperties.getBuffs())
-                .duration(flameHeatProperties.getDuration().toSeconds())
-                .isRestoringDuration(false)
-                .shouldBeSaved(false)
-                .maxAmount(flameHeatProperties.getMaxAmount())
-                .build();
+        var effect = new StackableEffectContainer()
+                .setMaxAmount(flameHeatProperties.getMaxAmount())
+                .setEffectId("flame-heat")
+                .setTexture(flameHeatProperties.getTexture())
+                .setLocalizedName(flameHeatProperties.getLocalizedName())
+                .setBuffs(flameHeatProperties.getBuffs())
+                .setDuration(flameHeatProperties.getDuration().toMillis())
+                .setRestoringDuration(false)
+                .setShouldBeSaved(false);
         effect.resetTime();
         new EffectStartEvent<>(gamePlayer, effect).callEvent();
     }

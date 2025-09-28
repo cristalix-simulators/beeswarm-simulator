@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.controller.bee;
 
-import dev.matswuuu.beeswarm.entity.bee.EntityBee;
+import dev.matswuuu.beeswarm.data.entity.bee.EntityBee;
 import dev.matswuuu.beeswarm.util.TimeRandomUtils;
 import dev.matswuuu.beeswarm.util.V3;
 import lombok.AccessLevel;
@@ -12,6 +12,7 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class BeeEntityController {
 
+    private static final double SPEED_MULTIPLIER = 0.5;
     public static final Collection<Integer> POLLEN_ID = Arrays.asList(38, 3154);
 
     List<BeeHandler> handlers = new ArrayList<>();
@@ -62,17 +63,21 @@ public abstract class BeeEntityController {
         return position.squaredDistance(target) <= 0.01;
     }
 
-    public V3 getPosition(EntityBee bee, V3 target) {
-        val currentPosition = bee.getPosition();
-        val currentSpeed = bee.getSpeed() + 0.009 * currentPosition.squaredDistance(target) / 100;
-        return currentPosition.copy()
-                .subtract(target)
-                .normalize()
-                .multiply(-currentSpeed)
-                .add(currentPosition);
+    private V3 interpolate(V3 current, V3 last, float partialTicks) {
+        return current.copy().subtract(last).multiply(partialTicks).add(last);
     }
 
-    public void move(UUID playerId, int beeIndex, EntityBee bee) {
+    public V3 getPosition(EntityBee bee, V3 target) {
+        val currentPosition = bee.getPosition();
+        val speed = bee.getSpeed() + SPEED_MULTIPLIER;
+        val direction = target.copy()
+                .subtract(currentPosition)
+                .normalize()
+                .multiply(speed);
+        return currentPosition.copy().add(direction);
+    }
+
+    public void move(UUID playerId, int beeIndex, EntityBee bee, float partialTicks) {
         V3 target = null;
         for (val handler : handlers) {
             target = handler.handle(playerId, beeIndex, bee);
@@ -89,8 +94,10 @@ public abstract class BeeEntityController {
             bee.setPitch(0);
         }
 
+        bee.setPrevPosition(bee.getPosition().copy());
         val beePosition = getPosition(bee, target);
-        bee.setPosition(beePosition);
+        val pos = interpolate(beePosition, bee.getPrevPosition(), partialTicks);
+        bee.setPosition(pos);
     }
 
 }

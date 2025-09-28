@@ -4,7 +4,7 @@ import com.google.common.collect.Sets;
 import dev.matswuuu.beeswarm.quest.configuration.DefaultQuestGiver;
 import dev.matswuuu.beeswarm.quest.configuration.QuestGiver;
 import dev.matswuuu.beeswarm.quest.data.QuestData;
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.quest.provider.requirement.QuestRequirementProvider;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;

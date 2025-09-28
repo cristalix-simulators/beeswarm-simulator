@@ -1,8 +1,13 @@
 package dev.matswuuu.beeswarm.shop.configuration;
 
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.data.stat.CountableStat;
+import dev.matswuuu.beeswarm.data.stat.PercentageStat;
+import dev.matswuuu.beeswarm.data.stat.ProgressiveStat;
 import dev.matswuuu.beeswarm.security.BeeProtected;
-import dev.matswuuu.beeswarm.shop.configuration.product.Product;
+import dev.matswuuu.beeswarm.data.shop.ShopProduct;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -15,7 +20,7 @@ import java.util.List;
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Shop<T extends Product> implements BeeProtected {
+public class Shop<T extends ShopProduct> implements BeeProtected {
 
     String name;
     List<T> items;
@@ -30,7 +35,7 @@ public class Shop<T extends Product> implements BeeProtected {
         return I18NPattern.SHOP_LOCALIZED_NAME.formatted(name);
     }
 
-    public Product getItem(String itemName) {
+    public ShopProduct getProduct(String itemName) {
         return items.stream()
                 .filter(item -> item.getItemName().equals(itemName))
                 .findFirst()

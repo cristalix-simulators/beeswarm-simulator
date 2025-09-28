@@ -1,6 +1,6 @@
 item:
   special:
     magicBean:
-      class: dev.matswuuu.beeswarm.item.special.magicbean.MagicBean
       list:
-        - name: magic-bean
+        - type: magic-bean
+          name: magic-bean

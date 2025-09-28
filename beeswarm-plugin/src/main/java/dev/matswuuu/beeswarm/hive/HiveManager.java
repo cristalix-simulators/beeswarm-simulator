@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.hive;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeHiveHandler;
-import dev.matswuuu.beeswarm.guide.GuideService;
+//import dev.matswuuu.beeswarm.guide.GuideService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
@@ -27,7 +27,7 @@ import org.springframework.stereotype.Component;
 public class HiveManager {
 
     GameWorldService gameWorldService;
-    GuideService guideService;
+//    GuideService guideService;
     BeeEntityController beeEntityController;
     Wada wada;
 
@@ -53,9 +53,9 @@ public class HiveManager {
     private void onCollisionStateChange(Player player, boolean state) {
         var gamePlayer = GamePlayerUtil.getGamePlayer(player);
 
-        if (gamePlayer.getGuideState().getIndex() == 0) {
-            guideService.progress(gamePlayer, 0, 1);
-        }
+//        if (gamePlayer.getGuideState().getIndex() == 0) {
+//            guideService.progress(gamePlayer, 0, 1);
+//        }
 
         if (state && gamePlayer.getPollen() < 1) {
             MessageUtil.sendMessage(gamePlayer, I18N.BEESWARM_STRUCTURE_INSTANT_CONVERTER_NOT_ENOUGH_POLLEN);

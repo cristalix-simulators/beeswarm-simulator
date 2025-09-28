@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.amulet.listener;
 
-import dev.matswuuu.beeswarm.amulet.service.AmuletService;
+import dev.matswuuu.beeswarm.amulet.AmuletService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;

@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.quest.data;
 
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.reward.configuration.Reward;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -22,14 +23,14 @@ public class QuestData {
 
     String name;
     Collection<Reward> reward;
-    Map<QuestRequirement, Map<String, Long>> requirements;
-    Map<QuestRequirement, Map<String, Double>> completedRequirements;
+    Map<dev.matswuuu.beeswarm.data.quest.QuestRequirement, Map<String, Long>> requirements;
+    Map<dev.matswuuu.beeswarm.data.quest.QuestRequirement, Map<String, Double>> completedRequirements;
 
     @NonFinal
     QuestState state = QuestState.IN_PROGRESS;
 
     @PersistenceCreator
-    public QuestData(String name, Collection<Reward> reward, Map<QuestRequirement, Map<String, Long>> requirements) {
+    public QuestData(String name, Collection<Reward> reward, Map<dev.matswuuu.beeswarm.data.quest.QuestRequirement, Map<String, Long>> requirements) {
         this.name = name;
         this.reward = reward;
         this.requirements = requirements;

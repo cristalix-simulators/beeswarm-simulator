@@ -1,6 +1,6 @@
 item:
   special:
     microConverter:
-      class: dev.matswuuu.beeswarm.item.special.microconverter.MicroConverter
       list:
-        - name: micro-converter
+        - type: micro-converter
+          name: micro-converter

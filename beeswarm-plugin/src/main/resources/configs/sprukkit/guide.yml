@@ -1,0 +1,24 @@
+sprukkit:
+  guide:
+    enable: true
+    settings:
+      order:
+        - introduction
+        - last
+      stages:
+        introduction:
+          npc-key: guide-npc-introduction
+          tutorial-id: 1
+          dialog:
+            texts:
+              - scp.guide.introduction.dialog.0
+#        last:
+#          npc-key: guide-npc-last
+#          tutorial-id: 1
+#          requirements:
+#            shoot-target:
+#              type: number
+#              description: shoot entity
+#              value: 5
+#              show-steps: true
+

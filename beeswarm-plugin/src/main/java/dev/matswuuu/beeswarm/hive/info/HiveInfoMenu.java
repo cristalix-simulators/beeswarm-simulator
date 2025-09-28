@@ -4,12 +4,9 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.bee.BeeService;
 import dev.matswuuu.beeswarm.chat.event.PlayerChatEvent;
-import dev.matswuuu.beeswarm.data.Stat;
-import dev.matswuuu.beeswarm.data.bee.*;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeColor;
 import dev.matswuuu.beeswarm.description.DescriptionService;
 import dev.matswuuu.beeswarm.hive.info.payload.HiveInfoOpenPayload;
-import dev.matswuuu.beeswarm.stat.StatService;
-import dev.matswuuu.beeswarm.stat.data.CountableStat;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.beeswarm.util.Topics;
@@ -40,9 +37,8 @@ import java.util.function.Function;
 @RequiredArgsConstructor
 public class HiveInfoMenu {
 
-    Map<String, BeeTypeData> beeTypeMap = new HashMap<>();
+    Map<String, dev.matswuuu.beeswarm.data.entity.bee.BeeTypeData> beeTypeMap = new HashMap<>();
     BeeService beeService;
-    StatService statService;
     DescriptionService descriptionService;
     MessageService messageService;
     ITabService tabService;
@@ -51,55 +47,37 @@ public class HiveInfoMenu {
     @PostConstruct
     public void init() {
         for (var beeType : beeService.getBeeTypes()) {
-            var abilities = new ArrayList<BeeAbilityData>();
+            var abilities = new ArrayList<dev.matswuuu.beeswarm.data.entity.bee.BeeAbilityData>();
             for (var ability : beeType.getAbilities().keySet()) {
                 var description = descriptionService.getJsonDescription(ability);
-                var data = new BeeAbilityData(ability, description, false);
+                var data = new dev.matswuuu.beeswarm.data.entity.bee.BeeAbilityData(ability, description, false);
                 abilities.add(data);
             }
 
-            var data = BeeTypeData.builder()
+            var data = dev.matswuuu.beeswarm.data.entity.bee.BeeTypeData.builder()
                     .name(beeType.getName())
                     .color(BeeColor.valueOf(beeType.getColor().name()))
-                    .rarity(BeeRarity.valueOf(beeType.getRarity().name()))
+                    .rarity(dev.matswuuu.beeswarm.data.entity.bee.BeeRarity.valueOf(beeType.getRarity().name()))
                     .damage(beeType.getDamage())
                     .gatherAmount(beeType.getGatherAmount())
                     .productionAmount(beeType.getProductionAmount())
                     .passives(beeType.getPassives())
-                    .giftedBonus(getStats(beeType.getGiftedBonus()))
+                    .giftedBonus(beeType.getGiftedBonus().values())
                     .abilities(abilities)
                     .build();
             beeTypeMap.put(beeType.getName(), data);
         }
     }
 
-    private Stat getStat(String name, float value) {
-        var s = statService.getStat(name, value);
-        return Stat.builder()
-                .name(s.getName())
-                .value(s.getValue())
-                .defaultValue(s.getDefaultValue())
-                .countable(s instanceof CountableStat)
-                .build();
-    }
-
-    private Set<Stat> getStats(Map<String, Float> statMap) {
-        var stats = new HashSet<Stat>();
-        for (var e : statMap.entrySet()) {
-            stats.add(getStat(e.getKey(), e.getValue()));
-        }
-        return stats;
-    }
-
     public void open(User gamePlayer) {
         var bees = gamePlayer.getBees();
-        var beeDataList = new ArrayList<BeeData>();
+        var beeDataList = new ArrayList<dev.matswuuu.beeswarm.data.entity.bee.BeeData>();
         for (var bee : bees) {
-            BeeData data;
+            dev.matswuuu.beeswarm.data.entity.bee.BeeData data;
             if (bee == null) {
                 data = null;
             } else {
-                data = BeeData.builder()
+                data = dev.matswuuu.beeswarm.data.entity.bee.BeeData.builder()
                         .name(bee.getBeeType().getName())
                         .level(bee.getLevel())
                         .bond(bee.getBond())
@@ -125,8 +103,8 @@ public class HiveInfoMenu {
                 I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_SHARE_KEY, i18n, value, last ? " " : "\n"));
     }
 
-    private String getTotal(List<BeeData> bees,
-                            Function<BeeTypeData, Integer> extraction,
+    private String getTotal(List<dev.matswuuu.beeswarm.data.entity.bee.BeeData> bees,
+                            Function<dev.matswuuu.beeswarm.data.entity.bee.BeeTypeData, Integer> extraction,
                             double percent,
                             double giftedPercent) {
         val total = BeeUtil.getTotal(bees, beeTypeMap, extraction, percent, giftedPercent);
@@ -135,13 +113,13 @@ public class HiveInfoMenu {
 
     @Cooldown(value = 1, id = "hive-share", timeUnit = TimeUnit.MINUTES)
     public void shareHive(User gamePlayer) {
-        var beeList = new ArrayList<BeeData>();
+        var beeList = new ArrayList<dev.matswuuu.beeswarm.data.entity.bee.BeeData>();
         for (var bee : gamePlayer.getBees()) {
-            BeeData data;
+            dev.matswuuu.beeswarm.data.entity.bee.BeeData data;
             if (bee == null) {
                 data = null;
             } else {
-                data = BeeData.builder()
+                data = dev.matswuuu.beeswarm.data.entity.bee.BeeData.builder()
                         .name(bee.getBeeType().getName())
                         .level(bee.getLevel())
                         .bond(bee.getBond())
@@ -160,11 +138,11 @@ public class HiveInfoMenu {
                 .append(getKey(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_DOMINATING_COLOR,
                         BeeUtil.getDominatingColor(beeList, beeTypeMap), false))
                 .append(getKey(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_TOTAL_GATHER,
-                        getTotal(beeList, BeeTypeData::getGatherAmount, BeeUtil.GATHER, BeeUtil.GATHER_GIFTED), false))
+                        getTotal(beeList, dev.matswuuu.beeswarm.data.entity.bee.BeeTypeData::getGatherAmount, BeeUtil.GATHER, BeeUtil.GATHER_GIFTED), false))
                 .append(getKey(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_TOTAL_PRODUCTION,
-                        getTotal(beeList, BeeTypeData::getProductionAmount, BeeUtil.PRODUCTION, BeeUtil.PRODUCTION_GIFTED), false))
+                        getTotal(beeList, dev.matswuuu.beeswarm.data.entity.bee.BeeTypeData::getProductionAmount, BeeUtil.PRODUCTION, BeeUtil.PRODUCTION_GIFTED), false))
                 .append(getKey(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_TOTAL_DAMAGE,
-                        getTotal(beeList, BeeTypeData::getDamage, BeeUtil.DAMAGE, BeeUtil.DAMAGE_GIFTED), false))
+                        getTotal(beeList, dev.matswuuu.beeswarm.data.entity.bee.BeeTypeData::getDamage, BeeUtil.DAMAGE, BeeUtil.DAMAGE_GIFTED), false))
                 .append(getKey(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_DISCOVERED_BEES,
                         gamePlayer.isVip() ? discoveredBees : "\uE36A", false))
                 .append(getKey(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_INFO_DESCRIPTION_MIN_LEVEL,

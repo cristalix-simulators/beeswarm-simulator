@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.bearmorph;
 
-import dev.matswuuu.beeswarm.effect.container.EffectContainer;
+import dev.matswuuu.beeswarm.data.effect.container.EffectContainer;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractBoostAbility;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -18,16 +18,15 @@ public class BearMorphAbility extends AbstractBoostAbility {
 
     @Override
     public EffectContainer getContainer() {
-        var container = MorphingBearEffectContainer.builder()
-                .effectId(getEffectId())
-                .texture(getTexture())
-                .localizedName(getLocalizedName())
-                .buffs(getBuffs())
-                .duration(getDuration())
-                .isRestoringDuration(isRestoringDuration())
-                .shouldBeSaved(shouldBeSaved())
-                .maxAmount(getMaxAmount())
-                .build();
+        var container = new MorphingBearEffectContainer()
+                .setMaxAmount(getMaxAmount())
+                .setEffectId(getEffectId())
+                .setTexture(getTexture())
+                .setLocalizedName(getLocalizedName())
+                .setBuffs(getBuffs())
+                .setDuration(getDuration() * 1000)
+                .setRestoringDuration(isRestoringDuration())
+                .setShouldBeSaved(shouldBeSaved());
         container.resetTime();
         return container;
     }

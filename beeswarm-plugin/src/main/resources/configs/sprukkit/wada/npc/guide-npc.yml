@@ -1,0 +1,48 @@
+sprukkit:
+  wada:
+    npc:
+      properties:
+        - key: "guide-npc-default"
+          point-location: "donate-npc"
+          name: "beeswarm.npc.guide.name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/guide-npc.png"
+          look-at-player: true
+
+        - key: "guide-npc-introduction"
+          point-location: "guide-0"
+          name: "beeswarm.npc.guide.name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/guide-npc.png"
+          look-at-player: true
+        - key: "guide-npc-pollen-and-honey"
+          point-location: "donate-npc"
+          name: "beeswarm.npc.guide.name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/guide-npc.png"
+          look-at-player: true
+        - key: "guide-npc-bee"
+          point-location: "donate-npc"
+          name: "beeswarm.npc.guide.name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/guide-npc.png"
+          look-at-player: true
+        - key: "guide-npc-hive"
+          point-location: "donate-npc"
+          name: "beeswarm.npc.guide.name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/guide-npc.png"
+          look-at-player: true
+        - key: "guide-npc-equipment"
+          point-location: "donate-npc"
+          name: "beeswarm.npc.guide.name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/guide-npc.png"
+          look-at-player: true
+        - key: "guide-npc-egg"
+          point-location: "donate-npc"
+          name: "beeswarm.npc.guide.name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/guide-npc.png"
+          look-at-player: true
+        - key: "guide-npc-quest"
+          point-location: "donate-npc"
+          name: "beeswarm.npc.guide.name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/guide-npc.png"
+          look-at-player: true
+
+
+

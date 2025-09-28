@@ -1,0 +1,15 @@
+hive:
+  bee:
+    abilities:
+      pollen-mark:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.mark.Mark
+        name: "pollen-mark"
+        type: "POLLEN"
+        mark: "pollen-mark"
+        duration: 7
+        maxAmount: 10
+        buffs:
+          POLLEN:
+           name: POLLEN
+           type: percentage
+           value: 0.5

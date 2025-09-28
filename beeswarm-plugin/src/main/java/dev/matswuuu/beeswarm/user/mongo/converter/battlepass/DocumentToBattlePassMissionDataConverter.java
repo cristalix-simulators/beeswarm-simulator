@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.user.mongo.converter.battlepass;
 import dev.matswuuu.beeswarm.battlepass.BattlePassService;
 import dev.matswuuu.beeswarm.battlepass.BattlePassUpdatePeriod;
 import dev.matswuuu.beeswarm.battlepass.data.BattlePassMissionData;
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.wada.menu.battlepass.data.mission.BattlePassMission;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

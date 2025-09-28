@@ -1,9 +1,7 @@
 package dev.matswuuu.beeswarm.perk;
 
-import dev.matswuuu.beeswarm.PlayerData;
 import dev.matswuuu.beeswarm.perk.configuration.PerkConfiguration;
 import dev.matswuuu.beeswarm.perk.configuration.PerkProperties;
-import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +16,6 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class PerkService {
 
-    BeeSwarmGamePlayerService playerService;
     PerkConfiguration perkConfiguration;
 
     @Nullable
@@ -39,8 +36,6 @@ public class PerkService {
         var perk = new Perk(perkName);
         perks.put(perkName, perk);
         purchasedDonateItems.add(perkName);
-
-        playerService.updatePlayerData(gamePlayer, PlayerData.PERKS);
     }
 
 }

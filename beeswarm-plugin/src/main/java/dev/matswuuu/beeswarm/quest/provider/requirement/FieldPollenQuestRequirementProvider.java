@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.quest.provider.requirement;
 
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
@@ -23,7 +23,7 @@ public class FieldPollenQuestRequirementProvider implements QuestRequirementProv
 
     private static final int MAX_FIELDS = 4;
     private static final int MIN_POLLEN = 100;
-    private static final double SCALE_FACTOR = 0.1;
+    private static final double SCALE_FACTOR = 0.05;
 
     FieldService fieldService;
 
@@ -42,7 +42,6 @@ public class FieldPollenQuestRequirementProvider implements QuestRequirementProv
             User gamePlayer, int hardness, Set<QuestRequirement> questRequirements) {
         var totalHoney = gamePlayer.getLeaderboardData().getOrDefault(LeaderboardKey.TOTAL_HONEY, 0D);
         var pollenAmount = (long) Math.ceil(SCALE_FACTOR * totalHoney + MIN_POLLEN);
-        pollenAmount = Math.min(pollenAmount, 90_000_000L);
 
         var openFields = fieldService.getOpenFields(gamePlayer).stream()
                 .filter(field -> field.getFieldColor() != Field.FieldColor.INFINITIVE)

@@ -2,9 +2,13 @@ package dev.matswuuu.beeswarm.hive.slot.modal;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.data.bee.BeeRarity;
-import dev.matswuuu.beeswarm.hive.slot.AmountInput;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
+import dev.matswuuu.beeswarm.element.AmountInput;
 import dev.matswuuu.beeswarm.hive.slot.HiveSlotMenu;
+import dev.matswuuu.beeswarm.tutorial.TutorialHintElement;
+import dev.matswuuu.beeswarm.tutorial.TutorialModal;
+import dev.matswuuu.beeswarm.tutorial.TutorialSequence;
+import dev.matswuuu.beeswarm.tutorial.TutorialService;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import gg.cristalix.enginex.color.palette.ButtonColor;
 import gg.cristalix.enginex.color.palette.Palette;
@@ -14,7 +18,6 @@ import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
-import gg.cristalix.enginex.element.screen.type.GuiModal;
 import gg.cristalix.enginex.element.selector.DropDownList;
 import gg.cristalix.enginex.element.selector.Toggle;
 import gg.cristalix.enginex.event.element.ButtonActionEvent;
@@ -23,7 +26,6 @@ import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 import gg.cristalix.enginex.render.tooltip.custom.data.TooltipData;
 import gg.cristalix.i18n.I18n;
-import javafx.scene.control.Tooltip;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -31,9 +33,16 @@ import lombok.val;
 import java.util.Arrays;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class JellyModal extends GuiModal {
+public class JellyModal extends TutorialModal {
 
-    private static final BeeRarity[] POSSIBLE_RARITIES = {BeeRarity.RARE, BeeRarity.EPIC, BeeRarity.LEGENDARY};
+    private static final String HINT_ID = "jelly-modal";
+    private static final BeeRarity[] POSSIBLE_RARITIES = {
+            BeeRarity.RARE,
+            BeeRarity.EPIC,
+            BeeRarity.LEGENDARY
+    };
+
+    TutorialSequence tutorialSequence = new TutorialSequence(HINT_ID);
 
     AmountInput amountInput;
     DropDownList rarityDropList;
@@ -60,6 +69,12 @@ public class JellyModal extends GuiModal {
                 root.setScale(menu.getScaleModal() * (0.5 + 0.5 * progress)));
         setCloseAnimation(0.26, (element, progress) ->
                 root.setScale(menu.getScaleModal() * (1 - 0.5 * progress)));
+        init();
+    }
+
+    @Override
+    public TutorialSequence getTutorialSequence() {
+        return tutorialSequence;
     }
 
     private VerticalLayout setupSettingsLayout() {
@@ -83,6 +98,10 @@ public class JellyModal extends GuiModal {
         val rarityContainer = new Container()
                 .setSize(new V3(390, 38))
                 .addChild(rarityText, rarityDropList);
+        val rarityTutorial = new TutorialHintElement(rarityContainer)
+                .setText(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_JELLY_HINT_RARITY)
+                .setTextOriginAndAlign(Relative.LEFT, Relative.RIGHT);
+        tutorialSequence.addHint(rarityTutorial);
 
         val giftednessTooltip = TooltipData.builder()
                 .linesArray(I18N.BEESWARM_HIVE_SLOT_MENU_USE_UNTIL_GIFTED)
@@ -96,13 +115,17 @@ public class JellyModal extends GuiModal {
         val giftednessContainer = new Container()
                 .setSize(new V3(390, 38))
                 .addChild(giftednessText, giftednessToggle);
+        val giftednessTutorial = new TutorialHintElement(giftednessContainer)
+                .setText(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_JELLY_HINT_GIFTEDNESS)
+                .setTextOriginAndAlign(Relative.LEFT, Relative.RIGHT);
+        tutorialSequence.addHint(giftednessTutorial);
 
         val settingsText = new Text(I18N.BEESWARM_HIVE_SLOT_MENU_SETTINGS);
         val layout = new VerticalLayout()
                 .setInset(14)
                 .setSpacing(8)
                 .setColor(Palette.GRAY_DARK_62)
-                .addChild(rarityContainer, giftednessContainer);
+                .addChild(rarityTutorial, giftednessTutorial);
         return new VerticalLayout()
                 .setSpacing(10)
                 .addChild(settingsText, layout);
@@ -112,15 +135,20 @@ public class JellyModal extends GuiModal {
         amountInput = new AmountInput();
         amountInput.setSize(new V3(390 - 38 * 2, 38))
                 .setOriginAndAlign(Relative.CENTER);
-
         val amountText = new Text(I18N.BEESWARM_HIVE_SLOT_MENU_AMOUNT);
         val layout = new CarvedRectangle()
                 .setSize(new V3(390 + 28, 38 + 14 * 2))
                 .setColor(Palette.GRAY_DARK_62)
                 .addChild(amountInput);
+
+        val amountTutorial = new TutorialHintElement(layout)
+                .setText(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_JELLY_HINT_AMOUNT)
+                .setTextOriginAndAlign(Relative.LEFT, Relative.RIGHT);
+        tutorialSequence.addHint(amountTutorial);
+
         return new VerticalLayout()
                 .setSpacing(10)
-                .addChild(amountText, layout);
+                .addChild(amountText, amountTutorial);
     }
 
     private HorizontalLayout setupButtonLayout() {
@@ -151,12 +179,17 @@ public class JellyModal extends GuiModal {
                 .setSize(new V3(188, 38));
         cancelButton.registerEvent(ButtonActionEvent.class, event -> close());
 
+        val confirmTutorial = new TutorialHintElement(confirmButton)
+                .setText(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_JELLY_HINT_BUTTON)
+                .setTextOriginAndAlign(Relative.TOP, Relative.BOTTOM);
+        tutorialSequence.addHint(confirmTutorial);
+
         return new HorizontalLayout()
                 .setInset(14)
                 .setSpacing(14)
                 .setColor(Palette.GRAY_DARK_62)
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(confirmButton, cancelButton);
+                .addChild(confirmTutorial, cancelButton);
     }
 
     public void open(String itemName, int beeIndex, long totalItems, boolean certainlyGifted) {
@@ -176,6 +209,10 @@ public class JellyModal extends GuiModal {
             if (giftednessToggle.getStatus() == Toggle.Status.MIDDLE) {
                 giftednessToggle.setStatus(Toggle.Status.OFF);
             }
+        }
+
+        if (!TutorialService.get().hasRead(HINT_ID)) {
+            tutorialSequence.next();
         }
 
         open();

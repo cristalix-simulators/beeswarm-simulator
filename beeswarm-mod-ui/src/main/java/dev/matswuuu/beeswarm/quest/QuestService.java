@@ -6,8 +6,7 @@ import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.Bind;
 import dev.matswuuu.beeswarm.data.quest.QuestData;
 import dev.matswuuu.beeswarm.quest.element.hud.QuestHudLayout;
-import dev.matswuuu.beeswarm.quest.element.screen.QuestMenu;
-import dev.matswuuu.beeswarm.settings.ConfigurationService;
+import dev.matswuuu.beeswarm.quest.element.menu.QuestMenu;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.service.logger.LoggingService;
@@ -20,7 +19,6 @@ import lombok.val;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Set;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

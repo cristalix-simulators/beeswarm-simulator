@@ -65,7 +65,8 @@ public class RandomUtils {
         return list.get(RANDOM.nextInt(list.size()));
     }
 
-    public <T> T getRandomElement(T[] array) {
+    @SafeVarargs
+    public <T> T getRandomElement(T... array) {
         return array[RANDOM.nextInt(array.length)];
     }
 

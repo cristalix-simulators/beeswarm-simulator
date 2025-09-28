@@ -1,23 +1,31 @@
 item:
   base:
     treat:
-      type: treat
       list:
-        - name: sunflower-seed
+        - type: treat
+          name: sunflower-seed
           bond: 25
-        - name: strawberry
+        - type: treat
+          name: strawberry
           bond: 25
-        - name: pineapple
+        - type: treat
+          name: pineapple
           bond: 25
-        - name: blueberry
+        - type: treat
+          name: blueberry
           bond: 25
-        - name: coconut
+        - type: treat
+          name: coconut
           bond: 25
-        - name: neon-berry
+        - type: treat
+          name: neon-berry
           bond: 500
-        - name: treat
+        - type: treat
+          name: treat
           bond: 10
-        - name: star-treat
+        - type: treat
+          name: star-treat
           bond: 1000
-        - name: moon-charm
+        - type: treat
+          name: moon-charm
           bond: 25

@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.sprinkler;
 
+import dev.matswuuu.beeswarm.ald.settings.SettingsServiceImpl;
 import dev.matswuuu.beeswarm.event.EntityDieEvent;
 import dev.matswuuu.beeswarm.event.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.settings.Settings;
-import dev.matswuuu.beeswarm.settings.SettingsServiceImpl;
 import dev.matswuuu.beeswarm.world.WorldService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;

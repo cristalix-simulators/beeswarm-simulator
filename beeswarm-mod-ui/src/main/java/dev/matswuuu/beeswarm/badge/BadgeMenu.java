@@ -3,6 +3,9 @@ package dev.matswuuu.beeswarm.badge;
 import dev.matswuuu.beeswarm.Bind;
 import dev.matswuuu.beeswarm.BookScreen;
 import dev.matswuuu.beeswarm.data.badge.BadgeData;
+import dev.matswuuu.beeswarm.tutorial.TutorialMenu;
+import dev.matswuuu.beeswarm.tutorial.TutorialService;
+import dev.matswuuu.beeswarm.util.TutorialId;
 import gg.cristalix.enginex.element.layout.LayoutPriority;
 import gg.cristalix.enginex.element.layout.type.GridLayout;
 import gg.cristalix.enginex.math.V3;
@@ -15,7 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BadgeMenu extends BookScreen {
+public class BadgeMenu extends BookScreen implements TutorialMenu {
 
     List<List<Badge>> badges = new ArrayList<>();
     GridLayout layout;
@@ -41,6 +44,13 @@ public class BadgeMenu extends BookScreen {
 
             list.add(new Badge(badge));
         }
+
+        init();
+    }
+
+    @Override
+    public String getTutorialId() {
+        return TutorialId.BADGE;
     }
 
     @Override
@@ -56,14 +66,10 @@ public class BadgeMenu extends BookScreen {
     }
 
     @Override
-    protected void clearElements() {
-
-    }
-
-    @Override
     public void open() {
         this.key = bind.getKey();
         super.open();
+        tryOpenTutorial();
     }
 
 }

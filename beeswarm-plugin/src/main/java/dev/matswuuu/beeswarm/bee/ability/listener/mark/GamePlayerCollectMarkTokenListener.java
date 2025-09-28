@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.bee.ability.listener.mark;
 
-import dev.matswuuu.beeswarm.event.effect.EffectEndEvent;
+import dev.matswuuu.beeswarm.effect.EffectService;
 import dev.matswuuu.beeswarm.event.effect.EffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.hive.bee.ability.mark.Mark;
@@ -28,32 +28,33 @@ import java.util.UUID;
 public class GamePlayerCollectMarkTokenListener {
 
     Map<UUID, Map<Zone, Double>> active = new HashMap<>();
+    EffectService effectService;
 
     @GenericEventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent<Mark> event) {
-        var user = event.getGamePlayer();
+        var gamePlayer = event.getGamePlayer();
         var token = event.getToken();
         var loc = event.getFlowerBlock().getLocation();
         var duration = token.getDuration();
 
         var zone = Zone.builder()
                 .location(loc)
-                .whoCanView(user.getPlayer())
+                .whoCanView(gamePlayer.getPlayer())
                 .color(Palette.WHITE)
                 .size(4.5)
                 .onPlayerCollision((player, state, _) -> {
-                    if (!player.getUniqueId().equals(user.getId())) return;
+                    if (!player.getUniqueId().equals(gamePlayer.getId())) return;
 
                     if (state == CollisionState.JOIN) {
-                        new EffectStartEvent<>(user, token).callEvent();
+                        new EffectStartEvent<>(gamePlayer, token).callEvent();
                     } else {
-                        new EffectEndEvent<>(user, token).callEvent();
+                        effectService.removeEffect(gamePlayer, token.getContainer());
                     }
                 })
                 .build();
         Wada.get().getZoneManager().add(zone);
 
-        var uuid = user.getId();
+        var uuid = gamePlayer.getId();
         active.putIfAbsent(uuid, new HashMap<>());
         active.computeIfPresent(uuid, (_, v) -> {
             v.put(zone, System.currentTimeMillis() + duration * 1_000);

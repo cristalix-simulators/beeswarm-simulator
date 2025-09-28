@@ -1,13 +1,12 @@
 package dev.matswuuu.beeswarm.hive;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.StatName;
+import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeHiveHandler;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
-import dev.matswuuu.beeswarm.guide.GuideService;
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -29,7 +28,7 @@ public class PollenConversionService {
 
     BeeSwarmGamePlayerService playerService;
     BeeEntityController beeEntityController;
-    GuideService guideService;
+//    GuideService guideService;
 
     public void convert(User gamePlayer, Bee bee) {
         var pollen = CalculationUtil.calculate(
@@ -58,9 +57,9 @@ public class PollenConversionService {
 
         var honey = pollen * user.getStatMap().getValue(StatName.HONEY_PER_POLLEN);
 
-        if (user.getGuideState().getIndex() == 3) {
-            guideService.progress(user, 0, (int) honey);
-        }
+//        if (user.getGuideState().getIndex() == 3) {
+//            guideService.progress(user, 0, (int) honey);
+//        }
 
         new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
         playerService.addLeaderboardData(user, LeaderboardKey.TOTAL_HONEY, honey);

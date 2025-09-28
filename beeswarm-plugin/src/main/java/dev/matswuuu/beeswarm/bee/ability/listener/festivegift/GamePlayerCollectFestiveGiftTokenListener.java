@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.bee.ability.listener.festivegift;
 
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.hive.bee.ability.festivegift.FestiveGift;
-import dev.matswuuu.beeswarm.item.AbstractItem;
+import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;

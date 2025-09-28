@@ -1,0 +1,94 @@
+hive:
+  bee:
+    abilities:
+      buzz-bomb:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
+        name: buzz-bomb
+        type: POLLEN
+        duration: 7
+        sound: bomb
+        maxAmount: 10
+        buffs:
+          BOMB_POLLEN:
+            name: BOMB_POLLEN
+            type: percentage
+            value: 0.08
+        pollenAmount: 5
+        pollenBlocks: 9
+        color: ANY
+      red-bomb:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
+        name: red-bomb
+        type: POLLEN
+        duration: 7
+        sound: bomb
+        maxAmount: 10
+        buffs:
+          BOMB_POLLEN:
+            name: BOMB_POLLEN
+            type: percentage
+            value: 0.1
+        pollenAmount: 3
+        pollenBlocks: 9
+        color: RED
+      blue-bomb:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
+        name: blue-bomb
+        type: POLLEN
+        duration: 7
+        sound: bomb
+        maxAmount: 10
+        buffs:
+          BOMB_POLLEN:
+            name: BOMB_POLLEN
+            type: percentage
+            value: 0.1
+        pollenAmount: 3
+        pollenBlocks: 9
+        color: BLUE
+      buzz-bomb-plus:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
+        name: buzz-bomb-plus
+        type: POLLEN
+        duration: 7
+        sound: bomb
+        maxAmount: 10
+        buffs:
+          BOMB_POLLEN:
+            name: BOMB_POLLEN
+            type: percentage
+            value: 0.12
+        pollenAmount: 5
+        pollenBlocks: 25
+        color: ANY
+      red-bomb-plus:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
+        name: red-bomb-plus
+        type: POLLEN
+        duration: 7
+        sound: bomb
+        maxAmount: 10
+        buffs:
+          BOMB_POLLEN:
+            name: BOMB_POLLEN
+            type: percentage
+            value: 0.15
+        pollenAmount: 4
+        pollenBlocks: 25
+        color: RED
+      blue-bomb-plus:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
+        name: blue-bomb-plus
+        type: POLLEN
+        duration: 7
+        sound: bomb
+        maxAmount: 10
+        buffs:
+          BOMB_POLLEN:
+            name: BOMB_POLLEN
+            type: percentage
+            value: 0.15
+        pollenAmount: 4
+        pollenBlocks: 25
+        color: BLUE
+

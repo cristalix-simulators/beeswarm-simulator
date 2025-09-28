@@ -1,0 +1,228 @@
+{
+  "beeswarm": {
+    "item": {
+      "tooltip": {
+        "stats": "§7Характеристики",
+        "modifiers": "§7Модификаторы",
+        "passives": "§7Пассивные способности"
+      },
+      "modifier": {
+        "name": "%a - %s ур.",
+        "level": "Уровень §a%s",
+        "target-type": "Для §a%a",
+        "target-rarity": "Редкость §a%a",
+        "rarity": {
+          "COMMON": "обычный",
+          "UNCOMMON": "необычный",
+          "RARE": "редкий",
+          "EPIC": "эпический",
+          "LEGENDARY": "легендарный"
+        },
+        "type": {
+          "ALL": "всего",
+          "TOOL": "инструментов",
+          "SPRINKLER": "разбрызгивателей",
+          "HAT": "шлемов",
+          "BAG": "рюкзаков",
+          "BELT": "поясов",
+          "BOOTS": "ботинок"
+        }
+      },
+      "start-modifier": {
+        "localized-name": "Начальный осколок"
+      },
+      "starshard-red": {
+        "localized-name": "Красный звездный осколок"
+      },
+      "starshard-green": {
+        "localized-name": "Зеленый звездный осколок"
+      },
+      "starshard-blue": {
+        "localized-name": "Синий звездный осколок"
+      },
+      "starshard-yellow": {
+        "localized-name": "Желтый звездный осколок"
+      },
+      "starshard-cyan": {
+        "localized-name": "Голубой звездный осколок"
+      },
+      "starshard-orange": {
+        "localized-name": "Оранжевый звездный осколок"
+      },
+      "starshard-brown": {
+        "localized-name": "Коричневый звездный осколок"
+      },
+      "starshard-white": {
+        "localized-name": "Белый звездный осколок"
+      },
+      "moonveil-red": {
+        "localized-name": "Красная лунная вуаль"
+      },
+      "moonveil-green": {
+        "localized-name": "Зеленая лунная вуаль"
+      },
+      "moonveil-blue": {
+        "localized-name": "Синяя лунная вуаль"
+      },
+      "moonveil-yellow": {
+        "localized-name": "Желтая лунная вуаль"
+      },
+      "moonveil-cyan": {
+        "localized-name": "Голубая лунная вуаль"
+      },
+      "moonveil-orange": {
+        "localized-name": "Оранжевая лунная вуаль"
+      },
+      "moonveil-brown": {
+        "localized-name": "Коричневая лунная вуаль"
+      },
+      "moonveil-white": {
+        "localized-name": "Белая лунная вуаль"
+      },
+      "voidstone-red": {
+        "localized-name": "Красный камень пустоты"
+      },
+      "voidstone-green": {
+        "localized-name": "Зеленый камень пустоты"
+      },
+      "voidstone-blue": {
+        "localized-name": "Синий камень пустоты"
+      },
+      "voidstone-yellow": {
+        "localized-name": "Желтый камень пустоты"
+      },
+      "voidstone-cyan": {
+        "localized-name": "Голубой камень пустоты"
+      },
+      "voidstone-orange": {
+        "localized-name": "Оранжевый камень пустоты"
+      },
+      "voidstone-brown": {
+        "localized-name": "Коричневый камень пустоты"
+      },
+      "voidstone-white": {
+        "localized-name": "Белый камень пустоты"
+      },
+      "dawnspire-red": {
+        "localized-name": "Красный шпиль рассвета"
+      },
+      "dawnspire-green": {
+        "localized-name": "Зеленый шпиль рассвета"
+      },
+      "dawnspire-blue": {
+        "localized-name": "Синий шпиль рассвета"
+      },
+      "dawnspire-yellow": {
+        "localized-name": "Желтый шпиль рассвета"
+      },
+      "dawnspire-cyan": {
+        "localized-name": "Голубой шпиль рассвета"
+      },
+      "dawnspire-orange": {
+        "localized-name": "Оранжевый шпиль рассвета"
+      },
+      "dawnspire-brown": {
+        "localized-name": "Коричневый шпиль рассвета"
+      },
+      "dawnspire-white": {
+        "localized-name": "Белый шпиль рассвета"
+      },
+      "frostfang-red": {
+        "localized-name": "Красный ледяной клык"
+      },
+      "frostfang-green": {
+        "localized-name": "Зеленый ледяной клык"
+      },
+      "frostfang-blue": {
+        "localized-name": "Синий ледяной клык"
+      },
+      "frostfang-yellow": {
+        "localized-name": "Желтый ледяной клык"
+      },
+      "frostfang-cyan": {
+        "localized-name": "Голубой ледяной клык"
+      },
+      "frostfang-orange": {
+        "localized-name": "Оранжевый ледяной клык"
+      },
+      "frostfang-brown": {
+        "localized-name": "Коричневый ледяной клык"
+      },
+      "frostfang-white": {
+        "localized-name": "Белый ледяной клык"
+      },
+      "blazeglass-red": {
+        "localized-name": "Красное пламенное стекло"
+      },
+      "blazeglass-green": {
+        "localized-name": "Зеленое пламенное стекло"
+      },
+      "blazeglass-blue": {
+        "localized-name": "Синее пламенное стекло"
+      },
+      "blazeglass-yellow": {
+        "localized-name": "Желтое пламенное стекло"
+      },
+      "blazeglass-cyan": {
+        "localized-name": "Голубое пламенное стекло"
+      },
+      "blazeglass-orange": {
+        "localized-name": "Оранжевое пламенное стекло"
+      },
+      "blazeglass-brown": {
+        "localized-name": "Коричневое пламенное стекло"
+      },
+      "blazeglass-white": {
+        "localized-name": "Белое пламенное стекло"
+      },
+      "stormcore-red": {
+        "localized-name": "Красное сердце бури"
+      },
+      "stormcore-green": {
+        "localized-name": "Зеленое сердце бури"
+      },
+      "stormcore-blue": {
+        "localized-name": "Синее сердце бури"
+      },
+      "stormcore-yellow": {
+        "localized-name": "Желтое сердце бури"
+      },
+      "stormcore-cyan": {
+        "localized-name": "Голубое сердце бури"
+      },
+      "stormcore-orange": {
+        "localized-name": "Оранжевое сердце бури"
+      },
+      "stormcore-brown": {
+        "localized-name": "Коричневое сердце бури"
+      },
+      "stormcore-white": {
+        "localized-name": "Белое сердце бури"
+      },
+      "shadowgem-red": {
+        "localized-name": "Красный теневой самоцвет"
+      },
+      "shadowgem-green": {
+        "localized-name": "Зеленый теневой самоцвет"
+      },
+      "shadowgem-blue": {
+        "localized-name": "Синий теневой самоцвет"
+      },
+      "shadowgem-yellow": {
+        "localized-name": "Желтый теневой самоцвет"
+      },
+      "shadowgem-cyan": {
+        "localized-name": "Голубой теневой самоцвет"
+      },
+      "shadowgem-orange": {
+        "localized-name": "Оранжевый теневой самоцвет"
+      },
+      "shadowgem-brown": {
+        "localized-name": "Коричневый теневой самоцвет"
+      },
+      "shadowgem-white": {
+        "localized-name": "Белый теневой самоцвет"
+      }
+    }
+  }
+}

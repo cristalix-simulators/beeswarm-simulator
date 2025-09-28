@@ -19,7 +19,7 @@ public class StatNameCompleter {
 
     @CompleterHandler
     public List<String> complete() {
-        return List.copyOf(statService.getDefaultStatMap().keySet());
+        return List.copyOf(statService.getRegisteredStatMap().keySet());
     }
 
 }

@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.hive.slot.listener;
 
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
-import dev.matswuuu.beeswarm.guide.GuideService;
+//import dev.matswuuu.beeswarm.guide.GuideService;
 import dev.matswuuu.beeswarm.hive.slot.HiveSlotMenu;
 import dev.matswuuu.beeswarm.message.item.GamePlayerHiveSlotItemUseMessage;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -19,7 +19,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class GamePlayerHiveSlotItemUseMessageListener implements MessageListener<GamePlayerHiveSlotItemUseMessage> {
 
-    GuideService guideService;
+//    GuideService guideService;
     HiveSlotMenu hiveSlotMenu;
 
     @Override
@@ -40,8 +40,8 @@ public class GamePlayerHiveSlotItemUseMessageListener implements MessageListener
             return;
         }
 
-        if (gamePlayer.getGuideState().getIndex() == 1)
-            guideService.progress(gamePlayer, 0, 1);
+//        if (gamePlayer.getGuideState().getIndex() == 1)
+//            guideService.progress(gamePlayer, 0, 1);
 
         new UserUseSlotItemEvent<>(
                 gamePlayer,

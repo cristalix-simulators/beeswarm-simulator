@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.description.handler.item;
 
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.description.handler.JsonDescriptionHandler;
-import dev.matswuuu.beeswarm.item.eqipable.armor.ArmorItem;
-import dev.matswuuu.beeswarm.item.eqipable.tool.Tool;
+import dev.matswuuu.beeswarm.data.item.equipable.ArmorItem;
+import dev.matswuuu.beeswarm.data.item.equipable.Tool;
 import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import lombok.AccessLevel;
@@ -28,7 +28,7 @@ public class EquipmentItemJsonDescriptionHandler implements JsonDescriptionHandl
 
     @Override
     public List<String> getListDescription(JsonObject jsonObject) {
-        var buffs = StatUtil.fromJson(jsonObject.getAsJsonObject("buffs"));
+        var buffs = StatUtil.fromJson(jsonObject.get("buffs"));
         return statService.getCharacteristics(buffs, true);
     }
 

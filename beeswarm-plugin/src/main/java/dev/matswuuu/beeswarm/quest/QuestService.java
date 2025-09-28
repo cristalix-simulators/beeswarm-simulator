@@ -8,19 +8,15 @@ import dev.matswuuu.beeswarm.event.user.task.quest.UserEndQuestEvent;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserStartQuestEvent;
 import dev.matswuuu.beeswarm.quest.configuration.QuestConfiguration;
 import dev.matswuuu.beeswarm.quest.configuration.QuestGiver;
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.quest.payload.AddQuestPayload;
 import dev.matswuuu.beeswarm.quest.payload.RemoveQuestPayload;
-import dev.matswuuu.beeswarm.quest.payload.UpdateQuestPayload;
 import dev.matswuuu.beeswarm.quest.provider.QuestProvider;
 import dev.matswuuu.beeswarm.reward.RewardService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
-import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
-import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.message.MessageService;
-import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.color.palette.Palette;
 import gg.cristalix.wada.component.dialog.data.Dialog;
@@ -28,17 +24,12 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import lombok.val;
-import org.springframework.scheduling.annotation.Async;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
-import ru.cristalix.core.quest.Quest;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.TimeUnit;
 
 @Service
 @Slf4j

@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.quest.listener;
 
 import dev.matswuuu.beeswarm.event.user.task.quest.UserStartQuestEvent;
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import org.springframework.stereotype.Component;
 

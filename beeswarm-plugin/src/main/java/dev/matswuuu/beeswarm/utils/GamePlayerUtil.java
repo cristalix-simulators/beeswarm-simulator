@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.utils;
 
-import dev.matswuuu.beeswarm.StatName;
+import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.experimental.UtilityClass;

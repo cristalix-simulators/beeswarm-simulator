@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.service.json.JsonService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
 import java.util.Collection;
@@ -14,7 +15,7 @@ import java.util.List;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
+@RequiredArgsConstructor(onConstructor_ = @Lazy)
 public class DescriptionService {
 
     Collection<DescriptionHandler<?>> handlers;
@@ -23,7 +24,9 @@ public class DescriptionService {
     private DescriptionHandler<?> getHandler(Object key) {
         String jsonKey = null;
         if (key instanceof String string) {
-            jsonKey = jsonService.getJsonClass(string).getName();
+            var clazz = jsonService.getJsonClass(string);
+            if (clazz == null) return new EmptyDescriptionHandler();
+            jsonKey = clazz.getName();
         }
 
         for (var handler : handlers) {

@@ -22,6 +22,7 @@ public class NumberTextFormatter {
 
     private static final String REGEX = "num\\((.*?)\\)";
     private static final Pattern PATTERN = Pattern.compile(REGEX);
+    private static final DecimalFormat DECIMAL_FORMAT = new DecimalFormat("#,###");
 
     public boolean keyDown;
 
@@ -67,13 +68,17 @@ public class NumberTextFormatter {
     }
 
     public TextFormatter numberFormatter(Text text) {
-        return numberFormatter(text, new DecimalFormat("#,###"));
+        return numberFormatter(text, DECIMAL_FORMAT);
+    }
+
+    public Text newText(String text, DecimalFormat decimalFormat) {
+        val textElement = new Text(text);
+        textElement.addFormatter(NumberTextFormatter.numberFormatter(textElement, decimalFormat));
+        return textElement;
     }
 
     public Text newText(String text) {
-        val textElement = new Text(text);
-        textElement.addFormatter(NumberTextFormatter.numberFormatter(textElement));
-        return textElement;
+        return newText(text, DECIMAL_FORMAT);
     }
 
     public Text newText() {

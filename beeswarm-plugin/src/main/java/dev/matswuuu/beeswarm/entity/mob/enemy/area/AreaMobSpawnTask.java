@@ -5,24 +5,28 @@ import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobDieEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobSpawnEvent;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
+import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-@Scheduler(period = 20)
+import java.util.concurrent.TimeUnit;
+
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class AreaMobSpawnTask extends BukkitRunnable {
+public class AreaMobSpawnTask {
 
     GamePlayerService gamePlayerService;
     EnemyMobService enemyMobService;
 
-    @Override
+    @BukkitSync
+    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void run() {
         for (var user : gamePlayerService.<User>getOnlineGamePlayers()) {
             var player = user.getPlayer();

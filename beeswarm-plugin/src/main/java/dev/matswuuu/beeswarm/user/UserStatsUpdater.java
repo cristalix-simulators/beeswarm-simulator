@@ -3,20 +3,18 @@ package dev.matswuuu.beeswarm.user;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.StatName;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
-import dev.matswuuu.sprukkit.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Statistic;
-import org.bukkit.event.Listener;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -47,6 +45,7 @@ public class UserStatsUpdater {
         new UserCompleteTaskEvent(user, QuestRequirement.LOG_IN, 1).callEvent();
     }
 
+    @BukkitSync
     @Scheduled(fixedRate = 500)
     public void run() {
         for (var user : gamePlayerService.<User>getOnlineGamePlayers()) {

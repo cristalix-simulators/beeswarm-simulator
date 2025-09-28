@@ -25,7 +25,6 @@ include("beeswarm-service")
 include("beeswarm-queue")
 
 include("beeswarm-mod-common")
-include("beeswarm-mod")
 include("beeswarm-mod-mob")
 include("beeswarm-mod-ui")
 

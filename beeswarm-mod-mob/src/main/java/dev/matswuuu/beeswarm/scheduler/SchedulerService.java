@@ -22,28 +22,10 @@ import java.util.concurrent.TimeUnit;
 public class SchedulerService implements Manager {
 
     Collection<Loop> loops = new HashSet<>();
-    // Используем свой шедулер, т.к. вариант с ивентом/шедулером из клиентапи
-    // напрямую зависит от фпс
-//    ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
-    ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
 
     @Override
     public void initialize() {
-//        Enginex.registerEvent(GameLoop.class, event -> {
-//            try {
-//                val current = System.currentTimeMillis();
-//
-//                for (val loop : loops) {
-//                    if (current - loop.last >= loop.every) {
-//                        loop.runnable.run();
-//                        loop.last = current;
-//                    }
-//                }
-//            } catch (Exception e) {
-//                LoggingService.error("Error while executing async task {}", e);
-//            }
-//        });
-        scheduler.scheduleAtFixedRate(() -> {
+        Enginex.registerEvent(GameLoop.class, event -> {
             try {
                 val current = System.currentTimeMillis();
 
@@ -56,12 +38,7 @@ public class SchedulerService implements Manager {
             } catch (Exception e) {
                 LoggingService.error("Error while executing async task {}", e);
             }
-        }, 0, 1, TimeUnit.MILLISECONDS);
-    }
-
-    @Override
-    public void disable() {
-        scheduler.shutdownNow();
+        });
     }
 
     public Loop registerRunnable(long time, TimeUnit timeUnit, Runnable runnable) {

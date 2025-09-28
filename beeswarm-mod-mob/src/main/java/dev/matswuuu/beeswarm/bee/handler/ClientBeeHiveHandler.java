@@ -23,8 +23,9 @@ public class ClientBeeHiveHandler extends BeeHiveHandler {
 
     @Override
     public V3 getHiveSlotPosition(int beeIndex) {
-        val v3 = hiveSlotService.getHiveSlot(beeIndex);
-        return new V3(v3.getX(), v3.getY(), v3.getZ());
+        val hiveSlot = hiveSlotService.getHiveSlot(beeIndex);
+        val pos = hiveSlot.getMid();
+        return new V3(pos.getX(), pos.getY(), pos.getZ());
     }
 
     @Override

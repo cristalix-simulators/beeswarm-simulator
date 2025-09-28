@@ -1,36 +1,36 @@
 item:
   special:
     jellyBeans:
-      class: dev.matswuuu.beeswarm.item.special.jellybeans.JellyBeans
       list:
-        - name: jellybeans
+        - type: jelly-beans
+          name: jellybeans
           beansAmount: 6
-          beans:
-            - name: red-bean
-              buffs:
-                RED_POLLEN: 0.25
-            - name: blue-bean
-              buffs:
-                BLUE_POLLEN: 0.25
-            - name: white-bean
-              buffs:
-                WHITE_POLLEN: 0.25
-            - name: green-bean
-              buffs:
-                CRITICAL_CHANCE: 0.03
-            - name: black-bean
-              buffs:
-                BOMB_POLLEN: 0.25
-            - name: teal-bean
-              buffs:
-                TOOL_POLLEN: 0.25
-            - name: yellow-bean
-              buffs:
-                INSTANT_CONVERSION: 0.1
-          sharingBonusBean:
-            name: "sharing-bonus-bean"
-            buffs:
-              CONVERT_RATE: 1
-              WHITE_POLLEN: 0.1
-              RED_POLLEN: 0.1
-              BLUE_POLLEN: 0.1
+#          beans:
+#            - name: red-bean
+#              buffs:
+#                RED_POLLEN: 0.25
+#            - name: blue-bean
+#              buffs:
+#                BLUE_POLLEN: 0.25
+#            - name: white-bean
+#              buffs:
+#                WHITE_POLLEN: 0.25
+#            - name: green-bean
+#              buffs:
+#                CRITICAL_CHANCE: 0.03
+#            - name: black-bean
+#              buffs:
+#                BOMB_POLLEN: 0.25
+#            - name: teal-bean
+#              buffs:
+#                TOOL_POLLEN: 0.25
+#            - name: yellow-bean
+#              buffs:
+#                INSTANT_CONVERSION: 0.1
+#          sharingBonusBean:
+#            name: "sharing-bonus-bean"
+#            buffs:
+#              CONVERT_RATE: 1
+#              WHITE_POLLEN: 0.1
+#              RED_POLLEN: 0.1
+#              BLUE_POLLEN: 0.1

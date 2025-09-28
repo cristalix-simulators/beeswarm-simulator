@@ -3,18 +3,19 @@ package dev.matswuuu.beeswarm.hive.slot;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.data.bee.BeeData;
-import dev.matswuuu.beeswarm.data.bee.BeeRarity;
-import dev.matswuuu.beeswarm.data.bee.BeeTypeData;
-import dev.matswuuu.beeswarm.data.item.ItemData;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeData;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeTypeData;
+import dev.matswuuu.beeswarm.data.item.AbstractItem;
+import dev.matswuuu.beeswarm.data.item.inventoriable.Inventoriable;
 import dev.matswuuu.beeswarm.element.ConfirmationModal;
 import dev.matswuuu.beeswarm.glossary.GlossaryService;
 import dev.matswuuu.beeswarm.hive.slot.modal.BeeFeedModal;
 import dev.matswuuu.beeswarm.hive.slot.modal.JellyModal;
-import dev.matswuuu.beeswarm.util.BeeUtil;
-import dev.matswuuu.beeswarm.util.NumberFormatter;
-import dev.matswuuu.beeswarm.util.NumberTextFormatter;
-import dev.matswuuu.beeswarm.util.SkullUtil;
+import dev.matswuuu.beeswarm.tutorial.TutorialHintElement;
+import dev.matswuuu.beeswarm.tutorial.TutorialMenu;
+import dev.matswuuu.beeswarm.tutorial.TutorialSequence;
+import dev.matswuuu.beeswarm.util.*;
 import dev.matswuuu.sprukkit.mod.addons.particle.SphereParticleZone;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
@@ -22,7 +23,6 @@ import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
 import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.item.Items;
-import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.animation.Animation;
 import gg.cristalix.enginex.animation.easing.EasingFunc;
 import gg.cristalix.enginex.animation.simple.SimpleAnimation;
@@ -42,6 +42,7 @@ import gg.cristalix.enginex.event.HoverEvent;
 import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import gg.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import gg.cristalix.enginex.event.tick.PreRenderEvent;
+import gg.cristalix.enginex.manager.InteractionManager;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 import gg.cristalix.i18n.I18n;
@@ -62,7 +63,7 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class HiveSlotMenu extends GuiScreenResize<HorizontalLayout> {
+public class HiveSlotMenu extends GuiScreenResize<HorizontalLayout> implements TutorialMenu {
 
     private static final Map<BeeRarity, Integer> PARTICLE_MAP = new EnumMap<>(BeeRarity.class);
     private static final Map<BeeRarity, Color[]> COLOR_MAP = new EnumMap<>(BeeRarity.class);
@@ -75,7 +76,8 @@ public class HiveSlotMenu extends GuiScreenResize<HorizontalLayout> {
     @Getter
     final BeeFeedModal feedModal = new BeeFeedModal(this);
     final JellyModal jellyModal = new JellyModal(this);
-    final ConfirmationModal confirmationModal = new ConfirmationModal(this);
+    final ConfirmationModal eggModal = new ConfirmationModal(this);
+    final TutorialSequence tutorialSequence = new TutorialSequence(getTutorialId());
 
     Text emptyText;
     HorizontalScrollView<HorizontalLayout> itemScroll;
@@ -109,10 +111,10 @@ public class HiveSlotMenu extends GuiScreenResize<HorizontalLayout> {
         setModalAlpha(0.62);
         setOpenAnimation(true);
         setCloseAnimation(true);
-
         addModal(feedModal);
         addModal(jellyModal);
-        addModal(confirmationModal);
+        addModal(eggModal);
+        init();
     }
 
     private static int getParticles(BeeRarity beeRarity) {
@@ -135,6 +137,30 @@ public class HiveSlotMenu extends GuiScreenResize<HorizontalLayout> {
         val current = BeeUtil.getAmount(level, gifted, value, percent, giftedPercent);
         val next = BeeUtil.getAmount(level + 1, gifted, value, percent, giftedPercent);
         return String.format("§7num(%s) §r\uE430 §anum(%s)", current, next);
+    }
+
+    @Override
+    public String getTutorialId() {
+        return TutorialId.BEE;
+    }
+
+    @Override
+    public TutorialSequence getTutorialSequence() {
+        return tutorialSequence;
+    }
+
+    @Override
+    public void open() {
+        super.open();
+        if (tryOpenTutorial()) {
+            tutorialSequence.next();
+        }
+    }
+
+    @Override
+    public boolean mouseClick(InteractionManager interactionManager, int mouse) {
+        onMouseClick();
+        return super.mouseClick(interactionManager, mouse);
     }
 
     private Container setupItemRender() {
@@ -327,7 +353,7 @@ public class HiveSlotMenu extends GuiScreenResize<HorizontalLayout> {
                 .addChild(emptyText, itemScroll);
     }
 
-    private void setItems(List<ItemData> items, double scrollProgress) {
+    private <T extends AbstractItem & Inventoriable> void setItems(List<T> items, double scrollProgress) {
         emptyText.setEnabled(items.isEmpty());
         itemScroll.clearChildren();
         for (val item : items) {
@@ -337,7 +363,7 @@ public class HiveSlotMenu extends GuiScreenResize<HorizontalLayout> {
                 val amount = item.getAmount();
                 switch (item.getCategory()) {
                     case EGG:
-                        confirmationModal.open(I18N.BEESWARM_HIVE_SLOT_MENU_EGG_MODAL, () -> {
+                        eggModal.open(I18N.BEESWARM_HIVE_SLOT_MENU_EGG_MODAL, () -> {
                             ModTransferManager.get().send(
                                     MessageChannel.HIVE_SLOT_ITEM_USE, beeIndex, itemName, 1L);
                         });
@@ -356,10 +382,11 @@ public class HiveSlotMenu extends GuiScreenResize<HorizontalLayout> {
         itemScroll.setScrollProgress(scrollProgress);
     }
 
-    public void update(int beeIndex,
-                       BeeData beeData,
-                       BeeTypeData beeTypeData,
-                       List<ItemData> items) {
+    @SuppressWarnings("unchecked")
+    public <T extends AbstractItem & Inventoriable> void update(int beeIndex,
+                                                                BeeData beeData,
+                                                                BeeTypeData beeTypeData,
+                                                                List<?> items) {
         this.beeIndex = beeIndex;
         this.beeData = beeData;
         this.beeTypeData = beeTypeData;
@@ -368,13 +395,21 @@ public class HiveSlotMenu extends GuiScreenResize<HorizontalLayout> {
 
         val beeInfoLayout = setupBeeInfo();
         val itemScroll = setupItemScroll();
+        val itemScrollTutorial = new TutorialHintElement(itemScroll)
+                .setText(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_HINT_ITEM_SCROLL)
+                .setTextOriginAndAlign(Relative.TOP, Relative.BOTTOM);
+        val beeInfoTutorial = new TutorialHintElement(beeInfoLayout)
+                .setText(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_HINT_STATS)
+                .setTextOriginAndAlign(Relative.LEFT, Relative.RIGHT);
+        tutorialSequence.addHint(itemScrollTutorial, beeInfoTutorial);
+
         val rightBlock = new VerticalLayout()
                 .setSpacing(14)
-                .addChild(beeInfoLayout, itemScroll);
+                .addChild(beeInfoTutorial, itemScrollTutorial);
         val leftBlock = setupItemRender()
                 .setSizeY(rightBlock.getSize().getY());
 
-        setItems(items, scrollProgress);
+        setItems((List<T>) items, scrollProgress);
         getRootElement()
                 .clearChildren()
                 .addChild(leftBlock, rightBlock);

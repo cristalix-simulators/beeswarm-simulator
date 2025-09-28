@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.shop.configurer;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.event.user.shop.UserPreOpenShopEvent;
+import dev.matswuuu.beeswarm.shop.ShopMenu;
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
 import dev.matswuuu.beeswarm.shop.configuration.vending.VendingShop;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
@@ -20,6 +20,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class VendingShopConfigurer<T extends Shop<?> & VendingShop> implements ShopConfigurer<T> {
 
+    ShopMenu shopMenu;
     GameWorldService gameWorldService;
     Wada wada;
 
@@ -37,12 +38,13 @@ public class VendingShopConfigurer<T extends Shop<?> & VendingShop> implements S
                 .fillColor(Palette.YELLOW_LIGHT.alpha(0.15))
                 .location(location)
                 .size(shop.getVector())
-                .yaw(shop.getYaw())
                 .label(I18N.BEESWARM_SHOP_SMALL_VENDING_OPEN)
                 .labelOffset(new V3(0, 8, 0))
-                .onPlayerInteract((player, _, _) ->
-                        new UserPreOpenShopEvent<>(GamePlayerUtil.getGamePlayer(player), shop).callEvent()
-                )
+                .alignYawToPlayer(true)
+                .onPlayerInteract((player, _, _) -> {
+                    var gamePlayer = GamePlayerUtil.getGamePlayer(player);
+                    shopMenu.open(gamePlayer, shop);
+                })
                 .build();
         wada.getStructureManager().add(structure);
     }

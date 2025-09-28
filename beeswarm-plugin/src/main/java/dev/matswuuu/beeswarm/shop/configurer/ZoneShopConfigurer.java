@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.shop.configurer;
 
-import dev.matswuuu.beeswarm.event.user.shop.UserPreOpenShopEvent;
+import dev.matswuuu.beeswarm.shop.ShopMenu;
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
 import dev.matswuuu.beeswarm.shop.configuration.zone.ZoneShop;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
@@ -19,6 +19,7 @@ import org.springframework.stereotype.Component;
 public class ZoneShopConfigurer<T extends Shop<?> & ZoneShop>
         implements ShopConfigurer<T> {
 
+    ShopMenu shopMenu;
     GameWorldService gameWorldService;
     Wada wada;
 
@@ -40,7 +41,7 @@ public class ZoneShopConfigurer<T extends Shop<?> & ZoneShop>
                 .onPlayerCollision((player, state, _) -> {
                     if (state != CollisionState.JOIN) return;
                     var gamePlayer = GamePlayerUtil.getGamePlayer(player);
-                    new UserPreOpenShopEvent<>(gamePlayer, shop).callEvent();
+                    shopMenu.open(gamePlayer, shop);
                 })
                 .build();
         wada.getZoneManager().add(zone);

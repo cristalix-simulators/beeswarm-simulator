@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.amulet;
 
+import dev.matswuuu.beeswarm.ald.settings.SettingsServiceImpl;
 import dev.matswuuu.beeswarm.event.EntityDieEvent;
 import dev.matswuuu.beeswarm.event.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.settings.Settings;
-import dev.matswuuu.beeswarm.settings.SettingsServiceImpl;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -22,7 +22,7 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class AmuletService implements Manager {
 
-    Map<String, Amulet> amulets = new LinkedHashMap<>();
+    Map<String, AmuletEntity> amulets = new LinkedHashMap<>();
     SettingsServiceImpl settingsService;
 
     @NonFinal
@@ -78,7 +78,7 @@ public class AmuletService implements Manager {
         }
     }
 
-    public void updateAmulet(Amulet amulet) {
+    public void updateAmulet(AmuletEntity amulet) {
         val old = amulets.put(amulet.getType(), amulet);
         if (old != null) {
             new EntityDieEvent<>(old).call();

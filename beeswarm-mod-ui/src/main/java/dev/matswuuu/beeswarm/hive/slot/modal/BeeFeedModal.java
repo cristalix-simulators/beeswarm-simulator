@@ -2,9 +2,13 @@ package dev.matswuuu.beeswarm.hive.slot.modal;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.data.bee.BeeData;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeData;
 import dev.matswuuu.beeswarm.hive.slot.HiveSlotMenu;
 import dev.matswuuu.beeswarm.hive.slot.payload.BeeFeedModalLoadPayload;
+import dev.matswuuu.beeswarm.tutorial.TutorialHintElement;
+import dev.matswuuu.beeswarm.tutorial.TutorialModal;
+import dev.matswuuu.beeswarm.tutorial.TutorialSequence;
+import dev.matswuuu.beeswarm.tutorial.TutorialService;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.beeswarm.util.VipUtil;
@@ -13,7 +17,6 @@ import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
-import gg.cristalix.enginex.animation.Animation;
 import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import gg.cristalix.enginex.event.element.InputTextUpdateEvent;
 import gg.cristalix.enginex.color.palette.ButtonColor;
@@ -25,7 +28,6 @@ import gg.cristalix.i18n.I18n;
 import java.text.DecimalFormat;
 
 import gg.cristalix.enginex.element.button.MaterialButton;
-import gg.cristalix.enginex.element.screen.type.GuiModal;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.input.Input;
@@ -33,9 +35,12 @@ import gg.cristalix.enginex.element.input.Input;
 @Accessors(chain = true)
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class BeeFeedModal extends GuiModal {
+public class BeeFeedModal extends TutorialModal {
 
+    private static final String HINT_ID = "bee-feed-modal";
     private static final DecimalFormat FORMAT = new DecimalFormat("#,###.##");
+
+    TutorialSequence tutorialSequence = new TutorialSequence(HINT_ID);
 
     VerticalLayout rootElement;
 
@@ -47,32 +52,45 @@ public class BeeFeedModal extends GuiModal {
     long selected = 1;
 
     public BeeFeedModal(HiveSlotMenu menu) {
+        this.rootElement = new VerticalLayout()
+                .setInset(14)
+                .setSpacing(14)
+                .setColor(Palette.GREY_DARK_62)
+                .setOriginAndAlign(Relative.CENTER);
+
+        addChild(rootElement);
         setCloseOnEsc(true);
         setOpenAnimation(0.26, (element, progress) ->
                 rootElement.setScale(menu.getScaleModal() * (0.5 + 0.5 * progress)));
         setCloseAnimation(0.26, (element, progress) ->
                 rootElement.setScale(menu.getScaleModal() * (1 - 0.5 * progress)));
+        init();
+    }
+
+    @Override
+    public TutorialSequence getTutorialSequence() {
+        return tutorialSequence;
     }
 
     private String getAmountSelected() {
-        return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_AMOUNT_SELECTED, selected);
+        return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_FEED_AMOUNT_SELECTED, selected);
     }
 
     private String getBondPerTreat() {
-        return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BOND_PER_TREAT, treatBond);
+        return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_FEED_BOND_PER_TREAT, treatBond);
     }
 
     private String getLevelUp() {
         val level = BeeUtil.BOND_PER_LEVEL.floorEntry(beeData.getBond() + treatBond * selected).getValue();
         val up = VipUtil.get(vip, level - beeData.getLevel());
-        return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BEE_LEVEL_UP, up);
+        return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_FEED_BEE_LEVEL_UP, up);
     }
 
     private String getBondUp() {
         val bond = beeData.getBond();
         val beeBond = VipUtil.get(vip, bond);
         val up = VipUtil.get(vip, bond + treatBond * selected);
-        return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BEE_BOND_UP, beeBond, up);
+        return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_FEED_BEE_BOND_UP, beeBond, up);
     }
 
     private String getGiftedChance() {
@@ -84,7 +102,7 @@ public class BeeFeedModal extends GuiModal {
         }
 
         val formattedChance = VipUtil.get(vip, FORMAT.format(chance) + "%");
-        return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BEE_GIFTED_CHANCE, formattedChance);
+        return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_FEED_BEE_GIFTED_CHANCE, formattedChance);
     }
 
     private void update(VerticalLayout textLayout) {
@@ -106,7 +124,7 @@ public class BeeFeedModal extends GuiModal {
 
         for (val text : vip) {
             val textElement = NumberTextFormatter.newText(text);
-            VipUtil.setVipTooltip(textElement);
+            if (!this.vip) VipUtil.setVipTooltip(textElement);
             textLayout.addChild(textElement);
         }
     }
@@ -122,24 +140,30 @@ public class BeeFeedModal extends GuiModal {
         this.giftedRequired = payload.getGiftedRequired();
         this.selected = 1;
 
-        clearChildren();
-
         val textLayout = new VerticalLayout()
                 .setSpacing(8);
+        val textTutorial = new TutorialHintElement(textLayout)
+                .setText(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_FEED_HINT_TEXT)
+                .setTextOriginAndAlign(Relative.RIGHT, Relative.LEFT);
+        tutorialSequence.addHint(textTutorial);
 
-        val input = new Input()
-                .setPlaceholder(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_AMOUNT_INPUT)
+        val amountInput = new Input()
+                .setPlaceholder(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_FEED_AMOUNT_INPUT)
                 .setFilter(Input.NUMBERS_FILTER)
                 .setSize(new V3(344, 34));
+        val amountTutorial = new TutorialHintElement(amountInput)
+                .setText(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_FEED_HINT_AMOUNT)
+                .setTextOriginAndAlign(Relative.LEFT, Relative.RIGHT);
+        tutorialSequence.addHint(amountTutorial);
 
         val total = payload.getTotalItem();
-        input.registerEvent(InputTextUpdateEvent.class, event -> {
+        amountInput.registerEvent(InputTextUpdateEvent.class, event -> {
             val text = event.getText();
             if (text.startsWith("0")) event.setText("1");
 
             selected = Math.max(1, text.isEmpty() ? 1 : Long.parseLong(text));
             if (selected > total) {
-                input.playFailAnimation();
+                amountInput.playFailAnimation();
                 selected = total;
                 event.setText(String.valueOf(selected));
             }
@@ -147,20 +171,20 @@ public class BeeFeedModal extends GuiModal {
             update(textLayout);
         });
 
-        input.setText(String.valueOf(1));
+        amountInput.setText(String.valueOf(1));
 
         val layout = new VerticalLayout()
                 .setSpacing(14)
-                .addChild(textLayout, input);
+                .addChild(textTutorial, amountTutorial);
 
-        val confirmButton = new MaterialButton(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_CONFIRM)
+        val confirmButton = new MaterialButton(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_FEED_CONFIRM)
                 .setButtonColor(ButtonColor.GREEN);
         confirmButton.registerEvent(ButtonLeftActionEvent.class, event -> {
             close();
             ModTransferManager.get().send(
                     MessageChannel.HIVE_SLOT_ITEM_USE, payload.getBeeIndex(), payload.getItemName(), selected);
         });
-        val backButton = new MaterialButton(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_BEE_LEVEL_UP_BACK)
+        val backButton = new MaterialButton(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_FEED_BACK)
                 .setButtonColor(ButtonColor.RED);
         backButton.registerEvent(ButtonLeftActionEvent.class, event -> close());
 
@@ -168,19 +192,21 @@ public class BeeFeedModal extends GuiModal {
         confirmButton.setSize(buttonSize);
         backButton.setSize(buttonSize);
 
+        val confirmTutorial = new TutorialHintElement(confirmButton)
+                .setText(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_FEED_HINT_BUTTON)
+                .setTextOriginAndAlign(Relative.TOP, Relative.BOTTOM);
+        tutorialSequence.addHint(confirmTutorial);
+
         val buttonLayout = new HorizontalLayout()
                 .setSpacing(14)
-                .addChild(confirmButton, backButton);
+                .addChild(confirmTutorial, backButton);
 
-        rootElement = new VerticalLayout()
-                .setInset(14)
-                .setSpacing(14)
-                .setSize(layout.getSize())
-                .setColor(Palette.GREY_DARK_62)
-                .setOriginAndAlign(Relative.CENTER)
-                .addChild(layout, buttonLayout);
+        rootElement.clearChildren();
+        rootElement.addChild(layout, buttonLayout);
 
-        addChild(rootElement);
+        if (!TutorialService.get().hasRead(HINT_ID)) {
+            tutorialSequence.next();
+        }
 
         update(textLayout);
         open();

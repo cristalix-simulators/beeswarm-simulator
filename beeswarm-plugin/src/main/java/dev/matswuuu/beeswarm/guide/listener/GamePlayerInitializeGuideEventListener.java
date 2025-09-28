@@ -1,7 +1,9 @@
 package dev.matswuuu.beeswarm.guide.listener;
 
-import dev.matswuuu.beeswarm.guide.GuideService;
+import dev.matswuuu.beeswarm.guide.BeeSwarmGuideService;
+import dev.matswuuu.beeswarm.guide.Guide;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.guide.GuideService;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import lombok.AccessLevel;
@@ -16,18 +18,15 @@ public class GamePlayerInitializeGuideEventListener
         implements BukkitEventListener<GamePlayerInitializeEvent<User>> {
 
     GuideService guideService;
+    BeeSwarmGuideService beeSwarmGuideService;
 
     @Override
     public void onEvent(GamePlayerInitializeEvent<User> event) {
         var gamePlayer = event.getGamePlayer();
-        var stageIndex = gamePlayer.getGuideState().getIndex();
-        if (stageIndex != -1) {
-            guideService.start(gamePlayer, stageIndex);
-        } else {
-            var player = gamePlayer.getPlayer();
-            var defaultNPC = guideService.getDefaultNPC();
-            defaultNPC.addWhoCanView(player);
-            defaultNPC.send(player);
+        if (guideService.isAvailable(gamePlayer, Guide.INTRODUCTION)) {
+            guideService.startStage(gamePlayer, Guide.INTRODUCTION);
+        } else if (guideService.hasSkippedGuide(gamePlayer)) {
+            beeSwarmGuideService.showDefault(gamePlayer.getPlayer());
         }
     }
 

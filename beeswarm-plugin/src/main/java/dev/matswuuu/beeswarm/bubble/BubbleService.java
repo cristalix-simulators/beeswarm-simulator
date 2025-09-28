@@ -1,27 +1,22 @@
 package dev.matswuuu.beeswarm.bubble;
 
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.StatName;
+import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.bubble.configuration.BubbleConfiguration;
 import dev.matswuuu.beeswarm.bubble.payload.SpawnBubblesPayload;
-import dev.matswuuu.beeswarm.effect.container.StackableEffectContainer;
-import dev.matswuuu.beeswarm.event.effect.EffectStartEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.flame.Flame;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.PatchUtil;
-import dev.matswuuu.beeswarm.utils.SoundUtil;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.message.MessageService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
-import org.bukkit.Sound;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 

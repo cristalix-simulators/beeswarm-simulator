@@ -1,9 +1,0 @@
-item:
-  craftable:
-    usable:
-      glitter:
-        class: dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.glitter.Glitter
-        list:
-          - name: glitter
-            duration: 600
-            percent: 1

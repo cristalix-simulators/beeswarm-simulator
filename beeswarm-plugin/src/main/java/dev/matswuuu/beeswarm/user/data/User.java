@@ -1,21 +1,23 @@
 package dev.matswuuu.beeswarm.user.data;
 
-import dev.matswuuu.beeswarm.StatName;
+import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.amulet.data.AmuletMap;
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.battlepass.configuration.BattlePassConfiguration;
 import dev.matswuuu.beeswarm.bee.data.BeeList;
 import dev.matswuuu.beeswarm.celebration.data.CelebrationData;
-import dev.matswuuu.beeswarm.data.item.equipable.Equipment;
+import dev.matswuuu.beeswarm.data.PassiveAbility;
+import dev.matswuuu.beeswarm.data.item.equipable.EquipmentKey;
 import dev.matswuuu.beeswarm.effect.EffectMap;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
+import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.perk.Perk;
 import dev.matswuuu.beeswarm.quest.data.QuestMap;
 import dev.matswuuu.beeswarm.stat.data.StatMap;
-import dev.matswuuu.beeswarm.structure.blender.BlenderItem;
+import dev.matswuuu.beeswarm.data.structure.blender.BlenderItem;
 import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.guide.GuideState;
 import dev.matswuuu.guide.player.GuidePlayer;
@@ -30,6 +32,8 @@ import org.springframework.data.annotation.Transient;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.*;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 @Document("${MONGO_COLLECTION}")
 @Setter
@@ -37,7 +41,7 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class User extends GamePlayer implements Cooldownable, GuidePlayer {
 
-    Map<Equipment, EquipableItem> equipment = new EnumMap<>(Equipment.class);
+    Map<EquipmentKey, String> equipment = new EnumMap<>(EquipmentKey.class);
     Map<String, AbstractItem> items = new HashMap<>();
     BeeList bees = new BeeList();
     AmuletMap amulets = new AmuletMap();
@@ -69,9 +73,13 @@ public class User extends GamePlayer implements Cooldownable, GuidePlayer {
     @Transient
     Map<String, Integer> fakeBalance = new HashMap<>();
 
-
+    // Cache
     @Transient
     Field currentField;
+    @Transient
+    FlowerBlock currentBlock;
+    @Transient
+    Set<PassiveAbility> passiveAbilities = EnumSet.noneOf(PassiveAbility.class);
 
     public User(UUID id) {
         super(id);
@@ -81,6 +89,16 @@ public class User extends GamePlayer implements Cooldownable, GuidePlayer {
     @Override
     public String getUniqueId() {
         return id.toString();
+    }
+
+    @Override
+    public GuideState getGuideState() {
+        return guideState;
+    }
+
+    @Override
+    public void setGuideState(GuideState guideState) {
+        this.guideState = guideState;
     }
 
     public boolean isVip() {
@@ -106,13 +124,35 @@ public class User extends GamePlayer implements Cooldownable, GuidePlayer {
                 (statMap.getValue(StatName.CAPACITY_MULTIPLIER) + fieldMultiplier);
     }
 
-    @Override
-    public GuideState getGuideState() {
-        return guideState;
+    public Map<String, AbstractItem> getItems(Predicate<AbstractItem> filter) {
+        return items.values().stream()
+                .filter(filter)
+                .collect(Collectors.toMap(AbstractItem::getName, item -> item));
     }
 
-    @Override
-    public void setGuideState(GuideState guideState) {
-        this.guideState = guideState;
+    public EquipableItem getEquipment(EquipmentKey part) {
+        var itemName = equipment.get(part);
+        if (itemName == null) return null;
+        return (EquipableItem) items.get(itemName);
     }
+
+    public EquipableItem setEquipment(EquipmentKey part, EquipableItem item) {
+        var previous = equipment.put(part, item.getName());
+        if (previous == null) return null;
+
+        var previousItem = (EquipableItem) items.get(previous);
+        passiveAbilities.removeAll(previousItem.getPassiveAbilities());
+        passiveAbilities.addAll(item.getPassiveAbilities());
+
+        return previousItem;
+    }
+
+    public boolean hasPassiveAbility(PassiveAbility ability) {
+        return passiveAbilities.contains(ability);
+    }
+
+    public boolean isLimitReached(String key, int limit) {
+        return limitedItemsPurchased.getOrDefault(key, 0L) == limit;
+    }
+
 }

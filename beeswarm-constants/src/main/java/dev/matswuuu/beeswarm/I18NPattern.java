@@ -10,6 +10,15 @@ public class I18NPattern {
     public final String ITEM_TYPE_TITLE_PATTERN = "beeswarm.item.type.%s.title";
     public final String ITEM_TYPE_DESCRIPTION_PATTERN = "beeswarm.item.type.%s.description";
 
+    public final String MODIFIER_TYPE = "beeswarm.item.modifier.type.%s";
+    public final String MODIFIER_RARITY = "beeswarm.item.modifier.rarity.%s";
+
+    public final String AMULET_LEVEL_LOCALIZED_NAME = "beeswarm.amulet.%s.level-localized-name";
+    public final String AMULET_TYPE_LOCALIZED_NAME = "beeswarm.amulet.type.%s";
+
+    public final String PASSIVE_NAME = "beeswarm.passive.%s.localized-name";
+    public final String PASSIVE_DESCRIPTION = "beeswarm.passive.%s.description";
+
     public final String BEE_ICON_TEXTURE_PATTERN = "%s_icon";
     public final String BEE_ITEM_TEXTURE_PATTERN = "https://storage.c7x.dev/matswuuu/beeswarm/v2.0.2/textures/entity/bee/%s_bee.png";
     public final String BEE_LOCALIZED_NAME_PATTERN = "beeswarm.bee.type.%s.localized-name";
@@ -63,9 +72,6 @@ public class I18NPattern {
     public final String INVENTORY_ITEM_CATEGORY_PATTERN = "beeswarm.element.screen.inventory.category.%s";
     public final String INVENTORY_CONTROL_PATTERN = "beeswarm.element.screen.inventory.control.%s";
 
-    public final String AMULET_LEVEL_LOCALIZED_NAME = "beeswarm.amulet.%s.level-localized-name";
-    public final String AMULET_TYPE_LOCALIZED_NAME = "beeswarm.amulet.type.%s";
-
     public final String BATTLE_PASS_PERIOD = "beeswarm.battle-pass.period.%s";
     public final String BATTLE_PASS_TEMPLATE_PATTERN = "beeswarm.quest.requirement.%s.battle-pass";
 
@@ -73,6 +79,5 @@ public class I18NPattern {
     public final String ADVICE_PATTERN = "beeswarm.notification.advice.%s";
 
     public final String GLOSSARY_MARK_TOOLTIP_PATTERN = "beeswarm.element.screen.glossary.%s.tooltip";
-    public final String GLOSSARY_BEE_PASSIVE_PATTERN = "beeswarm.element.screen.glossary.bee.passive.%s";
 
 }

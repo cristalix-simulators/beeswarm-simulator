@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.battlepass.configuration.BattlePassConfiguration;
 import dev.matswuuu.beeswarm.battlepass.data.BattlePassMissionData;
 import dev.matswuuu.beeswarm.battlepass.data.BattlePassMissionPeriodData;
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.reward.RewardService;
 import dev.matswuuu.beeswarm.reward.configuration.P13nReward;
 import dev.matswuuu.beeswarm.reward.configuration.Reward;

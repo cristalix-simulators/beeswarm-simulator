@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.command.other;
 
-import dev.matswuuu.beeswarm.item.eqipable.sprinkler.SprinklerService;
+import dev.matswuuu.beeswarm.item.sprinkler.SprinklerService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.command.annotations.Command;
 import dev.matswuuu.sprukkit.command.annotations.CommandHandler;

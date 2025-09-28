@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.event.challenge.ant.AntChallengeRoundStartEvent;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeConfiguration;
 import dev.matswuuu.beeswarm.structure.antaccessor.PlayerAntChallengeData;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -48,11 +49,12 @@ public class AntChallengeService {
         ModTransferManager.get().send(MessageChannel.ANT_CHALLENGE_START, user, duration);
     }
 
-    public void endChallenge(User user) {
-        var data = active.remove(user.getId());
-        if (data != null) {
-            new AntChallengeEndEvent(user, data).callEvent();
-            ModTransferManager.get().send(MessageChannel.ANT_CHALLENGE_END, user);
+    public void endChallenge(UUID playerId) {
+        var data = active.remove(playerId);
+        var gamePlayer = GamePlayerUtil.getGamePlayer(playerId);
+        if (data != null && gamePlayer != null) {
+            new AntChallengeEndEvent(gamePlayer, data).callEvent();
+            ModTransferManager.get().send(MessageChannel.ANT_CHALLENGE_END, gamePlayer);
         }
     }
 

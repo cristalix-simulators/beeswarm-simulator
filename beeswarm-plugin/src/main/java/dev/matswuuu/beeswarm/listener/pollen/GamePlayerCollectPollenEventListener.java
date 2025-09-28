@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.listener.pollen;
 
-import dev.matswuuu.beeswarm.event.user.pollen.GamePlayerCollectPollenEvent;
+import dev.matswuuu.beeswarm.event.user.pollen.PlayerCollectPollenEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
@@ -20,7 +20,7 @@ public class GamePlayerCollectPollenEventListener {
     BeeSwarmGamePlayerService playerService;
 
     @GenericEventHandler(priority = EventPriority.MONITOR)
-    public void onEvent(GamePlayerCollectPollenEvent event) {
+    public void onEvent(PlayerCollectPollenEvent event) {
         var gamePlayer = event.getGamePlayer();
         var pollen = event.getPollen();
         var fieldName = event.getField().getName();

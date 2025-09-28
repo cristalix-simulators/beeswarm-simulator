@@ -1,0 +1,43 @@
+package dev.matswuuu.beeswarm.ald.field;
+
+import dev.matswuuu.beeswarm.MessageChannel;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
+import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+
+import java.util.Collection;
+
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class FieldLoadMessageListener implements MessageListener<Field> {
+
+    FieldService fieldService;
+
+    @Override
+    public Class<Field> getObjectType() {
+        return Field.class;
+    }
+
+    @Override
+    public String getChannel() {
+        return MessageChannel.FIELDS_LOAD;
+    }
+
+    @Override
+    public boolean isCollectionListener() {
+        return true;
+    }
+
+    @Override
+    public void onCollectionReceived(ByteBufHandlerService context, Collection<Field> object) {
+        for (val field : object)
+            fieldService.addField(field);
+    }
+
+}

@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.structure.blender;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.data.structure.blender.BlenderRecipe;
 import dev.matswuuu.beeswarm.structure.Structure;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -15,10 +16,10 @@ import java.util.concurrent.TimeUnit;
 @Getter
 public class Blender extends Structure {
 
-    List<CraftingItem> items;
+    List<BlenderRecipe> items;
 
     @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
-    public Blender(Location location, List<CraftingItem> items) {
+    public Blender(Location location, List<BlenderRecipe> items) {
         super("blender",
                 "blender",
                 I18N.BEESWARM_STRUCTURE_ANSWER_OPEN,

@@ -1,19 +1,16 @@
 package dev.matswuuu.beeswarm.hive.slot;
 
-import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.data.bee.BeeColor;
-import dev.matswuuu.beeswarm.data.bee.BeeData;
-import dev.matswuuu.beeswarm.data.bee.BeeRarity;
-import dev.matswuuu.beeswarm.data.bee.BeeTypeData;
-import dev.matswuuu.beeswarm.data.item.ItemData;
-import dev.matswuuu.beeswarm.description.DescriptionService;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeColor;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeData;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeTypeData;
+import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.hive.slot.payload.HiveSlotMenuOpenPayload;
-import dev.matswuuu.beeswarm.item.InventoryItem;
-import dev.matswuuu.beeswarm.item.base.egg.Egg;
-import dev.matswuuu.beeswarm.item.base.egg.certain.CertainEgg;
-import dev.matswuuu.beeswarm.item.base.jelly.Jelly;
-import dev.matswuuu.beeswarm.item.base.treat.Treat;
+import dev.matswuuu.beeswarm.data.item.egg.Egg;
+import dev.matswuuu.beeswarm.data.item.egg.CertainEgg;
+import dev.matswuuu.beeswarm.data.item.jelly.Jelly;
+import dev.matswuuu.beeswarm.data.item.treat.Treat;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.message.MessageService;
 import lombok.AccessLevel;
@@ -30,7 +27,6 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class HiveSlotMenu {
 
-    DescriptionService descriptionService;
     MessageService messageService;
 
     private static final Set<Class<?>> EMPTY_ITEM_CLASSES = Set.of(
@@ -72,19 +68,10 @@ public class HiveSlotMenu {
 
         var classes = bee == null ? EMPTY_ITEM_CLASSES : ITEM_CLASSES;
 
-        var items = new ArrayList<ItemData>();
+        var items = new ArrayList<AbstractItem>();
         for (var item : playerItems) {
             if (classes.stream().noneMatch(className -> className.isAssignableFrom(item.getClass()))) continue;
-
-            var itemName = item.getName();
-            var itemData = ItemData.builder()
-                    .name(itemName)
-                    .description(String.format(I18NPattern.ITEM_DESCRIPTION_PATTERN, itemName))
-                    .characteristics(descriptionService.getListJsonDescription(itemName))
-                    .amount(item.getAmount())
-                    .category(((InventoryItem) item).getCategory())
-                    .build();
-            items.add(itemData);
+            items.add(item);
         }
 
         var payload = new HiveSlotMenuOpenPayload(beeIndex, beeData, beeTypeData, items);

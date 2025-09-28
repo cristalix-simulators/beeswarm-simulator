@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.amulet.data;
 
+import dev.matswuuu.beeswarm.data.amulet.Amulet;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -15,6 +16,7 @@ public class AmuletMap {
     private static final int MAX_SIZE = 50;
 
     SequencedMap<String, Amulet> current = new LinkedHashMap<>();
+    Map<String, Amulet> stash = new HashMap<>();
     List<Amulet> last = new ArrayList<>();
 
     public void addLastAmulet(Amulet amulet) {
@@ -38,8 +40,8 @@ public class AmuletMap {
         return current.containsKey(key);
     }
 
-    public Collection<Amulet> values() {
-        return current.values();
+    public List<Amulet> values() {
+        return List.copyOf(current.sequencedValues());
     }
 
 }

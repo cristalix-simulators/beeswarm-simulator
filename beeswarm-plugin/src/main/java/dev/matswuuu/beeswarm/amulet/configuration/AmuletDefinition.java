@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.amulet.configuration;
 
-import dev.matswuuu.beeswarm.utils.Range;
+import dev.matswuuu.beeswarm.utils.number.IntRange;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AccessLevel;
 import lombok.Builder;
@@ -23,7 +23,7 @@ public class AmuletDefinition {
     @NotBlank
     String name;
     List<Buff> buffs;
-    Range stardustAmount;
+    IntRange stardustAmount;
     int buffsAmount;
     List<Map<String, Long>> upgradeItems;
 

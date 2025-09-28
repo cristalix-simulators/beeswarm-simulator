@@ -2,16 +2,14 @@ package dev.matswuuu.beeswarm.shop;
 
 import com.google.gson.reflect.TypeToken;
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.event.user.shop.UserPreOpenShopEvent;
-import dev.matswuuu.beeswarm.item.AbstractItem;
-import dev.matswuuu.beeswarm.item.EquipableItem;
+import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
 import dev.matswuuu.beeswarm.item.ItemService;
-import dev.matswuuu.beeswarm.item.eqipable.sprinkler.Sprinkler;
-import dev.matswuuu.beeswarm.item.eqipable.tool.Tool;
+import dev.matswuuu.beeswarm.item.sprinkler.Sprinkler;
+import dev.matswuuu.beeswarm.data.item.equipable.Tool;
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
-import dev.matswuuu.beeswarm.shop.configuration.product.Product;
+import dev.matswuuu.beeswarm.data.shop.ShopProduct;
 import dev.matswuuu.beeswarm.stat.StatService;
-import dev.matswuuu.beeswarm.user.data.Equipment;
+import dev.matswuuu.beeswarm.data.item.equipable.EquipmentKey;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
@@ -45,21 +43,13 @@ public class LargeShopManager {
         return shop.getItems().size() != 1;
     }
 
-    @GenericEventHandler
-    public void onUserPreOpenShop(UserPreOpenShopEvent<Shop<?>> event) {
-        var user = event.getGamePlayer();
-        var shop = event.getShop();
-        ModTransferManager.get().send(
-                MessageChannel.LARGE_SHOP_PRE_OPEN, user, shop.getName());
-    }
-
     @MessageHandler(MessageChannel.LARGE_SHOP_REQUEST_PREVIEW)
     public void onRequestPreview(@Sender Player player, String shopName) {
-        var shop = shopService.getShop(shopName, Shop.class);
+        var shop = shopService.getShop(shopName);
         if (!isLarge(shop)) return;
 
         var args = new ArrayList<>();
-        var products = (List<Product>) shop.getItems();
+        var products = (List<ShopProduct>) shop.getItems();
 
         args.add(shopName);
         for (var item : products) {
@@ -67,10 +57,10 @@ public class LargeShopManager {
             var json = itemService.getJson(itemName);
             var itemClass = itemService.getItemClass(itemName);
 
-            Equipment part = null;
-            if (itemClass == Tool.class) part = Equipment.TOOL;
-            else if (itemClass == Sprinkler.class) part = Equipment.SPRINKLER;
-            else if (json.has("part")) part = Equipment.valueOf(json.get("part").getAsString());
+            EquipmentKey part = null;
+            if (itemClass == Tool.class) part = EquipmentKey.TOOL;
+            else if (itemClass == Sprinkler.class) part = EquipmentKey.SPRINKLER;
+            else if (json.has("part")) part = EquipmentKey.valueOf(json.get("part").getAsString());
 
             Collections.addAll(args,
                     itemName,
@@ -84,13 +74,12 @@ public class LargeShopManager {
 
     @MessageHandler(MessageChannel.LARGE_SHOP_REQUEST_UPDATE)
     public void onRequestUpdate(@Sender User user, String shopName) {
-        var shop = shopService.getShop(shopName, Shop.class);
+        var shop = shopService.getShop(shopName);
         if (!isLarge(shop)) return;
 
         var equipment = user.getEquipment();
         var equippedItems = equipment.values().stream()
-                .map(AbstractItem::getName)
-                .filter(name -> shop.getItem(name) != null)
+                .filter(name -> shop.getProduct(name) != null)
                 .toList();
 
         ModTransferManager.get().send(
@@ -104,11 +93,11 @@ public class LargeShopManager {
         Map<String, Float> buffs = json.has("buffs") ?
                 GlobalSerializers.fromJson(json.get("buffs"),
                         new TypeToken<Map<String, Float>>(){}.getType()) : Map.of();
-        var itemData = shopService.getShop(shopName, Shop.class).getItem(itemName);
+        var itemData = shopService.getShop(shopName).getProduct(itemName);
         var userItems = user.getItems();
         var userLimitedItems = user.getLimitedItemsPurchased();
         var alreadyEquipped = user.getEquipment().values().stream()
-                        .anyMatch(item -> item.getName().equals(itemName));
+                        .anyMatch(item -> item.equals(itemName));
 
         ModTransferManager.get().send(MessageChannel.LARGE_SHOP_OPEN_FULL, user,
             shopName,
@@ -126,7 +115,7 @@ public class LargeShopManager {
     public void onRequestUpdateItem(@Sender User user, String shopName, String itemName) {
         var userItems = user.getItems();
         var userLimitedItems = user.getLimitedItemsPurchased();
-        var itemData = shopService.getShop(shopName, Shop.class).getItem(itemName);
+        var itemData = shopService.getShop(shopName).getProduct(itemName);
 
         ModTransferManager.get().send(MessageChannel.SHOP_UPDATE_ITEM, user,
                 shopName,

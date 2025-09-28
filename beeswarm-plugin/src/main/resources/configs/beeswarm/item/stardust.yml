@@ -1,9 +1,7 @@
 item:
   base:
     other:
-      type: stardust
       list:
-        - name: "stardust"
+        - type: stardust
+          name: "stardust"
           experience: 1
-
-# stats * 5 * level

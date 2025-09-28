@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.quest.provider.requirement;
 
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.User;
 import org.springframework.stereotype.Component;
 

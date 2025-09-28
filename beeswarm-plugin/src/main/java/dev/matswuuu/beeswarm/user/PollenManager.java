@@ -1,13 +1,12 @@
 package dev.matswuuu.beeswarm.user;
 
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.StatName;
-import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
-import dev.matswuuu.beeswarm.event.user.pollen.GamePlayerCollectPollenEvent;
+import dev.matswuuu.beeswarm.data.stat.StatName;
+import dev.matswuuu.beeswarm.data.effect.container.FieldEffectContainer;
+import dev.matswuuu.beeswarm.event.user.pollen.PlayerCollectPollenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.field.flower.InfinitiveFlowerBlock;
-import dev.matswuuu.beeswarm.guide.GuideService;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
@@ -20,7 +19,6 @@ import net.minecraft.server.v1_12_R1.MinecraftServer;
 import org.bukkit.Location;
 import org.springframework.stereotype.Service;
 
-import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -33,7 +31,7 @@ public class PollenManager {
 
     BeeSwarmGamePlayerService playerService;
     FieldService fieldService;
-    GuideService guideService;
+//    GuideService guideService;
 
     public void collectPollen(User user, Location location, double collected) {
         var flowerBlock = fieldService.getFlowerBlock(location);
@@ -54,15 +52,15 @@ public class PollenManager {
             return;
         }
 
-        var flowerColor = flowerBlock.getColor();
-        var statMap = user.getStatMap();
-        var colorPollen = "%s_POLLEN".formatted(flowerColor);
-        var fieldBoost = 1 + user.getEffects().entrySet(FieldEffectContainer.class).stream()
-                .filter(c -> ((FieldEffectContainer) c.getValue()).getField().equals(field.getName()))
-                .mapToDouble(c -> ((FieldEffectContainer) c.getValue()).getFieldBuffs().get(StatName.POLLEN))
-                .sum();
-
         MinecraftServer.SERVER.postToMainThread(() -> {
+            var flowerColor = flowerBlock.getColor();
+            var statMap = user.getStatMap();
+            var colorPollen = "%s_POLLEN".formatted(flowerColor);
+            var fieldBoost = 1 + user.getEffects().entrySet(FieldEffectContainer.class).stream()
+                    .filter(c -> ((FieldEffectContainer) c.getValue()).getField().equals(field.getName()))
+                    .mapToDouble(c -> ((FieldEffectContainer) c.getValue()).getFieldBuffs().get(StatName.POLLEN).getValue())
+                    .sum();
+
             flowerBlock.decrease(1);
 
             var pollen = CalculationUtil.calculate(
@@ -83,7 +81,7 @@ public class PollenManager {
                 return;
             }
 
-            var event = new GamePlayerCollectPollenEvent(user, flowerBlock, field, pollen);
+            var event = new PlayerCollectPollenEvent(user, flowerBlock, field, pollen);
             event.callEvent();
             if (event.isCancelled()) return;
 
@@ -135,9 +133,9 @@ public class PollenManager {
                     crit
             );
 
-            if (user.getGuideState().getIndex() == 2) {
-                guideService.progress(user, 0, (int) notConvertedPollen);
-            }
+//            if (user.getGuideState().getIndex() == 2) {
+//                guideService.progress(user, 0, (int) notConvertedPollen);
+//            }
         });
     }
 

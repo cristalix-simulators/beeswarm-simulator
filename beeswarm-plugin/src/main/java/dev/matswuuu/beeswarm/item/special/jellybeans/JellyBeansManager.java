@@ -48,47 +48,47 @@ public class JellyBeansManager {
             var bean = RandomUtil.getRandomElement(beans);
             var name = bean.getName();
             var location = field.getRandomFlowerBlock().getBlock().getLocation();
-            var beanEffect = BeanEffect.builder()
-                    .name(name)
-                    .buffs(bean.getBuffs())
-                    .ownerUuid(user.getId())
-                    .location(location)
-                    .build();
-            beanEffect.getAvailablePlayers().add(user.getId());
+//            var beanEffect = BeanEffect.builder()
+//                    .name(name)
+//                    .buffs(bean.getBuffs())
+//                    .ownerUuid(user.getId())
+//                    .location(location)
+//                    .build();
+//            beanEffect.getAvailablePlayers().add(user.getId());
 
-            ModTransferManager.get().send(MessageChannel.ITEM_JELLYBEANS_TOKEN_SPAWN, user,
-                    name,
-                    beanEffect.getId(),
-                    location.getX(),
-                    location.getY(),
-                    location.getZ(),
-                    beanEffect.getExpireAfter(),
-                    Set.of()
-            );
+//            ModTransferManager.get().send(MessageChannel.ITEM_JELLYBEANS_TOKEN_SPAWN, user,
+//                    name,
+//                    beanEffect.getId(),
+//                    location.getX(),
+//                    location.getY(),
+//                    location.getZ(),
+//                    beanEffect.getExpireAfter(),
+//                    Set.of()
+//            );
 
-            new TokenSpawnEvent<>(beanEffect).callEvent();
+//            new TokenSpawnEvent<>(beanEffect).callEvent();
         }
     }
 
     @GenericEventHandler
     public void onUserCollectsToken(UserCollectTokenEvent<BeanEffect> event) {
-        var user = event.getGamePlayer();
-        var token = event.getToken();
-        var player = user.getPlayer();
-
-        var ownerUuid = token.getOwnerUuid();
-        var ownerPlayer = Bukkit.getPlayer(ownerUuid);
-        if (ownerPlayer.isOnline() && !ownerPlayer.equals(player)) {
-            var ownerUser = GamePlayerUtil.getGamePlayer(ownerUuid);
-
-            var beanEffect = BeanEffect.builder()
-                    .name(bonusBean.getName())
-                    .buffs(bonusBean.getBuffs())
-                    .build();
-            new EffectStartEvent<>(ownerUser, beanEffect).callEvent();
-        }
-
-        new EffectStartEvent<>(user, token).callEvent();
+//        var user = event.getGamePlayer();
+//        var token = event.getToken();
+//        var player = user.getPlayer();
+//
+//        var ownerUuid = token.getOwnerUuid();
+//        var ownerPlayer = Bukkit.getPlayer(ownerUuid);
+//        if (ownerPlayer.isOnline() && !ownerPlayer.equals(player)) {
+//            var ownerUser = GamePlayerUtil.getGamePlayer(ownerUuid);
+//
+//            var beanEffect = BeanEffect.builder()
+//                    .name(bonusBean.getName())
+//                    .buffs(bonusBean.getBuffs())
+//                    .build();
+//            new EffectStartEvent<>(ownerUser, beanEffect).callEvent();
+//        }
+//
+//        new EffectStartEvent<>(user, token).callEvent();
     }
 
 }

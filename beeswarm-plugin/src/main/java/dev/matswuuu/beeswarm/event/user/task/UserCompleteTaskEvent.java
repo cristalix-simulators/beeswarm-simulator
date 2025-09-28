@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.event.user.task;
 
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerEvent;
 import lombok.AccessLevel;

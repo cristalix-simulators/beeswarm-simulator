@@ -24,6 +24,7 @@ import org.bukkit.entity.Player;
 import org.springframework.cache.CacheManager;
 import org.springframework.stereotype.Component;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -54,6 +55,7 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
     private Data getData(UUID playerId, int beeIndex) {
         var id = "bee-token-%s".formatted(beeIndex);
         var cache = cacheManager.getCache(playerId.toString());
+        assert cache != null;
         var data = cache.get(id, Data.class);
 
         if (data == null) {
@@ -100,7 +102,6 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
                 .collect(Collectors.toList());
         var playerVec = new Vec3D(playerLocation.getX(), playerLocation.getY() + player.getEyeHeight(), playerLocation.getZ());
 
-
         var passableBlocks = area.stream()
                 .filter(location -> {
                     var nmsWorld = WorldUtil.getNMSWorld(location.getWorld());
@@ -108,6 +109,7 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
                     var result = nmsWorld.rayTrace(playerVec, v2, false, true, false);
                     return result == null;
                 })
+                .sorted(Comparator.comparingDouble(Location::getY))
                 .collect(Collectors.toList());
         data.setPassableBlocks(passableBlocks);
         data.setFlowerBlocks(flowerBlocks);

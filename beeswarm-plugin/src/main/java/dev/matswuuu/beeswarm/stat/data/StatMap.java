@@ -1,5 +1,7 @@
 package dev.matswuuu.beeswarm.stat.data;
 
+import dev.matswuuu.beeswarm.data.stat.CountableStat;
+import dev.matswuuu.beeswarm.data.stat.Stat;
 import lombok.AccessLevel;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
@@ -29,7 +31,7 @@ public class StatMap {
 
     public Stat get(String key) {
         var value = dirty.get(key);
-        return value == null ? new CountableStat("", 0, 0) : value;
+        return value == null ? new CountableStat(key, 0) : value;
     }
 
     public float getValue(String key) {
@@ -48,6 +50,10 @@ public class StatMap {
 
     public Collection<Map.Entry<String, Stat>> entrySet() {
         return dirty.entrySet();
+    }
+
+    public Map<String, Stat> get() {
+        return dirty;
     }
 
 }

@@ -1,6 +1,6 @@
 item:
   special:
     gumdrops:
-      class: dev.matswuuu.beeswarm.item.special.goo.Gumdrops
       list:
-        - name: gumdrops
+        - type: gumdrops
+          name: gumdrops

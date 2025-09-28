@@ -15,13 +15,12 @@ public class MessageChannel {
 
     public final String OVERLAY_TOP_BAR_UPDATE = "bss:update_overlay";
 
-    public final String ITEM_ADD = "bss:add_item";
-    public final String ITEMS_ADD = "bss:add_items";
-    public final String ITEM_UPDATE = "bss:update_item";
-    public final String ITEM_REMOVE = "bss:remove_item";
-    public final String ITEM_EQUIPMENT_UPDATE = "bss:item-equipment";
+    public final String INVENTORY_OPEN = "bss:inv-open";
+    public final String OPEN_ITEM_MODIFICATION_SELECTION_MENU = "bss:o-i-m-s-m";
+    public final String REQUEST_OPEN_ITEM_MODIFICATION_MENU = "bss:r-o-i-m-m";
+    public final String OPEN_ITEM_MODIFICATION_MENU = "bss:o-i-m-m";
+    public final String SET_ITEM_MODIFIER = "bss:set-item-mdf";
     public final String ITEM_GUMDROP_SPAWN = "bss:gumdrop-spawn";
-    public final String ITEM_JELLYBEANS_TOKEN_SPAWN = "bss:jellybeans-token";
     public final String PLACE_SPRINKLER = "bss:add_sprinkler";
     public final String DESTROY_SPRINKLER = "bss:remove_sprinkler";
 
@@ -35,7 +34,6 @@ public class MessageChannel {
     public final String QUEST_REMOVE = "bss:quest-remove";
     public final String QUEST_UPDATE = "bss:quest-update";
 
-    public final String STATS_LOAD = "bss:stats-load";
     public final String STATS_REQUEST = "bss:stats-request";
     public final String STATS_RECEIVE = "bss:stats-receive";
 
@@ -63,9 +61,8 @@ public class MessageChannel {
     public final String GLOSSARY_LOAD_REQUEST = "bss:g-load-req";
     public final String GLOSSARY_LOAD = "bss:g-load";
 
-    public final String AMULET_CONFIRMATION_SCREEN_OPEN = "bss:amulet-conf-open";
-    public final String NEW_AMULET_CONFIRM = "bss:amulet-confirm";
-    public final String NEW_AMULET_DECLINE = "bss:amulet-decline";
+    public final String AMULET_CHANGE = "bss:amulet-change";
+    public final String AMULET_STASH_MENU_OPEN = "bss:amulet-st-oo";
     public final String AMULET_EQUIP = "bss:amulet-equip";
     public final String AMULET_HISTORY_SCREEN_OPEN = "bss:amulet-history";
     public final String AMULET_RESTORE = "bss:amulet-restore";
@@ -74,8 +71,11 @@ public class MessageChannel {
     public final String AMULET_UPGRADE = "bss:amulet-upgrade";
 
     public final String SHOP_BUY = "bss:shop-buy";
+    public final String MULTIPLE_SHOP_OPEN = "bss:m-s-o";
+    public final String SINGLE_SHOP_OPEN = "bss:s-s-o";
+    public final String TICKET_SHOP_OPEN = "bss:t-s-o";
+
     public final String SHOP_UPDATE_ITEM = "bss:shop-update-item";
-    public final String LARGE_SHOP_PRE_OPEN = "bss:lshop-pre-open";
     public final String LARGE_SHOP_REQUEST_UPDATE = "bss:lshop-req-upd";
     public final String LARGE_SHOP_UPDATE = "bss:lshop-upd";
     public final String LARGE_SHOP_REQUEST_PREVIEW = "bss:lshop-req-prev";
@@ -83,12 +83,6 @@ public class MessageChannel {
     public final String LARGE_SHOP_REQUEST_FULL = "bss:lshop-req-full";
     public final String LARGE_SHOP_OPEN_FULL = "bss:lshop-open-full";
     public final String LARGE_SHOP_REQUEST_UPDATE_ITEM = "bss:lshop-req-upd-i";
-    public final String SMALL_SHOP_PRE_OPEN = "bss:sshop-pre-open";
-    public final String SMALL_SHOP_REQUEST_LOAD = "bss:sshop-req-load";
-    public final String SMALL_SHOP_LOAD = "bss:sshop-load";
-    public final String SMALL_SHOP_REQUEST_UPDATE_ITEM = "bss:sshop-req-upd";
-    public final String TICKET_SHOP_LOAD = "bss:tshop-load";
-    public final String TICKET_SHOP_UPDATE_ITEM = "bss:tshop-upd";
 
     public final String MOB_DAMAGE = "bss:mob-damage";
     public final String MOB_INFO_UPDATE = "bss:mob-info-update";
@@ -115,12 +109,10 @@ public class MessageChannel {
 
     public final String SPROUT_SPAWN = "bss:sprout-spawn";
     public final String SPROUT_REMOVE = "bss:sprout-remove";
-    public final String SPROUT_REWARDS_PREVIEW_OPEN = "bss:sprout-r-load";
     public final String SPROUT_INFORMATION_UPDATE = "bss:sprout-info-upd";
 
-    public final String REWARD_SCREEN_OPEN = "bss:reward-screen";
-    public final String PLAYER_DATA_UPDATE = "bss:player-data-load";
-    public final String PLAYER_BINDS_UPDATE = "bss:player-binds-upd";
+    public final String REWARD_MENU_OPEN = "bss:reward-screen";
+    public final String POSSIBLE_REWARD_MENU_OPEN = "bss:p-r-m-p";
 
     public final String SETTINGS_SYNC = "bss:settings-sync";
     public final String CHAT_MERGE = "bss:chat-merge";

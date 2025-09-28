@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.effect;
 
-import dev.matswuuu.beeswarm.effect.container.EffectContainer;
+import dev.matswuuu.beeswarm.data.effect.container.EffectContainer;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -19,12 +19,12 @@ import java.util.stream.Collectors;
 public class EffectMap {
 
     @Transient
-    Map<String, Set<EffectContainer>> dirtyEffects = new ConcurrentHashMap<>();
-    Map<String, Set<EffectContainer>> effects;
+    Map<String, Map<UUID, EffectContainer>> dirtyEffects = new HashMap<>();
+    Map<String, Map<UUID, EffectContainer>> effects;
 
     @PersistenceCreator
-    public EffectMap(Map<String, Set<EffectContainer>> effects) {
-        this.effects = Collections.synchronizedMap(effects);
+    public EffectMap(Map<String, Map<UUID, EffectContainer>> effects) {
+        this.effects = effects;
         dirtyEffects.putAll(effects);
     }
 
@@ -44,28 +44,30 @@ public class EffectMap {
         return effects.containsKey(key);
     }
 
-    public void put(String effectId, EffectContainer value) {
-        dirtyEffects.computeIfAbsent(effectId, _ -> new HashSet<>()).add(value);
-        if (value.isShouldBeSaved()) {
-            effects.computeIfAbsent(effectId, _ -> new HashSet<>()).add(value);
+    public void put(EffectContainer effectContainer) {
+        var effectId = effectContainer.getEffectId();
+        dirtyEffects.computeIfAbsent(effectId, _ -> new HashMap<>()).put(effectContainer.getId(), effectContainer);
+        if (effectContainer.isShouldBeSaved()) {
+            effects.computeIfAbsent(effectId, _ -> new HashMap<>()).put(effectContainer.getId(), effectContainer);;
         }
     }
 
-    public Set<EffectContainer> get(String effectId) {
-        return dirtyEffects.get(effectId);
+    @NotNull
+    public Collection<EffectContainer> get(String effectId) {
+        return dirtyEffects.getOrDefault(effectId, new HashMap<>()).values();
     }
 
-    public void remove(EffectContainer container) {
-        var effectId = container.getEffectId();
+    public void remove(EffectContainer effectContainer) {
+        var effectId = effectContainer.getEffectId();
 
         if (effects.containsKey(effectId)) {
             var set = effects.get(effectId);
-            set.remove(container);
+            set.remove(effectContainer.getId());
             if (set.isEmpty()) effects.remove(effectId);
         }
 
         var set = dirtyEffects.get(effectId);
-        set.remove(container);
+        set.remove(effectContainer.getId());
         if (set.isEmpty()) dirtyEffects.remove(effectId);
     }
 
@@ -76,15 +78,15 @@ public class EffectMap {
 
     @NotNull
     public Collection<EffectContainer> values() {
-        return Set.copyOf(dirtyEffects.values()).stream()
-                .flatMap(Collection::stream)
+        return dirtyEffects.values().stream()
+                .flatMap(map -> map.values().stream())
                 .toList();
     }
 
     @NotNull
     public Set<Map.Entry<String, EffectContainer>> entrySet() {
-        return Set.copyOf(dirtyEffects.entrySet()).stream()
-                .flatMap(e -> e.getValue().stream()
+        return dirtyEffects.entrySet().stream()
+                .flatMap(e -> e.getValue().values().stream()
                         .map(v -> Map.entry(e.getKey(), v)))
                 .collect(Collectors.toSet());
     }

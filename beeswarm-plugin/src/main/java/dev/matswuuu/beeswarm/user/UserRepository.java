@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.user;
 
-import dev.matswuuu.beeswarm.item.AbstractItem;
+import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;

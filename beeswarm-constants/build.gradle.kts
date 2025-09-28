@@ -4,8 +4,14 @@ java {
 }
 
 tasks {
+    compileJava {
+        options.compilerArgs.apply {
+            add("-parameters")
+        }
+    }
+
     jar {
-        from(configurations.getByName("runtimeClasspath").map {
+        from(configurations.runtimeClasspath.get().map {
             if (it.isDirectory) it else zipTree(it)
         })
 

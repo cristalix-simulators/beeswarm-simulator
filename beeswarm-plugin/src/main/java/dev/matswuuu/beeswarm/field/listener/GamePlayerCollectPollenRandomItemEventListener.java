@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.field.listener;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.event.user.pollen.GamePlayerCollectPollenEvent;
+import dev.matswuuu.beeswarm.event.user.pollen.PlayerCollectPollenEvent;
 import dev.matswuuu.beeswarm.reward.RewardService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.service.cooldown.CooldownService;
@@ -24,7 +24,7 @@ public class GamePlayerCollectPollenRandomItemEventListener {
     RewardService rewardService;
 
     @GenericEventHandler(priority = EventPriority.MONITOR)
-    public void onEvent(GamePlayerCollectPollenEvent event) {
+    public void onEvent(PlayerCollectPollenEvent event) {
         var gamePlayer = event.getGamePlayer();
         cooldownService.cacheExecute(gamePlayer, ID, () -> {
             var rewards = event.getField().getItemDrop();

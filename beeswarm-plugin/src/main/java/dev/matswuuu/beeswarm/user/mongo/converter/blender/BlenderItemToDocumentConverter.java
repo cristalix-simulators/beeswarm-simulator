@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.user.mongo.converter.blender;
 
-import dev.matswuuu.beeswarm.structure.blender.BlenderItem;
+import dev.matswuuu.beeswarm.data.structure.blender.BlenderItem;
 import org.bson.Document;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.data.convert.WritingConverter;

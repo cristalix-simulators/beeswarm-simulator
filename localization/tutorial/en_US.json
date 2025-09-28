@@ -1,6 +1,7 @@
 {
   "beeswarm": {
     "tutorial": {
+      "info-tooltip": "Нажмите, чтобы узнать подробности",
       "section": {
         "core": {
           "name": "Основы",

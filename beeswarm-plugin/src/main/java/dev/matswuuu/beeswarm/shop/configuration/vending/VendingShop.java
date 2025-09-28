@@ -6,8 +6,6 @@ public interface VendingShop {
 
     double[] getSize();
 
-    float getYaw();
-
     default V3 getVector() {
         var size = getSize();
         return new V3(size[0], size[1], size[2]);

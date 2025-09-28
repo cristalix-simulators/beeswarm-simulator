@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.quest.data;
 
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;

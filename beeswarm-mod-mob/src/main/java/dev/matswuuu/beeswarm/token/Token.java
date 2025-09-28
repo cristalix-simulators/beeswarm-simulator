@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.token;
 
+import dev.matswuuu.beeswarm.ald.settings.SettingsServiceImpl;
 import dev.matswuuu.beeswarm.entity.AbstractArmorStandEntity;
 import dev.matswuuu.beeswarm.settings.Settings;
-import dev.matswuuu.beeswarm.settings.SettingsServiceImpl;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.entity.EntityArmorStand;
@@ -39,6 +39,7 @@ public class Token {
 
     @NonFinal
     EntityArmorStand entity;
+    @Builder.Default
     @NonFinal
     long spawnTime = -1;
 

@@ -1,19 +1,17 @@
 package dev.matswuuu.beeswarm.item.special.jellybeans;
 
-import dev.matswuuu.beeswarm.item.AbstractItem;
-import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
+import dev.matswuuu.beeswarm.data.item.AbstractItem;
+import dev.matswuuu.beeswarm.data.item.usable.UsableItem;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.SuperBuilder;
-import lombok.extern.jackson.Jacksonized;
 
 import java.util.List;
 
-@Jacksonized
-@SuperBuilder
+@Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class JellyBeans extends AbstractItem implements UsableItem {
 
     long beansAmount;

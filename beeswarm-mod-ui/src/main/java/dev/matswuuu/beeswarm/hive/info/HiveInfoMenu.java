@@ -1,11 +1,10 @@
 package dev.matswuuu.beeswarm.hive.info;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.data.bee.BeeData;
-import dev.matswuuu.beeswarm.data.bee.BeeTypeData;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeData;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeTypeData;
 import dev.matswuuu.beeswarm.glossary.GlossaryService;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.beeswarm.util.BeeUtil;
@@ -37,7 +36,6 @@ import gg.cristalix.enginex.math.V3;
 import java.text.DecimalFormat;
 import java.util.*;
 import java.util.function.Function;
-import java.util.stream.Collectors;
 
 import gg.cristalix.enginex.element.scrollview.type.VerticalScrollView;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;

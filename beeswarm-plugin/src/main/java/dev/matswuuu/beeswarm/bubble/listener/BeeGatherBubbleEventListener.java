@@ -2,8 +2,7 @@ package dev.matswuuu.beeswarm.bubble.listener;
 
 import dev.matswuuu.beeswarm.bee.event.BeeGatherEvent;
 import dev.matswuuu.beeswarm.bubble.BubbleService;
-import dev.matswuuu.beeswarm.data.bee.BeePassive;
-import dev.matswuuu.beeswarm.flame.FlameService;
+import dev.matswuuu.beeswarm.data.PassiveAbility;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +21,7 @@ public class BeeGatherBubbleEventListener
     @Override
     public void onEvent(BeeGatherEvent event) {
         var bee = event.getBee();
-        if (!bee.getBeeType().getPassives().contains(BeePassive.GATHERING_BUBBLE)) return;
+        if (!bee.getBeeType().getPassives().contains(PassiveAbility.GATHERING_BUBBLE)) return;
 
         if (RandomUtils.nextDouble(0, 1) <= bubbleService.getGatherSpawnProbability()) {
             var gamePlayer = event.getGamePlayer();

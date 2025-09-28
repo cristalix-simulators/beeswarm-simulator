@@ -1,9 +1,8 @@
 package dev.matswuuu.beeswarm.quest.provider.requirement;
 
 import dev.matswuuu.beeswarm.bee.BeeService;
-import dev.matswuuu.beeswarm.bee.data.Bee;
-import dev.matswuuu.beeswarm.data.bee.BeeRarity;
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import lombok.AccessLevel;

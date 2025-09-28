@@ -36,7 +36,7 @@ public class BearMorphJsonDescriptionHandler implements JsonDescriptionHandler {
                 jsonObject.get("name").getAsString());
         var duration = jsonObject.get("duration").getAsDouble();
         var maxAmount = jsonObject.get("maxAmount").getAsInt();
-        var buffs = StatUtil.fromJson(jsonObject.getAsJsonObject("buffs"));
+        var buffs = StatUtil.fromJson(jsonObject.get("buffs"));
         var joinedBuffs = I18nUtil.join(I18N.BEESWARM_UTIL_HYPHEN,
                 statService.getCharacteristics(buffs, true));
 

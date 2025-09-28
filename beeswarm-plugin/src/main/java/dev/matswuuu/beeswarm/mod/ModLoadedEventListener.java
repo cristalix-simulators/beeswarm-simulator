@@ -27,7 +27,7 @@ public class ModLoadedEventListener {
         var playerId = player.getUniqueId();
         loadedMods.put(playerId, namespace);
 
-        if (loadedMods.get(playerId).size() == 3) {
+        if (loadedMods.get(playerId).size() == 2) {
             ModTransferManager.get().removePlayerFromQueue(player, "bss");
             var gamePlayer = GamePlayerUtil.getGamePlayer(player);
             new BeeSwarmModLoadedEvent(gamePlayer).callEvent();

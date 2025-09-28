@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.description.handler.item;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.description.handler.JsonDescriptionHandler;
-import dev.matswuuu.beeswarm.item.booster.BoosterItem;
+import dev.matswuuu.beeswarm.data.item.inventoriable.DonateBoosterItem;
 import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.utils.TimeFormatter;
 import dev.matswuuu.sprukkit.util.I18n;
@@ -26,7 +26,7 @@ public class BoosterItemJsonDescriptionHandler implements JsonDescriptionHandler
 
     @Override
     public Collection<Class<?>> getTargets() {
-        return List.of(BoosterItem.class);
+        return List.of(DonateBoosterItem.class);
     }
 
     @Override
@@ -40,7 +40,7 @@ public class BoosterItemJsonDescriptionHandler implements JsonDescriptionHandler
         var buff = jsonObject.get("buff").getAsString();
         var value = jsonObject.get("value").getAsFloat();
 
-        var characteristics = statService.getCharacteristics(Map.of(buff, value), true);
+        var characteristics = statService.getCharacteristics2(Map.of(buff, value), true);
         characteristics.addLast(I18n.of(I18N.BEESWARM_BUFF_DURATION, I18N.BEESWARM_USER_STATS_DURATION, stringDuration));
         return characteristics;
     }

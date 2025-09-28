@@ -70,7 +70,7 @@ public class ServerBeeEntityController extends BeeEntityController {
                     bee.setPosition(getPlayerPosition(playerId));
                 }
 
-                move(playerId, i, bee);
+                move(playerId, i, bee, 0.5F);
             }
         }
     }

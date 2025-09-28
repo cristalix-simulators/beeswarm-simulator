@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.event.effect;
 
-import dev.matswuuu.beeswarm.effect.Effect;
+import dev.matswuuu.beeswarm.data.effect.Effect;
 import dev.matswuuu.beeswarm.event.stat.StativeUnequippedEvent;
-import dev.matswuuu.beeswarm.stat.Stative;
+import dev.matswuuu.beeswarm.data.stat.Stative;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -20,6 +20,7 @@ public class EffectEndEvent<T extends Stative> extends StativeUnequippedEvent<T>
 
     boolean cancelled;
 
+    @SuppressWarnings("unchecked")
     public EffectEndEvent(User user, Effect effect) {
         super(user, (T) effect.getContainer());
     }

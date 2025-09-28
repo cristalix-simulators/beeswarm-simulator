@@ -1,0 +1,28 @@
+item:
+  base:
+    jelly:
+      list:
+        - type: jelly
+          name: "royal-jelly"
+          giftedChance: 0.004
+          chances:
+            RARE: 70
+            EPIC: 27
+            LEGENDARY: 3
+          availableRarities:
+            - COMMON
+            - RARE
+            - EPIC
+            - LEGENDARY
+        - type: jelly
+          name: "star-jelly"
+          giftedChance: 1
+          chances:
+            RARE: 60
+            EPIC: 35
+            LEGENDARY: 5
+          availableRarities:
+            - COMMON
+            - RARE
+            - EPIC
+            - LEGENDARY

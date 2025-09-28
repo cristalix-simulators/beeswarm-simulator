@@ -3,9 +3,9 @@ package dev.matswuuu.beeswarm.bee.ability.listener.easterbunny;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.effect.container.EffectContainer;
+import dev.matswuuu.beeswarm.data.effect.container.EffectContainer;
+import dev.matswuuu.beeswarm.effect.EffectService;
 import dev.matswuuu.beeswarm.entity.mob.celebration.easter.EasterBunny;
-import dev.matswuuu.beeswarm.event.effect.EffectEndEvent;
 import dev.matswuuu.beeswarm.event.effect.EffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
@@ -30,6 +30,7 @@ public class GamePlayerCollectTokenEasterBunnyEventListener {
 
     Multimap<UUID, EasterBunny> bunnies = HashMultimap.create();
     FieldService fieldService;
+    EffectService effectService;
 
     @BukkitSync
     @Scheduled(fixedRate = 200)
@@ -57,7 +58,7 @@ public class GamePlayerCollectTokenEasterBunnyEventListener {
 
             if (entities.isEmpty() && bunny.isNear()) {
                 bunny.setNear(false);
-                new EffectEndEvent<>(gamePlayer, bunny.getEffect()).callEvent();
+                effectService.removeEffect(gamePlayer, bunny.getEffect());
             } else if (!entities.isEmpty() && !bunny.isNear()) {
                 bunny.setNear(true);
                 new EffectStartEvent<>(gamePlayer, bunny.getEffect()).callEvent();
@@ -86,15 +87,14 @@ public class GamePlayerCollectTokenEasterBunnyEventListener {
 
         for (var bunny : ability.getBunnies()) {
             var rabbitType = bunny.type();
-            var effect = EffectContainer.builder()
-                    .effectId("easter-bunny")
-                    .texture("easter-bunny-" + rabbitType.name().toLowerCase())
-                    .localizedName(I18N.BEESWARM_BEE_ABILITY_EASTER_BUNNY_LOCALIZED_NAME)
-                    .buffs(bunny.buffs())
-                    .duration(lifetime / 1_000D)
-                    .isRestoringDuration(false)
-                    .shouldBeSaved(false)
-                    .build();
+            var effect = new EffectContainer()
+                    .setEffectId("easter-bunny")
+                    .setTexture("easter-bunny-" + rabbitType.name().toLowerCase())
+                    .setLocalizedName(I18N.BEESWARM_BEE_ABILITY_EASTER_BUNNY_LOCALIZED_NAME)
+                    .setBuffs(bunny.buffs())
+                    .setDuration(lifetime / 1_000D)
+                    .setRestoringDuration(false)
+                    .setShouldBeSaved(false);
             effect.resetTime();
 
             var easterBunny = EasterBunny.builder()

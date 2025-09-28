@@ -2,9 +2,9 @@ package dev.matswuuu.beeswarm.enemy.listener;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.ald.settings.SettingsServiceImpl;
 import dev.matswuuu.beeswarm.bee.BeeService;
 import dev.matswuuu.beeswarm.element.EntityDamageText;
-import dev.matswuuu.beeswarm.settings.SettingsServiceImpl;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;

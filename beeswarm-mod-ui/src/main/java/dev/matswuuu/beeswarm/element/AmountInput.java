@@ -1,0 +1,195 @@
+package dev.matswuuu.beeswarm.element;
+
+import dev.matswuuu.beeswarm.element.event.AmountInputUpdateEvent;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.animation.Animation;
+import gg.cristalix.enginex.animation.AnimationClip;
+import gg.cristalix.enginex.color.Color;
+import gg.cristalix.enginex.color.palette.ButtonColor;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.element.carved.AbstractCarvedRectangle;
+import gg.cristalix.enginex.element.carved.CarvedRectangle;
+import gg.cristalix.enginex.element.input.Input;
+import gg.cristalix.enginex.event.FocusedEvent;
+import gg.cristalix.enginex.event.HoverEvent;
+import gg.cristalix.enginex.event.input.MouseLeftReleaseEvent;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.math.V3;
+import gg.cristalix.enginex.sound.Sound;
+import gg.cristalix.enginex.sound.SoundPlayer;
+import lombok.*;
+import lombok.experimental.Accessors;
+import lombok.experimental.FieldDefaults;
+import org.lwjgl.input.Keyboard;
+
+@Accessors(chain = true)
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class AmountInput extends Input {
+
+    final CarvedRectangle leftButton;
+    final CarvedRectangle rightButton;
+
+    Color buttonDefaultColor = ButtonColor.GRAY.getDefaultColor();
+    @Setter
+    Color buttonHoverColor = ButtonColor.GRAY.getHoverColor();
+
+    long min;
+    @Setter
+    long max = Long.MAX_VALUE;
+    @Setter
+    long step = 1;
+
+    @Getter
+    long amount;
+
+    public AmountInput() {
+        val leftText = new Text("\uE40C")
+                .setRotation(new V3(0, 0, -90))
+                .setPos(new V3(2, 0))
+                .setOriginAndAlign(Relative.CENTER);
+        leftButton = new CarvedRectangle()
+                .setCarveCorners(true, false, false, true)
+                .setSize(new V3(38, 38))
+                .setColor(buttonDefaultColor)
+                .setOrigin(Relative.RIGHT)
+                .setAlign(Relative.LEFT)
+                .addChild(leftText);
+        leftButton.registerEvent(HoverEvent.class, event -> {
+            Animation.stop(genericThis, "interactive");
+            val color = event.isHover() ? buttonHoverColor : buttonDefaultColor;
+            leftButton.smoothChangeColor(color, 0.13);
+        });
+        leftButton.registerEvent(MouseLeftReleaseEvent.class, event -> {
+            setText(String.valueOf(amount - step));
+            SoundPlayer.play(Sound.RANDOM_CLICK, 0.6f);
+        });
+
+        val rightText = new Text("\uE40C")
+                .setRotation(new V3(0, 0, 90))
+                .setPos(new V3(-2, 0))
+                .setOriginAndAlign(Relative.CENTER);
+        rightButton = new CarvedRectangle()
+                .setCarveCorners(false, true, true, false)
+                .setSize(new V3(38, 38))
+                .setColor(buttonDefaultColor)
+                .setOrigin(Relative.LEFT)
+                .setAlign(Relative.RIGHT)
+                .addChild(rightText);
+        rightButton.registerEvent(HoverEvent.class, event -> {
+            if (Animation.hasAnimation(this, "fail")) return;
+            Animation.stop(this, "interactive");
+            val color = event.isHover() ? buttonHoverColor : buttonDefaultColor;
+            rightButton.smoothChangeColor(color, 0.13);
+        });
+        rightButton.registerEvent(MouseLeftReleaseEvent.class, event -> {
+            setText(String.valueOf(amount + step));
+            SoundPlayer.play(Sound.RANDOM_CLICK, 0.6f);
+        });
+
+        setTextAlignment(Relative.CENTER);
+        setFilter(Input.NUMBERS_FILTER);
+        setAmount(min);
+        setSize(new V3(234 - 38 * 2, 38));
+        setCarveOutlines(true, false, true, false);
+        setCarveSize(0);
+        addChild(leftButton, rightButton);
+    }
+
+    @Override
+    public Input setText(String text) {
+        try {
+            amount = Long.parseLong(text);
+            if (amount > max) {
+                playFailAnimation();
+                amount = max;
+            }
+        } catch (NumberFormatException e) {
+            playFailAnimation();
+            amount = min;
+        }
+
+        fireEvent(new AmountInputUpdateEvent(this, amount));
+
+        return super.setText(String.valueOf(amount));
+    }
+
+    @Override
+    protected void onFocusChanged(FocusedEvent event) {
+        super.onFocusChanged(event);
+
+        // Round
+        var amount = this.amount;
+        if (amount < min) {
+            playFailAnimation();
+            amount = min;
+        }
+
+        val rounded = Math.round((double) amount / step) * step;
+        if (rounded != amount) {
+            playFailAnimation();
+        }
+
+        setAmount(rounded);
+
+        val outlineColor = event.isFocused() ? focusedOutlineColor : defaultOutlineColor;
+        leftButton.setOutlineColor(outlineColor);
+        rightButton.setOutlineColor(outlineColor);
+    }
+
+    private <T extends AbstractCarvedRectangle<T>> AnimationClip<?> fadeToFail(T element) {
+        val originalColor = buttonDefaultColor;
+        val originalOutlineColor = Palette.getOutlineColor(originalColor);
+        val failColor = Palette.RED.alpha(originalColor.getAlpha());
+        val failOutlineColor = Palette.getOutlineColor(Palette.RED).alpha(originalOutlineColor.getAlpha());
+        return new AnimationClip<>(
+                element, "fail", 0.26, Animation.DEFAULT_OUT_ANIMATION,
+                (e, progress) -> {
+                    e.setColor(originalColor.interpolateProgressColor(failColor, progress));
+                    e.setOutlineColor(originalOutlineColor.interpolateProgressColor(failOutlineColor, progress));
+                }
+        );
+    }
+
+    private <T extends AbstractCarvedRectangle<T>> AnimationClip<?> fadeBack(T element) {
+        val originalColor = buttonDefaultColor;
+        val originalOutlineColor = Palette.getOutlineColor(originalColor);
+        val failColor = Palette.RED.alpha(originalColor.getAlpha());
+        val failOutlineColor = Palette.getOutlineColor(Palette.RED).alpha(originalOutlineColor.getAlpha());
+        return new AnimationClip<>(
+                element, "fail", 0.26, Animation.DEFAULT_OUT_ANIMATION,
+                (e, progress) -> {
+                    e.setColor(failColor.interpolateProgressColor(originalColor, progress));
+                    e.setOutlineColor(failOutlineColor.interpolateProgressColor(originalOutlineColor, progress));
+                }
+        );
+    }
+
+    public void setAmount(long amount) {
+        this.amount = amount;
+        setText(String.valueOf(amount), false);
+    }
+
+    @Override
+    public void playFailAnimation() {
+        super.playFailAnimation();
+        if (!Animation.hasAnimation(leftButton, "fail")) {
+            Animation.play(fadeToFail(leftButton)).playAfter(fadeBack(leftButton));
+            Animation.play(fadeToFail(rightButton)).playAfter(fadeBack(rightButton));
+        }
+    }
+
+    public AmountInput setButtonDefaultColor(Color buttonDefaultColor) {
+        this.buttonDefaultColor = buttonDefaultColor;
+        leftButton.setColor(buttonDefaultColor);
+        rightButton.setColor(buttonDefaultColor);
+        return this;
+    }
+
+    public AmountInput setMin(long min) {
+        this.min = min;
+        setAmount(min);
+        return this;
+    }
+
+}

@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.event.tool;
 
-import dev.matswuuu.beeswarm.StatName;
-import dev.matswuuu.beeswarm.item.eqipable.tool.Tool;
-import dev.matswuuu.beeswarm.user.data.Equipment;
+import dev.matswuuu.beeswarm.data.stat.StatName;
+import dev.matswuuu.beeswarm.data.item.equipable.Tool;
+import dev.matswuuu.beeswarm.data.item.equipable.EquipmentKey;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerEvent;
 import lombok.AccessLevel;
@@ -40,7 +40,7 @@ public class ToolDigEvent extends GamePlayerEvent<User> implements Cancellable {
     }
 
     public Tool getTool() {
-        return (Tool) gamePlayer.getEquipment().get(Equipment.TOOL);
+        return (Tool) gamePlayer.getEquipment(EquipmentKey.TOOL);
     }
 
     public float getPatches() {

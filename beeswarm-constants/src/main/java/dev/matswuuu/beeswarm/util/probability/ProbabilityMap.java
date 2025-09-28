@@ -16,6 +16,10 @@ public class ProbabilityMap<T> {
     NavigableMap<Double, T> objects = new TreeMap<>();
     double sum;
 
+    public ProbabilityMap() {
+
+    }
+
     @SuppressWarnings("unchecked")
     public ProbabilityMap(Collection<? extends Probable> entries) {
         for (var e : entries) {

@@ -38,21 +38,8 @@ public class GamePlayerSpawnEntityLivingPacketEventListener {
 
             if (nbt.hasKey(NBTKey.ENTITY_ID)) {
                 packet.c = nbt.getInt(NBTKey.ENTITY_ID);
-                return;
             }
         }
-
-        // set entity type id so the client could recognize it
-//        var mobs = new ArrayList<>(user.getMobs());
-//        mobs.addAll(user.getTargetMobs());
-//        mobs.stream()
-//                .filter(mob -> mob.getUuid().equals(packet.b))
-//                .map(EnemyMob::getEntityTypeId)
-//                .findFirst()
-//                .ifPresentOrElse(
-//                        entityTypeId -> packet.c = entityTypeId,
-//                        () -> event.setCancelled(true)
-//                );
     }
 
 }

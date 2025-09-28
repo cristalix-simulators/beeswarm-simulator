@@ -1,7 +1,6 @@
 shop:
   list:
     - name: "ticket-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.Shop"
       items:
         - itemName: "gold-egg"
           limit: -1
@@ -18,7 +17,6 @@ shop:
           itemPrice:
             ticket: 450
     - name: "noob-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.Shop"
       items:
         # tools
         - itemName: "scooper"
@@ -60,7 +58,6 @@ shop:
             sunflower-seed: 3
             blueberry: 3
     - name: "pro-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.Shop"
       items:
         # tools
         - itemName: "super-scooper"
@@ -103,7 +100,6 @@ shop:
             blueberry: 50
             strawberry: 50
     - name: "top-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.Shop"
       items:
         # tools
         - itemName: "infinity-collector"
@@ -135,7 +131,6 @@ shop:
             red-extract: 3
             blue-extract: 3
     - name: "blue-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.Shop"
       items:
         # tools
         - itemName: "bubble-wand"
@@ -165,7 +160,6 @@ shop:
         - itemName: "blue-port-o-hive"
           honeyPrice: 12500000
     - name: "red-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.Shop"
       items:
         # tools
         - itemName: "scythe"
@@ -195,7 +189,6 @@ shop:
         - itemName: "red-port-o-hive"
           honeyPrice: 12500000
     - name: "badge-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.Shop"
       items:
         # hats
         - itemName: "honey-mask"
@@ -218,7 +211,6 @@ shop:
             enzyme: 50
             glue: 50
     - name: "sprinkler-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.Shop"
       items:
         # sprinklers
         - itemName: "basic-sprinkler"
@@ -232,7 +224,6 @@ shop:
         - itemName: "emerald-sprinkler"
           honeyPrice: 35555555555
     - name: "gummy-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.Shop"
       items:
         # tools
         - itemName: "cosmic-clipper"

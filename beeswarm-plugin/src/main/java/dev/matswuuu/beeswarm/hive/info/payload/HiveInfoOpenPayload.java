@@ -1,11 +1,10 @@
 package dev.matswuuu.beeswarm.hive.info.payload;
 
-import dev.matswuuu.beeswarm.data.bee.BeeData;
-import dev.matswuuu.beeswarm.data.bee.BeeTypeData;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeData;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeTypeData;
 import dev.matswuuu.sprukkit.message.annotations.JsonPayload;
 import lombok.Value;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;

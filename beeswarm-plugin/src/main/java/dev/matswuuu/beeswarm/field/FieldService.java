@@ -7,7 +7,7 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.LocationKey;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
-import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
+import dev.matswuuu.beeswarm.util.probability.ProbabilityMap;
 import dev.matswuuu.sprukkit.game.player.GamePlayer;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.util.BlockUtils;

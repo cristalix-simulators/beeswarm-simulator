@@ -1,0 +1,33 @@
+package dev.matswuuu.beeswarm.pollen.listener;
+
+import dev.matswuuu.beeswarm.data.PassiveAbility;
+import dev.matswuuu.beeswarm.item.special.goo.GooManager;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
+import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.bukkit.event.player.PlayerMoveEvent;
+import org.springframework.stereotype.Component;
+
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class PlayerMoveGooFootstepEventListener
+        implements BukkitEventListener<PlayerMoveEvent> {
+
+    GooManager gooManager;
+
+    @Override
+    public void onEvent(PlayerMoveEvent event) {
+        var gamePlayer = GamePlayerUtil.getGamePlayer(event.getPlayer());
+        if (gamePlayer == null) return; // If player just joined
+        if (!gamePlayer.hasPassiveAbility(PassiveAbility.GOO_FOOTSTEP)) return;
+
+        var block = gamePlayer.getCurrentBlock();
+        if (block != null && block.getGooRemoveTime() <= 0) {
+            gooManager.setGoo(2_500, block);
+        }
+    }
+
+}

@@ -2,6 +2,8 @@ package dev.matswuuu.beeswarm.tutorial;
 
 import com.google.gson.JsonArray;
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.util.CommandUtils;
+import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.service.logger.LoggingService;
@@ -9,7 +11,9 @@ import dev.matswuuu.sprukkit.mod.util.JsonUtils;
 import dev.matswuuu.wada.tutorial.TutorialManager;
 import dev.matswuuu.wada.tutorial.TutorialModal;
 import dev.matswuuu.wada.tutorial.event.ReadTutorialEvent;
+import dev.xdark.clientapi.event.chat.ChatSend;
 import dev.xdark.clientapi.io.ClientPath;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.screen.AbstractGuiScreen;
 import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
@@ -50,6 +54,8 @@ public class TutorialService implements Manager {
         for (val jsonElement : json.asList()) {
             readTutorials.add(jsonElement.getAsString());
         }
+
+        CommandUtils.registerCommand("tt-clear", (args) -> readTutorials.clear());
     }
 
     @Override
@@ -71,20 +77,46 @@ public class TutorialService implements Manager {
         return modal;
     }
 
-    public Button infoButton(String topicId) {
+    public Button infoButton(String topicId, TutorialSequence tutorialSequence) {
         val button = new Button("?")
                 .setSize(new V3(38, 38))
                 .setPos(new V3(-14, 14))
                 .setOriginAndAlign(Relative.TOP_RIGHT)
                 .setTooltip(I18N.BEESWARM_TUTORIAL_INFO_TOOLTIP);
-        button.registerEvent(ButtonLeftActionEvent.class, event -> open(topicId, true));
+        button.registerEvent(ButtonLeftActionEvent.class, event -> {
+            open(topicId, true);
+            if (tutorialSequence != null) {
+                tutorialSequence.next(-1);
+            }
+        });
         return button;
     }
 
-    public void open(String topicId, boolean force) {
-        if (!readTutorials.contains(topicId) || force) {
+    public Button infoButton(TutorialSequence tutorialSequence) {
+        val button = new Button("?")
+                .setSize(new V3(38, 38))
+                .setPos(new V3(-14, 14))
+                .setOriginAndAlign(Relative.TOP_RIGHT)
+                .setTooltip(I18N.BEESWARM_TUTORIAL_INFO_TOOLTIP);
+        button.registerEvent(ButtonLeftActionEvent.class, event -> tutorialSequence.next(-1));
+        return button;
+    }
+
+    public boolean open(String topicId, boolean force) {
+        if (!hasRead(topicId) || force) {
             TutorialManager.open(topicId);
+            return true;
+        } else {
+            return false;
         }
+    }
+
+    public void addRead(String topicId) {
+        readTutorials.add(topicId);
+    }
+
+    public boolean hasRead(String topicId) {
+        return readTutorials.contains(topicId);
     }
 
 }

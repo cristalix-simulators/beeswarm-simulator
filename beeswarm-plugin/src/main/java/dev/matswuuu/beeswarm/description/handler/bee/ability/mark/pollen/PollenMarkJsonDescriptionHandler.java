@@ -34,7 +34,7 @@ public class PollenMarkJsonDescriptionHandler implements JsonDescriptionHandler 
         var descriptionKey = I18NPattern.BEE_ABILITY_DESCRIPTION_PATTERN.formatted(
                 jsonObject.get("name").getAsString());
         var duration = jsonObject.get("duration").getAsInt();
-        var buffs = StatUtil.fromJson(jsonObject.get("buffs").getAsJsonObject());
+        var buffs = StatUtil.fromJson(jsonObject.get("buffs"));
         var joinedBuffs = I18nUtil.join(I18N.BEESWARM_UTIL_HYPHEN,
                 statService.getCharacteristics(buffs, true));
 

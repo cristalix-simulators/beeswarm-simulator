@@ -1,55 +1,64 @@
 item:
   special:
     donatebooster:
-      class: "dev.matswuuu.beeswarm.item.booster.BoosterItem"
       list:
-        - name: "white-global-booster"
-          type: "GLOBAL"
+        - type: donate-booster
+          name: "white-global-booster"
+          range: "GLOBAL"
           duration: "pt1h"
           buff: "WHITE_POLLEN"
           value: 2
-        - name: "white-local-booster"
-          type: "LOCAL"
+        - type: donate-booster
+          name: "white-local-booster"
+          range: "LOCAL"
           duration: "pt1h"
           buff: "WHITE_POLLEN"
           value: 1.5
-        - name: "red-global-booster"
-          type: "GLOBAL"
+        - type: donate-booster
+          name: "red-global-booster"
+          range: "GLOBAL"
           duration: "pt1h"
           buff: "RED_POLLEN"
           value: 2
-        - name: "red-local-booster"
-          type: "LOCAL"
+        - type: donate-booster
+          name: "red-local-booster"
+          range: "LOCAL"
           duration: "pt1h"
           buff: "RED_POLLEN"
           value: 1.5
-        - name: "blue-global-booster"
-          type: "GLOBAL"
+        - type: donate-booster
+          name: "blue-global-booster"
+          range: "GLOBAL"
           duration: "pt1h"
           buff: "BLUE_POLLEN"
           value: 2
-        - name: "blue-local-booster"
-          type: "LOCAL"
+        - type: donate-booster
+          name: "blue-local-booster"
+          range: "LOCAL"
           duration: "pt1h"
           buff: "BLUE_POLLEN"
           value: 1.5
-        - name: "luck-global-booster"
-          type: "GLOBAL"
+        - type: donate-booster
+          name: "luck-global-booster"
+          range: "GLOBAL"
           duration: "pt1h"
           buff: "LOOT_LUCK"
           value: 1
-        - name: "luck-local-booster"
-          type: "LOCAL"
+        - type: donate-booster
+          name: "luck-local-booster"
+          range: "LOCAL"
           duration: "pt1h"
           buff: "LOOT_LUCK"
           value: 0.7
-        - name: "instant-conversion-global-booster"
-          type: "GLOBAL"
+        - type: donate-booster
+          name: "instant-conversion-global-booster"
+          range: "GLOBAL"
           duration: "pt1h"
           buff: "INSTANT_CONVERSION"
           value: 0.05
-        - name: "instant-conversion-local-booster"
-          type: "LOCAL"
+        - type: donate-booster
+          name: "instant-conversion-local-booster"
+          range: "LOCAL"
           duration: "pt1h"
           buff: "INSTANT_CONVERSION"
           value: 0.025

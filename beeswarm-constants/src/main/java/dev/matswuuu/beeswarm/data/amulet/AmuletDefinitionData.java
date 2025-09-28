@@ -1,13 +1,11 @@
 package dev.matswuuu.beeswarm.data.amulet;
 
-import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.data.Stat;
+import dev.matswuuu.beeswarm.data.stat.Stat;
 import lombok.Builder;
 import lombok.Value;
 
 import java.util.List;
-import java.util.Set;
 
 @Builder
 @Value

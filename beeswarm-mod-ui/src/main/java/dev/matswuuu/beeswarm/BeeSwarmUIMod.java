@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm;
 
 import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
+import dev.matswuuu.wada.tutorial.TutorialManager;
 import gg.cristalix.enginex.Enginex;
 
 public class BeeSwarmUIMod extends AbstractSprukkitMod {
@@ -13,6 +14,7 @@ public class BeeSwarmUIMod extends AbstractSprukkitMod {
     @Override
     public void onLoad() {
         super.onLoad();
+        TutorialManager.init();
         Enginex.getCustomTooltip().setEnableCustomTooltip(true);
     }
 

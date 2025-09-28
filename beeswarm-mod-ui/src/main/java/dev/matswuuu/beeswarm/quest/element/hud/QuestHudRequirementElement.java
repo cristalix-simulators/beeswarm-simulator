@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.quest.element.hud;
 
 import dev.matswuuu.beeswarm.data.quest.QuestData;
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Text;

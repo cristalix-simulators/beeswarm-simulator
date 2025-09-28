@@ -78,8 +78,6 @@ public abstract class BookScreen extends BindGuiScreen<Image> {
 
     abstract protected void move(int index);
 
-    abstract protected void clearElements();
-
     @Override
     public void open() {
         move(0);

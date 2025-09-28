@@ -1,16 +1,15 @@
 package dev.matswuuu.beeswarm.hive.slot.listener;
 
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.data.bee.BeeData;
+import dev.matswuuu.beeswarm.bee.BeeService;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeData;
 import dev.matswuuu.beeswarm.hive.slot.payload.BeeFeedModalLoadPayload;
 import dev.matswuuu.beeswarm.hive.slot.payload.BeeFeedModalRequestLoadPayload;
-import dev.matswuuu.beeswarm.item.ItemName;
-import dev.matswuuu.beeswarm.item.base.treat.Treat;
-import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.data.item.ItemName;
+import dev.matswuuu.beeswarm.data.item.treat.Treat;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.message.MessageService;
 import dev.matswuuu.sprukkit.message.PayloadListener;
-import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -25,6 +24,7 @@ import org.springframework.stereotype.Component;
 public class BeeFeedRequestLoadPayloadListener implements PayloadListener<BeeFeedModalRequestLoadPayload> {
 
     MessageService messageService;
+    BeeService beeService;
 
     @Override
     public String getChannel() {
@@ -47,7 +47,7 @@ public class BeeFeedRequestLoadPayloadListener implements PayloadListener<BeeFee
         long required;
         if (itemName.equals(ItemName.STAR_TREAT)) required = 1;
         else if (bee.getBeeType().getColor().getFavoriteTreats().contains(itemName)
-                && bee.getBeeType().getRarity().isCanBeGiftedByTreat()) required = 8_000L;
+                && beeService.canBeGiftedWithTreat(bee.getBeeType().getRarity())) required = beeService.getTreatGiftAmount();
         else required = -1;
 
         var favoriteTreats = bee.getBeeType().getColor().getFavoriteTreats();

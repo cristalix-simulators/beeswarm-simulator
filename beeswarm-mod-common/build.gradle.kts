@@ -31,7 +31,7 @@ dependencies {
     api(project(":beeswarm-constants"))
     api(libs.sprukkit.mod)
     api(libs.sprukkit.mod.addons)
-    api("gg.cristalix:enginex:5.2.13")
+    api("gg.cristalix:enginex:5.7.4")
 }
 
 tasks {

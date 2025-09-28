@@ -57,7 +57,7 @@ public class BeeList extends WrapperList<Bee> {
     }
 
     public int getAmount() {
-        return (int) stream().filter(Objects::nonNull).count();
+        return getNotNullBees().size();
     }
 
 }

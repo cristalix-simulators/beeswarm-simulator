@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.flame.configuration;
 
+import dev.matswuuu.beeswarm.data.stat.Stat;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
@@ -13,7 +14,7 @@ public class FlameHeatProperties {
 
     String texture;
     String localizedName;
-    Map<String, Float> buffs;
+    Map<String, Stat> buffs;
     Duration duration;
     int maxAmount;
 

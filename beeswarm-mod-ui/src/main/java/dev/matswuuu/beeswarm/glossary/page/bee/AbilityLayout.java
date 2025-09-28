@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.glossary.page.bee;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.data.bee.BeeAbilityData;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeAbilityData;
 import dev.matswuuu.beeswarm.glossary.page.CharacteristicLayout;
 import dev.matswuuu.beeswarm.util.Palette2;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;

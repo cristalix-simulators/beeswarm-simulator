@@ -1,8 +1,10 @@
 package dev.matswuuu.beeswarm.effect.element;
 
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.render.context.type.PostOverlay;
+import gg.cristalix.enginex.render.tooltip.custom.CustomTooltip;
 import gg.cristalix.enginex.render.util.GLUtils;
 import lombok.*;
 import lombok.experimental.Accessors;
@@ -68,7 +70,9 @@ public class EffectElement extends CarvedRectangle {
         registerEvent(PreRenderEvent.class, event -> {
             val outlineColor = Palette.RED.progressTo(Palette.GREEN, progress);
             setOutlineColor(outlineColor.setAlpha(1));
-            if (isHover) effectTooltip.updateTooltipPosition(GLUtils.getMousePos());
+            if (isHover && Enginex.getGameSettings().isChatScreenOpened()) {
+                effectTooltip.updateTooltipPosition(GLUtils.getMousePos());
+            }
         });
     }
 

@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.event.stat;
 
-import dev.matswuuu.beeswarm.stat.Stative;
+import dev.matswuuu.beeswarm.data.stat.Stative;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericField;

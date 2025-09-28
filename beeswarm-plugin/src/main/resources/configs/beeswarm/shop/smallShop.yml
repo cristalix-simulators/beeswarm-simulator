@@ -1,7 +1,7 @@
 shop:
   list:
     - name: "basic-egg-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.vending.basicegg.BasicEggVendingShop"
+      type: basic-egg
       size: [3.01, 5, 3.01]
       yaw: 180
       items:
@@ -9,7 +9,7 @@ shop:
           limit: -1
           disposable: true
     - name: "treat-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.vending.VendingShopImpl"
+      type: vending
       size: [ 3.01, 5, 3.01 ]
       yaw: 180
       items:
@@ -17,7 +17,7 @@ shop:
           honeyPrice: 100
           limit: -1
     - name: "gumdrop-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.vending.VendingShopImpl"
+      type: vending
       size: [ 3.01, 5, 3.01 ]
       yaw: 270
       items:
@@ -27,7 +27,7 @@ shop:
           itemPrice:
             ticket: 1
     - name: "viciousegg-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.vending.VendingShopImpl"
+      type: vending
       size: [ 3.01, 5, 3.01 ]
       yaw: 180
       items:
@@ -36,7 +36,7 @@ shop:
             stinger: 250
           disposable: true
     - name: "jelly-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.vending.VendingShopImpl"
+      type: vending
       size: [ 3.01, 5, 3.01 ]
       yaw: 0
       items:
@@ -44,7 +44,7 @@ shop:
           limit: -1
           honeyPrice: 100000
     - name: "ant-pass-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.vending.VendingShopImpl"
+      type: vending
       size: [ 5.01, 5, 5.01 ]
       yaw: 0
       items:
@@ -53,21 +53,19 @@ shop:
           itemPrice:
             ticket: 10
     - name: "stinger-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.npc.NpcShopImpl"
       items:
         - itemName: "stinger"
           limit: -1
           itemPrice:
             ticket: 6
     - name: "magicbeanshop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.npc.NpcShopImpl"
       items:
         - itemName: "magic-bean"
           limit: -1
           itemPrice:
             ticket: 18
     - name: "hive-slot-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.hiveslot.HiveSlotShop"
+      type: hive-slot
       items:
         - itemName: "hive-slot"
           limit: 25
@@ -99,7 +97,7 @@ shop:
         - 767503162196
         - 2169203229760
     - name: "ticket-sshop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.vending.ticket.TicketVendingShop"
+      type: ticket
       start: 500000
       step: 4100
       size: [ 3.01, 5, 3.01 ]
@@ -110,7 +108,7 @@ shop:
 
     # amulet
     - name: "moon-am-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.vending.amulet.moon.MoonAmuletShop"
+      type: moon-amulet
       size: [ 3.01, 5, 3.01 ]
       yaw: 180
       items:
@@ -120,7 +118,7 @@ shop:
             moon-charm: 110
           disposable: true
     - name: "bronze-s-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.zone.amulet.star.StarAmuletShop"
+      type: star-amulet
       size: 4.5
       color: "#CD7F32"
       giftedBees: 3
@@ -130,7 +128,7 @@ shop:
           honeyPrice: 10000000
           disposable: true
     - name: "silver-s-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.zone.amulet.star.StarAmuletShop"
+      type: star-amulet
       size: 4.5
       color: "#C0C0C0"
       giftedBees: 7
@@ -140,7 +138,7 @@ shop:
           honeyPrice: 25000000
           disposable: true
     - name: "gold-s-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.zone.amulet.star.StarAmuletShop"
+      type: star-amulet
       size: 4.5
       color: "#FFD700"
       giftedBees: 12
@@ -150,7 +148,7 @@ shop:
           honeyPrice: 100000000
           disposable: true
     - name: "diamond-s-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.zone.amulet.star.StarAmuletShop"
+      type: star-amulet
       size: 4.5
       color: "#B9F2FF"
       giftedBees: 17
@@ -160,7 +158,7 @@ shop:
           honeyPrice: 300000000
           disposable: true
     - name: "emerald-s-shop"
-      class: "dev.matswuuu.beeswarm.shop.configuration.zone.amulet.star.StarAmuletShop"
+      type: star-amulet
       size: 5
       color: "#50C878"
       giftedBees: 25

@@ -1,9 +1,11 @@
 package dev.matswuuu.beeswarm.item.special.goo;
 
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.data.item.usable.Gumdrops;
 import dev.matswuuu.beeswarm.event.user.item.usable.RepeatableUsableItemActivateEvent;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
+import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.game.sound.SoundManager;
@@ -17,6 +19,9 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.util.Vector;
 import org.springframework.stereotype.Component;
+
+import java.util.Arrays;
+import java.util.Objects;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -52,7 +57,7 @@ public class GooManager {
         ModTransferManager.get().send(MessageChannel.ITEM_GUMDROP_SPAWN, user, vectors);
 
         for (var b : blocks) {
-            setGoo(
+            setGoo(4_000,
                     b,
                     b.getRelative(BlockFace.NORTH),
                     b.getRelative(BlockFace.SOUTH),
@@ -64,13 +69,18 @@ public class GooManager {
         return true;
     }
 
-    public void setGoo(Block... blocks) {
-        for (var b : blocks) {
-            var fb = fieldService.getFlowerBlock(b);
-            if (fb != null) {
-                var id = blockIds[RandomUtils.nextInt(0, blockIds.length)];
-                fb.setGoo(id);
-            }
+    public void setGoo(long time, Block... blocks) {
+        var flowerBlocks = Arrays.stream(blocks)
+                .map(fieldService::getFlowerBlock)
+                .filter(Objects::nonNull)
+                .toArray(FlowerBlock[]::new);
+        setGoo(time, flowerBlocks);
+    }
+
+    public void setGoo(long time, FlowerBlock... blocks) {
+        for (var block : blocks) {
+            var id = blockIds[RandomUtils.nextInt(0, blockIds.length)];
+            block.setGoo(id, time);
         }
     }
 

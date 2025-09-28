@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.bee.ability.listener.heartwave;
 
-import dev.matswuuu.beeswarm.StatName;
+import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.bee.BeeService;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.hive.bee.ability.heartwave.HeartWaveAbility;

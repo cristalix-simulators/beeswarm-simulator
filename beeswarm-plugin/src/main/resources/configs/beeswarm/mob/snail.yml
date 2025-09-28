@@ -13,7 +13,7 @@ mob:
       speed: 0
       width: 1
       height: 2.3
-      respawnCooldown: 172800
+      respawnCooldown: 57600
       spawnArea: stumpsnail
       reward:
         - name: "BATTLE_POINTS"
@@ -63,3 +63,44 @@ mob:
           min: 1
           max: 1
           probability: 0.1
+
+        - name: starshard-white
+          type: ITEM_MODIFIER
+          min: 1
+          max: 1
+          probability: 0.5
+        - name: moonveil-white
+          type: ITEM_MODIFIER
+          min: 1
+          max: 1
+          probability: 0.5
+        - name: voidstone-white
+          type: ITEM_MODIFIER
+          min: 1
+          max: 1
+          probability: 0.5
+        - name: dawnspire-white
+          type: ITEM_MODIFIER
+          min: 1
+          max: 1
+          probability: 0.5
+        - name: frostfang-white
+          type: ITEM_MODIFIER
+          min: 1
+          max: 1
+          probability: 0.5
+        - name: blazeglass-white
+          type: ITEM_MODIFIER
+          min: 1
+          max: 1
+          probability: 0.5
+        - name: stormcore-white
+          type: ITEM_MODIFIER
+          min: 1
+          max: 1
+          probability: 0.5
+        - name: shadowgem-white
+          type: ITEM_MODIFIER
+          min: 1
+          max: 1
+          probability: 0.5

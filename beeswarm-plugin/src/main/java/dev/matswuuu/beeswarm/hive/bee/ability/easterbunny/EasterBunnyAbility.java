@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.easterbunny;
 
+import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -22,7 +23,7 @@ public class EasterBunnyAbility extends AbstractAbility {
     long lifetime;
     long lifetimePerLevel;
 
-    public record Bunny(Rabbit.Type type, Map<String, Float> buffs) {
+    public record Bunny(Rabbit.Type type, Map<String, Stat> buffs) {
 
     }
 

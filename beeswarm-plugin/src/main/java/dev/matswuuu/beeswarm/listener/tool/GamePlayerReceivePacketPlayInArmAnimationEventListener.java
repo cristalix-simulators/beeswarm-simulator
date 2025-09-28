@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.listener.tool;
 
-import dev.matswuuu.beeswarm.StatName;
-import dev.matswuuu.beeswarm.item.eqipable.tool.Tool;
-import dev.matswuuu.beeswarm.item.eqipable.tool.ToolManager;
-import dev.matswuuu.beeswarm.user.data.Equipment;
+import dev.matswuuu.beeswarm.data.stat.StatName;
+import dev.matswuuu.beeswarm.data.item.equipable.Tool;
+import dev.matswuuu.beeswarm.item.equipable.tool.ToolManager;
+import dev.matswuuu.beeswarm.data.item.equipable.EquipmentKey;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.packet.AsyncGamePlayerReceivePacketEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
@@ -29,8 +29,8 @@ public class GamePlayerReceivePacketPlayInArmAnimationEventListener {
     @GenericEventHandler
     public void onEvent(AsyncGamePlayerReceivePacketEvent<PacketPlayInArmAnimation> event) {
         var user = GamePlayerUtil.getGamePlayer(event.getPlayer());
-        var tool = (Tool) user.getEquipment().get(Equipment.TOOL);
-        var cooldown = tool.getStats().get(StatName.TOOL_SPEED).longValue();
+        var tool = (Tool) user.getEquipment(EquipmentKey.TOOL);
+        var cooldown = (long) tool.getStats().get(StatName.TOOL_SPEED).getValue();
         cooldownService.cacheExecute(user, ID,
                 () -> toolManager.dig(user), cooldown, TimeUnit.MILLISECONDS);
     }

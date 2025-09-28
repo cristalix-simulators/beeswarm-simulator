@@ -80,8 +80,8 @@ public class FlowerBlock {
         state.update();
     }
 
-    public void setGoo(byte id) {
-        gooRemoveTime = System.currentTimeMillis() + 4_000;
+    public void setGoo(byte id, long time) {
+        gooRemoveTime = System.currentTimeMillis() + time;
 
         var gooBlock = location.clone().subtract(0, 1, 0).getBlock();
         gooBlock.setType(GOO);

@@ -24,6 +24,7 @@
       "reward": {
         "honey": "\n - Мёд §6%s §r",
         "item": "\n - %a §a%s§r шт.",
+        "item-modifier": "\n - %a §a%s",
         "amulet": "\n - §a%a",
         "battle-point": {
           "x1": "\n - §a%s§r боевое очко",

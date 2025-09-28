@@ -1,20 +1,19 @@
 package dev.matswuuu.beeswarm.hive.slot;
 
-import dev.matswuuu.beeswarm.data.item.ItemData;
+import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.ItemTooltip;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import lombok.val;
 import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.Image;
 import gg.cristalix.enginex.event.tick.PreRenderEvent;
-import gg.cristalix.enginex.render.util.GLUtils;
 import gg.cristalix.enginex.color.palette.ButtonColor;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 
 public class HiveSlotItemElement extends Button {
 
-    public HiveSlotItemElement(ItemData itemData) {
+    public HiveSlotItemElement(AbstractItem itemData) {
         val image = new Image()
                 .setSize(new V3(48, 48))
                 .setOriginAndAlign(Relative.CENTER)

@@ -1,0 +1,20 @@
+package dev.matswuuu.beeswarm.data.item.modifier;
+
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public enum ModifierRarity {
+    COMMON(4),
+    UNCOMMON(8),
+    RARE(12),
+    EPIC(16),
+    LEGENDARY(20);
+
+    int maxLevel;
+
+}

@@ -1,0 +1,22 @@
+{
+  "beeswarm": {
+    "passive": {
+      "GATHERING_FLAME": {
+        "localized-name": "Пыльцевые огоньки",
+        "description": "Может призвать пламя, когда добывает пыльцу"
+      },
+      "GATHERING_BUBBLE": {
+        "localized-name": "Пыльцевые пузырьки",
+        "description": "Может призвать пузырек, когда добывает пыльцу"
+      },
+      "GATHERING_WALK": {
+        "localized-name": "Добывающая ходьба",
+        "description": "Добывает пыльцу во время ходьбы по цветам на поле"
+      },
+      "GOO_FOOTSTEP": {
+        "localized-name": "Слизневый след",
+        "description": "Оставляет след из липкой слизи на цветах во время ходьбы"
+      }
+    }
+  }
+}

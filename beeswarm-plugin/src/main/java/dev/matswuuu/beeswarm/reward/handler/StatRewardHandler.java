@@ -1,11 +1,11 @@
 package dev.matswuuu.beeswarm.reward.handler;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.data.stat.PercentageStat;
 import dev.matswuuu.beeswarm.reward.GivenReward;
 import dev.matswuuu.beeswarm.reward.RewardType;
 import dev.matswuuu.beeswarm.reward.configuration.Reward;
 import dev.matswuuu.beeswarm.stat.StatService;
-import dev.matswuuu.beeswarm.stat.data.PercentageStat;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;

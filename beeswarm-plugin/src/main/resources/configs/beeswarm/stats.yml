@@ -1,142 +1,144 @@
 beeswarm:
-  stats:
-    - name: "MOB_RESPAWN_TIME"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "LOOT_LUCK"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "BOND_TREATS"
-      value: 1
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "BEE_ABILITY_RATE"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "CRITICAL_CHANCE"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "CRITICAL_POWER"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "SUPER_CRITICAL_CHANCE"
-      value: 0.01
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "SUPER_CRITICAL_POWER"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "CONVERT_RATE"
-      value: 1
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "HONEY_PER_POLLEN"
-      value: 1
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "POLLEN"
-      value: 1
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "WHITE_POLLEN"
-      value: 1
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "RED_POLLEN"
-      value: 1
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "BLUE_POLLEN"
-      value: 1
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "BOMB_POLLEN"
-      value: 1
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "BEE_POLLEN"
-      value: 1
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "TOOL_POLLEN"
-      value: 1
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "FLAME_POLLEN"
-      value: 1
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "BUBBLE_POLLEN"
-      value: 1
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "INSTANT_CONVERSION"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "INSTANT_WHITE_CONVERSION"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "INSTANT_RED_CONVERSION"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "INSTANT_BLUE_CONVERSION"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "INSTANT_BOMB_CONVERSION"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "INSTANT_FLAME_CONVERSION"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "INSTANT_BUBBLE_CONVERSION"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "GOO"
-      value: 1.4
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "GOO_CONVERSION"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "MOVE_SPEED"
-      value: 0.15
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "JUMP_POWER"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "DEFENSE"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.ProgressiveStat"
-    - name: "BEE_ATTACK"
-      value: 1
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "BEE_COLORLESS_ATTACK"
-      value: 1
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "BEE_RED_ATTACK"
-      value: 1
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "BEE_BLUE_ATTACK"
-      value: 1
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "CAPACITY_MULTIPLIER"
-      value: 1
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "WHITE_FIELD_CAPACITY"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "RED_FIELD_CAPACITY"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
-    - name: "BLUE_FIELD_CAPACITY"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.PercentageStat"
+  stat:
+    default-values:
+      MOB_RESPAWN_TIME: 0
+      LOOT_LUCK: 0
+      BOND_TREATS: 1
+      BEE_ABILITY_RATE: 0
+      CRITICAL_CHANCE: 0
+      CRITICAL_POWER: 0
+      SUPER_CRITICAL_CHANCE: 0.01
+      SUPER_CRITICAL_POWER: 0
+      CONVERT_RATE: 1
+      HONEY_PER_POLLEN: 1
+      POLLEN: 1
+      WHITE_POLLEN: 1
+      RED_POLLEN: 1
+      BLUE_POLLEN: 1
+      BOMB_POLLEN: 1
+      BEE_POLLEN: 1
+      TOOL_POLLEN: 1
+      FLAME_POLLEN: 1
+      BUBBLE_POLLEN: 1
+      INSTANT_CONVERSION: 0
+      INSTANT_WHITE_CONVERSION: 0
+      INSTANT_RED_CONVERSION: 0
+      INSTANT_BLUE_CONVERSION: 0
+      INSTANT_BOMB_CONVERSION: 0
+      INSTANT_FLAME_CONVERSION: 0
+      INSTANT_BUBBLE_CONVERSION: 0
+      GOO: 1.4
+      GOO_CONVERSION: 0
+      MOVE_SPEED: 0.15
+      JUMP_POWER: 0
+      DEFENSE: 0
+      BEE_ATTACK: 1
+      BEE_COLORLESS_ATTACK: 1
+      BEE_RED_ATTACK: 1
+      BEE_BLUE_ATTACK: 1
+      CAPACITY_MULTIPLIER: 1
+      WHITE_FIELD_CAPACITY: 0
+      RED_FIELD_CAPACITY: 0
+      BLUE_FIELD_CAPACITY: 0
+      CAPACITY: 0
+      PATCHES_COLLECT: 0
+      POLLEN_COLLECT: 0
+      TOOL_SPEED: 0
+      SPRINKLER_COUNT: 0
+      SPRINKLER_RADIUS: 0
+      SPRINKLER_RATE: 0
+    values:
+      - name: "MOB_RESPAWN_TIME"
+        type: "percentage"
+      - name: "LOOT_LUCK"
+        type: "percentage"
+      - name: "BOND_TREATS"
+        type: "percentage"
+      - name: "BEE_ABILITY_RATE"
+        type: "percentage"
+      - name: "CRITICAL_CHANCE"
+        type: "percentage"
+      - name: "CRITICAL_POWER"
+        type: "percentage"
+      - name: "SUPER_CRITICAL_CHANCE"
+        type: "percentage"
+      - name: "SUPER_CRITICAL_POWER"
+        type: "percentage"
+      - name: "CONVERT_RATE"
+        type: "percentage"
+      - name: "HONEY_PER_POLLEN"
+        type: "percentage"
+      - name: "POLLEN"
+        type: "percentage"
+      - name: "WHITE_POLLEN"
+        type: "percentage"
+      - name: "RED_POLLEN"
+        type: "percentage"
+      - name: "BLUE_POLLEN"
+        type: "percentage"
+      - name: "BOMB_POLLEN"
+        type: "percentage"
+      - name: "BEE_POLLEN"
+        type: "percentage"
+      - name: "TOOL_POLLEN"
+        type: "percentage"
+      - name: "FLAME_POLLEN"
+        type: "percentage"
+      - name: "BUBBLE_POLLEN"
+        type: "percentage"
+      - name: "INSTANT_CONVERSION"
+        type: "percentage"
+      - name: "INSTANT_WHITE_CONVERSION"
+        type: "percentage"
+      - name: "INSTANT_RED_CONVERSION"
+        type: "percentage"
+      - name: "INSTANT_BLUE_CONVERSION"
+        type: "percentage"
+      - name: "INSTANT_BOMB_CONVERSION"
+        type: "percentage"
+      - name: "INSTANT_FLAME_CONVERSION"
+        type: "percentage"
+      - name: "INSTANT_BUBBLE_CONVERSION"
+        type: "percentage"
+      - name: "GOO"
+        type: "percentage"
+      - name: "GOO_CONVERSION"
+        type: "percentage"
+      - name: "MOVE_SPEED"
+        type: "percentage"
+      - name: "JUMP_POWER"
+        type: "percentage"
+      - name: "DEFENSE"
+        type: "progressive"
+      - name: "BEE_ATTACK"
+        type: "percentage"
+      - name: "BEE_COLORLESS_ATTACK"
+        type: "percentage"
+      - name: "BEE_RED_ATTACK"
+        type: "percentage"
+      - name: "BEE_BLUE_ATTACK"
+        type: "percentage"
+      - name: "CAPACITY_MULTIPLIER"
+        type: "percentage"
+      - name: "WHITE_FIELD_CAPACITY"
+        type: "percentage"
+      - name: "RED_FIELD_CAPACITY"
+        type: "percentage"
+      - name: "BLUE_FIELD_CAPACITY"
+        type: "percentage"
 
-    # countable
-    - name: "CAPACITY"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.CountableStat"
-    - name: "PATCHES_COLLECT"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.CountableStat"
-    - name: "POLLEN_COLLECT"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.CountableStat"
-    - name: "TOOL_SPEED"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.CountableStat"
-    - name: "SPRINKLER_COUNT"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.CountableStat"
-    - name: "SPRINKLER_RADIUS"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.CountableStat"
-    - name: "SPRINKLER_RATE"
-      value: 0
-      class: "dev.matswuuu.beeswarm.stat.data.CountableStat"
+      # countable
+      - name: "CAPACITY"
+        type: "countable"
+      - name: "PATCHES_COLLECT"
+        type: "countable"
+      - name: "POLLEN_COLLECT"
+        type: "countable"
+      - name: "TOOL_SPEED"
+        type: "countable"
+      - name: "SPRINKLER_COUNT"
+        type: "countable"
+      - name: "SPRINKLER_RADIUS"
+        type: "countable"
+      - name: "SPRINKLER_RATE"
+        type: "countable"

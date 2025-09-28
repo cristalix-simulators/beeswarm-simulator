@@ -37,7 +37,7 @@ public class GamePlayerCollectGlobTokenListener {
         blocks.removeLast();
         blocks.remove(blocks.size() - radius * 2);
 
-        gooManager.setGoo(blocks.toArray(Block[]::new));
+        gooManager.setGoo(4_000, blocks.toArray(Block[]::new));
     }
 
 }

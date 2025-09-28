@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.challenge.ant.scheduled;
 import dev.matswuuu.beeswarm.challenge.ant.AntChallengeService;
 import dev.matswuuu.beeswarm.entity.mob.enemy.ant.fire.FireAnt;
 import dev.matswuuu.beeswarm.utils.BlockUtil;
+import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.util.PlayerUtil;
 import gg.cristalix.core.addon.DMaterial;
 import lombok.AccessLevel;
@@ -30,8 +31,9 @@ public class AntChallengeSpawnFireScheduled {
     Collection<FireBlock> fireBlocks = new HashSet<>();
     AntChallengeService antChallengeService;
 
+    @BukkitSync
     @Scheduled(fixedRate = 50)
-    public void run() {
+    public void update() {
         fireBlocks.removeIf(this::updateBlock);
 
         for (var e : antChallengeService.getActive().entrySet()) {

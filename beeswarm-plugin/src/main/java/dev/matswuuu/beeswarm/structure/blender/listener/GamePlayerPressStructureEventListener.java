@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.structure.blender.listener;
 
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.structure.blender.Blender;
-import dev.matswuuu.beeswarm.structure.blender.BlenderScreenService;
+import dev.matswuuu.beeswarm.structure.blender.BlenderMenu;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -14,13 +14,13 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class GamePlayerPressStructureEventListener {
 
-    BlenderScreenService blenderScreenService;
+    BlenderMenu blenderMenu;
 
     @GenericEventHandler
     public void onEvent(UserPressStructureEvent<Blender> event) {
         var gamePlayer = event.getGamePlayer();
         var structureName = event.getStructure().getName();
-        blenderScreenService.open(gamePlayer, structureName);
+        blenderMenu.open(gamePlayer, structureName);
     }
 
 }

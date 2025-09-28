@@ -19,7 +19,6 @@ public class Settings {
     public final String HIDE_AMULETS = "hide-amulets";
     public final String HIDE_BEES = "hide-bees";
     public final String SHOW_FULL_NUMBERS = "show-full-numbers";
-    public final String SHOW_BEES_LEVEL = "show-bees-level";
     public final String MERGE_CHATS = "merge-chats";
     public final String HIDE_ADVICES = "hide-advices";
 

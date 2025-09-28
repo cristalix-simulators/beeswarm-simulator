@@ -2,9 +2,9 @@ package dev.matswuuu.beeswarm.bee.data;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.bee.configuration.BeeType;
-import dev.matswuuu.beeswarm.entity.bee.EntityBee;
+import dev.matswuuu.beeswarm.data.entity.bee.EntityBee;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
-import dev.matswuuu.beeswarm.item.ItemName;
+import dev.matswuuu.beeswarm.data.item.ItemName;
 import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.beeswarm.util.V3;
 import lombok.AccessLevel;
@@ -28,11 +28,22 @@ public class Bee implements EntityBee {
     long bond;
     boolean gifted;
 
+    V3 prevPosition;
     V3 position;
     V3 target;
 
     public int getLevel() {
         return BeeUtil.getBeeLevel(bond);
+    }
+
+    @Override
+    public V3 getPrevPosition() {
+        return prevPosition;
+    }
+
+    @Override
+    public void setPrevPosition(V3 prevPosition) {
+        this.prevPosition = prevPosition;
     }
 
     public int getGatherAmount() {
@@ -63,27 +74,6 @@ public class Bee implements EntityBee {
 
     @Override
     public void setPitch(float pitch) {
-    }
-
-    @Getter
-    @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-    public enum Rarity {
-        COMMON(false),
-        RARE(true),
-        EPIC(true),
-        LEGENDARY(true),
-        EVENT(false),
-        SECRET(false);
-
-        public static final Rarity[] VALUES = values();
-
-        String name;
-        boolean canBeGiftedByTreat;
-
-        Rarity(boolean canBeGiftedByTreat) {
-            this.canBeGiftedByTreat = canBeGiftedByTreat;
-            this.name = I18NPattern.BEE_RARITY_LOCALIZED_NAME_PATTERN.formatted(toString().toLowerCase());
-        }
     }
 
     @Getter

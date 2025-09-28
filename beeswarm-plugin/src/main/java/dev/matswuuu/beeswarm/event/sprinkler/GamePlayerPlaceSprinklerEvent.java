@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.event.sprinkler;
 
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
-import dev.matswuuu.beeswarm.item.eqipable.sprinkler.Sprinkler;
+import dev.matswuuu.beeswarm.item.sprinkler.Sprinkler;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerEvent;
 import lombok.AccessLevel;

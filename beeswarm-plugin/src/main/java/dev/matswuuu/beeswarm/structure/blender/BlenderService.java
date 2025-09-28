@@ -1,9 +1,11 @@
 package dev.matswuuu.beeswarm.structure.blender;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.data.structure.blender.BlenderItem;
+import dev.matswuuu.beeswarm.data.structure.blender.BlenderRecipe;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
-import dev.matswuuu.beeswarm.item.ItemName;
-import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.data.item.ItemName;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.structure.StructureService;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -27,17 +29,17 @@ public class BlenderService {
         return structureService.getStructure(structureName);
     }
 
-    public CraftingItem getCraftingItem(String structureName, String itemName) {
+    public BlenderRecipe getCraftingItem(String structureName, String itemName) {
         return getBlender(structureName).getItems().stream()
-                .filter(item -> item.itemName().equals(itemName))
+                .filter(item -> item.getItemName().equals(itemName))
                 .findFirst()
                 .orElse(null);
     }
 
-    public BlenderItem craft(User gamePlayer, CraftingItem item, long amount) {
+    public BlenderItem craft(User gamePlayer, BlenderRecipe item, long amount) {
         var gamePlayersItems = gamePlayer.getItems();
-        var itemName = item.itemName();
-        var ingredients = item.ingredients();
+        var itemName = item.getItemName();
+        var ingredients = item.getIngredients();
 
         for (var e : ingredients.entrySet()) {
             var i = gamePlayersItems.get(e.getKey());
@@ -68,7 +70,7 @@ public class BlenderService {
         var rest = blenderItem.getAmount() - done;
         if (rest > 0) {
             var craftingItem = getCraftingItem(structureName, itemName);
-            playerService.addItems(gamePlayer, craftingItem.ingredients(), (int) rest);
+            playerService.addItems(gamePlayer, craftingItem.getIngredients(), (int) rest);
         }
 
         gamePlayer.setBlenderItem(null);
@@ -80,7 +82,7 @@ public class BlenderService {
         var blenderItem = gamePlayer.getBlenderItem();
         var itemName = blenderItem.getItemName();
         var craftingItem = getCraftingItem(structureName, itemName);
-        var done = blenderItem.getTimeCompleted() / craftingItem.craftTime().toMillis();
+        var done = blenderItem.getTimeCompleted() / craftingItem.getCraftTime().toMillis();
 
         endCraft(gamePlayer, structureName, done);
         log.info("Player {} stopped craft {}:{}", gamePlayer.getId(), itemName, done);
@@ -92,7 +94,7 @@ public class BlenderService {
 
         var itemName = blenderItem.getItemName();
         var craftingItem = getCraftingItem(structureName, itemName);
-        var done = blenderItem.getTimeCompleted() / craftingItem.craftTime().toMillis();
+        var done = blenderItem.getTimeCompleted() / craftingItem.getCraftTime().toMillis();
         var amount = blenderItem.getAmount();
         var ticket = gamePlayer.getItems().get(ItemName.TICKET);
 

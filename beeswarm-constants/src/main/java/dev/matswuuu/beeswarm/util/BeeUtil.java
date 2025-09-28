@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.util;
 
-import dev.matswuuu.beeswarm.data.bee.BeeData;
-import dev.matswuuu.beeswarm.data.bee.BeeTypeData;
-import dev.matswuuu.beeswarm.entity.bee.EntityBee;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeData;
+import dev.matswuuu.beeswarm.data.entity.bee.BeeTypeData;
+import dev.matswuuu.beeswarm.data.entity.bee.EntityBee;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 import lombok.var;

@@ -1,21 +1,22 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.mark;
 
 import dev.matswuuu.beeswarm.bee.ability.listener.mark.GamePlayerCollectMarkTokenListener;
+import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.scheduler.Scheduler;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.zone.data.Zone;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
 import java.util.UUID;
 
-@Scheduler
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class MarkUpdaterTask implements Runnable {
+public class MarkUpdaterTask {
 
     Map<UUID, Map<Zone, Double>> active;
     Wada wada;
@@ -26,7 +27,8 @@ public class MarkUpdaterTask implements Runnable {
         this.wada = wada;
     }
 
-    @Override
+    @BukkitSync
+    @Scheduled(fixedRate = 10)
     public void run() {
         var zoneManager = wada.getZoneManager();
         var current = System.currentTimeMillis();
