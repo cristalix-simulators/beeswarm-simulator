@@ -9,7 +9,6 @@ import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
-import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
@@ -48,7 +47,7 @@ public class GamePlayerCollectBombTokenListener {
         var loc1 = new Location(world, x + radius, y, z + radius);
         var loc2 = new Location(world, x - radius, y, z - radius);
 
-        var value = token.getPollenAmount() * ObjectUtils.getAverageLevel(gamePlayer.getBees());
+        var value = token.getPollenAmount() * gamePlayer.getBees().getAverageLevel();
         for (var location : Utils.getVolume(loc1, loc2)) {
             var flowerBlock = fieldService.getFlowerBlock(location);
             if (flowerBlock == null) continue;

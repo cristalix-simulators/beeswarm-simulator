@@ -60,4 +60,12 @@ public class BeeList extends WrapperList<Bee> {
         return getNotNullBees().size();
     }
 
+    public double getAverageLevel() {
+        return stream()
+                .filter(Objects::nonNull)
+                .mapToInt(Bee::getLevel)
+                .average()
+                .orElse(0);
+    }
+
 }
