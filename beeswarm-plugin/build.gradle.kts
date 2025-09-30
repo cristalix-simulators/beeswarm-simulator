@@ -34,6 +34,7 @@ dependencies {
 
     compileOnly(libs.jgrapht)
     compileOnly(libs.spring.kafka)
+    compileOnly("net.dv8tion:JDA:5.6.1")
 
     implementation("ru.cristalix.core:custom-blocks:1.4.8")
 }

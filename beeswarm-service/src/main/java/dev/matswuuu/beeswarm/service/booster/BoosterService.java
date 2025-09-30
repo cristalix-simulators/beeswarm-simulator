@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.booster.event.BoosterEndEvent;
 import dev.matswuuu.beeswarm.booster.event.BoosterExtendEvent;
 import dev.matswuuu.beeswarm.booster.event.BoosterStartEvent;
 import dev.matswuuu.beeswarm.booster.event.PlayerRewardForBoosterThxEvent;
+import dev.matswuuu.beeswarm.service.discord.NotificationService;
 import dev.matswuuu.beeswarm.util.Topics;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -15,6 +16,7 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
+import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
@@ -31,6 +33,14 @@ public class BoosterService {
     Map<String, Queue<Booster>> scheduledBoosters = new ConcurrentHashMap<>();
     Map<String, Booster> runningBoosters = new HashMap<>();
     KafkaTemplate<String, Object> kafkaTemplate;
+    NotificationService notificationService;
+
+    public static String humanReadableFormat(Duration duration) {
+        return duration.toString()
+                .substring(2)
+                .replaceAll("(\\d[HMS])(?!$)", "$1 ")
+                .toLowerCase().replace("h", "ч").replace("m", "мин");
+    }
 
     private boolean isRunning(String queueId) {
         return runningBoosters.containsKey(queueId);
@@ -94,6 +104,20 @@ public class BoosterService {
         kafkaTemplate.send(Topics.BOOSTER, new BoosterStartEvent(booster));
 
         log.info("Start booster {}", booster);
+
+        if (booster.getType() == Booster.Type.GLOBAL) {
+            var duration = Duration.ofMillis(booster.getDuration());
+            var i18n = Map.of(
+                    "red-global-booster", "красной пыльцы",
+                    "white-global-booster", "белой пыльцы",
+                    "blue-global-booster", "синей пыльцы",
+                    "instant-conversion-global-booster", "моментальной конвертации",
+                    "luck-global-booster", "удачи"
+            );
+            notificationService.sendNotification("Активирован бустер **%s** **%s%%** длительностью **%s**"
+                    .formatted(i18n.get(booster.getName()), (int) (booster.getValue() * 100), humanReadableFormat(duration)));
+        }
+
         return "started";
     }
 

@@ -40,7 +40,7 @@ public class Booster {
     }
 
     public long getDuration() {
-        return endTime - startTime;
+        return startTime == 0 ? endTime : endTime - startTime;
     }
 
     public boolean isFinished() {

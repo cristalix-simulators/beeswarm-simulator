@@ -1,0 +1,3 @@
+beeswarm:
+  discord:
+    token: "${DISCORD_TOKEN}"

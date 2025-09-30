@@ -28,6 +28,7 @@ dependencies {
     compileOnly("io.netty:netty-all:4.2.0.Final")
     compileOnly("it.unimi.dsi:fastutil:8.5.15")
     compileOnly("com.google.guava:guava:33.4.8-jre")
+    implementation("net.dv8tion:JDA:5.6.1")
 }
 
 tasks {

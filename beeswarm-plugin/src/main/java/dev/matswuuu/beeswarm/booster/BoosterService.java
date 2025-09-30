@@ -13,7 +13,6 @@ import dev.matswuuu.beeswarm.util.Topics;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.SoundUtil;
 import dev.matswuuu.sprukkit.util.NumberFormatter;
-import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.color.palette.Palette;
 import gg.cristalix.wada.transfer.ModTransfer;
 import gg.cristalix.wada.util.WadaUtil;
@@ -24,8 +23,6 @@ import lombok.experimental.FieldDefaults;
 import org.apache.kafka.clients.producer.ProducerRecord;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.kafka.requestreply.ReplyingKafkaTemplate;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.i18n.I18n;
@@ -39,7 +36,6 @@ import java.util.concurrent.CompletableFuture;
 @RequiredArgsConstructor
 public class BoosterService {
 
-    private static final Logger log = LoggerFactory.getLogger(BoosterService.class);
     @Getter
     Map<String, Booster> runningBoosters = new HashMap<>();
     Map<String, gg.cristalix.wada.component.booster.data.Booster> wadaBoosters = new HashMap<>();
@@ -165,7 +161,7 @@ public class BoosterService {
         return runningBoosters.put(queueId, booster);
     }
 
-    public void applyBooster(Booster booster) {
+    public void startBooster(Booster booster) {
         runningBoosters.put(booster.getQueueId(), booster);
         for (var handler : boosterHandlers) {
             if (!handler.match(booster)) continue;

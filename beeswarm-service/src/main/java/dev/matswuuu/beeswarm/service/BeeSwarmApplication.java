@@ -16,7 +16,7 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 @ConfigurationPropertiesScan("dev.matswuuu")
 public class BeeSwarmApplication {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         ServiceInitializer.initialize(BeeSwarmApplication.class, args);
     }
 

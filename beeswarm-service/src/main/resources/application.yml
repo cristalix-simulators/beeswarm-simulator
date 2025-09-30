@@ -24,3 +24,6 @@ spring:
         auto:
           create:
             topics: true
+beeswarm:
+  discord:
+    token: "${DISCORD_TOKEN}"

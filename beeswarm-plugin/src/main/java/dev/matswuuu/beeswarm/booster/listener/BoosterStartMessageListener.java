@@ -23,7 +23,7 @@ public class BoosterStartMessageListener {
     )
     public void onMessage(BoosterEvent event) {
         if (event instanceof BoosterStartEvent startEvent) {
-            boosterService.applyBooster(startEvent.getBooster());
+            boosterService.startBooster(startEvent.getBooster());
         }
     }
 
