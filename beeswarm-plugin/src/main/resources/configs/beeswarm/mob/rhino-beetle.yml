@@ -47,6 +47,27 @@ mob:
           min: 1
           max: 1
           probability: 0.05
+        - clazz: item-modifier
+          name: blue-starshard
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
+        - clazz: item-modifier
+          name: blue-moonveil
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
+        - clazz: item-modifier
+          name: blue-voidstone
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: rhino_beetle%2
       modelPath: "bedrock/entity/rhino_beetle.zip"
@@ -94,6 +115,27 @@ mob:
           min: 1
           max: 1
           probability: 0.05
+        - clazz: item-modifier
+          name: blue-dawnspire
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
+        - clazz: item-modifier
+          name: blue-frostfang
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
+        - clazz: item-modifier
+          name: blue-blazeglass
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: rhino_beetle%3
       modelPath: "bedrock/entity/rhino_beetle.zip"
@@ -141,6 +183,27 @@ mob:
           min: 1
           max: 1
           probability: 0.05
+        - clazz: item-modifier
+          name: blue-starshard
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
+        - clazz: item-modifier
+          name: blue-stormcore
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
+        - clazz: item-modifier
+          name: blue-shadowgem
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: rhino_beetle%4
       modelPath: "bedrock/entity/rhino_beetle.zip"
@@ -187,6 +250,27 @@ mob:
           min: 1
           max: 1
           probability: 0.05
+        - clazz: item-modifier
+          name: blue-voidstone
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
+        - clazz: item-modifier
+          name: blue-blazeglass
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
+        - clazz: item-modifier
+          name: blue-frostfang
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
       spawnArea: bamboo
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: rhino_beetle%5
@@ -235,3 +319,24 @@ mob:
           min: 1
           max: 1
           probability: 0.05
+        - clazz: item-modifier
+          name: blue-starshard
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
+        - clazz: item-modifier
+          name: blue-dawnspire
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
+        - clazz: item-modifier
+          name: blue-stormcore
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1

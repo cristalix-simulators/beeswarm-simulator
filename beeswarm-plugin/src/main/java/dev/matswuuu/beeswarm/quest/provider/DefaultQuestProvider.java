@@ -40,7 +40,7 @@ public class DefaultQuestProvider implements QuestProvider<DefaultQuestGiver> {
 
         var hardness = Math.max(1, completedQuests / HARDNESS_FACTOR);
         var questRequirements = questProperties.possibleRequirements();
-        var totalRequirements = new HashMap<QuestRequirement, Map<String, Long>>();
+        var totalRequirements = new HashMap<QuestRequirement, Map<String, Double>>();
 
         for (var requirementsProvider : requirementsProviders) {
             var handleRequirements = requirementsProvider.getHandleRequirements();

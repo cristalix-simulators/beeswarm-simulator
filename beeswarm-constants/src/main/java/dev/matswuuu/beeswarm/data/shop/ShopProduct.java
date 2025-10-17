@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.data.shop;
 
+import dev.matswuuu.beeswarm.I18NPattern;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
@@ -25,6 +26,10 @@ public class ShopProduct {
 
     public String getTexture() {
         return itemName;
+    }
+
+    public String getLocalizedName() {
+        return String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, itemName);
     }
 
     public ShopProduct customize(Consumer<ShopProduct> consumer) {

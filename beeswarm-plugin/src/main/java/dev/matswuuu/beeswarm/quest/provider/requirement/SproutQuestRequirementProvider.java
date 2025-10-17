@@ -21,10 +21,10 @@ public class SproutQuestRequirementProvider implements QuestRequirementProvider 
     }
 
     @Override
-    public Map<QuestRequirement, Map<String, Long>> getRequirements(
+    public Map<QuestRequirement, Map<String, Double>> getRequirements(
             User gamePlayer, int hardness, Set<QuestRequirement> questRequirements) {
         var beesAmount = gamePlayer.getBees().getAmount();
-        var pollenAmount = (long) Math.ceil(SCALE_FACTOR * beesAmount + 1) * hardness;
+        var pollenAmount = Math.ceil(SCALE_FACTOR * beesAmount + 1) * hardness;
         var requirements = Map.of(QuestRequirement.EMPTY_KEY, pollenAmount);
         return Map.of(QuestRequirement.DESTROY_SPROUT, requirements);
     }

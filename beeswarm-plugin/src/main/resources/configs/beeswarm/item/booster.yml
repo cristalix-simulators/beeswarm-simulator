@@ -62,3 +62,15 @@ item:
           duration: "pt1h"
           buff: "INSTANT_CONVERSION"
           value: 0.025
+        - type: donate-booster
+          name: "quest-progress-global-booster"
+          range: "GLOBAL"
+          duration: "pt1h"
+          buff: "QUEST_PROGRESS"
+          value: 0.25
+        - type: donate-booster
+          name: "quest-progress-local-booster"
+          range: "LOCAL"
+          duration: "pt1h"
+          buff: "QUEST_PROGRESS"
+          value: 0.15

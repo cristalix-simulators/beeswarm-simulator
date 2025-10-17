@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.amulet.configuration;
 
-import dev.matswuuu.beeswarm.utils.number.IntRange;
+import dev.matswuuu.beeswarm.util.number.IntRange;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AccessLevel;
 import lombok.Builder;

@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.item.element;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
-import dev.xdark.clientapi.event.render.ItemNameRender;
 import gg.cristalix.enginex.animation.Animation;
 import gg.cristalix.enginex.color.Color;
 import gg.cristalix.enginex.color.palette.Palette;
@@ -32,7 +31,7 @@ public class ItemElement extends VerticalLayout {
 
         text = new Text();
         text.addFormatter(NumberTextFormatter.numberFormatter(text));
-        updateAmount(amount);
+        setAmount(amount);
         val image = new Image()
                 .setSize(new V3(42, 42));
         ImageUtil.setTexture(image, itemName);
@@ -52,6 +51,10 @@ public class ItemElement extends VerticalLayout {
         playItemAnimation();
     }
 
+    public ItemElement(String itemName) {
+        this(itemName, 0);
+    }
+
     private void playItemAnimation() {
         TriConsumer<Color, Color, Double> consumer = (color1, color2, progress) -> {
             val outlineColor = imageLayout.getOutlineColor();
@@ -66,8 +69,14 @@ public class ItemElement extends VerticalLayout {
         ).onComplete(__ -> playItemAnimation());
     }
 
-    public void updateAmount(long amount) {
+    public ItemElement setAmount(long amount) {
         text.setValue(String.format("num(%s)", amount));
+        return this;
+    }
+
+    public ItemElement setAmount(long min, long max) {
+        text.setValue(String.format("num(%s)-num(%s)", min, max));
+        return this;
     }
 
 }

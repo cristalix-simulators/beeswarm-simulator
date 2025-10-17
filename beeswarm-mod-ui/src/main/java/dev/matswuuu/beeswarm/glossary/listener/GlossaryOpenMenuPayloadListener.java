@@ -3,14 +3,11 @@ package dev.matswuuu.beeswarm.glossary.listener;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.glossary.GlossaryService;
-import dev.matswuuu.beeswarm.glossary.payload.GlossaryPageLoadPayload;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.message.PayloadListener;
-import dev.matswuuu.sprukkit.mod.util.JsonUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

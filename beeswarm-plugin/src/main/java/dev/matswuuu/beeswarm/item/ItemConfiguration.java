@@ -8,6 +8,7 @@ import dev.matswuuu.beeswarm.item.special.jellybeans.JellyBeans;
 import dev.matswuuu.beeswarm.item.sprinkler.Sprinkler;
 import dev.matswuuu.sprukkit.commons.PropertiesReader;
 import lombok.SneakyThrows;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -18,7 +19,9 @@ import static dev.matswuuu.beeswarm.data.item.AbstractItem.TYPE_MAP;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 
+@Slf4j
 @Configuration
 public class ItemConfiguration {
 
@@ -28,10 +31,18 @@ public class ItemConfiguration {
     }
 
     @Bean
-    public Map<String, Map.Entry<JsonObject, Class<?>>> itemsJson(PropertiesReader propertiesReader) {
+    public Map<String, Map.Entry<JsonObject, Class<?>>> itemsJson(PropertiesReader propertiesReader,
+                                                                  Set<ItemProvider> itemProviders) {
         var itemJsonObject = propertiesReader.getJsonObject("item");
         var jsons = new LinkedHashMap<String, Map.Entry<JsonObject, Class<?>>>();
         getInnerJsons(jsons, itemJsonObject);
+
+        for (var provider : itemProviders) {
+            var properties = provider.getProperties();
+            log.info("Generated {} lootbox modifiers with provider {}", properties.size(), provider.getClass());
+            jsons.putAll(provider.getProperties());
+        }
+
         return jsons;
     }
 

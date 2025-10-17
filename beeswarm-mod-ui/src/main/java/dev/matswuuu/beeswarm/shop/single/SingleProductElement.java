@@ -36,7 +36,7 @@ public class SingleProductElement extends ProductElement {
     long total;
 
     public SingleProductElement(String shopName, ShopProduct product) {
-        super(product);
+        super(shopName, product);
 
         val nameText = new Text(getLocalizedName())
                 .setUpperCase(true)
@@ -101,12 +101,6 @@ public class SingleProductElement extends ProductElement {
                 .setSpacing(8)
                 .addChild(itemsForPurchaseText, itemLayout)
                 .setEnabled(itemLayout.getChildCount() > 0);
-
-        buyButton.registerEvent(ButtonActionEvent.class, event -> {
-            val payload = new BuyProductPayload(shopName, product.getItemName(), amountSelected);
-            MessageService.get().sendJson(MessageChannel.SHOP_BUY, payload);
-            buyButton.setActive(false);
-        });
 
         setInset(new V3(24, 10));
         setSpacing(14);

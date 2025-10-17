@@ -25,13 +25,21 @@ public class ItemModifierService {
 
     ItemModifierConfiguration configuration;
 
+    private ItemModifierProperties<?> getProperties(String id) {
+        var properties = configuration.getProperties(id);
+        if (properties == null) {
+            throw new NullPointerException("Missing properties for id: %s".formatted(id));
+        }
+        return properties;
+    }
+
     public ItemModifier createBaseModifier(String statModifierId, String name) {
-        var properties = configuration.getProperties(statModifierId);
+        var properties = getProperties(statModifierId);
         return properties.createBaseModifier(name);
     }
 
     public ItemModifier createModifier(String statModifierId) {
-        var properties = configuration.getProperties(statModifierId);
+        var properties = getProperties(statModifierId);
         var name = RandomStringUtils.random(32, true, true);
         return properties.createModifier(name);
     }

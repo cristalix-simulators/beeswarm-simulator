@@ -52,3 +52,59 @@ mob:
           min: 1
           max: 3
           probability: 0.05
+        - clazz: item-modifier
+          name: white-starshard
+          probability: 0.3
+          rarities:
+            UNCOMMON: 0.55
+            RARE: 0.4
+            EPIC: 0.05
+        - clazz: item-modifier
+          name: white-moonveil
+          probability: 0.3
+          rarities:
+            UNCOMMON: 0.55
+            RARE: 0.4
+            EPIC: 0.05
+        - clazz: item-modifier
+          name: white-voidstone
+          probability: 0.3
+          rarities:
+            UNCOMMON: 0.55
+            RARE: 0.4
+            EPIC: 0.05
+        - clazz: item-modifier
+          name: white-dawnspire
+          probability: 0.3
+          rarities:
+            UNCOMMON: 0.55
+            RARE: 0.4
+            EPIC: 0.05
+        - clazz: item-modifier
+          name: white-frostfang
+          probability: 0.3
+          rarities:
+            UNCOMMON: 0.55
+            RARE: 0.4
+            EPIC: 0.05
+        - clazz: item-modifier
+          name: white-blazeglass
+          probability: 0.3
+          rarities:
+            UNCOMMON: 0.55
+            RARE: 0.4
+            EPIC: 0.05
+        - clazz: item-modifier
+          name: white-stormcore
+          probability: 0.3
+          rarities:
+            UNCOMMON: 0.55
+            RARE: 0.4
+            EPIC: 0.05
+        - clazz: item-modifier
+          name: white-shadowgem
+          probability: 0.3
+          rarities:
+            UNCOMMON: 0.55
+            RARE: 0.4
+            EPIC: 0.05

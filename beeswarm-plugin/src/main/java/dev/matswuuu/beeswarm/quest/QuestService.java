@@ -4,8 +4,10 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.quest.QuestData;
+import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserEndQuestEvent;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserStartQuestEvent;
+import dev.matswuuu.beeswarm.perk.Perk;
 import dev.matswuuu.beeswarm.quest.configuration.QuestConfiguration;
 import dev.matswuuu.beeswarm.quest.configuration.QuestGiver;
 import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
@@ -78,20 +80,11 @@ public class QuestService {
                 .orElseThrow(() -> new IllegalArgumentException("Unknown quest giver class: %s".formatted(questGiverClass)));
     }
 
-    public void startQuest(User gamePlayer, String questKey) {
+    public dev.matswuuu.beeswarm.quest.data.QuestData giveQuest(User gamePlayer, String questKey) {
         var questGiver = getGuestGiver(questKey);
         var questProvider = getQuestProvider(questGiver.getClass());
         var questData = questProvider.getQuestData(gamePlayer, questGiver);
-
-        if (questData == null) {
-            var dialog = Dialog.builder()
-                    .title(I18NPattern.QUEST_LOCALIZED_NAME_PATTERN.formatted(questKey))
-                    .focused(true)
-                    .addDialogLine(I18N.BEESWARM_QUEST_NO_QUESTS)
-                    .build();
-            wada.getDialogManager().show(dialog, gamePlayer.getPlayer());
-            return;
-        }
+        if (questData == null) return null;
 
         gamePlayer.getQuests().putCurrentQuest(questKey, questData);
 
@@ -101,20 +94,33 @@ public class QuestService {
         new UserStartQuestEvent(gamePlayer, questData).callEvent();
         log.info("{} started new quest '{}'. Requirements: {}, reward: {}",
                 gamePlayer.getId(), questKey, questData.getRequirements(), questData.getReward());
+        return questData;
+    }
 
-        var dialog = Dialog.builder()
-                .title(questData.getLocalizedName())
-                .focused(true)
-                .addDialogLine(questData.getStartDialogue())
-                .onPlayerChoice(_ ->
-                    MessageUtil.sendMessage(
-                            gamePlayer,
-                            Palette.GREEN_LIGHT,
-                            I18N.BEESWARM_QUEST_STARTED_NEW_QUEST,
-                            I18NPattern.QUEST_GENITIVE_PATTERN.formatted(questKey)
+    public void startQuest(User gamePlayer, String questKey) {
+        var questData = giveQuest(gamePlayer, questKey);
+        Dialog dialog;
+        if (questData == null) {
+            dialog = Dialog.builder()
+                    .title(I18NPattern.QUEST_LOCALIZED_NAME_PATTERN.formatted(questKey))
+                    .focused(true)
+                    .addDialogLine(I18N.BEESWARM_QUEST_NO_QUESTS)
+                    .build();
+        } else {
+            dialog = Dialog.builder()
+                    .title(questData.getLocalizedName())
+                    .focused(true)
+                    .addDialogLine(questData.getStartDialogue())
+                    .onPlayerChoice(_ ->
+                            MessageUtil.sendMessage(
+                                    gamePlayer,
+                                    Palette.GREEN_LIGHT,
+                                    I18N.BEESWARM_QUEST_STARTED_NEW_QUEST,
+                                    I18NPattern.QUEST_GENITIVE_PATTERN.formatted(questKey)
+                            )
                     )
-                )
-                .build();
+                    .build();
+        }
         wada.getDialogManager().show(dialog, gamePlayer.getPlayer());
     }
 
@@ -149,21 +155,59 @@ public class QuestService {
         wada.getDialogManager().show(dialogue, gamePlayer.getPlayer());
     }
 
-    public void completeQuests(User gamePlayer, QuestRequirement requirement,
-                               Map<String, Double> map) {
-        var completedQuests = gamePlayer.getQuests().completeQuests(requirement, map);
-        for (var quest : completedQuests) {
+    public void completeQuest(User gamePlayer,
+                              dev.matswuuu.beeswarm.quest.data.QuestData questData,
+                              QuestRequirement requirement,
+                              Map<String, Double> map) {
+        var progressMultiplier = gamePlayer.getStatMap().get(StatName.QUEST_PROGRESS).getValue();
+        var quests = gamePlayer.getQuests();
+        var completedQuest = quests.completeQuest(questData, requirement, map, progressMultiplier);
+        if (completedQuest == null) return;
+
+        MessageUtil.sendMessage(
+                gamePlayer,
+                Palette.GREEN_LIGHT,
+                true,
+                I18N.BEESWARM_QUEST_COMPLETE,
+                I18NPattern.QUEST_GENITIVE_PATTERN.formatted(completedQuest.getName())
+        );
+
+        if (gamePlayer.getSubscriptions().containsKey(Perk.AUTO_QUEST)) {
+            finishQuest(gamePlayer, completedQuest.getName());
             MessageUtil.sendMessage(
                     gamePlayer,
                     Palette.GREEN_LIGHT,
-                    I18N.BEESWARM_QUEST_COMPLETE,
-                    I18NPattern.QUEST_GENITIVE_PATTERN.formatted(quest.getName())
+                    true,
+                    I18N.BEESWARM_QUEST_AUTO_FINISH,
+                    I18NPattern.QUEST_GENITIVE_PATTERN.formatted(completedQuest.getName())
             );
 
+            var newQuestData = giveQuest(gamePlayer, completedQuest.getName());
+            if (newQuestData == null) {
+                MessageUtil.sendMessage(
+                        gamePlayer,
+                        Palette.GREEN_LIGHT,
+                        true,
+                        I18N.BEESWARM_QUEST_AUTO_START,
+                        I18NPattern.QUEST_GENITIVE_PATTERN.formatted(completedQuest.getName())
+                );
+            }
+        }
+    }
+
+    public void completeQuests(User gamePlayer,
+                               QuestRequirement requirement,
+                               Map<String, Double> map) {
+        var progressMultiplier = gamePlayer.getStatMap().get(StatName.QUEST_PROGRESS).getValue();
+        var completedQuests = gamePlayer.getQuests().completeQuests(requirement, map, progressMultiplier);
+        for (var quest : completedQuests) {
+            completeQuest(gamePlayer, quest, requirement, map);
 //            if (gamePlayer.getGuideState().getIndex() == 6) {
 //                guideService.progress(gamePlayer, 0, 1);
 //            }
         }
+
+
     }
 
 }

@@ -2,11 +2,7 @@ package dev.matswuuu.beeswarm.shop.listener;
 
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.payload.shop.OpenMultipleShopMenuPayload;
-import dev.matswuuu.beeswarm.payload.shop.OpenSingleShopMenuPayload;
 import dev.matswuuu.beeswarm.shop.multiple.MultipleShopMenu;
-import dev.matswuuu.beeswarm.shop.multiple.TestMS;
-import dev.matswuuu.beeswarm.shop.single.SingleProductElement;
-import dev.matswuuu.beeswarm.shop.single.SingleShopMenu;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.message.PayloadListener;
 import gg.cristalix.enginex.Enginex;
@@ -39,13 +35,12 @@ public class OpenMultipleShopMenuPayloadListener
         if (screen instanceof MultipleShopMenu) {
             menu = (MultipleShopMenu) screen;
         } else {
-            menu = new MultipleShopMenu(products);
-            new TestMS(products).open();
-//            menu.openPreview();
+            menu = new MultipleShopMenu(shopName, products);
+            menu.open();
         }
 
-//        menu.updateHoney(playerHoney);
-//        menu.getElement().update(product, playerItems, playerHoney, limitReached);
+        menu.updateHoney(playerHoney);
+        menu.getProductModal().update(playerItems, playerHoney, limitMap);
     }
 
 }

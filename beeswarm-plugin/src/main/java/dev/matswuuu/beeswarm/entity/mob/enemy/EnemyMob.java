@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.entity.mob.enemy;
 import dev.matswuuu.beeswarm.NBTKey;
 import dev.matswuuu.beeswarm.entity.mob.AbstractMob;
 import dev.matswuuu.beeswarm.entity.mob.MobType;
-import dev.matswuuu.beeswarm.reward.configuration.Reward;
+import dev.matswuuu.beeswarm.data.reward.AbstractReward;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
 import lombok.Builder;
@@ -16,6 +16,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
@@ -32,7 +33,7 @@ public abstract class EnemyMob extends AbstractMob<EntityEnemyMob> {
     @Builder.Default
     double scale = 1;
     @Builder.Default
-    List<Reward> reward = List.of();
+    List<AbstractReward> reward = Collections.emptyList();
 
     @NonFinal
     int level;

@@ -55,3 +55,15 @@ sprukkit:
           lookAtPlayer: true
           metadata:
             quest-giver: "cupid"
+
+        - key: "bunny-npc"
+          pointLocation: "bunny-npc"
+          name: "beeswarm.npc.bunny-npc.name"
+          entityType: RABBIT
+          lookAtPlayer: true
+          entityScale:
+            x: 2
+            y: 2
+            z: 2
+          metadata:
+            quest-giver: "easter-bunny"

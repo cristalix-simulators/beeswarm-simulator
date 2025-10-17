@@ -13,9 +13,13 @@ import dev.matswuuu.beeswarm.util.Topics;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.SoundUtil;
 import dev.matswuuu.sprukkit.util.NumberFormatter;
+import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.color.palette.Palette;
+import gg.cristalix.wada.component.booster.BoosterManager;
+import gg.cristalix.wada.component.booster.data.BoosterSettings;
 import gg.cristalix.wada.transfer.ModTransfer;
 import gg.cristalix.wada.util.WadaUtil;
+import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -59,10 +63,18 @@ public class BoosterService {
         }
     }
 
+    @PostConstruct
+    public void init() {
+        var settings = BoosterSettings.builder()
+                .maxVisible(5)
+                .build();
+        Wada.get().getBoosterManager().setSettings(settings);
+    }
+
     private void broadcastBoosterEnable(Collection<? extends Player> players, gg.cristalix.wada.component.booster.data.Booster booster) {
-        for (Player player : players) {
+        for (var player : players) {
             new ModTransfer()
-                    .writeByte(2)
+                    .writeByte(3)
                     .modify(booster::serialize)
                     .writeBoolean(booster.isThanking(player))
                     .send("w4:b12r:enable", player);

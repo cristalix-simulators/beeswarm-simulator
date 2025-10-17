@@ -10,7 +10,7 @@ import dev.matswuuu.beeswarm.event.construction.ConstructionRemovedEvent;
 import dev.matswuuu.beeswarm.event.field.sprout.SproutRemoveEvent;
 import dev.matswuuu.beeswarm.event.user.field.sprout.UserSproutSpawnEvent;
 import dev.matswuuu.beeswarm.field.Field;
-import dev.matswuuu.beeswarm.reward.configuration.Reward;
+import dev.matswuuu.beeswarm.data.reward.Reward;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.beeswarm.utils.BlockUtil;

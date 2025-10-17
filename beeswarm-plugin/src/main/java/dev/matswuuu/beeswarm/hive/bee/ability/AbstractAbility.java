@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.hive.bee.ability;
 
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.entity.token.AbstractToken;
 import dev.matswuuu.beeswarm.util.probability.Probable;
 import lombok.AccessLevel;
@@ -10,6 +11,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
 
+import java.time.Duration;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
@@ -31,6 +33,10 @@ public abstract class AbstractAbility extends AbstractToken implements Probable 
 
     public String getLocalizedName() {
         return I18NPattern.BEE_ABILITY_LOCALIZED_NAME_PATTERN.formatted(name);
+    }
+
+    public Duration getDuration0() {
+        return Duration.ofMillis((long) (duration * 1000));
     }
 
     @Override

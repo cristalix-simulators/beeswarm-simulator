@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.field.sprout;
 
 import dev.matswuuu.beeswarm.data.world.construction.sprout.SproutConstruction;
-import dev.matswuuu.beeswarm.reward.configuration.Reward;
+import dev.matswuuu.beeswarm.data.reward.AbstractReward;
 import gg.cristalix.wada.component.worldtext.data.WorldText;
 import lombok.AccessLevel;
 import lombok.Builder;
@@ -27,7 +27,7 @@ public class Sprout {
     String name;
     UUID summoner;
     long health;
-    Collection<Reward> reward;
+    Collection<? extends AbstractReward> reward;
     WorldText worldText;
     SproutConstruction construction;
 

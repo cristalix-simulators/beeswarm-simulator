@@ -56,6 +56,9 @@ public class MessageChannel {
     public final String HIVE_BEE_TOKEN_SPAWN = "bss:spawn_bee_token";
     public final String HIVE_BEE_ABILITY_ACTIVATE = "bss:bee-ability";
     public final String BEE_UPDATE = "bss:bee-update";
+    public final String TOKENS_REMOVE = "bss:tokens-remove";
+    public final String TRIANGULATE_ACTIVATE = "bss:triangulate";
+    public final String TRIANGULATE_COLLECT = "bss:triangulate-c";
 
     public final String GLOSSARY_OPEN_MENU = "bss:g-open";
     public final String GLOSSARY_LOAD_REQUEST = "bss:g-load-req";

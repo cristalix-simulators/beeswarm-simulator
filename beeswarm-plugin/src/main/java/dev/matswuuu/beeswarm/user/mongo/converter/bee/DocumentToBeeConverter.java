@@ -24,6 +24,7 @@ public class DocumentToBeeConverter implements Converter<Document, Bee> {
     @Override
     public Bee convert(@NotNull Document source) {
         var beeType = eggManager.getBeeType(source.getString("beeType"));
+        if (beeType == null) beeType = eggManager.getBeeType("basic");
 
         var bee = beeService.createBee(beeType);
         beeService.increaseBond(bee, source.getLong("bond"));

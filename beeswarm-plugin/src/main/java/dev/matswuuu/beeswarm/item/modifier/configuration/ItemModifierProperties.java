@@ -22,6 +22,8 @@ public abstract class ItemModifierProperties<T extends ItemModifier> {
     @NotNull
     String name;
     @NotNull
+    String texture;
+    @NotNull
     ModifierRarity rarity;
     @NotNull
     Set<ModifierType> type = EnumSet.noneOf(ModifierType.class);

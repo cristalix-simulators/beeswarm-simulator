@@ -27,6 +27,12 @@ sprukkit:
           humanDescription: "Быстрая ходьба"
           price:
             1: 129
+        auto-quest:
+          category: "GAME_ITEM"
+          invoiceDescription: "auto-quest"
+          humanDescription: "Авто-сдача/принятие заданий"
+          price:
+            1: 459
 
         certain-egg-bear:
           category: "PET"
@@ -171,6 +177,14 @@ sprukkit:
             1: 99
             3: 267
             5: 419
+        quest-progress-global-booster:
+          category: "BOOSTER"
+          invoiceDescription: "quest-progress-global-booster"
+          humanDescription: "Глобальный бустер заданий"
+          price:
+            1: 99
+            3: 267
+            5: 419
         white-local-booster:
           category: "BOOSTER"
           invoiceDescription: "white-local-booster"
@@ -211,6 +225,80 @@ sprukkit:
             1: 79
             3: 219
             5: 339
+        quest-progress-local-booster:
+          category: "BOOSTER"
+          invoiceDescription: "quest-progress-local-booster"
+          humanDescription: "Локальный бустер заданий"
+          price:
+            1: 79
+            3: 219
+            5: 339
+
+        red-modifier-legendary-lootbox:
+          category: "GAME_ITEM"
+          invoiceDescription: "red-modifier-legendary-lootbox"
+          humanDescription: "Красный легендарный сундук с модификаторами"
+          price:
+            1: 89
+            3: 219
+            5: 329
+        green-modifier-legendary-lootbox:
+          category: "GAME_ITEM"
+          invoiceDescription: "red-modifier-legendary-lootbox"
+          humanDescription: "Зеленый легендарный сундук с модификаторами"
+          price:
+            1: 89
+            3: 219
+            5: 329
+        blue-modifier-legendary-lootbox:
+          category: "GAME_ITEM"
+          invoiceDescription: "red-modifier-legendary-lootbox"
+          humanDescription: "Синий легендарный сундук с модификаторами"
+          price:
+            1: 89
+            3: 219
+            5: 329
+        yellow-modifier-legendary-lootbox:
+          category: "GAME_ITEM"
+          invoiceDescription: "red-modifier-legendary-lootbox"
+          humanDescription: "Желтый легендарный сундук с модификаторами"
+          price:
+            1: 89
+            3: 219
+            5: 329
+        cyan-modifier-legendary-lootbox:
+          category: "GAME_ITEM"
+          invoiceDescription: "red-modifier-legendary-lootbox"
+          humanDescription: "Циановый легендарный сундук с модификаторами"
+          price:
+            1: 89
+            3: 219
+            5: 329
+        orange-modifier-legendary-lootbox:
+          category: "GAME_ITEM"
+          invoiceDescription: "red-modifier-legendary-lootbox"
+          humanDescription: "Оранжевый легендарный сундук с модификаторами"
+          price:
+            1: 89
+            3: 219
+            5: 32
+        brown-modifier-legendary-lootbox:
+          category: "GAME_ITEM"
+          invoiceDescription: "red-modifier-legendary-lootbox"
+          humanDescription: "Коричневый легендарный сундук с модификаторами"
+          price:
+            1: 89
+            3: 219
+            5: 329
+        white-modifier-legendary-lootbox:
+          category: "GAME_ITEM"
+          invoiceDescription: "red-modifier-legendary-lootbox"
+          humanDescription: "Белый легендарный сундук с модификаторами"
+          price:
+            1: 89
+            3: 219
+            5: 329
+
 
         honey:
           category: "GAME_CURRENCY"

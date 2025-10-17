@@ -93,13 +93,15 @@ public class HiveSlotMenu extends GuiScreenResize<HorizontalLayout> implements T
         PARTICLE_MAP.put(BeeRarity.RARE, 35);
         PARTICLE_MAP.put(BeeRarity.EPIC, 40);
         PARTICLE_MAP.put(BeeRarity.LEGENDARY, 50);
-        PARTICLE_MAP.put(BeeRarity.EVENT, 60);
+        PARTICLE_MAP.put(BeeRarity.MYTHIC, 60);
+        PARTICLE_MAP.put(BeeRarity.EVENT, 70);
         PARTICLE_MAP.put(BeeRarity.SECRET, 80);
 
         COLOR_MAP.put(BeeRarity.COMMON, new Color[]{Palette.GREY, Palette.BLACK});
         COLOR_MAP.put(BeeRarity.RARE, new Color[]{Palette.GREY_LIGHT, Palette.GREY, Palette.GREY_MIDDLE, Palette.GREY_DARK});
         COLOR_MAP.put(BeeRarity.EPIC, new Color[]{Palette.YELLOW_LIGHT, Palette.YELLOW, Palette.YELLOW_MIDDLE, Palette.YELLOW_DARK});
         COLOR_MAP.put(BeeRarity.LEGENDARY, new Color[]{Palette.CYAN_LIGHT, Palette.CYAN, Palette.CYAN_MIDDLE, Palette.CYAN_DARK});
+        COLOR_MAP.put(BeeRarity.MYTHIC, new Color[]{Palette.PURPLE_LIGHT, Palette.PURPLE, Palette.PURPLE_MIDDLE, Palette.PURPLE_DARK});
         COLOR_MAP.put(BeeRarity.EVENT, new Color[]{Palette.GREEN_LIGHT, Palette.GREEN, Palette.GREEN_MIDDLE, Palette.GREEN_DARK});
         COLOR_MAP.put(BeeRarity.SECRET, new Color[]{Palette.BLUE_LIGHT, Palette.BLUE, Palette.BLUE_MIDDLE, Palette.BLUE_DARK});
     }

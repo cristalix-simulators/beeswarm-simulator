@@ -6,7 +6,8 @@ import dev.matswuuu.beeswarm.data.entity.bee.BeeColor;
 import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
 import dev.matswuuu.beeswarm.data.entity.bee.BeeTypeData;
 import dev.matswuuu.beeswarm.description.DescriptionService;
-import dev.matswuuu.beeswarm.glossary.payload.bee.GlossaryBeePageLoadPayload;
+import dev.matswuuu.beeswarm.payload.glossary.GlossaryBeePageLoadPayload;
+import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -28,7 +29,7 @@ public class BeeGlossaryPageProvider implements GlossaryPageProvider {
     }
 
     @Override
-    public Object load() {
+    public Object load(User gamePlayer) {
         var typeMap = new LinkedHashMap<String, BeeTypeData>();
         for (var beeType : beeService.getBeeTypes()) {
             var abilities = new ArrayList<BeeAbilityData>();

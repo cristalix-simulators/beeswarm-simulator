@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.bee.handler;
 
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeAbilityHandler;
-import dev.matswuuu.beeswarm.event.token.TokenSpawnEvent;
+import dev.matswuuu.beeswarm.entity.token.TokenService;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbilityService;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
@@ -41,15 +41,18 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
     CacheManager cacheManager;
     FieldService fieldService;
     AbilityService abilityService;
+    TokenService tokenService;
 
     public ServerBeeAbilityHandler(BeeEntityController beeEntityController,
                                    CacheManager cacheManager,
                                    FieldService fieldService,
-                                   AbilityService abilityService) {
+                                   AbilityService abilityService,
+                                   TokenService tokenService) {
         super(beeEntityController);
         this.cacheManager = cacheManager;
         this.fieldService = fieldService;
         this.abilityService = abilityService;
+        this.tokenService = tokenService;
     }
 
     private Data getData(UUID playerId, int beeIndex) {
@@ -156,7 +159,7 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
         var token = data.getToken();
         token.setTokenSpawned(true);
         token.setSpawnTime(TimeUtil.millis());
-        new TokenSpawnEvent<>(token).callEvent();
+        tokenService.spawnToken(token, beeIndex);
         data.setToken(null);
     }
 

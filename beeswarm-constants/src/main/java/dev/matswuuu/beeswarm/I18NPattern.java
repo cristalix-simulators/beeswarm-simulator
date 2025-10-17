@@ -5,6 +5,8 @@ import lombok.experimental.UtilityClass;
 @UtilityClass
 public class I18NPattern {
 
+    public final String DATA_NAME = "beeswarm.data.%s.name";
+
     public final String ITEM_LOCALIZED_NAME_PATTERN = "beeswarm.item.%s.localized-name";
     public final String ITEM_DESCRIPTION_PATTERN = "beeswarm.item.%s.description";
     public final String ITEM_TYPE_TITLE_PATTERN = "beeswarm.item.type.%s.title";

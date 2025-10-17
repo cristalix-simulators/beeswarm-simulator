@@ -1,0 +1,10 @@
+hive:
+  bee:
+    abilities:
+      triangulate:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.triangulate.TriangulateAbility
+        name: triangulate
+        type: POLLEN
+        duration: 3
+        pollen: 10
+        pollenPerLevel: 2

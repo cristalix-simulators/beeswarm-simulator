@@ -25,6 +25,14 @@
           "amulet": {
             "buffs": "характеристики",
             "from-to": "от %s¨044816 до %s"
+          },
+          "mob": {
+            "level": "Уровень",
+            "damage": "Урон",
+            "health": "Здоровье",
+            "respawn-duration": "Респаун",
+            "spawn": "Место",
+            "spawn-value": "%a\n x: %s, y: %s, z: %s"
           }
         }
       }

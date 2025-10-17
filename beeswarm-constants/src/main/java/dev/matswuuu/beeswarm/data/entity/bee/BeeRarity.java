@@ -7,6 +7,7 @@ public enum BeeRarity {
     RARE,
     EPIC,
     LEGENDARY,
+    MYTHIC,
     EVENT,
     SECRET;
 

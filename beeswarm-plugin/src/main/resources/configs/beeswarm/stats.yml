@@ -5,6 +5,7 @@ beeswarm:
       LOOT_LUCK: 0
       BOND_TREATS: 1
       BEE_ABILITY_RATE: 0
+      QUEST_PROGRESS: 1
       CRITICAL_CHANCE: 0
       CRITICAL_POWER: 0
       SUPER_CRITICAL_CHANCE: 0.01
@@ -56,6 +57,8 @@ beeswarm:
         type: "percentage"
       - name: "BEE_ABILITY_RATE"
         type: "percentage"
+      - name: QUEST_PROGRESS
+        type: percentage
       - name: "CRITICAL_CHANCE"
         type: "percentage"
       - name: "CRITICAL_POWER"

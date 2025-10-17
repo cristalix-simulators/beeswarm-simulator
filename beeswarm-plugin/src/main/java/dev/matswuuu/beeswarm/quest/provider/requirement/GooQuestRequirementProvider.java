@@ -36,13 +36,13 @@ public class GooQuestRequirementProvider implements QuestRequirementProvider{
     }
 
     @Override
-    public Map<QuestRequirement, Map<String, Long>> getRequirements(
+    public Map<QuestRequirement, Map<String, Double>> getRequirements(
             User gamePlayer, int hardness, Set<QuestRequirement> questRequirements) {
         if (gamePlayer.getBees().getAmount() <= BEES_AMOUNT) return Map.of();
 
         var totalHoney = gamePlayer.getLeaderboardData().getOrDefault(LeaderboardKey.TOTAL_HONEY, 0D);
-        var pollenAmount = (long) Math.ceil(SCALE_FACTOR * totalHoney + MIN_POLLEN);
-        var requirements = new HashMap<QuestRequirement, Map<String, Long>>();
+        var pollenAmount = Math.ceil(SCALE_FACTOR * totalHoney + MIN_POLLEN);
+        var requirements = new HashMap<QuestRequirement, Map<String, Double>>();
 
         if (RandomUtils.nextBoolean() && questRequirements.contains(QuestRequirement.COLLECT_GOO)) {
             requirements.computeIfAbsent(QuestRequirement.COLLECT_GOO, _ -> new HashMap<>())

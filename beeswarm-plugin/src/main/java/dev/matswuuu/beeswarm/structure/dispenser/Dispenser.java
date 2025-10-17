@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.structure.dispenser;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.reward.RewardType;
-import dev.matswuuu.beeswarm.reward.configuration.Reward;
+import dev.matswuuu.beeswarm.data.reward.RewardType;
+import dev.matswuuu.beeswarm.data.reward.Reward;
 import dev.matswuuu.beeswarm.structure.Structure;
 import lombok.AccessLevel;
 import lombok.Getter;

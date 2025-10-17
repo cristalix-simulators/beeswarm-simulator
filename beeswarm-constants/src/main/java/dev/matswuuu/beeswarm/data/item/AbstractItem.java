@@ -9,6 +9,7 @@ import dev.matswuuu.beeswarm.data.item.inventoriable.DonateBoosterItem;
 import dev.matswuuu.beeswarm.data.item.inventoriable.InventoryItem;
 import dev.matswuuu.beeswarm.data.item.inventoriable.StardustItem;
 import dev.matswuuu.beeswarm.data.item.jelly.Jelly;
+import dev.matswuuu.beeswarm.data.item.usable.LootboxItem;
 import dev.matswuuu.beeswarm.data.item.modifier.StatItemModifier;
 import dev.matswuuu.beeswarm.data.item.treat.Treat;
 import dev.matswuuu.beeswarm.data.item.usable.*;
@@ -18,7 +19,6 @@ import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 
 import java.util.*;
 
@@ -49,9 +49,11 @@ public abstract class AbstractItem {
 //        TYPE_MAP.put("sprinkler", Sprinkler.class);
         TYPE_MAP.put("armor", ArmorItem.class);
         TYPE_MAP.put("stat-modifier", StatItemModifier.class);
+        TYPE_MAP.put("lootbox", LootboxItem.class);
     }
 
     String name;
+    String texture;
     String localizedName;
     String description;
     List<List<String>> characteristics = Collections.emptyList();
@@ -74,7 +76,7 @@ public abstract class AbstractItem {
     }
 
     public String getImage() {
-        return name;
+        return texture == null ? name : texture;
     }
 
 }

@@ -5,3 +5,4 @@ beeswarm:
       - name: "double_pollen"
       - name: "fast-mob-respawn-perk"
       - name: "speed-walk"
+      - name: "auto-quest"

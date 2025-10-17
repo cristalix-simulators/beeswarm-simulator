@@ -1,15 +1,18 @@
 package dev.matswuuu.beeswarm.entity.token;
 
-import dev.matswuuu.beeswarm.event.token.TokenSpawnEvent;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
 import dev.matswuuu.beeswarm.hive.bee.ability.tokenlink.TokenLink;
 import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
+import dev.matswuuu.beeswarm.payload.token.TokensRemovePayload;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.message.MessageService;
+import dev.matswuuu.sprukkit.message.serializer.json.JsonMessageSerializer;
 import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.scheduler.SchedulerService;
 import dev.matswuuu.sprukkit.util.PlayerUtil;
@@ -22,8 +25,10 @@ import org.bukkit.event.EventPriority;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
-import java.util.Collection;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -31,10 +36,11 @@ import java.util.concurrent.ConcurrentHashMap;
 @RequiredArgsConstructor
 public class TokenService {
 
-    Collection<AbstractToken> active = ConcurrentHashMap.newKeySet();
+    Map<AbstractToken, Integer> active = new ConcurrentHashMap<>();
     SchedulerService schedulerService;
     GamePlayerService gamePlayerService;
     FieldService fieldService;
+    MessageService messageService;
 
     private User getNearestPlayer(AbstractToken token) {
         var gamePlayers = gamePlayerService.<User>getOnlineGamePlayers();
@@ -60,9 +66,11 @@ public class TokenService {
 
     @Scheduled(fixedRate = 5)
     public void tick() {
-        var iterator = active.iterator();
+        var iterator = active.entrySet().iterator();
         while (iterator.hasNext()) {
-            var token = iterator.next();
+            var e = iterator.next();
+
+            var token = e.getKey();
             if (token.isExpired()) {
                 iterator.remove();
                 continue;
@@ -71,34 +79,51 @@ public class TokenService {
             var gamePlayer = getNearestPlayer(token);
             if (gamePlayer != null) {
                 iterator.remove();
+                var bee = gamePlayer.getBees().get(e.getValue());
                 var flowerBlock = fieldService.getFlowerBlock(token.getLocation());
                 schedulerService.runTask(() ->
-                        new UserCollectTokenEvent<>(gamePlayer, token, flowerBlock).callEvent());
+                        new UserCollectTokenEvent<>(gamePlayer, token, bee, flowerBlock).callEvent());
             }
         }
     }
 
-    @GenericEventHandler
-    public void onTokenSpawn(TokenSpawnEvent<?> event) {
-        var token = event.getToken();
-        active.add(token);
+    public void spawnToken(AbstractToken token, int beeIndex) {
+        active.put(token, beeIndex);
     }
 
-    public void collectAll(Player player) {
-        var playerId = player.getUniqueId();
-        var gamePlayer = GamePlayerUtil.getGamePlayer(player);
+    public Set<AbstractToken> getActiveTokens(User gamePlayer, Predicate<AbstractToken> filter) {
+        var playerId = gamePlayer.getId();
+        return active.keySet().stream()
+                .filter(token -> token.canCollect(playerId))
+                .filter(filter)
+                .collect(Collectors.toSet());
+    }
 
-        var iterator = active.iterator();
-        while (iterator.hasNext()) {
-            var token = iterator.next();
+    public void collect(User gamePlayer, Collection<AbstractToken> tokens) {
+        for (var token : tokens) {
+            var beeIndex = active.remove(token);
+            if (beeIndex == null) continue;
+
             if (token instanceof TokenLink) continue;
             if (!(token instanceof AbstractAbility)) continue;
-            if (!token.canCollect(playerId)) continue;
 
+            var bee = gamePlayer.getBees().get(beeIndex);
             var flowerBlock = fieldService.getFlowerBlock(token.getLocation());
-            new UserCollectTokenEvent<>(gamePlayer, token, flowerBlock).callEvent();
-            iterator.remove();
+            new UserCollectTokenEvent<>(gamePlayer, token, bee, flowerBlock).callEvent();
         }
+    }
+
+    public void collectAll(User gamePlayer) {
+        collect(gamePlayer, getActiveTokens(gamePlayer, _ -> true));
+    }
+
+    public void removeClientTokens(User gamePlayer, Collection<AbstractToken> tokens) {
+        var ids = tokens.stream()
+                .map(AbstractToken::getId)
+                .collect(Collectors.toSet());
+        var payload = new TokensRemovePayload(ids);
+        messageService.send(gamePlayer.getPlayer(), MessageChannel.TOKENS_REMOVE,
+                payload, JsonMessageSerializer.class);
     }
 
     @GenericEventHandler(priority = EventPriority.MONITOR)

@@ -38,10 +38,10 @@ public class FieldPollenQuestRequirementProvider implements QuestRequirementProv
     }
 
     @Override
-    public Map<QuestRequirement, Map<String, Long>> getRequirements(
+    public Map<QuestRequirement, Map<String, Double>> getRequirements(
             User gamePlayer, int hardness, Set<QuestRequirement> questRequirements) {
         var totalHoney = gamePlayer.getLeaderboardData().getOrDefault(LeaderboardKey.TOTAL_HONEY, 0D);
-        var pollenAmount = (long) Math.ceil(SCALE_FACTOR * totalHoney + MIN_POLLEN);
+        var pollenAmount = Math.ceil(SCALE_FACTOR * totalHoney + MIN_POLLEN);
 
         var openFields = fieldService.getOpenFields(gamePlayer).stream()
                 .filter(field -> field.getFieldColor() != Field.FieldColor.INFINITIVE)
@@ -50,7 +50,7 @@ public class FieldPollenQuestRequirementProvider implements QuestRequirementProv
         var fieldsAmount = (int) Math.min(1 + Math.ceil(openFields.size() * hardness / 100D), MAX_FIELDS);
         var fields = RandomUtil.getRandomElements(openFields, fieldsAmount);
 
-        var requirements = new HashMap<QuestRequirement, Map<String, Long>>(fieldsAmount);
+        var requirements = new HashMap<QuestRequirement, Map<String, Double>>(fieldsAmount);
         for (var field : fields) {
             var requirement = RandomUtil.getRandomElement(questRequirements);
             requirements.computeIfAbsent(requirement, _ -> new HashMap<>())

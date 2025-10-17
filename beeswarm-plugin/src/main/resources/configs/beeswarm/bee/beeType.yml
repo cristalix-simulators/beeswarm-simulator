@@ -403,6 +403,21 @@ beeswarm:
         abilities:
           red-boost: 0.6
           red-bomb: 0.4
+
+#      - name: vector
+#        color: COLORLESS
+#        rarity: MYTHIC
+#        gatherAmount: 3
+#        productionAmount: 52
+#        damage: 5
+#        giftedBonus:
+#          TOOL_POLLEN:
+#            name: TOOL_POLLEN
+#            type: percentage
+#            value: 0.5
+#        abilities:
+#          triangulate: 1
+
       - name: bear
         color: COLORLESS
         rarity: EVENT

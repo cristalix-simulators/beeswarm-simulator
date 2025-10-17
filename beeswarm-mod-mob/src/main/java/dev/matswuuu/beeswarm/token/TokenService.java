@@ -74,6 +74,10 @@ public class TokenService implements Manager {
         tokens.remove(uuid);
     }
 
+    public Token getToken(UUID id) {
+        return tokens.get(id);
+    }
+
     @SuppressWarnings("unchecked")
     public <T extends Token> Collection<T> getTokens(Class<T> type) {
         return (Collection<T>) tokens.values().stream()

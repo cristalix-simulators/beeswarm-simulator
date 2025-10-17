@@ -2,13 +2,13 @@ package dev.matswuuu.beeswarm.shop.multiple;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.shop.ShopProduct;
-import dev.matswuuu.beeswarm.shop.layout.SizedVerticalLayout;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import gg.cristalix.enginex.color.palette.ButtonColor;
 import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
-import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.mask.Mask;
+import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
+import gg.cristalix.enginex.event.tick.PreRenderEvent;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -26,9 +26,11 @@ public class PreviewProductElement extends CarvedRectangle {
     ShopProduct product;
 
     @NonFinal
-    FullShopItemElement fullShopItemElement;
+    MultipleProductElement multipleProductElement;
 
-    public PreviewProductElement(ShopProduct product) {
+    public PreviewProductElement(String shopName,
+                                 ShopProduct product,
+                                 BuyProductModal productModal) {
         this.product = product;
 
         val nameText = new Text(getLocalizedName())
@@ -42,25 +44,17 @@ public class PreviewProductElement extends CarvedRectangle {
                 .addChild(nameText)
                 .setOriginAndAlign(Relative.TOP);
 
-        val category = product.getCategory();
-        if (!category.isEmpty()) {
-            val typeTooltip = TooltipData.builder()
-                    .autoSkip(400)
-                    .linesArray(String.format(I18NPattern.ITEM_TYPE_DESCRIPTION_PATTERN, category))
-                    .build();
-            nameText.setTooltip(typeTooltip);
-        }
-
         val itemImage = new Image()
                 .setSize(new V3(96, 96))
                 .setOriginAndAlign(Relative.CENTER);
         ImageUtil.setTexture(itemImage, product.getTexture());
 
-        val buyButton = new Button("Купить")
+        val infoButton = new Button("Подробнее")
                 .setButtonColor(ButtonColor.GREEN)
                 .setSize(new V3(222 - 16 * 2, 38))
                 .setPos(new V3(0, -16))
                 .setOriginAndAlign(Relative.BOTTOM);
+        infoButton.registerEvent(ButtonLeftActionEvent.class, event -> productModal.open(shopName, product));
 
         setSize(new V3(222, 242));
         setOutline(4);
@@ -68,7 +62,15 @@ public class PreviewProductElement extends CarvedRectangle {
         setColor(new Color("#3A170F"));
         setOutlineColor(new Color("#FFA900"));
         setOriginAndAlign(Relative.CENTER);
-        addChild(nameMask, itemImage, buyButton);
+        addChild(nameMask, itemImage, infoButton);
+        setInteractive(true);
+
+        registerEvent(PreRenderEvent.class, event -> {
+            if (isHover) {
+                ProductTooltip.update(product);
+            }
+        });
+
     }
 
     public String getLocalizedName() {

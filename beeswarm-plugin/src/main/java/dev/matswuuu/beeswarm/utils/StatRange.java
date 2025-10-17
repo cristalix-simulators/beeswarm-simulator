@@ -1,15 +1,11 @@
 package dev.matswuuu.beeswarm.utils;
 
 import dev.matswuuu.beeswarm.data.stat.Stat;
-import dev.matswuuu.beeswarm.utils.number.DoubleRange;
-import dev.matswuuu.beeswarm.utils.number.FloatRange;
+import dev.matswuuu.beeswarm.util.number.FloatRange;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.core.GlobalSerializers;
-
-import java.lang.reflect.InvocationTargetException;
 
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -26,6 +22,14 @@ public class StatRange {
         stat.setName(name);
         stat.setValue(range.random());
         return stat;
+    }
+
+    public StatRange multiply(float multiplier) {
+        var copy = new StatRange();
+        copy.setType(type);
+        copy.setName(name);
+        copy.setRange(range.multiply(multiplier));
+        return copy;
     }
 
 }

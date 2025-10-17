@@ -8,7 +8,7 @@ import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
 import dev.matswuuu.beeswarm.data.entity.bee.BeeTypeData;
 import dev.matswuuu.beeswarm.glossary.page.AbstractGlossaryPage;
 import dev.matswuuu.beeswarm.glossary.page.CharacteristicLayout;
-import dev.matswuuu.beeswarm.glossary.payload.bee.GlossaryBeePageLoadPayload;
+import dev.matswuuu.beeswarm.payload.glossary.GlossaryBeePageLoadPayload;
 import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.beeswarm.util.Palette2;
 import dev.matswuuu.beeswarm.util.SkullUtil;

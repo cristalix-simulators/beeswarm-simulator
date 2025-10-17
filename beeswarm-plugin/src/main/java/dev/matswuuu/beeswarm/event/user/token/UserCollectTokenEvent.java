@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.event.user.token;
 
+import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.entity.token.AbstractToken;
 import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -21,15 +22,17 @@ public class UserCollectTokenEvent<T extends AbstractToken> extends GamePlayerEv
 
     @GenericField
     T token;
+    Bee bee;
     FlowerBlock flowerBlock;
 
     @Setter
     @NonFinal
     boolean cancelled;
 
-    public UserCollectTokenEvent(User user, T token, FlowerBlock flowerBlock) {
+    public UserCollectTokenEvent(User user, T token, Bee bee, FlowerBlock flowerBlock) {
         super(user);
         this.token = token;
+        this.bee = bee;
         this.flowerBlock = flowerBlock;
     }
 

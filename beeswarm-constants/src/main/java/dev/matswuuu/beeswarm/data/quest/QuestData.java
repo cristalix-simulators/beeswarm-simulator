@@ -17,7 +17,7 @@ public class QuestData {
 
         QuestRequirement requirement;
         String key;
-        long required;
+        double required;
         double completed;
 
         public String getId() {

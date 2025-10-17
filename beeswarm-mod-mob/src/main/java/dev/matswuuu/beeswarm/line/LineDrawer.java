@@ -6,6 +6,7 @@ import dev.xdark.clientapi.render.DefaultVertexFormats;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 import gg.cristalix.enginex.Enginex;
+import org.lwjgl.opengl.GL11;
 
 import java.util.*;
 
@@ -42,7 +43,7 @@ public class LineDrawer {
                 GlStateManager.glLineWidth(line.getWidth());
                 val tessellator = Enginex.getTessellator();
                 val bufferBuilder = Enginex.getBufferBuilder();
-                bufferBuilder.begin(3, DefaultVertexFormats.POSITION);
+                bufferBuilder.begin(GL11.GL_LINE_STRIP, DefaultVertexFormats.POSITION);
                 bufferBuilder.pos(pos1.getX(), pos1.getY(), pos1.getZ()).endVertex();
                 bufferBuilder.pos(pos2.getX(), pos2.getY(), pos2.getZ()).endVertex();
                 tessellator.draw();

@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.rogueviciousbee.configuraiton;
 
-import dev.matswuuu.beeswarm.reward.configuration.Reward;
-import jakarta.validation.constraints.Min;
+import dev.matswuuu.beeswarm.data.reward.AbstractReward;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
@@ -21,7 +20,7 @@ public class RogueViciousBeeProperties {
 
     double giftedChance;
     double founderRewardPercent;
-    List<Reward> reward;
-    List<Reward> giftedReward;
+    List<AbstractReward> reward;
+    List<AbstractReward> giftedReward;
 
 }

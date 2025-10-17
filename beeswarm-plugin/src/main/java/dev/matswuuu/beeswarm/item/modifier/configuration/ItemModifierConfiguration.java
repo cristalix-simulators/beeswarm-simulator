@@ -1,25 +1,76 @@
 package dev.matswuuu.beeswarm.item.modifier.configuration;
 
+import dev.matswuuu.beeswarm.data.PassiveAbility;
 import dev.matswuuu.beeswarm.data.item.modifier.ModifierRarity;
-import dev.matswuuu.beeswarm.data.item.modifier.StatItemModifier;
-import jakarta.validation.constraints.NotEmpty;
+import dev.matswuuu.beeswarm.utils.StatRange;
+import dev.matswuuu.beeswarm.util.number.IntRange;
+import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.validation.annotation.Validated;
 
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Validated
 @ConfigurationProperties("beeswarm.item.modifier")
 @Configuration
 @Data
+@Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class ItemModifierConfiguration {
 
+    // Runtime-generated
+    double amountMultiplier;
+    List<String> colors;
+    List<String> gems;
+    Map<String, Set<PassiveAbility>> passives;
+    float rarityMultiplier;
+    Map<String, Set<StatRange>> stats;
+
+    // Special modifiers (start, donate)
     Map<String, StatItemModifierProperties> statModifiers;
+
+    @PostConstruct
+    public void init() {
+        var rarities = ModifierRarity.values();
+        for (var color : colors) {
+            var modifierPassives = passives.getOrDefault(color, Collections.emptySet());
+
+            for (var gem : gems) {
+                for (var i = 0; i < rarities.length; i++) {
+                    var rarity = rarities[i];
+                    var name = "%s-%s".formatted(color, gem);
+                    var multiplier = rarityMultiplier * i;
+                    var modifierStats = stats.getOrDefault(color, Collections.emptySet()).stream()
+                            .map(range -> range.multiply(multiplier))
+                            .collect(Collectors.toSet());
+
+                    var properties = new StatItemModifierProperties();
+                    properties.setName(name);
+                    properties.setTexture("%s-%s".formatted(gem, color));
+                    properties.setRarity(rarity);
+                    if (i >= ModifierRarity.EPIC.ordinal()) {
+                        properties.setPassives(modifierPassives);
+                    }
+                    properties.setAmount(new IntRange((int) (modifierStats.size() * amountMultiplier), modifierStats.size()));
+                    properties.setStats(modifierStats);
+
+                    var fullName = "%s-%s-%s".formatted(color, gem, rarity.name().toLowerCase());
+                    statModifiers.put(fullName, properties);
+                }
+            }
+        }
+
+        log.info("Created {} modifiers properties", colors.size() * gems.size() * rarities.length);
+    }
 
     public ItemModifierProperties<?> getProperties(String id) {
         return statModifiers.get(id);

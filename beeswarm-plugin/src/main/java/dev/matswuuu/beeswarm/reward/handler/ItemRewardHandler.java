@@ -3,8 +3,9 @@ package dev.matswuuu.beeswarm.reward.handler;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.reward.GivenReward;
-import dev.matswuuu.beeswarm.reward.RewardType;
-import dev.matswuuu.beeswarm.reward.configuration.Reward;
+import dev.matswuuu.beeswarm.data.reward.RewardType;
+import dev.matswuuu.beeswarm.data.reward.AbstractReward;
+import dev.matswuuu.beeswarm.data.reward.Reward;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
@@ -23,9 +24,14 @@ import java.util.Collection;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class ItemRewardHandler implements RewardHandler {
+public class ItemRewardHandler implements RewardHandler<Reward> {
 
     BeeSwarmGamePlayerService playerService;
+
+    @Override
+    public boolean supports(AbstractReward reward) {
+        return reward instanceof Reward;
+    }
 
     @Override
     public @NotNull Collection<GivenReward> rewardPlayer(User gamePlayer,
@@ -34,10 +40,10 @@ public class ItemRewardHandler implements RewardHandler {
         var givenRewards = new ArrayList<GivenReward>();
         for (var reward : rewards) {
             if (reward.getType() != RewardType.ITEM) continue;
-            if (!randomize(reward)) continue;
+            if (!reward.randomize()) continue;
 
             var itemName = reward.getName();
-            var amount = (long) (randomizeAmount(reward) * rewardMultiplier);
+            var amount = (long) (reward.randomizeAmount() * rewardMultiplier);
             if (amount < 1) continue;
 
             playerService.addItem(gamePlayer, itemName, amount);

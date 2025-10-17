@@ -28,7 +28,7 @@ public class PlayerUseBoostItemListener {
 
         for (var unusableItem : item.getUnusable()) {
             var effects = userEffects.get(unusableItem);
-            if (effects != null) {
+            if (!effects.isEmpty()) {
                 var itemLocalizedName = item.getLocalizedName();
                 var unusableItemLocalizedName = I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(unusableItem);
                 I18n.sendTranslatableMessage(gamePlayer, I18N.BEESWARM_ITEM_BOOST_ITEM_PARALLEL_USAGE,

@@ -4,11 +4,11 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.item.modifier.ItemModifierService;
 import dev.matswuuu.beeswarm.reward.GivenReward;
-import dev.matswuuu.beeswarm.reward.RewardType;
-import dev.matswuuu.beeswarm.reward.configuration.Reward;
+import dev.matswuuu.beeswarm.data.reward.AbstractReward;
+import dev.matswuuu.beeswarm.data.reward.ItemModifierReward;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.beeswarm.util.probability.ProbabilityMap;
 import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -24,21 +24,27 @@ import java.util.Collection;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class ItemModifierRewardHandler implements RewardHandler {
+public class ItemModifierRewardHandler implements RewardHandler<ItemModifierReward> {
 
     BeeSwarmGamePlayerService playerService;
     ItemModifierService itemModifierService;
 
     @Override
+    public boolean supports(AbstractReward reward) {
+        return reward instanceof ItemModifierReward;
+    }
+
+    @Override
     public @NotNull Collection<GivenReward> rewardPlayer(User gamePlayer,
-                                                         Collection<Reward> rewards,
+                                                         Collection<ItemModifierReward> rewards,
                                                          double rewardMultiplier) {
         var givenRewards = new ArrayList<GivenReward>();
         for (var reward : rewards) {
-            if (reward.getType() != RewardType.ITEM_MODIFIER) continue;
-            if (!randomize(reward)) continue;
+            if (!reward.randomize()) continue;
 
-            var modifier = itemModifierService.createModifier(reward.getName());
+            var rarity = new ProbabilityMap<>(reward.getRarities()).get();
+            var name = "%s-%s".formatted(reward.getName(), rarity.name().toLowerCase());
+            var modifier = itemModifierService.createModifier(name);
 
             playerService.addItem(gamePlayer, modifier, 1);
             givenRewards.add(new GivenReward(modifier.getId(), 1));

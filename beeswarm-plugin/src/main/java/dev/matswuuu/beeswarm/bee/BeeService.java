@@ -71,13 +71,18 @@ public class BeeService {
     }
 
     public Bee createBee(BeeType beeType) {
+        var bee = new Bee();
+        bee.setBeeType(beeType);
+
         var map = new HashMap<String, AbstractAbility>();
         for (var e : beeType.getAbilities().entrySet()) {
             var name = e.getKey();
             var ability = abilityService.createAbility(name, e.getValue());
             map.put(name, ability);
         }
-        return new Bee(beeType, map);
+        bee.setAbilities(map);
+
+        return bee;
     }
 
     public void createEntity(User user, Bee bee) {

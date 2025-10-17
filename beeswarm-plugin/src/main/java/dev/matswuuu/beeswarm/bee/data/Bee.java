@@ -12,6 +12,8 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.Location;
+import org.bukkit.World;
 
 import java.util.List;
 import java.util.Map;
@@ -22,8 +24,8 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class Bee implements EntityBee {
 
-    final BeeType beeType;
-    final Map<String, AbstractAbility> abilities;
+    BeeType beeType;
+    Map<String, AbstractAbility> abilities;
 
     long bond;
     boolean gifted;
@@ -31,6 +33,8 @@ public class Bee implements EntityBee {
     V3 prevPosition;
     V3 position;
     V3 target;
+    float yaw;
+    float pitch;
 
     public int getLevel() {
         return BeeUtil.getBeeLevel(bond);
@@ -70,10 +74,16 @@ public class Bee implements EntityBee {
 
     @Override
     public void setYaw(float yaw) {
+        this.yaw = yaw;
     }
 
     @Override
     public void setPitch(float pitch) {
+        this.pitch = pitch;
+    }
+
+    public Location getLocation(World world) {
+        return new Location(world, position.getX(), position.getY(), position.getZ(), yaw, pitch);
     }
 
     @Getter

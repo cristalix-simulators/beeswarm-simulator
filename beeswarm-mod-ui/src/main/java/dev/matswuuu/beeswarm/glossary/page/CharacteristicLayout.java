@@ -44,10 +44,10 @@ public class CharacteristicLayout extends VerticalLayout {
                 .setAutoSkip(180)
                 .setColor(Palette2.TEXT_GRAY.alpha(0.86))
                 .setOriginAndAlign(Relative.LEFT);
-        val valueText = new Text(String.valueOf(value));
-        valueText.setColor(Palette.GREEN_DARK_62)
-                .setOriginAndAlign(Relative.RIGHT)
-                .addFormatter(NumberTextFormatter.numberFormatter(valueText));
+        val valueText = NumberTextFormatter.newText(String.valueOf(value))
+                .setAutoSkip(230)
+                .setColor(Palette.GREEN_DARK_62)
+                .setOriginAndAlign(Relative.RIGHT);
 
         return new CarvedRectangle()
                 .setCarveSize(0)
@@ -55,7 +55,7 @@ public class CharacteristicLayout extends VerticalLayout {
                 .setCarveOutlines(false, false, true, false)
                 .setOutlineColor(Palette2.BROWN_MIDDLE)
                 .setColor(Palette.WHITE_0)
-                .setSize(new V3(372, keyText.getSize().getY() + 8))
+                .setSize(new V3(372, Math.max(keyText.getSize().getY(), valueText.getSize().getY()) + 8))
                 .addChild(keyText, valueText);
     }
 

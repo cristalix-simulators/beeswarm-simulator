@@ -47,6 +47,27 @@ mob:
           min: 1
           max: 1
           probability: 0.05
+        - clazz: item-modifier
+          name: red-starshard
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
+        - clazz: item-modifier
+          name: red-moonveil
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
+        - clazz: item-modifier
+          name: red-voidstone
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: ladybug%2
       modelPath: "bedrock/entity/ladybug.zip"
@@ -94,6 +115,27 @@ mob:
           min: 1
           max: 1
           probability: 0.05
+        - clazz: item-modifier
+          name: red-dawnspire
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
+        - clazz: item-modifier
+          name: red-frostfang
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
+        - clazz: item-modifier
+          name: red-blazeglass
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: ladybug%3
       modelPath: "bedrock/entity/ladybug.zip"
@@ -141,6 +183,27 @@ mob:
           min: 1
           max: 1
           probability: 0.05
+        - clazz: item-modifier
+          name: red-starshard
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
+        - clazz: item-modifier
+          name: red-stormcore
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
+        - clazz: item-modifier
+          name: red-shadowgem
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: ladybug%4
       modelPath: "bedrock/entity/ladybug.zip"
@@ -188,3 +251,24 @@ mob:
           min: 1
           max: 1
           probability: 0.05
+        - clazz: item-modifier
+          name: red-voidstone
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
+        - clazz: item-modifier
+          name: red-blazeglass
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1
+        - clazz: item-modifier
+          name: red-frostfang
+          probability: 0.3
+          rarities:
+            COMMON: 0.6
+            UNCOMMON: 0.3
+            RARE: 0.1

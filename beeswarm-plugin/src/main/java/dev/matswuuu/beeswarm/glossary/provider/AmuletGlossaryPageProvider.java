@@ -2,8 +2,9 @@ package dev.matswuuu.beeswarm.glossary.provider;
 
 import dev.matswuuu.beeswarm.amulet.AmuletService;
 import dev.matswuuu.beeswarm.data.amulet.AmuletDefinitionData;
-import dev.matswuuu.beeswarm.glossary.payload.amulet.GlossaryAmuletPageLoadPayload;
+import dev.matswuuu.beeswarm.payload.glossary.GlossaryAmuletPageLoadPayload;
 import dev.matswuuu.beeswarm.stat.StatService;
+import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -26,7 +27,7 @@ public class AmuletGlossaryPageProvider implements GlossaryPageProvider {
     }
 
     @Override
-    public Object load() {
+    public Object load(User gamePlayer) {
         var amuletMap = new LinkedHashMap<String, AmuletDefinitionData>();
 
         var amuletDefinitions = amuletService.getAmuletDefinitionMap().values();

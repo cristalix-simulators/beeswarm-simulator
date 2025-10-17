@@ -1,0 +1,12 @@
+{
+  "beeswarm": {
+    "data": {
+      "HONEY": {
+        "name": "Мед"
+      },
+      "BATTLE_POINTS": {
+        "name": "Боевые очки"
+      }
+    }
+  }
+}

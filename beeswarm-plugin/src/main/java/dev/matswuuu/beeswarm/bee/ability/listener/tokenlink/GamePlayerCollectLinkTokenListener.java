@@ -24,7 +24,7 @@ public class GamePlayerCollectLinkTokenListener {
         var flowerBlock = event.getFlowerBlock();
         if (flowerBlock == null) return;
 
-        tokenService.collectAll(user.getPlayer());
+        tokenService.collectAll(user);
 
         var location = flowerBlock.getLocation();
         ModTransferManager.get().send(MessageChannel.HIVE_BEE_ABILITY_ACTIVATE, user,

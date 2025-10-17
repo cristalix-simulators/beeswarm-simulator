@@ -3,7 +3,9 @@ package dev.matswuuu.beeswarm.glossary;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.glossary.payload.GlossaryOpenMenuPayload;
 import dev.matswuuu.beeswarm.glossary.provider.GlossaryPageProvider;
+import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.message.MessageService;
+import dev.matswuuu.sprukkit.message.serializer.json.JsonMessageSerializer;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
@@ -27,14 +29,16 @@ public class GlossaryMenu {
         this.messageService = messageService;
     }
 
-    public void load(Player player, String page) {
-        var payload = pageProviders.get(page).load();
-        messageService.send(player, MessageChannel.GLOSSARY_LOAD, payload);
+    public void load(User gamePlayer, String page) {
+        var payload = pageProviders.get(page).load(gamePlayer);
+        messageService.send(gamePlayer.getPlayer(), MessageChannel.GLOSSARY_LOAD,
+                payload, JsonMessageSerializer.class);
     }
 
     public void open(Player player) {
         var payload = new GlossaryOpenMenuPayload();
-        messageService.send(player, MessageChannel.GLOSSARY_OPEN_MENU, payload);
+        messageService.send(player, MessageChannel.GLOSSARY_OPEN_MENU,
+                payload, JsonMessageSerializer.class);
     }
 
 }

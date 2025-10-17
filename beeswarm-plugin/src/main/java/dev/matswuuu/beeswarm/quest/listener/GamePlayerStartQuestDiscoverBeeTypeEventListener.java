@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.quest.listener;
 
+import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserStartQuestEvent;
 import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
@@ -17,7 +18,8 @@ public class GamePlayerStartQuestDiscoverBeeTypeEventListener {
 
         var gamePlayer = event.getGamePlayer();
         var amount = (double) gamePlayer.getBees().getDiscoveredBees();
-        quest.complete(QuestRequirement.DISCOVER_BEE_TYPE, Map.of(QuestRequirement.EMPTY_KEY, amount));
+        quest.complete(QuestRequirement.DISCOVER_BEE_TYPE, Map.of(QuestRequirement.EMPTY_KEY, amount),
+                gamePlayer.getStatMap().get(StatName.QUEST_PROGRESS).getValue());
     }
 
 }

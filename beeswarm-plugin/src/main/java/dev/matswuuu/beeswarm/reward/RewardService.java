@@ -5,7 +5,8 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.payload.reward.OpenPossibleRewardMenuPayload;
 import dev.matswuuu.beeswarm.payload.reward.OpenRewardMenuPayload;
-import dev.matswuuu.beeswarm.reward.configuration.Reward;
+import dev.matswuuu.beeswarm.data.reward.AbstractReward;
+import dev.matswuuu.beeswarm.data.reward.Reward;
 import dev.matswuuu.beeswarm.reward.handler.RewardHandler;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
@@ -22,6 +23,7 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -30,12 +32,12 @@ public class RewardService {
 
     ItemService itemService;
     MessageService messageService;
-    Collection<RewardHandler> rewardHandlers;
+    Collection<RewardHandler<?>> rewardHandlers;
 
     public void reward(User gamePlayer,
                        String chatMessage,
                        String screenTitle,
-                       Collection<Reward> rewards,
+                       Collection<? extends AbstractReward> rewards,
                        double rewardMultiplier) {
         if (rewards.isEmpty()) return;
 
@@ -44,7 +46,12 @@ public class RewardService {
 
         var totalRewards = new ArrayList<GivenReward>();
         for (var handler : rewardHandlers) {
-            var givenRewards = handler.rewardPlayer(gamePlayer, rewards, rewardMultiplier);
+            var supportedRewards = rewards.stream()
+                    .filter(handler::supports)
+                    .collect(Collectors.toSet());
+            if (supportedRewards.isEmpty()) continue;
+
+            var givenRewards = handler._rewardPlayer(gamePlayer, supportedRewards, rewardMultiplier);
             if (givenRewards.isEmpty()) continue;
 
             totalRewards.addAll(givenRewards);
@@ -78,16 +85,17 @@ public class RewardService {
     public void reward(User gamePlayer,
                        String chatMessage,
                        String screenTitle,
-                       Collection<Reward> rewards) {
+                       Collection<? extends AbstractReward> rewards) {
         reward(gamePlayer, chatMessage, screenTitle, rewards, 1);
     }
 
-    public void openPossibleRewardMenu(User gamePlayer, Collection<Reward> rewards) {
+    public void openPossibleRewardMenu(User gamePlayer,
+                                       Collection<? extends AbstractReward> rewards) {
         var possibleRewards = new ArrayList<OpenPossibleRewardMenuPayload.PossibleReward>();
         for (var reward : rewards) {
             var name = reward.getName();
-            var min = reward.getMin();
-            var max = reward.getMax();
+            var min = reward instanceof Reward r ? r.getMin() : 1;
+            var max = reward instanceof Reward r ? r.getMax() : 1;
             var probability = reward.getProbability();
 
             // TODO: Refactor

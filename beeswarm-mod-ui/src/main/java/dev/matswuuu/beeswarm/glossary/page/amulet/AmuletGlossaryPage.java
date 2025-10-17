@@ -7,7 +7,7 @@ import dev.matswuuu.beeswarm.OutlineButton;
 import dev.matswuuu.beeswarm.data.amulet.AmuletDefinitionData;
 import dev.matswuuu.beeswarm.glossary.page.AbstractGlossaryPage;
 import dev.matswuuu.beeswarm.glossary.page.CharacteristicLayout;
-import dev.matswuuu.beeswarm.glossary.payload.amulet.GlossaryAmuletPageLoadPayload;
+import dev.matswuuu.beeswarm.payload.glossary.GlossaryAmuletPageLoadPayload;
 import dev.matswuuu.beeswarm.util.Palette2;
 import dev.matswuuu.beeswarm.util.StatFormatter;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;

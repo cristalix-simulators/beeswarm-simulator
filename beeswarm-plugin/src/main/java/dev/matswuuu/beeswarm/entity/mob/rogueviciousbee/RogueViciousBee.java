@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.entity.BedrockEntity;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EntityEnemyMob;
 import dev.matswuuu.beeswarm.entity.mob.event.EventMob;
-import dev.matswuuu.beeswarm.reward.configuration.Reward;
+import dev.matswuuu.beeswarm.data.reward.AbstractReward;
 import dev.matswuuu.sprukkit.util.boundingbox.AxisAlignedBB;
 import dev.matswuuu.sprukkit.util.boundingbox.BoundingBox;
 import dev.matswuuu.sprukkit.util.boundingbox.CylinderBB;
@@ -34,7 +34,7 @@ public class RogueViciousBee extends EnemyMob implements BedrockEntity, EventMob
 
     boolean gifted;
     double founderRewardPercent;
-    List<Reward> giftedReward;
+    List<AbstractReward> giftedReward;
     UUID founderId;
 
     @Setter

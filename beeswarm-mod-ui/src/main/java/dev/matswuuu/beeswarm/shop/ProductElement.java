@@ -2,12 +2,16 @@ package dev.matswuuu.beeswarm.shop;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.item.equipable.Equipable;
 import dev.matswuuu.beeswarm.data.shop.ShopProduct;
+import dev.matswuuu.beeswarm.payload.shop.BuyProductPayload;
 import dev.matswuuu.beeswarm.util.NumberFormatter;
+import dev.matswuuu.sprukkit.mod.message.MessageService;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.carved.AbstractCarvedRectangle;
+import gg.cristalix.enginex.event.element.ButtonActionEvent;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
@@ -41,9 +45,15 @@ public class ProductElement extends VerticalLayout {
     double playerHoney;
     boolean limitReached;
 
-    public ProductElement(ShopProduct product) {
+    public ProductElement(String shopName, ShopProduct product) {
         this.product = product;
         this.amountSelected = product.getBasicAmount();
+
+        buyButton.registerEvent(ButtonActionEvent.class, event -> {
+            val payload = new BuyProductPayload(shopName, product.getItemName(), amountSelected);
+            MessageService.get().sendJson(MessageChannel.SHOP_BUY, payload);
+            buyButton.setActive(false);
+        });
     }
 
     public String getLocalizedName() {

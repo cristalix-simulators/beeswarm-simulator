@@ -43,7 +43,7 @@ public class BeeTypeQuestRequirementProvider implements QuestRequirementProvider
     }
 
     @Override
-    public Map<QuestRequirement, Map<String, Long>> getRequirements(
+    public Map<QuestRequirement, Map<String, Double>> getRequirements(
             User gamePlayer, int hardness, Set<QuestRequirement> questRequirements) {
         var discovered = gamePlayer.getBees().getDiscoveredBees();
         var total = getTotalBeeTypes();
@@ -51,7 +51,7 @@ public class BeeTypeQuestRequirementProvider implements QuestRequirementProvider
         if (discovered >= total) {
             return new HashMap<>();
         } else {
-            var requirements = Map.of(QuestRequirement.EMPTY_KEY, discovered + 1L);
+            var requirements = Map.of(QuestRequirement.EMPTY_KEY, discovered + 1D);
             return Map.of(QuestRequirement.DISCOVER_BEE_TYPE, requirements);
         }
     }

@@ -351,6 +351,8 @@ public final class I18N {
 
     public static final String BEESWARM_NPC_CUPID_NAME = "beeswarm.npc.cupid.name";
 
+    public static final String BEESWARM_NPC_BUNNY_NAME = "beeswarm.npc.bunny.name";
+
     public static final String BEESWARM_NPC_AMULET_MASTER_LOCALIZED_NAME = "beeswarm.npc.amulet-master.localized-name";
 
     public static final String BEESWARM_NPC_HIVE_MASTER_LOCALIZED_NAME = "beeswarm.npc.hive-master.localized-name";
@@ -735,19 +737,17 @@ public final class I18N {
 
     public static final String BEESWARM_TUTORIAL_INVENTORY_TITLE = "beeswarm.tutorial.inventory.title";
 
-    public static final String BEESWARM_TUTORIAL_INVENTORY_PAGE_0_TITLE = "beeswarm.tutorial.inventory.page.0.title";
+    public static final String BEESWARM_TUTORIAL_INVENTORY_PAGE_0_TEXT = "beeswarm.tutorial.inventory.page.0.text";
 
     public static final String BEESWARM_TUTORIAL_WORLD_TITLE = "beeswarm.tutorial.world.title";
 
-    public static final String BEESWARM_TUTORIAL_WORLD_PAGE_0_TITLE = "beeswarm.tutorial.world.page.0.title";
+    public static final String BEESWARM_TUTORIAL_WORLD_PAGE_0_TEXT = "beeswarm.tutorial.world.page.0.text";
 
     public static final String BEESWARM_TUTORIAL_QUEST_TITLE = "beeswarm.tutorial.quest.title";
 
-    public static final String BEESWARM_TUTORIAL_QUEST_PAGE_0_TITLE = "beeswarm.tutorial.quest.page.0.title";
+    public static final String BEESWARM_TUTORIAL_QUEST_PAGE_0_TEXT = "beeswarm.tutorial.quest.page.0.text";
 
     public static final String BEESWARM_TUTORIAL_BADGE_TITLE = "beeswarm.tutorial.badge.title";
-
-    public static final String BEESWARM_TUTORIAL_BADGE_PAGE_0_SUBTITLE = "beeswarm.tutorial.badge.page.0.subtitle";
 
     public static final String BEESWARM_TUTORIAL_BADGE_PAGE_0_TEXT = "beeswarm.tutorial.badge.page.0.text";
 
@@ -1035,6 +1035,10 @@ public final class I18N {
 
     public static final String BEESWARM_QUEST_NO_QUESTS = "beeswarm.quest.no-quests";
 
+    public static final String BEESWARM_QUEST_AUTO_FINISH = "beeswarm.quest.auto-finish";
+
+    public static final String BEESWARM_QUEST_AUTO_START = "beeswarm.quest.auto-start";
+
     public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_ANY_POLLEN_FROM_FIELD_TEMPLATE = "beeswarm.quest.requirement.COLLECT_ANY_POLLEN_FROM_FIELD.template";
 
     public static final String BEESWARM_QUEST_REQUIREMENT_COLLECT_RED_POLLEN_FROM_FIELD_TEMPLATE = "beeswarm.quest.requirement.COLLECT_RED_POLLEN_FROM_FIELD.template";
@@ -1153,6 +1157,22 @@ public final class I18N {
 
     public static final String BEESWARM_QUEST_GIVER_POLAR_BEAR_DURING = "beeswarm.quest.giver.polar-bear.during";
 
+    public static final String BEESWARM_QUEST_GIVER_CUPID_LOCALIZED_NAME = "beeswarm.quest.giver.cupid.localized-name";
+
+    public static final String BEESWARM_QUEST_GIVER_CUPID_GENITIVE = "beeswarm.quest.giver.cupid.genitive";
+
+    public static final String BEESWARM_QUEST_GIVER_CUPID_START = "beeswarm.quest.giver.cupid.start";
+
+    public static final String BEESWARM_QUEST_GIVER_CUPID_DURING = "beeswarm.quest.giver.cupid.during";
+
+    public static final String BEESWARM_QUEST_GIVER_EASTER_BUNNY_LOCALIZED_NAME = "beeswarm.quest.giver.easter-bunny.localized-name";
+
+    public static final String BEESWARM_QUEST_GIVER_EASTER_BUNNY_GENITIVE = "beeswarm.quest.giver.easter-bunny.genitive";
+
+    public static final String BEESWARM_QUEST_GIVER_EASTER_BUNNY_START = "beeswarm.quest.giver.easter-bunny.start";
+
+    public static final String BEESWARM_QUEST_GIVER_EASTER_BUNNY_DURING = "beeswarm.quest.giver.easter-bunny.during";
+
     public static final String BEESWARM_CHAT_REWARD_QUEST_COMPLETE = "beeswarm.chat.reward.quest-complete";
 
     public static final String BEESWARM_CHAT_REWARD_MOB_DEFEAT = "beeswarm.chat.reward.mob-defeat";
@@ -1164,6 +1184,8 @@ public final class I18N {
     public static final String BEESWARM_CHAT_REWARD_ROGUE_VICIOUS_BEE = "beeswarm.chat.reward.rogue-vicious-bee";
 
     public static final String BEESWARM_CHAT_REWARD_ROGUE_VICIOUS_BEE_GIFTED = "beeswarm.chat.reward.rogue-vicious-bee-gifted";
+
+    public static final String BEESWARM_CHAT_REWARD_MODIFIER_BOX = "beeswarm.chat.reward.modifier-box";
 
     public static final String BEESWARM_CHAT_VIP = "beeswarm.chat.vip";
 
@@ -2271,6 +2293,10 @@ public final class I18N {
 
     public static final String BEESWARM_ITEM_SPEED_WALK_DESCRIPTION = "beeswarm.item.speed-walk.description";
 
+    public static final String BEESWARM_ITEM_AUTO_QUEST_LOCALIZED_NAME = "beeswarm.item.auto-quest.localized-name";
+
+    public static final String BEESWARM_ITEM_AUTO_QUEST_DESCRIPTION = "beeswarm.item.auto-quest.description";
+
     public static final String BEESWARM_ITEM_VIP_LOCALIZED_NAME = "beeswarm.item.vip.localized-name";
 
     public static final String BEESWARM_ITEM_VIP_DESCRIPTION = "beeswarm.item.vip.description";
@@ -2280,12 +2306,6 @@ public final class I18N {
     public static final String BEESWARM_SUCCESS = "beeswarm.success";
 
     public static final String BEESWARM_AMULET_EQUIP_AMULET = "beeswarm.amulet.equip-amulet";
-
-    public static final String BEESWARM_AMULET_PLAYERQUIPEDAMULET = "beeswarm.amulet.playerquipedamulet";
-
-    public static final String BEESWARM_AMULET_KEEPOLD = "beeswarm.amulet.keepold";
-
-    public static final String BEESWARM_AMULET_EQUIPNEW = "beeswarm.amulet.equipnew";
 
     public static final String BEESWARM_INVENTORY_NAME = "beeswarm.inventory.name";
 
@@ -2381,6 +2401,10 @@ public final class I18N {
 
     public static final String SPRUKKIT_TEST_PLAYER = "sprukkit.test.player";
 
+    public static final String BEESWARM_DATA_HONEY_NAME = "beeswarm.data.HONEY.name";
+
+    public static final String BEESWARM_DATA_BATTLE_POINTS_NAME = "beeswarm.data.BATTLE_POINTS.name";
+
     public static final String BEESWARM_GUIDE_CONTINUE = "beeswarm.guide.continue";
 
     public static final String BEESWARM_GUIDE_SKIP = "beeswarm.guide.skip";
@@ -2393,67 +2417,75 @@ public final class I18N {
 
     public static final String BEESWARM_GUIDE_START_DECLINE = "beeswarm.guide.start.decline";
 
-    public static final String BEESWARM_GUIDE_0_DIALOGUE_0 = "beeswarm.guide.0.dialogue.0";
+    public static final String BEESWARM_GUIDE_INTRODUCTION_DIALOG_0 = "beeswarm.guide.introduction.dialog.0";
 
-    public static final String BEESWARM_GUIDE_0_DIALOGUE_1 = "beeswarm.guide.0.dialogue.1";
+    public static final String BEESWARM_GUIDE_INTRODUCTION_DIALOG_1 = "beeswarm.guide.introduction.dialog.1";
 
-    public static final String BEESWARM_GUIDE_0_DIALOGUE_2 = "beeswarm.guide.0.dialogue.2";
+    public static final String BEESWARM_GUIDE_INTRODUCTION_DIALOG_2 = "beeswarm.guide.introduction.dialog.2";
 
-    public static final String BEESWARM_GUIDE_0_REQUIREMENT_0 = "beeswarm.guide.0.requirement.0";
+    public static final String BEESWARM_GUIDE_INTRODUCTION_REQUIREMENT_GO_TO_HIVE = "beeswarm.guide.introduction.requirement.go-to-hive";
 
-    public static final String BEESWARM_GUIDE_1_DIALOGUE_0 = "beeswarm.guide.1.dialogue.0";
+    public static final String BEESWARM_GUIDE_HIVE_DIALOG_0 = "beeswarm.guide.hive.dialog.0";
 
-    public static final String BEESWARM_GUIDE_1_DIALOGUE_1 = "beeswarm.guide.1.dialogue.1";
+    public static final String BEESWARM_GUIDE_HIVE_DIALOG_1 = "beeswarm.guide.hive.dialog.1";
 
-    public static final String BEESWARM_GUIDE_1_DIALOGUE_2 = "beeswarm.guide.1.dialogue.2";
+    public static final String BEESWARM_GUIDE_HIVE_DIALOG_2 = "beeswarm.guide.hive.dialog.2";
 
-    public static final String BEESWARM_GUIDE_1_REQUIREMENT_0 = "beeswarm.guide.1.requirement.0";
+    public static final String BEESWARM_GUIDE_HIVE_REQUIREMENT_GET_FIRST_BEE = "beeswarm.guide.hive.requirement.get-first-bee";
 
-    public static final String BEESWARM_GUIDE_2_DIALOGUE_0 = "beeswarm.guide.2.dialogue.0";
+    public static final String BEESWARM_GUIDE_POLLEN_AND_HONEY_DIALOG_0 = "beeswarm.guide.pollen-and-honey.dialog.0";
 
-    public static final String BEESWARM_GUIDE_2_DIALOGUE_1 = "beeswarm.guide.2.dialogue.1";
+    public static final String BEESWARM_GUIDE_POLLEN_AND_HONEY_DIALOG_1 = "beeswarm.guide.pollen-and-honey.dialog.1";
 
-    public static final String BEESWARM_GUIDE_2_DIALOGUE_2 = "beeswarm.guide.2.dialogue.2";
+    public static final String BEESWARM_GUIDE_POLLEN_AND_HONEY_DIALOG_2 = "beeswarm.guide.pollen-and-honey.dialog.2";
 
-    public static final String BEESWARM_GUIDE_2_REQUIREMENT_0 = "beeswarm.guide.2.requirement.0";
+    public static final String BEESWARM_GUIDE_POLLEN_AND_HONEY_REQUIREMENT_COLLECT_POLLEN = "beeswarm.guide.pollen-and-honey.requirement.collect-pollen";
 
-    public static final String BEESWARM_GUIDE_3_DIALOGUE_0 = "beeswarm.guide.3.dialogue.0";
+    public static final String BEESWARM_GUIDE_BEE_CONVERSION_DIALOG_0 = "beeswarm.guide.bee-conversion.dialog.0";
 
-    public static final String BEESWARM_GUIDE_3_DIALOGUE_1 = "beeswarm.guide.3.dialogue.1";
+    public static final String BEESWARM_GUIDE_BEE_CONVERSION_DIALOG_1 = "beeswarm.guide.bee-conversion.dialog.1";
 
-    public static final String BEESWARM_GUIDE_3_REQUIREMENT_0 = "beeswarm.guide.3.requirement.0";
+    public static final String BEESWARM_GUIDE_BEE_CONVERSION_REQUIREMENT_CONVERT_HONEY = "beeswarm.guide.bee-conversion.requirement.convert-honey";
 
-    public static final String BEESWARM_GUIDE_4_DIALOGUE_0 = "beeswarm.guide.4.dialogue.0";
+    public static final String BEESWARM_GUIDE_SHOP_DIALOG_0 = "beeswarm.guide.shop.dialog.0";
 
-    public static final String BEESWARM_GUIDE_4_DIALOGUE_1 = "beeswarm.guide.4.dialogue.1";
+    public static final String BEESWARM_GUIDE_SHOP_DIALOG_1 = "beeswarm.guide.shop.dialog.1";
 
-    public static final String BEESWARM_GUIDE_4_REQUIREMENT_0 = "beeswarm.guide.4.requirement.0";
+    public static final String BEESWARM_GUIDE_SHOP_REQUIREMENT_0 = "beeswarm.guide.shop.requirement.0";
 
-    public static final String BEESWARM_GUIDE_5_DIALOGUE_0 = "beeswarm.guide.5.dialogue.0";
+    public static final String BEESWARM_GUIDE_EGG_DIALOG_0 = "beeswarm.guide.egg.dialog.0";
 
-    public static final String BEESWARM_GUIDE_5_DIALOGUE_1 = "beeswarm.guide.5.dialogue.1";
+    public static final String BEESWARM_GUIDE_EGG_DIALOG_1 = "beeswarm.guide.egg.dialog.1";
 
-    public static final String BEESWARM_GUIDE_5_DIALOGUE_2 = "beeswarm.guide.5.dialogue.2";
+    public static final String BEESWARM_GUIDE_EGG_REQUIREMENT_BUY_EGG = "beeswarm.guide.egg.requirement.buy-egg";
 
-    public static final String BEESWARM_GUIDE_5_REQUIREMENT_0 = "beeswarm.guide.5.requirement.0";
+    public static final String BEESWARM_GUIDE_ENEMY_MOB_DIALOG_0 = "beeswarm.guide.enemy-mob.dialog.0";
 
-    public static final String BEESWARM_GUIDE_6_DIALOGUE_0 = "beeswarm.guide.6.dialogue.0";
+    public static final String BEESWARM_GUIDE_ENEMY_MOB_DIALOG_1 = "beeswarm.guide.enemy-mob.dialog.1";
 
-    public static final String BEESWARM_GUIDE_6_DIALOGUE_1 = "beeswarm.guide.6.dialogue.1";
+    public static final String BEESWARM_GUIDE_ENEMY_MOB_DIALOG_2 = "beeswarm.guide.enemy-mob.dialog.2";
 
-    public static final String BEESWARM_GUIDE_6_DIALOGUE_2 = "beeswarm.guide.6.dialogue.2";
+    public static final String BEESWARM_GUIDE_ENEMY_MOB_REQUIREMENT_KILL_LADYBUG = "beeswarm.guide.enemy-mob.requirement.kill-ladybug";
 
-    public static final String BEESWARM_GUIDE_6_DIALOGUE_3 = "beeswarm.guide.6.dialogue.3";
+    public static final String BEESWARM_GUIDE_ENEMY_MOB_REQUIREMENT_KILL_RHINO_BEETLE = "beeswarm.guide.enemy-mob.requirement.kill-rhino-beetle";
 
-    public static final String BEESWARM_GUIDE_6_REQUIREMENT_0 = "beeswarm.guide.6.requirement.0";
+    public static final String BEESWARM_GUIDE_QUEST_DIALOG_0 = "beeswarm.guide.quest.dialog.0";
 
-    public static final String BEESWARM_GUIDE_7_DIALOGUE_0 = "beeswarm.guide.7.dialogue.0";
+    public static final String BEESWARM_GUIDE_QUEST_DIALOG_1 = "beeswarm.guide.quest.dialog.1";
 
-    public static final String BEESWARM_GUIDE_7_DIALOGUE_1 = "beeswarm.guide.7.dialogue.1";
+    public static final String BEESWARM_GUIDE_QUEST_DIALOG_2 = "beeswarm.guide.quest.dialog.2";
 
-    public static final String BEESWARM_GUIDE_7_DIALOGUE_2 = "beeswarm.guide.7.dialogue.2";
+    public static final String BEESWARM_GUIDE_QUEST_DIALOG_3 = "beeswarm.guide.quest.dialog.3";
 
-    public static final String BEESWARM_GUIDE_7_DIALOGUE_3 = "beeswarm.guide.7.dialogue.3";
+    public static final String BEESWARM_GUIDE_QUEST_REQUIREMENT_COMPLETE_QUEST = "beeswarm.guide.quest.requirement.complete-quest";
+
+    public static final String BEESWARM_GUIDE_LAST_DIALOG_0 = "beeswarm.guide.last.dialog.0";
+
+    public static final String BEESWARM_GUIDE_LAST_DIALOG_1 = "beeswarm.guide.last.dialog.1";
+
+    public static final String BEESWARM_GUIDE_LAST_DIALOG_2 = "beeswarm.guide.last.dialog.2";
+
+    public static final String BEESWARM_GUIDE_LAST_DIALOG_3 = "beeswarm.guide.last.dialog.3";
 
     public static final String BEESWARM_REALM_COMMAND_GO_DESCRIPTION = "beeswarm.realm.command.go.description";
 
@@ -2684,6 +2716,18 @@ public final class I18N {
     public static final String BEESWARM_ELEMENT_SCREEN_GLOSSARY_AMULET_BUFFS = "beeswarm.element.screen.glossary.amulet.buffs";
 
     public static final String BEESWARM_ELEMENT_SCREEN_GLOSSARY_AMULET_FROM_TO = "beeswarm.element.screen.glossary.amulet.from-to";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_GLOSSARY_MOB_LEVEL = "beeswarm.element.screen.glossary.mob.level";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_GLOSSARY_MOB_DAMAGE = "beeswarm.element.screen.glossary.mob.damage";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_GLOSSARY_MOB_HEALTH = "beeswarm.element.screen.glossary.mob.health";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_GLOSSARY_MOB_RESPAWN_DURATION = "beeswarm.element.screen.glossary.mob.respawn-duration";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_GLOSSARY_MOB_SPAWN = "beeswarm.element.screen.glossary.mob.spawn";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_GLOSSARY_MOB_SPAWN_VALUE = "beeswarm.element.screen.glossary.mob.spawn-value";
 
     public static final String BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_TITLE = "beeswarm.element.screen.amulet.upgrade.title";
 

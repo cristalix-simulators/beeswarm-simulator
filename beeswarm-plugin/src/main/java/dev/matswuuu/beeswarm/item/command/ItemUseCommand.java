@@ -12,6 +12,9 @@ import dev.matswuuu.sprukkit.command.annotations.SubCommand;
 import dev.matswuuu.sprukkit.command.annotations.completer.Completer;
 import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.game.cooldown.annotation.Cooldown;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 

@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.field;
 
 import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.field.sprout.Sprout;
-import dev.matswuuu.beeswarm.reward.configuration.Reward;
+import dev.matswuuu.beeswarm.data.reward.Reward;
 import dev.matswuuu.beeswarm.security.BeeProtected;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.sprukkit.util.boundingbox.CylinderBB;

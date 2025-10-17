@@ -4,9 +4,9 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.amulet.AmuletService;
 import dev.matswuuu.beeswarm.reward.GivenReward;
-import dev.matswuuu.beeswarm.reward.RewardType;
-import dev.matswuuu.beeswarm.reward.configuration.AbstractReward;
-import dev.matswuuu.beeswarm.reward.configuration.Reward;
+import dev.matswuuu.beeswarm.data.reward.RewardType;
+import dev.matswuuu.beeswarm.data.reward.AbstractReward;
+import dev.matswuuu.beeswarm.data.reward.Reward;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
@@ -26,9 +26,14 @@ import java.util.stream.Collectors;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class AmuletRewardHandler implements RewardHandler {
+public class AmuletRewardHandler implements RewardHandler<Reward> {
 
     AmuletService amuletService;
+
+    @Override
+    public boolean supports(AbstractReward reward) {
+        return reward instanceof Reward;
+    }
 
     @Override
     public @NotNull Collection<GivenReward> rewardPlayer(User gamePlayer,

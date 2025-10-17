@@ -42,6 +42,7 @@ import org.springframework.boot.jackson.JsonMixin;
         @JsonSubTypes.Type(value = Sprinkler.class, name = "sprinkler"),
         @JsonSubTypes.Type(value = ArmorItem.class, name = "armor"),
         @JsonSubTypes.Type(value = StatItemModifier.class, name = "stat-modifier"),
+        @JsonSubTypes.Type(value = LootboxItem.class, name = "lootbox"),
 })
 @JsonMixin(AbstractItem.class)
 public abstract class ItemMixin {

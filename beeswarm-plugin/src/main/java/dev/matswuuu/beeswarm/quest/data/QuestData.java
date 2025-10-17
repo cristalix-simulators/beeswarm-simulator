@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.quest.data;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
-import dev.matswuuu.beeswarm.reward.configuration.Reward;
+import dev.matswuuu.beeswarm.data.reward.Reward;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -23,14 +23,14 @@ public class QuestData {
 
     String name;
     Collection<Reward> reward;
-    Map<dev.matswuuu.beeswarm.data.quest.QuestRequirement, Map<String, Long>> requirements;
+    Map<dev.matswuuu.beeswarm.data.quest.QuestRequirement, Map<String, Double>> requirements;
     Map<dev.matswuuu.beeswarm.data.quest.QuestRequirement, Map<String, Double>> completedRequirements;
 
     @NonFinal
     QuestState state = QuestState.IN_PROGRESS;
 
     @PersistenceCreator
-    public QuestData(String name, Collection<Reward> reward, Map<dev.matswuuu.beeswarm.data.quest.QuestRequirement, Map<String, Long>> requirements) {
+    public QuestData(String name, Collection<Reward> reward, Map<dev.matswuuu.beeswarm.data.quest.QuestRequirement, Map<String, Double>> requirements) {
         this.name = name;
         this.reward = reward;
         this.requirements = requirements;
@@ -47,20 +47,6 @@ public class QuestData {
 
     public String getDuringDialogue() {
         return I18NPattern.QUEST_DURING_PATTERN.formatted(name);
-    }
-
-    public void costyl() {
-        for (var e : requirements.entrySet()) {
-            var map = e.getValue();
-            for (Map.Entry<String, Long> e2 : map.entrySet()) {
-                var v = Math.min(90_000_000L, e2.getValue());
-                map.put(e2.getKey(), v);
-            }
-        }
-
-        if (state != QuestState.FINISHED) {
-            updateState();
-        }
     }
 
     private void updateState() {
@@ -81,7 +67,9 @@ public class QuestData {
         state = QuestState.COMPLETED;
     }
 
-    public void complete(QuestRequirement requirement, Map<String, Double> map) {
+    public void complete(QuestRequirement requirement,
+                         Map<String, Double> map,
+                         float progressMultiplier) {
         if (state != QuestState.IN_PROGRESS ||
                 !requirements.containsKey(requirement)) return;
 
@@ -89,7 +77,7 @@ public class QuestData {
 
         for (var key : requirements.get(requirement).keySet()) {
             if (map.containsKey(key)) {
-                var value = map.get(key) + completed.getOrDefault(key, 0D);
+                var value = map.get(key) * progressMultiplier + completed.getOrDefault(key, 0D);
                 completed.put(key, Math.max(value, 0));
             }
         }

@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.battlepass.configuration;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.reward.configuration.AbstractReward;
-import dev.matswuuu.beeswarm.reward.configuration.P13nReward;
-import dev.matswuuu.beeswarm.reward.configuration.Reward;
+import dev.matswuuu.beeswarm.data.reward.AbstractReward;
+import dev.matswuuu.beeswarm.data.reward.P13nReward;
+import dev.matswuuu.beeswarm.data.reward.Reward;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.util.NBTUtils;
 import dev.matswuuu.wada.menu.battlepass.BattlePassDataProvider;

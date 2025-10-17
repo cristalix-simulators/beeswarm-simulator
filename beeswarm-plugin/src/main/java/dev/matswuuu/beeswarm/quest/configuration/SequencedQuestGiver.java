@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.quest.configuration;
 
 import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
-import dev.matswuuu.beeswarm.reward.configuration.Reward;
+import dev.matswuuu.beeswarm.data.reward.Reward;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -20,7 +20,7 @@ public class SequencedQuestGiver extends QuestGiver {
     List<QuestProperties> quests;
 
     public record QuestProperties(List<Reward> reward,
-                                  Map<QuestRequirement, Map<String, Long>> requirements) {
+                                  Map<QuestRequirement, Map<String, Double>> requirements) {
 
     }
 

@@ -9,6 +9,7 @@ public class StatName {
     public final String LOOT_LUCK = "LOOT_LUCK";
     public final String BOND_TREATS = "BOND_TREATS";
     public final String BEE_ABILITY_RATE = "BEE_ABILITY_RATE";
+    public final String QUEST_PROGRESS = "QUEST_PROGRESS";
     public final String CRITICAL_CHANCE = "CRITICAL_CHANCE";
     public final String CRITICAL_POWER = "CRITICAL_POWER";
     public final String SUPER_CRITICAL_CHANCE = "SUPER_CRITICAL_CHANCE";

@@ -70,7 +70,7 @@ public class GenericStatConfiguration {
             @Override
             public Object onFailure(ConfigurationPropertyName name, Bindable<?> target, BindContext context, Exception error) throws Exception {
                 if (Stat.class.isAssignableFrom(target.getType().toClass())) {
-                    for (ConfigurationPropertySource source : context.getSources()) {
+                    for (var source : context.getSources()) {
                         if (source.getUnderlyingSource() instanceof MapPropertySource mapPropertySource) {
                             var properties = toNestedMap(mapPropertySource, name.toString());
                             var type = Stat.TYPE_MAP.get((String) properties.get("type"));

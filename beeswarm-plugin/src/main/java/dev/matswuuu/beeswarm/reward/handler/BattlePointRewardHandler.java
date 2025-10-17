@@ -2,8 +2,9 @@ package dev.matswuuu.beeswarm.reward.handler;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.reward.GivenReward;
-import dev.matswuuu.beeswarm.reward.RewardType;
-import dev.matswuuu.beeswarm.reward.configuration.Reward;
+import dev.matswuuu.beeswarm.data.reward.RewardType;
+import dev.matswuuu.beeswarm.data.reward.AbstractReward;
+import dev.matswuuu.beeswarm.data.reward.Reward;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -24,9 +25,14 @@ import java.util.Collection;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class BattlePointRewardHandler implements RewardHandler {
+public class BattlePointRewardHandler implements RewardHandler<Reward> {
 
     BeeSwarmGamePlayerService playerService;
+
+    @Override
+    public boolean supports(AbstractReward reward) {
+        return reward instanceof Reward;
+    }
 
     @Override
     public @NotNull Collection<GivenReward> rewardPlayer(User gamePlayer,
@@ -35,13 +41,13 @@ public class BattlePointRewardHandler implements RewardHandler {
         var givenRewards = new ArrayList<GivenReward>();
         for (var reward : rewards) {
             if (reward.getType() != RewardType.LEADERBOARD_DATA) continue;
-            if (!randomize(reward)) continue;
+            if (!reward.randomize()) continue;
 
             var rewardName = reward.getName();
             var key = LeaderboardKey.valueOf(rewardName);
             if (key != LeaderboardKey.BATTLE_POINTS) continue;
 
-            var battlePoints = randomizeAmount(reward);
+            var battlePoints = reward.randomizeAmount();
             playerService.addBattlePoints(gamePlayer, battlePoints);
             givenRewards.add(new GivenReward(rewardName, battlePoints));
         }

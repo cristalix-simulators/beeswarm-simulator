@@ -1,9 +1,225 @@
 beeswarm:
   item:
     modifier:
+      amount-multiplier: 0.7
+      colors:
+        - red
+        - green
+        - blue
+        - yellow
+        - cyan
+        - orange
+        - brown
+        - white
+      gems:
+        - starshard
+        - moonveil
+        - voidstone
+        - dawnspire
+        - frostfang
+        - blazeglass
+        - stormcore
+        - shadowgem
+      passives:
+        red:
+          - GATHERING_FLAME
+        blue:
+          - GATHERING_BUBBLE
+        brown:
+          - GATHERING_WALK
+        white:
+          - GOO_FOOTSTEP
+      rarity-multiplier: 1
+      stats:
+        red:
+          - type: percentage
+            name: RED_POLLEN
+            range:
+              min: 0.05
+              max: 0.1
+          - type: percentage
+            name: INSTANT_RED_CONVERSION
+            range:
+              min: 0.01
+              max: 0.02
+          - type: percentage
+            name: FLAME_POLLEN
+            range:
+              min: 0.05
+              max: 0.2
+          - type: percentage
+            name: INSTANT_FLAME_CONVERSION
+            range:
+              min: 0.02
+              max: 0.05
+          - type: percentage
+            name: BEE_RED_ATTACK
+            range:
+              min: 0.1
+              max: 0.25
+          - type: percentage
+            name: RED_FIELD_CAPACITY
+            range:
+              min: 0.05
+              max: 0.15
+        green:
+          - type: percentage
+            name: LOOT_LUCK
+            range:
+              min: 0.05
+              max: 0.2
+          - type: percentage
+            name: BOND_TREATS
+            range:
+              min: 0.01
+              max: 0.05
+          - type: percentage
+            name: MOVE_SPEED
+            range:
+              min: 0.01
+              max: 0.05
+        blue:
+          - type: percentage
+            name: BLUE_POLLEN
+            range:
+              min: 0.05
+              max: 0.1
+          - type: percentage
+            name: INSTANT_BLUE_CONVERSION
+            range:
+              min: 0.01
+              max: 0.02
+          - type: percentage
+            name: BUBBLE_POLLEN
+            range:
+              min: 0.05
+              max: 0.2
+          - type: percentage
+            name: INSTANT_BUBBLE_CONVERSION
+            range:
+              min: 0.02
+              max: 0.05
+          - type: percentage
+            name: BEE_BLUE_ATTACK
+            range:
+              min: 0.1
+              max: 0.25
+          - type: percentage
+            name: BLUE_FIELD_CAPACITY
+            range:
+              min: 0.05
+              max: 0.15
+        yellow:
+          - type: percentage
+            name: TOOL_POLLEN
+            range:
+              min: 0.05
+              max: 0.1
+          - type: percentage
+            name: INSTANT_CONVERSION
+            range:
+              min: 0.01
+              max: 0.02
+          - type: countable
+            name: PATCHES_COLLECT
+            range:
+              min: 1.0
+              max: 4.0
+          - type: percentage
+            name: SUPER_CRITICAL_CHANCE
+            range:
+              min: 0.01
+              max: 0.02
+        cyan:
+          - type: percentage
+            name: MOVE_SPEED
+            range:
+              min: 0.01
+              max: 0.02
+          - type: percentage
+            name: POLLEN
+            range:
+              min: 0.01
+              max: 0.03
+          - type: percentage
+            name: BOMB_POLLEN
+            range:
+              min: 0.02
+              max: 0.04
+        orange:
+          - type: percentage
+            name: HONEY_PER_POLLEN
+            range:
+              min: 0.01
+              max: 0.01
+          - type: percentage
+            name: BEE_POLLEN
+            range:
+              min: 0.01
+              max: 0.03
+          - type: percentage
+            name: CAPACITY_MULTIPLIER
+            range:
+              min: 0.02
+              max: 0.05
+          - type: countable
+            name: CAPACITY
+            range:
+              min: 1000.0
+              max: 100000.0
+        brown:
+          - type: percentage
+            name: DEFENSE
+            range:
+              min: 0.01
+              max: 0.02
+          - type: percentage
+            name: BEE_ATTACK
+            range:
+              min: 0.01
+              max: 0.05
+          - type: percentage
+            name: CRITICAL_CHANCE
+            range:
+              min: 0.02
+              max: 0.05
+          - type: percentage
+            name: CRITICAL_POWER
+            range:
+              min: 0.1
+              max: 0.2
+        white:
+          - type: percentage
+            name: WHITE_POLLEN
+            range:
+              min: 0.05
+              max: 0.1
+          - type: percentage
+            name: INSTANT_WHITE_CONVERSION
+            range:
+              min: 0.01
+              max: 0.02
+          - type: percentage
+            name: GOO
+            range:
+              min: 0.01
+              max: 0.01
+          - type: percentage
+            name: BEE_COLORLESS_ATTACK
+            range:
+              min: 0.1
+              max: 0.25
+          - type: percentage
+            name: WHITE_FIELD_CAPACITY
+            range:
+              min: 0.05
+              max: 0.15
+
+
       stat-modifiers:
         test-modifier:
           name: test-modifier
+          texture: test-modifier
           rarity: COMMON
           targetType:
             - ALL
@@ -19,12 +235,12 @@ beeswarm:
 
         start-modifier:
           name: start-modifier
+          texture: start-modifier
           rarity: COMMON
           targetType:
             - ALL
           passives:
             - GATHERING_WALK
-            - GOO_FOOTSTEP
           amount:
             min: 1
             max: 2
@@ -40,2075 +256,3 @@ beeswarm:
                 min: 0.2
                 max: 0.3
 
-        starshard-red:
-          name: starshard-red
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 4
-            max: 6
-          stats:
-            - type: percentage
-              name: RED_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_RED_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: FLAME_POLLEN
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: INSTANT_FLAME_CONVERSION
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: BEE_RED_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: RED_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        starshard-green:
-          name: starshard-green
-          rarity: LEGENDARY
-          targetType:
-            - HAT
-            - BELT
-          amount:
-            min: 2
-            max: 3
-          stats:
-            - type: percentage
-              name: LOOT_LUCK
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: BOND_TREATS
-              range:
-                min: 0.04
-                max: 0.2
-            - type: percentage
-              name: MOVE_SPEED
-              range:
-                min: 0.04
-                max: 0.2
-        starshard-blue:
-          name: starshard-blue
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 4
-            max: 6
-          stats:
-            - type: percentage
-              name: BLUE_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_BLUE_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: BUBBLE_POLLEN
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: INSTANT_BUBBLE_CONVERSION
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: BEE_BLUE_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: BLUE_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        starshard-yellow:
-          name: starshard-yellow
-          rarity: LEGENDARY
-          targetType:
-            - TOOL
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: TOOL_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: countable
-              name: PATCHES_COLLECT
-              range:
-                min: 4.0
-                max: 16.0
-            - type: percentage
-              name: SUPER_CRITICAL_CHANCE
-              range:
-                min: 0.04
-                max: 0.08
-        starshard-cyan:
-          name: starshard-cyan
-          rarity: LEGENDARY
-          targetType:
-            - BOOTS
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: MOVE_SPEED
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: POLLEN
-              range:
-                min: 0.04
-                max: 0.12
-            - type: percentage
-              name: SUPER_CRITICAL_POWER
-              range:
-                min: 0.08
-                max: 0.4
-            - type: percentage
-              name: BOMB_POLLEN
-              range:
-                min: 0.08
-                max: 0.16
-        starshard-orange:
-          name: starshard-orange
-          rarity: LEGENDARY
-          targetType:
-            - BAG
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: HONEY_PER_POLLEN
-              range:
-                min: 0.04
-                max: 0.04
-            - type: percentage
-              name: BEE_POLLEN
-              range:
-                min: 0.04
-                max: 0.12
-            - type: percentage
-              name: CAPACITY_MULTIPLIER
-              range:
-                min: 0.08
-                max: 0.2
-            - type: countable
-              name: CAPACITY
-              range:
-                min: 4000.0
-                max: 400000.0
-        starshard-brown:
-          name: starshard-brown
-          rarity: LEGENDARY
-          targetType:
-            - HAT
-            - BAG
-            - BELT
-            - BOOTS
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: DEFENSE
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: BEE_ATTACK
-              range:
-                min: 0.04
-                max: 0.2
-            - type: percentage
-              name: CRITICAL_CHANCE
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: CRITICAL_POWER
-              range:
-                min: 0.4
-                max: 0.8
-        starshard-white:
-          name: starshard-white
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 3
-            max: 5
-          stats:
-            - type: percentage
-              name: WHITE_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_WHITE_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: GOO
-              range:
-                min: 0.04
-                max: 0.04
-            - type: percentage
-              name: BEE_COLORLESS_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: WHITE_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        moonveil-red:
-          name: moonveil-red
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 4
-            max: 6
-          stats:
-            - type: percentage
-              name: RED_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_RED_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: FLAME_POLLEN
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: INSTANT_FLAME_CONVERSION
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: BEE_RED_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: RED_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        moonveil-green:
-          name: moonveil-green
-          rarity: LEGENDARY
-          targetType:
-            - HAT
-            - BELT
-          amount:
-            min: 2
-            max: 3
-          stats:
-            - type: percentage
-              name: LOOT_LUCK
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: BOND_TREATS
-              range:
-                min: 0.04
-                max: 0.2
-            - type: percentage
-              name: MOVE_SPEED
-              range:
-                min: 0.04
-                max: 0.2
-        moonveil-blue:
-          name: moonveil-blue
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 4
-            max: 6
-          stats:
-            - type: percentage
-              name: BLUE_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_BLUE_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: BUBBLE_POLLEN
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: INSTANT_BUBBLE_CONVERSION
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: BEE_BLUE_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: BLUE_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        moonveil-yellow:
-          name: moonveil-yellow
-          rarity: LEGENDARY
-          targetType:
-            - TOOL
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: TOOL_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: countable
-              name: PATCHES_COLLECT
-              range:
-                min: 4.0
-                max: 16.0
-            - type: percentage
-              name: SUPER_CRITICAL_CHANCE
-              range:
-                min: 0.04
-                max: 0.08
-        moonveil-cyan:
-          name: moonveil-cyan
-          rarity: LEGENDARY
-          targetType:
-            - BOOTS
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: MOVE_SPEED
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: POLLEN
-              range:
-                min: 0.04
-                max: 0.12
-            - type: percentage
-              name: SUPER_CRITICAL_POWER
-              range:
-                min: 0.08
-                max: 0.4
-            - type: percentage
-              name: BOMB_POLLEN
-              range:
-                min: 0.08
-                max: 0.16
-        moonveil-orange:
-          name: moonveil-orange
-          rarity: LEGENDARY
-          targetType:
-            - BAG
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: HONEY_PER_POLLEN
-              range:
-                min: 0.04
-                max: 0.04
-            - type: percentage
-              name: BEE_POLLEN
-              range:
-                min: 0.04
-                max: 0.12
-            - type: percentage
-              name: CAPACITY_MULTIPLIER
-              range:
-                min: 0.08
-                max: 0.2
-            - type: countable
-              name: CAPACITY
-              range:
-                min: 4000.0
-                max: 400000.0
-        moonveil-brown:
-          name: moonveil-brown
-          rarity: LEGENDARY
-          targetType:
-            - HAT
-            - BAG
-            - BELT
-            - BOOTS
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: DEFENSE
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: BEE_ATTACK
-              range:
-                min: 0.04
-                max: 0.2
-            - type: percentage
-              name: CRITICAL_CHANCE
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: CRITICAL_POWER
-              range:
-                min: 0.4
-                max: 0.8
-        moonveil-white:
-          name: moonveil-white
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 3
-            max: 5
-          stats:
-            - type: percentage
-              name: WHITE_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_WHITE_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: GOO
-              range:
-                min: 0.04
-                max: 0.04
-            - type: percentage
-              name: BEE_COLORLESS_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: WHITE_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        voidstone-red:
-          name: voidstone-red
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 4
-            max: 6
-          stats:
-            - type: percentage
-              name: RED_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_RED_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: FLAME_POLLEN
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: INSTANT_FLAME_CONVERSION
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: BEE_RED_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: RED_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        voidstone-green:
-          name: voidstone-green
-          rarity: LEGENDARY
-          targetType:
-            - HAT
-            - BELT
-          amount:
-            min: 2
-            max: 3
-          stats:
-            - type: percentage
-              name: LOOT_LUCK
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: BOND_TREATS
-              range:
-                min: 0.04
-                max: 0.2
-            - type: percentage
-              name: MOVE_SPEED
-              range:
-                min: 0.04
-                max: 0.2
-        voidstone-blue:
-          name: voidstone-blue
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 4
-            max: 6
-          stats:
-            - type: percentage
-              name: BLUE_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_BLUE_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: BUBBLE_POLLEN
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: INSTANT_BUBBLE_CONVERSION
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: BEE_BLUE_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: BLUE_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        voidstone-yellow:
-          name: voidstone-yellow
-          rarity: LEGENDARY
-          targetType:
-            - TOOL
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: TOOL_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: countable
-              name: PATCHES_COLLECT
-              range:
-                min: 4.0
-                max: 16.0
-            - type: percentage
-              name: SUPER_CRITICAL_CHANCE
-              range:
-                min: 0.04
-                max: 0.08
-        voidstone-cyan:
-          name: voidstone-cyan
-          rarity: LEGENDARY
-          targetType:
-            - BOOTS
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: MOVE_SPEED
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: POLLEN
-              range:
-                min: 0.04
-                max: 0.12
-            - type: percentage
-              name: SUPER_CRITICAL_POWER
-              range:
-                min: 0.08
-                max: 0.4
-            - type: percentage
-              name: BOMB_POLLEN
-              range:
-                min: 0.08
-                max: 0.16
-        voidstone-orange:
-          name: voidstone-orange
-          rarity: LEGENDARY
-          targetType:
-            - BAG
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: HONEY_PER_POLLEN
-              range:
-                min: 0.04
-                max: 0.04
-            - type: percentage
-              name: BEE_POLLEN
-              range:
-                min: 0.04
-                max: 0.12
-            - type: percentage
-              name: CAPACITY_MULTIPLIER
-              range:
-                min: 0.08
-                max: 0.2
-            - type: countable
-              name: CAPACITY
-              range:
-                min: 4000.0
-                max: 400000.0
-        voidstone-brown:
-          name: voidstone-brown
-          rarity: LEGENDARY
-          targetType:
-            - HAT
-            - BAG
-            - BELT
-            - BOOTS
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: DEFENSE
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: BEE_ATTACK
-              range:
-                min: 0.04
-                max: 0.2
-            - type: percentage
-              name: CRITICAL_CHANCE
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: CRITICAL_POWER
-              range:
-                min: 0.4
-                max: 0.8
-        voidstone-white:
-          name: voidstone-white
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 3
-            max: 5
-          stats:
-            - type: percentage
-              name: WHITE_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_WHITE_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: GOO
-              range:
-                min: 0.04
-                max: 0.04
-            - type: percentage
-              name: BEE_COLORLESS_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: WHITE_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        dawnspire-red:
-          name: dawnspire-red
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 4
-            max: 6
-          stats:
-            - type: percentage
-              name: RED_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_RED_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: FLAME_POLLEN
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: INSTANT_FLAME_CONVERSION
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: BEE_RED_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: RED_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        dawnspire-green:
-          name: dawnspire-green
-          rarity: LEGENDARY
-          targetType:
-            - HAT
-            - BELT
-          amount:
-            min: 2
-            max: 3
-          stats:
-            - type: percentage
-              name: LOOT_LUCK
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: BOND_TREATS
-              range:
-                min: 0.04
-                max: 0.2
-            - type: percentage
-              name: MOVE_SPEED
-              range:
-                min: 0.04
-                max: 0.2
-        dawnspire-blue:
-          name: dawnspire-blue
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 4
-            max: 6
-          stats:
-            - type: percentage
-              name: BLUE_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_BLUE_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: BUBBLE_POLLEN
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: INSTANT_BUBBLE_CONVERSION
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: BEE_BLUE_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: BLUE_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        dawnspire-yellow:
-          name: dawnspire-yellow
-          rarity: LEGENDARY
-          targetType:
-            - TOOL
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: TOOL_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: countable
-              name: PATCHES_COLLECT
-              range:
-                min: 4.0
-                max: 16.0
-            - type: percentage
-              name: SUPER_CRITICAL_CHANCE
-              range:
-                min: 0.04
-                max: 0.08
-        dawnspire-cyan:
-          name: dawnspire-cyan
-          rarity: LEGENDARY
-          targetType:
-            - BOOTS
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: MOVE_SPEED
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: POLLEN
-              range:
-                min: 0.04
-                max: 0.12
-            - type: percentage
-              name: SUPER_CRITICAL_POWER
-              range:
-                min: 0.08
-                max: 0.4
-            - type: percentage
-              name: BOMB_POLLEN
-              range:
-                min: 0.08
-                max: 0.16
-        dawnspire-orange:
-          name: dawnspire-orange
-          rarity: LEGENDARY
-          targetType:
-            - BAG
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: HONEY_PER_POLLEN
-              range:
-                min: 0.04
-                max: 0.04
-            - type: percentage
-              name: BEE_POLLEN
-              range:
-                min: 0.04
-                max: 0.12
-            - type: percentage
-              name: CAPACITY_MULTIPLIER
-              range:
-                min: 0.08
-                max: 0.2
-            - type: countable
-              name: CAPACITY
-              range:
-                min: 4000.0
-                max: 400000.0
-        dawnspire-brown:
-          name: dawnspire-brown
-          rarity: LEGENDARY
-          targetType:
-            - HAT
-            - BAG
-            - BELT
-            - BOOTS
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: DEFENSE
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: BEE_ATTACK
-              range:
-                min: 0.04
-                max: 0.2
-            - type: percentage
-              name: CRITICAL_CHANCE
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: CRITICAL_POWER
-              range:
-                min: 0.4
-                max: 0.8
-        dawnspire-white:
-          name: dawnspire-white
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 3
-            max: 5
-          stats:
-            - type: percentage
-              name: WHITE_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_WHITE_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: GOO
-              range:
-                min: 0.04
-                max: 0.04
-            - type: percentage
-              name: BEE_COLORLESS_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: WHITE_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        frostfang-red:
-          name: frostfang-red
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 4
-            max: 6
-          stats:
-            - type: percentage
-              name: RED_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_RED_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: FLAME_POLLEN
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: INSTANT_FLAME_CONVERSION
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: BEE_RED_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: RED_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        frostfang-green:
-          name: frostfang-green
-          rarity: LEGENDARY
-          targetType:
-            - HAT
-            - BELT
-          amount:
-            min: 2
-            max: 3
-          stats:
-            - type: percentage
-              name: LOOT_LUCK
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: BOND_TREATS
-              range:
-                min: 0.04
-                max: 0.2
-            - type: percentage
-              name: MOVE_SPEED
-              range:
-                min: 0.04
-                max: 0.2
-        frostfang-blue:
-          name: frostfang-blue
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 4
-            max: 6
-          stats:
-            - type: percentage
-              name: BLUE_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_BLUE_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: BUBBLE_POLLEN
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: INSTANT_BUBBLE_CONVERSION
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: BEE_BLUE_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: BLUE_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        frostfang-yellow:
-          name: frostfang-yellow
-          rarity: LEGENDARY
-          targetType:
-            - TOOL
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: TOOL_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: countable
-              name: PATCHES_COLLECT
-              range:
-                min: 4.0
-                max: 16.0
-            - type: percentage
-              name: SUPER_CRITICAL_CHANCE
-              range:
-                min: 0.04
-                max: 0.08
-        frostfang-cyan:
-          name: frostfang-cyan
-          rarity: LEGENDARY
-          targetType:
-            - BOOTS
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: MOVE_SPEED
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: POLLEN
-              range:
-                min: 0.04
-                max: 0.12
-            - type: percentage
-              name: SUPER_CRITICAL_POWER
-              range:
-                min: 0.08
-                max: 0.4
-            - type: percentage
-              name: BOMB_POLLEN
-              range:
-                min: 0.08
-                max: 0.16
-        frostfang-orange:
-          name: frostfang-orange
-          rarity: LEGENDARY
-          targetType:
-            - BAG
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: HONEY_PER_POLLEN
-              range:
-                min: 0.04
-                max: 0.04
-            - type: percentage
-              name: BEE_POLLEN
-              range:
-                min: 0.04
-                max: 0.12
-            - type: percentage
-              name: CAPACITY_MULTIPLIER
-              range:
-                min: 0.08
-                max: 0.2
-            - type: countable
-              name: CAPACITY
-              range:
-                min: 4000.0
-                max: 400000.0
-        frostfang-brown:
-          name: frostfang-brown
-          rarity: LEGENDARY
-          targetType:
-            - HAT
-            - BAG
-            - BELT
-            - BOOTS
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: DEFENSE
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: BEE_ATTACK
-              range:
-                min: 0.04
-                max: 0.2
-            - type: percentage
-              name: CRITICAL_CHANCE
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: CRITICAL_POWER
-              range:
-                min: 0.4
-                max: 0.8
-        frostfang-white:
-          name: frostfang-white
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 3
-            max: 5
-          stats:
-            - type: percentage
-              name: WHITE_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_WHITE_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: GOO
-              range:
-                min: 0.04
-                max: 0.04
-            - type: percentage
-              name: BEE_COLORLESS_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: WHITE_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        blazeglass-red:
-          name: blazeglass-red
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 4
-            max: 6
-          stats:
-            - type: percentage
-              name: RED_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_RED_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: FLAME_POLLEN
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: INSTANT_FLAME_CONVERSION
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: BEE_RED_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: RED_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        blazeglass-green:
-          name: blazeglass-green
-          rarity: LEGENDARY
-          targetType:
-            - HAT
-            - BELT
-          amount:
-            min: 2
-            max: 3
-          stats:
-            - type: percentage
-              name: LOOT_LUCK
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: BOND_TREATS
-              range:
-                min: 0.04
-                max: 0.2
-            - type: percentage
-              name: MOVE_SPEED
-              range:
-                min: 0.04
-                max: 0.2
-        blazeglass-blue:
-          name: blazeglass-blue
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 4
-            max: 6
-          stats:
-            - type: percentage
-              name: BLUE_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_BLUE_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: BUBBLE_POLLEN
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: INSTANT_BUBBLE_CONVERSION
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: BEE_BLUE_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: BLUE_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        blazeglass-yellow:
-          name: blazeglass-yellow
-          rarity: LEGENDARY
-          targetType:
-            - TOOL
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: TOOL_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: countable
-              name: PATCHES_COLLECT
-              range:
-                min: 4.0
-                max: 16.0
-            - type: percentage
-              name: SUPER_CRITICAL_CHANCE
-              range:
-                min: 0.04
-                max: 0.08
-        blazeglass-cyan:
-          name: blazeglass-cyan
-          rarity: LEGENDARY
-          targetType:
-            - BOOTS
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: MOVE_SPEED
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: POLLEN
-              range:
-                min: 0.04
-                max: 0.12
-            - type: percentage
-              name: SUPER_CRITICAL_POWER
-              range:
-                min: 0.08
-                max: 0.4
-            - type: percentage
-              name: BOMB_POLLEN
-              range:
-                min: 0.08
-                max: 0.16
-        blazeglass-orange:
-          name: blazeglass-orange
-          rarity: LEGENDARY
-          targetType:
-            - BAG
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: HONEY_PER_POLLEN
-              range:
-                min: 0.04
-                max: 0.04
-            - type: percentage
-              name: BEE_POLLEN
-              range:
-                min: 0.04
-                max: 0.12
-            - type: percentage
-              name: CAPACITY_MULTIPLIER
-              range:
-                min: 0.08
-                max: 0.2
-            - type: countable
-              name: CAPACITY
-              range:
-                min: 4000.0
-                max: 400000.0
-        blazeglass-brown:
-          name: blazeglass-brown
-          rarity: LEGENDARY
-          targetType:
-            - HAT
-            - BAG
-            - BELT
-            - BOOTS
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: DEFENSE
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: BEE_ATTACK
-              range:
-                min: 0.04
-                max: 0.2
-            - type: percentage
-              name: CRITICAL_CHANCE
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: CRITICAL_POWER
-              range:
-                min: 0.4
-                max: 0.8
-        blazeglass-white:
-          name: blazeglass-white
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 3
-            max: 5
-          stats:
-            - type: percentage
-              name: WHITE_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_WHITE_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: GOO
-              range:
-                min: 0.04
-                max: 0.04
-            - type: percentage
-              name: BEE_COLORLESS_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: WHITE_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        stormcore-red:
-          name: stormcore-red
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 4
-            max: 6
-          stats:
-            - type: percentage
-              name: RED_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_RED_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: FLAME_POLLEN
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: INSTANT_FLAME_CONVERSION
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: BEE_RED_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: RED_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        stormcore-green:
-          name: stormcore-green
-          rarity: LEGENDARY
-          targetType:
-            - HAT
-            - BELT
-          amount:
-            min: 2
-            max: 3
-          stats:
-            - type: percentage
-              name: LOOT_LUCK
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: BOND_TREATS
-              range:
-                min: 0.04
-                max: 0.2
-            - type: percentage
-              name: MOVE_SPEED
-              range:
-                min: 0.04
-                max: 0.2
-        stormcore-blue:
-          name: stormcore-blue
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 4
-            max: 6
-          stats:
-            - type: percentage
-              name: BLUE_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_BLUE_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: BUBBLE_POLLEN
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: INSTANT_BUBBLE_CONVERSION
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: BEE_BLUE_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: BLUE_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        stormcore-yellow:
-          name: stormcore-yellow
-          rarity: LEGENDARY
-          targetType:
-            - TOOL
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: TOOL_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: countable
-              name: PATCHES_COLLECT
-              range:
-                min: 4.0
-                max: 16.0
-            - type: percentage
-              name: SUPER_CRITICAL_CHANCE
-              range:
-                min: 0.04
-                max: 0.08
-        stormcore-cyan:
-          name: stormcore-cyan
-          rarity: LEGENDARY
-          targetType:
-            - BOOTS
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: MOVE_SPEED
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: POLLEN
-              range:
-                min: 0.04
-                max: 0.12
-            - type: percentage
-              name: SUPER_CRITICAL_POWER
-              range:
-                min: 0.08
-                max: 0.4
-            - type: percentage
-              name: BOMB_POLLEN
-              range:
-                min: 0.08
-                max: 0.16
-        stormcore-orange:
-          name: stormcore-orange
-          rarity: LEGENDARY
-          targetType:
-            - BAG
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: HONEY_PER_POLLEN
-              range:
-                min: 0.04
-                max: 0.04
-            - type: percentage
-              name: BEE_POLLEN
-              range:
-                min: 0.04
-                max: 0.12
-            - type: percentage
-              name: CAPACITY_MULTIPLIER
-              range:
-                min: 0.08
-                max: 0.2
-            - type: countable
-              name: CAPACITY
-              range:
-                min: 4000.0
-                max: 400000.0
-        stormcore-brown:
-          name: stormcore-brown
-          rarity: LEGENDARY
-          targetType:
-            - HAT
-            - BAG
-            - BELT
-            - BOOTS
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: DEFENSE
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: BEE_ATTACK
-              range:
-                min: 0.04
-                max: 0.2
-            - type: percentage
-              name: CRITICAL_CHANCE
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: CRITICAL_POWER
-              range:
-                min: 0.4
-                max: 0.8
-        stormcore-white:
-          name: stormcore-white
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 3
-            max: 5
-          stats:
-            - type: percentage
-              name: WHITE_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_WHITE_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: GOO
-              range:
-                min: 0.04
-                max: 0.04
-            - type: percentage
-              name: BEE_COLORLESS_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: WHITE_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-        shadowgem-red:
-          name: shadowgem-red
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 4
-            max: 6
-          stats:
-            - type: percentage
-              name: RED_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_RED_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: FLAME_POLLEN
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: INSTANT_FLAME_CONVERSION
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: BEE_RED_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: RED_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-          passives:
-            - GATHERING_WALK
-            - GOO_FOOTSTEP
-        shadowgem-green:
-          name: shadowgem-green
-          rarity: LEGENDARY
-          targetType:
-            - HAT
-            - BELT
-          amount:
-            min: 2
-            max: 3
-          stats:
-            - type: percentage
-              name: LOOT_LUCK
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: BOND_TREATS
-              range:
-                min: 0.04
-                max: 0.2
-            - type: percentage
-              name: MOVE_SPEED
-              range:
-                min: 0.04
-                max: 0.2
-          passives:
-            - GATHERING_WALK
-            - GOO_FOOTSTEP
-        shadowgem-blue:
-          name: shadowgem-blue
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 4
-            max: 6
-          stats:
-            - type: percentage
-              name: BLUE_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_BLUE_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: BUBBLE_POLLEN
-              range:
-                min: 0.2
-                max: 0.8
-            - type: percentage
-              name: INSTANT_BUBBLE_CONVERSION
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: BEE_BLUE_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: BLUE_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-          passives:
-            - GATHERING_WALK
-            - GOO_FOOTSTEP
-        shadowgem-yellow:
-          name: shadowgem-yellow
-          rarity: LEGENDARY
-          targetType:
-            - TOOL
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: TOOL_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: countable
-              name: PATCHES_COLLECT
-              range:
-                min: 4.0
-                max: 16.0
-            - type: percentage
-              name: SUPER_CRITICAL_CHANCE
-              range:
-                min: 0.04
-                max: 0.08
-          passives:
-            - GATHERING_WALK
-            - GOO_FOOTSTEP
-        shadowgem-cyan:
-          name: shadowgem-cyan
-          rarity: LEGENDARY
-          targetType:
-            - BOOTS
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: MOVE_SPEED
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: POLLEN
-              range:
-                min: 0.04
-                max: 0.12
-            - type: percentage
-              name: SUPER_CRITICAL_POWER
-              range:
-                min: 0.08
-                max: 0.4
-            - type: percentage
-              name: BOMB_POLLEN
-              range:
-                min: 0.08
-                max: 0.16
-          passives:
-            - GATHERING_WALK
-            - GOO_FOOTSTEP
-        shadowgem-orange:
-          name: shadowgem-orange
-          rarity: LEGENDARY
-          targetType:
-            - BAG
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: HONEY_PER_POLLEN
-              range:
-                min: 0.04
-                max: 0.04
-            - type: percentage
-              name: BEE_POLLEN
-              range:
-                min: 0.04
-                max: 0.12
-            - type: percentage
-              name: CAPACITY_MULTIPLIER
-              range:
-                min: 0.08
-                max: 0.2
-            - type: countable
-              name: CAPACITY
-              range:
-                min: 4000.0
-                max: 400000.0
-          passives:
-            - GATHERING_WALK
-            - GOO_FOOTSTEP
-        shadowgem-brown:
-          name: shadowgem-brown
-          rarity: LEGENDARY
-          targetType:
-            - HAT
-            - BAG
-            - BELT
-            - BOOTS
-          amount:
-            min: 2
-            max: 4
-          stats:
-            - type: percentage
-              name: DEFENSE
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: BEE_ATTACK
-              range:
-                min: 0.04
-                max: 0.2
-            - type: percentage
-              name: CRITICAL_CHANCE
-              range:
-                min: 0.08
-                max: 0.2
-            - type: percentage
-              name: CRITICAL_POWER
-              range:
-                min: 0.4
-                max: 0.8
-          passives:
-            - GATHERING_WALK
-            - GOO_FOOTSTEP
-        shadowgem-white:
-          name: shadowgem-white
-          rarity: LEGENDARY
-          targetType:
-            - ALL
-          amount:
-            min: 3
-            max: 5
-          stats:
-            - type: percentage
-              name: WHITE_POLLEN
-              range:
-                min: 0.2
-                max: 0.4
-            - type: percentage
-              name: INSTANT_WHITE_CONVERSION
-              range:
-                min: 0.04
-                max: 0.08
-            - type: percentage
-              name: GOO
-              range:
-                min: 0.04
-                max: 0.04
-            - type: percentage
-              name: BEE_COLORLESS_ATTACK
-              range:
-                min: 0.4
-                max: 1.0
-            - type: percentage
-              name: WHITE_FIELD_CAPACITY
-              range:
-                min: 0.2
-                max: 0.6
-          passives:
-            - GATHERING_WALK
-            - GOO_FOOTSTEP

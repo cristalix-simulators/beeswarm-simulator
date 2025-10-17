@@ -3,8 +3,9 @@ package dev.matswuuu.beeswarm.reward.handler;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.data.stat.PercentageStat;
 import dev.matswuuu.beeswarm.reward.GivenReward;
-import dev.matswuuu.beeswarm.reward.RewardType;
-import dev.matswuuu.beeswarm.reward.configuration.Reward;
+import dev.matswuuu.beeswarm.data.reward.RewardType;
+import dev.matswuuu.beeswarm.data.reward.AbstractReward;
+import dev.matswuuu.beeswarm.data.reward.Reward;
 import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.util.I18n;
@@ -23,11 +24,16 @@ import java.util.Collection;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class StatRewardHandler implements RewardHandler {
+public class StatRewardHandler implements RewardHandler<Reward> {
 
     private static final DecimalFormat FORMAT = new DecimalFormat("#,###.##");
 
     StatService statService;
+
+    @Override
+    public boolean supports(AbstractReward reward) {
+        return reward instanceof Reward;
+    }
 
     @Override
     public @NotNull Collection<GivenReward> rewardPlayer(User gamePlayer,
@@ -38,11 +44,11 @@ public class StatRewardHandler implements RewardHandler {
         var givenRewards = new ArrayList<GivenReward>();
         for (var reward : rewards) {
             if (reward.getType() != RewardType.STAT) continue;
-            if (!randomize(reward)) continue;
+            if (!reward.randomize()) continue;
 
             var statName = reward.getName();
-            var value = randomizeAmountDouble(reward);
-            statMap.putConstant(statName, (float) value);
+            var value = (float) reward.randomizeAmount();
+            statMap.putConstant(statName, value);
 
             givenRewards.add(new GivenReward(statName, value));
         }

@@ -5,10 +5,13 @@ import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.item.UndefinedItem;
 import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
 import dev.matswuuu.beeswarm.data.item.modifier.ItemModifier;
+import dev.matswuuu.beeswarm.data.reward.AbstractReward;
+import dev.matswuuu.beeswarm.data.reward.Reward;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.JsonUtils;
+import gg.cristalix.enginex.Enginex;
 import lombok.val;
 
 import java.lang.reflect.Type;
@@ -53,6 +56,14 @@ public class ItemService implements Manager {
             gsonBuilder.registerTypeAdapter(Duration.class, (JsonDeserializer<Duration>) (jsonElement, type, context) ->
                     Duration.parse(jsonElement.getAsString())
             )
+        );
+        JsonUtils.customize(gsonBuilder ->
+                gsonBuilder.registerTypeAdapter(AbstractReward.class, (JsonDeserializer<AbstractReward>) (jsonElement, __, context) -> {
+                    val obj = jsonElement.getAsJsonObject();
+                    val type = obj.get("clazz").getAsString();
+                    val rewardClass = AbstractReward.TYPE_MAP.get(type);
+                    return context.deserialize(obj, rewardClass);
+                })
         );
     }
 

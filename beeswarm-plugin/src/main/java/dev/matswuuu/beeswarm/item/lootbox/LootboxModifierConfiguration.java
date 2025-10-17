@@ -1,0 +1,69 @@
+package dev.matswuuu.beeswarm.item.lootbox;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import dev.matswuuu.beeswarm.data.item.modifier.ModifierRarity;
+import dev.matswuuu.beeswarm.data.item.usable.LootboxItem;
+import dev.matswuuu.beeswarm.data.reward.AbstractReward;
+import dev.matswuuu.beeswarm.item.ItemProvider;
+import dev.matswuuu.beeswarm.item.modifier.configuration.ItemModifierConfiguration;
+import lombok.AccessLevel;
+import lombok.Data;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import ru.cristalix.core.GlobalSerializers;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+
+@ConfigurationProperties("beeswarm.item.lootbox.modifier")
+@Configuration
+@Data
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class LootboxModifierConfiguration {
+
+    double rewardProbability;
+    Map<String, Map<ModifierRarity, Double>> probability;
+
+    @Bean
+    public ItemProvider modifierItemProvider(ItemModifierConfiguration itemModifierConfiguration) {
+        return () -> {
+            var properties = new HashMap<String, Map.Entry<JsonObject, Class<?>>>();
+
+            for (var colorName : itemModifierConfiguration.getColors()) {
+                for (var e : probability.entrySet()) {
+                    var lootboxRarity = e.getKey();
+                    var probabilities = e.getValue();
+                    var probabilityJson = GlobalSerializers.toJsonTree(probabilities);
+
+                    var rewards = new JsonArray();
+                    for (var gem : itemModifierConfiguration.getGems()) {
+                        var json = new JsonObject();
+                        json.addProperty("clazz", "item-modifier");
+                        json.addProperty("name", "%s-%s".formatted(colorName, gem));
+                        json.addProperty("probability", rewardProbability);
+                        json.add("rarities", probabilityJson);
+                        rewards.add(json);
+                    }
+
+                    var name = "%s-modifier-%s-lootbox".formatted(colorName, lootboxRarity);
+                    var json = new JsonObject();
+                    json.addProperty("type", "lootbox");
+                    json.addProperty("name", name);
+                    json.addProperty("texture", "%s-lootbox".formatted(lootboxRarity));
+                    json.addProperty("localized-name", "beeswarm.item.loot-box-%s.localized-name".formatted(lootboxRarity));
+                    json.add("rewards", rewards);
+                    properties.put(name, Map.entry(json, LootboxItem.class));
+                }
+            }
+
+            return properties;
+        };
+    }
+
+}

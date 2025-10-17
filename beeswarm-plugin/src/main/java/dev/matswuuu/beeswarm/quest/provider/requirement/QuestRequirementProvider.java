@@ -10,7 +10,7 @@ public interface QuestRequirementProvider {
 
     Set<QuestRequirement> getHandleRequirements();
 
-    Map<QuestRequirement, Map<String, Long>> getRequirements(
+    Map<QuestRequirement, Map<String, Double>> getRequirements(
             User gamePlayer, int hardness, Set<QuestRequirement> questRequirements);
 
 }
