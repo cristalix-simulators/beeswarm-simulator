@@ -68,7 +68,7 @@ public class BubbleService {
         bubbles.removeIf(bubble -> {
             var gamePlayer = GamePlayerUtil.getGamePlayer(bubble.playerId());
             if (gamePlayer == null) return true;
-            return popBubble(gamePlayer, bubble) || currentTime > bubble.removeTime();
+            return currentTime > bubble.removeTime() || popBubble(gamePlayer, bubble);
         });
     }
 

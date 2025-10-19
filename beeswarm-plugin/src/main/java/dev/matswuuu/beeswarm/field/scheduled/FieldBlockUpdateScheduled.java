@@ -19,7 +19,7 @@ public class FieldBlockUpdateScheduled {
     Map<String, Field> fields;
 
     @BukkitSync
-    @Scheduled(fixedRate = 3, timeUnit = TimeUnit.SECONDS)
+    @Scheduled(fixedRate = 6, timeUnit = TimeUnit.SECONDS)
     public void update() {
         for (var field : fields.values())
             for (var fb : field.getArea())

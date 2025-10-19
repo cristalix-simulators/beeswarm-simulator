@@ -39,8 +39,10 @@ public abstract class EquipableItem extends AbstractItem
         val statsList = getStatsCharacteristics();
         if (!statsList.isEmpty()) characteristics.add(statsList);
 
-        val modifiersList = new ArrayList<String>();
-        modifiersList.add(I18N.BEESWARM_ITEM_TOOLTIP_MODIFIERS);
+        val modifiersList = modifiers.values().stream()
+                .map(ItemModifier::getLocalizedName)
+                .collect(Collectors.toList());
+        modifiersList.add(0, I18N.BEESWARM_ITEM_TOOLTIP_MODIFIERS);
 
         val passivesList = getPassiveAbilities().stream()
                 .map(PassiveAbility::getLocalizedName)

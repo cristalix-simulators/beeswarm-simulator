@@ -5,7 +5,7 @@ import lombok.experimental.UtilityClass;
 @UtilityClass
 public class Guide {
 
-    public static final String DEFAULT_NPC = "guide-default";
+    public static final String DEFAULT_NPC = "guide-npc-default";
 
     // Stages
     public final String INTRODUCTION = "introduction";
