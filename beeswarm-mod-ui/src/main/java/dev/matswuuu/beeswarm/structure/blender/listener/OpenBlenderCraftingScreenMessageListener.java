@@ -5,8 +5,6 @@ import dev.matswuuu.beeswarm.structure.blender.element.BlenderCraftingMenu;
 import dev.matswuuu.beeswarm.structure.blender.payload.OpenBlenderCraftingMenuPayload;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.message.PayloadListener;
-import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
-import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

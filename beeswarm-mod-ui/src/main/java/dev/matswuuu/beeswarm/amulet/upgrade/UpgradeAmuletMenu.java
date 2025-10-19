@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.amulet.StatsMask;
 import dev.matswuuu.beeswarm.data.amulet.Amulet;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
-import dev.matswuuu.beeswarm.item.element.ItemElement;
+import dev.matswuuu.beeswarm.item.modification.element.ItemElement;
 import dev.matswuuu.beeswarm.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.payload.amulet.upgrade.UpgradeAmuletPayload;
 import dev.matswuuu.beeswarm.payload.amulet.upgrade.UpgradeSwitchPayload;

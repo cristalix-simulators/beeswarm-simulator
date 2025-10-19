@@ -30,7 +30,7 @@ public abstract class ItemModifier extends InventoryItem {
 
     @Override
     public String getLocalizedName() {
-        return localizedName == null ? String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, id) : localizedName;
+        return localizedName == null ? String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, texture) : localizedName;
     }
 
     @Override
@@ -45,7 +45,7 @@ public abstract class ItemModifier extends InventoryItem {
 //        for (val targetType : targetType) {
 //            characteristics.add(I18n.of(I18N.BEESWARM_ITEM_MODIFIER_TARGET_TYPE, String.format(I18NPattern.MODIFIER_TYPE, targetType.name())));
 //        }
-        characteristics.add(I18n.of(I18N.BEESWARM_ITEM_MODIFIER_TARGET_RARITY, String.format(I18NPattern.MODIFIER_RARITY, rarity.name())));
+        characteristics.add(I18n.of(I18N.BEESWARM_ITEM_MODIFIER_TARGET_RARITY, rarity.getLocalizedName()));
         return new ArrayList<List<String>>(){{
             add(characteristics);
         }};
@@ -54,11 +54,6 @@ public abstract class ItemModifier extends InventoryItem {
     @Override
     public long getAmount() {
         return 1;
-    }
-
-    @Override
-    public String getImage() {
-        return id;
     }
 
     @Override

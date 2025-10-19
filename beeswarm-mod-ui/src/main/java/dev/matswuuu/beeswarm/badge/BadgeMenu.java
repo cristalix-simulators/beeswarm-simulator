@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.Bind;
 import dev.matswuuu.beeswarm.BookScreen;
 import dev.matswuuu.beeswarm.data.badge.BadgeData;
 import dev.matswuuu.beeswarm.tutorial.TutorialMenu;
-import dev.matswuuu.beeswarm.tutorial.TutorialService;
 import dev.matswuuu.beeswarm.util.TutorialId;
 import gg.cristalix.enginex.element.layout.LayoutPriority;
 import gg.cristalix.enginex.element.layout.type.GridLayout;

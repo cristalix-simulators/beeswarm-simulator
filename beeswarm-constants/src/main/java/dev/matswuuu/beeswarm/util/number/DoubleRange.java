@@ -13,7 +13,7 @@ public class DoubleRange {
     double max;
 
     public double random() {
-        return new Random().nextDouble(min, max);
+        return min == max ? min : new Random().nextDouble(min, max);
     }
 
 }

@@ -5,7 +5,6 @@ import dev.matswuuu.beeswarm.hive.info.HiveInfoMenu;
 import dev.matswuuu.beeswarm.hive.info.payload.HiveInfoOpenPayload;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.message.PayloadListener;
-import gg.cristalix.enginex.Enginex;
 import lombok.val;
 
 @Component

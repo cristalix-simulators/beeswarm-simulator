@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.item.lootbox;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.data.item.usable.LootboxItem;
+import dev.matswuuu.beeswarm.data.item.usable.lootbox.LootboxItem;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.reward.RewardService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
@@ -25,7 +25,7 @@ public class PlayerUseLootboxEventListener {
         rewardService.reward(
                 gamePlayer,
                 I18n.of(I18N.BEESWARM_CHAT_REWARD_MODIFIER_BOX, item.getLocalizedName()),
-                null,
+                I18N.BEESWARM_ELEMENT_SCREEN_REWARD_RECEIVED_TITLE_MODIFIER_BOX,
                 item.getRewards()
         );
     }

@@ -1,14 +1,9 @@
 package dev.matswuuu.beeswarm.glossary.page.mob;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.data.entity.bee.BeeAbilityData;
 import dev.matswuuu.beeswarm.data.reward.AbstractReward;
 import dev.matswuuu.beeswarm.data.reward.Reward;
 import dev.matswuuu.beeswarm.glossary.page.CharacteristicLayout;
-import dev.matswuuu.beeswarm.item.element.ItemElement;
-import dev.matswuuu.beeswarm.payload.reward.OpenPossibleRewardMenuPayload;
-import dev.matswuuu.beeswarm.reward.PossibleRewardElement;
 import dev.matswuuu.beeswarm.util.NumberFormatter;
 import dev.matswuuu.beeswarm.util.Palette2;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
@@ -20,7 +15,6 @@ import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.layout.LayoutPriority;
 import gg.cristalix.enginex.element.layout.type.GridLayout;
-import gg.cristalix.enginex.element.mask.Mask;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 import gg.cristalix.enginex.render.tooltip.custom.data.TooltipData;

@@ -12,13 +12,10 @@ import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.Image;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.event.tick.PreRenderEvent;
-import gg.cristalix.enginex.render.util.GLUtils;
 import gg.cristalix.enginex.color.palette.ButtonColor;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.V3;
-
-import java.util.List;
 
 public class CraftingItemElement extends Button {
 

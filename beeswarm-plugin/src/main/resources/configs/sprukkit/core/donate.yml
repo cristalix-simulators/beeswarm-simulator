@@ -137,6 +137,14 @@ sprukkit:
             3: 229
             5: 409
 
+        booster-global-pack:
+          category: "BOOSTER"
+          invoiceDescription: "booster-global-pack"
+          humanDescription: "Набор глобальных бустеров"
+          price:
+            1: 399
+            3: 979
+            5: 1789
         white-global-booster:
           category: "BOOSTER"
           invoiceDescription: "white-global-boost"
@@ -185,6 +193,14 @@ sprukkit:
             1: 99
             3: 267
             5: 419
+        booster-local-pack:
+          category: "BOOSTER"
+          invoiceDescription: "booster-local-pack"
+          humanDescription: "Набор локальных бустеров"
+          price:
+            1: 339
+            3: 899
+            5: 1599
         white-local-booster:
           category: "BOOSTER"
           invoiceDescription: "white-local-booster"

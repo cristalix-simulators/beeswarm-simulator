@@ -6,10 +6,8 @@ import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.item.modifier.ItemModifier;
 import dev.matswuuu.beeswarm.data.item.modifier.Modifiable;
 import dev.matswuuu.beeswarm.data.item.modifier.StatItemModifier;
-import dev.matswuuu.beeswarm.data.stat.PercentageStat;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.data.stat.Stative;
-import dev.matswuuu.beeswarm.util.NumberFormatter;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
@@ -44,15 +42,10 @@ public abstract class EquipableItem extends AbstractItem
         val modifiersList = new ArrayList<String>();
         modifiersList.add(I18N.BEESWARM_ITEM_TOOLTIP_MODIFIERS);
 
-        val passivesList = new ArrayList<String>();
-        passivesList.add(I18N.BEESWARM_ITEM_TOOLTIP_PASSIVES);
-
-        for (val modifier : modifiers.values()) {
-            modifiersList.add(modifier.getLocalizedLevelName());
-            for (val passive : modifier.getPassives()) {
-                passivesList.add(passive.getLocalizedName());
-            }
-        }
+        val passivesList = getPassiveAbilities().stream()
+                .map(PassiveAbility::getLocalizedName)
+                .collect(Collectors.toList());
+        passivesList.add(0, I18N.BEESWARM_ITEM_TOOLTIP_PASSIVES);
 
         if (modifiersList.size() > 1) characteristics.add(modifiersList);
         if (passivesList.size() > 1) characteristics.add(passivesList);

@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.item.sprinkler.listener;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.sprinkler.GamePlayerPlaceSprinklerEvent;
-import dev.matswuuu.beeswarm.item.sprinkler.Sprinkler;
+import dev.matswuuu.beeswarm.item.sprinkler.ServerSprinkler;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class GamePlayerPlaceSprinklerConstructionDistanceEventListener {
 
-    private boolean isTooClose(Sprinkler sprinkler, Location sprinklerLocation) {
+    private boolean isTooClose(ServerSprinkler sprinkler, Location sprinklerLocation) {
         var world = sprinklerLocation.getWorld();
         return sprinkler.getConstructions().stream()
                 .anyMatch(v -> {

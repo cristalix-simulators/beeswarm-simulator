@@ -2,18 +2,11 @@ package dev.matswuuu.beeswarm.reward.listener;
 
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.payload.reward.OpenPossibleRewardMenuPayload;
-import dev.matswuuu.beeswarm.payload.reward.OpenRewardMenuPayload;
 import dev.matswuuu.beeswarm.reward.PossibleRewardElement;
 import dev.matswuuu.beeswarm.reward.PossibleRewardMenu;
-import dev.matswuuu.beeswarm.reward.RewardScreen;
-import dev.matswuuu.beeswarm.settings.Settings;
-import dev.matswuuu.beeswarm.settings.SettingsService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.message.PayloadListener;
 import gg.cristalix.enginex.Enginex;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import lombok.val;
 
 import java.util.stream.Collectors;

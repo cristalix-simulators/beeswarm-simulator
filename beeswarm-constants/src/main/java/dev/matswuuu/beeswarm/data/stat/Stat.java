@@ -1,28 +1,12 @@
 package dev.matswuuu.beeswarm.data.stat;
 
-import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.data.item.AbstractItem;
-import dev.matswuuu.beeswarm.data.item.egg.CertainEgg;
-import dev.matswuuu.beeswarm.data.item.egg.Egg;
-import dev.matswuuu.beeswarm.data.item.equipable.ArmorItem;
-import dev.matswuuu.beeswarm.data.item.equipable.Tool;
-import dev.matswuuu.beeswarm.data.item.inventoriable.DonateBoosterItem;
-import dev.matswuuu.beeswarm.data.item.inventoriable.InventoryItem;
-import dev.matswuuu.beeswarm.data.item.inventoriable.StardustItem;
-import dev.matswuuu.beeswarm.data.item.jelly.Jelly;
-import dev.matswuuu.beeswarm.data.item.treat.Treat;
-import dev.matswuuu.beeswarm.data.item.usable.*;
-import dev.matswuuu.beeswarm.data.item.usable.field.DiceItem;
-import dev.matswuuu.beeswarm.data.item.usable.field.Glitter;
 import dev.matswuuu.beeswarm.util.I18n;
 import dev.matswuuu.beeswarm.util.StatFormatter;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 
-import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 

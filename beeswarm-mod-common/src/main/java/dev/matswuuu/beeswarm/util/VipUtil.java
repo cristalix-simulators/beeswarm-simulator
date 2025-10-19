@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.util;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import gg.cristalix.enginex.element.AbstractElement;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.util.TextUtil;

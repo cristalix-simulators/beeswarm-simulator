@@ -1,24 +1,29 @@
 package dev.matswuuu.beeswarm.util;
 
-import dev.matswuuu.beeswarm.settings.Settings;
-import dev.matswuuu.beeswarm.settings.SettingsService;
-import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.xdark.clientapi.event.chat.ChatSend;
-import gg.cristalix.enginex.element.Text;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 import gg.cristalix.enginex.Enginex;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
 @UtilityClass
 public class CommandUtils {
 
+    private final Set<String> registeredCommands = new HashSet<>();
+
+    static {
+        registerCommand("/mod:help", args -> {
+            Enginex.sendChatMessage(registeredCommands);
+        });
+    }
+
     public void registerCommand(String command, Consumer<String[]> consumer) {
         val c = command.startsWith("/") ? command : "/" + command;
+        registeredCommands.add(c);
         Enginex.registerEvent(ChatSend.class, event -> {
             val message = event.getMessage();
             if (message.startsWith(c)) {

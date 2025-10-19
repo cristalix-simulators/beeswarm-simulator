@@ -1,21 +1,16 @@
 package dev.matswuuu.beeswarm.shop.multiple;
 
-import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.data.shop.ShopProduct;
-import dev.matswuuu.beeswarm.item.element.ItemElement;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import gg.cristalix.enginex.color.Color;
-import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
-import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 import gg.cristalix.enginex.render.context.type.PostOverlay;
 import gg.cristalix.enginex.render.tooltip.AbstractTooltip;
 import gg.cristalix.enginex.render.util.GLUtils;
-import lombok.val;
 import lombok.var;
 
 public class ProductTooltip extends AbstractTooltip<VerticalLayout> {

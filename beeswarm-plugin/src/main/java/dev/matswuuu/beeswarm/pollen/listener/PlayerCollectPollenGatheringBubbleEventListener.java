@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.pollen.listener;
 import dev.matswuuu.beeswarm.bubble.BubbleService;
 import dev.matswuuu.beeswarm.data.PassiveAbility;
 import dev.matswuuu.beeswarm.event.user.pollen.PlayerCollectPollenEvent;
-import dev.matswuuu.beeswarm.flame.FlameService;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import lombok.AccessLevel;

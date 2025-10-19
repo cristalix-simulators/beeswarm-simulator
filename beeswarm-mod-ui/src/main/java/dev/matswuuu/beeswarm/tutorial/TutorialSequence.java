@@ -1,8 +1,5 @@
 package dev.matswuuu.beeswarm.tutorial;
 
-import gg.cristalix.enginex.Enginex;
-import gg.cristalix.enginex.sound.Sound;
-import gg.cristalix.enginex.sound.SoundPlayer;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;

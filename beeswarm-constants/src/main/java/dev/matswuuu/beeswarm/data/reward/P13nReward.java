@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.data.reward;
 
-import dev.matswuuu.beeswarm.I18NPattern;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

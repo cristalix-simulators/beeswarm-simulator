@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.badge.BadgeMenu;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.command.annotations.Command;
 import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
-import dev.matswuuu.sprukkit.command.annotations.validation.DefaultValue;
 import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.game.cooldown.annotation.Cooldown;
 import lombok.AccessLevel;

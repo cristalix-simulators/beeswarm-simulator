@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.item.sprinkler.listener;
 
-import dev.matswuuu.beeswarm.item.sprinkler.Sprinkler;
+import dev.matswuuu.beeswarm.item.sprinkler.ServerSprinkler;
 import dev.matswuuu.beeswarm.item.sprinkler.SprinklerService;
 import dev.matswuuu.beeswarm.data.item.equipable.EquipmentKey;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -22,7 +22,7 @@ public class GamePlayerQuitSprinklerListener {
     public void onEvent(GamePlayerQuitEvent<User> event) {
         var user = event.getGamePlayer();
         var sprinkler = user.getEquipment(EquipmentKey.SPRINKLER);
-        if (sprinkler != null) sprinklerService.removeAll((Sprinkler) sprinkler);
+        if (sprinkler != null) sprinklerService.removeAll((ServerSprinkler) sprinkler);
     }
 
 }

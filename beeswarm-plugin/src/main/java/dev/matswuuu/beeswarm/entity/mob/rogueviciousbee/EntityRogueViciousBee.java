@@ -1,13 +1,11 @@
 package dev.matswuuu.beeswarm.entity.mob.rogueviciousbee;
 
-import com.google.common.collect.Lists;
 import dev.matswuuu.beeswarm.NBTKey;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EntityEnemyMob;
 import dev.matswuuu.beeswarm.entity.pathfinder.PathfinderGoalRandomMovement;
 import net.minecraft.server.v1_12_R1.*;
 import org.bukkit.Location;
-import org.bukkit.craftbukkit.v1_12_R1.event.CraftEventFactory;
 import org.bukkit.entity.EntityType;
 
 public class EntityRogueViciousBee extends EntityEnemyMob {

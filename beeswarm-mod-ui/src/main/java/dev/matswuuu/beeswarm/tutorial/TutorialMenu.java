@@ -1,11 +1,8 @@
 package dev.matswuuu.beeswarm.tutorial;
 
-import dev.matswuuu.beeswarm.util.TutorialId;
-import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.screen.AbstractGuiScreen;
 import gg.cristalix.enginex.element.screen.type.GuiScreenResize;
-import gg.cristalix.enginex.event.input.MouseLeftClickEvent;
 import gg.cristalix.enginex.manager.InteractionManager;
 import lombok.val;
 

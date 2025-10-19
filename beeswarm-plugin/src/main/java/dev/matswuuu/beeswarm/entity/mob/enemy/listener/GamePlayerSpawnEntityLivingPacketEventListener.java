@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.listener;
 
 import dev.matswuuu.beeswarm.NBTKey;
-import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.packet.AsyncGamePlayerSendPacketEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
@@ -9,8 +8,6 @@ import net.minecraft.server.v1_12_R1.Entity;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import net.minecraft.server.v1_12_R1.PacketPlayOutSpawnEntityLiving;
 import org.springframework.stereotype.Component;
-
-import java.util.ArrayList;
 
 @Component
 public class GamePlayerSpawnEntityLivingPacketEventListener {

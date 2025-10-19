@@ -39,9 +39,11 @@ public class ItemAdminAddAllCommand {
     public void execute(@Sender CommandSender sender,
                         @Completer(PlayerCompleterHandler.class) @PlayerOnline User target,
                         long amount) {
-        for (var item : itemService.getItemNames()) {
+        var limitedItems = target.getLimitedItemsPurchased();
+        for (var itemName : itemService.getItemNames()) {
             var a = amount == 0 ? RandomUtils.nextInt(1, 100) : amount;
-            playerService.addItem(target, item, a);
+            playerService.addItem(target, itemName, a);
+            limitedItems.merge(itemName, 1L, Long::sum);
         }
 
         log.info("{} added all items to {}", sender.getName(), target.getPlayer().getName());

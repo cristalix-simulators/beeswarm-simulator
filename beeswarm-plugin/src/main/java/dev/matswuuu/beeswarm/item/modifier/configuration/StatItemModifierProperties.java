@@ -29,6 +29,7 @@ public class StatItemModifierProperties extends ItemModifierProperties<StatItemM
     public StatItemModifier createBaseModifier(String name) {
         var statModifier = new StatItemModifier();
         statModifier.setName(name);
+        statModifier.setTexture(this.name);
         statModifier.setId("%s-%s".formatted(this.name, rarity.name().toLowerCase()));
         statModifier.setRarity(rarity);
 //        statModifier.setTargetType(type);

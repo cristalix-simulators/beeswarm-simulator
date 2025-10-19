@@ -9,7 +9,6 @@ import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeConfiguration;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.scheduler.SchedulerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.element.EntityInfoTag;
 import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import dev.xdark.clientapi.resource.ResourceLocation;
-import gg.cristalix.enginex.Enginex;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

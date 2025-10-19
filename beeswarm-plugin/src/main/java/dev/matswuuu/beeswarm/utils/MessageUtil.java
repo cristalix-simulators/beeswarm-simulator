@@ -7,7 +7,6 @@ import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.color.Color;
 import gg.cristalix.wada.color.palette.Palette;
-import gg.cristalix.wada.component.alert.data.ToastMessage;
 import lombok.experimental.UtilityClass;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.TranslatableComponent;

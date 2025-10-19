@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.flame;
 
-import lombok.Value;
 import org.bukkit.Location;
 
 import java.util.UUID;

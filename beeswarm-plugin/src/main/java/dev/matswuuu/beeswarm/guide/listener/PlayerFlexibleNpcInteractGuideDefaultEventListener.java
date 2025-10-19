@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.guide.listener;
 import dev.matswuuu.beeswarm.guide.Guide;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.guide.GuideService;
-import dev.matswuuu.guide.player.GuidePlayer;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import gg.cristalix.wada.component.flexiblenpc.event.PlayerFlexibleNpcInteractEvent;
 import lombok.AccessLevel;

@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.hive.slot.listener;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.hive.slot.HiveSlotMenu;
 import dev.matswuuu.beeswarm.hive.slot.payload.BeeFeedModalLoadPayload;
-import dev.matswuuu.beeswarm.hive.slot.modal.BeeFeedModal;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.message.PayloadListener;
 import gg.cristalix.enginex.Enginex;

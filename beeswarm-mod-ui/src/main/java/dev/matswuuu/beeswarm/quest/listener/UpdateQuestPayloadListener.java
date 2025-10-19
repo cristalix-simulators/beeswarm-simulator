@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.quest.listener;
 
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.quest.QuestService;
-import dev.matswuuu.beeswarm.quest.payload.RemoveQuestPayload;
 import dev.matswuuu.beeswarm.quest.payload.UpdateQuestPayload;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.message.PayloadListener;

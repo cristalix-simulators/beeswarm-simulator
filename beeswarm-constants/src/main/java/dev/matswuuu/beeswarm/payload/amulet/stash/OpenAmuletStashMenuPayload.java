@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.data.amulet.Amulet;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import lombok.Value;
 import lombok.experimental.FieldDefaults;
 
 import java.util.Map;

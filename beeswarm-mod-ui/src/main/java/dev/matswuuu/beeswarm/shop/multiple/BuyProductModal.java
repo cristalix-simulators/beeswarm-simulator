@@ -2,11 +2,9 @@ package dev.matswuuu.beeswarm.shop.multiple;
 
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.shop.ShopProduct;
-import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.element.screen.AbstractGuiScreen;
 import gg.cristalix.enginex.element.screen.type.GuiModal;
 import gg.cristalix.enginex.element.screen.type.GuiScreenResize;
-import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

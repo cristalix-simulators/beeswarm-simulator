@@ -1,13 +1,12 @@
 package dev.matswuuu.beeswarm.shop;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
 import dev.matswuuu.beeswarm.data.shop.ShopProduct;
 import dev.matswuuu.beeswarm.data.stat.Stative;
-import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
+import dev.matswuuu.beeswarm.item.equipable.EquipmentService;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
@@ -25,27 +24,8 @@ import org.springframework.stereotype.Service;
 public class ShopItemService {
 
     ItemService itemService;
+    EquipmentService equipmentService;
     BeeSwarmGamePlayerService playerService;
-
-    private void equipItem(User gamePlayer, String itemName) {
-        var shopItem = (Stative) gamePlayer.getItems().get(itemName);
-
-        // Check if item is already equipped to avoid stat dupe
-        if (shopItem instanceof EquipableItem equipableItem) {
-            var equippedItem = gamePlayer.getEquipment(equipableItem.getPart());
-            if (shopItem.equals(equippedItem)) return;
-        }
-
-        new StativeEquippedEvent<>(gamePlayer, shopItem).callEvent();
-        new UserCompleteTaskEvent(gamePlayer, QuestRequirement.EQUIP_ITEM, itemName, 1).callEvent();
-
-        MessageUtil.sendMessage(gamePlayer, Palette.GREEN_LIGHT, "beeswarm.shop.playerquipeditem");
-        log.info("{} equipped {}", gamePlayer.getId(), itemName);
-
-//            if (gamePlayer.getGuideState().getIndex() == 4) {
-//                guideService.progress(gamePlayer, 0, 1);
-//            }
-    }
 
     public boolean buy(User gamePlayer, ShopProduct product, long amount) {
         var itemName = product.getItemName();
@@ -57,7 +37,7 @@ public class ShopItemService {
         var playerItems = gamePlayer.getItems();
         if (Stative.class.isAssignableFrom(itemService.getItemClass(itemName)) &&
                 playerItems.containsKey(itemName)) {
-            equipItem(gamePlayer, itemName);
+            equipmentService.equipItem(gamePlayer, itemName);
             return false;
         }
 
@@ -81,7 +61,7 @@ public class ShopItemService {
 //        }
 
         if (purchasedItem instanceof Stative) {
-            equipItem(gamePlayer, itemName);
+            equipmentService.equipItem(gamePlayer, itemName);
         }
 
         return true;

@@ -13,7 +13,6 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import gg.cristalix.enginex.element.*;
-import gg.cristalix.enginex.render.tooltip.custom.data.TooltipData;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.color.Color;
 import gg.cristalix.enginex.math.V3;

@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.data.reward;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.item.modifier.ModifierRarity;
-import dev.matswuuu.beeswarm.util.probability.ProbabilityMap;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

@@ -2,10 +2,6 @@ package dev.matswuuu.beeswarm.shop;
 
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import dev.matswuuu.beeswarm.data.stat.CountableStat;
-import dev.matswuuu.beeswarm.data.stat.PercentageStat;
-import dev.matswuuu.beeswarm.data.stat.ProgressiveStat;
-import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.shop.configuration.HiveSlotShop;
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
 import dev.matswuuu.beeswarm.shop.configuration.vending.BasicEggVendingShop;

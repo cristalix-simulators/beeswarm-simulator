@@ -5,7 +5,6 @@ import dev.matswuuu.beeswarm.data.shop.ShopProduct;
 import lombok.Builder;
 import lombok.Value;
 
-import java.util.List;
 import java.util.Map;
 
 @Builder

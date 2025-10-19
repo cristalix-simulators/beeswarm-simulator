@@ -7,7 +7,6 @@ import dev.matswuuu.beeswarm.data.shop.ShopProduct;
 import dev.matswuuu.beeswarm.description.DescriptionService;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.payload.shop.OpenMultipleShopMenuPayload;
-import dev.matswuuu.beeswarm.payload.shop.OpenSingleShopMenuPayload;
 import dev.matswuuu.beeswarm.shop.ShopItemService;
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
 import dev.matswuuu.beeswarm.user.data.User;

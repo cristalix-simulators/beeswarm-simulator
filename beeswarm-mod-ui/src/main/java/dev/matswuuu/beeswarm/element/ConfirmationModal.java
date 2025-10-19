@@ -6,7 +6,6 @@ import gg.cristalix.enginex.color.palette.ButtonColor;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.AbstractElement;
 import gg.cristalix.enginex.element.Text;
-import gg.cristalix.enginex.element.button.AbstractButton;
 import gg.cristalix.enginex.element.button.MaterialButton;
 import gg.cristalix.enginex.element.layout.AbstractLayout;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;

@@ -2,10 +2,8 @@ package dev.matswuuu.beeswarm.guide.listener;
 
 import dev.matswuuu.beeswarm.guide.BeeSwarmGuideService;
 import dev.matswuuu.beeswarm.guide.Guide;
-import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.guide.GuideService;
-import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

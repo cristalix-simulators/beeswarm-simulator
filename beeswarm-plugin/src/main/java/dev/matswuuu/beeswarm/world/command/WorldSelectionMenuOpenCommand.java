@@ -1,12 +1,10 @@
 package dev.matswuuu.beeswarm.world.command;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.command.completer.world.WorldCompleter;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.world.menu.WorldSelectionMenu;
 import dev.matswuuu.sprukkit.command.annotations.Command;
 import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
-import dev.matswuuu.sprukkit.command.annotations.completer.Completer;
 import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.game.cooldown.annotation.Cooldown;
 import lombok.AccessLevel;

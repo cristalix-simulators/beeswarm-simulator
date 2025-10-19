@@ -2,9 +2,6 @@ package dev.matswuuu.beeswarm;
 
 import lombok.experimental.UtilityClass;
 
-import java.util.HashMap;
-import java.util.Map;
-
 @UtilityClass
 public class Binds {
 

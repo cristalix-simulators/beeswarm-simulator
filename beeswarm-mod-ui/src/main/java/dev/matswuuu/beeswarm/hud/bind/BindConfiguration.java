@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.hud.bind;
 
 import dev.matswuuu.beeswarm.Bind;
 import dev.matswuuu.beeswarm.Binds;
-import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.hud.bind.element.BottomRightBindElement;
 import dev.matswuuu.beeswarm.hud.bind.element.HotBarBindElement;
 import dev.matswuuu.beeswarm.hud.bind.element.OverlayBindElement;
@@ -13,7 +12,6 @@ import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarManager;
 import dev.matswuuu.beeswarm.settings.Settings;
 import dev.matswuuu.beeswarm.util.CommandUtils;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.settings.KeyBinding;
 import lombok.AccessLevel;

@@ -5,7 +5,6 @@ import dev.matswuuu.sprukkit.message.annotations.JsonPayload;
 import lombok.Value;
 
 import java.util.List;
-import java.util.Map;
 
 @JsonPayload
 @Value

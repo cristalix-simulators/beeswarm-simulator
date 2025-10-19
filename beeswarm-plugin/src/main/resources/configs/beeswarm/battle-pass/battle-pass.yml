@@ -17,7 +17,7 @@ beeswarm:
         experienceReward: 10
         updatePeriod: "HOURLY"
         key: "noob-scooper"
-        required: 1
+        required: 5
       - type: "FEED_TREAT_TO_BEE"
         experienceReward: 10
         updatePeriod: "HOURLY"

@@ -3,6 +3,10 @@ java {
     targetCompatibility = JavaVersion.VERSION_1_8
 }
 
+dependencies {
+    compileOnly("com.google.code.gson:gson:2.11.0")
+}
+
 tasks {
     compileJava {
         options.compilerArgs.apply {

@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.data;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.util.I18n;
 
 public enum PassiveAbility {
     GATHERING_FLAME,

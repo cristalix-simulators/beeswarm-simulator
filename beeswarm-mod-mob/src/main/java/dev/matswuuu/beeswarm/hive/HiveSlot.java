@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.hive;
 
 import dev.matswuuu.beeswarm.WorldName;
 import dev.matswuuu.beeswarm.world.ElementWorldChangeEvent;
-import dev.matswuuu.beeswarm.world.event.WorldChangeEvent;
 import dev.xdark.clientapi.math.Vec3i;
 import lombok.*;
 import gg.cristalix.enginex.element.Container;

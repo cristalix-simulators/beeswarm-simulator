@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.enemy;
 import dev.matswuuu.beeswarm.MessageChannel;
 
 import dev.matswuuu.beeswarm.element.EnemyRespawnText;
-import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.beeswarm.world.WorldService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;

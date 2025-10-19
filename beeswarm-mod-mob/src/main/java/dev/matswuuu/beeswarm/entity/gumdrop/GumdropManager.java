@@ -27,7 +27,6 @@ import gg.cristalix.particle.system.zone.PointParticleZone;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.val;
 import gg.cristalix.enginex.render.context.type.WorldContext;
 import gg.cristalix.enginex.math.V3;

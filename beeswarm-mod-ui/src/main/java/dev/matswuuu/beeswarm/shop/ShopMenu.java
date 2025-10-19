@@ -1,16 +1,12 @@
 package dev.matswuuu.beeswarm.shop;
 
-import dev.matswuuu.beeswarm.util.NumberFormatter;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.element.AbstractElement;
-import gg.cristalix.enginex.element.Container;
 import gg.cristalix.enginex.element.Text;
-import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.player.PlayerHead;
-import gg.cristalix.enginex.element.screen.type.GuiScreen;
 import gg.cristalix.enginex.element.screen.type.GuiScreenResize;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
@@ -18,9 +14,6 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-
-import java.text.DecimalFormat;
-import java.text.NumberFormat;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

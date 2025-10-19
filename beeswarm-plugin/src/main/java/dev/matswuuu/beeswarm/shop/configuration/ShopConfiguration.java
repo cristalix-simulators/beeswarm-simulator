@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.shop.configuration;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.matswuuu.beeswarm.shop.configurer.ShopConfigurer;
 import dev.matswuuu.sprukkit.commons.PropertiesReader;
-import jakarta.annotation.PostConstruct;
 import lombok.SneakyThrows;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

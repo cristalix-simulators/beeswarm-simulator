@@ -4,19 +4,13 @@ import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.OutlineButton;
-import dev.matswuuu.beeswarm.data.amulet.AmuletDefinitionData;
 import dev.matswuuu.beeswarm.glossary.page.AbstractGlossaryPage;
 import dev.matswuuu.beeswarm.glossary.page.CharacteristicLayout;
 import dev.matswuuu.beeswarm.payload.glossary.GlossaryMobPageLoadPayload;
 import dev.matswuuu.beeswarm.util.*;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
-import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
 import dev.matswuuu.sprukkit.mod.util.JsonUtils;
-import dev.xdark.clientapi.item.ItemStack;
-import dev.xdark.clientapi.item.Items;
-import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
-import gg.cristalix.enginex.element.Image;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
@@ -35,7 +29,6 @@ import lombok.experimental.NonFinal;
 import lombok.val;
 
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class MobGlossaryPage extends AbstractGlossaryPage {

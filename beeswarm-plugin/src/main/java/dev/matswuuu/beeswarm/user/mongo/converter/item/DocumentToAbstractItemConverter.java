@@ -1,10 +1,8 @@
 package dev.matswuuu.beeswarm.user.mongo.converter.item;
 
-import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
 import dev.matswuuu.beeswarm.data.item.modifier.ItemModifier;
-import dev.matswuuu.beeswarm.data.item.modifier.Modifiable;
 import dev.matswuuu.beeswarm.data.item.modifier.StatItemModifier;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.item.ItemService;
@@ -17,7 +15,6 @@ import org.bson.Document;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.data.convert.ReadingConverter;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.GlobalSerializers;
 
 import java.util.HashMap;
 

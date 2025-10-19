@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.world.listener;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
-import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

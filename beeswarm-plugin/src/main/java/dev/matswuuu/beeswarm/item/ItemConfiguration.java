@@ -1,18 +1,13 @@
 package dev.matswuuu.beeswarm.item;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
-import dev.matswuuu.beeswarm.data.item.inventoriable.DonateBoosterItem;
 import dev.matswuuu.beeswarm.item.special.jellybeans.JellyBeans;
-import dev.matswuuu.beeswarm.item.sprinkler.Sprinkler;
+import dev.matswuuu.beeswarm.item.sprinkler.ServerSprinkler;
 import dev.matswuuu.sprukkit.commons.PropertiesReader;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.util.Assert;
 
 import static dev.matswuuu.beeswarm.data.item.AbstractItem.TYPE_MAP;
 
@@ -27,7 +22,7 @@ public class ItemConfiguration {
 
     static {
         TYPE_MAP.put("jelly-beans", JellyBeans.class);
-        TYPE_MAP.put("sprinkler", Sprinkler.class);
+        TYPE_MAP.put("sprinkler", ServerSprinkler.class);
     }
 
     @Bean

@@ -1,15 +1,12 @@
 package dev.matswuuu.beeswarm.amulet.menu;
 
-import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.amulet.AmuletService;
 import dev.matswuuu.beeswarm.payload.amulet.history.OpenAmuletHistoryMenuPayload;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.core.donate.DonateService;
 import dev.matswuuu.sprukkit.message.MessageService;
 import dev.matswuuu.sprukkit.message.serializer.json.JsonMessageSerializer;
-import gg.cristalix.wada.color.palette.Palette;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

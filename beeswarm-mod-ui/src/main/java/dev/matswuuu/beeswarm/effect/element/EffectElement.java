@@ -4,7 +4,6 @@ import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.render.context.type.PostOverlay;
-import gg.cristalix.enginex.render.tooltip.custom.CustomTooltip;
 import gg.cristalix.enginex.render.util.GLUtils;
 import lombok.*;
 import lombok.experimental.Accessors;

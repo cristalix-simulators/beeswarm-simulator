@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.data.reward;
 
-import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;

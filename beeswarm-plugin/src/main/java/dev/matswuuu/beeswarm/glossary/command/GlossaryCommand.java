@@ -8,7 +8,6 @@ import dev.matswuuu.sprukkit.game.cooldown.annotation.Cooldown;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
 

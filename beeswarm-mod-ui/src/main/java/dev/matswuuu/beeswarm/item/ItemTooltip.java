@@ -1,11 +1,7 @@
 package dev.matswuuu.beeswarm.item;
 
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
-import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
-import dev.matswuuu.beeswarm.data.item.modifier.ItemModifier;
-import dev.matswuuu.beeswarm.data.stat.Stative;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
-import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.MinecraftColor;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Text;
@@ -19,15 +15,11 @@ import gg.cristalix.enginex.render.tooltip.AbstractTooltip;
 import gg.cristalix.enginex.render.util.GLUtils;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.val;
 import lombok.var;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ItemTooltip extends AbstractTooltip<VerticalLayout> {

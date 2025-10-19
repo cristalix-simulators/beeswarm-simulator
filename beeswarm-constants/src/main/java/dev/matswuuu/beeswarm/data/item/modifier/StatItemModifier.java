@@ -1,10 +1,8 @@
 package dev.matswuuu.beeswarm.data.item.modifier;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.data.stat.PercentageStat;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.data.stat.Stative;
-import dev.matswuuu.beeswarm.util.NumberFormatter;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 

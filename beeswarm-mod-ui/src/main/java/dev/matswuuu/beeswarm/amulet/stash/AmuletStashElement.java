@@ -1,11 +1,7 @@
 package dev.matswuuu.beeswarm.amulet.stash;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.amulet.Amulet;
-import dev.matswuuu.beeswarm.element.ConfirmationModal;
-import dev.matswuuu.beeswarm.payload.amulet.stash.ChangeAmuletPayload;
-import dev.matswuuu.sprukkit.mod.message.MessageService;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
 import dev.xdark.clientapi.item.Item;
 import gg.cristalix.enginex.color.palette.Palette;
@@ -15,7 +11,6 @@ import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
-import gg.cristalix.i18n.I18n;
 import lombok.val;
 
 public class AmuletStashElement extends VerticalLayout {

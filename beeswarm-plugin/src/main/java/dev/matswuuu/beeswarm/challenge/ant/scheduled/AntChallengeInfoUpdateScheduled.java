@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.challenge.ant.scheduled;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.challenge.ant.AntChallengeService;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeConfiguration;
-import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.util.boundingbox.BoundingBox;
@@ -14,7 +13,6 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.util.HashSet;
-import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 

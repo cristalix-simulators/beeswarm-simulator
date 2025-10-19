@@ -1,11 +1,6 @@
 package dev.matswuuu.beeswarm.shop.configuration;
 
-import com.fasterxml.jackson.annotation.JsonSubTypes;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.data.stat.CountableStat;
-import dev.matswuuu.beeswarm.data.stat.PercentageStat;
-import dev.matswuuu.beeswarm.data.stat.ProgressiveStat;
 import dev.matswuuu.beeswarm.security.BeeProtected;
 import dev.matswuuu.beeswarm.data.shop.ShopProduct;
 import lombok.AccessLevel;

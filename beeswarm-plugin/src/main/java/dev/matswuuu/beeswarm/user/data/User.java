@@ -124,10 +124,11 @@ public class User extends GamePlayer implements Cooldownable, GuidePlayer {
                 (statMap.getValue(StatName.CAPACITY_MULTIPLIER) + fieldMultiplier);
     }
 
-    public Map<String, AbstractItem> getItems(Predicate<AbstractItem> filter) {
+    @SuppressWarnings("unchecked")
+    public <T extends AbstractItem> Map<String, T> getItems(Predicate<AbstractItem> filter) {
         return items.values().stream()
                 .filter(filter)
-                .collect(Collectors.toMap(AbstractItem::getName, item -> item));
+                .collect(Collectors.toMap(AbstractItem::getName, item -> (T) item));
     }
 
     public EquipableItem getEquipment(EquipmentKey part) {
@@ -152,7 +153,7 @@ public class User extends GamePlayer implements Cooldownable, GuidePlayer {
     }
 
     public boolean isLimitReached(String key, int limit) {
-        return limitedItemsPurchased.getOrDefault(key, 0L) == limit;
+        return limitedItemsPurchased.getOrDefault(key, 0L) >= limit;
     }
 
 }

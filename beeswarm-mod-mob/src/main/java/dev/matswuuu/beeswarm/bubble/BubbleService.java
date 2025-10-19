@@ -1,20 +1,15 @@
 package dev.matswuuu.beeswarm.bubble;
 
-import dev.matswuuu.beeswarm.flame.Flame;
 import dev.matswuuu.beeswarm.world.ElementWorldChangeEvent;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.util.EntityUtil;
-import dev.xdark.clientapi.event.chat.ChatSend;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.animation.Animation;
 import gg.cristalix.enginex.animation.easing.EasingFunc;
 import gg.cristalix.enginex.animation.simple.SimpleAnimation;
 import gg.cristalix.enginex.color.palette.Palette;
-import gg.cristalix.enginex.math.V3;
-import gg.cristalix.enginex.math.util.MathUtil;
 import gg.cristalix.enginex.render.context.type.WorldContext;
 import lombok.val;
 

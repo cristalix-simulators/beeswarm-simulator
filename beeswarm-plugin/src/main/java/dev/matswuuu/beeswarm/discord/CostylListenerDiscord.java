@@ -1,13 +1,16 @@
 package dev.matswuuu.beeswarm.discord;
 
+import dev.matswuuu.sprukkit.resourcepack.configuration.ResourcePackProperties;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
-import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import net.dv8tion.jda.api.hooks.SubscribeEvent;
+import org.apache.commons.lang3.StringUtils;
 import org.bson.Document;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
@@ -23,13 +26,32 @@ import java.util.*;
 @RequiredArgsConstructor
 public class CostylListenerDiscord {
 
+    ResourcePackProperties resourcePackProperties;
+
     @NonFinal
     int i;
 
     MongoTemplate mongoTemplate;
 
     @SubscribeEvent
+    public void onRp(SlashCommandInteractionEvent event) {
+        if (!event.getName().equals("rp")) return;
+
+        event.deferReply()
+                .setEphemeral(true)
+                .queue();
+
+        var url = resourcePackProperties.getUrl();
+        event.getHook()
+                .setEphemeral(true)
+                .editOriginal(StringUtils.isEmpty(url) ? "null" : url)
+                .queue();
+    }
+
+    @SubscribeEvent
     public void ohHeyAMessage(SlashCommandInteractionEvent event) {
+        if (!event.getName().equals("top")) return;
+
         var interaction = event.getInteraction();
         if (!interaction.getUser().getId().equals("376700477041016843")) return;
 

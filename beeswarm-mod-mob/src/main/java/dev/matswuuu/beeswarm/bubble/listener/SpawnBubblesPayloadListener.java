@@ -4,8 +4,6 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.bubble.Bubble;
 import dev.matswuuu.beeswarm.bubble.BubbleService;
 import dev.matswuuu.beeswarm.bubble.payload.SpawnBubblesPayload;
-import dev.matswuuu.beeswarm.flame.Flame;
-import dev.matswuuu.beeswarm.flame.FlameService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.message.PayloadListener;
 import gg.cristalix.enginex.math.V3;

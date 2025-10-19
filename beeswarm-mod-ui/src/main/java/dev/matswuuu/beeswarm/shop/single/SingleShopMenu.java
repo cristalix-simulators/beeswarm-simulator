@@ -1,7 +1,5 @@
 package dev.matswuuu.beeswarm.shop.single;
 
-import dev.matswuuu.beeswarm.data.item.AbstractItem;
-import dev.matswuuu.beeswarm.data.shop.ShopProduct;
 import dev.matswuuu.beeswarm.shop.ShopMenu;
 import gg.cristalix.enginex.element.Container;
 import lombok.AccessLevel;

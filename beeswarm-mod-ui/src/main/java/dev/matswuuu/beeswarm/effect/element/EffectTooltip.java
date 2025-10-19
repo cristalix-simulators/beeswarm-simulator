@@ -19,7 +19,6 @@ import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.V3;
 
-import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 

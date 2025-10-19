@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.ald.field;
 
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import dev.xdark.clientapi.math.Vec3d;
-import gg.cristalix.enginex.math.boundingbox.util.BoundingBoxUtil;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 import gg.cristalix.enginex.Enginex;

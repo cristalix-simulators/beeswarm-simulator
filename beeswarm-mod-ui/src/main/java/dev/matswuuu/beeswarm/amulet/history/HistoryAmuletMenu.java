@@ -5,7 +5,6 @@ import dev.matswuuu.beeswarm.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.data.amulet.Amulet;
 import dev.matswuuu.beeswarm.element.CloseText;
 import dev.matswuuu.beeswarm.element.ConfirmationModal;
-import gg.cristalix.enginex.Enginex;
 import lombok.val;
 import lombok.var;
 import gg.cristalix.enginex.element.*;

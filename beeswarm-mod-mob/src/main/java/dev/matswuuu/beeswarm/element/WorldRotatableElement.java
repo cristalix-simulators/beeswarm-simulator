@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.element;
 
 import gg.cristalix.enginex.Enginex;
-import gg.cristalix.enginex.element.Container;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.event.tick.PreTransformEvent;
 import gg.cristalix.enginex.math.MutableV3;

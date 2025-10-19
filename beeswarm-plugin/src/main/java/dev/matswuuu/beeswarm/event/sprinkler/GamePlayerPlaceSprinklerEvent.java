@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.event.sprinkler;
 
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
-import dev.matswuuu.beeswarm.item.sprinkler.Sprinkler;
+import dev.matswuuu.beeswarm.item.sprinkler.ServerSprinkler;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerEvent;
 import lombok.AccessLevel;
@@ -19,14 +19,14 @@ public class GamePlayerPlaceSprinklerEvent extends GamePlayerEvent<User> impleme
 
     public static final HandlerList handlers = new HandlerList();
 
-    final Sprinkler sprinkler;
+    final ServerSprinkler sprinkler;
 
     Field field;
     FlowerBlock flowerBlock;
 
     boolean cancelled;
 
-    public GamePlayerPlaceSprinklerEvent(User gamePlayer, Sprinkler sprinkler) {
+    public GamePlayerPlaceSprinklerEvent(User gamePlayer, ServerSprinkler sprinkler) {
         super(gamePlayer);
         this.sprinkler = sprinkler;
     }

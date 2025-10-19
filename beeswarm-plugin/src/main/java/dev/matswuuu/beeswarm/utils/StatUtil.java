@@ -1,9 +1,6 @@
 package dev.matswuuu.beeswarm.utils;
 
-import com.google.gson.Gson;
 import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonSyntaxException;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.experimental.UtilityClass;
@@ -11,7 +8,6 @@ import ru.cristalix.core.GlobalSerializers;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 @UtilityClass
 public class StatUtil {

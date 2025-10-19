@@ -1,8 +1,6 @@
-import dev.matswuuu.sprukkit.extension.SprukkitExtension
 import dev.matswuuu.sprukkit.extension.SprukkitRemoteExtension.Remote
 import dev.matswuuu.sprukkit.task.UploadDependenciesTask
 import dev.matswuuu.sprukkit.task.UploadJarTask
-import org.gradle.kotlin.dsl.assign
 
 plugins {
     java
@@ -28,7 +26,7 @@ tasks {
 
 allprojects {
     group = "dev.matswuuu.beeswarm"
-    version = "3.1.1"
+    version = "4.0.0"
 
     apply {
         plugin("java")

@@ -12,7 +12,6 @@ import gg.cristalix.enginex.element.carved.ProgressBar;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.event.component.SocialsUpdateStateEvent;
-import gg.cristalix.enginex.render.context.type.Overlay;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.V3;

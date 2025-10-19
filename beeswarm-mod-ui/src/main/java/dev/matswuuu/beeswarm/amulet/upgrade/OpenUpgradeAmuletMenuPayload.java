@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.amulet.upgrade;
 
 import dev.matswuuu.beeswarm.data.amulet.Amulet;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
-import dev.matswuuu.beeswarm.data.stat.Stat;
 import lombok.Value;
 
 import java.util.List;

@@ -9,7 +9,6 @@ import gg.cristalix.enginex.element.screen.type.GuiModal;
 import gg.cristalix.enginex.event.HoverEvent;
 import gg.cristalix.enginex.event.input.MouseLeftClickEvent;
 import gg.cristalix.enginex.math.Relative;
-import lombok.val;
 
 public class CloseText extends Text {
 

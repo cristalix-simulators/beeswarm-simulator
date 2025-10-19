@@ -15,7 +15,6 @@ import dev.matswuuu.beeswarm.utils.SoundUtil;
 import dev.matswuuu.sprukkit.util.NumberFormatter;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.color.palette.Palette;
-import gg.cristalix.wada.component.booster.BoosterManager;
 import gg.cristalix.wada.component.booster.data.BoosterSettings;
 import gg.cristalix.wada.transfer.ModTransfer;
 import gg.cristalix.wada.util.WadaUtil;

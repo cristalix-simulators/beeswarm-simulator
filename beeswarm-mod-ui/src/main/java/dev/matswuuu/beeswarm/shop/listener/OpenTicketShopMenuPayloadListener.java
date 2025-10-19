@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.shop.listener;
 
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.payload.shop.OpenTicketShopMenuPayload;
-import dev.matswuuu.beeswarm.shop.single.SingleProductElement;
 import dev.matswuuu.beeswarm.shop.single.SingleShopMenu;
 import dev.matswuuu.beeswarm.shop.single.TicketProductElement;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;

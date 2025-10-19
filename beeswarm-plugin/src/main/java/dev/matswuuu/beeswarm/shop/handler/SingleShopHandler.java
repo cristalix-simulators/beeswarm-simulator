@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.item.inventoriable.Inventoriable;
 import dev.matswuuu.beeswarm.data.shop.ShopProduct;
 import dev.matswuuu.beeswarm.description.DescriptionService;
-import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.payload.shop.OpenSingleShopMenuPayload;
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -13,8 +12,6 @@ import dev.matswuuu.sprukkit.message.serializer.json.JsonMessageSerializer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.core.Ordered;
-import org.springframework.stereotype.Component;
 
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 @RequiredArgsConstructor

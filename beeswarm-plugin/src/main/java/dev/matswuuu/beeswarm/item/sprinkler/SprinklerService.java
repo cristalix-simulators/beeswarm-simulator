@@ -15,7 +15,7 @@ import org.springframework.stereotype.Service;
 public class SprinklerService {
 
     public void place(User user) {
-        var sprinkler = (Sprinkler) user.getEquipment(EquipmentKey.SPRINKLER);
+        var sprinkler = (ServerSprinkler) user.getEquipment(EquipmentKey.SPRINKLER);
 
         var event = new GamePlayerPlaceSprinklerEvent(user, sprinkler);
         event.callEvent();
@@ -45,7 +45,7 @@ public class SprinklerService {
         );
     }
 
-    public void removeAll(Sprinkler sprinkler) {
+    public void removeAll(ServerSprinkler sprinkler) {
         for (var construction : sprinkler.getConstructions())
             new ConstructionRemovedEvent(construction,
                     ConstructionRemovedEvent.RemoveCause.CUSTOM).callEvent();;

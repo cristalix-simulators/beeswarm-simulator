@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.data.structure.blender;
 
 import lombok.AccessLevel;
 import lombok.Data;
-import lombok.Value;
 import lombok.experimental.FieldDefaults;
 
 import java.time.Duration;

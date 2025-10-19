@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.entity.mob.rogueviciousbee;
 
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.world.Collidable;
-import dev.matswuuu.sprukkit.util.PlayerUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

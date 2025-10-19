@@ -6,8 +6,6 @@ import dev.matswuuu.beeswarm.event.BeeSwarmModLoadedEvent;
 import dev.matswuuu.beeswarm.quest.QuestService;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.quest.payload.AddQuestPayload;
-import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import dev.matswuuu.sprukkit.message.MessageService;
 import lombok.AccessLevel;

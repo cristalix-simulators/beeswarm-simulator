@@ -6,7 +6,6 @@ import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.event.mod.ModDisabledEvent;
 import dev.matswuuu.sprukkit.mod.event.mod.ModPreInitializedEvent;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.service.logger.LoggingService;
 import dev.matswuuu.sprukkit.mod.util.JsonUtils;
 import dev.xdark.clientapi.io.ClientPath;
 import gg.cristalix.enginex.Enginex;

@@ -1,14 +1,11 @@
 package dev.matswuuu.beeswarm.data.reward;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.FieldDefaults;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Random;
 
 @EqualsAndHashCode(callSuper = true)

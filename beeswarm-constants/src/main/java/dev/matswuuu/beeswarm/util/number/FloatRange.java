@@ -13,7 +13,7 @@ public class FloatRange {
     float max;
 
     public float random() {
-        return new Random().nextFloat(min, max);
+        return min == max ? min : new Random().nextFloat(min, max);
     }
 
     public FloatRange multiply(float multiplier) {

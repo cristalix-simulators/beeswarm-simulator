@@ -2,9 +2,7 @@ package dev.matswuuu.beeswarm.util.probability;
 
 import lombok.AccessLevel;
 import lombok.Data;
-import lombok.ToString;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.var;
 
 import java.util.*;

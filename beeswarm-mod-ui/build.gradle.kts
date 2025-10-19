@@ -45,6 +45,7 @@ tasks {
         mainClass = "dev.matswuuu.beeswarm.BeeSwarmUIMod"
         author = "matswuuu"
         asyncModLoad = true
+        obfuscate = true
         modVersion = version.toString()
     }
 
@@ -80,5 +81,19 @@ tasks {
         from(configurations.runtimeClasspath.get().map {
             if (it.isDirectory) it else zipTree(it)
         })
+    }
+}
+
+
+afterEvaluate {
+    tasks.named<gg.cristalix.bundler.BundlerTask>("bundle") {
+        keepclassmembernames(
+            """
+            class * {
+                <fields>;
+            }
+            """.trimIndent()
+        )
+        printmapping(project.layout.buildDirectory.file("mapping.txt").get().asFile)
     }
 }

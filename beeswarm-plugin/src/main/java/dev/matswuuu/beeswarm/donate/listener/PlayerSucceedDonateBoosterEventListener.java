@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.donate.listener;
 
+import dev.matswuuu.beeswarm.data.item.inventoriable.DonateBoosterPackItem;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
@@ -25,10 +26,17 @@ public class PlayerSucceedDonateBoosterEventListener
         var itemProperties = event.getItemProperties();
         if (itemProperties.getCategory() != TransactionCategory.BOOSTER) return;
 
+        var gamePlayer = GamePlayerUtil.getGamePlayer(event.getPlayer());
         var itemKey = event.getItemKey();
-        if (itemService.itemExists(itemKey)) {
-            var gamePlayer = GamePlayerUtil.getGamePlayer(event.getPlayer());
-            playerService.addItem(gamePlayer, itemKey, event.getAmount());
+        var item = itemService.deserializeItem(itemKey);
+        var amount = event.getAmount();
+
+        if (item instanceof DonateBoosterPackItem packItem) {
+            for (var boosterName : packItem.getBoosters()) {
+                playerService.addItem(gamePlayer, boosterName, amount);
+            }
+        } else {
+            playerService.addItem(gamePlayer, itemKey, amount);
         }
     }
 

@@ -3,28 +3,17 @@ package dev.matswuuu.beeswarm.amulet.stash;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.data.amulet.Amulet;
 import dev.matswuuu.beeswarm.element.CloseText;
-import dev.matswuuu.beeswarm.element.ConfirmationModal;
-import gg.cristalix.enginex.animation.Animation;
-import gg.cristalix.enginex.animation.simple.SimpleAnimation;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Container;
 import gg.cristalix.enginex.element.Text;
-import gg.cristalix.enginex.element.button.Button;
-import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.layout.type.GridLayout;
-import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.screen.type.GuiScreenResize;
 import gg.cristalix.enginex.element.scrollview.type.VerticalScrollView;
-import gg.cristalix.enginex.event.HoverEvent;
-import gg.cristalix.enginex.event.input.MouseLeftClickEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 import lombok.val;
-import org.checkerframework.framework.qual.Covariant;
 
-import javax.management.QueryEval;
-import java.util.List;
 import java.util.Map;
 
 public class AmuletStashMenu extends GuiScreenResize<VerticalLayout> {

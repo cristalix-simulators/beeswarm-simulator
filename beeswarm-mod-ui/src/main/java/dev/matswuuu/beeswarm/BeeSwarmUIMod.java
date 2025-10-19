@@ -1,10 +1,8 @@
 package dev.matswuuu.beeswarm;
 
 import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
-import dev.matswuuu.sprukkit.mod.util.Location;
 import dev.matswuuu.wada.tutorial.TutorialManager;
 import gg.cristalix.enginex.Enginex;
-import gg.cristalix.particle.system.ParticleSystem;
 
 public class BeeSwarmUIMod extends AbstractSprukkitMod {
 

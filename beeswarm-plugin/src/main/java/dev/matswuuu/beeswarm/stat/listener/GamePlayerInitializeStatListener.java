@@ -7,7 +7,6 @@ import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.apache.commons.lang3.SerializationUtils;
 import org.bukkit.event.EventPriority;
 import org.springframework.stereotype.Component;
 

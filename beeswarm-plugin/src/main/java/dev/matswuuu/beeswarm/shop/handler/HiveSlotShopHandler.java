@@ -1,16 +1,13 @@
 package dev.matswuuu.beeswarm.shop.handler;
 
-import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.data.shop.ShopProduct;
 import dev.matswuuu.beeswarm.description.DescriptionService;
 import dev.matswuuu.beeswarm.hive.slot.HiveSlotService;
-import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.shop.ShopService;
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
 import dev.matswuuu.beeswarm.shop.configuration.HiveSlotShop;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.message.MessageService;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;

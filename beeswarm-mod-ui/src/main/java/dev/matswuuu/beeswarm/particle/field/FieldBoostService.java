@@ -2,13 +2,10 @@ package dev.matswuuu.beeswarm.particle.field;
 
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.settings.Settings;
-import dev.matswuuu.beeswarm.settings.SettingsService;
 import dev.matswuuu.beeswarm.settings.SettingsServiceImpl;
 import dev.matswuuu.beeswarm.world.WorldService;
-import dev.matswuuu.beeswarm.world.event.WorldChangeEvent;
 import dev.matswuuu.sprukkit.mod.addons.particle.SphereParticleZone;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
-import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -23,14 +20,11 @@ import gg.cristalix.particle.system.texture.RandomTexture;
 import gg.cristalix.particle.system.values.RandomDoubleValue;
 import gg.cristalix.particle.system.values.RandomIntValue;
 import gg.cristalix.particle.system.values.StableDoubleValue;
-import gg.cristalix.particle.system.zone.PointParticleZone;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.val;
 import gg.cristalix.enginex.render.context.type.WorldContext;
-import gg.cristalix.enginex.math.V3;
 
 import java.util.HashMap;
 import java.util.Map;

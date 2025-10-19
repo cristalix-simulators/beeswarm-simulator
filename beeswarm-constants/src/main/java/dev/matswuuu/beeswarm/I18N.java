@@ -593,6 +593,18 @@ public final class I18N {
 
     public static final String BEESWARM_BOOSTER_INSTANT_CONVERSION_LOCAL_BOOSTER_DESCRIPTION = "beeswarm.booster.instant-conversion-local-booster.description";
 
+    public static final String BEESWARM_BOOSTER_QUEST_PROGRESS_GLOBAL_BOOSTER_LOCALIZED_NAME = "beeswarm.booster.quest-progress-global-booster.localized-name";
+
+    public static final String BEESWARM_BOOSTER_QUEST_PROGRESS_GLOBAL_BOOSTER_EMOJI = "beeswarm.booster.quest-progress-global-booster.emoji";
+
+    public static final String BEESWARM_BOOSTER_QUEST_PROGRESS_GLOBAL_BOOSTER_DESCRIPTION = "beeswarm.booster.quest-progress-global-booster.description";
+
+    public static final String BEESWARM_BOOSTER_QUEST_PROGRESS_LOCAL_BOOSTER_LOCALIZED_NAME = "beeswarm.booster.quest-progress-local-booster.localized-name";
+
+    public static final String BEESWARM_BOOSTER_QUEST_PROGRESS_LOCAL_BOOSTER_EMOJI = "beeswarm.booster.quest-progress-local-booster.emoji";
+
+    public static final String BEESWARM_BOOSTER_QUEST_PROGRESS_LOCAL_BOOSTER_DESCRIPTION = "beeswarm.booster.quest-progress-local-booster.description";
+
     public static final String BEESWARM_BOOSTER_ALERT_THX_PLAYER_TITLE = "beeswarm.booster.alert.thx-player-title";
 
     public static final String BEESWARM_BOOSTER_ALERT_THX_PLAYER_SUBTITLE = "beeswarm.booster.alert.thx-player-subtitle";
@@ -636,6 +648,8 @@ public final class I18N {
     public static final String BEESWARM_USER_STATS_BOND_TREATS = "beeswarm.user.stats.bond_treats";
 
     public static final String BEESWARM_USER_STATS_BEE_ABILITY_RATE = "beeswarm.user.stats.bee_ability_rate";
+
+    public static final String BEESWARM_USER_STATS_QUEST_PROGRESS = "beeswarm.user.stats.quest_progress";
 
     public static final String BEESWARM_USER_STATS_CRITICAL_CHANCE = "beeswarm.user.stats.critical_chance";
 
@@ -1651,6 +1665,14 @@ public final class I18N {
 
     public static final String BEESWARM_EFFECT_FLAME_HEAT_LOCALIZED_NAME = "beeswarm.effect.flame-heat.localized-name";
 
+    public static final String BEESWARM_ITEM_BOOSTER_GLOBAL_PACK_LOCALIZED_NAME = "beeswarm.item.booster-global-pack.localized-name";
+
+    public static final String BEESWARM_ITEM_BOOSTER_GLOBAL_PACK_DESCRIPTION = "beeswarm.item.booster-global-pack.description";
+
+    public static final String BEESWARM_ITEM_BOOSTER_LOCAL_PACK_LOCALIZED_NAME = "beeswarm.item.booster-local-pack.localized-name";
+
+    public static final String BEESWARM_ITEM_BOOSTER_LOCAL_PACK_DESCRIPTION = "beeswarm.item.booster-local-pack.description";
+
     public static final String BEESWARM_ITEM_RED_GLOBAL_BOOSTER_LOCALIZED_NAME = "beeswarm.item.red-global-booster.localized-name";
 
     public static final String BEESWARM_ITEM_RED_GLOBAL_BOOSTER_DESCRIPTION = "beeswarm.item.red-global-booster.description";
@@ -1690,6 +1712,14 @@ public final class I18N {
     public static final String BEESWARM_ITEM_INSTANT_CONVERSION_LOCAL_BOOSTER_LOCALIZED_NAME = "beeswarm.item.instant-conversion-local-booster.localized-name";
 
     public static final String BEESWARM_ITEM_INSTANT_CONVERSION_LOCAL_BOOSTER_DESCRIPTION = "beeswarm.item.instant-conversion-local-booster.description";
+
+    public static final String BEESWARM_ITEM_QUEST_PROGRESS_GLOBAL_BOOSTER_LOCALIZED_NAME = "beeswarm.item.quest-progress-global-booster.localized-name";
+
+    public static final String BEESWARM_ITEM_QUEST_PROGRESS_GLOBAL_BOOSTER_DESCRIPTION = "beeswarm.item.quest-progress-global-booster.description";
+
+    public static final String BEESWARM_ITEM_QUEST_PROGRESS_LOCAL_BOOSTER_LOCALIZED_NAME = "beeswarm.item.quest-progress-local-booster.localized-name";
+
+    public static final String BEESWARM_ITEM_QUEST_PROGRESS_LOCAL_BOOSTER_DESCRIPTION = "beeswarm.item.quest-progress-local-booster.description";
 
     public static final String BEESWARM_ITEM_CERTAIN_EGG_DESCRIPTION = "beeswarm.item.certain-egg.description";
 
@@ -1809,135 +1839,157 @@ public final class I18N {
 
     public static final String BEESWARM_ITEM_MODIFIER_TYPE_BOOTS = "beeswarm.item.modifier.type.BOOTS";
 
+    public static final String BEESWARM_ITEM_MODIFIER_COLOR_RED = "beeswarm.item.modifier.color.red";
+
+    public static final String BEESWARM_ITEM_MODIFIER_COLOR_GREEN = "beeswarm.item.modifier.color.green";
+
+    public static final String BEESWARM_ITEM_MODIFIER_COLOR_BLUE = "beeswarm.item.modifier.color.blue";
+
+    public static final String BEESWARM_ITEM_MODIFIER_COLOR_YELLOW = "beeswarm.item.modifier.color.yellow";
+
+    public static final String BEESWARM_ITEM_MODIFIER_COLOR_CYAN = "beeswarm.item.modifier.color.cyan";
+
+    public static final String BEESWARM_ITEM_MODIFIER_COLOR_ORANGE = "beeswarm.item.modifier.color.orange";
+
+    public static final String BEESWARM_ITEM_MODIFIER_COLOR_BROWN = "beeswarm.item.modifier.color.brown";
+
+    public static final String BEESWARM_ITEM_MODIFIER_COLOR_WHITE = "beeswarm.item.modifier.color.white";
+
+    public static final String BEESWARM_ITEM_LOOTBOX_MODIFIER_COLOR = "beeswarm.item.lootbox.modifier.color";
+
+    public static final String BEESWARM_ITEM_LOOTBOX_MODIFIER_RARITY = "beeswarm.item.lootbox.modifier.rarity";
+
+    public static final String BEESWARM_ITEM_MODIFIER_LOOTBOX_LOCALIZED_NAME = "beeswarm.item.modifier-lootbox.localized-name";
+
     public static final String BEESWARM_ITEM_START_MODIFIER_LOCALIZED_NAME = "beeswarm.item.start-modifier.localized-name";
 
-    public static final String BEESWARM_ITEM_STARSHARD_RED_LOCALIZED_NAME = "beeswarm.item.starshard-red.localized-name";
+    public static final String BEESWARM_ITEM_RED_STARSHARD_LOCALIZED_NAME = "beeswarm.item.red-starshard.localized-name";
 
-    public static final String BEESWARM_ITEM_STARSHARD_GREEN_LOCALIZED_NAME = "beeswarm.item.starshard-green.localized-name";
+    public static final String BEESWARM_ITEM_RED_MOONVEIL_LOCALIZED_NAME = "beeswarm.item.red-moonveil.localized-name";
 
-    public static final String BEESWARM_ITEM_STARSHARD_BLUE_LOCALIZED_NAME = "beeswarm.item.starshard-blue.localized-name";
+    public static final String BEESWARM_ITEM_RED_VOIDSTONE_LOCALIZED_NAME = "beeswarm.item.red-voidstone.localized-name";
 
-    public static final String BEESWARM_ITEM_STARSHARD_YELLOW_LOCALIZED_NAME = "beeswarm.item.starshard-yellow.localized-name";
+    public static final String BEESWARM_ITEM_RED_DAWNSPIRE_LOCALIZED_NAME = "beeswarm.item.red-dawnspire.localized-name";
 
-    public static final String BEESWARM_ITEM_STARSHARD_CYAN_LOCALIZED_NAME = "beeswarm.item.starshard-cyan.localized-name";
+    public static final String BEESWARM_ITEM_RED_FROSTFANG_LOCALIZED_NAME = "beeswarm.item.red-frostfang.localized-name";
 
-    public static final String BEESWARM_ITEM_STARSHARD_ORANGE_LOCALIZED_NAME = "beeswarm.item.starshard-orange.localized-name";
+    public static final String BEESWARM_ITEM_RED_BLAZEGLASS_LOCALIZED_NAME = "beeswarm.item.red-blazeglass.localized-name";
 
-    public static final String BEESWARM_ITEM_STARSHARD_BROWN_LOCALIZED_NAME = "beeswarm.item.starshard-brown.localized-name";
+    public static final String BEESWARM_ITEM_RED_STORMCORE_LOCALIZED_NAME = "beeswarm.item.red-stormcore.localized-name";
 
-    public static final String BEESWARM_ITEM_STARSHARD_WHITE_LOCALIZED_NAME = "beeswarm.item.starshard-white.localized-name";
+    public static final String BEESWARM_ITEM_RED_SHADOWGEM_LOCALIZED_NAME = "beeswarm.item.red-shadowgem.localized-name";
 
-    public static final String BEESWARM_ITEM_MOONVEIL_RED_LOCALIZED_NAME = "beeswarm.item.moonveil-red.localized-name";
+    public static final String BEESWARM_ITEM_GREEN_STARSHARD_LOCALIZED_NAME = "beeswarm.item.green-starshard.localized-name";
 
-    public static final String BEESWARM_ITEM_MOONVEIL_GREEN_LOCALIZED_NAME = "beeswarm.item.moonveil-green.localized-name";
+    public static final String BEESWARM_ITEM_GREEN_MOONVEIL_LOCALIZED_NAME = "beeswarm.item.green-moonveil.localized-name";
 
-    public static final String BEESWARM_ITEM_MOONVEIL_BLUE_LOCALIZED_NAME = "beeswarm.item.moonveil-blue.localized-name";
+    public static final String BEESWARM_ITEM_GREEN_VOIDSTONE_LOCALIZED_NAME = "beeswarm.item.green-voidstone.localized-name";
 
-    public static final String BEESWARM_ITEM_MOONVEIL_YELLOW_LOCALIZED_NAME = "beeswarm.item.moonveil-yellow.localized-name";
+    public static final String BEESWARM_ITEM_GREEN_DAWNSPIRE_LOCALIZED_NAME = "beeswarm.item.green-dawnspire.localized-name";
 
-    public static final String BEESWARM_ITEM_MOONVEIL_CYAN_LOCALIZED_NAME = "beeswarm.item.moonveil-cyan.localized-name";
+    public static final String BEESWARM_ITEM_GREEN_FROSTFANG_LOCALIZED_NAME = "beeswarm.item.green-frostfang.localized-name";
 
-    public static final String BEESWARM_ITEM_MOONVEIL_ORANGE_LOCALIZED_NAME = "beeswarm.item.moonveil-orange.localized-name";
+    public static final String BEESWARM_ITEM_GREEN_BLAZEGLASS_LOCALIZED_NAME = "beeswarm.item.green-blazeglass.localized-name";
 
-    public static final String BEESWARM_ITEM_MOONVEIL_BROWN_LOCALIZED_NAME = "beeswarm.item.moonveil-brown.localized-name";
+    public static final String BEESWARM_ITEM_GREEN_STORMCORE_LOCALIZED_NAME = "beeswarm.item.green-stormcore.localized-name";
 
-    public static final String BEESWARM_ITEM_MOONVEIL_WHITE_LOCALIZED_NAME = "beeswarm.item.moonveil-white.localized-name";
+    public static final String BEESWARM_ITEM_GREEN_SHADOWGEM_LOCALIZED_NAME = "beeswarm.item.green-shadowgem.localized-name";
 
-    public static final String BEESWARM_ITEM_VOIDSTONE_RED_LOCALIZED_NAME = "beeswarm.item.voidstone-red.localized-name";
+    public static final String BEESWARM_ITEM_BLUE_STARSHARD_LOCALIZED_NAME = "beeswarm.item.blue-starshard.localized-name";
 
-    public static final String BEESWARM_ITEM_VOIDSTONE_GREEN_LOCALIZED_NAME = "beeswarm.item.voidstone-green.localized-name";
+    public static final String BEESWARM_ITEM_BLUE_MOONVEIL_LOCALIZED_NAME = "beeswarm.item.blue-moonveil.localized-name";
 
-    public static final String BEESWARM_ITEM_VOIDSTONE_BLUE_LOCALIZED_NAME = "beeswarm.item.voidstone-blue.localized-name";
+    public static final String BEESWARM_ITEM_BLUE_VOIDSTONE_LOCALIZED_NAME = "beeswarm.item.blue-voidstone.localized-name";
 
-    public static final String BEESWARM_ITEM_VOIDSTONE_YELLOW_LOCALIZED_NAME = "beeswarm.item.voidstone-yellow.localized-name";
+    public static final String BEESWARM_ITEM_BLUE_DAWNSPIRE_LOCALIZED_NAME = "beeswarm.item.blue-dawnspire.localized-name";
 
-    public static final String BEESWARM_ITEM_VOIDSTONE_CYAN_LOCALIZED_NAME = "beeswarm.item.voidstone-cyan.localized-name";
+    public static final String BEESWARM_ITEM_BLUE_FROSTFANG_LOCALIZED_NAME = "beeswarm.item.blue-frostfang.localized-name";
 
-    public static final String BEESWARM_ITEM_VOIDSTONE_ORANGE_LOCALIZED_NAME = "beeswarm.item.voidstone-orange.localized-name";
+    public static final String BEESWARM_ITEM_BLUE_BLAZEGLASS_LOCALIZED_NAME = "beeswarm.item.blue-blazeglass.localized-name";
 
-    public static final String BEESWARM_ITEM_VOIDSTONE_BROWN_LOCALIZED_NAME = "beeswarm.item.voidstone-brown.localized-name";
+    public static final String BEESWARM_ITEM_BLUE_STORMCORE_LOCALIZED_NAME = "beeswarm.item.blue-stormcore.localized-name";
 
-    public static final String BEESWARM_ITEM_VOIDSTONE_WHITE_LOCALIZED_NAME = "beeswarm.item.voidstone-white.localized-name";
+    public static final String BEESWARM_ITEM_BLUE_SHADOWGEM_LOCALIZED_NAME = "beeswarm.item.blue-shadowgem.localized-name";
 
-    public static final String BEESWARM_ITEM_DAWNSPIRE_RED_LOCALIZED_NAME = "beeswarm.item.dawnspire-red.localized-name";
+    public static final String BEESWARM_ITEM_YELLOW_STARSHARD_LOCALIZED_NAME = "beeswarm.item.yellow-starshard.localized-name";
 
-    public static final String BEESWARM_ITEM_DAWNSPIRE_GREEN_LOCALIZED_NAME = "beeswarm.item.dawnspire-green.localized-name";
+    public static final String BEESWARM_ITEM_YELLOW_MOONVEIL_LOCALIZED_NAME = "beeswarm.item.yellow-moonveil.localized-name";
 
-    public static final String BEESWARM_ITEM_DAWNSPIRE_BLUE_LOCALIZED_NAME = "beeswarm.item.dawnspire-blue.localized-name";
+    public static final String BEESWARM_ITEM_YELLOW_VOIDSTONE_LOCALIZED_NAME = "beeswarm.item.yellow-voidstone.localized-name";
 
-    public static final String BEESWARM_ITEM_DAWNSPIRE_YELLOW_LOCALIZED_NAME = "beeswarm.item.dawnspire-yellow.localized-name";
+    public static final String BEESWARM_ITEM_YELLOW_DAWNSPIRE_LOCALIZED_NAME = "beeswarm.item.yellow-dawnspire.localized-name";
 
-    public static final String BEESWARM_ITEM_DAWNSPIRE_CYAN_LOCALIZED_NAME = "beeswarm.item.dawnspire-cyan.localized-name";
+    public static final String BEESWARM_ITEM_YELLOW_FROSTFANG_LOCALIZED_NAME = "beeswarm.item.yellow-frostfang.localized-name";
 
-    public static final String BEESWARM_ITEM_DAWNSPIRE_ORANGE_LOCALIZED_NAME = "beeswarm.item.dawnspire-orange.localized-name";
+    public static final String BEESWARM_ITEM_YELLOW_BLAZEGLASS_LOCALIZED_NAME = "beeswarm.item.yellow-blazeglass.localized-name";
 
-    public static final String BEESWARM_ITEM_DAWNSPIRE_BROWN_LOCALIZED_NAME = "beeswarm.item.dawnspire-brown.localized-name";
+    public static final String BEESWARM_ITEM_YELLOW_STORMCORE_LOCALIZED_NAME = "beeswarm.item.yellow-stormcore.localized-name";
 
-    public static final String BEESWARM_ITEM_DAWNSPIRE_WHITE_LOCALIZED_NAME = "beeswarm.item.dawnspire-white.localized-name";
+    public static final String BEESWARM_ITEM_YELLOW_SHADOWGEM_LOCALIZED_NAME = "beeswarm.item.yellow-shadowgem.localized-name";
 
-    public static final String BEESWARM_ITEM_FROSTFANG_RED_LOCALIZED_NAME = "beeswarm.item.frostfang-red.localized-name";
+    public static final String BEESWARM_ITEM_CYAN_STARSHARD_LOCALIZED_NAME = "beeswarm.item.cyan-starshard.localized-name";
 
-    public static final String BEESWARM_ITEM_FROSTFANG_GREEN_LOCALIZED_NAME = "beeswarm.item.frostfang-green.localized-name";
+    public static final String BEESWARM_ITEM_CYAN_MOONVEIL_LOCALIZED_NAME = "beeswarm.item.cyan-moonveil.localized-name";
 
-    public static final String BEESWARM_ITEM_FROSTFANG_BLUE_LOCALIZED_NAME = "beeswarm.item.frostfang-blue.localized-name";
+    public static final String BEESWARM_ITEM_CYAN_VOIDSTONE_LOCALIZED_NAME = "beeswarm.item.cyan-voidstone.localized-name";
 
-    public static final String BEESWARM_ITEM_FROSTFANG_YELLOW_LOCALIZED_NAME = "beeswarm.item.frostfang-yellow.localized-name";
+    public static final String BEESWARM_ITEM_CYAN_DAWNSPIRE_LOCALIZED_NAME = "beeswarm.item.cyan-dawnspire.localized-name";
 
-    public static final String BEESWARM_ITEM_FROSTFANG_CYAN_LOCALIZED_NAME = "beeswarm.item.frostfang-cyan.localized-name";
+    public static final String BEESWARM_ITEM_CYAN_FROSTFANG_LOCALIZED_NAME = "beeswarm.item.cyan-frostfang.localized-name";
 
-    public static final String BEESWARM_ITEM_FROSTFANG_ORANGE_LOCALIZED_NAME = "beeswarm.item.frostfang-orange.localized-name";
+    public static final String BEESWARM_ITEM_CYAN_BLAZEGLASS_LOCALIZED_NAME = "beeswarm.item.cyan-blazeglass.localized-name";
 
-    public static final String BEESWARM_ITEM_FROSTFANG_BROWN_LOCALIZED_NAME = "beeswarm.item.frostfang-brown.localized-name";
+    public static final String BEESWARM_ITEM_CYAN_STORMCORE_LOCALIZED_NAME = "beeswarm.item.cyan-stormcore.localized-name";
 
-    public static final String BEESWARM_ITEM_FROSTFANG_WHITE_LOCALIZED_NAME = "beeswarm.item.frostfang-white.localized-name";
+    public static final String BEESWARM_ITEM_CYAN_SHADOWGEM_LOCALIZED_NAME = "beeswarm.item.cyan-shadowgem.localized-name";
 
-    public static final String BEESWARM_ITEM_BLAZEGLASS_RED_LOCALIZED_NAME = "beeswarm.item.blazeglass-red.localized-name";
+    public static final String BEESWARM_ITEM_ORANGE_STARSHARD_LOCALIZED_NAME = "beeswarm.item.orange-starshard.localized-name";
 
-    public static final String BEESWARM_ITEM_BLAZEGLASS_GREEN_LOCALIZED_NAME = "beeswarm.item.blazeglass-green.localized-name";
+    public static final String BEESWARM_ITEM_ORANGE_MOONVEIL_LOCALIZED_NAME = "beeswarm.item.orange-moonveil.localized-name";
 
-    public static final String BEESWARM_ITEM_BLAZEGLASS_BLUE_LOCALIZED_NAME = "beeswarm.item.blazeglass-blue.localized-name";
+    public static final String BEESWARM_ITEM_ORANGE_VOIDSTONE_LOCALIZED_NAME = "beeswarm.item.orange-voidstone.localized-name";
 
-    public static final String BEESWARM_ITEM_BLAZEGLASS_YELLOW_LOCALIZED_NAME = "beeswarm.item.blazeglass-yellow.localized-name";
+    public static final String BEESWARM_ITEM_ORANGE_DAWNSPIRE_LOCALIZED_NAME = "beeswarm.item.orange-dawnspire.localized-name";
 
-    public static final String BEESWARM_ITEM_BLAZEGLASS_CYAN_LOCALIZED_NAME = "beeswarm.item.blazeglass-cyan.localized-name";
+    public static final String BEESWARM_ITEM_ORANGE_FROSTFANG_LOCALIZED_NAME = "beeswarm.item.orange-frostfang.localized-name";
 
-    public static final String BEESWARM_ITEM_BLAZEGLASS_ORANGE_LOCALIZED_NAME = "beeswarm.item.blazeglass-orange.localized-name";
+    public static final String BEESWARM_ITEM_ORANGE_BLAZEGLASS_LOCALIZED_NAME = "beeswarm.item.orange-blazeglass.localized-name";
 
-    public static final String BEESWARM_ITEM_BLAZEGLASS_BROWN_LOCALIZED_NAME = "beeswarm.item.blazeglass-brown.localized-name";
+    public static final String BEESWARM_ITEM_ORANGE_STORMCORE_LOCALIZED_NAME = "beeswarm.item.orange-stormcore.localized-name";
 
-    public static final String BEESWARM_ITEM_BLAZEGLASS_WHITE_LOCALIZED_NAME = "beeswarm.item.blazeglass-white.localized-name";
+    public static final String BEESWARM_ITEM_ORANGE_SHADOWGEM_LOCALIZED_NAME = "beeswarm.item.orange-shadowgem.localized-name";
 
-    public static final String BEESWARM_ITEM_STORMCORE_RED_LOCALIZED_NAME = "beeswarm.item.stormcore-red.localized-name";
+    public static final String BEESWARM_ITEM_BROWN_STARSHARD_LOCALIZED_NAME = "beeswarm.item.brown-starshard.localized-name";
 
-    public static final String BEESWARM_ITEM_STORMCORE_GREEN_LOCALIZED_NAME = "beeswarm.item.stormcore-green.localized-name";
+    public static final String BEESWARM_ITEM_BROWN_MOONVEIL_LOCALIZED_NAME = "beeswarm.item.brown-moonveil.localized-name";
 
-    public static final String BEESWARM_ITEM_STORMCORE_BLUE_LOCALIZED_NAME = "beeswarm.item.stormcore-blue.localized-name";
+    public static final String BEESWARM_ITEM_BROWN_VOIDSTONE_LOCALIZED_NAME = "beeswarm.item.brown-voidstone.localized-name";
 
-    public static final String BEESWARM_ITEM_STORMCORE_YELLOW_LOCALIZED_NAME = "beeswarm.item.stormcore-yellow.localized-name";
+    public static final String BEESWARM_ITEM_BROWN_DAWNSPIRE_LOCALIZED_NAME = "beeswarm.item.brown-dawnspire.localized-name";
 
-    public static final String BEESWARM_ITEM_STORMCORE_CYAN_LOCALIZED_NAME = "beeswarm.item.stormcore-cyan.localized-name";
+    public static final String BEESWARM_ITEM_BROWN_FROSTFANG_LOCALIZED_NAME = "beeswarm.item.brown-frostfang.localized-name";
 
-    public static final String BEESWARM_ITEM_STORMCORE_ORANGE_LOCALIZED_NAME = "beeswarm.item.stormcore-orange.localized-name";
+    public static final String BEESWARM_ITEM_BROWN_BLAZEGLASS_LOCALIZED_NAME = "beeswarm.item.brown-blazeglass.localized-name";
 
-    public static final String BEESWARM_ITEM_STORMCORE_BROWN_LOCALIZED_NAME = "beeswarm.item.stormcore-brown.localized-name";
+    public static final String BEESWARM_ITEM_BROWN_STORMCORE_LOCALIZED_NAME = "beeswarm.item.brown-stormcore.localized-name";
 
-    public static final String BEESWARM_ITEM_STORMCORE_WHITE_LOCALIZED_NAME = "beeswarm.item.stormcore-white.localized-name";
+    public static final String BEESWARM_ITEM_BROWN_SHADOWGEM_LOCALIZED_NAME = "beeswarm.item.brown-shadowgem.localized-name";
 
-    public static final String BEESWARM_ITEM_SHADOWGEM_RED_LOCALIZED_NAME = "beeswarm.item.shadowgem-red.localized-name";
+    public static final String BEESWARM_ITEM_WHITE_STARSHARD_LOCALIZED_NAME = "beeswarm.item.white-starshard.localized-name";
 
-    public static final String BEESWARM_ITEM_SHADOWGEM_GREEN_LOCALIZED_NAME = "beeswarm.item.shadowgem-green.localized-name";
+    public static final String BEESWARM_ITEM_WHITE_MOONVEIL_LOCALIZED_NAME = "beeswarm.item.white-moonveil.localized-name";
 
-    public static final String BEESWARM_ITEM_SHADOWGEM_BLUE_LOCALIZED_NAME = "beeswarm.item.shadowgem-blue.localized-name";
+    public static final String BEESWARM_ITEM_WHITE_VOIDSTONE_LOCALIZED_NAME = "beeswarm.item.white-voidstone.localized-name";
 
-    public static final String BEESWARM_ITEM_SHADOWGEM_YELLOW_LOCALIZED_NAME = "beeswarm.item.shadowgem-yellow.localized-name";
+    public static final String BEESWARM_ITEM_WHITE_DAWNSPIRE_LOCALIZED_NAME = "beeswarm.item.white-dawnspire.localized-name";
 
-    public static final String BEESWARM_ITEM_SHADOWGEM_CYAN_LOCALIZED_NAME = "beeswarm.item.shadowgem-cyan.localized-name";
+    public static final String BEESWARM_ITEM_WHITE_FROSTFANG_LOCALIZED_NAME = "beeswarm.item.white-frostfang.localized-name";
 
-    public static final String BEESWARM_ITEM_SHADOWGEM_ORANGE_LOCALIZED_NAME = "beeswarm.item.shadowgem-orange.localized-name";
+    public static final String BEESWARM_ITEM_WHITE_BLAZEGLASS_LOCALIZED_NAME = "beeswarm.item.white-blazeglass.localized-name";
 
-    public static final String BEESWARM_ITEM_SHADOWGEM_BROWN_LOCALIZED_NAME = "beeswarm.item.shadowgem-brown.localized-name";
+    public static final String BEESWARM_ITEM_WHITE_STORMCORE_LOCALIZED_NAME = "beeswarm.item.white-stormcore.localized-name";
 
-    public static final String BEESWARM_ITEM_SHADOWGEM_WHITE_LOCALIZED_NAME = "beeswarm.item.shadowgem-white.localized-name";
+    public static final String BEESWARM_ITEM_WHITE_SHADOWGEM_LOCALIZED_NAME = "beeswarm.item.white-shadowgem.localized-name";
 
     public static final String BEESWARM_ITEM_TYPE_ALL_TITLE = "beeswarm.item.type.all.title";
 
@@ -2507,6 +2559,8 @@ public final class I18N {
 
     public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CONFIGURE_AUTO_USE = "beeswarm.element.screen.inventory.configure-auto-use";
 
+    public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CHANGE_EQUIPMENT = "beeswarm.element.screen.inventory.change-equipment";
+
     public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CATEGORY_INVENTORY = "beeswarm.element.screen.inventory.category.inventory";
 
     public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CATEGORY_TREAT = "beeswarm.element.screen.inventory.category.treat";
@@ -2514,6 +2568,8 @@ public final class I18N {
     public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CATEGORY_BASIC_EGG = "beeswarm.element.screen.inventory.category.basic-egg";
 
     public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CATEGORY_RED_EXTRACT = "beeswarm.element.screen.inventory.category.red-extract";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CATEGORY_SHADOWGEM = "beeswarm.element.screen.inventory.category.shadowgem";
 
     public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CATEGORY_TICKET = "beeswarm.element.screen.inventory.category.ticket";
 
@@ -2526,6 +2582,20 @@ public final class I18N {
     public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_REPEATABLE_ITEM_CONFIGURATION_MODAL_AUTO_USE = "beeswarm.element.screen.inventory.repeatable-item-configuration-modal.auto-use";
 
     public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_REPEATABLE_ITEM_CONFIGURATION_MODAL_USE_EVERY = "beeswarm.element.screen.inventory.repeatable-item-configuration-modal.use-every";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_EQUIPMENT_MODAL_TITLE = "beeswarm.element.screen.inventory.equipment-modal.title";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_EQUIPMENT_MODAL_EQUIP_ITEM = "beeswarm.element.screen.inventory.equipment-modal.equip-item";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_HINT_CONTROL = "beeswarm.element.screen.inventory.hint.control";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_HINT_ITEM_CATEGORY = "beeswarm.element.screen.inventory.hint.item-category";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_HINT_VIEW_EQUIPMENT = "beeswarm.element.screen.inventory.hint.view-equipment";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_HINT_CHANGE_EQUIPMENT = "beeswarm.element.screen.inventory.hint.change-equipment";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_HINT_VIEW_AMULET = "beeswarm.element.screen.inventory.hint.view-amulet";
 
     public static final String BEESWARM_ELEMENT_SCREEN_REWARD_PREVIEW_CLOSE_BUTTON = "beeswarm.element.screen.reward-preview.close-button";
 
@@ -2542,6 +2612,8 @@ public final class I18N {
     public static final String BEESWARM_ELEMENT_SCREEN_REWARD_RECEIVED_TITLE_SPROUT = "beeswarm.element.screen.reward.received.title.sprout";
 
     public static final String BEESWARM_ELEMENT_SCREEN_REWARD_RECEIVED_TITLE_ANT_CHALLENGE = "beeswarm.element.screen.reward.received.title.ant-challenge";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_REWARD_RECEIVED_TITLE_MODIFIER_BOX = "beeswarm.element.screen.reward.received.title.modifier-box";
 
     public static final String BEESWARM_ELEMENT_SCREEN_REWARD_RECEIVED_CLOSE_BUTTON = "beeswarm.element.screen.reward.received.close-button";
 

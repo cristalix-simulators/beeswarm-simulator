@@ -13,7 +13,7 @@ public class IntRange {
     int max;
 
     public int random() {
-        return new Random().nextInt(min, max);
+        return min == max ? min : new Random().nextInt(min, max);
     }
 
 }

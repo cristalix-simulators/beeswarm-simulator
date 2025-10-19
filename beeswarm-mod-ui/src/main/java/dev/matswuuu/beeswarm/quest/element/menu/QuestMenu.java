@@ -5,7 +5,6 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.data.quest.QuestData;
 import dev.matswuuu.beeswarm.quest.QuestService;
 import dev.matswuuu.beeswarm.tutorial.TutorialMenu;
-import dev.matswuuu.beeswarm.tutorial.TutorialService;
 import dev.matswuuu.beeswarm.util.TutorialId;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Text;

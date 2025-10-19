@@ -31,7 +31,7 @@ public class SprinklerExecutorTask {
     @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void tick() {
         for (var user : gamePlayerService.<User>getOnlineGamePlayers()) {
-            var sprinkler = (Sprinkler) user.getEquipment(EquipmentKey.SPRINKLER);
+            var sprinkler = (ServerSprinkler) user.getEquipment(EquipmentKey.SPRINKLER);
             var userStatName = user.getStatMap();
             if (sprinkler == null || tick % userStatName.getValue(StatName.SPRINKLER_RATE) != 0) continue;
 

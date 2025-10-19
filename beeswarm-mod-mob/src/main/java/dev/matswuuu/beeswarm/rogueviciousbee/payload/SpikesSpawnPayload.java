@@ -5,7 +5,6 @@ import lombok.Value;
 
 import java.util.Collection;
 import java.util.Map;
-import java.util.Set;
 
 @Value
 public class SpikesSpawnPayload {

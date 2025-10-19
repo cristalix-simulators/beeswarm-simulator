@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.reward;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.payload.reward.OpenPossibleRewardMenuPayload;
 import dev.matswuuu.beeswarm.util.NumberFormatter;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;

@@ -6,12 +6,8 @@ import dev.matswuuu.beeswarm.Bind;
 import dev.matswuuu.beeswarm.tutorial.TutorialHintElement;
 import dev.matswuuu.beeswarm.tutorial.TutorialMenu;
 import dev.matswuuu.beeswarm.tutorial.TutorialSequence;
-import dev.matswuuu.beeswarm.tutorial.TutorialService;
 import dev.matswuuu.beeswarm.util.TutorialId;
-import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.MinecraftColor;
-import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
-import gg.cristalix.enginex.event.input.MouseLeftClickEvent;
 import gg.cristalix.enginex.manager.InteractionManager;
 import lombok.AccessLevel;
 import lombok.Setter;
@@ -32,7 +28,6 @@ import java.util.List;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class WorldSelectionMenu extends BindGuiScreen<Container> implements TutorialMenu {
 
-    List<TutorialHintElement> hints = new ArrayList<>();
     TutorialSequence tutorialSequence;
     Bind bind;
 
@@ -51,6 +46,7 @@ public class WorldSelectionMenu extends BindGuiScreen<Container> implements Tuto
                 .setPos(new V3(0, 78));
 
         var unlockedCount = 0;
+        val hints = new ArrayList<TutorialHintElement>();
         for (var i = 0; i < worlds.size(); i++) {
             val world = worlds.get(i);
             if (world.isUnlocked()) unlockedCount++;

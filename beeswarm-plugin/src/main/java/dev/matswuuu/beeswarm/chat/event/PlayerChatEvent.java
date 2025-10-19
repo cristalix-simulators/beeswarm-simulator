@@ -5,7 +5,6 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Value;
 import lombok.extern.jackson.Jacksonized;
-import net.md_5.bungee.chat.BaseComponentSerializer;
 
 import java.util.Map;
 import java.util.UUID;

@@ -4,16 +4,12 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.amulet.AmuletService;
 import dev.matswuuu.beeswarm.amulet.menu.AmuletStashMenu;
 import dev.matswuuu.beeswarm.description.DescriptionService;
-import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.shop.configuration.zone.StarAmuletShop;
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
-import dev.matswuuu.beeswarm.shop.handler.SingleShopHandler;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.message.MessageService;
 import dev.matswuuu.sprukkit.util.I18n;
-import lombok.AccessLevel;
-import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 
 @Component

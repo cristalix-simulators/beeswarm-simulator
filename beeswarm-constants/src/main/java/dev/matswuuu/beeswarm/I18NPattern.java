@@ -12,6 +12,7 @@ public class I18NPattern {
     public final String ITEM_TYPE_TITLE_PATTERN = "beeswarm.item.type.%s.title";
     public final String ITEM_TYPE_DESCRIPTION_PATTERN = "beeswarm.item.type.%s.description";
 
+    public final String MODIFIER_COLOR = "beeswarm.item.modifier.color.%s";
     public final String MODIFIER_TYPE = "beeswarm.item.modifier.type.%s";
     public final String MODIFIER_RARITY = "beeswarm.item.modifier.rarity.%s";
 

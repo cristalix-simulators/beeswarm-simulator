@@ -6,6 +6,7 @@ import lombok.experimental.UtilityClass;
 public class TutorialId {
 
     public final String ITEM_MODIFICATION = "item-modifier";
+    public final String INVENTORY = "inventory";
     public final String WORLD = "world";
     public final String QUEST = "quest";
     public final String BADGE = "badge";

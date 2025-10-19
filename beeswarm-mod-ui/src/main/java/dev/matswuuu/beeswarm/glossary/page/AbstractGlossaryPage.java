@@ -1,11 +1,7 @@
 package dev.matswuuu.beeswarm.glossary.page;
 
 import com.google.gson.JsonObject;
-import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.util.Palette2;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
-import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import gg.cristalix.enginex.color.palette.ButtonColor;
 import gg.cristalix.enginex.element.Container;
 import gg.cristalix.enginex.math.V3;
@@ -15,9 +11,6 @@ import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-
-import java.util.HashMap;
-import java.util.Map;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)

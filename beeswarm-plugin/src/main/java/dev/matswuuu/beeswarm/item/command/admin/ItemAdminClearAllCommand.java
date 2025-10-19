@@ -37,8 +37,10 @@ public class ItemAdminClearAllCommand {
     @CommandHandler
     public void execute(@Sender CommandSender sender,
                         @Completer(PlayerCompleterHandler.class) @PlayerOnline User target) {
+        var limitedItems = target.getLimitedItemsPurchased();
         for (var item : Set.copyOf(target.getItems().values())) {
             playerService.addItem(target, item, -item.getAmount());
+            limitedItems.remove(item.getName());
         }
         log.info("{} cleared all {}'s items", sender.getName(), target.getId());
     }

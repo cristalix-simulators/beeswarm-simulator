@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.shop.multiple;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.OutlineButton;
-import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.shop.ShopProduct;
 import dev.matswuuu.beeswarm.shop.ShopMenu;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
@@ -27,7 +26,6 @@ import lombok.val;
 
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Map;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -48,7 +46,7 @@ public class MultipleShopMenu extends ShopMenu<VerticalLayout> {
     public MultipleShopMenu(String shopName, List<ShopProduct> products) {
         super(new VerticalLayout());
 
-        val currentRows = Math.min(products.size() / COLUMNS, ROWS);
+        val currentRows = Math.min(Math.ceil((double) products.size() / COLUMNS), ROWS);
         itemScroll = new VerticalScrollView<>(GridLayout.class)
                 .setSize(new V3(222 * COLUMNS + 14 * (COLUMNS - 1), 242 * currentRows + 14 * (currentRows - 1)))
                 .setPos(new V3(14, 14))

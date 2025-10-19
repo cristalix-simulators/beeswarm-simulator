@@ -1,16 +1,13 @@
 package dev.matswuuu.beeswarm.shop.listener;
 
-import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.shop.ShopMenu;
 import dev.matswuuu.beeswarm.shop.ShopService;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
-import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.util.NBTUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.craftbukkit.v1_12_R1.inventory.CraftItemStack;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.event.player.PlayerInteractAtEntityEvent;
 import org.springframework.stereotype.Component;

@@ -2,23 +2,21 @@ package dev.matswuuu.beeswarm.item.lootbox;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.item.modifier.ModifierRarity;
-import dev.matswuuu.beeswarm.data.item.usable.LootboxItem;
-import dev.matswuuu.beeswarm.data.reward.AbstractReward;
+import dev.matswuuu.beeswarm.data.item.usable.lootbox.LootboxItem;
+import dev.matswuuu.beeswarm.data.item.usable.lootbox.ModifierLootboxItem;
 import dev.matswuuu.beeswarm.item.ItemProvider;
 import dev.matswuuu.beeswarm.item.modifier.configuration.ItemModifierConfiguration;
 import lombok.AccessLevel;
 import lombok.Data;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import ru.cristalix.core.GlobalSerializers;
 
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
 
 @ConfigurationProperties("beeswarm.item.lootbox.modifier")
@@ -53,10 +51,12 @@ public class LootboxModifierConfiguration {
 
                     var name = "%s-modifier-%s-lootbox".formatted(colorName, lootboxRarity);
                     var json = new JsonObject();
-                    json.addProperty("type", "lootbox");
+                    json.addProperty("type", AbstractItem.getType(ModifierLootboxItem.class));
                     json.addProperty("name", name);
                     json.addProperty("texture", "%s-lootbox".formatted(lootboxRarity));
-                    json.addProperty("localized-name", "beeswarm.item.loot-box-%s.localized-name".formatted(lootboxRarity));
+                    json.addProperty("localized-name", "beeswarm.item.modifier-lootbox.localized-name");
+                    json.addProperty("color", colorName);
+                    json.addProperty("modifierRarity", lootboxRarity.toUpperCase());
                     json.add("rewards", rewards);
                     properties.put(name, Map.entry(json, LootboxItem.class));
                 }

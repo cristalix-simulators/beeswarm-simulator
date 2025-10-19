@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.hive.bee.ability.mark;
 
 import dev.matswuuu.beeswarm.bee.ability.listener.mark.GamePlayerCollectMarkTokenListener;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
-import dev.matswuuu.sprukkit.scheduler.Scheduler;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.zone.data.Zone;
 import lombok.AccessLevel;

@@ -1,15 +1,9 @@
 package dev.matswuuu.beeswarm.amulet.stash;
 
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.amulet.upgrade.OpenUpgradeAmuletMenuPayload;
-import dev.matswuuu.beeswarm.amulet.upgrade.UpgradeAmuletMenu;
 import dev.matswuuu.beeswarm.payload.amulet.stash.OpenAmuletStashMenuPayload;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.message.PayloadListener;
-import gg.cristalix.enginex.Enginex;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import lombok.val;
 
 @Component

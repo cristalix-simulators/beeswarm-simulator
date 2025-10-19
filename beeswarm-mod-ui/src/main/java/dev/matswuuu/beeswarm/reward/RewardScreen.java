@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.reward;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.item.inventoriable.InventoryItem;
@@ -13,15 +12,12 @@ import gg.cristalix.enginex.element.*;
 import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import gg.cristalix.enginex.event.element.LayoutRescaleEvent;
 import gg.cristalix.enginex.event.tick.PreRenderEvent;
-import gg.cristalix.enginex.render.util.GLUtils;
 import gg.cristalix.enginex.color.palette.ButtonColor;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.V3;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 import gg.cristalix.enginex.element.button.MaterialButton;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;

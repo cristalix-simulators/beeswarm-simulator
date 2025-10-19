@@ -1,8 +1,6 @@
 package dev.matswuuu.beeswarm.bee.ability.listener.triangulate;
 
 import com.google.common.collect.HashBasedTable;
-import com.google.common.collect.HashMultimap;
-import com.google.common.collect.Multimap;
 import com.google.common.collect.Table;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.stat.StatName;
@@ -24,7 +22,6 @@ import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.Location;
 import org.bukkit.util.Vector;
 import org.springframework.scheduling.annotation.Scheduled;

@@ -1,21 +1,13 @@
 package dev.matswuuu.beeswarm.bubble;
 
-import dev.matswuuu.beeswarm.world.ElementWorldChangeEvent;
 import dev.xdark.clientapi.opengl.GlStateManager;
-import gg.cristalix.enginex.Enginex;
-import gg.cristalix.enginex.color.Color;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.AbstractElement;
 import gg.cristalix.enginex.math.V3;
-import gg.cristalix.enginex.render.context.type.WorldContext;
-import gg.cristalix.enginex.render.util.GLUtils;
 import lombok.*;
-import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.lwjgl.opengl.GL11;
-
-import static org.lwjgl.opengl.GL11.*;
 
 @Setter
 @Getter

@@ -39,7 +39,8 @@ public class JDAConfiguration {
                         .addOption(OptionType.STRING, "key", "lb key", true)
                         .addOption(OptionType.STRING, "col", "collection",      true)
                         .addOption(OptionType.INTEGER, "limit", "limit", true)
-                        .addOption(OptionType.INTEGER, "mode", "mode", true)
+                        .addOption(OptionType.INTEGER, "mode", "mode", true),
+                Commands.slash("rp", "Получить ссылку на актуальный ресурспак")
         ).queue();
 
         return jda;

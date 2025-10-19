@@ -4,17 +4,20 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.item.egg.CertainEgg;
 import dev.matswuuu.beeswarm.data.item.egg.Egg;
 import dev.matswuuu.beeswarm.data.item.equipable.ArmorItem;
+import dev.matswuuu.beeswarm.data.item.equipable.Sprinkler;
 import dev.matswuuu.beeswarm.data.item.equipable.Tool;
 import dev.matswuuu.beeswarm.data.item.inventoriable.DonateBoosterItem;
+import dev.matswuuu.beeswarm.data.item.inventoriable.DonateBoosterPackItem;
 import dev.matswuuu.beeswarm.data.item.inventoriable.InventoryItem;
 import dev.matswuuu.beeswarm.data.item.inventoriable.StardustItem;
 import dev.matswuuu.beeswarm.data.item.jelly.Jelly;
-import dev.matswuuu.beeswarm.data.item.usable.LootboxItem;
 import dev.matswuuu.beeswarm.data.item.modifier.StatItemModifier;
 import dev.matswuuu.beeswarm.data.item.treat.Treat;
 import dev.matswuuu.beeswarm.data.item.usable.*;
 import dev.matswuuu.beeswarm.data.item.usable.field.DiceItem;
 import dev.matswuuu.beeswarm.data.item.usable.field.Glitter;
+import dev.matswuuu.beeswarm.data.item.usable.lootbox.LootboxItem;
+import dev.matswuuu.beeswarm.data.item.usable.lootbox.ModifierLootboxItem;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.Accessors;
@@ -37,6 +40,7 @@ public abstract class AbstractItem {
         TYPE_MAP.put("certain-egg", CertainEgg.class);
         TYPE_MAP.put("stardust", StardustItem.class);
         TYPE_MAP.put("donate-booster", DonateBoosterItem.class);
+        TYPE_MAP.put("donate-booster-pack", DonateBoosterPackItem.class);
         TYPE_MAP.put("stat-booster", StatBoosterItem.class);
         TYPE_MAP.put("dice", DiceItem.class);
         TYPE_MAP.put("glitter", Glitter.class);
@@ -46,10 +50,11 @@ public abstract class AbstractItem {
 //        TYPE_MAP.put("jelly-beans", JellyBeans.class);
         TYPE_MAP.put("gumdrops", Gumdrops.class);
         TYPE_MAP.put("tool", Tool.class);
-//        TYPE_MAP.put("sprinkler", Sprinkler.class);
+        TYPE_MAP.put("sprinkler", Sprinkler.class);
         TYPE_MAP.put("armor", ArmorItem.class);
         TYPE_MAP.put("stat-modifier", StatItemModifier.class);
         TYPE_MAP.put("lootbox", LootboxItem.class);
+        TYPE_MAP.put("lootbox-modifier", ModifierLootboxItem.class);
     }
 
     String name;
@@ -75,7 +80,7 @@ public abstract class AbstractItem {
         return description == null ? String.format(I18NPattern.ITEM_DESCRIPTION_PATTERN, name) : description;
     }
 
-    public String getImage() {
+    public String getTexture() {
         return texture == null ? name : texture;
     }
 

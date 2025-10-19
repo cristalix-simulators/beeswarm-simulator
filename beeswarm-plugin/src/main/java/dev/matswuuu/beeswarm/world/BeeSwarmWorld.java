@@ -1,7 +1,5 @@
 package dev.matswuuu.beeswarm.world;
 
-import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;

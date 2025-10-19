@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.quest.listener;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.quest.QuestService;
 import dev.matswuuu.beeswarm.quest.payload.AddQuestPayload;
-import dev.matswuuu.beeswarm.quest.payload.QuestMenuOpenPayload;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.message.PayloadListener;
 import lombok.AccessLevel;

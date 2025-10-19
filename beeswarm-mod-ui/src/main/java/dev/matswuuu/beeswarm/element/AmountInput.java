@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.element;
 
 import dev.matswuuu.beeswarm.element.event.AmountInputUpdateEvent;
-import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.animation.Animation;
 import gg.cristalix.enginex.animation.AnimationClip;
 import gg.cristalix.enginex.color.Color;
@@ -21,7 +20,6 @@ import gg.cristalix.enginex.sound.SoundPlayer;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
-import org.lwjgl.input.Keyboard;
 
 @Accessors(chain = true)
 @FieldDefaults(level = AccessLevel.PRIVATE)

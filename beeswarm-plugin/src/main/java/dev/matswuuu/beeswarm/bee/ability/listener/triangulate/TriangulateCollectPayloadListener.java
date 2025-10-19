@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.bee.ability.listener.triangulate;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.payload.bee.ability.triangulate.TriangulateCollectPayload;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
-import dev.matswuuu.sprukkit.game.player.GamePlayer;
 import dev.matswuuu.sprukkit.message.PayloadListener;
 import dev.matswuuu.sprukkit.message.deserializer.MessageDeserializer;
 import dev.matswuuu.sprukkit.message.deserializer.json.JsonMessageDeserializer;

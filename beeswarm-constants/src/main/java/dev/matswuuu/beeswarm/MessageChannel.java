@@ -16,6 +16,9 @@ public class MessageChannel {
     public final String OVERLAY_TOP_BAR_UPDATE = "bss:update_overlay";
 
     public final String INVENTORY_OPEN = "bss:inv-open";
+    public final String EQUIPMENT_MODAL_OPEN = "bss:open-equipment";
+    public final String RESPONSE_EQUIPMENT_MODAL = "bss:r-open-equipment";
+    public final String CHANGE_EQUIPMENT = "bss:change-equipment";
     public final String OPEN_ITEM_MODIFICATION_SELECTION_MENU = "bss:o-i-m-s-m";
     public final String REQUEST_OPEN_ITEM_MODIFICATION_MENU = "bss:r-o-i-m-m";
     public final String OPEN_ITEM_MODIFICATION_MENU = "bss:o-i-m-m";
@@ -77,15 +80,6 @@ public class MessageChannel {
     public final String MULTIPLE_SHOP_OPEN = "bss:m-s-o";
     public final String SINGLE_SHOP_OPEN = "bss:s-s-o";
     public final String TICKET_SHOP_OPEN = "bss:t-s-o";
-
-    public final String SHOP_UPDATE_ITEM = "bss:shop-update-item";
-    public final String LARGE_SHOP_REQUEST_UPDATE = "bss:lshop-req-upd";
-    public final String LARGE_SHOP_UPDATE = "bss:lshop-upd";
-    public final String LARGE_SHOP_REQUEST_PREVIEW = "bss:lshop-req-prev";
-    public final String LARGE_SHOP_OPEN_PREVIEW = "bss:lshop-open-prev";
-    public final String LARGE_SHOP_REQUEST_FULL = "bss:lshop-req-full";
-    public final String LARGE_SHOP_OPEN_FULL = "bss:lshop-open-full";
-    public final String LARGE_SHOP_REQUEST_UPDATE_ITEM = "bss:lshop-req-upd-i";
 
     public final String MOB_DAMAGE = "bss:mob-damage";
     public final String MOB_INFO_UPDATE = "bss:mob-info-update";

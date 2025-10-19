@@ -80,4 +80,13 @@ public class ShopService {
                 .orElseThrow(() -> new IllegalStateException("No handler found for %s".formatted(shop.getClass())));
     }
 
+    public ShopProduct getUniqueProduct(String id) {
+        for (var shop : shops.values()) {
+            var product = shop.getProduct(id);
+            if (product != null) return product;
+        }
+
+        return null;
+    }
+
 }

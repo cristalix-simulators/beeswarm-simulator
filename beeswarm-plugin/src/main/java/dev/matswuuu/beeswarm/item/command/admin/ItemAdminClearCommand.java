@@ -41,6 +41,7 @@ public class ItemAdminClearCommand {
         var targetItems = target.getItems();
         var amount = targetItems.containsKey(itemName) ? targetItems.get(itemName).getAmount() : 0;
         playerService.addItem(target, itemName, -amount);
+        target.getLimitedItemsPurchased().remove(itemName);
         log.info("{} cleared {}'s item {}", sender.getName(), target.getId(), itemName);
     }
 
