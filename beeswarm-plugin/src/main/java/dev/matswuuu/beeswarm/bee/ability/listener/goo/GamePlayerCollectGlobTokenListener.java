@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.bee.ability.listener.goo;
 
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.hive.bee.ability.goo.Glob;
-import dev.matswuuu.beeswarm.item.special.goo.GooManager;
+import dev.matswuuu.beeswarm.item.special.goo.GooService;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class GamePlayerCollectGlobTokenListener {
 
-    GooManager gooManager;
+    GooService gooService;
 
     @GenericEventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent<Glob> event) {
@@ -37,7 +37,7 @@ public class GamePlayerCollectGlobTokenListener {
         blocks.removeLast();
         blocks.remove(blocks.size() - radius * 2);
 
-        gooManager.setGoo(4_000, blocks.toArray(Block[]::new));
+        gooService.setGoo(4_000, blocks.toArray(Block[]::new));
     }
 
 }

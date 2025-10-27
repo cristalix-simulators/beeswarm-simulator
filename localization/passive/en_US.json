@@ -16,6 +16,10 @@
       "GOO_FOOTSTEP": {
         "localized-name": "Слизневый след",
         "description": "Оставляет след из липкой слизи на цветах во время ходьбы"
+      },
+      "FROST_WALK": {
+        "localized-name": "Ледоход",
+        "description": "Покрывает цветы льдом во время ходьбы"
       }
     }
   }

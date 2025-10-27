@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.item.sprinkler;
 import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.data.item.equipable.EquipmentKey;
+import dev.matswuuu.beeswarm.field.flower.state.FlowerWaterStateService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
@@ -23,6 +24,7 @@ public class SprinklerExecutorTask {
 
     GamePlayerService gamePlayerService;
     FieldService fieldService;
+    FlowerWaterStateService waterStateService;
 
     @NonFinal
     long tick = 1;
@@ -44,7 +46,10 @@ public class SprinklerExecutorTask {
                 var blocks = Utils.getVolume(loc1, loc2);
                 for (var l : blocks) {
                     var flowerBlock = fieldService.getFlowerBlock(l);
-                    if (flowerBlock != null) flowerBlock.increase();
+                    if (flowerBlock != null) {
+                        flowerBlock.increase();
+                        waterStateService.water(flowerBlock, 2_000);
+                    }
                 }
             }
         }

@@ -35,6 +35,9 @@
         "legendary": {
           "localized-name": "Легендарная"
         },
+        "mythic": {
+          "localized-name": "Мифическая"
+        },
         "event": {
           "localized-name": "Ивентовая"
         },
@@ -146,6 +149,21 @@
         },
         "shy": {
           "localized-name": "Застенчивая пчела"
+        },
+        "vector": {
+          "localized-name": "Векторная"
+        },
+        "water": {
+          "localized-name": "Водная"
+        },
+        "ice": {
+          "localized-name": "Ледовая"
+        },
+        "reaper": {
+          "localized-name": "Пчела-жнец"
+        },
+        "shadow": {
+          "localized-name": "Теневая пчела"
         },
         "bear": {
           "localized-name": "Медвежья пчела"
@@ -308,6 +326,26 @@
           "brown": "Коричневый кролик",
           "black": "Черный кролик",
           "gold": "Золотой кролик"
+        },
+        "triangulate": {
+          "localized-name": "Триангуляция",
+          "description": ""
+        },
+        "water": {
+          "localized-name": "Обливание",
+          "description": ""
+        },
+        "ice-blast": {
+          "localized-name": "Ледяной взрыв",
+          "description": ""
+        },
+        "soul-reaper": {
+          "localized-name": "",
+          "description": ""
+        },
+        "soul-ascend": {
+          "localized-name": "Вознесение душ",
+          "description": ""
         }
       }
     }

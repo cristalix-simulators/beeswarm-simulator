@@ -404,19 +404,71 @@ beeswarm:
           red-boost: 0.6
           red-bomb: 0.4
 
-#      - name: vector
-#        color: COLORLESS
-#        rarity: MYTHIC
-#        gatherAmount: 3
-#        productionAmount: 52
-#        damage: 5
-#        giftedBonus:
-#          TOOL_POLLEN:
-#            name: TOOL_POLLEN
-#            type: percentage
-#            value: 0.5
-#        abilities:
-#          triangulate: 1
+      - name: vector
+        color: COLORLESS
+        rarity: MYTHIC
+        gatherAmount: 3
+        productionAmount: 52
+        damage: 5
+        giftedBonus:
+          TOOL_POLLEN:
+            name: TOOL_POLLEN
+            type: percentage
+            value: 0.5
+        abilities:
+          triangulate: 1
+      - name: water
+        color: BLUE
+        rarity: MYTHIC
+        gatherAmount: 6
+        productionAmount: 40
+        damage: 2
+        giftedBonus:
+          SPRINKLER_COUNT:
+            name: SPRINKLER_COUNT
+            type: countable
+            value: 1
+        abilities:
+          water: 1
+      - name: ice
+        color: BLUE
+        rarity: MYTHIC
+        gatherAmount: 8
+        productionAmount: 50
+        damage: 4
+        giftedBonus:
+          BLUE_POLLEN:
+            name: BLUE_POLLEN
+            type: percentage
+            value: 0.25
+        abilities:
+          ice-blast: 1
+      - name: reaper
+        color: RED
+        rarity: MYTHIC
+        gatherAmount: 4
+        productionAmount: 30
+        damage: 10
+        giftedBonus:
+          SOUL_COUNT:
+            name: SOUL_COUNT
+            type: countable
+            value: 25
+        abilities:
+          soul-reaper: 1
+      - name: shadow
+        color: RED
+        rarity: MYTHIC
+        gatherAmount: 3
+        productionAmount: 40
+        damage: 10
+        giftedBonus:
+          RED_POLLEN:
+            name: RED_POLLEN
+            type: percentage
+            value: 0.25
+        abilities:
+          soul-ascend: 1
 
       - name: bear
         color: COLORLESS
@@ -498,6 +550,7 @@ beeswarm:
             value: 0.1
         abilities:
           flower-tsunami: 1
+
       - name: love
         color: RED
         rarity: SECRET

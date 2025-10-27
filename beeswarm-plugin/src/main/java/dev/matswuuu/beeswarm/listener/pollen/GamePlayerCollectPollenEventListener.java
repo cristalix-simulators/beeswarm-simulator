@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.listener.pollen;
 import dev.matswuuu.beeswarm.event.user.pollen.PlayerCollectPollenEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
+import dev.matswuuu.beeswarm.field.flower.FlowerStateKey;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
@@ -34,7 +35,7 @@ public class GamePlayerCollectPollenEventListener {
         new UserCompleteTaskEvent(gamePlayer, QuestRequirement.COLLECT_ANY_POLLEN_FROM_FIELD, fieldName, pollen).callEvent();
         new UserCompleteTaskEvent(gamePlayer, QuestRequirement.COLLECT_ANY_POLLEN, pollen).callEvent();
 
-        if (flowerBlock.getGooRemoveTime() > 0) {
+        if (flowerBlock.containsState(FlowerStateKey.GOO)) {
             new UserCompleteTaskEvent(gamePlayer, QuestRequirement.COLLECT_GOO_FROM_FIELD, fieldName, pollen).callEvent();
             new UserCompleteTaskEvent(gamePlayer, QuestRequirement.COLLECT_GOO, pollen).callEvent();
         }

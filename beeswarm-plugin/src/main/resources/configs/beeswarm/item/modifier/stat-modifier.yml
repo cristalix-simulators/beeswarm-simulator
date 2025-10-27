@@ -25,6 +25,8 @@ beeswarm:
           - GATHERING_FLAME
         blue:
           - GATHERING_BUBBLE
+        cyan:
+          - FROST_WALK
         brown:
           - GATHERING_WALK
         white:

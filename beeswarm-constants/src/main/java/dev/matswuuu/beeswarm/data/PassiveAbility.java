@@ -7,6 +7,7 @@ public enum PassiveAbility {
     GATHERING_BUBBLE,
 
     GATHERING_WALK,
+    FROST_WALK,
     GOO_FOOTSTEP;
 
     public String getLocalizedName() {

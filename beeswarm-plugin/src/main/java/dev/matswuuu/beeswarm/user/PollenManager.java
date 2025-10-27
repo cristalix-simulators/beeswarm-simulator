@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.data.effect.container.FieldEffectContainer;
 import dev.matswuuu.beeswarm.event.user.pollen.PlayerCollectPollenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
+import dev.matswuuu.beeswarm.field.flower.FlowerStateKey;
 import dev.matswuuu.beeswarm.field.flower.InfinitiveFlowerBlock;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -86,7 +87,7 @@ public class PollenManager {
             if (event.isCancelled()) return;
 
             var honey = 0D;
-            if (flowerBlock.getGooRemoveTime() != 0) {
+            if (flowerBlock.containsState(FlowerStateKey.GOO)) {
                 honey += pollen * statMap.getValue(StatName.GOO);
             }
 
@@ -106,7 +107,7 @@ public class PollenManager {
                 pollen -= instantHoney;
             }
 
-            if (flowerBlock.getGooRemoveTime() != 0) {
+            if (flowerBlock.containsState(FlowerStateKey.GOO)) {
                 instantHoney = pollen * statMap.getValue(StatName.GOO_CONVERSION);
                 honey += instantHoney;
                 pollen -= instantHoney;

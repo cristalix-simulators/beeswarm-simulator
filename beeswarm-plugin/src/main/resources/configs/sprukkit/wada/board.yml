@@ -14,6 +14,12 @@ sprukkit:
           columns:
             - format: "$player($db(_id))"
             - format: "$formatting-number($db(value))"
+        board-playtime:
+          collectionName: "${MONGO_COLLECTION}"
+          sortingKey: "SECONDS_PLAYED"
+          columns:
+            - format: "$player($db(_id))"
+            - format: "$date($db(value))"
         board-red-pollen:
           collectionName: "${MONGO_COLLECTION}"
           sortingKey: "leaderboardData.RED_POLLEN"
@@ -73,6 +79,18 @@ sprukkit:
           - name: "beeswarm.board.player"
             size: 35
           - name: "beeswarm.board.daily-honey.column2"
+            size: 35
+
+      - key: "board-playtime"
+        title: "beeswarm.board.playtime.title"
+        location: "lb-playtime"
+        limit: 10
+        updatePeriod: "pt10m"
+        dataPeriod: "p1d"
+        columns:
+          - name: "beeswarm.board.player"
+            size: 35
+          - name: "beeswarm.board.playtime.column2"
             size: 35
 
       - key: "board-red-pollen"

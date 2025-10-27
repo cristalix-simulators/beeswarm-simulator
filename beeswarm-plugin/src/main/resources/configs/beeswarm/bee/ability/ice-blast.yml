@@ -1,0 +1,7 @@
+hive:
+  bee:
+    abilities:
+      ice-blast:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.ice.IceBlastAbility
+        name: ice-blast
+        type: POLLEN

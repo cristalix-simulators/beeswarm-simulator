@@ -45,6 +45,7 @@ beeswarm:
       PATCHES_COLLECT: 0
       POLLEN_COLLECT: 0
       TOOL_SPEED: 0
+      SOUL_COUNT: 50
       SPRINKLER_COUNT: 0
       SPRINKLER_RADIUS: 0
       SPRINKLER_RATE: 0
@@ -139,6 +140,8 @@ beeswarm:
         type: "countable"
       - name: "TOOL_SPEED"
         type: "countable"
+      - name: SOUL_COUNT
+        type: countable
       - name: "SPRINKLER_COUNT"
         type: "countable"
       - name: "SPRINKLER_RADIUS"

@@ -2,10 +2,13 @@ package dev.matswuuu.beeswarm.item.special.goo;
 
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.item.usable.Gumdrops;
-import dev.matswuuu.beeswarm.event.user.item.usable.RepeatableUsableItemActivateEvent;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
+import dev.matswuuu.beeswarm.field.flower.FlowerStateHandler;
+import dev.matswuuu.beeswarm.field.flower.data.FlowerStateData;
+import dev.matswuuu.beeswarm.field.flower.data.GooStateData;
+import dev.matswuuu.beeswarm.field.flower.data.WaterStateData;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.game.sound.SoundManager;
@@ -18,15 +21,15 @@ import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.util.Vector;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
 import java.util.Objects;
 
-@Component
+@Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class GooManager {
+public class GooService implements FlowerStateHandler<GooStateData> {
 
     byte[] blockIds = new byte[]{2, 5, 10};
     SoundManager soundManager;
@@ -34,11 +37,6 @@ public class GooManager {
 
     @GenericEventHandler
     public void onUserActivateUsableItem(UserActivateUsableItemEvent<Gumdrops> event) {
-        if (!gumdrop(event.getGamePlayer(), 10, 10)) event.setAmount(0);
-    }
-
-    @GenericEventHandler
-    public void onRepeatableUsableItemActivates(RepeatableUsableItemActivateEvent<Gumdrops> event) {
         if (!gumdrop(event.getGamePlayer(), 10, 10)) event.setAmount(0);
     }
 
@@ -77,10 +75,26 @@ public class GooManager {
         setGoo(time, flowerBlocks);
     }
 
-    public void setGoo(long time, FlowerBlock... blocks) {
+    public void setGoo(long millis, FlowerBlock... blocks) {
+        var removeTime = System.currentTimeMillis() + millis;
         for (var block : blocks) {
             var id = blockIds[RandomUtils.nextInt(0, blockIds.length)];
-            block.setGoo(id, time);
+            var gooData = new GooStateData(removeTime);
+            block.setState(gooData);
+            block.setUnderBlockState(FlowerBlock.GOO, id);
+        }
+    }
+
+    @Override
+    public boolean supports(FlowerStateData stateData) {
+        return stateData instanceof GooStateData;
+    }
+
+    @Override
+    public void removeState(FlowerBlock flowerBlock, GooStateData stateData) {
+        var block = flowerBlock.getUnderBlock();
+        if (block.getType() == FlowerBlock.GOO) {
+            flowerBlock.restoreUnderBlockState();
         }
     }
 

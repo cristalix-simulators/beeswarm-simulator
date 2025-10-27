@@ -1,7 +1,8 @@
 package dev.matswuuu.beeswarm.pollen.listener;
 
 import dev.matswuuu.beeswarm.data.PassiveAbility;
-import dev.matswuuu.beeswarm.item.special.goo.GooManager;
+import dev.matswuuu.beeswarm.field.flower.FlowerStateKey;
+import dev.matswuuu.beeswarm.item.special.goo.GooService;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import lombok.AccessLevel;
@@ -16,7 +17,7 @@ import org.springframework.stereotype.Component;
 public class PlayerMoveGooFootstepEventListener
         implements BukkitEventListener<PlayerMoveEvent> {
 
-    GooManager gooManager;
+    GooService gooService;
 
     @Override
     public void onEvent(PlayerMoveEvent event) {
@@ -25,8 +26,8 @@ public class PlayerMoveGooFootstepEventListener
         if (!gamePlayer.hasPassiveAbility(PassiveAbility.GOO_FOOTSTEP)) return;
 
         var block = gamePlayer.getCurrentBlock();
-        if (block != null && block.getGooRemoveTime() <= 0) {
-            gooManager.setGoo(2_500, block);
+        if (block != null && !block.containsState(FlowerStateKey.GOO)) {
+            gooService.setGoo(2_500, block);
         }
     }
 

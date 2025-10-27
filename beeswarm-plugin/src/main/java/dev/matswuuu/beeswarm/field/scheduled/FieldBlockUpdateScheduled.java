@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.field.scheduled;
 
 import dev.matswuuu.beeswarm.field.Field;
+import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -16,14 +17,18 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 public class FieldBlockUpdateScheduled {
 
-    Map<String, Field> fields;
+    FieldService fieldService;
 
     @BukkitSync
-    @Scheduled(fixedRate = 6, timeUnit = TimeUnit.SECONDS)
+    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void update() {
-        for (var field : fields.values())
-            for (var fb : field.getArea())
-                fb.increase();
+        var current = System.currentTimeMillis();
+        for (var flowerBlock : fieldService.getFlowerBlocks()) {
+            var next = flowerBlock.getNextIncrease();
+            if (next != -1 && current >= next) {
+                flowerBlock.increase();
+            }
+        }
     }
 
 }
