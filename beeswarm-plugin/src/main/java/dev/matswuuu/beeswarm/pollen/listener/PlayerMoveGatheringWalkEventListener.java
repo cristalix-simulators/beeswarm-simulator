@@ -26,7 +26,7 @@ public class PlayerMoveGatheringWalkEventListener
 
         var block = gamePlayer.getCurrentBlock();
         if (block != null) {
-            pollenManager.collectPollen(gamePlayer, block, block.getValue());
+            pollenManager.collectPollen(gamePlayer, block, block.getValue() + 1);
         }
     }
 

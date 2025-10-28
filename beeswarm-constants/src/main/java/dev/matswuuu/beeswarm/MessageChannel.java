@@ -16,6 +16,7 @@ public class MessageChannel {
     public final String OVERLAY_TOP_BAR_UPDATE = "bss:update_overlay";
 
     public final String INVENTORY_OPEN = "bss:inv-open";
+    public final String INVENTORY_UPDATE_ITEM = "bss:inv-upd-item";
     public final String EQUIPMENT_MODAL_OPEN = "bss:open-equipment";
     public final String RESPONSE_EQUIPMENT_MODAL = "bss:r-open-equipment";
     public final String CHANGE_EQUIPMENT = "bss:change-equipment";

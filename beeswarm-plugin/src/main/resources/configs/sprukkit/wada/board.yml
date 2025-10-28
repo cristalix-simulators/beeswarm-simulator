@@ -16,7 +16,7 @@ sprukkit:
             - format: "$formatting-number($db(value))"
         board-playtime:
           collectionName: "${MONGO_COLLECTION}"
-          sortingKey: "SECONDS_PLAYED"
+          sortingKey: "leaderboardData.PLAYTIME"
           columns:
             - format: "$player($db(_id))"
             - format: "$date($db(value))"

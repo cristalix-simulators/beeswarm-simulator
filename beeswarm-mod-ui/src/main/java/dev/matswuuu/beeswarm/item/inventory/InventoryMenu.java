@@ -253,4 +253,17 @@ public class InventoryMenu extends BindGuiScreen<HorizontalLayout> implements Tu
         super.open();
     }
 
+    @SuppressWarnings("unchecked")
+    public void updateItem(AbstractItem item) {
+        val inventoryElement = itemScroll.getElementById(
+                item.getName(), InventoryItemElement.class);
+        if (inventoryElement == null) return;
+
+        if (item.getAmount() <= 0) {
+            itemScroll.removeChild(inventoryElement);
+        } else {
+            inventoryElement.update(item);
+        }
+    }
+
 }

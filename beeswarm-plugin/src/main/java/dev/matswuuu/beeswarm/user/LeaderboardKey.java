@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.user;
 
 public enum LeaderboardKey {
-    SECONDS_PLAYED,
+    PLAYTIME,
     TOTAL_HONEY,
     RED_POLLEN,
     BLUE_POLLEN,

@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.item.inventory;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.item.inventoriable.Inventoriable;
 import dev.matswuuu.beeswarm.item.inventory.payload.OpenInventoryPayload;
+import dev.matswuuu.beeswarm.payload.inventory.UpdateItemInventoryPayload;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.message.MessageService;
 import dev.matswuuu.sprukkit.message.serializer.json.JsonMessageSerializer;
@@ -38,6 +39,13 @@ public class InventoryMenu {
                 .items(items)
                 .build();
         messageService.send(player, MessageChannel.INVENTORY_OPEN, payload, JsonMessageSerializer.class);
+    }
+
+    public void updateItem(User gamePlayer, String itemName) {
+        var item = gamePlayer.getItems().get(itemName);
+        var payload = new UpdateItemInventoryPayload(item);
+        messageService.send(gamePlayer.getPlayer(), MessageChannel.INVENTORY_UPDATE_ITEM,
+                payload, JsonMessageSerializer.class);
     }
 
 }

@@ -26,6 +26,8 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 public class UserStatsUpdater {
 
+    private static final double MILLIS = TimeUnit.SECONDS.toMillis(1);
+
     Cache<UUID, LastData> cache = CacheBuilder.newBuilder()
             .expireAfterWrite(1, TimeUnit.MINUTES)
             .build();
@@ -40,6 +42,7 @@ public class UserStatsUpdater {
             player.setStatistic(Statistic.PLAY_ONE_TICK, 0);
             var hours = 1D / 60 / 60;
             new UserCompleteTaskEvent(user, QuestRequirement.PLAYTIME, hours).callEvent();
+            user.getLeaderboardData().merge(LeaderboardKey.PLAYTIME, MILLIS, Double::sum);
         }
 
         new UserCompleteTaskEvent(user, QuestRequirement.LOG_IN, 1).callEvent();

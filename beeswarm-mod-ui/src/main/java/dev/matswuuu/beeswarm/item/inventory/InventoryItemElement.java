@@ -21,22 +21,24 @@ import gg.cristalix.enginex.math.V3;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InventoryItemElement<T extends AbstractItem & Inventoriable> extends Button {
 
-    T item;
-
     Text amountText;
+
+    @NonFinal
+    T item;
 
     public InventoryItemElement(T item) {
         this.item = item;
 
-        amountText = new Text(String.format("num(%s)", item.getAmount()));
-        amountText.setOriginAndAlign(Relative.CENTER)
-                .addFormatter(NumberTextFormatter.numberFormatter(amountText));
+        amountText = NumberTextFormatter.newText()
+                .setOriginAndAlign(Relative.CENTER);
+        update(item);
 
         val textRectangle = new CarvedRectangle()
                 .setOutline(0)
@@ -48,14 +50,14 @@ public class InventoryItemElement<T extends AbstractItem & Inventoriable> extend
                 .addChild(amountText)
                 .setInteractive(false);
 
-        val name = item.getTexture();
         val image = new Image()
                 .setSize(new V3(64, 64))
                 .setPos(new V3(0, 8))
                 .setOriginAndAlign(Relative.TOP)
                 .setInteractive(false);
-        ImageUtil.setTexture(image, name);
+        ImageUtil.setTexture(image, item.getTexture());
 
+        setId(item.getName());
         setActive(false);
         setButtonColor(ButtonColor.GREY_62);
         setOriginAndAlign(Relative.TOP);
@@ -76,14 +78,11 @@ public class InventoryItemElement<T extends AbstractItem & Inventoriable> extend
                 ItemTooltip.update(item);
             }
         });
-        registerEvent(PreTickEvent.class, event -> {
-            val amount = item.getAmount();
-            if (amount == -1) {
-                setEnabled(false);
-            } else {
-                amountText.setValue(String.format("num(%s)", amount));
-            }
-        });
+    }
+
+    public void update(T item) {
+        this.item = item;
+        amountText.setValue(String.format("num(%s)", item.getAmount()));
     }
 
 }
