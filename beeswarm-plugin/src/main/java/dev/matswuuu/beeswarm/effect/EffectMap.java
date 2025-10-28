@@ -66,8 +66,10 @@ public class EffectMap {
         }
 
         var set = dirtyEffects.get(effectId);
-        set.remove(effectContainer.getId());
-        if (set.isEmpty()) dirtyEffects.remove(effectId);
+        if (set != null) {
+            set.remove(effectContainer.getId());
+            if (set.isEmpty()) dirtyEffects.remove(effectId);
+        }
     }
 
     @NotNull

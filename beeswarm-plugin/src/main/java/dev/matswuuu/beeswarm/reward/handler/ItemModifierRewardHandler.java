@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.reward.handler;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.item.modifier.ItemModifierService;
-import dev.matswuuu.beeswarm.reward.GivenReward;
+import dev.matswuuu.beeswarm.data.reward.GivenReward;
 import dev.matswuuu.beeswarm.data.reward.AbstractReward;
 import dev.matswuuu.beeswarm.data.reward.ItemModifierReward;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
@@ -46,8 +46,8 @@ public class ItemModifierRewardHandler implements RewardHandler<ItemModifierRewa
             var name = "%s-%s".formatted(reward.getName(), rarity.name().toLowerCase());
             var modifier = itemModifierService.createModifier(name);
 
-            playerService.addItem(gamePlayer, modifier, 1);
-            givenRewards.add(new GivenReward(modifier.getId(), 1));
+            var item = playerService.addItem(gamePlayer, modifier, 1);
+            givenRewards.add(new GivenReward(modifier.getId(), 1, item));
         }
         return givenRewards;
     }

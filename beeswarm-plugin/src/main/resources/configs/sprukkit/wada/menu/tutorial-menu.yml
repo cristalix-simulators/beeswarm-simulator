@@ -11,7 +11,7 @@ sprukkit:
                 - id: "pollen-and-honey"
                   title: "beeswarm.tutorial.pollen-and-honey.title"
                   pages:
-                    - image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/tutorial/core/flame.png"
+                    - image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/tutorial/core/pollen-and-honey.png"
                       subtitle: beeswarm.tutorial.pollen-and-honey.page.0.subtitle
                       text: >
                         $i18n(beeswarm.tutorial.pollen-and-honey.page.0.text)
@@ -147,13 +147,13 @@ sprukkit:
                 - id: "item-modifier"
                   title: "beeswarm.tutorial.item-modifier.title"
                   pages:
-                    - image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/tutorial/bee/bee.png"
+                    - image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/tutorial/item/item-modifier.png"
                       text: >
                         $i18n(beeswarm.tutorial.item-modifier.page.0.text)
-                    - image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/tutorial/bee/bee.png"
+                    - image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/tutorial/item/item-modifier.png"
                       text: >
                         $i18n(beeswarm.tutorial.item-modifier.page.1.text)
-                    - image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/tutorial/bee/bee.png"
+                    - image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/tutorial/item/item-modifier.png"
                       text: >
                         $i18n(beeswarm.tutorial.item-modifier.page.2.text)
             - sectionName: "beeswarm.tutorial.section.mob.name"

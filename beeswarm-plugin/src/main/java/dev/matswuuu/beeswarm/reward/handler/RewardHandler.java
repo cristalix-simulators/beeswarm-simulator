@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.reward.handler;
 
-import dev.matswuuu.beeswarm.reward.GivenReward;
+import dev.matswuuu.beeswarm.data.reward.GivenReward;
 import dev.matswuuu.beeswarm.data.reward.AbstractReward;
 import dev.matswuuu.beeswarm.user.data.User;
 import net.md_5.bungee.api.chat.BaseComponent;

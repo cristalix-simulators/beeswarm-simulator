@@ -45,7 +45,8 @@
         }
       },
       "modifier-lootbox": {
-        "localized-name": "Лутбокс модификаторов"
+        "localized-name": "Лутбокс модификаторов",
+        "description": "Кейс, из которого может выпасть любой модификатор указанной редкости и цвета"
       },
       "start-modifier": {
         "localized-name": "Начальный осколок"

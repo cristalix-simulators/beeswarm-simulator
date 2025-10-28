@@ -153,7 +153,7 @@ public class User extends GamePlayer implements Cooldownable, GuidePlayer {
     }
 
     public boolean isLimitReached(String key, int limit) {
-        return limitedItemsPurchased.getOrDefault(key, 0L) >= limit;
+        return limit != -1 && limitedItemsPurchased.getOrDefault(key, 0L) >= limit;
     }
 
 }

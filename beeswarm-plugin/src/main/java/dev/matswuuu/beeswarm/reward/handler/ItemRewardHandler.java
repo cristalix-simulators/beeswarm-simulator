@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.reward.handler;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.reward.GivenReward;
+import dev.matswuuu.beeswarm.data.reward.GivenReward;
 import dev.matswuuu.beeswarm.data.reward.RewardType;
 import dev.matswuuu.beeswarm.data.reward.AbstractReward;
 import dev.matswuuu.beeswarm.data.reward.Reward;
@@ -46,8 +46,8 @@ public class ItemRewardHandler implements RewardHandler<Reward> {
             var amount = (long) (reward.randomizeAmount() * rewardMultiplier);
             if (amount < 1) continue;
 
-            playerService.addItem(gamePlayer, itemName, amount);
-            givenRewards.add(new GivenReward(itemName, amount));
+            var item = playerService.addItem(gamePlayer, itemName, amount);
+            givenRewards.add(new GivenReward(itemName, amount, item));
         }
         return givenRewards;
     }

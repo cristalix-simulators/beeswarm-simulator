@@ -1,10 +1,15 @@
 package dev.matswuuu.beeswarm.reward;
 
+import com.google.common.collect.MapDifference;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.AnimatedGuiScreen;
+import dev.matswuuu.beeswarm.data.Currency;
+import dev.matswuuu.beeswarm.data.amulet.Amulet;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
-import dev.matswuuu.beeswarm.data.item.inventoriable.InventoryItem;
+import dev.matswuuu.beeswarm.data.reward.GivenReward;
+import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.item.ItemTooltip;
+import dev.matswuuu.beeswarm.util.Describable;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import lombok.val;
@@ -25,12 +30,11 @@ import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.scrollview.type.HorizontalScrollView;
 import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
+import org.checkerframework.framework.qual.Covariant;
 
-public class RewardScreen extends AnimatedGuiScreen<VerticalLayout> {
+public class RewardMenu extends AnimatedGuiScreen<VerticalLayout> {
 
-    public RewardScreen(String title,
-                        long honey,
-                        List<AbstractItem> items) {
+    public RewardMenu(String title, List<GivenReward> rewards) {
         val scroll = new HorizontalScrollView<>(HorizontalLayout.class);
         val scrollLayout = scroll.getLayout()
                 .setSpacing(14);
@@ -39,16 +43,9 @@ public class RewardScreen extends AnimatedGuiScreen<VerticalLayout> {
         scrollLayout.registerEvent(LayoutRescaleEvent.class, event ->
                 scroll.setSize(event.getElement().getSize()));
 
-        if (honey > 0) {
-            val honeyItem = new InventoryItem()
-                    .setName("honey")
-                    .setAmount(honey);
-            scroll.addChild(getItemElement(honeyItem));
-        }
-
-        for (val item : items) {
-            val itemElement = getItemElement(item);
-            scroll.addChild(itemElement);
+        for (val reward : rewards) {
+            val element = getRewardElement(reward);
+            scroll.addChild(element);
         }
 
         val titleText = new Text(title)
@@ -69,8 +66,17 @@ public class RewardScreen extends AnimatedGuiScreen<VerticalLayout> {
         addChild(rootElement, closeButton);
     }
 
-    private Button getItemElement(AbstractItem item) {
-        val amountText = NumberTextFormatter.newText(String.format("num(%s)", item.getAmount()))
+    private String getTexture(GivenReward reward) {
+        val data = reward.getData();
+        if (data instanceof AbstractItem) {
+            return ((AbstractItem) data).getTexture();
+        }
+
+        return reward.getName();
+    }
+
+    private Button getRewardElement(GivenReward reward) {
+        val amountText = NumberTextFormatter.newText(String.format("num(%s)", reward.getAmount()))
                 .setOriginAndAlign(Relative.CENTER);
 
         val textRectangle = new CarvedRectangle()
@@ -88,15 +94,25 @@ public class RewardScreen extends AnimatedGuiScreen<VerticalLayout> {
                 .setPos(new V3(0, 8))
                 .setOriginAndAlign(Relative.TOP)
                 .setInteractive(false);
-        ImageUtil.setTexture(image, item.getName());
+        ImageUtil.setTexture(image, getTexture(reward));
 
         val button = new Button()
                 .setButtonColor(ButtonColor.GREY_62)
                 .setSize(new V3(110, 118))
                 .addChild(image, textRectangle);
-        button.registerEvent(PreRenderEvent.class, event -> {
-            if (button.isHover()) ItemTooltip.update(item);
-        });
+
+        val data = reward.getData();
+        if (data instanceof Describable) {
+            val describable = (Describable) data;
+            button.registerEvent(PreRenderEvent.class, event -> {
+                val localizedName = describable.getLocalizedName();
+                val description = describable.getDescription();
+                val characteristics =  describable.getCharacteristics();
+                if (button.isHover()) {
+                    ItemTooltip._update(localizedName, characteristics, description);
+                }
+            });
+        }
 
         return button;
     }

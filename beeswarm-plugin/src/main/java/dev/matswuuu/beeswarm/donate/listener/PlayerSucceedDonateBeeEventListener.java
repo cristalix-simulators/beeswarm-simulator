@@ -31,6 +31,11 @@ public class PlayerSucceedDonateBeeEventListener
             purchasedDonateItems.add(eggName);
             playerService.addItem(gamePlayer, eggName, 1);
         }
+
+        switch (eggName) {
+            case "certain-egg-love" -> gamePlayer.getQuests().raiseCompletedQuestAmount("cupid");
+            case "certain-egg-easter" -> gamePlayer.getQuests().raiseCompletedQuestAmount("easter-bunny");
+        }
     }
 
 }

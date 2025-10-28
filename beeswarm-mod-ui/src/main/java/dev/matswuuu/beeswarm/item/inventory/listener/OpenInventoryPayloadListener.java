@@ -75,12 +75,8 @@ public class OpenInventoryPayloadListener implements PayloadListener<OpenInvento
             val description = I18n.of(I18N.BEESWARM_ELEMENT_TOOLTIP_AMULET_TIME_RECEIVED,
                     TimeUtil.getMoscowTime(amulet.getReceivedTime()));
 
-            val characteristics = amulet.getStats().values().stream()
-                    .map(Stat::getI18n)
-                    .collect(Collectors.toList());
-
             profileElement.updateSlot(
-                    key, localizedName, Collections.singletonList(characteristics), description, texture);
+                    key, localizedName, amulet.getCharacteristics(), description, texture);
         }
     }
 

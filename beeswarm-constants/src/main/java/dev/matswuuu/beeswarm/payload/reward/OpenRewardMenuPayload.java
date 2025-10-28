@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.payload.reward;
 
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
+import dev.matswuuu.beeswarm.data.reward.GivenReward;
 import lombok.Value;
 
 import java.util.List;
@@ -9,7 +10,6 @@ import java.util.List;
 public class OpenRewardMenuPayload {
 
     String title;
-    long honey;
-    List<AbstractItem> items;
+    List<GivenReward> rewards;
 
 }

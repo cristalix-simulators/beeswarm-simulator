@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.reward.handler;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.amulet.AmuletService;
-import dev.matswuuu.beeswarm.reward.GivenReward;
+import dev.matswuuu.beeswarm.data.reward.GivenReward;
 import dev.matswuuu.beeswarm.data.reward.RewardType;
 import dev.matswuuu.beeswarm.data.reward.AbstractReward;
 import dev.matswuuu.beeswarm.data.reward.Reward;
@@ -47,7 +47,7 @@ public class AmuletRewardHandler implements RewardHandler<Reward> {
             return List.of();
         } else {
             var amulet = amuletService.giveAmulet(gamePlayer, amulets);
-            return Set.of(new GivenReward(amulet.getName(), 1));
+            return Set.of(new GivenReward(amulet.getName(), 1, amulet));
         }
     }
 

@@ -43,7 +43,7 @@ public class UserCreateKitStartListener {
             }
         }
 
-        var modifier = itemModifierService.createModifier("start-modifier");
+        var modifier = itemModifierService.createModifier("start-modifier-common");
         user.getItems().put(modifier.getName(), modifier);
     }
 

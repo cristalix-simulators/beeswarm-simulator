@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.reward.listener;
 
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.payload.reward.OpenRewardMenuPayload;
-import dev.matswuuu.beeswarm.reward.RewardScreen;
+import dev.matswuuu.beeswarm.reward.RewardMenu;
 import dev.matswuuu.beeswarm.settings.Settings;
 import dev.matswuuu.beeswarm.settings.SettingsService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -34,9 +34,8 @@ public class OpenRewardMenuPayloadListener implements PayloadListener<OpenReward
         if (!settingsService.getBoolean(Settings.ENABLE_REWARD_SCREEN)) return;
 
         val title = payload.getTitle();
-        val honey = payload.getHoney();
-        val items = payload.getItems();
-        new RewardScreen(title, honey, items).open();
+        val rewards = payload.getRewards();
+        new RewardMenu(title, rewards).open();
     }
 
 }

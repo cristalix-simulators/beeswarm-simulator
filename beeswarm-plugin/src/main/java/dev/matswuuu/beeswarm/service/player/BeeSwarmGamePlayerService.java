@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.service.player;
 
+import dev.matswuuu.beeswarm.data.Currency;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.ItemService;
@@ -32,22 +33,25 @@ public class BeeSwarmGamePlayerService {
         statisticService.addStatistic(playerId, key.name(), value);
     }
 
-    public void addPollen(User user, double pollen) {
+    public Currency addPollen(User user, double pollen) {
         user.setPollen(user.getPollen() + pollen);
+        return new Currency(LeaderboardKey.HONEY.name(), pollen);
     }
 
-    public void addHoney(User user, double honey) {
+    public Currency addHoney(User user, double honey) {
         user.setHoney(user.getHoney() + honey);
 
         if (honey > 0) {
             new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
             addLeaderboardData(user, LeaderboardKey.TOTAL_HONEY, honey);
         }
+        return new Currency(LeaderboardKey.HONEY.name(), honey);
     }
 
-    public void addBattlePoints(User gamePlayer, double battlePoints) {
+    public Currency addBattlePoints(User gamePlayer, double battlePoints) {
         addLeaderboardData(gamePlayer, LeaderboardKey.BATTLE_POINTS, battlePoints);
         new UserCompleteTaskEvent(gamePlayer, QuestRequirement.ADD_BATTLEPOINT, battlePoints).callEvent();
+        return new Currency(LeaderboardKey.BATTLE_POINTS.name(), battlePoints);
     }
 
     public AbstractItem addItem(User user, AbstractItem item, long amount) {

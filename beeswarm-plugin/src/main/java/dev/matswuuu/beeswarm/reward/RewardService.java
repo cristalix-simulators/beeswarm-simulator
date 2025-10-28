@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.reward;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.data.reward.GivenReward;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.payload.reward.OpenPossibleRewardMenuPayload;
 import dev.matswuuu.beeswarm.payload.reward.OpenRewardMenuPayload;
@@ -65,18 +66,7 @@ public class RewardService {
         MessageUtil.sendSystem(player, builder.create());
 
         if (screenTitle != null) {
-            var honey = totalRewards.stream()
-                    .filter(reward -> reward.getName().equals("HONEY"))
-                    .map(GivenReward::getAmount)
-                    .findFirst()
-                    .orElse(0D);
-            var items = totalRewards.stream()
-                    .filter(reward -> itemService.itemExists(reward.getName()))
-                    .map(reward -> itemService.deserializeItem(reward.getName()).setAmount((long) reward.getAmount()))
-                    .filter(Objects::nonNull)
-                    .toList();
-
-            var payload = new OpenRewardMenuPayload(screenTitle, honey.longValue(), items);
+            var payload = new OpenRewardMenuPayload(screenTitle, totalRewards);
             messageService.send(player, MessageChannel.REWARD_MENU_OPEN,
                     payload, JsonMessageSerializer.class);
         }

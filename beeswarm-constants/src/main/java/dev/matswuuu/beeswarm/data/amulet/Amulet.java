@@ -5,18 +5,23 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.item.equipable.Equipable;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.data.stat.Stative;
+import dev.matswuuu.beeswarm.util.Describable;
 import dev.matswuuu.beeswarm.util.I18n;
 import dev.matswuuu.beeswarm.util.TimeUtil;
+import dev.matswuuu.beeswarm.util.TypableObject;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Builder(toBuilder = true)
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class Amulet implements Equipable, Stative {
+public class Amulet implements TypableObject, Describable, Equipable, Stative {
 
     public static final float STAT_MULTIPLIER = 1.15F;
 
@@ -26,6 +31,21 @@ public class Amulet implements Equipable, Stative {
     Long receivedTime;
     @Builder.Default
     Integer level = 1;
+
+    @Override
+    public Class<?> getObjectClass(String objectType) {
+        return Amulet.class;
+    }
+
+    @Override
+    public String getObjectType(Class<?> objectClass) {
+        return "amulet";
+    }
+
+    @Override
+    public String getClassifier() {
+        return "amulet";
+    }
 
     @Override
     public int getItemId() {
@@ -44,14 +64,24 @@ public class Amulet implements Equipable, Stative {
         return stats;
     }
 
+    @Override
     public String getLocalizedName() {
         val formatted = String.format(I18NPattern.AMULET_LEVEL_LOCALIZED_NAME, name);
         return I18n.of(formatted, level);
     }
 
+    @Override
     public String getDescription() {
         return I18n.of(I18N.BEESWARM_ELEMENT_TOOLTIP_AMULET_TIME_RECEIVED,
                 TimeUtil.getMoscowTime(getReceivedTime()));
+    }
+
+    @Override
+    public List<List<String>> getCharacteristics() {
+        val characteristics = getStats().values().stream()
+                .map(Stat::getI18n)
+                .collect(Collectors.toList());
+        return Collections.singletonList(characteristics);
     }
 
     public long getReceivedTime() {

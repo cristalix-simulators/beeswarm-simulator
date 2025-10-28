@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.reward.handler;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.reward.GivenReward;
+import dev.matswuuu.beeswarm.data.reward.GivenReward;
 import dev.matswuuu.beeswarm.data.reward.RewardType;
 import dev.matswuuu.beeswarm.data.reward.AbstractReward;
 import dev.matswuuu.beeswarm.data.reward.Reward;
@@ -48,8 +48,8 @@ public class BattlePointRewardHandler implements RewardHandler<Reward> {
             if (key != LeaderboardKey.BATTLE_POINTS) continue;
 
             var battlePoints = reward.randomizeAmount();
-            playerService.addBattlePoints(gamePlayer, battlePoints);
-            givenRewards.add(new GivenReward(rewardName, battlePoints));
+            var currency = playerService.addBattlePoints(gamePlayer, battlePoints);
+            givenRewards.add(new GivenReward(rewardName, battlePoints, currency));
         }
         return givenRewards;
     }

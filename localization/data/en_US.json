@@ -1,6 +1,9 @@
 {
   "beeswarm": {
     "data": {
+      "characteristics": {
+        "amount": "Количество §a%s"
+      },
       "HONEY": {
         "name": "Мед"
       },

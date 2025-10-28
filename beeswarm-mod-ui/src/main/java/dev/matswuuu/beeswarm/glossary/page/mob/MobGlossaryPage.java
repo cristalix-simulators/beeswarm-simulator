@@ -107,7 +107,7 @@ public class MobGlossaryPage extends AbstractGlossaryPage {
         for (val mobData : mobDataMap.values()) {
             val mobName = mobData.getName();
             val skull = SkullUtil.createSkullWithSkin(
-                    String.format("https://storage.c7x.dev/matswuuu/beeswarm/v4.0.0/textures/gui/glossary/mob/%s.png", mobData.getRelativeName()));
+                    String.format("https://storage.c7x.dev/matswuuu/beeswarm/v4.0.0/resources/textures/gui/glossary/mob/%s.png", mobData.getRelativeName()));
             val itemRender = new ItemRender(skull)
                     .setSize(new V3(106, 106))
                     .setOriginAndAlign(Relative.CENTER);
@@ -129,7 +129,7 @@ public class MobGlossaryPage extends AbstractGlossaryPage {
         getElementById(amuletName, Button.class).setActive(false);
 
         val skull = SkullUtil.createSkullWithSkin(
-                String.format("https://storage.c7x.dev/matswuuu/beeswarm/v4.0.0/textures/gui/glossary/mob/%s.png", mobData.getRelativeName()));
+                String.format("https://storage.c7x.dev/matswuuu/beeswarm/v4.0.0/resources/textures/gui/glossary/mob/%s.png", mobData.getRelativeName()));
         mobItemRender.setItem(skull);
         mobNameText.setValue(mobData.getLocalizedName());
 

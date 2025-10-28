@@ -219,7 +219,7 @@ beeswarm:
 
 
       stat-modifiers:
-        test-modifier:
+        test-modifier-common:
           name: test-modifier
           texture: test-modifier
           rarity: COMMON
@@ -235,7 +235,7 @@ beeswarm:
                 min: 0.01
                 max: 0.01
 
-        start-modifier:
+        start-modifier-common:
           name: start-modifier
           texture: start-modifier
           rarity: COMMON

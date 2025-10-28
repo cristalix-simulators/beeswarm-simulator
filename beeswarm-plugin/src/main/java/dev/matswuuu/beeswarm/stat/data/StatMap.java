@@ -38,10 +38,11 @@ public class StatMap {
         return get(key).getValue();
     }
 
-    public void putConstant(String key, float value) {
+    public Stat putConstant(String key, float value) {
         constant.merge(key, value, Float::sum);
         var stat = dirty.get(key);
         stat.sum(value);
+        return stat;
     }
 
     public Collection<Stat> values() {

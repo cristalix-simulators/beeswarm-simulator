@@ -18,6 +18,8 @@ import dev.matswuuu.beeswarm.data.item.usable.field.DiceItem;
 import dev.matswuuu.beeswarm.data.item.usable.field.Glitter;
 import dev.matswuuu.beeswarm.data.item.usable.lootbox.LootboxItem;
 import dev.matswuuu.beeswarm.data.item.usable.lootbox.ModifierLootboxItem;
+import dev.matswuuu.beeswarm.util.Describable;
+import dev.matswuuu.beeswarm.util.TypableObject;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.Accessors;
@@ -28,7 +30,7 @@ import java.util.*;
 @Accessors(chain = true)
 @Data
 @FieldDefaults(level = AccessLevel.PROTECTED)
-public abstract class AbstractItem {
+public abstract class AbstractItem implements TypableObject, Describable {
 
     public static final Map<String, Class<?>> TYPE_MAP = new HashMap<>();
 
@@ -72,12 +74,34 @@ public abstract class AbstractItem {
                 .getKey();
     }
 
+    @Override
+    public Class<?> getObjectClass(String objectType) {
+        return TYPE_MAP.getOrDefault(objectType, UndefinedItem.class);
+    }
+
+    @Override
+    public String getObjectType(Class<?> objectClass) {
+        return getType(objectClass);
+    }
+
+    @Override
+    public String getClassifier() {
+        return "item";
+    }
+
+    @Override
     public String getLocalizedName() {
         return localizedName == null ? String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, name) : localizedName;
     }
 
+    @Override
     public String getDescription() {
         return description == null ? String.format(I18NPattern.ITEM_DESCRIPTION_PATTERN, name) : description;
+    }
+
+    @Override
+    public List<List<String>> getCharacteristics() {
+        return characteristics;
     }
 
     public String getTexture() {

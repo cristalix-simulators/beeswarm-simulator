@@ -58,7 +58,7 @@ public class AbilityLayout extends CharacteristicLayout {
 
             val tooltip = TooltipData.builder()
                     .linesArray(description)
-                    .autoSkip(530)
+                    .autoSkip(300)
                     .build();
             setTooltip(tooltip);
             setSize(new V3(344, 48));

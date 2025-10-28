@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.reward.handler;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.data.stat.PercentageStat;
-import dev.matswuuu.beeswarm.reward.GivenReward;
+import dev.matswuuu.beeswarm.data.reward.GivenReward;
 import dev.matswuuu.beeswarm.data.reward.RewardType;
 import dev.matswuuu.beeswarm.data.reward.AbstractReward;
 import dev.matswuuu.beeswarm.data.reward.Reward;
@@ -48,9 +48,9 @@ public class StatRewardHandler implements RewardHandler<Reward> {
 
             var statName = reward.getName();
             var value = (float) reward.randomizeAmount();
-            statMap.putConstant(statName, value);
+            var stat = statMap.putConstant(statName, value);
 
-            givenRewards.add(new GivenReward(statName, value));
+            givenRewards.add(new GivenReward(statName, value, stat));
         }
         return givenRewards;
     }

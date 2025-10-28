@@ -5,7 +5,7 @@ sprukkit:
         - key: "blacksmith"
           pointLocation: "blacksmith"
           name: "beeswarm.npc.blacksmith.localized-name"
-#          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/blacksmith-npc.png"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/blacksmith.png"
           lookAtPlayer: true
           metadata:
             blacksmith: true

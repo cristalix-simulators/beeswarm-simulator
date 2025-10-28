@@ -11,7 +11,16 @@ public class GamePlayerEndQuestListener {
 
     @GenericEventHandler
     public void onUserEndQuest(UserEndQuestEvent event) {
-        new UserCompleteTaskEvent(event.getGamePlayer(), QuestRequirement.COMPLETE_QUEST, 1L).callEvent();
+        var gamePlayer = event.getGamePlayer();
+        var limitedItems = gamePlayer.getLimitedItemsPurchased();
+        var quest = event.getQuest();
+        var name = quest.getName();
+        switch (name) {
+            case "cupid" -> limitedItems.merge("certain-egg-love", 1L, Long::sum);
+            case "easter-bunny" -> limitedItems.merge("certain-egg-easter", 1L, Long::sum);
+        }
+
+        new UserCompleteTaskEvent(gamePlayer, QuestRequirement.COMPLETE_QUEST, 1L).callEvent();
     }
 
 }

@@ -1,16 +1,20 @@
 package dev.matswuuu.beeswarm.item;
 
 import com.google.gson.*;
+import dev.matswuuu.beeswarm.data.Currency;
+import dev.matswuuu.beeswarm.data.amulet.Amulet;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.item.UndefinedItem;
 import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
 import dev.matswuuu.beeswarm.data.item.modifier.ItemModifier;
 import dev.matswuuu.beeswarm.data.reward.AbstractReward;
 import dev.matswuuu.beeswarm.data.stat.Stat;
+import dev.matswuuu.beeswarm.util.TypableObject;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.JsonUtils;
 import lombok.val;
+import lombok.var;
 
 import java.time.Duration;
 
@@ -53,6 +57,26 @@ public class ItemService implements Manager {
             gsonBuilder.registerTypeAdapter(Duration.class, (JsonDeserializer<Duration>) (jsonElement, type, context) ->
                     Duration.parse(jsonElement.getAsString())
             )
+        );
+        JsonUtils.customize(gsonBuilder ->
+                gsonBuilder.registerTypeAdapter(TypableObject.class, (JsonDeserializer<TypableObject>) (jsonElement, type, context) -> {
+                    val obj = jsonElement.getAsJsonObject();
+                    val classifier = obj.get("classifier").getAsString();
+                    val objectType = obj.get("objectType").getAsString();
+
+                    switch (classifier) {
+                        case "item":
+                            return context.deserialize(jsonElement, AbstractItem.TYPE_MAP.get(objectType));
+                        case "amulet":
+                            return context.deserialize(jsonElement, Amulet.class);
+                        case "stat":
+                            return context.deserialize(jsonElement, Stat.TYPE_MAP.get(objectType));
+                        case "currency":
+                            return context.deserialize(jsonElement, Currency.class);
+                    }
+
+                    throw new IllegalStateException(String.format("Unknown classifier %s", classifier));
+                })
         );
         JsonUtils.customize(gsonBuilder ->
                 gsonBuilder.registerTypeAdapter(AbstractReward.class, (JsonDeserializer<AbstractReward>) (jsonElement, __, context) -> {

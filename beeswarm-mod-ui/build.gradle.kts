@@ -18,6 +18,13 @@ sprukkitManagement {
     type = SprukkitExtension.Type.MOD
 }
 
+sprukkit {
+    i18n.apply {
+        isDirectRegistration = true
+        localizationDir = File(rootProject.projectDir, "localization")
+    }
+}
+
 apply {
     plugin("dev.matswuuu.sprukkit.sprukkit-mod-codegen")
     plugin("io.freefair.lombok")

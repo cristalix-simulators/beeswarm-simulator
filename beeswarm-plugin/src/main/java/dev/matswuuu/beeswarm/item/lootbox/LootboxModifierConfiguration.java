@@ -54,7 +54,8 @@ public class LootboxModifierConfiguration {
                     json.addProperty("type", AbstractItem.getType(ModifierLootboxItem.class));
                     json.addProperty("name", name);
                     json.addProperty("texture", "%s-lootbox".formatted(lootboxRarity));
-                    json.addProperty("localized-name", "beeswarm.item.modifier-lootbox.localized-name");
+                    json.addProperty("localizedName", "beeswarm.item.modifier-lootbox.localized-name");
+                    json.addProperty("description", "beeswarm.item.modifier-lootbox.description");
                     json.addProperty("color", colorName);
                     json.addProperty("modifierRarity", lootboxRarity.toUpperCase());
                     json.add("rewards", rewards);
