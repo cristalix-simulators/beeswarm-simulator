@@ -21,18 +21,6 @@ beeswarm:
           max: 0.02
       upgradeItems:
         - stardust: 5
-        - stardust: 10
-          stinger: 1
-        - stardust: 20
-          stinger: 5
-          royal-jelly: 5
-        - stardust: 25
-          stinger: 7
-          royal-jelly: 10
-        - stardust: 30
-          stinger: 10
-          ant-pass: 1
-          royal-jelly: 15
 
     - name: silver-ant-amulet
       type: ANT
@@ -63,20 +51,8 @@ beeswarm:
           min: -0.01
           max: 0.04
       upgradeItems:
-        - stardust: 7
-        - stardust: 13
-          stinger: 3
-        - stardust: 24
-          stinger: 6
-          royal-jelly: 5
-        - stardust: 30
-          stinger: 10
-          ant-pass: 1
-          royal-jelly: 10
-        - stardust: 35
-          stinger: 20
-          ant-pass: 2
-          royal-jelly: 15
+        - stardust: 10
+          stinger: 1
 
     - name: gold-ant-amulet
       type: ANT
@@ -107,20 +83,9 @@ beeswarm:
           min: -0.02
           max: 0.05
       upgradeItems:
-        - stardust: 10
-        - stardust: 15
-          stinger: 4
-        - stardust: 25
-          stinger: 8
-          royal-jelly: 5
-        - stardust: 35
-          stinger: 8
-          ant-pass: 1
-          royal-jelly: 10
-        - stardust: 40
-          stinger: 13
-          ant-pass: 2
-          royal-jelly: 15
+        - stardust: 20
+          stinger: 3
+          royal-jelly: 1
 
     - name: diamond-ant-amulet
       type: ANT
@@ -154,20 +119,11 @@ beeswarm:
           min: -0.05
           max: 0.25
       upgradeItems:
-        - stardust: 8
-        - stardust: 16
-          stinger: 4
-        - stardust: 24
-          stinger: 9
-          royal-jelly: 5
-        - stardust: 37
-          stinger: 15
+        - stardust: 25
+          stinger: 5
           ant-pass: 1
-          royal-jelly: 10
-        - stardust: 54
-          stinger: 18
-          ant-pass: 3
-          royal-jelly: 15
+          royal-jelly: 2
+
 
     - name: emerald-ant-amulet
       type: ANT
@@ -204,17 +160,7 @@ beeswarm:
           min: -0.01
           max: 0.05
       upgradeItems:
-        - stardust: 10
-        - stardust: 20
-          stinger: 5
-        - stardust: 35
-          stinger: 10
-          royal-jelly: 5
-        - stardust: 55
-          stinger: 15
+        - stardust: 40
+          stinger: 8
           ant-pass: 1
-          royal-jelly: 10
-        - stardust: 75
-          stinger: 20
-          ant-pass: 3
-          royal-jelly: 15
+          royal-jelly: 3

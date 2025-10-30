@@ -80,7 +80,7 @@ public class AmuletService {
         return Amulet.builder()
                 .type(amuletDefinition.getType())
                 .name(amuletDefinition.getName())
-                .stats(totalBuffs)
+                .originalStats(totalBuffs)
                 .receivedTime(System.currentTimeMillis())
                 .build();
     }

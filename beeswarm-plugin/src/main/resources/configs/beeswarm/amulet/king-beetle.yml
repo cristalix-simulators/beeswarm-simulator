@@ -17,19 +17,7 @@ beeswarm:
           min: -0.1
           max: 0.3
       upgradeItems:
-        - stardust: 10
-        - stardust: 20
-          blueberry: 25
-          strawberry: 25
-        - stardust: 35
-          blueberry: 50
-          strawberry: 50
-          royal-jelly: 5
-        - stardust: 55
-          blue-extract: 2
-          red-extract: 2
-          royal-jelly: 10
-        - stardust: 75
-          blue-extract: 4
-          red-extract: 4
-          royal-jelly: 15
+        - stardust: 15
+          blueberry: 15
+          strawberry: 15
+          royal-jelly: 2

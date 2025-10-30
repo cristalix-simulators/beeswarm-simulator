@@ -53,7 +53,7 @@ public class UpgradeAmuletMenu extends AnimatedGuiScreen<AbstractElement<?>> {
                 .setSpacing(14)
                 .setColor(Palette.GREY_DARK_62)
                 .setPos(new V3(0, 48))
-                .setOrigin(Relative.TOP )
+                .setOrigin(Relative.TOP)
                 .setAlign(Relative.BOTTOM)
                 .setEnabled(amulets.size() > 1);
         for (var amulet : amulets) {

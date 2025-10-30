@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.data.amulet.Amulet;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.beeswarm.util.StatFormatter;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.AbstractElement;
 import gg.cristalix.enginex.element.Rectangle;
@@ -33,11 +34,6 @@ public class StatsMask extends Mask {
         addChild(layout);
     }
 
-    public StatsMask(Collection<? extends Stat> stats, boolean maxLevel) {
-        this();
-        setStats(stats, maxLevel);
-    }
-
     public StatsMask(Map<String, Stat> stats, boolean maxLevel) {
         this();
         setStats(stats, maxLevel);
@@ -46,7 +42,7 @@ public class StatsMask extends Mask {
     private static Rectangle getRectangle(Stat stat, int index, boolean maxLevel) {
         val value = stat.getValue();
         val leftText = new Text(stat.getLocalizedName())
-                .setAutoSkip(300)
+                .setAutoSkip(280)
                 .setPos(new V3(10, 0))
                 .setOriginAndAlign(Relative.LEFT);
 

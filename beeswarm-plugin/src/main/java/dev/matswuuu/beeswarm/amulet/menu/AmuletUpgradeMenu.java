@@ -53,7 +53,7 @@ public class AmuletUpgradeMenu {
         // Уровень изначально 1, так что нет надобности + 1
         var nextLevel = amulet.getLevel();
         var list = amuletDefinition.getUpgradeItems();
-        var upgradeItems = nextLevel == list.size() ? Map.<String, Long>of() : list.get(nextLevel);
+        var upgradeItems = nextLevel >= list.size() ? list.getLast() : list.get(nextLevel);
 
         var amulets = gamePlayer.getAmulets().values();
         var items = gamePlayer.getItems();
@@ -72,10 +72,9 @@ public class AmuletUpgradeMenu {
         var amuletName = amulet.getName();
         var amuletLevel = amulet.getLevel();
         var amuletDefinition = amuletService.getAmuletDefinition(amuletName);
-        var itemsList = amuletDefinition.getUpgradeItems();
-        if (amuletLevel >= itemsList.size()) return null;
 
-        var upgradeItems = amuletDefinition.getUpgradeItems().get(amuletLevel);
+        var list = amuletDefinition.getUpgradeItems();
+        var upgradeItems = amuletLevel >= list.size() ? list.getLast() : list.get(amuletLevel);
         var gamePlayerItems = gamePlayer.getItems();
 
         for (var e : upgradeItems.entrySet()) {
@@ -89,7 +88,7 @@ public class AmuletUpgradeMenu {
         playerService.addItems(gamePlayer, upgradeItems, -1);
 
         var newAmulet = amulet.toBuilder()
-                .stats(new HashMap<>(amulet.getOriginalStats()))
+                .originalStats(new HashMap<>(amulet.getOriginalStats()))
                 .level(amuletLevel + 1)
                 .build();
 

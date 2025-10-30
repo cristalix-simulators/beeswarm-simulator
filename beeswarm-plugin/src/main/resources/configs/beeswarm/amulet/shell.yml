@@ -30,19 +30,6 @@ beeswarm:
           max: 0.01
       upgradeItems:
         - stardust: 5
-        - stardust: 10
-          gumdrops: 5
-        - stardust: 20
-          gumdrops: 10
-          royal-jelly: 5
-        - stardust: 25
-          gumdrops: 15
-          slime: 1
-          royal-jelly: 10
-        - stardust: 30
-          gumdrops: 20
-          slime: 2
-          royal-jelly: 15
 
     - name: silver-shell-amulet
       type: SHELL
@@ -73,20 +60,8 @@ beeswarm:
           min: -0.03
           max: 0.06
       upgradeItems:
-        - stardust: 7
-        - stardust: 13
-          gumdrops: 7
-        - stardust: 24
-          gumdrops: 12
-          royal-jelly: 5
-        - stardust: 30
-          gumdrops: 17
-          slime: 1
-          royal-jelly: 10
-        - stardust: 35
-          gumdrops: 22
-          slime: 2
-          royal-jelly: 15
+        - stardust: 10
+          gumdrops: 1
 
     - name: gold-shell-amulet
       type: SHELL
@@ -117,20 +92,9 @@ beeswarm:
           min: -0.06
           max: 0.1
       upgradeItems:
-        - stardust: 10
-        - stardust: 15
-          gumdrops: 9
-        - stardust: 25
-          gumdrops: 14
-          royal-jelly: 5
-        - stardust: 35
-          gumdrops: 19
-          slime: 1
-          royal-jelly: 10
-        - stardust: 40
-          gumdrops: 24
-          slime: 3
-          royal-jelly: 15
+        - stardust: 13
+          gumdrops: 3
+          royal-jelly: 1
 
     - name: diamond-shell-amulet
       type: SHELL
@@ -171,10 +135,10 @@ beeswarm:
           gumdrops: 21
           slime: 2
           royal-jelly: 10
-        - stardust: 54
-          gumdrops: 25
+        - stardust: 20
+          gumdrops: 10
           slime: 4
-          royal-jelly: 15
+          royal-jelly: 2
 
 
     - name: emerald-shell-amulet
@@ -206,17 +170,7 @@ beeswarm:
           min: -0.16
           max: 0.2
       upgradeItems:
-        - stardust: 10
-        - stardust: 20
-          gumdrops: 15
-        - stardust: 35
+        - stardust: 25
           gumdrops: 20
-          royal-jelly: 5
-        - stardust: 55
-          gumdrops: 25
-          slime: 3
-          royal-jelly: 10
-        - stardust: 75
-          gumdrops: 30
           slime: 5
-          royal-jelly: 15
+          royal-jelly: 5

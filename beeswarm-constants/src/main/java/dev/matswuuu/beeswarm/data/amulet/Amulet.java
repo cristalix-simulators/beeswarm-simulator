@@ -23,11 +23,11 @@ import java.util.stream.Collectors;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class Amulet implements TypableObject, Describable, Equipable, Stative {
 
-    public static final float STAT_MULTIPLIER = 1.15F;
+    public static final float STAT_MULTIPLIER = 1.02F;
 
     String type;
     String name;
-    Map<String, Stat> stats;
+    Map<String, Stat> originalStats;
     Long receivedTime;
     @Builder.Default
     Integer level = 1;
@@ -54,14 +54,10 @@ public class Amulet implements TypableObject, Describable, Equipable, Stative {
 
     @Override
     public Map<String, Stat> getStats() {
-        val upgradedStats = new HashMap<>(stats);
+        val upgradedStats = new HashMap<>(originalStats);
         val multiplier = Math.max(1, Math.pow(STAT_MULTIPLIER, level - 1));
         upgradedStats.replaceAll((key, stat) -> stat.copy().setValue((float) (stat.getValue() * multiplier)));
         return upgradedStats;
-    }
-
-    public Map<String, Stat> getOriginalStats() {
-        return stats;
     }
 
     @Override

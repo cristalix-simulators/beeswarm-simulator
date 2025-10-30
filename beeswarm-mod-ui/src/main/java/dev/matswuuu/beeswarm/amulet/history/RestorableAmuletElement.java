@@ -43,8 +43,8 @@ public class RestorableAmuletElement extends VerticalLayout {
         if (discount <= 0) {
             restoreButton.setText(price + " \uE03B");
         } else {
-            val finalPrice = price - price * discount / 100;
-            val text = String.format("§7§m%s§r %s\uE03B", price, finalPrice);
+            val finalPrice = price - price * discount;
+            val text = String.format("§7§m%s§r %s\uE03B", price, (int) finalPrice);
             restoreButton.setText(text);
         }
 

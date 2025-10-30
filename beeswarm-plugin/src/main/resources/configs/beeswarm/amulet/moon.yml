@@ -24,16 +24,5 @@ beeswarm:
           max: 0.05
       upgradeItems:
         - stardust: 10
-        - stardust: 20
           moon-charm: 5
-        - stardust: 35
-          moon-charm: 10
-          royal-jelly: 5
-        - stardust: 55
-          moon-charm: 15
-          royal-jelly: 10
-          glitter: 1
-        - stardust: 75
-          moon-charm: 20
-          royal-jelly: 15
-          glitter: 3
+          royal-jelly: 1
