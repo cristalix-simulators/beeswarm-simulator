@@ -10,23 +10,23 @@ import java.util.Collection;
 
 public abstract class StatBoosterHandler implements BoosterHandler {
 
-    private void changeStats(Player player, Booster booster, int multiplier) {
-        var user = GamePlayerUtil.getGamePlayer(player);
-        var percent = booster.getValue();
-        StatUtil.merge(user, booster.getBuff(), percent * multiplier);
-    }
-
     @Override
     public void applyBooster(Collection<Player> players, Booster booster) {
-        for (var playerId : players) {
-            changeStats(playerId, booster, 1);
+        var statName = booster.getBuff();
+        var multiplier = booster.getValue();
+        for (var player : players) {
+            var gamePlayer = GamePlayerUtil.getGamePlayer(player);
+            gamePlayer.getStatMap().get(statName).addMultiplier(multiplier);
         }
     }
 
     @Override
     public void removeBooster(Collection<Player> players, Booster booster) {
-        for (var playerId : players) {
-            changeStats(playerId, booster, -1);
+        var statName = booster.getBuff();
+        var multiplier = booster.getValue();
+        for (var player : players) {
+            var gamePlayer = GamePlayerUtil.getGamePlayer(player);
+            gamePlayer.getStatMap().get(statName).removeMultiplier(multiplier);
         }
     }
 

@@ -28,6 +28,7 @@ public abstract class Stat implements TypableObject, Describable {
 
     String name;
     float value;
+    List<Float> multipliers = new ArrayList<>();
 
     public Stat(String name, float value) {
         this.name = name;
@@ -67,14 +68,6 @@ public abstract class Stat implements TypableObject, Describable {
         return "stat";
     }
 
-    protected String getColor(String positiveColor, String negativeColor) {
-        return StatFormatter.getColor(value, positiveColor, negativeColor);
-    }
-
-    public void sum(float value) {
-        this.value += value;
-    }
-
     @Override
     public String getLocalizedName() {
         return String.format(I18NPattern.STAT_LOCALIZED_NAME_PATTERN, name.toLowerCase());
@@ -84,6 +77,32 @@ public abstract class Stat implements TypableObject, Describable {
     public List<List<String>> getCharacteristics() {
         val v = I18n.of(I18N.BEESWARM_STAT_VALUE, getFormattedNumber(value));
         return Collections.singletonList(Collections.singletonList(v));
+    }
+
+    public float getValue() {
+        if (multipliers.isEmpty()) return value;
+
+        var v = value;
+        for (val multiplier : multipliers) {
+            v += v * multiplier;
+        }
+        return v;
+    }
+
+    public void sum(float value) {
+        this.value += value;
+    }
+
+    public void addMultiplier(float multiplier) {
+        this.multipliers.add(multiplier);
+    }
+
+    public void removeMultiplier(float multiplier) {
+        this.multipliers.remove(multiplier);
+    }
+
+    protected String getColor(String positiveColor, String negativeColor) {
+        return StatFormatter.getColor(value, positiveColor, negativeColor);
     }
 
     public String i18nOf(boolean active, Object... args) {

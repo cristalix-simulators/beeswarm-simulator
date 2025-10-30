@@ -32,14 +32,21 @@ public class ProgressiveStat extends PercentageStat {
     public void sum(float value) {
         if (value < 0) numbers.remove(Math.abs(value));
         else numbers.add(value);
-        numbers.sort(Float::compare);
 
-        var total = 0F;
-        for (var i = 0; i < numbers.size(); i++) {
-            total += numbers.get(i) / (i + MULTIPLIER);
+        var max = 1F;
+        for (val e : numbers) {
+            max *= (1 - e);
         }
+        this.value = 1 - max;
 
-        this.value = total;
+//        numbers.sort(Float::compare);
+//
+//        var total = 0F;
+//        for (var i = 0; i < numbers.size(); i++) {
+//            total += numbers.get(i) / (i + MULTIPLIER);
+//        }
+//
+//        this.value = total;
     }
 
 }

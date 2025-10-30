@@ -84,9 +84,8 @@ sprukkit:
       - key: "board-playtime"
         title: "beeswarm.board.playtime.title"
         location: "lb-playtime"
-        limit: 10
+        limit: 100
         updatePeriod: "pt10m"
-        dataPeriod: "p1d"
         columns:
           - name: "beeswarm.board.player"
             size: 35

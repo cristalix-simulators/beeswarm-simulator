@@ -52,7 +52,7 @@ public class GlobalStatBoosterHandler extends StatBoosterHandler {
         return tabService.getDefaultTabView().getFormattedComponent(buyer).thenApply(baseComponent -> {
             var wadaBooster = gg.cristalix.wada.component.booster.data.Booster.builder()
                     .emoji(booster.getEmoji())
-                    .title((int) (booster.getValue() * 100) + "%")
+                    .title("x" +(int) (booster.getValue() * 100) + "%")
                     .description(booster.getDescription())
                     .startTimestamp(booster.getStartTime())
                     .endTimestamp(booster.getEndTime())
