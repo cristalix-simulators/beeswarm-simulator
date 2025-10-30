@@ -25,7 +25,8 @@ public class OpenItemModificationMenuPayloadListener
     public void onMessageReceived(OpenItemModificationMenuPayload payload) {
         val modifiableItem = payload.getModifiableItem();
         val modifiers = payload.getItemModifiers();
-        new ItemModificationMenu(modifiableItem, modifiers).open();
+        val donateSlot = payload.isDonateSlot();
+        new ItemModificationMenu(modifiableItem, modifiers, donateSlot).open();
     }
 
 }

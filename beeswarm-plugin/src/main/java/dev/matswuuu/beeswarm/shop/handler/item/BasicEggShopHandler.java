@@ -8,17 +8,26 @@ import dev.matswuuu.beeswarm.shop.ShopItemService;
 import dev.matswuuu.beeswarm.shop.configuration.Shop;
 import dev.matswuuu.beeswarm.shop.configuration.vending.BasicEggVendingShop;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.guide.GuideService;
 import dev.matswuuu.sprukkit.message.MessageService;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 
 @Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BasicEggShopHandler extends ItemSingleShopHandler<BasicEggVendingShop> {
+
+    GuideService guideService;
 
     public BasicEggShopHandler(DescriptionService descriptionService,
                                MessageService messageService,
                                ItemService itemService,
-                               ShopItemService shopItemService) {
+                               ShopItemService shopItemService,
+                               GuideService guideService) {
         super(descriptionService, messageService, itemService, shopItemService);
+        this.guideService = guideService;
     }
 
     private long getPrice(User gamePlayer) {
@@ -58,6 +67,7 @@ public class BasicEggShopHandler extends ItemSingleShopHandler<BasicEggVendingSh
     public void buy(User gamePlayer, BasicEggVendingShop shop, ShopProduct product, long amount) {
         if (shopItemService.buy(gamePlayer, product, amount)) {
             gamePlayer.getLimitedItemsPurchased().merge(ItemName.BASIC_EGG, 1L, Long::sum);
+            guideService.completeRequirement(gamePlayer, "buy-egg", 1);
         }
     }
 }

@@ -23,10 +23,13 @@ public class PlayerSucceedDonatePerkEventListener
         var itemProperties = event.getItemProperties();
         if (itemProperties.getCategory() != TransactionCategory.GAME_ITEM) return;
 
+        var gamePlayer = GamePlayerUtil.getGamePlayer(event.getPlayer());
         var itemKey = event.getItemKey();
+
         if (perkService.getPerkProperties(itemKey) != null) {
-            var gamePlayer = GamePlayerUtil.getGamePlayer(event.getPlayer());
             perkService.addPerk(gamePlayer, itemKey);
+        } else if (itemKey.equals("modifier-slot")) {
+            gamePlayer.getPurchasedDonateItems().add("modifier-slot");
         }
     }
 

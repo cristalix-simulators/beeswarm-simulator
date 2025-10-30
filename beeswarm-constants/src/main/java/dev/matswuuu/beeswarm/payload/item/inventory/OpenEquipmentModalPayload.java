@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.payload.inventory;
+package dev.matswuuu.beeswarm.payload.item.inventory;
 
 import dev.matswuuu.beeswarm.data.item.equipable.EquipmentKey;
 import lombok.Value;

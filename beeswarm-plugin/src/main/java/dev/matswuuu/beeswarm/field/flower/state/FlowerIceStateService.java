@@ -17,15 +17,15 @@ import org.springframework.stereotype.Service;
 public class FlowerIceStateService implements FlowerStateHandler<IceStateData> {
 
     public void freeze(FlowerBlock flowerBlock, long millis) {
-        var removeTime = System.currentTimeMillis() + millis;
-        var state = flowerBlock.<IceStateData>getState(FlowerStateKey.ICE);
-        if (state == null) {
-            state = new IceStateData(removeTime);
-        }
-        state.setRemoveTime(removeTime);
-
-        flowerBlock.setState(state);
-        flowerBlock.setUnderBlockState(state.getMaterial(), (byte) 0);
+//        var removeTime = System.currentTimeMillis() + millis;
+//        var state = flowerBlock.<IceStateData>getState(FlowerStateKey.ICE);
+//        if (state == null) {
+//            state = new IceStateData(removeTime);
+//        }
+//        state.setRemoveTime(removeTime);
+//
+//        flowerBlock.setState(state);
+//        flowerBlock.setUnderBlockState(state.getMaterial(), (byte) 0);
     }
 
     @Override

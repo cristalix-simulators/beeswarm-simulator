@@ -1,9 +1,10 @@
-package dev.matswuuu.beeswarm.data.entity.bee;
+package dev.matswuuu.beeswarm.data.rare;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 
-public enum BeeRarity {
+public enum Rarity {
     COMMON,
+    UNCOMMON,
     RARE,
     EPIC,
     LEGENDARY,

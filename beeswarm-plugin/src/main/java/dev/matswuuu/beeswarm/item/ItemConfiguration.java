@@ -4,8 +4,12 @@ import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.item.special.jellybeans.JellyBeans;
 import dev.matswuuu.beeswarm.item.sprinkler.ServerSprinkler;
 import dev.matswuuu.sprukkit.commons.PropertiesReader;
+import lombok.AccessLevel;
+import lombok.Data;
 import lombok.SneakyThrows;
+import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -17,8 +21,14 @@ import java.util.Map;
 import java.util.Set;
 
 @Slf4j
+@ConfigurationProperties("beeswarm.item")
 @Configuration
+@Data
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class ItemConfiguration {
+
+    // Key - ID in AbstractItem.TYPE_MAP
+    Map<String, Long> limit;
 
     static {
         TYPE_MAP.put("jelly-beans", JellyBeans.class);

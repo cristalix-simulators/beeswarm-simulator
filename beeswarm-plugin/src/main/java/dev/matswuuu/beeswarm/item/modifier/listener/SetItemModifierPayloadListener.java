@@ -22,7 +22,8 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class SetItemModifierPayloadListener implements PayloadListener<SetItemModifierPayload> {
 
-    private static final int MAX_SLOT = 5;
+    private static final int MAX_SLOT = 7 - 1;
+    private static final int DONATE_SLOT = 6;
 
     ItemModifierService itemModifierService;
 
@@ -45,6 +46,11 @@ public class SetItemModifierPayloadListener implements PayloadListener<SetItemMo
 
         if (slotIndex > MAX_SLOT) {
             log.error("VIOLATION. Slot is out of range for player {}", gamePlayer.getId());
+            return;
+        }
+
+        if (slotIndex == DONATE_SLOT && !gamePlayer.getPurchasedDonateItems().contains("modifier-slot")) {
+            log.error("VIOLATION. {} didn't buy additional modifier slot", gamePlayer.getId());
             return;
         }
 

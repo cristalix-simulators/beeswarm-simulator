@@ -15,9 +15,9 @@ import org.springframework.stereotype.Service;
 public class FlowerWaterStateService implements FlowerStateHandler<WaterStateData> {
 
     public void water(FlowerBlock flowerBlock, long millis) {
-        var state = new WaterStateData(System.currentTimeMillis() + millis);
-        flowerBlock.setState(state);
-        flowerBlock.setUnderBlockState(WaterStateData.MATERIAL, WaterStateData.DATA);
+//        var state = new WaterStateData(System.currentTimeMillis() + millis);
+//        flowerBlock.setState(state);
+//        flowerBlock.setUnderBlockState(WaterStateData.MATERIAL, WaterStateData.DATA);
     }
 
     @Override

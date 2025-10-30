@@ -15,11 +15,16 @@ public class MessageChannel {
 
     public final String OVERLAY_TOP_BAR_UPDATE = "bss:update_overlay";
 
+    public final String USE_ITEMS = "bss:use-items";
+
+    // Inventory
     public final String INVENTORY_OPEN = "bss:inv-open";
     public final String INVENTORY_UPDATE_ITEM = "bss:inv-upd-item";
     public final String EQUIPMENT_MODAL_OPEN = "bss:open-equipment";
     public final String RESPONSE_EQUIPMENT_MODAL = "bss:r-open-equipment";
     public final String CHANGE_EQUIPMENT = "bss:change-equipment";
+
+    // Modification menu
     public final String OPEN_ITEM_MODIFICATION_SELECTION_MENU = "bss:o-i-m-s-m";
     public final String REQUEST_OPEN_ITEM_MODIFICATION_MENU = "bss:r-o-i-m-m";
     public final String OPEN_ITEM_MODIFICATION_MENU = "bss:o-i-m-m";
@@ -27,6 +32,10 @@ public class MessageChannel {
     public final String ITEM_GUMDROP_SPAWN = "bss:gumdrop-spawn";
     public final String PLACE_SPRINKLER = "bss:add_sprinkler";
     public final String DESTROY_SPRINKLER = "bss:remove_sprinkler";
+
+    // Modifier change menu
+    public final String OPEN_MODIFIER_CHANGE_MENU = "bss:o-m-ch-m";
+    public final String CHANGE_MODIFIERS = "bss:change-mdfrs";
 
     public final String CHANGE_WORLD = "bss:change_world";
     public final String WORLD_MENU_OPEN = "bss:open-world-screen";

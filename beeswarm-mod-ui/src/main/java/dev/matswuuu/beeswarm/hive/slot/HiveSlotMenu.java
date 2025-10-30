@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.entity.bee.BeeData;
-import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
+import dev.matswuuu.beeswarm.data.rare.Rarity;
 import dev.matswuuu.beeswarm.data.entity.bee.BeeTypeData;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.item.inventoriable.Inventoriable;
@@ -65,8 +65,8 @@ import java.util.function.Supplier;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class HiveSlotMenu extends GuiScreenResize<HorizontalLayout> implements TutorialMenu {
 
-    private static final Map<BeeRarity, Integer> PARTICLE_MAP = new EnumMap<>(BeeRarity.class);
-    private static final Map<BeeRarity, Color[]> COLOR_MAP = new EnumMap<>(BeeRarity.class);
+    private static final Map<Rarity, Integer> PARTICLE_MAP = new EnumMap<>(Rarity.class);
+    private static final Map<Rarity, Color[]> COLOR_MAP = new EnumMap<>(Rarity.class);
 
     private static final ItemStack EMPTY_SLOT = ItemBuilder.builder(Items.CLAY_BALL)
             .tagInfo("beeswarm", "basic-hive-slot")
@@ -89,21 +89,21 @@ public class HiveSlotMenu extends GuiScreenResize<HorizontalLayout> implements T
     double animationStep;
 
     static {
-        PARTICLE_MAP.put(BeeRarity.COMMON, 30);
-        PARTICLE_MAP.put(BeeRarity.RARE, 35);
-        PARTICLE_MAP.put(BeeRarity.EPIC, 40);
-        PARTICLE_MAP.put(BeeRarity.LEGENDARY, 50);
-        PARTICLE_MAP.put(BeeRarity.MYTHIC, 60);
-        PARTICLE_MAP.put(BeeRarity.EVENT, 70);
-        PARTICLE_MAP.put(BeeRarity.SECRET, 80);
+        PARTICLE_MAP.put(Rarity.COMMON, 30);
+        PARTICLE_MAP.put(Rarity.RARE, 35);
+        PARTICLE_MAP.put(Rarity.EPIC, 40);
+        PARTICLE_MAP.put(Rarity.LEGENDARY, 50);
+        PARTICLE_MAP.put(Rarity.MYTHIC, 60);
+        PARTICLE_MAP.put(Rarity.EVENT, 70);
+        PARTICLE_MAP.put(Rarity.SECRET, 80);
 
-        COLOR_MAP.put(BeeRarity.COMMON, new Color[]{Palette.GREY, Palette.BLACK});
-        COLOR_MAP.put(BeeRarity.RARE, new Color[]{Palette.GREY_LIGHT, Palette.GREY, Palette.GREY_MIDDLE, Palette.GREY_DARK});
-        COLOR_MAP.put(BeeRarity.EPIC, new Color[]{Palette.YELLOW_LIGHT, Palette.YELLOW, Palette.YELLOW_MIDDLE, Palette.YELLOW_DARK});
-        COLOR_MAP.put(BeeRarity.LEGENDARY, new Color[]{Palette.CYAN_LIGHT, Palette.CYAN, Palette.CYAN_MIDDLE, Palette.CYAN_DARK});
-        COLOR_MAP.put(BeeRarity.MYTHIC, new Color[]{Palette.PURPLE_LIGHT, Palette.PURPLE, Palette.PURPLE_MIDDLE, Palette.PURPLE_DARK});
-        COLOR_MAP.put(BeeRarity.EVENT, new Color[]{Palette.GREEN_LIGHT, Palette.GREEN, Palette.GREEN_MIDDLE, Palette.GREEN_DARK});
-        COLOR_MAP.put(BeeRarity.SECRET, new Color[]{Palette.BLUE_LIGHT, Palette.BLUE, Palette.BLUE_MIDDLE, Palette.BLUE_DARK});
+        COLOR_MAP.put(Rarity.COMMON, new Color[]{Palette.GREY, Palette.BLACK});
+        COLOR_MAP.put(Rarity.RARE, new Color[]{Palette.GREY_LIGHT, Palette.GREY, Palette.GREY_MIDDLE, Palette.GREY_DARK});
+        COLOR_MAP.put(Rarity.EPIC, new Color[]{Palette.YELLOW_LIGHT, Palette.YELLOW, Palette.YELLOW_MIDDLE, Palette.YELLOW_DARK});
+        COLOR_MAP.put(Rarity.LEGENDARY, new Color[]{Palette.CYAN_LIGHT, Palette.CYAN, Palette.CYAN_MIDDLE, Palette.CYAN_DARK});
+        COLOR_MAP.put(Rarity.MYTHIC, new Color[]{Palette.PURPLE_LIGHT, Palette.PURPLE, Palette.PURPLE_MIDDLE, Palette.PURPLE_DARK});
+        COLOR_MAP.put(Rarity.EVENT, new Color[]{Palette.GREEN_LIGHT, Palette.GREEN, Palette.GREEN_MIDDLE, Palette.GREEN_DARK});
+        COLOR_MAP.put(Rarity.SECRET, new Color[]{Palette.BLUE_LIGHT, Palette.BLUE, Palette.BLUE_MIDDLE, Palette.BLUE_DARK});
     }
 
     public HiveSlotMenu() {
@@ -119,12 +119,12 @@ public class HiveSlotMenu extends GuiScreenResize<HorizontalLayout> implements T
         init();
     }
 
-    private static int getParticles(BeeRarity beeRarity) {
-        return PARTICLE_MAP.getOrDefault(beeRarity, 25);
+    private static int getParticles(Rarity rarity) {
+        return PARTICLE_MAP.getOrDefault(rarity, 25);
     }
 
-    private static Color[] getColors(BeeRarity beeRarity) {
-        return COLOR_MAP.getOrDefault(beeRarity,
+    private static Color[] getColors(Rarity rarity) {
+        return COLOR_MAP.getOrDefault(rarity,
                 new Color[]{Palette.PURPLE_LIGHT, Palette.PURPLE, Palette.PURPLE_MIDDLE, Palette.PURPLE_DARK});
     }
 

@@ -6,7 +6,7 @@ import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.bee.configuration.BeeConfiguration;
 import dev.matswuuu.beeswarm.bee.configuration.BeeType;
 import dev.matswuuu.beeswarm.bee.data.Bee;
-import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
+import dev.matswuuu.beeswarm.data.rare.Rarity;
 import dev.matswuuu.beeswarm.hive.slot.HiveSlotService;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbilityService;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
@@ -55,7 +55,7 @@ public class BeeService {
             var oldBee = userBees.get(index);
             if (oldBee != null) {
                 var oldRarity = oldBee.getBeeType().getRarity();
-                if (oldRarity == BeeRarity.EVENT || oldRarity == BeeRarity.SECRET) {
+                if (oldRarity == Rarity.EVENT || oldRarity == Rarity.SECRET) {
                     var eggName = I18NPattern.CERTAIN_EGG_NAME_PATTERN.formatted(oldBee.getBeeType().getName());
                     userRepository.changeItemAmount(user, eggName, 1);
                 }
@@ -157,7 +157,7 @@ public class BeeService {
         hiveSlotService.updateSlot(gamePlayer, bee);
     }
 
-    public boolean canBeGiftedWithTreat(BeeRarity rarity) {
+    public boolean canBeGiftedWithTreat(Rarity rarity) {
         return beeConfiguration.getTreatGiftable().contains(rarity);
     }
 

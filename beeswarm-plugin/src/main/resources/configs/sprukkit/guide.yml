@@ -44,12 +44,12 @@ sprukkit:
           dialog:
             texts:
               - beeswarm.guide.pollen-and-honey.dialog.0
-              - beeswarm.guide.pollen-and-honey.dialog.0
-              - beeswarm.guide.pollen-and-honey.dialog.0
+              - beeswarm.guide.pollen-and-honey.dialog.1
+              - beeswarm.guide.pollen-and-honey.dialog.2
           requirements:
             collect-pollen:
               type: number
-              description: beeswarm.guide.pollen-and-honey.requirement.collect-honey
+              description: beeswarm.guide.pollen-and-honey.requirement.collect-pollen
               value: 100
         bee-conversion:
           npcKey: guide-npc-conv
@@ -73,7 +73,7 @@ sprukkit:
           requirements:
             buy-item:
               type: boolean
-              description: beeswarm.guide.shop.requirement.convert-honey
+              description: beeswarm.guide.shop.requirement.buy-item
         egg:
           npcKey: guide-npc-egg
           tutorialId: 1
@@ -118,22 +118,16 @@ sprukkit:
               description: beeswarm.guide.quest.requirement.complete-quest
         world:
           tutorialId: world
-          dialog:
-            texts:
-              - beeswarm.guide.enemy-mob.dialog.0
           requirements:
             teleport-to-world:
               type: boolean
-              description: convert honey
+              description: beeswarm.guide.world.requirement.teleport-to-world
         badge:
           tutorialId: badge
-          dialog:
-            texts:
-              - beeswarm.guide.enemy-mob.dialog.0
           requirements:
             complete-badge:
               type: boolean
-              description: convert honey
+              description: beeswarm.guide.badge.requirement.complete-badge
         last:
           dialog:
             texts:

@@ -28,7 +28,9 @@ public class PlayerCollectPollenGatheringBubbleEventListener
 
         if (RandomUtils.nextDouble(0, 1) <= PROBABILITY) {
             var flowerBlock = event.getFlowerBlock();
-            var bee = RandomUtil.getRandomElement(gamePlayer.getBees().getNotNullBees());
+            var bees = gamePlayer.getBees().getNotNullBees();
+            if (bees.isEmpty()) return;
+            var bee = RandomUtil.getRandomElement(bees);
             bubbleService.spawnBubble(gamePlayer, bee, flowerBlock.getLocation());
         }
     }

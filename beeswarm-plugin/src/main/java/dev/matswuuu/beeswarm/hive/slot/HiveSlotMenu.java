@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.hive.slot;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.entity.bee.BeeColor;
 import dev.matswuuu.beeswarm.data.entity.bee.BeeData;
-import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
+import dev.matswuuu.beeswarm.data.rare.Rarity;
 import dev.matswuuu.beeswarm.data.entity.bee.BeeTypeData;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.hive.slot.payload.HiveSlotMenuOpenPayload;
@@ -56,7 +56,7 @@ public class HiveSlotMenu {
             beeTypeData = BeeTypeData.builder()
                     .name(beeType.getName())
                     .color(BeeColor.valueOf(beeType.getColor().name()))
-                    .rarity(BeeRarity.valueOf(beeType.getRarity().name()))
+                    .rarity(Rarity.valueOf(beeType.getRarity().name()))
                     .damage(beeType.getDamage())
                     .gatherAmount(beeType.getGatherAmount())
                     .productionAmount(beeType.getProductionAmount())

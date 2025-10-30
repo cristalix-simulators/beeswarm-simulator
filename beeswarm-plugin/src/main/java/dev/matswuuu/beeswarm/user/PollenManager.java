@@ -11,6 +11,7 @@ import dev.matswuuu.beeswarm.field.flower.InfinitiveFlowerBlock;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
+import dev.matswuuu.guide.GuideService;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -32,7 +33,7 @@ public class PollenManager {
 
     BeeSwarmGamePlayerService playerService;
     FieldService fieldService;
-//    GuideService guideService;
+    GuideService guideService;
 
     public void collectPollen(User user, Location location, double collected) {
         var flowerBlock = fieldService.getFlowerBlock(location);
@@ -134,9 +135,7 @@ public class PollenManager {
                     crit
             );
 
-//            if (user.getGuideState().getIndex() == 2) {
-//                guideService.progress(user, 0, (int) notConvertedPollen);
-//            }
+            guideService.completeRequirement(user, "collect-pollen", (int) notConvertedPollen);
         });
     }
 

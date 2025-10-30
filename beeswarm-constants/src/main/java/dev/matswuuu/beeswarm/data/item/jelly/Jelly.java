@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.data.item.jelly;
 
-import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
+import dev.matswuuu.beeswarm.data.rare.Rarity;
 import dev.matswuuu.beeswarm.data.item.inventoriable.InventoryItem;
 import dev.matswuuu.beeswarm.util.probability.ProbabilityMap;
 import lombok.AccessLevel;
@@ -18,11 +18,11 @@ import java.util.Set;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class Jelly extends InventoryItem {
 
-    transient ProbabilityMap<BeeRarity> rarityProbabilityMap;
+    transient ProbabilityMap<Rarity> rarityProbabilityMap;
     double giftedChance;
-    Set<BeeRarity> availableRarities;
+    Set<Rarity> availableRarities;
 
-    public void setChances(Map<BeeRarity, Double> chances) {
+    public void setChances(Map<Rarity, Double> chances) {
         this.rarityProbabilityMap = new ProbabilityMap<>(chances);
     }
 

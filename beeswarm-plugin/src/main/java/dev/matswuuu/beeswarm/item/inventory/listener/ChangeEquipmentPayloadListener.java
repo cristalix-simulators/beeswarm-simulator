@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.item.inventory.listener;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.item.equipable.EquipmentService;
 import dev.matswuuu.beeswarm.item.inventory.InventoryMenu;
-import dev.matswuuu.beeswarm.payload.inventory.ChangeEquipmentPayload;
+import dev.matswuuu.beeswarm.payload.item.inventory.ChangeEquipmentPayload;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.message.PayloadListener;
 import dev.matswuuu.sprukkit.message.deserializer.MessageDeserializer;

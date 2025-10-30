@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.bee.configuration;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.PassiveAbility;
 import dev.matswuuu.beeswarm.bee.data.Bee;
-import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
+import dev.matswuuu.beeswarm.data.rare.Rarity;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import lombok.AccessLevel;
 import lombok.Data;
@@ -18,7 +18,7 @@ public class BeeType {
 
     String name;
     Bee.Color color;
-    BeeRarity rarity;
+    Rarity rarity;
     int gatherAmount;
     int productionAmount;
     int damage;

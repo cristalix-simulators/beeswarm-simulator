@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.bee.configuration;
 
-import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
+import dev.matswuuu.beeswarm.data.rare.Rarity;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
@@ -17,8 +17,8 @@ import java.util.Set;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class BeeConfiguration {
 
-    Set<BeeRarity> eggReturnable;
-    Set<BeeRarity> treatGiftable;
+    Set<Rarity> eggReturnable;
+    Set<Rarity> treatGiftable;
     int treatGiftAmount;
     int favouriteTreatMultiplier;
 

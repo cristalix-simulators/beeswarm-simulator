@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.glossary.provider;
 import dev.matswuuu.beeswarm.bee.BeeService;
 import dev.matswuuu.beeswarm.data.entity.bee.BeeAbilityData;
 import dev.matswuuu.beeswarm.data.entity.bee.BeeColor;
-import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
+import dev.matswuuu.beeswarm.data.rare.Rarity;
 import dev.matswuuu.beeswarm.data.entity.bee.BeeTypeData;
 import dev.matswuuu.beeswarm.description.DescriptionService;
 import dev.matswuuu.beeswarm.payload.glossary.GlossaryBeePageLoadPayload;
@@ -42,7 +42,7 @@ public class BeeGlossaryPageProvider implements GlossaryPageProvider {
             var data = BeeTypeData.builder()
                     .name(beeType.getName())
                     .color(BeeColor.valueOf(beeType.getColor().name()))
-                    .rarity(BeeRarity.valueOf(beeType.getRarity().name()))
+                    .rarity(Rarity.valueOf(beeType.getRarity().name()))
                     .damage(beeType.getDamage())
                     .gatherAmount(beeType.getGatherAmount())
                     .productionAmount(beeType.getProductionAmount())

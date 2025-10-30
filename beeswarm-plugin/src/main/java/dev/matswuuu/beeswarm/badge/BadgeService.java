@@ -9,6 +9,7 @@ import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.StatUtil;
+import dev.matswuuu.guide.GuideService;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -26,6 +27,7 @@ import java.util.Map;
 public class BadgeService {
 
     UserRepository userRepository;
+    GuideService guideService;
     @Getter
     List<Badge> badges;
 
@@ -76,6 +78,8 @@ public class BadgeService {
 
         log.info("{} got reward for {}:{}",
                 user.getId(), badgeData.getName(), badgeData.getType());
+
+        guideService.completeRequirement(user, "complete-badge", 1);
 
         var name = badgeData.getName();
         var nextBadge = nextBadge(badgeData);

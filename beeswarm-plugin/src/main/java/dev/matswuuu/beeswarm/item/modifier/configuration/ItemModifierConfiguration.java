@@ -27,6 +27,8 @@ import java.util.stream.Collectors;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class ItemModifierConfiguration {
 
+    Map<ModifierRarity, Map<String, Integer>> changeReward;
+
     // Runtime-generated
     double amountMultiplier;
     List<String> colors;
@@ -48,7 +50,7 @@ public class ItemModifierConfiguration {
                 for (var i = 0; i < rarities.length; i++) {
                     var rarity = rarities[i];
                     var name = "%s-%s".formatted(color, gem);
-                    var multiplier = rarityMultiplier * i;
+                    var multiplier = 1 + rarityMultiplier * i;
                     var modifierStats = stats.getOrDefault(color, Collections.emptySet()).stream()
                             .map(range -> range.multiply(multiplier))
                             .collect(Collectors.toSet());

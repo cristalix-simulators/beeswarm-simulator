@@ -15,7 +15,7 @@ sprukkit:
                       subtitle: beeswarm.tutorial.pollen-and-honey.page.0.subtitle
                       text: >
                         $i18n(beeswarm.tutorial.pollen-and-honey.page.0.text)
-                    - image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/tutorial/core/flame.png"
+                    - image: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/tutorial/core/pollen-and-honey.png"
                       subtitle: beeswarm.tutorial.pollen-and-honey.page.1.subtitle
                       text: >
                         $i18n(beeswarm.tutorial.pollen-and-honey.page.1.text)

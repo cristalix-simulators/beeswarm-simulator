@@ -81,6 +81,20 @@ sprukkit:
                     type: "dropDown"
                     amounts:
                       - 1
+                - key: "modifier-slot"
+                  image: ${beeswarm.storage}/resources/textures/donate/modifier-slot.png
+                  name: "beeswarm.donate.menu.perk.modifier-slot.localized-name"
+                  description: "beeswarm.donate.menu.perk.modifier-slot.description"
+                  discount: "${sprukkit.global-discount:0}"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: "${sprukkit.core.donate.items.modifier-slot.price.1}"
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
             - name: "beeswarm.donate.menu.category.bee.localized-name"
               items:
                 - key: "certain-egg-bear"

@@ -2,11 +2,14 @@ package dev.matswuuu.beeswarm.item.inventory;
 
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.item.inventoriable.Inventoriable;
+import dev.matswuuu.beeswarm.data.rare.Rarifiable;
+import dev.matswuuu.beeswarm.data.rare.Rarity;
 import dev.matswuuu.beeswarm.item.ItemTooltip;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.animation.Animation;
+import gg.cristalix.enginex.color.Color;
 import gg.cristalix.enginex.color.palette.ButtonColor;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Image;
@@ -64,7 +67,28 @@ public class InventoryItemElement<T extends AbstractItem & Inventoriable> extend
         setSize(new V3(110, 118));
         addChild(image, textRectangle);
 
+        if (item instanceof Rarifiable) {
+            val rarifiable = (Rarifiable) item;
+            setOutlineGradientColor(getRarityColor(rarifiable._getRarity()));
+            setOutlineGradientHeight(0.4);
+        }
+
         registerEvents();
+    }
+
+    private static Color getRarityColor(Rarity rarity) {
+        switch (rarity) {
+            case UNCOMMON:
+                return Palette.GREEN_LIGHT;
+            case RARE:
+                return Palette.BLUE;
+            case EPIC:
+                return Palette.PURPLE_LIGHT;
+            case LEGENDARY:
+                return Palette.YELLOW_LIGHT;
+            default:
+                return null;
+        }
     }
 
     private void registerEvents() {

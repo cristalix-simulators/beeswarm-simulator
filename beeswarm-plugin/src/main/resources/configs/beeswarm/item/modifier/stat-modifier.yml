@@ -1,6 +1,17 @@
 beeswarm:
   item:
     modifier:
+      change-reward:
+        COMMON:
+          stardust: 1
+        UNCOMMON:
+          stardust: 2
+        RARE:
+          stardust: 3
+        EPIC:
+          stardust: 4
+        LEGENDARY:
+          stardust: 5
       amount-multiplier: 0.7
       colors:
         - red

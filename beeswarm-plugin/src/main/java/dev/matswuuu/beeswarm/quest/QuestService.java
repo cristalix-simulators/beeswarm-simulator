@@ -18,6 +18,7 @@ import dev.matswuuu.beeswarm.quest.provider.QuestProvider;
 import dev.matswuuu.beeswarm.reward.RewardService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.guide.GuideService;
 import dev.matswuuu.sprukkit.message.MessageService;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.color.palette.Palette;
@@ -42,7 +43,7 @@ public class QuestService {
 
     RewardService rewardService;
     MessageService messageService;
-//    GuideService guideService;
+    GuideService guideService;
     QuestConfiguration questConfiguration;
     Set<QuestProvider<?>> questProviders;
     Wada wada;
@@ -132,6 +133,8 @@ public class QuestService {
 
         var payload = new RemoveQuestPayload(questKey);
         messageService.send(gamePlayer, MessageChannel.QUEST_REMOVE, payload);
+
+        guideService.completeRequirement(gamePlayer, "complete-quest", 1);
 
         var reward = quest.getReward();
         rewardService.reward(gamePlayer,

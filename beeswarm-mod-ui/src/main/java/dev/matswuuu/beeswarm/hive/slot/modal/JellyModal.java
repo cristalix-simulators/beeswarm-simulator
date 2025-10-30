@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.hive.slot.modal;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
+import dev.matswuuu.beeswarm.data.rare.Rarity;
 import dev.matswuuu.beeswarm.element.AmountInput;
 import dev.matswuuu.beeswarm.hive.slot.HiveSlotMenu;
 import dev.matswuuu.beeswarm.tutorial.TutorialHintElement;
@@ -36,10 +36,10 @@ import java.util.Arrays;
 public class JellyModal extends TutorialModal {
 
     private static final String HINT_ID = "jelly-modal";
-    private static final BeeRarity[] POSSIBLE_RARITIES = {
-            BeeRarity.RARE,
-            BeeRarity.EPIC,
-            BeeRarity.LEGENDARY
+    private static final Rarity[] POSSIBLE_RARITIES = {
+            Rarity.RARE,
+            Rarity.EPIC,
+            Rarity.LEGENDARY
     };
 
     TutorialSequence tutorialSequence = new TutorialSequence(HINT_ID);
@@ -81,7 +81,7 @@ public class JellyModal extends TutorialModal {
         val rarityText = new Text(I18N.BEESWARM_HIVE_SLOT_MENU_SELECTED_RARITY)
                 .setOriginAndAlign(Relative.LEFT);
         val names = Arrays.stream(POSSIBLE_RARITIES)
-                .map(BeeRarity::getLocalizedName)
+                .map(Rarity::getLocalizedName)
                 .toArray(String[]::new);
         rarityDropList = new DropDownList(names)
                 .setIgnoreSelectedElement(true)

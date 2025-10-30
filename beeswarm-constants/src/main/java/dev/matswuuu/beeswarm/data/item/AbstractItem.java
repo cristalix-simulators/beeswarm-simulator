@@ -18,7 +18,7 @@ import dev.matswuuu.beeswarm.data.item.usable.field.DiceItem;
 import dev.matswuuu.beeswarm.data.item.usable.field.Glitter;
 import dev.matswuuu.beeswarm.data.item.usable.lootbox.LootboxItem;
 import dev.matswuuu.beeswarm.data.item.usable.lootbox.ModifierLootboxItem;
-import dev.matswuuu.beeswarm.util.Describable;
+import dev.matswuuu.beeswarm.data.Describable;
 import dev.matswuuu.beeswarm.util.TypableObject;
 import lombok.AccessLevel;
 import lombok.Data;

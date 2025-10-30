@@ -7,12 +7,11 @@ import dev.matswuuu.beeswarm.item.inventory.control.SettingsScrollView;
 import dev.matswuuu.beeswarm.item.inventory.control.StatScrollView;
 import dev.matswuuu.beeswarm.item.inventory.layout.ControlLayout;
 import dev.matswuuu.beeswarm.item.inventory.layout.ItemCategoryLayout;
-import dev.matswuuu.beeswarm.item.inventory.modal.RepeatableItemConfigurationModal;
+import dev.matswuuu.beeswarm.item.inventory.modal.UsableItemModal;
 import dev.matswuuu.beeswarm.item.inventory.profile.EquipmentModal;
 import dev.matswuuu.beeswarm.item.inventory.profile.PlayerProfileElement;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.item.inventoriable.Inventoriable;
-import dev.matswuuu.beeswarm.data.item.usable.RepeatableUsableItem;
 import dev.matswuuu.beeswarm.data.item.usable.UsableItem;
 import dev.matswuuu.beeswarm.element.ConfirmationModal;
 import dev.matswuuu.beeswarm.tutorial.TutorialHintElement;
@@ -66,7 +65,7 @@ public class InventoryMenu extends BindGuiScreen<HorizontalLayout> implements Tu
 
     // Modals
     ConfirmationModal confirmationModal = new ConfirmationModal(this);
-    RepeatableItemConfigurationModal repeatableItemModal = new RepeatableItemConfigurationModal();
+    UsableItemModal repeatableItemModal = new UsableItemModal(this);
     @Getter
     EquipmentModal equipmentModal = new EquipmentModal(this);
 
@@ -207,32 +206,22 @@ public class InventoryMenu extends BindGuiScreen<HorizontalLayout> implements Tu
 
     private void registerItemEvents(InventoryItemElement<?> element) {
         val item = element.getItem();
-
         if (item instanceof UsableItem) {
-            element.setActive(true);
+            element.setActiveInstant(true);
             element.registerEvent(HoverEvent.class, event -> {
                 val targetAlpha = event.isHover() ? 1 : 0;
-
                 SimpleAnimation.playAlpha(useItemText, targetAlpha,
                         Animation.DEFAULT_ANIMATION_SPEED, EasingFunc.EASE_OUT_CUBIC);
-
-                if (item instanceof RepeatableUsableItem) {
-                    SimpleAnimation.playAlpha(repeatItemText, targetAlpha,
-                            Animation.DEFAULT_ANIMATION_SPEED, EasingFunc.EASE_OUT_CUBIC);
-                }
+                SimpleAnimation.playAlpha(repeatItemText, targetAlpha,
+                        Animation.DEFAULT_ANIMATION_SPEED, EasingFunc.EASE_OUT_CUBIC);
             });
 
             element.registerEvent(ButtonLeftActionEvent.class, event -> {
                 confirmationModal.open(I18N.BEESWARM_INVENTORY_USE2, () -> {
-                    CommandUtils.sendCommand("item use", item.getName());
+                    CommandUtils.sendCommand("item use", item.getName(), 1);
                 });
             });
-        }
-
-        if (item instanceof RepeatableUsableItem) {
-            val repeatableItem = (RepeatableUsableItem) item;
-//            element.setOutlineColor(repeatableItem.isEnabled() ? Palette.GREEN_62 : Palette.RED_62);
-            element.registerEvent(ButtonRightActionEvent.class, event -> repeatableItemModal.open(element));
+            element.registerEvent(ButtonRightActionEvent.class, event -> repeatableItemModal.open(item));
         }
     }
 

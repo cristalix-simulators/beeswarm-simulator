@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.quest.provider.requirement;
 
 import dev.matswuuu.beeswarm.bee.BeeService;
-import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
+import dev.matswuuu.beeswarm.data.rare.Rarity;
 import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
@@ -19,11 +19,11 @@ import java.util.*;
 public class AbilityQuestRequirementProvider implements QuestRequirementProvider {
 
     private static final int MAX_ABILITIES = 2;
-    private static final Set<BeeRarity> BEE_RARITIES = EnumSet.of(
-            BeeRarity.COMMON,
-            BeeRarity.RARE,
-            BeeRarity.EPIC,
-            BeeRarity.LEGENDARY
+    private static final Set<Rarity> BEE_RARITIES = EnumSet.of(
+            Rarity.COMMON,
+            Rarity.RARE,
+            Rarity.EPIC,
+            Rarity.LEGENDARY
     );
 
     BeeService beeService;

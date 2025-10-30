@@ -5,6 +5,8 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.PassiveAbility;
 import dev.matswuuu.beeswarm.data.item.inventoriable.InventoryItem;
 import dev.matswuuu.beeswarm.data.item.inventoriable.ItemCategory;
+import dev.matswuuu.beeswarm.data.rare.Rarifiable;
+import dev.matswuuu.beeswarm.data.rare.Rarity;
 import dev.matswuuu.beeswarm.util.I18n;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -16,7 +18,9 @@ import java.util.*;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
-public abstract class ItemModifier extends InventoryItem {
+public abstract class ItemModifier extends InventoryItem implements Rarifiable {
+
+    public static final int LIMIT = 150;
 
     // Name is unique for each modifier. Because of this
     // we need to store a config key of an item for deserialization
@@ -61,8 +65,22 @@ public abstract class ItemModifier extends InventoryItem {
         return ItemCategory.MODIFIER;
     }
 
-    public String getLocalizedLevelName() {
-        return I18n.of(I18N.BEESWARM_ITEM_MODIFIER_NAME, getLocalizedName(), level);
+    @Override
+    public Rarity _getRarity() {
+        switch (rarity) {
+            case COMMON:
+                return Rarity.COMMON;
+            case UNCOMMON:
+                return Rarity.UNCOMMON;
+            case RARE:
+                return Rarity.RARE;
+            case EPIC:
+                return Rarity.EPIC;
+            case LEGENDARY:
+                return Rarity.LEGENDARY;
+            default:
+                throw new IllegalStateException("Unknown rarity " + rarity);
+        }
     }
 
     public int getMaxLevel() {

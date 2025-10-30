@@ -2,7 +2,7 @@
 package dev.matswuuu.beeswarm.hive.slot.listener;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
+import dev.matswuuu.beeswarm.data.rare.Rarity;
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.item.base.egg.EggManager;
@@ -33,7 +33,7 @@ public class GamePlayerUseJellyEventListener {
         var jelly = event.getItem();
         var amount = Math.abs(event.getAmount());
         var data = event.getData();
-        var rarityRequired = BeeRarity.valueOf(data.readString());
+        var rarityRequired = Rarity.valueOf(data.readString());
         var giftedRequired = data.readBoolean();
 
         var bees = gamePlayer.getBees();

@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.util;
+package dev.matswuuu.beeswarm.data;
 
 import java.util.Collections;
 import java.util.List;

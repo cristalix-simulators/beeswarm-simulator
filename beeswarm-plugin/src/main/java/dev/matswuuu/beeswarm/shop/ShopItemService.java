@@ -10,6 +10,7 @@ import dev.matswuuu.beeswarm.item.equipable.EquipmentService;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.guide.GuideService;
 import gg.cristalix.wada.color.palette.Palette;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -26,6 +27,7 @@ public class ShopItemService {
     ItemService itemService;
     EquipmentService equipmentService;
     BeeSwarmGamePlayerService playerService;
+    GuideService guideService;
 
     public boolean buy(User gamePlayer, ShopProduct product, long amount) {
         var itemName = product.getItemName();
@@ -56,9 +58,7 @@ public class ShopItemService {
         MessageUtil.sendMessage(gamePlayer, Palette.GREEN_LIGHT, I18N.BEESWARM_SUCCESS);
         log.info("{} bought {}:{}", gamePlayer.getId(), itemName, amount);
 
-//        if (gamePlayer.getGuideState().getIndex() == 4) {
-//            guideService.progress(gamePlayer, 0, 1);
-//        }
+        guideService.completeRequirement(gamePlayer, "buy-item", 1);
 
         if (purchasedItem instanceof Stative) {
             equipmentService.equipItem(gamePlayer, itemName);

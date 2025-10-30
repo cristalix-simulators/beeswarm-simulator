@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.bee.BeeService;
 import dev.matswuuu.beeswarm.chat.event.PlayerChatEvent;
 import dev.matswuuu.beeswarm.data.entity.bee.BeeColor;
+import dev.matswuuu.beeswarm.data.rare.Rarity;
 import dev.matswuuu.beeswarm.description.DescriptionService;
 import dev.matswuuu.beeswarm.hive.info.payload.HiveInfoOpenPayload;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -57,7 +58,7 @@ public class HiveInfoMenu {
             var data = dev.matswuuu.beeswarm.data.entity.bee.BeeTypeData.builder()
                     .name(beeType.getName())
                     .color(BeeColor.valueOf(beeType.getColor().name()))
-                    .rarity(dev.matswuuu.beeswarm.data.entity.bee.BeeRarity.valueOf(beeType.getRarity().name()))
+                    .rarity(Rarity.valueOf(beeType.getRarity().name()))
                     .damage(beeType.getDamage())
                     .gatherAmount(beeType.getGatherAmount())
                     .productionAmount(beeType.getProductionAmount())

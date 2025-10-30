@@ -11,5 +11,6 @@ public class OpenItemModificationMenuPayload {
 
     EquipableItem modifiableItem;
     List<ItemModifier> itemModifiers;
+    boolean donateSlot;
 
 }

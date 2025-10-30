@@ -261,7 +261,7 @@ public final class I18N {
 
     public static final String BEESWARM_BOARD_PLAYTIME_TITLE = "beeswarm.board.playtime.title";
 
-    public static final String BEESWARM_BOARD_PLAYTIME_COLUMN = "beeswarm.board.playtime.column";
+    public static final String BEESWARM_BOARD_PLAYTIME_COLUMN2 = "beeswarm.board.playtime.column2";
 
     public static final String BEESWARM_BOARD_RED_POLLEN_TITLE = "beeswarm.board.red-pollen.title";
 
@@ -859,13 +859,13 @@ public final class I18N {
 
     public static final String BEESWARM_TUTORIAL_ITEM_MODIFIER_PAGE_0_TEXT = "beeswarm.tutorial.item-modifier.page.0.text";
 
+    public static final String BEESWARM_TUTORIAL_ITEM_MODIFIER_PAGE_1_SUBTITLE = "beeswarm.tutorial.item-modifier.page.1.subtitle";
+
+    public static final String BEESWARM_TUTORIAL_ITEM_MODIFIER_PAGE_1_TEXT = "beeswarm.tutorial.item-modifier.page.1.text";
+
     public static final String BEESWARM_TUTORIAL_ITEM_MODIFIER_PAGE_2_SUBTITLE = "beeswarm.tutorial.item-modifier.page.2.subtitle";
 
     public static final String BEESWARM_TUTORIAL_ITEM_MODIFIER_PAGE_2_TEXT = "beeswarm.tutorial.item-modifier.page.2.text";
-
-    public static final String BEESWARM_TUTORIAL_ITEM_MODIFIER_PAGE_3_SUBTITLE = "beeswarm.tutorial.item-modifier.page.3.subtitle";
-
-    public static final String BEESWARM_TUTORIAL_ITEM_MODIFIER_PAGE_3_TEXT = "beeswarm.tutorial.item-modifier.page.3.text";
 
     public static final String BEESWARM_BATTLE_PASS_PERIOD_HOURLY = "beeswarm.battle-pass.period.HOURLY";
 
@@ -934,6 +934,10 @@ public final class I18N {
     public static final String BEESWARM_DONATE_MENU_CATEGORY_BOOSTER_LOCALIZED_NAME = "beeswarm.donate.menu.category.booster.localized-name";
 
     public static final String BEESWARM_DONATE_MENU_CATEGORY_HONEY_LOCALIZED_NAME = "beeswarm.donate.menu.category.honey.localized-name";
+
+    public static final String BEESWARM_DONATE_MENU_PERK_MODIFIER_SLOT_LOCALIZED_NAME = "beeswarm.donate.menu.perk.modifier-slot.localized-name";
+
+    public static final String BEESWARM_DONATE_MENU_PERK_MODIFIER_SLOT_DESCRIPTION = "beeswarm.donate.menu.perk.modifier-slot.description";
 
     public static final String BEESWARM_DONATE_MENU_ITEM_BEAR_BEE_EGG_DESCRIPTION = "beeswarm.donate.menu.item.bear-bee-egg.description";
 
@@ -1220,6 +1224,10 @@ public final class I18N {
     public static final String BEESWARM_CHAT_STRUCTURE_BLENDER_NOT_ENOUGH_TICKETS = "beeswarm.chat.structure.blender.not-enough-tickets";
 
     public static final String BEESWARM_CHAT_ITEM_USABLE_MICRO_CONVERTER_LOW_POLLEN = "beeswarm.chat.item.usable.micro-converter.low-pollen";
+
+    public static final String BEESWARM_CHAT_ITEM_REACHED_LIMIT = "beeswarm.chat.item.reached-limit";
+
+    public static final String BEESWARM_CHAT_ITEM_CHANGED_MODIFIERS = "beeswarm.chat.item.changed-modifiers";
 
     public static final String BEESWARM_CHAT_SOCIAL_OPEN_URL = "beeswarm.chat.social.open-url";
 
@@ -1636,6 +1644,12 @@ public final class I18N {
     public static final String BEESWARM_DIALOGUE_AMULET_MASTER_1_ANSWER_3 = "beeswarm.dialogue.amulet-master.1.answer.3";
 
     public static final String BEESWARM_DIALOGUE_AMULET_MASTER_3_TEXT = "beeswarm.dialogue.amulet-master.3.text";
+
+    public static final String BEESWARM_DIALOGUE_BLACKSMITH_0_TEXT = "beeswarm.dialogue.blacksmith.0.text";
+
+    public static final String BEESWARM_DIALOGUE_BLACKSMITH_0_ANSWER_0 = "beeswarm.dialogue.blacksmith.0.answer.0";
+
+    public static final String BEESWARM_DIALOGUE_BLACKSMITH_0_ANSWER_1 = "beeswarm.dialogue.blacksmith.0.answer.1";
 
     public static final String BEESWARM_ALERT_RESTART_RESTART_SCHEDULED = "beeswarm.alert.restart.restart-scheduled";
 
@@ -2549,7 +2563,7 @@ public final class I18N {
 
     public static final String BEESWARM_GUIDE_SHOP_DIALOG_1 = "beeswarm.guide.shop.dialog.1";
 
-    public static final String BEESWARM_GUIDE_SHOP_REQUIREMENT_0 = "beeswarm.guide.shop.requirement.0";
+    public static final String BEESWARM_GUIDE_SHOP_REQUIREMENT_BUY_ITEM = "beeswarm.guide.shop.requirement.buy-item";
 
     public static final String BEESWARM_GUIDE_EGG_DIALOG_0 = "beeswarm.guide.egg.dialog.0";
 
@@ -2576,6 +2590,10 @@ public final class I18N {
     public static final String BEESWARM_GUIDE_QUEST_DIALOG_3 = "beeswarm.guide.quest.dialog.3";
 
     public static final String BEESWARM_GUIDE_QUEST_REQUIREMENT_COMPLETE_QUEST = "beeswarm.guide.quest.requirement.complete-quest";
+
+    public static final String BEESWARM_GUIDE_WORLD_REQUIREMENT_TELEPORT_TO_WORLD = "beeswarm.guide.world.requirement.teleport-to-world";
+
+    public static final String BEESWARM_GUIDE_BADGE_REQUIREMENT_COMPLETE_BADGE = "beeswarm.guide.badge.requirement.complete-badge";
 
     public static final String BEESWARM_GUIDE_LAST_DIALOG_0 = "beeswarm.guide.last.dialog.0";
 
@@ -2701,6 +2719,8 @@ public final class I18N {
 
     public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_NO_MODIFIERS = "beeswarm.element.screen.item-modification.no-modifiers";
 
+    public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_BUY_ADDITIONAL_SLOT = "beeswarm.element.screen.item-modification.buy-additional-slot";
+
     public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_SORT_RARITY = "beeswarm.element.screen.item-modification.sort.rarity";
 
     public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_SORT_RARITY_REVERSED = "beeswarm.element.screen.item-modification.sort.rarity-reversed";
@@ -2782,6 +2802,16 @@ public final class I18N {
     public static final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_HINT_STATS = "beeswarm.element.screen.hive.slot.hint.stats";
 
     public static final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_HINT_ITEM_SCROLL = "beeswarm.element.screen.hive.slot.hint.item-scroll";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_MODIFIER_CHANGE_TITLE = "beeswarm.element.screen.modifier-change.title";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_MODIFIER_CHANGE_OUTPUT_TEXT = "beeswarm.element.screen.modifier-change.output-text";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_MODIFIER_CHANGE_HINT_TEXT = "beeswarm.element.screen.modifier-change.hint-text";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_MODIFIER_CHANGE_CONFIRM = "beeswarm.element.screen.modifier-change.confirm";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_MODIFIER_CHANGE_CANCEL = "beeswarm.element.screen.modifier-change.cancel";
 
     public static final String BEESWARM_ELEMENT_SCREEN_BLENDER_AMOUNT = "beeswarm.element.screen.blender.amount";
 

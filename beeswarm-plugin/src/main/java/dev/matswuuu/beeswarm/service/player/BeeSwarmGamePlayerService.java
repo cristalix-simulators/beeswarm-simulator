@@ -1,12 +1,15 @@
 package dev.matswuuu.beeswarm.service.player;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.data.Currency;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
+import dev.matswuuu.beeswarm.item.ItemConfiguration;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.statistic.StatisticService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -24,6 +27,16 @@ public class BeeSwarmGamePlayerService {
 
     ItemService itemService;
     StatisticService statisticService;
+
+    private long getItemAmount(User gamePlayer, Class<? extends AbstractItem> itemClass) {
+        long total = 0;
+        for (var item : gamePlayer.getItems().values()) {
+            if (itemClass.isAssignableFrom(item.getClass())) {
+                total += item.getAmount();
+            }
+        }
+        return total;
+    }
 
     public void addLeaderboardData(User user, LeaderboardKey key, double value) {
         var leaderboardData = user.getLeaderboardData();
@@ -54,15 +67,24 @@ public class BeeSwarmGamePlayerService {
         return new Currency(LeaderboardKey.BATTLE_POINTS.name(), battlePoints);
     }
 
-    public AbstractItem addItem(User user, AbstractItem item, long amount) {
+    public AbstractItem addItem(User gamePlayer, AbstractItem item, long amount) {
         if (amount == 0) return item;
 
         var itemName = item.getName();
-        var items = user.getItems();
+        var items = gamePlayer.getItems();
+
+        var itemClass = item.getClass();
+        var limit = itemService.getLimit(itemClass);
+        if (limit < Long.MAX_VALUE) {
+            var total = getItemAmount(gamePlayer, itemClass);
+            if (total + amount > limit) {
+                MessageUtil.sendMessage(gamePlayer, I18N.BEESWARM_CHAT_ITEM_REACHED_LIMIT, item.getLocalizedName(), limit);
+                return item;
+            }
+        }
 
         var itemAmount = item.getAmount() + amount;
         item.setAmount(itemAmount);
-
         if (itemAmount <= 0) {
             items.remove(itemName);
         } else {

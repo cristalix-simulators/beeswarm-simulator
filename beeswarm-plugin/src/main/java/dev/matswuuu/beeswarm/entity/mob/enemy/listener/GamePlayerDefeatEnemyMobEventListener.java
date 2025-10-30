@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.reward.RewardService;
+import dev.matswuuu.guide.GuideService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +24,7 @@ public class GamePlayerDefeatEnemyMobEventListener {
 
     RewardService rewardService;
     EnemyMobService enemyMobService;
+    GuideService guideService;
 
     @GenericEventHandler
     public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent<?> event) {
@@ -39,6 +41,12 @@ public class GamePlayerDefeatEnemyMobEventListener {
         var mobName = mob.getName();
         new UserCompleteTaskEvent(gamePlayer, QuestRequirement.KILL_MOB, mobName, 1).callEvent();
         log.info("{} killed {}", gamePlayer.getId(), mobName);
+
+        if (mobName.contains("ladybug")) {
+            guideService.completeRequirement(gamePlayer, "kill-ladybug", 1);
+        } else if (mobName.contains("rhino")) {
+            guideService.completeRequirement(gamePlayer, "kill-rhino-beetle", 1);
+        }
 
         mob.getEntity().die();
         if (gamePlayer.getMobs().contains(mob)) {

@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.item.inventory.listener;
 
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
-import dev.matswuuu.beeswarm.payload.inventory.OpenEquipmentModalPayload;
-import dev.matswuuu.beeswarm.payload.inventory.ResponseEquipmentModalPayload;
+import dev.matswuuu.beeswarm.payload.item.inventory.OpenEquipmentModalPayload;
+import dev.matswuuu.beeswarm.payload.item.inventory.ResponseEquipmentModalPayload;
 import dev.matswuuu.beeswarm.shop.ShopService;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.message.MessageService;

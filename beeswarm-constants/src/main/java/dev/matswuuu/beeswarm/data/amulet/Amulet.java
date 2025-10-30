@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.item.equipable.Equipable;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.data.stat.Stative;
-import dev.matswuuu.beeswarm.util.Describable;
+import dev.matswuuu.beeswarm.data.Describable;
 import dev.matswuuu.beeswarm.util.I18n;
 import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.beeswarm.util.TypableObject;

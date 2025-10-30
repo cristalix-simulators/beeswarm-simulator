@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.OutlineButton;
-import dev.matswuuu.beeswarm.data.entity.bee.BeeRarity;
+import dev.matswuuu.beeswarm.data.rare.Rarity;
 import dev.matswuuu.beeswarm.data.entity.bee.BeeTypeData;
 import dev.matswuuu.beeswarm.glossary.page.AbstractGlossaryPage;
 import dev.matswuuu.beeswarm.glossary.page.CharacteristicLayout;
@@ -52,13 +52,13 @@ public class BeeGlossaryPage extends AbstractGlossaryPage {
     Map<String, BeeTypeData> beeTypeMap;
 
     @NonFinal
-    BeeRarity selectedRarity;
+    Rarity selectedRarity;
 
     public BeeGlossaryPage() {
         super("bee", "orange_mark");
 
-        val names = Arrays.stream(BeeRarity.values())
-                .map(BeeRarity::getLocalizedName)
+        val names = Arrays.stream(Rarity.values())
+                .map(Rarity::getLocalizedName)
                 .collect(Collectors.toList());
         names.add(0, I18N.BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_ALL);
         val rarityDropList = new DropDownList(Palette2.BROWN_MIDDLE, names);
@@ -78,7 +78,7 @@ public class BeeGlossaryPage extends AbstractGlossaryPage {
 
         rarityDropList.registerEvent(DropDownListSelectEvent.class, event -> {
             val index = event.getIndex();
-            selectedRarity = index == 0 ? null : BeeRarity.values()[index - 1];
+            selectedRarity = index == 0 ? null : Rarity.values()[index - 1];
 
             for (val child : beeScroll.getChildren()) {
                 val beeData = beeTypeMap.get(child.getId());

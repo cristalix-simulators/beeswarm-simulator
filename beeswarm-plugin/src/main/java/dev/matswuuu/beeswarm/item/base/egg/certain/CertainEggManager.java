@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.bee.configuration.BeeType;
 import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.data.item.egg.CertainEgg;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.guide.GuideService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

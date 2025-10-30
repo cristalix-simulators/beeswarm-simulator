@@ -5,6 +5,7 @@ import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.event.mod.ModDisabledEvent;
 import dev.matswuuu.sprukkit.mod.event.mod.ModPreInitializedEvent;
+import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.JsonUtils;
 import dev.xdark.clientapi.io.ClientPath;
@@ -24,6 +25,10 @@ public class ConfigurationService implements Manager {
 
     public ConfigurationService() {
         load();
+    }
+
+    public static ConfigurationService get() {
+        return BeanInjector.getInstance().get(ConfigurationService.class);
     }
 
     private void load() {

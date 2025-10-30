@@ -24,6 +24,7 @@ public class TimeFormatter {
     public static final long MONTH = 30 * DAY;
     public static final long YEAR = 365 * DAY;
 
+    public static final Map<TimeUnit, String> LOCALIZED_KEYS = new EnumMap<>(TimeUnit.class);
     public static final String yearI18n = I18N.BEESWARM_UTIL_TIME_YEAR;
     public static final String monthI18n = I18N.BEESWARM_UTIL_TIME_MONTH;
     public static final String weekI18n = I18N.BEESWARM_UTIL_TIME_WEEK;
@@ -37,12 +38,23 @@ public class TimeFormatter {
 
     boolean applyIfZero;
 
+    static {
+        LOCALIZED_KEYS.put(TimeUnit.DAYS, dayI18n);
+        LOCALIZED_KEYS.put(TimeUnit.HOURS, hourI18n);
+        LOCALIZED_KEYS.put(TimeUnit.MINUTES, minuteI18n);
+        LOCALIZED_KEYS.put(TimeUnit.SECONDS, secondI18n);
+    }
+
     public static TimeFormatter of(TimeUnit timeUnit, long time) {
         return new TimeFormatter(timeUnit.toMillis(time));
     }
 
     public static TimeFormatter ofMilliseconds(long milliseconds) {
         return of(TimeUnit.MILLISECONDS, milliseconds);
+    }
+
+    public static String getKey(TimeUnit timeUnit) {
+        return LOCALIZED_KEYS.get(timeUnit);
     }
 
     public TimeFormatter with(Collection<TimeField> timeFields) {

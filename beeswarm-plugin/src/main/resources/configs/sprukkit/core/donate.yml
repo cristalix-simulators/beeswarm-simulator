@@ -32,6 +32,12 @@ sprukkit:
           invoiceDescription: "auto-quest"
           humanDescription: "Авто-сдача/принятие заданий"
           price:
+            1: 359
+        modifier-slot:
+          category: "GAME_ITEM"
+          invoiceDescription: "modifier-slot"
+          humanDescription: "Слот для модификатора"
+          price:
             1: 459
 
         certain-egg-bear:

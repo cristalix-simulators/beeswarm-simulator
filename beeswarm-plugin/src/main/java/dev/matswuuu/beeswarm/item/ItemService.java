@@ -26,6 +26,7 @@ import java.util.Map;
 public class ItemService implements JsonManager {
 
     DescriptionService descriptionService;
+    ItemConfiguration itemConfiguration;
     ObjectMapper objectMapper;
     Map<String, Map.Entry<JsonObject, Class<?>>> itemsJson;
 
@@ -80,6 +81,11 @@ public class ItemService implements JsonManager {
 
     public Collection<String> getItemNames() {
         return itemsJson.keySet();
+    }
+
+    public long getLimit(Class<? extends AbstractItem> itemClass) {
+        var type = AbstractItem.getType(itemClass);
+        return itemConfiguration.getLimit().getOrDefault(type, Long.MAX_VALUE);
     }
 
 }

@@ -12,6 +12,7 @@ import dev.matswuuu.beeswarm.user.LeaderboardKey;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.guide.GuideService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -28,7 +29,7 @@ public class PollenConversionService {
 
     BeeSwarmGamePlayerService playerService;
     BeeEntityController beeEntityController;
-//    GuideService guideService;
+    GuideService guideService;
 
     public void convert(User gamePlayer, Bee bee) {
         var pollen = CalculationUtil.calculate(
@@ -56,10 +57,8 @@ public class PollenConversionService {
         }
 
         var honey = pollen * user.getStatMap().getValue(StatName.HONEY_PER_POLLEN);
+        guideService.completeRequirement(user, "convert-honey", (int) honey);
 
-//        if (user.getGuideState().getIndex() == 3) {
-//            guideService.progress(user, 0, (int) honey);
-//        }
 
         new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
         playerService.addLeaderboardData(user, LeaderboardKey.TOTAL_HONEY, honey);

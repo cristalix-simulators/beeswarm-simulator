@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.item.inventory.profile;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.data.item.equipable.EquipmentKey;
 import dev.matswuuu.beeswarm.tutorial.TutorialHintElement;
+import dev.matswuuu.beeswarm.util.CommandUtils;
 import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import dev.xdark.clientapi.entity.EntityPlayer;
@@ -16,6 +17,7 @@ import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.mask.Mask;
 import gg.cristalix.enginex.element.player.PlayerModel;
+import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import gg.cristalix.enginex.event.tick.PreTickEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
@@ -136,6 +138,7 @@ public class PlayerProfileElement extends Container {
         val amuletKeys = Arrays.asList("0", "1", "2", "3", "4", "5");
         for (val key : amuletKeys) {
             val itemElement = new ProfileSlotElement(key);
+            itemElement.registerEvent(ButtonLeftActionEvent.class, event -> CommandUtils.sendCommand("amulet stash"));
             amuletLayout.addChild(itemElement);
         }
 

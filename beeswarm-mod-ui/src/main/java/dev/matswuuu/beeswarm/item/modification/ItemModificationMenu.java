@@ -19,11 +19,7 @@ import dev.matswuuu.sprukkit.mod.message.MessageService;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
 import dev.xdark.clientapi.item.Item;
-import dev.xdark.clientapi.item.ItemStack;
-import dev.xdark.clientapi.item.Items;
-import gg.cristalix.enginex.color.Color;
 import gg.cristalix.enginex.color.palette.ButtonColor;
-import gg.cristalix.enginex.color.palette.C7xColor;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.AbstractElement;
 import gg.cristalix.enginex.element.Container;
@@ -48,6 +44,7 @@ import gg.cristalix.enginex.math.V3;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import lombok.var;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -55,17 +52,11 @@ import java.util.stream.Collectors;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class ItemModificationMenu extends GuiScreenResize<HorizontalLayout> implements TutorialMenu {
 
-    private static final ButtonColor BUTTON_COLOR = new ButtonColor(
-            C7xColor.GRAY_DARK_62,
-            C7xColor.GRAY_DARK_86,
-            C7xColor.GRAY_MIDDLE_62,
-            C7xColor.WHITE_28
-    );
-
     final TutorialSequence tutorialSequence = new TutorialSequence(getTutorialId());
 
     final List<ItemModifier> modifiers;
     final EquipableItem modifiableItem;
+    final boolean hasDonateSlot;
 
     int selectedSlot;
     ItemModifier selectedModifier;
@@ -95,10 +86,14 @@ public class ItemModificationMenu extends GuiScreenResize<HorizontalLayout> impl
     final Button equipButton;
     final Button removeButton;
 
-    public ItemModificationMenu(EquipableItem modifiableItem, List<ItemModifier> modifiers) {
+
+    public ItemModificationMenu(EquipableItem modifiableItem,
+                                List<ItemModifier> modifiers,
+                                boolean hasDonateSlot) {
         super(new HorizontalLayout());
         this.modifiers = modifiers;
         this.modifiableItem = modifiableItem;
+        this.hasDonateSlot = hasDonateSlot;
 
         itemScroll = new VerticalScrollView<>(GridLayout.class);
         val itemLayout = itemScroll.getLayout()
@@ -220,10 +215,16 @@ public class ItemModificationMenu extends GuiScreenResize<HorizontalLayout> impl
 
         val modifier5 = getModifierSlot(4);
         val modifier6 = getModifierSlot(5);
+        val donateModifier = getModifierSlot(6)
+                .setButtonColor(ButtonColor.ORANGE_62);
+        if (!hasDonateSlot) {
+            donateModifier.setTooltip(I18N.BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_BUY_ADDITIONAL_SLOT);
+        }
+
         val group3 = new HorizontalLayout()
                 .setSpacing(20)
-                .addChild(modifier5, modifier6);
-        Collections.addAll(modifierSlots, modifier1, modifier2, modifier3, modifier4, modifier5, modifier6);
+                .addChild(modifier5, donateModifier, modifier6);
+        Collections.addAll(modifierSlots, modifier1, modifier2, modifier3, modifier4, modifier5, modifier6, donateModifier);
 
         val rightLayout = new VerticalLayout()
                 .setSpacing(20)
@@ -325,7 +326,7 @@ public class ItemModificationMenu extends GuiScreenResize<HorizontalLayout> impl
 
         val button = new Button()
                 .setId(String.valueOf(index))
-                .setButtonColor(BUTTON_COLOR)
+                .setButtonColor(ModifierElement.BUTTON_COLOR)
                 .setSize(new V3(132, 132))
                 .addChild(image);
         button.registerEvent(ButtonLeftActionEvent.class, event -> selectSlot(index));
@@ -339,57 +340,6 @@ public class ItemModificationMenu extends GuiScreenResize<HorizontalLayout> impl
         val goldStars = String.join("", Collections.nCopies(ordinal, "§6\uE0D3"));
         val nullStars = String.join("", Collections.nCopies(max - ordinal, "§r\uE0D3"));
         return goldStars + nullStars;
-    }
-
-    private Color getRarityColor(ModifierRarity rarity) {
-        switch (rarity) {
-            case COMMON:
-                return null;
-            case UNCOMMON:
-                return Palette.GREEN_LIGHT;
-            case RARE:
-                return Palette.BLUE;
-            case EPIC:
-                return Palette.PURPLE_LIGHT;
-            case LEGENDARY:
-                return Palette.YELLOW_LIGHT;
-            default:
-                throw new IllegalStateException(String.format("Unknown rarity %s", rarity));
-        }
-    }
-
-    private Button getInventoryElement(ItemModifier itemModifier) {
-        val rarityColor = getRarityColor(itemModifier.getRarity());
-        val image = new Image()
-                .setSize(new V3(80, 80))
-                .setPos(new V3(8, 8));
-        ImageUtil.setTexture(image, itemModifier.getTexture());
-
-        val levelText = new Text(I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_LEVEL, itemModifier.getLevel()))
-                .setOriginAndAlign(Relative.CENTER);
-        val levelCarved = new CarvedRectangle()
-                .setCarveCorners(false, false, true, true)
-                .setCarveOutlines(true, false, false, false)
-                .setSize(new V3(96 - 4, 32))
-                .setPos(new V3(0, -2))
-                .setColor(Palette.GRAY_DARK_62)
-                .setOriginAndAlign(Relative.BOTTOM)
-                .addChild(levelText);
-
-        val button = new Button()
-                .setId(itemModifier.getName())
-                .setButtonColor(BUTTON_COLOR)
-                .setSize(new V3(96, 128))
-                .setOutlineGradientColor(rarityColor)
-                .setOutlineGradientHeight(0.2)
-                .addChild(image, levelCarved);
-        button.registerEvent(PreRenderEvent.class, event -> {
-            if (button.isHover()) {
-                ItemTooltip.update(itemModifier);
-            }
-        });
-
-        return button;
     }
 
     private void sortModifiers(List<ItemModifier> modifiers) {
@@ -417,12 +367,19 @@ public class ItemModificationMenu extends GuiScreenResize<HorizontalLayout> impl
         }
     }
 
+    private void updateButtons(int slotIndex) {
+        for (var i = 0; i < modifierSlots.size(); i++) {
+            val active = i != slotIndex && (i != 6 || hasDonateSlot);
+            val slot = modifierSlots.get(i);
+            slot.setActiveInstant(active);
+        }
+    }
+
     private void selectSlot(int slotIndex) {
         this.selectedSlot = slotIndex;
         itemScroll.clearChildren();
 
-        modifierSlots.forEach(b ->
-                b.setActiveInstant(!b.getId().equals(String.valueOf(slotIndex))));
+        updateButtons(slotIndex);
 
         val modifiers = new ArrayList<>(this.modifiers);
         val currentModifiers = modifiableItem.getModifiers();
@@ -430,7 +387,7 @@ public class ItemModificationMenu extends GuiScreenResize<HorizontalLayout> impl
         sortModifiers(modifiers);
 
         for (val modifier : modifiers) {
-            val element = getInventoryElement(modifier);
+            val element = new ModifierElement(modifier);
             element.registerEvent(ButtonLeftActionEvent.class, event -> selectModifier(modifier));
             itemScroll.addChild(element);
         }

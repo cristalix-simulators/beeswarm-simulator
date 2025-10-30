@@ -1,7 +1,9 @@
 package dev.matswuuu.beeswarm.world;
 
+import dev.matswuuu.beeswarm.WorldName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.world.configuration.BeeSwarmWorldConfiguration;
+import dev.matswuuu.guide.GuideService;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.util.WorldUtil;
 import jakarta.annotation.PostConstruct;
@@ -26,6 +28,7 @@ public class BeeSwarmWorldService {
 
     GameWorldService gameWorldService;
     BeeSwarmWorldConfiguration worldConfiguration;
+    GuideService guideService;
 
     @PostConstruct
     public void initialize() {
@@ -90,6 +93,11 @@ public class BeeSwarmWorldService {
 
         if (amount >= beeSwarmWorld.getBeesRequired()) {
             gameWorldService.teleportToSpawn(player, beeSwarmWorld.getMapName());
+
+            if (!beeSwarmWorld.getName().equals(WorldName.START)) {
+                guideService.completeRequirement(user, "teleport-to-world", 1);
+            }
+
             return true;
         }
 

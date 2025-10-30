@@ -4,6 +4,6 @@ import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import lombok.ToString;
 
 @ToString(callSuper = true)
-public class Gumdrops extends AbstractItem implements RepeatableUsableItem {
+public class Gumdrops extends AbstractItem implements UsableItem {
 
 }

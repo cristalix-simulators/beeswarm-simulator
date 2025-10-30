@@ -43,10 +43,14 @@ public class MultipleShopHandler implements ShopHandler<Shop<?>> {
             var itemName = product.getItemName();
             var item = itemService.itemExists(itemName) ?
                     itemService.deserializeItem(itemName) : null;
-            product = product.customize(v ->
-                    v.setCategory(item == null ? "" : ((EquipableItem) item).getPart().name().toLowerCase())
-                            .setCharacteristics(descriptionService.getListJsonDescription(itemName))
-            );
+            product = product.customize(v -> {
+                v.setCharacteristics(descriptionService.getListJsonDescription(itemName));
+                if (item instanceof EquipableItem equipableItem) {
+                    v.setCategory(equipableItem.getPart().name().toLowerCase());
+                } else {
+                   v.setCategory("");
+                }
+            });
             limitMap.put(itemName, gamePlayer.isLimitReached(itemName, product.getLimit()));
             products.add(product);
         }

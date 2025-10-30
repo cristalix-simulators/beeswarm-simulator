@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.data.item.usable.UsableItem;
 import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
+import dev.matswuuu.beeswarm.item.UsableItemService;
 import dev.matswuuu.beeswarm.item.inventory.InventoryMenu;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.command.annotations.Command;
@@ -33,23 +34,17 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 public class ItemUseCommand {
 
-    InventoryMenu inventoryMenu;
+    UsableItemService usableItemService;
 
     @Cooldown(value = 500, id = "item-use", timeUnit = TimeUnit.MILLISECONDS)
     @CommandHandler
     public void execute(@Sender User gamePlayer,
-                        @Completer(ItemCompleter.class) String itemName) {
+                        @Completer(ItemCompleter.class) String itemName,
+                        int amount) {
         var item = gamePlayer.getItems().get(itemName);
         if (item == null) return;
         if (!(item instanceof UsableItem)) return;
-
-        var event = new UserActivateUsableItemEvent<>(gamePlayer, item, -1);
-        event.callEvent();
-        if (event.getAmount() != 0) { // If event is not cancelled
-            new UserCompleteTaskEvent(gamePlayer, QuestRequirement.USE_ITEM, itemName, 1).callEvent();
-            inventoryMenu.updateItem(gamePlayer, itemName);
-            log.info("{} used {}:{}", gamePlayer.getId(), itemName, 1);
-        }
+        usableItemService.useItem(gamePlayer, item, amount);
     }
 
 }

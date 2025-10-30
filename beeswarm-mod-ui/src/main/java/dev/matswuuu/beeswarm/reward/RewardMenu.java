@@ -1,15 +1,11 @@
 package dev.matswuuu.beeswarm.reward;
 
-import com.google.common.collect.MapDifference;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.AnimatedGuiScreen;
-import dev.matswuuu.beeswarm.data.Currency;
-import dev.matswuuu.beeswarm.data.amulet.Amulet;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.reward.GivenReward;
-import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.item.ItemTooltip;
-import dev.matswuuu.beeswarm.util.Describable;
+import dev.matswuuu.beeswarm.data.Describable;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import lombok.val;
@@ -30,7 +26,6 @@ import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.scrollview.type.HorizontalScrollView;
 import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
-import org.checkerframework.framework.qual.Covariant;
 
 public class RewardMenu extends AnimatedGuiScreen<VerticalLayout> {
 

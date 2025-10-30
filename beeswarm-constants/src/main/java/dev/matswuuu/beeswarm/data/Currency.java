@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.data;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.util.Describable;
 import dev.matswuuu.beeswarm.util.I18n;
 import dev.matswuuu.beeswarm.util.NumberFormatter;
 import dev.matswuuu.beeswarm.util.TypableObject;

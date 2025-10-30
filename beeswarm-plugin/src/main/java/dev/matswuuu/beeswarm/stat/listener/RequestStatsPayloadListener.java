@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.stat.listener;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.stat.payload.RequestStatsPayload;
-import dev.matswuuu.beeswarm.payload.inventory.ResponseStatsPayload;
+import dev.matswuuu.beeswarm.payload.item.inventory.ResponseStatsPayload;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.message.MessageService;
 import dev.matswuuu.sprukkit.message.PayloadListener;

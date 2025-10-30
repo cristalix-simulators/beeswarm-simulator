@@ -4,6 +4,6 @@ import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import lombok.ToString;
 
 @ToString(callSuper = true)
-public class MagicBean extends AbstractItem implements RepeatableUsableItem {
+public class MagicBean extends AbstractItem implements UsableItem {
 
 }

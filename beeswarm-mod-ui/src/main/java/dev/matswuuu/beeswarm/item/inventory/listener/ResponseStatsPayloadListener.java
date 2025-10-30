@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.item.inventory.listener;
 
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.item.inventory.InventoryScreenManager;
-import dev.matswuuu.beeswarm.payload.inventory.ResponseStatsPayload;
+import dev.matswuuu.beeswarm.payload.item.inventory.ResponseStatsPayload;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.message.PayloadListener;
 import lombok.AccessLevel;
