@@ -13,7 +13,8 @@ import java.util.List;
 @NoArgsConstructor
 public class ProgressiveStat extends PercentageStat {
 
-    private static final float MULTIPLIER = 1.05F;
+    private static final float MAX = 1;
+    private static final float MULTIPLIER = 1.3F;
 
     List<Float> numbers = new ArrayList<>();
 
@@ -33,20 +34,9 @@ public class ProgressiveStat extends PercentageStat {
         if (value < 0) numbers.remove(Math.abs(value));
         else numbers.add(value);
 
-        var max = 1F;
-        for (val e : numbers) {
-            max *= (1 - e);
-        }
-        this.value = 1 - max;
-
-//        numbers.sort(Float::compare);
-//
-//        var total = 0F;
-//        for (var i = 0; i < numbers.size(); i++) {
-//            total += numbers.get(i) / (i + MULTIPLIER);
-//        }
-//
-//        this.value = total;
+        var sum = 0F;
+        for (var n : numbers) sum += n;
+        this.value = MAX * (sum / (1F + MULTIPLIER * sum));
     }
 
 }
