@@ -29,7 +29,7 @@ public class GamePlayerGeneratedAmuletStardustEventListener {
         var amuletDefinition = amuletService.getAmuletDefinition(amuletName);
 
         var range = amuletDefinition.getStardustAmount();
-        var amount = RandomUtils.nextInt(range.min(), range.max());
+        var amount = range.getRandom();
 
         playerService.addItem(gamePlayer, ItemName.STARDUST, amount);
 

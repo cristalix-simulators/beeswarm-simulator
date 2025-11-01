@@ -6,7 +6,7 @@ import dev.matswuuu.beeswarm.data.item.modifier.ItemModifier;
 import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.event.stat.StativeUnequippedEvent;
 import dev.matswuuu.beeswarm.item.modifier.configuration.ItemModifierConfiguration;
-import dev.matswuuu.beeswarm.item.modifier.configuration.ItemModifierProperties;
+import dev.matswuuu.beeswarm.data.item.modifier.definition.ItemModifierDefinition;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
@@ -32,8 +32,8 @@ public class ItemModifierService {
     BeeSwarmGamePlayerService playerService;
     ItemModifierConfiguration configuration;
 
-    private ItemModifierProperties<?> getProperties(String id) {
-        var properties = configuration.getProperties(id);
+    private ItemModifierDefinition getDefinition(String id) {
+        var properties = configuration.getDefinition(id);
         if (properties == null) {
             throw new NullPointerException("Missing properties for id: %s".formatted(id));
         }
@@ -41,12 +41,12 @@ public class ItemModifierService {
     }
 
     public ItemModifier createBaseModifier(String statModifierId, String name) {
-        var properties = getProperties(statModifierId);
+        var properties = getDefinition(statModifierId);
         return properties.createBaseModifier(name);
     }
 
     public ItemModifier createModifier(String statModifierId) {
-        var properties = getProperties(statModifierId);
+        var properties = getDefinition(statModifierId);
         var name = RandomStringUtils.random(32, true, true);
         return properties.createModifier(name);
     }

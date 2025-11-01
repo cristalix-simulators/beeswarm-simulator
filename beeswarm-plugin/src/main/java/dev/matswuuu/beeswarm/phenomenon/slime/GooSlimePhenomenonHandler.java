@@ -57,7 +57,7 @@ public class GooSlimePhenomenonHandler extends BasePhenomenonHandler<GooSlimePhe
     public void spawnSlime(Field field) {
         var midLocation = field.getBoundingBox().getMid();
         var sizeRange = phenomenon.getSizeRange();
-        var amount = phenomenon.getPerFieldAmountRange().random();
+        var amount = phenomenon.getPerFieldAmountRange().getRandom();
 
         for (var i = 0; i < amount; i++) {
             var spawnLocation = field.getRandomFlowerBlock().getLocation();
@@ -66,7 +66,7 @@ public class GooSlimePhenomenonHandler extends BasePhenomenonHandler<GooSlimePhe
                     .entityTypeId(EntityType.SLIME.typeId)
                     .speed(0.3)
                     .midLocation(midLocation)
-                    .size(sizeRange.random())
+                    .size(sizeRange.getRandom())
                     .build();
             gooSlime.createEntity(spawnLocation, null);
             aliveSlimes.add(gooSlime);

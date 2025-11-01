@@ -7,6 +7,8 @@ import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.item.UndefinedItem;
 import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
 import dev.matswuuu.beeswarm.data.item.modifier.ItemModifier;
+import dev.matswuuu.beeswarm.data.item.modifier.definition.ItemModifierDefinition;
+import dev.matswuuu.beeswarm.data.item.modifier.definition.StatItemModifierDefinition;
 import dev.matswuuu.beeswarm.data.reward.AbstractReward;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.util.TypableObject;
@@ -84,6 +86,18 @@ public class ItemService implements Manager {
                     val type = obj.get("clazz").getAsString();
                     val rewardClass = AbstractReward.TYPE_MAP.get(type);
                     return context.deserialize(obj, rewardClass);
+                })
+        );
+        JsonUtils.customize(gsonBuilder ->
+                gsonBuilder.registerTypeAdapter(ItemModifierDefinition.class, (JsonDeserializer<ItemModifierDefinition>) (jsonElement, __, context) -> {
+                    val obj = jsonElement.getAsJsonObject();
+                    val type = obj.get("type").getAsString();
+                    switch (type) {
+                        case "stat":
+                            return context.deserialize(jsonElement, StatItemModifierDefinition.class);
+                        default:
+                            throw new IllegalStateException(String.format("Unknown type %s", type));
+                    }
                 })
         );
     }

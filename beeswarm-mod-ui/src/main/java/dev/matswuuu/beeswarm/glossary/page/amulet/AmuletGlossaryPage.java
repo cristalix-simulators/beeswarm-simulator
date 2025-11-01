@@ -89,7 +89,6 @@ public class AmuletGlossaryPage extends AbstractGlossaryPage {
                 .setOriginAndAlign(Relative.CENTER);
         amuletNameText = new Text()
                 .setUpperCase(true)
-                .setBold(true)
                 .setAutoSkip(200)
                 .setScale(1.24)
                 .setColor(Palette2.TEXT_GRAY)
@@ -152,7 +151,6 @@ public class AmuletGlossaryPage extends AbstractGlossaryPage {
             if (!types.contains(amuletType)) types.add(amuletType);
 
             amuletScroll.addChild(button);
-            amuletMap.put(amuletName, amuletDefinition);
         }
 
         val localizedTypes = types.stream()

@@ -1,36 +1,34 @@
-package dev.matswuuu.beeswarm.item.modifier.configuration;
+package dev.matswuuu.beeswarm.data.item.modifier.definition;
 
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.PassiveAbility;
 import dev.matswuuu.beeswarm.data.item.modifier.ItemModifier;
 import dev.matswuuu.beeswarm.data.item.modifier.ModifierRarity;
 import dev.matswuuu.beeswarm.data.item.modifier.ModifierType;
-import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
-import org.springframework.validation.annotation.Validated;
 
 import java.util.EnumSet;
 import java.util.Set;
 
-@Validated
 @Data
 @FieldDefaults(level = AccessLevel.PROTECTED)
-public abstract class ItemModifierProperties<T extends ItemModifier> {
+public abstract class ItemModifierDefinition {
 
-    @NotNull
     String name;
-    @NotNull
     String texture;
-    @NotNull
     ModifierRarity rarity;
-    @NotNull
-    Set<ModifierType> type = EnumSet.noneOf(ModifierType.class);
-    @NotNull
+    Set<ModifierType> targetType = EnumSet.noneOf(ModifierType.class);
     Set<PassiveAbility> passives = EnumSet.noneOf(PassiveAbility.class);
 
-    public abstract T createBaseModifier(String name);
+    public abstract ItemModifier createBaseModifier(String name);
 
-    public abstract T createModifier(String name);
+    public abstract ItemModifier createModifier(String name);
+
+    public String getLocalizedName() {
+        return String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, name);
+    }
+
 
 }

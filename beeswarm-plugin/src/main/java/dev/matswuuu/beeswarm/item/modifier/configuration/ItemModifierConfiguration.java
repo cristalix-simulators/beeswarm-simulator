@@ -2,8 +2,10 @@ package dev.matswuuu.beeswarm.item.modifier.configuration;
 
 import dev.matswuuu.beeswarm.data.PassiveAbility;
 import dev.matswuuu.beeswarm.data.item.modifier.ModifierRarity;
-import dev.matswuuu.beeswarm.utils.StatRange;
-import dev.matswuuu.beeswarm.util.number.IntRange;
+import dev.matswuuu.beeswarm.data.item.modifier.definition.ItemModifierDefinition;
+import dev.matswuuu.beeswarm.data.item.modifier.definition.StatItemModifierDefinition;
+import dev.matswuuu.beeswarm.util.range.StatRange;
+import dev.matswuuu.beeswarm.util.range.IntRange;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.Data;
@@ -38,7 +40,7 @@ public class ItemModifierConfiguration {
     Map<String, Set<StatRange>> stats;
 
     // Special modifiers (start, donate)
-    Map<String, StatItemModifierProperties> statModifiers;
+    Map<String, StatItemModifierDefinition> statModifiers;
 
     @PostConstruct
     public void init() {
@@ -52,21 +54,21 @@ public class ItemModifierConfiguration {
                     var name = "%s-%s".formatted(color, gem);
                     var multiplier = 1 + rarityMultiplier * i;
                     var modifierStats = stats.getOrDefault(color, Collections.emptySet()).stream()
-                            .map(range -> range.multiply(multiplier))
+                            .map(range -> range.getMultiplied(multiplier))
                             .collect(Collectors.toSet());
 
-                    var properties = new StatItemModifierProperties();
-                    properties.setName(name);
-                    properties.setTexture("%s-%s".formatted(gem, color));
-                    properties.setRarity(rarity);
+                    var definition = new StatItemModifierDefinition();
+                    definition.setName(name);
+                    definition.setTexture("%s-%s".formatted(gem, color));
+                    definition.setRarity(rarity);
                     if (i >= ModifierRarity.EPIC.ordinal()) {
-                        properties.setPassives(modifierPassives);
+                        definition.setPassives(modifierPassives);
                     }
-                    properties.setAmount(new IntRange((int) (modifierStats.size() * amountMultiplier), modifierStats.size()));
-                    properties.setStats(modifierStats);
+                    definition.setAmount(new IntRange((int) (modifierStats.size() * amountMultiplier), modifierStats.size()));
+                    definition.setStats(modifierStats);
 
                     var fullName = "%s-%s-%s".formatted(color, gem, rarity.name().toLowerCase());
-                    statModifiers.put(fullName, properties);
+                    statModifiers.put(fullName, definition);
                 }
             }
         }
@@ -74,7 +76,7 @@ public class ItemModifierConfiguration {
         log.info("Created {} modifiers properties", colors.size() * gems.size() * rarities.length);
     }
 
-    public ItemModifierProperties<?> getProperties(String id) {
+    public ItemModifierDefinition getDefinition(String id) {
         return statModifiers.get(id);
     }
 

@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.phenomenon.configuration;
 
-import dev.matswuuu.beeswarm.util.number.IntRange;
+import dev.matswuuu.beeswarm.util.range.IntRange;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

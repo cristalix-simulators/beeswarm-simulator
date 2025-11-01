@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.glossary.page.AbstractGlossaryPage;
 import dev.matswuuu.beeswarm.glossary.page.amulet.AmuletGlossaryPage;
 import dev.matswuuu.beeswarm.glossary.page.bee.BeeGlossaryPage;
 import dev.matswuuu.beeswarm.glossary.page.mob.MobGlossaryPage;
+import dev.matswuuu.beeswarm.glossary.page.modifier.ItemModifierGlossaryPage;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
@@ -24,7 +25,8 @@ public class GlossaryService implements Manager {
         addPages(
                 new BeeGlossaryPage(),
                 new AmuletGlossaryPage(),
-                new MobGlossaryPage()
+                new MobGlossaryPage(),
+                new ItemModifierGlossaryPage()
         );
     }
 

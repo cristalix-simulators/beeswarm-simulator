@@ -230,22 +230,6 @@ beeswarm:
 
 
       stat-modifiers:
-        test-modifier-common:
-          name: test-modifier
-          texture: test-modifier
-          rarity: COMMON
-          targetType:
-            - ALL
-          amount:
-            min: 1
-            max: 1
-          stats:
-            - type: percentage
-              name: TOOL_POLLEN
-              range:
-                min: 0.01
-                max: 0.01
-
         start-modifier-common:
           name: start-modifier
           texture: start-modifier
