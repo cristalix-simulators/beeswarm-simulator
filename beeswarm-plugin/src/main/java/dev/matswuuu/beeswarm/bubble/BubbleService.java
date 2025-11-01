@@ -15,7 +15,9 @@ import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.message.MessageService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import org.bukkit.Location;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -33,6 +35,10 @@ public class BubbleService {
     PollenManager pollenManager;
     MessageService messageService;
     BubbleConfiguration bubbleConfiguration;
+
+    @Setter
+    @NonFinal
+    double spawnProbabilityMultiplier = 1;
 
     private boolean popBubble(User gamePlayer, Bubble bubble) {
         var playerLocation = gamePlayer.getPlayer().getLocation();
@@ -96,7 +102,7 @@ public class BubbleService {
     }
 
     public double getGatherSpawnProbability() {
-        return bubbleConfiguration.getGatherSpawnProbability();
+        return bubbleConfiguration.getGatherSpawnProbability() * spawnProbabilityMultiplier;
     }
 
 }

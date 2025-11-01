@@ -45,6 +45,8 @@ public class PollenManager {
     }
 
     public void collectPollen(User user, FlowerBlock flowerBlock, double collected, List<String> instantStats) {
+        if (!flowerBlock.hasFlower()) return;
+
         var field = fieldService.getField(flowerBlock);
         if (field == null) return;
 

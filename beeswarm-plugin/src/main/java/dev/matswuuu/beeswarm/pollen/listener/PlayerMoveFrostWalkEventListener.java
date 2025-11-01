@@ -1,9 +1,7 @@
 package dev.matswuuu.beeswarm.pollen.listener;
 
 import dev.matswuuu.beeswarm.data.PassiveAbility;
-import dev.matswuuu.beeswarm.field.flower.FlowerStateKey;
 import dev.matswuuu.beeswarm.field.flower.state.FlowerIceStateService;
-import dev.matswuuu.beeswarm.item.special.goo.GooService;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import lombok.AccessLevel;

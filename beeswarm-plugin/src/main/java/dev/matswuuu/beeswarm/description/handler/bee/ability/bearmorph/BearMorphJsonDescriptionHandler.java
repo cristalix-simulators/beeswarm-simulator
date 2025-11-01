@@ -19,11 +19,7 @@ import java.util.Collection;
 import java.util.List;
 
 @Component
-@FieldDefaults(level = AccessLevel.PRIVATE,  makeFinal = true)
-@RequiredArgsConstructor
 public class BearMorphJsonDescriptionHandler implements JsonDescriptionHandler {
-
-    StatService statService;
 
     @Override
     public Collection<Class<?>> getTargets() {
@@ -38,7 +34,7 @@ public class BearMorphJsonDescriptionHandler implements JsonDescriptionHandler {
         var maxAmount = jsonObject.get("maxAmount").getAsInt();
         var buffs = StatUtil.fromJson(jsonObject.get("buffs"));
         var joinedBuffs = I18nUtil.join(I18N.BEESWARM_UTIL_HYPHEN,
-                statService.getCharacteristics(buffs, true));
+                StatUtil.getLocalized(buffs));
 
         return I18n.of(descriptionKey, maxAmount, Utils.formatNumber(duration), joinedBuffs);
     }

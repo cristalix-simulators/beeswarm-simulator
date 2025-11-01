@@ -87,6 +87,35 @@ sprukkit:
                           #{(${beeswarm.bubble.gifted-blue-bee-multiplier} * 100).intValue()},
                           #{T(dev.matswuuu.sprukkit.util.TimeFormatter).parse('${beeswarm.bubble.lifetime}')}
                         )
+                - id: goo-slime-phenomenon
+                  title: beeswarm.tutorial.goo-slime-phenomenon.title
+                  pages:
+                    - image: https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/tutorial/core/phenomenon/goo-slime.png
+                      text: >
+                        $i18n(beeswarm.tutorial.goo-slime-phenomenon.page.0.text:
+                          #{(${beeswarm.phenomenon.probability.goo-slime} * 100).intValue()},
+                          #{(${beeswarm.phenomenon.goo-slime.field-percentage} * 100).intValue()},
+                          ${beeswarm.phenomenon.goo-slime.per-field-amount-range.min},
+                          ${beeswarm.phenomenon.goo-slime.per-field-amount-range.max},
+                          #{T(dev.matswuuu.sprukkit.util.TimeFormatter).parse('${beeswarm.phenomenon.goo-slime.goo-duration}')}
+                        )
+                - id: natural-phenomenon
+                  title: beeswarm.tutorial.natural-phenomenon.title
+                  pages:
+                    - image: https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/tutorial/core/phenomenon/rain.png
+                      subtitle: beeswarm.tutorial.natural-phenomenon.page.0.subtitle
+                      text: >
+                        $i18n(beeswarm.tutorial.natural-phenomenon.page.0.text:
+                          #{(${beeswarm.phenomenon.probability.rain} * 100).intValue()},
+                          #{${beeswarm.phenomenon.rain.bubble-spawn-probability-multiplier}}
+                        )
+                    - image: https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/tutorial/core/phenomenon/draught.png
+                      subtitle: beeswarm.tutorial.natural-phenomenon.page.1.subtitle
+                      text: >
+                        $i18n(beeswarm.tutorial.natural-phenomenon.page.1.text:
+                          #{(${beeswarm.phenomenon.probability.rain} * 100).intValue()},
+                          #{${beeswarm.phenomenon.draught.flame-lifetime-multiplier}}
+                        )
             - sectionName: "beeswarm.tutorial.section.bee.name"
               sectionDescription: "beeswarm.tutorial.section.bee.description"
               topics:

@@ -30,7 +30,7 @@ public class BeeSwarmPlugin extends AbstractSpringPlugin {
         Bukkit.getServer().clearRecipes();
         World.DISABLE_BLOCK_PHYSICS = true;
         DefaultChunkData.chunkLight = new FixedChunkLight((byte) -1);
-        DefaultChunkData.biome = new EmptyChunkBiome();
+//        DefaultChunkData.biome = new EmptyChunkBiome();
         PaperConfig.suggestPlayersWhenNullTabCompletions = false;
     }
 

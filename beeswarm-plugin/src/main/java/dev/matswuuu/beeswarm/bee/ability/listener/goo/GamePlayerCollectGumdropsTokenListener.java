@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.bee.ability.listener.goo;
 
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.hive.bee.ability.goo.GumdropBarrage;
-import dev.matswuuu.beeswarm.item.special.goo.GooService;
+import dev.matswuuu.beeswarm.field.flower.state.GooService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

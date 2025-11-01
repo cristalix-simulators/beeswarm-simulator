@@ -5,37 +5,41 @@ import dev.matswuuu.beeswarm.field.flower.FlowerStateHandler;
 import dev.matswuuu.beeswarm.field.flower.FlowerStateKey;
 import dev.matswuuu.beeswarm.field.flower.data.FlowerStateData;
 import dev.matswuuu.beeswarm.field.flower.data.IceStateData;
-import dev.matswuuu.beeswarm.field.flower.data.WaterStateData;
 import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 
 @Service
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
+@Setter
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class FlowerIceStateService implements FlowerStateHandler<IceStateData> {
 
+    boolean enabled;
+
     public void freeze(FlowerBlock flowerBlock, long millis) {
-//        var removeTime = System.currentTimeMillis() + millis;
-//        var state = flowerBlock.<IceStateData>getState(FlowerStateKey.ICE);
-//        if (state == null) {
-//            state = new IceStateData(removeTime);
-//        }
-//        state.setRemoveTime(removeTime);
-//
-//        flowerBlock.setState(state);
-//        flowerBlock.setUnderBlockState(state.getMaterial(), (byte) 0);
+        if (!enabled) return;
+
+        var removeTime = System.currentTimeMillis() + millis;
+        var state = flowerBlock.<IceStateData>getState(FlowerStateKey.ICE);
+        if (state == null) {
+            state = new IceStateData(removeTime);
+        }
+        state.setRemoveTime(removeTime);
+
+        flowerBlock.setState(state);
     }
 
     @Override
-    public boolean supports(FlowerStateData stateData) {
-        return stateData instanceof IceStateData;
+    public Class<? extends FlowerStateData> getTargetClass() {
+        return IceStateData.class;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void removeState(FlowerBlock flowerBlock, IceStateData stateData) {
-
+        var block = flowerBlock.getUnderBlock();
+        flowerBlock.removeUnderBlockState(block.getType(), block.getData());
     }
 
 }

@@ -1,16 +1,31 @@
 package dev.matswuuu.beeswarm.utils;
 
 import com.google.gson.JsonElement;
+import dev.matswuuu.beeswarm.data.stat.PercentageStat;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.experimental.UtilityClass;
 import ru.cristalix.core.GlobalSerializers;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @UtilityClass
 public class StatUtil {
+
+    public Stat merge(User gamePlayer, String statName,
+                      Stat stat, float multiplier) {
+        var playerStat = gamePlayer.getStatMap().get(statName);
+        playerStat.sum(stat.getValue() * multiplier);
+
+        if (multiplier > 0) {
+            playerStat.addMultiplier(multiplier);
+        } else {
+            playerStat.removeMultiplier(multiplier);
+        }
+
+        return playerStat;
+    }
 
     public Stat merge(User user, String name, float value, int multiplier) {
         var stat = user.getStatMap().get(name);
@@ -24,8 +39,16 @@ public class StatUtil {
 
     public void merge(User user, Map<String, Stat> map, int multiplier) {
         for (var e : map.entrySet()) {
-            merge(user, e.getKey(), e.getValue().getValue(), multiplier);
+            var name = e.getKey();
+            var stat = e.getValue();
+            merge(user, name, stat, multiplier);
         }
+    }
+
+    public List<String> getLocalized(Map<String, Stat> statMap) {
+        return statMap.values().stream()
+                .map(Stat::getI18n)
+                .collect(Collectors.toList());
     }
 
     public Map<String, Stat> fromJson(JsonElement jsonElement) {
@@ -57,7 +80,6 @@ public class StatUtil {
         } catch (Exception e) {
             throw new IllegalArgumentException("Invalid json element: %s".formatted(jsonElement), e);
         }
-
 
         throw new IllegalArgumentException("Invalid json element: %s".formatted(jsonElement));
     }

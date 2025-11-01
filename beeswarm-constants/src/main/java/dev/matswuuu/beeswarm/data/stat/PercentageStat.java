@@ -28,21 +28,20 @@ public class PercentageStat extends Stat {
         return (int) (value * 100) / 100F;
     }
 
-//    @Override
-//    public float getDisplayValue() {
-//        return super.getDisplayValue() * 100;
-//    }
-
     @Override
-    public String getI18NStateKey(boolean active) {
-        return active ? I18N.BEESWARM_BUFF : I18N.BEESWARM_BUFF_INACTIVE;
+    public String getI18NStateKey() {
+        return I18N.BEESWARM_BUFF;
     }
 
     @Override
     public String getI18n(String color) {
-        val value = getFormattedNumber(this.value);
-        val formatted = String.format("%snum((%s))%%", color, value);
-        return I18n.of(I18N.BEESWARM_KEY_VALUE, getLocalizedName(), formatted);
+        if (this.value != 0) {
+            val value = getFormattedNumber(this.value);
+            val formatted = String.format("%snum((%s))%%", color, value);
+            return I18n.of(I18N.BEESWARM_KEY_VALUE, getLocalizedName(), formatted);
+        } else {
+            return I18n.of(I18N.BEESWARM_STAT_MULTIPLIER, getLocalizedName(), multiplier);
+        }
     }
 
 }

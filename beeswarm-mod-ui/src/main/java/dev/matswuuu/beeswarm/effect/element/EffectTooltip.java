@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.effect.element;
 
+import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.beeswarm.util.TimeFormatter;
 import dev.matswuuu.beeswarm.util.TimeUtil;
 import gg.cristalix.enginex.render.tooltip.AbstractTooltip;
@@ -103,7 +104,7 @@ public class EffectTooltip extends AbstractTooltip<VerticalLayout> {
     public EffectTooltip setCharacteristics(List<String> characteristics) {
         characteristicsLayout.clearChildren();
         for (val s : characteristics) {
-            val text = new Text(s);
+            val text = NumberTextFormatter.newText(s);
             characteristicsLayout.addChild(text);
         }
         resize();

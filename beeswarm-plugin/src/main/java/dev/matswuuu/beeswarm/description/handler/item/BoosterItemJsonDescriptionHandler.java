@@ -13,6 +13,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -37,12 +38,14 @@ public class BoosterItemJsonDescriptionHandler implements JsonDescriptionHandler
                 .with(TimeFormatter.TimeField.MINUTE)
                 .with(TimeFormatter.TimeField.SECOND)
                 .get();
-        var buff = jsonObject.get("buff").getAsString();
+        var statName = jsonObject.get("buff").getAsString();
         var value = jsonObject.get("value").getAsFloat();
+        var stat = statService.getStat(statName, value);
 
-        var characteristics = statService.getCharacteristics2(Map.of(buff, value), true);
-        characteristics.addLast(I18n.of(I18N.BEESWARM_BUFF_DURATION, I18N.BEESWARM_USER_STATS_DURATION, stringDuration));
-        return characteristics;
+        var list = new ArrayList<String>();
+        list.add(stat.getI18n());
+        list.add(I18n.of(I18N.BEESWARM_BUFF_DURATION, I18N.BEESWARM_USER_STATS_DURATION, stringDuration));
+        return list;
     }
 
 }

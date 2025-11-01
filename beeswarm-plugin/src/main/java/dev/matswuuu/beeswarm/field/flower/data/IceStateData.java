@@ -15,7 +15,7 @@ import java.util.Map;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class IceStateData extends FlowerStateData {
+public class IceStateData extends FlowerStateData implements BlockStateData {
 
     public static final Map<Integer, Long> INCREASE_DEBOOST = Map.of(
             0, 1_000L,
@@ -36,13 +36,19 @@ public class IceStateData extends FlowerStateData {
         return INCREASE_DEBOOST.get(level);
     }
 
+    @Override
+    public FlowerStateKey getStateKey() {
+        return FlowerStateKey.ICE;
+    }
+
+    @Override
     public Material getMaterial() {
         return MATERIALS.get(level);
     }
 
     @Override
-    public FlowerStateKey getStateKey() {
-        return FlowerStateKey.ICE;
+    public byte getData() {
+        return 0;
     }
 
 }

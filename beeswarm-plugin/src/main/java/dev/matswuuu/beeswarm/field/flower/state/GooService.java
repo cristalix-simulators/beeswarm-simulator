@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.item.special.goo;
+package dev.matswuuu.beeswarm.field.flower.state;
 
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.item.usable.Gumdrops;
@@ -8,7 +8,6 @@ import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.field.flower.FlowerStateHandler;
 import dev.matswuuu.beeswarm.field.flower.data.FlowerStateData;
 import dev.matswuuu.beeswarm.field.flower.data.GooStateData;
-import dev.matswuuu.beeswarm.field.flower.data.WaterStateData;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.game.sound.SoundManager;
@@ -18,12 +17,14 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.apache.commons.lang3.RandomUtils;
+import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.util.Vector;
 import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Objects;
 
 @Service
@@ -31,7 +32,6 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class GooService implements FlowerStateHandler<GooStateData> {
 
-    byte[] blockIds = new byte[]{2, 5, 10};
     SoundManager soundManager;
     FieldService fieldService;
 
@@ -75,27 +75,33 @@ public class GooService implements FlowerStateHandler<GooStateData> {
         setGoo(time, flowerBlocks);
     }
 
+    public void setGoo(long time, Collection<Location> locations) {
+        var flowerBlocks = locations.stream()
+                .map(fieldService::getFlowerBlock)
+                .filter(Objects::nonNull)
+                .toArray(FlowerBlock[]::new);
+        setGoo(time, flowerBlocks);
+    }
+
     public void setGoo(long millis, FlowerBlock... blocks) {
         var removeTime = System.currentTimeMillis() + millis;
         for (var block : blocks) {
-            var id = blockIds[RandomUtils.nextInt(0, blockIds.length)];
-            var gooData = new GooStateData(removeTime);
+            var id = GooStateData.IDS[RandomUtils.nextInt(0, GooStateData.IDS.length)];
+            var gooData = new GooStateData(removeTime, id);
             block.setState(gooData);
-            block.setUnderBlockState(FlowerBlock.GOO, id);
         }
     }
 
     @Override
-    public boolean supports(FlowerStateData stateData) {
-        return stateData instanceof GooStateData;
+    public Class<? extends FlowerStateData> getTargetClass() {
+        return GooStateData.class;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void removeState(FlowerBlock flowerBlock, GooStateData stateData) {
         var block = flowerBlock.getUnderBlock();
-        if (block.getType() == FlowerBlock.GOO) {
-            flowerBlock.restoreUnderBlockState();
-        }
+        flowerBlock.removeUnderBlockState(block.getType(), block.getData());
     }
 
 }

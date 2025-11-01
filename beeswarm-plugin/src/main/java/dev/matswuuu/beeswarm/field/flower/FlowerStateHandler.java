@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.field.flower.data.FlowerStateData;
 
 public interface FlowerStateHandler<T extends FlowerStateData> {
 
-    boolean supports(FlowerStateData stateData);
+    Class<? extends FlowerStateData> getTargetClass();
 
     void removeState(FlowerBlock flowerBlock, T stateData);
 

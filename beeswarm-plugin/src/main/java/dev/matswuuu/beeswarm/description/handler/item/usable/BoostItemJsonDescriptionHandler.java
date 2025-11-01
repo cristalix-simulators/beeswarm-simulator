@@ -18,11 +18,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 @Service
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class BoostItemJsonDescriptionHandler implements JsonDescriptionHandler {
-
-    StatService statService;
 
     @Override
     public Collection<Class<?>> getTargets() {
@@ -32,7 +28,7 @@ public class BoostItemJsonDescriptionHandler implements JsonDescriptionHandler {
     @Override
     public List<String> getListDescription(JsonObject jsonObject) {
         var buffs = StatUtil.fromJson(jsonObject.get("buffs"));
-        var characteristics = statService.getCharacteristics(buffs, true);
+        var characteristics = StatUtil.getLocalized(buffs);
 
         var duration = jsonObject.get("duration").getAsDouble();
         var stringDuration = TimeFormatter.of(TimeUnit.SECONDS, (long) duration)

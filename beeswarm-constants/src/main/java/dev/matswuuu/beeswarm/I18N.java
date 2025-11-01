@@ -745,6 +745,8 @@ public final class I18N {
 
     public static final String BEESWARM_STAT_VALUE = "beeswarm.stat.value";
 
+    public static final String BEESWARM_STAT_MULTIPLIER = "beeswarm.stat.multiplier";
+
     public static final String BEESWARM_TUTORIAL_POLLEN_AND_HONEY_TITLE = "beeswarm.tutorial.pollen-and-honey.title";
 
     public static final String BEESWARM_TUTORIAL_POLLEN_AND_HONEY_PAGE_0_SUBTITLE = "beeswarm.tutorial.pollen-and-honey.page.0.subtitle";
@@ -788,6 +790,20 @@ public final class I18N {
     public static final String BEESWARM_TUTORIAL_BUBBLE_TITLE = "beeswarm.tutorial.bubble.title";
 
     public static final String BEESWARM_TUTORIAL_BUBBLE_PAGE_0_TEXT = "beeswarm.tutorial.bubble.page.0.text";
+
+    public static final String BEESWARM_TUTORIAL_GOO_SLIME_PHENOMENON_TITLE = "beeswarm.tutorial.goo-slime-phenomenon.title";
+
+    public static final String BEESWARM_TUTORIAL_GOO_SLIME_PHENOMENON_PAGE_0_TEXT = "beeswarm.tutorial.goo-slime-phenomenon.page.0.text";
+
+    public static final String BEESWARM_TUTORIAL_NATURAL_PHENOMENON_TITLE = "beeswarm.tutorial.natural-phenomenon.title";
+
+    public static final String BEESWARM_TUTORIAL_NATURAL_PHENOMENON_PAGE_0_SUBTITLE = "beeswarm.tutorial.natural-phenomenon.page.0.subtitle";
+
+    public static final String BEESWARM_TUTORIAL_NATURAL_PHENOMENON_PAGE_0_TEXT = "beeswarm.tutorial.natural-phenomenon.page.0.text";
+
+    public static final String BEESWARM_TUTORIAL_NATURAL_PHENOMENON_PAGE_1_SUBTITLE = "beeswarm.tutorial.natural-phenomenon.page.1.subtitle";
+
+    public static final String BEESWARM_TUTORIAL_NATURAL_PHENOMENON_PAGE_1_TEXT = "beeswarm.tutorial.natural-phenomenon.page.1.text";
 
     public static final String BEESWARM_TUTORIAL_ROGUE_VICIOUS_BEE_TITLE = "beeswarm.tutorial.rogue-vicious-bee.title";
 
@@ -1634,6 +1650,20 @@ public final class I18N {
     public static final String BEESWARM_HIVE_SLOT_MENU_CONFIRM = "beeswarm.hive.slot-menu.confirm";
 
     public static final String BEESWARM_HIVE_SLOT_MENU_CANCEL = "beeswarm.hive.slot-menu.cancel";
+
+    public static final String BEESWARM_PHENOMENON_STARTED = "beeswarm.phenomenon.started";
+
+    public static final String BEESWARM_PHENOMENON_FINISHED = "beeswarm.phenomenon.finished";
+
+    public static final String BEESWARM_PHENOMENON_RAIN_NAME = "beeswarm.phenomenon.rain.name";
+
+    public static final String BEESWARM_PHENOMENON_THUNDER_NAME = "beeswarm.phenomenon.thunder.name";
+
+    public static final String BEESWARM_PHENOMENON_SNOW_NAME = "beeswarm.phenomenon.snow.name";
+
+    public static final String BEESWARM_PHENOMENON_DRAUGHT_NAME = "beeswarm.phenomenon.draught.name";
+
+    public static final String BEESWARM_PHENOMENON_GOO_SLIME_NAME = "beeswarm.phenomenon.goo-slime.name";
 
     public static final String BEESWARM_DIALOGUE_AMULET_MASTER_1_TEXT = "beeswarm.dialogue.amulet-master.1.text";
 

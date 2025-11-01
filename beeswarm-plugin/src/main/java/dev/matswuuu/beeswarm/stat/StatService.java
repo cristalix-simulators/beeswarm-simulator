@@ -45,29 +45,6 @@ public class StatService {
                 .collect(Collectors.toList());
     }
 
-    // TODO: Refactor
-    public List<String> getCharacteristics(Map<String, Stat> buffs, boolean active) {
-        if (buffs == null) return new ArrayList<>();
-        return buffs.values().stream()
-                .map(stat -> {
-                    var number = stat.getValue() * (stat instanceof PercentageStat ? 100 : 1);
-                    return stat.i18nOf(active, stat.getLocalizedName(), Utils.formatNumber(number));
-                })
-                .collect(Collectors.toList());
-    }
-
-    public List<String> getCharacteristics2(Map<String, Float> buffs, boolean active) {
-        if (buffs == null) return new ArrayList<>();
-        return buffs.entrySet().stream()
-                .map(e -> {
-                    var v = e.getValue();
-                    var stat = getStat(e.getKey(), v);
-                    var number = stat.getValue() * (stat instanceof PercentageStat ? 100 : 1);
-                    return stat.i18nOf(active, stat.getLocalizedName(), Utils.formatNumber(number));
-                })
-                .collect(Collectors.toList());
-    }
-
     public String getLocalizedName(String statName) {
         return registeredStatMap.get(statName).getLocalizedName();
     }
@@ -81,7 +58,7 @@ public class StatService {
     public void mergeStats(User gamePlayer, Map<String, Stat> stats, int multiplier) {
         for (var e : stats.entrySet()) {
             var statName = e.getKey();
-            var value = e.getValue().getValue();
+            var value = e.getValue();
             StatUtil.merge(gamePlayer, statName, value, multiplier);
         }
     }

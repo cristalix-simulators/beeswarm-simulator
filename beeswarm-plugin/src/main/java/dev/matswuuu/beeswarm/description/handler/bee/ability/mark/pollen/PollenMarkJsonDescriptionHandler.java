@@ -18,11 +18,7 @@ import java.util.Collection;
 import java.util.List;
 
 @Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class PollenMarkJsonDescriptionHandler implements JsonDescriptionHandler {
-
-    StatService statService;
 
     @Override
     public Collection<Class<?>> getTargets() {
@@ -36,7 +32,7 @@ public class PollenMarkJsonDescriptionHandler implements JsonDescriptionHandler 
         var duration = jsonObject.get("duration").getAsInt();
         var buffs = StatUtil.fromJson(jsonObject.get("buffs"));
         var joinedBuffs = I18nUtil.join(I18N.BEESWARM_UTIL_HYPHEN,
-                statService.getCharacteristics(buffs, true));
+                StatUtil.getLocalized(buffs));
 
         return I18n.of(descriptionKey, duration, joinedBuffs);
     }

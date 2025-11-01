@@ -15,11 +15,7 @@ import java.util.Collection;
 import java.util.List;
 
 @Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class EquipmentItemJsonDescriptionHandler implements JsonDescriptionHandler {
-
-    StatService statService;
 
     @Override
     public Collection<Class<?>> getTargets() {
@@ -29,7 +25,7 @@ public class EquipmentItemJsonDescriptionHandler implements JsonDescriptionHandl
     @Override
     public List<String> getListDescription(JsonObject jsonObject) {
         var buffs = StatUtil.fromJson(jsonObject.get("buffs"));
-        return statService.getCharacteristics(buffs, true);
+        return StatUtil.getLocalized(buffs);
     }
 
 }

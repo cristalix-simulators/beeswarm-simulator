@@ -65,7 +65,6 @@ public class EffectsService implements Manager {
         val localizedNames = data.readStringList();
         val characteristics = data.readStringList();
 
-
         if (effects.containsKey(texture)) {
             val element = effects.get(texture);
             element.setAmount(element.getAmount() + 1)

@@ -60,4 +60,9 @@ public abstract class AbstractMob<T extends Entity> implements WorldEntity<T> {
         return I18NPattern.MOB_LOCALIZED_NAME_PATTERN.formatted(getName());
     }
 
+    public Location getLocation() {
+        if (entity == null) return null;
+        return new Location(entity.world.getWorld(), entity.getX(), entity.getY(), entity.getZ());
+    }
+
 }

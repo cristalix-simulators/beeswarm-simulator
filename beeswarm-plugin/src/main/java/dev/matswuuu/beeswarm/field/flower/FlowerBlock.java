@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.field.flower;
 
 import dev.matswuuu.beeswarm.field.Field;
+import dev.matswuuu.beeswarm.field.flower.data.BlockStateData;
 import dev.matswuuu.beeswarm.field.flower.data.FlowerStateData;
 import dev.matswuuu.beeswarm.field.flower.data.IceStateData;
 import dev.matswuuu.beeswarm.field.flower.data.WaterStateData;
@@ -11,14 +12,13 @@ import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
+import lombok.extern.slf4j.Slf4j;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
 
-import java.util.EnumMap;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 @SuperBuilder
 @Setter
@@ -30,19 +30,18 @@ public class FlowerBlock {
     public static final Material FLOWER = Material.RED_ROSE;
     public static final Material INFINITIVE_FLOWER = DMaterial.TORCHFLOWER;
     public static final Material NO_FLOWER = Material.AIR;
-    public static final Material GOO = Material.WOOL;
     public static final Set<Material> FLOWERS = Set.of(FLOWER, INFINITIVE_FLOWER);
     public static final long INCREASE_PERIOD = 10_000;
 
     Map<FlowerStateKey, FlowerStateData> stateMap = new EnumMap<>(FlowerStateKey.class);
+    List<Map.Entry<Material, Byte>> blockStates = new ArrayList<>();
+
     String field;
     Location location;
     BlockState underBlockState;
     int value;
     Field.FlowerColor color;
 
-    @NonFinal
-    boolean shouldUpdate;
     @NonFinal
     long lastIncrease;
 
@@ -52,10 +51,6 @@ public class FlowerBlock {
 
     public Block getUnderBlock() {
         return location.clone().subtract(0, 1, 0).getBlock();
-    }
-
-    public boolean isShouldUpdate() {
-        return shouldUpdate || !stateMap.isEmpty();
     }
 
     public void increase() {
@@ -97,6 +92,10 @@ public class FlowerBlock {
         state.update();
     }
 
+    public boolean hasFlower() {
+        return getBlock().getType() != NO_FLOWER;
+    }
+
     public long getNextIncrease() {
         var period = INCREASE_PERIOD;
         var waterState = getState(FlowerStateKey.WET);
@@ -113,8 +112,11 @@ public class FlowerBlock {
     }
 
     public void setState(FlowerStateData data) {
-        stateMap.put(data. getStateKey(), data);
-        shouldUpdate = true;
+        if (data instanceof BlockStateData blockStateData) {
+            addUnderBlockState(blockStateData.getMaterial(), blockStateData.getData());
+        }
+
+        stateMap.put(data.getStateKey(), data);
     }
 
     @SuppressWarnings("unchecked")
@@ -127,9 +129,7 @@ public class FlowerBlock {
         return stateMap.containsKey(state);
     }
 
-    public void setUnderBlockState(Material material, byte data) {
-        if (underBlockState == null) return;
-
+    private void setUnderBlockState(Material material, byte data) {
         var underBlock = getUnderBlock();
         underBlock.setType(material);
         var state = underBlock.getState();
@@ -137,9 +137,31 @@ public class FlowerBlock {
         state.update();
     }
 
-    public void restoreUnderBlockState() {
+    public void addUnderBlockState(Material material, byte data) {
         if (underBlockState == null) return;
-        setUnderBlockState(underBlockState.getType(), underBlockState.getRawData());
+
+        if (!stateMap.isEmpty()) { // If block has some state, store its block state
+            var underBlock = getUnderBlock();
+            var currentMaterial = underBlock.getType();
+            var currentData = underBlock.getData();
+            blockStates.add(Map.entry(currentMaterial, currentData));
+        }
+
+        setUnderBlockState(material, data);
+    }
+
+    public void removeUnderBlockState(Material material, byte data) {
+        if (underBlockState == null) return;
+
+        var entry = Map.entry(material, data);
+        blockStates.remove(entry);
+
+        if (!blockStates.isEmpty()) {
+            var last = blockStates.getLast();
+            setUnderBlockState(last.getKey(), last.getValue());
+        } else {
+            setUnderBlockState(underBlockState.getType(), underBlockState.getRawData());
+        }
     }
 
     public static abstract class FlowerBlockBuilder
@@ -159,7 +181,6 @@ public class FlowerBlock {
             location(flowerBlock.getLocation());
             color(flowerBlock.getColor());
             value(flowerBlock.getValue());
-//            state(flowerBlock.getGooRemoveTime());
             underBlockState(flowerBlock.getUnderBlockState());
             return self();
         }

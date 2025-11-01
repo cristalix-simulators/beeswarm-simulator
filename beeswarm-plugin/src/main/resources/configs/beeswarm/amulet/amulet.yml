@@ -1,0 +1,4 @@
+beeswarm:
+  amulet:
+    upgrade-level-period: 10
+    upgrade-price-multiplier: 1.2

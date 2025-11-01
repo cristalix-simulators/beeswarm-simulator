@@ -54,7 +54,8 @@
       }
     },
     "stat": {
-      "value": "Значение §a%s"
+      "value": "Значение §a%s",
+      "multiplier": "%a §ax%s"
     }
   }
 }

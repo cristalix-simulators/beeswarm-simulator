@@ -4,21 +4,27 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.effect.container.EffectContainer;
 import dev.matswuuu.beeswarm.data.effect.container.FieldEffectContainer;
 import dev.matswuuu.beeswarm.data.effect.container.StackableEffectContainer;
+import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.event.effect.EffectEndEvent;
 import dev.matswuuu.beeswarm.event.effect.EffectStartEvent;
 import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.event.EventPriority;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 @Component
@@ -27,7 +33,15 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class EffectService {
 
+    @Getter
+    Map<String, EffectContainer> globalEffects = new HashMap<>();
+    GamePlayerService gamePlayerService;
     StatService statService;
+
+    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
+    public void updateGlobalEffects() {
+        globalEffects.entrySet().removeIf(e -> e.getValue().isEnded());
+    }
 
     @GenericEventHandler
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
@@ -50,17 +64,21 @@ public class EffectService {
                 .collect(Collectors.toSet());
     }
 
-    private Map<String, Float> getBuffs(Collection<EffectContainer> containerList) {
-        var buffs = new HashMap<String, Float>();
+    private Map<String, Stat> getBuffs(Collection<EffectContainer> containerList) {
+        var buffs = new HashMap<String, Stat>();
 
         for (var container : containerList) {
             for (var e : container.getBuffs().entrySet()) {
-                buffs.merge(e.getKey(), e.getValue().getValue(), Float::sum);
+                var statName = e.getKey();
+                var stat = e.getValue();
+                buffs.computeIfAbsent(statName, _ -> stat.copy().setValue(0)).sum(stat.getValue());
             }
 
             if (container instanceof FieldEffectContainer fieldContainer) {
                 for (var e : fieldContainer.getFieldBuffs().entrySet()) {
-                    buffs.merge(e.getKey(), e.getValue().getValue(), Float::sum);
+                    var statName = e.getKey();
+                    var stat = e.getValue();
+                    buffs.computeIfAbsent(statName, _ -> stat.copy().setValue(0)).sum(stat.getValue());
                 }
             }
         }
@@ -84,7 +102,7 @@ public class EffectService {
                 imminent.getStart(),
                 imminent.getDuration(),
                 getLocalizedNames(similarContainers),
-                statService.getCharacteristics2(getBuffs(similarContainers), true)
+                StatUtil.getLocalized(getBuffs(similarContainers))
         );
     }
 
@@ -131,6 +149,17 @@ public class EffectService {
                     )
             );
         }
+    }
+
+    public void startGlobalEffect(EffectContainer effectContainer) {
+        globalEffects.put(effectContainer.getEffectId(), effectContainer);
+        for (var gamePlayer : gamePlayerService.<User>getOnlineGamePlayers()) {
+            startEffect(gamePlayer, effectContainer);
+        }
+    }
+
+    public void startEffect(User gamePlayer, EffectContainer effectContainer) {
+        new EffectStartEvent<>(gamePlayer, effectContainer).callEvent();
     }
 
 }

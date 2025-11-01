@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.data.stat;
 
+import com.sun.tools.classfile.StackMapTable_attribute;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.util.I18n;
 import lombok.NoArgsConstructor;
@@ -28,15 +29,19 @@ public class CountableStat extends Stat {
     }
 
     @Override
-    public String getI18NStateKey(boolean active) {
-        return active ? I18N.BEESWARM_STAT : I18N.BEESWARM_STAT_INACTIVE;
+    public String getI18NStateKey() {
+        return I18N.BEESWARM_STAT;
     }
 
     @Override
     public String getI18n(String color) {
-        val value = getFormattedNumber(this.value);
-        val formatted = String.format("%snum((%s))", color, value);
-        return I18n.of(I18N.BEESWARM_KEY_VALUE, getLocalizedName(), formatted);
+        if (this.value != 0) {
+            val value = getFormattedNumber(this.value);
+            val formatted = String.format("%snum((%s))", color, value);
+            return I18n.of(I18N.BEESWARM_KEY_VALUE, getLocalizedName(), formatted);
+        } else {
+            return I18n.of(I18N.BEESWARM_STAT_MULTIPLIER, getLocalizedName(), multiplier);
+        }
     }
 
 }

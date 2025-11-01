@@ -19,7 +19,6 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class GamePlayerHiveSlotItemUseMessageListener implements MessageListener<GamePlayerHiveSlotItemUseMessage> {
 
-//    GuideService guideService;
     HiveSlotMenu hiveSlotMenu;
 
     @Override
@@ -39,9 +38,6 @@ public class GamePlayerHiveSlotItemUseMessageListener implements MessageListener
             log.warn("Player {} doesn't have {}:{}. Probably cheater", gamePlayer.getId(), itemName, amount);
             return;
         }
-
-//        if (gamePlayer.getGuideState().getIndex() == 1)
-//            guideService.progress(gamePlayer, 0, 1);
 
         new UserUseSlotItemEvent<>(
                 gamePlayer,

@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.amulet;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.amulet.configuration.AmuletDefinition;
-import dev.matswuuu.beeswarm.amulet.configuration.AmuletProperties;
+import dev.matswuuu.beeswarm.amulet.configuration.AmuletConfiguration;
 import dev.matswuuu.beeswarm.data.amulet.Amulet;
 import dev.matswuuu.beeswarm.amulet.handler.AmuletHandler;
 import dev.matswuuu.beeswarm.amulet.handler.DefaultAmuletHandler;
@@ -27,7 +27,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.*;
 
-@EnableConfigurationProperties(AmuletProperties.class)
+@EnableConfigurationProperties(AmuletConfiguration.class)
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -35,16 +35,16 @@ public class AmuletService {
 
     StatService statService;
     MessageService messageService;
-    AmuletProperties amuletProperties;
+    AmuletConfiguration amuletConfiguration;
     List<AmuletHandler> handlers;
     List<AmuletStatHandler> statHandlers;
 
     public Map<String, AmuletDefinition> getAmuletDefinitionMap() {
-        return amuletProperties.getAmuletMap();
+        return amuletConfiguration.getAmuletMap();
     }
 
     public AmuletDefinition getAmuletDefinition(String amuletName) {
-        return amuletProperties.getAmuletMap().get(amuletName);
+        return amuletConfiguration.getAmuletMap().get(amuletName);
     }
 
     public Amulet generate(User gamePlayer, Map<String, Double> amulets) {

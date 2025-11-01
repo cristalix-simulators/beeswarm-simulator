@@ -9,7 +9,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @SpringBootApplication(scanBasePackages = "dev.matswuuu")
 @ConfigurationPropertiesScan("dev.matswuuu")
 @EnableMongoRepositories(basePackages = "dev.matswuuu")
-@EnableAsync
+@EnableAsync(proxyTargetClass = true)
 @EnableScheduling
 public class BeeSwarmApplication {
 

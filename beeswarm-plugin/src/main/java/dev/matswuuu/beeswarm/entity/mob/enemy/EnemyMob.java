@@ -74,11 +74,6 @@ public abstract class EnemyMob extends AbstractMob<EntityEnemyMob> {
         return entityTypeId == EntityType.ARMOR_STAND.typeId ? "" : getName() + "-texture";
     }
 
-    public Location getLocation() {
-        if (entity == null) return null;
-        return new Location(entity.world.getWorld(), entity.getX(), entity.getY(), entity.getZ());
-    }
-
     public void restore() {
         deathTime = 0;
         alive = false;

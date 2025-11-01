@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.field.flower.data;
 import dev.matswuuu.beeswarm.field.flower.FlowerStateKey;
 import org.bukkit.Material;
 
-public class WaterStateData extends FlowerStateData {
+public class WaterStateData extends FlowerStateData implements BlockStateData {
 
     public static final long INCREASE_BOOST = 3_000;
 
@@ -17,6 +17,16 @@ public class WaterStateData extends FlowerStateData {
     @Override
     public FlowerStateKey getStateKey() {
         return FlowerStateKey.WET;
+    }
+
+    @Override
+    public Material getMaterial() {
+        return MATERIAL;
+    }
+
+    @Override
+    public byte getData() {
+        return DATA;
     }
 
 }

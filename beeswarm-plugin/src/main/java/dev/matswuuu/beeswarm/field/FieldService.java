@@ -102,6 +102,10 @@ public class FieldService {
         return getFlowerBlock(block.getLocation());
     }
 
+    public Collection<Field> getFields() {
+        return fields.values();
+    }
+
     public Collection<FlowerBlock> getFlowerBlocks() {
         return flowerBlockMap.values();
     }

@@ -19,11 +19,7 @@ import java.util.Collection;
 import java.util.List;
 
 @Component
-@FieldDefaults(level = AccessLevel.PRIVATE,  makeFinal = true)
-@RequiredArgsConstructor
 public class EasterBunnyJsonDescriptionHandler implements JsonDescriptionHandler {
-
-    StatService statService;
 
     @Override
     public Collection<Class<?>> getTargets() {
@@ -45,7 +41,7 @@ public class EasterBunnyJsonDescriptionHandler implements JsonDescriptionHandler
             name = "beeswarm.bee.ability.easter-bunny.%s".formatted(name);
             var buffs = StatUtil.fromJson(obj.get("buffs"));
             var joinedBuffs = I18nUtil.join(I18N.BEESWARM_UTIL_HYPHEN,
-                    statService.getCharacteristics(buffs, true));
+                    StatUtil.getLocalized(buffs));
 
             bunnies.add(I18n.of(I18N.BEESWARM_BEE_ABILITY_EASTER_BUNNY_BUNNY_EFFECTS, name, joinedBuffs));
         }

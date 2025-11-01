@@ -14,7 +14,6 @@ import java.util.*;
 
 @Accessors(chain = true)
 @Data
-@NoArgsConstructor
 @FieldDefaults(level = AccessLevel.PROTECTED)
 public abstract class Stat implements TypableObject, Describable {
 
@@ -28,11 +27,21 @@ public abstract class Stat implements TypableObject, Describable {
 
     String name;
     float value;
-    List<Float> multipliers = new ArrayList<>();
+    float multiplier = 1;
+
+    public Stat() {
+
+    }
 
     public Stat(String name, float value) {
         this.name = name;
         this.value = value;
+    }
+
+    public Stat(String name, float value, float multiplier) {
+        this.name = name;
+        this.value = value;
+        this.multiplier = multiplier;
     }
 
     public static String getType(Class<?> statClass) {
@@ -49,7 +58,7 @@ public abstract class Stat implements TypableObject, Describable {
 
     abstract public float getFormattedNumber(float value);
 
-    abstract public String getI18NStateKey(boolean active);
+    abstract public String getI18NStateKey();
 
     abstract public String getI18n(String color);
 
@@ -80,13 +89,7 @@ public abstract class Stat implements TypableObject, Describable {
     }
 
     public float getValue() {
-        if (multipliers.isEmpty()) return value;
-
-        var v = value;
-        for (val multiplier : multipliers) {
-            v += v * multiplier;
-        }
-        return v;
+        return value * multiplier;
     }
 
     public void sum(float value) {
@@ -94,19 +97,19 @@ public abstract class Stat implements TypableObject, Describable {
     }
 
     public void addMultiplier(float multiplier) {
-        this.multipliers.add(multiplier);
+        this.multiplier *= multiplier;
     }
 
     public void removeMultiplier(float multiplier) {
-        this.multipliers.remove(multiplier);
+        this.multiplier /= multiplier;
     }
 
     protected String getColor(String positiveColor, String negativeColor) {
         return StatFormatter.getColor(value, positiveColor, negativeColor);
     }
 
-    public String i18nOf(boolean active, Object... args) {
-        return I18n.of(getI18NStateKey(active), args);
+    public String i18nOf(Object... args) {
+        return I18n.of(getI18NStateKey(), args);
     }
 
     public String formatValue(String positiveColor, String negativeColor, String format) {

@@ -3,6 +3,8 @@ package dev.matswuuu.beeswarm.amulet.menu;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.amulet.configuration.AmuletConfiguration;
+import dev.matswuuu.beeswarm.amulet.configuration.AmuletDefinition;
 import dev.matswuuu.beeswarm.amulet.payload.OpenUpgradeAmuletMenuPayload;
 import dev.matswuuu.beeswarm.data.amulet.Amulet;
 import dev.matswuuu.beeswarm.amulet.AmuletService;
@@ -30,7 +32,20 @@ public class AmuletUpgradeMenu {
     AmuletService amuletService;
     BeeSwarmGamePlayerService playerService;
     MessageService messageService;
+    AmuletConfiguration amuletConfiguration;
     Wada wada;
+
+    private Map<String, Long> getUpgradeItems(AmuletDefinition amuletDefinition, Amulet amulet) {
+        var nextLevel = amulet.getLevel();
+        var list = amuletDefinition.getUpgradeItems();
+        var baseItems = nextLevel >= list.size() ? list.getLast() : list.get(nextLevel);
+        var multiplier = (double) nextLevel / amuletConfiguration.getUpgradeLevelPeriod() *
+                amuletConfiguration.getUpgradePriceMultiplier();
+
+        var upgradeItems = new HashMap<>(baseItems);
+        upgradeItems.replaceAll((_, amount) -> (long) (amount * multiplier));
+        return upgradeItems;
+    }
 
     public void open(User gamePlayer) {
         var amuletMap = gamePlayer.getAmulets();
@@ -49,11 +64,7 @@ public class AmuletUpgradeMenu {
 
     public void update(User gamePlayer, Amulet amulet) {
         var amuletDefinition = amuletService.getAmuletDefinition(amulet.getName());
-
-        // Уровень изначально 1, так что нет надобности + 1
-        var nextLevel = amulet.getLevel();
-        var list = amuletDefinition.getUpgradeItems();
-        var upgradeItems = nextLevel >= list.size() ? list.getLast() : list.get(nextLevel);
+        var upgradeItems = getUpgradeItems(amuletDefinition, amulet);
 
         var amulets = gamePlayer.getAmulets().values();
         var items = gamePlayer.getItems();
@@ -72,9 +83,7 @@ public class AmuletUpgradeMenu {
         var amuletName = amulet.getName();
         var amuletLevel = amulet.getLevel();
         var amuletDefinition = amuletService.getAmuletDefinition(amuletName);
-
-        var list = amuletDefinition.getUpgradeItems();
-        var upgradeItems = amuletLevel >= list.size() ? list.getLast() : list.get(amuletLevel);
+        var upgradeItems = getUpgradeItems(amuletDefinition, amulet);
         var gamePlayerItems = gamePlayer.getItems();
 
         for (var e : upgradeItems.entrySet()) {

@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 import org.springframework.boot.jackson.JsonComponent;
+import ru.cristalix.core.commands.AboutCommand;
 
 import java.io.IOException;
 

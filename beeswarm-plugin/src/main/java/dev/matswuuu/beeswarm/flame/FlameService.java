@@ -17,7 +17,9 @@ import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.message.MessageService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import org.bukkit.Location;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -35,6 +37,10 @@ public class FlameService {
     PollenManager pollenManager;
     MessageService messageService;
     FlameConfiguration flameConfiguration;
+
+    @Setter
+    @NonFinal
+    double lifetimeMultiplier = 1;
 
     private void collectPollen(User gamePlayer, Flame flame) {
         var patches = flameConfiguration.getPatchesCollect();
@@ -102,9 +108,14 @@ public class FlameService {
         messageService.send(gamePlayer, MessageChannel.FLAME_SPAWN, payload);
     }
 
+    private long getRemoveTime() {
+        var lifetime = (long) (flameConfiguration.getLifetime().toMillis() * lifetimeMultiplier);
+        return System.currentTimeMillis() + lifetime;
+    }
+
     public void spawnFlame(User gamePlayer, Bee bee, Location location) {
         var multiplier = bee.getLevel() * flameConfiguration.getBeeLevelMultiplier();
-        var removeTime = System.currentTimeMillis() + flameConfiguration.getLifetime().toMillis();
+        var removeTime = getRemoveTime();
 
         var flame = new Flame(gamePlayer.getId(), location, multiplier, removeTime);
         flames.add(flame);
@@ -119,7 +130,7 @@ public class FlameService {
                     flameConfiguration.getGiftedRedBeeMultiplier() :
                     flameConfiguration.getRedBeeMultiplier();
         }
-        var removeTime = System.currentTimeMillis() + flameConfiguration.getLifetime().toMillis();
+        var removeTime = getRemoveTime();
 
         var flame = new Flame(gamePlayer.getId(), location, multiplier, removeTime);
         flames.add(flame);

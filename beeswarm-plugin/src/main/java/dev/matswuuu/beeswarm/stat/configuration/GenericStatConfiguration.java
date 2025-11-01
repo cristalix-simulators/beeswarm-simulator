@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.stat.configuration;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.matswuuu.beeswarm.data.stat.Stat;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.ConfigurationPropertiesBindHandlerAdvisor;
 import org.springframework.boot.context.properties.bind.AbstractBindHandler;
 import org.springframework.boot.context.properties.bind.BindContext;
@@ -14,6 +15,7 @@ import org.springframework.core.env.MapPropertySource;
 
 import java.util.*;
 
+@Slf4j
 @Configuration
 public class GenericStatConfiguration {
 
@@ -53,7 +55,7 @@ public class GenericStatConfiguration {
         Map<String, Object> nested = new LinkedHashMap<>();
 
         for (var e : mapPropertySource.getSource().entrySet()) {
-            var key = e.getKey();
+            var key = e.getKey().toLowerCase().replaceAll("[-_]", "");
             if (!startsWith(key.toLowerCase(), prefix)) continue;
             var value = e.getValue();
             putNested(nested, substring(key, prefix.length(), key.replaceAll("[-_]", "").length()), value);
@@ -73,6 +75,7 @@ public class GenericStatConfiguration {
                         if (source.getUnderlyingSource() instanceof MapPropertySource mapPropertySource) {
                             var properties = toNestedMap(mapPropertySource, name.toString());
                             var type = Stat.TYPE_MAP.get((String) properties.get("type"));
+                            if (type == null) continue;
                             return objectMapper.convertValue(properties, type);
                         }
                     }
