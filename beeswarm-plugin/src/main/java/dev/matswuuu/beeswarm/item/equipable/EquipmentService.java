@@ -29,10 +29,6 @@ public class EquipmentService {
 
         MessageUtil.sendMessage(gamePlayer, Palette.GREEN_LIGHT, "beeswarm.shop.playerquipeditem");
         log.info("{} equipped {}", gamePlayer.getId(), itemName);
-
-//            if (gamePlayer.getGuideState().getIndex() == 4) {
-//                guideService.progress(gamePlayer, 0, 1);
-//            }
     }
 
 }

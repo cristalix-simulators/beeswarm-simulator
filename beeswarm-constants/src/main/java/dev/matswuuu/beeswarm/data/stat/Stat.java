@@ -108,10 +108,6 @@ public abstract class Stat implements TypableObject, Describable {
         return StatFormatter.getColor(value, positiveColor, negativeColor);
     }
 
-    public String i18nOf(Object... args) {
-        return I18n.of(getI18NStateKey(), args);
-    }
-
     public String formatValue(String positiveColor, String negativeColor, String format) {
         val value = getFormattedNumber(this.value);
         val color = getColor(positiveColor, negativeColor);

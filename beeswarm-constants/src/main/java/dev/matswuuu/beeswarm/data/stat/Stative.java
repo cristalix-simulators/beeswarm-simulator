@@ -17,9 +17,7 @@ public interface Stative {
         val statsList = new ArrayList<String>();
         statsList.add(I18N.BEESWARM_ITEM_TOOLTIP_STATS);
         for (val stat : getStats().values()) {
-            var number = stat.getValue() * (stat instanceof PercentageStat ? 100 : 1);
-            val string = stat.i18nOf(true, stat.getLocalizedName(), NumberFormatter.formatNumber(number));
-            statsList.add(string);
+            statsList.add(stat.getI18n());
         }
         return statsList;
     }

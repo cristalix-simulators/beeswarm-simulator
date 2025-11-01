@@ -62,6 +62,7 @@ public class TestRe {
                         "beeswarm.pollen",
                         "beeswarm.pollen.set",
                         "beeswarm.pollen.get",
+                        "beeswarm.phenomenon",
                         "beeswarm.donate.fake-balance"
                 );
             }

@@ -14,10 +14,11 @@ import java.util.stream.Collectors;
 public class StatUtil {
 
     public Stat merge(User gamePlayer, String statName,
-                      Stat stat, float multiplier) {
+                      Stat stat, float m) {
         var playerStat = gamePlayer.getStatMap().get(statName);
-        playerStat.sum(stat.getValue() * multiplier);
+        playerStat.sum(stat.getValue() * m);
 
+        var multiplier = stat.getMultiplier();
         if (multiplier > 0) {
             playerStat.addMultiplier(multiplier);
         } else {
