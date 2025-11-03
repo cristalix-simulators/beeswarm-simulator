@@ -151,15 +151,28 @@ public class EffectService {
         }
     }
 
-    public void startGlobalEffect(EffectContainer effectContainer) {
+    public void addGlobalEffect(EffectContainer effectContainer) {
         globalEffects.put(effectContainer.getEffectId(), effectContainer);
         for (var gamePlayer : gamePlayerService.<User>getOnlineGamePlayers()) {
             startEffect(gamePlayer, effectContainer);
         }
     }
 
+    public void removeGlobalEffect(String effectId) {
+        var effectContainer = globalEffects.remove(effectId);
+        if (effectContainer == null) return;
+
+        for (var gamePlayer : gamePlayerService.<User>getOnlineGamePlayers()) {
+            stopEffect(gamePlayer, effectContainer);
+        }
+    }
+
     public void startEffect(User gamePlayer, EffectContainer effectContainer) {
         new EffectStartEvent<>(gamePlayer, effectContainer).callEvent();
+    }
+
+    public void stopEffect(User gamePlayer, EffectContainer effectContainer) {
+        new EffectEndEvent<>(gamePlayer, effectContainer).callEvent();
     }
 
 }

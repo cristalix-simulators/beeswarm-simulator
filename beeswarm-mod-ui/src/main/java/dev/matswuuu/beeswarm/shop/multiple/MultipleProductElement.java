@@ -55,10 +55,6 @@ public class MultipleProductElement extends ProductElement {
         buyButton.setPos(new V3(0, -14))
                 .setOriginAndAlign(Relative.BOTTOM);
         buyButton.getTextElement().setAutoSkip(190);
-        buyButton.registerEvent(ButtonActionEvent.class, event -> {
-//            new BuyItemEvent(name).call();
-//            Enginex.getCurrentScreen().close();
-        });
 
         val itemMask = new Mask()
                 .setCarveSize(0)

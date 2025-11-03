@@ -40,7 +40,6 @@ public class BuyProductModal extends GuiModal {
         this.productElement = new MultipleProductElement(shopName, product);
         val limitReached = limitMap.getOrDefault(product.getItemName(), false);
         productElement.update(product, playerItems, playerHoney, limitReached);
-//        productElement.getBuyButton().registerEvent(ButtonLeftActionEvent.class, event -> close());
 
         addChild(productElement);
         open();

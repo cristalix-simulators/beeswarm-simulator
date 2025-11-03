@@ -1,20 +1,14 @@
 package dev.matswuuu.beeswarm.phenomenon.natural;
 
-import dev.matswuuu.beeswarm.data.effect.container.EffectContainer;
-import dev.matswuuu.beeswarm.data.effect.container.StackableEffectContainer;
 import dev.matswuuu.beeswarm.effect.EffectService;
-import dev.matswuuu.beeswarm.event.effect.EffectStartEvent;
 import dev.matswuuu.beeswarm.field.flower.state.FlowerIceStateService;
 import dev.matswuuu.beeswarm.field.flower.state.FlowerWaterStateService;
 import dev.matswuuu.beeswarm.flame.FlameService;
-import dev.matswuuu.beeswarm.item.sprinkler.SprinklerScheduled;
 import dev.matswuuu.beeswarm.phenomenon.BasePhenomenonHandler;
-import dev.matswuuu.beeswarm.phenomenon.PhenomenonHandler;
 import dev.matswuuu.beeswarm.phenomenon.configuration.DraughtPhenomenon;
 import dev.matswuuu.beeswarm.utils.BiomeUtil;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.block.Biome;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -74,7 +68,7 @@ public class DraughtPhenomenonHandler extends BasePhenomenonHandler<DraughtPheno
         }
 
         var effect = phenomenon.getEffect().getEffectContainer();
-        effectService.startGlobalEffect(effect);
+        effectService.addGlobalEffect(effect);
     }
 
     @Override
@@ -89,6 +83,8 @@ public class DraughtPhenomenonHandler extends BasePhenomenonHandler<DraughtPheno
             var world = gameWorld.getWorld();
             BiomeUtil.changeBiome(world, Biome.PLAINS, -X, X, -Z, Z);
         }
+
+        effectService.removeGlobalEffect(phenomenon.getEffect().getId());
     }
 
 }

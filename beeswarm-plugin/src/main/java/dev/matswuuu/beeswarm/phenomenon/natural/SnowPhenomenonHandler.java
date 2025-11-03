@@ -1,11 +1,10 @@
 package dev.matswuuu.beeswarm.phenomenon.natural;
 
-import dev.matswuuu.beeswarm.bubble.BubbleService;
 import dev.matswuuu.beeswarm.effect.EffectService;
 import dev.matswuuu.beeswarm.field.FieldService;
+import dev.matswuuu.beeswarm.field.flower.state.FlowerIceStateService;
 import dev.matswuuu.beeswarm.field.flower.state.FlowerWaterStateService;
 import dev.matswuuu.beeswarm.phenomenon.BasePhenomenonHandler;
-import dev.matswuuu.beeswarm.phenomenon.configuration.RainPhenomenon;
 import dev.matswuuu.beeswarm.phenomenon.configuration.SnowPhenomenon;
 import dev.matswuuu.beeswarm.utils.BiomeUtil;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
@@ -30,15 +29,21 @@ public class SnowPhenomenonHandler extends BasePhenomenonHandler<SnowPhenomenon>
     GameWorldService gameWorldService;
     EffectService effectService;
     FieldService fieldService;
+    FlowerWaterStateService waterStateService;
+    FlowerIceStateService iceStateService;
 
     protected SnowPhenomenonHandler(SnowPhenomenon phenomenon,
                                     GameWorldService gameWorldService,
                                     EffectService effectService,
-                                    FieldService fieldService) {
+                                    FieldService fieldService,
+                                    FlowerWaterStateService waterStateService,
+                                    FlowerIceStateService iceStateService) {
         super(phenomenon);
         this.gameWorldService = gameWorldService;
         this.effectService = effectService;
         this.fieldService = fieldService;
+        this.waterStateService = waterStateService;
+        this.iceStateService = iceStateService;
     }
 
     @Override
@@ -61,24 +66,29 @@ public class SnowPhenomenonHandler extends BasePhenomenonHandler<SnowPhenomenon>
             BiomeUtil.changeBiome(world, Biome.TAIGA_COLD, -X, X, -Z, Z);
         }
 
+        waterStateService.setInstantFreeze(true);
         var duration = phenomenon.getDuration().toMillis();
         for (var flowerBlock : fieldService.getFlowerBlocks()) {
-//            waterStateService.water(flowerBlock, duration);
+            iceStateService.freeze(flowerBlock, duration);
         }
 
         var effect = phenomenon.getEffect().getEffectContainer();
-        effectService.startGlobalEffect(effect);
+        effectService.addGlobalEffect(effect);
     }
 
     @Override
     public void stop() {
         super.stop();
 
+        waterStateService.setInstantFreeze(false);
+
         for (var gameWorld : gameWorldService.getGameWorlds().values()) {
             var world = gameWorld.getWorld();
             world.setStorm(false);
             BiomeUtil.changeBiome(world, Biome.PLAINS, -X, X, -Z, Z);
         }
+
+        effectService.removeGlobalEffect(phenomenon.getEffect().getId());
     }
 
 }
