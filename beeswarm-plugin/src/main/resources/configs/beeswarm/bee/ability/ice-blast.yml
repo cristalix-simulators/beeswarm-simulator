@@ -5,3 +5,6 @@ hive:
         class: dev.matswuuu.beeswarm.hive.bee.ability.ice.IceBlastAbility
         name: ice-blast
         type: POLLEN
+        radius: 5
+        pollenAmount: 7
+        levelMultiplier: 0.8

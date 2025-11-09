@@ -47,11 +47,6 @@ public class RainPhenomenonHandler extends BasePhenomenonHandler<RainPhenomenon>
     }
 
     @Override
-    public Set<String> getConflictingPhenomenons() {
-        return phenomenon.getConflictingPhenomenons();
-    }
-
-    @Override
     public void start() {
         super.start();
 

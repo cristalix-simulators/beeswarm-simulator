@@ -12,11 +12,8 @@ public class PatchUtil {
 
     public List<Location> getSurroundingPatches(int patches, Block mid) {
         var diameter = Math.sqrt(patches);
-        int radius = ((int) diameter - 1) / 2;
-
-        var loc1 = mid.getRelative(radius, 0, radius).getLocation();
-        var loc2 = mid.getRelative(-radius, 0, -radius).getLocation();
-        var blocks = BlockUtils.getVolume(loc1, loc2);
+        var radius = ((int) diameter - 1) / 2;
+        var blocks = BlockUtils.getVolume(mid.getLocation(), radius);
 
         if (diameter - Math.floor(diameter) > 0) {
             radius += 1;

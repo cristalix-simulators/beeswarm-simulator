@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.bubble.listener;
 
 import dev.matswuuu.beeswarm.bee.event.BeeGatherEvent;
 import dev.matswuuu.beeswarm.bubble.BubbleService;
-import dev.matswuuu.beeswarm.data.PassiveAbility;
+import dev.matswuuu.beeswarm.data.passive.PassiveAbility;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

@@ -96,10 +96,7 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
         data.setLastArea(current);
 
         var playerLocation = player.getLocation();
-        var area = BlockUtils.getVolume(
-                playerLocation.clone().add(-SPAWN_RADIUS, 0, -SPAWN_RADIUS),
-                playerLocation.clone().add(SPAWN_RADIUS, 0, SPAWN_RADIUS)
-        );
+        var area = BlockUtils.getVolume(playerLocation, SPAWN_RADIUS);
         var flowerBlocks = area.stream()
                 .filter(b -> fieldService.getFlowerBlock(b) != null)
                 .collect(Collectors.toList());

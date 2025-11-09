@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.hive.bee.ability.goo.Glob;
 import dev.matswuuu.beeswarm.field.flower.state.GooService;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.util.BlockUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -25,11 +26,9 @@ public class GamePlayerCollectGlobTokenListener {
     public void onPlayerCollectToken(UserCollectTokenEvent<Glob> event) {
         var token = event.getToken();
         var radius = token.getRadius();
-        var loc = token.getLocation();
-        var pos1 = loc.clone().add(radius, 0, radius);
-        var pos2 = loc.clone().add(-radius, 0, -radius);
+        var mid = token.getLocation();
 
-        var blocks = Utils.getVolume(pos1, pos2).stream()
+        var blocks = BlockUtils.getVolume(mid, radius).stream()
                 .map(Location::getBlock)
                 .collect(Collectors.toList());
         blocks.removeFirst();

@@ -80,15 +80,12 @@ public class I18NPattern {
     public final String BATTLE_PASS_PERIOD = "beeswarm.battle-pass.period.%s";
     public final String BATTLE_PASS_TEMPLATE_PATTERN = "beeswarm.quest.requirement.%s.battle-pass";
 
-    public final Function<String, String> PHENOMENON_NAME = get("beeswarm.phenomenon.%s.name");
+    public final String PHENOMENON_NAME = "beeswarm.phenomenon.%s.name";
+    public final String PHENOMENON_DESCRIPTION = "beeswarm.phenomenon.%s.description";
 
     // ============ MOD ============
     public final String ADVICE_PATTERN = "beeswarm.notification.advice.%s";
 
     public final String GLOSSARY_MARK_TOOLTIP_PATTERN = "beeswarm.element.screen.glossary.%s.tooltip";
-
-    private static Function<String, String> get(String key) {
-        return s -> String.format(key, s);
-    }
 
 }

@@ -52,11 +52,6 @@ public class SnowPhenomenonHandler extends BasePhenomenonHandler<SnowPhenomenon>
     }
 
     @Override
-    public Set<String> getConflictingPhenomenons() {
-        return phenomenon.getConflictingPhenomenons();
-    }
-
-    @Override
     public void start() {
         super.start();
 

@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.pollen.listener;
 
-import dev.matswuuu.beeswarm.data.PassiveAbility;
+import dev.matswuuu.beeswarm.data.passive.PassiveAbility;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;

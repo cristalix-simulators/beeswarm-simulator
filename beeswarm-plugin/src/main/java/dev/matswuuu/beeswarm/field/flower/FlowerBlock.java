@@ -113,6 +113,9 @@ public class FlowerBlock {
 
     public void setState(FlowerStateData data) {
         if (data instanceof BlockStateData blockStateData) {
+            if (containsState(data.getStateKey())) {
+                removeUnderBlockState(blockStateData.getMaterial(), blockStateData.getData());
+            }
             addUnderBlockState(blockStateData.getMaterial(), blockStateData.getData());
         }
 

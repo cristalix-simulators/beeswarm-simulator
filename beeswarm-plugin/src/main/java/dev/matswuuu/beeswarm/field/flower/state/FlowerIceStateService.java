@@ -15,7 +15,7 @@ import org.springframework.stereotype.Service;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class FlowerIceStateService implements FlowerStateHandler<IceStateData> {
 
-    boolean enabled;
+    boolean enabled = true;
 
     public void freeze(FlowerBlock flowerBlock, long millis) {
         if (!enabled) return;
@@ -24,8 +24,14 @@ public class FlowerIceStateService implements FlowerStateHandler<IceStateData> {
         var state = flowerBlock.<IceStateData>getState(FlowerStateKey.ICE);
         if (state == null) {
             state = new IceStateData(removeTime);
+        } else {
+            state.setRemoveTime(removeTime);
+
+            var nextLevel = state.getLevel() + 1;
+            if (nextLevel < IceStateData.MAX_LEVEL) {
+                state.setLevel(nextLevel);
+            }
         }
-        state.setRemoveTime(removeTime);
 
         flowerBlock.setState(state);
     }

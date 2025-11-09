@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.data.item.modifier.definition;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.data.PassiveAbility;
+import dev.matswuuu.beeswarm.data.passive.PassiveAbility;
 import dev.matswuuu.beeswarm.data.item.modifier.ItemModifier;
 import dev.matswuuu.beeswarm.data.item.modifier.ModifierRarity;
 import dev.matswuuu.beeswarm.data.item.modifier.ModifierType;

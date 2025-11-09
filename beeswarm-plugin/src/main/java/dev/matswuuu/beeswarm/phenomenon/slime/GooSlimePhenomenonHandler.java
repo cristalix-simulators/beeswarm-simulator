@@ -79,11 +79,6 @@ public class GooSlimePhenomenonHandler extends BasePhenomenonHandler<GooSlimePhe
     }
 
     @Override
-    public Set<String> getConflictingPhenomenons() {
-        return phenomenon.getConflictingPhenomenons();
-    }
-
-    @Override
     public void start() {
         super.start();
 

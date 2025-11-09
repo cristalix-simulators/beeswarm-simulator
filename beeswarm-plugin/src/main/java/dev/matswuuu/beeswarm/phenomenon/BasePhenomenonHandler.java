@@ -16,6 +16,11 @@ public abstract class BasePhenomenonHandler<T extends Phenomenon> implements Phe
     }
 
     @Override
+    public Phenomenon getPhenomenon() {
+        return phenomenon;
+    }
+
+    @Override
     public long getFinishTime() {
         return finishTime;
     }

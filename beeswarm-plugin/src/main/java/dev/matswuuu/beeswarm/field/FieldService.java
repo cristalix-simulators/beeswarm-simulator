@@ -169,10 +169,8 @@ public class FieldService {
         return field;
     }
 
-    public Collection<FlowerBlock> getArea(Location location, double radius) {
-        var pos1 = location.clone().add(-radius, 0, -radius);
-        var pos2 = location.clone().add(radius, 0, radius);
-        return BlockUtils.getVolume(pos1, pos2).stream()
+    public Collection<FlowerBlock> getArea(Location mid, int radius) {
+        return BlockUtils.getVolume(mid, radius).stream()
                 .map(this::getFlowerBlock)
                 .filter(Objects::nonNull)
                 .toList();

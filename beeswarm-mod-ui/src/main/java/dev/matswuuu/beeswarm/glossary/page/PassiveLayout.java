@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.glossary.page;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.data.PassiveAbility;
+import dev.matswuuu.beeswarm.data.passive.PassiveAbility;
 import dev.matswuuu.beeswarm.util.Palette2;
 import gg.cristalix.enginex.element.Text;
 import lombok.val;

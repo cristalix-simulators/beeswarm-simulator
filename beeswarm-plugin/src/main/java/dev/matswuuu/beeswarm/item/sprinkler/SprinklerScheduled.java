@@ -8,6 +8,7 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
+import dev.matswuuu.sprukkit.util.BlockUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
@@ -40,11 +41,9 @@ public class SprinklerScheduled {
 
             var radius = (int) userStatName.getValue(StatName.SPRINKLER_RADIUS);
             for (var construction : sprinkler.getConstructions()) {
-                var mid = construction.getLocation().getBlock();
-                var loc1 = mid.getRelative(radius, 0, radius).getLocation();
-                var loc2 = mid.getRelative(-radius, 0, -radius).getLocation();
+                var mid = construction.getLocation();
 
-                var blocks = Utils.getVolume(loc1, loc2);
+                var blocks = BlockUtils.getVolume(mid, radius);
                 for (var l : blocks) {
                     var flowerBlock = fieldService.getFlowerBlock(l);
                     if (flowerBlock != null) {

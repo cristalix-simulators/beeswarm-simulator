@@ -1,12 +1,13 @@
 package dev.matswuuu.beeswarm.user.data;
 
+import dev.matswuuu.beeswarm.data.passive.PassiveAbilityData;
 import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.amulet.data.AmuletMap;
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.battlepass.configuration.BattlePassConfiguration;
 import dev.matswuuu.beeswarm.bee.data.BeeList;
 import dev.matswuuu.beeswarm.celebration.data.CelebrationData;
-import dev.matswuuu.beeswarm.data.PassiveAbility;
+import dev.matswuuu.beeswarm.data.passive.PassiveAbility;
 import dev.matswuuu.beeswarm.data.item.equipable.EquipmentKey;
 import dev.matswuuu.beeswarm.effect.EffectMap;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
@@ -27,6 +28,7 @@ import dev.matswuuu.wada.menu.battlepass.data.BattlePassData;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import org.springframework.data.annotation.Transient;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -79,7 +81,7 @@ public class User extends GamePlayer implements Cooldownable, GuidePlayer {
     @Transient
     FlowerBlock currentBlock;
     @Transient
-    Set<PassiveAbility> passiveAbilities = EnumSet.noneOf(PassiveAbility.class);
+    Map<PassiveAbility, PassiveAbilityData> passiveAbilities = new HashMap<>();
 
     public User(UUID id) {
         super(id);
@@ -137,19 +139,35 @@ public class User extends GamePlayer implements Cooldownable, GuidePlayer {
         return (EquipableItem) items.get(itemName);
     }
 
+    @SneakyThrows
     public EquipableItem setEquipment(EquipmentKey part, EquipableItem item) {
         var previous = equipment.put(part, item.getName());
         if (previous == null) return null;
 
         var previousItem = (EquipableItem) items.get(previous);
-        passiveAbilities.removeAll(previousItem.getPassiveAbilities());
-        passiveAbilities.addAll(item.getPassiveAbilities());
+        for (var passiveAbility : previousItem.getPassiveAbilities()) {
+            passiveAbilities.remove(passiveAbility);
+        }
+        for (var passiveAbility : item.getPassiveAbilities()) {
+            var dataClass = passiveAbility.getDataClass();
+            if (dataClass != null) {
+                var data = (PassiveAbilityData) dataClass.getDeclaredConstructor().newInstance();
+                passiveAbilities.put(passiveAbility, data);
+            } else {
+                passiveAbilities.put(passiveAbility, null);
+            }
+        }
 
         return previousItem;
     }
 
     public boolean hasPassiveAbility(PassiveAbility ability) {
-        return passiveAbilities.contains(ability);
+        return passiveAbilities.containsKey(ability);
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T extends PassiveAbilityData> T getPassiveAbility(PassiveAbility ability) {
+        return (T) passiveAbilities.get(ability);
     }
 
     public boolean isLimitReached(String key, int limit) {

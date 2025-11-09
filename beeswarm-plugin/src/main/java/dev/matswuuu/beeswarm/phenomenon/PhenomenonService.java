@@ -2,20 +2,26 @@ package dev.matswuuu.beeswarm.phenomenon;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.payload.phenomenon.PhenomenonRemovePayload;
+import dev.matswuuu.beeswarm.payload.phenomenon.PhenomenonStartPayload;
 import dev.matswuuu.beeswarm.phenomenon.configuration.PhenomenonConfiguration;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
+import dev.matswuuu.sprukkit.message.MessageService;
+import dev.matswuuu.sprukkit.message.serializer.json.JsonMessageSerializer;
 import gg.cristalix.wada.color.palette.Palette;
-import io.prometheus.metrics.config.ExporterPushgatewayProperties;
 import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.extern.slf4j.Slf4j;
-import net.cristalix.paper.ChunkUtil;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -26,14 +32,20 @@ import java.util.concurrent.TimeUnit;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PhenomenonService {
 
+    @Getter
+    Map<String, PhenomenonData> activePhenomenons = new HashMap<>();
+
     Map<String, PhenomenonHandler> handlerMap = new HashMap<>();
+    MessageService messageService;
     PhenomenonConfiguration phenomenonConfiguration;
 
     @NonFinal
     long next;
 
     public PhenomenonService(Set<PhenomenonHandler> handlers,
+                             MessageService messageService,
                              PhenomenonConfiguration phenomenonConfiguration) {
+        this.messageService = messageService;
         this.phenomenonConfiguration = phenomenonConfiguration;
         for (var handler : handlers) {
             handlerMap.put(handler.getId(), handler);
@@ -71,9 +83,28 @@ public class PhenomenonService {
         }
     }
 
+    public void sendPhenomenon(PhenomenonData phenomenonData, Collection<? extends Player> players) {
+        var phenomenonId = phenomenonData.id();
+        var localizedName = I18NPattern.PHENOMENON_NAME.formatted(phenomenonId);
+        var texture = phenomenonId;
+        var description = I18NPattern.PHENOMENON_DESCRIPTION.formatted(phenomenonId);
+        var startTime = phenomenonData.startTime();
+        var endTime = phenomenonData.finishTime();
+
+        var payload = new PhenomenonStartPayload(
+                localizedName, texture, description, startTime, endTime);
+        messageService.send(players, MessageChannel.PHENOMENON_START, payload, JsonMessageSerializer.class);
+    }
+
+    public void removePhenomenon(String phenomenonId, Collection<? extends Player> players) {
+        var payload = new PhenomenonRemovePayload(phenomenonId);
+        messageService.send(players, MessageChannel.PHENOMENON_REMOVE, payload, JsonMessageSerializer.class);
+    }
+
     public void start(String phenomenonId) {
         var handler = getHandler(phenomenonId);
-        for (var conflictingPhenomenon : handler.getConflictingPhenomenons()) {
+        var phenomenon = handler.getPhenomenon();
+        for (var conflictingPhenomenon : phenomenon.getConflictingPhenomenons()) {
             stop(conflictingPhenomenon, false);
         }
 
@@ -81,7 +112,13 @@ public class PhenomenonService {
 
         handler.start();
         MessageUtil.sendAll(Palette.GREEN_LIGHT, true,
-                I18N.BEESWARM_PHENOMENON_STARTED, I18NPattern.PHENOMENON_NAME.apply(phenomenonId));
+                I18N.BEESWARM_PHENOMENON_STARTED, I18NPattern.PHENOMENON_NAME.formatted(phenomenonId));
+
+        var startTime = System.currentTimeMillis();
+        var finishTime = handler.getFinishTime();
+        var phenomenonData = new PhenomenonData(phenomenonId, startTime, finishTime);
+        activePhenomenons.put(phenomenonId,  phenomenonData);
+        sendPhenomenon(phenomenonData, Bukkit.getOnlinePlayers());
     }
 
     public void stop(String phenomenonId, boolean force) {
@@ -92,7 +129,9 @@ public class PhenomenonService {
 
         handler.stop();
         MessageUtil.sendAll(Palette.GREEN_LIGHT, true,
-                I18N.BEESWARM_PHENOMENON_FINISHED, I18NPattern.PHENOMENON_NAME.apply(phenomenonId));
+                I18N.BEESWARM_PHENOMENON_FINISHED, I18NPattern.PHENOMENON_NAME.formatted(phenomenonId));
+
+        removePhenomenon(phenomenonId, Bukkit.getOnlinePlayers());
     }
 
 }

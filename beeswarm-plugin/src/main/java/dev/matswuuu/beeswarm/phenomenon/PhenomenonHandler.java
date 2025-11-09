@@ -8,7 +8,7 @@ public interface PhenomenonHandler {
 
     String getId();
 
-    Set<String> getConflictingPhenomenons();
+    Phenomenon getPhenomenon();
 
     long getFinishTime();
 

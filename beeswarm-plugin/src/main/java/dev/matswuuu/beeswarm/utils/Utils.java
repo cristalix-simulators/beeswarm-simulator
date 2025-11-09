@@ -26,27 +26,6 @@ public class Utils {
         put(1_000_000_000_000_000L, "Q");
     }};
 
-    public List<Location> getVolume(Location loc1, Location loc2) {
-        var world = loc1.getWorld();
-
-        var topX = Math.max(loc1.getBlockX(), loc2.getBlockX());
-        var botX = Math.min(loc1.getBlockX(), loc2.getBlockX());
-
-        var topY = Math.max(loc1.getBlockY(), loc2.getBlockY());
-        var botY = Math.min(loc1.getBlockY(), loc2.getBlockY());
-
-        var topZ = Math.max(loc1.getBlockZ(), loc2.getBlockZ());
-        var botZ = Math.min(loc1.getBlockZ(), loc2.getBlockZ());
-
-        var volume = new ArrayList<Location>();
-        for (int x = botX; x <= topX; x++)
-            for (int y = botY; y <= topY; y++)
-                for (int z = botZ; z <= topZ; z++)
-                    volume.add(new Location(world, x, y, z));
-
-        return volume;
-    }
-
     public String formatNumber(double v) {
         if (v < 0) return DECIMAL_FORMAT.format(v);
         var value = (long) v;

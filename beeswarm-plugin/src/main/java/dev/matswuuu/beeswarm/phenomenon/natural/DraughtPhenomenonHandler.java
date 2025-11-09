@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.field.flower.state.FlowerWaterStateService;
 import dev.matswuuu.beeswarm.flame.FlameService;
 import dev.matswuuu.beeswarm.phenomenon.BasePhenomenonHandler;
 import dev.matswuuu.beeswarm.phenomenon.configuration.DraughtPhenomenon;
+import dev.matswuuu.beeswarm.phenomenon.configuration.Phenomenon;
 import dev.matswuuu.beeswarm.utils.BiomeUtil;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import lombok.AccessLevel;
@@ -47,11 +48,6 @@ public class DraughtPhenomenonHandler extends BasePhenomenonHandler<DraughtPheno
     @Override
     public String getId() {
         return "draught";
-    }
-
-    @Override
-    public Set<String> getConflictingPhenomenons() {
-        return phenomenon.getConflictingPhenomenons();
     }
 
     @Override

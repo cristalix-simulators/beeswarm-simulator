@@ -7,11 +7,13 @@ import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb;
+import dev.matswuuu.beeswarm.perk.Perk;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.util.BlockUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -38,17 +40,11 @@ public class GamePlayerCollectBombTokenListener {
         var gamePlayer = event.getGamePlayer();
         var token = event.getToken();
         var bombColor = token.getColor();
-
-        var radius = Math.sqrt(token.getPollenBlocks()) / 2;
-        var world = mid.getWorld();
-        var x = mid.getX();
-        var y = mid.getY();
-        var z = mid.getZ();
-        var loc1 = new Location(world, x + radius, y, z + radius);
-        var loc2 = new Location(world, x - radius, y, z - radius);
-
+        var radius = (int) Math.sqrt(token.getPollenBlocks()) / 2;
         var value = token.getPollenAmount() * gamePlayer.getBees().getAverageLevel();
-        for (var location : Utils.getVolume(loc1, loc2)) {
+        var blocks = BlockUtils.getVolume(mid, radius);
+
+        for (var location : blocks) {
             var flowerBlock = fieldService.getFlowerBlock(location);
             if (flowerBlock == null) continue;
             if (bombColor != Field.FlowerColor.ANY && bombColor != flowerBlock.getColor()) continue;
@@ -57,7 +53,7 @@ public class GamePlayerCollectBombTokenListener {
                     gamePlayer,
                     Map.of(),
                     Set.of(StatName.BEE_POLLEN, StatName.BOMB_POLLEN),
-                    Set.of(gamePlayer.getSubscriptions().containsKey("double_pollen") ? 2D : 1D),
+                    Set.of(gamePlayer.getSubscriptions().containsKey(Perk.DOUBLE_POLLEN) ? 2D : 1D),
                     value
             );
             pollenManager.collectPollen(gamePlayer, flowerBlock, collected,

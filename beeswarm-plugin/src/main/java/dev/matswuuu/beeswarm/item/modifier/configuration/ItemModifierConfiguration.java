@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.item.modifier.configuration;
 
-import dev.matswuuu.beeswarm.data.PassiveAbility;
+import dev.matswuuu.beeswarm.data.passive.PassiveAbility;
 import dev.matswuuu.beeswarm.data.item.modifier.ModifierRarity;
 import dev.matswuuu.beeswarm.data.item.modifier.definition.ItemModifierDefinition;
 import dev.matswuuu.beeswarm.data.item.modifier.definition.StatItemModifierDefinition;

@@ -60,7 +60,7 @@ public class GamePlayerCollectTsunamiTokenEventListener {
         var user = event.getGamePlayer();
         var ability = event.getToken();
         var beeLevel = user.getBees().getUniqueBee("flower").getLevel();
-        var radius = ability.getRadius(beeLevel);
+        var radius = (int) ability.getRadius(beeLevel);
         var duration = ability.getDuration(beeLevel);
         var flowerColor = getFlowerColor(user);
         var location = ability.getLocation();

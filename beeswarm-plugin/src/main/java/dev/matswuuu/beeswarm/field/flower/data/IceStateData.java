@@ -22,6 +22,7 @@ public class IceStateData extends FlowerStateData implements BlockStateData {
             1, 3_000L,
             2, FlowerBlock.INCREASE_PERIOD // No increase
     );
+    public static final int MAX_LEVEL = INCREASE_DEBOOST.size() - 1;
 
     public static final List<Material> MATERIALS = List.of(
             Material.ICE, Material.PACKED_ICE, DMaterial.BLUE_ICE);
