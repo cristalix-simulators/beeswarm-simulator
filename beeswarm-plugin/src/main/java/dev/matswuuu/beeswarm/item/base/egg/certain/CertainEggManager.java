@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.item.base.egg.certain;
 
 import dev.matswuuu.beeswarm.bee.BeeService;
+import dev.matswuuu.beeswarm.bee.configuration.BeeConfiguration;
 import dev.matswuuu.beeswarm.bee.configuration.BeeType;
 import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.data.item.egg.CertainEgg;
@@ -19,11 +20,10 @@ import java.util.List;
 public class CertainEggManager {
 
     BeeService beeService;
-    List<BeeType> beeTypes;
 
     private BeeType getBeeType(CertainEgg egg) {
         var name = egg.getBeeType();
-        return beeTypes.stream()
+        return beeService.getBeeTypes().stream()
                 .filter(type -> type.getName().equals(name))
                 .findFirst()
                 .orElse(null);

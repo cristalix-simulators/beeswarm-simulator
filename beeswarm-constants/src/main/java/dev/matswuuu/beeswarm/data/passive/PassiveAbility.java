@@ -8,18 +8,25 @@ import lombok.experimental.FieldDefaults;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public enum PassiveAbility {
-    SOUL_ASCENDER(SoulAscenderData.class),
+    SOUL_ASCENDER,
 
-    GATHERING_FLAME(null),
-    GATHERING_BUBBLE(null),
+    GATHERING_FLAME,
+    GATHERING_BUBBLE,
 
-    GATHERING_WALK(null),
-    FROST_WALK(null),
-    GOO_FOOTSTEP(null);
+    GATHERING_WALK,
+    FROST_WALK,
+    GOO_FOOTSTEP;
 
-    Class<?> dataClass;
+    Class<? extends PassiveAbilityData> dataClass;
+
+    PassiveAbility(Class<? extends PassiveAbilityData> dataClass) {
+        this.dataClass = dataClass;
+    }
+
+    PassiveAbility() {
+        this(PassiveAbilityData.class);
+    }
 
     public String getLocalizedName() {
         return String.format(I18NPattern.PASSIVE_NAME, name());

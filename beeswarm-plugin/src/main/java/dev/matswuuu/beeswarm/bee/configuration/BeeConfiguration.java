@@ -21,12 +21,6 @@ public class BeeConfiguration {
     Set<Rarity> treatGiftable;
     int treatGiftAmount;
     int favouriteTreatMultiplier;
-
     List<BeeType> beeTypes;
-
-    @Bean
-    public List<BeeType> beeTypes() {
-        return beeTypes;
-    }
 
 }

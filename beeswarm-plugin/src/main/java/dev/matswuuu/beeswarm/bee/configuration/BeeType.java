@@ -9,6 +9,7 @@ import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
 
+import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
 
@@ -22,9 +23,9 @@ public class BeeType {
     int gatherAmount;
     int productionAmount;
     int damage;
-    Set<PassiveAbility> passives = Set.of();
-    Map<String, Double> abilities = Map.of();
-    Map<String, Stat> giftedBonus = Map.of();
+    Set<PassiveAbility> passives = Collections.emptySet();
+    Map<String, BeeAbilityProperties> abilities = Collections.emptyMap();
+    Map<String, Stat> giftedBonus = Collections.emptyMap();
 
     public String localizedName() {
         return I18NPattern.BEE_LOCALIZED_NAME_PATTERN.formatted(name);

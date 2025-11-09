@@ -12,7 +12,7 @@ import dev.matswuuu.beeswarm.hive.bee.ability.AbilityService;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
 import dev.matswuuu.beeswarm.data.item.ItemName;
 import dev.matswuuu.beeswarm.data.item.treat.Treat;
-import dev.matswuuu.beeswarm.user.UserRepository;
+import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
@@ -34,13 +34,13 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class BeeService {
 
-    UserRepository userRepository;
+    BeeSwarmGamePlayerService playerService;
     HiveSlotService hiveSlotService;
     AbilityService abilityService;
-    List<BeeType> beeTypes;
     BeeConfiguration beeConfiguration;
 
     public List<BeeType> getBeeTypes() {
+        var beeTypes = beeConfiguration.getBeeTypes();
         beeTypes.sort(Comparator.comparing(BeeType::getRarity));
         return beeTypes;
     }
@@ -57,7 +57,7 @@ public class BeeService {
                 var oldRarity = oldBee.getBeeType().getRarity();
                 if (oldRarity == Rarity.EVENT || oldRarity == Rarity.SECRET) {
                     var eggName = I18NPattern.CERTAIN_EGG_NAME_PATTERN.formatted(oldBee.getBeeType().getName());
-                    userRepository.changeItemAmount(user, eggName, 1);
+                    playerService.addItem(user, eggName, 1);
                 }
             }
 

@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.hive.PollenConversionService;
 import dev.matswuuu.beeswarm.data.item.ItemName;
-import dev.matswuuu.beeswarm.user.UserRepository;
+import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
@@ -17,8 +17,8 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class InstantConverterManager {
 
+    BeeSwarmGamePlayerService playerService;
     PollenConversionService pollenConversionService;
-    UserRepository userRepository;
 
     @GenericEventHandler
     public void onUserPressStructure(UserPressStructureEvent<InstantConverter> event) {
@@ -32,7 +32,7 @@ public class InstantConverterManager {
         }
 
         if (pollenConversionService.instantConvert(user, user.getPollen()))
-            userRepository.changeItemAmount(user, ItemName.TICKET, -1);
+            playerService.addItem(user, ItemName.TICKET, -1);
         else event.setCancelled(true);
     }
 

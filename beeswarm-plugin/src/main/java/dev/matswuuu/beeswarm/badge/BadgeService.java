@@ -6,7 +6,7 @@ import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.data.item.ItemName;
 import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
-import dev.matswuuu.beeswarm.user.UserRepository;
+import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.guide.GuideService;
@@ -26,7 +26,7 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class BadgeService {
 
-    UserRepository userRepository;
+    BeeSwarmGamePlayerService playerService;
     GuideService guideService;
     @Getter
     List<Badge> badges;
@@ -93,7 +93,7 @@ public class BadgeService {
         var ordinal = type.ordinal();
         if (ordinal > 0) StatUtil.merge(user, buff, -buffValues.get(ordinal - 1));
         StatUtil.merge(user, buff, buffValues.get(ordinal));
-        userRepository.changeItemAmount(user, ItemName.TICKET, 10);
+        playerService.addItem(user, ItemName.TICKET, 10);
     }
 
     public void completeBadges(User user, QuestRequirement requirement, Map<String, Double> map) {

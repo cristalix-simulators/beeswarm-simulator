@@ -1,139 +1,175 @@
 beeswarm:
   bee:
     beeTypes:
-      - name: basic
-        color: COLORLESS
-        rarity: COMMON
-        gatherAmount: 2
-        productionAmount: 20
+      - color: COLORLESS
         damage: 1
+        gatherAmount: 2
         giftedBonus:
           POLLEN:
             name: POLLEN
             type: percentage
             value: 0.2
-      - name: bomber
+        name: basic
+        productionAmount: 20
+        rarity: COMMON
+      - abilities:
+          buzz-bomb:
+            probability: 1
+          inspire:
+            gifted: true
+            probability: 0.5
         color: COLORLESS
-        rarity: RARE
-        gatherAmount: 2
-        productionAmount: 30
         damage: 2
+        gatherAmount: 2
         giftedBonus:
           BOMB_POLLEN:
             name: BOMB_POLLEN
             type: percentage
             value: 0.15
-        abilities:
-          buzz-bomb: 1
-      - name: brave
-        color: COLORLESS
+        name: bomber
+        productionAmount: 30
         rarity: RARE
-        gatherAmount: 2
-        productionAmount: 50
+      - color: COLORLESS
         damage: 5
+        gatherAmount: 2
         giftedBonus:
           BEE_ATTACK:
             name: BEE_ATTACK
             type: percentage
             value: 1
-      - name: bumble
-        color: BLUE
+        name: brave
+        productionAmount: 50
         rarity: RARE
-        gatherAmount: 4
-        productionAmount: 25
+      - abilities:
+          blue-bomb:
+            probability: 1
+          inspire:
+            gifted: true
+            probability: 0.5
+        color: BLUE
         damage: 1
+        gatherAmount: 4
         giftedBonus:
           CAPACITY_MULTIPLIER:
             name: CAPACITY_MULTIPLIER
             type: percentage
             value: 0.1
-        abilities:
-          blue-bomb: 1
-      - name: cool
-        color: BLUE
+        name: bumble
+        productionAmount: 25
         rarity: RARE
-        gatherAmount: 3
-        productionAmount: 30
+      - abilities:
+          blue-boost:
+            probability: 1
+          inspire:
+            gifted: true
+            probability: 0.5
+        color: BLUE
         damage: 2
+        gatherAmount: 3
         giftedBonus:
           BLUE_POLLEN:
             name: BLUE_POLLEN
             type: percentage
             value: 0.15
-        abilities:
-          blue-boost: 1
-      - name: hasty
-        color: COLORLESS
+        name: cool
+        productionAmount: 30
         rarity: RARE
-        gatherAmount: 3
-        productionAmount: 25
+      - abilities:
+          haste:
+            probability: 1
+          inspire:
+            gifted: true
+            probability: 0.5
+        color: COLORLESS
         damage: 1
+        gatherAmount: 3
         giftedBonus:
           MOVE_SPEED:
             name: MOVE_SPEED
             type: percentage
             value: 0.025
-        abilities:
-          haste: 1
-      - name: looker
-        color: COLORLESS
+        name: hasty
+        productionAmount: 25
         rarity: RARE
-        gatherAmount: 3
-        productionAmount: 40
+      - abilities:
+          focus:
+            probability: 1
+          inspire:
+            gifted: true
+            probability: 0.5
+        color: COLORLESS
         damage: 1
+        gatherAmount: 3
         giftedBonus:
           CRITICAL_POWER:
             name: CRITICAL_POWER
             type: percentage
             value: 0.25
-        abilities:
-          focus: 1
-      - name: red
-        color: RED
+        name: looker
+        productionAmount: 40
         rarity: RARE
-        gatherAmount: 3
-        productionAmount: 25
+      - abilities:
+          inspire:
+            gifted: true
+            probability: 0.5
+          red-boost:
+            probability: 1
+        color: RED
         damage: 1
+        gatherAmount: 3
         giftedBonus:
           RED_POLLEN:
             name: RED_POLLEN
             type: percentage
             value: 0.15
-        abilities:
-          red-boost: 1
-      - name: rascal
-        color: RED
-        rarity: RARE
-        gatherAmount: 2
-        productionAmount: 20
-        damage: 3
-        giftedBonus:
-          BOMB_POLLEN:
-            name: BOMB_POLLEN
-            type: percentage
-            value: 0.25
-        abilities:
-          red-boost: 0.5
-          red-bomb: 0.5
-      - name: stubborn
-        color: COLORLESS
-        rarity: RARE
-        gatherAmount: 2
+        name: red
         productionAmount: 25
-        damage: 2
+        rarity: RARE
+      - abilities:
+          inspire:
+            gifted: true
+            probability: 0.5
+          red-bomb:
+            probability: 0.5
+          red-boost:
+            probability: 0.5
+        color: RED
+        damage: 3
+        gatherAmount: 2
         giftedBonus:
           BOMB_POLLEN:
             name: BOMB_POLLEN
             type: percentage
             value: 0.25
-        abilities:
-          pollen-mark: 1
-      - name: bubble
-        color: BLUE
-        rarity: EPIC
+        name: rascal
+        productionAmount: 20
+        rarity: RARE
+      - abilities:
+          inspire:
+            gifted: true
+            probability: 0.5
+          pollen-mark:
+            probability: 1
+        color: COLORLESS
+        damage: 2
         gatherAmount: 2
-        productionAmount: 40
+        giftedBonus:
+          BOMB_POLLEN:
+            name: BOMB_POLLEN
+            type: percentage
+            value: 0.25
+        name: stubborn
+        productionAmount: 25
+        rarity: RARE
+      - abilities:
+          blue-bomb:
+            probability: 1
+          inspire:
+            gifted: true
+            probability: 0.5
+        color: BLUE
         damage: 3
+        gatherAmount: 2
         giftedBonus:
           BLUE_POLLEN:
             name: BLUE_POLLEN
@@ -143,72 +179,92 @@ beeswarm:
             name: BUBBLE_POLLEN
             type: percentage
             value: 0.25
+        name: bubble
         passives:
           - GATHERING_BUBBLE
-        abilities:
-          blue-bomb: 1
-      - name: bucko
-        color: BLUE
+        productionAmount: 40
         rarity: EPIC
-        gatherAmount: 4
-        productionAmount: 25
+      - abilities:
+          blue-boost:
+            probability: 1
+          inspire:
+            gifted: true
+            probability: 0.5
+        color: BLUE
         damage: 5
+        gatherAmount: 4
         giftedBonus:
           BLUE_FIELD_CAPACITY:
             name: BLUE_FIELD_CAPACITY
             type: percentage
             value: 0.2
-        abilities:
-          blue-boost: 1
-      - name: commander
-        color: COLORLESS
+        name: bucko
+        productionAmount: 25
         rarity: EPIC
-        gatherAmount: 4
-        productionAmount: 20
+      - abilities:
+          buzz-bomb:
+            probability: 0.4
+          focus:
+            probability: 0.6
+          inspire:
+            gifted: true
+            probability: 0.5
+        color: COLORLESS
         damage: 4
+        gatherAmount: 4
         giftedBonus:
           CRITICAL_CHANCE:
             name: CRITICAL_CHANCE
             type: percentage
             value: 0.03
-        abilities:
-          focus: 0.6
-          buzz-bomb: 0.4
-      - name: demo
-        color: COLORLESS
+        name: commander
+        productionAmount: 20
         rarity: EPIC
-        gatherAmount: 2
-        productionAmount: 50
+      - abilities:
+          buzz-bomb-plus:
+            probability: 1
+          inspire:
+            gifted: true
+            probability: 0.5
+        color: COLORLESS
         damage: 3
+        gatherAmount: 2
         giftedBonus:
           BOMB_POLLEN:
             name: BOMB_POLLEN
             type: percentage
             value: 0.15
-        abilities:
-          buzz-bomb-plus: 1
-      - name: exhausted
-        color: COLORLESS
+        name: demo
+        productionAmount: 50
         rarity: EPIC
-        gatherAmount: 2
-        productionAmount: 60
+      - abilities:
+          buzz-bomb:
+            probability: 0.4
+          inspire:
+            gifted: true
+            probability: 0.5
+          token-link:
+            probability: 0.6
+        color: COLORLESS
         damage: 1
+        gatherAmount: 2
         giftedBonus:
           WHITE_FIELD_CAPACITY:
             name: WHITE_FIELD_CAPACITY
             type: percentage
             value: 0.2
-        abilities:
-          buzz-bomb: 0.4
-          token-link: 0.6
-      - name: fire
-        color: RED
+        name: exhausted
+        productionAmount: 60
         rarity: EPIC
-        gatherAmount: 2
-        productionAmount: 20
+      - abilities:
+          inspire:
+            gifted: true
+            probability: 0.5
+          red-bomb-plus:
+            probability: 1
+        color: RED
         damage: 4
-        passives:
-          - GATHERING_FLAME
+        gatherAmount: 2
         giftedBonus:
           FLAME_POLLEN:
             name: FLAME_POLLEN
@@ -218,368 +274,487 @@ beeswarm:
             name: RED_POLLEN
             type: percentage
             value: 0.1
-        abilities:
-          red-bomb-plus: 1
-      - name: frosty
-        color: BLUE
-        rarity: EPIC
-        gatherAmount: 2
+        name: fire
+        passives:
+          - GATHERING_FLAME
         productionAmount: 20
+        rarity: EPIC
+      - abilities:
+          blue-bomb-plus:
+            probability: 0.2
+          blue-boost:
+            probability: 0.8
+          inspire:
+            gifted: true
+            probability: 0.5
+        color: BLUE
         damage: 1
+        gatherAmount: 2
         giftedBonus:
           BOMB_POLLEN:
             name: BOMB_POLLEN
             type: percentage
             value: 0.25
-        abilities:
-          blue-bomb-plus: 0.2
-          blue-boost: 0.8
-      - name: honey
-        color: COLORLESS
+        name: frosty
+        productionAmount: 20
         rarity: EPIC
-        gatherAmount: 2
-        productionAmount: 140
+      - abilities:
+          inspire:
+            gifted: true
+            probability: 0.5
+          pollen-mark:
+            probability: 1
+        color: COLORLESS
         damage: 1
+        gatherAmount: 2
         giftedBonus:
           HONEY_PER_POLLEN:
             name: HONEY_PER_POLLEN
             type: percentage
             value: 0.03
-        abilities:
-          pollen-mark: 1
-      - name: rage
-        color: RED
+        name: honey
+        productionAmount: 140
         rarity: EPIC
-        gatherAmount: 2
-        productionAmount: 20
+      - abilities:
+          inspire:
+            gifted: true
+            probability: 0.5
+          rage:
+            probability: 0.9
+          token-link:
+            probability: 1
+        color: RED
         damage: 4
+        gatherAmount: 2
         giftedBonus:
           BEE_ATTACK:
             name: BEE_ATTACK
             type: percentage
             value: 1
-        abilities:
-          rage: 0.9
-          token-link: 1
-      - name: riley
-        color: RED
+        name: rage
+        productionAmount: 20
         rarity: EPIC
-        gatherAmount: 2
-        productionAmount: 35
+      - abilities:
+          inspire:
+            gifted: true
+            probability: 0.5
+          red-boost:
+            probability: 1
+        color: RED
         damage: 5
+        gatherAmount: 2
         giftedBonus:
           RED_FIELD_CAPACITY:
             name: RED_FIELD_CAPACITY
             type: percentage
             value: 0.2
-        abilities:
-          red-boost: 1
-      - name: shocked
-        color: COLORLESS
+        name: riley
+        productionAmount: 35
         rarity: EPIC
-        gatherAmount: 2
-        productionAmount: 40
+      - abilities:
+          haste:
+            probability: 0.3
+          inspire:
+            gifted: true
+            probability: 0.5
+          token-link:
+            probability: 0.7
+        color: COLORLESS
         damage: 2
+        gatherAmount: 2
         giftedBonus:
           WHITE_POLLEN:
             name: WHITE_POLLEN
             type: percentage
             value: 0.25
-        abilities:
-          haste: 0.3
-          token-link: 0.7
-      - name: baby
+        name: shocked
+        productionAmount: 40
+        rarity: EPIC
+      - abilities:
+          baby-love:
+            probability: 1
+          inspire:
+            gifted: true
+            probability: 0.5
         color: COLORLESS
-        rarity: LEGENDARY
-        gatherAmount: 2
-        productionAmount: 16
         damage: 0
+        gatherAmount: 2
         giftedBonus:
           LOOT_LUCK:
             name: LOOT_LUCK
             type: percentage
             value: 0.25
-        abilities:
-          baby-love: 1
-      - name: carpenter
-        color: COLORLESS
+        name: baby
+        productionAmount: 16
         rarity: LEGENDARY
-        gatherAmount: 3
-        productionAmount: 30
+      - abilities:
+          inspire:
+            gifted: true
+            probability: 0.5
+          pollen-mark:
+            probability: 1
+        color: COLORLESS
         damage: 5
+        gatherAmount: 3
         giftedBonus:
           TOOL_POLLEN:
             name: TOOL_POLLEN
             type: percentage
             value: 0.25
-        abilities:
-          pollen-mark: 1
-      - name: demon
-        color: RED
+        name: carpenter
+        productionAmount: 30
         rarity: LEGENDARY
-        gatherAmount: 9
-        productionAmount: 15
+      - abilities:
+          inspire:
+            gifted: true
+            probability: 0.5
+          red-bomb:
+            probability: 0.65
+          red-bomb-plus:
+            probability: 0.35
+        color: RED
         damage: 8
-        passives:
-          - GATHERING_FLAME
+        gatherAmount: 9
         giftedBonus:
           INSTANT_BOMB_CONVERSION:
             name: INSTANT_BOMB_CONVERSION
             type: percentage
             value: 0.15
-        abilities:
-          red-bomb: 0.65
-          red-bomb-plus: 0.35
-      - name: diamond
-        color: BLUE
+        name: demon
+        passives:
+          - GATHERING_FLAME
+        productionAmount: 15
         rarity: LEGENDARY
-        gatherAmount: 2
-        productionAmount: 250
+      - abilities:
+          blue-bomb:
+            probability: 0.7
+          blue-boost:
+            probability: 0.3
+          inspire:
+            gifted: true
+            probability: 0.5
+        color: BLUE
         damage: 1
+        gatherAmount: 2
         giftedBonus:
           CONVERT_RATE:
             name: CONVERT_RATE
             type: percentage
             value: 0.2
-        abilities:
-          blue-bomb: 0.7
-          blue-boost: 0.3
+        name: diamond
         passives:
           - GATHERING_BUBBLE
-      - name: lion
-        color: COLORLESS
+        productionAmount: 250
         rarity: LEGENDARY
-        gatherAmount: 5
-        productionAmount: 80
+      - abilities:
+          buzz-bomb-plus:
+            probability: 0.8
+          haste:
+            probability: 0.2
+          inspire:
+            gifted: true
+            probability: 0.5
+        color: COLORLESS
         damage: 8
+        gatherAmount: 5
         giftedBonus:
           BEE_COLORLESS_ATTACK:
             name: BEE_COLORLESS_ATTACK
             type: percentage
             value: 1.2
-        abilities:
-          haste: 0.2
-          buzz-bomb-plus: 0.8
-      - name: music
-        color: COLORLESS
+        name: lion
+        productionAmount: 80
         rarity: LEGENDARY
-        gatherAmount: 4
-        productionAmount: 60
+      - abilities:
+          focus:
+            probability: 0.15
+          inspire:
+            gifted: true
+            probability: 0.5
+          melody:
+            probability: 0.6
+          token-link:
+            probability: 0.15
+        color: COLORLESS
         damage: 1
+        gatherAmount: 4
         giftedBonus:
           BEE_POLLEN:
             name: BEE_POLLEN
             type: percentage
             value: 0.25
-        abilities:
-          melody: 0.6
-          focus: 0.15
-          token-link: 0.15
-      - name: ninja
-        color: BLUE
+        name: music
+        productionAmount: 60
         rarity: LEGENDARY
-        gatherAmount: 5
-        productionAmount: 40
+      - abilities:
+          blue-bomb-plus:
+            probability: 0.35
+          haste:
+            probability: 0.65
+          inspire:
+            gifted: true
+            probability: 0.5
+        color: BLUE
         damage: 4
+        gatherAmount: 5
         giftedBonus:
           MOVE_SPEED:
             name: MOVE_SPEED
             type: percentage
             value: 0.045
-        abilities:
-          haste: 0.65
-          blue-bomb-plus: 0.35
-      - name: shy
-        color: RED
+        name: ninja
+        productionAmount: 40
         rarity: LEGENDARY
-        gatherAmount: 5
-        productionAmount: 60
+      - abilities:
+          inspire:
+            gifted: true
+            probability: 0.5
+          red-bomb:
+            probability: 0.4
+          red-boost:
+            probability: 0.6
+        color: RED
         damage: 2
+        gatherAmount: 5
         giftedBonus:
           BEE_POLLEN:
             name: BEE_POLLEN
             type: percentage
             value: 0.25
-        abilities:
-          red-boost: 0.6
-          red-bomb: 0.4
-
-      - name: vector
+        name: shy
+        productionAmount: 60
+        rarity: LEGENDARY
+      - abilities:
+          inspire:
+            gifted: true
+            probability: 0.5
+          triangulate:
+            probability: 1
         color: COLORLESS
-        rarity: MYTHIC
-        gatherAmount: 3
-        productionAmount: 52
         damage: 5
+        gatherAmount: 3
         giftedBonus:
           TOOL_POLLEN:
             name: TOOL_POLLEN
             type: percentage
             value: 0.5
-        abilities:
-          triangulate: 1
-      - name: water
-        color: BLUE
+        name: vector
+        productionAmount: 52
         rarity: MYTHIC
-        gatherAmount: 6
-        productionAmount: 40
+      - abilities:
+          inspire:
+            gifted: true
+            probability: 0.5
+          water:
+            probability: 1
+        color: BLUE
         damage: 2
+        gatherAmount: 6
         giftedBonus:
           SPRINKLER_COUNT:
             name: SPRINKLER_COUNT
             type: countable
             value: 1
-        abilities:
-          water: 1
-      - name: ice
-        color: BLUE
+        name: water
+        productionAmount: 40
         rarity: MYTHIC
-        gatherAmount: 8
-        productionAmount: 50
+      - abilities:
+          ice-blast:
+            probability: 1
+          inspire:
+            gifted: true
+            probability: 0.5
+        color: BLUE
         damage: 4
+        gatherAmount: 8
         giftedBonus:
           BLUE_POLLEN:
             name: BLUE_POLLEN
             type: percentage
             value: 0.25
-        abilities:
-          ice-blast: 1
-      - name: reaper
-        color: RED
+        name: ice
+        productionAmount: 50
         rarity: MYTHIC
-        gatherAmount: 4
-        productionAmount: 30
+      - abilities:
+          inspire:
+            gifted: true
+            probability: 0.5
+          soul-reaper:
+            probability: 1
+        color: RED
         damage: 10
+        gatherAmount: 4
         giftedBonus:
           SOUL_COUNT:
             name: SOUL_COUNT
             type: countable
             value: 25
-        abilities:
-          soul-reaper: 1
-      - name: shadow
-        color: RED
+        name: reaper
+        productionAmount: 30
         rarity: MYTHIC
-        gatherAmount: 3
-        productionAmount: 40
+      - abilities:
+          inspire:
+            gifted: true
+            probability: 0.5
+          soul-ascend:
+            probability: 1
+        color: RED
         damage: 10
+        gatherAmount: 3
         giftedBonus:
           RED_POLLEN:
             name: RED_POLLEN
             type: percentage
             value: 0.25
-        abilities:
-          soul-ascend: 1
-
-      - name: bear
+        name: shadow
+        productionAmount: 40
+        rarity: MYTHIC
+      - abilities:
+          black-bear-morph:
+            probability: 0.3
+          brown-bear-morph:
+            probability: 0.3
+          inspire:
+            gifted: true
+            probability: 0.5
+          panda-bear-morph:
+            probability: 0.5
+          polar-bear-morph:
+            probability: 0.5
+          science-bear-morph:
+            probability: 0.3
         color: COLORLESS
-        rarity: EVENT
-        gatherAmount: 10
-        productionAmount: 100
         damage: 5
+        gatherAmount: 10
         giftedBonus:
           POLLEN:
             name: POLLEN
             type: percentage
             value: 0.1
-        abilities:
-          black-bear-morph: 0.3
-          brown-bear-morph: 0.3
-          science-bear-morph: 0.3
-          panda-bear-morph: 0.5
-          polar-bear-morph: 0.5
-      - name: gummy
-        color: COLORLESS
+        name: bear
+        productionAmount: 100
         rarity: EVENT
-        gatherAmount: 2
-        productionAmount: 200
+      - abilities:
+          glob:
+            probability: 0.6
+          gumdrop-barrage:
+            probability: 0.4
+          inspire:
+            gifted: true
+            probability: 0.5
+        color: COLORLESS
         damage: 3
+        gatherAmount: 2
         giftedBonus:
           HONEY_PER_POLLEN:
             name: HONEY_PER_POLLEN
             type: percentage
             value: 0.05
-        abilities:
-          glob: 0.6
-          gumdrop-barrage: 0.4
-      - name: photon
-        color: COLORLESS
+        name: gummy
+        productionAmount: 200
         rarity: EVENT
-        gatherAmount: 10
-        productionAmount: 120
+      - abilities:
+          beam-storm:
+            probability: 0.8
+          haste:
+            probability: 0.2
+          inspire:
+            gifted: true
+            probability: 0.5
+        color: COLORLESS
         damage: 3
+        gatherAmount: 10
         giftedBonus:
           INSTANT_CONVERSION:
             name: INSTANT_CONVERSION
             type: percentage
             value: 0.05
-        abilities:
-          beam-storm: 0.8
-          haste: 0.2
-      - name: vicious
-        color: BLUE
+        name: photon
+        productionAmount: 120
         rarity: EVENT
-        gatherAmount: 2
-        productionAmount: 20
+      - abilities:
+          impale:
+            probability: 0.6
+          inspire:
+            gifted: true
+            probability: 0.5
+          shooting-spike:
+            probability: 0.4
+        color: BLUE
         damage: 8
+        gatherAmount: 2
         giftedBonus:
           MOB_RESPAWN_TIME:
             name: MOB_RESPAWN_TIME
             type: percentage
             value: 0.15
-        abilities:
-          impale: 0.6
-          shooting-spike: 0.4
-      - name: flower
-        color: COLORLESS
+        name: vicious
+        productionAmount: 20
         rarity: EVENT
-        gatherAmount: 8
-        productionAmount: 40
+      - abilities:
+          flower-tsunami:
+            probability: 1
+          inspire:
+            gifted: true
+            probability: 0.5
+        color: COLORLESS
         damage: 3
+        gatherAmount: 8
         giftedBonus:
-          RED_POLLEN:
-            name: RED_POLLEN
-            type: percentage
-            value: 0.1
           BLUE_POLLEN:
             name: BLUE_POLLEN
+            type: percentage
+            value: 0.1
+          RED_POLLEN:
+            name: RED_POLLEN
             type: percentage
             value: 0.1
           WHITE_POLLEN:
             name: WHITE_POLLEN
             type: percentage
             value: 0.1
-        abilities:
-          flower-tsunami: 1
-
-      - name: love
+        name: flower
+        productionAmount: 40
+        rarity: EVENT
+      - abilities:
+          baby-love:
+            probability: 0.3
+          heart-wave:
+            probability: 0.7
+          inspire:
+            gifted: true
+            probability: 0.5
         color: RED
-        rarity: SECRET
-        gatherAmount: 2
-        productionAmount: 30
         damage: 2
+        gatherAmount: 2
         giftedBonus:
-          RED_POLLEN:
-            name: RED_POLLEN
-            type: percentage
-            value: 0.05
           BLUE_POLLEN:
             name: BLUE_POLLEN
             type: percentage
             value: 0.05
-        abilities:
-          baby-love: 0.3
-          heart-wave: 0.7
-      - name: easter
-        color: COLORLESS
-        rarity: SECRET
-        gatherAmount: 5
+          RED_POLLEN:
+            name: RED_POLLEN
+            type: percentage
+            value: 0.05
+        name: love
         productionAmount: 30
+        rarity: SECRET
+      - abilities:
+          easter-bunny:
+            probability: 0.55
+          haste:
+            probability: 0.45
+          inspire:
+            gifted: true
+            probability: 0.5
+        color: COLORLESS
         damage: 3
+        gatherAmount: 5
         giftedBonus:
           LOOT_LUCK:
             name: LOOT_LUCK
             type: percentage
             value: 0.25
-        abilities:
-          easter-bunny: 0.55
-          haste: 0.45
+        name: easter
+        productionAmount: 30
+        rarity: SECRET

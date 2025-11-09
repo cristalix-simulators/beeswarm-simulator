@@ -20,10 +20,9 @@ import java.util.List;
 public class EggManager {
 
     BeeService beeService;
-    List<BeeType> beeTypes;
 
     public BeeType getRandomBeeType(Rarity rarity) {
-        var types = beeTypes.stream()
+        var types = beeService.getBeeTypes().stream()
                 .filter(t -> t.getRarity().equals(rarity))
                 .toList();
         return RandomUtil.getRandomElement(types);
@@ -34,7 +33,7 @@ public class EggManager {
     }
 
     public BeeType getBeeType(String beeType) {
-        return beeTypes.stream()
+        return beeService.getBeeTypes().stream()
                 .filter(t -> t.getName().equals(beeType))
                 .findFirst()
                 .orElse(null);

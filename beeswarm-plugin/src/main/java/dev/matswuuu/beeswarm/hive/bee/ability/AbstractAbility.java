@@ -28,6 +28,9 @@ public abstract class AbstractAbility extends AbstractToken implements Probable 
     @NonFinal
     double probability;
     @NonFinal
+    boolean gifted;
+
+    @NonFinal
     boolean tokenSpawned;
 
     public String getLocalizedName() {

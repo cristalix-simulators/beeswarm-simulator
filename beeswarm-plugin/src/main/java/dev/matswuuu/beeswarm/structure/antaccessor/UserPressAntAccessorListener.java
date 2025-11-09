@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.challenge.ant.AntChallengeService;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.data.item.ItemName;
-import dev.matswuuu.beeswarm.user.UserRepository;
+import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import gg.cristalix.wada.Wada;
@@ -19,7 +19,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class UserPressAntAccessorListener {
 
-    UserRepository userRepository;
+    BeeSwarmGamePlayerService playerService;
     AntChallengeService antChallengeService;
 
     @GenericEventHandler
@@ -32,7 +32,7 @@ public class UserPressAntAccessorListener {
             return;
         }
 
-        userRepository.changeItemAmount(user, ItemName.ANT_PASS, -1);
+        playerService.addItem(user, ItemName.ANT_PASS, -1);
 
         var counting = Counting.builder()
                 .messages("§e3", "§62", "§c1", "§cSTART!")

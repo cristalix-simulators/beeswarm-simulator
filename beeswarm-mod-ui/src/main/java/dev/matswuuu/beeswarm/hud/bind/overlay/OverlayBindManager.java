@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.hud.bind.element.OverlayBindElement;
 import dev.matswuuu.beeswarm.hud.bind.element.container.OverlayBindContainer;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -13,6 +14,7 @@ import gg.cristalix.enginex.render.context.type.Overlay;
 import java.util.Collection;
 import java.util.Comparator;
 
+@Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 @RequiredArgsConstructor
 @SuppressWarnings("rawtypes")

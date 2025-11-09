@@ -33,9 +33,11 @@ public class BeeGlossaryPageProvider implements GlossaryPageProvider {
         var typeMap = new LinkedHashMap<String, BeeTypeData>();
         for (var beeType : beeService.getBeeTypes()) {
             var abilities = new ArrayList<BeeAbilityData>();
-            for (var ability : beeType.getAbilities().keySet()) {
-                var description = descriptionService.getJsonDescription(ability);
-                var data = new BeeAbilityData(ability, description, false);
+            for (var e : beeType.getAbilities().entrySet()) {
+                var abilityName = e.getKey();
+                var abilityProperties = e.getValue();
+                var description = descriptionService.getJsonDescription(abilityName);
+                var data = new BeeAbilityData(abilityName, description, abilityProperties.gifted());
                 abilities.add(data);
             }
 

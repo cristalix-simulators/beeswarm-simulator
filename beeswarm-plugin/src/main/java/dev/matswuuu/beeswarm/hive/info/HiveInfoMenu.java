@@ -49,9 +49,11 @@ public class HiveInfoMenu {
     public void init() {
         for (var beeType : beeService.getBeeTypes()) {
             var abilities = new ArrayList<dev.matswuuu.beeswarm.data.entity.bee.BeeAbilityData>();
-            for (var ability : beeType.getAbilities().keySet()) {
-                var description = descriptionService.getJsonDescription(ability);
-                var data = new dev.matswuuu.beeswarm.data.entity.bee.BeeAbilityData(ability, description, false);
+            for (var e : beeType.getAbilities().entrySet()) {
+                var abilityName = e.getKey();
+                var abilityProperties = e.getValue();
+                var description = descriptionService.getJsonDescription(abilityName);
+                var data = new dev.matswuuu.beeswarm.data.entity.bee.BeeAbilityData(abilityName, description, abilityProperties.gifted());
                 abilities.add(data);
             }
 

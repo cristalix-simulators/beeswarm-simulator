@@ -132,6 +132,9 @@ public class MessageChannel {
     public final String ROGUE_VICIOUS_BEE_SPAWN_SPIKES = "bss:rvb-spikes";
 
     public final String PHENOMENON_START = "bss:phn-start";
-    public final String PHENOMENON_REMOVE = "bss:phn-rem";
+    public final String PHENOMENON_REMOVE = "bss:phn-remove";
+
+    public final String PASSIVE_ABILITY_UPDATE = "bss:psv-update";
+
 
 }

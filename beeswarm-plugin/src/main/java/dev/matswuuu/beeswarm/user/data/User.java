@@ -139,35 +139,39 @@ public class User extends GamePlayer implements Cooldownable, GuidePlayer {
         return (EquipableItem) items.get(itemName);
     }
 
-    @SneakyThrows
     public EquipableItem setEquipment(EquipmentKey part, EquipableItem item) {
         var previous = equipment.put(part, item.getName());
         if (previous == null) return null;
 
         var previousItem = (EquipableItem) items.get(previous);
         for (var passiveAbility : previousItem.getPassiveAbilities()) {
-            passiveAbilities.remove(passiveAbility);
+            removePassiveAbility(passiveAbility);
         }
         for (var passiveAbility : item.getPassiveAbilities()) {
-            var dataClass = passiveAbility.getDataClass();
-            if (dataClass != null) {
-                var data = (PassiveAbilityData) dataClass.getDeclaredConstructor().newInstance();
-                passiveAbilities.put(passiveAbility, data);
-            } else {
-                passiveAbilities.put(passiveAbility, null);
-            }
+            addPassiveAbility(passiveAbility);
         }
 
         return previousItem;
     }
 
-    public boolean hasPassiveAbility(PassiveAbility ability) {
-        return passiveAbilities.containsKey(ability);
+    @SneakyThrows
+    public void addPassiveAbility(PassiveAbility passiveAbility) {
+        var dataClass = passiveAbility.getDataClass();
+        var data = (PassiveAbilityData) dataClass.getDeclaredConstructor().newInstance();
+        passiveAbilities.put(passiveAbility, data);
+    }
+
+    public void removePassiveAbility(PassiveAbility passiveAbility) {
+        passiveAbilities.remove(passiveAbility);
+    }
+
+    public boolean hasPassiveAbility(PassiveAbility passiveAbility) {
+        return passiveAbilities.containsKey(passiveAbility);
     }
 
     @SuppressWarnings("unchecked")
-    public <T extends PassiveAbilityData> T getPassiveAbility(PassiveAbility ability) {
-        return (T) passiveAbilities.get(ability);
+    public <T extends PassiveAbilityData> T getPassiveAbility(PassiveAbility passiveAbility) {
+        return (T) passiveAbilities.get(passiveAbility);
     }
 
     public boolean isLimitReached(String key, int limit) {

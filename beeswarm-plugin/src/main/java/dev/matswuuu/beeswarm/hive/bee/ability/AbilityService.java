@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.hive.bee.ability;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.bee.configuration.BeeAbilityProperties;
 import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.service.json.JsonManager;
@@ -53,20 +54,19 @@ public class AbilityService implements JsonManager {
     }
 
     @SneakyThrows
-    public AbstractAbility createAbility(String name, double probability) {
-        var entry = jsonAbilities.get(name);
+    public AbstractAbility createAbility(String abilityName, BeeAbilityProperties properties) {
+        var entry = jsonAbilities.get(abilityName);
         var json = entry.getValue().toString();
         var ability = (AbstractAbility) objectMapper.readValue(json, entry.getKey());
-        ability.setProbability(probability);
+        ability.setProbability(properties.probability());
+        ability.setGifted(properties.gifted());
         return ability;
     }
 
     public AbstractAbility getAbility(Bee bee, AbstractAbility.AbilityType type) {
         var abilities = bee.getAbilities().values().stream()
-                .filter(v -> {
-                    var t = v.getType();
-                    return t == type || t == AbstractAbility.AbilityType.OTHER;
-                })
+                .filter(v -> v.getType() == type || v.getType() == AbstractAbility.AbilityType.OTHER)
+                .filter(v -> bee.isGifted() || !v.isGifted())
                 .toList();
         return abilities.isEmpty() ?
                 null : new ProbabilityMap<AbstractAbility>(abilities).get();
