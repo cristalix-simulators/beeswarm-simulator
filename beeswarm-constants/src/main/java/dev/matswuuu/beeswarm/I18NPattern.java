@@ -81,6 +81,7 @@ public class I18NPattern {
     public final String BATTLE_PASS_TEMPLATE_PATTERN = "beeswarm.quest.requirement.%s.battle-pass";
 
     public final String PHENOMENON_NAME = "beeswarm.phenomenon.%s.name";
+    public final String PHENOMENON_TEXTURE = "beeswarm.phenomenon.%s.texture";
     public final String PHENOMENON_DESCRIPTION = "beeswarm.phenomenon.%s.description";
 
     // ============ MOD ============

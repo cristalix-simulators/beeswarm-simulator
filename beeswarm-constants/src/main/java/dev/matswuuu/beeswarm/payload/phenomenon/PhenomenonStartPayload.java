@@ -7,6 +7,7 @@ import java.time.Duration;
 @Value
 public class PhenomenonStartPayload {
 
+    String phenomenonId;
     String localizedName;
     String texture;
     String description;

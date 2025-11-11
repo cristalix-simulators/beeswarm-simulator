@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.shop.multiple;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.data.shop.ShopProduct;
-import dev.matswuuu.beeswarm.item.modification.element.ItemElement;
+import dev.matswuuu.beeswarm.item.element.ItemElement;
 import dev.matswuuu.beeswarm.shop.ProductElement;
 import dev.matswuuu.beeswarm.shop.layout.SizedHorizontalLayout;
 import dev.matswuuu.beeswarm.shop.layout.SizedVerticalLayout;
@@ -10,7 +10,6 @@ import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.mask.Mask;
-import gg.cristalix.enginex.event.element.ButtonActionEvent;
 import lombok.*;
 import gg.cristalix.enginex.element.*;
 import gg.cristalix.enginex.math.Relative;

@@ -5,19 +5,24 @@
       "finished": "§7Событие \"§a%a§7\" окончилось",
 
       "rain": {
-        "name": "Дождь"
+        "name": "Дождь",
+        "texture": "\uE3BF"
       },
       "thunder": {
-        "name": "Гроза"
+        "name": "Гроза",
+        "texture": "\uE3C2"
       },
       "snow": {
-        "name": "Снежная буря"
+        "name": "Снежная буря",
+        "texture": "\uE3C0"
       },
       "draught": {
-        "name": "Засуха"
+        "name": "Засуха",
+        "texture": "\uE3A2"
       },
       "goo-slime": {
-        "name": "Набег мармеладных слизней"
+        "name": "Набег мармеладных слизней",
+        "texture": "\uE1E3"
       }
     }
   }

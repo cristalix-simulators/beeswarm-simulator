@@ -6,10 +6,10 @@ import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.item.modifier.ItemModifier;
 import dev.matswuuu.beeswarm.data.item.modifier.ModifierRarity;
 import dev.matswuuu.beeswarm.item.modification.ModifierElement;
-import dev.matswuuu.beeswarm.item.modification.element.ItemElement;
+import dev.matswuuu.beeswarm.item.element.ItemElement;
 import dev.matswuuu.beeswarm.payload.item.change.ChangeModifiersPayload;
 import dev.matswuuu.sprukkit.mod.message.MessageService;
-import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.animation.Animation;
 import gg.cristalix.enginex.color.palette.ButtonColor;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Container;
@@ -20,8 +20,9 @@ import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.screen.type.GuiScreenResize;
 import gg.cristalix.enginex.element.scrollview.type.VerticalScrollView;
+import gg.cristalix.enginex.event.HoverEvent;
 import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
-import gg.cristalix.enginex.event.input.MouseLeftReleaseEvent;
+import gg.cristalix.enginex.event.input.MouseClickEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 import lombok.AccessLevel;
@@ -29,7 +30,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 
 import java.util.*;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -119,7 +119,10 @@ public class ModifierChangeMenu extends GuiScreenResize<VerticalLayout> {
 
     private Button getModifierElement(ItemModifier itemModifier) {
         val element = new ModifierElement(itemModifier);
-        element.registerEvent(MouseLeftReleaseEvent.class, event -> {
+        element.registerEvent(MouseClickEvent.class, event -> {
+            Animation.stop(genericThis, "interactive");
+            Animation.stop(genericThis, "change_color");
+
             val selected = element.isActive();
             if (selected) {
                 element.setActiveInstant(false);

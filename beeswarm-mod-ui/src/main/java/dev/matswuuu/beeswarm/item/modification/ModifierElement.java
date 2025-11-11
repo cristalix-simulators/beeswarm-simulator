@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.data.item.modifier.ModifierRarity;
 import dev.matswuuu.beeswarm.item.ItemTooltip;
 import dev.matswuuu.beeswarm.util.I18n;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
+import gg.cristalix.enginex.animation.Animation;
 import gg.cristalix.enginex.color.Color;
 import gg.cristalix.enginex.color.palette.ButtonColor;
 import gg.cristalix.enginex.color.palette.C7xColor;
@@ -14,6 +15,8 @@ import gg.cristalix.enginex.element.Image;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
+import gg.cristalix.enginex.event.HoverEvent;
+import gg.cristalix.enginex.event.input.MouseClickEvent;
 import gg.cristalix.enginex.event.tick.PreRenderEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
@@ -25,7 +28,7 @@ public class ModifierElement extends Button {
             C7xColor.GRAY_DARK_62,
             C7xColor.GRAY_DARK_86,
             C7xColor.GRAY_MIDDLE_62,
-            C7xColor.WHITE_28
+            C7xColor.GREEN_LIGHT_28
     );
 
     public ModifierElement(ItemModifier itemModifier) {
@@ -74,6 +77,12 @@ public class ModifierElement extends Button {
             default:
                 throw new IllegalStateException(String.format("Unknown rarity %s", rarity));
         }
+    }
+
+    @Override
+    public Button setActiveInstant(boolean isActive) {
+        Animation.stop(this, "change_color");
+        return super.setActiveInstant(isActive);
     }
 
 }

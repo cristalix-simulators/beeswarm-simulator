@@ -39,7 +39,10 @@ public class FlowerBlock {
     String field;
     Location location;
     BlockState underBlockState;
+
+    @NonFinal
     int value;
+    @NonFinal
     Field.FlowerColor color;
 
     @NonFinal

@@ -31,13 +31,14 @@ public class PhenomenonStartPayloadListener
 
     @Override
     public void onMessageReceived(PhenomenonStartPayload payload) {
+        val phenomenonId = payload.getPhenomenonId();
         val localizedName = payload.getLocalizedName();
         val texture = payload.getTexture();
         val description = payload.getDescription();
         val startTime = payload.getStartTime();
         val endTime = payload.getEndTime();
         val element = new PhenomenonElement(localizedName, texture, description);
-        element.setTimer(startTime, endTime);
+        element.setId(phenomenonId).setTimer(startTime, endTime);
         hudService.addPhenomenon(element);
     }
 

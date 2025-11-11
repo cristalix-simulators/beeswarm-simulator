@@ -86,13 +86,13 @@ public class PhenomenonService {
     public void sendPhenomenon(PhenomenonData phenomenonData, Collection<? extends Player> players) {
         var phenomenonId = phenomenonData.id();
         var localizedName = I18NPattern.PHENOMENON_NAME.formatted(phenomenonId);
-        var texture = phenomenonId;
+        var texture = I18NPattern.PHENOMENON_TEXTURE.formatted(phenomenonId);
         var description = I18NPattern.PHENOMENON_DESCRIPTION.formatted(phenomenonId);
         var startTime = phenomenonData.startTime();
         var endTime = phenomenonData.finishTime();
 
         var payload = new PhenomenonStartPayload(
-                localizedName, texture, description, startTime, endTime);
+                phenomenonId, localizedName, texture, description, startTime, endTime);
         messageService.send(players, MessageChannel.PHENOMENON_START, payload, JsonMessageSerializer.class);
     }
 

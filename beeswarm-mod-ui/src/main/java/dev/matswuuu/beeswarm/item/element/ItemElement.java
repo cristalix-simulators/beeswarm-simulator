@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.item.modification.element;
+package dev.matswuuu.beeswarm.item.element;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
@@ -12,7 +12,6 @@ import gg.cristalix.enginex.element.Image;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.event.tick.PreRenderEvent;
-import gg.cristalix.enginex.event.tick.PreTickEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 import gg.cristalix.enginex.util.function.TriConsumer;
@@ -73,7 +72,7 @@ public class ItemElement extends VerticalLayout {
         TriConsumer<Color, Color, Double> consumer = (color1, color2, progress) -> {
             val outlineColor = imageLayout.getOutlineColor();
             if (outlineColor != null && !outlineColor.equals(Palette.GREEN_LIGHT_62)) {
-                imageLayout.setOutlineColor(color1.progressTo(color2, progress).setAlpha(0.62));
+                imageLayout.setOutlineColor(color1.lerpHSB(color2, progress).setAlpha(0.62));
             }
         };
 

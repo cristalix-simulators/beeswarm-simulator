@@ -31,4 +31,11 @@ public class FlowerSoulService {
         passiveAbilityService.updatePassive(gamePlayer, PassiveAbility.SOUL_ASCENDER);
     }
 
+    public void ascendSouls(User gamePlayer) {
+        var field = gamePlayer.getCurrentField();
+        if (field != null) {
+//            field.getArea()
+        }
+    }
+
 }

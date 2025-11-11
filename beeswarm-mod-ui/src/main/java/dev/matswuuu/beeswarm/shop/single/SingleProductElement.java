@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.data.shop.ShopProduct;
 import dev.matswuuu.beeswarm.element.AmountInput;
 import dev.matswuuu.beeswarm.element.event.AmountInputUpdateEvent;
-import dev.matswuuu.beeswarm.item.modification.element.ItemElement;
+import dev.matswuuu.beeswarm.item.element.ItemElement;
 import dev.matswuuu.beeswarm.shop.ProductElement;
 import dev.matswuuu.beeswarm.shop.layout.SizedVerticalLayout;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
