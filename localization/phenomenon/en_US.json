@@ -3,6 +3,9 @@
     "phenomenon": {
       "started": "§7Началось новое событие - \"§a%a§7\"",
       "finished": "§7Событие \"§a%a§7\" окончилось",
+      "tooltip": {
+        "time-left": "\uE0C4 Осталось §a%a"
+      },
 
       "rain": {
         "name": "Дождь",

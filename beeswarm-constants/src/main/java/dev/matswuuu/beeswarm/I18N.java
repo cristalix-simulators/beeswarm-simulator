@@ -1655,15 +1655,27 @@ public final class I18N {
 
     public static final String BEESWARM_PHENOMENON_FINISHED = "beeswarm.phenomenon.finished";
 
+    public static final String BEESWARM_PHENOMENON_TOOLTIP_TIME_LEFT = "beeswarm.phenomenon.tooltip.time-left";
+
     public static final String BEESWARM_PHENOMENON_RAIN_NAME = "beeswarm.phenomenon.rain.name";
+
+    public static final String BEESWARM_PHENOMENON_RAIN_TEXTURE = "beeswarm.phenomenon.rain.texture";
 
     public static final String BEESWARM_PHENOMENON_THUNDER_NAME = "beeswarm.phenomenon.thunder.name";
 
+    public static final String BEESWARM_PHENOMENON_THUNDER_TEXTURE = "beeswarm.phenomenon.thunder.texture";
+
     public static final String BEESWARM_PHENOMENON_SNOW_NAME = "beeswarm.phenomenon.snow.name";
+
+    public static final String BEESWARM_PHENOMENON_SNOW_TEXTURE = "beeswarm.phenomenon.snow.texture";
 
     public static final String BEESWARM_PHENOMENON_DRAUGHT_NAME = "beeswarm.phenomenon.draught.name";
 
+    public static final String BEESWARM_PHENOMENON_DRAUGHT_TEXTURE = "beeswarm.phenomenon.draught.texture";
+
     public static final String BEESWARM_PHENOMENON_GOO_SLIME_NAME = "beeswarm.phenomenon.goo-slime.name";
+
+    public static final String BEESWARM_PHENOMENON_GOO_SLIME_TEXTURE = "beeswarm.phenomenon.goo-slime.texture";
 
     public static final String BEESWARM_DIALOGUE_AMULET_MASTER_1_TEXT = "beeswarm.dialogue.amulet-master.1.text";
 

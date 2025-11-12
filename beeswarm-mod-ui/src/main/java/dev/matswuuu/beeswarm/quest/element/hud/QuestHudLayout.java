@@ -27,7 +27,7 @@ public class QuestHudLayout extends VerticalLayout {
         setOriginAndAlign(Relative.TOP_RIGHT);
         registerEvent(SocialsUpdateStateEvent.class, event -> {
             val menuOpened = event.isMenuOpened();
-            setPos(menuOpened ? new V3(-80, 16) : new V3(-16, 16));
+            setPosX(menuOpened ? -80 : -16);
         });
     }
 

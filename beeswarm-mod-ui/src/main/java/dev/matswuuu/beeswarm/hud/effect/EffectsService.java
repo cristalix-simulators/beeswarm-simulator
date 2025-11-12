@@ -1,12 +1,15 @@
-package dev.matswuuu.beeswarm.effect;
+package dev.matswuuu.beeswarm.hud.effect;
 
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.effect.element.EffectElement;
+import dev.matswuuu.beeswarm.hud.effect.element.EffectElement;
+import dev.matswuuu.beeswarm.quest.QuestService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import gg.cristalix.enginex.event.element.LayoutRescaleEvent;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
@@ -22,10 +25,13 @@ import java.util.*;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
 public class EffectsService implements Manager {
 
     Map<String, EffectElement> effects = new HashMap<>();
     GridLayout layout = new GridLayout(LayoutPriority.HORIZONTAL, 0, 6, 4);
+
+    QuestService questService;
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
@@ -47,10 +53,13 @@ public class EffectsService implements Manager {
     public void initialize() {
         layout.setOriginAndAlign(Relative.TOP_RIGHT)
                 .setPos(new V3(-16, 16));
-
         layout.registerEvent(SocialsUpdateStateEvent.class, event -> {
             val menuOpened = event.isMenuOpened();
             layout.setPos(menuOpened ? new V3(-80, 16) : new V3(-16, 16));
+        });
+        layout.registerEvent(LayoutRescaleEvent.class, event -> {
+            val y = layout.getChildCount() > 0 ? layout.getSize().getY() + 14: 0;
+            questService.getHudLayout().setPosY(16 + y);
         });
 
         Overlay.add(layout);

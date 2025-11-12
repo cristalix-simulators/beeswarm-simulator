@@ -27,7 +27,7 @@ public class OutlineButton extends Button {
         if (startColor.getDecimal() == changeColor.getDecimal()) return;
 
         Animation.play(genericThis, "change_color", seconds, (element, progress) -> {
-            this.outlineColor = startColor.progressTo(changeColor, progress);
+            this.outlineColor = startColor.lerpHSB(changeColor, progress);
             markDirty();
         }).onComplete(element -> {
             this.outlineColor = changeColor;

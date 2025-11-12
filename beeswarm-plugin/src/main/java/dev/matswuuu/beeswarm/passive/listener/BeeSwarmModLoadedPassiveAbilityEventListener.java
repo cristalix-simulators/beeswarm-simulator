@@ -1,8 +1,7 @@
 package dev.matswuuu.beeswarm.passive.listener;
 
+import dev.matswuuu.beeswarm.event.BeeSwarmModLoadedEvent;
 import dev.matswuuu.beeswarm.passive.PassiveAbilityService;
-import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -12,13 +11,13 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class GamePlayerInitializePassiveAbilityEventListener
-        implements BukkitEventListener<GamePlayerInitializeEvent<User>> {
+public class BeeSwarmModLoadedPassiveAbilityEventListener
+        implements BukkitEventListener<BeeSwarmModLoadedEvent> {
 
     PassiveAbilityService passiveAbilityService;
 
     @Override
-    public void onEvent(GamePlayerInitializeEvent<User> event) {
+    public void onEvent(BeeSwarmModLoadedEvent event) {
         var gamePlayer = event.getGamePlayer();
         passiveAbilityService.updatePassives(gamePlayer);
     }

@@ -67,7 +67,7 @@ public class EntityInfoTag extends WorldRotatableElement {
             val health = entity.getHealth();
             healthBar.setProgress((double) health / maxHealth);
 
-            val color = Palette.RED.progressTo(Palette.GREEN, healthBar.getRenderProgress());
+            val color = Palette.RED.lerpHSB(Palette.GREEN, healthBar.getRenderProgress());
             healthBar.getBar().setColor(color.setAlpha(1));
             healthBar.getTextElement().setValue(String.format("num(%s)/num(%s)", health, maxHealth));
 

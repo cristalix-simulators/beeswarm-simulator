@@ -117,7 +117,7 @@ public class PhenomenonService {
         var startTime = System.currentTimeMillis();
         var finishTime = handler.getFinishTime();
         var phenomenonData = new PhenomenonData(phenomenonId, startTime, finishTime);
-        activePhenomenons.put(phenomenonId,  phenomenonData);
+        activePhenomenons.put(phenomenonId, phenomenonData);
         sendPhenomenon(phenomenonData, Bukkit.getOnlinePlayers());
     }
 
@@ -131,6 +131,7 @@ public class PhenomenonService {
         MessageUtil.sendAll(Palette.GREEN_LIGHT, true,
                 I18N.BEESWARM_PHENOMENON_FINISHED, I18NPattern.PHENOMENON_NAME.formatted(phenomenonId));
 
+        activePhenomenons.remove(phenomenonId);
         removePhenomenon(phenomenonId, Bukkit.getOnlinePlayers());
     }
 

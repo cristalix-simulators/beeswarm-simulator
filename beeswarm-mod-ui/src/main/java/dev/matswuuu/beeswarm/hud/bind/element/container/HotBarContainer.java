@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.hud.PassiveAbilityElement;
 import dev.matswuuu.beeswarm.hud.PlayerHealthBar;
 import dev.matswuuu.beeswarm.hud.bind.element.OverlayBindElement;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
+import gg.cristalix.enginex.event.element.LayoutRescaleEvent;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import gg.cristalix.enginex.element.Container;
@@ -17,7 +18,7 @@ import java.util.Collection;
 import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class HotBarContainer extends VerticalLayout implements OverlayBindContainer {
+public class HotBarContainer extends Container implements OverlayBindContainer {
 
     HorizontalLayout passiveLayout;
     HorizontalLayout bindLayout;
@@ -25,16 +26,22 @@ public class HotBarContainer extends VerticalLayout implements OverlayBindContai
     public HotBarContainer() {
         passiveLayout = new HorizontalLayout()
                 .setSpacing(10)
-                .setOriginAndAlign(Relative.LEFT);
+                .setPos(new V3(14, 0))
+                .setOrigin(Relative.BOTTOM_LEFT)
+                .setAlign(Relative.BOTTOM_RIGHT);
         val healthBar = new PlayerHealthBar();
         bindLayout = new HorizontalLayout()
                 .setSpacing(8)
                 .setOriginAndAlign(Relative.BOTTOM);
 
-        setSpacing(8);
+        val layout = new VerticalLayout()
+                .setSpacing(8)
+                .addChild(healthBar, bindLayout);
+        layout.registerEvent(LayoutRescaleEvent.class, event -> setSize(layout.getSize()));
+
         setPos(new V3(0, -4));
         setOriginAndAlign(Relative.BOTTOM);
-        addChild(passiveLayout, healthBar, bindLayout);
+        addChild(layout, passiveLayout);
     }
 
     @Override

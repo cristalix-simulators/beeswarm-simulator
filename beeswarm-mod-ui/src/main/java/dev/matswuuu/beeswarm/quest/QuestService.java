@@ -14,6 +14,7 @@ import dev.matswuuu.sprukkit.mod.util.JsonUtils;
 import dev.xdark.clientapi.io.ClientPath;
 import gg.cristalix.enginex.render.context.type.Overlay;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 
@@ -28,6 +29,7 @@ public class QuestService implements Manager {
 
     Multimap<String, QuestElementState> questStateMap = HashMultimap.create();
     QuestMenu questMenu;
+    @Getter
     QuestHudLayout hudLayout;
 
     public QuestService() {

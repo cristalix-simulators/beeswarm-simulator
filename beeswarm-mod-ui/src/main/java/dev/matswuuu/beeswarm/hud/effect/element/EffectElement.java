@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.effect.element;
+package dev.matswuuu.beeswarm.hud.effect.element;
 
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import gg.cristalix.enginex.Enginex;
@@ -67,7 +67,7 @@ public class EffectElement extends CarvedRectangle {
 
     private void registerEvents() {
         registerEvent(PreRenderEvent.class, event -> {
-            val outlineColor = Palette.RED.progressTo(Palette.GREEN, progress);
+            val outlineColor = Palette.RED.lerpHSB(Palette.GREEN, progress);
             setOutlineColor(outlineColor.setAlpha(1));
             if (isHover && Enginex.getGameSettings().isChatScreenOpened()) {
                 effectTooltip.updateTooltipPosition(GLUtils.getMousePos());

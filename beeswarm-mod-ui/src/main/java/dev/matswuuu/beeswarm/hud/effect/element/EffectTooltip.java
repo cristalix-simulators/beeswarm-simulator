@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.effect.element;
+package dev.matswuuu.beeswarm.hud.effect.element;
 
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.beeswarm.util.TimeFormatter;

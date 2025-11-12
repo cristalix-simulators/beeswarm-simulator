@@ -1,8 +1,7 @@
 package dev.matswuuu.beeswarm.phenomenon.listener;
 
+import dev.matswuuu.beeswarm.event.BeeSwarmModLoadedEvent;
 import dev.matswuuu.beeswarm.phenomenon.PhenomenonService;
-import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -14,13 +13,13 @@ import java.util.Set;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class GamePlayerInitializePhenomenonEventListener
-        implements BukkitEventListener<GamePlayerInitializeEvent<User>> {
+public class BeeSwarmModLoadedPhenomenonEventListener
+        implements BukkitEventListener<BeeSwarmModLoadedEvent> {
 
     PhenomenonService phenomenonService;
 
     @Override
-    public void onEvent(GamePlayerInitializeEvent<User> event) {
+    public void onEvent(BeeSwarmModLoadedEvent event) {
         var player = Set.of(event.getPlayer());
         var activePhenomenons = phenomenonService.getActivePhenomenons().values();
         for (var phenomenonData : activePhenomenons) {

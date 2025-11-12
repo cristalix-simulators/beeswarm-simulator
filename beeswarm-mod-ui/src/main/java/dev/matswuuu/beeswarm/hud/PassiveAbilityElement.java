@@ -32,17 +32,22 @@ public class PassiveAbilityElement extends CarvedRectangle {
     public PassiveAbilityElement(PassiveAbility passiveAbility,
                                  PassiveAbilityData passiveData) {
         val image = new Image()
-                .setSize(new V3(32, 32))
+                .setSize(new V3(20, 20))
                 .setOriginAndAlign(Relative.CENTER);
         ImageUtil.setTexture(image, passiveAbility.name().toLowerCase());
 
-        val countText = new Text(String.valueOf(passiveData.getCount()))
+        val count = passiveData.getCount();
+        val countText = new Text(String.valueOf(count))
                 .setPos(new V3(-4, -4))
-                .setOriginAndAlign(Relative.BOTTOM_LEFT);
+                .setOriginAndAlign(Relative.BOTTOM_RIGHT)
+                .setEnabled(count > 0);
+
+        setTooltip(passiveAbility.name().toLowerCase());
+
 
         setCarveSize(2);
         setId(passiveAbility.name());
-        setSize(new V3(48, 48));
+        setSize(new V3(32, 32));
         setColor(Palette.BLACK_62);
         setOriginAndAlign(Relative.CENTER);
         addChild(image, countText);
