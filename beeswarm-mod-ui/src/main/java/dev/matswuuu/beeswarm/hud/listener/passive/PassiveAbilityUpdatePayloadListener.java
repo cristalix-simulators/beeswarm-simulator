@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.hud.listener.passive;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.hud.PassiveAbilityElement;
 import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarManager;
+import dev.matswuuu.beeswarm.hud.effect.EffectsService;
 import dev.matswuuu.beeswarm.payload.passive.PassiveAbilityUpdatePayload;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.message.PayloadListener;
@@ -17,7 +18,7 @@ import lombok.val;
 public class PassiveAbilityUpdatePayloadListener
         implements PayloadListener<PassiveAbilityUpdatePayload> {
 
-    HotBarManager hotBarManager;
+    EffectsService effectsService;
 
     @Override
     public Class<PassiveAbilityUpdatePayload> getObjectType() {
@@ -32,7 +33,7 @@ public class PassiveAbilityUpdatePayloadListener
     @Override
     public void onMessageReceived(PassiveAbilityUpdatePayload payload) {
         for (val passiveAbility : payload.getRemovePassives()) {
-            hotBarManager.getBindContainer().removePassiveAbility(passiveAbility);
+            effectsService.removePassiveAbility(passiveAbility);
         }
 
         for (val e : payload.getAddPassives().entrySet()) {
@@ -43,7 +44,7 @@ public class PassiveAbilityUpdatePayloadListener
 
             val element = new PassiveAbilityElement(passiveAbility, passiveData);
             element.setTimer(cooldownStart, cooldownEnd);
-            hotBarManager.getBindContainer().addPassiveAbility(element);
+            effectsService.addPassiveAbility(element);
         }
     }
 

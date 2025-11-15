@@ -32,7 +32,7 @@ public class PassiveAbilityElement extends CarvedRectangle {
     public PassiveAbilityElement(PassiveAbility passiveAbility,
                                  PassiveAbilityData passiveData) {
         val image = new Image()
-                .setSize(new V3(20, 20))
+                .setSize(new V3(32, 32))
                 .setOriginAndAlign(Relative.CENTER);
         ImageUtil.setTexture(image, passiveAbility.name().toLowerCase());
 
@@ -47,7 +47,7 @@ public class PassiveAbilityElement extends CarvedRectangle {
 
         setCarveSize(2);
         setId(passiveAbility.name());
-        setSize(new V3(32, 32));
+        setSize(new V3(42, 42));
         setColor(Palette.BLACK_62);
         setOriginAndAlign(Relative.CENTER);
         addChild(image, countText);

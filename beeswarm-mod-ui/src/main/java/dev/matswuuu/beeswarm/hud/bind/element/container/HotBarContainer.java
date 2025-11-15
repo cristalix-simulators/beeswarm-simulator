@@ -18,30 +18,20 @@ import java.util.Collection;
 import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class HotBarContainer extends Container implements OverlayBindContainer {
+public class HotBarContainer extends VerticalLayout implements OverlayBindContainer {
 
-    HorizontalLayout passiveLayout;
     HorizontalLayout bindLayout;
 
     public HotBarContainer() {
-        passiveLayout = new HorizontalLayout()
-                .setSpacing(10)
-                .setPos(new V3(14, 0))
-                .setOrigin(Relative.BOTTOM_LEFT)
-                .setAlign(Relative.BOTTOM_RIGHT);
         val healthBar = new PlayerHealthBar();
         bindLayout = new HorizontalLayout()
                 .setSpacing(8)
                 .setOriginAndAlign(Relative.BOTTOM);
 
-        val layout = new VerticalLayout()
-                .setSpacing(8)
-                .addChild(healthBar, bindLayout);
-        layout.registerEvent(LayoutRescaleEvent.class, event -> setSize(layout.getSize()));
-
+        setSpacing(8);
         setPos(new V3(0, -4));
         setOriginAndAlign(Relative.BOTTOM);
-        addChild(layout, passiveLayout);
+        addChild(healthBar, bindLayout);
     }
 
     @Override
@@ -59,17 +49,6 @@ public class HotBarContainer extends Container implements OverlayBindContainer {
     @Override
     public void clearBinds() {
         bindLayout.clearChildren();
-    }
-
-    public void addPassiveAbility(PassiveAbilityElement element) {
-        val previousElement = passiveLayout.getElementById(element.getId());
-        passiveLayout.removeChild(previousElement);
-        passiveLayout.addChild(element);
-    }
-
-    public void removePassiveAbility(PassiveAbility passiveAbility) {
-        val element = passiveLayout.getElementById(passiveAbility.name());
-        passiveLayout.removeChild(element);
     }
 
 }

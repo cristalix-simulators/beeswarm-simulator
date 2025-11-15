@@ -8,6 +8,7 @@ import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.event.stat.StativeUnequippedEvent;
 import dev.matswuuu.beeswarm.item.modifier.configuration.ItemModifierConfiguration;
 import dev.matswuuu.beeswarm.data.item.modifier.definition.ItemModifierDefinition;
+import dev.matswuuu.beeswarm.passive.PassiveAbilityService;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
@@ -32,6 +33,7 @@ import java.util.stream.Collectors;
 public class ItemModifierService {
 
     BeeSwarmGamePlayerService playerService;
+    PassiveAbilityService passiveAbilityService;
     ItemModifierConfiguration configuration;
 
     private ItemModifierDefinition getDefinition(String id) {
@@ -71,6 +73,7 @@ public class ItemModifierService {
         log.info("{} set item modifier {}, target item: {}, slot: {}",
                 gamePlayer.getId(), modifier.getName(), targetItem.getName(), slotIndex);
 
+        passiveAbilityService.updatePassives(gamePlayer);
         new StativeEquippedEvent<>(gamePlayer, targetItem).callEvent();
     }
 
@@ -88,6 +91,7 @@ public class ItemModifierService {
         log.info("{} removed item modifier {}, target item: {}, slot: {}",
                 gamePlayer.getId(), previousModifier.getName(), targetItem.getName(), slotIndex);
 
+        passiveAbilityService.updatePassives(gamePlayer);
         new StativeEquippedEvent<>(gamePlayer, targetItem).callEvent();
     }
 

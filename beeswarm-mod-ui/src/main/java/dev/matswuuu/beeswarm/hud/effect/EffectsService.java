@@ -1,12 +1,16 @@
 package dev.matswuuu.beeswarm.hud.effect;
 
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.data.passive.PassiveAbility;
+import dev.matswuuu.beeswarm.hud.PassiveAbilityElement;
 import dev.matswuuu.beeswarm.hud.effect.element.EffectElement;
 import dev.matswuuu.beeswarm.quest.QuestService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.element.AbstractElement;
 import gg.cristalix.enginex.event.element.LayoutRescaleEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -65,6 +69,19 @@ public class EffectsService implements Manager {
         Overlay.add(layout);
     }
 
+    private void addElement(AbstractElement<?> element) {
+        layout.addChild(element);
+
+        val children = new ArrayList<>(layout.getChildren());
+        children.sort(Comparator.comparing(v -> v instanceof PassiveAbilityElement ? 1 : 0));
+        layout.clearChildren();
+        layout.addChild(children);
+    }
+
+    private void removeElement(AbstractElement<?> element) {
+        layout.removeChild(element);
+    }
+
     private void add(AdvancedByteBuf data) {
         val texture = data.readString();
         var startTime = data.readLong();
@@ -89,7 +106,7 @@ public class EffectsService implements Manager {
                     .setCharacteristics(characteristics);
 
             effects.put(texture, element);
-            layout.addChild(element);
+            addElement(element);
         }
     }
 
@@ -107,7 +124,7 @@ public class EffectsService implements Manager {
         if (effectElement.getAmount() <= 0) {
             effects.remove(texture);
             PostOverlay.remove(effectElement.getEffectTooltip().getElement());
-            layout.removeChild(effectElement);
+            removeElement(effectElement);
         }
     }
 
@@ -118,6 +135,17 @@ public class EffectsService implements Manager {
             effectElement.setStart(data.readLong())
                     .setDuration(data.readDouble());
         }
+    }
+
+    public void addPassiveAbility(PassiveAbilityElement element) {
+        val previousElement = layout.getElementById(element.getId());
+        removeElement(previousElement);
+        addElement(element);
+    }
+
+    public void removePassiveAbility(PassiveAbility passiveAbility) {
+        val element = layout.getElementById(passiveAbility.name());
+        removeElement(element);
     }
 
 }

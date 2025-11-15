@@ -70,6 +70,7 @@ tasks {
             File(projectDir.parent, "resources/textures/hotbar"),
             File(projectDir.parent, "resources/textures/item"),
             File(projectDir.parent, "resources/textures/model"),
+            File(projectDir.parent, "resources/textures/passive"),
             File(projectDir.parent, "resources/textures/world"),
             File(projectDir.parent, "resources/model/item")
         )
