@@ -32,7 +32,7 @@ public class DropDownSettingsOption extends SettingsOption {
         this.dropDownList = new DropDownList(names){
             @Override
             public void collapse() {
-                if (!isExpanded) return;
+                if (!expanded) return;
 
                 for (AbstractElement<?> element : scrollView.getChildren()) {
                     element.setInteractive(false);
@@ -45,7 +45,7 @@ public class DropDownSettingsOption extends SettingsOption {
                 }).onComplete(element -> {
                     element.setEnabled(false);
                     setInteractive(true);
-                    isExpanded = false;
+                    expanded = false;
                 });
             }
         };

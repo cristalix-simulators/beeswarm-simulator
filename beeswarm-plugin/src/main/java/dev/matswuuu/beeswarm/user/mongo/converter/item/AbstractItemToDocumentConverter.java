@@ -22,7 +22,7 @@ public class AbstractItemToDocumentConverter implements Converter<AbstractItem, 
         document.put("level", modifier.getLevel());
 
         var stats = new HashMap<String, Document>();
-        for (var e : modifier.getStats().entrySet()) {
+        for (var e : modifier.getOriginalStats().entrySet()) {
             var statName = e.getKey();
             var stat = e.getValue();
             var d = new Document();

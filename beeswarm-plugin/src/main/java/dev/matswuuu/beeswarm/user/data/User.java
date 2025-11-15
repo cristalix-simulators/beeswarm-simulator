@@ -30,6 +30,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
+import org.jetbrains.annotations.Nullable;
 import org.springframework.data.annotation.Transient;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -124,6 +125,13 @@ public class User extends GamePlayer implements Cooldownable, GuidePlayer {
 
         return statMap.getValue(StatName.CAPACITY) *
                 (statMap.getValue(StatName.CAPACITY_MULTIPLIER) + fieldMultiplier);
+    }
+
+    @Nullable
+    @SuppressWarnings("unchecked")
+    public <T extends AbstractItem> T getItem(String itemName) {
+        var item = items.get(itemName);
+        return item == null ? null : (T) item;
     }
 
     @SuppressWarnings("unchecked")

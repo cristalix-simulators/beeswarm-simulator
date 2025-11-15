@@ -15,6 +15,7 @@ import dev.matswuuu.beeswarm.util.TypableObject;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.JsonUtils;
+import gg.cristalix.enginex.Enginex;
 import lombok.val;
 import lombok.var;
 

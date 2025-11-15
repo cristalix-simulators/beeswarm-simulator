@@ -35,6 +35,9 @@ public class MessageChannel {
 
     // Modifier change menu
     public final String OPEN_MODIFIER_CHANGE_MENU = "bss:o-m-ch-m";
+    public final String REQUEST_OPEN_MODIFIER_UPGRADE_MODAL = "bss:romum";
+    public final String OPEN_MODIFIER_UPGRADE_MODAL = "bss:omum";
+    public final String UPGRADE_ITEM_MODIFIER = "bss:upgrade-modifier";
     public final String CHANGE_MODIFIERS = "bss:change-mdfrs";
 
     public final String CHANGE_WORLD = "bss:change_world";

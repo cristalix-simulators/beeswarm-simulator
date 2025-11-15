@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.user.mongo.converter.item;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
 import dev.matswuuu.beeswarm.data.item.modifier.ItemModifier;
-import dev.matswuuu.beeswarm.data.item.modifier.ModifierRarity;
 import dev.matswuuu.beeswarm.data.item.modifier.StatItemModifier;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.item.ItemService;
@@ -48,7 +47,7 @@ public class DocumentToAbstractItemConverter implements Converter<Document, Abst
 
         var modifier = (StatItemModifier) itemModifierService.createBaseModifier(id, name);
         modifier.setLevel(level);
-        modifier.setStats(stats);
+        modifier.setOriginalStats(stats);
         return modifier;
     }
 

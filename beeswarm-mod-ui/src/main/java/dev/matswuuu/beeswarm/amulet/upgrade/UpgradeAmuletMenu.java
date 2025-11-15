@@ -148,8 +148,8 @@ public class UpgradeAmuletMenu extends AnimatedGuiScreen<AbstractElement<?>> {
 
     private CarvedRectangle getRightBlock(Amulet amulet,
                                           Map<String, Long> upgradeItems) {
-        val maxLevel = upgradeItems.isEmpty();
-        val statsLayout = new StatsMask(amulet.getStats(), maxLevel);
+        val statsLayout = new StatsMask()
+                .setStats(amulet.getStats(), upgradeItems.isEmpty() ? 0 : Amulet.STAT_MULTIPLIER);
         val rightLayout = new VerticalLayout()
                 .setInset(14)
                 .setSpacing(14)

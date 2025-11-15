@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.tutorial;
 
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.screen.AbstractGuiScreen;
 import gg.cristalix.enginex.element.screen.type.GuiScreenResize;
@@ -7,6 +8,12 @@ import gg.cristalix.enginex.manager.InteractionManager;
 import lombok.val;
 
 public interface TutorialMenu extends TutorialHandler {
+
+    @Override
+    default void onMouseClick() {
+        if (Enginex.getCurrentModal() != null) return;
+        TutorialHandler.super.onMouseClick();
+    }
 
     @Override
     default void init() {

@@ -46,7 +46,7 @@ public class StatItemModifierDefinition extends ItemModifierDefinition {
             var stat = range.getStat();
             statMap.put(stat.getName(), stat);
         }
-        statModifier.setStats(statMap);
+        statModifier.setOriginalStats(statMap);
 
         return statModifier;
     }

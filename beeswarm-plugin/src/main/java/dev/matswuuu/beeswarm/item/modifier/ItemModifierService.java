@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.item.modifier;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
 import dev.matswuuu.beeswarm.data.item.modifier.ItemModifier;
 import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
@@ -20,6 +21,7 @@ import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
+import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -87,6 +89,33 @@ public class ItemModifierService {
                 gamePlayer.getId(), previousModifier.getName(), targetItem.getName(), slotIndex);
 
         new StativeEquippedEvent<>(gamePlayer, targetItem).callEvent();
+    }
+
+    public Map<String, Long> getUpgradeItems(ItemModifier itemModifier) {
+        var rarity = itemModifier.getRarity();
+        return configuration.getUpgradeItems().get(rarity);
+    }
+
+    public long getUpgradeHoney(ItemModifier itemModifier) {
+        var rarity = itemModifier.getRarity();
+        return configuration.getUpgradeHoney().get(rarity);
+    }
+
+    public void upgradeModifier(User gamePlayer, ItemModifier itemModifier) {
+        if (itemModifier.getLevel() >= itemModifier.getMaxLevel()) return;
+
+        var upgradeHoney = getUpgradeHoney(itemModifier);
+        if (gamePlayer.getHoney() < upgradeHoney) return;
+
+        var upgradeItems = getUpgradeItems(itemModifier);
+        for (var e : upgradeItems.entrySet()) {
+            var item = gamePlayer.getItem(e.getKey());
+            if (item == null || item.getAmount() < e.getValue()) return;
+        }
+
+        playerService.addHoney(gamePlayer, -upgradeHoney);
+        playerService.addItems(gamePlayer, upgradeItems, -1);
+        itemModifier.setLevel(itemModifier.getLevel() + 1);
     }
 
     public void exchangeModifiers(User gamePlayer, Collection<ItemModifier> modifiers) {

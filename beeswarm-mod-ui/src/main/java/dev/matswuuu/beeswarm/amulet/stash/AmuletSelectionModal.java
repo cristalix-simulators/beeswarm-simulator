@@ -70,7 +70,7 @@ public class AmuletSelectionModal extends GuiModal {
         val stats = amulet.getStats();
         val statsScroll = new VerticalScrollView<>(VerticalLayout.class)
                 .setSize(new V3(422, Math.min(5, maxStats) * 32))
-                .addChild(StatsMask.getStatElements(stats, true));
+                .addChild(StatsMask.getStatElements(stats, 0));
         statsScroll.getLayout()
                 .setSpacing(0);
         statsScroll.getHandle()

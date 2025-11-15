@@ -94,9 +94,10 @@ tasks {
 
 afterEvaluate {
     tasks.named<gg.cristalix.bundler.BundlerTask>("bundle") {
+        keepnames("class gg.cristalix.** { *; }")
         keepclassmembernames(
             """
-            class * {
+            class ** {
                 <fields>;
             }
             """.trimIndent()

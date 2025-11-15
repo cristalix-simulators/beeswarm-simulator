@@ -60,6 +60,7 @@ public class ItemElement extends VerticalLayout {
     public ItemElement(AbstractItem item) {
         this(item.getName());
 
+        setAmount(item.getAmount());
         setInteractive(true);
         registerEvent(PreRenderEvent.class, event -> {
             if (isHover) {

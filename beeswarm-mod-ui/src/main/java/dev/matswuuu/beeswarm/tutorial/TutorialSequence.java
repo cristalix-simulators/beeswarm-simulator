@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.tutorial;
 
+import gg.cristalix.enginex.Enginex;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -17,6 +18,8 @@ public class TutorialSequence {
 
     @NonFinal
     int currentIndex = -1;
+    @NonFinal
+    long nextClick;
 
     public TutorialSequence(String id, List<TutorialHintElement> hints) {
         this.id = id;
@@ -50,6 +53,11 @@ public class TutorialSequence {
     }
 
     public void next(int index) {
+        // Prevent from instant click
+        val current = System.currentTimeMillis();
+        if (nextClick > current) return;
+        nextClick = current + 100;
+
         currentIndex = index;
         update();
         if (currentIndex + 1 >= hints.size()) {

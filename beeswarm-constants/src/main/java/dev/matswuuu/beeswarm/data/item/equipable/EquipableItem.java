@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
 public abstract class EquipableItem extends AbstractItem
         implements Equipable, Stative, Modifiable {
 
-    private static final int PASSIVE_COUNT = 3;
+    public static final int PASSIVE_COUNT = 6;
 
     Map<String, Stat> buffs = new HashMap<>();
     Map<Integer, ItemModifier> modifiers = new HashMap<>();
@@ -91,17 +91,20 @@ public abstract class EquipableItem extends AbstractItem
     }
 
     public Set<PassiveAbility> getPassiveAbilities() {
+        return getAllPassiveAbilities().entrySet().stream()
+                .filter(e -> e.getValue() >= PASSIVE_COUNT)
+                .map(Map.Entry::getKey)
+                .collect(Collectors.toSet());
+    }
+
+    public Map<PassiveAbility, Integer> getAllPassiveAbilities() {
         val countMap = new HashMap<PassiveAbility, Integer>();
         for (val modifier : modifiers.values()) {
             for (val passive : modifier.getPassives()) {
                 countMap.merge(passive, 1, Integer::sum);
             }
         }
-
-        return countMap.entrySet().stream()
-                .filter(e -> e.getValue() >= PASSIVE_COUNT)
-                .map(Map.Entry::getKey)
-                .collect(Collectors.toSet());
+        return countMap;
     }
 
 }

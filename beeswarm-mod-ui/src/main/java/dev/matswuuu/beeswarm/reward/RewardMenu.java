@@ -3,9 +3,11 @@ package dev.matswuuu.beeswarm.reward;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
+import dev.matswuuu.beeswarm.data.rare.Rarifiable;
 import dev.matswuuu.beeswarm.data.reward.GivenReward;
 import dev.matswuuu.beeswarm.item.ItemTooltip;
 import dev.matswuuu.beeswarm.data.Describable;
+import dev.matswuuu.beeswarm.item.inventory.InventoryItemElement;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import lombok.val;
@@ -107,6 +109,12 @@ public class RewardMenu extends AnimatedGuiScreen<VerticalLayout> {
                     ItemTooltip._update(localizedName, characteristics, description);
                 }
             });
+        }
+        if (data instanceof Rarifiable) {
+            val rarifiable = (Rarifiable) data;
+            val outlineColor = InventoryItemElement.getRarityColor(rarifiable._getRarity());
+            button.setOutlineGradientColor(outlineColor)
+                    .setOutlineGradientHeight(0.4);
         }
 
         return button;

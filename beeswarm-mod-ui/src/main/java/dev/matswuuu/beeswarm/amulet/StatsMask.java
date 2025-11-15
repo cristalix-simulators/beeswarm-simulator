@@ -34,12 +34,8 @@ public class StatsMask extends Mask {
         addChild(layout);
     }
 
-    public StatsMask(Map<String, Stat> stats, boolean maxLevel) {
-        this();
-        setStats(stats, maxLevel);
-    }
-
-    private static Rectangle getRectangle(Stat stat, int index, boolean maxLevel) {
+    private static Rectangle getRectangle(Stat stat, int index,
+                                          float levelMultiplier) {
         val value = stat.getValue();
         val leftText = new Text(stat.getLocalizedName())
                 .setAutoSkip(280)
@@ -47,11 +43,11 @@ public class StatsMask extends Mask {
                 .setOriginAndAlign(Relative.LEFT);
 
         String text;
-        if (maxLevel) {
+        if (levelMultiplier == 0) {
             text = StatFormatter.formatValue(stat, value, "§a", "§c", "num(%s)");
         } else {
             val current = StatFormatter.formatValue(stat, value, "§7", "§7", "num(%s)");
-            val upgraded = StatFormatter.formatValue(stat, value * Amulet.STAT_MULTIPLIER, "§a", "§c", "num(%s)");
+            val upgraded = StatFormatter.formatValue(stat, value * levelMultiplier, "§a", "§c", "num(%s)");
             text = String.format("%s §r\uE430 %s", current, upgraded);
         }
 
@@ -65,30 +61,30 @@ public class StatsMask extends Mask {
                 .addChild(leftText, rightText);
     }
 
-    public static List<AbstractElement<?>> getStatElements(Collection<? extends Stat> stats, boolean maxLevel) {
+    public static List<AbstractElement<?>> getStatElements(Collection<? extends Stat> stats,
+                                                           float levelMultiplier) {
         var index = 0;
         val elements = new ArrayList<AbstractElement<?>>(stats.size());
         for (val stat : stats) {
-            val e = getRectangle(stat, index++, maxLevel);
+            val e = getRectangle(stat, index++, levelMultiplier);
             elements.add(e);
         }
         return elements;
     }
 
-    public static List<AbstractElement<?>> getStatElements(Map<String, Stat> stats, boolean maxLevel) {
-        return getStatElements(stats.values(), maxLevel);
+    public static List<AbstractElement<?>> getStatElements(Map<String, Stat> stats,
+                                                           float levelMultiplier) {
+        return getStatElements(stats.values(), levelMultiplier);
     }
 
-    public StatsMask setStats(Collection<? extends Stat> stats, boolean maxLevel) {
-        layout.clearChildren().addChild(getStatElements(stats, maxLevel));
+    public StatsMask setStats(Map<String, Stat> stats, float levelMultiplier) {
+        layout.clearChildren().addChild(getStatElements(stats, levelMultiplier));
         setSize(layout.getSize());
         return this;
     }
 
-    public StatsMask setStats(Map<String, Stat> stats, boolean maxLevel) {
-        layout.clearChildren().addChild(getStatElements(stats, maxLevel));
-        setSize(layout.getSize());
-        return this;
+    public StatsMask setStats(Map<String, Stat> stats) {
+        return setStats(stats, 0);
     }
 
     public boolean hasStats() {

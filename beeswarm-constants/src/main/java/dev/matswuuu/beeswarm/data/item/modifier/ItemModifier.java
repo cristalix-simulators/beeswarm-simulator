@@ -20,6 +20,8 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PROTECTED)
 public abstract class ItemModifier extends InventoryItem implements Rarifiable {
 
+    public static final float STAT_MULTIPLIER = 1.02F;
+
     // Name is unique for each modifier. Because of this
     // we need to store a config key of an item for deserialization
     String id;

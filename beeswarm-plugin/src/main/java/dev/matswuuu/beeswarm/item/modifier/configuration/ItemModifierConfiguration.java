@@ -29,6 +29,8 @@ import java.util.stream.Collectors;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class ItemModifierConfiguration {
 
+    Map<ModifierRarity, Map<String, Long>> upgradeItems;
+    Map<ModifierRarity, Long> upgradeHoney;
     Map<ModifierRarity, Map<String, Integer>> changeReward;
 
     // Runtime-generated

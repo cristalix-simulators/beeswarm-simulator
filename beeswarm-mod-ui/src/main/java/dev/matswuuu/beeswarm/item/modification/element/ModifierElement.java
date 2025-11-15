@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.item.modification;
+package dev.matswuuu.beeswarm.item.modification.element;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.data.item.modifier.ItemModifier;
@@ -15,8 +15,6 @@ import gg.cristalix.enginex.element.Image;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
-import gg.cristalix.enginex.event.HoverEvent;
-import gg.cristalix.enginex.event.input.MouseClickEvent;
 import gg.cristalix.enginex.event.tick.PreRenderEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;

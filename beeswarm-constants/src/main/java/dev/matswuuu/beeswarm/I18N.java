@@ -2753,6 +2753,8 @@ public final class I18N {
 
     public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_PASSIVE = "beeswarm.element.screen.item-modification.passive";
 
+    public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_PASSIVE_COUNT = "beeswarm.element.screen.item-modification.passive-count";
+
     public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_UPGRADE = "beeswarm.element.screen.item-modification.upgrade";
 
     public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_EQUIP = "beeswarm.element.screen.item-modification.equip";
@@ -2760,6 +2762,8 @@ public final class I18N {
     public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_REMOVE = "beeswarm.element.screen.item-modification.remove";
 
     public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_NO_MODIFIERS = "beeswarm.element.screen.item-modification.no-modifiers";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_PASSIVE_REQUIREMENT = "beeswarm.element.screen.item-modification.passive-requirement";
 
     public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_BUY_ADDITIONAL_SLOT = "beeswarm.element.screen.item-modification.buy-additional-slot";
 
@@ -2770,6 +2774,16 @@ public final class I18N {
     public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_SORT_LEVEL = "beeswarm.element.screen.item-modification.sort.level";
 
     public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_SORT_LEVEL_REVERSED = "beeswarm.element.screen.item-modification.sort.level-reversed";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_INVENTORY_MODAL_TITLE = "beeswarm.element.screen.item-modification.inventory-modal.title";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_UPGRADE_MODAL_TITLE = "beeswarm.element.screen.item-modification.upgrade-modal.title";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_UPGRADE_MODAL_STATS = "beeswarm.element.screen.item-modification.upgrade-modal.stats";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_UPGRADE_MODAL_ITEMS = "beeswarm.element.screen.item-modification.upgrade-modal.items";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_UPGRADE_MODAL_UPGRADE = "beeswarm.element.screen.item-modification.upgrade-modal.upgrade";
 
     public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_HINT_SLOT = "beeswarm.element.screen.item-modification.hint.slot";
 

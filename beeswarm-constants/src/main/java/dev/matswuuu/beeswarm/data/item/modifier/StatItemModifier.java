@@ -6,10 +6,7 @@ import dev.matswuuu.beeswarm.data.stat.Stative;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @ToString(callSuper = true)
 @Setter
@@ -17,7 +14,7 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class StatItemModifier extends ItemModifier implements Stative {
 
-    Map<String, Stat> stats = Collections.emptyMap();
+    Map<String, Stat> originalStats = Collections.emptyMap();
 
     @Override
     public List<List<String>> getCharacteristics() {
@@ -41,7 +38,10 @@ public class StatItemModifier extends ItemModifier implements Stative {
 
     @Override
     public Map<String, Stat> getStats() {
-        return stats;
+        val upgradedStats = new HashMap<>(originalStats);
+        val multiplier = Math.max(1, Math.pow(STAT_MULTIPLIER, level - 1));
+        upgradedStats.replaceAll((key, stat) -> stat.copy().setValue((float) (stat.getValue() * multiplier)));
+        return upgradedStats;
     }
 
 }

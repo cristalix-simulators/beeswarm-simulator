@@ -76,7 +76,7 @@ public class InventoryItemElement<T extends AbstractItem & Inventoriable> extend
         registerEvents();
     }
 
-    private static Color getRarityColor(Rarity rarity) {
+    public static Color getRarityColor(Rarity rarity) {
         switch (rarity) {
             case UNCOMMON:
                 return Palette.GREEN_LIGHT;

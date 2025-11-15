@@ -85,4 +85,8 @@ public class NumberTextFormatter {
         return newText("");
     }
 
+    public void addFormatter(Text text) {
+        text.addFormatter(NumberTextFormatter.numberFormatter(text));
+    }
+
 }
