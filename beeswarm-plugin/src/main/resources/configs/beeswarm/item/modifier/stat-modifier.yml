@@ -3,21 +3,38 @@ beeswarm:
     modifier:
       upgrade-items:
         COMMON:
-          stardust: 1
+          strawberry: 3
+          blueberry: 3
+          sunflower-seed: 3
+          pineapple: 3
         UNCOMMON:
-          stardust: 2
+          strawberry: 7
+          blueberry: 7
+          sunflower-seed: 7
+          pineapple: 7
+          royal-jelly: 2
         RARE:
-          stardust: 3
+          strawberry: 15
+          blueberry: 15
+          sunflower-seed: 15
+          pineapple: 15
+          royal-jelly: 5
         EPIC:
-          stardust: 4
+          gumdrops: 20
+          royal-jelly: 15
+          stinger: 3
+          magic-bean: 1
         LEGENDARY:
-          stardust: 5
+          gumdrops: 40
+          royal-jelly: 20
+          stinger: 6
+          glitter: 3
       upgrade-honey:
-        COMMON: 1
-        UNCOMMON: 2
-        RARE: 3
-        EPIC: 4
-        LEGENDARY: 5
+        COMMON: 1000
+        UNCOMMON: 10000
+        RARE: 100000
+        EPIC: 1000000
+        LEGENDARY: 10000000
       change-reward:
         COMMON:
           stardust: 1

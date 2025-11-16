@@ -82,7 +82,6 @@ public class I18NPattern {
 
     public final String PHENOMENON_NAME = "beeswarm.phenomenon.%s.name";
     public final String PHENOMENON_TEXTURE = "beeswarm.phenomenon.%s.texture";
-    public final String PHENOMENON_DESCRIPTION = "beeswarm.phenomenon.%s.description";
 
     // ============ MOD ============
     public final String ADVICE_PATTERN = "beeswarm.notification.advice.%s";

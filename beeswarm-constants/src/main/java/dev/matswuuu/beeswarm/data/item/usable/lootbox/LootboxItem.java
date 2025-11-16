@@ -20,9 +20,4 @@ public class LootboxItem extends InventoryItem implements UsableItem {
 
     Set<? extends AbstractReward> rewards;
 
-    @Override
-    public ItemCategory getCategory() {
-        return ItemCategory.MODIFIER;
-    }
-
 }

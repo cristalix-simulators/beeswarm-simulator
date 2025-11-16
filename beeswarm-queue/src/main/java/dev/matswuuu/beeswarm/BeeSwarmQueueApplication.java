@@ -1,9 +1,10 @@
-package dev.matswuuu.beeswarm.queue;
+package dev.matswuuu.beeswarm;
 
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.data.mongo.MongoDataAutoConfiguration;
 import org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration;
 import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
+import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication(
@@ -14,6 +15,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
         }
 )
 @ConfigurationPropertiesScan("dev.matswuuu")
+@EnableAsync(proxyTargetClass = true)
 @EnableScheduling
 public class BeeSwarmQueueApplication {
 

@@ -805,6 +805,10 @@ public final class I18N {
 
     public static final String BEESWARM_TUTORIAL_NATURAL_PHENOMENON_PAGE_1_TEXT = "beeswarm.tutorial.natural-phenomenon.page.1.text";
 
+    public static final String BEESWARM_TUTORIAL_NATURAL_PHENOMENON_PAGE_2_SUBTITLE = "beeswarm.tutorial.natural-phenomenon.page.2.subtitle";
+
+    public static final String BEESWARM_TUTORIAL_NATURAL_PHENOMENON_PAGE_2_TEXT = "beeswarm.tutorial.natural-phenomenon.page.2.text";
+
     public static final String BEESWARM_TUTORIAL_ROGUE_VICIOUS_BEE_TITLE = "beeswarm.tutorial.rogue-vicious-bee.title";
 
     public static final String BEESWARM_TUTORIAL_ROGUE_VICIOUS_BEE_PAGE_0_SUBTITLE = "beeswarm.tutorial.rogue-vicious-bee.page.0.subtitle";
@@ -1656,6 +1660,8 @@ public final class I18N {
     public static final String BEESWARM_PHENOMENON_FINISHED = "beeswarm.phenomenon.finished";
 
     public static final String BEESWARM_PHENOMENON_TOOLTIP_TIME_LEFT = "beeswarm.phenomenon.tooltip.time-left";
+
+    public static final String BEESWARM_PHENOMENON_TOOLTIP_DETAILS = "beeswarm.phenomenon.tooltip.details";
 
     public static final String BEESWARM_PHENOMENON_RAIN_NAME = "beeswarm.phenomenon.rain.name";
 

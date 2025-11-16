@@ -10,15 +10,16 @@ import dev.matswuuu.beeswarm.glossary.page.AbstractGlossaryPage;
 import dev.matswuuu.beeswarm.glossary.page.CharacteristicLayout;
 import dev.matswuuu.beeswarm.glossary.page.PassiveLayout;
 import dev.matswuuu.beeswarm.payload.glossary.GlossaryItemModifierPageLoadPayload;
-import dev.matswuuu.beeswarm.payload.glossary.GlossaryMobPageLoadPayload;
 import dev.matswuuu.beeswarm.util.Palette2;
 import dev.matswuuu.beeswarm.util.StatFormatter;
-import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
+import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
 import dev.matswuuu.sprukkit.mod.util.JsonUtils;
 import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.item.Items;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.element.Image;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
@@ -32,7 +33,6 @@ import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import gg.cristalix.enginex.event.element.DropDownListSelectEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
-import gg.cristalix.enginex.util.function.TextFormatter;
 import gg.cristalix.i18n.I18n;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -48,7 +48,7 @@ public class ItemModifierGlossaryPage extends AbstractGlossaryPage {
 
     AbstractScrollView<GridLayout, ?> modifierScroll;
 
-    ItemRender modifierRender;
+    Image modifierImage;
     Text modifierNameText;
     AbstractScrollView<VerticalLayout, ?> scroll;
     DropDownList rarityDropDown;
@@ -77,7 +77,7 @@ public class ItemModifierGlossaryPage extends AbstractGlossaryPage {
                 .setColor(Palette2.BROWN_DARK.alpha(0.62));
         leftBlock.addChild(modifierScroll);
 
-        modifierRender = new ItemRender()
+        modifierImage = new Image()
                 .setSize(new V3(48, 48))
                 .setOriginAndAlign(Relative.CENTER);
         modifierNameText = new Text()
@@ -92,7 +92,7 @@ public class ItemModifierGlossaryPage extends AbstractGlossaryPage {
                 .setColor(Palette.WHITE_0)
                 .setOutlineColor(Palette2.BROWN)
                 .setSize(new V3(64, 64))
-                .addChild(modifierRender, modifierNameText);
+                .addChild(modifierImage, modifierNameText);
 
         scroll = new VerticalScrollView<>(VerticalLayout.class)
                 .setDisableBarOnInactive(true)
@@ -119,12 +119,6 @@ public class ItemModifierGlossaryPage extends AbstractGlossaryPage {
         rightBlock.addChild(rightLayout);
     }
 
-    private static ItemStack getItemStack(String amuletName) {
-        return ItemBuilder.builder(Items.CLAY_BALL)
-                .tagInfo("beeswarm", amuletName)
-                .get();
-    }
-
     private void setFirst() {
         modifiers.stream()
                 .filter(itemModifierDefinition -> itemModifierDefinition.getRarity() == selectedRarity)
@@ -146,13 +140,15 @@ public class ItemModifierGlossaryPage extends AbstractGlossaryPage {
             if (proceededNames.contains(name)) continue;
             proceededNames.add(name);
 
-            val itemRender = new ItemRender(getItemStack(modifier.getTexture()))
+            val itemImage = new Image()
                     .setSize(new V3(106, 106))
                     .setOriginAndAlign(Relative.CENTER);
+            ImageUtil.setTexture(itemImage, modifier.getTexture());
+
             val button = new OutlineButton(AbstractGlossaryPage.BROWN_TRANSPARENT)
                     .setId(name)
                     .setSize(new V3(120, 120))
-                    .addChild(itemRender);
+                    .addChild(itemImage);
             button.registerEvent(ButtonLeftActionEvent.class, event -> {
                 val modifiers = modifierRarityMap.get(modifier.getName());
                 var selectedModifier = modifiers.get(selectedRarity);
@@ -186,7 +182,7 @@ public class ItemModifierGlossaryPage extends AbstractGlossaryPage {
         rarityDropDown.setElements(raritiesNames);
         rarityDropDown.setSelected(rarities.indexOf(selectedRarity), false);
 
-        modifierRender.setItem(getItemStack(modifier.getTexture()));
+        ImageUtil.setTexture(modifierImage, modifier.getTexture());
         modifierNameText.setValue(modifier.getLocalizedName());
         scroll.clearChildren();
         scroll.addChild(rarityDropDown);

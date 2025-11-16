@@ -10,7 +10,6 @@ public class PhenomenonStartPayload {
     String phenomenonId;
     String localizedName;
     String texture;
-    String description;
     long startTime;
     long endTime;
 

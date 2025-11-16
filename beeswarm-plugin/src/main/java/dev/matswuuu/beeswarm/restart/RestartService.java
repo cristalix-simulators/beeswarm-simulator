@@ -1,9 +1,8 @@
 package dev.matswuuu.beeswarm.restart;
 
+import dev.matswuuu.beeswarm.BSS;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.restart.event.PreRestartEvent;
-import dev.matswuuu.beeswarm.restart.message.RestartMessage;
-import dev.matswuuu.beeswarm.util.Topics;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.queue.configuration.queue.QueueProperties;
 import dev.matswuuu.sprukkit.scheduler.SchedulerService;
@@ -20,9 +19,9 @@ import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import ru.cristalix.core.network.ISocketClient;
 import ru.cristalix.core.realm.IRealmService;
 import ru.cristalix.core.realm.RealmStatus;
 import ru.cristalix.core.transfer.ITransferService;
@@ -44,7 +43,7 @@ public class RestartService {
 
     private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
 
-    KafkaTemplate<String, Object> kafkaTemplate;
+    ISocketClient socketClient;
     ITransferService transferService;
     IRealmService realmService;
     QueueProperties queueProperties;
@@ -53,7 +52,7 @@ public class RestartService {
     Wada wada;
 
     @NonFinal
-    RestartMessage scheduledRestart;
+    RestartScheduledPackage scheduledRestart;
 
     @Scheduled(fixedRate = 5, timeUnit = TimeUnit.SECONDS)
     public void notifyPlayers() {
@@ -90,26 +89,26 @@ public class RestartService {
 
     public void scheduleRestart(String reason, Duration time) {
         reason = reason == null || reason.isEmpty() ? "*" : reason;
-        scheduledRestart = new RestartMessage(reason, System.currentTimeMillis() + time.toMillis());
-        kafkaTemplate.send(Topics.RESTART, scheduledRestart);
+        scheduledRestart = new RestartScheduledPackage(reason, System.currentTimeMillis() + time.toMillis());
+        socketClient.write(BSS.NAMESPACE, scheduledRestart);
     }
 
     public long getUntilRestart() {
         return scheduledRestart == null ?
-                -1 : scheduledRestart.restartTime() - System.currentTimeMillis();
+                -1 : scheduledRestart.getRestartTime() - System.currentTimeMillis();
     }
 
-    public void setScheduledRestart(RestartMessage restartMessage) {
-        scheduledRestart = restartMessage;
+    public void setScheduledRestart(RestartScheduledPackage restartPackage) {
+        scheduledRestart = restartPackage;
         sendPopUp(Bukkit.getOnlinePlayers());
     }
 
     public void sendPopUp(Collection<? extends Player> players) {
-        var restartMillis = scheduledRestart.restartTime();
+        var restartMillis = scheduledRestart.getRestartTime();
         var instant = Instant.ofEpochMilli(restartMillis);
         var moscowZone = ZoneId.of("Europe/Moscow");
         var restartTime = TIME_FORMATTER.format(instant.atZone(moscowZone));
-        var text = I18n.of(I18N.BEESWARM_ALERT_RESTART_RESTART_SCHEDULED, restartTime, scheduledRestart.reason());
+        var text = I18n.of(I18N.BEESWARM_ALERT_RESTART_RESTART_SCHEDULED, restartTime, scheduledRestart.getReason());
         var message = PopUpMessage.builder()
                 .message(text)
                 .duration(restartMillis / 1_000D)

@@ -5,28 +5,17 @@ beeswarm:
       conflicting-phenomenons:
         - draught
         - rain
-      bubble-spawn-probability-multiplier: 1.8
       effect:
-        id: rain
-        texture: rain
-        localized-name: beeswarm.phenomenon.rain.name
+        id: snow
+        texture: snow
+        localized-name: beeswarm.phenomenon.snow.name
         buffs:
-          RED_POLLEN:
-            name: RED_POLLEN
-            type: percentage
-            multipliers:
-              - 2
-          FLAME_POLLEN:
-            name: RED_POLLEN
-            type: percentage
-            multipliers:
-              - 2
-          INSTANT_RED_CONVERSION:
-            name: RED_POLLEN
+          INSTANT_BLUE_CONVERSION:
+            name: INSTANT_BLUE_CONVERSION
             type: percentage
             value: 0.1
-          INSTANT_FLAME_CONVERSION:
-            name: RED_POLLEN
+          INSTANT_BUBBLE_CONVERSION:
+            name: INSTANT_BUBBLE_CONVERSION
             type: percentage
-            value: 0.1
+            value: 0.15
         duration: 10m

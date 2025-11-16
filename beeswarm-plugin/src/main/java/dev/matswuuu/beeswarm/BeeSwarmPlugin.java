@@ -20,7 +20,6 @@ public class BeeSwarmPlugin extends AbstractSpringPlugin {
     @Override
     public void onLoad() {
         super.onLoad();
-
         ItemNbtDataFixer.DISABLE_LACH_CRASH_FIX = true;
         EntityHuman.DISABLE_ATTACK_CRIT = true;
         EntityHuman.DISABLE_ATTACK_SWEEP = true;

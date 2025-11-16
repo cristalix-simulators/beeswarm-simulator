@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.hud.bar;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.util.CommandUtils;
 import dev.matswuuu.beeswarm.util.TimeFormatter;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
@@ -8,6 +9,7 @@ import gg.cristalix.enginex.element.Container;
 import gg.cristalix.enginex.element.carved.ProgressBar;
 import gg.cristalix.enginex.event.element.ProgressBarTimerTickEvent;
 import gg.cristalix.enginex.event.element.ProgressBarUpdateEvent;
+import gg.cristalix.enginex.event.input.MouseLeftClickEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 import gg.cristalix.enginex.render.tooltip.custom.data.TooltipData;
@@ -23,9 +25,7 @@ public class PhenomenonElement extends Container {
 
     ProgressBar progressBar;
 
-    public PhenomenonElement(String localizedName,
-                             String texture,
-                             String description) {
+    public PhenomenonElement(String id, String localizedName, String texture) {
         this.progressBar = new ProgressBar(0, 0, Palette.BLUE_62)
                 .setCarveSize(2)
                 .setSize(new V3(48, 48))
@@ -47,15 +47,19 @@ public class PhenomenonElement extends Container {
                     .title(localizedName)
                     .linesArray(
                             I18n.of(I18N.BEESWARM_PHENOMENON_TOOLTIP_TIME_LEFT, timeLeft),
-                            description
+                            I18N.BEESWARM_PHENOMENON_TOOLTIP_DETAILS
                     )
                     .cornerColor(Palette.CYAN_LIGHT)
+                    .tooltipChatScreenOnly(true)
                     .build();
             setTooltip(tooltip);
         });
 
+        setId(id);
         setSize(progressBar.getSize());
         addChild(progressBar);
+
+        registerEvent(MouseLeftClickEvent.class, event -> CommandUtils.sendCommand("tutorial"));
     }
 
     public void setTimer(long start, long end) {

@@ -87,12 +87,11 @@ public class PhenomenonService {
         var phenomenonId = phenomenonData.id();
         var localizedName = I18NPattern.PHENOMENON_NAME.formatted(phenomenonId);
         var texture = I18NPattern.PHENOMENON_TEXTURE.formatted(phenomenonId);
-        var description = I18NPattern.PHENOMENON_DESCRIPTION.formatted(phenomenonId);
         var startTime = phenomenonData.startTime();
         var endTime = phenomenonData.finishTime();
 
         var payload = new PhenomenonStartPayload(
-                phenomenonId, localizedName, texture, description, startTime, endTime);
+                phenomenonId, localizedName, texture, startTime, endTime);
         messageService.send(players, MessageChannel.PHENOMENON_START, payload, JsonMessageSerializer.class);
     }
 

@@ -6,5 +6,4 @@ sprukkit:
   queue:
     realmType: "TEST"
     groupName: "BeeSwarm"
-    title: "beeswarm.queue.title"
-    subtitle: "beeswarm.queue.default-subtitle"
+    #title: "beeswarm.queue.default-subtitle"

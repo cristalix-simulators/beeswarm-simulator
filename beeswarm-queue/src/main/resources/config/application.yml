@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: "beeswarm-queue"
+  config:
+    import:
+      - classpath:config/core/permission.yml
+      - classpath:config/core/realm.yml
+      - classpath:config/queue-prod.yml
+      - classpath:config/queue-test.yml
+      - classpath:config/whitelist.yml
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    enable:
+      jvm: true
+      process: true
+      system: true
+    tags:
+      application: "beeswarm"

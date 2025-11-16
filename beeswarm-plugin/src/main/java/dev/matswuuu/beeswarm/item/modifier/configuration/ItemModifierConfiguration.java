@@ -61,7 +61,7 @@ public class ItemModifierConfiguration {
 
                     var definition = new StatItemModifierDefinition();
                     definition.setName(name);
-                    definition.setTexture("%s-%s".formatted(gem, color));
+                    definition.setTexture(name);
                     definition.setRarity(rarity);
                     if (i >= ModifierRarity.EPIC.ordinal()) {
                         definition.setPassives(modifierPassives);

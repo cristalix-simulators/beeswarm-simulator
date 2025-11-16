@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.listener.queue;
+package dev.matswuuu.beeswarm.restart.queue;
 
 import com.mojang.authlib.properties.Property;
 import dev.matswuuu.beeswarm.I18N;
@@ -19,7 +19,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class ContextPreShutdownQueuePlayerMetadataEventListener
+public class PreRestartQueueEventListener
         implements BukkitEventListener<PreRestartEvent> {
 
     GamePlayerService gamePlayerService;
@@ -32,8 +32,6 @@ public class ContextPreShutdownQueuePlayerMetadataEventListener
             var properties = PlayerUtil.getGameProfile(player).properties;
             properties.put(BSSConstants.LOCATION_KEY,
                     new Property(BSSConstants.LOCATION_KEY, locationKey));
-            properties.put(Constants.SUBTITLE_KEY,
-                    new Property(Constants.SUBTITLE_KEY, I18N.BEESWARM_QUEUE_RESTARTING_SUBTITLE));
 
             MinecraftServer.SERVER.postToMainThread(() ->
                     gameWorldService.teleportToSpawn(player, WorldName.START));

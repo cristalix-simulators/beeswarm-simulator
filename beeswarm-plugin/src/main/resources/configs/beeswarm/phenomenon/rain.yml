@@ -18,9 +18,9 @@ beeswarm:
           INSTANT_BLUE_CONVERSION:
             name: INSTANT_BLUE_CONVERSION
             type: percentage
-            value: 0.1
+            value: 0.05
           INSTANT_BUBBLE_CONVERSION:
             name: INSTANT_BUBBLE_CONVERSION
             type: percentage
-            value: 0.05
+            value: 0.1
         duration: 10m

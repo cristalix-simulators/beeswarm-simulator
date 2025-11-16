@@ -25,6 +25,11 @@ public class ModifierLootboxItem extends LootboxItem implements Rarifiable {
     ModifierRarity modifierRarity;
 
     @Override
+    public ItemCategory getCategory() {
+        return ItemCategory.MODIFIER;
+    }
+
+    @Override
     public List<List<String>> getCharacteristics() {
         val characteristics = new ArrayList<String>();
         characteristics.add(I18n.of(I18N.BEESWARM_ITEM_LOOTBOX_MODIFIER_COLOR, String.format(I18NPattern.MODIFIER_COLOR, color)));

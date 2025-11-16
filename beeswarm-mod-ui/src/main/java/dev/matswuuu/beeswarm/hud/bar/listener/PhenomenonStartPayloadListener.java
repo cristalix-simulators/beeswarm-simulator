@@ -34,12 +34,10 @@ public class PhenomenonStartPayloadListener
         val phenomenonId = payload.getPhenomenonId();
         val localizedName = payload.getLocalizedName();
         val texture = payload.getTexture();
-        val description = payload.getDescription();
         val startTime = payload.getStartTime();
         val endTime = payload.getEndTime();
-        val element = new PhenomenonElement(localizedName, texture, description);
+        val element = new PhenomenonElement(phenomenonId, localizedName, texture);
         element.setTimer(startTime, endTime);
-        element.setId(phenomenonId);
         hudService.addPhenomenon(element);
     }
 

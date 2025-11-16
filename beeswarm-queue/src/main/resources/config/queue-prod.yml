@@ -1,0 +1,11 @@
+spring:
+  config:
+    activate:
+      on-profile: "prod"
+sprukkit:
+  queue:
+    realmType: "BSS"
+    groupName: "BeeSwarm"
+    bounds: [1, 500]
+    #iconUrl: https://storage.c7x.dev/matswuuu/beeswarm/v4.0.0/resources/textures/beeswarm-without-background.png
+    title: "beeswarm.queue.default-subtitle"

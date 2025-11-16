@@ -1,7 +1,3 @@
-spring:
-  config:
-    activate:
-      on-profile: "no-wipe"
 sprukkit:
   core:
     realm:
@@ -9,7 +5,12 @@ sprukkit:
         type: "${REALM_TYPE}"
         id: "${REALM_ID}"
       status: "WAITING_FOR_PLAYERS"
-      readableName: "BeeSwarm"
+      readableName: "BeeSwarm лобби"
       groupName: "BeeSwarm"
-      maxPlayers: 125
+      maxPlayers: 500
       extraSlots: 15
+      lobbyServer: true
+      servicedServers:
+        - "BSS"
+    scoreboard:
+      displayName: "BeeSwarm"
