@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.item.inventory.ControlElement;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.event.input.MouseLeftReleaseEvent;
-import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 import lombok.AccessLevel;
 import lombok.Getter;

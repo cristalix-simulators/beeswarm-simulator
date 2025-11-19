@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.data.item.modifier.definition.ItemModifierDefinitio
 import lombok.Value;
 
 import java.util.Collection;
-import java.util.Set;
 
 @Value
 public class GlossaryItemModifierPageLoadPayload {

@@ -4,13 +4,9 @@ import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.description.handler.JsonDescriptionHandler;
 import dev.matswuuu.beeswarm.data.item.usable.StatBoosterItem;
-import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.beeswarm.utils.TimeFormatter;
 import dev.matswuuu.sprukkit.util.I18n;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;

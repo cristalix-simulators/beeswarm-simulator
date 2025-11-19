@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.utils;
 
 import com.google.gson.JsonElement;
-import dev.matswuuu.beeswarm.data.stat.PercentageStat;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.experimental.UtilityClass;

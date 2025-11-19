@@ -27,7 +27,6 @@ import org.springframework.stereotype.Component;
 public class HiveManager {
 
     GameWorldService gameWorldService;
-//    GuideService guideService;
     BeeEntityController beeEntityController;
     Wada wada;
 
@@ -52,11 +51,6 @@ public class HiveManager {
 
     private void onCollisionStateChange(Player player, boolean state) {
         var gamePlayer = GamePlayerUtil.getGamePlayer(player);
-
-//        if (gamePlayer.getGuideState().getIndex() == 0) {
-//            guideService.progress(gamePlayer, 0, 1);
-//        }
-
         if (state && gamePlayer.getPollen() < 1) {
             MessageUtil.sendMessage(gamePlayer, I18N.BEESWARM_STRUCTURE_INSTANT_CONVERTER_NOT_ENOUGH_POLLEN);
             return;

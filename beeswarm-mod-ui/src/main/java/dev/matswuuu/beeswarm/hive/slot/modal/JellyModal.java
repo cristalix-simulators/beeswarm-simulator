@@ -39,7 +39,8 @@ public class JellyModal extends TutorialModal {
     private static final Rarity[] POSSIBLE_RARITIES = {
             Rarity.RARE,
             Rarity.EPIC,
-            Rarity.LEGENDARY
+            Rarity.LEGENDARY,
+            Rarity.MYTHIC
     };
 
     TutorialSequence tutorialSequence = new TutorialSequence(HINT_ID);

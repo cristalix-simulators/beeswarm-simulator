@@ -30,7 +30,7 @@ beeswarm:
       INSTANT_BUBBLE_CONVERSION: 0
       GOO: 1.4
       GOO_CONVERSION: 0
-      MOVE_SPEED: 0.15
+      MOVE_SPEED: 0.3
       JUMP_POWER: 0
       DEFENSE: 0
       BEE_ATTACK: 1

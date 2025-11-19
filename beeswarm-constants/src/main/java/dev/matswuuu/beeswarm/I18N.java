@@ -1,7 +1,5 @@
 package dev.matswuuu.beeswarm;
 
-import java.lang.String;
-
 public final class I18N {
     public static final String BEESWARM_UTIL_YES_LOWER_CASE = "beeswarm.util.yes-lower-case";
 
@@ -419,13 +417,9 @@ public final class I18N {
 
     public static final String BEESWARM_WORLD_CONSTRUCTION_SPRINKLER_TOO_CLOSE = "beeswarm.world.construction.sprinkler.too-close";
 
-    public static final String BEESWARM_WORLD_TEXT_NOOB_SHOP_TEXT = "beeswarm.world-text.noob-shop.text";
-
     public static final String BEESWARM_WORLD_TEXT_PRO_SHOP_TEXT = "beeswarm.world-text.pro-shop.text";
 
     public static final String BEESWARM_WORLD_TEXT_TOP_SHOP_TEXT = "beeswarm.world-text.top-shop.text";
-
-    public static final String BEESWARM_WORLD_TEXT_TICKET_SHOP_TEXT = "beeswarm.world-text.ticket-shop.text";
 
     public static final String BEESWARM_WORLD_TEXT_SUNFLOWER_TEXT = "beeswarm.world-text.sunflower.text";
 
@@ -790,6 +784,20 @@ public final class I18N {
     public static final String BEESWARM_TUTORIAL_BUBBLE_TITLE = "beeswarm.tutorial.bubble.title";
 
     public static final String BEESWARM_TUTORIAL_BUBBLE_PAGE_0_TEXT = "beeswarm.tutorial.bubble.page.0.text";
+
+    public static final String BEESWARM_TUTORIAL_WALKING_PASSIVES_TITLE = "beeswarm.tutorial.walking-passives.title";
+
+    public static final String BEESWARM_TUTORIAL_WALKING_PASSIVES_PAGE_0_SUBTITLE = "beeswarm.tutorial.walking-passives.page.0.subtitle";
+
+    public static final String BEESWARM_TUTORIAL_WALKING_PASSIVES_PAGE_0_TEXT = "beeswarm.tutorial.walking-passives.page.0.text";
+
+    public static final String BEESWARM_TUTORIAL_WALKING_PASSIVES_PAGE_1_SUBTITLE = "beeswarm.tutorial.walking-passives.page.1.subtitle";
+
+    public static final String BEESWARM_TUTORIAL_WALKING_PASSIVES_PAGE_1_TEXT = "beeswarm.tutorial.walking-passives.page.1.text";
+
+    public static final String BEESWARM_TUTORIAL_WALKING_PASSIVES_PAGE_2_SUBTITLE = "beeswarm.tutorial.walking-passives.page.2.subtitle";
+
+    public static final String BEESWARM_TUTORIAL_WALKING_PASSIVES_PAGE_2_TEXT = "beeswarm.tutorial.walking-passives.page.2.text";
 
     public static final String BEESWARM_TUTORIAL_GOO_SLIME_PHENOMENON_TITLE = "beeswarm.tutorial.goo-slime-phenomenon.title";
 
@@ -1747,6 +1755,8 @@ public final class I18N {
 
     public static final String BEESWARM_CELEBRATION_EASTER_NOTIFICATION_GOT_REWARD = "beeswarm.celebration.easter.notification.got-reward";
 
+    public static final String BEESWARM_PASSIVE_TOOLTIP_DETAILS = "beeswarm.passive.tooltip.details";
+
     public static final String BEESWARM_PASSIVE_GATHERING_FLAME_LOCALIZED_NAME = "beeswarm.passive.GATHERING_FLAME.localized-name";
 
     public static final String BEESWARM_PASSIVE_GATHERING_FLAME_DESCRIPTION = "beeswarm.passive.GATHERING_FLAME.description";
@@ -1768,6 +1778,8 @@ public final class I18N {
     public static final String BEESWARM_PASSIVE_FROST_WALK_DESCRIPTION = "beeswarm.passive.FROST_WALK.description";
 
     public static final String BEESWARM_EFFECT_FLAME_HEAT_LOCALIZED_NAME = "beeswarm.effect.flame-heat.localized-name";
+
+    public static final String BEESWARM_ITEM_DONATE_BOOSTER_STAT = "beeswarm.item.donate-booster.stat";
 
     public static final String BEESWARM_ITEM_BOOSTER_GLOBAL_PACK_LOCALIZED_NAME = "beeswarm.item.booster-global-pack.localized-name";
 

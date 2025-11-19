@@ -2,12 +2,15 @@ package dev.matswuuu.beeswarm.item.lootbox;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.item.modifier.ModifierRarity;
 import dev.matswuuu.beeswarm.data.item.usable.lootbox.LootboxItem;
 import dev.matswuuu.beeswarm.data.item.usable.lootbox.ModifierLootboxItem;
 import dev.matswuuu.beeswarm.item.ItemProvider;
 import dev.matswuuu.beeswarm.item.modifier.configuration.ItemModifierConfiguration;
+import dev.matswuuu.beeswarm.util.I18n;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
@@ -54,8 +57,9 @@ public class LootboxModifierConfiguration {
                     json.addProperty("type", AbstractItem.getType(ModifierLootboxItem.class));
                     json.addProperty("name", name);
                     json.addProperty("texture", "%s-lootbox".formatted(lootboxRarity));
-                    json.addProperty("localizedName", "beeswarm.item.modifier-lootbox.localized-name");
-                    json.addProperty("description", "beeswarm.item.modifier-lootbox.description");
+                    json.addProperty("localizedName",
+                            I18n.of(I18N.BEESWARM_ITEM_MODIFIER_LOOTBOX_LOCALIZED_NAME, I18NPattern.MODIFIER_COLOR.formatted(colorName)));
+                    json.addProperty("description", I18N.BEESWARM_ITEM_MODIFIER_LOOTBOX_DESCRIPTION);
                     json.addProperty("color", colorName);
                     json.addProperty("modifierRarity", lootboxRarity.toUpperCase());
                     json.add("rewards", rewards);

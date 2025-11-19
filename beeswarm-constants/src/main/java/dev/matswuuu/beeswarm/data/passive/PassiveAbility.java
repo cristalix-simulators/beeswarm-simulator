@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.data.passive;
 import dev.matswuuu.beeswarm.I18NPattern;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
 @Getter

@@ -1,7 +1,5 @@
 package dev.matswuuu.beeswarm.tutorial;
 
-import gg.cristalix.enginex.Enginex;
-import gg.cristalix.enginex.animation.Animation;
 import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.screen.type.GuiModal;
 import gg.cristalix.enginex.manager.InteractionManager;

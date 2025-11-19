@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.guide.listener;
 
 import dev.matswuuu.beeswarm.guide.BeeSwarmGuideService;
-import dev.matswuuu.guide.event.PlayerSkipGuideEvent;
 import dev.matswuuu.guide.event.PlayerStartGuideStageEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import lombok.AccessLevel;

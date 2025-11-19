@@ -2,14 +2,11 @@ package dev.matswuuu.beeswarm.item.inventory.listener;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.data.item.AbstractItem;
-import dev.matswuuu.beeswarm.data.item.inventoriable.Inventoriable;
 import dev.matswuuu.beeswarm.item.inventory.InventoryMenu;
 import dev.matswuuu.beeswarm.item.inventory.InventoryScreenManager;
 import dev.matswuuu.beeswarm.item.inventory.payload.OpenInventoryPayload;
 import dev.matswuuu.beeswarm.data.item.UndefinedItem;
 import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
-import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.message.PayloadListener;
@@ -21,8 +18,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
 
-import java.util.Collections;
-import java.util.List;
 import java.util.stream.Collectors;
 
 @Component

@@ -82,12 +82,12 @@ public class V3 {
         return this;
     }
 
-    public double getLength() {
+    public double length() {
         return Math.sqrt((x * x) + (y * y) + (z * z)) + 1;
     }
 
     public V3 normalize() {
-        double length = getLength();
+        double length = length();
         return divide(length);
     }
 

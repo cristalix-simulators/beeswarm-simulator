@@ -11,8 +11,6 @@ import org.bukkit.entity.Player;
 import org.springframework.context.annotation.DependsOn;
 import org.springframework.stereotype.Service;
 
-import java.util.Objects;
-
 @DependsOn("npcInitializer")
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

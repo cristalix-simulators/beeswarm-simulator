@@ -1,9 +1,8 @@
-package dev.matswuuu.beeswarm.pollen.listener;
+package dev.matswuuu.beeswarm.passive.listener;
 
-import dev.matswuuu.beeswarm.bubble.BubbleService;
 import dev.matswuuu.beeswarm.data.passive.PassiveAbility;
 import dev.matswuuu.beeswarm.event.user.pollen.PlayerCollectPollenEvent;
-import dev.matswuuu.beeswarm.utils.RandomUtil;
+import dev.matswuuu.beeswarm.flame.FlameService;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -14,24 +13,21 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class PlayerCollectPollenGatheringBubbleEventListener
+public class PlayerCollectPollenGatheringFlameEventListener
         implements BukkitEventListener<PlayerCollectPollenEvent> {
 
     private static final double PROBABILITY = 0.02;
 
-    BubbleService bubbleService;
+    FlameService flameService;
 
     @Override
     public void onEvent(PlayerCollectPollenEvent event) {
         var gamePlayer = event.getGamePlayer();
-        if (!gamePlayer.hasPassiveAbility(PassiveAbility.GATHERING_BUBBLE)) return;
+        if (!gamePlayer.hasPassiveAbility(PassiveAbility.GATHERING_FLAME)) return;
 
         if (RandomUtils.nextDouble(0, 1) <= PROBABILITY) {
             var flowerBlock = event.getFlowerBlock();
-            var bees = gamePlayer.getBees().getNotNullBees();
-            if (bees.isEmpty()) return;
-            var bee = RandomUtil.getRandomElement(bees);
-            bubbleService.spawnBubble(gamePlayer, bee, flowerBlock.getLocation());
+            flameService.spawnFlame(gamePlayer, flowerBlock.getLocation());
         }
     }
 

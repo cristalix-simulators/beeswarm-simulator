@@ -58,8 +58,6 @@ public abstract class Stat implements TypableObject, Describable {
 
     abstract public float getFormattedNumber(float value);
 
-    abstract public String getI18NStateKey();
-
     abstract public String getI18n(String color);
 
     @Override

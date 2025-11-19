@@ -32,7 +32,7 @@ public class SingleProductElement extends ProductElement {
     public SingleProductElement(String shopName, ShopProduct product) {
         super(shopName, product);
 
-        val nameText = new Text(getLocalizedName())
+        val nameText = new Text(product.getLocalizedName())
                 .setUpperCase(true)
                 .setBold(true)
                 .setAutoSkip(200)
@@ -87,7 +87,8 @@ public class SingleProductElement extends ProductElement {
         val itemsForPurchaseText = new Text(I18N.BEESWARM_SHOP_SMALL_REQUIRED_ITEMS_FOR_PURCHASE);
         itemLayout.setSpacing(8);
         for (val e : product.getItemPrice().entrySet()) {
-            itemLayout.addChild(new ItemElement(e.getKey(), e.getValue()));
+            val element = new ItemElement(e.getKey(), e.getValue());
+            itemLayout.addChild(element);
         }
         val itemContainer = new SizedVerticalLayout()
                 .setMinSize(new V3(340, 0))

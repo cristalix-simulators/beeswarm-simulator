@@ -4,13 +4,11 @@ import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.bee.BeeService;
-import dev.matswuuu.beeswarm.bee.configuration.BeeType;
 import dev.matswuuu.beeswarm.data.item.egg.CertainEgg;
 import dev.matswuuu.sprukkit.util.I18n;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 
-import java.util.List;
 import java.util.Map;
 
 @Configuration

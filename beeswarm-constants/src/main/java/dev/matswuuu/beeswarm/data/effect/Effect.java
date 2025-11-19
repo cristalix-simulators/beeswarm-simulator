@@ -33,6 +33,10 @@ public interface Effect extends Stative {
         return true;
     }
 
+    default boolean isTickable() {
+        return true;
+    }
+
     default EffectContainer getContainer() {
         val container = new EffectContainer()
                 .setEffectId(getEffectId())
@@ -41,7 +45,8 @@ public interface Effect extends Stative {
                 .setBuffs(getStats())
                 .setDuration(getDuration() * 1000)
                 .setRestoringDuration(isRestoringDuration())
-                .setShouldBeSaved(shouldBeSaved());
+                .setShouldBeSaved(shouldBeSaved())
+                .setTickable(isTickable());
         container.resetTime();
         return container;
     }

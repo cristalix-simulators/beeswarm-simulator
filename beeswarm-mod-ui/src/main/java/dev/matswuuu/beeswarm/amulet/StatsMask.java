@@ -1,10 +1,8 @@
 package dev.matswuuu.beeswarm.amulet;
 
-import dev.matswuuu.beeswarm.data.amulet.Amulet;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.beeswarm.util.StatFormatter;
-import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.AbstractElement;
 import gg.cristalix.enginex.element.Rectangle;

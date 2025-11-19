@@ -2,8 +2,6 @@ package dev.matswuuu.beeswarm;
 
 import lombok.experimental.UtilityClass;
 
-import java.util.function.Function;
-
 @UtilityClass
 public class I18NPattern {
 

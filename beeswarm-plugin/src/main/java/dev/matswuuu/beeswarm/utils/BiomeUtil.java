@@ -4,10 +4,8 @@ import dev.matswuuu.sprukkit.util.WorldUtil;
 import lombok.experimental.UtilityClass;
 import net.minecraft.server.v1_12_R1.BiomeBase;
 import net.minecraft.server.v1_12_R1.Chunk;
-import net.minecraft.server.v1_12_R1.WorldServer;
 import org.bukkit.World;
 import org.bukkit.block.Biome;
-import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.craftbukkit.v1_12_R1.block.CraftBlock;
 
 @UtilityClass

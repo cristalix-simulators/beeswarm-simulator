@@ -95,7 +95,10 @@ tasks {
 
 afterEvaluate {
     tasks.named<gg.cristalix.bundler.BundlerTask>("bundle") {
-        keepnames("class gg.cristalix.** { *; }")
+        if (!name.contains("prod")) {
+            keepnames("class gg.cristalix.** { *; }")
+        }
+
         keepclassmembernames(
             """
             class ** {

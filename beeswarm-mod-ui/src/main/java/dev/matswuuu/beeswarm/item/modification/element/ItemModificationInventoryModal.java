@@ -78,15 +78,6 @@ public class ItemModificationInventoryModal extends TutorialModal {
     public ItemModificationInventoryModal(ItemModificationMenu menu) {
         this.menu = menu;
 
-        val noModifiersText = new Text(I18N.BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_NO_MODIFIERS)
-                .setAutoSkip(400)
-                .setScale(1.48)
-                .setOriginAndAlign(Relative.CENTER);
-        this.noModifiersLayout = new VerticalLayout()
-                .setInset(14)
-                .setColor(Palette.GREY_DARK_62)
-                .addChild(noModifiersText);
-
         val tutorialSequence = getTutorialSequence();
 
         itemScroll = new VerticalScrollView<>(GridLayout.class);
@@ -162,7 +153,7 @@ public class ItemModificationInventoryModal extends TutorialModal {
         // Header
         val x = itemScroll.getSize().getX() + 24 + infoBlock.getSize().getX() + 14;
         val title = new Text(I18N.BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_INVENTORY_MODAL_TITLE);
-        val closeText = new CloseText(menu.getInventoryModal());
+        val closeText = new CloseText(this);
         val header = new Container()
                 .setSize(new V3(x, 16))
                 .addChild(title, closeText);
@@ -189,6 +180,8 @@ public class ItemModificationInventoryModal extends TutorialModal {
                 .setColor(Palette.GRAY_DARK_62)
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(header, contentLayout, footer);
+
+        this.noModifiersLayout = getNoModifiersLayout();
         val rootElement = new VerticalLayout()
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(inventoryLayout, noModifiersLayout);
@@ -215,6 +208,23 @@ public class ItemModificationInventoryModal extends TutorialModal {
     @Override
     public TutorialSequence getTutorialSequence() {
         return menu.getTutorialSequence();
+    }
+
+    private VerticalLayout getNoModifiersLayout() {
+        val title = new Text(I18N.BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_INVENTORY_MODAL_TITLE);
+        val closeText = new CloseText(this);
+        val header = new Container()
+                .setSize(new V3(260, 16))
+                .addChild(title, closeText);
+
+        val noModifiersText = new Text(I18N.BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_NO_MODIFIERS)
+                .setAutoSkip(300)
+                .setOriginAndAlign(Relative.CENTER);
+        return new VerticalLayout()
+                .setInset(14)
+                .setSpacing(14)
+                .setColor(Palette.GREY_DARK_62)
+                .addChild(header, noModifiersText);
     }
 
     private Container getInfoBlock() {

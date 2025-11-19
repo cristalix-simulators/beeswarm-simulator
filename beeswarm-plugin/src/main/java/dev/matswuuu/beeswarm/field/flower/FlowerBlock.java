@@ -12,7 +12,6 @@ import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
-import lombok.extern.slf4j.Slf4j;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -68,7 +67,9 @@ public class FlowerBlock {
             data = color.getIds().getFirst() - 1;
             block.setType(FLOWER);
             state = block.getState();
-        } else if (data >= color.getIds().get(value)) return;
+        } else if (data >= color.getIds().get(value)) {
+            return;
+        }
 
         state.setRawData((byte) (data + 1));
         state.update();

@@ -75,7 +75,7 @@ public class TutorialService implements Manager {
     }
 
     public Button infoButton(String topicId, TutorialSequence tutorialSequence) {
-        val button = new Button("?")
+        val button = new TutorialButton("?")
                 .setSize(new V3(38, 38))
                 .setPos(new V3(-14, 14))
                 .setOriginAndAlign(Relative.TOP_RIGHT)
@@ -90,7 +90,8 @@ public class TutorialService implements Manager {
     }
 
     public Button infoButton(TutorialSequence tutorialSequence) {
-        val button = new Button("?")
+        val button = new TutorialButton("?")
+                .setId("tutorial-button")
                 .setSize(new V3(38, 38))
                 .setPos(new V3(-14, 14))
                 .setOriginAndAlign(Relative.TOP_RIGHT)
@@ -114,6 +115,19 @@ public class TutorialService implements Manager {
 
     public boolean hasRead(String topicId) {
         return readTutorials.contains(topicId);
+    }
+
+    private static class TutorialButton extends Button {
+
+        public TutorialButton(String text) {
+            super(text);
+        }
+
+        @Override
+        public V3 getAbsoluteScale() {
+            return scale;
+        }
+
     }
 
 }

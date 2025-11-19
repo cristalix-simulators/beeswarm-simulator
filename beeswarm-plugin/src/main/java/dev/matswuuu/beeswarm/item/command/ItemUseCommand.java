@@ -1,12 +1,8 @@
 package dev.matswuuu.beeswarm.item.command;
 
 import dev.matswuuu.beeswarm.command.completer.item.ItemCompleter;
-import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
-import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.data.item.usable.UsableItem;
-import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.item.UsableItemService;
-import dev.matswuuu.beeswarm.item.inventory.InventoryMenu;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.command.annotations.Command;
 import dev.matswuuu.sprukkit.command.annotations.CommandHandler;

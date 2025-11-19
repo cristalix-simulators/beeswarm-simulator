@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.data.item.usable.lootbox;
 
 import dev.matswuuu.beeswarm.data.item.inventoriable.InventoryItem;
-import dev.matswuuu.beeswarm.data.item.inventoriable.ItemCategory;
 import dev.matswuuu.beeswarm.data.item.usable.UsableItem;
 import dev.matswuuu.beeswarm.data.reward.AbstractReward;
 import lombok.AccessLevel;

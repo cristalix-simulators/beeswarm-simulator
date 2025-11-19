@@ -1,13 +1,9 @@
 package dev.matswuuu.beeswarm.item.inventory.modal;
 
 import com.google.gson.JsonObject;
-import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
-import dev.matswuuu.beeswarm.data.item.usable.UsableItem;
-import dev.matswuuu.beeswarm.element.CloseText;
 import dev.matswuuu.beeswarm.element.DurationElement;
 import dev.matswuuu.beeswarm.element.event.DurationUpdateEvent;
-import dev.matswuuu.beeswarm.item.inventory.InventoryItemElement;
 import dev.matswuuu.beeswarm.settings.ConfigurationService;
 import gg.cristalix.enginex.color.palette.ButtonColor;
 import gg.cristalix.enginex.color.palette.Palette;
@@ -20,14 +16,10 @@ import gg.cristalix.enginex.element.screen.AbstractGuiScreen;
 import gg.cristalix.enginex.element.screen.type.GuiModal;
 import gg.cristalix.enginex.element.screen.type.GuiScreenResize;
 import gg.cristalix.enginex.element.selector.Slider;
-import gg.cristalix.enginex.element.selector.Switcher;
-import gg.cristalix.enginex.element.selector.Toggle;
 import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import gg.cristalix.enginex.event.element.SliderUpdateEvent;
-import gg.cristalix.enginex.event.element.ToggleUpdateEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
-import gg.cristalix.i18n.I18n;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -35,7 +27,6 @@ import lombok.experimental.NonFinal;
 import lombok.val;
 
 import java.util.concurrent.TimeUnit;
-import java.util.function.Supplier;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class UsableItemModal extends GuiModal {

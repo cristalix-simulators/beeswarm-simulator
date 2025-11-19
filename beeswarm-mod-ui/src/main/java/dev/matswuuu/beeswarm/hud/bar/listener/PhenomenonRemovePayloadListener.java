@@ -2,9 +2,7 @@ package dev.matswuuu.beeswarm.hud.bar.listener;
 
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.hud.bar.HudService;
-import dev.matswuuu.beeswarm.hud.bar.PhenomenonElement;
 import dev.matswuuu.beeswarm.payload.phenomenon.PhenomenonRemovePayload;
-import dev.matswuuu.beeswarm.payload.phenomenon.PhenomenonStartPayload;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.message.PayloadListener;
 import lombok.AccessLevel;

@@ -1,6 +1,9 @@
 {
   "beeswarm": {
     "passive": {
+      "tooltip": {
+        "details": "§7 Нажмите §r\uE3FE§7 (ЛКМ), чтобы узнать подробности"
+      },
       "GATHERING_FLAME": {
         "localized-name": "Пыльцевые огоньки",
         "description": "Может призвать пламя, когда добывает пыльцу"

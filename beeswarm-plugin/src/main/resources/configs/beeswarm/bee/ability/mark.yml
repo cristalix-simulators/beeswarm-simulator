@@ -5,7 +5,9 @@ hive:
         class: dev.matswuuu.beeswarm.hive.bee.ability.mark.Mark
         name: "pollen-mark"
         type: "POLLEN"
-        mark: "pollen-mark"
+        modelPath: pollen-mark-model
+        size: 7
+        perLevelDuration: 200
         duration: 7
         maxAmount: 10
         buffs:

@@ -3,11 +3,9 @@ package dev.matswuuu.beeswarm.hud.bar;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.util.CommandUtils;
 import dev.matswuuu.beeswarm.util.TimeFormatter;
-import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Container;
 import gg.cristalix.enginex.element.carved.ProgressBar;
-import gg.cristalix.enginex.event.element.ProgressBarTimerTickEvent;
 import gg.cristalix.enginex.event.element.ProgressBarUpdateEvent;
 import gg.cristalix.enginex.event.input.MouseLeftClickEvent;
 import gg.cristalix.enginex.math.Relative;
@@ -17,8 +15,6 @@ import gg.cristalix.i18n.I18n;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-
-import java.util.concurrent.TimeUnit;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PhenomenonElement extends Container {

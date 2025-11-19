@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.bee.ability.listener.goo;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.hive.bee.ability.goo.Glob;
 import dev.matswuuu.beeswarm.field.flower.state.GooService;
-import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.util.BlockUtils;
 import lombok.AccessLevel;

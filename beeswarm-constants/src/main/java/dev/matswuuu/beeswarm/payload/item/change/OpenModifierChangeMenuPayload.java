@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.data.item.modifier.ModifierRarity;
 import lombok.Value;
 
 import java.util.Collection;
-import java.util.List;
 import java.util.Map;
 
 @Value

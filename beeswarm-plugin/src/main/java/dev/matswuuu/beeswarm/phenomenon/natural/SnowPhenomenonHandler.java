@@ -15,8 +15,6 @@ import org.bukkit.block.Biome;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Component;
 
-import java.util.Set;
-
 @Slf4j
 @EnableConfigurationProperties(SnowPhenomenon.class)
 @Component

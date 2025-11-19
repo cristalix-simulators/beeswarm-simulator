@@ -1,19 +1,16 @@
 package dev.matswuuu.beeswarm.field.scheduled;
 
-import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.flower.FlowerStateHandler;
 import dev.matswuuu.beeswarm.field.flower.data.FlowerStateData;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
@@ -48,10 +45,10 @@ public class FlowerStateUpdateScheduled {
 
                 var handler = handlerMap.get(stateData.getClass());
                 if (handler == null) {
-                    log.error("No handler for flower state '{}'", stateData.getClass());
-                } else {
-                    handler.removeState(flowerBlock, stateData);
+                    throw new IllegalStateException("No handler for flower state %s".formatted(stateData.getClass()));
                 }
+
+                handler.removeState(flowerBlock, stateData);
             }
         }
     }

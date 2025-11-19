@@ -1,10 +1,15 @@
 package dev.matswuuu.beeswarm.hud.effect.element;
 
+import dev.matswuuu.beeswarm.data.effect.container.EffectContainer;
+import dev.matswuuu.beeswarm.data.effect.container.FieldEffectContainer;
+import dev.matswuuu.beeswarm.data.stat.Stat;
+import dev.matswuuu.beeswarm.item.ItemTooltip;
+import dev.matswuuu.beeswarm.util.TimeFormatter;
+import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
-import gg.cristalix.enginex.render.context.type.PostOverlay;
-import gg.cristalix.enginex.render.util.GLUtils;
+import gg.cristalix.enginex.util.TextUtil;
 import lombok.*;
 import lombok.experimental.Accessors;
 import gg.cristalix.enginex.event.tick.PreRenderEvent;
@@ -12,12 +17,12 @@ import lombok.experimental.FieldDefaults;
 import gg.cristalix.enginex.element.Image;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.math.Relative;
-import gg.cristalix.enginex.color.Color;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.util.MathUtil;
 import gg.cristalix.enginex.math.V3;
 
-import java.util.List;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Accessors(chain = true)
 @Setter
@@ -25,32 +30,23 @@ import java.util.List;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class EffectElement extends CarvedRectangle {
 
-    final Text text;
-    final EffectTooltip effectTooltip;
+    Map<UUID, EffectContainer> effects = new HashMap<>();
+
+    final Text amountText;
 
     long start;
     long end;
     double progress = 1;
     
-    Color secondOutlineColor = Palette.WHITE;
-
-    double duration;
-    int amount;
-
     public EffectElement(String texture) {
-        this.amount = 1;
-
-        text = new Text()
+        amountText = new Text()
                 .setPos(new V3(8, 8))
-                .setOriginAndAlign(Relative.BOTTOM_RIGHT)
-                .setInteractive(false);
-        setAmount(amount);
+                .setOriginAndAlign(Relative.BOTTOM_RIGHT);
 
         val image = new Image()
                 .setSize(new V3(32, 32))
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(text)
-                .setInteractive(false);
+                .addChild(amountText);
         ImageUtil.setTexture(image, texture);
 
         setCarveSize(2);
@@ -59,55 +55,92 @@ public class EffectElement extends CarvedRectangle {
         addChild(image);
         setInteractive(true);
 
-        effectTooltip = new EffectTooltip();
-        PostOverlay.add(effectTooltip.getElement());
-
         registerEvents();
+    }
+
+    private String getFullName(Collection<EffectContainer> effects) {
+        return effects.stream()
+                .sorted(Comparator.comparingLong(EffectContainer::getEnd))
+                .map(effect -> TextUtil.getLocalizedText(effect.getLocalizedName()))
+                .collect(Collectors.joining(",\n"));
+    }
+
+    private List<String> getBuffs(Collection<EffectContainer> effects) {
+        val buffs = new HashMap<String, Stat>();
+
+        for (val container : effects) {
+            for (val e : container.getBuffs().entrySet()) {
+                val statName = e.getKey();
+                val stat = e.getValue();
+                buffs.computeIfAbsent(statName, k -> stat.copy().setValue(0)).sum(stat.getValue());
+            }
+
+            if (container instanceof FieldEffectContainer) {
+                val fieldContainer = (FieldEffectContainer) container;
+                for (val e : fieldContainer.getFieldBuffs().entrySet()) {
+                    val statName = e.getKey();
+                    val stat = e.getValue();
+                    buffs.computeIfAbsent(statName, k -> stat.copy().setValue(0)).sum(stat.getValue());
+                }
+            }
+        }
+
+        return buffs.values().stream()
+                .map(Stat::getI18n)
+                .collect(Collectors.toList());
     }
 
     private void registerEvents() {
         registerEvent(PreRenderEvent.class, event -> {
             val outlineColor = Palette.RED.lerpHSB(Palette.GREEN, progress);
             setOutlineColor(outlineColor.setAlpha(1));
-            if (isHover && Enginex.getGameSettings().isChatScreenOpened()) {
-                effectTooltip.updateTooltipPosition(GLUtils.getMousePos());
-            }
+
+            if (!isHover || !Enginex.getGameSettings().isChatScreenOpened()) return;
+
+            var timeLeft = end - TimeUtil.millis();
+            timeLeft = timeLeft <= 1_000 ? 1_000 : timeLeft;
+            val stringTimeLeft = TimeFormatter.ofMilliseconds(timeLeft)
+                    .with(TimeFormatter.TimeField.HOUR)
+                    .with(TimeFormatter.TimeField.MINUTE)
+                    .with(TimeFormatter.TimeField.SECOND)
+                    .get("\uE0C4 ");
+
+            val effects = getEffects();
+            ItemTooltip.update(getFullName(effects), getBuffs(effects), stringTimeLeft);
         });
     }
 
-    public EffectElement setAmount(int amount) {
-        this.amount = amount;
-        text.setValue(amount > 1 ? String.valueOf(amount) : "");
-        return this;
-    }
+    private void update() {
+        val imminentEffect = getImminentEffect();
+        if (imminentEffect == null) return; // If last container was removed3
 
-    public EffectElement setLocalizedNames(List<String> localizedNames) {
-        effectTooltip.setLocalizedNames(localizedNames);
-        return this;
-    }
-
-    public EffectElement setCharacteristics(List<String> characteristics) {
-        effectTooltip.setCharacteristics(characteristics);
-        return this;
-    }
-
-    public EffectElement setStart(long start) {
-        this.start = start;
-        updateTime();
-        return this;
-    }
-
-    public EffectElement setDuration(double duration) {
-        this.duration = duration;
-        updateTime();
-        return this;
-    }
-
-    public void updateTime() {
-        this.end = (long) (start + duration);
+        this.start = imminentEffect.getStart();
+        this.end = (long) (start + imminentEffect.getDuration());
         this.progress = 1;
-        effectTooltip.setStartTime(start)
-                .setDuration(duration);
+
+        val amount = effects.size();
+        amountText.setValue(amount > 1 ? String.valueOf(amount) : "");
+    }
+
+    public void addEffect(EffectContainer effect) {
+        effects.put(effect.getId(), effect);
+        update();
+    }
+
+    public void removeEffect(UUID effectId) {
+        effects.remove(effectId);
+        update();
+    }
+
+    public Collection<EffectContainer> getEffects() {
+        return effects.values();
+    }
+
+    public EffectContainer getImminentEffect() {
+        var current = TimeUtil.millis();
+        return effects.values().stream()
+                .min(Comparator.comparing(c -> c.getStart() + c.getDuration() - current))
+                .orElse(null);
     }
 
     @Override

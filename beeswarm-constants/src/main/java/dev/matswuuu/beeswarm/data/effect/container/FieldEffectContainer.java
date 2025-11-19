@@ -18,4 +18,9 @@ public class FieldEffectContainer extends StackableEffectContainer {
     Map<String, Stat> fieldBuffs;
     String field;
 
+    @Override
+    public String getClassifier() {
+        return "field";
+    }
+
 }

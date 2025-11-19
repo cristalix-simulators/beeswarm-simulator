@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.utils;
 import gg.cristalix.wada.util.PlayerProfileUtil;
 import lombok.experimental.UtilityClass;
 import net.minecraft.server.v1_12_R1.NBTBase;
-import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.SkullType;
 import org.bukkit.block.Block;

@@ -22,6 +22,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -94,15 +95,19 @@ public class ItemModifierMenu {
                 .collect(Collectors.toSet());
         var upgradeHoney = itemModifierService.getUpgradeHoney(itemModifier);
 
+        var enoughItems = new HashSet<String>();
         var canUpgrade = gamePlayer.getHoney() >= upgradeHoney;
         for (var e : itemModifierService.getUpgradeItems(itemModifier).entrySet()) {
             var item = gamePlayer.getItem(e.getKey());
             if (item == null || item.getAmount() < e.getValue()) {
                 canUpgrade = false;
+            } else {
+                enoughItems.add(item.getName());
             }
         }
 
-        var payload = new OpenItemModifierUpgradeModalPayload(upgradeItems, upgradeHoney, canUpgrade, itemModifier);
+        var payload = new OpenItemModifierUpgradeModalPayload(
+                upgradeItems, enoughItems, upgradeHoney, canUpgrade, itemModifier);
         messageService.send(gamePlayer.getPlayer(), MessageChannel.OPEN_MODIFIER_UPGRADE_MODAL,
                 payload, JsonMessageSerializer.class);
     }

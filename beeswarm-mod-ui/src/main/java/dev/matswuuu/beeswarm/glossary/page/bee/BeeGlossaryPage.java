@@ -36,13 +36,21 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BeeGlossaryPage extends AbstractGlossaryPage {
+
+    private static final Set<Rarity> RARITIES = EnumSet.of(
+            Rarity.COMMON,
+            Rarity.RARE,
+            Rarity.EPIC,
+            Rarity.LEGENDARY,
+            Rarity.MYTHIC,
+            Rarity.EVENT,
+            Rarity.SECRET
+    );
 
     AbstractScrollView<GridLayout, ?> beeScroll;
     Image beeImage;
@@ -58,7 +66,7 @@ public class BeeGlossaryPage extends AbstractGlossaryPage {
     public BeeGlossaryPage() {
         super("bee", "orange_mark");
 
-        val names = Arrays.stream(Rarity.values())
+        val names = RARITIES.stream()
                 .map(Rarity::getLocalizedName)
                 .collect(Collectors.toList());
         names.add(0, I18N.BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_ALL);

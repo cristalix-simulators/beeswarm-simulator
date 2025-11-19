@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.shop;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.shop.ShopProduct;
@@ -53,10 +52,6 @@ public class ProductElement extends VerticalLayout {
             MessageService.get().sendJson(MessageChannel.SHOP_BUY, payload);
             buyButton.setActive(false);
         });
-    }
-
-    public String getLocalizedName() {
-        return String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, product.getItemName());
     }
 
     public void update(ShopProduct product,

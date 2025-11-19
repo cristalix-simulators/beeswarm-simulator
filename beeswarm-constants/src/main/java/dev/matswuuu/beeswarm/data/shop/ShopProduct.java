@@ -16,6 +16,8 @@ import java.util.function.Consumer;
 public class ShopProduct {
 
     String itemName;
+    String localizedName;
+    String texture;
     long honeyPrice; // per 1 item
     long basicAmount = 1;
     Map<String, Long> itemPrice = Collections.emptyMap(); // per 1 item
@@ -25,16 +27,18 @@ public class ShopProduct {
     List<String> characteristics = Collections.emptyList();
 
     public String getTexture() {
-        return itemName;
+        return texture == null ? itemName : texture;
     }
 
     public String getLocalizedName() {
-        return String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, itemName);
+        return localizedName == null ? String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, itemName) : localizedName;
     }
 
     public ShopProduct customize(Consumer<ShopProduct> consumer) {
         val copy = new ShopProduct()
                 .setItemName(itemName)
+                .setLocalizedName(localizedName)
+                .setTexture(texture)
                 .setHoneyPrice(honeyPrice)
                 .setBasicAmount(basicAmount)
                 .setItemPrice(itemPrice)

@@ -1,28 +1,19 @@
 package dev.matswuuu.beeswarm.hud.bar;
 
-import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.payload.phenomenon.PhenomenonStartPayload;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
-import dev.matswuuu.sprukkit.mod.message.MessageService;
-import dev.matswuuu.sprukkit.mod.message.PayloadListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
-import gg.cristalix.enginex.event.element.ProgressBarTimerTickEvent;
 import gg.cristalix.enginex.event.tick.PreRenderEvent;
 import gg.cristalix.enginex.math.Relative;
 import lombok.AccessLevel;
-import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import gg.cristalix.enginex.Enginex;
-import gg.cristalix.enginex.event.tick.PreTickEvent;
 import gg.cristalix.enginex.render.context.type.Overlay;
-import gg.cristalix.enginex.color.palette.Palette;
-import gg.cristalix.i18n.I18n;
 import org.lwjgl.input.Keyboard;
 
 @Component

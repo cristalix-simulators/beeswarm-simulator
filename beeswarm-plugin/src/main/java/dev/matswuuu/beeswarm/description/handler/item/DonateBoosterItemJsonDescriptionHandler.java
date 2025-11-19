@@ -16,12 +16,11 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import java.util.Map;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class BoosterItemJsonDescriptionHandler implements JsonDescriptionHandler {
+public class DonateBoosterItemJsonDescriptionHandler implements JsonDescriptionHandler {
 
     StatService statService;
 
@@ -43,7 +42,7 @@ public class BoosterItemJsonDescriptionHandler implements JsonDescriptionHandler
         var stat = statService.getStat(statName, value);
 
         var list = new ArrayList<String>();
-        list.add(stat.getI18n());
+        list.add(I18n.of(I18N.BEESWARM_ITEM_DONATE_BOOSTER_STAT, stat.getLocalizedName(), value));
         list.add(I18n.of(I18N.BEESWARM_BUFF_DURATION, I18N.BEESWARM_USER_STATS_DURATION, stringDuration));
         return list;
     }

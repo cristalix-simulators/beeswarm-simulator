@@ -35,7 +35,7 @@ public class FieldEffectManager {
         var userEffects = gamePlayer.getEffects();
         if (userEffects.containsKey(effectName)) {
             for (var v : Set.copyOf(userEffects.get(effectName))) {
-                effectService.removeEffect(gamePlayer, v);
+                effectService.stopEffect(gamePlayer, v);
             }
         }
 

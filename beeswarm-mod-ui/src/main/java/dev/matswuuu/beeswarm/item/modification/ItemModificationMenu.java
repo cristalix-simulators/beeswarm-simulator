@@ -16,17 +16,15 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import lombok.val;
-import lombok.var;
 
 import java.util.*;
-import java.util.stream.Stream;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ItemModificationMenu extends GuiScreenResize<HorizontalLayout> implements TutorialMenu {
 
     TutorialSequence tutorialSequence = new TutorialSequence(getTutorialId());
 
+    @Getter
     List<ItemModifier> modifiers;
     @Getter
     EquipableItem modifiableItem;
@@ -105,21 +103,16 @@ public class ItemModificationMenu extends GuiScreenResize<HorizontalLayout> impl
     }
 
     public void updateModifier(ItemModifier itemModifier) {
-        var index = modifiers.stream()
+        modifiers.stream()
                 .filter(modifier -> modifier.getName().equals(itemModifier.getName()))
                 .findFirst()
                 .map(modifiers::indexOf)
-                .orElse(-1);
-        if (index == -1) {
-            index = modifiableItem.getModifiers().entrySet().stream()
-                    .filter(e -> e.getValue().getName().equals(itemModifier.getName()))
-                    .findFirst()
-                    .map(Map.Entry::getKey)
-                    .orElseThrow(() -> new IllegalArgumentException("Modifier not found"));
-            modifiableItem.getModifiers().put(index, itemModifier);
-        } else {
-            modifiers.set(index, itemModifier);
-        }
+                .ifPresent(index -> modifiers.set(index, itemModifier));
+        modifiableItem.getModifiers().entrySet().stream()
+                .filter(e -> e.getValue().getName().equals(itemModifier.getName()))
+                .findFirst()
+                .map(Map.Entry::getKey)
+                .ifPresent(index -> modifiableItem.getModifiers().put(index, itemModifier));
 
         inventoryModal.update(modifiers);
         inventoryModal.selectModifier(itemModifier);

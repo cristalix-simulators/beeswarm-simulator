@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.entity.slime;
 import net.minecraft.server.v1_12_R1.*;
 import org.bukkit.Location;
 
-import javax.annotation.Nullable;
 import java.util.Random;
 
 public class PathfinderGoalConstantMove extends PathfinderGoal {

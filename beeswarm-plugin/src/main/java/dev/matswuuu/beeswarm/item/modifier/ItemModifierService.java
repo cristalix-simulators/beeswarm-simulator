@@ -1,14 +1,12 @@
 package dev.matswuuu.beeswarm.item.modifier;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
 import dev.matswuuu.beeswarm.data.item.modifier.ItemModifier;
 import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.event.stat.StativeUnequippedEvent;
 import dev.matswuuu.beeswarm.item.modifier.configuration.ItemModifierConfiguration;
 import dev.matswuuu.beeswarm.data.item.modifier.definition.ItemModifierDefinition;
-import dev.matswuuu.beeswarm.passive.PassiveAbilityService;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
@@ -33,7 +31,6 @@ import java.util.stream.Collectors;
 public class ItemModifierService {
 
     BeeSwarmGamePlayerService playerService;
-    PassiveAbilityService passiveAbilityService;
     ItemModifierConfiguration configuration;
 
     private ItemModifierDefinition getDefinition(String id) {
@@ -70,11 +67,10 @@ public class ItemModifierService {
             items.put(previousModifier.getName(), previousModifier);
         }
 
+        new StativeEquippedEvent<>(gamePlayer, targetItem).callEvent();
+
         log.info("{} set item modifier {}, target item: {}, slot: {}",
                 gamePlayer.getId(), modifier.getName(), targetItem.getName(), slotIndex);
-
-        passiveAbilityService.updatePassives(gamePlayer);
-        new StativeEquippedEvent<>(gamePlayer, targetItem).callEvent();
     }
 
     public void removeItemModifier(User gamePlayer, int slotIndex, EquipableItem targetItem) {
@@ -88,11 +84,10 @@ public class ItemModifierService {
         var items = gamePlayer.getItems();
         items.put(previousModifier.getName(), previousModifier);
 
+        new StativeEquippedEvent<>(gamePlayer, targetItem).callEvent();
+
         log.info("{} removed item modifier {}, target item: {}, slot: {}",
                 gamePlayer.getId(), previousModifier.getName(), targetItem.getName(), slotIndex);
-
-        passiveAbilityService.updatePassives(gamePlayer);
-        new StativeEquippedEvent<>(gamePlayer, targetItem).callEvent();
     }
 
     public Map<String, Long> getUpgradeItems(ItemModifier itemModifier) {

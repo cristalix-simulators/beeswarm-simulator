@@ -26,7 +26,8 @@ public interface FieldEffect extends StackableEffect {
                 .setTexture(field + "_field")
                 .setDuration(getDuration() * 1000)
                 .setShouldBeSaved(shouldBeSaved())
-                .setRestoringDuration(isRestoringDuration());
+                .setRestoringDuration(isRestoringDuration())
+                .setTickable(isTickable());
         container.resetTime();
         return container;
     }

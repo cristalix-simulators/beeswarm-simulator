@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.amulet.configuration;
 
 import lombok.AccessLevel;
 import lombok.Data;
-import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 

@@ -41,10 +41,8 @@ import java.util.List;
 public class GumdropManager implements Manager {
 
     final List<Integer> ids = Arrays.asList(2, 5, 10);
-
     final SettingsServiceImpl settingsService;
-
-    ParticleData particleData = ParticleData.builder()
+    final ParticleData particleData = ParticleData.builder()
             .size(new StableDoubleValue(0.07))
             .sizeYCurve(
                     Curve.builder()

@@ -6,7 +6,7 @@ import lombok.experimental.UtilityClass;
 public class WorldName {
 
     public final String TECHNICAL = "technical";
-    public final String START = "start";
+    public final String START = "start-1";
     public final String GATE_5 = "gate_5";
     public final String GATE_10 = "gate_10";
     public final String GATE_15 = "gate_15";

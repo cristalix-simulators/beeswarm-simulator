@@ -1,14 +1,10 @@
 package dev.matswuuu.beeswarm.hud.bind.element.container;
 
-import dev.matswuuu.beeswarm.data.passive.PassiveAbility;
-import dev.matswuuu.beeswarm.hud.PassiveAbilityElement;
 import dev.matswuuu.beeswarm.hud.PlayerHealthBar;
 import dev.matswuuu.beeswarm.hud.bind.element.OverlayBindElement;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
-import gg.cristalix.enginex.event.element.LayoutRescaleEvent;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import gg.cristalix.enginex.element.Container;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;

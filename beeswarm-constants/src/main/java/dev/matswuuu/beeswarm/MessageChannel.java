@@ -53,8 +53,6 @@ public class MessageChannel {
     public final String STATS_REQUEST = "bss:stats-request";
     public final String STATS_RECEIVE = "bss:stats-receive";
 
-    public final String EFFECT_ADD = "bss:add-effect";
-    public final String EFFECT_REMOVE = "bss:remove-effect";
     public final String EFFECT_UPDATE = "bss:update-effect";
     public final String FIELD_BOOST_ADD = "bss:field_boost_add";
     public final String FIELD_BOOST_REMOVE = "bss:field_boost_rem";
@@ -73,8 +71,10 @@ public class MessageChannel {
     public final String HIVE_BEE_ABILITY_ACTIVATE = "bss:bee-ability";
     public final String BEE_UPDATE = "bss:bee-update";
     public final String TOKENS_REMOVE = "bss:tokens-remove";
+
     public final String TRIANGULATE_ACTIVATE = "bss:triangulate";
     public final String TRIANGULATE_COLLECT = "bss:triangulate-c";
+    public final String MARK_ADD = "bss:mark-add";
 
     public final String GLOSSARY_OPEN_MENU = "bss:g-open";
     public final String GLOSSARY_LOAD_REQUEST = "bss:g-load-req";

@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm;
 
 import dev.matswuuu.beeswarm.util.ScreenAnimationUtil;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
-import gg.cristalix.enginex.element.selector.DropDownList;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;

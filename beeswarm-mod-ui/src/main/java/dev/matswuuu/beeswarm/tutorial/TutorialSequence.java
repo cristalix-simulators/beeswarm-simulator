@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.tutorial;
 
-import gg.cristalix.enginex.Enginex;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;

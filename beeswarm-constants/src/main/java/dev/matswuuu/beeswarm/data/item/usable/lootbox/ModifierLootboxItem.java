@@ -2,13 +2,10 @@ package dev.matswuuu.beeswarm.data.item.usable.lootbox;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.data.item.inventoriable.InventoryItem;
 import dev.matswuuu.beeswarm.data.item.inventoriable.ItemCategory;
 import dev.matswuuu.beeswarm.data.item.modifier.ModifierRarity;
-import dev.matswuuu.beeswarm.data.item.usable.UsableItem;
 import dev.matswuuu.beeswarm.data.rare.Rarifiable;
 import dev.matswuuu.beeswarm.data.rare.Rarity;
-import dev.matswuuu.beeswarm.data.reward.AbstractReward;
 import dev.matswuuu.beeswarm.util.I18n;
 import lombok.*;
 import lombok.experimental.FieldDefaults;

@@ -18,7 +18,8 @@ public interface StackableEffect extends Effect {
                 .setBuffs(getBuffs())
                 .setDuration(getDuration() * 1000)
                 .setRestoringDuration(isRestoringDuration())
-                .setShouldBeSaved(shouldBeSaved());
+                .setShouldBeSaved(shouldBeSaved())
+                .setTickable(isTickable());
         container.resetTime();
         return container;
     }

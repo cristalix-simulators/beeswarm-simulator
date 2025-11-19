@@ -102,14 +102,14 @@ public class UpgradeAmuletMenu extends AnimatedGuiScreen<AbstractElement<?>> {
         var canBuy = true;
         for (val e : upgradeItems.entrySet()) {
             val itemName = e.getKey();
-            val item = e.getValue();
-            val itemElement = new ItemElement(itemName, item);
+            val amount = e.getValue();
+            val itemElement = new ItemElement(itemName, amount);
+            itemElement.setEnough(items.containsKey(itemName) && items.get(itemName).getAmount() >= amount);
             itemLayout.addChild(itemElement);
 
-            val enough = items.containsKey(itemName) && items.get(itemName).getAmount() >= item;
+            val enough = items.containsKey(itemName) && items.get(itemName).getAmount() >= amount;
+            itemElement.setEnough(enough);
             if (!enough) canBuy = false;
-            val outlineColor = enough ? Palette.GREEN_LIGHT_62 : Palette.RED_LIGHT_62;
-            itemElement.getImageLayout().setOutlineColor(outlineColor);
         }
         val itemContainer = new VerticalLayout()
                 .setSpacing(14)

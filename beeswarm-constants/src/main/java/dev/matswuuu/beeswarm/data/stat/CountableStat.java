@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.data.stat;
 
-import com.sun.tools.classfile.StackMapTable_attribute;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.util.I18n;
 import lombok.NoArgsConstructor;
@@ -26,11 +25,6 @@ public class CountableStat extends Stat {
     @Override
     public float getFormattedNumber(float value) {
         return (int) (value * 100) / 100F;
-    }
-
-    @Override
-    public String getI18NStateKey() {
-        return I18N.BEESWARM_STAT;
     }
 
     @Override

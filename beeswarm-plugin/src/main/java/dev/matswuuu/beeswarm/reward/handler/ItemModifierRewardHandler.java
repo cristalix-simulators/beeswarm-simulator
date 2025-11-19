@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.reward.handler;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.item.modifier.ItemModifier;
 import dev.matswuuu.beeswarm.item.modifier.ItemModifierService;
 import dev.matswuuu.beeswarm.data.reward.GivenReward;

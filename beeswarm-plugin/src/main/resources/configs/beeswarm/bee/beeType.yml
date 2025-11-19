@@ -524,6 +524,7 @@ beeswarm:
         name: shy
         productionAmount: 60
         rarity: LEGENDARY
+
       - abilities:
           inspire:
             gifted: true
@@ -541,74 +542,75 @@ beeswarm:
         name: vector
         productionAmount: 52
         rarity: MYTHIC
-      - abilities:
-          inspire:
-            gifted: true
-            probability: 0.5
-          water:
-            probability: 1
-        color: BLUE
-        damage: 2
-        gatherAmount: 6
-        giftedBonus:
-          SPRINKLER_COUNT:
-            name: SPRINKLER_COUNT
-            type: countable
-            value: 1
-        name: water
-        productionAmount: 40
-        rarity: MYTHIC
-      - abilities:
-          ice-blast:
-            probability: 1
-          inspire:
-            gifted: true
-            probability: 0.5
-        color: BLUE
-        damage: 4
-        gatherAmount: 8
-        giftedBonus:
-          BLUE_POLLEN:
-            name: BLUE_POLLEN
-            type: percentage
-            value: 0.25
-        name: ice
-        productionAmount: 50
-        rarity: MYTHIC
-      - abilities:
-          inspire:
-            gifted: true
-            probability: 0.5
-          soul-reaper:
-            probability: 1
-        color: RED
-        damage: 10
-        gatherAmount: 4
-        giftedBonus:
-          SOUL_COUNT:
-            name: SOUL_COUNT
-            type: countable
-            value: 25
-        name: reaper
-        productionAmount: 30
-        rarity: MYTHIC
-      - abilities:
-          inspire:
-            gifted: true
-            probability: 0.5
-          soul-ascend:
-            probability: 1
-        color: RED
-        damage: 10
-        gatherAmount: 3
-        giftedBonus:
-          RED_POLLEN:
-            name: RED_POLLEN
-            type: percentage
-            value: 0.25
-        name: shadow
-        productionAmount: 40
-        rarity: MYTHIC
+#      - abilities:
+#          inspire:
+#            gifted: true
+#            probability: 0.5
+#          water:
+#            probability: 1
+#        color: BLUE
+#        damage: 2
+#        gatherAmount: 6
+#        giftedBonus:
+#          SPRINKLER_COUNT:
+#            name: SPRINKLER_COUNT
+#            type: countable
+#            value: 1
+#        name: water
+#        productionAmount: 40
+#        rarity: MYTHIC
+#      - abilities:
+#          ice-blast:
+#            probability: 1
+#          inspire:
+#            gifted: true
+#            probability: 0.5
+#        color: BLUE
+#        damage: 4
+#        gatherAmount: 8
+#        giftedBonus:
+#          BLUE_POLLEN:
+#            name: BLUE_POLLEN
+#            type: percentage
+#            value: 0.25
+#        name: ice
+#        productionAmount: 50
+#        rarity: MYTHIC
+#      - abilities:
+#          inspire:
+#            gifted: true
+#            probability: 0.5
+#          soul-reaper:
+#            probability: 1
+#        color: RED
+#        damage: 10
+#        gatherAmount: 4
+#        giftedBonus:
+#          SOUL_COUNT:
+#            name: SOUL_COUNT
+#            type: countable
+#            value: 25
+#        name: reaper
+#        productionAmount: 30
+#        rarity: MYTHIC
+#      - abilities:
+#          inspire:
+#            gifted: true
+#            probability: 0.5
+#          soul-ascend:
+#            probability: 1
+#        color: RED
+#        damage: 10
+#        gatherAmount: 3
+#        giftedBonus:
+#          RED_POLLEN:
+#            name: RED_POLLEN
+#            type: percentage
+#            value: 0.25
+#        name: shadow
+#        productionAmount: 40
+#        rarity: MYTHIC
+
       - abilities:
           black-bear-morph:
             probability: 0.3

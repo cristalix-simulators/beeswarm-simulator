@@ -1,8 +1,6 @@
 package dev.matswuuu.beeswarm.item.inventory;
 
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.data.item.AbstractItem;
-import dev.matswuuu.beeswarm.data.item.inventoriable.Inventoriable;
 import dev.matswuuu.beeswarm.payload.item.UseItemsPayload;
 import dev.matswuuu.beeswarm.settings.ConfigurationService;
 import dev.matswuuu.beeswarm.util.CommandUtils;
@@ -17,8 +15,6 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

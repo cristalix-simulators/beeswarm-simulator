@@ -11,12 +11,15 @@ import gg.cristalix.enginex.animation.easing.EasingFunc;
 import gg.cristalix.enginex.animation.simple.SimpleAnimation;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.render.context.type.WorldContext;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 
 import java.util.HashSet;
 import java.util.Set;
 
 @Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BubbleService implements Manager {
 
     Set<Bubble> bubbles = new HashSet<>();

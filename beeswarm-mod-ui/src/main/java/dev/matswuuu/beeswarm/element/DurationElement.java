@@ -2,14 +2,12 @@ package dev.matswuuu.beeswarm.element;
 
 import dev.matswuuu.beeswarm.element.event.DurationUpdateEvent;
 import dev.matswuuu.beeswarm.util.TimeFormatter;
-import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.Texture;
 import gg.cristalix.enginex.element.Image;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.event.input.MouseLeftReleaseEvent;
-import gg.cristalix.enginex.manager.TextureManager;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 import gg.cristalix.i18n.I18n;
@@ -22,7 +20,6 @@ import lombok.var;
 import org.lwjgl.input.Keyboard;
 
 import java.util.EnumMap;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 

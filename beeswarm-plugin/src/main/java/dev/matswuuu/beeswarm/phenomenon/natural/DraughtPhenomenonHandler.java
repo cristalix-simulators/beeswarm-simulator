@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.field.flower.state.FlowerWaterStateService;
 import dev.matswuuu.beeswarm.flame.FlameService;
 import dev.matswuuu.beeswarm.phenomenon.BasePhenomenonHandler;
 import dev.matswuuu.beeswarm.phenomenon.configuration.DraughtPhenomenon;
-import dev.matswuuu.beeswarm.phenomenon.configuration.Phenomenon;
 import dev.matswuuu.beeswarm.utils.BiomeUtil;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import lombok.AccessLevel;
@@ -14,8 +13,6 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.block.Biome;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Component;
-
-import java.util.Set;
 
 @EnableConfigurationProperties(DraughtPhenomenon.class)
 @Component

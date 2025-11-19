@@ -1,9 +1,7 @@
 package dev.matswuuu.beeswarm.data.stat;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.util.NumberFormatter;
 import lombok.val;
-import lombok.var;
 
 import java.util.ArrayList;
 import java.util.List;

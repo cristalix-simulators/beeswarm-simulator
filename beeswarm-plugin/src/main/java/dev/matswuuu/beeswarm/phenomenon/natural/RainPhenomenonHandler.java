@@ -13,8 +13,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Component;
 
-import java.util.Set;
-
 @Slf4j
 @EnableConfigurationProperties(RainPhenomenon.class)
 @Component

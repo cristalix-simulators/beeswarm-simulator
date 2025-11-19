@@ -25,8 +25,10 @@ public class EffectScheduled {
         for (var gamePlayer : gamePlayerService.<User>getOnlineGamePlayers()) {
             var effects = gamePlayer.getEffects().values();
             for (var effect : effects) {
+                if (!effect.isTickable()) continue;
+
                 if (effect.isEnded()) {
-                    effectService.removeEffect(gamePlayer, effect);
+                    effectService.stopEffect(gamePlayer, effect);
                 }
             }
         }

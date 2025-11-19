@@ -54,7 +54,10 @@ public class RealmTransferCommand {
             cooldownService.setCooldown(sender, ID, 2, TimeUnit.MINUTES);
         }
 
-        var metadata = Map.of(Constants.TARGET_REALM_KEY, RealmId.of("BSS", id).getRealmName());
+        var metadata = Map.of(
+                Constants.ALLOW_TIME, String.valueOf(System.currentTimeMillis() + 4_000),
+                Constants.TARGET_REALM, RealmId.of("BSS", id).getRealmName()
+        );
         var playerId = sender.getId();
         transferService.transfer(playerId, RealmId.of("BSSQ", 1), metadata);
         log.info("{} moved to bss-{}", playerId, id);

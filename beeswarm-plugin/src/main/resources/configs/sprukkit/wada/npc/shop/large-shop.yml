@@ -3,13 +3,6 @@ sprukkit:
     npc:
       properties:
         # large shops
-        - key: "ticket-shop"
-          pointLocation: "ticket-shop"
-          name: "beeswarm.npc.ticket-shop-npc.localized-name"
-          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/shop/ticket-shop-npc.png"
-          lookAtPlayer: true
-          metadata:
-            shop: "ticket-shop"
         - key: "noob-shop"
           pointLocation: "noob-shop"
           name: "beeswarm.npc.noob-shop-npc.localized-name"

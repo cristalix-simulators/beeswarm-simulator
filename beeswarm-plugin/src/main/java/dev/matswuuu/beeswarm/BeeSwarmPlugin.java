@@ -5,10 +5,10 @@ import dev.matswuuu.BeeSwarmApplication;
 import dev.matswuuu.sprukkit.AbstractSpringPlugin;
 import dev.matswuuu.sprukkit.annotation.SprukkitApplication;
 import net.cristalix.paper.DefaultChunkData;
-import net.cristalix.paper.biome.EmptyChunkBiome;
 import net.cristalix.paper.light.FixedChunkLight;
 import net.diamondden.fix.ItemNbtDataFixer;
 import net.minecraft.server.v1_12_R1.AdvancementDataWorld;
+import net.minecraft.server.v1_12_R1.DedicatedServer;
 import net.minecraft.server.v1_12_R1.EntityHuman;
 import net.minecraft.server.v1_12_R1.World;
 import org.bukkit.Bukkit;
@@ -30,6 +30,8 @@ public class BeeSwarmPlugin extends AbstractSpringPlugin {
         World.DISABLE_BLOCK_PHYSICS = true;
         DefaultChunkData.chunkLight = new FixedChunkLight((byte) -1);
         PaperConfig.suggestPlayersWhenNullTabCompletions = false;
+        var propertyManager = DedicatedServer.SERVER.getPropertyManager();
+        propertyManager.setProperty("allow-flight", true);
     }
 
 }

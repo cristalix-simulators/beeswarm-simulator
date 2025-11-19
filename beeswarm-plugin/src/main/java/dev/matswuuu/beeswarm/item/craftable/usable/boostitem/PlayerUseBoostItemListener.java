@@ -41,7 +41,7 @@ public class PlayerUseBoostItemListener {
         var itemName = item.getName();
         if (userEffects.containsKey(itemName)) {
             for (var effect : userEffects.get(itemName)) {
-                effectService.removeEffect(gamePlayer, effect);
+                effectService.stopEffect(gamePlayer, effect);
             }
         }
 

@@ -1,7 +1,7 @@
 beeswarm:
   world:
     worlds:
-      - mapName: "start"
+      - mapName: "start-1"
         name: "start"
         beesRequired: 0
       - mapName: "gate_5"

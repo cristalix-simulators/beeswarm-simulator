@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.pollen.listener;
+package dev.matswuuu.beeswarm.passive.listener;
 
 import dev.matswuuu.beeswarm.data.passive.PassiveAbility;
 import dev.matswuuu.beeswarm.user.PollenManager;

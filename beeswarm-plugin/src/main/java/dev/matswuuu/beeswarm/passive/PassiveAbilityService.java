@@ -12,7 +12,6 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
-import java.util.Set;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -30,6 +29,8 @@ public class PassiveAbilityService {
 
     public void updatePassives(User gamePlayer) {
         var passives = gamePlayer.getPassiveAbilities();
+        if (passives.isEmpty()) return;
+
         var payload = new PassiveAbilityUpdatePayload(passives.keySet(), passives);
         messageService.send(gamePlayer.getPlayer(), MessageChannel.PASSIVE_ABILITY_UPDATE,
                 payload, JsonMessageSerializer.class);

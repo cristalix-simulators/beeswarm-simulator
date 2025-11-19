@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.soul;
 
-import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractBoostAbility;
 import lombok.AccessLevel;
 import lombok.Getter;

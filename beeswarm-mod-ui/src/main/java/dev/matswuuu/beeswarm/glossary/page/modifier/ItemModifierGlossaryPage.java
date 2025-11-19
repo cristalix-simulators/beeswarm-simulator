@@ -13,17 +13,12 @@ import dev.matswuuu.beeswarm.payload.glossary.GlossaryItemModifierPageLoadPayloa
 import dev.matswuuu.beeswarm.util.Palette2;
 import dev.matswuuu.beeswarm.util.StatFormatter;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
-import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
 import dev.matswuuu.sprukkit.mod.util.JsonUtils;
-import dev.xdark.clientapi.item.ItemStack;
-import dev.xdark.clientapi.item.Items;
-import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Image;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
-import gg.cristalix.enginex.element.item.ItemRender;
 import gg.cristalix.enginex.element.layout.type.GridLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.scrollview.AbstractScrollView;

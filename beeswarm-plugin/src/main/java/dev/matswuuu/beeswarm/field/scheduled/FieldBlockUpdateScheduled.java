@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.field.scheduled;
 
-import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import lombok.AccessLevel;
@@ -9,7 +8,6 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 @Component

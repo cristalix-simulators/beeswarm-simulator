@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.hud.effect;
 
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.data.effect.container.EffectContainer;
 import dev.matswuuu.beeswarm.data.passive.PassiveAbility;
 import dev.matswuuu.beeswarm.hud.PassiveAbilityElement;
 import dev.matswuuu.beeswarm.hud.effect.element.EffectElement;
@@ -9,7 +10,6 @@ import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.element.AbstractElement;
 import gg.cristalix.enginex.event.element.LayoutRescaleEvent;
 import lombok.AccessLevel;
@@ -20,7 +20,6 @@ import lombok.var;
 import gg.cristalix.enginex.element.layout.type.GridLayout;
 import gg.cristalix.enginex.event.component.SocialsUpdateStateEvent;
 import gg.cristalix.enginex.render.context.type.Overlay;
-import gg.cristalix.enginex.render.context.type.PostOverlay;
 import gg.cristalix.enginex.element.layout.LayoutPriority;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
@@ -30,28 +29,12 @@ import java.util.*;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class EffectsService implements Manager {
+public class EffectService implements Manager {
 
     Map<String, EffectElement> effects = new HashMap<>();
     GridLayout layout = new GridLayout(LayoutPriority.HORIZONTAL, 0, 6, 4);
 
     QuestService questService;
-
-    @Override
-    public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel(
-                MessageChannel.EFFECT_ADD,
-                this::add
-        );
-        modTransferManager.registerChannel(
-                MessageChannel.EFFECT_REMOVE,
-                this::remove
-        );
-        modTransferManager.registerChannel(
-                MessageChannel.EFFECT_UPDATE,
-                this::update
-        );
-    }
 
     @Override
     public void initialize() {
@@ -82,59 +65,29 @@ public class EffectsService implements Manager {
         layout.removeChild(element);
     }
 
-    private void add(AdvancedByteBuf data) {
-        val texture = data.readString();
-        var startTime = data.readLong();
-        val current = System.currentTimeMillis();
-        startTime = current - startTime < 6_000 ? current : startTime;
-        val duration = data.readDouble();
-        val localizedNames = data.readStringList();
-        val characteristics = data.readStringList();
-
-        if (effects.containsKey(texture)) {
-            val element = effects.get(texture);
-            element.setAmount(element.getAmount() + 1)
-                    .setLocalizedNames(localizedNames)
-                    .setCharacteristics(characteristics)
-                    .setDuration(duration);
-        } else {
-            val element = new EffectElement(texture)
-                    .setStart(startTime)
-                    .setDuration(duration)
-                    .setDuration(duration)
-                    .setLocalizedNames(localizedNames)
-                    .setCharacteristics(characteristics);
-
-            effects.put(texture, element);
-            addElement(element);
-        }
+    public void addEffect(EffectContainer effect) {
+        val texture = effect.getTexture();
+        val element = effects.computeIfAbsent(texture, k -> new EffectElement(texture));
+        element.addEffect(effect);
+        addElement(element);
     }
 
-    private void remove(AdvancedByteBuf data) {
-        val texture = data.readString();
-        val effectElement = effects.get(texture);
-        if (effectElement == null) return;
+    public void removeEffect(UUID effectId) {
+        effects.values().removeIf(element -> {
+            val effect = element.getEffects().stream()
+                    .filter(e -> e.getId().equals(effectId))
+                    .findFirst()
+                    .orElse(null);
+            if (effect == null) return false;
 
-        effectElement.setStart(data.readLong())
-                .setDuration(data.readDouble())
-                .setLocalizedNames(data.readStringList())
-                .setCharacteristics(data.readStringList());
-
-        effectElement.setAmount(effectElement.getAmount() - 1);
-        if (effectElement.getAmount() <= 0) {
-            effects.remove(texture);
-            PostOverlay.remove(effectElement.getEffectTooltip().getElement());
-            removeElement(effectElement);
-        }
-    }
-
-    private void update(AdvancedByteBuf data) {
-        val effectElement = effects.get(data.readString());
-
-        if (effectElement != null) {
-            effectElement.setStart(data.readLong())
-                    .setDuration(data.readDouble());
-        }
+            element.removeEffect(effectId);
+            if (element.getEffects().isEmpty()) {
+                removeElement(element);
+                return true;
+            } else {
+                return false;
+            }
+        });
     }
 
     public void addPassiveAbility(PassiveAbilityElement element) {

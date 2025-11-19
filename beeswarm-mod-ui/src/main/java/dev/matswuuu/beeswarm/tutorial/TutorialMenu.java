@@ -4,7 +4,6 @@ import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.screen.AbstractGuiScreen;
 import gg.cristalix.enginex.element.screen.type.GuiScreenResize;
-import gg.cristalix.enginex.manager.InteractionManager;
 import lombok.val;
 
 public interface TutorialMenu extends TutorialHandler {
@@ -13,6 +12,18 @@ public interface TutorialMenu extends TutorialHandler {
     default void onMouseClick() {
         if (Enginex.getCurrentModal() != null) return;
         TutorialHandler.super.onMouseClick();
+    }
+
+    @Override
+    default boolean tryOpenTutorial() {
+        val screen = (AbstractGuiScreen) this;
+        if (screen instanceof GuiScreenResize) {
+            val resize = (GuiScreenResize<?>) screen;
+            val button = resize.getElementById("tutorial-button");
+            if (button != null) resize.updateResize(button, false);
+        }
+
+        return TutorialHandler.super.tryOpenTutorial();
     }
 
     @Override

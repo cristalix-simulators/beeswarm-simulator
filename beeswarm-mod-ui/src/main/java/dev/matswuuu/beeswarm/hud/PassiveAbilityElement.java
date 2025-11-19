@@ -1,28 +1,28 @@
 package dev.matswuuu.beeswarm.hud;
 
+import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.passive.PassiveAbility;
 import dev.matswuuu.beeswarm.data.passive.PassiveAbilityData;
+import dev.matswuuu.beeswarm.util.CommandUtils;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import dev.xdark.clientapi.opengl.GlStateManager;
-import dev.xdark.clientapi.render.BufferBuilder;
 import dev.xdark.clientapi.render.DefaultVertexFormats;
-import dev.xdark.clientapi.render.Tessellator;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Image;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
+import gg.cristalix.enginex.event.input.MouseLeftClickEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 import gg.cristalix.enginex.render.effect.CarvedRectangleRender;
+import gg.cristalix.enginex.render.tooltip.custom.data.TooltipData;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.val;
 import lombok.var;
 import org.lwjgl.opengl.GL11;
-
-import javax.management.QueryEval;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class PassiveAbilityElement extends CarvedRectangle {
@@ -42,8 +42,12 @@ public class PassiveAbilityElement extends CarvedRectangle {
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT)
                 .setEnabled(count > 0);
 
-        setTooltip(passiveAbility.name().toLowerCase());
-
+        val tooltipData = TooltipData.builder()
+                .title(String.format(I18NPattern.PASSIVE_NAME, passiveAbility.name()))
+                .linesArray(I18N.BEESWARM_PASSIVE_TOOLTIP_DETAILS)
+                .cornerColor(Palette.CYAN_LIGHT)
+                .build();
+        setTooltip(tooltipData);
 
         setCarveSize(2);
         setId(passiveAbility.name());
@@ -52,13 +56,7 @@ public class PassiveAbilityElement extends CarvedRectangle {
         setOriginAndAlign(Relative.CENTER);
         addChild(image, countText);
 
-//        String name = effect.getPotion().getName();
-//        if (effect.getAmplifier() > 0) {
-//            name = I18n.of("dung.utils.args.double", name, "enchantment.level." + (effect.getAmplifier() + 1));
-//        }
-//        setTooltip(name);
-
-//            V3 iconUV = new V3((iconIndex % 8) * 18, 198 + (iconIndex / 8) * 18);
+        registerEvent(MouseLeftClickEvent.class, event -> CommandUtils.sendCommand("tutorial"));
     }
 
     public void setTimer(long start, long end) {

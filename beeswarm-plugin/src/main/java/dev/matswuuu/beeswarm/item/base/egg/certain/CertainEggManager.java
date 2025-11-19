@@ -1,18 +1,14 @@
 package dev.matswuuu.beeswarm.item.base.egg.certain;
 
 import dev.matswuuu.beeswarm.bee.BeeService;
-import dev.matswuuu.beeswarm.bee.configuration.BeeConfiguration;
 import dev.matswuuu.beeswarm.bee.configuration.BeeType;
 import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.data.item.egg.CertainEgg;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.guide.GuideService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

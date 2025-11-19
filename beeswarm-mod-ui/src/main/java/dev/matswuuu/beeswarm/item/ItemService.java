@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.item;
 import com.google.gson.*;
 import dev.matswuuu.beeswarm.data.Currency;
 import dev.matswuuu.beeswarm.data.amulet.Amulet;
+import dev.matswuuu.beeswarm.data.effect.container.EffectContainer;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.item.UndefinedItem;
 import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
@@ -15,9 +16,7 @@ import dev.matswuuu.beeswarm.util.TypableObject;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.JsonUtils;
-import gg.cristalix.enginex.Enginex;
 import lombok.val;
-import lombok.var;
 
 import java.time.Duration;
 
@@ -99,6 +98,14 @@ public class ItemService implements Manager {
                         default:
                             throw new IllegalStateException(String.format("Unknown type %s", type));
                     }
+                })
+        );
+        JsonUtils.customize(gsonBuilder ->
+                gsonBuilder.registerTypeAdapter(EffectContainer.class, (JsonDeserializer<EffectContainer>) (jsonElement, __, context) -> {
+                    val obj = jsonElement.getAsJsonObject();
+                    val type = obj.get("classifier").getAsString();
+                    val rewardClass = EffectContainer.getType(type);
+                    return context.deserialize(obj, rewardClass);
                 })
         );
     }

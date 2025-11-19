@@ -45,16 +45,24 @@ shop:
         - itemName: "yellow-modifier-common-lootbox"
           limit: -1
           honeyPrice: 1000
+          texture: common-lootbox
+          localizedName: i18n.beeswarm.item.modifier-lootbox.localized-name|!|(i18n.beeswarm.item.modifier.color.yellow)
         - itemName: "yellow-modifier-uncommon-lootbox"
           limit: -1
           honeyPrice: 25000
+          texture: uncommon-lootbox
+          localizedName: i18n.beeswarm.item.modifier-lootbox.localized-name|!|(i18n.beeswarm.item.modifier.color.yellow)
 
         - itemName: "orange-modifier-common-lootbox"
           limit: -1
           honeyPrice: 1000
+          texture: common-lootbox
+          localizedName: i18n.beeswarm.item.modifier-lootbox.localized-name|!|(i18n.beeswarm.item.modifier.color.orange)
         - itemName: "orange-modifier-uncommon-lootbox"
           limit: -1
           honeyPrice: 25000
+          texture: uncommon-lootbox
+          localizedName: i18n.beeswarm.item.modifier-lootbox.localized-name|!|(i18n.beeswarm.item.modifier.color.orange)
 
         - itemName: "gold-egg"
           limit: -1
@@ -117,15 +125,23 @@ shop:
         - itemName: "yellow-modifier-rare-lootbox"
           limit: -1
           honeyPrice: 100000
+          texture: rare-lootbox
+          localizedName: i18n.beeswarm.item.modifier-lootbox.localized-name|!|(i18n.beeswarm.item.modifier.color.yellow)
         - itemName: "yellow-modifier-epic-lootbox"
           limit: -1
           honeyPrice: 5000000
+          texture: epic-lootbox
+          localizedName: i18n.beeswarm.item.modifier-lootbox.localized-name|!|(i18n.beeswarm.item.modifier.color.yellow)
         - itemName: "orange-modifier-rare-lootbox"
           limit: -1
           honeyPrice: 100000
+          texture: rare-lootbox
+          localizedName: i18n.beeswarm.item.modifier-lootbox.localized-name|!|(i18n.beeswarm.item.modifier.color.orange)
         - itemName: "orange-modifier-epic-lootbox"
           limit: -1
           honeyPrice: 5000000
+          texture: epic-lootbox
+          localizedName: i18n.beeswarm.item.modifier-lootbox.localized-name|!|(i18n.beeswarm.item.modifier.color.orange)
     - name: "top-shop"
       items:
         # tools
@@ -161,9 +177,13 @@ shop:
         - itemName: "yellow-modifier-legendary-lootbox"
           limit: -1
           honeyPrice: 50000000
+          texture: legendary-lootbox
+          localizedName: i18n.beeswarm.item.modifier-lootbox.localized-name|!|(i18n.beeswarm.item.modifier.color.yellow)
         - itemName: "orange-modifier-legendary-lootbox"
           limit: -1
           honeyPrice: 50000000
+          texture: legendary-lootbox
+          localizedName: i18n.beeswarm.item.modifier-lootbox.localized-name|!|(i18n.beeswarm.item.modifier.color.orange)
     - name: "blue-shop"
       items:
         # tools

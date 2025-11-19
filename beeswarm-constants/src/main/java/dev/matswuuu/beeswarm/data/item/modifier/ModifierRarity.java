@@ -1,8 +1,6 @@
 package dev.matswuuu.beeswarm.data.item.modifier;
 
-import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.util.I18n;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

@@ -11,7 +11,6 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.guide.GuideService;
 import dev.matswuuu.sprukkit.message.MessageService;
 import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 

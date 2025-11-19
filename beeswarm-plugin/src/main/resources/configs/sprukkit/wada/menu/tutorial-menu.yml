@@ -87,6 +87,18 @@ sprukkit:
                           #{(${beeswarm.bubble.gifted-blue-bee-multiplier} * 100).intValue()},
                           #{T(dev.matswuuu.sprukkit.util.TimeFormatter).parse('${beeswarm.bubble.lifetime}')}
                         )
+                - id: walking-passives
+                  title: beeswarm.tutorial.walking-passives.title
+                  pages:
+                    - subtitle: beeswarm.tutorial.walking-passives.page.0.subtitle
+                      text: >
+                        $i18n(beeswarm.tutorial.walking-passives.page.0.text)
+                    - subtitle: beeswarm.tutorial.walking-passives.page.1.subtitle
+                      text: >
+                        $i18n(beeswarm.tutorial.walking-passives.page.1.text)
+                    - subtitle: beeswarm.tutorial.walking-passives.page.2.subtitle
+                      text: >
+                        $i18n(beeswarm.tutorial.walking-passives.page.2.text)
                 - id: goo-slime-phenomenon
                   title: beeswarm.tutorial.goo-slime-phenomenon.title
                   pages:

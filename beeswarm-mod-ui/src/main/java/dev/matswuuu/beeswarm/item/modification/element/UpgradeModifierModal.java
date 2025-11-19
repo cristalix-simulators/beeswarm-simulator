@@ -97,9 +97,11 @@ public class UpgradeModifierModal extends GuiModal {
     }
 
     public void load(OpenItemModifierUpgradeModalPayload payload) {
+        val enoughItems = payload.getEnoughItems();
         itemLayout.clearChildren();
         for (val item : payload.getUpgradeItems()) {
             val element = new ItemElement(item);
+            element.setEnough(enoughItems.contains(item.getName()));
             itemLayout.addChild(element);
         }
 

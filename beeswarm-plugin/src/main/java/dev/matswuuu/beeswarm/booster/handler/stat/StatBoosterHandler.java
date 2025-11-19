@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.booster.handler.stat;
 import dev.matswuuu.beeswarm.booster.Booster;
 import dev.matswuuu.beeswarm.booster.handler.BoosterHandler;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
-import dev.matswuuu.beeswarm.utils.StatUtil;
 import org.bukkit.entity.Player;
 
 import java.util.Collection;

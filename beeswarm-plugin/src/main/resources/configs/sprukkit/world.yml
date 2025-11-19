@@ -4,7 +4,7 @@ game:
       - type: "beeswarm"
         maps:
           - "technical"
-          - "start"
+          - "start-1"
           - "gate_5"
           - "gate_10"
           - "gate_15"

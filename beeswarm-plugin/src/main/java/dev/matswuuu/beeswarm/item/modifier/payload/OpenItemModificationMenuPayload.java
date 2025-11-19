@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import lombok.Value;
 
 import java.util.Collection;
-import java.util.List;
 
 @Value
 public class OpenItemModificationMenuPayload {

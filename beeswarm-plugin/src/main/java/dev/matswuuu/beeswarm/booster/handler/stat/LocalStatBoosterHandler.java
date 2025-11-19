@@ -31,7 +31,7 @@ public class LocalStatBoosterHandler extends StatBoosterHandler{
     public CompletableFuture<gg.cristalix.wada.component.booster.data.Booster> buildBooster(Booster booster) {
         var wadaBooster = gg.cristalix.wada.component.booster.data.Booster.builder()
                 .emoji(booster.getEmoji())
-                .title("x" + (int) (booster.getValue() * 100) + "%")
+                .title("x" + booster.getValue())
                 .description(booster.getDescription())
                 .startTimestamp(booster.getStartTime())
                 .endTimestamp(booster.getEndTime())

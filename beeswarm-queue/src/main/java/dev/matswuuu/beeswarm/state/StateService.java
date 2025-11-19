@@ -1,12 +1,8 @@
 package dev.matswuuu.beeswarm.state;
 
 import dev.matswuuu.sprukkit.queue.configuration.queue.QueueProperties;
-import dev.matswuuu.sprukkit.queue.data.QueueData;
-import dev.matswuuu.sprukkit.queue.service.queue.QueueServiceImpl;
 import lombok.AccessLevel;
 import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.springframework.scheduling.annotation.Scheduled;

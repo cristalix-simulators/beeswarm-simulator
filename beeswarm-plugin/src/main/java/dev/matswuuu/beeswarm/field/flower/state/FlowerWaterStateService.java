@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.field.flower.state;
 import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.field.flower.FlowerStateHandler;
 import dev.matswuuu.beeswarm.field.flower.data.FlowerStateData;
-import dev.matswuuu.beeswarm.field.flower.data.IceStateData;
 import dev.matswuuu.beeswarm.field.flower.data.WaterStateData;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

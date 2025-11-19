@@ -56,7 +56,7 @@ public class EffectMap {
         return dirtyEffects.getOrDefault(effectId, new HashMap<>()).values();
     }
 
-    public void remove(EffectContainer effectContainer) {
+    public boolean remove(EffectContainer effectContainer) {
         var effectId = effectContainer.getEffectId();
 
         if (effects.containsKey(effectId)) {
@@ -66,10 +66,12 @@ public class EffectMap {
         }
 
         var set = dirtyEffects.get(effectId);
+        var removed = false;
         if (set != null) {
-            set.remove(effectContainer.getId());
+            removed = set.remove(effectContainer.getId()) != null;
             if (set.isEmpty()) dirtyEffects.remove(effectId);
         }
+        return removed;
     }
 
     @NotNull

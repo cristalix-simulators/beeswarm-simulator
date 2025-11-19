@@ -23,7 +23,7 @@ public class MultipleProductElement extends ProductElement {
     public MultipleProductElement(String shopName, ShopProduct product) {
         super(shopName, product);
 
-        val nameText = new Text(getLocalizedName())
+        val nameText = new Text(product.getLocalizedName())
                 .setUpperCase(true)
                 .setBold(true)
                 .setScale(1.16)

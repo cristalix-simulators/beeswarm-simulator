@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.shop.multiple;
 
-import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.shop.ShopProduct;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import gg.cristalix.enginex.color.palette.ButtonColor;
@@ -32,13 +31,13 @@ public class PreviewProductElement extends CarvedRectangle {
                                  BuyProductModal productModal) {
         this.product = product;
 
-        val nameText = new Text(getLocalizedName())
+        val nameText = new Text(product.getLocalizedName())
                 .setAutoSkip(190)
                 .setOriginAndAlign(Relative.CENTER);
         val nameMask = new Mask()
                 .setOutline(4)
                 .setOutlineColor(new Color("#FFA900"))
-                .setSize(new V3(222, 14 * 2 + 8 * 2 + 14))
+                .setSize(new V3(222, 14 * 2 + 14 * nameText.getLines().length + 14))
                 .setCarveCorners(true, true, false, false)
                 .addChild(nameText)
                 .setOriginAndAlign(Relative.TOP);
@@ -55,7 +54,7 @@ public class PreviewProductElement extends CarvedRectangle {
                 .setOriginAndAlign(Relative.BOTTOM);
         infoButton.registerEvent(ButtonLeftActionEvent.class, event -> productModal.open(shopName, product));
 
-        setSize(new V3(222, 242));
+        setSize(new V3(222, 262));
         setOutline(4);
         setCarveSize(4);
         setColor(new Color("#3A170F"));
@@ -70,10 +69,6 @@ public class PreviewProductElement extends CarvedRectangle {
             }
         });
 
-    }
-
-    public String getLocalizedName() {
-        return String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, product.getItemName());
     }
 
 }

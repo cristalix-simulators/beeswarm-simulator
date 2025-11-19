@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.data.entity.bee.BeeAbilityData;
 import dev.matswuuu.beeswarm.glossary.page.CharacteristicLayout;
 import dev.matswuuu.beeswarm.util.Palette2;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
+import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Container;
 import gg.cristalix.enginex.element.Image;
 import gg.cristalix.enginex.element.Text;
@@ -17,7 +18,8 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 
-import java.util.Collection;
+import java.util.Comparator;
+import java.util.List;
 
 public class AbilityLayout extends CharacteristicLayout {
 
@@ -25,7 +27,8 @@ public class AbilityLayout extends CharacteristicLayout {
         super(title);
     }
 
-    public void setAbilities(Collection<BeeAbilityData> abilities) {
+    public void setAbilities(List<BeeAbilityData> abilities) {
+        abilities.sort(Comparator.comparing(BeeAbilityData::isGifted));
         for (val ability : abilities) {
             val element = new Element(
                     ability.getName(),
@@ -55,6 +58,10 @@ public class AbilityLayout extends CharacteristicLayout {
             text = new Text(String.format(I18NPattern.BEE_ABILITY_LOCALIZED_NAME_PATTERN, name))
                     .setColor(Palette2.TEXT_GRAY)
                     .setPos(new V3(62, 14));
+
+            if (gifted) {
+                setOutlineColor(Palette.YELLOW);
+            }
 
             val tooltip = TooltipData.builder()
                     .linesArray(description)

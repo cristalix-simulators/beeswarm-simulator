@@ -1,8 +1,5 @@
 package dev.matswuuu.beeswarm.tutorial;
 
-import gg.cristalix.enginex.Enginex;
-import gg.cristalix.enginex.element.AbstractElement;
-import gg.cristalix.enginex.element.screen.AbstractGuiScreen;
 import lombok.val;
 
 public interface TutorialHandler {

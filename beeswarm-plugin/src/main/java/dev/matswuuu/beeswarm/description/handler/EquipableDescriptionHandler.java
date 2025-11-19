@@ -1,12 +1,8 @@
 package dev.matswuuu.beeswarm.description.handler;
 
 import dev.matswuuu.beeswarm.data.item.equipable.Equipable;
-import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.data.stat.Stative;
 import dev.matswuuu.beeswarm.utils.StatUtil;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 
 import java.util.List;

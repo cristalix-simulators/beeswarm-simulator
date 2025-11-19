@@ -3,21 +3,21 @@ sprukkit:
     npc:
       properties:
         - key: "black-bear-npc"
-          pointLocation: "black-bear"
+          pointLocation: "black-bear-npc"
           name: "beeswarm.bear.blackbear.world-localized-name"
           skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/bear/black-bear.png"
           lookAtPlayer: true
           metadata:
             quest-giver: "black-bear"
         - key: "mother-bear-npc"
-          pointLocation: "mother-bear"
+          pointLocation: "mother-bear-npc"
           name: "beeswarm.bear.motherbear.world-localized-name"
           skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/bear/mother-bear.png"
           lookAtPlayer: true
           metadata:
             quest-giver: "mother-bear"
         - key: "brown-bear-npc"
-          pointLocation: "brown-bear"
+          pointLocation: "brown-bear-npc"
           name: "beeswarm.bear.brownbear.world-localized-name"
           skin: "https://storage.c7x.dev/matswuuu/beeswarm/v${beeswarm.version}/resources/textures/npc/bear/brown-bear.png"
           lookAtPlayer: true

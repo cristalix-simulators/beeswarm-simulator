@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.item.modifier.ItemModifier;
 import dev.matswuuu.beeswarm.item.modifier.ItemModifierService;
 import dev.matswuuu.beeswarm.payload.item.change.ChangeModifiersPayload;
-import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.message.PayloadListener;
 import dev.matswuuu.sprukkit.message.deserializer.MessageDeserializer;
@@ -16,7 +15,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
 
-import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Component

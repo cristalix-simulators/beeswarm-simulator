@@ -25,12 +25,7 @@ public class PercentageStat extends Stat {
     @Override
     public float getFormattedNumber(float value) {
         value *= 100;
-        return (int) (value * 100) / 100F;
-    }
-
-    @Override
-    public String getI18NStateKey() {
-        return I18N.BEESWARM_BUFF;
+        return (int) value;
     }
 
     @Override

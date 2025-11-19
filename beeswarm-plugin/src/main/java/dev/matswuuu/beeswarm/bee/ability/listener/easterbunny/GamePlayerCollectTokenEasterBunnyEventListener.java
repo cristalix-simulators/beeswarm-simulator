@@ -58,7 +58,7 @@ public class GamePlayerCollectTokenEasterBunnyEventListener {
 
             if (entities.isEmpty() && bunny.isNear()) {
                 bunny.setNear(false);
-                effectService.removeEffect(gamePlayer, bunny.getEffect());
+                effectService.stopEffect(gamePlayer, bunny.getEffect());
             } else if (!entities.isEmpty() && !bunny.isNear()) {
                 bunny.setNear(true);
                 new EffectStartEvent<>(gamePlayer, bunny.getEffect()).callEvent();

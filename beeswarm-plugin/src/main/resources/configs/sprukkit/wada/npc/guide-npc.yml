@@ -49,5 +49,3 @@ sprukkit:
           skin: "${beeswarm.storage}/resources/textures/npc/guide-npc.png"
           look-at-player: true
 
-
-

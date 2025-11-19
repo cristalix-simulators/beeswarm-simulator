@@ -15,6 +15,9 @@ import lombok.extern.jackson.Jacksonized;
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public class Mark extends AbstractBoostAbility {
 
+    String modelPath;
+    double size;
+    long perLevelDuration;
     EffectContainer container = new StackableEffectContainer()
             .setMaxAmount(getMaxAmount())
             .setEffectId(getEffectId())
@@ -23,7 +26,13 @@ public class Mark extends AbstractBoostAbility {
             .setBuffs(getBuffs())
             .setDuration(getDuration() * 1000)
             .setRestoringDuration(isRestoringDuration())
-            .setShouldBeSaved(shouldBeSaved());
+            .setShouldBeSaved(shouldBeSaved())
+            .setTickable(isTickable());
+
+    @Override
+    public boolean isTickable() {
+        return false;
+    }
 
     @Override
     public EffectContainer getContainer() {

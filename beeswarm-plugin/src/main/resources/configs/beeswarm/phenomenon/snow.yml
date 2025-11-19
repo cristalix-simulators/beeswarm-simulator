@@ -18,4 +18,4 @@ beeswarm:
             name: INSTANT_BUBBLE_CONVERSION
             type: percentage
             value: 0.15
-        duration: 10m
+        duration: 5m

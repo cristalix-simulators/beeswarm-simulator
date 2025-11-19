@@ -14,4 +14,9 @@ public class StackableEffectContainer extends EffectContainer {
 
     int maxAmount;
 
+    @Override
+    public String getClassifier() {
+        return "stackable";
+    }
+
 }

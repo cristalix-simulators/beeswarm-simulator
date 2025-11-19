@@ -1,10 +1,6 @@
 package dev.matswuuu.beeswarm.entity.slime;
 
 import dev.matswuuu.sprukkit.util.WorldUtil;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import net.minecraft.server.v1_12_R1.*;
 import org.bukkit.Location;
 import org.spigotmc.SpigotConfig;
