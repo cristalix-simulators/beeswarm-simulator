@@ -41,6 +41,9 @@
       "blacksmith": {
         "localized-name": "Ванер\n¨498ae9<Кузнец>"
       },
+      "guild-npc": {
+        "localized-name": "Катерина\n¨498ae9<Гильдия приключений>"
+      },
 
       "donate-npc": {
         "localized-name": "Роланд\n¨498ae9<Донат магазин>"

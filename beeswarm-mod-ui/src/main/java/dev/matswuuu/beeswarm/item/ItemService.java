@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.item;
 
 import com.google.gson.*;
+import com.google.gson.reflect.TypeToken;
 import dev.matswuuu.beeswarm.data.Currency;
 import dev.matswuuu.beeswarm.data.amulet.Amulet;
 import dev.matswuuu.beeswarm.data.effect.container.EffectContainer;
@@ -100,14 +101,18 @@ public class ItemService implements Manager {
                     }
                 })
         );
-        JsonUtils.customize(gsonBuilder ->
-                gsonBuilder.registerTypeAdapter(EffectContainer.class, (JsonDeserializer<EffectContainer>) (jsonElement, __, context) -> {
-                    val obj = jsonElement.getAsJsonObject();
-                    val type = obj.get("classifier").getAsString();
-                    val rewardClass = EffectContainer.getType(type);
-                    return context.deserialize(obj, rewardClass);
-                })
-        );
+        JsonUtils.customize(gsonBuilder -> {
+            val instance = gsonBuilder.create();
+            gsonBuilder.registerTypeAdapter(EffectContainer.class, (JsonDeserializer<EffectContainer>) (jsonElement, typeOfT, context) -> {
+                val obj = jsonElement.getAsJsonObject();
+                val type = obj.get("classifier").getAsString();
+                val effectClass = EffectContainer.getType(type);
+                if (effectClass == EffectContainer.class) {
+                    return instance.fromJson(obj, EffectContainer.class);
+                }
+                return context.deserialize(obj, effectClass);
+            });
+        });
     }
 
 }

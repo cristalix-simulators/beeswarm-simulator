@@ -10,8 +10,10 @@ import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.element.AbstractElement;
 import gg.cristalix.enginex.event.element.LayoutRescaleEvent;
+import gg.cristalix.enginex.event.tick.PreTickEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -25,6 +27,7 @@ import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -48,7 +51,6 @@ public class EffectService implements Manager {
             val y = layout.getChildCount() > 0 ? layout.getSize().getY() + 14: 0;
             questService.getHudLayout().setPosY(16 + y);
         });
-
         Overlay.add(layout);
     }
 
@@ -74,11 +76,9 @@ public class EffectService implements Manager {
 
     public void removeEffect(UUID effectId) {
         effects.values().removeIf(element -> {
-            val effect = element.getEffects().stream()
-                    .filter(e -> e.getId().equals(effectId))
-                    .findFirst()
-                    .orElse(null);
-            if (effect == null) return false;
+            val hasEffect = element.getEffects().stream()
+                    .anyMatch(e -> e.getId().equals(effectId));
+            if (!hasEffect) return false;
 
             element.removeEffect(effectId);
             if (element.getEffects().isEmpty()) {

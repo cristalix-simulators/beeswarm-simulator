@@ -1,5 +1,7 @@
 package dev.matswuuu.beeswarm;
 
+import java.lang.String;
+
 public final class I18N {
     public static final String BEESWARM_UTIL_YES_LOWER_CASE = "beeswarm.util.yes-lower-case";
 
@@ -736,6 +738,8 @@ public final class I18N {
     public static final String BEESWARM_USER_STATS_DURATION = "beeswarm.user.stats.duration";
 
     public static final String BEESWARM_USER_STATS_FIELD_POLLEN = "beeswarm.user.stats.field-pollen";
+
+    public static final String BEESWARM_USER_STATS_SOUL_COUNT = "beeswarm.user.stats.soul_count";
 
     public static final String BEESWARM_STAT_VALUE = "beeswarm.stat.value";
 
@@ -2916,6 +2920,16 @@ public final class I18N {
     public static final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED_CONFIRMATION_2X = "beeswarm.element.screen.blender.crafting.speed-confirmation.2x";
 
     public static final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED_CONFIRMATION_5X = "beeswarm.element.screen.blender.crafting.speed-confirmation.5x";
+
+    public static final String BEESWARM_DAILY_QUEST_XP_TOTAL = "beeswarm.daily-quest.xp-total";
+
+    public static final String BEESWARM_DAILY_QUEST_REQUIREMENT = "beeswarm.daily-quest.requirement";
+
+    public static final String BEESWARM_DAILY_QUEST_COMPLETED_REQUIREMENT = "beeswarm.daily-quest.completed-requirement";
+
+    public static final String BEESWARM_DAILY_QUEST_PROGRESS = "beeswarm.daily-quest.progress";
+
+    public static final String BEESWARM_DAILY_QUEST_REWARD = "beeswarm.daily-quest.reward";
 
     public static final String BEESWARM_ELEMENT_SCREEN_GLOSSARY_ORANGE_MARK_TOOLTIP = "beeswarm.element.screen.glossary.orange_mark.tooltip";
 

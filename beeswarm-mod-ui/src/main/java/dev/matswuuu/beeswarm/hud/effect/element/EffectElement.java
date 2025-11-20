@@ -110,7 +110,7 @@ public class EffectElement extends CarvedRectangle {
         });
     }
 
-    private void update() {
+    public void update() {
         val imminentEffect = getImminentEffect();
         if (imminentEffect == null) return; // If last container was removed3
 

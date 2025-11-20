@@ -43,7 +43,12 @@ public class EffectService {
 
     @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void updateGlobalEffects() {
-        globalEffects.entrySet().removeIf(e -> e.getValue().isEnded());
+        var effects = globalEffects.values().stream()
+                .filter(EffectContainer::isEnded)
+                .collect(Collectors.toSet());
+        for (var effect : effects) {
+            removeGlobalEffect(effect.getEffectId());
+        }
     }
 
     @GenericEventHandler

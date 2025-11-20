@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.data.effect.FieldEffect;
 import dev.matswuuu.beeswarm.data.effect.container.EffectContainer;
 import dev.matswuuu.beeswarm.data.effect.container.FieldEffectContainer;
 import dev.matswuuu.beeswarm.data.effect.container.StackableEffectContainer;
+import dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.MorphingBearEffectContainer;
 import org.springframework.boot.jackson.JsonMixin;
 
 
@@ -16,7 +17,8 @@ import org.springframework.boot.jackson.JsonMixin;
 )
 @JsonSubTypes({
         @JsonSubTypes.Type(value = StackableEffectContainer.class, name = "stackable"),
-        @JsonSubTypes.Type(value = FieldEffectContainer.class, name = "field")
+        @JsonSubTypes.Type(value = FieldEffectContainer.class, name = "field"),
+        @JsonSubTypes.Type(value = MorphingBearEffectContainer.class, name = "stackable")
 })
 @JsonMixin(EffectContainer.class)
 public class EffectContainerMixin {
