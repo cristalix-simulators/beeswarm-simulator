@@ -1,7 +1,3 @@
-spring:
-  config:
-    activate:
-      on-profile: "dev,test,prod"
 beeswarm:
   battle-pass:
     endDate: "2025-08-31"

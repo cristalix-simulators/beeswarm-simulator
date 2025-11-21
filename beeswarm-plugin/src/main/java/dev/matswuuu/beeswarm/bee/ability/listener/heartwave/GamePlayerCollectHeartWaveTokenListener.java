@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.hive.bee.ability.heartwave.HeartWaveAbility;
 import dev.matswuuu.beeswarm.service.bee.ability.heartwave.HeartWaveService;
 import dev.matswuuu.beeswarm.user.PollenManager;
+import dev.matswuuu.beeswarm.user.PollenSource;
 import dev.matswuuu.beeswarm.util.V3;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
@@ -48,7 +49,7 @@ public class GamePlayerCollectHeartWaveTokenListener {
                     Set.of(gamePlayer.getSubscriptions().containsKey("double_pollen") ? 2D : 1D),
                     patches
             );
-            pollenManager.collectPollen(gamePlayer, location, collected);
+            pollenManager.collectPollen(gamePlayer, location, PollenSource.BEE_ABILITY, collected);
 
             for (var bee : bees) {
                 if (bee == null) continue;

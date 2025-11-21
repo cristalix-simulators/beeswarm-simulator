@@ -2,8 +2,8 @@ hive:
   bee:
     abilities:
       triangulate:
-        class: dev.matswuuu.beeswarm.hive.bee.ability.triangulate.TriangulateAbility
-        name: triangulate
+        class: dev.matswuuu.beeswarm.hive.bee.ability.triangulate.TriangulationAbility
+        name: triangulation
         type: POLLEN
         duration: 3
         pollen: 10

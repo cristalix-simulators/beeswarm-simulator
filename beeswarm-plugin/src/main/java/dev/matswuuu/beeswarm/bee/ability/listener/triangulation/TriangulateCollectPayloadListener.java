@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.bee.ability.listener.triangulate;
+package dev.matswuuu.beeswarm.bee.ability.listener.triangulation;
 
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.payload.bee.ability.triangulate.TriangulateCollectPayload;
@@ -18,7 +18,7 @@ import org.springframework.stereotype.Component;
 public class TriangulateCollectPayloadListener
         implements PayloadListener<TriangulateCollectPayload> {
 
-    TriangulateManager triangulateManager;
+    TriangulationManager triangulationManager;
 
     @Override
     public Class<? extends MessageDeserializer> getDeserializerClass() {
@@ -34,11 +34,11 @@ public class TriangulateCollectPayloadListener
     public void onMessage(Player player, TriangulateCollectPayload payload) {
         var gamePlayer = GamePlayerUtil.getGamePlayer(player);
         var beeIndex = payload.getBeeIndex();
-        var data = triangulateManager.getTriangleData(gamePlayer.getId(), beeIndex);
+        var data = triangulationManager.getTriangleData(gamePlayer.getId(), beeIndex);
         if (data == null) return;
 
         var beePos = payload.getBeePos();
-        triangulateManager.collect(gamePlayer, data, beeIndex, beePos);
+        triangulationManager.collect(gamePlayer, data, beeIndex, beePos);
     }
 
 }

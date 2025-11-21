@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.passive.listener;
 
 import dev.matswuuu.beeswarm.data.passive.PassiveAbility;
 import dev.matswuuu.beeswarm.user.PollenManager;
+import dev.matswuuu.beeswarm.user.PollenSource;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import lombok.AccessLevel;
@@ -26,7 +27,7 @@ public class PlayerMoveGatheringWalkEventListener
 
         var block = gamePlayer.getCurrentBlock();
         if (block != null) {
-            pollenManager.collectPollen(gamePlayer, block, block.getValue() + 1);
+            pollenManager.collectPollen(gamePlayer, block, PollenSource.PASSIVE_ABILITY, block.getValue() + 1);
         }
     }
 

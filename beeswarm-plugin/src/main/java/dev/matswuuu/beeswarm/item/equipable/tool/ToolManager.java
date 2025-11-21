@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.event.tool.ToolDigEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.user.PollenManager;
+import dev.matswuuu.beeswarm.user.PollenSource;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
@@ -46,7 +47,7 @@ public class ToolManager {
                     Set.of(),
                     pollen
             );
-            pollenManager.collectPollen(gamePlayer, flowerBlock, collected);
+            pollenManager.collectPollen(gamePlayer, flowerBlock, PollenSource.BEE_ABILITY, collected);
         }
     }
 

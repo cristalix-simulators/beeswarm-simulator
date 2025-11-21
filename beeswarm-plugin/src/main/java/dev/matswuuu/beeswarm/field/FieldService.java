@@ -102,6 +102,13 @@ public class FieldService {
         return getFlowerBlock(block.getLocation());
     }
 
+    public Set<FlowerBlock> getFlowerBlocks(Collection<Block> blocks) {
+        return blocks.stream()
+                .map(this::getFlowerBlock)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+    }
+
     public Collection<Field> getFields() {
         return fields.values();
     }

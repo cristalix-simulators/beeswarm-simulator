@@ -11,7 +11,7 @@ import lombok.extern.jackson.Jacksonized;
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class TriangulateAbility extends AbstractAbility {
+public class TriangulationAbility extends AbstractAbility {
 
     int pollen;
     int pollenPerLevel;

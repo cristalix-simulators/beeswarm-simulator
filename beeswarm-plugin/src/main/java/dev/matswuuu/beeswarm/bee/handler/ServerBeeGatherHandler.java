@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeGatherHandler;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.user.PollenManager;
+import dev.matswuuu.beeswarm.user.PollenSource;
 import dev.matswuuu.beeswarm.util.V3;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
@@ -56,7 +57,7 @@ public class ServerBeeGatherHandler extends BeeGatherHandler {
                 Set.of(gamePlayer.getSubscriptions().containsKey("double_pollen") ? 2D : 1D),
                 bee.getGatherAmount()
         );
-        pollenManager.collectPollen(gamePlayer, flowerBlock, collected);
+        pollenManager.collectPollen(gamePlayer, flowerBlock, PollenSource.BEE, collected);
     }
 
 }

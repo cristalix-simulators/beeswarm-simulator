@@ -529,7 +529,7 @@ beeswarm:
           inspire:
             gifted: true
             probability: 0.5
-          triangulate:
+          triangulation:
             probability: 1
         color: COLORLESS
         damage: 5

@@ -8,6 +8,7 @@ import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb;
 import dev.matswuuu.beeswarm.perk.Perk;
+import dev.matswuuu.beeswarm.user.Calculation;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
@@ -18,9 +19,10 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -36,27 +38,35 @@ public class GamePlayerCollectBombTokenListener {
         if (mid == null) return;
 
         var gamePlayer = event.getGamePlayer();
+        var bee = event.getBee();
         var token = event.getToken();
         var bombColor = token.getColor();
         var radius = (int) Math.sqrt(token.getPollenBlocks()) / 2;
         var value = token.getPollenAmount() * gamePlayer.getBees().getAverageLevel();
+
         var blocks = BlockUtils.getVolume(mid, radius);
-
-        for (var location : blocks) {
-            var flowerBlock = fieldService.getFlowerBlock(location);
-            if (flowerBlock == null) continue;
-            if (bombColor != Field.FlowerColor.ANY && bombColor != flowerBlock.getColor()) continue;
-
-            var collected = CalculationUtil.calculate(
-                    gamePlayer,
-                    Map.of(),
-                    Set.of(StatName.BEE_POLLEN, StatName.BOMB_POLLEN),
-                    Set.of(gamePlayer.getSubscriptions().containsKey(Perk.DOUBLE_POLLEN) ? 2D : 1D),
-                    value
-            );
-            pollenManager.collectPollen(gamePlayer, flowerBlock, collected,
-                    List.of(StatName.INSTANT_BOMB_CONVERSION));
-        }
+        var flowerBlocks = blocks.stream()
+                .map(fieldService::getFlowerBlock)
+                .filter(Objects::nonNull)
+                .filter(flowerBlock -> bombColor == Field.FlowerColor.ANY || bombColor == flowerBlock.getColor())
+                .collect(Collectors.toSet());
+        var calculation = new Calculation();
+        calculation.setFunction(_ -> CalculationUtil.calculate(
+                gamePlayer,
+                Map.of(),
+                Set.of(StatName.BEE_POLLEN, StatName.BOMB_POLLEN),
+                Set.of(gamePlayer.hasPerk(Perk.DOUBLE_POLLEN) ? 2D : 1D),
+                value
+        ));
+        calculation.setInstantStats(StatName.INSTANT_BOMB_CONVERSION);
+        calculation.setFlowerDecrease(Integer.MAX_VALUE);
+        pollenManager.collectPollen(
+                gamePlayer,
+                flowerBlocks,
+                calculation,
+                bee,
+                token
+        );
 
         new EffectStartEvent<>(gamePlayer, token).callEvent();
 

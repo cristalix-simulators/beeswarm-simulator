@@ -34,12 +34,16 @@ public class MessageUtil {
         }
     }
 
+    public void sendSystem(Player player, String text) {
+        sendSystem(player, new TranslatableComponent(text));
+    }
+
     public void sendMessage(User user, Color color, boolean bypass, String message, Object... args) {
         var playerId = user.getId();
         var current = System.currentTimeMillis();
 
         var i18n = I18n.of(message, args);
-        sendSystem(user.getPlayer(), new TranslatableComponent(i18n));
+        sendSystem(user.getPlayer(), i18n);
 
         if (!bypass) {
             if (current < cooldown.getOrDefault(playerId, 0L)) return;

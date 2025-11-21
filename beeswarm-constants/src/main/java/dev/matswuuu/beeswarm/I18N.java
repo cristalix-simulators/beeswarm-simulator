@@ -363,6 +363,8 @@ public final class I18N {
 
     public static final String BEESWARM_NPC_BLACKSMITH_LOCALIZED_NAME = "beeswarm.npc.blacksmith.localized-name";
 
+    public static final String BEESWARM_NPC_GUILD_NPC_LOCALIZED_NAME = "beeswarm.npc.guild-npc.localized-name";
+
     public static final String BEESWARM_NPC_DONATE_NPC_LOCALIZED_NAME = "beeswarm.npc.donate-npc.localized-name";
 
     public static final String BEESWARM_NPC_BATTLE_PASS_NPC_LOCALIZED_NAME = "beeswarm.npc.battle-pass-npc.localized-name";
@@ -1629,9 +1631,9 @@ public final class I18N {
 
     public static final String BEESWARM_BEE_ABILITY_EASTER_BUNNY_GOLD = "beeswarm.bee.ability.easter-bunny.gold";
 
-    public static final String BEESWARM_BEE_ABILITY_TRIANGULATE_LOCALIZED_NAME = "beeswarm.bee.ability.triangulate.localized-name";
+    public static final String BEESWARM_BEE_ABILITY_TRIANGULATION_LOCALIZED_NAME = "beeswarm.bee.ability.triangulation.localized-name";
 
-    public static final String BEESWARM_BEE_ABILITY_TRIANGULATE_DESCRIPTION = "beeswarm.bee.ability.triangulate.description";
+    public static final String BEESWARM_BEE_ABILITY_TRIANGULATION_DESCRIPTION = "beeswarm.bee.ability.triangulation.description";
 
     public static final String BEESWARM_BEE_ABILITY_WATER_LOCALIZED_NAME = "beeswarm.bee.ability.water.localized-name";
 
@@ -1716,6 +1718,10 @@ public final class I18N {
     public static final String BEESWARM_VIP_VALID_UNTIL = "beeswarm.vip.valid-until";
 
     public static final String BEESWARM_VIP_AVAILABLE = "beeswarm.vip.available";
+
+    public static final String BEESWARM_VIP_POLLEN_TOOL = "beeswarm.vip.pollen.tool";
+
+    public static final String BEESWARM_VIP_POLLEN_ABILITY = "beeswarm.vip.pollen.ability";
 
     public static final String BEESWARM_VIP_COMMAND_ONLY_VIP = "beeswarm.vip.command.only-vip";
 
@@ -2920,6 +2926,8 @@ public final class I18N {
     public static final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED_CONFIRMATION_2X = "beeswarm.element.screen.blender.crafting.speed-confirmation.2x";
 
     public static final String BEESWARM_ELEMENT_SCREEN_BLENDER_CRAFTING_SPEED_CONFIRMATION_5X = "beeswarm.element.screen.blender.crafting.speed-confirmation.5x";
+
+    public static final String BEESWARM_DAILY_QUEST_TITLE = "beeswarm.daily-quest.title";
 
     public static final String BEESWARM_DAILY_QUEST_XP_TOTAL = "beeswarm.daily-quest.xp-total";
 

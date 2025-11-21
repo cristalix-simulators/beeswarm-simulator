@@ -194,6 +194,10 @@ public class User extends GamePlayer implements Cooldownable, GuidePlayer {
         return (T) passiveAbilities.get(passiveAbility);
     }
 
+    public boolean hasPerk(String perkName) {
+        return subscriptions.containsKey(perkName);
+    }
+
     public boolean isLimitReached(String key, int limit) {
         return limit != -1 && limitedItemsPurchased.getOrDefault(key, 0L) >= limit;
     }

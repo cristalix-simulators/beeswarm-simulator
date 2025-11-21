@@ -1,9 +1,8 @@
 {
   "beeswarm": {
     "queue": {
-      "title": "§6BeeSwarm",
-      "default-subtitle": "§aИщем свободные сервера!",
-      "restarting-subtitle": "§aПерезагрузка серверов "
+      "default-subtitle": "Ищем свободные сервера!",
+      "restarting-subtitle": "Перезагрузка серверов "
     }
   }
 }

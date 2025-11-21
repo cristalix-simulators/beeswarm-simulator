@@ -15,6 +15,8 @@ import org.jetbrains.annotations.NotNull;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import ru.cristalix.core.account.IAccountService;
+import ru.cristalix.core.permissions.IPermissionService;
 
 import java.time.Duration;
 import java.util.*;
@@ -34,6 +36,7 @@ public class BoosterService {
     Map<String, Booster> runningBoosters = new HashMap<>();
     KafkaTemplate<String, Object> kafkaTemplate;
     NotificationService notificationService;
+    IAccountService accountService;
 
     public static String humanReadableFormat(Duration duration) {
         return duration.toString()
@@ -114,8 +117,11 @@ public class BoosterService {
                     "instant-conversion-global-booster", "моментальной конвертации",
                     "luck-global-booster", "удачи"
             );
-            notificationService.sendNotification("Активирован бустер **%s** **%s%%** длительностью **%s**"
-                    .formatted(i18n.get(booster.getName()), (int) (booster.getValue() * 100), humanReadableFormat(duration)));
+
+            accountService.getNameByUuid(booster.getBuyer()).thenAccept(name -> {
+                notificationService.sendNotification("Активирован бустер **%s** от **%s** **x%s** длительностью **%s**"
+                        .formatted(i18n.get(booster.getName()), name, (int) (booster.getValue()), humanReadableFormat(duration)));
+            });
         }
 
         return "started";

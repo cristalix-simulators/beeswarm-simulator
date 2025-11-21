@@ -1,6 +1,8 @@
 package dev.matswuuu.beeswarm.user;
 
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.bee.data.Bee;
+import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.data.effect.container.FieldEffectContainer;
 import dev.matswuuu.beeswarm.event.user.pollen.PlayerCollectPollenEvent;
@@ -8,7 +10,10 @@ import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.field.flower.FlowerStateKey;
 import dev.matswuuu.beeswarm.field.flower.InfinitiveFlowerBlock;
+import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
+import dev.matswuuu.beeswarm.player.vip.VipService;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
+import dev.matswuuu.beeswarm.stat.data.StatMap;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.guide.GuideService;
@@ -21,9 +26,11 @@ import net.minecraft.server.v1_12_R1.MinecraftServer;
 import org.bukkit.Location;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 
 @Service
 @Slf4j
@@ -33,112 +40,164 @@ public class PollenManager {
 
     BeeSwarmGamePlayerService playerService;
     FieldService fieldService;
+    VipService vipService;
     GuideService guideService;
 
-    public void collectPollen(User user, Location location, double collected) {
+    private static float getStat(StatMap statMap, String statName, Calculation calculation) {
+        var stats = calculation.getStats();
+        return statMap.getValue(statName) + stats.getOrDefault(statName, 0F);
+    }
+
+    public void collectPollen(User user,
+                              Location location,
+                              PollenSource source,
+                              double collected) {
         var flowerBlock = fieldService.getFlowerBlock(location);
-        if (flowerBlock != null) collectPollen(user, flowerBlock, collected);
+        if (flowerBlock != null) {
+            collectPollen(user, flowerBlock, source, collected);
+        }
     }
 
-    public void collectPollen(User user, FlowerBlock flowerBlock, double collected) {
-        collectPollen(user, flowerBlock, collected, List.of());
+    public void collectPollen(User user,
+                              FlowerBlock flowerBlock,
+                              PollenSource source,
+                              double collected) {
+        collectPollen(user, flowerBlock, source, collected, List.of());
     }
 
-    public void collectPollen(User user, FlowerBlock flowerBlock, double collected, List<String> instantStats) {
-        if (!flowerBlock.hasFlower()) return;
+    public CollectedPollenData collectPollen(User gamePlayer,
+                                             FlowerBlock flowerBlock,
+                                             PollenSource source,
+                                             double collected,
+                                             Collection<String> instantStats) {
+        var calculation = new Calculation();
+        calculation.setFunction(_ -> collected);
+        calculation.setInstantStats(instantStats);
+        return collectPollen(gamePlayer, flowerBlock, source, calculation);
+    }
+
+    public CollectedPollenData collectPollen(User gamePlayer,
+                                             FlowerBlock flowerBlock,
+                                             PollenSource source,
+                                             Calculation calculation) {
+        if (!flowerBlock.hasFlower()) return new CollectedPollenData();
 
         var field = fieldService.getField(flowerBlock);
-        if (field == null) return;
+        if (field == null) return new CollectedPollenData();
 
-        if (user.getBees().getAmount() < field.getBeesRequired()) {
+        if (gamePlayer.getBees().getAmount() < field.getBeesRequired()) {
             log.warn("{}({}) collected pollen from unreachable field",
-                    user.getPlayer().getName(), user.getId());
-            return;
+                    gamePlayer.getPlayer().getName(), gamePlayer.getId());
+            return new CollectedPollenData();
         }
 
-        MinecraftServer.SERVER.postToMainThread(() -> {
-            var flowerColor = flowerBlock.getColor();
-            var statMap = user.getStatMap();
-            var colorPollen = "%s_POLLEN".formatted(flowerColor);
-            var fieldBoost = 1 + user.getEffects().entrySet(FieldEffectContainer.class).stream()
-                    .filter(c -> ((FieldEffectContainer) c.getValue()).getField().equals(field.getName()))
-                    .mapToDouble(c -> ((FieldEffectContainer) c.getValue()).getFieldBuffs().get(StatName.POLLEN).getValue())
-                    .sum();
+        var flowerColor = flowerBlock.getColor();
+        var statMap = gamePlayer.getStatMap();
+        var colorPollen = "%s_POLLEN".formatted(flowerColor);
+        var fieldBoost = 1 + gamePlayer.getEffects().entrySet(FieldEffectContainer.class).stream()
+                .filter(c -> ((FieldEffectContainer) c.getValue()).getField().equals(field.getName()))
+                .mapToDouble(c -> ((FieldEffectContainer) c.getValue()).getFieldBuffs().get(StatName.POLLEN).getValue())
+                .sum();
 
-            flowerBlock.decrease(1);
+        var pollen = CalculationUtil.calculate(
+                gamePlayer,
+                Map.of(),
+                Set.of(StatName.POLLEN, colorPollen),
+                Set.of(fieldBoost),
+                calculation.getFunction().apply(flowerBlock) + flowerBlock.getValue()
+        );
+        var beforeCrit = pollen;
+        pollen = CalculationUtil.crit(gamePlayer, pollen);
+        var crit = beforeCrit != pollen;
 
-            var pollen = CalculationUtil.calculate(
-                    user,
-                    Map.of(),
-                    Set.of(StatName.POLLEN, colorPollen),
-                    Set.of(fieldBoost),
-                    collected + flowerBlock.getValue()
-            );
-            var beforeCrit = pollen;
-            pollen = CalculationUtil.crit(user, pollen);
-            var crit = beforeCrit != pollen;
+        var userPollen = gamePlayer.getPollen();
+        var userCapacity = gamePlayer.getCapacity();
+        if (!(flowerBlock instanceof InfinitiveFlowerBlock) && userPollen + pollen > userCapacity) {
+            gamePlayer.setPollen(Math.max(userPollen, userCapacity));
+            return new CollectedPollenData();
+        }
 
-            var userPollen = user.getPollen();
-            var userCapacity = user.getCapacity();
-            if (!(flowerBlock instanceof InfinitiveFlowerBlock) && userPollen + pollen > userCapacity) {
-                user.setPollen(Math.max(userPollen, userCapacity));
-                return;
-            }
+        MinecraftServer.SERVER.postToMainThread(() -> flowerBlock.decrease(calculation.getFlowerDecrease()));
 
-            var event = new PlayerCollectPollenEvent(user, flowerBlock, field, pollen);
-            event.callEvent();
-            if (event.isCancelled()) return;
+        var event = new PlayerCollectPollenEvent(gamePlayer, flowerBlock, field, pollen);
+        event.callEvent();
+        if (event.isCancelled()) return new CollectedPollenData();
 
-            var honey = 0D;
-            if (flowerBlock.containsState(FlowerStateKey.GOO)) {
-                honey += pollen * statMap.getValue(StatName.GOO);
-            }
+        var honey = 0D;
+        if (flowerBlock.containsState(FlowerStateKey.GOO)) {
+            honey += pollen * getStat(statMap, StatName.GOO, calculation);
+        }
 
-            var notConvertedPollen = pollen;
-            var instantHoney = pollen * statMap.getValue(StatName.INSTANT_CONVERSION);
+        var notConvertedPollen = pollen;
+        var instantHoney = pollen * getStat(statMap, StatName.INSTANT_CONVERSION, calculation);
+        honey += instantHoney;
+        pollen -= instantHoney;
+
+        var instantColorPollen = "INSTANT_%s_POLLEN".formatted(flowerColor);
+        instantHoney = pollen * getStat(statMap, instantColorPollen, calculation);
+        honey += instantHoney;
+        pollen -= instantHoney;
+
+        for (var instantStat : calculation.getInstantStats()) {
+            instantHoney = pollen * getStat(statMap, instantStat, calculation);
             honey += instantHoney;
             pollen -= instantHoney;
+        }
 
-            var instantColorPollen = "INSTANT_%s_POLLEN".formatted(flowerColor);
-            instantHoney = pollen * statMap.getValue(instantColorPollen);
+        if (flowerBlock.containsState(FlowerStateKey.GOO)) {
+            instantHoney = pollen * getStat(statMap, StatName.GOO_CONVERSION, calculation);
             honey += instantHoney;
             pollen -= instantHoney;
+        }
 
-            for (var instantStat : instantStats) {
-                instantHoney = pollen * statMap.getValue(instantStat);
-                honey += instantHoney;
-                pollen -= instantHoney;
-            }
+        honey *= getStat(statMap, StatName.HONEY_PER_POLLEN, calculation);
 
-            if (flowerBlock.containsState(FlowerStateKey.GOO)) {
-                instantHoney = pollen * statMap.getValue(StatName.GOO_CONVERSION);
-                honey += instantHoney;
-                pollen -= instantHoney;
-            }
+        if (pollen >= 1 && !(flowerBlock instanceof InfinitiveFlowerBlock)) {
+            playerService.addPollen(gamePlayer, pollen);
+        }
 
-            honey *= statMap.getValue(StatName.HONEY_PER_POLLEN);
+        if (honey >= 1) {
+            playerService.addHoney(gamePlayer, honey);
+        }
 
-            if (pollen >= 1 && !(flowerBlock instanceof InfinitiveFlowerBlock)) {
-                playerService.addPollen(user, pollen);
-            }
+        ModTransferManager.get().sendBulk(MessageChannel.SEND_CURSOR_MESSAGE, gamePlayer,
+                (int) pollen,
+                (int) honey
+        );
+        ModTransferManager.get().sendBulk(MessageChannel.COLLECT_POLLEN_FLOWER_BLOCK, gamePlayer,
+                flowerBlock.getLocation().toVector(),
+                flowerColor.name(),
+                notConvertedPollen,
+                crit
+        );
 
-            if (honey >= 1) {
-                playerService.addHoney(user, honey);
-            }
+        guideService.completeRequirement(gamePlayer, "collect-pollen", (int) notConvertedPollen);
+        return new CollectedPollenData(pollen, honey, source);
+    }
 
-            ModTransferManager.get().sendBulk(MessageChannel.SEND_CURSOR_MESSAGE, user,
-                    (int) pollen,
-                    (int) honey
+    public void collectPollen(User gamePlayer,
+                              Collection<FlowerBlock> flowerBlocks,
+                              Calculation calculation,
+                              Bee bee,
+                              AbstractAbility ability) {
+        var honey = 0D;
+        var pollen = 0D;
+
+        for (var flowerBlock : flowerBlocks) {
+            var data = collectPollen(
+                    gamePlayer,
+                    flowerBlock,
+                    PollenSource.BEE_ABILITY,
+                    calculation
             );
-            ModTransferManager.get().sendBulk(MessageChannel.COLLECT_POLLEN_FLOWER_BLOCK, user,
-                    flowerBlock.getLocation().toVector(),
-                    flowerColor.name(),
-                    notConvertedPollen,
-                    crit
-            );
+            honey += data.honey();
+            pollen += data.pollen();
+        }
 
-            guideService.completeRequirement(user, "collect-pollen", (int) notConvertedPollen);
-        });
+        var data = new CollectedPollenData(honey, pollen, PollenSource.BEE_ABILITY);
+        data.setMetadata(CollectedPollenData.MetadataKey.BEE, bee);
+        data.setMetadata(CollectedPollenData.MetadataKey.BEE_ABILITY, ability);
+        vipService.sendCollectedInfo(gamePlayer, data);
     }
 
 }

@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.bee.ability.listener.triangulate;
+package dev.matswuuu.beeswarm.bee.ability.listener.triangulation;
 
 import com.google.common.collect.HashBasedTable;
 import com.google.common.collect.Table;
@@ -7,8 +7,10 @@ import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.entity.token.TokenService;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.hive.bee.ability.triangulate.TriangulateAbility;
+import dev.matswuuu.beeswarm.hive.bee.ability.triangulate.TriangulationAbility;
 import dev.matswuuu.beeswarm.payload.bee.ability.triangulate.TriangulateActivatePayload;
+import dev.matswuuu.beeswarm.perk.Perk;
+import dev.matswuuu.beeswarm.user.Calculation;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.util.V3;
@@ -33,10 +35,10 @@ import java.util.concurrent.TimeUnit;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class TriangulateManagerImpl
-        implements TriangulateManager, BukkitEventListener<UserCollectTokenEvent<TriangulateAbility>> {
+public class TriangulationManagerImpl
+        implements TriangulationManager, BukkitEventListener<UserCollectTokenEvent<TriangulationAbility>> {
 
-    Table<UUID, Integer, TriangleData> activeTable = HashBasedTable.create();
+    Table<UUID, Integer, TriangulationData> activeTable = HashBasedTable.create();
     FieldService fieldService;
     PollenManager pollenManager;
     TokenService tokenService;
@@ -107,7 +109,7 @@ public class TriangulateManagerImpl
     }
 
     @Override
-    public void onEvent(UserCollectTokenEvent<TriangulateAbility> event) {
+    public void onEvent(UserCollectTokenEvent<TriangulationAbility> event) {
         var gamePlayer = event.getGamePlayer();
         var token = event.getToken();
         var tokenLocation = token.getLocation();
@@ -117,9 +119,9 @@ public class TriangulateManagerImpl
         var beeIndex = gamePlayer.getBees().indexOf(bee);
 
         var removeTime = System.currentTimeMillis() + token.getDuration0().toMillis();
-        var pollenPerBlock = token.getPollen() + bee.getLevel() * token.getPollenPerLevel();
+        var pollenPerBlock = (token.getPollen() + bee.getLevel() * token.getPollenPerLevel())  * gamePlayer.getBees().getAverageLevel();
 
-        var triangleData = new TriangleData(tokenLocation, removeTime, pollenPerBlock);
+        var triangleData = new TriangulationData(tokenLocation, token, removeTime, (int) pollenPerBlock);
         activeTable.put(gamePlayer.getId(), beeIndex, triangleData);
 
         var payload = new TriangulateActivatePayload(beeIndex, tokenPos, token.getDuration());
@@ -128,37 +130,40 @@ public class TriangulateManagerImpl
     }
 
     @Override
-    public TriangleData getTriangleData(UUID playerId, int beeIndex) {
+    public TriangulationData getTriangleData(UUID playerId, int beeIndex) {
         return activeTable.get(playerId, beeIndex);
     }
 
     @Override
-    public void collect(User gamePlayer, TriangleData triangleData,
-                        int beeIndex, V3 beePos) {
+    public void collect(User gamePlayer,
+                        TriangulationData triangulationData,
+                        int beeIndex,
+                        V3 beePos) {
+        var bee = gamePlayer.getBees().get(beeIndex);
         activeTable.remove(gamePlayer.getId(), beeIndex);
 
-        var loc1 = triangleData.tokenLoc();
+        var loc1 = triangulationData.tokenLoc();
         var loc2 = gamePlayer.getPlayer().getLocation();
         loc2.setY(loc2.getY());
         var loc3 = new Location(loc1.getWorld(), beePos.getX(), loc1.getY(), beePos.getZ());
 
         var blocks = WorldUtil.getTriangleBlocks(loc1, loc2, loc3);
-        var pollen = triangleData.pollenPerBlock() * gamePlayer.getBees().getAverageLevel();;
-        for (var block : blocks) {
-            var flowerBlock = fieldService.getFlowerBlock(block);
-            if (flowerBlock == null) continue;
-
-            var collected = CalculationUtil.calculate(
-                    gamePlayer,
-                    Map.of(),
-                    Set.of(StatName.BEE_POLLEN, StatName.BOMB_POLLEN),
-                    Set.of(gamePlayer.getSubscriptions().containsKey("double_pollen") ? 2D : 1D),
-                    pollen
-            );
-            pollenManager.collectPollen(gamePlayer, flowerBlock, collected,
-                    List.of(StatName.INSTANT_BOMB_CONVERSION));
-            flowerBlock.decrease(Integer.MAX_VALUE);
-        }
+        var calculation = new Calculation();
+        calculation.setFunction(_ -> CalculationUtil.calculate(
+                gamePlayer,
+                Map.of(),
+                Set.of(StatName.BEE_POLLEN, StatName.BOMB_POLLEN),
+                Set.of(gamePlayer.hasPerk(Perk.DOUBLE_POLLEN) ? 2D : 1D),
+                triangulationData.pollenPerBlock()
+        ));
+        calculation.setInstantStats(StatName.INSTANT_BOMB_CONVERSION);
+        pollenManager.collectPollen(
+                gamePlayer,
+                fieldService.getFlowerBlocks(blocks),
+                calculation,
+                bee,
+                triangulationData.ability()
+        );
 
         var vec1 = loc1.toVector();
         var vec2 = loc2.toVector();

@@ -42,7 +42,7 @@ import java.util.stream.Collectors;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BeeGlossaryPage extends AbstractGlossaryPage {
 
-    private static final Set<Rarity> RARITIES = EnumSet.of(
+    private static final List<Rarity> RARITIES = Arrays.asList(
             Rarity.COMMON,
             Rarity.RARE,
             Rarity.EPIC,
@@ -87,7 +87,7 @@ public class BeeGlossaryPage extends AbstractGlossaryPage {
 
         rarityDropList.registerEvent(DropDownListSelectEvent.class, event -> {
             val index = event.getIndex();
-            selectedRarity = index == 0 ? null : Rarity.values()[index - 1];
+            selectedRarity = index == 0 ? null : RARITIES.get(index - 1);
 
             for (val child : beeScroll.getChildren()) {
                 val beeData = beeTypeMap.get(child.getId());

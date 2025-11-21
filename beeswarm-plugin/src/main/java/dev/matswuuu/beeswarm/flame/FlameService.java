@@ -9,6 +9,7 @@ import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.flame.configuration.FlameConfiguration;
 import dev.matswuuu.beeswarm.flame.payload.SpawnFlamesPayload;
 import dev.matswuuu.beeswarm.user.PollenManager;
+import dev.matswuuu.beeswarm.user.PollenSource;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
@@ -59,7 +60,7 @@ public class FlameService {
                     Set.of(flame.multiplier()),
                     pollen
             );
-            pollenManager.collectPollen(gamePlayer, flowerBlock, collected, List.of(StatName.INSTANT_FLAME_CONVERSION));
+            pollenManager.collectPollen(gamePlayer, flowerBlock, PollenSource.PASSIVE_ABILITY, collected, List.of(StatName.INSTANT_FLAME_CONVERSION));
         }
     }
 

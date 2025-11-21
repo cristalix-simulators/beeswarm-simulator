@@ -8,6 +8,7 @@ import dev.matswuuu.beeswarm.field.flower.data.IceStateData;
 import dev.matswuuu.beeswarm.hive.bee.ability.ice.IceBlastAbility;
 import dev.matswuuu.beeswarm.perk.Perk;
 import dev.matswuuu.beeswarm.user.PollenManager;
+import dev.matswuuu.beeswarm.user.PollenSource;
 import dev.matswuuu.beeswarm.utils.CalculationUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.util.BlockUtils;
@@ -57,7 +58,7 @@ public class PlayerCollectIceBlastTokenListener {
                     Set.of(pollenMultiplier, gamePlayer.getSubscriptions().containsKey(Perk.DOUBLE_POLLEN) ? 2D : 1D),
                     value
             );
-            pollenManager.collectPollen(gamePlayer, flowerBlock, collected);
+            pollenManager.collectPollen(gamePlayer, flowerBlock, PollenSource.BEE_ABILITY, collected);
         }
     }
 
