@@ -18,10 +18,10 @@ public class RestartScheduledSocketListener
 
     RestartService restartService;
 
-    @Override
-    public String getNamespace() {
-        return BSS.NAMESPACE;
-    }
+//    @Override
+//    public String getNamespace() {
+//        return BSS.NAMESPACE;
+//    }
 
     @Override
     public void onReceived(RealmId realmId, RestartScheduledPackage packet) {

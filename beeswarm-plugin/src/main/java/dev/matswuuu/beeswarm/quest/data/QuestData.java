@@ -3,10 +3,7 @@ package dev.matswuuu.beeswarm.quest.data;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.data.reward.Reward;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.springframework.data.annotation.PersistenceCreator;
@@ -15,22 +12,25 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-@Setter
-@Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @PersistenceCreator)
+@Data
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class QuestData {
 
     String name;
     Collection<Reward> reward;
-    Map<dev.matswuuu.beeswarm.data.quest.QuestRequirement, Map<String, Double>> requirements;
-    Map<dev.matswuuu.beeswarm.data.quest.QuestRequirement, Map<String, Double>> completedRequirements;
+    Map<QuestRequirement, Map<String, Double>> requirements;
+    Map<QuestRequirement, Map<String, Double>> completedRequirements;
 
     @NonFinal
     QuestState state = QuestState.IN_PROGRESS;
 
-    @PersistenceCreator
-    public QuestData(String name, Collection<Reward> reward, Map<dev.matswuuu.beeswarm.data.quest.QuestRequirement, Map<String, Double>> requirements) {
+    public QuestData() {
+
+    }
+
+    public QuestData(String name,
+                     Collection<Reward> reward,
+                     Map<QuestRequirement, Map<String, Double>> requirements) {
         this.name = name;
         this.reward = reward;
         this.requirements = requirements;
@@ -74,7 +74,6 @@ public class QuestData {
                 !requirements.containsKey(requirement)) return;
 
         var completed = completedRequirements.computeIfAbsent(requirement, _ -> new HashMap<>());
-
         for (var key : requirements.get(requirement).keySet()) {
             if (map.containsKey(key)) {
                 var value = map.get(key) * progressMultiplier + completed.getOrDefault(key, 0D);

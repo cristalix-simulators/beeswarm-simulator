@@ -20,11 +20,6 @@ public class EffectEndEvent<T extends Stative> extends StativeUnequippedEvent<T>
 
     boolean cancelled;
 
-    @SuppressWarnings("unchecked")
-    public EffectEndEvent(User user, Effect effect) {
-        super(user, (T) effect.getContainer());
-    }
-
     public EffectEndEvent(User user, T effect) {
         super(user, effect);
     }

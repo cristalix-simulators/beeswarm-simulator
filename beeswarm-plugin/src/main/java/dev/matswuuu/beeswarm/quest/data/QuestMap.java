@@ -34,22 +34,11 @@ public class QuestMap {
                                    QuestRequirement requirement,
                                    Map<String, Double> map,
                                    float progressMultiplier) {
+
         var previousState = quest.getState();
         quest.complete(requirement, map, progressMultiplier);
         var currentState = quest.getState();
         return previousState != currentState && currentState == QuestState.COMPLETED ? quest : null;
-    }
-
-    /**
-     * @return Список квестов, которые завершились
-     */
-    public List<QuestData> completeQuests(QuestRequirement requirement,
-                                          Map<String, Double> map,
-                                          float progressMultiplier) {
-        return currentQuests.values().stream()
-                .map(questData -> completeQuest(questData, requirement, map, progressMultiplier))
-                .filter(Objects::nonNull)
-                .toList();
     }
 
 }

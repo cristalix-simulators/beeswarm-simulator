@@ -121,7 +121,7 @@ public class EffectService {
                 payload, JsonMessageSerializer.class);
 
         new EffectEndEvent<>(gamePlayer, effect).callEvent();
-        log.info("Remove effect {} for player {}", effect, gamePlayer.getId());
+        log.info("Remove effect {} for player {}", effect.getEffectId(), gamePlayer.getId());
     }
 
     public void addGlobalEffect(EffectContainer effectContainer) {

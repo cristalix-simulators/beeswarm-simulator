@@ -25,20 +25,20 @@ public class MarkLinkRenderer {
     Color color;
 
     public MarkLinkRenderer(List<MarkZone> marks) {
-        Enginex.registerEvent(EntitiesRenderPost.class, event -> {
-            if (marks.size() < 2) return;
-
-            val positions = new ArrayList<V3>();
-            for (val mark : marks) {
-                positions.add(mark.getPos().add(new V3(0, 3.05, 0)));
-            }
-
-            try {
-                renderLinePath(sortByNearest(positions), 4, color);
-            } catch (Exception ignore) {
-
-            }
-        });
+//        Enginex.registerEvent(EntitiesRenderPost.class, event -> {
+//            if (marks.size() < 2) return;
+//
+//            val positions = new ArrayList<V3>();
+//            for (val mark : marks) {
+//                positions.add(mark.getPos().add(new V3(0, 3.05, 0)));
+//            }
+//
+//            try {
+//                renderLinePath(sortByNearest(positions), 4, color);
+//            } catch (Exception ignore) {
+//
+//            }
+//        });
     }
 
     private List<V3> sortByNearest(List<V3> zones) {

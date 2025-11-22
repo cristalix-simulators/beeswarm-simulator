@@ -18,7 +18,7 @@ public class StatUtil {
         playerStat.sum(stat.getValue() * m);
 
         var multiplier = stat.getMultiplier();
-        if (multiplier > 0) {
+        if (multiplier * m > 0) {
             playerStat.addMultiplier(multiplier);
         } else {
             playerStat.removeMultiplier(multiplier);

@@ -55,13 +55,13 @@ item:
           range: "GLOBAL"
           duration: "pt1h"
           buff: "INSTANT_CONVERSION"
-          value: 1.05
+          value: 1.25
         - type: donate-booster
           name: "instant-conversion-local-booster"
           range: "LOCAL"
           duration: "pt1h"
           buff: "INSTANT_CONVERSION"
-          value: 1.025
+          value: 1.15
         - type: donate-booster
           name: "quest-progress-global-booster"
           range: "GLOBAL"

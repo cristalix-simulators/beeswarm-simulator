@@ -29,7 +29,7 @@ public class EffectContainer implements Stative, TypableObject {
     double duration;
     boolean isRestoringDuration;
     boolean shouldBeSaved;
-    boolean tickable;
+    boolean tickable = true;
 
     @NonFinal
     long start;
@@ -46,7 +46,7 @@ public class EffectContainer implements Stative, TypableObject {
         return TYPE_MAP.entrySet().stream()
                 .filter(e -> e.getValue().equals(effectClass))
                 .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException(String.format("No item for %s", effectClass)))
+                .orElseThrow(() -> new IllegalArgumentException(String.format("No effect for %s", effectClass)))
                 .getKey();
     }
 

@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.bearmorph;
 
 import dev.matswuuu.beeswarm.data.effect.container.EffectContainer;
+import dev.matswuuu.beeswarm.data.effect.container.StackableEffectContainer;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractBoostAbility;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -18,7 +19,7 @@ public class BearMorphAbility extends AbstractBoostAbility {
 
     @Override
     public EffectContainer getContainer() {
-        var container = new MorphingBearEffectContainer()
+        var container = new StackableEffectContainer()
                 .setMaxAmount(getMaxAmount())
                 .setEffectId(getEffectId())
                 .setTexture(getTexture())

@@ -62,6 +62,7 @@ public class EffectElement extends CarvedRectangle {
         return effects.stream()
                 .sorted(Comparator.comparingLong(EffectContainer::getEnd))
                 .map(effect -> TextUtil.getLocalizedText(effect.getLocalizedName()))
+                .distinct()
                 .collect(Collectors.joining(",\n"));
     }
 

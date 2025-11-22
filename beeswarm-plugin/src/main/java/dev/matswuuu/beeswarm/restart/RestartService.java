@@ -90,7 +90,8 @@ public class RestartService {
     public void scheduleRestart(String reason, Duration time) {
         reason = reason == null || reason.isEmpty() ? "*" : reason;
         scheduledRestart = new RestartScheduledPackage(reason, System.currentTimeMillis() + time.toMillis());
-        socketClient.write(BSS.NAMESPACE, scheduledRestart);
+//        socketClient.write(BSS.NAMESPACE, scheduledRestart);
+        socketClient.write(scheduledRestart);
     }
 
     public long getUntilRestart() {

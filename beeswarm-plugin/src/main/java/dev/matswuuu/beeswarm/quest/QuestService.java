@@ -175,7 +175,7 @@ public class QuestService {
                 I18NPattern.QUEST_GENITIVE_PATTERN.formatted(completedQuest.getName())
         );
 
-        if (gamePlayer.getSubscriptions().containsKey(Perk.AUTO_QUEST)) {
+        if (gamePlayer.hasPerk(Perk.AUTO_QUEST)) {
             finishQuest(gamePlayer, completedQuest.getName());
             MessageUtil.sendMessage(
                     gamePlayer,
@@ -201,16 +201,10 @@ public class QuestService {
     public void completeQuests(User gamePlayer,
                                QuestRequirement requirement,
                                Map<String, Double> map) {
-        var progressMultiplier = gamePlayer.getStatMap().get(StatName.QUEST_PROGRESS).getValue();
-        var completedQuests = gamePlayer.getQuests().completeQuests(requirement, map, progressMultiplier);
-        for (var quest : completedQuests) {
+        var quests = gamePlayer.getQuests().getCurrentQuests().values();
+        for (var quest : quests) {
             completeQuest(gamePlayer, quest, requirement, map);
-//            if (gamePlayer.getGuideState().getIndex() == 6) {
-//                guideService.progress(gamePlayer, 0, 1);
-//            }
         }
-
-
     }
 
 }

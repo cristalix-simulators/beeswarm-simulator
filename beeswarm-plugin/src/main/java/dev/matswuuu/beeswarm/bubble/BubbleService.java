@@ -24,6 +24,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
 @Service
@@ -31,7 +32,7 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor(access = AccessLevel.PACKAGE)
 public class BubbleService {
 
-    Set<Bubble> bubbles = new HashSet<>();
+    Set<Bubble> bubbles = ConcurrentHashMap.newKeySet();
     FieldService fieldService;
     PollenManager pollenManager;
     MessageService messageService;

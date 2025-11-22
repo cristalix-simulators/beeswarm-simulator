@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.data.effect.container.StackableEffectContainer;
+import dev.matswuuu.beeswarm.effect.EffectService;
 import dev.matswuuu.beeswarm.event.effect.EffectStartEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.flame.configuration.FlameConfiguration;
@@ -26,6 +27,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
 @Service
@@ -33,10 +35,11 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 public class FlameService {
 
-    Set<Flame> flames = new HashSet<>();
+    Set<Flame> flames = ConcurrentHashMap.newKeySet();
     FieldService fieldService;
     PollenManager pollenManager;
     MessageService messageService;
+    EffectService effectService;
     FlameConfiguration flameConfiguration;
 
     @Setter
@@ -79,9 +82,10 @@ public class FlameService {
                 .setBuffs(flameHeatProperties.getBuffs())
                 .setDuration(flameHeatProperties.getDuration().toMillis())
                 .setRestoringDuration(false)
-                .setShouldBeSaved(false);
+                .setShouldBeSaved(false)
+                .setTickable(true);
         effect.resetTime();
-        new EffectStartEvent<>(gamePlayer, effect).callEvent();
+        effectService.startEffect(gamePlayer, effect);
     }
 
     @BukkitSync

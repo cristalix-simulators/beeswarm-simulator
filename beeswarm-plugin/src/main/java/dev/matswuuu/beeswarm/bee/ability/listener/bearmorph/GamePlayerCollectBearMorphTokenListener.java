@@ -1,10 +1,10 @@
 package dev.matswuuu.beeswarm.bee.ability.listener.bearmorph;
 
+import dev.matswuuu.beeswarm.data.effect.container.StackableEffectContainer;
 import dev.matswuuu.beeswarm.event.effect.EffectEndEvent;
 import dev.matswuuu.beeswarm.event.effect.EffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility;
-import dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.MorphingBearEffectContainer;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
@@ -30,7 +30,8 @@ public class GamePlayerCollectBearMorphTokenListener {
     }
 
     @GenericEventHandler
-    public void onUserEffectEnd(EffectEndEvent<MorphingBearEffectContainer> event) {
+    public void onUserEffectEnd(EffectEndEvent<StackableEffectContainer> event) {
+        if (!event.getStative().getEffectId().contains("bear")) return;
         var player = event.getPlayer();
         gamePlayerService.setOriginalSkin(player);
     }
