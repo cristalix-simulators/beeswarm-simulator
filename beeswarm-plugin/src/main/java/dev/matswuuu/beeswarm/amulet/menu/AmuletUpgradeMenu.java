@@ -39,6 +39,10 @@ public class AmuletUpgradeMenu {
         var nextLevel = amulet.getLevel();
         var list = amuletDefinition.getUpgradeItems();
         var baseItems = nextLevel >= list.size() ? list.getLast() : list.get(nextLevel);
+        // TODO: Remove later
+        if (nextLevel >= 250) {
+            return new HashMap<>();
+        }
         var multiplier = (double) nextLevel / amuletConfiguration.getUpgradeLevelPeriod() *
                 amuletConfiguration.getUpgradePriceMultiplier();
 
@@ -65,6 +69,7 @@ public class AmuletUpgradeMenu {
     public void update(User gamePlayer, Amulet amulet) {
         var amuletDefinition = amuletService.getAmuletDefinition(amulet.getName());
         var upgradeItems = getUpgradeItems(amuletDefinition, amulet);
+        if (upgradeItems.isEmpty()) return;
 
         var amulets = gamePlayer.getAmulets().values();
         var items = gamePlayer.getItems();
@@ -84,6 +89,7 @@ public class AmuletUpgradeMenu {
         var amuletLevel = amulet.getLevel();
         var amuletDefinition = amuletService.getAmuletDefinition(amuletName);
         var upgradeItems = getUpgradeItems(amuletDefinition, amulet);
+        if (upgradeItems.isEmpty()) return amulet;
         var gamePlayerItems = gamePlayer.getItems();
 
         for (var e : upgradeItems.entrySet()) {

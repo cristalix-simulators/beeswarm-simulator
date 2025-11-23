@@ -92,7 +92,8 @@ public class BoosterService {
         var totalBond = bees.stream().mapToLong(Bee::getBond).sum();
         var bond = (long) (totalBond * multiplier) / bees.size() + 100;
         for (var bee : bees) {
-            beeService.feedBee(gamePlayer, bee, bond);
+            var xp = beeService.getFeedXp(gamePlayer, bond);
+            beeService.feedBee(gamePlayer, bee, xp);
         }
         return bond;
     }
@@ -131,7 +132,7 @@ public class BoosterService {
 
     public CompletableFuture<String> stopBooster(String queueId) {
         var event = new BoosterStopEvent(queueId);
-        return kafkaTemplate.sendAndReceive(new ProducerRecord<>    (Topics.BOOSTER, event))
+        return kafkaTemplate.sendAndReceive(new ProducerRecord<>(Topics.BOOSTER, event))
                 .thenApply(response -> String.format(I18NPattern.BOOSTER_REPLY_PATTERN, response.value()));
     }
 

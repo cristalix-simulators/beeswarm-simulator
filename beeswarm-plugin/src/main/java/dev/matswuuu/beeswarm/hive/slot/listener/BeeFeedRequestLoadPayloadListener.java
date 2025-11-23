@@ -42,17 +42,23 @@ public class BeeFeedRequestLoadPayloadListener implements PayloadListener<BeeFee
         }
 
         var itemName = payload.getItemName();
-        var treat = (Treat) gamePlayer.getItems().get(itemName);
+        var treat = gamePlayer.<Treat>getItem(itemName);
+        if (treat == null) {
+            log.error("Unexpected value. Probably cheater {}", gamePlayer.getId());
+            return;
+        }
 
         long required;
-        if (itemName.equals(ItemName.STAR_TREAT)) required = 1;
-        else if (bee.getBeeType().getColor().getFavoriteTreats().contains(itemName)
-                && beeService.canBeGiftedWithTreat(bee.getBeeType().getRarity())) required = beeService.getTreatGiftAmount();
-        else required = -1;
+        if (itemName.equals(ItemName.STAR_TREAT)) {
+            required = 1;
+        } else if (bee.getBeeType().getColor().getFavoriteTreats().contains(itemName)
+                && beeService.canBeGiftedWithTreat(bee.getBeeType().getRarity())) {
+            required = beeService.getTreatGiftAmount();
+        } else {
+            required = -1;
+        }
 
-        var favoriteTreats = bee.getBeeType().getColor().getFavoriteTreats();
-        var isFavorite = favoriteTreats.contains(itemName);
-        var bond = isFavorite ? treat.getBond() * 2 : treat.getBond();
+        var bond = beeService.getFeedXp(gamePlayer, bee, treat);
 
         var beeData = BeeData.builder()
                 .name(bee.getBeeType().getName())

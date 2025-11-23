@@ -25,6 +25,7 @@ import gg.cristalix.enginex.event.input.MouseClickEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 
@@ -35,23 +36,29 @@ import java.util.stream.Collectors;
 public class ModifierChangeMenu extends GuiScreenResize<VerticalLayout> {
 
     List<ItemModifier> selectedModifiers = new ArrayList<>();
+    @Getter
+    List<ItemModifier> modifiers;
     Map<ModifierRarity, Collection<AbstractItem>> rewards;
 
+    ModifierChangeSettingsModal settingsModal = new ModifierChangeSettingsModal(this);
+
+    VerticalScrollView<GridLayout> itemScroll;
     HorizontalLayout outputLayout;
     Text outputText;
     Text hintText;
     Button confirmButton;
 
-    public ModifierChangeMenu(Collection<ItemModifier> modifiers,
+    public ModifierChangeMenu(List<ItemModifier> modifiers,
                               Map<ModifierRarity, Collection<AbstractItem>> rewards) {
         super(new VerticalLayout());
+        this.modifiers = modifiers;
         this.rewards = rewards;
 
         val title = new Text(I18N.BEESWARM_ELEMENT_SCREEN_MODIFIER_CHANGE_TITLE);
         val header = new Container()
                 .addChild(title);
 
-        val itemScroll = new VerticalScrollView<>(GridLayout.class);
+        itemScroll = new VerticalScrollView<>(GridLayout.class);
         val itemLayout = itemScroll.getLayout()
                 .setColumns(5)
                 .setRows(3)
@@ -85,11 +92,9 @@ public class ModifierChangeMenu extends GuiScreenResize<VerticalLayout> {
                 .setSize(new V3(x, 16 + 8 + 78))
                 .addChild(outputText, hintText, outputLayout);
 
-        val buttonX = (x + 28) / 2D - 14;
         confirmButton = new Button()
                 .setText(I18N.BEESWARM_ELEMENT_SCREEN_MODIFIER_CHANGE_CONFIRM)
-                .setButtonColor(ButtonColor.GREEN)
-                .setSize(new V3(buttonX, 38));
+                .setButtonColor(ButtonColor.GREEN);
         confirmButton.registerEvent(ButtonLeftActionEvent.class, event -> {
             val names = selectedModifiers.stream()
                     .map(ItemModifier::getName)
@@ -100,23 +105,34 @@ public class ModifierChangeMenu extends GuiScreenResize<VerticalLayout> {
         });
         val cancelButton = new Button()
                 .setText(I18N.BEESWARM_ELEMENT_SCREEN_MODIFIER_CHANGE_CANCEL)
-                .setButtonColor(ButtonColor.RED)
-                .setSize(new V3(buttonX, 38));
+                .setButtonColor(ButtonColor.RED);
         cancelButton.registerEvent(ButtonLeftActionEvent.class, event -> close());
-
         val buttonLayout = new HorizontalLayout()
-                .setSpacing(14)
+                .setSpacing(10)
                 .addChild(confirmButton, cancelButton);
 
+        val settingsButton = new Button(I18N.BEESWARM_ELEMENT_SCREEN_MODIFIER_CHANGE_SETTINGS);
+        settingsButton.registerEvent(ButtonLeftActionEvent.class, event -> settingsModal.open());
+        val footerLayout = new HorizontalLayout()
+                .setSpacing(14)
+                .addChild(buttonLayout, settingsButton);
+
+        val buttonX = (x - settingsButton.getSize().getX()) / 2D - 10;
+        confirmButton.setSize(new V3(buttonX, 38));
+        cancelButton.setSize(new V3(buttonX, 38));
+
+        addModal(settingsModal);
+        setOpenAnimation(true);
+        setCloseAnimation(true);
         getRootElement()
                 .setInset(14)
                 .setSpacing(14)
                 .setColor(Palette.GRAY_DARK_62)
-                .addChild(header, scrollWrapper, outputContainer, buttonLayout);
+                .addChild(header, scrollWrapper, outputContainer, footerLayout);
         updateOutput();
     }
 
-    private Button getModifierElement(ItemModifier itemModifier) {
+    private ModifierElement getModifierElement(ItemModifier itemModifier) {
         val element = new ModifierElement(itemModifier);
         element.registerEvent(MouseClickEvent.class, event -> {
             Animation.stop(genericThis, "interactive");
@@ -165,6 +181,18 @@ public class ModifierChangeMenu extends GuiScreenResize<VerticalLayout> {
                 outputLayout.addChild(element);
             }
         }
+    }
+
+    public void setSelectedModifiers(Collection<ItemModifier> selectedModifiers) {
+        this.selectedModifiers.clear();
+        this.selectedModifiers.addAll(selectedModifiers);
+
+        for (val element : itemScroll.getChildren(ModifierElement.class)) {
+            val modifier = element.getItemModifier();
+            element.setActiveInstant(!selectedModifiers.contains(modifier));
+        }
+
+        updateOutput();
     }
 
 }

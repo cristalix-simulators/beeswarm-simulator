@@ -84,6 +84,8 @@ public class InventoryItemElement<T extends AbstractItem & Inventoriable> extend
                 return Palette.PURPLE_LIGHT;
             case LEGENDARY:
                 return Palette.YELLOW_LIGHT;
+            case MYTHIC:
+                return Palette.RED_LIGHT;
             default:
                 return null;
         }

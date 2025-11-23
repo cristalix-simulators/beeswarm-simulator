@@ -20,9 +20,7 @@ public class BeeList extends WrapperList<Bee> {
     Map<String, Boolean> discoveredBeesMap = new HashMap<>();
 
     public void addDiscoveredBee(String beeName, boolean gifted) {
-        if (!discoveredBeesMap.containsKey(beeName) || gifted) {
-            discoveredBeesMap.put(beeName, gifted);
-        }
+        discoveredBeesMap.merge(beeName, gifted, (oldVal, newVal) -> oldVal || newVal);
     }
 
     public void addGiftedBonus(Bee bee) {

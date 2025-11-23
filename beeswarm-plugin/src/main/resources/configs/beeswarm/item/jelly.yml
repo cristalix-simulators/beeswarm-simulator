@@ -6,10 +6,10 @@ item:
           name: "royal-jelly"
           giftedChance: 0.004
           chances:
-            RARE: 0.7
-            EPIC: 0.27
-            LEGENDARY: 0.03
-            MYTHIC: 0.006
+            RARE: 1
+            EPIC: 0.001538
+            LEGENDARY: 0.0002
+            MYTHIC: 0.00005
           availableRarities:
             - COMMON
             - RARE
@@ -20,10 +20,10 @@ item:
           name: "star-jelly"
           giftedChance: 1
           chances:
-            RARE: 0.6
-            EPIC: 0.35
-            LEGENDARY: 0.05
-            MYTHIC: 0.009
+            RARE: 1
+            EPIC: 0.001538
+            LEGENDARY: 0.0002
+            MYTHIC: 0.00005
           availableRarities:
             - COMMON
             - RARE

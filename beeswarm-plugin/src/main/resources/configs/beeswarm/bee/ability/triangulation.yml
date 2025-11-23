@@ -1,7 +1,7 @@
 hive:
   bee:
     abilities:
-      triangulate:
+      triangulation:
         class: dev.matswuuu.beeswarm.hive.bee.ability.triangulate.TriangulationAbility
         name: triangulation
         type: POLLEN

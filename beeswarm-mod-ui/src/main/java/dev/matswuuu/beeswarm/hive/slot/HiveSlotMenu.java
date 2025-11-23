@@ -12,11 +12,13 @@ import dev.matswuuu.beeswarm.element.ConfirmationModal;
 import dev.matswuuu.beeswarm.glossary.GlossaryService;
 import dev.matswuuu.beeswarm.hive.slot.modal.BeeFeedModal;
 import dev.matswuuu.beeswarm.hive.slot.modal.JellyModal;
+import dev.matswuuu.beeswarm.payload.hive.jelly.RequestLoadJellyModalPayload;
 import dev.matswuuu.beeswarm.tutorial.TutorialHintElement;
 import dev.matswuuu.beeswarm.tutorial.TutorialMenu;
 import dev.matswuuu.beeswarm.tutorial.TutorialSequence;
 import dev.matswuuu.beeswarm.util.*;
 import dev.matswuuu.sprukkit.mod.addons.particle.SphereParticleZone;
+import dev.matswuuu.sprukkit.mod.message.MessageService;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
@@ -75,6 +77,7 @@ public class HiveSlotMenu extends GuiScreenResize<HorizontalLayout> implements T
 
     @Getter
     final BeeFeedModal feedModal = new BeeFeedModal(this);
+    @Getter
     final JellyModal jellyModal = new JellyModal(this);
     final ConfirmationModal eggModal = new ConfirmationModal(this);
     final TutorialSequence tutorialSequence = new TutorialSequence(getTutorialId());
@@ -362,7 +365,6 @@ public class HiveSlotMenu extends GuiScreenResize<HorizontalLayout> implements T
             val element = new HiveSlotItemElement(item);
             element.registerEvent(ButtonLeftActionEvent.class, event -> {
                 val itemName = item.getName();
-                val amount = item.getAmount();
                 switch (item.getCategory()) {
                     case EGG:
                         eggModal.open(I18N.BEESWARM_HIVE_SLOT_MENU_EGG_MODAL, () -> {
@@ -371,7 +373,8 @@ public class HiveSlotMenu extends GuiScreenResize<HorizontalLayout> implements T
                         });
                         break;
                     case OTHER:
-                        jellyModal.open(itemName, beeIndex, amount, itemName.contains("star"));
+                        val payload = new RequestLoadJellyModalPayload(beeIndex, itemName);
+                        MessageService.get().sendJson(MessageChannel.HIVE_SLOT_JELLY_MODAL_REQUEST, payload);
                         break;
                     case TREAT:
                         ModTransferManager.get().send(MessageChannel.HIVE_SLOT_FEED_BEE_MODAL_REQUEST, beeIndex, itemName);

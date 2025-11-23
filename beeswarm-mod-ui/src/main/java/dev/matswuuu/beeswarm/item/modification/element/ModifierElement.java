@@ -18,8 +18,13 @@ import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.event.tick.PreRenderEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ModifierElement extends Button {
 
     public static final ButtonColor BUTTON_COLOR = new ButtonColor(
@@ -29,7 +34,11 @@ public class ModifierElement extends Button {
             C7xColor.GREEN_LIGHT_28
     );
 
+    ItemModifier itemModifier;
+
     public ModifierElement(ItemModifier itemModifier) {
+        this.itemModifier = itemModifier;
+
         val rarityColor = getRarityColor(itemModifier.getRarity());
         val image = new Image()
                 .setSize(new V3(80, 80))

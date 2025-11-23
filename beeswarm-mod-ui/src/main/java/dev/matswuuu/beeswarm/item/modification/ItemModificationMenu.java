@@ -1,21 +1,33 @@
 package dev.matswuuu.beeswarm.item.modification;
 
+import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
 import dev.matswuuu.beeswarm.data.item.modifier.ItemModifier;
 import dev.matswuuu.beeswarm.item.modification.element.ItemCharacteristicsElement;
 import dev.matswuuu.beeswarm.item.modification.element.ItemModificationInventoryModal;
 import dev.matswuuu.beeswarm.item.modification.element.ItemModificationSlotElement;
 import dev.matswuuu.beeswarm.item.modification.element.UpgradeModifierModal;
+import dev.matswuuu.beeswarm.payload.item.modifier.SetItemModifierPayload;
 import dev.matswuuu.beeswarm.tutorial.TutorialMenu;
 import dev.matswuuu.beeswarm.tutorial.TutorialSequence;
 import dev.matswuuu.beeswarm.util.TutorialId;
+import dev.matswuuu.sprukkit.mod.message.MessageService;
+import dev.matswuuu.sprukkit.mod.util.ImageUtil;
+import gg.cristalix.enginex.color.palette.ButtonColor;
+import gg.cristalix.enginex.element.Image;
+import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
+import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.screen.type.GuiScreenResize;
+import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import gg.cristalix.enginex.manager.InteractionManager;
+import gg.cristalix.enginex.math.Relative;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import lombok.val;
 
 import java.util.*;
 
@@ -36,10 +48,11 @@ public class ItemModificationMenu extends GuiScreenResize<HorizontalLayout> impl
     ItemModificationInventoryModal inventoryModal;
     @Getter
     UpgradeModifierModal upgradeModifierModal;
+
+    @Getter
+    ItemModificationSlotElement slotsElement;
     @Getter
     ItemCharacteristicsElement characteristicsElement;
-    @Getter
-    ItemModificationSlotElement rightLayout;
 
     @Getter
     @NonFinal
@@ -55,12 +68,25 @@ public class ItemModificationMenu extends GuiScreenResize<HorizontalLayout> impl
 
         this.inventoryModal = new ItemModificationInventoryModal(this);
         this.upgradeModifierModal = new UpgradeModifierModal(this);
+        this.slotsElement = new ItemModificationSlotElement(this);
         this.characteristicsElement = new ItemCharacteristicsElement();
-        this.rightLayout = new ItemModificationSlotElement(this);
+
+        val removeAllButton = new Button(I18N.BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_REMOVE_ALL)
+                .setButtonColor(ButtonColor.RED);
+        removeAllButton.registerEvent(ButtonLeftActionEvent.class, event -> {
+            val slots = new HashSet<>(modifiableItem.getModifiers().keySet());
+            for (val slot : slots) {
+                removeModifier(slot);
+            }
+        });
+        val leftLayout = new VerticalLayout()
+                .setSpacing(14)
+                .setOriginAndAlign(Relative.BOTTOM_RIGHT)
+                .addChild(slotsElement, removeAllButton);
 
         getRootElement()
                 .setSpacing(48)
-                .addChild(rightLayout, characteristicsElement);
+                .addChild(leftLayout, characteristicsElement);
         addModal(inventoryModal);
         addModal(upgradeModifierModal);
         setOpenAnimation(true);
@@ -117,6 +143,19 @@ public class ItemModificationMenu extends GuiScreenResize<HorizontalLayout> impl
         inventoryModal.update(modifiers);
         inventoryModal.selectModifier(itemModifier);
         upgradeModifierModal.update(itemModifier);
+    }
+
+    public void removeModifier(int slot) {
+        val payload = new SetItemModifierPayload(slot, modifiableItem.getName(), null);
+        MessageService.get().sendJson(MessageChannel.SET_ITEM_MODIFIER, payload);
+
+        val modifierSlots = slotsElement.getModifierSlots();
+        val modifierSlot = modifierSlots.get(slot);
+        val image = modifierSlot.getElementById("item-image", Image.class);
+        ImageUtil.setTexture(image, null);
+
+        modifiableItem.getModifiers().remove(slot);
+        characteristicsElement.update(modifiableItem);
     }
 
 }

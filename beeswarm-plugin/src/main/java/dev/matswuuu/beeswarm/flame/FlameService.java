@@ -35,7 +35,7 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 public class FlameService {
 
-    Set<Flame> flames = ConcurrentHashMap.newKeySet();
+    Set<Flame> flames = new HashSet<>();
     FieldService fieldService;
     PollenManager pollenManager;
     MessageService messageService;
@@ -95,6 +95,7 @@ public class FlameService {
         flames.removeIf(flame -> {
             var gamePlayer = GamePlayerUtil.getGamePlayer(flame.playerId());
             if (gamePlayer == null) return true;
+
             collectPollen(gamePlayer, flame);
             giveHeatEffect(gamePlayer, flame);
             return currentTime > flame.removeTime();
@@ -139,6 +140,7 @@ public class FlameService {
 
         var flame = new Flame(gamePlayer.getId(), location, multiplier, removeTime);
         flames.add(flame);
+
         sendData(gamePlayer, Set.of(flame));
     }
 

@@ -15,7 +15,7 @@ public class BeeFeedModalLoadPayload {
     boolean vip;
     String itemName;
     long totalItem;
-    int treatBond;
+    long treatBond;
     long giftedRequired;
 
 }

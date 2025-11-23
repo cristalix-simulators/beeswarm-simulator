@@ -29,8 +29,12 @@ dependencies {
     implementation("dev.matswuuu.twindetector:server:1.0.0")
     implementation(libs.sprukkit)
     implementation(libs.sprukkit.queue.api)
+    implementation("org.apache.commons:commons-math3:3.6.1")
 
     compileOnly("org.jetbrains:annotations:26.0.2")
+
+    implementation("org.mongodb:mongodb-driver-reactivestreams:5.5.0")
+    compileOnly("org.mongodb:mongodb-driver-core:5.5.0")
 
     compileOnly(libs.jgrapht)
     compileOnly(libs.spring.kafka)
@@ -56,14 +60,19 @@ tasks {
         dependsOn(":beeswarm-constants:jar")
         dependsOn(":beeswarm-core-packet:jar")
 
-        val excludeDependencies = setOf("mongodb-driver", "mongo-java-driver", "bson")
-        from(configurations.runtimeClasspath.get()
-            .filterNot { excludeDependencies.contains(it.name) }
-            .map { if (it.isDirectory) it else zipTree(it) })
+//        val excludeDependencies = setOf("mongodb-driver", "mongo-java-driver", "bson")
+//        from(configurations.runtimeClasspath.get()
+//            .filterNot { excludeDependencies.contains(it.name) }
+//            .map { if (it.isDirectory) it else zipTree(it) })
 
-        exclude("META-INF/*.RSA", "META-INF/*.SF")
-        exclude("**/org/bson/**")
-        exclude("**/com/mongodb/**")
+        from(
+            configurations.runtimeClasspath.get()
+                .map { if (it.isDirectory) it else zipTree(it) }
+        )
+
+//        exclude("META-INF/*.RSA", "META-INF/*.SF")
+//        exclude("**/org/bson/**")
+//        exclude("**/com/mongodb/**")
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
         archiveFileName = project.ext.get("fileName") as String

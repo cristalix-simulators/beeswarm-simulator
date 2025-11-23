@@ -51,7 +51,8 @@ public class EggManager {
         return newBee;
     }
 
-    public Bee transform(Rarity rarity, User user, int index, Bee bee, boolean gifted) {
+    public Bee transform(Rarity rarity, User user, Bee bee, boolean gifted) {
+        var index = user.getBees().indexOf(bee);
         var beeType = getRandomBeeType(rarity);
         var newBee = beeService.createBee(user, beeType, index);
         newBee.setGifted(gifted);
@@ -59,5 +60,6 @@ public class EggManager {
         beeService.giftBee(user, bee, newBee, gifted);
         return newBee;
     }
+
 
 }

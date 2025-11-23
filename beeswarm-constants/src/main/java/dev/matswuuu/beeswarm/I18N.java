@@ -355,7 +355,7 @@ public final class I18N {
 
     public static final String BEESWARM_NPC_CUPID_NAME = "beeswarm.npc.cupid.name";
 
-    public static final String BEESWARM_NPC_BUNNY_NAME = "beeswarm.npc.bunny.name";
+    public static final String BEESWARM_NPC_BUNNY_NPC_NAME = "beeswarm.npc.bunny-npc.name";
 
     public static final String BEESWARM_NPC_AMULET_MASTER_LOCALIZED_NAME = "beeswarm.npc.amulet-master.localized-name";
 
@@ -1002,8 +1002,6 @@ public final class I18N {
     public static final String BEESWARM_DONATE_MENU_ITEM_SUPER_SMOOTHIE_DESCRIPTION = "beeswarm.donate.menu.item.super-smoothie.description";
 
     public static final String BEESWARM_DONATE_MENU_ITEM_HONEY_DESCRIPTION = "beeswarm.donate.menu.item.honey.description";
-
-    public static final String BEESWARM_QUEUE_TITLE = "beeswarm.queue.title";
 
     public static final String BEESWARM_QUEUE_DEFAULT_SUBTITLE = "beeswarm.queue.default-subtitle";
 
@@ -2789,6 +2787,8 @@ public final class I18N {
 
     public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_REMOVE = "beeswarm.element.screen.item-modification.remove";
 
+    public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_REMOVE_ALL = "beeswarm.element.screen.item-modification.remove-all";
+
     public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_NO_MODIFIERS = "beeswarm.element.screen.item-modification.no-modifiers";
 
     public static final String BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_PASSIVE_REQUIREMENT = "beeswarm.element.screen.item-modification.passive-requirement";
@@ -2875,9 +2875,13 @@ public final class I18N {
 
     public static final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_FEED_HINT_BUTTON = "beeswarm.element.screen.hive.slot.modal.feed.hint.button";
 
+    public static final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_JELLY_RARITY_PROBABILITY = "beeswarm.element.screen.hive.slot.modal.jelly.rarity-probability";
+
     public static final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_JELLY_HINT_RARITY = "beeswarm.element.screen.hive.slot.modal.jelly.hint.rarity";
 
     public static final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_JELLY_HINT_GIFTEDNESS = "beeswarm.element.screen.hive.slot.modal.jelly.hint.giftedness";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_JELLY_HINT_RARITY_PROBABILITY = "beeswarm.element.screen.hive.slot.modal.jelly.hint.rarity-probability";
 
     public static final String BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_JELLY_HINT_AMOUNT = "beeswarm.element.screen.hive.slot.modal.jelly.hint.amount";
 
@@ -2896,6 +2900,14 @@ public final class I18N {
     public static final String BEESWARM_ELEMENT_SCREEN_MODIFIER_CHANGE_CONFIRM = "beeswarm.element.screen.modifier-change.confirm";
 
     public static final String BEESWARM_ELEMENT_SCREEN_MODIFIER_CHANGE_CANCEL = "beeswarm.element.screen.modifier-change.cancel";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_MODIFIER_CHANGE_SETTINGS = "beeswarm.element.screen.modifier-change.settings";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_MODIFIER_CHANGE_SETTINGS_MODAL_SELECTED_RARITY = "beeswarm.element.screen.modifier-change.settings-modal.selected-rarity";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_MODIFIER_CHANGE_SETTINGS_MODAL_RARITY_AND_BELOW = "beeswarm.element.screen.modifier-change.settings-modal.rarity-and-below";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_MODIFIER_CHANGE_SETTINGS_MODAL_MATCHED = "beeswarm.element.screen.modifier-change.settings-modal.matched";
 
     public static final String BEESWARM_ELEMENT_SCREEN_BLENDER_AMOUNT = "beeswarm.element.screen.blender.amount";
 

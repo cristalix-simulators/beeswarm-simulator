@@ -53,7 +53,7 @@ public class ItemCharacteristicsElement extends CarvedRectangle {
                 .setTooltip(tooltip);
 
         val scroll = new VerticalScrollView<VerticalLayout>()
-                .setSize(new V3(422, 480))
+                .setSize(new V3(422, 532))
                 .setPos(new V3(14, 14))
                 .addChild(titleText, statsLayout, passiveLayout);
         scroll.getLayout()

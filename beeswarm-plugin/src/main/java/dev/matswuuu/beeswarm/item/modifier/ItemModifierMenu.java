@@ -20,10 +20,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Component
@@ -74,7 +71,7 @@ public class ItemModifierMenu {
     }
 
     public void openChange(User gamePlayer) {
-        var modifiers = gamePlayer.<ItemModifier>getItems(item -> item instanceof ItemModifier).values();
+        var modifiers = List.copyOf(gamePlayer.<ItemModifier>getItems(item -> item instanceof ItemModifier).values());
         var changeReward = new HashMap<ModifierRarity, Collection<AbstractItem>>();
         for (var e : modifierConfiguration.getChangeReward().entrySet()) {
             var rarity = e.getKey();

@@ -193,6 +193,11 @@ beeswarm:
             range:
               min: 0.02
               max: 0.04
+          - type: percentage
+            name: SUPER_CRITICAL_POWER
+            range:
+              min: 0.1
+              max: 0.25
         orange:
           - type: percentage
             name: HONEY_PER_POLLEN

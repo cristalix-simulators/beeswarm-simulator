@@ -64,6 +64,9 @@ public class MessageChannel {
     public final String HIVE_SLOT_ITEM_USE = "bss:slot_item_use";
     public final String HIVE_SLOT_FEED_BEE_MODAL_REQUEST = "bss:feed-bee-modal-r";
     public final String HIVE_SLOT_FEED_BEE_MODAL_LOAD = "bss:feed-bee-modal-l";
+    public final String HIVE_SLOT_JELLY_MODAL_REQUEST = "bss:jelly-modal-r";
+    public final String HIVE_SLOT_JELLY_MODAL_LOAD = "bss:jelly-modal-l";
+    public final String HIVE_SLOT_USE_JELLY = "bss:use-jelly";
     public final String HIVE_INFO_SCREEN_OPEN = "bss:hive-info-screen";
     public final String HIVE_INFO_MENU_SHARE = "bss:hive-info-share";
     public final String HIVE_BEE_CREATE = "bss:create_bee";

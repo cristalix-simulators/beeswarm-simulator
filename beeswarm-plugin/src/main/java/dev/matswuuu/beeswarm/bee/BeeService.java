@@ -92,27 +92,41 @@ public class BeeService {
                 MessageChannel.HIVE_BEE_CREATE, user, beeType.getName(), index);
     }
 
-    public void feed(User user, Bee bee, Treat treat, long amount) {
+    public long getFeedXp(User gamePlayer, Bee bee, Treat treat) {
+        var bond = treat.getBond();
+        var favoriteTreats = bee.getBeeType().getColor().getFavoriteTreats();
+        if (favoriteTreats.contains(treat.getName())) {
+            bond *= beeConfiguration.getFavouriteTreatMultiplier();
+        }
+        return getFeedXp(gamePlayer, bond);
+    }
+
+    public long getFeedXp(User gamePlayer, long baseBond) {
+        var statMap = gamePlayer.getStatMap();
+        var bond = (int) (baseBond * statMap.getValue(StatName.BOND_TREATS));
+        return bond;
+    }
+
+    public void feed(User gamePlayer, Bee bee, Treat treat, long amount) {
         var beeType = bee.getBeeType();
         var treatName = treat.getName();
 
         log.info("{}({}) fed bee {} with {}:{}",
-                user.getPlayer().getName(), user.getId(), beeType.getName(),
+                gamePlayer.getPlayer().getName(), gamePlayer.getId(), beeType.getName(),
                 treatName, amount);
 
         var favoriteTreats = beeType.getColor().getFavoriteTreats();
         var isFavorite = favoriteTreats.contains(treatName);
         if (treatName.equals(ItemName.STAR_TREAT)) {
-            giftBee(user, bee, bee, true);
+            giftBee(gamePlayer, bee, bee, true);
         } else if (canBeGiftedWithTreat(bee.getBeeType().getRarity())) {
             if (isFavorite && (double) amount / getTreatGiftAmount() >= RandomUtils.nextDouble(0, 1)) { // 0.0125% (100 / 0.0125)
-                giftBee(user, bee, bee, true);
+                giftBee(gamePlayer, bee, bee, true);
             }
         }
 
-        var bond = treat.getBond();
-        if (isFavorite) bond *= beeConfiguration.getFavouriteTreatMultiplier();
-        feedBee(user, bee, bond * amount);
+        var bond = getFeedXp(gamePlayer, bee, treat);
+        feedBee(gamePlayer, bee, bond * amount);
     }
 
     public void giftBee(User user, Bee oldBee, Bee newBee, boolean gifted) {
@@ -150,10 +164,7 @@ public class BeeService {
     }
 
     public void feedBee(User gamePlayer, Bee bee, long bond) {
-        var statMap = gamePlayer.getStatMap();
-        bond = (long) (bond * statMap.getValue(StatName.BOND_TREATS));
         bee.setBond(bee.getBond() + bond);
-
         hiveSlotService.updateSlot(gamePlayer, bee);
     }
 

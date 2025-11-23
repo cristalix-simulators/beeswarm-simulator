@@ -18,12 +18,8 @@ import java.util.Set;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class Jelly extends InventoryItem {
 
-    transient ProbabilityMap<Rarity> rarityProbabilityMap;
     double giftedChance;
+    Map<Rarity, Double> chances;
     Set<Rarity> availableRarities;
-
-    public void setChances(Map<Rarity, Double> chances) {
-        this.rarityProbabilityMap = new ProbabilityMap<>(chances);
-    }
 
 }

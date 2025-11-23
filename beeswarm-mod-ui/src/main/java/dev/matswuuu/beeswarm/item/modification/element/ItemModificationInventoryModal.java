@@ -120,7 +120,7 @@ public class ItemModificationInventoryModal extends TutorialModal {
             val payload = new SetItemModifierPayload(selectedSlot, modifiableItem.getName(), selectedModifier.getName());
             MessageService.get().sendJson(MessageChannel.SET_ITEM_MODIFIER, payload);
 
-            val modifierSlots = menu.getRightLayout().getModifierSlots();
+            val modifierSlots = menu.getSlotsElement().getModifierSlots();
             val modifierSlot = modifierSlots.get(selectedSlot);
             val image = modifierSlot.getElementById("item-image", Image.class);
             ImageUtil.setTexture(image, selectedModifier.getTexture());
@@ -133,19 +133,9 @@ public class ItemModificationInventoryModal extends TutorialModal {
         removeButton = new Button(I18N.BEESWARM_ELEMENT_SCREEN_ITEM_MODIFICATION_REMOVE)
                 .setButtonColor(ButtonColor.RED);
         removeButton.registerEvent(ButtonLeftActionEvent.class, event -> {
-            val modifiableItem = menu.getModifiableItem();
-            val selectedSlot = menu.getSelectedSlot();
-            val payload = new SetItemModifierPayload(selectedSlot, modifiableItem.getName(), null);
-            MessageService.get().sendJson(MessageChannel.SET_ITEM_MODIFIER, payload);
-
-            val modifierSlots = menu.getRightLayout().getModifierSlots();
-            val modifierSlot = modifierSlots.get(selectedSlot);
-            val image = modifierSlot.getElementById("item-image", Image.class);
-            ImageUtil.setTexture(image, null);
-
-            modifiableItem.getModifiers().remove(selectedSlot);
-            menu.selectSlot(selectedSlot);
-            menu.getCharacteristicsElement().update(modifiableItem);
+            val slot = menu.getSelectedSlot();
+            menu.removeModifier(slot);
+            menu.selectSlot(slot);
         });
 
         val infoBlock = getInfoBlock();

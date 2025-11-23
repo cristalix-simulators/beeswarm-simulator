@@ -6,12 +6,13 @@ import dev.matswuuu.beeswarm.data.item.modifier.ModifierRarity;
 import lombok.Value;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 
 @Value
 public class OpenModifierChangeMenuPayload {
 
-    Collection<ItemModifier> modifiers;
+    List<ItemModifier> modifiers;
     Map<ModifierRarity, Collection<AbstractItem>> rewards;
 
 }

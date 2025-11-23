@@ -64,7 +64,7 @@ allprojects {
     }
 
     configurations.all {
-        exclude(group = "org.mongodb", module = "mongodb-driver-reactivestreams")
+//        exclude(group = "org.mongodb", module = "mongodb-driver-reactivestreams")
     }
 
     dependencies {
