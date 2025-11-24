@@ -124,7 +124,7 @@ public class FlameService {
         var removeTime = getRemoveTime();
 
         var flame = new Flame(gamePlayer.getId(), location, multiplier, removeTime);
-        flames.add(flame);
+//        flames.add(flame);
         sendData(gamePlayer, Set.of(flame));
     }
 
@@ -139,7 +139,7 @@ public class FlameService {
         var removeTime = getRemoveTime();
 
         var flame = new Flame(gamePlayer.getId(), location, multiplier, removeTime);
-        flames.add(flame);
+//        flames.add(flame);
 
         sendData(gamePlayer, Set.of(flame));
     }

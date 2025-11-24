@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.amulet.stash;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.data.amulet.Amulet;
 import dev.matswuuu.beeswarm.element.CloseText;
+import dev.matswuuu.beeswarm.item.ItemTooltip;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Container;
 import gg.cristalix.enginex.element.Text;
@@ -10,6 +11,7 @@ import gg.cristalix.enginex.element.layout.type.GridLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.screen.type.GuiScreenResize;
 import gg.cristalix.enginex.element.scrollview.type.VerticalScrollView;
+import gg.cristalix.enginex.event.tick.PreRenderEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 import lombok.val;
@@ -57,7 +59,18 @@ public class AmuletStashMenu extends GuiScreenResize<VerticalLayout> {
 
             for (val e : stashAmulets.entrySet()) {
                 val currentAmulet = currentAmulets.get(e.getKey());
-                val element = new AmuletStashElement(currentAmulet, e.getValue(), amuletSelectionModal);
+                val newAmulet = e.getValue();
+                val element = new AmuletStashElement(currentAmulet, newAmulet, amuletSelectionModal);
+                element.setInteractive(true);
+                element.registerEvent(PreRenderEvent.class, event -> {
+                    if (element.isHover()) {
+                        ItemTooltip._update(
+                                newAmulet.getLocalizedName(),
+                                newAmulet.getCharacteristics(),
+                                newAmulet.getDescription()
+                        );
+                    }
+                });
                 amuletScroll.addChild(element);
             }
         }

@@ -53,7 +53,7 @@ public class RewardMenu extends AnimatedGuiScreen<VerticalLayout> {
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(titleText, scroll);
 
-        val closeButton = new MaterialButton(I18N.BEESWARM_ELEMENT_SCREEN_REWARD_RECEIVED_CLOSE_BUTTON)
+        val closeButton = new Button(I18N.BEESWARM_ELEMENT_SCREEN_REWARD_RECEIVED_CLOSE_BUTTON)
                 .setButtonColor(ButtonColor.RED)
                 .setPos(new V3(0, -48))
                 .setOriginAndAlign(Relative.BOTTOM)

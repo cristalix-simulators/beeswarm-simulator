@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.bee.data;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.bee.configuration.BeeType;
 import dev.matswuuu.beeswarm.data.entity.bee.EntityBee;
@@ -7,6 +8,7 @@ import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
 import dev.matswuuu.beeswarm.data.item.ItemName;
 import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.beeswarm.util.V3;
+import dev.matswuuu.sprukkit.util.I18n;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -35,6 +37,12 @@ public class Bee implements EntityBee {
     V3 target;
     float yaw;
     float pitch;
+
+    public String getFullName() {
+        var giftedText = gifted ? I18N.BEESWARM_BEE_GIFTED : I18N.BEESWARM_BEE_UNGIFTED;
+        return I18n.of(I18N.BEESWARM_BEE_FULL_NAME,
+                giftedText, beeType.localizedName());
+    }
 
     public int getLevel() {
         return BeeUtil.getBeeLevel(bond);

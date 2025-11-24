@@ -14,6 +14,7 @@ import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.beeswarm.util.VipUtil;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
+import gg.cristalix.enginex.element.button.Button;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
@@ -177,14 +178,14 @@ public class BeeFeedModal extends TutorialModal {
                 .setSpacing(14)
                 .addChild(textTutorial, amountTutorial);
 
-        val confirmButton = new MaterialButton(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_FEED_CONFIRM)
+        val confirmButton = new Button(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_FEED_CONFIRM)
                 .setButtonColor(ButtonColor.GREEN);
         confirmButton.registerEvent(ButtonLeftActionEvent.class, event -> {
             close();
             ModTransferManager.get().send(
                     MessageChannel.HIVE_SLOT_ITEM_USE, payload.getBeeIndex(), payload.getItemName(), selected);
         });
-        val backButton = new MaterialButton(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_FEED_BACK)
+        val backButton = new Button(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_FEED_BACK)
                 .setButtonColor(ButtonColor.RED);
         backButton.registerEvent(ButtonLeftActionEvent.class, event -> close());
 

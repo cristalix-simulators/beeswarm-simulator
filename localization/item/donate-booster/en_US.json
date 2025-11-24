@@ -2,7 +2,7 @@
   "beeswarm": {
     "item": {
       "donate-booster": {
-        "stat": "%a - §ax%s"
+        "stat": "%a §ax%s"
       },
       "booster-global-pack": {
         "localized-name": "Пак глобальных бустеров",

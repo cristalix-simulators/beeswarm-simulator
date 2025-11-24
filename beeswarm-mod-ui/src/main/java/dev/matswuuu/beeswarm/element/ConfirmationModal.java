@@ -6,6 +6,7 @@ import gg.cristalix.enginex.color.palette.ButtonColor;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.AbstractElement;
 import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.button.MaterialButton;
 import gg.cristalix.enginex.element.layout.AbstractLayout;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
@@ -65,7 +66,7 @@ public class ConfirmationModal extends GuiModal {
     }
 
     protected AbstractElement<?> getConfirmButton() {
-        val confirmButton = new MaterialButton(I18N.BEESWARM_UTIL_YES_FIRST_CAPITAL_LETTER, ButtonColor.GREEN)
+        val confirmButton = new Button(I18N.BEESWARM_UTIL_YES_FIRST_CAPITAL_LETTER, ButtonColor.GREEN)
                 .setOriginAndAlign(Relative.BOTTOM_LEFT);
         confirmButton.registerEvent(ButtonActionEvent.class, event -> {
             close();
@@ -75,7 +76,7 @@ public class ConfirmationModal extends GuiModal {
     }
 
     protected AbstractElement<?> getCancelButton() {
-        val cancelButton = new MaterialButton(I18N.BEESWARM_UTIL_NO_FIRST_CAPITAL_LETTER, ButtonColor.RED)
+        val cancelButton = new Button(I18N.BEESWARM_UTIL_NO_FIRST_CAPITAL_LETTER, ButtonColor.RED)
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT);
         cancelButton.registerEvent(ButtonActionEvent.class, event -> close());
         return cancelButton;

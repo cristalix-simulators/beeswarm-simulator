@@ -10,11 +10,16 @@ import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.item.base.egg.EggManager;
 import dev.matswuuu.beeswarm.payload.hive.jelly.JellyUsageSettings;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.util.NumberFormatter;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.sprukkit.util.I18n;
+import gg.cristalix.wada.color.palette.Palette;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang.ArrayUtils;
+import org.apache.commons.lang3.RandomUtils;
 import org.apache.commons.math3.distribution.GeometricDistribution;
 import org.springframework.stereotype.Service;
 
@@ -40,6 +45,11 @@ public class JellyManager {
         return jelly.getGiftedChance();
     }
 
+    private int getGuaranteedRequired(User gamePlayer, Jelly jelly, Rarity rarity) {
+        var probability = getTransformProbability(gamePlayer,  jelly, rarity);
+        return (int) (1 / probability);
+    }
+
     private Map<String, Boolean> getDiscoveredBees(Rarity bestRarity, int max) {
         var discoveredBees = new HashMap<String, Boolean>();
         var filtered = beeService.getBeeTypes().stream()
@@ -56,6 +66,10 @@ public class JellyManager {
         return discoveredBees;
     }
 
+    private Rarity getNext(Jelly jelly, Rarity currentRarity) {
+        return jelly.getChances().lowerKey(currentRarity);
+    }
+
     public int transformBee(User gamePlayer, Bee bee, Jelly jelly, int amount,
                             JellyUsageSettings settings) {
         var beeList = gamePlayer.getBees();
@@ -64,52 +78,46 @@ public class JellyManager {
             return 0;
         }
 
-        var requiredRarity = settings.getRequiredRarity();
-        var requireGifted = settings.isRequireGifted();
-
-        var remainingAmount = amount;
+        var rarities = new ArrayList<>(jelly.getChances().sequencedKeySet());
+        var usedAmount = 0;
         Rarity bestRarity = null;
-        boolean gifted = false;
+        var gifted = false;
 
-        for (var e : jelly.getChances().entrySet()) {
-            if (remainingAmount <= 0) break;
-
-            var rarity = e.getKey();
-            var probabilityPerUnit = getTransformProbability(gamePlayer, jelly, rarity);
-
-            // Fallback rarity
-            if (bestRarity == null) {
+        Collections.reverse(rarities);
+        for (var rarity : rarities) {
+            var required = getGuaranteedRequired(gamePlayer, jelly, rarity);
+            if (amount >= required) {
                 bestRarity = rarity;
             }
+        }
 
-            // 1 is when probability = 1
-            var attemptsToRarity = Math.max(1, new GeometricDistribution(probabilityPerUnit).sample());
-            if (attemptsToRarity > remainingAmount) { // All attempts reached
-                remainingAmount = 0;
-                continue;
+        assert bestRarity != null;
+        usedAmount += getGuaranteedRequired(gamePlayer, jelly, bestRarity);
+
+        if (!settings.test(bestRarity, gifted)) {
+            for (var i = usedAmount; i < amount; i++) {
+                usedAmount++;
+
+                gifted = RandomUtils.nextDouble(0, 1) < getGiftedProbability(gamePlayer, jelly);
+                if (settings.test(bestRarity, gifted)) {
+                    break;
+                }
+
+                var nextRarity = getNext(jelly, bestRarity);
+                if (nextRarity != null) {
+                    var chance = getTransformProbability(gamePlayer, jelly, nextRarity);
+                    if (RandomUtils.nextDouble(0, 1) < chance) {
+                        bestRarity = nextRarity;
+                    }
+                }
+
+                if (settings.test(bestRarity, gifted)) {
+                    break;
+                }
             }
-
-            remainingAmount -= attemptsToRarity;
-
-            if (requireGifted) {
-                var giftedProbability = getGiftedProbability(gamePlayer, jelly);
-                var attemptsToGifted = new GeometricDistribution(giftedProbability).sample();
-                if (attemptsToGifted > remainingAmount) continue;
-                gifted = true;
-            } else {
-                gifted = Math.random() <= jelly.getGiftedChance();
-            }
-
-            // Fallback rarity
-            if (bestRarity.ordinal() < rarity.ordinal()) {
-                bestRarity = rarity;
-            }
-
-            if (rarity.ordinal() >= requiredRarity.ordinal()) break;
         }
 
         var transformedBee = eggManager.transform(bestRarity, gamePlayer, bee, gifted);
-
 
         // Maybe add giftedness roll
         var discoveredBees = getDiscoveredBees(bestRarity, amount);
@@ -121,7 +129,6 @@ public class JellyManager {
         new UserCompleteTaskEvent(gamePlayer, QuestRequirement.DISCOVER_BEE_TYPE,
                 beeList.getDiscoveredBees() - discoveredBees.size()).callEvent();
 
-        var usedAmount = amount - remainingAmount;
         log.info("Transformed bee with index '{}' for player '{}' from '{} (gifted: {})' into '{} (gifted: {})' in {} tries. Jelly {}, settings: {}",
                 gamePlayer.getBees().indexOf(transformedBee),
                 gamePlayer.getId(),
@@ -130,6 +137,11 @@ public class JellyManager {
                 usedAmount,
                 jelly.getName(),
                 settings
+        );
+
+        MessageUtil.sendMessage(gamePlayer, Palette.GREEN_LIGHT,
+                I18n.of(I18N.BEESWARM_ITEM_JELLY_TRANSFORMED,
+                        bee.getFullName(), transformedBee.getFullName(), NumberFormatter.simple(usedAmount))
         );
 
         return usedAmount;

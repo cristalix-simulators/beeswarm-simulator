@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.data.rare;
 
 import dev.matswuuu.beeswarm.I18NPattern;
+import lombok.val;
 
 public enum Rarity {
     COMMON,

@@ -69,7 +69,6 @@ public class AmuletUpgradeMenu {
     public void update(User gamePlayer, Amulet amulet) {
         var amuletDefinition = amuletService.getAmuletDefinition(amulet.getName());
         var upgradeItems = getUpgradeItems(amuletDefinition, amulet);
-        if (upgradeItems.isEmpty()) return;
 
         var amulets = gamePlayer.getAmulets().values();
         var items = gamePlayer.getItems();

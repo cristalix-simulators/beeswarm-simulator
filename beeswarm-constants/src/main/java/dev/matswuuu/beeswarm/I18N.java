@@ -1351,6 +1351,12 @@ public final class I18N {
 
     public static final String BEESWARM_HIVE_CAN_NOT_USE_ON_EVENT_TYPE = "beeswarm.hive.can-not-use-on-event-type";
 
+    public static final String BEESWARM_BEE_GIFTED = "beeswarm.bee.gifted";
+
+    public static final String BEESWARM_BEE_UNGIFTED = "beeswarm.bee.ungifted";
+
+    public static final String BEESWARM_BEE_FULL_NAME = "beeswarm.bee.full-name";
+
     public static final String BEESWARM_BEE_HIVE_COLOR = "beeswarm.bee.hive.color";
 
     public static final String BEESWARM_BEE_HIVE_RARITY = "beeswarm.bee.hive.rarity";
@@ -1786,6 +1792,8 @@ public final class I18N {
     public static final String BEESWARM_PASSIVE_FROST_WALK_DESCRIPTION = "beeswarm.passive.FROST_WALK.description";
 
     public static final String BEESWARM_EFFECT_FLAME_HEAT_LOCALIZED_NAME = "beeswarm.effect.flame-heat.localized-name";
+
+    public static final String BEESWARM_ITEM_JELLY_TRANSFORMED = "beeswarm.item.jelly.transformed";
 
     public static final String BEESWARM_ITEM_DONATE_BOOSTER_STAT = "beeswarm.item.donate-booster.stat";
 

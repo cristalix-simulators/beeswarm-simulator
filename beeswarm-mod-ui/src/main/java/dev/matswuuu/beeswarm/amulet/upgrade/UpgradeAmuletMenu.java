@@ -123,7 +123,7 @@ public class UpgradeAmuletMenu extends AnimatedGuiScreen<AbstractElement<?>> {
                 .setOriginAndAlign(Relative.TOP)
                 .addChild(nameText, amuletRender, itemContainer);
 
-        val upgradeButton = new MaterialButton(ButtonColor.GREEN)
+        val upgradeButton = new Button(ButtonColor.GREEN)
                 .setSizeX(leftLayout.getSize().getX() - 28)
                 .setPos(new V3(0, -14))
                 .setOriginAndAlign(Relative.BOTTOM);

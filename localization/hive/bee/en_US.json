@@ -1,6 +1,11 @@
 {
   "beeswarm": {
     "bee": {
+      "gifted": "одаренная",
+      "ungifted": "неодаренная",
+
+      "full-name": "%a %a",
+
       "hive": {
         "color": "Цвет",
         "rarity": "Редкость",
