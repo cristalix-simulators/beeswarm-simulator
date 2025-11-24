@@ -1,5 +1,7 @@
 package dev.matswuuu.beeswarm.phenomenon.slime;
 
+import com.google.common.collect.HashMultimap;
+import com.google.common.collect.Multimap;
 import dev.matswuuu.beeswarm.entity.slime.GooSlime;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
@@ -10,8 +12,10 @@ import dev.matswuuu.beeswarm.utils.PatchUtil;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.entity.EntityType;
+import org.bukkit.event.world.ChunkLoadEvent;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -25,6 +29,7 @@ import java.util.concurrent.TimeUnit;
 public class GooSlimePhenomenonHandler extends BasePhenomenonHandler<GooSlimePhenomenon> {
 
     Set<GooSlime> aliveSlimes = new HashSet<>();
+    Multimap<Long, GooSlime> unloadedSlimes = HashMultimap.create();
     FieldService fieldService;
     GooService gooService;
 
@@ -45,6 +50,8 @@ public class GooSlimePhenomenonHandler extends BasePhenomenonHandler<GooSlimePhe
         var allLocations = new HashSet<Location>();
 
         for (var gooSlime : aliveSlimes) {
+            if (unloadedSlimes.containsValue(gooSlime)) continue;
+
             var size = gooSlime.getSize();
             var block = gooSlime.getLocation().getBlock();
             var locations = PatchUtil.getSurroundingPatches(size * size, block);
@@ -70,6 +77,28 @@ public class GooSlimePhenomenonHandler extends BasePhenomenonHandler<GooSlimePhe
                     .build();
             gooSlime.createEntity(spawnLocation, null);
             aliveSlimes.add(gooSlime);
+        }
+    }
+
+    public void loadSlimes(Chunk chunk) {
+        if (!isActive()) return;
+
+        var slimes = unloadedSlimes.removeAll(chunk.getChunkKey());
+        if (slimes.isEmpty()) return;
+
+        for (var slime : slimes) {
+            slime.createEntity(slime.getLocation(), null);
+        }
+    }
+
+    public void unloadSlimes(Chunk chunk) {
+        if (!isActive()) return;
+
+        for (var slime : aliveSlimes) {
+            var location = slime.getLocation();
+            if (location.getChunk().equals(chunk)) {
+                unloadedSlimes.put(chunk.getChunkKey(), slime);
+            }
         }
     }
 
@@ -99,6 +128,7 @@ public class GooSlimePhenomenonHandler extends BasePhenomenonHandler<GooSlimePhe
             gooSlime.getEntity().die();
         }
         aliveSlimes.clear();
+        unloadedSlimes.clear();
     }
 
 }
