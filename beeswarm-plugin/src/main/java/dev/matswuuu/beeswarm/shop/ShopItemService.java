@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.shop;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
 import dev.matswuuu.beeswarm.data.shop.ShopProduct;
 import dev.matswuuu.beeswarm.data.stat.Stative;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
@@ -37,7 +38,7 @@ public class ShopItemService {
         var limit = product.getLimit();
 
         var playerItems = gamePlayer.getItems();
-        if (Stative.class.isAssignableFrom(itemService.getItemClass(itemName)) &&
+        if (EquipableItem.class.isAssignableFrom(itemService.getItemClass(itemName)) &&
                 playerItems.containsKey(itemName)) {
             equipmentService.equipItem(gamePlayer, itemName);
             return false;
@@ -60,7 +61,7 @@ public class ShopItemService {
 
         guideService.completeRequirement(gamePlayer, "buy-item", 1);
 
-        if (purchasedItem instanceof Stative) {
+        if (purchasedItem instanceof EquipableItem) {
             equipmentService.equipItem(gamePlayer, itemName);
         }
 

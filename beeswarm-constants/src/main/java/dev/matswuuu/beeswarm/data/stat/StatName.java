@@ -35,7 +35,6 @@ public class StatName {
     public final String GOO = "GOO";
     public final String GOO_CONVERSION = "GOO_CONVERSION";
     public final String MOVE_SPEED = "MOVE_SPEED";
-    public final String JUMP_POWER = "JUMP_POWER";
     public final String DEFENSE = "DEFENSE";
     public final String BEE_ATTACK = "BEE_ATTACK";
     public final String BEE_COLORLESS_ATTACK = "BEE_COLORLESS_ATTACK";

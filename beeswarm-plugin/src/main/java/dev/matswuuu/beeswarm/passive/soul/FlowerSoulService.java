@@ -24,7 +24,7 @@ public class FlowerSoulService {
         if (soulAbility == null) return;
 
         var currentSouls = soulAbility.getCount();
-        var maxSouls = gamePlayer.getStatMap().get(StatName.SOUL_COUNT).getValue();
+        var maxSouls = gamePlayer.getStatMap().getValue(StatName.SOUL_COUNT);
         if (currentSouls + 1 >= maxSouls) return;
 
         soulAbility.setCount(currentSouls + 1);

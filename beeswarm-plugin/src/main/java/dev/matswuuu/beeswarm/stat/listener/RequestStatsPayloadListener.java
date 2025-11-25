@@ -34,8 +34,12 @@ public class RequestStatsPayloadListener implements PayloadListener<RequestStats
         var gamePlayer = GamePlayerUtil.getGamePlayer(player);
         var defaultValues = statService.getDefaultValues();
         var statMap = new LinkedHashMap<>(gamePlayer.getStatMap().get());
-        statMap.replaceAll((key, stat) ->
-                stat.copy().setValue(stat.getValue() - defaultValues.getOrDefault(key, 0F)));
+        statMap.replaceAll((key, stat) -> {
+            var copy = stat.copy();
+            var defaultValue = defaultValues.getOrDefault(key, 0F);
+            var value = Math.max(defaultValue, stat.getValue());
+            return copy.setValue(value - defaultValue);
+        });
 
         var sendPayload = new ResponseStatsPayload(statMap);
         messageService.send(player, MessageChannel.STATS_RECEIVE, sendPayload, JsonMessageSerializer.class);

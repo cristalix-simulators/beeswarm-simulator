@@ -18,6 +18,8 @@ public class StatMap {
 
     Map<String, Float> constant = new HashMap<>();
     @Transient
+    Map<String, Float> defaultValueMap = new HashMap<>();
+    @Transient
     Map<String, Stat> dirty = new LinkedHashMap<>();
 
     public void put(String key, Stat stat) {
@@ -35,7 +37,10 @@ public class StatMap {
     }
 
     public float getValue(String key) {
-        return get(key).getValue();
+        var stat = get(key);
+        var value = stat.getValue();
+        var defaultValue = defaultValueMap.getOrDefault(key, 0F);
+        return Math.max(value, defaultValue);
     }
 
     public Stat putConstant(String key, float value) {

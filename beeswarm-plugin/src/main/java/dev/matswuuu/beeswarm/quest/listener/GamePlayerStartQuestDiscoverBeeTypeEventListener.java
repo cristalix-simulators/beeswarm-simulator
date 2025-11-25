@@ -19,7 +19,7 @@ public class GamePlayerStartQuestDiscoverBeeTypeEventListener {
         var gamePlayer = event.getGamePlayer();
         var amount = (double) gamePlayer.getBees().getDiscoveredBees();
         quest.complete(QuestRequirement.DISCOVER_BEE_TYPE, Map.of(QuestRequirement.EMPTY_KEY, amount),
-                gamePlayer.getStatMap().get(StatName.QUEST_PROGRESS).getValue());
+                gamePlayer.getStatMap().getValue(StatName.QUEST_PROGRESS));
     }
 
 }

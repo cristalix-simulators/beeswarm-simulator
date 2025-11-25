@@ -162,7 +162,7 @@ public class QuestService {
                               dev.matswuuu.beeswarm.quest.data.QuestData questData,
                               QuestRequirement requirement,
                               Map<String, Double> map) {
-        var progressMultiplier = gamePlayer.getStatMap().get(StatName.QUEST_PROGRESS).getValue();
+        var progressMultiplier = gamePlayer.getStatMap().getValue(StatName.QUEST_PROGRESS);
         var quests = gamePlayer.getQuests();
         var completedQuest = quests.completeQuest(questData, requirement, map, progressMultiplier);
         if (completedQuest == null) return;

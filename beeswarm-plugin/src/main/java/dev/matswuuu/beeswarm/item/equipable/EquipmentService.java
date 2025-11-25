@@ -16,15 +16,17 @@ import org.springframework.stereotype.Service;
 public class EquipmentService {
 
     public void equipItem(User gamePlayer, String itemName) {
-        var stativeItem = (Stative) gamePlayer.getItems().get(itemName);
-
-        // Check if item is already equipped to avoid stat dupe
-        if (stativeItem instanceof EquipableItem equipableItem) {
-            var equippedItem = gamePlayer.getEquipment(equipableItem.getPart());
-            if (stativeItem.equals(equippedItem)) return;
+        var equipableItem = gamePlayer.<EquipableItem>getItem(itemName);
+        if (equipableItem == null) {
+            log.warn("VIOLATION. Player {} equipped item {} that he does not have", gamePlayer.getId(), itemName);
+            return;
         }
 
-        new StativeEquippedEvent<>(gamePlayer, stativeItem).callEvent();
+        // Check if item is already equipped to avoid stat dupe
+        var equippedItem = gamePlayer.getEquipment(equipableItem.getPart());
+        if (equipableItem.equals(equippedItem)) return;
+
+        new StativeEquippedEvent<>(gamePlayer, equipableItem).callEvent();
         new UserCompleteTaskEvent(gamePlayer, QuestRequirement.EQUIP_ITEM, itemName, 1).callEvent();
 
         MessageUtil.sendMessage(gamePlayer, Palette.GREEN_LIGHT, "beeswarm.shop.playerquipeditem");

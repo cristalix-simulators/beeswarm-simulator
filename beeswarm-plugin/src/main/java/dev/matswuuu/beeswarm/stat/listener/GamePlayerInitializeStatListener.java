@@ -31,6 +31,8 @@ public class GamePlayerInitializeStatListener
         var registeredMap = statService.getRegisteredStatMap();
         var defaultValues = statService.getDefaultValues();
 
+        statMap.setDefaultValueMap(defaultValues);
+
         for (var e : registeredMap.entrySet()) {
             var name = e.getKey();
             var value = e.getValue().copy();

@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.bee.BeeService;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.hive.bee.ability.heartwave.HeartWaveAbility;
+import dev.matswuuu.beeswarm.perk.Perk;
 import dev.matswuuu.beeswarm.service.bee.ability.heartwave.HeartWaveService;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.PollenSource;
@@ -35,7 +36,7 @@ public class GamePlayerCollectHeartWaveTokenListener {
         var beeLevel = bees.getUniqueBee("love").getLevel();
         var size = token.getSize(beeLevel);
         var bond = token.getBond(beeLevel);
-        var patches = gamePlayer.getStatMap().get(StatName.PATCHES_COLLECT).getValue();
+        var patches = gamePlayer.getStatMap().getValue(StatName.PATCHES_COLLECT);
 
         var mid = event.getFlowerBlock().getLocation();
         var locations = heartWaveService.getLocations(mid, size);
@@ -46,7 +47,7 @@ public class GamePlayerCollectHeartWaveTokenListener {
                     gamePlayer,
                     Map.of(),
                     Set.of(StatName.BEE_POLLEN),
-                    Set.of(gamePlayer.getSubscriptions().containsKey("double_pollen") ? 2D : 1D),
+                    Set.of(gamePlayer.hasPerk(Perk.DOUBLE_POLLEN) ? 2D : 1D),
                     patches
             );
             pollenManager.collectPollen(gamePlayer, location, PollenSource.BEE_ABILITY, collected);

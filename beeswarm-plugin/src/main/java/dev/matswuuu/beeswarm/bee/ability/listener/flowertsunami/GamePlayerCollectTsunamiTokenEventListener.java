@@ -48,9 +48,9 @@ public class GamePlayerCollectTsunamiTokenEventListener {
     private Field.FlowerColor getFlowerColor(User user) {
         var statMap = user.getStatMap();
         var map = new HashMap<Float, Field.FlowerColor>(){{
-           put(statMap.get(StatName.RED_POLLEN).getValue(), Field.FlowerColor.RED);
-           put(statMap.get(StatName.BLUE_POLLEN).getValue(), Field.FlowerColor.BLUE);
-           put(statMap.get(StatName.WHITE_POLLEN).getValue(), Field.FlowerColor.WHITE);
+           put(statMap.getValue(StatName.RED_POLLEN), Field.FlowerColor.RED);
+           put(statMap.getValue(StatName.BLUE_POLLEN), Field.FlowerColor.BLUE);
+           put(statMap.getValue(StatName.WHITE_POLLEN), Field.FlowerColor.WHITE);
         }};
         return Collections.max(map.entrySet(), Map.Entry.comparingByKey()).getValue();
     }
