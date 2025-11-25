@@ -16,17 +16,20 @@ import dev.matswuuu.beeswarm.payload.amulet.AmuletEquipPayload;
 import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.message.MessageService;
 import dev.matswuuu.sprukkit.message.serializer.json.JsonMessageSerializer;
 import gg.cristalix.wada.color.palette.Palette;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
 
+@Slf4j
 @EnableConfigurationProperties(AmuletConfiguration.class)
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -94,11 +97,18 @@ public class AmuletService {
                 amuletMap.addLastAmulet(oldAmulet);
             }
 
-            new StativeUnequippedEvent<>(gamePlayer, oldAmulet).callEvent();
+            statService.unequipStative(gamePlayer, oldAmulet);
         }
 
-        new StativeEquippedEvent<>(gamePlayer, amulet).callEvent();
+        statService.equipStative(gamePlayer, amulet);
         sendAmulet(gamePlayer, Set.of(amulet));
+    }
+
+    public void removeAmulet(User gamePlayer, String type) {
+        var amulet = gamePlayer.getAmulets().getCurrent().remove(type);
+        if (amulet != null) {
+            statService.unequipStative(gamePlayer, amulet);
+        }
     }
 
     public void sendAmulet(User gamePlayer, Collection<Amulet> amulets) {

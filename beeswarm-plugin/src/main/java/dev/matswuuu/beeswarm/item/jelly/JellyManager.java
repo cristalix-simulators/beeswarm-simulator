@@ -81,7 +81,7 @@ public class JellyManager {
         var rarities = new ArrayList<>(jelly.getChances().sequencedKeySet());
         var usedAmount = 0;
         Rarity bestRarity = null;
-        var gifted = false;
+        var gifted = RandomUtils.nextDouble(0, 1) <= getGiftedProbability(gamePlayer, jelly);
 
         Collections.reverse(rarities);
         for (var rarity : rarities) {
@@ -98,7 +98,7 @@ public class JellyManager {
             for (var i = usedAmount; i < amount; i++) {
                 usedAmount++;
 
-                gifted = RandomUtils.nextDouble(0, 1) < getGiftedProbability(gamePlayer, jelly);
+                gifted = RandomUtils.nextDouble(0, 1) <= getGiftedProbability(gamePlayer, jelly);
                 if (settings.test(bestRarity, gifted)) {
                     break;
                 }

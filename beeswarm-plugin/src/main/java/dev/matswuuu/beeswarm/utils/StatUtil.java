@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.utils;
 
 import com.google.gson.JsonElement;
 import dev.matswuuu.beeswarm.data.stat.Stat;
+import dev.matswuuu.beeswarm.stat.data.StatMap;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.experimental.UtilityClass;
 import ru.cristalix.core.GlobalSerializers;
@@ -82,6 +83,20 @@ public class StatUtil {
         }
 
         throw new IllegalArgumentException("Invalid json element: %s".formatted(jsonElement));
+    }
+
+    public void prettyPrint(Map<String, Stat> statMap) {
+        var stringBuilder = new StringBuilder();
+        stringBuilder.append("==============================\n");
+        for (var stat : statMap.values()) {
+            stringBuilder.append(stat.getName())
+                    .append(" > ")
+                    .append("value: ").append(stat.getValue())
+                    .append(" ")
+                    .append("multiplier: ").append(stat.getMultiplier())
+                    .append("\n");
+        }
+        System.out.println(stringBuilder);
     }
 
 }

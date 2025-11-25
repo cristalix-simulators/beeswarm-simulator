@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.stat;
 
 import dev.matswuuu.beeswarm.data.stat.Stat;
+import dev.matswuuu.beeswarm.data.stat.Stative;
 import dev.matswuuu.beeswarm.stat.configuration.StatConfiguration;
 import dev.matswuuu.beeswarm.stat.provider.StatProvider;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -37,12 +38,6 @@ public class StatService {
         return statConfiguration.getDefaultValues();
     }
 
-    public List<Stat> getStats(Map<String, Float> map) {
-        return map.entrySet().stream()
-                .map(e -> getStat(e.getKey(), e.getValue()))
-                .collect(Collectors.toList());
-    }
-
     public String getLocalizedName(String statName) {
         return registeredStatMap.get(statName).getLocalizedName();
     }
@@ -59,6 +54,14 @@ public class StatService {
             var value = e.getValue();
             StatUtil.merge(gamePlayer, statName, value, multiplier);
         }
+    }
+
+    public void equipStative(User gamePlayer, Stative stative) {
+        mergeStats(gamePlayer, stative.getStats(), 1);
+    }
+
+    public void unequipStative(User gamePlayer, Stative stative) {
+        mergeStats(gamePlayer, stative.getStats(), -1);
     }
 
 }

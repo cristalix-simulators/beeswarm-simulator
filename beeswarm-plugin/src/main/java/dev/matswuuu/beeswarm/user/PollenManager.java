@@ -58,11 +58,11 @@ public class PollenManager {
         }
     }
 
-    public void collectPollen(User user,
+    public CollectedPollenData collectPollen(User user,
                               FlowerBlock flowerBlock,
                               PollenSource source,
                               double collected) {
-        collectPollen(user, flowerBlock, source, collected, List.of());
+        return collectPollen(user, flowerBlock, source, collected, List.of());
     }
 
     public CollectedPollenData collectPollen(User gamePlayer,

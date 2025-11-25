@@ -107,7 +107,7 @@ beeswarm:
       - name: "GOO"
         type: "percentage"
       - name: "GOO_CONVERSION"
-        type: "percentage"
+        type: "progressive"
       - name: "MOVE_SPEED"
         type: "percentage"
       - name: "JUMP_POWER"

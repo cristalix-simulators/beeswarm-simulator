@@ -92,6 +92,9 @@ public class MessageChannel {
     public final String AMULET_UPGRADE_SCREEN_SWITCH = "bss:amulet-upgrade-s";
     public final String AMULET_UPGRADE = "bss:amulet-upgrade";
 
+    public final String AMULET_REMOVE = "bss:amulet-rmve";
+    public final String AMULET_REMOVE_MENU_OPEN = "bss:amulet-rm-oo";
+
     public final String SHOP_BUY = "bss:shop-buy";
     public final String MULTIPLE_SHOP_OPEN = "bss:m-s-o";
     public final String SINGLE_SHOP_OPEN = "bss:s-s-o";

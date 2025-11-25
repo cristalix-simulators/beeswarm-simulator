@@ -45,9 +45,6 @@ public class EntityService implements Manager {
                 last = current;
             }
         });
-//        schedulerService.registerRunnable(1, () -> {
-//            if (TimeUtil.currentTimeMillis != -1) TimeUtil.currentTimeMillis++;
-//        });
         Enginex.getTimerManager().every(10 / 1000D, self -> tick());
 
         eventManager.registerEventHandler(WorldChangeEvent.class, event -> {

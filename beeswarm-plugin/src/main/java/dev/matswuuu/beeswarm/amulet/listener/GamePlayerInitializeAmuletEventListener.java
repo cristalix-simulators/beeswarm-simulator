@@ -2,7 +2,9 @@ package dev.matswuuu.beeswarm.amulet.listener;
 
 import dev.matswuuu.beeswarm.amulet.AmuletService;
 import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
+import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import lombok.AccessLevel;
@@ -18,10 +20,11 @@ public class GamePlayerInitializeAmuletEventListener
         implements BukkitEventListener<GamePlayerInitializeEvent<User>> {
 
     AmuletService amuletService;
+    StatService statService;
 
     @Override
     public EventPriority getPriority() {
-        return EventPriority.LOWEST;
+        return EventPriority.LOW;
     }
 
     @Override
@@ -38,7 +41,7 @@ public class GamePlayerInitializeAmuletEventListener
         amuletService.normalizeAmulets(gamePlayer);
 
         for (var amulet : gamePlayer.getAmulets().values()) {
-            new StativeEquippedEvent<>(gamePlayer, amulet).callEvent();
+            statService.equipStative(gamePlayer, amulet);
         }
     }
 

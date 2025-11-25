@@ -48,8 +48,6 @@ public class ServerBeeGatherHandler extends BeeGatherHandler {
         var flowerBlock = fieldService.getFlowerBlock(location);
         if (flowerBlock == null) return;
 
-        schedulerService.runTask(() -> new BeeGatherEvent(gamePlayer, bee, flowerBlock).callEvent());
-
         var collected = CalculationUtil.calculate(
                 gamePlayer,
                 Map.of(),
@@ -57,7 +55,10 @@ public class ServerBeeGatherHandler extends BeeGatherHandler {
                 Set.of(gamePlayer.getSubscriptions().containsKey("double_pollen") ? 2D : 1D),
                 bee.getGatherAmount()
         );
-        pollenManager.collectPollen(gamePlayer, flowerBlock, PollenSource.BEE, collected);
+        var pollenData = pollenManager.collectPollen(gamePlayer, flowerBlock, PollenSource.BEE, collected);
+        if (pollenData.source() != null) {
+            schedulerService.runTask(() -> new BeeGatherEvent(gamePlayer, bee, flowerBlock).callEvent());
+        }
     }
 
 }

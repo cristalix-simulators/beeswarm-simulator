@@ -52,22 +52,26 @@ public class UserStatsUpdater {
     @Scheduled(fixedRate = 500)
     public void run() {
         for (var user : gamePlayerService.<User>getOnlineGamePlayers()) {
-            user.getPlayer().setWalkSpeed(user.getWalkSpeed());
-            updatePlayTime(user);
+            try {
+                var uuid = user.getId();
+                var pollen = user.getPollen();
+                var honey = user.getHoney();
+                var capacity = user.getCapacity();
 
-            var uuid = user.getId();
-            var pollen = user.getPollen();
-            var honey = user.getHoney();
-            var capacity = user.getCapacity();
+                var data = new LastData(pollen, honey, capacity);
 
-            var data = new LastData(pollen, honey, capacity);
+                var oldData = cache.getIfPresent(uuid);
+                if (oldData == null || !oldData.equals(data)) {
+                    cache.put(uuid, data);
+                    ModTransferManager.get().send(MessageChannel.OVERLAY_TOP_BAR_UPDATE, user,
+                            honey, pollen, capacity
+                    );
+                }
 
-            var oldData = cache.getIfPresent(uuid);
-            if (oldData == null || !oldData.equals(data)) {
-                cache.put(uuid, data);
-                ModTransferManager.get().send(MessageChannel.OVERLAY_TOP_BAR_UPDATE, user,
-                        honey, pollen, capacity
-                );
+                user.getPlayer().setWalkSpeed(user.getWalkSpeed());
+                updatePlayTime(user);
+            } catch (Exception e) {
+                e.printStackTrace();
             }
         }
     }

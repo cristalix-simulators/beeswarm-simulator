@@ -16,6 +16,7 @@ import dev.matswuuu.beeswarm.util.SkullUtil;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import dev.matswuuu.sprukkit.mod.util.JsonUtils;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Image;
 import gg.cristalix.enginex.element.Text;

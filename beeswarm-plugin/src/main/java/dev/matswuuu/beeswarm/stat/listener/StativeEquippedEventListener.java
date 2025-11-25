@@ -19,7 +19,7 @@ public class StativeEquippedEventListener {
     public void onEvent(StativeEquippedEvent<?> event) {
         var gamePlayer = event.getGamePlayer();
         var stative = event.getStative();
-        statService.mergeStats(gamePlayer, stative.getStats(), 1);
+        statService.equipStative(gamePlayer, stative);
     }
 
 }

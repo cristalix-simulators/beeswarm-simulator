@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.amulet.listener;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.amulet.menu.AmuletRemoveMenu;
 import dev.matswuuu.beeswarm.amulet.menu.AmuletStashMenu;
 import dev.matswuuu.beeswarm.amulet.menu.AmuletHistoryMenu;
 import dev.matswuuu.beeswarm.amulet.menu.AmuletUpgradeMenu;
@@ -22,9 +23,10 @@ import org.springframework.stereotype.Component;
 public class PlayerFlexibleNpcInteractEventAmuletEventListener
         implements BukkitEventListener<PlayerFlexibleNpcInteractEvent> {
 
-    AmuletHistoryMenu amuletHistoryMenu;
-    AmuletUpgradeMenu amuletUpgradeMenu;
+    AmuletHistoryMenu historyMenu;
+    AmuletUpgradeMenu upgradeMenu;
     AmuletStashMenu stashMenu;
+    AmuletRemoveMenu removeMenu;
     Wada wada;
 
     @Override
@@ -51,7 +53,7 @@ public class PlayerFlexibleNpcInteractEventAmuletEventListener
                                 .text(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_1_ANSWER_2)
                                 .onPlayerChoice(player -> {
                                     var gamePlayer = GamePlayerUtil.getGamePlayer(player);
-                                    amuletHistoryMenu.open(gamePlayer);
+                                    historyMenu.open(gamePlayer);
                                 })
                                 .build()
                 )
@@ -60,7 +62,16 @@ public class PlayerFlexibleNpcInteractEventAmuletEventListener
                                 .text(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_1_ANSWER_3)
                                 .onPlayerChoice(player -> {
                                     var gamePlayer = GamePlayerUtil.getGamePlayer(player);
-                                    amuletUpgradeMenu.open(gamePlayer);
+                                    upgradeMenu.open(gamePlayer);
+                                })
+                                .build()
+                )
+                .addAnswerOption(
+                        DialogAnswer.builder()
+                                .text("Я хочу снять свои амулеты")
+                                .onPlayerChoice(player -> {
+                                    var gamePlayer = GamePlayerUtil.getGamePlayer(player);
+                                    removeMenu.open(gamePlayer);
                                 })
                                 .build()
                 )

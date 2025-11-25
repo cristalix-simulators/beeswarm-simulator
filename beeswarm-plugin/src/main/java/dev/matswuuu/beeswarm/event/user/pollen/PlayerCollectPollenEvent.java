@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.event.user.pollen;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerEvent;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerQuitEvent;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -14,7 +15,7 @@ import org.bukkit.event.HandlerList;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class PlayerCollectPollenEvent extends GamePlayerQuitEvent<User> implements Cancellable {
+public class PlayerCollectPollenEvent extends GamePlayerEvent<User> implements Cancellable {
 
     public static final HandlerList handlers = new HandlerList();
 
@@ -22,7 +23,6 @@ public class PlayerCollectPollenEvent extends GamePlayerQuitEvent<User> implemen
     Field field;
     double pollen;
 
-    @Setter
     @NonFinal
     boolean cancelled;
 
@@ -32,6 +32,16 @@ public class PlayerCollectPollenEvent extends GamePlayerQuitEvent<User> implemen
         this.flowerBlock = flowerBlock;
         this.field = field;
         this.pollen = pollen;
+    }
+
+    @Override
+    public boolean isCancelled() {
+        return cancelled;
+    }
+
+    @Override
+    public void setCancelled(boolean cancelled) {
+        this.cancelled = cancelled;
     }
 
     public static HandlerList getHandlerList() {

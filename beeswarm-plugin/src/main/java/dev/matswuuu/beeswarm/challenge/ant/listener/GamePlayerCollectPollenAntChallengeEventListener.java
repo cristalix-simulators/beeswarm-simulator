@@ -8,6 +8,7 @@ import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import net.minecraft.server.v1_12_R1.MinecraftServer;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -19,7 +20,6 @@ public class GamePlayerCollectPollenAntChallengeEventListener
     AntChallengeService antChallengeService;
     AntChallengeConfiguration challengeConfiguration;
 
-    @BukkitSync
     @Override
     public void onEvent(PlayerCollectPollenEvent event) {
         var gamePlayer = event.getGamePlayer();
@@ -27,23 +27,25 @@ public class GamePlayerCollectPollenAntChallengeEventListener
         var data = antChallengeService.getData(playerId);
 
         var challengeField = challengeConfiguration.getAntField();
-        if (event.getField().equals(challengeField) && data == null) {
+        if (event.getField().getName().equals(challengeField.getName()) && data == null) {
             event.setCancelled(true);
             return;
         }
 
-        if (data != null) {
-            var pollen = event.getPollen();
-            var collected = data.getCollected();
-            var required = data.getRequired();
+        MinecraftServer.SERVER.postToMainThread(() -> {
+            if (data != null) {
+                var pollen = event.getPollen();
+                var collected = data.getCollected();
+                var required = data.getRequired();
 
-            if (collected + pollen >= required) {
-                var isNewRound = data.startRound(required + challengeConfiguration.getRequirementPerRound());
-                if (isNewRound) antChallengeService.startRound(gamePlayer);
-            } else {
-                data.setCollected((long) (collected + pollen));
+                if (collected + pollen >= required) {
+                    var isNewRound = data.startRound(required + challengeConfiguration.getRequirementPerRound());
+                    if (isNewRound) antChallengeService.startRound(gamePlayer);
+                } else {
+                    data.setCollected((long) (collected + pollen));
+                }
             }
-        }
+        });
     }
 
 }
