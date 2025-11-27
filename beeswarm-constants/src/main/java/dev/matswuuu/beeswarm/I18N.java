@@ -2719,9 +2719,15 @@ public final class I18N {
 
     public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CONTROL_STATS = "beeswarm.element.screen.inventory.control.stats";
 
-    public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_REPEATABLE_ITEM_CONFIGURATION_MODAL_AUTO_USE = "beeswarm.element.screen.inventory.repeatable-item-configuration-modal.auto-use";
+    public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_REPEATABLE_ITEM_CONFIGURATION_MODAL_USAGE_PERIOD = "beeswarm.element.screen.inventory.repeatable-item-configuration-modal.usage-period";
 
-    public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_REPEATABLE_ITEM_CONFIGURATION_MODAL_USE_EVERY = "beeswarm.element.screen.inventory.repeatable-item-configuration-modal.use-every";
+    public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_REPEATABLE_ITEM_CONFIGURATION_MODAL_AMOUNT_PER = "beeswarm.element.screen.inventory.repeatable-item-configuration-modal.amount-per";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_REPEATABLE_ITEM_CONFIGURATION_MODAL_ENABLE = "beeswarm.element.screen.inventory.repeatable-item-configuration-modal.enable";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_REPEATABLE_ITEM_CONFIGURATION_MODAL_DISABLE = "beeswarm.element.screen.inventory.repeatable-item-configuration-modal.disable";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_REPEATABLE_ITEM_CONFIGURATION_MODAL_CANCEL = "beeswarm.element.screen.inventory.repeatable-item-configuration-modal.cancel";
 
     public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_EQUIPMENT_MODAL_TITLE = "beeswarm.element.screen.inventory.equipment-modal.title";
 

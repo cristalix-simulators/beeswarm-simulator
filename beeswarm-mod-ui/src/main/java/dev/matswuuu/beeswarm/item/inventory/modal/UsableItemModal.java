@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.item.inventory.modal;
 
 import com.google.gson.JsonObject;
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.element.DurationElement;
 import dev.matswuuu.beeswarm.element.event.DurationUpdateEvent;
@@ -20,6 +21,7 @@ import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import gg.cristalix.enginex.event.element.SliderUpdateEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
+import gg.cristalix.i18n.I18n;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -65,7 +67,7 @@ public class UsableItemModal extends GuiModal {
                 .setSize(new V3(460, 50))
                 .addChild(amountText, amountSlider);
 
-        val durationText = new Text("Период использования")
+        val durationText = new Text(I18N.BEESWARM_ELEMENT_SCREEN_INVENTORY_REPEATABLE_ITEM_CONFIGURATION_MODAL_USAGE_PERIOD)
                 .setOriginAndAlign(Relative.LEFT);
         durationElement = new DurationElement()
                 .add(TimeUnit.MINUTES)
@@ -86,7 +88,7 @@ public class UsableItemModal extends GuiModal {
         stateButton.registerEvent(ButtonLeftActionEvent.class, event -> setAutoUsageEnabled(!autoUsageEnabled));
 
         val cancelButton = new Button()
-                .setText("Отмена")
+                .setText(I18N.BEESWARM_ELEMENT_SCREEN_INVENTORY_REPEATABLE_ITEM_CONFIGURATION_MODAL_CANCEL)
                 .setButtonColor(ButtonColor.RED)
                 .setSize(new V3(buttonX, 38));
         cancelButton.registerEvent(ButtonLeftActionEvent.class, event -> close());
@@ -131,7 +133,9 @@ public class UsableItemModal extends GuiModal {
 
     public UsableItemModal setAmount(int amount) {
         this.amount = amount;
-        amountText.setValue(String.format("Количество за раз §a%s§rшт", amount));
+        amountText.setValue(I18n.of(
+                I18N.BEESWARM_ELEMENT_SCREEN_INVENTORY_REPEATABLE_ITEM_CONFIGURATION_MODAL_AMOUNT_PER, amount
+        ));
         amountSlider.setStep(amount - 1, false);
         save();
         return this;
@@ -146,7 +150,9 @@ public class UsableItemModal extends GuiModal {
 
     public UsableItemModal setAutoUsageEnabled(boolean autoUsageEnabled) {
         this.autoUsageEnabled = autoUsageEnabled;
-        stateButton.setText(autoUsageEnabled ? "Выключить" : "Включить");
+        stateButton.setText(autoUsageEnabled ?
+                I18N.BEESWARM_ELEMENT_SCREEN_INVENTORY_REPEATABLE_ITEM_CONFIGURATION_MODAL_DISABLE :
+                I18N.BEESWARM_ELEMENT_SCREEN_INVENTORY_REPEATABLE_ITEM_CONFIGURATION_MODAL_ENABLE);
         save();
         return this;
     }

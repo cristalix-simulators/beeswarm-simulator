@@ -75,8 +75,8 @@ beeswarm:
             min: -0.04
             max: 0.08
         upgradeItems:
-          - stardust: 10
-            star-essence: 3
+          - stardust: 6
+            royal-jelly: 1
 
 
       - name: "gold-star-amulet"
@@ -115,9 +115,8 @@ beeswarm:
             min: -0.06
             max: 0.12
         upgradeItems:
-          - stardust: 15
-            star-essence: 5
-            royal-jelly: 1
+          - stardust: 7
+            royal-jelly: 2
 
       - name: "diamond-star-amulet"
         type: "STAR"
@@ -155,10 +154,8 @@ beeswarm:
             min: -0.08
             max: 0.15
         upgradeItems:
-          - stardust: 20
-            star-essence: 7
-            glitter: 1
-            royal-jelly: 2
+          - stardust: 8
+            royal-jelly: 3
 
       - name: "emerald-star-amulet"
         type: "STAR"
@@ -196,7 +193,5 @@ beeswarm:
             min: -0.1
             max: 0.18
         upgradeItems:
-          - stardust: 25
-            star-essence: 14
-            glitter: 1
-            royal-jelly: 5
+          - stardust: 9
+            royal-jelly: 4

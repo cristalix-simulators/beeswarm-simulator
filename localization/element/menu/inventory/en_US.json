@@ -20,8 +20,11 @@
             "stats": "Характеристики"
           },
           "repeatable-item-configuration-modal": {
-            "auto-use": "Автоматическое использование",
-            "use-every": "Использовать каждые §a%s§r сек."
+            "usage-period": "Период использования",
+            "amount-per": "Количество за раз §a%s§rшт",
+            "enable": "Включить",
+            "disable": "Выключить",
+            "cancel": "Отмена"
           },
           "equipment-modal": {
             "title": "Смена экипировки",

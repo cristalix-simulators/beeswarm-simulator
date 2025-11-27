@@ -110,14 +110,14 @@ public class PollenManager {
         pollen = CalculationUtil.crit(gamePlayer, pollen);
         var crit = beforeCrit != pollen;
 
+        MinecraftServer.SERVER.postToMainThread(() -> flowerBlock.decrease(calculation.getFlowerDecrease()));
+
         var userPollen = gamePlayer.getPollen();
         var userCapacity = gamePlayer.getCapacity();
         if (!(flowerBlock instanceof InfinitiveFlowerBlock) && userPollen + pollen > userCapacity) {
             gamePlayer.setPollen(Math.max(userPollen, userCapacity));
             return new CollectedPollenData();
         }
-
-        MinecraftServer.SERVER.postToMainThread(() -> flowerBlock.decrease(calculation.getFlowerDecrease()));
 
         var event = new PlayerCollectPollenEvent(gamePlayer, flowerBlock, field, pollen);
         event.callEvent();
@@ -160,16 +160,18 @@ public class PollenManager {
             playerService.addHoney(gamePlayer, honey);
         }
 
-        ModTransferManager.get().sendBulk(MessageChannel.SEND_CURSOR_MESSAGE, gamePlayer,
-                (int) pollen,
-                (int) honey
-        );
-        ModTransferManager.get().sendBulk(MessageChannel.COLLECT_POLLEN_FLOWER_BLOCK, gamePlayer,
-                flowerBlock.getLocation().toVector(),
-                flowerColor.name(),
-                notConvertedPollen,
-                crit
-        );
+        if (pollen >= 1 || honey >= 1) {
+            ModTransferManager.get().sendBulk(MessageChannel.SEND_CURSOR_MESSAGE, gamePlayer,
+                    (int) pollen,
+                    (int) honey
+            );
+            ModTransferManager.get().sendBulk(MessageChannel.COLLECT_POLLEN_FLOWER_BLOCK, gamePlayer,
+                    flowerBlock.getLocation().toVector(),
+                    flowerColor.name(),
+                    notConvertedPollen,
+                    crit
+            );
+        }
 
         guideService.completeRequirement(gamePlayer, "collect-pollen", (int) notConvertedPollen);
         return new CollectedPollenData(pollen, honey, source);

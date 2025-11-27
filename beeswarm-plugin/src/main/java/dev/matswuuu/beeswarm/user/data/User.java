@@ -111,7 +111,7 @@ public class User extends GamePlayer implements Cooldownable, GuidePlayer {
     public float getWalkSpeed() {
         var multiplier = subscriptions.containsKey("speed-walk") ? 1.15 : 1;
         var speed = statMap.getValue(StatName.MOVE_SPEED) * multiplier;
-        return (float) Math.min(1, speed);
+        return (float) Math.max(-1, Math.min(1, speed));
     }
 
     public float getCapacity() {

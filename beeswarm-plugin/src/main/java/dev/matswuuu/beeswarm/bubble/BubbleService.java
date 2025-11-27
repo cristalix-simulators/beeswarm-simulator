@@ -6,6 +6,8 @@ import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.bubble.configuration.BubbleConfiguration;
 import dev.matswuuu.beeswarm.bubble.payload.SpawnBubblesPayload;
 import dev.matswuuu.beeswarm.field.FieldService;
+import dev.matswuuu.beeswarm.perk.Perk;
+import dev.matswuuu.beeswarm.user.Calculation;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.PollenSource;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -56,14 +58,21 @@ public class BubbleService {
             if (flowerBlock == null || !fieldService.isFlower(block)) continue;
 
             var pollen = bubbleConfiguration.getPollenPerColor().get(flowerBlock.getColor());
-            var collected = CalculationUtil.calculate(
+            var calculation = new Calculation();
+            calculation.setFunction(_ -> CalculationUtil.calculate(
                     gamePlayer,
                     Map.of(),
-                    Set.of(StatName.BUBBLE_POLLEN),
-                    Set.of(bubble.multiplier()),
+                    List.of(StatName.BUBBLE_POLLEN),
+                    List.of(bubble.multiplier(), gamePlayer.hasPerk(Perk.DOUBLE_POLLEN) ? 2D : 1D),
                     pollen
+            ));
+            calculation.setInstantStats(StatName.INSTANT_BUBBLE_CONVERSION);
+            pollenManager.collectPollen(
+                    gamePlayer,
+                    flowerBlock,
+                    PollenSource.PASSIVE_ABILITY,
+                    calculation
             );
-            pollenManager.collectPollen(gamePlayer, flowerBlock, PollenSource.PASSIVE_ABILITY, collected, List.of(StatName.INSTANT_BUBBLE_CONVERSION));
         }
 
         return true;

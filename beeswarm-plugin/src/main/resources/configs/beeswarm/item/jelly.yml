@@ -21,9 +21,9 @@ item:
           giftedChance: 1
           chances:
             RARE: 1
-            EPIC: 0.001538
-            LEGENDARY: 0.0002
-            MYTHIC: 0.00005
+            EPIC: 0.1
+            LEGENDARY: 0.02
+            MYTHIC: 0.004
           availableRarities:
             - COMMON
             - RARE

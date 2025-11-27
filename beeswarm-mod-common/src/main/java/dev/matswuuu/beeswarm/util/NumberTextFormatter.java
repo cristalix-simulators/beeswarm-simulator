@@ -22,7 +22,7 @@ public class NumberTextFormatter {
 
     private static final String REGEX = "num\\((.*?)\\)";
     private static final Pattern PATTERN = Pattern.compile(REGEX);
-    private static final DecimalFormat DECIMAL_FORMAT = new DecimalFormat("#,###");
+    private static final DecimalFormat DECIMAL_FORMAT = new DecimalFormat("#,###.##");
 
     public boolean keyDown;
 

@@ -14,26 +14,33 @@ public class NumberFormatter {
 
     private final DecimalFormat DECIMAL_FORMAT = new DecimalFormat("#.##");
     private final DecimalFormat SIMPLE_DECIMAL_FORMAT = new DecimalFormat("#,###");
-    private final NavigableMap<Long, String> suffixes = new TreeMap<Long, String>(){{
-        put(1_000L, "K");
-        put(1_000_000L, "M");
-        put(1_000_000_000L, "B");
-        put(1_000_000_000_000L, "T");
-        put(1_000_000_000_000_000L, "Q");
-    }};
+    private final NavigableMap<Double, String> SUFFIXES = new TreeMap<>();
 
-    public String formatNumber(double v) {
-        if (v < 0) return DECIMAL_FORMAT.format(v);
-        val value = (long) v;
-        if (v < 1_000) return String.valueOf(value);
+    static {
+        String[] names = {
+                "", "K", "M", "B", "T",
+                "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc",
+                "Ud", "Dd", "Td", "Qad", "Qid",
+                "Sxd", "Spd", "Ocd", "Nod", "Vg",
+                "Uvg", "Dvg", "Tvg", "Qavg", "Qivg",
+                "Sxvg", "Spvg", "Ocvg", "Novg"
+        };
+        for (int i = 1; i < names.length; i++) {
+            SUFFIXES.put(Math.pow(10, 3 * i), names[i]);
+        }
+    }
 
-        val entry = suffixes.floorEntry(value);
+    public String formatNumber(double value) {
+        if (value < 0) return DECIMAL_FORMAT.format(value);
+        if (value < 1000) return DECIMAL_FORMAT.format(value);
+
+        val entry = SUFFIXES.floorEntry(value);
         val divideBy = entry.getKey();
         val suffix = entry.getValue();
 
-        val truncated = value / (divideBy / 10);
-        val hasDecimal = truncated < 100 && (truncated / 10d) != (truncated / 10);
-        return hasDecimal ? (truncated / 10d) + suffix : (truncated / 10) + suffix;
+        val shortened = value / divideBy;
+
+        return DECIMAL_FORMAT.format(shortened) + suffix;
     }
 
     public String simple(double v) {

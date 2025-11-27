@@ -93,8 +93,7 @@ beeswarm:
             min: -0.06
             max: 0.1
         upgradeItems:
-          - stardust: 13
-            gumdrops: 3
+          - stardust: 6
             royal-jelly: 1
 
       - name: diamond-shell-amulet
@@ -136,10 +135,8 @@ beeswarm:
             gumdrops: 21
             slime: 2
             royal-jelly: 10
-          - stardust: 20
-            gumdrops: 10
-            slime: 4
-            royal-jelly: 2
+          - stardust: 7
+            royal-jelly: 3
 
 
       - name: emerald-shell-amulet
@@ -171,7 +168,5 @@ beeswarm:
             min: -0.16
             max: 0.2
         upgradeItems:
-          - stardust: 25
-            gumdrops: 20
-            slime: 5
-            royal-jelly: 5
+          - stardust: 8
+            royal-jelly: 4

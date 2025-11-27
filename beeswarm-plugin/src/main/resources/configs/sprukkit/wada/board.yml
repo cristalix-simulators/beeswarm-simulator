@@ -66,7 +66,7 @@ sprukkit:
         hiddenPlayers:
           - "b05e4b16-2b9c-11ee-8a22-a620890c036c" # matswuuu
           - "d5813b28-4d3b-11ed-843e-9abfc2f17b80" # cattocry
-          - "d518ed30-005a-11e9-8374-1cb72caa35fd" # CuperFan
+#          - "d518ed30-005a-11e9-8374-1cb72caa35fd" # CuperFan
           - "6949a97e-1341-11ea-8b8a-1cb72caa35fd" # Xloroplast
 
       - key: "board-daily-honey"
@@ -105,7 +105,7 @@ sprukkit:
         hiddenPlayers:
           - "b05e4b16-2b9c-11ee-8a22-a620890c036c" # matswuuu
           - "d5813b28-4d3b-11ed-843e-9abfc2f17b80" # cattocry
-          - "d518ed30-005a-11e9-8374-1cb72caa35fd" # CuperFan
+#          - "d518ed30-005a-11e9-8374-1cb72caa35fd" # CuperFan
           - "6949a97e-1341-11ea-8b8a-1cb72caa35fd" # Xloroplast
 
       - key: "board-blue-pollen"
@@ -121,7 +121,7 @@ sprukkit:
         hiddenPlayers:
           - "b05e4b16-2b9c-11ee-8a22-a620890c036c" # matswuuu
           - "d5813b28-4d3b-11ed-843e-9abfc2f17b80" # cattocry
-          - "d518ed30-005a-11e9-8374-1cb72caa35fd" # CuperFan
+#          - "d518ed30-005a-11e9-8374-1cb72caa35fd" # CuperFan
           - "6949a97e-1341-11ea-8b8a-1cb72caa35fd" # Xloroplast
 
       - key: "board-white-pollen"
@@ -137,7 +137,7 @@ sprukkit:
         hiddenPlayers:
           - "b05e4b16-2b9c-11ee-8a22-a620890c036c" # matswuuu
           - "d5813b28-4d3b-11ed-843e-9abfc2f17b80" # cattocry
-          - "d518ed30-005a-11e9-8374-1cb72caa35fd" # CuperFan
+#          - "d518ed30-005a-11e9-8374-1cb72caa35fd" # CuperFan
           - "6949a97e-1341-11ea-8b8a-1cb72caa35fd" # Xloroplast
 
       - key: "board-battle-points"
@@ -153,7 +153,7 @@ sprukkit:
         hiddenPlayers:
           - "b05e4b16-2b9c-11ee-8a22-a620890c036c" # matswuuu
           - "d5813b28-4d3b-11ed-843e-9abfc2f17b80" # cattocry
-          - "d518ed30-005a-11e9-8374-1cb72caa35fd" # CuperFan
+#          - "d518ed30-005a-11e9-8374-1cb72caa35fd" # CuperFan
           - "6949a97e-1341-11ea-8b8a-1cb72caa35fd" # Xloroplast
 
       - key: "board-ant-challenge-score"
@@ -169,5 +169,5 @@ sprukkit:
         hiddenPlayers:
           - "b05e4b16-2b9c-11ee-8a22-a620890c036c" # matswuuu
           - "d5813b28-4d3b-11ed-843e-9abfc2f17b80" # cattocry
-          - "d518ed30-005a-11e9-8374-1cb72caa35fd" # CuperFan
+#          - "d518ed30-005a-11e9-8374-1cb72caa35fd" # CuperFan
           - "6949a97e-1341-11ea-8b8a-1cb72caa35fd" # Xloroplast

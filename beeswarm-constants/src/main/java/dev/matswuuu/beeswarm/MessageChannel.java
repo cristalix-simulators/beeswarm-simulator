@@ -16,6 +16,7 @@ public class MessageChannel {
     public final String OVERLAY_TOP_BAR_UPDATE = "bss:update_overlay";
 
     public final String USE_ITEMS = "bss:use-items";
+    public final String UPDATE_AUTO_ITEM_USE = "bss:upd-auto-iu";
 
     // Inventory
     public final String INVENTORY_OPEN = "bss:inv-open";

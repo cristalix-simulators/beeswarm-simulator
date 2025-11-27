@@ -68,7 +68,7 @@ public class PlayerFlexibleNpcInteractEventAmuletEventListener
                 )
                 .addAnswerOption(
                         DialogAnswer.builder()
-                                .text("Я хочу снять свои амулеты")
+                                .text("Я хочу удалить свои амулеты")
                                 .onPlayerChoice(player -> {
                                     var gamePlayer = GamePlayerUtil.getGamePlayer(player);
                                     removeMenu.open(gamePlayer);
