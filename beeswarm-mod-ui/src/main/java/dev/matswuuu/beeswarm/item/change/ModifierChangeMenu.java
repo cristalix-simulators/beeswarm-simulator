@@ -9,6 +9,7 @@ import dev.matswuuu.beeswarm.item.modification.element.ModifierElement;
 import dev.matswuuu.beeswarm.item.element.ItemElement;
 import dev.matswuuu.beeswarm.payload.item.change.ChangeModifiersPayload;
 import dev.matswuuu.sprukkit.mod.message.MessageService;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.animation.Animation;
 import gg.cristalix.enginex.color.palette.ButtonColor;
 import gg.cristalix.enginex.color.palette.Palette;
@@ -20,6 +21,7 @@ import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.screen.type.GuiScreenResize;
 import gg.cristalix.enginex.element.scrollview.type.VerticalScrollView;
+import gg.cristalix.enginex.event.HoverEvent;
 import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import gg.cristalix.enginex.event.input.MouseClickEvent;
 import gg.cristalix.enginex.math.Relative;
@@ -28,6 +30,8 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.lwjgl.input.Keyboard;
+import org.lwjgl.input.Mouse;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -146,6 +150,19 @@ public class ModifierChangeMenu extends GuiScreenResize<VerticalLayout> {
                 element.setActiveInstant(true);
                 selectedModifiers.remove(itemModifier);
             }
+
+            updateOutput();
+        });
+        element.registerEvent(HoverEvent.class, event -> {
+            if (!event.isHover()) return;
+            if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) return;
+            if (!Mouse.isButtonDown(0)) return;
+
+            Animation.stop(genericThis, "interactive");
+            Animation.stop(genericThis, "change_color");
+
+            element.setActiveInstant(false);
+            selectedModifiers.add(itemModifier);
 
             updateOutput();
         });

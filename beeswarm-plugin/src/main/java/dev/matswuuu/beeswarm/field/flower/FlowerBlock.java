@@ -27,9 +27,8 @@ import java.util.*;
 public class FlowerBlock {
 
     public static final Material FLOWER = Material.RED_ROSE;
-    public static final Material INFINITIVE_FLOWER = DMaterial.TORCHFLOWER;
     public static final Material NO_FLOWER = Material.AIR;
-    public static final Set<Material> FLOWERS = Set.of(FLOWER, INFINITIVE_FLOWER);
+    public static final Set<Material> FLOWERS = Set.of(FLOWER);
     public static final long INCREASE_PERIOD = 10_000;
 
     Map<FlowerStateKey, FlowerStateData> stateMap = new EnumMap<>(FlowerStateKey.class);
@@ -53,6 +52,20 @@ public class FlowerBlock {
 
     public Block getUnderBlock() {
         return location.clone().subtract(0, 1, 0).getBlock();
+    }
+
+    public byte getFlowerData() {
+        var block = getBlock();
+        var state = block.getState();
+        int data = state.getRawData();
+
+        if (block.getType() != FLOWER) {
+            data = color.getIds().getFirst() - 1;
+        } else if (data >= color.getIds().get(value)) {
+            return (byte) data;
+        }
+
+        return (byte) (data + 1);
     }
 
     public void increase() {

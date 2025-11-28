@@ -10,6 +10,7 @@ import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
 import java.util.Collections;
@@ -19,7 +20,7 @@ import java.util.Set;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
+@RequiredArgsConstructor(onConstructor_ = @Lazy)
 public class DefaultQuestProvider implements QuestProvider<DefaultQuestGiver> {
 
     private static final int HARDNESS_FACTOR = 8;

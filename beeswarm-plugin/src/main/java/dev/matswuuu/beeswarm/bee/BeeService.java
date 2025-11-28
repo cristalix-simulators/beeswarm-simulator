@@ -2,16 +2,19 @@ package dev.matswuuu.beeswarm.bee;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.bee.configuration.BeeConfiguration;
 import dev.matswuuu.beeswarm.bee.configuration.BeeType;
 import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.data.rare.Rarity;
+import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.hive.slot.HiveSlotService;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbilityService;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
 import dev.matswuuu.beeswarm.data.item.ItemName;
 import dev.matswuuu.beeswarm.data.item.treat.Treat;
+import dev.matswuuu.beeswarm.quest.QuestService;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.StatUtil;
@@ -37,6 +40,7 @@ public class BeeService {
     BeeSwarmGamePlayerService playerService;
     HiveSlotService hiveSlotService;
     AbilityService abilityService;
+    QuestService questService;
     BeeConfiguration beeConfiguration;
 
     public List<BeeType> getBeeTypes() {
@@ -164,8 +168,9 @@ public class BeeService {
     }
 
     public void feedBee(User gamePlayer, Bee bee, long bond) {
-        bee.setBond(bee.getBond() + bond);
+        increaseBond(bee, bond);
         hiveSlotService.updateSlot(gamePlayer, bee);
+        questService.updateProgress(gamePlayer, QuestRequirement.RAISE_BEE_LEVEL);
     }
 
     public boolean canBeGiftedWithTreat(Rarity rarity) {

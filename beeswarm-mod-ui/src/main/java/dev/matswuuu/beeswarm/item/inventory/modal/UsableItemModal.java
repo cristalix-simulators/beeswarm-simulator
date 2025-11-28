@@ -70,6 +70,7 @@ public class UsableItemModal extends GuiModal {
         val durationText = new Text(I18N.BEESWARM_ELEMENT_SCREEN_INVENTORY_REPEATABLE_ITEM_CONFIGURATION_MODAL_USAGE_PERIOD)
                 .setOriginAndAlign(Relative.LEFT);
         durationElement = new DurationElement()
+                .setMinTime(1, TimeUnit.SECONDS)
                 .add(TimeUnit.MINUTES)
                 .add(TimeUnit.SECONDS);
         durationElement.setOriginAndAlign(Relative.RIGHT);

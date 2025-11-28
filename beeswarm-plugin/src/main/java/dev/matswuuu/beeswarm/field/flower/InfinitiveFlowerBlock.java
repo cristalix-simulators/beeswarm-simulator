@@ -7,11 +7,6 @@ import org.bukkit.Location;
 public class InfinitiveFlowerBlock extends FlowerBlock {
 
     @Override
-    public void increase() {
-
-    }
-
-    @Override
     public void decrease(int layers) {
 
     }
@@ -19,17 +14,6 @@ public class InfinitiveFlowerBlock extends FlowerBlock {
     public static abstract class InfinitiveFlowerBlockBuilder
             <C extends InfinitiveFlowerBlock, B extends InfinitiveFlowerBlockBuilder<C, B>>
             extends FlowerBlock.FlowerBlockBuilder<C, B> {
-
-        @Override
-        protected void updateBlock() {
-        }
-
-        @Override
-        public B location(Location location) {
-            super.location(location);
-            location.getBlock().setType(FlowerBlock.INFINITIVE_FLOWER);
-            return self();
-        }
 
     }
 

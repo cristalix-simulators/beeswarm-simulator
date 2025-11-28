@@ -50,8 +50,6 @@ public class Field implements BeeProtected {
         WHITE,
         INFINITIVE,
         ANY;
-
-        public static final FieldColor[] VALUES = FieldColor.values();
     }
 
     @Getter
@@ -62,8 +60,6 @@ public class Field implements BeeProtected {
         WHITE(6, 7, 8),
 
         ANY();
-
-        public static final FieldColor[] VALUES = FieldColor.values();
 
         List<Integer> ids;
 

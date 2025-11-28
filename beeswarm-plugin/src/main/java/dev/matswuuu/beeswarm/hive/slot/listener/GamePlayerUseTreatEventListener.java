@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.data.item.treat.Treat;
 import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
+import dev.matswuuu.beeswarm.quest.QuestService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -24,15 +25,7 @@ public class GamePlayerUseTreatEventListener {
         var item = event.getItem();
         var bee = user.getBees().get(event.getIndex());
         var amount = Math.abs(event.getAmount());
-
-        var previousLevel = bee.getLevel();
         beeService.feed(user, bee, item, amount);
-        var currentLevel = bee.getLevel();
-
-        if (previousLevel != currentLevel) {
-            for (int i = 1; i <= currentLevel; i++)
-                new UserCompleteTaskEvent(user, QuestRequirement.RAISE_BEE_LEVEL, String.valueOf(i), 1L).callEvent();
-        }
 
         new UserCompleteTaskEvent(user, QuestRequirement.FEED_TREAT_TO_BEE,
                 item.getName(), amount).callEvent();

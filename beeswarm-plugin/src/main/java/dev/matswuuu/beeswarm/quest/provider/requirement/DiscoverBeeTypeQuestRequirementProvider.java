@@ -17,7 +17,7 @@ import java.util.Set;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class BeeTypeQuestRequirementProvider implements QuestRequirementProvider {
+public class DiscoverBeeTypeQuestRequirementProvider implements QuestRequirementProvider {
 
     private static final Set<Rarity> BEE_RARITIES = EnumSet.of(
             Rarity.COMMON,

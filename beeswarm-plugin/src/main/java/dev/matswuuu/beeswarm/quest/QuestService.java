@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.data.quest.QuestData;
 import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserEndQuestEvent;
-import dev.matswuuu.beeswarm.event.user.task.quest.UserStartQuestEvent;
 import dev.matswuuu.beeswarm.perk.Perk;
 import dev.matswuuu.beeswarm.quest.configuration.QuestConfiguration;
 import dev.matswuuu.beeswarm.quest.configuration.QuestGiver;
@@ -15,6 +14,7 @@ import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.quest.payload.AddQuestPayload;
 import dev.matswuuu.beeswarm.quest.payload.RemoveQuestPayload;
 import dev.matswuuu.beeswarm.quest.provider.QuestProvider;
+import dev.matswuuu.beeswarm.quest.provider.progress.QuestProgressProvider;
 import dev.matswuuu.beeswarm.reward.RewardService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
@@ -24,29 +24,55 @@ import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.color.palette.Palette;
 import gg.cristalix.wada.component.dialog.data.Dialog;
 import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 @Service
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 @SuppressWarnings({"unchecked", "rawtypes"})
 public class QuestService {
+
+    Map<Class<? extends QuestGiver>, QuestProvider> questProviderMap = new HashMap<>();
+    Map<QuestRequirement, QuestProgressProvider> progressProviderMap = new EnumMap<>(QuestRequirement.class);
 
     RewardService rewardService;
     MessageService messageService;
     GuideService guideService;
     QuestConfiguration questConfiguration;
-    Set<QuestProvider<?>> questProviders;
     Wada wada;
+    QuestUpdateProgressScheduled updateProgressScheduled;
+
+    @Lazy
+    public QuestService(RewardService rewardService,
+                        MessageService messageService,
+                        GuideService guideService,
+                        QuestConfiguration questConfiguration,
+                        Wada wada,
+                        QuestUpdateProgressScheduled updateProgressScheduled,
+                        Set<QuestProvider<?>> questProviders,
+                        Set<QuestProgressProvider> progressProviders) {
+        this.rewardService = rewardService;
+        this.messageService = messageService;
+        this.guideService = guideService;
+        this.questConfiguration = questConfiguration;
+        this.wada = wada;
+        this.updateProgressScheduled = updateProgressScheduled;
+
+        for (var questProvider : questProviders) {
+            questProviderMap.put(questProvider.getHandleClass(), questProvider);
+        }
+        for (var questProgressProvider : progressProviders) {
+            for (var questRequirement : questProgressProvider.getHandleRequirements()) {
+                progressProviderMap.put(questRequirement, questProgressProvider);
+            }
+        }
+    }
 
     public QuestData getQuestData(dev.matswuuu.beeswarm.quest.data.QuestData quest) {
         var requirements = new ArrayList<QuestData.Requirement>();
@@ -74,16 +100,9 @@ public class QuestService {
         return questConfiguration.getGivers().get(questKey);
     }
 
-    private QuestProvider getQuestProvider(Class<? extends QuestGiver> questGiverClass) {
-        return questProviders.stream()
-                .filter(questProvider -> questProvider.getHandleClass().equals(questGiverClass))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Unknown quest giver class: %s".formatted(questGiverClass)));
-    }
-
     public dev.matswuuu.beeswarm.quest.data.QuestData giveQuest(User gamePlayer, String questKey) {
         var questGiver = getGuestGiver(questKey);
-        var questProvider = getQuestProvider(questGiver.getClass());
+        var questProvider = questProviderMap.get(questGiver.getClass());
         var questData = questProvider.getQuestData(gamePlayer, questGiver);
         if (questData == null) return null;
 
@@ -92,9 +111,17 @@ public class QuestService {
         var payload = new AddQuestPayload(List.of(getQuestData(questData)));
         messageService.send(gamePlayer, MessageChannel.QUEST_ADD, payload);
 
-        new UserStartQuestEvent(gamePlayer, questData).callEvent();
+        var requirements = questData.getRequirements();
+        if (requirements.containsKey(QuestRequirement.DISCOVER_BEE_TYPE)) {
+            updateProgress(gamePlayer, questData, QuestRequirement.DISCOVER_BEE_TYPE);
+        }
+        if (requirements.containsKey(QuestRequirement.RAISE_BEE_LEVEL)) {
+            updateProgress(gamePlayer, questData, QuestRequirement.RAISE_BEE_LEVEL);
+        }
+        updateProgressScheduled.invalidateCache(gamePlayer.getId());
+
         log.info("{} started new quest '{}'. Requirements: {}, reward: {}",
-                gamePlayer.getId(), questKey, questData.getRequirements(), questData.getReward());
+                gamePlayer.getId(), questKey, requirements, questData.getReward());
         return questData;
     }
 
@@ -204,6 +231,28 @@ public class QuestService {
         var quests = gamePlayer.getQuests().getCurrentQuests().values();
         for (var quest : quests) {
             completeQuest(gamePlayer, quest, requirement, map);
+        }
+    }
+
+    private void updateProgress(User gamePlayer,
+                                dev.matswuuu.beeswarm.quest.data.QuestData questData,
+                                QuestRequirement requirement) {
+        var requirementMap = questData.getRequirements().get(requirement);
+        if (requirementMap == null) return;
+
+        var questMap = gamePlayer.getQuests();
+        var progressProvider = progressProviderMap.get(requirement);
+        var keys = requirementMap.keySet();
+        for (var key : keys) {
+            var progress = progressProvider.getProgress(gamePlayer, requirement, key);
+            questMap.setProgress(questData, requirement, key, progress);
+        }
+    }
+
+    public void updateProgress(User gamePlayer, QuestRequirement requirement) {
+        var questMap = gamePlayer.getQuests();
+        for (var questData : questMap.getCurrentQuests().values()) {
+            updateProgress(gamePlayer, questData, requirement);
         }
     }
 

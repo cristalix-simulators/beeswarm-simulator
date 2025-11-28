@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.data.item.egg.Egg;
 import dev.matswuuu.beeswarm.item.base.egg.EggManager;
 import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
+import dev.matswuuu.beeswarm.quest.QuestService;
 import dev.matswuuu.guide.GuideService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
@@ -19,6 +20,7 @@ import org.springframework.stereotype.Component;
 public class GamePlayerUseEggEventListener {
 
     EggManager eggManager;
+    QuestService questService;
     GuideService guideService;
 
     @GenericEventHandler
@@ -27,7 +29,6 @@ public class GamePlayerUseEggEventListener {
         var item = event.getItem();
         var index = event.getIndex();
         var bees = gamePlayer.getBees();
-        var discoveredBees = bees.getDiscoveredBees();
 
         var bee = bees.get(index);
         Bee transformedBee;
@@ -39,9 +40,7 @@ public class GamePlayerUseEggEventListener {
         bees.addDiscoveredBee(transformedBee.getBeeType().getName(), transformedBee.isGifted());
 
         guideService.completeRequirement(gamePlayer, "get-first-bee", 1);
-
-        new UserCompleteTaskEvent(gamePlayer, QuestRequirement.DISCOVER_BEE_TYPE,
-                bees.getDiscoveredBees() - discoveredBees).callEvent();
+        questService.updateProgress(gamePlayer, QuestRequirement.DISCOVER_BEE_TYPE);
     }
 
 }

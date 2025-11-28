@@ -30,6 +30,16 @@ public class QuestMap {
         completedQuests.merge(questKey, 1, Integer::sum);
     }
 
+    public QuestData setProgress(QuestData quest,
+                                 QuestRequirement requirement,
+                                 String key,
+                                 double progress) {
+        var previousState = quest.getState();
+        quest.setProgress(requirement, key, progress);
+        var currentState = quest.getState();
+        return previousState != currentState && currentState == QuestState.COMPLETED ? quest : null;
+    }
+
     public QuestData completeQuest(QuestData quest,
                                    QuestRequirement requirement,
                                    Map<String, Double> map,

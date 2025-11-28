@@ -59,20 +59,7 @@ tasks {
     jar {
         dependsOn(":beeswarm-constants:jar")
         dependsOn(":beeswarm-core-packet:jar")
-
-//        val excludeDependencies = setOf("mongodb-driver", "mongo-java-driver", "bson")
-//        from(configurations.runtimeClasspath.get()
-//            .filterNot { excludeDependencies.contains(it.name) }
-//            .map { if (it.isDirectory) it else zipTree(it) })
-
-        from(
-            configurations.runtimeClasspath.get()
-                .map { if (it.isDirectory) it else zipTree(it) }
-        )
-
-//        exclude("META-INF/*.RSA", "META-INF/*.SF")
-//        exclude("**/org/bson/**")
-//        exclude("**/com/mongodb/**")
+        from(configurations.runtimeClasspath.get().map { if (it.isDirectory) it else zipTree(it) })
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
         archiveFileName = project.ext.get("fileName") as String

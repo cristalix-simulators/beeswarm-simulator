@@ -54,6 +54,7 @@ public class QuestHudElement extends VerticalLayout {
 
         setInset(14);
         setSpacing(14);
+        setCarveSize(2);
         setColor(Palette.BLACK_62);
         addChild(textContainer, requirementLayout);
 

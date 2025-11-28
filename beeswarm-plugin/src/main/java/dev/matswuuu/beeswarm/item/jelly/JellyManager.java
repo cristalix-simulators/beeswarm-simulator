@@ -9,6 +9,7 @@ import dev.matswuuu.beeswarm.data.rare.Rarity;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.item.base.egg.EggManager;
 import dev.matswuuu.beeswarm.payload.hive.jelly.JellyUsageSettings;
+import dev.matswuuu.beeswarm.quest.QuestService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.util.NumberFormatter;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
@@ -33,6 +34,7 @@ import java.util.stream.Collectors;
 public class JellyManager {
 
     BeeService beeService;
+    QuestService questService;
     EggManager eggManager;
 
     public double getTransformProbability(User gamePlayer, Jelly jelly, Rarity rarity) {
@@ -126,8 +128,7 @@ public class JellyManager {
 
         new UserCompleteTaskEvent(gamePlayer, QuestRequirement.FEED_TREAT_TO_BEE,
                 jelly.getName(), amount).callEvent();
-        new UserCompleteTaskEvent(gamePlayer, QuestRequirement.DISCOVER_BEE_TYPE,
-                beeList.getDiscoveredBees() - discoveredBees.size()).callEvent();
+        questService.updateProgress(gamePlayer, QuestRequirement.DISCOVER_BEE_TYPE);
 
         log.info("Transformed bee with index '{}' for player '{}' from '{} (gifted: {})' into '{} (gifted: {})' in {} tries. Jelly {}, settings: {}",
                 gamePlayer.getBees().indexOf(transformedBee),

@@ -2,6 +2,8 @@ package dev.matswuuu.beeswarm.challenge.ant.scheduled;
 
 import dev.matswuuu.beeswarm.challenge.ant.AntChallengeService;
 import dev.matswuuu.beeswarm.entity.mob.enemy.ant.fire.FireAnt;
+import dev.matswuuu.beeswarm.field.FieldService;
+import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.utils.BlockUtil;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.util.PlayerUtil;
@@ -30,6 +32,7 @@ public class AntChallengeSpawnFireScheduled {
 
     Collection<FireBlock> fireBlocks = new HashSet<>();
     AntChallengeService antChallengeService;
+    FieldService fieldService;
 
     @BukkitSync
     @Scheduled(fixedRate = 50)
@@ -46,12 +49,13 @@ public class AntChallengeSpawnFireScheduled {
     }
 
     private boolean updateBlock(FireBlock fireBlock) {
-        var block = fireBlock.block();
+        var flowerBlock = fireBlock.flowerBlock();
+        var block = flowerBlock.getBlock();
         var player = Bukkit.getPlayer(fireBlock.playerId());
         if (player == null) return true;
 
         if (fireBlock.timeRemove() < System.currentTimeMillis()) {
-            BlockUtil.sendFakeBlock(player, block, DMaterial.TORCHFLOWER, 0);
+            BlockUtil.sendFakeBlock(player, block, FlowerBlock.FLOWER, flowerBlock.getFlowerData());
             return true;
         }
 
@@ -66,17 +70,20 @@ public class AntChallengeSpawnFireScheduled {
 
     private void createBlocks(Player player, Entity entity) {
         var entityBlock = MCUtil.toLocation(entity).getBlock();
-        var fireBlock = new FireBlock(player.getUniqueId(), entityBlock);
-        fireBlocks.add(fireBlock);
-        BlockUtil.sendFakeBlock(player, entityBlock, Material.FIRE, 0);
+        var flowerBlock = fieldService.getFlowerBlock(entityBlock);
+        if (flowerBlock != null) {
+            var fireBlock = new FireBlock(player.getUniqueId(), flowerBlock);
+            fireBlocks.add(fireBlock);
+            BlockUtil.sendFakeBlock(player, entityBlock, Material.FIRE, 0);
+        }
     }
 
-    private record FireBlock(UUID playerId, Block block, long timeRemove) {
+    private record FireBlock(UUID playerId, FlowerBlock flowerBlock, long timeRemove) {
 
         private static final int LIFETIME = 4_000;
 
-        private FireBlock(UUID playerId, Block block) {
-            this(playerId, block, System.currentTimeMillis() + LIFETIME);
+        private FireBlock(UUID playerId, FlowerBlock flowerBlock) {
+            this(playerId, flowerBlock, System.currentTimeMillis() + LIFETIME);
         }
 
     }

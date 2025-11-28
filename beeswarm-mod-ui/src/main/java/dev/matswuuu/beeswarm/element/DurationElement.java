@@ -24,12 +24,14 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 @Accessors(chain = true)
-@Setter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class DurationElement extends HorizontalLayout {
 
-    Map<TimeUnit, Integer> timeUnits = new EnumMap<>(TimeUnit.class);
-    Map<TimeUnit, Text> timeTexts = new EnumMap<>(TimeUnit.class);
+    final Map<TimeUnit, Integer> timeUnits = new EnumMap<>(TimeUnit.class);
+    final Map<TimeUnit, Text> timeTexts = new EnumMap<>(TimeUnit.class);
+
+    long minTime;
+    long maxTime;
 
     public DurationElement() {
         setSpacing(8);
@@ -49,6 +51,12 @@ public class DurationElement extends HorizontalLayout {
         }
     }
 
+    private long clampMillis(long millis) {
+        if (maxTime > 0) millis = Math.min(millis, maxTime);
+        if (minTime > 0) millis = Math.max(millis, minTime);
+        return millis;
+    }
+
     private void setValue(TimeUnit timeUnit, int value, Text text) {
         if (text == null) return;
         timeUnits.put(timeUnit, value);
@@ -62,8 +70,34 @@ public class DurationElement extends HorizontalLayout {
 
         var value = timeUnits.getOrDefault(timeUnit, 0);
         value = Math.max(0, Math.min(getMax(timeUnit), value + v * multiplier));
+
+        timeUnits.put(timeUnit, value);
+        val millis = getMillis();
+        val clamped = clampMillis(millis);
+
+        if (clamped != millis) {
+            timeUnits.put(timeUnit, timeUnits.getOrDefault(timeUnit, 0) - v * multiplier);
+            return;
+        }
+
         setValue(timeUnit, value, text);
         fireEvent(new DurationUpdateEvent(this));
+    }
+
+    public DurationElement setMinTime(long minTime, TimeUnit unit) {
+        this.minTime = unit.toMillis(minTime);
+        if (maxTime > 0 && this.minTime > maxTime) {
+            this.minTime = maxTime;
+        }
+        return this;
+    }
+
+    public DurationElement setMaxTime(long maxTime, TimeUnit unit) {
+        this.maxTime = unit.toMillis(maxTime);
+        if (minTime > 0 && this.maxTime < minTime) {
+            this.maxTime = minTime;
+        }
+        return this;
     }
 
     public DurationElement add(TimeUnit timeUnit) {
@@ -109,6 +143,7 @@ public class DurationElement extends HorizontalLayout {
 
     public void setTime(long value, TimeUnit unit) {
         var millis = unit.toMillis(value);
+        millis = clampMillis(millis);
 
         val days = TimeUnit.MILLISECONDS.toDays(millis);
         millis -= TimeUnit.DAYS.toMillis(days);

@@ -67,6 +67,21 @@ public class QuestData {
         state = QuestState.COMPLETED;
     }
 
+    public void setProgress(QuestRequirement requirement, String key, double progress) {
+        if (state != QuestState.IN_PROGRESS) return;
+        if (!requirements.containsKey(requirement)) return;
+
+        var completed = completedRequirements.computeIfAbsent(requirement, _ -> new HashMap<>());
+        if (requirements.get(requirement).containsKey(key)) {
+            var current = Math.max(progress, 0);
+            var last = completed.put(key, current);
+            // Optimization
+            if (last != null && last == current) return;
+        }
+
+        updateState();
+    }
+
     public void complete(QuestRequirement requirement,
                          Map<String, Double> map,
                          float progressMultiplier) {
@@ -74,7 +89,8 @@ public class QuestData {
                 !requirements.containsKey(requirement)) return;
 
         var completed = completedRequirements.computeIfAbsent(requirement, _ -> new HashMap<>());
-        for (var key : requirements.get(requirement).keySet()) {
+        var keys = requirements.get(requirement).keySet();
+        for (var key : keys) {
             if (map.containsKey(key)) {
                 var value = map.get(key) * progressMultiplier + completed.getOrDefault(key, 0D);
                 completed.put(key, Math.max(value, 0));
