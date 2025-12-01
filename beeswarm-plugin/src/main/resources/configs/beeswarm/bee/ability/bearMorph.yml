@@ -13,15 +13,15 @@ hive:
           POLLEN:
             name: POLLEN
             type: percentage
-            value: 1
+            multiplier: 2
           BEE_POLLEN:
             name: BEE_POLLEN
             type: percentage
-            value: 1
+            multiplier: 2
           TOOL_POLLEN:
             name: TOOL_POLLEN
             type: percentage
-            value: 1
+            multiplier: 2
       brown-bear-morph:
         class: dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility
         name: brown-bear-morph
@@ -34,15 +34,15 @@ hive:
           POLLEN:
             name: POLLEN
             type: percentage
-            value: 1
+            multiplier: 2
           BOMB_POLLEN:
             name: BOMB_POLLEN
             type: percentage
-            value: 1
+            multiplier: 2
           TOOL_POLLEN:
             name: TOOL_POLLEN
             type: percentage
-            value: 1
+            multiplier: 2
       panda-bear-morph:
         class: dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility
         name: panda-bear-morph
@@ -55,15 +55,15 @@ hive:
           MOVE_SPEED:
             name: MOVE_SPEED
             type: percentage
-            value: 0.07
+            multiplier: 1.07
           DEFENSE:
             name: DEFENSE
             type: progressive
-            value: 0.5
+            multiplier: 1.5
           BEE_ATTACK:
             name: BEE_ATTACK
             type: percentage
-            value: 1
+            multiplier: 2
       polar-bear-morph:
         class: dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility
         name: polar-bear-morph
@@ -76,11 +76,11 @@ hive:
           CRITICAL_CHANCE:
             name: CRITICAL_CHANCE
             type: percentage
-            value: 0.1
+            multiplier: 1.1
           CRITICAL_POWER:
             name: CRITICAL_POWER
             type: percentage
-            value: 1
+            multiplier: 2
       science-bear-morph:
         class: dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility
         name: science-bear-morph
@@ -93,13 +93,13 @@ hive:
           INSTANT_CONVERSION:
             name: INSTANT_CONVERSION
             type: percentage
-            value: 0.1
+            multiplier: 1.1
           INSTANT_BOMB_CONVERSION:
             name: INSTANT_BOMB_CONVERSION
             type: percentage
-            value: 0.1
+            multiplier: 1.1
           POLLEN:
             name: POLLEN
             type: percentage
-            value: 1.5
+            multiplier: 2.5
 

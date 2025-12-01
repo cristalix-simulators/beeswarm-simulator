@@ -213,7 +213,7 @@ public class QuestService {
             );
 
             var newQuestData = giveQuest(gamePlayer, completedQuest.getName());
-            if (newQuestData == null) {
+            if (newQuestData != null) {
                 MessageUtil.sendMessage(
                         gamePlayer,
                         Palette.GREEN_LIGHT,

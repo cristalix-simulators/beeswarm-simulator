@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.reward.handler;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.amulet.AmuletService;
+import dev.matswuuu.beeswarm.amulet.menu.AmuletStashMenu;
 import dev.matswuuu.beeswarm.data.reward.GivenReward;
 import dev.matswuuu.beeswarm.data.reward.RewardType;
 import dev.matswuuu.beeswarm.data.reward.AbstractReward;

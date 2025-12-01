@@ -15,6 +15,7 @@ sprukkit:
           permissions:
             - "beeswarm.vip.realm"
             - "beeswarm.moderation.find"
+            - "minecraft.command.give"
             - "minecraft.command.clear"
             - "minecraft.command.tp"
             - "adminutils.xray"
@@ -39,6 +40,7 @@ sprukkit:
             - "beeswarm.moderation.find"
             - "beeswarm.command.moderation.get.pollen"
             - "beeswarm.command.moderation.get.honey"
+            - "minecraft.command.give"
             - "minecraft.command.clear"
             - "minecraft.command.tp"
             - "adminutils.xray"
