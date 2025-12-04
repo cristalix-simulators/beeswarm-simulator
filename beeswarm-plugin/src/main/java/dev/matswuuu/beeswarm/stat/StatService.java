@@ -14,7 +14,6 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -34,8 +33,12 @@ public class StatService {
         }
     }
 
-    public Map<String, Float> getDefaultValues() {
+    public Map<String, Float> getMinValues() {
         return statConfiguration.getDefaultValues();
+    }
+
+    public Map<String, Float> getMaxValues() {
+        return statConfiguration.getMaxValues();
     }
 
     public String getLocalizedName(String statName) {

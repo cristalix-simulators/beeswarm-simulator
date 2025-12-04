@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 @UtilityClass
 public class BeeUtil {
 
-    public static final int MAX_LEVEL = 50;
+    public static final int MAX_LEVEL = 44;
 
     public static final TreeMap<Long, Integer> BOND_PER_LEVEL = new TreeMap<>();
 
@@ -23,9 +23,11 @@ public class BeeUtil {
 
         var base = 10D;
         var factor = 2.7;
-        for (var i = 1; i <= MAX_LEVEL; i++) {
-            val bond = base * Math.pow(factor, i - 1);
-            BOND_PER_LEVEL.put(Math.round(bond), i + 1);
+        for (var i = 1; i < MAX_LEVEL; i++) {
+            var bond = base * Math.pow(factor, i - 1);
+            bond = Math.round(bond);
+            bond = bond < 0 ? Long.MAX_VALUE : bond;
+            BOND_PER_LEVEL.put((long) bond, i + 1);
         }
     }
 

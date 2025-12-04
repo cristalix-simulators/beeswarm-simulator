@@ -32,8 +32,7 @@ public class ResponseStatsPayloadListener
     public void onMessageReceived(ResponseStatsPayload payload) {
         val inventoryMenu = screenManager.getInventoryMenu();
         val statsScroll = inventoryMenu.getStatScroll();
-        val statMap = payload.getStatMap();
-        statsScroll.update(statMap);
+        statsScroll.update(payload);
     }
 
 }

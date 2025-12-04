@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
-import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -29,14 +28,16 @@ public class GamePlayerInitializeStatListener
         var gamePlayer = event.getGamePlayer();
         var statMap = gamePlayer.getStatMap();
         var registeredMap = statService.getRegisteredStatMap();
-        var defaultValues = statService.getDefaultValues();
+        var minValues = statService.getMinValues();
+        var maxValues = statService.getMaxValues();
 
-        statMap.setDefaultValueMap(defaultValues);
+        statMap.setMinValueMap(minValues);
+        statMap.setMaxValueMap(maxValues);
 
         for (var e : registeredMap.entrySet()) {
             var name = e.getKey();
             var value = e.getValue().copy();
-            value.setValue(defaultValues.getOrDefault(name, 0f));
+            value.setValue(minValues.getOrDefault(name, 0f));
             statMap.put(name, value);
         }
     }

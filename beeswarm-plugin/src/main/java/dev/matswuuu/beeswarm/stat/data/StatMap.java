@@ -6,6 +6,7 @@ import lombok.AccessLevel;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import org.springframework.data.annotation.Transient;
+import ru.cristalix.core.docs.Link;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -18,9 +19,12 @@ public class StatMap {
 
     Map<String, Float> constant = new HashMap<>();
     @Transient
-    Map<String, Float> defaultValueMap = new HashMap<>();
+    LinkedHashMap<String, Stat> dirty = new LinkedHashMap<>();
+
     @Transient
-    Map<String, Stat> dirty = new LinkedHashMap<>();
+    Map<String, Float> minValueMap = new HashMap<>();
+    @Transient
+    Map<String, Float> maxValueMap = new HashMap<>();
 
     public void put(String key, Stat stat) {
         if (constant.containsKey(key)) {
@@ -39,8 +43,9 @@ public class StatMap {
     public float getValue(String key) {
         var stat = get(key);
         var value = stat.getValue();
-        var defaultValue = defaultValueMap.getOrDefault(key, 0F);
-        return Math.max(value, defaultValue);
+        var minValue = minValueMap.getOrDefault(key, 0F);
+        var maxValue = maxValueMap.getOrDefault(key, Float.MAX_VALUE);
+        return Math.max(minValue, Math.min(maxValue, value));
     }
 
     public Stat putConstant(String key, float value) {
@@ -58,7 +63,7 @@ public class StatMap {
         return dirty.entrySet();
     }
 
-    public Map<String, Stat> get() {
+    public LinkedHashMap<String, Stat> get() {
         return dirty;
     }
 

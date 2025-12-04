@@ -747,6 +747,16 @@ public final class I18N {
 
     public static final String BEESWARM_STAT_MULTIPLIER = "beeswarm.stat.multiplier";
 
+    public static final String BEESWARM_STAT_MAX_VALUE = "beeswarm.stat.max-value";
+
+    public static final String BEESWARM_STAT_CALCULATION_TYPE = "beeswarm.stat.calculation.type";
+
+    public static final String BEESWARM_STAT_CALCULATION_COUNTABLE = "beeswarm.stat.calculation.countable";
+
+    public static final String BEESWARM_STAT_CALCULATION_PERCENTAGE = "beeswarm.stat.calculation.percentage";
+
+    public static final String BEESWARM_STAT_CALCULATION_PROGRESSIVE = "beeswarm.stat.calculation.progressive";
+
     public static final String BEESWARM_TUTORIAL_POLLEN_AND_HONEY_TITLE = "beeswarm.tutorial.pollen-and-honey.title";
 
     public static final String BEESWARM_TUTORIAL_POLLEN_AND_HONEY_PAGE_0_SUBTITLE = "beeswarm.tutorial.pollen-and-honey.page.0.subtitle";

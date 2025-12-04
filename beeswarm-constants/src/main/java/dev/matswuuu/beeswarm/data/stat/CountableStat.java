@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.data.stat;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.util.I18n;
+import dev.matswuuu.beeswarm.util.StatFormatter;
 import lombok.NoArgsConstructor;
 import lombok.val;
 

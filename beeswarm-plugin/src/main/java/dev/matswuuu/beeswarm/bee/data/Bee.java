@@ -77,6 +77,7 @@ public class Bee implements EntityBee {
 
     @Override
     public long getBond() {
+        if (bond < 0) bond = Long.MAX_VALUE;
         return bond;
     }
 

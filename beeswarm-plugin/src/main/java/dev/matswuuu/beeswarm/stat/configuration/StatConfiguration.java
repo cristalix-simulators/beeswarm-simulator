@@ -6,6 +6,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.Collections;
 import java.util.Map;
 
 @ConfigurationProperties("beeswarm.stat")
@@ -14,6 +15,7 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class StatConfiguration {
 
-    Map<String, Float> defaultValues;
+    Map<String, Float> defaultValues = Collections.emptyMap();
+    Map<String, Float> maxValues = Collections.emptyMap();
 
 }
