@@ -62,6 +62,7 @@ import java.text.DecimalFormat;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.Supplier;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -267,13 +268,18 @@ public class HiveSlotMenu extends GuiScreenResize<HorizontalLayout> implements T
     }
 
     private VerticalLayout getLevelLayout() {
-        val level = getOrDefault(beeData, () -> beeData.getLevel(), 0);
         val bond = getOrDefault(beeData, () -> beeData.getBond(), 0L);
         val nextBond = getOrDefault(beeData, () -> BeeUtil.getNextBond(bond), 0L);
+        val level = getOrDefault(beeData, () -> beeData.getLevel(), 0);
+        val nextLevel = getOrDefault(beeData, () -> BeeUtil.getBeeLevel(nextBond), 0);
 
         val levelText = new Text(I18n.of(I18N.BEESWARM_BEE_LEVEL, level))
                 .setOriginAndAlign(Relative.LEFT);
-        val bondText = new Text(String.format("%s/%s", NumberFormatter.formatNumber(bond), NumberFormatter.formatNumber(nextBond)))
+
+        val b = Objects.equals(level, nextLevel) ?
+                "MAX" :
+                String.format("%s/%s", NumberFormatter.formatNumber(bond), NumberFormatter.formatNumber(nextBond));
+        val bondText = new Text(b)
                 .setAutoSkip(10)
                 .setOriginAndAlign(Relative.RIGHT);
         val textContainer = new Container()

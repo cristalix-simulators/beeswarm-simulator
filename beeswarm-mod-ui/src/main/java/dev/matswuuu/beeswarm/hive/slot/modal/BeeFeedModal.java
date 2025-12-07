@@ -82,7 +82,7 @@ public class BeeFeedModal extends TutorialModal {
     }
 
     private String getLevelUp() {
-        val level = BeeUtil.BOND_PER_LEVEL.floorEntry(beeData.getBond() + treatBond * selected).getValue();
+        val level = BeeUtil.getBeeLevel(beeData.getBond() + treatBond * selected);
         val up = VipUtil.get(vip, level - beeData.getLevel());
         return I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_HIVE_SLOT_MODAL_FEED_BEE_LEVEL_UP, up);
     }
