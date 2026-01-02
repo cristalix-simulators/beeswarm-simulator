@@ -1,10 +1,10 @@
 package dev.matswuuu.beeswarm.entity.listener;
 
 import dev.matswuuu.beeswarm.ClientEntity;
+import dev.matswuuu.beeswarm.enemy.BedrockEntity;
 import dev.matswuuu.beeswarm.entity.EntityService;
 import dev.matswuuu.beeswarm.NBTKey;
 import dev.matswuuu.beeswarm.bee.BeeService;
-import dev.matswuuu.beeswarm.enemy.BedrockEntity;
 import dev.matswuuu.beeswarm.enemy.TexturedEntity;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventListener;
@@ -29,7 +29,7 @@ public class EntityDataChangeCustomEntityEventListener
     private ClientEntity getClientEntity(Entity entity) {
         val nbt = entity.getCustomNbt();
 
-        if (nbt.hasKey(NBTKey.MODEL)) {
+        if (nbt.hasKey("bedrockModel2")) {
             return new BedrockEntity(entity);
         } else if (nbt.hasKey(NBTKey.TEXTURE)) {
             return new TexturedEntity(entity);

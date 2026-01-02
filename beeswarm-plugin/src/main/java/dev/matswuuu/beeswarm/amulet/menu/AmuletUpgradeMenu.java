@@ -6,7 +6,7 @@ import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.amulet.configuration.AmuletConfiguration;
 import dev.matswuuu.beeswarm.amulet.configuration.AmuletDefinition;
 import dev.matswuuu.beeswarm.amulet.payload.OpenUpgradeAmuletMenuPayload;
-import dev.matswuuu.beeswarm.data.amulet.Amulet;
+import dev.matswuuu.beeswarm.data.item.amulet.Amulet;
 import dev.matswuuu.beeswarm.amulet.AmuletService;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -101,10 +101,12 @@ public class AmuletUpgradeMenu {
 
         playerService.addItems(gamePlayer, upgradeItems, -1);
 
-        var newAmulet = amulet.toBuilder()
-                .originalStats(new HashMap<>(amulet.getOriginalStats()))
-                .level(amuletLevel + 1)
-                .build();
+        var newAmulet = new Amulet();
+        newAmulet.setOriginalStats(new HashMap<>(amulet.getOriginalStats()))
+                .setReceivedTime(amulet.getReceivedTime())
+                .setLevel(amuletLevel + 1)
+                .setGroup(amulet.getGroup())
+                .setName(amulet.getName());
 
         MessageUtil.sendMessage(
                 gamePlayer,

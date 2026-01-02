@@ -11,8 +11,6 @@ public class NBTKey {
     public final String BEESWARM_ENTITY = "bss-entity";
     public final String NAME = "bss-name";
 
-    public final String MODEL = "bss-model";
-    public final String ANIMATION = "bss-animation";
     public final String TEXTURE = "bss-texture";
     public final String SCALE = "bss-scale";
     public final String BOUNDING_BOX_X_MIN = "bss-bb-x1";

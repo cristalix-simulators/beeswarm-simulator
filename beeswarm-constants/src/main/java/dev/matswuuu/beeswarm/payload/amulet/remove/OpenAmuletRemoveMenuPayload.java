@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.payload.amulet.remove;
 
-import dev.matswuuu.beeswarm.data.amulet.Amulet;
+import dev.matswuuu.beeswarm.data.item.amulet.Amulet;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

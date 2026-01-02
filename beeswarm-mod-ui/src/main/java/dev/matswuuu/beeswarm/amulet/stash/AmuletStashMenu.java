@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.amulet.stash;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.data.amulet.Amulet;
+import dev.matswuuu.beeswarm.data.item.amulet.Amulet;
 import dev.matswuuu.beeswarm.element.CloseText;
 import dev.matswuuu.beeswarm.item.ItemTooltip;
 import gg.cristalix.enginex.color.palette.Palette;

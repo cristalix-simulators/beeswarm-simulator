@@ -4,7 +4,7 @@ mob:
       class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       scale: 1.5
       modelPath: "bedrock/entity/rhino_beetle.zip"
-      boundingBox: [0, 0, 0, 1, 1.25, 1]
+      boundingBox: [0, 0, 0, 1, 1.75, 1]
       level: 1
       maxHealth: 35
       damage: 10
@@ -71,7 +71,7 @@ mob:
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: rhino_beetle%2
       modelPath: "bedrock/entity/rhino_beetle.zip"
-      boundingBox: [0, 0, 0, 1, 1.25, 1]
+      boundingBox: [0, 0, 0, 1, 1.75, 1]
       scale: 1.5
       level: 2
       maxHealth: 35
@@ -139,7 +139,7 @@ mob:
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: rhino_beetle%3
       modelPath: "bedrock/entity/rhino_beetle.zip"
-      boundingBox: [0, 0, 0, 1, 1.25, 1]
+      boundingBox: [0, 0, 0, 1, 1.75, 1]
       scale: 1.5
       maxHealth: 35
       damage: 10
@@ -207,7 +207,7 @@ mob:
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: rhino_beetle%4
       modelPath: "bedrock/entity/rhino_beetle.zip"
-      boundingBox: [0, 0, 0, 1, 1.25, 1]
+      boundingBox: [0, 0, 0, 1, 1.75, 1]
       scale: 1.5
       level: 3
       maxHealth: 35
@@ -275,7 +275,7 @@ mob:
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: rhino_beetle%5
       modelPath: "bedrock/entity/rhino_beetle.zip"
-      boundingBox: [0, 0, 0, 1, 1.25, 1]
+      boundingBox: [0, 0, 0, 1, 1.75, 1]
       scale: 1.5
       level: 5
       maxHealth: 35

@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.amulet.stash;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.amulet.StatsMask;
-import dev.matswuuu.beeswarm.data.amulet.Amulet;
+import dev.matswuuu.beeswarm.data.item.amulet.Amulet;
 import dev.matswuuu.beeswarm.payload.amulet.stash.ChangeAmuletPayload;
 import dev.matswuuu.sprukkit.mod.message.MessageService;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
@@ -102,7 +102,7 @@ public class AmuletSelectionModal extends GuiModal {
         val equipButton = new Button(I18N.BEESWARM_ELEMENT_SCREEN_AMULET_STASH_MODAL_EQUIP_NEW)
                 .setButtonColor(ButtonColor.GREEN);
         equipButton.registerEvent(ButtonLeftActionEvent.class, event -> {
-            val payload = new ChangeAmuletPayload(newAmulet.getType());
+            val payload = new ChangeAmuletPayload(newAmulet.getGroup());
             MessageService.get().sendJson(MessageChannel.AMULET_CHANGE, payload);
             Enginex.getCurrentScreen().close();
         });

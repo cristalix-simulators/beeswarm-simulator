@@ -38,7 +38,7 @@ public class EntityEnemyMob extends EntityMonster {
     protected void initNbt(EnemyMob enemyMob) {
         var nbt = getCustomNBT();
         nbt.setBoolean(NBTKey.BEESWARM_ENTITY, true);
-        nbt.setDouble(NBTKey.SCALE, enemyMob.getScale());
+//        nbt.setDouble(NBTKey.SCALE, enemyMob.getScale());
         nbt.setBoolean(NBTKey.ENEMY, true);
         nbt.setBoolean(NBTKey.TARGET, true);
         nbt.setString(NBTKey.NAME, I18n.of(I18N.BEESWARM_MOB_DISPLAY_NAME, enemyMob.getLocalizedName(), enemyMob.getLevel()));
@@ -55,8 +55,7 @@ public class EntityEnemyMob extends EntityMonster {
             }
         }
         if (enemyMob instanceof BedrockEntity bedrockEntity) {
-            nbt.setString(NBTKey.MODEL, bedrockEntity.getModelPath());
-            nbt.setString(NBTKey.ANIMATION, "walk");
+            nbt.setString("bedrockModel2", bedrockEntity.getModelPath());
         }
         if (enemyMob instanceof TexturedEntity texturedEntity) {
             nbt.setString(NBTKey.TEXTURE, texturedEntity.getTexturePath());

@@ -4,19 +4,16 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.amulet.configuration.AmuletDefinition;
 import dev.matswuuu.beeswarm.amulet.configuration.AmuletConfiguration;
-import dev.matswuuu.beeswarm.data.amulet.Amulet;
+import dev.matswuuu.beeswarm.data.item.amulet.Amulet;
 import dev.matswuuu.beeswarm.amulet.handler.AmuletHandler;
 import dev.matswuuu.beeswarm.amulet.handler.DefaultAmuletHandler;
 import dev.matswuuu.beeswarm.amulet.handler.stat.AmuletStatHandler;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.event.amulet.AmuletGeneratedEvent;
-import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
-import dev.matswuuu.beeswarm.event.stat.StativeUnequippedEvent;
 import dev.matswuuu.beeswarm.payload.amulet.AmuletEquipPayload;
 import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
-import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.message.MessageService;
 import dev.matswuuu.sprukkit.message.serializer.json.JsonMessageSerializer;
 import gg.cristalix.wada.color.palette.Palette;
@@ -80,17 +77,18 @@ public class AmuletService {
             }
         }
 
-        return Amulet.builder()
-                .type(amuletDefinition.getType())
-                .name(amuletDefinition.getName())
-                .originalStats(totalBuffs)
-                .receivedTime(System.currentTimeMillis())
-                .build();
+        var amulet = new Amulet();
+        amulet.setOriginalStats(totalBuffs)
+                .setReceivedTime(System.currentTimeMillis())
+                .setLevel(1)
+                .setGroup(amuletDefinition.getType())
+                .setName(amuletDefinition.getName());
+        return amulet;
     }
 
     public void equipAmulet(User gamePlayer, Amulet amulet, boolean history) {
         var amuletMap = gamePlayer.getAmulets();
-        var oldAmulet = amuletMap.put(amulet.getType(), amulet);
+        var oldAmulet = amuletMap.put(amulet.getGroup(), amulet);
 
         if (oldAmulet != null) {
             if (history) {
@@ -121,7 +119,7 @@ public class AmuletService {
         new AmuletGeneratedEvent(gamePlayer, amulet).callEvent();
 
         var amuletMap = gamePlayer.getAmulets();
-        var type = amulet.getType();
+        var type = amulet.getGroup();
         if (amuletMap.containsKey(type)) {
             amuletMap.getStash().put(type, amulet);
             MessageUtil.sendMessage(gamePlayer, Palette.GREEN_LIGHT,

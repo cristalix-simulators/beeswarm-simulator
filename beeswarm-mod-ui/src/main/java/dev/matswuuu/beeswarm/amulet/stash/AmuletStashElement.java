@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.amulet.stash;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.data.amulet.Amulet;
+import dev.matswuuu.beeswarm.data.item.amulet.Amulet;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
 import dev.xdark.clientapi.item.Item;
 import gg.cristalix.enginex.color.palette.Palette;

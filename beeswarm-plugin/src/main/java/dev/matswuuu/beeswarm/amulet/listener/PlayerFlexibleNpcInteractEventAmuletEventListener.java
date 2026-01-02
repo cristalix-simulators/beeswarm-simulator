@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.amulet.listener;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.amulet.menu.AmuletRemoveMenu;
 import dev.matswuuu.beeswarm.amulet.menu.AmuletStashMenu;
 import dev.matswuuu.beeswarm.amulet.menu.AmuletHistoryMenu;
 import dev.matswuuu.beeswarm.amulet.menu.AmuletUpgradeMenu;
@@ -26,7 +25,6 @@ public class PlayerFlexibleNpcInteractEventAmuletEventListener
     AmuletHistoryMenu historyMenu;
     AmuletUpgradeMenu upgradeMenu;
     AmuletStashMenu stashMenu;
-    AmuletRemoveMenu removeMenu;
     Wada wada;
 
     @Override
@@ -63,15 +61,6 @@ public class PlayerFlexibleNpcInteractEventAmuletEventListener
                                 .onPlayerChoice(player -> {
                                     var gamePlayer = GamePlayerUtil.getGamePlayer(player);
                                     upgradeMenu.open(gamePlayer);
-                                })
-                                .build()
-                )
-                .addAnswerOption(
-                        DialogAnswer.builder()
-                                .text("Я хочу удалить свои амулеты")
-                                .onPlayerChoice(player -> {
-                                    var gamePlayer = GamePlayerUtil.getGamePlayer(player);
-                                    removeMenu.open(gamePlayer);
                                 })
                                 .build()
                 )

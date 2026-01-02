@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.amulet.history;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
-import dev.matswuuu.beeswarm.data.amulet.Amulet;
+import dev.matswuuu.beeswarm.data.item.amulet.Amulet;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.element.ConfirmationModal;
 import dev.matswuuu.beeswarm.item.ItemTooltip;

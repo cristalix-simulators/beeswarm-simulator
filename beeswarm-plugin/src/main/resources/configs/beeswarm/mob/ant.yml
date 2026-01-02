@@ -31,7 +31,6 @@ mob:
       name: "army-ant"
       modelPath: "bedrock/entity/army-ant.zip"
       boundingBox: [ 0, 0, 0, 1, 1.35, 1 ]
-      scale: 1.3
       maxHealth: 50
       damage: 20
       speed: 0.3
@@ -39,9 +38,8 @@ mob:
       height: 2.3
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.ant.aiming.AimingAnt"
       name: "giant-ant"
-      modelPath: "bedrock/entity/regular-ant.zip"
+      modelPath: "bedrock/entity/giant-ant.zip"
       boundingBox: [ 0, 0, 0, 1, 1.4, 1 ]
-      scale: 2
       maxHealth: 1500
       damage: 30
       speed: 0.2

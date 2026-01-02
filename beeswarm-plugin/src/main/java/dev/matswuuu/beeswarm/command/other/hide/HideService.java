@@ -11,6 +11,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.springframework.stereotype.Service;
+import ru.cristalix.core.render.BukkitRenderService;
+import ru.cristalix.core.render.IRenderService;
+import ru.cristalix.core.render.RenderService;
+import ru.cristalix.core.render.VisibilityTarget;
 import ru.cristalix.core.spectate.ISpectateService;
 
 import java.util.HashSet;

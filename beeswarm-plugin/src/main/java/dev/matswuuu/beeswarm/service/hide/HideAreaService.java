@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.service.hide;
 
 import dev.matswuuu.beeswarm.data.world.hidearea.HideArea;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -22,6 +23,11 @@ public class HideAreaService {
     @Getter
     List<HideArea> areas = new ArrayList<>();
     GameWorldService gameWorldService;
+
+    @BukkitScheduled(fixedRate = 500)
+    public void check() {
+
+    }
 
     @PostConstruct
     public void init() {

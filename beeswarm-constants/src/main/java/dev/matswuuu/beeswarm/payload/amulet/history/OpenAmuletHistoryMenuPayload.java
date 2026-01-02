@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.payload.amulet.history;
 
-import dev.matswuuu.beeswarm.data.amulet.Amulet;
+import dev.matswuuu.beeswarm.data.item.amulet.Amulet;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 

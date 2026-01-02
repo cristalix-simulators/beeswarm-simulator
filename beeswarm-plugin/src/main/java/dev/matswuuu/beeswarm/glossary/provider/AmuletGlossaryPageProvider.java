@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.glossary.provider;
 
 import dev.matswuuu.beeswarm.amulet.AmuletService;
-import dev.matswuuu.beeswarm.data.amulet.AmuletDefinitionData;
+import dev.matswuuu.beeswarm.data.item.amulet.AmuletDefinitionData;
 import dev.matswuuu.beeswarm.payload.glossary.GlossaryAmuletPageLoadPayload;
 import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;

@@ -19,8 +19,8 @@ public class HideAreaReader implements ByteBufReader<HideArea> {
     public HideArea read(ByteBufReadContext context, AdvancedByteBuf source) {
         val worldName = source.readString();
         val bb = AxisAlignedBB.of(
-                source.readDouble(), source.readDouble(), source.readDouble(),
-                source.readDouble(), source.readDouble(), source.readDouble()
+                source.readDouble(), source.readDouble() - 5, source.readDouble(),
+                source.readDouble(), source.readDouble() + 5, source.readDouble()
         );
         return new HideArea(worldName, bb);
     }

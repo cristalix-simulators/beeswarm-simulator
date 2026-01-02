@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.amulet.payload;
 
-import dev.matswuuu.beeswarm.data.amulet.Amulet;
+import dev.matswuuu.beeswarm.data.item.amulet.Amulet;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import lombok.Value;
 

@@ -37,7 +37,7 @@ public class AmuletEquipPayloadListener implements PayloadListener<AmuletEquipPa
                     .tagInfo("beeswarm", amulet.getName())
                     .get();
             val entity = AmuletEntity.builder()
-                    .type(amulet.getType())
+                    .type(amulet.getGroup())
                     .name(amulet.getName())
                     .texture(texture)
                     .build();

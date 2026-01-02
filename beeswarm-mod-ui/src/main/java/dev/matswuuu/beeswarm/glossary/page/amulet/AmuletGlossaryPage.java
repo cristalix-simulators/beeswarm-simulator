@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.OutlineButton;
-import dev.matswuuu.beeswarm.data.amulet.AmuletDefinitionData;
+import dev.matswuuu.beeswarm.data.item.amulet.AmuletDefinitionData;
 import dev.matswuuu.beeswarm.glossary.page.AbstractGlossaryPage;
 import dev.matswuuu.beeswarm.glossary.page.CharacteristicLayout;
 import dev.matswuuu.beeswarm.payload.glossary.GlossaryAmuletPageLoadPayload;

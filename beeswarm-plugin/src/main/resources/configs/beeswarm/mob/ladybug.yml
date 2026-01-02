@@ -3,7 +3,7 @@ mob:
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: ladybug%1
       modelPath: "bedrock/entity/ladybug.zip"
-      boundingBox: [0, 0, 0, 1, 1.25, 1]
+      boundingBox: [0, 0, 0, 1, 1.75, 1]
       scale: 1.5
       level: 1
       maxHealth: 35
@@ -71,7 +71,7 @@ mob:
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: ladybug%2
       modelPath: "bedrock/entity/ladybug.zip"
-      boundingBox: [0, 0, 0, 1, 1.25, 1]
+      boundingBox: [0, 0, 0, 1, 1.75, 1]
       scale: 1.5
       level: 2
       maxHealth: 35
@@ -139,7 +139,7 @@ mob:
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: ladybug%3
       modelPath: "bedrock/entity/ladybug.zip"
-      boundingBox: [0, 0, 0, 1, 1.25, 1]
+      boundingBox: [0, 0, 0, 1, 1.75, 1]
       scale: 1.5
       level: 2
       maxHealth: 35
@@ -207,7 +207,7 @@ mob:
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: ladybug%4
       modelPath: "bedrock/entity/ladybug.zip"
-      boundingBox: [0, 0, 0, 1, 1.25, 1]
+      boundingBox: [0, 0, 0, 1, 1.75, 1]
       scale: 1.5
       level: 3
       maxHealth: 35

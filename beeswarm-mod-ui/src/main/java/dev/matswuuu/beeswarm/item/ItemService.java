@@ -1,9 +1,8 @@
 package dev.matswuuu.beeswarm.item;
 
 import com.google.gson.*;
-import com.google.gson.reflect.TypeToken;
 import dev.matswuuu.beeswarm.data.Currency;
-import dev.matswuuu.beeswarm.data.amulet.Amulet;
+import dev.matswuuu.beeswarm.data.item.amulet.Amulet;
 import dev.matswuuu.beeswarm.data.effect.container.EffectContainer;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.item.UndefinedItem;

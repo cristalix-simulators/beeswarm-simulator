@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.data.amulet;
+package dev.matswuuu.beeswarm.data.item.amulet;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.stat.Stat;

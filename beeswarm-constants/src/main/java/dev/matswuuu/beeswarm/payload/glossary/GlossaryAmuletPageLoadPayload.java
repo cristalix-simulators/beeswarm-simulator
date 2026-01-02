@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.payload.glossary;
 
-import dev.matswuuu.beeswarm.data.amulet.AmuletDefinitionData;
+import dev.matswuuu.beeswarm.data.item.amulet.AmuletDefinitionData;
 import lombok.Value;
 
 import java.util.LinkedHashMap;

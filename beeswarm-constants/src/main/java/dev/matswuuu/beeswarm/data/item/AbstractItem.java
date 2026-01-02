@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.data.item;
 
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.data.item.amulet.Amulet;
 import dev.matswuuu.beeswarm.data.item.egg.CertainEgg;
 import dev.matswuuu.beeswarm.data.item.egg.Egg;
 import dev.matswuuu.beeswarm.data.item.equipable.ArmorItem;
@@ -57,6 +58,7 @@ public abstract class AbstractItem implements TypableObject, Describable {
         TYPE_MAP.put("stat-modifier", StatItemModifier.class);
         TYPE_MAP.put("lootbox", LootboxItem.class);
         TYPE_MAP.put("lootbox-modifier", ModifierLootboxItem.class);
+        TYPE_MAP.put("amulet", Amulet.class);
     }
 
     String name;

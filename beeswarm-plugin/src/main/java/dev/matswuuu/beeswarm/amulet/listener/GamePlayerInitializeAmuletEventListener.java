@@ -30,16 +30,7 @@ public class GamePlayerInitializeAmuletEventListener
     @Override
     public void onEvent(GamePlayerInitializeEvent<User> event) {
         var gamePlayer = event.getGamePlayer();
-        gamePlayer.getAmulets().getCurrent().entrySet().removeIf(e -> e.getValue().getName() == null);
-        gamePlayer.getAmulets().getCurrent().replaceAll((n, a) -> {
-            if (a.getLevel() > 250) {
-                a.setLevel(250);
-            }
-
-            return a;
-        });
         amuletService.normalizeAmulets(gamePlayer);
-
         for (var amulet : gamePlayer.getAmulets().values()) {
             statService.equipStative(gamePlayer, amulet);
         }

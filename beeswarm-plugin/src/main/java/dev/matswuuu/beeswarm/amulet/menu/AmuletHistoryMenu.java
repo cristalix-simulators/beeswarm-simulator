@@ -44,7 +44,7 @@ public class AmuletHistoryMenu {
         if (amuletIndex >= lastAmulets.size()) return;
 
         var amulet = lastAmulets.get(amuletIndex);
-        var currentAmulet = amulets.get(amulet.getType());
+        var currentAmulet = amulets.get(amulet.getGroup());
         donateService.buy(gamePlayer.getPlayer(), KEY, 1).thenAccept(result -> {
             if (result.isSuccess()) {
                 log.info("{} restored amulet {} with {}", gamePlayer.getId(), amulet, currentAmulet);

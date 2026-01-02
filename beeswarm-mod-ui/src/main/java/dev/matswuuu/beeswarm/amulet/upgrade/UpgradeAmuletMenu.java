@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.amulet.upgrade;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.amulet.StatsMask;
-import dev.matswuuu.beeswarm.data.amulet.Amulet;
+import dev.matswuuu.beeswarm.data.item.amulet.Amulet;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.element.ItemElement;
 import dev.matswuuu.beeswarm.AnimatedGuiScreen;
@@ -29,7 +29,6 @@ import gg.cristalix.i18n.I18n;
 import java.util.Collection;
 import java.util.Map;
 import gg.cristalix.enginex.element.layout.AbstractLayout;
-import gg.cristalix.enginex.element.button.MaterialButton;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.item.ItemRender;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
@@ -72,7 +71,7 @@ public class UpgradeAmuletMenu extends AnimatedGuiScreen<AbstractElement<?>> {
                     .setTooltip(tooltipData);
 
             button.registerEvent(ButtonLeftActionEvent.class, event -> {
-                val payload = new UpgradeSwitchPayload(amulet.getType());
+                val payload = new UpgradeSwitchPayload(amulet.getGroup());
                 MessageService.get().sendJson(MessageChannel.AMULET_UPGRADE_SCREEN_SWITCH, payload);
             });
             amuletsLayout.addChild(button);
@@ -136,7 +135,7 @@ public class UpgradeAmuletMenu extends AnimatedGuiScreen<AbstractElement<?>> {
         }
 
         upgradeButton.registerEvent(ButtonLeftActionEvent.class, event -> {
-            val payload = new UpgradeAmuletPayload(amulet.getType());
+            val payload = new UpgradeAmuletPayload(amulet.getGroup());
             MessageService.get().sendJson(MessageChannel.AMULET_UPGRADE, payload);
         });
 
