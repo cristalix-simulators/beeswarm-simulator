@@ -38,7 +38,6 @@ public class Triangulate extends AbstractElement<Triangulate> {
 
     @Override
     public void render(double partialTicks, double mouseX, double mouseY) {
-        val pos2 = EntityUtil.getEntityV3(entity);
         val pos3 = Enginex.getGameSettings().getInterpolatedPlayerPos().clone();
 
         GlStateManager.pushMatrix();
@@ -53,7 +52,7 @@ public class Triangulate extends AbstractElement<Triangulate> {
 
         bufferBuilder.begin(GL11.GL_TRIANGLES, DefaultVertexFormats.POSITION);
         bufferBuilder.pos(-pos1.getX(), 0, pos1.getZ()).endVertex();
-        bufferBuilder.pos(-pos2.getX(), 0, pos2.getZ()).endVertex();
+        bufferBuilder.pos(-entity.getX(), 0, entity.getZ()).endVertex();
         bufferBuilder.pos(-pos3.getX(), 0, pos3.getZ()).endVertex();
         tessellator.draw();
 
@@ -61,7 +60,7 @@ public class Triangulate extends AbstractElement<Triangulate> {
         GlStateManager.glLineWidth(4);
         bufferBuilder.begin(GL11.GL_LINE_LOOP, DefaultVertexFormats.POSITION);
         bufferBuilder.pos(-pos1.getX(), 0, pos1.getZ()).endVertex();
-        bufferBuilder.pos(-pos2.getX(), 0, pos2.getZ()).endVertex();
+        bufferBuilder.pos(-entity.getX(), 0, entity.getZ()).endVertex();
         bufferBuilder.pos(-pos3.getX(), 0, pos3.getZ()).endVertex();
         tessellator.draw();
 

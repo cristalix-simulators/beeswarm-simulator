@@ -208,6 +208,8 @@ public class BoosterService {
         if (wadaBooster == null) return;
 
         var milliseconds = booster.getEndTime() - oldBooster.getEndTime();
+        wadaBooster.setTimestamp(booster.getStartTime(), booster.getEndTime());
+
         for (var handler : boosterHandlers) {
             if (!handler.match(booster)) continue;
 

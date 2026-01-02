@@ -10,6 +10,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 
+import java.util.Collections;
 import java.util.Map;
 
 @Getter
@@ -18,9 +19,9 @@ public class BuyProductModal extends GuiModal {
 
     MultipleProductElement productElement;
 
-    Map<String, AbstractItem> playerItems;
+    Map<String, AbstractItem> playerItems = Collections.emptyMap();
     double playerHoney;
-    Map<String, Boolean> limitMap;
+    Map<String, Boolean> limitMap = Collections.emptyMap();
 
     public BuyProductModal(AbstractGuiScreen screen) {
         setCloseOnEsc(true);
@@ -37,7 +38,7 @@ public class BuyProductModal extends GuiModal {
     public void open(String shopName, ShopProduct product) {
         removeChild(productElement);
 
-        this.productElement = new MultipleProductElement(shopName, product);
+        this.productElement = new MultipleProductElement(this, shopName, product);
         val limitReached = limitMap.getOrDefault(product.getItemName(), false);
         productElement.update(product, playerItems, playerHoney, limitReached);
 

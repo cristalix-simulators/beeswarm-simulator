@@ -34,13 +34,15 @@ public class OpenMultipleShopMenuPayloadListener
         MultipleShopMenu menu;
         if (screen instanceof MultipleShopMenu) {
             menu = (MultipleShopMenu) screen;
+            menu.updateHoney(playerHoney);
+            menu.getProductModal().update(playerItems, playerHoney, limitMap);
         } else {
             menu = new MultipleShopMenu(shopName, products);
+            menu.updateHoney(playerHoney);
+            menu.getProductModal().update(playerItems, playerHoney, limitMap);
             menu.open();
+            menu.getCategorySwitcher().setSelectedInstant(0);
         }
-
-        menu.updateHoney(playerHoney);
-        menu.getProductModal().update(playerItems, playerHoney, limitMap);
     }
 
 }

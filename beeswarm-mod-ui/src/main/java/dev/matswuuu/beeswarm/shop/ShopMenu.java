@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.shop;
 
+import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import gg.cristalix.enginex.Enginex;
@@ -15,6 +16,8 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 
+import java.util.Map;
+
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public abstract class ShopMenu<T extends AbstractElement<T>> extends GuiScreenResize<T> {
@@ -23,11 +26,6 @@ public abstract class ShopMenu<T extends AbstractElement<T>> extends GuiScreenRe
 
     public ShopMenu(T rootElement) {
         super(rootElement);
-        ImageUtil.setBackgroundImage(this, "shop-bg");
-        setUseVanillaBackgroundFormat(false);
-        setHasImageBackground(true);
-        setOpenAnimation(true);
-        setCloseAnimation(true);
 
         val playerId = Enginex.getPlayer().getUniqueID();
         val playerInfo = Enginex.getClientConnection().getPlayerInfo(playerId);
@@ -44,12 +42,15 @@ public abstract class ShopMenu<T extends AbstractElement<T>> extends GuiScreenRe
                 .setPos(new V3(-14, 14))
                 .setOriginAndAlign(Relative.TOP_RIGHT)
                 .addChild(layout);
+
+        setOpenAnimation(true);
+        setCloseAnimation(true);
         updateResize(playerHead, false);
         addChild(playerHead);
     }
 
     public void updateHoney(double playerHoney) {
-        playerHoneyText.setValue(String.format("num(%s) \uE32B",  playerHoney));
+        playerHoneyText.setValue(String.format("num(%s) \uE32B", playerHoney));
     }
 
 }

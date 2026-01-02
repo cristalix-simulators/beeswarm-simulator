@@ -4,6 +4,7 @@ import dev.matswuuu.sprukkit.database.GamePlayerRepository;
 import dev.matswuuu.sprukkit.game.player.GamePlayer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
+import reactor.core.publisher.Mono;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -18,13 +19,13 @@ public class QueueGamePlayerRepository implements GamePlayerRepository<QueueGame
     }
 
     @Override
-    public Optional<QueueGamePlayer> findById(UUID id) {
-        return Optional.empty();
+    public <S extends QueueGamePlayer> Mono<S> save(S gamePlayer) {
+        return Mono.just(gamePlayer);
     }
 
     @Override
-    public <S extends QueueGamePlayer> S save(S entity) {
-        return entity;
+    public Mono<QueueGamePlayer> findById(UUID id) {
+        return Mono.empty();
     }
 
 }

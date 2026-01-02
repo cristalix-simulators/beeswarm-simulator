@@ -2,14 +2,20 @@ package dev.matswuuu.beeswarm.shop.multiple;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.data.shop.ShopProduct;
+import dev.matswuuu.beeswarm.element.AmountInput;
+import dev.matswuuu.beeswarm.element.CloseText;
+import dev.matswuuu.beeswarm.element.event.AmountInputUpdateEvent;
 import dev.matswuuu.beeswarm.item.element.ItemElement;
 import dev.matswuuu.beeswarm.shop.ProductElement;
-import dev.matswuuu.beeswarm.shop.layout.SizedHorizontalLayout;
 import dev.matswuuu.beeswarm.shop.layout.SizedVerticalLayout;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
+import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.mask.Mask;
+import gg.cristalix.enginex.element.scrollview.type.VerticalScrollView;
 import lombok.*;
 import gg.cristalix.enginex.element.*;
 import gg.cristalix.enginex.math.Relative;
@@ -17,87 +23,97 @@ import gg.cristalix.enginex.color.Color;
 import gg.cristalix.enginex.math.V3;
 
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
+import org.checkerframework.checker.units.qual.C;
+
+import java.util.Set;
+import java.util.stream.Collectors;
 
 public class MultipleProductElement extends ProductElement {
 
-    public MultipleProductElement(String shopName, ShopProduct product) {
+    public MultipleProductElement(BuyProductModal modal, String shopName, ShopProduct product) {
         super(shopName, product);
 
         val nameText = new Text(product.getLocalizedName())
-                .setUpperCase(true)
-                .setBold(true)
                 .setScale(1.16)
                 .setOriginAndAlign(Relative.CENTER);
-        val nameLayout = new SizedVerticalLayout()
-                .setMinSize(new V3(640, 0))
-                .setInset(new V3(0, 14))
+        val closeText = new CloseText(modal)
+                .setPos(new V3(-14, 0))
+                .setOriginAndAlign(Relative.RIGHT);
+        val header = new Mask()
                 .setCarveOutlines(false, false, true, false)
                 .setCarveSize(0)
-                .setOutlineColor(new Color("#FFA900"))
-                .setOrigin(Relative.TOP)
-                .addChild(nameText);
-
-        val descriptionLayout = new VerticalLayout()
-                .setInset(14)
-                .setSpacing(14)
-                .addChild(
-                        MultipleProductElement.getCharacteristicsElement(product),
-                        MultipleProductElement.getItemElement(product)
-                );
+                .setOutlineColor(Palette.getOutlineColor(Palette.GRAY_DARK_62))
+                .setPos(new V3(0, -14))
+                .setSize(new V3(380, 16 + 14 + 8))
+                .addChild(nameText, closeText);
 
         val itemImage = new Image()
                 .setSize(new V3(114, 114))
-                .setPos(new V3(0, 14))
                 .setOriginAndAlign(Relative.TOP);
         ImageUtil.setTexture(itemImage, product.getTexture());
 
-        buyButton.setPos(new V3(0, -14))
-                .setOriginAndAlign(Relative.BOTTOM);
-        buyButton.getTextElement().setAutoSkip(190);
-
         val itemMask = new Mask()
                 .setCarveSize(0)
-                .setOutlineColor(new Color("#FFA900"))
+                .setOutlineColor(Palette.getOutlineColor(Palette.GRAY_DARK_62))
                 .setCarveOutlines(false, true, false, false)
+                .setSize(new V3(380, 114 + 20))
                 .setOriginAndAlign(Relative.BOTTOM)
-                .addChild(itemImage, buyButton);
+                .addChild(itemImage);
 
-        var y = Math.max(itemMask.getSize().getY(), descriptionLayout.getSize().getY());
-        y = Math.max(28 + 114 + 14 + 38 + 14, y);
-        itemMask.setSize(new V3(230, y));
-        descriptionLayout.setSizeY(y);
+        val characteristics = getCharacteristicsElement(product);
+        val statsScroll = new VerticalScrollView<VerticalLayout>()
+                .setSize(new V3(380 - 14 - 28, Math.min(200, characteristics.size() * 24)))
+                .addChild(characteristics);
+        statsScroll.getLayout()
+                .setSpacing(8);
+        statsScroll.getHandle()
+                .setColor(Palette.GREY_62);
+        statsScroll.getBar()
+                .setEnabled(statsScroll.getSizeY() >= 200)
+                .setColor(Palette.GREY_DARK_62);
+        val statsWrapper = new Container()
+                .setSize(statsScroll.getSize().add(new V3(14, 0)))
+                .addChild(statsScroll);
+        val descriptionLayout = new VerticalLayout()
+                .setSpacing(10)
+                .addChild(statsWrapper, getItemElement(product));
+        val descriptionWrapper = new Container()
+                .setSize(new V3(380 - 28, descriptionLayout.getSizeY()))
+                .addChild(descriptionLayout);
 
-        val block = new SizedHorizontalLayout()
-                .setMinSize(new V3(614, 0))
-                .addChild(itemMask, descriptionLayout);
+        val amountInput = new AmountInput()
+                .setMin(product.getBasicAmount())
+                .setStep(product.getBasicAmount())
+                .setMaxLength(12)
+                .setPlaceholder(I18N.BEESWARM_ELEMENT_SCREEN_SHOP_SINGLE_AMOUNT)
+                .setSize(new V3(380 - 28 - 38 * 2, 38))
+                .setEnabled(product.getLimit() == -1);
+        amountInput.registerEvent(AmountInputUpdateEvent.class, event -> {
+            amountSelected = event.getAmount();
+            update();
+        });
 
-        setInset(new V3(0, 10));
-        setOutline(10);
-        setCarveSize(10);
-        setColor(new Color("#3A170F"));
-        setOutlineColor(new Color("#FFA900"));
+        buyButton.setOriginAndAlign(Relative.BOTTOM);
+        buyButton.getTextElement().setAutoSkip(190);
+
+        setInset(new V3(0, 14));
+        setSpacing(14);
+        setColor(Palette.GRAY_DARK_62);
         setOriginAndAlign(Relative.CENTER);
-        addChild(nameLayout, block);
-
-        nameLayout.setSizeX(block.getSize().getX());
+        addChild(header, itemMask, descriptionWrapper, amountInput, buyButton);
     }
 
-    public static AbstractElement<?> getCharacteristicsElement(ShopProduct product) {
+    public static Set<AbstractElement<?>> getCharacteristicsElement(ShopProduct product) {
         val characteristics = product.getCharacteristics();
         if (characteristics.isEmpty()) {
-            return new Text(I18N.BEESWARM_SHOP_LARGE_NO_BUFFS)
-                    .setAutoSkip(350);
+            return CollectionUtils.setOf(
+                    new Text(I18N.BEESWARM_SHOP_LARGE_NO_BUFFS)
+                            .setAutoSkip(350)
+            );
         } else {
-            val statsLayout = new VerticalLayout()
-                    .setSpacing(8);
-
-            for (val characteristic : characteristics) {
-                val textElement = NumberTextFormatter.newText(characteristic)
-                        .setAutoSkip(330);
-                statsLayout.addChild(textElement);
-            }
-
-            return statsLayout;
+            return characteristics.stream()
+                    .map(characteristic -> NumberTextFormatter.newText(characteristic).setAutoSkip(380))
+                    .collect(Collectors.toSet());
         }
     }
 

@@ -8,6 +8,7 @@ spring:
       - classpath:config/queue-prod.yml
       - classpath:config/queue-test.yml
       - classpath:config/whitelist.yml
+      - classpath:config/wada.yml
 
 management:
   endpoints:

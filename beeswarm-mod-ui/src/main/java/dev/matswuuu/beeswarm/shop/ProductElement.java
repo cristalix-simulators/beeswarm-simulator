@@ -48,6 +48,7 @@ public class ProductElement extends VerticalLayout {
         this.amountSelected = product.getBasicAmount();
 
         buyButton.registerEvent(ButtonActionEvent.class, event -> {
+            if (amountSelected <= product.getBasicAmount()) return;
             val payload = new BuyProductPayload(shopName, product.getItemName(), amountSelected);
             MessageService.get().sendJson(MessageChannel.SHOP_BUY, payload);
             buyButton.setActive(false);

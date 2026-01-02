@@ -25,7 +25,7 @@ dependencies {
     implementation(libs.sprukkit.queue.server)
 
     compileOnly("org.jetbrains:annotations:26.0.2")
-
+    compileOnly("gg.cristalix:diamondpaper:1.2.62")
     implementation("ru.cristalix.core:custom-blocks:1.4.8")
 }
 

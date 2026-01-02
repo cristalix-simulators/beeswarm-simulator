@@ -22,28 +22,27 @@ public class GamePlayerCollectPollenAntChallengeEventListener
 
     @Override
     public void onEvent(PlayerCollectPollenEvent event) {
+        var challengeField = challengeConfiguration.getAntField();
+        if (!event.getField().getName().equals(challengeField.getName())) return;
+
+        event.setCancelled(true);
+
         var gamePlayer = event.getGamePlayer();
         var playerId = gamePlayer.getId();
         var data = antChallengeService.getData(playerId);
 
-        var challengeField = challengeConfiguration.getAntField();
-        if (event.getField().getName().equals(challengeField.getName()) && data == null) {
-            event.setCancelled(true);
-            return;
-        }
+        if (data == null) return;
 
         MinecraftServer.SERVER.postToMainThread(() -> {
-            if (data != null) {
-                var pollen = event.getPollen();
-                var collected = data.getCollected();
-                var required = data.getRequired();
+            var pollen = event.getPollen();
+            var collected = data.getCollected();
+            var required = data.getRequired();
 
-                if (collected + pollen >= required) {
-                    var isNewRound = data.startRound(required + challengeConfiguration.getRequirementPerRound());
-                    if (isNewRound) antChallengeService.startRound(gamePlayer);
-                } else {
-                    data.setCollected((long) (collected + pollen));
-                }
+            if (collected + pollen >= required) {
+                var isNewRound = data.startRound(required + challengeConfiguration.getRequirementPerRound());
+                if (isNewRound) antChallengeService.startRound(gamePlayer);
+            } else {
+                data.setCollected((long) (collected + pollen));
             }
         });
     }
