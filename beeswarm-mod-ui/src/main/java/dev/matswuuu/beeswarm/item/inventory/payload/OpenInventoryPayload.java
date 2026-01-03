@@ -13,7 +13,6 @@ public class OpenInventoryPayload {
     long vipUntil;
     Set<String> perks;
     List<AbstractItem> equipment;
-    List<Amulet> amulets;
     List<AbstractItem> items;
 
 }

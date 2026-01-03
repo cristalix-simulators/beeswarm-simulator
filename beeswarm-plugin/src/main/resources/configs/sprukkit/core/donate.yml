@@ -39,6 +39,18 @@ sprukkit:
           humanDescription: "Слот для модификатора"
           price:
             1: 459
+        amulet-storage:
+          category: "GAME_ITEM"
+          invoiceDescription: "amulet-storage"
+          humanDescription: "Хранилище амулетов"
+          price:
+            1: 199
+        modifier-storage:
+          category: "GAME_ITEM"
+          invoiceDescription: "modifier-storage"
+          humanDescription: "Хранилище модификаторов"
+          price:
+            1: 199
 
         certain-egg-bear:
           category: "PET"

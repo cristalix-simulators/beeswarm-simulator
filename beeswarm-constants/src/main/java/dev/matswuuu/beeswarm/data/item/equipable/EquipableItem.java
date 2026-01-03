@@ -9,14 +9,16 @@ import dev.matswuuu.beeswarm.data.item.modifier.StatItemModifier;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.data.stat.Stative;
 import lombok.*;
+import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
+@EqualsAndHashCode(callSuper = true)
+@Accessors(chain = true)
 @ToString(callSuper = true)
-@Setter
-@Getter
+@Data
 @FieldDefaults(level = AccessLevel.PROTECTED)
 public abstract class EquipableItem extends AbstractItem
         implements Equipable, Stative, Modifiable {

@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.shop.handler.amulet;
 
 import dev.matswuuu.beeswarm.amulet.AmuletService;
-import dev.matswuuu.beeswarm.amulet.menu.AmuletStashMenu;
 import dev.matswuuu.beeswarm.data.shop.ShopProduct;
 import dev.matswuuu.beeswarm.description.DescriptionService;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
@@ -23,17 +22,14 @@ public class AmuletShopHandler<T extends Shop<?> & AmuletShop> extends SingleSho
 
     BeeSwarmGamePlayerService playerService;
     AmuletService amuletService;
-    AmuletStashMenu amuletStashMenu;
 
     public AmuletShopHandler(DescriptionService descriptionService,
                              MessageService messageService,
                              BeeSwarmGamePlayerService playerService,
-                             AmuletService amuletService,
-                             AmuletStashMenu amuletStashMenu) {
+                             AmuletService amuletService) {
         super(descriptionService, messageService);
         this.playerService = playerService;
         this.amuletService = amuletService;
-        this.amuletStashMenu = amuletStashMenu;
     }
 
     @Override
@@ -52,7 +48,6 @@ public class AmuletShopHandler<T extends Shop<?> & AmuletShop> extends SingleSho
         playerService.addHoney(gamePlayer, -honeyPrice * amount);
         playerService.addItems(gamePlayer, itemPrice, -1 * amount);
         amuletService.giveAmulet(gamePlayer, Map.of(amuletName, 1D));
-        amuletStashMenu.open(gamePlayer);
     }
 
 }

@@ -53,18 +53,14 @@ public class SettingsServiceImpl implements Manager, SettingsService {
 
         val options = Arrays.asList(
                 new ToggleSettingsOption(Settings.HIDE_PLAYERS, Toggle.Status.OFF),
-                new ToggleSettingsOption(Settings.HIDE_AMULETS, Toggle.Status.OFF),
                 new ToggleSettingsOption(Settings.HIDE_BEES, Toggle.Status.OFF),
                 new ToggleSettingsOption(Settings.SHOW_FULL_NUMBERS, Toggle.Status.OFF),
                 new ToggleSettingsOption(Settings.MERGE_CHATS, Toggle.Status.OFF),
-                new ToggleSettingsOption(Settings.HIDE_ADVICES, Toggle.Status.ON),
 
                 new ToggleSettingsOption(Settings.ENABLE_CURSOR_MESSAGE, Toggle.Status.ON),
                 new ToggleSettingsOption(Settings.ENABLE_REWARD_SCREEN, Toggle.Status.ON),
                 new ToggleSettingsOption(Settings.ENABLE_POLLEN_TEXT, Toggle.Status.ON),
                 new ToggleSettingsOption(Settings.ENABLE_MOB_DAMAGE_TEXT, Toggle.Status.ON),
-                new ToggleSettingsOption(Settings.ENABLE_TOKEN_COLLECT_ANIMATION, Toggle.Status.ON),
-                new ToggleSettingsOption(Settings.ENABLE_OPEN_AND_CLOSE_SCREEN_ANIMATIONS, Toggle.Status.ON),
 
                 new DropDownSettingsOption(Settings.GUMDROPS_PARTICLES, particlesNames),
                 new DropDownSettingsOption(Settings.SPRINKLER_PARTICLES, particlesNames),

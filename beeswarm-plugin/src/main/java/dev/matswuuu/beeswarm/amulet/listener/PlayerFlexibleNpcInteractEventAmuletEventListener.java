@@ -1,8 +1,6 @@
 package dev.matswuuu.beeswarm.amulet.listener;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.amulet.menu.AmuletStashMenu;
-import dev.matswuuu.beeswarm.amulet.menu.AmuletHistoryMenu;
 import dev.matswuuu.beeswarm.amulet.menu.AmuletUpgradeMenu;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
@@ -22,10 +20,7 @@ import org.springframework.stereotype.Component;
 public class PlayerFlexibleNpcInteractEventAmuletEventListener
         implements BukkitEventListener<PlayerFlexibleNpcInteractEvent> {
 
-    AmuletHistoryMenu historyMenu;
     AmuletUpgradeMenu upgradeMenu;
-    AmuletStashMenu stashMenu;
-    Wada wada;
 
     @Override
     public void onEvent(PlayerFlexibleNpcInteractEvent event) {
@@ -34,38 +29,8 @@ public class PlayerFlexibleNpcInteractEventAmuletEventListener
         var npc = event.getNpc();
         if (!npc.hasMetadata("amulet-master")) return;
 
-        var dialog = Dialog.builder()
-                .focused(true)
-                .addDialogLine(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_1_TEXT)
-                .addAnswerOption(
-                        DialogAnswer.builder()
-                                .text(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_1_ANSWER_1)
-                                .onPlayerChoice(player -> {
-                                    var gamePlayer = GamePlayerUtil.getGamePlayer(player);
-                                    stashMenu.open(gamePlayer);
-                                })
-                                .build()
-                )
-                .addAnswerOption(
-                        DialogAnswer.builder()
-                                .text(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_1_ANSWER_2)
-                                .onPlayerChoice(player -> {
-                                    var gamePlayer = GamePlayerUtil.getGamePlayer(player);
-                                    historyMenu.open(gamePlayer);
-                                })
-                                .build()
-                )
-                .addAnswerOption(
-                        DialogAnswer.builder()
-                                .text(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_1_ANSWER_3)
-                                .onPlayerChoice(player -> {
-                                    var gamePlayer = GamePlayerUtil.getGamePlayer(player);
-                                    upgradeMenu.open(gamePlayer);
-                                })
-                                .build()
-                )
-                .build();
-        wada.getDialogManager().show(dialog, event.getPlayer());
+        var gamePlayer = GamePlayerUtil.getGamePlayer(event.getPlayer());
+        upgradeMenu.open(gamePlayer);
     }
 
 }

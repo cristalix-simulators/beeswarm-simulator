@@ -46,7 +46,7 @@ public class AmuletGlossaryPageProvider implements GlossaryPageProvider {
 
             var data = AmuletDefinitionData.builder()
                     .name(amuletDefinition.getName())
-                    .type(amuletDefinition.getType())
+                    .key(amuletDefinition.getKey())
                     .buffs(buffs)
                     .build();
             amuletMap.put(amuletDefinition.getName(), data);

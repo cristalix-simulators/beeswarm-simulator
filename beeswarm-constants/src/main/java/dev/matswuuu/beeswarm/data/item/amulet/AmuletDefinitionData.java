@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.data.item.amulet;
 
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.data.item.equipable.EquipmentKey;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import lombok.Builder;
 import lombok.Value;
@@ -12,7 +13,7 @@ import java.util.List;
 public class AmuletDefinitionData {
 
     String name;
-    String type;
+    EquipmentKey key;
     List<Buff> buffs;
 
     public String getLocalizedName() {

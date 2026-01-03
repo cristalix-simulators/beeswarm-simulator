@@ -95,6 +95,34 @@ sprukkit:
                     type: "dropDown"
                     amounts:
                       - 1
+                - key: "amulet-storage"
+                  image: ${beeswarm.storage}/resources/textures/donate/amulet-storage.png
+                  name: "beeswarm.item.amulet-storage.localized-name"
+                  description: "beeswarm.item.amulet-storage.description"
+                  discount: "${sprukkit.global-discount:0}"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: "${sprukkit.core.donate.items.amulet-storage.price.1}"
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
+                - key: "modifier-storage"
+                  image: ${beeswarm.storage}/resources/textures/donate/modifier-storage.png
+                  name: "beeswarm.item.modifier-storage.localized-name"
+                  description: "beeswarm.item.modifier-storage.description"
+                  discount: "${sprukkit.global-discount:0}"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: "${sprukkit.core.donate.items.modifier-storage.price.1}"
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
             - name: "beeswarm.donate.menu.category.bee.localized-name"
               items:
                 - key: "certain-egg-bear"

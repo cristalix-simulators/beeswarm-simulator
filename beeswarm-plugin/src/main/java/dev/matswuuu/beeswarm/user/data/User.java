@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.user.data;
 
+import dev.matswuuu.beeswarm.data.item.amulet.Amulet;
 import dev.matswuuu.beeswarm.data.passive.PassiveAbilityData;
 import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.amulet.data.AmuletMap;
@@ -45,9 +46,8 @@ import java.util.stream.Collectors;
 public class User extends GamePlayer implements Cooldownable, GuidePlayer {
 
     Map<EquipmentKey, String> equipment = new EnumMap<>(EquipmentKey.class);
-    Map<String, AbstractItem> items = new HashMap<>();
+    Map<String, AbstractItem> items = new LinkedHashMap<>();
     BeeList bees = new BeeList();
-    AmuletMap amulets = new AmuletMap();
     Map<String, Long> cooldownMap = new HashMap<>();
     Set<EnemyMob> mobs = new HashSet<>();
     QuestMap quests = new QuestMap();
@@ -141,10 +141,16 @@ public class User extends GamePlayer implements Cooldownable, GuidePlayer {
                 .collect(Collectors.toMap(AbstractItem::getName, item -> (T) item));
     }
 
-    public EquipableItem getEquipment(EquipmentKey part) {
+    public <T extends AbstractItem> Map<String, T> getItems(Class<T> type) {
+        return getItems(type::isInstance);
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T extends EquipableItem> T getEquipment(EquipmentKey part) {
         var itemName = equipment.get(part);
         if (itemName == null) return null;
-        return (EquipableItem) items.get(itemName);
+        var item = items.get(itemName);
+        return item == null ? null : (T) item;
     }
 
     public EquipableItem setEquipment(EquipmentKey part, EquipableItem item) {
@@ -172,6 +178,14 @@ public class User extends GamePlayer implements Cooldownable, GuidePlayer {
         }
 
         return previousItem;
+    }
+
+    public List<Amulet> getAmulets() {
+        return equipment.values().stream()
+                .map(items::get)
+                .filter(item -> item instanceof Amulet)
+                .map(item -> (Amulet) item)
+                .toList();
     }
 
     @SneakyThrows

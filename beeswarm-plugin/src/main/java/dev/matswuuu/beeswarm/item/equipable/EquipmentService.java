@@ -15,10 +15,10 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class EquipmentService {
 
-    public void equipItem(User gamePlayer, String itemName) {
-        var equipableItem = gamePlayer.<EquipableItem>getItem(itemName);
+    public void equipItem(User gamePlayer, String itemId) {
+        var equipableItem = gamePlayer.<EquipableItem>getItem(itemId);
         if (equipableItem == null) {
-            log.warn("VIOLATION. Player {} equipped item {} that he does not have", gamePlayer.getId(), itemName);
+            log.warn("VIOLATION. Player {} equipped item {} that he does not have", gamePlayer.getId(), itemId);
             return;
         }
 
@@ -27,10 +27,10 @@ public class EquipmentService {
         if (equipableItem.equals(equippedItem)) return;
 
         new StativeEquippedEvent<>(gamePlayer, equipableItem).callEvent();
-        new UserCompleteTaskEvent(gamePlayer, QuestRequirement.EQUIP_ITEM, itemName, 1).callEvent();
+        new UserCompleteTaskEvent(gamePlayer, QuestRequirement.EQUIP_ITEM, itemId, 1).callEvent();
 
         MessageUtil.sendMessage(gamePlayer, Palette.GREEN_LIGHT, "beeswarm.shop.playerquipeditem");
-        log.info("{} equipped {}", gamePlayer.getId(), itemName);
+        log.info("{} equipped {}", gamePlayer.getId(), itemId);
     }
 
 }

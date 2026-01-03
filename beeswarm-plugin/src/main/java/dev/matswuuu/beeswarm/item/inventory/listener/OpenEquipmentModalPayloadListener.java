@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.item.inventory.listener;
 
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.data.item.Timestamped;
 import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
 import dev.matswuuu.beeswarm.payload.item.inventory.OpenEquipmentModalPayload;
 import dev.matswuuu.beeswarm.payload.item.inventory.ResponseEquipmentModalPayload;
@@ -46,12 +47,17 @@ public class OpenEquipmentModalPayloadListener
                 item instanceof EquipableItem equipableItem && equipableItem.getPart() == equipmentKey);
         var sorted = items.values().stream()
                 .sorted(Comparator.comparing(item -> {
+                    if (item instanceof Timestamped timestamped) {
+                        return timestamped.getTimeCreated();
+                    }
+
                     var product = shopService.getUniqueProduct(item.getName());
                     return product == null ? 0 : product.getHoneyPrice();
                 }))
                 .toList();
+        var equipped = gamePlayer.getEquipment().get(equipmentKey);
 
-        var sendPayload = new ResponseEquipmentModalPayload(sorted);
+        var sendPayload = new ResponseEquipmentModalPayload(equipped, sorted);
         messageService.send(player, MessageChannel.RESPONSE_EQUIPMENT_MODAL,
                 sendPayload, JsonMessageSerializer.class);
     }

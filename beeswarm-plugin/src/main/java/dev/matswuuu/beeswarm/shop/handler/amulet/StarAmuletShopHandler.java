@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.shop.handler.amulet;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.amulet.AmuletService;
-import dev.matswuuu.beeswarm.amulet.menu.AmuletStashMenu;
 import dev.matswuuu.beeswarm.description.DescriptionService;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.shop.configuration.zone.StarAmuletShop;
@@ -18,9 +17,8 @@ public class StarAmuletShopHandler extends AmuletShopHandler<StarAmuletShop> {
     public StarAmuletShopHandler(DescriptionService descriptionService,
                                  MessageService messageService,
                                  BeeSwarmGamePlayerService playerService,
-                                 AmuletService amuletService,
-                                 AmuletStashMenu amuletStashMenu) {
-        super(descriptionService, messageService, playerService, amuletService, amuletStashMenu);
+                                 AmuletService amuletService) {
+        super(descriptionService, messageService, playerService, amuletService);
     }
 
     @Override

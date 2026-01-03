@@ -100,15 +100,9 @@ public class Token {
     public void onCollect(EntityPlayer player) {
         if (entity == null) return;
 
-        val animate = BeanInjector.getInstance().get(SettingsServiceImpl.class)
-                .getBoolean(Settings.ENABLE_TOKEN_COLLECT_ANIMATION);
-        if (animate) {
-            val nbt = entity.getCustomNbt();
-            nbt.put("animation", "collect");
-            Enginex.getTimerManager().after(1.5, self -> remove());
-        } else {
-            remove();
-        }
+        val nbt = entity.getCustomNbt();
+        nbt.put("animation", "collect");
+        Enginex.getTimerManager().after(1.5, self -> remove());
     }
 
 }

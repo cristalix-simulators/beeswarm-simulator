@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.item.inventory.listener;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
+import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.inventory.InventoryMenu;
 import dev.matswuuu.beeswarm.item.inventory.InventoryScreenManager;
 import dev.matswuuu.beeswarm.item.inventory.payload.OpenInventoryPayload;
@@ -56,22 +57,7 @@ public class OpenInventoryPayloadListener implements PayloadListener<OpenInvento
             val texture = equipableItem.getTexture();
             val localizedName = equipableItem.getLocalizedName();
             val characteristics = equipableItem.getCharacteristics();
-            val description = equipableItem.getDescription();
-            profileElement.updateSlot(
-                    key, localizedName, characteristics, description, texture);
-        }
-
-        val amulets = payload.getAmulets();
-        for (var i = 0; i < amulets.size(); i++) {
-            val amulet = amulets.get(i);
-            val key = String.valueOf(i);
-            val texture = amulet.getName();
-            val localizedName = amulet.getLocalizedName();
-            val description = I18n.of(I18N.BEESWARM_ELEMENT_TOOLTIP_AMULET_TIME_RECEIVED,
-                    TimeUtil.getMoscowTime(amulet.getReceivedTime()));
-
-            profileElement.updateSlot(
-                    key, localizedName, amulet.getCharacteristics(), description, texture);
+            profileElement.updateSlot(key, localizedName, characteristics, texture);
         }
     }
 

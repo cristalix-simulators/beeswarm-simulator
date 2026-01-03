@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.item;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
+import dev.matswuuu.beeswarm.data.item.amulet.Amulet;
 import dev.matswuuu.beeswarm.data.item.egg.CertainEgg;
 import dev.matswuuu.beeswarm.data.item.egg.Egg;
 import dev.matswuuu.beeswarm.data.item.equipable.ArmorItem;
@@ -46,7 +47,8 @@ import org.springframework.boot.jackson.JsonMixin;
         @JsonSubTypes.Type(value = ArmorItem.class, name = "armor"),
         @JsonSubTypes.Type(value = StatItemModifier.class, name = "stat-modifier"),
         @JsonSubTypes.Type(value = LootboxItem.class, name = "lootbox"),
-        @JsonSubTypes.Type(value = ModifierLootboxItem.class, name = "lootbox-modifier")
+        @JsonSubTypes.Type(value = ModifierLootboxItem.class, name = "lootbox-modifier"),
+        @JsonSubTypes.Type(value = Amulet.class, name = "amulet")
 })
 @JsonMixin(AbstractItem.class)
 public abstract class ItemMixin {

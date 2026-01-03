@@ -8,6 +8,7 @@ import java.util.List;
 @Value
 public class ResponseEquipmentModalPayload {
 
+    String equipped;
     List<EquipableItem> items;
 
 }

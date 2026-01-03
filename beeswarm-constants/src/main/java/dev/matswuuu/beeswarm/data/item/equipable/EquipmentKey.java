@@ -14,7 +14,14 @@ public enum EquipmentKey {
     BELT(304),
     BOOTS(305),
     TOOL(269),
-    SPRINKLER(337);
+    SPRINKLER(337),
+
+    ANT_AMULET(337),
+    SHELL_AMULET(337),
+    MOON_AMULET(337),
+    KING_BEETLE_AMULET(337),
+    VICIOUS_AMULET(337),
+    STAR_AMULET(337);
 
     int id;
 }

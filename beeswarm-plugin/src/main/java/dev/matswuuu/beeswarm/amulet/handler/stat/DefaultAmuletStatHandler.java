@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.amulet.handler.stat;
 
+import com.google.common.collect.Maps;
 import dev.matswuuu.beeswarm.amulet.configuration.AmuletDefinition;
 import dev.matswuuu.beeswarm.user.data.User;
 import org.apache.commons.lang3.RandomUtils;
@@ -47,7 +48,7 @@ public class DefaultAmuletStatHandler implements AmuletStatHandler {
 
     @Override
     public Map<String, Float> generate(User gamePlayer, AmuletDefinition amuletDefinition) {
-        var oldAmulet = gamePlayer.getAmulets().get(amuletDefinition.getType());
+        var oldAmulet = gamePlayer.getEquipment(amuletDefinition.getKey());
         var buffs = amuletDefinition.getBuffs();
         var buffsAmount = amuletDefinition.getBuffsAmount();
         var negativeCount = oldAmulet == null ? 0 : (int) (buffsAmount * 0.35);

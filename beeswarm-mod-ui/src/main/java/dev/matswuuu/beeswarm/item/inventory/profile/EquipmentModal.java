@@ -23,6 +23,7 @@ import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.screen.AbstractGuiScreen;
 import gg.cristalix.enginex.element.screen.type.GuiModal;
 import gg.cristalix.enginex.element.screen.type.GuiScreenResize;
+import gg.cristalix.enginex.element.scrollview.type.VerticalScrollView;
 import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import gg.cristalix.enginex.event.tick.PreRenderEvent;
 import gg.cristalix.enginex.math.Relative;
@@ -37,25 +38,41 @@ import java.util.List;
 public class EquipmentModal extends GuiModal {
 
     VerticalLayout rootElement;
-    GridLayout itemLayout;
+    Text titleText;
+    VerticalScrollView<GridLayout> itemScroll;
+    Text noItemsText;
     Text loadingText;
 
     public EquipmentModal(AbstractGuiScreen screen) {
-        val title = new Text(I18N.BEESWARM_ELEMENT_SCREEN_INVENTORY_EQUIPMENT_MODAL_TITLE);
+        this.titleText = new Text();
         val closeText = new CloseText(this);
         val header = new Container()
-                .setSize(new V3(360, 16))
-                .addChild(title, closeText);
+                .setSize(new V3(64 * 5 + 10 * 4 + 14 + 4, 16))
+                .addChild(titleText, closeText);
 
-        this.itemLayout = new GridLayout(LayoutPriority.HORIZONTAL)
+        this.itemScroll = new VerticalScrollView<>(GridLayout.class)
+                .setSize(new V3(64 * 5 + 10 * 4, 64 * 2 + 10));
+        itemScroll.getLayout()
                 .setColumns(5)
                 .setSpacing(10);
+        itemScroll.getHandle()
+                .setColor(Palette.GREY_62);
+        itemScroll.getBar()
+                .setColor(Palette.GREY_DARK_62);
+        this.noItemsText = new Text(I18N.BEESWARM_ELEMENT_SCREEN_INVENTORY_EQUIPMENT_MODAL_NO_ITEMS)
+                .setScale(1.36)
+                .setOriginAndAlign(Relative.CENTER);
+
+        val scrollWrapper = new Container()
+                .setSize(itemScroll.getSize().add(new V3(14, 0)))
+                .addChild(itemScroll, noItemsText);
+
         this.rootElement = new VerticalLayout()
                 .setInset(14)
                 .setSpacing(14)
                 .setColor(Palette.GRAY_DARK_62)
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(header, itemLayout);
+                .addChild(header, scrollWrapper);
 
         this.loadingText = new Text("\uF03A")
                 .setScale(3)
@@ -73,8 +90,9 @@ public class EquipmentModal extends GuiModal {
         return screen instanceof GuiScreenResize ? ((GuiScreenResize<?>) screen).getScaleModal() : 1;
     }
 
-    public void open(EquipmentKey equipmentKey) {
-        itemLayout.clearChildren();
+    public void open(String title, EquipmentKey equipmentKey) {
+        titleText.setValue(title);
+        itemScroll.clearChildren();
         rootElement.setEnabled(false);
         loadingText.setEnabled(true);
         open();
@@ -83,14 +101,16 @@ public class EquipmentModal extends GuiModal {
         MessageService.get().sendJson(MessageChannel.EQUIPMENT_MODAL_OPEN, payload);
     }
 
-    public void setItems(List<EquipableItem> items) {
-        itemLayout.clearChildren(); // Prevent from double click
+    public void setItems(String equipped, List<EquipableItem> items) {
+        itemScroll.clearChildren(); // Prevent from double click
+        noItemsText.setEnabled(items.isEmpty());
+        itemScroll.setEnabled(!items.isEmpty());
         rootElement.setEnabled(true);
         loadingText.setEnabled(false);
 
         for (val item : items) {
             val itemStack = ItemBuilder.builder(Item.of(item.getItemId()))
-                    .tagInfo("beeswarm", item.getName())
+                    .tagInfo("beeswarm", item.getTexture())
                     .get();
             val itemRender = new ItemRender()
                     .setItem(itemStack)
@@ -98,6 +118,7 @@ public class EquipmentModal extends GuiModal {
                     .setOriginAndAlign(Relative.CENTER);
             val button = new Button()
                     .setButtonColor(ButtonColor.GRAY_62)
+                    .setActiveInstant(!equipped.equals(item.getName()))
                     .setSize(new V3(64, 64))
                     .addChild(itemRender);
 
@@ -115,7 +136,7 @@ public class EquipmentModal extends GuiModal {
                 close();
             });
 
-            itemLayout.addChild(button);
+            itemScroll.addChild(button);
         }
     }
 

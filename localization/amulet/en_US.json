@@ -2,11 +2,12 @@
   "beeswarm": {
     "amulet": {
       "type": {
-        "king_beetle": "Королевский",
-        "ant": "Муравьиный",
-        "moon": "Лунный",
-        "star": "Звездный",
-        "shell": "Ракушковый",
+        "KING_BEETLE_AMULET": "Королевский",
+        "ANT_AMULET": "Муравьиный",
+        "MOON_AMULET": "Лунный",
+        "STAR_AMULET": "Звездный",
+        "SHELL_AMULET": "Ракушковый",
+        "VICIOUS_AMULET": "Злобной пчелы",
         "all": "Все"
       },
       "king-beetle-amulet": {

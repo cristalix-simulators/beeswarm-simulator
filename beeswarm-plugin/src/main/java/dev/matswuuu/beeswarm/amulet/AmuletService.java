@@ -11,6 +11,7 @@ import dev.matswuuu.beeswarm.amulet.handler.stat.AmuletStatHandler;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.event.amulet.AmuletGeneratedEvent;
 import dev.matswuuu.beeswarm.payload.amulet.AmuletEquipPayload;
+import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
@@ -34,6 +35,7 @@ import java.util.*;
 public class AmuletService {
 
     StatService statService;
+    BeeSwarmGamePlayerService playerService;
     MessageService messageService;
     AmuletConfiguration amuletConfiguration;
     List<AmuletHandler> handlers;
@@ -78,35 +80,23 @@ public class AmuletService {
         }
 
         var amulet = new Amulet();
+        amulet.setTimeCreated(System.currentTimeMillis());
         amulet.setOriginalStats(totalBuffs)
-                .setReceivedTime(System.currentTimeMillis())
                 .setLevel(1)
-                .setGroup(amuletDefinition.getType())
-                .setName(amuletDefinition.getName());
+                .setId(amuletDefinition.getName())
+                .setPart(amuletDefinition.getKey())
+                .setName(UUID.randomUUID().toString());
         return amulet;
     }
 
-    public void equipAmulet(User gamePlayer, Amulet amulet, boolean history) {
-        var amuletMap = gamePlayer.getAmulets();
-        var oldAmulet = amuletMap.put(amulet.getGroup(), amulet);
-
+    public void equipAmulet(User gamePlayer, Amulet amulet) {
+        var oldAmulet = gamePlayer.setEquipment(amulet.getPart(),amulet);
         if (oldAmulet != null) {
-            if (history) {
-                amuletMap.addLastAmulet(oldAmulet);
-            }
-
             statService.unequipStative(gamePlayer, oldAmulet);
         }
 
         statService.equipStative(gamePlayer, amulet);
         sendAmulet(gamePlayer, Set.of(amulet));
-    }
-
-    public void removeAmulet(User gamePlayer, String type) {
-        var amulet = gamePlayer.getAmulets().getCurrent().remove(type);
-        if (amulet != null) {
-            statService.unequipStative(gamePlayer, amulet);
-        }
     }
 
     public void sendAmulet(User gamePlayer, Collection<Amulet> amulets) {
@@ -118,16 +108,11 @@ public class AmuletService {
     public void giveAmulet(User gamePlayer, Amulet amulet) {
         new AmuletGeneratedEvent(gamePlayer, amulet).callEvent();
 
-        var amuletMap = gamePlayer.getAmulets();
-        var type = amulet.getGroup();
-        if (amuletMap.containsKey(type)) {
-            amuletMap.getStash().put(type, amulet);
-            MessageUtil.sendMessage(gamePlayer, Palette.GREEN_LIGHT,
-                    I18N.BEESWARM_CHAT_AMULET_STASH_NEW_AMULET, amulet.getLocalizedName());
-        } else {
+        playerService.addItem(gamePlayer, amulet, 1);
+        if (gamePlayer.getEquipment(amulet.getPart()) == null) {
+            equipAmulet(gamePlayer, amulet);
             MessageUtil.sendMessage(gamePlayer, Palette.GREEN_LIGHT,
                     I18N.BEESWARM_AMULET_EQUIP_AMULET, amulet.getLocalizedName());
-            equipAmulet(gamePlayer, amulet, true);
         }
     }
 
@@ -135,14 +120,6 @@ public class AmuletService {
         var amulet = generate(gamePlayer, amulets);
         giveAmulet(gamePlayer, amulet);
         return amulet;
-    }
-
-    public void changeAmulet(User gamePlayer, String amuletType) {
-        var stash = gamePlayer.getAmulets().getStash();
-        var amulet = stash.remove(amuletType);
-        if (amulet != null) {
-            equipAmulet(gamePlayer, amulet, true);
-        }
     }
 
     private Map<String, AmuletDefinition.Buff> getStatsRangeMap(AmuletDefinition definition) {
@@ -156,9 +133,9 @@ public class AmuletService {
     }
 
     public void normalizeAmulets(User gamePlayer) {
-        var amulets = gamePlayer.getAmulets().values();
+        var amulets = gamePlayer.<Amulet>getItems(item -> item instanceof Amulet).values();
         for (var amulet : amulets) {
-            var definition = getAmuletDefinition(amulet.getName());
+            var definition = getAmuletDefinition(amulet.getId());
             var rangeMap = getStatsRangeMap(definition);
             amulet.getOriginalStats().replaceAll((k, v) -> {
                 var buff = rangeMap.get(k);

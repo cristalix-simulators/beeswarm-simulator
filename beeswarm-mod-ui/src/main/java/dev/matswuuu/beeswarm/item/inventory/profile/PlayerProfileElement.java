@@ -118,11 +118,13 @@ public class PlayerProfileElement extends Container {
                 EquipmentKey.SPRINKLER
         );
         for (val key : equipmentKeys) {
-            val itemElement = new ProfileSlotElement(key, equipmentModal);
+            val itemElement = new ProfileSlotElement(
+                    I18N.BEESWARM_ELEMENT_SCREEN_INVENTORY_EQUIPMENT_MODAL_TITLE, key, equipmentModal);
             equipmentLayout.addChild(itemElement);
         }
 
-        val bagSlotElement = new ProfileSlotElement(EquipmentKey.BAG, equipmentModal);
+        val bagSlotElement = new ProfileSlotElement(
+                I18N.BEESWARM_ELEMENT_SCREEN_INVENTORY_EQUIPMENT_MODAL_TITLE, EquipmentKey.BAG, equipmentModal);
         equipmentSlotTutorial = new TutorialHintElement(bagSlotElement)
                 .setText(I18N.BEESWARM_ELEMENT_SCREEN_INVENTORY_HINT_CHANGE_EQUIPMENT)
                 .setTextOriginAndAlign(Relative.RIGHT, Relative.LEFT);
@@ -135,10 +137,17 @@ public class PlayerProfileElement extends Container {
                 .setText(I18N.BEESWARM_ELEMENT_SCREEN_INVENTORY_HINT_VIEW_AMULET)
                 .setTextOriginAndAlign(Relative.TOP, Relative.BOTTOM);
 
-        val amuletKeys = Arrays.asList("0", "1", "2", "3", "4", "5");
+        val amuletKeys = Arrays.asList(
+                EquipmentKey.KING_BEETLE_AMULET,
+                EquipmentKey.VICIOUS_AMULET,
+                EquipmentKey.MOON_AMULET,
+                EquipmentKey.SHELL_AMULET,
+                EquipmentKey.ANT_AMULET,
+                EquipmentKey.STAR_AMULET
+        );
         for (val key : amuletKeys) {
-            val itemElement = new ProfileSlotElement(key);
-            itemElement.registerEvent(ButtonLeftActionEvent.class, event -> CommandUtils.sendCommand("amulet stash"));
+            val itemElement = new ProfileSlotElement(
+                    I18N.BEESWARM_ELEMENT_SCREEN_INVENTORY_EQUIPMENT_MODAL_TITLE2, key, equipmentModal);
             amuletLayout.addChild(itemElement);
         }
 
@@ -171,14 +180,12 @@ public class PlayerProfileElement extends Container {
     public void updateSlot(String key,
                            String localizedName,
                            List<List<String>> characteristics,
-                           String description,
                            String texture) {
         val slotElement = getElementById(key, ProfileSlotElement.class);
         if (slotElement != null) {
             slotElement.setItem(texture)
                     .setLocalizedName(localizedName)
-                    .setCharacteristics(characteristics)
-                    .setDescription(description);
+                    .setCharacteristics(characteristics);
         }
     }
 

@@ -25,7 +25,6 @@ public class InventoryMenu {
         var equipment = gamePlayer.getEquipment().values().stream()
                 .map(itemName -> gamePlayer.getItems().get(itemName))
                 .toList();
-        var amulets = gamePlayer.getAmulets().values();
         var items = gamePlayer.getItems().values().stream()
                 .filter(item -> item instanceof Inventoriable)
                 .toList();
@@ -35,7 +34,6 @@ public class InventoryMenu {
                 .vipUntil(vipUntil)
                 .perks(perks)
                 .equipment(equipment)
-                .amulets(amulets)
                 .items(items)
                 .build();
         messageService.send(player, MessageChannel.INVENTORY_OPEN, payload, JsonMessageSerializer.class);

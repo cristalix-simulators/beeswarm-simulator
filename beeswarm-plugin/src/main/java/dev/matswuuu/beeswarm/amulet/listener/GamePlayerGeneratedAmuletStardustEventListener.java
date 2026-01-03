@@ -24,7 +24,7 @@ public class GamePlayerGeneratedAmuletStardustEventListener {
     @GenericEventHandler
     public void onEvent(AmuletGeneratedEvent event) {
         var gamePlayer = event.getGamePlayer();
-        var amuletName = event.getAmulet().getName();
+        var amuletName = event.getAmulet().getId();
         var amuletDefinition = amuletService.getAmuletDefinition(amuletName);
 
         var range = amuletDefinition.getStardustAmount();

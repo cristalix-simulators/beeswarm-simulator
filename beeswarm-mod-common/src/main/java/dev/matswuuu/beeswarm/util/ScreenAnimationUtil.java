@@ -19,17 +19,12 @@ public class ScreenAnimationUtil {
 
     public final String OPEN_CLOSE_ID = "open-close";
 
-    public boolean isAnimationEnabled() {
-        return BeanInjector.getInstance().get(SettingsService.class)
-                .getBoolean(Settings.ENABLE_OPEN_AND_CLOSE_SCREEN_ANIMATIONS);
-    }
-
     public void openAnimated(AbstractGuiScreen screen, AbstractElement element,
                              AnimationClip clip) {
         if (Animation.hasAnimation(element, OPEN_CLOSE_ID)) return;
 
         open(screen);
-        if (isAnimationEnabled()) Animation.play(clip);
+        Animation.play(clip);
     }
 
     public void closeAnimated(AbstractGuiScreen screen, AbstractElement element,
@@ -39,14 +34,10 @@ public class ScreenAnimationUtil {
         val modal = screen.getTopOpenedModal();
         if (modal != null) modal.close();
 
-        if (isAnimationEnabled()) {
-            Animation.play(clip).onStop(e -> {
-                element.setScale(1).setAlpha(1);
-                close(screen);
-            });
-        } else {
+        Animation.play(clip).onStop(e -> {
+            element.setScale(1).setAlpha(1);
             close(screen);
-        }
+        });
     }
 
     public void open(AbstractGuiScreen guiScreen) {

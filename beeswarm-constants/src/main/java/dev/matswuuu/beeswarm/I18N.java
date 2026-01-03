@@ -983,6 +983,14 @@ public final class I18N {
 
     public static final String BEESWARM_DONATE_MENU_PERK_MODIFIER_SLOT_DESCRIPTION = "beeswarm.donate.menu.perk.modifier-slot.description";
 
+    public static final String BEESWARM_DONATE_MENU_PERK_AMULET_CAPACITY_LOCALIZED_NAME = "beeswarm.donate.menu.perk.amulet-capacity.localized-name";
+
+    public static final String BEESWARM_DONATE_MENU_PERK_AMULET_CAPACITY_DESCRIPTION = "beeswarm.donate.menu.perk.amulet-capacity.description";
+
+    public static final String BEESWARM_DONATE_MENU_PERK_MODIFIER_CAPACITY_LOCALIZED_NAME = "beeswarm.donate.menu.perk.modifier-capacity.localized-name";
+
+    public static final String BEESWARM_DONATE_MENU_PERK_MODIFIER_CAPACITY_DESCRIPTION = "beeswarm.donate.menu.perk.modifier-capacity.description";
+
     public static final String BEESWARM_DONATE_MENU_ITEM_BEAR_BEE_EGG_DESCRIPTION = "beeswarm.donate.menu.item.bear-bee-egg.description";
 
     public static final String BEESWARM_DONATE_MENU_ITEM_LOVE_BEE_EGG_DESCRIPTION = "beeswarm.donate.menu.item.love-bee-egg.description";
@@ -1266,8 +1274,6 @@ public final class I18N {
     public static final String BEESWARM_CHAT_STRUCTURE_BLENDER_NOT_ENOUGH_TICKETS = "beeswarm.chat.structure.blender.not-enough-tickets";
 
     public static final String BEESWARM_CHAT_ITEM_USABLE_MICRO_CONVERTER_LOW_POLLEN = "beeswarm.chat.item.usable.micro-converter.low-pollen";
-
-    public static final String BEESWARM_CHAT_ITEM_REACHED_LIMIT = "beeswarm.chat.item.reached-limit";
 
     public static final String BEESWARM_CHAT_ITEM_CHANGED_MODIFIERS = "beeswarm.chat.item.changed-modifiers";
 
@@ -2141,27 +2147,23 @@ public final class I18N {
 
     public static final String BEESWARM_ITEM_TYPE_TOOL_TITLE = "beeswarm.item.type.tool.title";
 
-    public static final String BEESWARM_ITEM_TYPE_TOOL_DESCRIPTION = "beeswarm.item.type.tool.description";
-
     public static final String BEESWARM_ITEM_TYPE_SPRINKLER_TITLE = "beeswarm.item.type.sprinkler.title";
-
-    public static final String BEESWARM_ITEM_TYPE_SPRINKLER_DESCRIPTION = "beeswarm.item.type.sprinkler.description";
 
     public static final String BEESWARM_ITEM_TYPE_HAT_TITLE = "beeswarm.item.type.hat.title";
 
-    public static final String BEESWARM_ITEM_TYPE_HAT_DESCRIPTION = "beeswarm.item.type.hat.description";
-
     public static final String BEESWARM_ITEM_TYPE_BAG_TITLE = "beeswarm.item.type.bag.title";
-
-    public static final String BEESWARM_ITEM_TYPE_BAG_DESCRIPTION = "beeswarm.item.type.bag.description";
 
     public static final String BEESWARM_ITEM_TYPE_BELT_TITLE = "beeswarm.item.type.belt.title";
 
-    public static final String BEESWARM_ITEM_TYPE_BELT_DESCRIPTION = "beeswarm.item.type.belt.description";
-
     public static final String BEESWARM_ITEM_TYPE_BOOTS_TITLE = "beeswarm.item.type.boots.title";
 
-    public static final String BEESWARM_ITEM_TYPE_BOOTS_DESCRIPTION = "beeswarm.item.type.boots.description";
+    public static final String BEESWARM_ITEM_TYPE__TITLE = "beeswarm.item.type..title";
+
+    public static final String BEESWARM_ITEM_LIMIT_REACHED = "beeswarm.item.limit.reached";
+
+    public static final String BEESWARM_ITEM_LIMIT_AMULET = "beeswarm.item.limit.amulet";
+
+    public static final String BEESWARM_ITEM_LIMIT_STAT_MODIFIER = "beeswarm.item.limit.stat-modifier";
 
     public static final String BEESWARM_ITEM_BOOST_ITEM_PARALLEL_USAGE = "beeswarm.item.boost-item.parallel-usage";
 
@@ -2741,6 +2743,10 @@ public final class I18N {
 
     public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_EQUIPMENT_MODAL_TITLE = "beeswarm.element.screen.inventory.equipment-modal.title";
 
+    public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_EQUIPMENT_MODAL_TITLE2 = "beeswarm.element.screen.inventory.equipment-modal.title2";
+
+    public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_EQUIPMENT_MODAL_NO_ITEMS = "beeswarm.element.screen.inventory.equipment-modal.no-items";
+
     public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_EQUIPMENT_MODAL_EQUIP_ITEM = "beeswarm.element.screen.inventory.equipment-modal.equip-item";
 
     public static final String BEESWARM_ELEMENT_SCREEN_INVENTORY_HINT_CONTROL = "beeswarm.element.screen.inventory.hint.control";
@@ -3055,15 +3061,17 @@ public final class I18N {
 
     public static final String BEESWARM_COMMAND_OPEN_QUEST_SCREEN_DESCRIPTION = "beeswarm.command.open-quest-screen.description";
 
-    public static final String BEESWARM_AMULET_TYPE_KING_BEETLE = "beeswarm.amulet.type.king_beetle";
+    public static final String BEESWARM_AMULET_TYPE_KING_BEETLE_AMULET = "beeswarm.amulet.type.KING_BEETLE_AMULET";
 
-    public static final String BEESWARM_AMULET_TYPE_ANT = "beeswarm.amulet.type.ant";
+    public static final String BEESWARM_AMULET_TYPE_ANT_AMULET = "beeswarm.amulet.type.ANT_AMULET";
 
-    public static final String BEESWARM_AMULET_TYPE_MOON = "beeswarm.amulet.type.moon";
+    public static final String BEESWARM_AMULET_TYPE_MOON_AMULET = "beeswarm.amulet.type.MOON_AMULET";
 
-    public static final String BEESWARM_AMULET_TYPE_STAR = "beeswarm.amulet.type.star";
+    public static final String BEESWARM_AMULET_TYPE_STAR_AMULET = "beeswarm.amulet.type.STAR_AMULET";
 
-    public static final String BEESWARM_AMULET_TYPE_SHELL = "beeswarm.amulet.type.shell";
+    public static final String BEESWARM_AMULET_TYPE_SHELL_AMULET = "beeswarm.amulet.type.SHELL_AMULET";
+
+    public static final String BEESWARM_AMULET_TYPE_VICIOUS_AMULET = "beeswarm.amulet.type.VICIOUS_AMULET";
 
     public static final String BEESWARM_AMULET_TYPE_ALL = "beeswarm.amulet.type.all";
 

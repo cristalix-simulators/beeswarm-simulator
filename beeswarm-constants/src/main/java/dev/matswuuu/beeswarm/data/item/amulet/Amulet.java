@@ -3,7 +3,9 @@ package dev.matswuuu.beeswarm.data.item.amulet;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
+import dev.matswuuu.beeswarm.data.item.Timestamped;
 import dev.matswuuu.beeswarm.data.item.equipable.Equipable;
+import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.data.stat.Stative;
 import dev.matswuuu.beeswarm.data.Describable;
@@ -24,14 +26,14 @@ import java.util.stream.Collectors;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class Amulet extends AbstractItem implements Equipable, Stative {
+public class Amulet extends EquipableItem implements Timestamped {
 
     public static final float STAT_MULTIPLIER = 1.02F;
 
-    String group;
+    String id;
     Map<String, Stat> originalStats;
-    long receivedTime;
     int level = 1;
+    long timeCreated = System.currentTimeMillis();
 
     @Override
     public int getItemId() {
@@ -48,14 +50,8 @@ public class Amulet extends AbstractItem implements Equipable, Stative {
 
     @Override
     public String getLocalizedName() {
-        val formatted = String.format(I18NPattern.AMULET_LEVEL_LOCALIZED_NAME, name);
+        val formatted = String.format(I18NPattern.AMULET_LEVEL_LOCALIZED_NAME, id);
         return I18n.of(formatted, level);
-    }
-
-    @Override
-    public String getDescription() {
-        return I18n.of(I18N.BEESWARM_ELEMENT_TOOLTIP_AMULET_TIME_RECEIVED,
-                TimeUtil.getMoscowTime(getReceivedTime()));
     }
 
     @Override
@@ -64,6 +60,26 @@ public class Amulet extends AbstractItem implements Equipable, Stative {
                 .map(Stat::getI18n)
                 .collect(Collectors.toList());
         return Collections.singletonList(characteristics);
+    }
+
+    @Override
+    public long getAmount() {
+        return 1;
+    }
+
+    @Override
+    public String getTexture() {
+        return id;
+    }
+
+    @Override
+    public long getTimeCreated() {
+        return timeCreated;
+    }
+
+    @Override
+    public void setTimeCreated(long timeCreated) {
+        this.timeCreated = timeCreated;
     }
 
 }

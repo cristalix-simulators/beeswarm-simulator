@@ -71,7 +71,7 @@ public class UpgradeAmuletMenu extends AnimatedGuiScreen<AbstractElement<?>> {
                     .setTooltip(tooltipData);
 
             button.registerEvent(ButtonLeftActionEvent.class, event -> {
-                val payload = new UpgradeSwitchPayload(amulet.getGroup());
+                val payload = new UpgradeSwitchPayload(amulet.getPart());
                 MessageService.get().sendJson(MessageChannel.AMULET_UPGRADE_SCREEN_SWITCH, payload);
             });
             amuletsLayout.addChild(button);
@@ -135,7 +135,7 @@ public class UpgradeAmuletMenu extends AnimatedGuiScreen<AbstractElement<?>> {
         }
 
         upgradeButton.registerEvent(ButtonLeftActionEvent.class, event -> {
-            val payload = new UpgradeAmuletPayload(amulet.getGroup());
+            val payload = new UpgradeAmuletPayload(amulet.getPart());
             MessageService.get().sendJson(MessageChannel.AMULET_UPGRADE, payload);
         });
 

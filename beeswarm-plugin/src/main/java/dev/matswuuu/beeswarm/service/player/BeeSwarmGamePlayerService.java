@@ -2,6 +2,8 @@ package dev.matswuuu.beeswarm.service.player;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.data.Currency;
+import dev.matswuuu.beeswarm.data.item.UndefinedItem;
+import dev.matswuuu.beeswarm.data.item.amulet.Amulet;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.ItemService;
@@ -73,11 +75,17 @@ public class BeeSwarmGamePlayerService {
         var items = gamePlayer.getItems();
 
         var itemClass = item.getClass();
-        var limit = itemService.getLimit(itemClass);
+        var limit = itemService.getLimit(gamePlayer, itemClass);
         if (limit < Long.MAX_VALUE) {
             var total = getItemAmount(gamePlayer, itemClass);
             if (total + amount > limit) {
-                MessageUtil.sendMessage(gamePlayer, I18N.BEESWARM_CHAT_ITEM_REACHED_LIMIT, item.getLocalizedName(), limit);
+                var type = AbstractItem.getType(itemClass);
+                var group = switch (type) {
+                    case "amulet" -> I18N.BEESWARM_ITEM_LIMIT_AMULET;
+                    case "stat-modifier" -> I18N.BEESWARM_ITEM_LIMIT_STAT_MODIFIER;
+                    default -> throw new IllegalStateException("Unknown item type: " + type);
+                };
+                MessageUtil.sendMessage(gamePlayer, I18N.BEESWARM_ITEM_LIMIT_REACHED, group, limit);
                 return item;
             }
         }

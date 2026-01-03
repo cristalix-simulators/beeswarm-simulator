@@ -2,7 +2,7 @@ beeswarm:
   amulet:
     amulets:
       - name: king-beetle-amulet
-        type: KING_BEETLE
+        key: KING_BEETLE_AMULET
         buffsAmount: 2
         stardustAmount:
           min: 9

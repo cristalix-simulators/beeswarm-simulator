@@ -6,3 +6,5 @@ beeswarm:
       - name: "fast-mob-respawn-perk"
       - name: "speed-walk"
       - name: "auto-quest"
+      - name: "amulet-storage"
+      - name: "modifier-storage"

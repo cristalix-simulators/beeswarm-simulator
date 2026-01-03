@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.payload.amulet.upgrade;
 
+import dev.matswuuu.beeswarm.data.item.equipable.EquipmentKey;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -10,6 +11,6 @@ import lombok.experimental.FieldDefaults;
 @RequiredArgsConstructor
 public class UpgradeAmuletPayload {
 
-    String amuletType;
+    EquipmentKey key;
 
 }

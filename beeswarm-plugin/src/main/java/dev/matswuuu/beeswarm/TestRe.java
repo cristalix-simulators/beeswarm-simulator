@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm;
 
-import dev.matswuuu.beeswarm.command.SocialLinkCommand;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -21,20 +20,7 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 public class TestRe {
 
-    SocialLinkCommand linkCommand;
     Environment environment;
-
-    @GenericEventHandler
-    public void msg(PlayerJoinEvent event) {
-        linkCommand.execute(event.getPlayer(), null);
-    }
-
-    @Scheduled(fixedRate = 5, timeUnit = TimeUnit.MINUTES)
-    public void b() {
-        for (var p : Bukkit.getOnlinePlayers()) {
-            linkCommand.execute(p, null);
-        }
-    }
 
     @GenericEventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {

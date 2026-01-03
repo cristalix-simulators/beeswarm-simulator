@@ -39,7 +39,6 @@ public class AmuletUpgradeMenu {
         var nextLevel = amulet.getLevel();
         var list = amuletDefinition.getUpgradeItems();
         var baseItems = nextLevel >= list.size() ? list.getLast() : list.get(nextLevel);
-        // TODO: Remove later
         if (nextLevel >= 250) {
             return new HashMap<>();
         }
@@ -52,25 +51,23 @@ public class AmuletUpgradeMenu {
     }
 
     public void open(User gamePlayer) {
-        var amuletMap = gamePlayer.getAmulets();
-        if (amuletMap.isEmpty()) {
+        var amulets = gamePlayer.getAmulets();
+        if (amulets.isEmpty()) {
             var dialog = Dialog.builder()
                     .focused(false)
                     .addDialogLine(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_3_TEXT)
                     .build();
             wada.getDialogManager().show(dialog, gamePlayer.getPlayer());
-            return;
+        } else {
+            update(gamePlayer, amulets.getFirst());
         }
-
-        var first = amuletMap.getCurrent().firstEntry();
-        update(gamePlayer, first.getValue());
     }
 
     public void update(User gamePlayer, Amulet amulet) {
         var amuletDefinition = amuletService.getAmuletDefinition(amulet.getName());
         var upgradeItems = getUpgradeItems(amuletDefinition, amulet);
 
-        var amulets = gamePlayer.getAmulets().values();
+        var amulets = gamePlayer.getAmulets();
         var items = gamePlayer.getItems();
 
         var payload = new OpenUpgradeAmuletMenuPayload(
@@ -102,10 +99,11 @@ public class AmuletUpgradeMenu {
         playerService.addItems(gamePlayer, upgradeItems, -1);
 
         var newAmulet = new Amulet();
+        newAmulet.setTimeCreated(amulet.getTimeCreated());
         newAmulet.setOriginalStats(new HashMap<>(amulet.getOriginalStats()))
-                .setReceivedTime(amulet.getReceivedTime())
                 .setLevel(amuletLevel + 1)
-                .setGroup(amulet.getGroup())
+                .setId(amulet.getId())
+                .setPart(amulet.getPart())
                 .setName(amulet.getName());
 
         MessageUtil.sendMessage(
@@ -115,7 +113,7 @@ public class AmuletUpgradeMenu {
                 I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(amuletName),
                 amuletLevel + 1
         );
-        amuletService.equipAmulet(gamePlayer, newAmulet, false);
+        amuletService.equipAmulet(gamePlayer, newAmulet);
 
         return newAmulet;
     }

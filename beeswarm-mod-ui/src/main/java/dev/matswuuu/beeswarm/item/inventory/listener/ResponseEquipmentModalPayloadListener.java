@@ -31,8 +31,9 @@ public class ResponseEquipmentModalPayloadListener
     @Override
     public void onMessageReceived(ResponseEquipmentModalPayload payload) {
         val inventoryMenu = screenManager.getInventoryMenu();
+        val equipped = payload.getEquipped();
         val items = payload.getItems();
-        inventoryMenu.getEquipmentModal().setItems(items);
+        inventoryMenu.getEquipmentModal().setItems(equipped, items);
     }
 
 }

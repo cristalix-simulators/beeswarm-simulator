@@ -2,7 +2,7 @@ beeswarm:
   amulet:
     amulets:
       - name: "bronze-star-amulet"
-        type: "STAR"
+        key: STAR_AMULET
         buffsAmount: 2
         stardustAmount:
           min: 1
@@ -40,7 +40,7 @@ beeswarm:
           - stardust: 5
 
       - name: "silver-star-amulet"
-        type: "STAR"
+        key: STAR_AMULET
         buffsAmount: 3
         stardustAmount:
           min: 1
@@ -80,7 +80,7 @@ beeswarm:
 
 
       - name: "gold-star-amulet"
-        type: "STAR"
+        key: STAR_AMULET
         buffsAmount: 4
         stardustAmount:
           min: 1
@@ -119,7 +119,7 @@ beeswarm:
             royal-jelly: 2
 
       - name: "diamond-star-amulet"
-        type: "STAR"
+        key: STAR_AMULET
         buffsAmount: 5
         stardustAmount:
           min: 1
@@ -158,7 +158,7 @@ beeswarm:
             royal-jelly: 3
 
       - name: "emerald-star-amulet"
-        type: "STAR"
+        key: STAR_AMULET
         buffsAmount: 6
         stardustAmount:
           min: 2

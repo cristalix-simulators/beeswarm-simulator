@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.amulet.listener.upgrade;
 
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.amulet.menu.AmuletUpgradeMenu;
+import dev.matswuuu.beeswarm.data.item.amulet.Amulet;
 import dev.matswuuu.beeswarm.payload.amulet.upgrade.UpgradeSwitchPayload;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.message.PayloadListener;
@@ -33,8 +34,8 @@ public class UpgradeSwitchAmuletPayloadListener implements PayloadListener<Upgra
     @Override
     public void onMessage(Player player, UpgradeSwitchPayload payload) {
         var gamePlayer = GamePlayerUtil.getGamePlayer(player);
-        var amuletType = payload.getAmuletType();
-        var amulet = gamePlayer.getAmulets().get(amuletType);
+        var amuletType = payload.getKey();
+        var amulet = gamePlayer.<Amulet>getEquipment(amuletType);
         amuletUpgradeMenu.update(gamePlayer, amulet);
     }
 

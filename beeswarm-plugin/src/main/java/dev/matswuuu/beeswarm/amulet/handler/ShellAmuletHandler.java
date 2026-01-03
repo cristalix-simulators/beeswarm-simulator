@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.amulet.handler;
 
 import dev.matswuuu.beeswarm.amulet.configuration.AmuletDefinition;
+import dev.matswuuu.beeswarm.data.item.equipable.EquipmentKey;
 import dev.matswuuu.beeswarm.user.data.User;
 import org.apache.commons.lang3.RandomUtils;
 import org.springframework.stereotype.Component;
@@ -17,7 +18,7 @@ public class ShellAmuletHandler implements AmuletHandler {
     @Override
     public boolean match(Map<AmuletDefinition, Double> amulets) {
         return amulets.keySet().stream()
-                .allMatch(amuletDefinition -> amuletDefinition.getType().equals("SHELL"));
+                .allMatch(amuletDefinition -> amuletDefinition.getKey() == EquipmentKey.SHELL_AMULET);
     }
 
     @Override
@@ -31,7 +32,7 @@ public class ShellAmuletHandler implements AmuletHandler {
             tree.put(e.getValue(), definition);
         }
 
-        var amulet = gamePlayer.getAmulets().get("SHELL");
+        var amulet = gamePlayer.getEquipment(EquipmentKey.SHELL_AMULET);
         double maxProbability;
         if (amulet == null) {
             maxProbability = 1;

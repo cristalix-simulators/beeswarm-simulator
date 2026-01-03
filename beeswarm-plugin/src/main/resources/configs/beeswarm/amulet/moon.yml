@@ -1,7 +1,7 @@
 beeswarm:
   amulet:
     amulets:
-      - type: "MOON"
+      - key: "MOON_AMULET"
         name: "moon-amulet"
         stardustAmount:
           min: 5

@@ -59,7 +59,6 @@ public class InventoryItemElement<T extends AbstractItem & Inventoriable> extend
         ImageUtil.setTexture(image, item.getTexture());
 
         setId(item.getName());
-        setActive(false);
         setButtonColor(ButtonColor.GREY_62);
         setOriginAndAlign(Relative.TOP);
         setSize(new V3(110, 118));
@@ -92,11 +91,11 @@ public class InventoryItemElement<T extends AbstractItem & Inventoriable> extend
     }
 
     private void registerEvents() {
-        registerEvent(HoverEvent.class, event -> {
-            Animation.stop(genericThis, "interactive");
-            if (isHover) smoothChangeColor(buttonColor.getHoverColor(), 0.15);
-            else smoothChangeColor(buttonColor.getDefaultColor(), 0.15);
-        });
+//        registerEvent(HoverEvent.class, event -> {
+//            Animation.stop(genericThis, "interactive");
+//            if (isHover) smoothChangeColor(buttonColor.getHoverColor(), 0.15);
+//            else smoothChangeColor(buttonColor.getDefaultColor(), 0.15);
+//        });
         registerEvent(PreRenderEvent.class, event -> {
             if (isHover) {
                 ItemTooltip.update(item);

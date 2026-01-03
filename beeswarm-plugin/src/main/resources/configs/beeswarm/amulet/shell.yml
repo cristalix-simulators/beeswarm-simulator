@@ -2,7 +2,7 @@ beeswarm:
   amulet:
     amulets:
       - name: bronze-shell-amulet
-        type: SHELL
+        key: SHELL_AMULET
         buffsAmount: 2
         stardustAmount:
           min: 10
@@ -33,7 +33,7 @@ beeswarm:
           - stardust: 5
 
       - name: silver-shell-amulet
-        type: SHELL
+        key: SHELL_AMULET
         buffsAmount: 2
         stardustAmount:
           min: 20
@@ -65,7 +65,7 @@ beeswarm:
             gumdrops: 1
 
       - name: gold-shell-amulet
-        type: SHELL
+        key: SHELL_AMULET
         buffsAmount: 3
         stardustAmount:
           min: 30
@@ -97,7 +97,7 @@ beeswarm:
             royal-jelly: 1
 
       - name: diamond-shell-amulet
-        type: SHELL
+        key: SHELL_AMULET
         buffsAmount: 3
         stardustAmount:
           min: 38
@@ -140,7 +140,7 @@ beeswarm:
 
 
       - name: emerald-shell-amulet
-        type: SHELL
+        key: SHELL_AMULET
         buffsAmount: 4
         stardustAmount:
           min: 48

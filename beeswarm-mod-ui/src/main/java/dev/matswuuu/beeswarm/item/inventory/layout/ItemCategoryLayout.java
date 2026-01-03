@@ -32,7 +32,7 @@ public class ItemCategoryLayout extends HorizontalLayout {
     boolean shown;
 
     public ItemCategoryLayout() {
-        setSpacing(14);
+        setSpacing(10);
         setOriginAndAlign(Relative.BOTTOM_LEFT);
     }
 

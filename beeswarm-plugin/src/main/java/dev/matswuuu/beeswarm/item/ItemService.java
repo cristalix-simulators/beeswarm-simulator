@@ -83,9 +83,17 @@ public class ItemService implements JsonManager {
         return itemsJson.keySet();
     }
 
-    public long getLimit(Class<? extends AbstractItem> itemClass) {
+    public long getLimit(User gamePlayer, Class<? extends AbstractItem> itemClass) {
         var type = AbstractItem.getType(itemClass);
-        return itemConfiguration.getLimit().getOrDefault(type, Long.MAX_VALUE);
+        var amount = itemConfiguration.getLimit().getOrDefault(type, Long.MAX_VALUE);
+
+        long donateAmount = switch (type) {
+            case "amulet" -> gamePlayer.getPurchasedDonateItems().contains("amulet-storage") ? 50 : 0;
+            case "stat-modifier" -> gamePlayer.getPurchasedDonateItems().contains("modifier-storage") ? 300 : 0;
+            default -> 0;
+        };
+
+        return amount + donateAmount;
     }
 
 }

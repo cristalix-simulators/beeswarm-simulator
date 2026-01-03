@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.OutlineButton;
 import dev.matswuuu.beeswarm.data.item.amulet.AmuletDefinitionData;
+import dev.matswuuu.beeswarm.data.item.equipable.EquipmentKey;
 import dev.matswuuu.beeswarm.glossary.page.AbstractGlossaryPage;
 import dev.matswuuu.beeswarm.glossary.page.CharacteristicLayout;
 import dev.matswuuu.beeswarm.payload.glossary.GlossaryAmuletPageLoadPayload;
@@ -78,7 +79,7 @@ public class AmuletGlossaryPage extends AbstractGlossaryPage {
             selectedType = types.get(event.getIndex());
             for (val child : amuletScroll.getChildren()) {
                 val amuletDefinition = amuletMap.get(child.getId());
-                child.setEnabled(selectedType.equals(ALL) || amuletDefinition.getType().equals(selectedType));
+                child.setEnabled(selectedType.equals(ALL) || amuletDefinition.getKey().name().equals(selectedType));
             }
             setFirst();
         });
@@ -125,7 +126,7 @@ public class AmuletGlossaryPage extends AbstractGlossaryPage {
 
     private void setFirst() {
         amuletMap.values().stream()
-                .filter(v -> selectedType.equals(ALL) || v.getType().equals(selectedType))
+                .filter(v -> selectedType.equals(ALL) || v.getKey().name().equals(selectedType))
                 .findFirst()
                 .map(AmuletDefinitionData::getName)
                 .ifPresent(this::select);
@@ -147,7 +148,7 @@ public class AmuletGlossaryPage extends AbstractGlossaryPage {
                     .addChild(itemRender);
             button.registerEvent(ButtonLeftActionEvent.class, event -> select(amuletDefinition));
 
-            val amuletType = amuletDefinition.getType();
+            val amuletType = amuletDefinition.getKey().name();
             if (!types.contains(amuletType)) types.add(amuletType);
 
             amuletScroll.addChild(button);

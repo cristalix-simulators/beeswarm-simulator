@@ -16,18 +16,14 @@ public class Settings {
     public final Map<Class<? extends JsonElement>, Integer> TYPES = new HashMap<>();
 
     public final String HIDE_PLAYERS = "hide-players";
-    public final String HIDE_AMULETS = "hide-amulets";
     public final String HIDE_BEES = "hide-bees";
     public final String SHOW_FULL_NUMBERS = "show-full-numbers";
     public final String MERGE_CHATS = "merge-chats";
-    public final String HIDE_ADVICES = "hide-advices";
 
     public final String ENABLE_CURSOR_MESSAGE = "enable-cursor-message";
     public final String ENABLE_REWARD_SCREEN = "enable-reward-screen";
     public final String ENABLE_POLLEN_TEXT = "enable-pollen-text";
     public final String ENABLE_MOB_DAMAGE_TEXT = "enable-mob-damage-text";
-    public final String ENABLE_TOKEN_COLLECT_ANIMATION = "enable-token-collect-animation";
-    public final String ENABLE_OPEN_AND_CLOSE_SCREEN_ANIMATIONS = "enable-open-and-close-screen-animations";
 
     public final String GUMDROPS_PARTICLES = "gumdrops-particles";
     public final String SPRINKLER_PARTICLES = "sprinkler-particles";

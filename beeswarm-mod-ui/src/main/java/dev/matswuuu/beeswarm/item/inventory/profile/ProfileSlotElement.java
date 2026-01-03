@@ -28,40 +28,26 @@ public class ProfileSlotElement extends Button {
 
     String localizedName = "";
     List<List<String>> characteristics = Collections.emptyList();
-    String description = "";
 
-    public ProfileSlotElement() {
+    public ProfileSlotElement(String title,
+                              EquipmentKey equipmentKey,
+                              EquipmentModal equipmentModal) {
         this.itemImage = new Image()
                 .setSize(new V3(42, 42))
                 .setOriginAndAlign(Relative.CENTER);
 
+        setId(equipmentKey.name());
         setButtonColor(ButtonColor.GREY_62);
         setSize(new V3(56, 56));
         addChild(itemImage);
-    }
 
-    public ProfileSlotElement(String id) {
-        this();
-
-        setId(id);
-        registerEvent(PreRenderEvent.class, event -> {
-            if (isHover) {
-                ItemTooltip._update(localizedName, characteristics, description);
-            }
-        });
-    }
-
-    public ProfileSlotElement(EquipmentKey equipmentKey, EquipmentModal equipmentModal) {
-        this();
-
-        setId(equipmentKey.name());
         registerEvent(PreRenderEvent.class, event -> {
             if (isHover) {
                 ItemTooltip._update(localizedName, characteristics,
                         I18N.BEESWARM_ELEMENT_SCREEN_INVENTORY_CHANGE_EQUIPMENT);
             }
         });
-        registerEvent(ButtonLeftActionEvent.class, event -> equipmentModal.open(equipmentKey));
+        registerEvent(ButtonLeftActionEvent.class, event -> equipmentModal.open(title, equipmentKey));
     }
 
     public ProfileSlotElement setItem(String texture) {

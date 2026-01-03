@@ -7,8 +7,6 @@ item:
         - type: inventory
           name: "ant-pass"
         - type: inventory
-          name: "translator"
-        - type: inventory
           name: "slime"
         - type: inventory
           name: "star-essence"

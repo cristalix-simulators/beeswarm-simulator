@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.amulet.configuration;
 
+import dev.matswuuu.beeswarm.data.item.equipable.EquipmentKey;
 import dev.matswuuu.beeswarm.util.range.IntRange;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AccessLevel;
@@ -19,7 +20,7 @@ import java.util.Map;
 public class AmuletDefinition {
 
     @NotBlank
-    String type;
+    EquipmentKey key;
     @NotBlank
     String name;
     List<Buff> buffs;

@@ -41,6 +41,7 @@ public class ItemAdminAddAllCommand {
                         long amount) {
         var limitedItems = target.getLimitedItemsPurchased();
         for (var itemName : itemService.getItemNames()) {
+            if (itemName.contains("amulet")) continue;
             var a = amount == 0 ? RandomUtils.nextInt(1, 100) : amount;
             playerService.addItem(target, itemName, a);
             limitedItems.merge(itemName, 1L, Long::sum);

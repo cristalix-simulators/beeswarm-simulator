@@ -1,11 +1,13 @@
 package dev.matswuuu.beeswarm.amulet.handler.stat;
 
+import dev.matswuuu.beeswarm.data.item.equipable.EquipmentKey;
 import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.amulet.configuration.AmuletDefinition;
 import dev.matswuuu.beeswarm.user.data.User;
 import org.apache.commons.lang3.RandomUtils;
 import org.springframework.stereotype.Component;
 
+import java.util.HashMap;
 import java.util.Map;
 
 @Component
@@ -17,10 +19,9 @@ public class MoonAmuletStatHandler implements AmuletStatHandler {
 
     @Override
     public Map<String, Float> generate(User gamePlayer, AmuletDefinition amuletDefinition) {
-        var amuletType = amuletDefinition.getType();
-        if (!amuletType.equalsIgnoreCase("MOON")) return Map.of();
+        if (amuletDefinition.getKey() != EquipmentKey.MOON_AMULET) return Map.of();
 
-        var amulet = gamePlayer.getAmulets().get(amuletType);
+        var amulet = gamePlayer.getEquipment(EquipmentKey.MOON_AMULET);
         if (amulet == null) return Map.of();
 
         var stat = amulet.getStats().get(StatName.CAPACITY);

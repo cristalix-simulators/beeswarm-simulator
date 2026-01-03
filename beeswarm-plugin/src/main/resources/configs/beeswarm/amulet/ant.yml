@@ -2,7 +2,7 @@ beeswarm:
   amulet:
     amulets:
       - name: bronze-ant-amulet
-        type: ANT
+        key: ANT_AMULET
         stardustAmount:
           min: 2
           max: 3
@@ -24,7 +24,7 @@ beeswarm:
           - stardust: 5
 
       - name: silver-ant-amulet
-        type: ANT
+        key: ANT_AMULET
         stardustAmount:
           min: 2
           max: 4
@@ -56,7 +56,7 @@ beeswarm:
             stinger: 1
 
       - name: gold-ant-amulet
-        type: ANT
+        key: ANT_AMULET
         stardustAmount:
           min: 3
           max: 5
@@ -88,7 +88,7 @@ beeswarm:
             royal-jelly: 2
 
       - name: diamond-ant-amulet
-        type: ANT
+        key: ANT_AMULET
         stardustAmount:
           min: 4
           max: 6
@@ -124,7 +124,7 @@ beeswarm:
 
 
       - name: emerald-ant-amulet
-        type: ANT
+        key: ANT_AMULET
         stardustAmount:
           min: 5
           max: 7

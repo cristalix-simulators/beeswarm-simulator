@@ -36,8 +36,8 @@ public class ChangeEquipmentPayloadListener
     @Override
     public void onMessage(Player player, ChangeEquipmentPayload payload) {
         var gamePlayer = GamePlayerUtil.getGamePlayer(player);
-        var itemName = payload.getItemName();
-        equipmentService.equipItem(gamePlayer, itemName);
+        var itemId = payload.getItemId();
+        equipmentService.equipItem(gamePlayer, itemId);
         inventoryMenu.open(gamePlayer);
     }
 
