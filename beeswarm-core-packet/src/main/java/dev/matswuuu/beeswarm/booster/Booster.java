@@ -11,17 +11,13 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 
-@Jacksonized
-@SuperBuilder
-@ToString
-@Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@Data
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class Booster {
 
     String name;
     Type type;
     UUID buyer;
-    @Builder.Default
     Set<UUID> thxPlayers = new HashSet<>();
     String buff;
     float value;

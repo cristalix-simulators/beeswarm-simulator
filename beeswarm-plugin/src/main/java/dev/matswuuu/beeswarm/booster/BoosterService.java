@@ -4,14 +4,14 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.bee.BeeService;
 import dev.matswuuu.beeswarm.bee.data.Bee;
-import dev.matswuuu.beeswarm.booster.event.BoosterStopEvent;
-import dev.matswuuu.beeswarm.booster.event.PlayerBuyBoosterEvent;
-import dev.matswuuu.beeswarm.booster.event.PlayerThxBoosterEvent;
+import dev.matswuuu.beeswarm.booster.event.*;
 import dev.matswuuu.beeswarm.booster.handler.BoosterHandler;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.util.Topics;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.SoundUtil;
+import dev.matswuuu.sprukkit.game.player.GamePlayer;
 import dev.matswuuu.sprukkit.util.NumberFormatter;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.color.palette.Palette;
@@ -23,12 +23,13 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.apache.kafka.clients.producer.ProducerRecord;
+import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
-import org.springframework.kafka.requestreply.ReplyingKafkaTemplate;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.i18n.I18n;
+import ru.cristalix.core.network.Capability;
+import ru.cristalix.core.network.ISocketClient;
 import ru.cristalix.core.tab.ITabService;
 
 import java.util.*;
@@ -39,12 +40,14 @@ import java.util.concurrent.CompletableFuture;
 @RequiredArgsConstructor
 public class BoosterService {
 
+    public static final String NAMESPACE = System.getenv("SPRUKKIT_SOCKET_NAMESPACE");
+
     @Getter
     Map<String, Booster> runningBoosters = new HashMap<>();
     Map<String, gg.cristalix.wada.component.booster.data.Booster> wadaBoosters = new HashMap<>();
     BeeService beeService;
     ITabService tabService;
-    ReplyingKafkaTemplate<String, Object, Object> kafkaTemplate;
+    ISocketClient socketClient;
     Set<BoosterHandler> boosterHandlers;
 
     private static void reply(User gamePlayer, Booster booster, String key) {
@@ -64,6 +67,59 @@ public class BoosterService {
 
     @PostConstruct
     public void init() {
+        socketClient.registerCapabilities(
+                Capability.builder()
+                        .className(BoosterStartPayload.class.getName())
+                        .notification(true)
+                        .namespace(NAMESPACE)
+                        .build(),
+                Capability.builder()
+                        .className(BoosterEndPayload.class.getName())
+                        .notification(true)
+                        .namespace(NAMESPACE)
+                        .build(),
+                Capability.builder()
+                        .className(BoosterExtendPayload.class.getName())
+                        .notification(true)
+                        .namespace(NAMESPACE)
+                        .build(),
+                Capability.builder()
+                        .className(PlayerRewardForBoosterThxPayload.class.getName())
+                        .notification(true)
+                        .namespace(NAMESPACE)
+                        .build()
+        );
+
+        socketClient.addListener(BoosterStartPayload.class, (_, payload) -> {
+            startBooster(payload.getBooster());
+        });
+
+        socketClient.addListener(BoosterEndPayload.class, (_, payload) -> {
+            removeBooster(payload.getBooster());
+        });
+
+        socketClient.addListener(BoosterExtendPayload.class, (_, payload) -> {
+            extendBooster(payload.getBooster());
+        });
+
+        socketClient.addListener(PlayerRewardForBoosterThxPayload.class, (_, payload) -> {
+            User gamePlayer = GamePlayerUtil.getGamePlayer(payload.getTarget());
+
+            for (Booster booster : payload.getBoosters()) {
+                updateBooster(booster);
+
+                if (gamePlayer != null) {
+                    thx(gamePlayer, booster.getBuyer());
+                }
+
+                User buyer = GamePlayerUtil.getGamePlayer(booster.getBuyer());
+                if (buyer != null) {
+                    thxBuyer(buyer, payload.getTarget());
+                }
+            }
+        });
+
+
         var settings = BoosterSettings.builder()
                 .maxVisible(5)
                 .build();
@@ -125,20 +181,21 @@ public class BoosterService {
     }
 
     public void startBooster(User gamePlayer, Booster booster) {
-        var event = new PlayerBuyBoosterEvent(booster);
-        kafkaTemplate.sendAndReceive(new ProducerRecord<>(Topics.BOOSTER, event))
-                .thenAccept(response -> reply(gamePlayer, booster, (String) response.value()));
+        socketClient.writeAndAwaitResponse(NAMESPACE, new PlayerBuyBoosterPayload(booster)).thenAccept(response ->
+                reply(gamePlayer, booster, ((PlayerBuyBoosterPayload) response).getResponse())
+        ).exceptionally(e -> {
+            e.printStackTrace();
+            return null;
+        });
     }
 
     public CompletableFuture<String> stopBooster(String queueId) {
-        var event = new BoosterStopEvent(queueId);
-        return kafkaTemplate.sendAndReceive(new ProducerRecord<>(Topics.BOOSTER, event))
-                .thenApply(response -> String.format(I18NPattern.BOOSTER_REPLY_PATTERN, response.value()));
+        return socketClient.writeAndAwaitResponse(NAMESPACE, new BoosterStopPayload(queueId))
+                .thenApply(response -> String.format(I18NPattern.BOOSTER_REPLY_PATTERN, ((BoosterStopPayload) response).getResponse()));
     }
 
     public void playerThx(User gamePlayer) {
-        var event = new PlayerThxBoosterEvent(gamePlayer.getId());
-        kafkaTemplate.send(new ProducerRecord<>(Topics.BOOSTER, event));
+        socketClient.write(NAMESPACE, new PlayerThxBoosterPayload(gamePlayer.getId()));
     }
 
     public void applyBooster(Booster booster, Collection<Player> players) {

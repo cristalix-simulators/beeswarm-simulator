@@ -1,22 +1,20 @@
 package dev.matswuuu.beeswarm.service.booster;
 
 import dev.matswuuu.beeswarm.booster.Booster;
-import dev.matswuuu.beeswarm.booster.event.BoosterEndEvent;
-import dev.matswuuu.beeswarm.booster.event.BoosterExtendEvent;
-import dev.matswuuu.beeswarm.booster.event.BoosterStartEvent;
-import dev.matswuuu.beeswarm.booster.event.PlayerRewardForBoosterThxEvent;
+import dev.matswuuu.beeswarm.booster.event.*;
 import dev.matswuuu.beeswarm.service.discord.NotificationService;
 import dev.matswuuu.beeswarm.util.Topics;
+import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
-import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.account.IAccountService;
-import ru.cristalix.core.permissions.IPermissionService;
+import ru.cristalix.core.network.Capability;
+import ru.cristalix.core.network.ISocketClient;
 
 import java.time.Duration;
 import java.util.*;
@@ -30,13 +28,15 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class BoosterService {
 
+    public static final String NAMESPACE = System.getenv("SPRUKKIT_SOCKET_NAMESPACE");
+
     // Key - booster name (global boosters)
     // or player id + booster name (local boosters)
     Map<String, Queue<Booster>> scheduledBoosters = new ConcurrentHashMap<>();
     Map<String, Booster> runningBoosters = new HashMap<>();
-    KafkaTemplate<String, Object> kafkaTemplate;
     NotificationService notificationService;
     IAccountService accountService;
+    ISocketClient socketClient;
 
     public static String humanReadableFormat(Duration duration) {
         return duration.toString()
@@ -56,6 +56,40 @@ public class BoosterService {
 
         return runningBooster.getBuyer().equals(booster.getBuyer()) &&
                 !scheduledBoosters.containsKey(queueId);
+    }
+
+    @PostConstruct
+    public void init() {
+        socketClient.registerCapabilities(
+                Capability.builder()
+                        .className(PlayerBuyBoosterPayload.class.getName())
+                        .namespace(NAMESPACE)
+                        .build(),
+                Capability.builder()
+                        .className(PlayerThxBoosterPayload.class.getName())
+                        .namespace(NAMESPACE)
+                        .build(),
+                Capability.builder()
+                        .className(BoosterStopPayload.class.getName())
+                        .namespace(NAMESPACE)
+                        .build()
+        );
+
+        socketClient.addListener(PlayerBuyBoosterPayload.class, (_y, payload) -> {
+            payload.setResponse(scheduleBooster(payload.getBooster()));
+            socketClient.write(NAMESPACE, payload);
+        });
+
+        socketClient.addListener(PlayerThxBoosterPayload.class, (_, payload) -> {
+            payload.setResponse(playerThx(payload.getPlayerId()));
+            socketClient.write(NAMESPACE, payload);
+        });
+
+        socketClient.addListener(BoosterStopPayload.class, (_, payload) -> {
+            payload.setResponse(stopBooster(payload.getQueueId()));
+            socketClient.write(NAMESPACE, payload);
+        });
+
     }
 
     @Scheduled(fixedRate = 2, timeUnit = TimeUnit.SECONDS)
@@ -104,7 +138,7 @@ public class BoosterService {
         booster.start();
         var queueId = booster.getQueueId();
         runningBoosters.put(queueId, booster);
-        kafkaTemplate.send(Topics.BOOSTER, new BoosterStartEvent(booster));
+        socketClient.write(NAMESPACE, new BoosterStartPayload(booster));
 
         log.info("Start booster {}", booster);
 
@@ -130,8 +164,7 @@ public class BoosterService {
     public String stopBooster(@NotNull String queueId) {
         var booster = runningBoosters.remove(queueId);
         if (booster == null) return "not-found";
-
-        kafkaTemplate.send(Topics.BOOSTER, new BoosterEndEvent(booster));
+        socketClient.write(NAMESPACE, new BoosterEndPayload(booster));
 
         log.info("Booster {} was stopped", booster);
         return "stopped";
@@ -140,8 +173,7 @@ public class BoosterService {
     public String extendBooster(@NotNull String queueId, long extendTime) {
         var booster = runningBoosters.get(queueId);
         booster.extend(extendTime);
-
-        kafkaTemplate.send(Topics.BOOSTER, new BoosterExtendEvent(booster));
+        socketClient.write(NAMESPACE, new BoosterExtendPayload(booster));
 
         log.info("Booster {} was extended. Extend time: {}ms", booster, extendTime);
         return "extended";
@@ -154,7 +186,7 @@ public class BoosterService {
                 .collect(Collectors.toSet());
 
         log.info("{} thanked for boosters {}", playerId, boosters);
-        kafkaTemplate.send(Topics.BOOSTER, new PlayerRewardForBoosterThxEvent(playerId, boosters));
+        socketClient.write(NAMESPACE, new PlayerRewardForBoosterThxPayload(playerId, boosters));
         return boosters.isEmpty() ? "no-thx" : "thx";
     }
 

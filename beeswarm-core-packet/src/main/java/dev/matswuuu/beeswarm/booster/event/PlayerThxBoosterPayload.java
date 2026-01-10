@@ -1,21 +1,21 @@
 package dev.matswuuu.beeswarm.booster.event;
 
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
 
 import java.util.UUID;
 
-@Jacksonized
-@SuperBuilder
-@Getter
+@EqualsAndHashCode(callSuper = true)
+@Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
-public class PlayerThxBoosterEvent extends BoosterEvent {
+public class PlayerThxBoosterPayload extends BoosterPayload {
 
     UUID playerId;
+
+    @NonFinal
+    String response;
 
 }
