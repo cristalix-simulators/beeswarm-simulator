@@ -3,15 +3,11 @@ package dev.matswuuu.beeswarm.service.booster;
 import dev.matswuuu.beeswarm.booster.Booster;
 import dev.matswuuu.beeswarm.booster.event.*;
 import dev.matswuuu.beeswarm.service.discord.NotificationService;
-import dev.matswuuu.beeswarm.util.Topics;
-import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
-import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Service;
 import ru.cristalix.core.account.IAccountService;
 import ru.cristalix.core.network.Capability;
 import ru.cristalix.core.network.ISocketClient;
@@ -19,16 +15,17 @@ import ru.cristalix.core.network.ISocketClient;
 import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
-@Service
+import static dev.matswuuu.beeswarm.service.BeeSwarmApplication.NAMESPACE;
+
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class BoosterService {
 
-    public static final String NAMESPACE = System.getenv("SPRUKKIT_SOCKET_NAMESPACE");
 
     // Key - booster name (global boosters)
     // or player id + booster name (local boosters)
@@ -37,6 +34,7 @@ public class BoosterService {
     NotificationService notificationService;
     IAccountService accountService;
     ISocketClient socketClient;
+    ScheduledExecutorService scheduler;
 
     public static String humanReadableFormat(Duration duration) {
         return duration.toString()
@@ -58,8 +56,9 @@ public class BoosterService {
                 !scheduledBoosters.containsKey(queueId);
     }
 
-    @PostConstruct
     public void init() {
+        scheduler.scheduleAtFixedRate(this::run, 0, 2, TimeUnit.SECONDS);
+
         socketClient.registerCapabilities(
                 Capability.builder()
                         .className(PlayerBuyBoosterPayload.class.getName())
@@ -75,7 +74,7 @@ public class BoosterService {
                         .build()
         );
 
-        socketClient.addListener(PlayerBuyBoosterPayload.class, (_y, payload) -> {
+        socketClient.addListener(PlayerBuyBoosterPayload.class, (_, payload) -> {
             payload.setResponse(scheduleBooster(payload.getBooster()));
             socketClient.write(NAMESPACE, payload);
         });
@@ -89,10 +88,8 @@ public class BoosterService {
             payload.setResponse(stopBooster(payload.getQueueId()));
             socketClient.write(NAMESPACE, payload);
         });
-
     }
 
-    @Scheduled(fixedRate = 2, timeUnit = TimeUnit.SECONDS)
     public void run() {
         runningBoosters.entrySet().stream()
                 .filter(e -> e.getValue().isFinished())

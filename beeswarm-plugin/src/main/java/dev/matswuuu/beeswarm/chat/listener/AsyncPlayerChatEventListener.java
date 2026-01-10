@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.chat.listener;
 
+import dev.matswuuu.beeswarm.booster.BoosterService;
 import dev.matswuuu.beeswarm.chat.ChatConstant;
-import dev.matswuuu.beeswarm.chat.event.PlayerChatEvent;
-import dev.matswuuu.beeswarm.util.Topics;
+import dev.matswuuu.beeswarm.chat.event.PlayerChatPayload;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import gg.cristalix.wada.Wada;
@@ -11,8 +11,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
-import org.springframework.kafka.requestreply.ReplyingKafkaTemplate;
 import org.springframework.stereotype.Component;
+import ru.cristalix.core.network.ISocketClient;
 import ru.cristalix.core.realm.IRealmService;
 
 import java.util.Map;
@@ -25,8 +25,9 @@ public class AsyncPlayerChatEventListener
         implements BukkitEventListener<AsyncPlayerChatEvent> {
 
     IRealmService realmService;
-    ReplyingKafkaTemplate<String, Object, Object> kafkaTemplate;
     Wada wada;
+    ISocketClient socketClient;
+    private final PlayerChatMessageListener playerChatMessageListener;
 
     @Override
     public boolean isIgnoringCancelled() {
@@ -45,13 +46,14 @@ public class AsyncPlayerChatEventListener
                 ChatConstant.VIP, gamePlayer.isVip()
         );
 
-        var chatEvent = PlayerChatEvent.builder()
+        var chatEvent = PlayerChatPayload.builder()
                 .playerId(playerId)
                 .chatId(wada.getMultiChatManager().getGlobalChat().getChatId())
                 .message(message)
                 .metadata(metadata)
                 .build();
-        kafkaTemplate.send(Topics.CHAT, chatEvent);
+        socketClient.write(BoosterService.NAMESPACE, chatEvent);
+        playerChatMessageListener.onMessageReceived(chatEvent);
         log.info("{} chat '{}'", playerId, message);
     }
 

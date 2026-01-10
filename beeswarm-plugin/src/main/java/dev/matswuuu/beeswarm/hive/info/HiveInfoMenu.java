@@ -3,14 +3,15 @@ package dev.matswuuu.beeswarm.hive.info;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.bee.BeeService;
-import dev.matswuuu.beeswarm.chat.event.PlayerChatEvent;
+import dev.matswuuu.beeswarm.booster.BoosterService;
+import dev.matswuuu.beeswarm.chat.event.PlayerChatPayload;
+import dev.matswuuu.beeswarm.chat.listener.PlayerChatMessageListener;
 import dev.matswuuu.beeswarm.data.entity.bee.BeeColor;
 import dev.matswuuu.beeswarm.data.rare.Rarity;
 import dev.matswuuu.beeswarm.description.DescriptionService;
 import dev.matswuuu.beeswarm.hive.info.payload.HiveInfoOpenPayload;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.util.BeeUtil;
-import dev.matswuuu.beeswarm.util.Topics;
 import dev.matswuuu.sprukkit.game.cooldown.annotation.Cooldown;
 import dev.matswuuu.sprukkit.message.MessageService;
 import dev.matswuuu.sprukkit.util.I18n;
@@ -24,8 +25,8 @@ import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TranslatableComponent;
 import net.md_5.bungee.chat.ComponentSerializer;
-import org.springframework.kafka.requestreply.ReplyingKafkaTemplate;
 import org.springframework.stereotype.Component;
+import ru.cristalix.core.network.ISocketClient;
 import ru.cristalix.core.tab.ITabService;
 
 import java.text.DecimalFormat;
@@ -43,7 +44,8 @@ public class HiveInfoMenu {
     DescriptionService descriptionService;
     MessageService messageService;
     ITabService tabService;
-    ReplyingKafkaTemplate<String, Object, Object> kafkaTemplate;
+    ISocketClient socketClient;
+    private final PlayerChatMessageListener playerChatMessageListener;
 
     @PostConstruct
     public void init() {
@@ -162,10 +164,11 @@ public class HiveInfoMenu {
             var message = new ComponentBuilder(component)
                     .event(hoverEvent)
                     .create();
-            var chatEvent = PlayerChatEvent.builder()
+            var chatEvent = PlayerChatPayload.builder()
                     .json(ComponentSerializer.toString(message))
                     .build();
-            kafkaTemplate.send(Topics.CHAT, chatEvent);
+            playerChatMessageListener.onMessageReceived(chatEvent);
+            socketClient.write(BoosterService.NAMESPACE, chatEvent);
         });
 
     }

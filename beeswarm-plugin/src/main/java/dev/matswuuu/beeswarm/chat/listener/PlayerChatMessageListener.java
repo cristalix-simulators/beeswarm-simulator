@@ -1,9 +1,10 @@
 package dev.matswuuu.beeswarm.chat.listener;
 
+import dev.matswuuu.beeswarm.booster.BoosterService;
 import dev.matswuuu.beeswarm.chat.ChatFormatter;
-import dev.matswuuu.beeswarm.chat.event.PlayerChatEvent;
-import dev.matswuuu.beeswarm.util.Topics;
+import dev.matswuuu.beeswarm.chat.event.PlayerChatPayload;
 import gg.cristalix.wada.Wada;
+import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -13,11 +14,12 @@ import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.chat.ComponentSerializer;
 import org.bukkit.entity.Entity;
-import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.chat.ChatContext;
 import ru.cristalix.core.chat.IChatService;
 import ru.cristalix.core.formatting.Formatting;
+import ru.cristalix.core.network.Capability;
+import ru.cristalix.core.network.ISocketClient;
 
 import java.util.List;
 import java.util.Map;
@@ -34,6 +36,7 @@ public class PlayerChatMessageListener {
     private static final List<ChatFormatter> SUFFIXES = List.of(ChatFormatter.REALM_FORMATTER);
 
     IChatService chatService;
+    ISocketClient socketClient;
     Wada wada;
 
     private CompletableFuture<BaseComponent> apply(List<ChatFormatter> formatters,
@@ -48,11 +51,20 @@ public class PlayerChatMessageListener {
         return future;
     }
 
-    @KafkaListener(
-            topics = Topics.CHAT,
-            groupId = "${REALM_TYPE}-${REALM_ID}-group"
-    )
-    public void onMessageReceived(PlayerChatEvent event) {
+    @PostConstruct
+    public void init() {
+        socketClient.registerCapability(
+                Capability.builder()
+                        .className(PlayerChatPayload.class.getName())
+                        .namespace(BoosterService.NAMESPACE)
+                        .notification(true)
+                        .build()
+        );
+        socketClient.addListener(PlayerChatPayload.class,
+                (_, payload) -> onMessageReceived(payload));
+    }
+
+    public void onMessageReceived(PlayerChatPayload event) {
         var chatManager = wada.getMultiChatManager();
         var chatId = event.getChatId() == null || chatManager.getChatById(event.getChatId()) == null ?
                 chatManager.getGlobalChat().getChatId() : event.getChatId();

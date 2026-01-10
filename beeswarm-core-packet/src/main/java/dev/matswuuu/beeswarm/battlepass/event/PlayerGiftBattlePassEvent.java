@@ -5,15 +5,14 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
+import ru.cristalix.core.network.CorePackage;
 
 import java.util.UUID;
 
-@Jacksonized
-@SuperBuilder
+@EqualsAndHashCode(callSuper = true)
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
-public class PlayerGiftBattlePassEvent {
+public class PlayerGiftBattlePassEvent extends CorePackage {
 
     String giverName;
     UUID target;

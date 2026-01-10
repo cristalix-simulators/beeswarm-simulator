@@ -3,17 +3,20 @@ package dev.matswuuu.beeswarm.chat.event;
 import gg.cristalix.wada.common.world.holder.MetadataHolder;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.EqualsAndHashCode;
 import lombok.Value;
 import lombok.extern.jackson.Jacksonized;
+import ru.cristalix.core.network.CorePackage;
 
 import java.util.Map;
 import java.util.UUID;
 
+@EqualsAndHashCode(callSuper = true)
 @Jacksonized
 @Builder
 @Value
 @AllArgsConstructor
-public class PlayerChatEvent implements MetadataHolder {
+public class PlayerChatPayload extends CorePackage implements MetadataHolder {
 
     UUID playerId;
     UUID chatId;

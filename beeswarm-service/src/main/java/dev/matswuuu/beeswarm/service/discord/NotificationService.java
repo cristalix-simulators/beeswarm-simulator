@@ -1,14 +1,17 @@
 package dev.matswuuu.beeswarm.service.discord;
 
+import dev.matswuuu.beeswarm.service.BeeSwarmApplication;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import net.dv8tion.jda.api.JDA;
-import org.apache.commons.lang3.ArrayUtils;
-import org.springframework.core.env.Environment;
-import org.springframework.stereotype.Service;
+import net.dv8tion.jda.api.JDABuilder;
+import net.dv8tion.jda.api.hooks.AnnotatedEventManager;
+import net.dv8tion.jda.api.requests.GatewayIntent;
 
-@Service
+import java.util.EnumSet;
+
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class NotificationService {
@@ -16,10 +19,17 @@ public class NotificationService {
     private static final long CHANNEL_ID = 1422596566564470875L;
 
     JDA jda;
-    Environment environment;
+
+    @SneakyThrows
+    public NotificationService() {
+        this.jda =  JDABuilder.createDefault(BeeSwarmApplication.DISCORD_TOKEN, EnumSet.allOf(GatewayIntent.class))
+                .setEventManager(new AnnotatedEventManager())
+                .build();
+        jda.awaitReady();
+    }
 
     private boolean isEnabled() {
-        return ArrayUtils.contains(environment.getActiveProfiles(), "prod");
+        return BeeSwarmApplication.PROFILE.equals("prod");
     }
 
     public void sendNotification(String text) {
