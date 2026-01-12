@@ -84,11 +84,7 @@ public class MessageChannel {
     public final String GLOSSARY_LOAD_REQUEST = "bss:g-load-req";
     public final String GLOSSARY_LOAD = "bss:g-load";
 
-    public final String AMULET_CHANGE = "bss:amulet-change";
-    public final String AMULET_STASH_MENU_OPEN = "bss:amulet-st-oo";
     public final String AMULET_EQUIP = "bss:amulet-equip";
-    public final String AMULET_HISTORY_SCREEN_OPEN = "bss:amulet-history";
-    public final String AMULET_RESTORE = "bss:amulet-restore";
     public final String AMULET_UPGRADE_SCREEN_UPDATE = "bss:amulet-upgrade-u";
     public final String AMULET_UPGRADE_SCREEN_SWITCH = "bss:amulet-upgrade-s";
     public final String AMULET_UPGRADE = "bss:amulet-upgrade";

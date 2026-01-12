@@ -21,7 +21,7 @@ beeswarm:
             min: -0.01
             max: 0.02
         upgradeItems:
-          - stardust: 5
+          - ticket: 5
 
       - name: silver-ant-amulet
         key: ANT_AMULET
@@ -52,7 +52,7 @@ beeswarm:
             min: -0.01
             max: 0.04
         upgradeItems:
-          - stardust: 6
+          - ticket: 6
             stinger: 1
 
       - name: gold-ant-amulet
@@ -84,7 +84,7 @@ beeswarm:
             min: -0.02
             max: 0.05
         upgradeItems:
-          - stardust: 7
+          - ticket: 7
             royal-jelly: 2
 
       - name: diamond-ant-amulet
@@ -119,7 +119,7 @@ beeswarm:
             min: -0.05
             max: 0.25
         upgradeItems:
-          - stardust: 8
+          - ticket: 8
             royal-jelly: 3
 
 
@@ -158,5 +158,5 @@ beeswarm:
             min: -0.01
             max: 0.05
         upgradeItems:
-          - stardust: 9
+          - ticket: 9
             royal-jelly: 4

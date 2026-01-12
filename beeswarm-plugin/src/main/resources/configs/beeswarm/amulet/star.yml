@@ -37,7 +37,7 @@ beeswarm:
             min: -0.03
             max: 0.05
         upgradeItems:
-          - stardust: 5
+          - ticket: 5
 
       - name: "silver-star-amulet"
         key: STAR_AMULET
@@ -75,7 +75,7 @@ beeswarm:
             min: -0.04
             max: 0.08
         upgradeItems:
-          - stardust: 6
+          - ticket: 6
             royal-jelly: 1
 
 
@@ -115,7 +115,7 @@ beeswarm:
             min: -0.06
             max: 0.12
         upgradeItems:
-          - stardust: 7
+          - ticket: 7
             royal-jelly: 2
 
       - name: "diamond-star-amulet"
@@ -154,7 +154,7 @@ beeswarm:
             min: -0.08
             max: 0.15
         upgradeItems:
-          - stardust: 8
+          - ticket: 8
             royal-jelly: 3
 
       - name: "emerald-star-amulet"
@@ -193,5 +193,5 @@ beeswarm:
             min: -0.1
             max: 0.18
         upgradeItems:
-          - stardust: 9
+          - ticket: 9
             royal-jelly: 4

@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.item.inventory.profile;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.item.ItemTooltip;
 import dev.matswuuu.sprukkit.mod.util.ImageUtil;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.element.Image;
 import gg.cristalix.enginex.event.tick.PreRenderEvent;
 import gg.cristalix.enginex.math.V3;

@@ -26,7 +26,7 @@ tasks {
 
 allprojects {
     group = "dev.matswuuu.beeswarm"
-    version = "4.0.0"
+    version = "5.0.0"
 
     apply {
         plugin("java")

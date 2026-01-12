@@ -118,17 +118,17 @@ public class ItemModifierService {
     }
 
     public void exchangeModifiers(User gamePlayer, Collection<ItemModifier> modifiers) {
-        val countMap = modifiers.stream()
+        var countMap = modifiers.stream()
                 .map(ItemModifier::getRarity)
                 .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
-        for (val e : countMap.entrySet()) {
-            val rarity = e.getKey();
-            val count = e.getValue();
-            val items = configuration.getChangeReward().get(rarity);
+        for (var e : countMap.entrySet()) {
+            var rarity = e.getKey();
+            var count = e.getValue();
+            var items = configuration.getChangeReward().get(rarity);
 
-            for (val e2 : items.entrySet()) {
-                val itemName = e2.getKey();
-                val amount = e2.getValue() * count;
+            for (var e2 : items.entrySet()) {
+                var itemName = e2.getKey();
+                var amount = e2.getValue() * count;
                 playerService.addItem(gamePlayer, itemName, amount);
             }
         }

@@ -90,7 +90,7 @@ public class AmuletService {
     }
 
     public void equipAmulet(User gamePlayer, Amulet amulet) {
-        var oldAmulet = gamePlayer.setEquipment(amulet.getPart(),amulet);
+        var oldAmulet = gamePlayer.setEquipment(amulet.getPart(), amulet);
         if (oldAmulet != null) {
             statService.unequipStative(gamePlayer, oldAmulet);
         }

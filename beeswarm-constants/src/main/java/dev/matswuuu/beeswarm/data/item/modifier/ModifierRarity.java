@@ -10,11 +10,11 @@ import lombok.experimental.FieldDefaults;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public enum ModifierRarity {
-    COMMON(4),
-    UNCOMMON(8),
-    RARE(12),
-    EPIC(16),
-    LEGENDARY(20);
+    COMMON(8),
+    UNCOMMON(30),
+    RARE(60),
+    EPIC(120),
+    LEGENDARY(250);
 
     int maxLevel;
 

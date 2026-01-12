@@ -36,7 +36,7 @@ public class PollenConversionService {
                 gamePlayer,
                 Map.of(),
                 Set.of(StatName.CONVERT_RATE),
-                List.of(gamePlayer.getSubscriptions().containsKey("honey_speed") ? 2D : 1D),
+                List.of(gamePlayer.getSubscriptions().containsKey("honey_speed") ? 4D : 1D),
                 bee.getProductionAmount()
         );
         pollen = Math.min(pollen, gamePlayer.getPollen());

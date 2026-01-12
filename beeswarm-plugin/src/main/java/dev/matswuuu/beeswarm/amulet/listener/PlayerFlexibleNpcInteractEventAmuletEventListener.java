@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.amulet.listener;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.amulet.menu.AmuletRemoveMenu;
 import dev.matswuuu.beeswarm.amulet.menu.AmuletUpgradeMenu;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
@@ -21,6 +22,8 @@ public class PlayerFlexibleNpcInteractEventAmuletEventListener
         implements BukkitEventListener<PlayerFlexibleNpcInteractEvent> {
 
     AmuletUpgradeMenu upgradeMenu;
+    AmuletRemoveMenu removeMenu;
+    Wada wada;
 
     @Override
     public void onEvent(PlayerFlexibleNpcInteractEvent event) {
@@ -30,7 +33,23 @@ public class PlayerFlexibleNpcInteractEventAmuletEventListener
         if (!npc.hasMetadata("amulet-master")) return;
 
         var gamePlayer = GamePlayerUtil.getGamePlayer(event.getPlayer());
-        upgradeMenu.open(gamePlayer);
+        var dialog = Dialog.builder()
+                .focused(true)
+                .addDialogLine(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_1_TEXT)
+                .addAnswerOption(
+                        DialogAnswer.builder()
+                                .text(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_1_ANSWER_3)
+                                .onPlayerChoice(_ -> upgradeMenu.open(gamePlayer))
+                                .build()
+                )
+                .addAnswerOption(
+                        DialogAnswer.builder()
+                                .text("Я хочу переработать свои амулеты")
+                                .onPlayerChoice(_ -> removeMenu.open(gamePlayer))
+                                .build()
+                )
+                .build();
+        wada.getDialogManager().show(dialog, event.getPlayer());
     }
 
 }

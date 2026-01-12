@@ -25,13 +25,9 @@ public class BeeSwarmPlugin extends AbstractSpringPlugin {
         EntityHuman.DISABLE_ATTACK_SWEEP = true;
         AdvancementDataWorld.REGISTRY.a();
         PaperConfig.savePlayerData = false;
-        SpigotConfig.logCommands = false;
         Bukkit.getServer().clearRecipes();
         World.DISABLE_BLOCK_PHYSICS = true;
         DefaultChunkData.chunkLight = new FixedChunkLight((byte) -1);
-        PaperConfig.suggestPlayersWhenNullTabCompletions = false;
-        var propertyManager = DedicatedServer.SERVER.getPropertyManager();
-        propertyManager.setProperty("allow-flight", true);
     }
 
 }

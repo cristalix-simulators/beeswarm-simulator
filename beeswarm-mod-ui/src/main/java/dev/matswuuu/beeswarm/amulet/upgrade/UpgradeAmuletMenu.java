@@ -162,7 +162,7 @@ public class UpgradeAmuletMenu extends AnimatedGuiScreen<AbstractElement<?>> {
 
     private ItemStack getItemStack(Amulet amulet) {
         return ItemBuilder.builder(Items.CLAY_BALL)
-                .tagInfo("beeswarm", amulet.getName())
+                .tagInfo("beeswarm", amulet.getId())
                 .get();
     }
 

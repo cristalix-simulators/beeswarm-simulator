@@ -39,7 +39,7 @@ public class AmuletUpgradeMenu {
         var nextLevel = amulet.getLevel();
         var list = amuletDefinition.getUpgradeItems();
         var baseItems = nextLevel >= list.size() ? list.getLast() : list.get(nextLevel);
-        if (nextLevel >= 250) {
+        if (nextLevel >= 5) {
             return new HashMap<>();
         }
         var multiplier = (double) nextLevel / amuletConfiguration.getUpgradeLevelPeriod() *
@@ -64,7 +64,7 @@ public class AmuletUpgradeMenu {
     }
 
     public void update(User gamePlayer, Amulet amulet) {
-        var amuletDefinition = amuletService.getAmuletDefinition(amulet.getName());
+        var amuletDefinition = amuletService.getAmuletDefinition(amulet.getId());
         var upgradeItems = getUpgradeItems(amuletDefinition, amulet);
 
         var amulets = gamePlayer.getAmulets();
@@ -81,13 +81,12 @@ public class AmuletUpgradeMenu {
     }
 
     public Amulet upgradeAmulet(User gamePlayer, Amulet amulet) {
-        var amuletName = amulet.getName();
         var amuletLevel = amulet.getLevel();
-        var amuletDefinition = amuletService.getAmuletDefinition(amuletName);
+        var amuletDefinition = amuletService.getAmuletDefinition(amulet.getId());
         var upgradeItems = getUpgradeItems(amuletDefinition, amulet);
         if (upgradeItems.isEmpty()) return amulet;
-        var gamePlayerItems = gamePlayer.getItems();
 
+        var gamePlayerItems = gamePlayer.getItems();
         for (var e : upgradeItems.entrySet()) {
             var itemName = e.getKey();
             var requiredAmount = e.getValue();
@@ -98,24 +97,18 @@ public class AmuletUpgradeMenu {
 
         playerService.addItems(gamePlayer, upgradeItems, -1);
 
-        var newAmulet = new Amulet();
-        newAmulet.setTimeCreated(amulet.getTimeCreated());
-        newAmulet.setOriginalStats(new HashMap<>(amulet.getOriginalStats()))
-                .setLevel(amuletLevel + 1)
-                .setId(amulet.getId())
-                .setPart(amulet.getPart())
-                .setName(amulet.getName());
+        amulet.setLevel(amuletLevel + 1);
 
         MessageUtil.sendMessage(
                 gamePlayer,
                 Palette.GREEN_LIGHT,
                 I18N.BEESWARM_CHAT_AMULET_UPGRADE_AMULET_UPGRADED,
-                I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(amuletName),
+                I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(amulet.getId()),
                 amuletLevel + 1
         );
-        amuletService.equipAmulet(gamePlayer, newAmulet);
+        amuletService.equipAmulet(gamePlayer, amulet);
 
-        return newAmulet;
+        return amulet;
     }
 
 }

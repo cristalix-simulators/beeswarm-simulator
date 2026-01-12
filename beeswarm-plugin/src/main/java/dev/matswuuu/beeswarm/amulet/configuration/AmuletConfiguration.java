@@ -31,6 +31,7 @@ public class AmuletConfiguration {
     List<AmuletDefinition> amulets;
     int upgradeLevelPeriod;
     double upgradePriceMultiplier;
+    Map<String, Map<String, Long>> changeReward;
 
     public Map<String, AmuletDefinition> getAmuletMap() {
         var linkedMap = new LinkedHashMap<String, AmuletDefinition>();

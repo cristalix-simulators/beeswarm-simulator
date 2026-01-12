@@ -26,7 +26,7 @@ import java.util.Set;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class TutorialService implements Manager {
 
-    private static final ClientPath CONFIGURATION_PATH = ClientPath.of("beeswarm-tutorial.json");
+    private static final ClientPath CONFIGURATION_PATH = ClientPath.of("beeswarm-tutorial-5.0.0.json");
     private static final TutorialService INSTANCE = new TutorialService();
 
     Set<String> readTutorials = new HashSet<>();

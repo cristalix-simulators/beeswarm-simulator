@@ -47,7 +47,7 @@ public class GamePlayerCollectHeartWaveTokenListener {
                     gamePlayer,
                     Map.of(),
                     Set.of(StatName.BEE_POLLEN),
-                    Set.of(gamePlayer.hasPerk(Perk.DOUBLE_POLLEN) ? 2D : 1D),
+                    Set.of(gamePlayer.hasPerk(Perk.DOUBLE_POLLEN) ? 4D : 1D),
                     patches
             );
             pollenManager.collectPollen(gamePlayer, location, PollenSource.BEE_ABILITY, collected);

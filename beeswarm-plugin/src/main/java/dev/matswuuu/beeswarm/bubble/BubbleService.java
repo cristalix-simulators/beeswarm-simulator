@@ -63,7 +63,7 @@ public class BubbleService {
                     gamePlayer,
                     Map.of(),
                     List.of(StatName.BUBBLE_POLLEN),
-                    List.of(bubble.multiplier(), gamePlayer.hasPerk(Perk.DOUBLE_POLLEN) ? 2D : 1D),
+                    List.of(bubble.multiplier(), gamePlayer.hasPerk(Perk.DOUBLE_POLLEN) ? 4D : 1D),
                     pollen
             ));
             calculation.setInstantStats(StatName.INSTANT_BUBBLE_CONVERSION);

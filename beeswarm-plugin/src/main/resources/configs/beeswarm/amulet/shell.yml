@@ -30,7 +30,7 @@ beeswarm:
             min: -0.01
             max: 0.01
         upgradeItems:
-          - stardust: 5
+          - ticket: 5
 
       - name: silver-shell-amulet
         key: SHELL_AMULET
@@ -61,7 +61,7 @@ beeswarm:
             min: -0.03
             max: 0.06
         upgradeItems:
-          - stardust: 10
+          - ticket: 10
             gumdrops: 1
 
       - name: gold-shell-amulet
@@ -93,7 +93,7 @@ beeswarm:
             min: -0.06
             max: 0.1
         upgradeItems:
-          - stardust: 6
+          - ticket: 6
             royal-jelly: 1
 
       - name: diamond-shell-amulet
@@ -125,17 +125,17 @@ beeswarm:
             min: -0.1
             max: 0.15
         upgradeItems:
-          - stardust: 8
-          - stardust: 16
+          - ticket: 8
+          - ticket: 16
             gumdrops: 11
-          - stardust: 24
+          - ticket: 24
             gumdrops: 16
             royal-jelly: 5
-          - stardust: 37
+          - ticket: 37
             gumdrops: 21
             slime: 2
             royal-jelly: 10
-          - stardust: 7
+          - ticket: 7
             royal-jelly: 3
 
 
@@ -168,5 +168,5 @@ beeswarm:
             min: -0.16
             max: 0.2
         upgradeItems:
-          - stardust: 8
+          - ticket: 8
             royal-jelly: 4

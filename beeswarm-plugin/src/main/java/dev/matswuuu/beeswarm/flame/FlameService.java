@@ -69,7 +69,7 @@ public class FlameService {
                     gamePlayer,
                     Map.of(),
                     List.of(StatName.FLAME_POLLEN),
-                    List.of(flame.multiplier(), gamePlayer.hasPerk(Perk.DOUBLE_POLLEN) ? 2D : 1D),
+                    List.of(flame.multiplier(), gamePlayer.hasPerk(Perk.DOUBLE_POLLEN) ? 4D : 1D),
                     pollen
             ));
             calculation.setInstantStats(StatName.INSTANT_FLAME_CONVERSION);

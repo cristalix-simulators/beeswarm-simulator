@@ -55,7 +55,7 @@ public class PlayerCollectIceBlastTokenListener {
                     gamePlayer,
                     Map.of(),
                     Set.of(StatName.BEE_POLLEN),
-                    Set.of(pollenMultiplier, gamePlayer.getSubscriptions().containsKey(Perk.DOUBLE_POLLEN) ? 2D : 1D),
+                    Set.of(pollenMultiplier, gamePlayer.getSubscriptions().containsKey(Perk.DOUBLE_POLLEN) ? 4D : 1D),
                     value
             );
             pollenManager.collectPollen(gamePlayer, flowerBlock, PollenSource.BEE_ABILITY, collected);

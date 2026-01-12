@@ -8,19 +8,19 @@ sprukkit:
           invoiceDescription: "honey_speed"
           humanDescription: "Ускорение переработки меда"
           price:
-           1: 559
+           1: 489
         double_pollen:
           category: "GAME_ITEM"
           invoiceDescription: "double_pollen"
           humanDescription: "Двойная пыльца с пчел"
           price:
-            1: 679
+            1: 699
         fast-mob-respawn-perk:
           category: "GAME_ITEM"
           invoiceDescription: "fast-mob-respawn-perk"
           humanDescription: "Ускоренное возрождение мобов"
           price:
-            1: 559
+            1: 459
         speed-walk:
           category: "GAME_ITEM"
           invoiceDescription: "speed-walk"
@@ -50,7 +50,7 @@ sprukkit:
           invoiceDescription: "modifier-storage"
           humanDescription: "Хранилище модификаторов"
           price:
-            1: 199
+            1: 259
 
         certain-egg-bear:
           category: "PET"

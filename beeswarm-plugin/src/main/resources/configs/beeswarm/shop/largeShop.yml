@@ -9,10 +9,8 @@ shop:
           honeyPrice: 50
         - itemName: "rake"
           honeyPrice: 800
-        - itemName: "clippers"
-          honeyPrice: 1800
         - itemName: "magnet"
-          honeyPrice: 4500
+          honeyPrice: 2500
         - itemName: "vacuum"
           honeyPrice: 9000
         # hats
@@ -88,8 +86,6 @@ shop:
           honeyPrice: 85000
         - itemName: "electromagnet"
           honeyPrice: 150000
-        - itemName: "scissors"
-          honeyPrice: 450000
         - itemName: "honey-dipper"
           honeyPrice: 1600000
         # hats
@@ -283,7 +279,7 @@ shop:
         - itemName: "cosmic-clipper"
           honeyPrice: 750000000
           itemPrice:
-            glue: 20
+            glue: 200
             enzyme: 10
             glitter: 5
         # hats

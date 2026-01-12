@@ -153,7 +153,7 @@ public class TriangulationManagerImpl
                 gamePlayer,
                 Map.of(),
                 Set.of(StatName.BEE_POLLEN, StatName.BOMB_POLLEN),
-                Set.of(gamePlayer.hasPerk(Perk.DOUBLE_POLLEN) ? 2D : 1D),
+                Set.of(gamePlayer.hasPerk(Perk.DOUBLE_POLLEN) ? 4D : 1D),
                 triangulationData.pollenPerBlock()
         ));
         calculation.setInstantStats(StatName.INSTANT_BOMB_CONVERSION);
