@@ -7,7 +7,6 @@ import dev.matswuuu.beeswarm.user.data.User;
 import org.apache.commons.lang3.RandomUtils;
 import org.springframework.stereotype.Component;
 
-import java.util.HashMap;
 import java.util.Map;
 
 @Component
@@ -25,7 +24,7 @@ public class MoonAmuletStatHandler implements AmuletStatHandler {
         if (amulet == null) return Map.of();
 
         var stat = amulet.getStats().get(StatName.CAPACITY);
-        var capacity = stat == null ? 0 : stat.getValue();
+        var capacity = stat == null ? 0 : stat.multipliedValue();
         capacity += RandomUtils.nextInt(0, PLUS_CHANCE) <= PLUS_CHANCE ? STEP : -STEP;
         capacity = Math.min(MAX, capacity);
         return Map.of(StatName.CAPACITY, capacity);

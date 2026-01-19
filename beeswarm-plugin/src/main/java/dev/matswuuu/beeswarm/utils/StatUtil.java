@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.utils;
 
 import com.google.gson.JsonElement;
 import dev.matswuuu.beeswarm.data.stat.Stat;
-import dev.matswuuu.beeswarm.stat.data.StatMap;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.experimental.UtilityClass;
 import ru.cristalix.core.GlobalSerializers;
@@ -16,12 +15,12 @@ public class StatUtil {
     public Stat merge(User gamePlayer, String statName,
                       Stat stat, float m) {
         var playerStat = gamePlayer.getStatMap().get(statName);
-        playerStat.sum(stat.getValue() * m);
+        playerStat.sum(stat.multipliedValue() * m);
 
         var multiplier = stat.getMultiplier();
         if (multiplier * m > 0) {
             playerStat.addMultiplier(multiplier);
-        } else {
+        } else if (multiplier * m < 0) {
             playerStat.removeMultiplier(multiplier);
         }
 
@@ -91,7 +90,7 @@ public class StatUtil {
         for (var stat : statMap.values()) {
             stringBuilder.append(stat.getName())
                     .append(" > ")
-                    .append("value: ").append(stat.getValue())
+                    .append("value: ").append(stat.multipliedValue())
                     .append(" ")
                     .append("multiplier: ").append(stat.getMultiplier())
                     .append("\n");

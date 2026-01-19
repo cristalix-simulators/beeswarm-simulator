@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.user;
 
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.bee.data.Bee;
-import dev.matswuuu.beeswarm.data.stat.Stat;
 import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.data.effect.container.FieldEffectContainer;
 import dev.matswuuu.beeswarm.event.user.pollen.PlayerCollectPollenEvent;
@@ -30,7 +29,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 
 @Service
 @Slf4j
@@ -96,7 +94,7 @@ public class PollenManager {
         var colorPollen = "%s_POLLEN".formatted(flowerColor);
         var fieldBoost = 1 + gamePlayer.getEffects().entrySet(FieldEffectContainer.class).stream()
                 .filter(c -> ((FieldEffectContainer) c.getValue()).getField().equals(field.getName()))
-                .mapToDouble(c -> ((FieldEffectContainer) c.getValue()).getFieldBuffs().get(StatName.POLLEN).getValue())
+                .mapToDouble(c -> ((FieldEffectContainer) c.getValue()).getFieldBuffs().get(StatName.POLLEN).multipliedValue())
                 .sum();
 
         var pollen = CalculationUtil.calculate(

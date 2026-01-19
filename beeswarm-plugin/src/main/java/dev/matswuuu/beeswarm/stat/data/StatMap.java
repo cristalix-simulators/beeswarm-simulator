@@ -6,7 +6,6 @@ import lombok.AccessLevel;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import org.springframework.data.annotation.Transient;
-import ru.cristalix.core.docs.Link;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -42,7 +41,7 @@ public class StatMap {
 
     public float getValue(String key) {
         var stat = get(key);
-        var value = stat.getValue();
+        var value = stat.multipliedValue();
         var minValue = minValueMap.getOrDefault(key, 0F);
         var maxValue = maxValueMap.getOrDefault(key, Float.MAX_VALUE);
         return Math.max(minValue, Math.min(maxValue, value));

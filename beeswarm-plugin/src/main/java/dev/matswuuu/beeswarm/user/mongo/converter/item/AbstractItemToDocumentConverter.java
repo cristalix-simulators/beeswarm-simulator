@@ -7,7 +7,6 @@ import dev.matswuuu.beeswarm.data.item.modifier.Modifiable;
 import dev.matswuuu.beeswarm.data.item.modifier.StatItemModifier;
 import dev.matswuuu.beeswarm.data.stat.Stat;
 import org.bson.Document;
-import org.checkerframework.checker.units.qual.A;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.data.convert.WritingConverter;
 import org.springframework.stereotype.Component;
@@ -26,7 +25,7 @@ public class AbstractItemToDocumentConverter implements Converter<AbstractItem, 
             var stat = e.getValue();
             var d = new Document();
             d.put("type", Stat.getType(stat.getClass()));
-            d.put("value", stat.getValue());
+            d.put("value", stat.multipliedValue());
             s.put(statName, d);
         }
         return s;

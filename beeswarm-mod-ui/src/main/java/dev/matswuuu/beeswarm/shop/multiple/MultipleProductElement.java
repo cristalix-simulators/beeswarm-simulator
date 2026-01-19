@@ -34,7 +34,7 @@ public class MultipleProductElement extends ProductElement {
         super(shopName, product);
 
         val nameText = new Text(product.getLocalizedName())
-                .setScale(1.16)
+                .setAutoSkip(320)
                 .setOriginAndAlign(Relative.CENTER);
         val closeText = new CloseText(modal)
                 .setPos(new V3(-14, 0))
@@ -44,7 +44,7 @@ public class MultipleProductElement extends ProductElement {
                 .setCarveSize(0)
                 .setOutlineColor(Palette.getOutlineColor(Palette.GRAY_DARK_62))
                 .setPos(new V3(0, -14))
-                .setSize(new V3(380, 16 + 14 + 8))
+                .setSize(new V3(380, nameText.getLines().length * 16 + (nameText.getLines().length - 1) * 8 + 14 + 8))
                 .addChild(nameText, closeText);
 
         val itemImage = new Image()
@@ -84,7 +84,7 @@ public class MultipleProductElement extends ProductElement {
         val amountInput = new AmountInput()
                 .setMin(product.getBasicAmount())
                 .setStep(product.getBasicAmount())
-                .setMaxLength(12)
+                .setMaxLength(6)
                 .setPlaceholder(I18N.BEESWARM_ELEMENT_SCREEN_SHOP_SINGLE_AMOUNT)
                 .setSize(new V3(380 - 28 - 38 * 2, 38))
                 .setEnabled(product.getLimit() == -1);

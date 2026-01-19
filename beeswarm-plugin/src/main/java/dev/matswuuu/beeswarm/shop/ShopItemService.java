@@ -19,6 +19,8 @@ import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+
 @Service
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -48,6 +50,10 @@ public class ShopItemService {
 
         if (limit != -1) {
             gamePlayer.getLimitedItemsPurchased().merge(itemName, amount, Long::sum);
+        }
+
+        if (-honeyPrice * amount > 0) {
+            return false;
         }
 
         playerService.addHoney(gamePlayer, -honeyPrice * amount);

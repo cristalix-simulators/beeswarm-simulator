@@ -27,7 +27,6 @@ import lombok.var;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
-import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class StatScrollView extends Container {
@@ -73,7 +72,7 @@ public class StatScrollView extends Container {
                                    float minValue,
                                    float maxValue,
                                    int index) {
-        val value = Math.max(minValue, Math.min(maxValue, stat.getValue()));
+        val value = Math.max(minValue, Math.min(maxValue, stat.multipliedValue()));
         val copy = stat.copy();
         copy.setValue(value);
 

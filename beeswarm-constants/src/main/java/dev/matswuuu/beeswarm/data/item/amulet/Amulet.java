@@ -1,17 +1,10 @@
 package dev.matswuuu.beeswarm.data.item.amulet;
 
-import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.data.item.Timestamped;
-import dev.matswuuu.beeswarm.data.item.equipable.Equipable;
 import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
 import dev.matswuuu.beeswarm.data.stat.Stat;
-import dev.matswuuu.beeswarm.data.stat.Stative;
-import dev.matswuuu.beeswarm.data.Describable;
 import dev.matswuuu.beeswarm.util.I18n;
-import dev.matswuuu.beeswarm.util.TimeUtil;
-import dev.matswuuu.beeswarm.util.TypableObject;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
@@ -44,7 +37,7 @@ public class Amulet extends EquipableItem implements Timestamped {
     public Map<String, Stat> getStats() {
         val upgradedStats = new HashMap<>(originalStats);
         val multiplier = Math.max(1, Math.pow(STAT_MULTIPLIER, level - 1));
-        upgradedStats.replaceAll((key, stat) -> stat.copy().setValue((float) (stat.getValue() * multiplier)));
+        upgradedStats.replaceAll((key, stat) -> stat.copy().setValue((float) (stat.multipliedValue() * multiplier)));
         return upgradedStats;
     }
 

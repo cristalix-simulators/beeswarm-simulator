@@ -73,7 +73,7 @@ public class EffectElement extends CarvedRectangle {
             for (val e : container.getBuffs().entrySet()) {
                 val statName = e.getKey();
                 val stat = e.getValue();
-                buffs.computeIfAbsent(statName, k -> stat.copy().setValue(0)).sum(stat.getValue());
+                buffs.computeIfAbsent(statName, k -> stat.copy().setValue(0)).sum(stat.multipliedValue());
             }
 
             if (container instanceof FieldEffectContainer) {
@@ -81,7 +81,7 @@ public class EffectElement extends CarvedRectangle {
                 for (val e : fieldContainer.getFieldBuffs().entrySet()) {
                     val statName = e.getKey();
                     val stat = e.getValue();
-                    buffs.computeIfAbsent(statName, k -> stat.copy().setValue(0)).sum(stat.getValue());
+                    buffs.computeIfAbsent(statName, k -> stat.copy().setValue(0)).sum(stat.multipliedValue());
                 }
             }
         }

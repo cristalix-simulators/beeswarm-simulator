@@ -41,17 +41,7 @@ public class PreviewProductElement extends Button {
         val bought = productModal.getLimitMap().getOrDefault(product.getItemName(), false);
 
         val nameText = new Text(product.getLocalizedName())
-                .setUpperCase(true)
-                .setBold(true)
-                .setAutoSkip(390)
-                .setOriginAndAlign(Relative.CENTER);
-        val nameMask = new Mask()
-                .setOutline(2)
-                .setOutlineColor(Palette.getOutlineColor(Palette.GRAY_DARK_62))
-                .setSize(new V3(0, 46))
-                .setCarveCorners(true, true, false, false)
-                .addChild(nameText)
-                .setOriginAndAlign(Relative.TOP);
+                .setAutoSkip(300);
 
         val itemImage = new Image()
                 .setSize(new V3(128, 128))
@@ -64,10 +54,8 @@ public class PreviewProductElement extends Button {
                 .addChild(itemImage);
 
         val price = product.getHoneyPrice();
-        val priceText = new Text(
-                product.getLocalizedName(),
-                price > 0 ? String.format("\uE32C %s", NumberFormatter.formatNumber(price)) : ""
-        );
+        val priceText = new Text(price > 0 ?
+                String.format("\uE32C %s", NumberFormatter.formatNumber(price)) : "");
 
         val itemPriceLayout = new HorizontalLayout()
                 .setSpacing(10);
@@ -81,7 +69,7 @@ public class PreviewProductElement extends Button {
         val infoLayout = new VerticalLayout()
                 .setInset(14)
                 .setSpacing(10)
-                .addChild(priceText, itemPriceLayout);
+                .addChild(nameText, priceText, itemPriceLayout);
 
         val infoContainer = new Container()
                 .setSize(new V3(300, 96 + 28))
@@ -92,7 +80,6 @@ public class PreviewProductElement extends Button {
                 .addChild(itemImageLayout, infoContainer);
         val layout = new VerticalLayout()
                 .addChild(contentLayout);
-        nameMask.setSizeX(layout.getSizeX());
 
         setButtonColor(ButtonColor.GRAY_62);
         setSize(layout.getSize());

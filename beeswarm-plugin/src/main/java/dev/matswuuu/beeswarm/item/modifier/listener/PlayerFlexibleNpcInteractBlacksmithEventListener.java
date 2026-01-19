@@ -38,7 +38,13 @@ public class PlayerFlexibleNpcInteractBlacksmithEventListener
                 .addAnswerOption(
                         DialogAnswer.builder()
                                 .text(I18N.BEESWARM_DIALOGUE_BLACKSMITH_0_ANSWER_0)
-                                .onPlayerChoice(_ -> itemModifierMenu.openSelection(gamePlayer))
+                                .onPlayerChoice(_ -> {
+                                    try {
+                                        itemModifierMenu.openSelection(gamePlayer);
+                                    } catch (Exception e) {
+                                        e.printStackTrace();
+                                    }
+                                })
                                 .build()
                 )
                 .addAnswerOption(

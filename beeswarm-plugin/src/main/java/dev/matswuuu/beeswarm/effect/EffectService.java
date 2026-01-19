@@ -57,6 +57,7 @@ public class EffectService {
         var userEffects = user.getEffects();
         userEffects.entrySet().removeIf(e -> e.getValue().isEnded());
         for (var effect : userEffects.values()) {
+            if (globalEffects.containsValue(effect)) continue;
             new EffectStartEvent<>(user, effect).setGamePlayerInitialize(true).callEvent();
         }
     }
@@ -111,6 +112,7 @@ public class EffectService {
 
     public void startEffect(User gamePlayer, EffectContainer effect) {
         new EffectStartEvent<>(gamePlayer, effect).callEvent();
+        log.info("Starting effect {} for player {}", effect, gamePlayer.getId());
     }
 
     public void stopEffect(User gamePlayer, EffectContainer effect) {

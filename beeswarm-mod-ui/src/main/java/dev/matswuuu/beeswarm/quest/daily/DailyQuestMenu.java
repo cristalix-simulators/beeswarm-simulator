@@ -45,11 +45,11 @@ public class DailyQuestMenu extends GuiScreenResize<VerticalLayout> {
                 .setPos(new V3(-14, 0))
                 .setOriginAndAlign(Relative.RIGHT);
         timeText.registerEvent(PreTickEvent.class, event -> {
-            val left = TimeFormatter.ofMilliseconds(nextUpdate - TimeUtil.millis())
-                    .with(TimeFormatter.TimeField.HOUR)
-                    .with(TimeFormatter.TimeField.MINUTE)
-                    .get("\uE0C4 ");
-            titleText.setValue(left);
+//            val left = TimeFormatter.ofMilliseconds(nextUpdate - TimeUtil.millis())
+//                    .with(TimeFormatter.TimeField.HOUR)
+//                    .with(TimeFormatter.TimeField.MINUTE)
+//                    .get("\uE0C4 ");
+//            titleText.setValue(left);
         });
 
         val titleCarved = new CarvedRectangle()

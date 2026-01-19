@@ -55,7 +55,7 @@ public class ToolManager {
     public void onUserEquipShopItem(StativeEquippedEvent<Tool> event) {
         var user = event.getGamePlayer();
         var tool = event.getStative();
-        var cooldown = (long) tool.getStats().get(StatName.TOOL_SPEED).getValue();
+        var cooldown = (long) tool.getStats().get(StatName.TOOL_SPEED).multipliedValue();
         ModTransferManager.get().send(MessageChannel.TOOL_COOLDOWN_UPDATE, user, cooldown);
     }
 

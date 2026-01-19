@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.stat.listener;
 
+import dev.matswuuu.beeswarm.data.stat.StatName;
 import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;

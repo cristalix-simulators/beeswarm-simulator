@@ -34,7 +34,7 @@ public class StatsMask extends Mask {
 
     private static Rectangle getRectangle(Stat stat, int index,
                                           float levelMultiplier) {
-        val value = stat.getValue();
+        val value = stat.multipliedValue();
         val leftText = new Text(stat.getLocalizedName())
                 .setAutoSkip(280)
                 .setPos(new V3(10, 0))

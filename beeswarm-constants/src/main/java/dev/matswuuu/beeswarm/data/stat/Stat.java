@@ -86,7 +86,7 @@ public abstract class Stat implements TypableObject, Describable {
         return Collections.singletonList(Collections.singletonList(v));
     }
 
-    public float getValue() {
+    public float multipliedValue() {
         return value * multiplier;
     }
 

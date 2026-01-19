@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.amulet.handler;
 
 import dev.matswuuu.beeswarm.amulet.configuration.AmuletDefinition;
+import dev.matswuuu.beeswarm.data.item.amulet.Amulet;
 import dev.matswuuu.beeswarm.data.item.equipable.EquipmentKey;
 import dev.matswuuu.beeswarm.user.data.User;
 import org.apache.commons.lang3.RandomUtils;
@@ -32,12 +33,12 @@ public class ShellAmuletHandler implements AmuletHandler {
             tree.put(e.getValue(), definition);
         }
 
-        var amulet = gamePlayer.getEquipment(EquipmentKey.SHELL_AMULET);
+        var amulet = gamePlayer.<Amulet>getEquipment(EquipmentKey.SHELL_AMULET);
         double maxProbability;
         if (amulet == null) {
             maxProbability = 1;
         } else {
-            var amuletDefinition = m.get(amulet.getName());
+            var amuletDefinition = m.get(amulet.getId());
             maxProbability = amulets.get(amuletDefinition);
         }
 

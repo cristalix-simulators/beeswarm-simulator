@@ -40,7 +40,7 @@ public class StatItemModifier extends ItemModifier implements Stative {
     public Map<String, Stat> getStats() {
         val upgradedStats = new HashMap<>(originalStats);
         val multiplier = Math.max(1, Math.pow(STAT_MULTIPLIER, level - 1));
-        upgradedStats.replaceAll((key, stat) -> stat.copy().setValue((float) (stat.getValue() * multiplier)));
+        upgradedStats.replaceAll((key, stat) -> stat.copy().setValue((float) (stat.multipliedValue() * multiplier)));
         return upgradedStats;
     }
 

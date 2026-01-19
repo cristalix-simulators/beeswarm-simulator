@@ -983,14 +983,6 @@ public final class I18N {
 
     public static final String BEESWARM_DONATE_MENU_PERK_MODIFIER_SLOT_DESCRIPTION = "beeswarm.donate.menu.perk.modifier-slot.description";
 
-    public static final String BEESWARM_DONATE_MENU_PERK_AMULET_CAPACITY_LOCALIZED_NAME = "beeswarm.donate.menu.perk.amulet-capacity.localized-name";
-
-    public static final String BEESWARM_DONATE_MENU_PERK_AMULET_CAPACITY_DESCRIPTION = "beeswarm.donate.menu.perk.amulet-capacity.description";
-
-    public static final String BEESWARM_DONATE_MENU_PERK_MODIFIER_CAPACITY_LOCALIZED_NAME = "beeswarm.donate.menu.perk.modifier-capacity.localized-name";
-
-    public static final String BEESWARM_DONATE_MENU_PERK_MODIFIER_CAPACITY_DESCRIPTION = "beeswarm.donate.menu.perk.modifier-capacity.description";
-
     public static final String BEESWARM_DONATE_MENU_ITEM_BEAR_BEE_EGG_DESCRIPTION = "beeswarm.donate.menu.item.bear-bee-egg.description";
 
     public static final String BEESWARM_DONATE_MENU_ITEM_LOVE_BEE_EGG_DESCRIPTION = "beeswarm.donate.menu.item.love-bee-egg.description";
@@ -2141,10 +2133,6 @@ public final class I18N {
 
     public static final String BEESWARM_ITEM_WHITE_SHADOWGEM_LOCALIZED_NAME = "beeswarm.item.white-shadowgem.localized-name";
 
-    public static final String BEESWARM_ITEM_TYPE_ALL_TITLE = "beeswarm.item.type.all.title";
-
-    public static final String BEESWARM_ITEM_TYPE_ALL_DESCRIPTION = "beeswarm.item.type.all.description";
-
     public static final String BEESWARM_ITEM_TYPE_TOOL_TITLE = "beeswarm.item.type.tool.title";
 
     public static final String BEESWARM_ITEM_TYPE_SPRINKLER_TITLE = "beeswarm.item.type.sprinkler.title";
@@ -2494,6 +2482,14 @@ public final class I18N {
     public static final String BEESWARM_ITEM_AUTO_QUEST_LOCALIZED_NAME = "beeswarm.item.auto-quest.localized-name";
 
     public static final String BEESWARM_ITEM_AUTO_QUEST_DESCRIPTION = "beeswarm.item.auto-quest.description";
+
+    public static final String BEESWARM_ITEM_AMULET_STORAGE_LOCALIZED_NAME = "beeswarm.item.amulet-storage.localized-name";
+
+    public static final String BEESWARM_ITEM_AMULET_STORAGE_DESCRIPTION = "beeswarm.item.amulet-storage.description";
+
+    public static final String BEESWARM_ITEM_MODIFIER_STORAGE_LOCALIZED_NAME = "beeswarm.item.modifier-storage.localized-name";
+
+    public static final String BEESWARM_ITEM_MODIFIER_STORAGE_DESCRIPTION = "beeswarm.item.modifier-storage.description";
 
     public static final String BEESWARM_ITEM_VIP_LOCALIZED_NAME = "beeswarm.item.vip.localized-name";
 

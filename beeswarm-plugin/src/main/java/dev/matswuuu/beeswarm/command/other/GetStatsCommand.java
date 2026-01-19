@@ -23,7 +23,7 @@ public class GetStatsCommand {
     public void execute(@Sender Player sender,
                         @Completer(PlayerCompleterHandler.class) User target) {
         var string = target.getStatMap().entrySet().stream()
-                .map(e -> "%s - %s".formatted(e.getKey(), e.getValue().getValue()))
+                .map(e -> "%s - %s".formatted(e.getKey(), e.getValue().multipliedValue()))
                 .collect(Collectors.joining("\n"));
         sender.sendMessage(string);
     }

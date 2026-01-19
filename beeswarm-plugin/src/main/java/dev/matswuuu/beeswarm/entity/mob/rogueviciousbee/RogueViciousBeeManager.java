@@ -72,7 +72,8 @@ public class RogueViciousBeeManager {
         summonSpikes.put(fieldName, spike);
         collidableObjectService.addCollidable(spike);
 
-        MessageUtil.sendAll(Palette.GREEN_LIGHT, I18N.BEESWARM_ROGUE_VICIOUS_BEE_SPAWN_SPIKE);
+        MessageUtil.sendAll(Palette.GREEN_LIGHT, I18N.BEESWARM_ROGUE_VICIOUS_BEE_SPAWN_SPIKE,
+                I18NPattern.PREPOSITIONAL_FIELD_LOCALIZED_NAME_PATTERN.formatted(fieldName));
 
         log.info("Spawn rogue vicious bee summon spike on {}:(x: {}, y: {}, z: {})",
                 fieldName, location.getX(), location.getY(), location.getZ());

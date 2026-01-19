@@ -13,8 +13,7 @@ beeswarm:
           BUBBLE_POLLEN:
             name: BUBBLE_POLLEN
             type: percentage
-            multipliers:
-              - 2
+            multiplier: 2
           INSTANT_BLUE_CONVERSION:
             name: INSTANT_BLUE_CONVERSION
             type: percentage

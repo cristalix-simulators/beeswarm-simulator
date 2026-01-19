@@ -72,7 +72,7 @@ public class AmuletService {
                 if (stat == null) {
                     stat = statService.getStat(e.getKey(), e.getValue()).copy();
                 } else {
-                    stat.setValue(stat.getValue() + value);
+                    stat.setValue(stat.multipliedValue() + value);
                 }
 
                 totalBuffs.put(key, stat);
@@ -140,7 +140,7 @@ public class AmuletService {
             amulet.getOriginalStats().replaceAll((k, v) -> {
                 var buff = rangeMap.get(k);
                 if (buff == null) return v; // In case with moon amulet (CAPACITY)
-                var value = Math.max(buff.getMin(), Math.min(buff.getMax(), v.getValue()));
+                var value = Math.max(buff.getMin(), Math.min(buff.getMax(), v.multipliedValue()));
                 return v.setValue(value);
             });
         }

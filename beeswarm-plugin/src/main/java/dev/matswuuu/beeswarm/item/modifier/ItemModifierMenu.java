@@ -52,9 +52,13 @@ public class ItemModifierMenu {
     }
 
     public void openSelection(User gamePlayer) {
-        var equipment = gamePlayer.getEquipment().entrySet().stream()
-                .collect(Collectors.toMap(Map.Entry::getKey,
-                        e -> gamePlayer.getItems().get(e.getValue())));
+        var equipment = new HashMap<EquipmentKey, AbstractItem>();
+        for (var e : gamePlayer.getEquipment().entrySet()) {
+            var item = gamePlayer.getItems().get(e.getValue());
+            if (item == null) continue;
+            equipment.put(e.getKey(), item);
+        }
+
         var payload = new OpenItemModificationSelectionMenuPayload(equipment);
         messageService.send(gamePlayer.getPlayer(), MessageChannel.OPEN_ITEM_MODIFICATION_SELECTION_MENU,
                 payload, JsonMessageSerializer.class);

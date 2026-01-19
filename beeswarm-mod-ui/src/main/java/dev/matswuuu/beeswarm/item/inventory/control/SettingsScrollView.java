@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.settings.SettingsServiceImpl;
 import dev.matswuuu.beeswarm.settings.option.SettingsOption;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Container;
 import gg.cristalix.enginex.element.Text;
@@ -30,10 +31,11 @@ public class SettingsScrollView extends VerticalScrollView<VerticalLayout> {
     
     private void addOption(SettingsOption option) {
         val name = option.getName();
-        val description = TextUtil.getLocalizedText(String.format(I18NPattern.MOD_SETTINGS_DESCRIPTION_PATTERN, name));
+        val description = String.format(I18NPattern.MOD_SETTINGS_DESCRIPTION_PATTERN, name);
         val nameText = new Text(String.format(I18NPattern.MOD_SETTINGS_NAME_PATTERN, name))
                 .setOriginAndAlign(Relative.LEFT);
-        if (!TextUtil.getLocalizedText(description).isEmpty()) {
+        val localizedDescription = TextUtil.getLocalizedText(description);
+        if (!localizedDescription.isEmpty() && !localizedDescription.equals(description)) {
             val tooltip = TooltipData.builder()
                     .linesArray(description)
                     .autoSkip(300)
