@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class Amulet extends EquipableItem implements Timestamped {
 
-    public static final float STAT_MULTIPLIER = 1.02F;
+    public static final float STAT_MULTIPLIER = 1.1F;
 
     String id;
     Map<String, Stat> originalStats;

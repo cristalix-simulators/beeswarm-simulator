@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.user;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
+import dev.matswuuu.BeeSwarmOpenStatService;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
@@ -32,6 +33,7 @@ public class UserStatsUpdater {
             .expireAfterWrite(1, TimeUnit.MINUTES)
             .build();
     GamePlayerService gamePlayerService;
+    BeeSwarmOpenStatService openStatService;
 
     private void updatePlayTime(User user) {
         var player = user.getPlayer();
@@ -43,6 +45,7 @@ public class UserStatsUpdater {
             var hours = 1D / 60 / 60;
             new UserCompleteTaskEvent(user, QuestRequirement.PLAYTIME, hours).callEvent();
             user.getLeaderboardData().merge(LeaderboardKey.PLAYTIME, MILLIS, Double::sum);
+            openStatService.addStatistic(user.getId(), LeaderboardKey.PLAYTIME.name().toLowerCase(), 1);
         }
 
         new UserCompleteTaskEvent(user, QuestRequirement.LOG_IN, 1).callEvent();

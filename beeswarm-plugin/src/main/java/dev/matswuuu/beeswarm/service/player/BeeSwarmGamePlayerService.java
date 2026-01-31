@@ -1,9 +1,8 @@
 package dev.matswuuu.beeswarm.service.player;
 
+import dev.matswuuu.BeeSwarmOpenStatService;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.data.Currency;
-import dev.matswuuu.beeswarm.data.item.UndefinedItem;
-import dev.matswuuu.beeswarm.data.item.amulet.Amulet;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.ItemService;
@@ -20,6 +19,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -28,6 +28,7 @@ public class BeeSwarmGamePlayerService {
 
     ItemService itemService;
     StatisticService statisticService;
+    BeeSwarmOpenStatService openStatService;
 
     private long getItemAmount(User gamePlayer, Class<? extends AbstractItem> itemClass) {
         long total = 0;
@@ -45,6 +46,11 @@ public class BeeSwarmGamePlayerService {
 
         var playerId = user.getId();
         statisticService.addStatistic(playerId, key.name(), value);
+        openStatService.addStatistic(playerId, key.name().toLowerCase(), value);
+
+        if (Set.of(LeaderboardKey.RED_POLLEN, LeaderboardKey.BLUE_POLLEN, LeaderboardKey.WHITE_POLLEN).contains(key)) {
+            openStatService.addStatistic(playerId, "pollen", value);
+        }
     }
 
     public Currency addPollen(User user, double pollen) {
