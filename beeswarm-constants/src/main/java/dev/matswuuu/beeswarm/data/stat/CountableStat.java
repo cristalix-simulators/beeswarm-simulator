@@ -25,7 +25,7 @@ public class CountableStat extends Stat {
 
     @Override
     public float getFormattedNumber(float value) {
-        return (int) (value * 100) / 100F;
+        return (float) Math.floor(value);
     }
 
     @Override

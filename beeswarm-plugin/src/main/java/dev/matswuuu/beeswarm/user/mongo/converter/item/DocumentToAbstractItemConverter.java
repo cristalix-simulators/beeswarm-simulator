@@ -41,7 +41,7 @@ public class DocumentToAbstractItemConverter implements Converter<Document, Abst
             var clazz = Stat.TYPE_MAP.get(d.getString("type"));
             var stat = (Stat) clazz.getDeclaredConstructor().newInstance();
             stat.setName(statName);
-            stat.setValue(d.getDouble("value").floatValue());
+            stat.setValue(d.get("value", Number.class).floatValue());
             stats.put(statName, stat);
         }
         return stats;

@@ -24,8 +24,7 @@ public class PercentageStat extends Stat {
 
     @Override
     public float getFormattedNumber(float value) {
-        value *= 100;
-        return (int) value;
+        return (float) Math.floor(value * 100);
     }
 
     @Override
