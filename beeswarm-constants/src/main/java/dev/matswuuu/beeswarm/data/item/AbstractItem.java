@@ -25,6 +25,7 @@ import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
+import lombok.val;
 
 import java.util.*;
 
@@ -33,6 +34,7 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PROTECTED)
 public abstract class AbstractItem implements TypableObject, Describable {
 
+    public static final long MAX = Long.MAX_VALUE - 2_0000_000_000L;
     public static final Map<String, Class<?>> TYPE_MAP = new HashMap<>();
 
     static {

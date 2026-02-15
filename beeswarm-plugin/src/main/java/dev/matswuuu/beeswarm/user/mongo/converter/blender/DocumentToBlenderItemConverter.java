@@ -13,9 +13,9 @@ public class DocumentToBlenderItemConverter implements Converter<Document, Blend
     @Override
     public BlenderItem convert(Document source) {
         return new BlenderItem(
-                source.getLong("timeCompleted"),
+                source.get("timeCompleted", Number.class).longValue(),
                 source.getString("itemName"),
-                source.getLong("amount")
+                source.get("amount", Number.class).longValue()
         );
     }
 

@@ -53,8 +53,8 @@ public class UseItemsPayloadListener implements PayloadListener<UseItemsPayload>
                 continue;
             }
 
-            var amount = Math.min((int) item.getAmount(), e.getValue());
-            usableItemService.useItem(gamePlayer, item, amount);
+            var amount = Math.min(item.getAmount(), e.getValue());
+            usableItemService.useItem(gamePlayer, item, (int) amount);
         }
 
         var sendPayload = new UpdateAutoItemUsePayload(removedItems);

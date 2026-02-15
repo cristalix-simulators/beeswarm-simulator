@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.shop.single;
 
 import dev.matswuuu.beeswarm.data.shop.ShopProduct;
 import dev.matswuuu.beeswarm.data.shop.TicketShop;
+import gg.cristalix.enginex.Enginex;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
@@ -23,6 +24,7 @@ public class TicketProductElement extends SingleProductElement {
 
     @Override
     public long getHoneyPrice() {
+        amountInput.setMaxLength(6);
         return TicketShop.getHoneyPrice(start, step, count, amountSelected);
     }
 

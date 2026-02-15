@@ -40,8 +40,12 @@ public class ToolDigLineEventListener {
         for (var i = 0; i < patches; i++) {
             if (face == null) continue;
 
-            var l = mid.getRelative(face, i).getLocation();
-            blocks.add(l);
+            try {
+                var l = mid.getRelative(face, i).getLocation();
+                blocks.add(l);
+            } catch (Exception ignored) {
+
+            }
         }
 
         event.setBlocks(blocks);

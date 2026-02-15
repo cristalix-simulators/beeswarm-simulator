@@ -27,7 +27,7 @@ public class DocumentToBattlePassMissionDataConverter implements Converter<Docum
         var type = QuestRequirement.valueOf(source.getString("type"));
         var key = source.getString("key");
         var updatePeriod = BattlePassUpdatePeriod.valueOf(source.getString("updatePeriod"));
-        var progress = source.getLong("progress");
+        var progress = source.get("progress", Number.class).longValue();
         var canGetReward = source.getBoolean("canGetReward");
 
         var data = new BattlePassMissionData();

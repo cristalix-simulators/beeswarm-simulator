@@ -76,7 +76,10 @@ public class DocumentToAbstractItemConverter implements Converter<Document, Abst
     @Override
     public AbstractItem convert(Document source) {
         var name = source.getString("name");
-        var amount = source.get("amount", 1L);
+        var amount = source.containsKey("amount") ? source.get("amount", Number.class).longValue() : 1;
+        if (amount > AbstractItem.MAX) {
+            amount = 1L;
+        }
 
         AbstractItem item;
         if (source.containsKey("data")) {

@@ -60,7 +60,7 @@ beeswarm:
       INSTANT_BOMB_CONVERSION: 0.9
       INSTANT_FLAME_CONVERSION: 0.9
       INSTANT_BUBBLE_CONVERSION: 0.9
-      GOO_CONVERSION: 0.9
+      PATCHES_COLLECT: 50
     values:
       - name: "MOB_RESPAWN_TIME"
         type: "percentage"

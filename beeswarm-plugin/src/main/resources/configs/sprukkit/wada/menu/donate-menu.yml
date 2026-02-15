@@ -297,12 +297,14 @@ sprukkit:
                         1: "${sprukkit.core.donate.items.micro-converter.price.1}"
                         10: "${sprukkit.core.donate.items.micro-converter.price.10}"
                         100: "${sprukkit.core.donate.items.micro-converter.price.100}"
+                        500: "${sprukkit.core.donate.items.micro-converter.price.500}"
                   amount:
                     type: "dropDown"
                     amounts:
                       - 1
                       - 10
                       - 100
+                      - 500
                 - key: "stardust"
                   image: ${beeswarm.storage}/resources/textures/item/other/stardust.png
                   name: "beeswarm.item.stardust.localized-name"

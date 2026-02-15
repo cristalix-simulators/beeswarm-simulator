@@ -20,7 +20,7 @@ sprukkit:
           invoiceDescription: "fast-mob-respawn-perk"
           humanDescription: "Ускоренное возрождение мобов"
           price:
-            1: 459
+            1: 359
         speed-walk:
           category: "GAME_ITEM"
           invoiceDescription: "speed-walk"
@@ -32,13 +32,13 @@ sprukkit:
           invoiceDescription: "auto-quest"
           humanDescription: "Авто-сдача/принятие заданий"
           price:
-            1: 359
+            1: 269
         modifier-slot:
           category: "GAME_ITEM"
           invoiceDescription: "modifier-slot"
           humanDescription: "Слот для модификатора"
           price:
-            1: 459
+            1: 359
         amulet-storage:
           category: "GAME_ITEM"
           invoiceDescription: "amulet-storage"
@@ -50,7 +50,7 @@ sprukkit:
           invoiceDescription: "modifier-storage"
           humanDescription: "Хранилище модификаторов"
           price:
-            1: 259
+            1: 209
 
         certain-egg-bear:
           category: "PET"
@@ -95,9 +95,9 @@ sprukkit:
           invoiceDescription: "royal-jelly"
           humanDescription: "Королевское желе"
           price:
-            1: 14
-            10: 109
-            100: 1069
+            1: 3
+            10: 25
+            100: 199
         ticket:
           category: "GAME_ITEM"
           invoiceDescription: "ticket"
@@ -111,9 +111,9 @@ sprukkit:
           invoiceDescription: "magic-bean"
           humanDescription: "Магический росток"
           price:
-            1: 35
-            10: 226
-            100: 2069
+            1: 25
+            10: 189
+            100: 1669
         night-bell:
           category: "GAME_ITEM"
           invoiceDescription: "night-bell"
@@ -130,6 +130,7 @@ sprukkit:
             1: 13
             10: 119
             100: 999
+            500: 4795
         stardust:
           category: "GAME_ITEM"
           invoiceDescription: "stardust"

@@ -6,6 +6,8 @@ import java.math.BigInteger;
 
 public interface TicketShop {
 
+    long MAX = 10_000_000;
+
     static long getHoneyPrice(long start, long step, long amount) {
         val startBig = BigInteger.valueOf(start);
         val stepBig = BigInteger.valueOf(step);
@@ -26,7 +28,20 @@ public interface TicketShop {
     }
 
     static long getHoneyPrice(long start, long step, long from, long amount) {
-        return getHoneyPrice(start, step, from + amount) - getHoneyPrice(start, step, from);
+        long price = getHoneyPrice(start, step, safeAdd(from, amount)) -
+                getHoneyPrice(start, step, Math.min(from, MAX));
+        if (price == 0) {
+            return getHoneyPrice(start, step, MAX + amount) - getHoneyPrice(start, step, MAX);
+        } else {
+            return price;
+        }
+    }
+
+    static long safeAdd(long a, long b) {
+        if (b > 0 && a > Long.MAX_VALUE - b) {
+            return MAX;  // cap at max
+        }
+        return Math.min(a + b, MAX);
     }
 
     long getStart();

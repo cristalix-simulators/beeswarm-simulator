@@ -53,6 +53,7 @@ mob:
             UNCOMMON: 0.5
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: blue-moonveil
           probability: 0.3
@@ -60,6 +61,7 @@ mob:
             UNCOMMON: 0.5
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: blue-voidstone
           probability: 0.3
@@ -67,6 +69,7 @@ mob:
             UNCOMMON: 0.5
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: mantis%2
       modelPath: "bedrock/entity/mantis.zip"
@@ -120,6 +123,7 @@ mob:
             UNCOMMON: 0.5
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: blue-frostfang
           probability: 0.3
@@ -127,6 +131,7 @@ mob:
             UNCOMMON: 0.5
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: blue-blazeglass
           probability: 0.3
@@ -134,6 +139,7 @@ mob:
             UNCOMMON: 0.5
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: mantis%3
       modelPath: "bedrock/entity/mantis.zip"
@@ -187,6 +193,7 @@ mob:
             UNCOMMON: 0.5
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: blue-shadowgem
           probability: 0.3
@@ -194,3 +201,4 @@ mob:
             UNCOMMON: 0.5
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05

@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.data.shop.ShopProduct;
 import dev.matswuuu.beeswarm.payload.shop.BuyProductPayload;
 import dev.matswuuu.beeswarm.util.NumberFormatter;
 import dev.matswuuu.sprukkit.mod.message.MessageService;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.carved.AbstractCarvedRectangle;
 import gg.cristalix.enginex.event.element.ButtonActionEvent;

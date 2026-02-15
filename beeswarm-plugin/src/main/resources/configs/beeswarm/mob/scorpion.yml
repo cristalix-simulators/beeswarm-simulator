@@ -54,6 +54,7 @@ mob:
             UNCOMMON: 0.5
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: red-moonveil
           probability: 0.3
@@ -61,6 +62,7 @@ mob:
             UNCOMMON: 0.5
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: red-voidstone
           probability: 0.3
@@ -68,6 +70,7 @@ mob:
             UNCOMMON: 0.5
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: red-dawnspire
           probability: 0.3
@@ -75,6 +78,7 @@ mob:
             UNCOMMON: 0.5
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.BedrockEnemyEntity"
       name: scorpion%2
       modelPath: "bedrock/entity/scorpion.zip"
@@ -128,6 +132,7 @@ mob:
             UNCOMMON: 0.5
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: red-blazeglass
           probability: 0.3
@@ -135,6 +140,7 @@ mob:
             UNCOMMON: 0.5
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: red-stormcore
           probability: 0.3
@@ -142,6 +148,7 @@ mob:
             UNCOMMON: 0.5
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: red-shadowgem
           probability: 0.3
@@ -149,3 +156,4 @@ mob:
             UNCOMMON: 0.5
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
