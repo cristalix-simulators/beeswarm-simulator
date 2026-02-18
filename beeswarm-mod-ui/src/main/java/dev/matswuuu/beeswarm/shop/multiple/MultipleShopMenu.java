@@ -67,7 +67,7 @@ public class MultipleShopMenu extends ShopMenu<VerticalLayout> {
                 .filter(category -> products.stream().anyMatch(product -> product.getCategory().equals(category)))
                 .collect(Collectors.toList());
         val categories = enabledCategories.stream()
-                .map(category -> String.format(I18NPattern.ITEM_TYPE_TITLE_PATTERN, category))
+                .map(category -> String.format(I18NPattern.ITEM_TYPE_TITLE_PATTERN, category.replace("tool", "tool2")))
                 .collect(Collectors.toList());
         categorySwitcher = new Switcher(categories)
                 .setSize(new V3(header.getSizeX(), 38))

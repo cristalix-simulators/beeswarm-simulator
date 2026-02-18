@@ -42,14 +42,15 @@ public class BeeSwarmGamePlayerService {
 
     public void addLeaderboardData(User user, LeaderboardKey key, double value) {
         var leaderboardData = user.getLeaderboardData();
-        leaderboardData.merge(key, value, Double::sum);
+        var v = leaderboardData.merge(key, value, Double::sum);
 
         var playerId = user.getId();
         statisticService.addStatistic(playerId, key.name(), value);
-        openStatService.addStatistic(playerId, key.name().toLowerCase(), value);
+        openStatService.addStatistic(playerId, key.name().toLowerCase(), v);
 
         if (Set.of(LeaderboardKey.RED_POLLEN, LeaderboardKey.BLUE_POLLEN, LeaderboardKey.WHITE_POLLEN).contains(key)) {
-            openStatService.addStatistic(playerId, "pollen", value);
+            var pollen = leaderboardData.get(LeaderboardKey.RED_POLLEN) + leaderboardData.get(LeaderboardKey.WHITE_POLLEN) + leaderboardData.get(LeaderboardKey.BLUE_POLLEN);
+            openStatService.addStatistic(playerId, "pollen", pollen);
         }
     }
 

@@ -45,7 +45,7 @@ public class UserStatsUpdater {
             var hours = 1D / 60 / 60;
             new UserCompleteTaskEvent(user, QuestRequirement.PLAYTIME, hours).callEvent();
             user.getLeaderboardData().merge(LeaderboardKey.PLAYTIME, MILLIS, Double::sum);
-            openStatService.addStatistic(user.getId(), LeaderboardKey.PLAYTIME.name().toLowerCase(), 1);
+            openStatService.addStatistic(user.getId(), LeaderboardKey.PLAYTIME.name().toLowerCase(), user.getLeaderboardData().get(LeaderboardKey.PLAYTIME) / 1000);
         }
 
         new UserCompleteTaskEvent(user, QuestRequirement.LOG_IN, 1).callEvent();

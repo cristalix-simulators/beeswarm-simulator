@@ -71,7 +71,7 @@ public class BeeSwarmOpenStatService {
         if (hidden.contains(playerId)) return;
 
         var statisticsMap = statisticsCache.get(playerId, HashMap::new);
-        statisticsMap.merge(key, value, Double::sum);
+        statisticsMap.put(key, value);
     }
 
 }
