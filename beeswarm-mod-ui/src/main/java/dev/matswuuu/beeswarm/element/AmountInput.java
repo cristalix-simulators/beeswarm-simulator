@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.element;
 
 import dev.matswuuu.beeswarm.element.event.AmountInputUpdateEvent;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.animation.Animation;
 import gg.cristalix.enginex.animation.AnimationClip;
 import gg.cristalix.enginex.color.Color;
@@ -191,6 +192,12 @@ public class AmountInput extends Input {
         this.min = min;
         setAmount(min);
         return this;
+    }
+
+    @Override
+    public Input setMaxLength(int maxLength) {
+        max = (long) Math.pow(10, maxLength) - 1;
+        return super.setMaxLength(maxLength);
     }
 
 }

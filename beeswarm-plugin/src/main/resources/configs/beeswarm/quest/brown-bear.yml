@@ -506,10 +506,6 @@ beeswarm:
                 type: "ITEM"
                 min: 5
                 max: 5
-              - name: "micro-converter"
-                type: "ITEM"
-                min: 5
-                max: 5
               - name: "royal-jelly"
                 type: "ITEM"
                 min: 1
@@ -584,10 +580,6 @@ beeswarm:
                 type: "ITEM"
                 min: 5
                 max: 5
-              - name: "micro-converter"
-                type: "ITEM"
-                min: 5
-                max: 5
               - name: "royal-jelly"
                 type: "ITEM"
                 min: 1
@@ -597,10 +589,10 @@ beeswarm:
               - COLLECT_BLUE_POLLEN
           48:
             reward:
-              - name: "micro-converter"
+              - name: "ticket"
                 type: "ITEM"
                 min: 2
-                max: 2
+                max: 3
               - name: "royal-jelly"
                 type: "ITEM"
                 min: 1

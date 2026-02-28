@@ -2,12 +2,14 @@ package dev.matswuuu.beeswarm.item.modifier;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.data.item.equipable.EquipableItem;
+import dev.matswuuu.beeswarm.data.item.equipable.EquipmentKey;
 import dev.matswuuu.beeswarm.data.item.modifier.ItemModifier;
 import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.event.stat.StativeUnequippedEvent;
 import dev.matswuuu.beeswarm.item.modifier.configuration.ItemModifierConfiguration;
 import dev.matswuuu.beeswarm.data.item.modifier.definition.ItemModifierDefinition;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
+import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import gg.cristalix.wada.color.palette.Palette;
@@ -19,6 +21,7 @@ import lombok.val;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.stereotype.Service;
 
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Map;
 import java.util.function.Function;
@@ -31,6 +34,7 @@ import java.util.stream.Collectors;
 public class ItemModifierService {
 
     BeeSwarmGamePlayerService playerService;
+    StatService statService;
     ItemModifierConfiguration configuration;
 
     private ItemModifierDefinition getDefinition(String id) {
@@ -112,9 +116,19 @@ public class ItemModifierService {
             if (item == null || item.getAmount() < e.getValue()) return;
         }
 
+        Arrays.stream(EquipmentKey.values())
+                .map(gamePlayer::<EquipableItem>getEquipment)
+                .filter(equipment -> equipment != null && equipment.getModifiers().containsValue(itemModifier))
+                .forEach(equipment -> statService.unequipStative(gamePlayer, equipment));
+
         playerService.addHoney(gamePlayer, -upgradeHoney);
         playerService.addItems(gamePlayer, upgradeItems, -1);
         itemModifier.setLevel(itemModifier.getLevel() + 1);
+
+        Arrays.stream(EquipmentKey.values())
+                .map(gamePlayer::<EquipableItem>getEquipment)
+                .filter(equipment -> equipment != null && equipment.getModifiers().containsValue(itemModifier))
+                .forEach(equipment -> statService.equipStative(gamePlayer, equipment));
     }
 
     public void exchangeModifiers(User gamePlayer, Collection<ItemModifier> modifiers) {

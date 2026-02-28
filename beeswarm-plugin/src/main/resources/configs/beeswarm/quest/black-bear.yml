@@ -506,10 +506,6 @@ beeswarm:
                 type: "ITEM"
                 min: 5
                 max: 5
-              - name: "micro-converter"
-                type: "ITEM"
-                min: 5
-                max: 5
               - name: "royal-jelly"
                 type: "ITEM"
                 min: 1
@@ -581,10 +577,6 @@ beeswarm:
                 min: 2200000
                 max: 2200000
               - name: "ticket"
-                type: "ITEM"
-                min: 5
-                max: 5
-              - name: "micro-converter"
                 type: "ITEM"
                 min: 5
                 max: 5
@@ -679,10 +671,6 @@ beeswarm:
                 type: "ITEM"
                 min: 300
                 max: 300
-              - name: "micro-converter"
-                type: "ITEM"
-                min: 5
-                max: 5
               - name: "royal-jelly"
                 type: "ITEM"
                 min: 2
@@ -1344,10 +1332,10 @@ beeswarm:
               - COLLECT_ANY_POLLEN_FROM_FIELD
           78:
             reward:
-              - name: "micro-converter"
+              - name: "ticket"
                 type: "ITEM"
-                min: 2
-                max: 2
+                min: 1
+                max: 3
             possibleRequirements:
               - COLLECT_ANY_POLLEN
               - COLLECT_ANY_POLLEN_FROM_FIELD
