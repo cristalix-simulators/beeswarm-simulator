@@ -16,7 +16,7 @@ public class PollenQuestRequirementProvider implements QuestRequirementProvider 
 
     private static final int MAX_REQUIREMENTS = 2;
     private static final int MIN_POLLEN = 200;
-    private static final double SCALE_FACTOR = 0.1;
+    private static final double SCALE_FACTOR = 0.06;
 
     @Override
     public Set<QuestRequirement> getHandleRequirements() {

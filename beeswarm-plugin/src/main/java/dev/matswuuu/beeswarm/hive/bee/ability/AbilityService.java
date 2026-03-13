@@ -28,7 +28,6 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class AbilityService implements JsonManager {
 
-    SoundManager soundManager;
     ObjectMapper objectMapper;
     Map<String, Map.Entry<Class<?>, JsonObject>> jsonAbilities;
 
@@ -42,15 +41,6 @@ public class AbilityService implements JsonManager {
     public Class<?> getJsonClass(String key) {
         return jsonAbilities.containsKey(key) ?
                 jsonAbilities.get(key).getKey() : null;
-    }
-
-    @GenericEventHandler
-    public void onUserCollectToken(UserCollectTokenEvent<AbstractAbility> event) {
-        var user = event.getGamePlayer();
-        var ability = event.getToken();
-
-        var sound = ability.getSound();
-        if (sound != null) soundManager.playSound(user.getPlayer(), sound);
     }
 
     @SneakyThrows

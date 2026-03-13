@@ -32,7 +32,6 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class GooService implements FlowerStateHandler<GooStateData> {
 
-    SoundManager soundManager;
     FieldService fieldService;
 
     @GenericEventHandler
@@ -43,8 +42,6 @@ public class GooService implements FlowerStateHandler<GooStateData> {
     public boolean gumdrop(User user, int radius, int amount) {
         if (fieldService.verifyOnField(user) == null) return false;
         var player = user.getPlayer();
-
-        soundManager.playSound(player, "gumdrop");
 
         var loc = player.getLocation();
         var blocks = Utils.getRelativeBlocks(loc.getBlock(), radius, amount, true, false, true);

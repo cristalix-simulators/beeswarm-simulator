@@ -122,6 +122,9 @@ public class BattlePassService {
                 mission.setProgress(totalProgress);
 
                 if (totalProgress >= required) {
+                    missionData.setCanGetReward(false);
+                    addMissionXp(gamePlayer, missionData);
+
                     MessageUtil.sendMessage(gamePlayer, Palette.GREEN_LIGHT,
                             I18N.BEESWARM_BATTLE_PASS_NOTIFICATION_MISSION_COMPLETE);
                     SoundUtil.playSound(gamePlayer.getPlayer(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP);

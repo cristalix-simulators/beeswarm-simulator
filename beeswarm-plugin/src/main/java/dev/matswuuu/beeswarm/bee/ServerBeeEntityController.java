@@ -12,6 +12,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import lombok.extern.slf4j.Slf4j;
 import net.minecraft.server.v1_12_R1.ChunkProviderServer;
 import org.bukkit.Bukkit;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -20,6 +21,7 @@ import org.springframework.stereotype.Component;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
+@Slf4j
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -70,7 +72,11 @@ public class ServerBeeEntityController extends BeeEntityController {
                     bee.setPosition(getPlayerPosition(playerId));
                 }
 
-                move(playerId, i, bee, 0.5F);
+                try {
+                    move(playerId, i, bee, 0.5F);
+                } catch (Exception e) {
+                    log.error("Error while moving bee", e);
+                }
             }
         }
     }

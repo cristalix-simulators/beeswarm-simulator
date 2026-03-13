@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.battlepass.data.BattlePassMissionData;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import dev.matswuuu.wada.event.battlepass.PlayerGetBattlePassMissionXpEvent;
+import dev.matswuuu.wada.menu.battlepass.BattlePassMenuModule;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

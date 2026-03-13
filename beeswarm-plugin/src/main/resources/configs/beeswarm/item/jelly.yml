@@ -9,7 +9,7 @@ item:
             RARE: 1
             EPIC: 0.001538
             LEGENDARY: 0.0002
-            MYTHIC: 0.00005
+            MYTHIC: 0.00002
           availableRarities:
             - COMMON
             - RARE
@@ -23,7 +23,7 @@ item:
             RARE: 1
             EPIC: 0.1
             LEGENDARY: 0.02
-            MYTHIC: 0.004
+            MYTHIC: 0.0003
           availableRarities:
             - COMMON
             - RARE

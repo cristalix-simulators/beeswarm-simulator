@@ -22,10 +22,7 @@ import gg.cristalix.enginex.Enginex;
 @RequiredArgsConstructor
 public class MouseManager implements Manager {
 
-    final SoundManager soundManager;
-
     long cooldown;
-    boolean wasOnFlower;
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
@@ -35,29 +32,13 @@ public class MouseManager implements Manager {
         );
     }
 
-    private void playSound() {
-        CooldownUtil.execute("collect-pollen-sound", () -> {
-            if (wasOnFlower) soundManager.playSound("collect-pollen");
-        }, 600);
-    }
-
     @Override
     public void initialize() {
-        Enginex.registerEvent(MousePress.class, event -> playSound());
-        Enginex.registerEvent(GameTickPre.class, event -> {
-            val player = Enginex.getPlayer();
-            val block = Enginex.getWorld().getBlockState(player.getX(), player.getY(), player.getZ());
-            wasOnFlower = EntityBee.POLLEN_ID.contains(block.getId());
-        });
         Enginex.registerEvent(GameTickPost.class, event -> {
             if (!Mouse.isButtonDown(0) ||
                     Enginex.getScreen() != null ||
                     Enginex.getCurrentScreen() != null) return;
-
-            CooldownUtil.execute("collect-pollen-mouse", () -> {
-                playSound();
-                Enginex.getMinecraft().leftClickMouse();
-            }, cooldown);
+            CooldownUtil.execute("collect-pollen-mouse", () -> Enginex.getMinecraft().leftClickMouse(), cooldown);
         });
     }
 

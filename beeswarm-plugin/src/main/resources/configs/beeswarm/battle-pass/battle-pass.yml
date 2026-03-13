@@ -1,7 +1,7 @@
 beeswarm:
   battle-pass:
     endDate: "2025-08-31"
-    requiredExperience: 1500
+    requiredExperience: 1000
     missions:
       # hourly
       - type: "LOG_IN"
@@ -52,37 +52,37 @@ beeswarm:
 
       # daily
       - type: "USE_ITEM"
-        experienceReward: 25
+        experienceReward: 150
         updatePeriod: "DAILY"
         key: "red-extract"
         required: 3
       - type: "USE_ITEM"
-        experienceReward: 25
+        experienceReward: 150
         updatePeriod: "DAILY"
         key: "blue-extract"
         required: 3
       - type: "KILL_MOB"
-        experienceReward: 20
+        experienceReward: 150
         updatePeriod: "DAILY"
         key: "spider"
         required: 5
       - type: "KILL_MOB"
-        experienceReward: 20
+        experienceReward: 150
         updatePeriod: "DAILY"
         key: "spider"
         required: 5
       - type: "DESTROY_SPROUT"
-        experienceReward: 20
+        experienceReward: 150
         updatePeriod: "DAILY"
         key: "VALUE"
         required: 5
       - type: "REACH_ANT_CHALLENGE_SCORE"
-        experienceReward: 30
+        experienceReward: 250
         updatePeriod: "DAILY"
         key: "VALUE"
         required: 500
       - type: "KILL_MOB"
-        experienceReward: 100
+        experienceReward: 500
         updatePeriod: "DAILY"
         key: "kingbeetle"
         required: 1
@@ -94,15 +94,15 @@ beeswarm:
         key: "VALUE"
         required: 3000000000
       - type: "CRAFT_ITEM"
-        experienceReward: 3000
+        experienceReward: 5000
         updatePeriod: "SEASONAL"
         key: "glue"
-        required: 350
+        required: 800
       - type: "KILL_MOB"
-        experienceReward: 3500
+        experienceReward: 4500
         updatePeriod: "SEASONAL"
         key: "stumpsnail"
-        required: 10
+        required: 35
       - type: "COMPLETE_QUEST"
         experienceReward: 2500
         updatePeriod: "SEASONAL"
@@ -117,25 +117,25 @@ beeswarm:
         donate:
           name: "diamond-egg"
           type: "ITEM"
-          min: 1
-          max: 1
+          min: 3
+          max: 3
       - free: # 2
           name: "white-local-booster"
           type: "ITEM"
           min: 1
           max: 1
         donate:
-          name: "ticket"
+          name: "super-smoothie"
           type: "ITEM"
-          min: 10
-          max: 10
+          min: 3
+          max: 3
       - free: # 3
           name: "field-dice"
           type: "ITEM"
           min: 2
           max: 2
         donate:
-          name: "smooth-dice"
+          name: "loaded-dice"
           type: "ITEM"
           min: 3
           max: 3
@@ -145,20 +145,20 @@ beeswarm:
           min: 1
           max: 1
         donate:
-          name: "night-bell"
+          name: "micro-converter"
           type: "ITEM"
-          min: 4
-          max: 4
+          min: 10
+          max: 10
       - free: # 5
-          name: "royal-jelly"
+          name: "magic-bean"
           type: "ITEM"
-          min: 5
-          max: 5
+          min: 3
+          max: 3
         donate:
           name: "star-jelly"
           type: "ITEM"
-          min: 1
-          max: 1
+          min: 4
+          max: 4
       - free: # 6
           name: "luck-local-booster"
           type: "ITEM"
@@ -167,15 +167,15 @@ beeswarm:
         donate:
           name: "micro-converter"
           type: "ITEM"
-          min: 3
-          max: 3
+          min: 10
+          max: 10
       - free: # 7
           name: "field-dice"
           type: "ITEM"
           min: 2
           max: 2
         donate:
-          name: "smooth-dice"
+          name: "loaded-dice"
           type: "ITEM"
           min: 3
           max: 3
@@ -185,20 +185,20 @@ beeswarm:
           min: 1
           max: 1
         donate:
-          name: "ticket"
+          name: "super-smoothie"
           type: "ITEM"
-          min: 10
-          max: 10
+          min: 3
+          max: 3
       - free: # 9
           name: "neon-berry"
           type: "ITEM"
           min: 10
           max: 10
         donate:
-          name: "glitter"
+          name: "micro-converter"
           type: "ITEM"
-          min: 3
-          max: 3
+          min: 10
+          max: 10
       - free: # 10
           name: "magic-bean"
           type: "ITEM"
@@ -216,353 +216,50 @@ beeswarm:
           min: 500
           max: 500
         donate:
-          name: "loaded-dice"
-          type: "ITEM"
-          min: 2
-          max: 2
-      - free: # 2
-          name: "white-local-booster"
-          type: "ITEM"
-          min: 1
-          max: 1
-        donate:
-          name: "ticket"
-          type: "ITEM"
-          min: 10
-          max: 10
-      - free: # 3
-          name: "field-dice"
-          type: "ITEM"
-          min: 2
-          max: 2
-        donate:
-          name: "smooth-dice"
-          type: "ITEM"
-          min: 3
-          max: 3
-      - free: # 4
-          name: "red-local-booster"
-          type: "ITEM"
-          min: 1
-          max: 1
-        donate:
-          name: "night-bell"
-          type: "ITEM"
-          min: 4
-          max: 4
-      - free: # 5
-          name: "royal-jelly"
-          type: "ITEM"
-          min: 5
-          max: 5
-        donate:
-          name: "star-jelly"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 6
-          name: "luck-local-booster"
-          type: "ITEM"
-          min: 1
-          max: 1
-        donate:
-          name: "micro-converter"
-          type: "ITEM"
-          min: 3
-          max: 3
-      - free: # 7
-          name: "field-dice"
-          type: "ITEM"
-          min: 2
-          max: 2
-        donate:
-          name: "smooth-dice"
-          type: "ITEM"
-          min: 3
-          max: 3
-      - free: # 8
-          name: "blue-local-booster"
-          type: "ITEM"
-          min: 1
-          max: 1
-        donate:
-          name: "ticket"
-          type: "ITEM"
-          min: 10
-          max: 10
-      - free: # 9
-          name: "neon-berry"
-          type: "ITEM"
-          min: 10
-          max: 10
-        donate:
-          name: "glitter"
-          type: "ITEM"
-          min: 3
-          max: 3
-      - free: # 10
-          name: "magic-bean"
-          type: "ITEM"
-          min: 8
-          max: 8
-        donate:
-          name: "super-smoothie"
-          type: "ITEM"
-          min: 2
-          max: 2
-
-      - free: # 1
-          name: "blueberry"
-          type: "ITEM"
-          min: 750
-          max: 750
-        donate:
-          name: "loaded-dice"
-          type: "ITEM"
-          min: 2
-          max: 2
-      - free: # 2
-          name: "white-local-booster"
-          type: "ITEM"
-          min: 1
-          max: 1
-        donate:
-          name: "ticket"
-          type: "ITEM"
-          min: 10
-          max: 10
-      - free: # 3
-          name: "field-dice"
-          type: "ITEM"
-          min: 2
-          max: 2
-        donate:
-          name: "smooth-dice"
-          type: "ITEM"
-          min: 3
-          max: 3
-      - free: # 4
-          name: "red-local-booster"
-          type: "ITEM"
-          min: 1
-          max: 1
-        donate:
-          name: "night-bell"
-          type: "ITEM"
-          min: 4
-          max: 4
-      - free: # 5
-          name: "royal-jelly"
-          type: "ITEM"
-          min: 5
-          max: 5
-        donate:
-          name: "star-jelly"
-          type: "ITEM"
-          min: 1
-          max: 1
-      - free: # 6
-          name: "luck-local-booster"
-          type: "ITEM"
-          min: 1
-          max: 1
-        donate:
-          name: "micro-converter"
-          type: "ITEM"
-          min: 3
-          max: 3
-      - free: # 7
-          name: "field-dice"
-          type: "ITEM"
-          min: 2
-          max: 2
-        donate:
-          name: "smooth-dice"
-          type: "ITEM"
-          min: 3
-          max: 3
-      - free: # 8
-          name: "blue-local-booster"
-          type: "ITEM"
-          min: 1
-          max: 1
-        donate:
-          name: "ticket"
-          type: "ITEM"
-          min: 10
-          max: 10
-      - free: # 9
-          name: "neon-berry"
-          type: "ITEM"
-          min: 10
-          max: 10
-        donate:
-          name: "glitter"
-          type: "ITEM"
-          min: 3
-          max: 3
-      - free: # 10
-          name: "magic-bean"
-          type: "ITEM"
-          min: 10
-          max: 10
-        donate:
-          name: "super-smoothie"
-          type: "ITEM"
-          min: 2
-          max: 2
-
-      - free: # 1
-          name: "blueberry"
-          type: "ITEM"
-          min: 750
-          max: 750
-        donate:
-          name: "loaded-dice"
-          type: "ITEM"
-          min: 2
-          max: 2
-      - free: # 2
-          name: "white-local-booster"
-          type: "ITEM"
-          min: 1
-          max: 1
-        donate:
-          name: "ticket"
+          name: "glue"
           type: "ITEM"
           min: 15
           max: 15
-      - free: # 3
-          name: "field-dice"
-          type: "ITEM"
-          min: 2
-          max: 2
-        donate:
-          name: "smooth-dice"
-          type: "ITEM"
-          min: 5
-          max: 5
-      - free: # 4
-          name: "red-local-booster"
+      - free: # 2
+          name: "white-local-booster"
           type: "ITEM"
           min: 1
           max: 1
-        donate:
-          name: "night-bell"
-          type: "ITEM"
-          min: 4
-          max: 4
-      - free: # 5
-          name: "royal-jelly"
-          type: "ITEM"
-          min: 5
-          max: 5
-        donate:
-          name: "star-jelly"
-          type: "ITEM"
-          min: 2
-          max: 2
-      - free: # 6
-          name: "luck-local-booster"
-          type: "ITEM"
-          min: 1
-          max: 1
-        donate:
-          name: "micro-converter"
-          type: "ITEM"
-          min: 3
-          max: 3
-      - free: # 7
-          name: "field-dice"
-          type: "ITEM"
-          min: 2
-          max: 2
-        donate:
-          name: "smooth-dice"
-          type: "ITEM"
-          min: 3
-          max: 3
-      - free: # 8
-          name: "blue-local-booster"
-          type: "ITEM"
-          min: 1
-          max: 1
-        donate:
-          name: "ticket"
-          type: "ITEM"
-          min: 15
-          max: 15
-      - free: # 9
-          name: "neon-berry"
-          type: "ITEM"
-          min: 10
-          max: 10
-        donate:
-          name: "glitter"
-          type: "ITEM"
-          min: 3
-          max: 3
-      - free: # 10
-          name: "magic-bean"
-          type: "ITEM"
-          min: 13
-          max: 13
         donate:
           name: "super-smoothie"
           type: "ITEM"
           min: 3
           max: 3
-
-      - free: # 1
-          name: "gumdrops"
-          type: "ITEM"
-          min: 250
-          max: 250
-        donate:
-          name: "loaded-dice"
-          type: "ITEM"
-          min: 3
-          max: 3
-      - free: # 2
-          name: "white-local-booster"
-          type: "ITEM"
-          min: 1
-          max: 1
-        donate:
-          name: "ticket"
-          type: "ITEM"
-          min: 15
-          max: 15
       - free: # 3
           name: "field-dice"
           type: "ITEM"
           min: 2
           max: 2
         donate:
-          name: "smooth-dice"
+          name: "loaded-dice"
           type: "ITEM"
-          min: 5
-          max: 5
+          min: 3
+          max: 3
       - free: # 4
           name: "red-local-booster"
           type: "ITEM"
           min: 1
           max: 1
         donate:
-          name: "night-bell"
+          name: "micro-converter"
           type: "ITEM"
-          min: 4
-          max: 4
+          min: 10
+          max: 10
       - free: # 5
-          name: "royal-jelly"
-          type: "ITEM"
-          min: 15
-          max: 15
-        donate:
-          name: "star-jelly"
+          name: "magic-bean"
           type: "ITEM"
           min: 3
           max: 3
+        donate:
+          name: "star-jelly"
+          type: "ITEM"
+          min: 4
+          max: 4
       - free: # 6
           name: "luck-local-booster"
           type: "ITEM"
@@ -571,15 +268,15 @@ beeswarm:
         donate:
           name: "micro-converter"
           type: "ITEM"
-          min: 3
-          max: 3
+          min: 10
+          max: 10
       - free: # 7
           name: "field-dice"
           type: "ITEM"
           min: 2
           max: 2
         donate:
-          name: "smooth-dice"
+          name: "loaded-dice"
           type: "ITEM"
           min: 3
           max: 3
@@ -589,20 +286,323 @@ beeswarm:
           min: 1
           max: 1
         donate:
-          name: "ticket"
+          name: "super-smoothie"
           type: "ITEM"
-          min: 15
-          max: 15
+          min: 3
+          max: 3
       - free: # 9
           name: "neon-berry"
           type: "ITEM"
           min: 10
           max: 10
         donate:
-          name: "glitter"
+          name: "micro-converter"
+          type: "ITEM"
+          min: 10
+          max: 10
+      - free: # 10
+          name: "magic-bean"
+          type: "ITEM"
+          min: 5
+          max: 5
+        donate:
+          name: "star-treat"
+          type: "ITEM"
+          min: 1
+          max: 1
+
+      - free: # 1
+          name: "strawberry"
+          type: "ITEM"
+          min: 500
+          max: 500
+        donate:
+          name: "glue"
+          type: "ITEM"
+          min: 15
+          max: 15
+      - free: # 2
+          name: "white-local-booster"
+          type: "ITEM"
+          min: 1
+          max: 1
+        donate:
+          name: "super-smoothie"
           type: "ITEM"
           min: 3
           max: 3
+      - free: # 3
+          name: "field-dice"
+          type: "ITEM"
+          min: 2
+          max: 2
+        donate:
+          name: "loaded-dice"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 4
+          name: "red-local-booster"
+          type: "ITEM"
+          min: 1
+          max: 1
+        donate:
+          name: "micro-converter"
+          type: "ITEM"
+          min: 10
+          max: 10
+      - free: # 5
+          name: "magic-bean"
+          type: "ITEM"
+          min: 3
+          max: 3
+        donate:
+          name: "star-jelly"
+          type: "ITEM"
+          min: 4
+          max: 4
+      - free: # 6
+          name: "luck-local-booster"
+          type: "ITEM"
+          min: 1
+          max: 1
+        donate:
+          name: "micro-converter"
+          type: "ITEM"
+          min: 10
+          max: 10
+      - free: # 7
+          name: "field-dice"
+          type: "ITEM"
+          min: 2
+          max: 2
+        donate:
+          name: "loaded-dice"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 8
+          name: "blue-local-booster"
+          type: "ITEM"
+          min: 1
+          max: 1
+        donate:
+          name: "super-smoothie"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 9
+          name: "neon-berry"
+          type: "ITEM"
+          min: 10
+          max: 10
+        donate:
+          name: "micro-converter"
+          type: "ITEM"
+          min: 10
+          max: 10
+      - free: # 10
+          name: "magic-bean"
+          type: "ITEM"
+          min: 5
+          max: 5
+        donate:
+          name: "star-treat"
+          type: "ITEM"
+          min: 1
+          max: 1
+
+      - free: # 1
+          name: "strawberry"
+          type: "ITEM"
+          min: 500
+          max: 500
+        donate:
+          name: "glue"
+          type: "ITEM"
+          min: 15
+          max: 15
+      - free: # 2
+          name: "white-local-booster"
+          type: "ITEM"
+          min: 1
+          max: 1
+        donate:
+          name: "super-smoothie"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 3
+          name: "field-dice"
+          type: "ITEM"
+          min: 2
+          max: 2
+        donate:
+          name: "loaded-dice"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 4
+          name: "red-local-booster"
+          type: "ITEM"
+          min: 1
+          max: 1
+        donate:
+          name: "micro-converter"
+          type: "ITEM"
+          min: 10
+          max: 10
+      - free: # 5
+          name: "magic-bean"
+          type: "ITEM"
+          min: 3
+          max: 3
+        donate:
+          name: "star-jelly"
+          type: "ITEM"
+          min: 4
+          max: 4
+      - free: # 6
+          name: "luck-local-booster"
+          type: "ITEM"
+          min: 1
+          max: 1
+        donate:
+          name: "micro-converter"
+          type: "ITEM"
+          min: 10
+          max: 10
+      - free: # 7
+          name: "field-dice"
+          type: "ITEM"
+          min: 2
+          max: 2
+        donate:
+          name: "loaded-dice"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 8
+          name: "blue-local-booster"
+          type: "ITEM"
+          min: 1
+          max: 1
+        donate:
+          name: "super-smoothie"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 9
+          name: "neon-berry"
+          type: "ITEM"
+          min: 10
+          max: 10
+        donate:
+          name: "micro-converter"
+          type: "ITEM"
+          min: 10
+          max: 10
+      - free: # 10
+          name: "magic-bean"
+          type: "ITEM"
+          min: 5
+          max: 5
+        donate:
+          name: "star-treat"
+          type: "ITEM"
+          min: 1
+          max: 1
+
+      - free: # 1
+          name: "strawberry"
+          type: "ITEM"
+          min: 500
+          max: 500
+        donate:
+          name: "glue"
+          type: "ITEM"
+          min: 15
+          max: 15
+      - free: # 2
+          name: "white-local-booster"
+          type: "ITEM"
+          min: 1
+          max: 1
+        donate:
+          name: "super-smoothie"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 3
+          name: "field-dice"
+          type: "ITEM"
+          min: 2
+          max: 2
+        donate:
+          name: "loaded-dice"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 4
+          name: "red-local-booster"
+          type: "ITEM"
+          min: 1
+          max: 1
+        donate:
+          name: "micro-converter"
+          type: "ITEM"
+          min: 10
+          max: 10
+      - free: # 5
+          name: "magic-bean"
+          type: "ITEM"
+          min: 3
+          max: 3
+        donate:
+          name: "star-jelly"
+          type: "ITEM"
+          min: 4
+          max: 4
+      - free: # 6
+          name: "luck-local-booster"
+          type: "ITEM"
+          min: 1
+          max: 1
+        donate:
+          name: "micro-converter"
+          type: "ITEM"
+          min: 10
+          max: 10
+      - free: # 7
+          name: "field-dice"
+          type: "ITEM"
+          min: 2
+          max: 2
+        donate:
+          name: "loaded-dice"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 8
+          name: "blue-local-booster"
+          type: "ITEM"
+          min: 1
+          max: 1
+        donate:
+          name: "super-smoothie"
+          type: "ITEM"
+          min: 3
+          max: 3
+      - free: # 9
+          name: "neon-berry"
+          type: "ITEM"
+          min: 10
+          max: 10
+        donate:
+          name: "micro-converter"
+          type: "ITEM"
+          min: 10
+          max: 10
       - free: # 10
           clazz: "p13n"
           name: "free-p13n"

@@ -124,7 +124,7 @@ public class User extends GamePlayer implements Cooldownable, GuidePlayer {
         }
 
         return statMap.getValue(StatName.CAPACITY) *
-                (statMap.getValue(StatName.CAPACITY_MULTIPLIER) + fieldMultiplier);
+                statMap.getValue(StatName.CAPACITY_MULTIPLIER) * fieldMultiplier;
     }
 
     @Nullable
