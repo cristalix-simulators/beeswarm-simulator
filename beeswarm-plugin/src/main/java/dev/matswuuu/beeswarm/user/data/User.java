@@ -115,7 +115,7 @@ public class User extends GamePlayer implements Cooldownable, GuidePlayer {
     }
 
     public float getCapacity() {
-        var fieldMultiplier = 0F;
+        var fieldMultiplier = 1F;
         if (currentField != null) {
             for (var e : currentField.getColors().entrySet()) {
                 var statName = e.getKey().name() + "_FIELD_CAPACITY";
