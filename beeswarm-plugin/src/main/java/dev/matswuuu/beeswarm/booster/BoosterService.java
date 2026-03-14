@@ -151,7 +151,7 @@ public class BoosterService {
             var xp = beeService.getFeedXp(gamePlayer, bond);
             beeService.feedBee(gamePlayer, bee, xp);
         }
-        return Math.max(Long.MAX_VALUE / 2, bond);
+        return Math.max(0, bond);
     }
 
     public void thxBuyer(User buyer, UUID thankedPlayer) {

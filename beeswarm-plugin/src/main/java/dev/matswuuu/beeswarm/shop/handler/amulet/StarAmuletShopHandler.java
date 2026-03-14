@@ -42,7 +42,7 @@ public class StarAmuletShopHandler extends AmuletShopHandler<StarAmuletShop> {
             return;
         }
 
-        open(gamePlayer, shop);
+        super.open(gamePlayer, shop);
     }
 
 }
