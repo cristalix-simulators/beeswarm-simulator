@@ -172,7 +172,7 @@ public class PollenManager {
         }
 
         guideService.completeRequirement(gamePlayer, "collect-pollen", (int) notConvertedPollen);
-        return new CollectedPollenData(pollen, honey, source);
+        return new CollectedPollenData(honey, pollen, source);
     }
 
     public void collectPollen(User gamePlayer,
@@ -194,10 +194,12 @@ public class PollenManager {
             pollen += data.pollen();
         }
 
-        var data = new CollectedPollenData(honey, pollen, PollenSource.BEE_ABILITY);
-        data.setMetadata(CollectedPollenData.MetadataKey.BEE, bee);
-        data.setMetadata(CollectedPollenData.MetadataKey.BEE_ABILITY, ability);
-        vipService.sendCollectedInfo(gamePlayer, data);
+        if (honey > 0 || pollen > 0) {
+            var data = new CollectedPollenData(honey, pollen, PollenSource.BEE_ABILITY);
+            data.setMetadata(CollectedPollenData.MetadataKey.BEE, bee);
+            data.setMetadata(CollectedPollenData.MetadataKey.BEE_ABILITY, ability);
+            vipService.sendCollectedInfo(gamePlayer, data);
+        }
     }
 
 }

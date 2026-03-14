@@ -65,6 +65,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: brown-moonveil
           probability: 0.5
@@ -73,6 +74,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: brown-voidstone
           probability: 0.5
@@ -81,6 +83,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: brown-dawnspire
           probability: 0.5
@@ -89,6 +92,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
 
         - clazz: item-modifier
           name: cyan-starshard
@@ -98,6 +102,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: cyan-moonveil
           probability: 0.2
@@ -106,6 +111,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: cyan-voidstone
           probability: 0.2
@@ -114,6 +120,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: cyan-dawnspire
           probability: 0.2
@@ -122,4 +129,5 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
 

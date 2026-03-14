@@ -118,7 +118,7 @@ public class TriangulationManagerImpl
         var bee = event.getBee();
         var beeIndex = gamePlayer.getBees().indexOf(bee);
 
-        var removeTime = System.currentTimeMillis() + token.getDuration0().toMillis();
+        var removeTime = System.currentTimeMillis() + token.getDuration0().toMillis() * 2;
         var pollenPerBlock = (token.getPollen() + bee.getLevel() * token.getPollenPerLevel())  * gamePlayer.getBees().getAverageLevel();
 
         var triangleData = new TriangulationData(tokenLocation, token, removeTime, (int) pollenPerBlock);

@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.bee.data.Bee;
 import dev.matswuuu.beeswarm.booster.event.*;
 import dev.matswuuu.beeswarm.booster.handler.BoosterHandler;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.util.BeeUtil;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.SoundUtil;
@@ -150,7 +151,7 @@ public class BoosterService {
             var xp = beeService.getFeedXp(gamePlayer, bond);
             beeService.feedBee(gamePlayer, bee, xp);
         }
-        return bond;
+        return Math.max(Long.MAX_VALUE / 2, bond);
     }
 
     public void thxBuyer(User buyer, UUID thankedPlayer) {

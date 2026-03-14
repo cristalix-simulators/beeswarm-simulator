@@ -22,6 +22,11 @@ public class StarAmuletShopHandler extends AmuletShopHandler<StarAmuletShop> {
     }
 
     @Override
+    public int getOrder() {
+        return -100;
+    }
+
+    @Override
     public boolean supports(Shop<?> shop) {
         return shop instanceof StarAmuletShop;
     }

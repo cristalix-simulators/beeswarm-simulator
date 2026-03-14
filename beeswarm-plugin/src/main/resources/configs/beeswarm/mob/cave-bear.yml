@@ -65,6 +65,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: green-blazeglass
           probability: 0.25
@@ -73,6 +74,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: green-stormcore
           probability: 0.25
@@ -81,6 +83,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: green-shadowgem
           probability: 0.25
@@ -89,6 +92,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
 
         - clazz: item-modifier
           name: cyan-frostfang
@@ -98,6 +102,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: cyan-blazeglass
           probability: 0.25
@@ -106,6 +111,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: cyan-stormcore
           probability: 0.25
@@ -114,6 +120,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
         - clazz: item-modifier
           name: cyan-shadowgem
           probability: 0.25
@@ -122,3 +129,4 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.05
