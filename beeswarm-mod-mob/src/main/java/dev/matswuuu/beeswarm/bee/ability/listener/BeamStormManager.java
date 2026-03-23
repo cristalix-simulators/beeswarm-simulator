@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.bee.ability.event.BeeAbilityActivateEvent;
 import dev.matswuuu.beeswarm.line.Line;
 import dev.matswuuu.beeswarm.line.LineDrawer;
 import dev.matswuuu.beeswarm.util.RandomUtils;
+import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -41,7 +42,7 @@ public class BeamStormManager implements Manager {
     @Override
     public void initialize() {
         Enginex.getTimerManager().every(1, scheduledTask -> {
-            val current = System.currentTimeMillis();
+            val current = TimeUtil.millis();
             val iterator = scheduledStorms.entrySet().iterator();
 
             while (iterator.hasNext()) {

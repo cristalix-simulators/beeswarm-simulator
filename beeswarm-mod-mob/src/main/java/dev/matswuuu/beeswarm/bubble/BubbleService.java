@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.bubble;
 
+import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.beeswarm.world.ElementWorldChangeEvent;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
@@ -35,7 +36,7 @@ public class BubbleService implements Manager {
             val maxY = playerBB.getMaxY();
             val maxZ = playerBB.getMaxZ();
 
-            val current = System.currentTimeMillis();
+            val current = TimeUtil.millis();
             bubbles.removeIf(bubble -> {
                 val bubbleBB = bubble.getGenericThis().updateAndGetBoundingBox();
                 if (bubbleBB.intersects(minX, minY, minZ, maxX, maxY, maxZ)) {
@@ -64,7 +65,7 @@ public class BubbleService implements Manager {
 
     private void popBubble(Bubble bubble) {
         Animation.play(bubble, "radius", 0.4, EasingFunc.EASE_OUT_QUAD, (e, progress) ->
-                        e.setColor(e.getColor().interpolateProgressColor(Palette.BLUE_28, progress))
+                        e.setColor(e.getColor().lerpHSB(Palette.BLUE_28, progress))
                                 .setRadius((float) (16 + 8 * progress))
                 )
                 .playAfter(SimpleAnimation.clipColor(bubble, Palette.BLUE_LIGHT_28, 0.02, EasingFunc.EASE_IN_EXPO))

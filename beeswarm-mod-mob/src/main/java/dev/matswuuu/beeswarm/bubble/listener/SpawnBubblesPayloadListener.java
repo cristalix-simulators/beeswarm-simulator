@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.bubble.BubbleService;
 import dev.matswuuu.beeswarm.bubble.payload.SpawnBubblesPayload;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.message.PayloadListener;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.math.V3;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

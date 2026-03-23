@@ -78,7 +78,7 @@ public class PollenManager {
                                              FlowerBlock flowerBlock,
                                              PollenSource source,
                                              Calculation calculation) {
-        if (!flowerBlock.hasFlower()) return new CollectedPollenData();
+        if (!flowerBlock.hasFlower() && source != PollenSource.BEE) return new CollectedPollenData();
 
         var field = fieldService.getField(flowerBlock);
         if (field == null) return new CollectedPollenData();

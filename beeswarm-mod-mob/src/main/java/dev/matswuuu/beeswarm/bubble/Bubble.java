@@ -25,6 +25,7 @@ public class Bubble extends AbstractElement<Bubble> {
         setPos(pos);
         setColor(Palette.BLUE_LIGHT_28);
         setOrigin(new V3(0.5, 0.5, 0.5));
+        setFrustumCulling(false);
     }
 
     @Override
@@ -36,7 +37,7 @@ public class Bubble extends AbstractElement<Bubble> {
         GL11.glEnable(GL11.GL_POLYGON_OFFSET_FILL);
         GL11.glPolygonOffset(1, 1);
 
-        color.apply(getAbsoluteAlpha());
+        color.apply(1);
         GeodesicDome.draw(radius);
 
         GL11.glDisable(GL11.GL_POLYGON_OFFSET_FILL);

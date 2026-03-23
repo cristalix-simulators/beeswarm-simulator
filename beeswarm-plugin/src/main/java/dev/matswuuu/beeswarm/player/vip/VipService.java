@@ -57,7 +57,9 @@ public class VipService {
             case null, default -> null;
         };
 
-        MessageUtil.sendSystem(gamePlayer.getPlayer(), text);
+        if (text != null) {
+            MessageUtil.sendSystem(gamePlayer.getPlayer(), text);
+        }
     }
 
 }

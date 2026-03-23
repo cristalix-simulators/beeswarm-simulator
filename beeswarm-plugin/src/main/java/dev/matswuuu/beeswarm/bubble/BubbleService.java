@@ -103,7 +103,7 @@ public class BubbleService {
 
     public void spawnBubble(User gamePlayer, Bee bee, Location location) {
         var multiplier = bee.getLevel() * bubbleConfiguration.getBeeLevelMultiplier();
-            if (bee.isGifted()) multiplier += bubbleConfiguration.getGiftedBlueBeeMultiplier();
+        if (bee.isGifted()) multiplier += bubbleConfiguration.getGiftedBlueBeeMultiplier();
 
         var removeTime = System.currentTimeMillis() + bubbleConfiguration.getLifetime().toMillis();
 

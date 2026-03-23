@@ -14,6 +14,8 @@ import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.scheduler.SchedulerService;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
+import net.minecraft.server.v1_12_R1.MinecraftServer;
 import org.bukkit.Location;
 import org.springframework.stereotype.Component;
 
@@ -21,22 +23,20 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
+@Slf4j
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ServerBeeGatherHandler extends BeeGatherHandler {
 
     FieldService fieldService;
     PollenManager pollenManager;
-    SchedulerService schedulerService;
 
     public ServerBeeGatherHandler(BeeEntityController beeEntityController,
                                   FieldService fieldService,
-                                  PollenManager pollenManager,
-                                  SchedulerService schedulerService) {
+                                  PollenManager pollenManager) {
         super(beeEntityController);
         this.fieldService = fieldService;
         this.pollenManager = pollenManager;
-        this.schedulerService = schedulerService;
     }
 
     @Override
@@ -58,7 +58,7 @@ public class ServerBeeGatherHandler extends BeeGatherHandler {
         );
         var pollenData = pollenManager.collectPollen(gamePlayer, flowerBlock, PollenSource.BEE, collected);
         if (pollenData.source() != null) {
-            schedulerService.runTask(() -> new BeeGatherEvent(gamePlayer, bee, flowerBlock).callEvent());
+            new BeeGatherEvent(gamePlayer, bee, flowerBlock).callEvent();
         }
     }
 
