@@ -60,7 +60,6 @@ public class RestartService {
         if (untilRestart == -1) return;
 
         if (untilRestart <= 0) {
-            realmService.getCurrentRealmInfo().setStatus(RealmStatus.RESTARTING);
             transferToQueue();
         } else if (untilRestart < TimeUnit.SECONDS.toMillis(30)) {
             MessageUtil.sendAll(I18N.BEESWARM_NOTIFICATION_RESTART_LEFT_UNTIL, (int) (untilRestart / 1_000));
@@ -90,8 +89,9 @@ public class RestartService {
     public void scheduleRestart(String reason, Duration time) {
         reason = reason == null || reason.isEmpty() ? "*" : reason;
         scheduledRestart = new RestartScheduledPackage(reason, System.currentTimeMillis() + time.toMillis());
+        realmService.getCurrentRealmInfo().setStatus(RealmStatus.RESTARTING);
 //        socketClient.write(BSS.NAMESPACE, scheduledRestart);
-        socketClient.write(scheduledRestart);
+//        socketClient.write(scheduledRestart);
     }
 
     public long getUntilRestart() {

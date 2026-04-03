@@ -25,7 +25,7 @@ public class RestartScheduledSocketListener
 
     @Override
     public void onReceived(RealmId realmId, RestartScheduledPackage packet) {
-        restartService.setScheduledRestart(packet);
+//        restartService.setScheduledRestart(packet);
     }
 
 }

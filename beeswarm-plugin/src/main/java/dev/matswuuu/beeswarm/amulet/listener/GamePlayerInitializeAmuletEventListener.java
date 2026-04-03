@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.amulet.listener;
 
 import dev.matswuuu.beeswarm.amulet.AmuletService;
 import dev.matswuuu.beeswarm.data.item.amulet.Amulet;
+import dev.matswuuu.beeswarm.data.stat.Stative;
 import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -32,10 +33,10 @@ public class GamePlayerInitializeAmuletEventListener
     public void onEvent(GamePlayerInitializeEvent<User> event) {
         var gamePlayer = event.getGamePlayer();
         amuletService.normalizeAmulets(gamePlayer);
-        var amulets = gamePlayer.getItems(Amulet.class).values();
-        for (var amulet : amulets) {
-            statService.equipStative(gamePlayer, amulet);
-        }
+        gamePlayer.getEquipment().values().stream()
+                .map(gamePlayer::getItem)
+                .filter(item -> item instanceof Amulet)
+                .forEach(amulet -> statService.equipStative(gamePlayer, (Stative) amulet));
     }
 
 }
