@@ -70,7 +70,7 @@ public class AmuletService {
                 var value = e.getValue();
                 var stat = totalBuffs.get(key);
                 if (stat == null) {
-                    stat = statService.getStat(e.getKey(), e.getValue()).copy();
+                    stat = statService.getStat(e.getKey(), value).copy();
                 } else {
                     stat.setValue(stat.multipliedValue() + value);
                 }

@@ -8,7 +8,7 @@ mob:
       level: 6
       saveHealth: true
       scale: 5
-      maxHealth: 8300000
+      maxHealth: 2000000000
       damage: 30
       speed: 0
       width: 1

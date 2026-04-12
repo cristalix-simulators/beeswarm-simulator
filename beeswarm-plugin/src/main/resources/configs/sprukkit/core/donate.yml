@@ -71,24 +71,24 @@ sprukkit:
           price:
             1: 333
 
+        vip-p1d:
+          category: "SUBSCRIPTION"
+          invoiceDescription: "vip-p1d"
+          humanDescription: "VIP подписка на 1 день"
+          price:
+            1: 39
         vip-p7d:
           category: "SUBSCRIPTION"
           invoiceDescription: "vip-p7d"
           humanDescription: "VIP подписка на 1 неделю"
           price:
-            1: 69
+            1: 99
         vip-p30d:
           category: "SUBSCRIPTION"
           invoiceDescription: "vip-p30d"
           humanDescription: "VIP подписка на 1 месяц"
           price:
-            1: 239
-        vip-p90d:
-          category: "SUBSCRIPTION"
-          invoiceDescription: "vip-p90d"
-          humanDescription: "VIP подписка на 3 месяца"
-          price:
-            1: 529
+            1: 249
 
         royal-jelly:
           category: "GAME_ITEM"

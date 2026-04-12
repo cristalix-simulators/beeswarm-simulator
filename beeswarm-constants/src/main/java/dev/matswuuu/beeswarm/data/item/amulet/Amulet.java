@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class Amulet extends EquipableItem implements Timestamped {
 
-    public static final float STAT_MULTIPLIER = 1.1F;
+    public static final float STAT_MULTIPLIER = 1.01F;
 
     String id;
     Map<String, Stat> originalStats;
@@ -37,7 +37,8 @@ public class Amulet extends EquipableItem implements Timestamped {
     public Map<String, Stat> getStats() {
         val upgradedStats = new HashMap<>(originalStats);
         val multiplier = Math.max(1, Math.pow(STAT_MULTIPLIER, level - 1));
-        upgradedStats.replaceAll((key, stat) -> stat.copy().setValue((float) (stat.multipliedValue() * multiplier)));
+//        upgradedStats.replaceAll((key, stat) -> stat.copy().setValue((float) (stat.multipliedValue() * multiplier)));
+        upgradedStats.replaceAll((key, stat) -> stat.copy().setMultiplier((float) (stat.getMultiplier() * multiplier)));
         return upgradedStats;
     }
 

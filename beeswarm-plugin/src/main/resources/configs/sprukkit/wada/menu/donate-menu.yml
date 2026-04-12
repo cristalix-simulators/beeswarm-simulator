@@ -169,10 +169,24 @@ sprukkit:
                       - 1
             - name: "beeswarm.donate.menu.category.vip.localized-name"
               items:
+                - key: "vip-p1d"
+                  image: ${beeswarm.storage}/resources/textures/donate/vip.png
+                  name: "beeswarm.donate.menu.item.vip-1d.localized-name"
+                  description: "beeswarm.item.vip.description"
+                  discount: "${sprukkit.global-discount:0}"
+                  price:
+                    type: "dynamic"
+                    price:
+                      donate:
+                        1: "${sprukkit.core.donate.items.vip--p1d.price.1}"
+                  amount:
+                    type: "dropDown"
+                    amounts:
+                      - 1
                 - key: "vip-p7d"
                   image: ${beeswarm.storage}/resources/textures/donate/vip.png
                   name: "beeswarm.donate.menu.item.vip-7d.localized-name"
-                  description: "Возможности VIP-привилегированных: \n- Быстрый заход из очереди \n- Стильный тег в чате и табе \n+10\\% к опыту за выполнение заданий Боевого пропуска \n - Команда /hive для быстрого просмотра информации об улье \n- Отсутствие перезарядки у команды /realm \n- Информация о том, сколько собрал конкретный токен пыльцы и меда"
+                  description: "beeswarm.item.vip.description"
                   discount: "${sprukkit.global-discount:0}"
                   price:
                     type: "dynamic"
@@ -186,27 +200,13 @@ sprukkit:
                 - key: "vip-p30d"
                   image: ${beeswarm.storage}/resources/textures/donate/vip.png
                   name: "beeswarm.donate.menu.item.vip-30d.localized-name"
-                  description: "Возможности VIP-привилегированных: \n- Быстрый заход из очереди \n- Стильный тег в чате и табе \n+10\\% к опыту за выполнение заданий Боевого пропуска \n - Команда /hive для быстрого просмотра информации об улье \n- Отсутствие перезарядки у команды /realm \n- Информация о том, сколько собрал конкретный токен пыльцы и меда"
+                  description: "beeswarm.item.vip.description"
                   discount: "${sprukkit.global-discount:0}"
                   price:
                     type: "dynamic"
                     price:
                       donate:
                         1: "${sprukkit.core.donate.items.vip-p30d.price.1}"
-                  amount:
-                    type: "dropDown"
-                    amounts:
-                      - 1
-                - key: "vip-p90d"
-                  image: ${beeswarm.storage}/resources/textures/donate/vip.png
-                  name: "beeswarm.donate.menu.item.vip-90d.localized-name"
-                  description: "Возможности VIP-привилегированных: \n- Быстрый заход из очереди \n- Стильный тег в чате и табе \n+10\\% к опыту за выполнение заданий Боевого пропуска \n - Команда /hive для быстрого просмотра информации об улье \n- Отсутствие перезарядки у команды /realm \n- Информация о том, сколько собрал конкретный токен пыльцы и меда"
-                  discount: "${sprukkit.global-discount:0}"
-                  price:
-                    type: "dynamic"
-                    price:
-                      donate:
-                        1: "${sprukkit.core.donate.items.vip-p90d.price.1}"
                   amount:
                     type: "dropDown"
                     amounts:

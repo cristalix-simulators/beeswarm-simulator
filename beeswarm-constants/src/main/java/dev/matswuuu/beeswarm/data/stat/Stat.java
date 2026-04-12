@@ -54,6 +54,8 @@ public abstract class Stat implements TypableObject, Describable {
 
     abstract public Stat copy();
 
+    abstract public String getPrefix();
+
     abstract public String getSuffix();
 
     abstract public float getFormattedNumber(float value);
@@ -107,9 +109,9 @@ public abstract class Stat implements TypableObject, Describable {
     }
 
     public String formatValue(String positiveColor, String negativeColor, String format) {
-        val value = getFormattedNumber(this.value);
         val color = getColor(positiveColor, negativeColor);
-        return String.format(color + format + getSuffix(), value);
+        float value = this.value != 0 ? getFormattedNumber(this.value) : multiplier;
+        return String.format(color + getPrefix() + format + getSuffix(), value);
     }
 
     public String formatValue(String positiveColor, String negativeColor) {

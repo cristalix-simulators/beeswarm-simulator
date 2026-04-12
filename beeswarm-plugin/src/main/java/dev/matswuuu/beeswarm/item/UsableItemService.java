@@ -21,7 +21,7 @@ public class UsableItemService {
     InventoryMenu inventoryMenu;
 
     public void useItem(User gamePlayer, AbstractItem item, int amount) {
-        for (var i = 0; i < amount; i++) {
+        for (var i = 0; i < Math.min(amount, 10); i++) {
             var event = new UserActivateUsableItemEvent<>(gamePlayer, item, -1);
             event.callEvent();
             if (event.getAmount() != 0) { // If event is not cancelled

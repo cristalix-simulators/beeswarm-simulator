@@ -25,7 +25,8 @@ public class AbstractItemToDocumentConverter implements Converter<AbstractItem, 
             var stat = e.getValue();
             var d = new Document();
             d.put("type", Stat.getType(stat.getClass()));
-            d.put("value", stat.multipliedValue());
+            d.put("value", stat.getValue());
+            d.put("multiplier", stat.getMultiplier());
             s.put(statName, d);
         }
         return s;

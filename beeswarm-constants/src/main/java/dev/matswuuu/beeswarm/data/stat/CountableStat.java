@@ -19,6 +19,11 @@ public class CountableStat extends Stat {
     }
 
     @Override
+    public String getPrefix() {
+        return value == 0 ? "x" : "";
+    }
+
+    @Override
     public String getSuffix() {
         return "";
     }

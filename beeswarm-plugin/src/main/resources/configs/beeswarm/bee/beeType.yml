@@ -8,7 +8,7 @@ beeswarm:
           POLLEN:
             name: POLLEN
             type: percentage
-            value: 0.2
+            multiplier: 0.2
         name: basic
         productionAmount: 20
         rarity: COMMON
@@ -25,7 +25,7 @@ beeswarm:
           BOMB_POLLEN:
             name: BOMB_POLLEN
             type: percentage
-            value: 0.15
+            multiplier: 0.15
         name: bomber
         productionAmount: 30
         rarity: RARE
@@ -36,7 +36,7 @@ beeswarm:
           BEE_ATTACK:
             name: BEE_ATTACK
             type: percentage
-            value: 1
+            multiplier: 1
         name: brave
         productionAmount: 50
         rarity: RARE
@@ -53,7 +53,7 @@ beeswarm:
           CAPACITY_MULTIPLIER:
             name: CAPACITY_MULTIPLIER
             type: percentage
-            value: 0.1
+            multiplier: 0.1
         name: bumble
         productionAmount: 25
         rarity: RARE
@@ -70,7 +70,7 @@ beeswarm:
           BLUE_POLLEN:
             name: BLUE_POLLEN
             type: percentage
-            value: 0.15
+            multiplier: 0.15
         name: cool
         productionAmount: 30
         rarity: RARE
@@ -87,7 +87,7 @@ beeswarm:
           MOVE_SPEED:
             name: MOVE_SPEED
             type: percentage
-            value: 0.025
+            multiplier: 0.025
         name: hasty
         productionAmount: 25
         rarity: RARE
@@ -104,7 +104,7 @@ beeswarm:
           CRITICAL_POWER:
             name: CRITICAL_POWER
             type: percentage
-            value: 0.25
+            multiplier: 0.25
         name: looker
         productionAmount: 40
         rarity: RARE
@@ -121,7 +121,7 @@ beeswarm:
           RED_POLLEN:
             name: RED_POLLEN
             type: percentage
-            value: 0.15
+            multiplier: 0.15
         name: red
         productionAmount: 25
         rarity: RARE
@@ -140,7 +140,7 @@ beeswarm:
           BOMB_POLLEN:
             name: BOMB_POLLEN
             type: percentage
-            value: 0.25
+            multiplier: 0.25
         name: rascal
         productionAmount: 20
         rarity: RARE
@@ -157,7 +157,7 @@ beeswarm:
           BOMB_POLLEN:
             name: BOMB_POLLEN
             type: percentage
-            value: 0.25
+            multiplier: 0.25
         name: stubborn
         productionAmount: 25
         rarity: RARE
@@ -174,11 +174,11 @@ beeswarm:
           BLUE_POLLEN:
             name: BLUE_POLLEN
             type: percentage
-            value: 0.1
+            multiplier: 0.1
           BUBBLE_POLLEN:
             name: BUBBLE_POLLEN
             type: percentage
-            value: 0.25
+            multiplier: 0.25
         name: bubble
         passives:
           - GATHERING_BUBBLE
@@ -197,7 +197,7 @@ beeswarm:
           BLUE_FIELD_CAPACITY:
             name: BLUE_FIELD_CAPACITY
             type: percentage
-            value: 0.2
+            multiplier: 0.2
         name: bucko
         productionAmount: 25
         rarity: EPIC
@@ -216,7 +216,7 @@ beeswarm:
           CRITICAL_CHANCE:
             name: CRITICAL_CHANCE
             type: percentage
-            value: 0.03
+            multiplier: 0.03
         name: commander
         productionAmount: 20
         rarity: EPIC
@@ -233,7 +233,7 @@ beeswarm:
           BOMB_POLLEN:
             name: BOMB_POLLEN
             type: percentage
-            value: 0.15
+            multiplier: 0.15
         name: demo
         productionAmount: 50
         rarity: EPIC
@@ -252,7 +252,7 @@ beeswarm:
           WHITE_FIELD_CAPACITY:
             name: WHITE_FIELD_CAPACITY
             type: percentage
-            value: 0.2
+            multiplier: 0.2
         name: exhausted
         productionAmount: 60
         rarity: EPIC
@@ -269,11 +269,11 @@ beeswarm:
           FLAME_POLLEN:
             name: FLAME_POLLEN
             type: percentage
-            value: 0.25
+            multiplier: 0.25
           RED_POLLEN:
             name: RED_POLLEN
             type: percentage
-            value: 0.1
+            multiplier: 0.1
         name: fire
         passives:
           - GATHERING_FLAME
@@ -294,7 +294,7 @@ beeswarm:
           BOMB_POLLEN:
             name: BOMB_POLLEN
             type: percentage
-            value: 0.25
+            multiplier: 0.25
         name: frosty
         productionAmount: 20
         rarity: EPIC
@@ -311,7 +311,7 @@ beeswarm:
           HONEY_PER_POLLEN:
             name: HONEY_PER_POLLEN
             type: percentage
-            value: 0.03
+            multiplier: 0.03
         name: honey
         productionAmount: 140
         rarity: EPIC
@@ -330,7 +330,7 @@ beeswarm:
           BEE_ATTACK:
             name: BEE_ATTACK
             type: percentage
-            value: 1
+            multiplier: 1
         name: rage
         productionAmount: 20
         rarity: EPIC
@@ -347,7 +347,7 @@ beeswarm:
           RED_FIELD_CAPACITY:
             name: RED_FIELD_CAPACITY
             type: percentage
-            value: 0.2
+            multiplier: 0.2
         name: riley
         productionAmount: 35
         rarity: EPIC
@@ -366,7 +366,7 @@ beeswarm:
           WHITE_POLLEN:
             name: WHITE_POLLEN
             type: percentage
-            value: 0.25
+            multiplier: 0.25
         name: shocked
         productionAmount: 40
         rarity: EPIC
@@ -383,7 +383,7 @@ beeswarm:
           LOOT_LUCK:
             name: LOOT_LUCK
             type: percentage
-            value: 0.25
+            multiplier: 0.25
         name: baby
         productionAmount: 16
         rarity: LEGENDARY
@@ -400,7 +400,7 @@ beeswarm:
           TOOL_POLLEN:
             name: TOOL_POLLEN
             type: percentage
-            value: 0.25
+            multiplier: 0.25
         name: carpenter
         productionAmount: 30
         rarity: LEGENDARY
@@ -419,7 +419,7 @@ beeswarm:
           INSTANT_BOMB_CONVERSION:
             name: INSTANT_BOMB_CONVERSION
             type: percentage
-            value: 0.15
+            multiplier: 0.15
         name: demon
         passives:
           - GATHERING_FLAME
@@ -440,7 +440,7 @@ beeswarm:
           CONVERT_RATE:
             name: CONVERT_RATE
             type: percentage
-            value: 0.2
+            multiplier: 0.2
         name: diamond
         passives:
           - GATHERING_BUBBLE
@@ -461,7 +461,7 @@ beeswarm:
           BEE_COLORLESS_ATTACK:
             name: BEE_COLORLESS_ATTACK
             type: percentage
-            value: 1.2
+            multiplier: 1.2
         name: lion
         productionAmount: 80
         rarity: LEGENDARY
@@ -482,7 +482,7 @@ beeswarm:
           BEE_POLLEN:
             name: BEE_POLLEN
             type: percentage
-            value: 0.25
+            multiplier: 0.25
         name: music
         productionAmount: 60
         rarity: LEGENDARY
@@ -501,7 +501,7 @@ beeswarm:
           MOVE_SPEED:
             name: MOVE_SPEED
             type: percentage
-            value: 0.045
+            multiplier: 0.045
         name: ninja
         productionAmount: 40
         rarity: LEGENDARY
@@ -520,7 +520,7 @@ beeswarm:
           BEE_POLLEN:
             name: BEE_POLLEN
             type: percentage
-            value: 0.25
+            multiplier: 0.25
         name: shy
         productionAmount: 60
         rarity: LEGENDARY
@@ -538,7 +538,7 @@ beeswarm:
           TOOL_POLLEN:
             name: TOOL_POLLEN
             type: percentage
-            value: 0.5
+            multiplier: 0.5
         name: vector
         productionAmount: 52
         rarity: MYTHIC
@@ -555,7 +555,7 @@ beeswarm:
 #          SPRINKLER_COUNT:
 #            name: SPRINKLER_COUNT
 #            type: countable
-#            value: 1
+#            multiplier: 1
 #        name: water
 #        productionAmount: 40
 #        rarity: MYTHIC
@@ -572,7 +572,7 @@ beeswarm:
 #          BLUE_POLLEN:
 #            name: BLUE_POLLEN
 #            type: percentage
-#            value: 0.25
+#            multiplier: 0.25
 #        name: ice
 #        productionAmount: 50
 #        rarity: MYTHIC
@@ -589,7 +589,7 @@ beeswarm:
 #          SOUL_COUNT:
 #            name: SOUL_COUNT
 #            type: countable
-#            value: 25
+#            multiplier: 25
 #        name: reaper
 #        productionAmount: 30
 #        rarity: MYTHIC
@@ -606,7 +606,7 @@ beeswarm:
 #          RED_POLLEN:
 #            name: RED_POLLEN
 #            type: percentage
-#            value: 0.25
+#            multiplier: 0.25
 #        name: shadow
 #        productionAmount: 40
 #        rarity: MYTHIC
@@ -632,7 +632,7 @@ beeswarm:
           POLLEN:
             name: POLLEN
             type: percentage
-            value: 0.1
+            multiplier: 0.1
         name: bear
         productionAmount: 100
         rarity: EVENT
@@ -651,7 +651,7 @@ beeswarm:
           HONEY_PER_POLLEN:
             name: HONEY_PER_POLLEN
             type: percentage
-            value: 0.05
+            multiplier: 0.05
         name: gummy
         productionAmount: 200
         rarity: EVENT
@@ -670,7 +670,7 @@ beeswarm:
           INSTANT_CONVERSION:
             name: INSTANT_CONVERSION
             type: percentage
-            value: 0.05
+            multiplier: 0.05
         name: photon
         productionAmount: 120
         rarity: EVENT
@@ -689,7 +689,7 @@ beeswarm:
           MOB_RESPAWN_TIME:
             name: MOB_RESPAWN_TIME
             type: percentage
-            value: 0.15
+            multiplier: 0.15
         name: vicious
         productionAmount: 20
         rarity: EVENT
@@ -706,15 +706,15 @@ beeswarm:
           BLUE_POLLEN:
             name: BLUE_POLLEN
             type: percentage
-            value: 0.1
+            multiplier: 0.1
           RED_POLLEN:
             name: RED_POLLEN
             type: percentage
-            value: 0.1
+            multiplier: 0.1
           WHITE_POLLEN:
             name: WHITE_POLLEN
             type: percentage
-            value: 0.1
+            multiplier: 0.1
         name: flower
         productionAmount: 40
         rarity: EVENT
@@ -733,11 +733,11 @@ beeswarm:
           BLUE_POLLEN:
             name: BLUE_POLLEN
             type: percentage
-            value: 0.05
+            multiplier: 0.05
           RED_POLLEN:
             name: RED_POLLEN
             type: percentage
-            value: 0.05
+            multiplier: 0.05
         name: love
         productionAmount: 30
         rarity: SECRET
@@ -756,7 +756,7 @@ beeswarm:
           LOOT_LUCK:
             name: LOOT_LUCK
             type: percentage
-            value: 0.25
+            multiplier: 0.25
         name: easter
         productionAmount: 30
         rarity: SECRET

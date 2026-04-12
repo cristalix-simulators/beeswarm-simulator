@@ -42,6 +42,7 @@ public class DocumentToAbstractItemConverter implements Converter<Document, Abst
             var stat = (Stat) clazz.getDeclaredConstructor().newInstance();
             stat.setName(statName);
             stat.setValue(d.get("value", Number.class).floatValue());
+            stat.setMultiplier(d.get("multiplier", Number.class).floatValue());
             stats.put(statName, stat);
         }
         return stats;

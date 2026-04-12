@@ -18,8 +18,13 @@ public class PercentageStat extends Stat {
     }
 
     @Override
+    public String getPrefix() {
+        return value == 0 ? "x" : "";
+    }
+
+    @Override
     public String getSuffix() {
-        return "%%";
+        return value == 0 ? "" : "%%";
     }
 
     @Override

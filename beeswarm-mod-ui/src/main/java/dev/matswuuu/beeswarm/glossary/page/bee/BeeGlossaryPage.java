@@ -171,7 +171,7 @@ public class BeeGlossaryPage extends AbstractGlossaryPage {
             map.put(localizedName, formatted);
         }
         val giftedBonusLayout = new CharacteristicLayout(I18N.BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_GIFTED_BONUS);
-        giftedBonusLayout.setCharacteristics(map, characteristics.size() > 1);
+        giftedBonusLayout.setCharacteristics(map, map.size() > 1);
 
         scroll.clearChildren();
         scroll.addChild(characteristicsLayout, giftedBonusLayout);
