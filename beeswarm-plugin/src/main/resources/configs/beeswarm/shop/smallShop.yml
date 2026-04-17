@@ -14,7 +14,7 @@ shop:
       yaw: 180
       items:
         - itemName: "treat"
-          honeyPrice: 100
+          honeyPrice: 10000
           limit: -1
     - name: "gumdrop-shop"
       type: vending
