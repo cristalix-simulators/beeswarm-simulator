@@ -88,6 +88,11 @@ public abstract class Stat implements TypableObject, Describable {
         return Collections.singletonList(Collections.singletonList(v));
     }
 
+    public Stat setMultiplier(float multiplier) {
+        this.multiplier = Math.max(1, multiplier);
+        return this;
+    }
+
     public float multipliedValue() {
         return value * multiplier;
     }
@@ -109,9 +114,15 @@ public abstract class Stat implements TypableObject, Describable {
     }
 
     public String formatValue(String positiveColor, String negativeColor, String format) {
-        val color = getColor(positiveColor, negativeColor);
-        float value = this.value != 0 ? getFormattedNumber(this.value) : multiplier;
-        return String.format(color + getPrefix() + format + getSuffix(), value);
+        float formattedValue;
+        if (value == 0 && multiplier != 1) {
+            formattedValue = multiplier;
+        } else {
+            formattedValue = getFormattedNumber(multipliedValue());
+        }
+
+        val color = StatFormatter.getColor(formattedValue, positiveColor, negativeColor);
+        return String.format(color + getPrefix() + format + getSuffix(), formattedValue);
     }
 
     public String formatValue(String positiveColor, String negativeColor) {

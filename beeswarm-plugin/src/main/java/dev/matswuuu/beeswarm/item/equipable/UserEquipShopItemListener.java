@@ -23,13 +23,14 @@ public class UserEquipShopItemListener {
         var gamePlayer = event.getGamePlayer();
         var equipableItem = event.getStative();
         var part = equipableItem.getPart();
-
-        var previous = gamePlayer.setEquipment(part, equipableItem);
-        passiveAbilityService.updatePassives(gamePlayer);
+        var previous = gamePlayer.getEquipment(part);
 
         if (!equipableItem.equals(previous) && previous != null) {
             new StativeUnequippedEvent<>(gamePlayer, previous).callEvent();
         }
+
+        gamePlayer.setEquipment(part, equipableItem);
+        passiveAbilityService.updatePassives(gamePlayer);
     }
 
     @GenericEventHandler(priority = EventPriority.LOWEST)

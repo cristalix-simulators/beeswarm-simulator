@@ -155,21 +155,21 @@ public class User extends GamePlayer implements Cooldownable, GuidePlayer {
 
     public EquipableItem setEquipment(EquipmentKey part, EquipableItem item) {
         var previous = equipment.put(part, item.getName());
+        for (var passiveAbility : item.getPassiveAbilities()) {
+            addPassiveAbility(passiveAbility);
+        }
         if (previous == null) return null;
 
         var previousItem = (EquipableItem) items.get(previous);
         for (var passiveAbility : previousItem.getPassiveAbilities()) {
             removePassiveAbility(passiveAbility);
         }
-        for (var passiveAbility : item.getPassiveAbilities()) {
-            addPassiveAbility(passiveAbility);
-        }
 
         return previousItem;
     }
 
     public EquipableItem removeEquipment(EquipmentKey part) {
-        var previous = equipment.get(part);
+        var previous = equipment.remove(part);
         if (previous == null) return null;
 
         var previousItem = (EquipableItem) items.get(previous);

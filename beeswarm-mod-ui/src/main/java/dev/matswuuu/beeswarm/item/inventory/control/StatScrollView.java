@@ -11,6 +11,7 @@ import dev.matswuuu.beeswarm.util.I18n;
 import dev.matswuuu.beeswarm.util.NumberTextFormatter;
 import dev.matswuuu.beeswarm.util.StatFormatter;
 import dev.matswuuu.sprukkit.mod.message.MessageService;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Container;
 import gg.cristalix.enginex.element.Rectangle;

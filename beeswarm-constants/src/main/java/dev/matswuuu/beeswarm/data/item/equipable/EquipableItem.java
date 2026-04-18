@@ -79,7 +79,7 @@ public abstract class EquipableItem extends AbstractItem
                     if (stat == null) {
                         buffs.put(statName, buff.copy());
                     } else {
-                        stat.setValue(stat.multipliedValue() + buff.multipliedValue());
+                        stat.sum(buff.multipliedValue());
                     }
                 }
             }

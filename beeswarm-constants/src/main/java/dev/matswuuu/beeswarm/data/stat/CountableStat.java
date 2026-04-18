@@ -15,7 +15,9 @@ public class CountableStat extends Stat {
 
     @Override
     public Stat copy() {
-        return new CountableStat(name, value);
+        CountableStat stat = new CountableStat(name, value);
+        stat.setMultiplier(multiplier);
+        return stat;
     }
 
     @Override

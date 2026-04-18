@@ -14,7 +14,9 @@ public class PercentageStat extends Stat {
 
     @Override
     public Stat copy() {
-        return new PercentageStat(name, value);
+        PercentageStat stat = new PercentageStat(name, value);
+        stat.setMultiplier(multiplier);
+        return stat;
     }
 
     @Override
