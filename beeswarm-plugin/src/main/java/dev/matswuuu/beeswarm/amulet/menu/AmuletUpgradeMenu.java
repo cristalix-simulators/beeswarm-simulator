@@ -9,6 +9,7 @@ import dev.matswuuu.beeswarm.amulet.payload.OpenUpgradeAmuletMenuPayload;
 import dev.matswuuu.beeswarm.data.item.amulet.Amulet;
 import dev.matswuuu.beeswarm.amulet.AmuletService;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
+import dev.matswuuu.beeswarm.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.message.MessageService;
@@ -23,6 +24,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -33,6 +35,7 @@ public class AmuletUpgradeMenu {
     BeeSwarmGamePlayerService playerService;
     MessageService messageService;
     AmuletConfiguration amuletConfiguration;
+    StatService statService;
     Wada wada;
 
     private Map<String, Long> getUpgradeItems(AmuletDefinition amuletDefinition, Amulet amulet) {
@@ -97,6 +100,8 @@ public class AmuletUpgradeMenu {
 
         playerService.addItems(gamePlayer, upgradeItems, -1);
 
+        // Remove the currently applied stats before mutating the same equipped amulet instance.
+        statService.unequipStative(gamePlayer, amulet);
         amulet.setLevel(amuletLevel + 1);
 
         MessageUtil.sendMessage(
@@ -106,7 +111,8 @@ public class AmuletUpgradeMenu {
                 I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(amulet.getId()),
                 amuletLevel + 1
         );
-        amuletService.equipAmulet(gamePlayer, amulet);
+        statService.equipStative(gamePlayer, amulet);
+        amuletService.sendAmulet(gamePlayer, Set.of(amulet));
 
         return amulet;
     }

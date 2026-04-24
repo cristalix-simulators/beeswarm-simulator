@@ -419,7 +419,7 @@ beeswarm:
           INSTANT_BOMB_CONVERSION:
             name: INSTANT_BOMB_CONVERSION
             type: percentage
-            multiplier: 1.15
+            value: 0.15
         name: demon
         passives:
           - GATHERING_FLAME
@@ -689,7 +689,7 @@ beeswarm:
           MOB_RESPAWN_TIME:
             name: MOB_RESPAWN_TIME
             type: percentage
-            multiplier: 1.15
+            value: 0.15
         name: vicious
         productionAmount: 20
         rarity: EVENT
