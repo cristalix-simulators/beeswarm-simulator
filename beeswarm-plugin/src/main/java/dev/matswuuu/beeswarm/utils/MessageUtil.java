@@ -1,5 +1,7 @@
 package dev.matswuuu.beeswarm.utils;
 
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.beeswarm.MessageChannel;
 import dev.matswuuu.beeswarm.chat.ChatConstant;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -15,14 +17,15 @@ import org.bukkit.entity.Player;
 import ru.cristalix.core.i18n.I18n;
 
 import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 @UtilityClass
 public class MessageUtil {
 
-    private static final Map<UUID, Long> cooldown = new HashMap<>();
+    private static final Cache<UUID, Long> cooldown = CacheBuilder.newBuilder()
+            .expireAfterWrite(1, TimeUnit.SECONDS)
+            .build();
 
     public void sendSystem(Player player, BaseComponent... components) {
         var multiChatManager = Wada.get().getMultiChatManager();
@@ -46,7 +49,8 @@ public class MessageUtil {
         sendSystem(user.getPlayer(), i18n);
 
         if (!bypass) {
-            if (current < cooldown.getOrDefault(playerId, 0L)) return;
+            var nextAllowed = cooldown.getIfPresent(playerId);
+            if (nextAllowed != null && current < nextAllowed) return;
             cooldown.put(playerId, current + 250);
         }
 

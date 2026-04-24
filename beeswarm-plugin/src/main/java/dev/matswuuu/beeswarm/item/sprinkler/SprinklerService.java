@@ -11,6 +11,8 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class SprinklerService {
 
@@ -46,9 +48,11 @@ public class SprinklerService {
     }
 
     public void removeAll(ServerSprinkler sprinkler) {
-        for (var construction : sprinkler.getConstructions())
+        for (var construction : List.copyOf(sprinkler.getConstructions())) {
             new ConstructionRemovedEvent(construction,
-                    ConstructionRemovedEvent.RemoveCause.CUSTOM).callEvent();;
+                    ConstructionRemovedEvent.RemoveCause.CUSTOM).callEvent();
+        }
+        sprinkler.getConstructions().clear();
     }
 
 }

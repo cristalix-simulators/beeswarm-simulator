@@ -22,7 +22,7 @@ public class CountableStat extends Stat {
 
     @Override
     public String getPrefix() {
-        return value == 0 ? "x" : "";
+        return value == 0 && multiplier != 1 ? "x" : "";
     }
 
     @Override

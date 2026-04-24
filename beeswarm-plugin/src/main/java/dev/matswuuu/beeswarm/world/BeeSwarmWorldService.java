@@ -18,7 +18,13 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.SequencedMap;
+import java.util.Spliterator;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 @Service
@@ -44,26 +50,7 @@ public class BeeSwarmWorldService {
             var craftWorld = ((CraftWorld) w);
             craftWorld.getHandle().fullSavingDisabled = true;
             var nmsWorld = WorldUtil.getNMSWorld(w);
-
-            var list = new CopyOnWriteArrayList<BlockState>();
-            nmsWorld.capturedBlockStates = new ArrayList<>() {
-
-                @Override
-                public @NotNull Iterator<BlockState> iterator() {
-                    return new RemovableCopyOnWriteArrayIterator<>(list);
-                }
-
-                @Override
-                public boolean add(BlockState blockState) {
-                    for (var blockState1 : this) {
-                        if (blockState1.getLocation().equals(blockState.getLocation())) {
-                            return false;
-                        }
-                    }
-
-                    return list.add(blockState);
-                }
-            };
+            nmsWorld.capturedBlockStates = new CapturedBlockStateList();
         });
     }
 
@@ -117,6 +104,164 @@ public class BeeSwarmWorldService {
         return worldConfiguration.getWorlds().values().stream()
                 .filter(w -> w.getBeesRequired() <= beesAmount)
                 .toList();
+    }
+
+    private static final class CapturedBlockStateList extends ArrayList<BlockState> {
+
+        private final CopyOnWriteArrayList<BlockState> delegate = new CopyOnWriteArrayList<>();
+
+        private boolean hasSameLocation(BlockState blockState) {
+            for (var existing : delegate) {
+                if (existing.getLocation().equals(blockState.getLocation())) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        @Override
+        public BlockState get(int index) {
+            return delegate.get(index);
+        }
+
+        @Override
+        public int size() {
+            return delegate.size();
+        }
+
+        @Override
+        public boolean isEmpty() {
+            return delegate.isEmpty();
+        }
+
+        @Override
+        public boolean contains(Object o) {
+            return delegate.contains(o);
+        }
+
+        @Override
+        public @NotNull Iterator<BlockState> iterator() {
+            return new RemovableCopyOnWriteArrayIterator<>(delegate);
+        }
+
+        @Override
+        public @NotNull Object[] toArray() {
+            return delegate.toArray();
+        }
+
+        @Override
+        public @NotNull <T> T[] toArray(@NotNull T[] a) {
+            return delegate.toArray(a);
+        }
+
+        @Override
+        public boolean add(BlockState blockState) {
+            if (hasSameLocation(blockState)) {
+                return false;
+            }
+            return delegate.add(blockState);
+        }
+
+        @Override
+        public void add(int index, BlockState element) {
+            if (!hasSameLocation(element)) {
+                delegate.add(index, element);
+            }
+        }
+
+        @Override
+        public boolean addAll(@NotNull Collection<? extends BlockState> c) {
+            var modified = false;
+            for (var blockState : c) {
+                modified |= add(blockState);
+            }
+            return modified;
+        }
+
+        @Override
+        public boolean addAll(int index, @NotNull Collection<? extends BlockState> c) {
+            var modified = false;
+            var currentIndex = index;
+            for (var blockState : c) {
+                if (hasSameLocation(blockState)) {
+                    continue;
+                }
+                delegate.add(currentIndex++, blockState);
+                modified = true;
+            }
+            return modified;
+        }
+
+        @Override
+        public BlockState remove(int index) {
+            return delegate.remove(index);
+        }
+
+        @Override
+        public boolean remove(Object o) {
+            return delegate.remove(o);
+        }
+
+        @Override
+        public boolean removeAll(@NotNull Collection<?> c) {
+            return delegate.removeAll(c);
+        }
+
+        @Override
+        public boolean retainAll(@NotNull Collection<?> c) {
+            return delegate.retainAll(c);
+        }
+
+        @Override
+        public void clear() {
+            delegate.clear();
+        }
+
+        @Override
+        public BlockState set(int index, BlockState element) {
+            var existing = delegate.get(index);
+            if (!existing.getLocation().equals(element.getLocation()) && hasSameLocation(element)) {
+                return existing;
+            }
+            return delegate.set(index, element);
+        }
+
+        @Override
+        public int indexOf(Object o) {
+            return delegate.indexOf(o);
+        }
+
+        @Override
+        public int lastIndexOf(Object o) {
+            return delegate.lastIndexOf(o);
+        }
+
+        @Override
+        public @NotNull ListIterator<BlockState> listIterator() {
+            return new RemovableCopyOnWriteArrayIterator<>(delegate);
+        }
+
+        @Override
+        public @NotNull ListIterator<BlockState> listIterator(int index) {
+            if (index < 0 || index > delegate.size()) {
+                throw new IndexOutOfBoundsException(index);
+            }
+            var iterator = new RemovableCopyOnWriteArrayIterator<>(delegate);
+            for (int i = 0; i < index; i++) {
+                iterator.next();
+            }
+            return iterator;
+        }
+
+        @Override
+        public @NotNull List<BlockState> subList(int fromIndex, int toIndex) {
+            return delegate.subList(fromIndex, toIndex);
+        }
+
+        @Override
+        public @NotNull Spliterator<BlockState> spliterator() {
+            return delegate.spliterator();
+        }
     }
 
 }

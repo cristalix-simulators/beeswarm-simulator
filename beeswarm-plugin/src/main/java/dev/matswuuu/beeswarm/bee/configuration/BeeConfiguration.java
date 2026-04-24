@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.bee.configuration;
 
 import dev.matswuuu.beeswarm.data.rare.Rarity;
+import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;

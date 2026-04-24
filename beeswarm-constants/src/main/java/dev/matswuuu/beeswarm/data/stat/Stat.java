@@ -110,18 +110,18 @@ public abstract class Stat implements TypableObject, Describable {
     }
 
     protected String getColor(String positiveColor, String negativeColor) {
-        return StatFormatter.getColor(value, positiveColor, negativeColor);
+        return StatFormatter.getColor(this, positiveColor, negativeColor);
     }
 
     public String formatValue(String positiveColor, String negativeColor, String format) {
         float formattedValue;
-        if (value == 0 && multiplier != 1) {
+        if (value == 0D && multiplier != 1D) {
             formattedValue = multiplier;
         } else {
             formattedValue = getFormattedNumber(multipliedValue());
         }
 
-        val color = StatFormatter.getColor(formattedValue, positiveColor, negativeColor);
+        val color = StatFormatter.getColor(this, positiveColor, negativeColor);
         return String.format(color + getPrefix() + format + getSuffix(), formattedValue);
     }
 

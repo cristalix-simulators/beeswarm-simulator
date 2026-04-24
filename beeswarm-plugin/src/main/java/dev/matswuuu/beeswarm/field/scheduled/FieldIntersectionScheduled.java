@@ -17,10 +17,12 @@ public class FieldIntersectionScheduled {
     GamePlayerService gamePlayerService;
     FieldService fieldService;
 
-    @Scheduled(fixedRate = 50)
+    @Scheduled(fixedRate = 100)
     public void run() {
         for (var gamePlayer : gamePlayerService.<User>getOnlineGamePlayers()) {
             var player = gamePlayer.getPlayer();
+            if (player == null) continue;
+
             var playerLocation = player.getLocation();
 
             var flowerBlock = fieldService.getFlowerBlock(playerLocation);

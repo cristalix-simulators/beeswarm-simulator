@@ -7,11 +7,19 @@ import lombok.val;
 @UtilityClass
 public class StatFormatter {
 
-    public String getColor(float value, String positiveColor, String negativeColor) {
+    public String getColor(Stat stat, String positiveColor, String negativeColor) {
         String color;
-        if (value > 0) color = positiveColor + "+";
-        else if (value < 0) color = negativeColor;
-        else color = "";
+        if (stat.getValue() > 0) {
+            color = positiveColor + "+";
+        } else if (stat.getValue() < 0) {
+            color = negativeColor;
+        } else if (stat.getMultiplier() > 1) {
+            color = positiveColor;
+        } else if (stat.getMultiplier() < 1) {
+            color = negativeColor;
+        } else {
+            color = "";
+        }
         return color;
     }
 
@@ -20,7 +28,7 @@ public class StatFormatter {
                               String positiveColor, String negativeColor,
                               String format) {
         value = stat.getFormattedNumber(value);
-        val color = getColor(value, positiveColor, negativeColor);
+        val color = getColor(stat, positiveColor, negativeColor);
         return String.format("%s" + format + stat.getSuffix(), color, value);
     }
 

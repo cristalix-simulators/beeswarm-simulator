@@ -24,10 +24,10 @@ import org.bukkit.entity.Player;
 import org.springframework.cache.CacheManager;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -37,6 +37,9 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
     private static final int MIN = 10;
     private static final int MAX = 45;
     private static final int SPAWN_RADIUS = 6;
+    private static final int MIN_AREA_SIZE = SPAWN_RADIUS * SPAWN_RADIUS - SPAWN_RADIUS * 2;
+    private static final long MOVING_AREA_REFRESH = 500;
+    private static final long STATIONARY_AREA_REFRESH = 1_500;
 
     CacheManager cacheManager;
     FieldService fieldService;
@@ -69,6 +72,17 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
         return data;
     }
 
+    private AreaData getAreaData(UUID playerId) {
+        var cache = cacheManager.getCache(playerId.toString());
+        assert cache != null;
+        var data = cache.get("bee-token-area", AreaData.class);
+        if (data == null) {
+            data = new AreaData();
+            cache.put("bee-token-area", data);
+        }
+        return data;
+    }
+
     private void updateCooldown(Data data) {
         var cooldown = RandomUtils.nextInt(MIN, MAX);
         data.setNext(TimeUtil.millis() + cooldown * 1_000L);
@@ -87,30 +101,41 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
         }
 
         return abilityType;
-
     }
 
-    private void updateLocations(Player player, Data data) {
-        var current = TimeUtil.millis();
-        if (current - data.getLastArea() < 500) return;
-        data.setLastArea(current);
-
+    private void updateLocations(Player player, AreaData data) {
         var playerLocation = player.getLocation();
-        var area = BlockUtils.getVolume(playerLocation, SPAWN_RADIUS);
-        var flowerBlocks = area.stream()
-                .filter(b -> fieldService.getFlowerBlock(b) != null)
-                .collect(Collectors.toList());
-        var playerVec = new Vec3D(playerLocation.getX(), playerLocation.getY() + player.getEyeHeight(), playerLocation.getZ());
+        var world = playerLocation.getWorld();
+        var blockKey = playerLocation.toBlockKey();
+        var current = TimeUtil.millis();
+        var sameBlock = world.getUID().equals(data.getLastAreaWorldId()) &&
+                blockKey == data.getLastAreaBlockKey();
+        var refreshInterval = sameBlock ? STATIONARY_AREA_REFRESH : MOVING_AREA_REFRESH;
+        if (current - data.getLastArea() < refreshInterval) return;
 
-        var passableBlocks = area.stream()
-                .filter(location -> {
-                    var nmsWorld = WorldUtil.getNMSWorld(location.getWorld());
-                    var v2 = new Vec3D(location.getX(), location.getY(), location.getZ());
-                    var result = nmsWorld.rayTrace(playerVec, v2, false, true, false);
-                    return result == null;
-                })
-                .sorted(Comparator.comparingDouble(Location::getY))
-                .collect(Collectors.toList());
+        data.setLastArea(current);
+        data.setLastAreaWorldId(world.getUID());
+        data.setLastAreaBlockKey(blockKey);
+
+        var area = BlockUtils.getVolume(playerLocation, SPAWN_RADIUS);
+        var flowerBlocks = new ArrayList<Location>(area.size());
+        var passableBlocks = new ArrayList<Location>(area.size());
+        var playerVec = new Vec3D(playerLocation.getX(), playerLocation.getY() + player.getEyeHeight(), playerLocation.getZ());
+        var nmsWorld = WorldUtil.getNMSWorld(world);
+
+        for (var location : area) {
+            if (fieldService.getFlowerBlock(location) != null) {
+                flowerBlocks.add(location);
+            }
+
+            var v2 = new Vec3D(location.getX(), location.getY(), location.getZ());
+            var result = nmsWorld.rayTrace(playerVec, v2, false, true, false);
+            if (result == null) {
+                passableBlocks.add(location);
+            }
+        }
+
+        passableBlocks.sort(Comparator.comparingDouble(Location::getY));
         data.setPassableBlocks(passableBlocks);
         data.setFlowerBlocks(flowerBlocks);
     }
@@ -118,19 +143,25 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
     @Override
     protected V3 getToken(UUID playerId, int beeIndex) {
         var data = getData(playerId, beeIndex);
+        var areaData = getAreaData(playerId);
 
         if (data.getToken() != null) return data.getTarget();
         if (data.getNext() > TimeUtil.millis()) return null;
 
         var gamePlayer = GamePlayerUtil.getGamePlayer(playerId);
+        if (gamePlayer == null) return null;
+
+        var player = gamePlayer.getPlayer();
+        if (player == null) return null;
+
         var abilityType = getAbilityType(gamePlayer);
         if (abilityType == null) return null;
 
-        updateLocations(gamePlayer.getPlayer(), data);
+        updateLocations(player, areaData);
 
         var area = abilityType == AbstractAbility.AbilityType.POLLEN ?
-                data.getFlowerBlocks() : data.getPassableBlocks();
-        if (area == null || area.size() < Math.pow(SPAWN_RADIUS, 2) - SPAWN_RADIUS * 2) {
+                areaData.getFlowerBlocks() : areaData.getPassableBlocks();
+        if (area == null || area.size() < MIN_AREA_SIZE) {
             return null;
         }
 
@@ -168,8 +199,16 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
         long next = TimeUtil.millis();
         V3 target;
         AbstractAbility token;
+    }
+
+    @Setter
+    @Getter
+    @FieldDefaults(level = AccessLevel.PRIVATE)
+    private static class AreaData {
 
         long lastArea;
+        UUID lastAreaWorldId = new UUID(0, 0);
+        long lastAreaBlockKey = Long.MIN_VALUE;
         List<Location> flowerBlocks;
         List<Location> passableBlocks;
 

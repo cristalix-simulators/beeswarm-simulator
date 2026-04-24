@@ -9,6 +9,7 @@ import dev.matswuuu.beeswarm.hive.bee.ability.tokenlink.TokenLink;
 import dev.matswuuu.beeswarm.data.quest.QuestRequirement;
 import dev.matswuuu.beeswarm.payload.token.TokensRemovePayload;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.message.MessageService;
 import dev.matswuuu.sprukkit.message.serializer.json.JsonMessageSerializer;
@@ -19,6 +20,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.bukkit.World;
 import org.bukkit.event.EventPriority;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -34,36 +36,61 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class TokenService {
 
+    private static final long TICK_RATE = 25L;
+
     Map<AbstractToken, Integer> active = new ConcurrentHashMap<>();
     SchedulerService schedulerService;
     GamePlayerService gamePlayerService;
     FieldService fieldService;
     MessageService messageService;
 
-    private User getNearestPlayer(AbstractToken token) {
-        var gamePlayers = gamePlayerService.<User>getOnlineGamePlayers();
-        var tokenWorld = token.getLocation().getWorld();
+    private User getIntersectedPlayer(AbstractToken token, Collection<User> candidates) {
         var tokenBB = token.getBoundingBox();
-
-        User gamePlayer = null;
-        for (var v : gamePlayers) {
-            if (!token.canCollect(v.getId())) continue;
-
-            var player = v.getPlayer();
-            if (!player.getWorld().equals(tokenWorld)) continue;
+        for (var gamePlayer : candidates) {
+            var player = gamePlayer.getPlayer();
+            if (player == null) continue;
 
             var playerBB = PlayerUtil.getEntity(player).boundingBox;
             if (tokenBB.intersects(playerBB)) {
-                gamePlayer = v;
-                break;
+                return gamePlayer;
             }
         }
-
-        return gamePlayer;
+        return null;
     }
 
-    @Scheduled(fixedRate = 5)
+    private User getNearestPlayer(AbstractToken token, Map<World, List<User>> playersByWorld) {
+        var tokenWorld = token.getLocation().getWorld();
+        var availablePlayers = token.getAvailablePlayers();
+        if (!availablePlayers.isEmpty()) {
+            var candidates = new ArrayList<User>(availablePlayers.size());
+            for (var playerId : availablePlayers) {
+                var gamePlayer = GamePlayerUtil.getGamePlayer(playerId);
+                if (gamePlayer == null) continue;
+
+                var player = gamePlayer.getPlayer();
+                if (player != null && player.getWorld().equals(tokenWorld)) {
+                    candidates.add(gamePlayer);
+                }
+            }
+            return getIntersectedPlayer(token, candidates);
+        }
+
+        return getIntersectedPlayer(token, playersByWorld.getOrDefault(tokenWorld, List.of()));
+    }
+
+    @Scheduled(fixedRate = TICK_RATE)
     public void tick() {
+        if (active.isEmpty()) return;
+
+        var playersByWorld = new HashMap<World, List<User>>();
+        for (var gamePlayer : gamePlayerService.<User>getOnlineGamePlayers()) {
+            var player = gamePlayer.getPlayer();
+            if (player == null) continue;
+
+            playersByWorld.computeIfAbsent(player.getWorld(), _ -> new ArrayList<>())
+                    .add(gamePlayer);
+        }
+
         var iterator = active.entrySet().iterator();
         while (iterator.hasNext()) {
             var e = iterator.next();
@@ -74,7 +101,7 @@ public class TokenService {
                 continue;
             }
 
-            var gamePlayer = getNearestPlayer(token);
+            var gamePlayer = getNearestPlayer(token, playersByWorld);
             if (gamePlayer != null) {
                 iterator.remove();
                 var bee = gamePlayer.getBees().get(e.getValue());
