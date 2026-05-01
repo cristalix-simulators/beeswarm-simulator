@@ -17,6 +17,7 @@ public class CountableStat extends Stat {
     public Stat copy() {
         CountableStat stat = new CountableStat(name, value);
         stat.setMultiplier(multiplier);
+        copyLimitsTo(stat);
         return stat;
     }
 
@@ -38,7 +39,7 @@ public class CountableStat extends Stat {
     @Override
     public String getI18n(String color) {
         if (this.value != 0) {
-            val value = getFormattedNumber(this.value);
+            val value = getFormattedNumber(multipliedValue());
             val formatted = String.format("%snum((%s))", color, value);
             return I18n.of(I18N.BEESWARM_KEY_VALUE, getLocalizedName(), formatted);
         } else {

@@ -73,9 +73,10 @@ public class StatScrollView extends Container {
                                    float minValue,
                                    float maxValue,
                                    int index) {
-        val value = Math.max(minValue, Math.min(maxValue, stat.multipliedValue()));
+        stat.setMinValue(minValue);
+        stat.setMaxValue(maxValue);
+
         val copy = stat.copy();
-        copy.setValue(value);
 
         val description = new ArrayList<String>();
         if (maxValue < Float.MAX_VALUE) {

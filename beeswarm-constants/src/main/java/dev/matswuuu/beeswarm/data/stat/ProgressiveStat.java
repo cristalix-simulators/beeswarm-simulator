@@ -26,6 +26,7 @@ public class ProgressiveStat extends PercentageStat {
     public Stat copy() {
         val stat = new ProgressiveStat(name, value);
         stat.setMultiplier(multiplier);
+        copyLimitsTo(stat);
         stat.numbers.addAll(numbers);
         return stat;
     }

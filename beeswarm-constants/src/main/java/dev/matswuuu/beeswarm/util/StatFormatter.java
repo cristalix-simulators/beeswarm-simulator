@@ -27,6 +27,7 @@ public class StatFormatter {
                               float value,
                               String positiveColor, String negativeColor,
                               String format) {
+        value = stat.limit(value);
         value = stat.getFormattedNumber(value);
         val color = getColor(stat, positiveColor, negativeColor);
         return String.format("%s" + format + stat.getSuffix(), color, value);

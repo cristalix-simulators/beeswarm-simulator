@@ -28,6 +28,8 @@ public abstract class Stat implements TypableObject, Describable {
     String name;
     float value;
     float multiplier = 1;
+    transient float minValue = -Float.MAX_VALUE;
+    transient float maxValue = Float.MAX_VALUE;
 
     public Stat() {
 
@@ -62,6 +64,11 @@ public abstract class Stat implements TypableObject, Describable {
 
     abstract public String getI18n(String color);
 
+    protected void copyLimitsTo(Stat stat) {
+        stat.setMinValue(minValue);
+        stat.setMaxValue(maxValue);
+    }
+
     @Override
     public Class<?> getObjectClass(String objectType) {
         return TYPE_MAP.get(objectType);
@@ -84,7 +91,7 @@ public abstract class Stat implements TypableObject, Describable {
 
     @Override
     public List<List<String>> getCharacteristics() {
-        val v = I18n.of(I18N.BEESWARM_STAT_VALUE, getFormattedNumber(value));
+        val v = I18n.of(I18N.BEESWARM_STAT_VALUE, getFormattedNumber(multipliedValue()));
         return Collections.singletonList(Collections.singletonList(v));
     }
 
@@ -94,7 +101,11 @@ public abstract class Stat implements TypableObject, Describable {
     }
 
     public float multipliedValue() {
-        return value * multiplier;
+        return limit(value * multiplier);
+    }
+
+    public float limit(float value) {
+        return Math.max(minValue, Math.min(maxValue, value));
     }
 
     public void sum(float value) {
