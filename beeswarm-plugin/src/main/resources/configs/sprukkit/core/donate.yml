@@ -272,47 +272,47 @@ sprukkit:
         red-modifier-legendary-lootbox:
           category: "GAME_ITEM"
           invoiceDescription: "red-modifier-legendary-lootbox"
-          humanDescription: "Красный легендарный сундук с модификаторами"
+          humanDescription: "Красный легендарный мешок с модификаторами"
           price:
-            1: 89
-            3: 219
-            5: 329
+            1: 199
+            3: 469
+            5: 699
         green-modifier-legendary-lootbox:
           category: "GAME_ITEM"
           invoiceDescription: "red-modifier-legendary-lootbox"
-          humanDescription: "Зеленый легендарный сундук с модификаторами"
+          humanDescription: "Зеленый легендарный мешок с модификаторами"
           price:
-            1: 89
-            3: 219
-            5: 329
+            1: 199
+            3: 469
+            5: 699
         blue-modifier-legendary-lootbox:
           category: "GAME_ITEM"
           invoiceDescription: "red-modifier-legendary-lootbox"
-          humanDescription: "Синий легендарный сундук с модификаторами"
+          humanDescription: "Синий легендарный мешок с модификаторами"
           price:
-            1: 89
-            3: 219
-            5: 329
+            1: 199
+            3: 469
+            5: 699
         yellow-modifier-legendary-lootbox:
           category: "GAME_ITEM"
           invoiceDescription: "red-modifier-legendary-lootbox"
-          humanDescription: "Желтый легендарный сундук с модификаторами"
+          humanDescription: "Желтый легендарный мешок с модификаторами"
           price:
-            1: 89
-            3: 219
-            5: 329
+            1: 199
+            3: 469
+            5: 699
         cyan-modifier-legendary-lootbox:
           category: "GAME_ITEM"
           invoiceDescription: "red-modifier-legendary-lootbox"
-          humanDescription: "Циановый легендарный сундук с модификаторами"
+          humanDescription: "Циановый легендарный мешок с модификаторами"
           price:
-            1: 89
-            3: 219
-            5: 329
+            1: 199
+            3: 469
+            5: 699
         orange-modifier-legendary-lootbox:
           category: "GAME_ITEM"
           invoiceDescription: "red-modifier-legendary-lootbox"
-          humanDescription: "Оранжевый легендарный сундук с модификаторами"
+          humanDescription: "Оранжевый легендарный мешок с модификаторами"
           price:
             1: 89
             3: 219
@@ -320,19 +320,19 @@ sprukkit:
         brown-modifier-legendary-lootbox:
           category: "GAME_ITEM"
           invoiceDescription: "red-modifier-legendary-lootbox"
-          humanDescription: "Коричневый легендарный сундук с модификаторами"
+          humanDescription: "Коричневый легендарный мешок с модификаторами"
           price:
-            1: 89
-            3: 219
-            5: 329
+            1: 199
+            3: 469
+            5: 699
         white-modifier-legendary-lootbox:
           category: "GAME_ITEM"
           invoiceDescription: "red-modifier-legendary-lootbox"
-          humanDescription: "Белый легендарный сундук с модификаторами"
+          humanDescription: "Белый легендарный мешок с модификаторами"
           price:
-            1: 89
-            3: 219
-            5: 329
+            1: 199
+            3: 469
+            5: 699
 
 
         honey:

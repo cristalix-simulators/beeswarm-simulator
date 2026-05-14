@@ -46,7 +46,7 @@ structure:
           neon-berry: 5
           purple-potion: 2
           tropical-drink: 3
-          star-jelly: 1
+          star-jelly: 10
       - itemName: "field-dice"
         craftTime: pt3m
         ingredients:
@@ -57,37 +57,37 @@ structure:
       - itemName: "smooth-dice"
         craftTime: pt3m
         ingredients:
-          field-dice: 3
+          field-dice: 30
           gumdrops: 20
       - itemName: "loaded-dice"
         craftTime: pt3m
         ingredients:
-          smooth-dice: 3
+          smooth-dice: 30
           glue: 2
       - itemName: "glitter"
         craftTime: pt3m
         ingredients:
           moon-charm: 25
-          magic-bean: 1
+          magic-bean: 10
       - itemName: "moon-charm"
         craftTime: pt2m
         ingredients:
-          pineapple: 3
-          gumdrops: 3
-          royal-jelly: 3
+          pineapple: 15
+          gumdrops: 15
+          royal-jelly: 15
       - itemName: "star-jelly"
         craftTime: pt5m
         ingredients:
-          royal-jelly: 100
-          glitter: 3
+          royal-jelly: 1000
+          glitter: 30
       - itemName: "gumdrops"
         craftTime: pt15s
         ingredients:
-          pineapple: 3
-          blueberry: 3
-          strawberry: 3
+          pineapple: 30
+          blueberry: 30
+          strawberry: 30
       - itemName: "coconut"
         craftTime: pt30s
         ingredients:
-          pineapple: 2
-          star-essence: 3
+          pineapple: 20
+          star-essence: 30

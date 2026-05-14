@@ -22,7 +22,7 @@ item:
           bond: 500
         - type: treat
           name: treat
-          bond: 10
+          bond: 1
         - type: treat
           name: star-treat
           bond: 1000

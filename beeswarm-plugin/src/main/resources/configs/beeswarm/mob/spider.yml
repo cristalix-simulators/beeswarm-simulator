@@ -59,6 +59,7 @@ mob:
             UNCOMMON: 0.55
             RARE: 0.4
             EPIC: 0.05
+            LEGENDARY: 0.01
         - clazz: item-modifier
           name: white-moonveil
           probability: 0.3
@@ -66,6 +67,7 @@ mob:
             UNCOMMON: 0.55
             RARE: 0.4
             EPIC: 0.05
+            LEGENDARY: 0.01
         - clazz: item-modifier
           name: white-voidstone
           probability: 0.3
@@ -73,6 +75,7 @@ mob:
             UNCOMMON: 0.55
             RARE: 0.4
             EPIC: 0.05
+            LEGENDARY: 0.01
         - clazz: item-modifier
           name: white-dawnspire
           probability: 0.3
@@ -80,6 +83,7 @@ mob:
             UNCOMMON: 0.55
             RARE: 0.4
             EPIC: 0.05
+            LEGENDARY: 0.01
         - clazz: item-modifier
           name: white-frostfang
           probability: 0.3
@@ -87,6 +91,7 @@ mob:
             UNCOMMON: 0.55
             RARE: 0.4
             EPIC: 0.05
+            LEGENDARY: 0.01
         - clazz: item-modifier
           name: white-blazeglass
           probability: 0.3
@@ -94,6 +99,7 @@ mob:
             UNCOMMON: 0.55
             RARE: 0.4
             EPIC: 0.05
+            LEGENDARY: 0.01
         - clazz: item-modifier
           name: white-stormcore
           probability: 0.3
@@ -101,6 +107,7 @@ mob:
             UNCOMMON: 0.55
             RARE: 0.4
             EPIC: 0.05
+            LEGENDARY: 0.01
         - clazz: item-modifier
           name: white-shadowgem
           probability: 0.3
@@ -108,3 +115,4 @@ mob:
             UNCOMMON: 0.55
             RARE: 0.4
             EPIC: 0.05
+            LEGENDARY: 0.01

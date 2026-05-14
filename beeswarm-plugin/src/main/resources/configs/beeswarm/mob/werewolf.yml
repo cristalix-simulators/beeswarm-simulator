@@ -61,6 +61,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.02
         - clazz: item-modifier
           name: brown-blazeglass
           probability: 0.1
@@ -69,6 +70,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.02
         - clazz: item-modifier
           name: brown-stormcore
           probability: 0.1
@@ -77,6 +79,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.02
         - clazz: item-modifier
           name: brown-shadowgem
           probability: 0.1
@@ -85,6 +88,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.02
 
         - clazz: item-modifier
           name: green-starshard
@@ -94,6 +98,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.02
         - clazz: item-modifier
           name: green-moonveil
           probability: 0.1
@@ -102,6 +107,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.02
         - clazz: item-modifier
           name: green-voidstone
           probability: 0.1
@@ -110,6 +116,7 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.02
         - clazz: item-modifier
           name: green-dawnspire
           probability: 0.1
@@ -118,3 +125,4 @@ mob:
             UNCOMMON: 0.4
             RARE: 0.3
             EPIC: 0.2
+            LEGENDARY: 0.02

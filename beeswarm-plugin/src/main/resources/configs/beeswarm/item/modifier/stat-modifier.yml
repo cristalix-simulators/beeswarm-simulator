@@ -194,6 +194,11 @@ beeswarm:
               min: 0.02
               max: 0.04
           - type: percentage
+            name: INSTANT_BOMB_CONVERSION
+            range:
+              min: 0.02
+              max: 0.03
+          - type: percentage
             name: SUPER_CRITICAL_POWER
             range:
               min: 0.1
