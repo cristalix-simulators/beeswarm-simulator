@@ -107,8 +107,7 @@ public class BeeService {
 
     public long getFeedXp(User gamePlayer, long baseBond) {
         var statMap = gamePlayer.getStatMap();
-        var bond = (int) (baseBond * statMap.getValue(StatName.BOND_TREATS));
-        return bond;
+        return Math.round(baseBond * statMap.getValue(StatName.BOND_TREATS));
     }
 
     public void feed(User gamePlayer, Bee bee, Treat treat, long amount) {

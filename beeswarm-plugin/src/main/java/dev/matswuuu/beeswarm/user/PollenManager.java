@@ -131,7 +131,7 @@ public class PollenManager {
         honey += instantHoney;
         pollen -= instantHoney;
 
-        var instantColorPollen = "INSTANT_%s_POLLEN".formatted(flowerColor);
+        var instantColorPollen = "INSTANT_%s_CONVERSION".formatted(flowerColor);
         instantHoney = pollen * getStat(statMap, instantColorPollen, calculation);
         honey += instantHoney;
         pollen -= instantHoney;

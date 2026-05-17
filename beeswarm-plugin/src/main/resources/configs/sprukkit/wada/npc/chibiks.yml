@@ -109,3 +109,8 @@ sprukkit:
           name: "Maximerth"
           skin: "https://webdata.c7x.dev/textures/skin/acbfe7c1-ce1c-11ec-bc0d-1cb72caa35fd"
           lookAtPlayer: true
+        - key: "SnOwflakeOfFears"
+          pointLocation: "snowflake-ch"
+          name: "SnOwflakeOfFears"
+          skin: "https://webdata.c7x.dev/textures/skin/9808eab1-da9c-11eb-acca-1cb72caa35fd"
+          lookAtPlayer: true

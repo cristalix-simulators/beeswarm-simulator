@@ -314,9 +314,9 @@ sprukkit:
           invoiceDescription: "red-modifier-legendary-lootbox"
           humanDescription: "Оранжевый легендарный мешок с модификаторами"
           price:
-            1: 89
-            3: 219
-            5: 32
+            1: 199
+            3: 469
+            5: 699
         brown-modifier-legendary-lootbox:
           category: "GAME_ITEM"
           invoiceDescription: "red-modifier-legendary-lootbox"

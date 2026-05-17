@@ -43,13 +43,15 @@ public class LootboxModifierConfiguration {
                     var probabilityJson = GlobalSerializers.toJsonTree(probabilities);
 
                     var rewards = new JsonArray();
+                    int i = 0;
                     for (var gem : itemModifierConfiguration.getGems()) {
                         var json = new JsonObject();
                         json.addProperty("clazz", "item-modifier");
                         json.addProperty("name", "%s-%s".formatted(colorName, gem));
-                        json.addProperty("probability", rewardProbability);
+                        json.addProperty("probability", i++ == 0 ? 1 : rewardProbability);
                         json.add("rarities", probabilityJson);
                         rewards.add(json);
+                        if (i == 4) break;
                     }
 
                     var name = "%s-modifier-%s-lootbox".formatted(colorName, lootboxRarity);

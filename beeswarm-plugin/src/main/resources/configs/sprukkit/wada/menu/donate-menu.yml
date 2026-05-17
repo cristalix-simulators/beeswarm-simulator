@@ -639,7 +639,7 @@ sprukkit:
                 - key: red-modifier-legendary-lootbox
                   image: ${beeswarm.storage}/resources/textures/item/modifier/blazeglass/red-blazeglass.png
                   name: Красный легендарный
-                  description: Красный легендарный мешок с модификаторами
+                  description: С этого мешка со 100% шансом выпадет от 1 до 4 Красных легендарных модификаторов случайного типа
                   discount: "${sprukkit.global-discount:0}"
                   price:
                     type: "dynamic"
@@ -657,7 +657,7 @@ sprukkit:
                 - key: green-modifier-legendary-lootbox
                   image: ${beeswarm.storage}/resources/textures/item/modifier/blazeglass/green-blazeglass.png
                   name: Зеленый легендарный
-                  description: Зеленый легендарный мешок с модификаторами
+                  description: С этого мешка со 100% шансом выпадет от 1 до 4 Зеленых легендарных модификаторов случайного типа
                   discount: "${sprukkit.global-discount:0}"
                   price:
                     type: "dynamic"
@@ -676,7 +676,7 @@ sprukkit:
                 - key: blue-modifier-legendary-lootbox
                   image: ${beeswarm.storage}/resources/textures/item/modifier/blazeglass/blue-blazeglass.png
                   name: Синий легендарный
-                  description: Синий легендарный мешок с модификаторами
+                  description: С этого мешка со 100% шансом выпадет от 1 до 4 Синих легендарных модификаторов случайного типа
                   discount: "${sprukkit.global-discount:0}"
                   price:
                     type: "dynamic"
@@ -695,7 +695,7 @@ sprukkit:
                 - key: yellow-modifier-legendary-lootbox
                   image: ${beeswarm.storage}/resources/textures/item/modifier/blazeglass/yellow-blazeglass.png
                   name: Желтый легендарный
-                  description: Желтый легендарный мешок с модификаторами
+                  description: С этого мешка со 100% шансом выпадет от 1 до 4 Желтых легендарных модификаторов случайного типа
                   discount: "${sprukkit.global-discount:0}"
                   price:
                     type: "dynamic"
@@ -713,8 +713,8 @@ sprukkit:
 
                 - key: cyan-modifier-legendary-lootbox
                   image: ${beeswarm.storage}/resources/textures/item/modifier/blazeglass/cyan-blazeglass.png
-                  name: Циановый легендарный
-                  description: Циановый легендарный мешок с модификаторами
+                  name: Голубой легендарный
+                  description: С этого мешка со 100% шансом выпадет от 1 до 4 Голубых легендарных модификаторов случайного типа
                   discount: "${sprukkit.global-discount:0}"
                   price:
                     type: "dynamic"
@@ -733,7 +733,7 @@ sprukkit:
                 - key: orange-modifier-legendary-lootbox
                   image: ${beeswarm.storage}/resources/textures/item/modifier/blazeglass/orange-blazeglass.png
                   name: Оранжевый легендарный
-                  description: Оранжевый легендарный мешок с модификаторами
+                  description: С этого мешка со 100% шансом выпадет от 1 до 4 Оранжевых легендарных модификаторов случайного типа
                   discount: "${sprukkit.global-discount:0}"
                   price:
                     type: "dynamic"
@@ -752,7 +752,7 @@ sprukkit:
                 - key: brown-modifier-legendary-lootbox
                   image: ${beeswarm.storage}/resources/textures/item/modifier/blazeglass/brown-blazeglass.png
                   name: Коричневый легендарный
-                  description: Коричневый легендарный мешок с модификаторами
+                  description: С этого мешка со 100% шансом выпадет от 1 до 4 Коричневых легендарных модификаторов случайного типа
                   discount: "${sprukkit.global-discount:0}"
                   price:
                     type: "dynamic"
@@ -771,7 +771,7 @@ sprukkit:
                 - key: white-modifier-legendary-lootbox
                   image: ${beeswarm.storage}/resources/textures/item/modifier/blazeglass/white-blazeglass.png
                   name: Белый легендарный
-                  description: Белый легендарный мешок с модификаторами
+                  description: С этого мешка со 100% шансом выпадет от 1 до 4 Белых легендарных модификаторов случайного типа
                   discount: "${sprukkit.global-discount:0}"
                   price:
                     type: "dynamic"

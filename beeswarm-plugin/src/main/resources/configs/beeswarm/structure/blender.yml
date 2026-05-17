@@ -68,7 +68,6 @@ structure:
         craftTime: pt3m
         ingredients:
           moon-charm: 25
-          magic-bean: 10
       - itemName: "moon-charm"
         craftTime: pt2m
         ingredients:
