@@ -64,6 +64,12 @@ shop:
           limit: -1
           itemPrice:
             ticket: 250
+    - name: "glittershop"
+      items:
+        - itemName: "glitter"
+          limit: -1
+          itemPrice:
+            magic-bean: 100
     - name: "hive-slot-shop"
       type: hive-slot
       items:
