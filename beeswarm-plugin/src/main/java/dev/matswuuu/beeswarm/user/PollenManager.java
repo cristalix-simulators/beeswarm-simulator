@@ -112,14 +112,10 @@ public class PollenManager {
 
         var userPollen = gamePlayer.getPollen();
         var userCapacity = gamePlayer.getCapacity();
-        if (!(flowerBlock instanceof InfinitiveFlowerBlock) && userPollen + pollen > userCapacity) {
+        if (!(flowerBlock instanceof InfinitiveFlowerBlock) && userPollen >= userCapacity) {
             gamePlayer.setPollen(Math.max(userPollen, userCapacity));
             return new CollectedPollenData();
         }
-
-        var event = new PlayerCollectPollenEvent(gamePlayer, flowerBlock, field, pollen);
-        event.callEvent();
-        if (event.isCancelled()) return new CollectedPollenData();
 
         var honey = 0D;
         if (flowerBlock.containsState(FlowerStateKey.GOO)) {
@@ -150,12 +146,25 @@ public class PollenManager {
 
         honey *= getStat(statMap, StatName.HONEY_PER_POLLEN, calculation);
 
-        if (pollen >= 1 && !(flowerBlock instanceof InfinitiveFlowerBlock)) {
-            playerService.addPollen(gamePlayer, pollen);
-        }
-
         if (honey >= 1) {
             playerService.addHoney(gamePlayer, honey);
+        }
+
+        if (!(flowerBlock instanceof InfinitiveFlowerBlock) && userPollen + pollen > userCapacity) {
+            gamePlayer.setPollen(Math.max(userPollen, userCapacity));
+            return new CollectedPollenData();
+        }
+
+        var event = new PlayerCollectPollenEvent(gamePlayer, flowerBlock, field, notConvertedPollen);
+        event.callEvent();
+        if (event.isCancelled()) {
+            return new CollectedPollenData();
+        }
+
+
+
+        if (pollen >= 1 && !(flowerBlock instanceof InfinitiveFlowerBlock)) {
+            playerService.addPollen(gamePlayer, pollen);
         }
 
         if (pollen >= 1 || honey >= 1) {
