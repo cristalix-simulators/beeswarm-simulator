@@ -1,0 +1,76 @@
+# Flower fields. `mid`, `radius` and `height` are the cylinder each field occupies, in the named
+# world; `FieldArea.positions()` expands it into one flower per block.
+#
+# Everything except the geometry is verbatim from the monolith's `beeswarm/world/field.yml`, down
+# to the raw colour weights. The geometry is NOT: the monolith read each field's shape out of the
+# Wada world-objects registry (`gameWorldService.getUniqueBoundingBox(name)`), which does not exist
+# on this platform. The values below are placeholders sized so a field is a single flower layer
+# rather than a whole map, and they have to be replaced with the real apiary layout before the
+# fields are anywhere near a player's view. See configs/README.md.
+#
+# `value` is the highest growth stage a flower here may start at (0..2). `beesRequired` is the gate
+# `PollenManager` applies before it will collect from the field - not a display value.
+simulator:
+  beeswarm:
+    field:
+      fields:
+        - name: sunflower
+          world: 'apiary'
+          mid:
+            x: 0
+            y: 64
+            z: 0
+          radius: 8.0
+          height: 0.0
+          beesRequired: 0
+          value: 0
+          fieldColor: WHITE
+          colors:
+            WHITE: 68
+            RED: 17
+            BLUE: 15
+        - name: dandelion
+          world: 'apiary'
+          mid:
+            x: 20
+            y: 64
+            z: 0
+          radius: 8.0
+          height: 0.0
+          beesRequired: 0
+          value: 0
+          fieldColor: WHITE
+          colors:
+            WHITE: 85
+            RED: 1
+            BLUE: 5
+        - name: strawberry
+          world: 'apiary'
+          mid:
+            x: -20
+            y: 64
+            z: 0
+          radius: 8.0
+          height: 0.0
+          beesRequired: 5
+          value: 1
+          fieldColor: RED
+          colors:
+            WHITE: 31
+            RED: 69
+            BLUE: 0
+        - name: ant
+          world: 'apiary'
+          mid:
+            x: 0
+            y: 64
+            z: 40
+          radius: 8.0
+          height: 0.0
+          beesRequired: 20
+          value: 1
+          fieldColor: INFINITIVE
+          colors:
+            WHITE: 2
+            RED: 35
+            BLUE: 45

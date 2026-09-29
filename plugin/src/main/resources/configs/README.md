@@ -19,12 +19,13 @@ file is read and throws `NullPointerException: profile must not be blank` otherw
 
 `ConfigurationService.reload()` throws on the first registered prefix whose bound instance violates
 its class's `@NotEmpty` / `@NotBlank` / `@NotNull` / `@Min` constraints, and `BaseConfigModule.init()`
-ends in `reload()`. The platform registers 54 prefixes (27 from `ConfigModule`, 4 from
-`BaseConfigModule`, 21 from `WadaConfigModule`, 2 from `WadaAddonsConfigModule`); 25 of them need at
-least one value, and an empty collection fails validation just as hard as a missing one. Everything
-below exists so the server can boot. Each row still needs real content before its wave ships.
+ends in `reload()`. The platform registers 55 prefixes (27 from `ConfigModule`, 4 from
+`BaseConfigModule`, 21 from `WadaConfigModule`, 2 from `WadaAddonsConfigModule`, and one game prefix
+of ours); 26 of them need at least one value, and an empty collection fails validation just as hard
+as a missing one. Everything below exists so the server can boot. Each row still needs real content
+before its wave ships.
 
-Four of the 54 registered prefixes are not in the wave table below because they are not
+Four of the 54 platform prefixes are not in the wave table below because they are not
 placeholder content — they are real, seeded by Task 2, and still load-bearing. Do not prune any of
 them; each breaks `reload()`:
 
@@ -35,10 +36,11 @@ them; each breaks `reload()`:
 | `simulator.database.mongo` | `simulator.yml` | `MongoConfig.user` / `.password` / `.database` / `.playerCollection` are `@NotBlank`, `.hosts` is `@NotNull` | real — seeded by Task 2 |
 | `simulator.player` | `simulator.yml` | `PlayerConfig.defaultItemLimit` is `@Min(1)` and defaults to 0, which violates it | real — seeded by Task 2 |
 
-The remaining 29 registered prefixes need no entries at all: the 23 `wada.*` ones, plus
+The remaining 29 platform prefixes need no entries at all: the 23 `wada.*` ones, plus
 `simulator.permission`, `simulator.whitelist`, `simulator.donate.vip`, `simulator.inventory`,
 `simulator.chat` and `simulator.visual.worldDisplay` — every field on those classes is optional or
-has a default. They are not tracked here. 4 + 21 + 29 = 54.
+has a default. They are not tracked here. 4 + 21 + 29 = 54 platform prefixes, plus the one game
+prefix below.
 
 A stat name used under `simulator.booster`, `simulator.aura`, `simulator.pet`, `simulator.rebirth`,
 `simulator.quest` or `simulator.battlePass` must exist in `simulator.stat` **with the same `type`**:
@@ -48,6 +50,7 @@ is dropped just as quietly. `ConfigResourcesTest.statReferencesMatchTheDeclaredS
 
 | Prefix | File | Owning wave | Status |
 |---|---|---|---|
+| `simulator.beeswarm.field` | `field.yml` | Wave 1 (Task 9) | **partial — the field data is verbatim, the geometry is not. See below.** |
 | `simulator.stat` | `stat.yml` | Wave 1 (Task 6) | partial — 6 of the monolith's 47 `StatName`s; Task 6 replaces it |
 | `simulator.world` | `world.yml` | Wave 1 | real — the starting apiary; later worlds are Wave 1's job |
 | `simulator.resource` | `resource.yml` | **unassigned** | placeholder — one `honey` entry |
@@ -104,8 +107,10 @@ without that key the load fails a second time, on validation instead of on the t
 
 **Proven:** `ConfigurationService.reload()` throws on `simulator.event`. It is the *only* prefix
 it throws on — `ConfigResourcesTest.everyRegisteredConfigPrefixValidates` asserts that the set of
-failing prefixes is exactly `{simulator.event}`, so 49 of the 54 registered prefixes bind and 4
-are skipped for environment reasons.
+failing prefixes is exactly `{simulator.event}`, so 50 of the 55 registered prefixes bind and 4
+are skipped for environment reasons. `simulator.beeswarm.field` was added to that set by Task 9 and
+binds: `FieldConfigTest` additionally feeds the shipped `field.yml` to a real `FieldService`, so
+"it binds" and "the game can use it" are both covered.
 
 **Not proven:** that the server refuses to boot because of it. As of Task 4 no boot gets far
 enough to reach config binding, for two reasons that have nothing to do with this prefix — the
@@ -116,3 +121,24 @@ would look identical to one that died earlier.
 
 So this is a **config-binding** failure, not a confirmed **boot** failure. Do not upgrade the
 wording above to "the server will not start" until a boot has actually got past both blockers.
+
+## `simulator.beeswarm.field` — the data is verbatim, the shape is not
+
+`field.yml` is the only config file Task 9 added, and it is the first game prefix in the table.
+Everything in a field entry except the cylinder is copied exactly from the monolith's
+`beeswarm/world/field.yml`: the names, the `beesRequired` gates, the stage caps and the raw colour
+weights (`WHITE: 68, RED: 17, BLUE: 15` and so on, zero weights included, where a zero means "never
+draws").
+
+**`mid`, `radius` and `height` are placeholders and are not the monolith's values.** The monolith
+read each field's shape out of the Wada world-objects registry —
+`gameWorldService.getUniqueBoundingBox(field.getName())` — and neither that nor the `sprukkit`
+`CylinderBB` it returned exists on this platform. The numbers in `field.yml` were chosen so a
+field is one flower layer of `radius 8` rather than a whole map, and they have to be replaced with
+the real apiary layout before a player can walk onto a field. `FieldArea` reproduces the
+monolith's expansion arithmetic, including its three-dimensional radius test, so only the three
+numbers are wrong; changing them changes nothing else.
+
+Two more fields were dropped rather than migrated, both because the systems behind them are later
+waves: `itemDrop` (the reward and item system) and `localizedName` (this project has no i18n
+layer — user-facing strings are hardcoded literals).
