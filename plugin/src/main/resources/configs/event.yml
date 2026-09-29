@@ -17,3 +17,9 @@ simulator:
         time:
           - '00:00'
         duration: PT1H
+        # EventProperties.titleItemStack is @NotNull. Registering an
+        # EventProperties subtype is not enough on its own - without this key
+        # the load fails a second time, on validation instead of on type id.
+        # 1.12 Material enum: HONEY_BOTTLE does not exist, see booster.yml.
+        titleItemStack:
+          material: GOLD_NUGGET

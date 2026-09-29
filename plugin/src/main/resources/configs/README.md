@@ -24,10 +24,27 @@ ends in `reload()`. The platform registers 54 prefixes (27 from `ConfigModule`, 
 least one value, and an empty collection fails validation just as hard as a missing one. Everything
 below exists so the server can boot. Each row still needs real content before its wave ships.
 
-The 23 `wada.*` prefixes and `simulator.permission`, `simulator.whitelist`, `simulator.resourcePack`,
-`simulator.database.mongo`, `simulator.player`, `simulator.donate.vip`, `simulator.inventory`,
-`simulator.chat` and `simulator.visual.worldDisplay` need no entries — all of their fields are
-optional. They are not tracked here.
+Four of the 54 registered prefixes are not in the wave table below because they are not
+placeholder content — they are real, seeded by Task 2, and still load-bearing. Do not prune any of
+them; each breaks `reload()`:
+
+| Prefix | File | Required by | Status |
+|---|---|---|---|
+| `core.realm` | `core.yml` | `RealmConfig.readableName` is `@NotBlank` | real — seeded by Task 2 |
+| `simulator.resourcePack` | `simulator.yml` | `ResourcePackConfig.url` is `@NotBlank` | real — seeded by Task 2 |
+| `simulator.database.mongo` | `simulator.yml` | `MongoConfig.user` / `.password` / `.database` / `.playerCollection` are `@NotBlank`, `.hosts` is `@NotNull` | real — seeded by Task 2 |
+| `simulator.player` | `simulator.yml` | `PlayerConfig.defaultItemLimit` is `@Min(1)` and defaults to 0, which violates it | real — seeded by Task 2 |
+
+The remaining 29 registered prefixes need no entries at all: the 23 `wada.*` ones, plus
+`simulator.permission`, `simulator.whitelist`, `simulator.donate.vip`, `simulator.inventory`,
+`simulator.chat` and `simulator.visual.worldDisplay` — every field on those classes is optional or
+has a default. They are not tracked here. 4 + 21 + 29 = 54.
+
+A stat name used under `simulator.booster`, `simulator.aura`, `simulator.pet`, `simulator.rebirth`,
+`simulator.quest` or `simulator.battlePass` must exist in `simulator.stat` **with the same `type`**:
+`Stat.canMerge` rejects a different class, so a mismatched bonus is dropped silently, and
+`PercentStatRange.supports()` requires `stat.getClass() == PercentStat.class`, so a mismatched range
+is dropped just as quietly. `ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes` enforces it.
 
 | Prefix | File | Owning wave | Status |
 |---|---|---|---|
@@ -70,7 +87,10 @@ Could not resolve type id '...' as a subtype of `dev.matswuuu.simulator.event.co
 known type ids = []
 ```
 
-`EventConfig.events` is `@NotEmpty`, so leaving it empty does not help either. The fix is one of:
+`EventConfig.events` is `@NotEmpty`, so leaving it empty does not help either. Registering a
+subtype is **not sufficient on its own**: `EventProperties.titleItemStack` is also `@NotNull`, so
+without that key the load fails a second time, on validation instead of on the type id.
+`event.yml` supplies it, and its single entry is otherwise complete. The fix is one of:
 
 - drop `@NotEmpty` from `EventConfig.events` in `simulator-core` (a game that ships no events then
   needs no entry), or

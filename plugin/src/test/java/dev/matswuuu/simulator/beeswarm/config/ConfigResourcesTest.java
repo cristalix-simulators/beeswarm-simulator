@@ -16,11 +16,18 @@ import dev.matswuuu.simulator.jackson.BackingFieldSerializerModifier;
 import dev.matswuuu.simulator.lootbox.LootBoxOptionMixin;
 import dev.matswuuu.simulator.lootbox.option.LootBoxOption;
 import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.stat.FlatStat;
+import dev.matswuuu.simulator.stat.PercentStat;
 import dev.matswuuu.simulator.stat.Stat;
 import dev.matswuuu.simulator.stat.StatMixin;
 import dev.matswuuu.simulator.stat.StatRangeMixin;
+import dev.matswuuu.simulator.stat.config.FlatStatDefinition;
+import dev.matswuuu.simulator.stat.config.PercentStatDefinition;
+import dev.matswuuu.simulator.stat.config.StatConfig;
 import dev.matswuuu.simulator.stat.config.StatDefinition;
 import dev.matswuuu.simulator.stat.config.StatDefinitionMixin;
+import dev.matswuuu.simulator.stat.range.FlatStatRange;
+import dev.matswuuu.simulator.stat.range.PercentStatRange;
 import dev.matswuuu.simulator.stat.range.StatRange;
 import dev.matswuuu.simulator.visual.VisualObjectData;
 import dev.matswuuu.simulator.visual.VisualObjectDataMixin;
@@ -42,17 +49,24 @@ import tools.jackson.databind.jsontype.NamedType;
 import tools.jackson.databind.module.SimpleModule;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Deque;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ConfigResourcesTest {
@@ -125,9 +139,194 @@ class ConfigResourcesTest {
      */
     @Test
     void everyRegisteredConfigPrefixValidates() {
+        BindResult bound = bindEverything();
+
+        assertEquals(new TreeSet<>(UNRESOLVABLE_ON_TEST_CLASSPATH), bound.unresolvable(),
+                "Prefixes skipped because their config class needs a server-only artifact the\n"
+                        + "test classpath does not have. If this set grew, a config class started\n"
+                        + "depending on something the test classpath cannot see - check that it is\n"
+                        + "not a config mistake. If it shrank, the cause changed and the exclusion\n"
+                        + "is now hiding a regression: " + bound.causes());
+        assertEquals(new TreeSet<>(KNOWN_GAP), bound.broken(),
+                "A shipped config file does not satisfy its config class. reload() throws on the\n"
+                        + "first such prefix, so the server cannot boot. Fix the YAML - or, if the\n"
+                        + "gap is a platform defect like simulator.event, update KNOWN_GAP and say\n"
+                        + "why: " + bound.causes());
+    }
+
+    /** The prefixes that can grant or roll a stat, and so must agree with {@code simulator.stat}. */
+    private static final List<String> STAT_REFERENCING_PREFIXES = List.of(
+            "simulator.booster",
+            "simulator.aura",
+            "simulator.pet",
+            "simulator.rebirth",
+            "simulator.quest",
+            "simulator.battlePass"
+    );
+
+    /**
+     * Every prefix binds in isolation, so nothing else notices that {@code booster.yml} grants a
+     * stat {@code stat.yml} never declares, or declares it with the other type. Both are silent at
+     * load time and fatal at runtime: {@code Stat.canMerge} returns false when the classes differ,
+     * so {@code mergeStats} skips the bonus and the effect never applies, and
+     * {@code PercentStatRange.supports()} insists on {@code stat.getClass() == PercentStat.class},
+     * so {@code StatRangeSet.normalize} drops a range that does not match. Task 6 rewrites the stat
+     * set, and six config files would be silently orphaned by a rename or a type change.
+     */
+    @Test
+    void statReferencesMatchTheDeclaredStatTypes() {
+        BindResult bound = bindEverything();
+        assertEquals(new TreeSet<>(KNOWN_GAP), bound.broken(),
+                "The stat coherence check needs every stat-referencing prefix to bind: " + bound.causes());
+
+        Map<String, String> declared = declaredStatTypes(bound);
+        assertFalse(declared.isEmpty(), "simulator.stat bound to an empty stat set");
+
+        List<String> mismatches = new ArrayList<>();
+        int references = 0;
+        for (String prefix : STAT_REFERENCING_PREFIXES) {
+            Object config = bound.instances().get(prefix);
+            assertNotNull(config, prefix + " did not bind, so its stat references cannot be checked");
+            for (StatReference reference : collectStatReferences(config, prefix)) {
+                references++;
+                String actual = declared.get(reference.statName());
+                if (actual == null) {
+                    mismatches.add(reference.describe("is not declared in simulator.stat"));
+                } else if (!actual.equals(reference.statType())) {
+                    mismatches.add(reference.describe(
+                            "is declared as '" + actual + "' in simulator.stat but used as '"
+                                    + reference.statType() + "'"));
+                }
+            }
+        }
+
+        assertTrue(references > 0, "No stat references found - the guard is not looking anywhere");
+        assertTrue(mismatches.isEmpty(),
+                "Stat references that do not match simulator.stat. A wrong type is dropped silently\n"
+                        + "at runtime (Stat.canMerge rejects a different class; a mismatched\n"
+                        + "StatRange.supports() returns false), so the effect never applies:\n"
+                        + String.join("\n", mismatches));
+    }
+
+    /** {@code stat name -> the 'type' discriminator the YAML uses}, from the bound simulator.stat. */
+    private static Map<String, String> declaredStatTypes(BindResult bound) {
+        StatConfig statConfig = (StatConfig) bound.instances().get("simulator.stat");
+        assertNotNull(statConfig, "simulator.stat did not bind, so it cannot declare anything");
+        Map<String, String> declared = new TreeMap<>();
+        for (StatDefinition definition : statConfig.getStats()) {
+            declared.put(definition.getName(), definitionType(definition));
+        }
+        return declared;
+    }
+
+    /**
+     * Every stat reachable from a bound config object, without hard-coding each subsystem's
+     * accessor chain. Descends through collections, maps, arrays and {@code dev.matswuuu.simulator}
+     * beans, and stops at a {@link Stat} or {@link StatRange} - both are the leaves being looked
+     * for - and at any foreign type (bukkit, wada, {@code java.time}), which is where the platforms
+     * end anyway.
+     */
+    private static List<StatReference> collectStatReferences(Object config, String prefix) {
+        List<StatReference> references = new ArrayList<>();
+        Deque<Object> pending = new ArrayDeque<>();
+        Set<Object> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+        pending.add(config);
+
+        while (!pending.isEmpty()) {
+            Object node = pending.poll();
+            if (node == null || !seen.add(node)) {
+                continue;
+            }
+            if (node instanceof Stat stat) {
+                references.add(new StatReference(prefix, stat.getName(), statType(stat)));
+                continue;
+            }
+            if (node instanceof StatRange<?> range) {
+                references.add(new StatReference(prefix, range.getName(), statRangeType(range)));
+                continue;
+            }
+            if (node instanceof Map<?, ?> map) {
+                pending.addAll(map.values());
+                continue;
+            }
+            if (node instanceof Iterable<?> iterable) {
+                for (Object element : iterable) {
+                    pending.add(element);
+                }
+                continue;
+            }
+            if (node.getClass().isArray()) {
+                int length = java.lang.reflect.Array.getLength(node);
+                for (int i = 0; i < length; i++) {
+                    pending.add(java.lang.reflect.Array.get(node, i));
+                }
+                continue;
+            }
+            if (!node.getClass().getName().startsWith("dev.matswuuu.simulator.")) {
+                continue;
+            }
+            for (Field field : node.getClass().getDeclaredFields()) {
+                if (Modifier.isStatic(field.getModifiers())) {
+                    continue;
+                }
+                try {
+                    field.setAccessible(true);
+                    pending.add(field.get(node));
+                } catch (ReflectiveOperationException | RuntimeException ignored) {
+                    // A field this JVM will not open is a field the guard does not need.
+                }
+            }
+        }
+        return references;
+    }
+
+    private static String definitionType(StatDefinition definition) {
+        if (definition instanceof PercentStatDefinition) {
+            return PercentStat.TYPE;
+        }
+        if (definition instanceof FlatStatDefinition) {
+            return FlatStat.TYPE;
+        }
+        return definition.getClass().getSimpleName();
+    }
+
+    private static String statType(Stat stat) {
+        if (stat instanceof PercentStat) {
+            return PercentStat.TYPE;
+        }
+        if (stat instanceof FlatStat) {
+            return FlatStat.TYPE;
+        }
+        return stat.getClass().getSimpleName();
+    }
+
+    private static String statRangeType(StatRange<?> range) {
+        if (range instanceof PercentStatRange) {
+            return PercentStat.TYPE;
+        }
+        if (range instanceof FlatStatRange) {
+            return FlatStat.TYPE;
+        }
+        return range.getClass().getSimpleName();
+    }
+
+    private record StatReference(String prefix, String statName, String statType) {
+
+        String describe(String problem) {
+            return prefix + ": stat '" + statName + "' " + problem;
+        }
+
+    }
+
+    /**
+     * Registers every prefix {@code BaseConfigModule.init()} registers and runs the real
+     * {@code ConfigurationService#reload()} over the real classpath resources for each one in
+     * isolation, so a failure names the prefix that broke instead of the first one.
+     */
+    private static BindResult bindEverything() {
         ConfigFormatRegistry registry = ConfigFormatRegistry.defaultRegistry();
         JsonMapper mapper = platformConfigMapper();
-
+        Map<String, Object> instances = new LinkedHashMap<>();
         Set<String> unresolvable = new TreeSet<>();
         Set<String> broken = new TreeSet<>();
         Map<String, String> causes = new LinkedHashMap<>();
@@ -141,6 +340,10 @@ class ConfigResourcesTest {
             service.registerConfig(key.configClass(), key.prefix());
             try {
                 service.reload();
+                Object instance = boundInstance(service, key);
+                if (instance != null) {
+                    instances.put(key.prefix(), instance);
+                }
             } catch (RuntimeException e) {
                 if (isUnresolvableType(e)) {
                     unresolvable.add(key.prefix());
@@ -150,18 +353,27 @@ class ConfigResourcesTest {
                 causes.put(key.prefix(), describe(e));
             }
         }
+        return new BindResult(instances, unresolvable, broken, causes);
+    }
 
-        assertEquals(new TreeSet<>(UNRESOLVABLE_ON_TEST_CLASSPATH), unresolvable,
-                "Prefixes skipped because their config class needs a server-only artifact the\n"
-                        + "test classpath does not have. If this set grew, a config class started\n"
-                        + "depending on something the test classpath cannot see - check that it is\n"
-                        + "not a config mistake. If it shrank, the cause changed and the exclusion\n"
-                        + "is now hiding a regression: " + causes);
-        assertEquals(new TreeSet<>(KNOWN_GAP), broken,
-                "A shipped config file does not satisfy its config class. reload() throws on the\n"
-                        + "first such prefix, so the server cannot boot. Fix the YAML - or, if the\n"
-                        + "gap is a platform defect like simulator.event, update KNOWN_GAP and say\n"
-                        + "why: " + causes);
+    private record BindResult(Map<String, Object> instances,
+                              Set<String> unresolvable,
+                              Set<String> broken,
+                              Map<String, String> causes) {
+    }
+
+    /** The object {@code reload()} bound for a prefix. */
+    private static Object boundInstance(ConfigurationService service, ConfigKey key) {
+        try {
+            Field configMap = ConfigurationService.class.getDeclaredField("configMap");
+            configMap.setAccessible(true);
+            Object definition = ((Map<?, ?>) configMap.get(service)).get(key);
+            Field instance = definition.getClass().getDeclaredField("instance");
+            instance.setAccessible(true);
+            return instance.get(definition);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Cannot read the config instance bound for " + key.prefix(), e);
+        }
     }
 
     /** The {@code (config class, prefix)} pairs {@code BaseConfigModule.init()} registers. */
