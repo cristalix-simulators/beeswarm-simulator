@@ -3,14 +3,31 @@
 # Every stat the game can read must have a definition here: StatService
 # initialises a player's stats from this set, and StatNormalizer clamps them to
 # [minValue, maxValue]. `type` picks the StatDefinition subclass - `flat` for an
-# additive amount, `percent` for a multiplier stored as a fraction (0.05 = +5%).
+# additive amount, `percent` for a fraction where 0.05 means +5%.
 #
-# This is the Wave 1 (Task 6) seed: the stats the pollen -> honey -> conversion
-# loop reads on day one. Task 6 replaces it with the full BeeStatNames set from
-# the monolith, so the entries below are a subset, not the final list.
+# Read a value with `SimulatorPlayer.getStatValue(NAME)`. A `percent` stat is
+# NOT a multiplier: `StatHolder.calculate(value, NAME)` returns value * 0.05 for
+# a 5% bonus, so a caller that wants a bonus must apply `1 + value` itself.
+#
+# `minValue: 0.0` is written out on every entry on purpose. StatDefinition
+# defaults it to Double.MIN_VALUE, which is a tiny POSITIVE number, and
+# StatNormalizer.setMin raises anything below it - so a stat left at 0 would
+# come back as 4.9E-324 rather than a clean zero.
+#
+# These are the names in BeeStatNames.allRequired() - the 16 constants plus
+# three composed names for each of the eight PollenColor values - and
+# POLLEN_COLLECT from the Task 4b seed. StatRegistry.register() fails startup
+# if any of the required ones goes missing; ConfigResourcesTest fails the build
+# if another config file grants one of them under the wrong type.
+#
+# `type: progressive` is not usable here yet: StatDefinitionMixin carries a
+# hardcoded @JsonSubTypes list and does not consult Stat.REGISTRY, so the
+# ProgressiveStat this module ships cannot be bound from YAML until the platform
+# registers it. See ProgressiveStatDefinition.
 simulator:
   stat:
     stats:
+
       - type: flat
         name: POLLEN
         displayName: §aПыльца
@@ -31,15 +48,45 @@ simulator:
         minValue: 0.0
         maxValue: 10.0
 
-      - type: flat
-        name: POLLEN_COLLECT
-        displayName: §eСбор пыльцы
-        description: §7Сколько пыльцы даёт один взмах сачком
+      - type: percent
+        name: CONVERT_RATE
+        displayName: §bКонверсия
+        description: §7Доля пыльцы, которую улей успевает переработать в мёд
         textureDisplay:
-          path: simulator:textures/stat/pollen-collect.png
-        defaultValue: 1.0
+          path: simulator:textures/stat/convert-rate.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10.0
+
+      - type: percent
+        name: INSTANT_CONVERSION
+        displayName: §bМгновенная конверсия
+        description: §7Доля пыльцы, которая минует очередь улья и сразу становится мёдом
+        textureDisplay:
+          path: simulator:textures/stat/instant-conversion.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10.0
+
+      - type: flat
+        name: GOO
+        displayName: §2Гу
+        description: §7Сколько гу осталось на пасеке
+        textureDisplay:
+          path: simulator:textures/stat/goo.png
+        defaultValue: 0.0
         minValue: 0.0
         maxValue: 1000.0
+
+      - type: percent
+        name: GOO_CONVERSION
+        displayName: §2Конверсия гу
+        description: §7Доля гу, которую улей успевает переработать
+        textureDisplay:
+          path: simulator:textures/stat/goo-conversion.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10.0
 
       - type: percent
         name: CRITICAL_CHANCE
@@ -62,11 +109,321 @@ simulator:
         maxValue: 10.0
 
       - type: percent
-        name: CONVERT_RATE
-        displayName: §bКонверсия
-        description: §7Доля пыльцы, которую улей успевает переработать в мёд
+        name: SUPER_CRITICAL_CHANCE
+        displayName: §5Шанс супер-крита
+        description: §7Вероятность собрать super-crit-пыльцу
         textureDisplay:
-          path: simulator:textures/stat/convert-rate.png
+          path: simulator:textures/stat/super-critical-chance.png
         defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10.0
+
+      - type: percent
+        name: SUPER_CRITICAL_POWER
+        displayName: §5Сила супер-крита
+        description: §7Насколько больше super-crit-пыльцы даёт один супер-crit
+        textureDisplay:
+          path: simulator:textures/stat/super-critical-power.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10.0
+
+      - type: flat
+        name: CAPACITY
+        displayName: §3Ёмкость
+        description: §7Сколько пыльцы улей удерживает до переработки
+        textureDisplay:
+          path: simulator:textures/stat/capacity.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10000.0
+
+      - type: percent
+        name: CAPACITY_MULTIPLIER
+        displayName: §3Множитель ёмкости
+        description: §7Насколько больше ёмкости даёт бонус к ёмкости
+        textureDisplay:
+          path: simulator:textures/stat/capacity-multiplier.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10.0
+
+      - type: percent
+        name: MOVE_SPEED
+        displayName: §fСкорость
+        description: §7Насколько быстрее летит пчела
+        textureDisplay:
+          path: simulator:textures/stat/move-speed.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10.0
+
+      - type: flat
+        name: BEE_ATTACK
+        displayName: §cАтака пчелы
+        description: §7Сколько урона наносит одна пчела
+        textureDisplay:
+          path: simulator:textures/stat/bee-attack.png
+        defaultValue: 1.0
+        minValue: 0.0
+        maxValue: 1000.0
+
+      - type: flat
+        name: BEES_AMOUNT
+        displayName: §eКоличество пчёл
+        description: §7Сколько пчёл вылетает за один раз
+        textureDisplay:
+          path: simulator:textures/stat/bees-amount.png
+        defaultValue: 1.0
+        minValue: 0.0
+        maxValue: 1000.0
+
+      - type: flat
+        name: WHITE_POLLEN
+        displayName: §fПыльца (белая)
+        description: §7Сколько белая пыльцы даёт один взмах (и сколько несёт одна пчела)
+        textureDisplay:
+          path: simulator:textures/stat/white-pollen.png
+        defaultValue: 1.0
+        minValue: 0.0
+        maxValue: 1000.0
+
+      - type: percent
+        name: INSTANT_WHITE_CONVERSION
+        displayName: §fМгновенная конверсия (белая)
+        description: §7Доля белая пыльцы, которая минует очередь улья
+        textureDisplay:
+          path: simulator:textures/stat/instant-white-conversion.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10.0
+
+      - type: flat
+        name: WHITE_FIELD_CAPACITY
+        displayName: §fЁмкость поля (белая)
+        description: §7Сколько белая пыльцы удерживает поле
+        textureDisplay:
+          path: simulator:textures/stat/white-field-capacity.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10000.0
+
+      - type: flat
+        name: RED_POLLEN
+        displayName: §cПыльца (красная)
+        description: §7Сколько красная пыльцы даёт один взмах (и сколько несёт одна пчела)
+        textureDisplay:
+          path: simulator:textures/stat/red-pollen.png
+        defaultValue: 1.0
+        minValue: 0.0
+        maxValue: 1000.0
+
+      - type: percent
+        name: INSTANT_RED_CONVERSION
+        displayName: §cМгновенная конверсия (красная)
+        description: §7Доля красная пыльцы, которая минует очередь улья
+        textureDisplay:
+          path: simulator:textures/stat/instant-red-conversion.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10.0
+
+      - type: flat
+        name: RED_FIELD_CAPACITY
+        displayName: §cЁмкость поля (красная)
+        description: §7Сколько красная пыльцы удерживает поле
+        textureDisplay:
+          path: simulator:textures/stat/red-field-capacity.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10000.0
+
+      - type: flat
+        name: BLUE_POLLEN
+        displayName: §9Пыльца (синяя)
+        description: §7Сколько синяя пыльцы даёт один взмах (и сколько несёт одна пчела)
+        textureDisplay:
+          path: simulator:textures/stat/blue-pollen.png
+        defaultValue: 1.0
+        minValue: 0.0
+        maxValue: 1000.0
+
+      - type: percent
+        name: INSTANT_BLUE_CONVERSION
+        displayName: §9Мгновенная конверсия (синяя)
+        description: §7Доля синяя пыльцы, которая минует очередь улья
+        textureDisplay:
+          path: simulator:textures/stat/instant-blue-conversion.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10.0
+
+      - type: flat
+        name: BLUE_FIELD_CAPACITY
+        displayName: §9Ёмкость поля (синяя)
+        description: §7Сколько синяя пыльцы удерживает поле
+        textureDisplay:
+          path: simulator:textures/stat/blue-field-capacity.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10000.0
+
+      - type: flat
+        name: BOMB_POLLEN
+        displayName: §8Пыльца (бомбовая)
+        description: §7Сколько бомбовая пыльцы даёт один взмах (и сколько несёт одна пчела)
+        textureDisplay:
+          path: simulator:textures/stat/bomb-pollen.png
+        defaultValue: 1.0
+        minValue: 0.0
+        maxValue: 1000.0
+
+      - type: percent
+        name: INSTANT_BOMB_CONVERSION
+        displayName: §8Мгновенная конверсия (бомбовая)
+        description: §7Доля бомбовая пыльцы, которая минует очередь улья
+        textureDisplay:
+          path: simulator:textures/stat/instant-bomb-conversion.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10.0
+
+      - type: flat
+        name: BOMB_FIELD_CAPACITY
+        displayName: §8Ёмкость поля (бомбовая)
+        description: §7Сколько бомбовая пыльцы удерживает поле
+        textureDisplay:
+          path: simulator:textures/stat/bomb-field-capacity.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10000.0
+
+      - type: flat
+        name: BEE_POLLEN
+        displayName: §eПыльца (пчелиная)
+        description: §7Сколько пчелиная пыльцы даёт один взмах (и сколько несёт одна пчела)
+        textureDisplay:
+          path: simulator:textures/stat/bee-pollen.png
+        defaultValue: 1.0
+        minValue: 0.0
+        maxValue: 1000.0
+
+      - type: percent
+        name: INSTANT_BEE_CONVERSION
+        displayName: §eМгновенная конверсия (пчелиная)
+        description: §7Доля пчелиная пыльцы, которая минует очередь улья
+        textureDisplay:
+          path: simulator:textures/stat/instant-bee-conversion.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10.0
+
+      - type: flat
+        name: BEE_FIELD_CAPACITY
+        displayName: §eЁмкость поля (пчелиная)
+        description: §7Сколько пчелиная пыльцы удерживает поле
+        textureDisplay:
+          path: simulator:textures/stat/bee-field-capacity.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10000.0
+
+      - type: flat
+        name: TOOL_POLLEN
+        displayName: §7Пыльца (инструментальная)
+        description: §7Сколько инструментальная пыльцы даёт один взмах (и сколько несёт одна пчела)
+        textureDisplay:
+          path: simulator:textures/stat/tool-pollen.png
+        defaultValue: 1.0
+        minValue: 0.0
+        maxValue: 1000.0
+
+      - type: percent
+        name: INSTANT_TOOL_CONVERSION
+        displayName: §7Мгновенная конверсия (инструментальная)
+        description: §7Доля инструментальная пыльцы, которая минует очередь улья
+        textureDisplay:
+          path: simulator:textures/stat/instant-tool-conversion.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10.0
+
+      - type: flat
+        name: TOOL_FIELD_CAPACITY
+        displayName: §7Ёмкость поля (инструментальная)
+        description: §7Сколько инструментальная пыльцы удерживает поле
+        textureDisplay:
+          path: simulator:textures/stat/tool-field-capacity.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10000.0
+
+      - type: flat
+        name: FLAME_POLLEN
+        displayName: §6Пыльца (огненная)
+        description: §7Сколько огненная пыльцы даёт один взмах (и сколько несёт одна пчела)
+        textureDisplay:
+          path: simulator:textures/stat/flame-pollen.png
+        defaultValue: 1.0
+        minValue: 0.0
+        maxValue: 1000.0
+
+      - type: percent
+        name: INSTANT_FLAME_CONVERSION
+        displayName: §6Мгновенная конверсия (огненная)
+        description: §7Доля огненная пыльцы, которая минует очередь улья
+        textureDisplay:
+          path: simulator:textures/stat/instant-flame-conversion.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10.0
+
+      - type: flat
+        name: FLAME_FIELD_CAPACITY
+        displayName: §6Ёмкость поля (огненная)
+        description: §7Сколько огненная пыльцы удерживает поле
+        textureDisplay:
+          path: simulator:textures/stat/flame-field-capacity.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10000.0
+
+      - type: flat
+        name: BUBBLE_POLLEN
+        displayName: §bПыльца (пузырчатая)
+        description: §7Сколько пузырчатая пыльцы даёт один взмах (и сколько несёт одна пчела)
+        textureDisplay:
+          path: simulator:textures/stat/bubble-pollen.png
+        defaultValue: 1.0
+        minValue: 0.0
+        maxValue: 1000.0
+
+      - type: percent
+        name: INSTANT_BUBBLE_CONVERSION
+        displayName: §bМгновенная конверсия (пузырчатая)
+        description: §7Доля пузырчатая пыльцы, которая минует очередь улья
+        textureDisplay:
+          path: simulator:textures/stat/instant-bubble-conversion.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10.0
+
+      - type: flat
+        name: BUBBLE_FIELD_CAPACITY
+        displayName: §bЁмкость поля (пузырчатая)
+        description: §7Сколько пузырчатая пыльцы удерживает поле
+        textureDisplay:
+          path: simulator:textures/stat/bubble-field-capacity.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10000.0
+
+      - type: percent
+        name: POLLEN_COLLECT
+        displayName: §eСбор пыльцы
+        description: §7Сколько пыльцы даёт один взмах сачком
+        textureDisplay:
+          path: simulator:textures/stat/pollen-collect.png
+        defaultValue: 1.0
         minValue: 0.0
         maxValue: 10.0

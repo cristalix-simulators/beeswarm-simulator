@@ -2,6 +2,7 @@ package dev.matswuuu.simulator.beeswarm;
 
 import dev.matswuuu.simulator.SimulatorPlugin;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
+import dev.matswuuu.simulator.beeswarm.stat.StatRegistry;
 import dev.matswuuu.simulator.database.MongoModule;
 import dev.matswuuu.simulator.jackson.ObjectMapperModule;
 import dev.matswuuu.simulator.wada.WadaModule;
@@ -21,6 +22,11 @@ public class BeeSwarmSimulatorPlugin extends SimulatorPlugin {
         var objectMapper = mapperModule.buildMapper();
 
         var configModule = registerModule(new BeeSwarmConfigModule(objectMapper));
+        // The config module has already reloaded, so simulator.stat is bound. Validate it before
+        // anything can read a stat: a name it does not declare throws on first use, in
+        // production, one player action at a time.
+        StatRegistry.register(configModule.getStatConfig().get());
+
         var mongoModule = registerModule(
                 new MongoModule(this, objectMapper, configModule.getMongoConfig()));
         registerModule(new WadaModule(this, true));
