@@ -98,7 +98,14 @@ class ConfigResourcesTest {
      * {@code InvalidTypeIdException: Could not resolve type id '...' as a subtype of EventProperties:
      * known type ids = []}. Empty events would satisfy @NotEmpty's shape but not its contract, so
      * no YAML can fix this - it needs a platform change (drop @NotEmpty) or a Java subtype.
-     * Task 4's boot smoke test will fail here until one lands.
+     *
+     * <p>What is proven here is the <b>binding</b> failure, not a boot failure. This test asserts
+     * that {@code simulator.event} is the only prefix {@code reload()} throws on. That the server
+     * would then refuse to start is UNPROVEN, because as of Task 4 no boot reaches config binding
+     * at all: the composition root's three getPlayer* methods throw from
+     * {@code SimulatorModule.preInit()} and {@code postInit()}, and CoreAPI blocks indefinitely in
+     * {@code ISocketClient.waitForHandshake()} on a host that cannot reach the tower. Do not
+     * record this as a confirmed boot failure until a boot has actually got past both.
      */
     private static final Set<String> KNOWN_GAP = Set.of("simulator.event");
 

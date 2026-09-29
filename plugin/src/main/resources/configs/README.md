@@ -98,5 +98,21 @@ without that key the load fails a second time, on validation instead of on the t
   `ObjectMapperModule.configure(builder -> builder.registerSubtypes(...))`, the way
   `AlienSimulatorPlugin` does.
 
-`ConfigResourcesTest.KNOWN_GAP` records this, and Task 4's boot smoke test will fail on
-`simulator.event` until one of the two lands.
+`ConfigResourcesTest.KNOWN_GAP` records this, and the gap stays open until one of the two lands.
+
+### What is proven, and what is not
+
+**Proven:** `ConfigurationService.reload()` throws on `simulator.event`. It is the *only* prefix
+it throws on — `ConfigResourcesTest.everyRegisteredConfigPrefixValidates` asserts that the set of
+failing prefixes is exactly `{simulator.event}`, so 49 of the 54 registered prefixes bind and 4
+are skipped for environment reasons.
+
+**Not proven:** that the server refuses to boot because of it. As of Task 4 no boot gets far
+enough to reach config binding, for two reasons that have nothing to do with this prefix — the
+composition root's three `getPlayer*` methods throw from `SimulatorModule.preInit()` and
+`postInit()`, and CoreAPI blocks indefinitely in `ISocketClient.waitForHandshake()` on a host that
+cannot reach `tower.c7x.dev:8587`. The two blockers mask each other: a boot that failed here
+would look identical to one that died earlier.
+
+So this is a **config-binding** failure, not a confirmed **boot** failure. Do not upgrade the
+wording above to "the server will not start" until a boot has actually got past both blockers.

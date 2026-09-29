@@ -29,22 +29,32 @@ project on the `dev.matswuuu.simulator` platform.
 
 ## Architecture
 
-- **No DI framework.** Manual wiring in `BeeSwarmSimulatorModule.registerBeans()`
-  via `new` plus constructor arguments. No `@Inject`, `@Singleton`, `@Component`,
-  `@Service`, `@Autowired` or `@Bean` anywhere. *(The module class and its
-  `registerBeans()` hook land in Task 4; the only `*Module` in the tree today is
-  `BeeSwarmConfigModule`, and `registerBeans()` is an override point supplied by
-  simulator-core's `AbstractModule`.)*
+- **No DI framework.** The composition root is `BeeSwarmSimulatorModule`, wired
+  by hand with `new` plus constructor arguments — there is no container to ask.
+  No `@Inject`, `@Singleton`, `@Component`, `@Service`, `@Autowired` or `@Bean`
+  anywhere. *(`BeeSwarmSimulatorModule` extends simulator-core's
+  `SimulatorModule<BeeSwarmConfigModule>`, which wires the platform-generic half
+  in `preInit()`. The module's own three `getPlayer*` methods still throw
+  `UnsupportedOperationException` until Task 8 supplies the player factory,
+  initializer and service; they are called from `preInit()` and `postInit()`, so
+  boot cannot pass `registerModule(new BeeSwarmSimulatorModule(...))` until
+  then. `registerBeans()` is the no-op override point simulator-core's
+  `AbstractModule` supplies, and is where services get wired once there are any
+  to wire — nothing overrides it today because there is nothing to register yet.)*
 - **Jackson 3.** Import `tools.jackson.databind.*`, never `com.fasterxml.*`.
 - **No i18n layer.** User-facing strings are hardcoded literals.
 - **Configs** live in `plugin/src/main/resources/configs/` and are loaded by
   `ClasspathConfigProvider`. Keys are paths inside a merged tree, not filenames.
-- **Channel strings** are `"bss:<name>"` and must not be renamed.
+- **Channel strings** are `"bss:<name>"` and must not be renamed. The one
+  exception is `BssChannel.CLIENT_INFO`, which is `"mtsw:info"` — frozen from
+  the monolith and just as unrenameable, so do not "fix" it to a `bss:` prefix.
 - **Never** call the Bukkit API from the injected `executor`; it is a
   virtual-thread pool for I/O and database writes only.
 - **Every scheduled task** goes through `SafeScheduler`, because Bukkit
-  permanently cancels a repeating task that throws. *(`SafeScheduler` lands in
-  Task 4; it does not exist in this repo or in simulator-core yet.)*
+  permanently cancels a repeating task that throws. *(`SafeScheduler` lives in
+  this repo, not in simulator-core. `guard` is the Bukkit-free, unit-tested part;
+  `scheduleRepeating` needs a live server, so schedule from the main thread and
+  never from the injected `executor`.)*
 
 ## Test
 
