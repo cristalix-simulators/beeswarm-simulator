@@ -1,0 +1,375 @@
+package dev.matswuuu.simulator.beeswarm.user;
+
+import dev.matswuuu.simulator.beeswarm.field.Field;
+import dev.matswuuu.simulator.beeswarm.field.FieldService;
+import dev.matswuuu.simulator.beeswarm.field.FlowerBlock;
+import dev.matswuuu.simulator.beeswarm.field.FlowerStateKey;
+import dev.matswuuu.simulator.beeswarm.field.InfinitiveFlowerBlock;
+import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
+import dev.matswuuu.simulator.beeswarm.stat.PollenColor;
+import dev.matswuuu.simulator.beeswarm.utils.CalculationUtil;
+import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.stat.StatHolder;
+import lombok.extern.slf4j.Slf4j;
+import org.bukkit.Location;
+
+import java.util.Collection;
+import java.util.Objects;
+import java.util.Random;
+
+/**
+ * The single funnel every path to pollen goes through. Ported from the monolith's
+ * {@code dev.matswuuu.beeswarm.user.PollenManager}, whose {@code collectPollen} is the most
+ * load-bearing function in Wave 1: the net, the bees, the walk-gathering passive and every later
+ * ability produce pollen by calling it.
+ *
+ * <h2>The conversion chain runs in a fixed order, and the order is the economy</h2>
+ *
+ * <p>Each step converts a fraction of what is <em>left</em> and takes it out, so the steps
+ * compound:
+ *
+ * <pre>{@code
+ *     honey += pollen * GOO;                            // goo flowers only; pollen NOT taken
+ *     honey += pollen * INSTANT_CONVERSION;             pollen -= that;
+ *     honey += pollen * INSTANT_<COLOR>_CONVERSION;     pollen -= that;
+ *     for each per-call instantStat:                    honey += pollen * stat; pollen -= that;
+ *     honey += pollen * GOO_CONVERSION;                 pollen -= that;   // goo flowers only
+ *     honey *= HONEY_PER_POLLEN;
+ * }</pre>
+ *
+ * <p>Two properties of that are easy to get wrong and neither is visible in the shape of the code:
+ *
+ * <ul>
+ *   <li><b>{@code GOO} is the only step that does not consume.</b> It is paid <em>on top of</em>
+ *       the pollen, which is still collected in full. Every other step trades pollen for honey.
+ *       Reading {@code GOO} as one more conversion would make a goo flower worth
+ *       {@code (1 + GOO)} instead of the full pollen plus {@code GOO} honey.</li>
+ *   <li><b>Every other step runs on the remainder.</b> {@code INSTANT_CONVERSION 0.5} followed by
+ *       {@code INSTANT_RED_CONVERSION 0.5} converts {@code 0.5 + 0.25 = 0.75} of the pollen, not
+ *       {@code 0.5 + 0.5 = 1.0}. {@code PollenManagerChainTest} pins both.</li>
+ * </ul>
+ *
+ * <h3>Only two of the five positions are actually observable</h3>
+ *
+ * <p>Worth saying plainly, because the chain reads as though all five orders are load-bearing and
+ * a mutation run says otherwise. The four steps that <em>consume</em> — {@code INSTANT_CONVERSION},
+ * {@code INSTANT_<COLOR>_CONVERSION}, the per-call {@code instantStats} and {@code GOO_CONVERSION} —
+ * compose to a remainder of {@code prod (1 - r_i)} and a honey of {@code 1 - prod (1 - r_i)}. Both
+ * are symmetric in the rates, so any permutation of those four produces the identical
+ * {@link CollectedPollenData}. They are written in the monolith's order because that is what the
+ * monolith did, and {@code PollenManagerChainTest.theRatesThatConsumeDoNotCommute} is the pin on
+ * that fact.
+ *
+ * <p>The two positions that <b>are</b> load-bearing are the two that break the symmetry:
+ *
+ * <ul>
+ *   <li>{@code GOO} first, because it pays on the full trip rather than on what survives it. Move it
+ *       after the chain and a 1.4 goo bonus pays on the leftovers instead of the trip.</li>
+ *   <li>{@code HONEY_PER_POLLEN} last, because it scales the finished total. Move it into the middle
+ *       and the later conversions are paid unscaled.</li>
+ * </ul>
+ *
+ * <p>Both are pinned by absolute numbers in {@code PollenManagerChainTest}. There is no third
+ * observable ordering to be had from the return value; making one would mean exposing the
+ * intermediate remainder, which is not part of {@link CollectedPollenData}.
+ *
+ * <h2>Every rate here is a bare multiplier, never {@code 1 + value}</h2>
+ *
+ * <p>See {@link BeeStatNames}. All six stats in the chain — {@code GOO},
+ * {@code INSTANT_CONVERSION}, {@code INSTANT_<COLOR>_CONVERSION}, the per-call {@code instantStats},
+ * {@code GOO_CONVERSION} and {@code HONEY_PER_POLLEN} — were multiplied raw by the monolith, so its
+ * {@code 0} meant "convert none" and its {@code 1} meant "convert all". Applying this platform's
+ * {@code percent} convention ({@code 1 + value}) would invert every one of them: {@code GOO} is
+ * declared {@code type: flat} with a default of {@code 1.4}, so {@code 1 + 1.4} pays two and a half
+ * times the monolith's amount, and a stat screen reading {@code INSTANT_CONVERSION 0%} would convert
+ * <em>everything</em>.
+ *
+ * <p>They are all read through {@link #getStat}, the one place that layers on a
+ * {@link PollenCalculation#getStats(String, double) per-call override} and does nothing else. It
+ * reads via {@link BigNumber#toDouble()} and never {@code multiply} — see "The stat cache" below.
+ *
+ * <h2>Capacity is clamped twice, and both clamps are load-bearing</h2>
+ *
+ * <p>The monolith checks twice, and the gap between the two checks is where the honey comes from:
+ *
+ * <ol>
+ *   <li><b>Before any conversion</b>, an already-full player is refused outright: the pollen is
+ *       snapped to capacity and nothing at all is collected, not even the honey. Skipping this
+ *       would let a full player farm honey by holding down the net.</li>
+ *   <li><b>After conversion</b>, if {@code held + remaining} overflows, the pollen is snapped to
+ *       capacity and the call returns the rejection result. Skipping this would let the player's
+ *       pollen go over capacity whenever a conversion lowered it by a fraction.</li>
+ * </ol>
+ *
+ * <p>Honey is credited <em>before</em> the second clamp, so an over-capacity player is paid honey
+ * and has their pollen capped. That asymmetry is the monolith's, kept verbatim; it is the reason
+ * the second clamp returns the empty result rather than the honey it just paid.
+ *
+ * <p>Neither clamp applies to an {@link InfinitiveFlowerBlock} — the monolith's
+ * {@code !(flowerBlock instanceof InfinitiveFlowerBlock) && ...} — because a field the player
+ * cannot empty must not be refused for being full.
+ *
+ * <h2>A bee may collect from an empty flower; nothing else may</h2>
+ *
+ * <p>{@code !flowerBlock.hasFlower() && source != PollenSource.BEE} is the monolith's first line
+ * and it is a real asymmetry. A bee whose {@code POLLEN_COLLECT} gives nothing still flies the
+ * trip, so an empty flower still pays the trip; the net striking bare ground does not. Porting it
+ * as {@code if (!hasFlower()) return} would make bees abandon barren blocks mid-animation and
+ * re-pick, and {@link dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler}
+ * measures the cost of exactly that.
+ *
+ * <h2>The one line that is not ported verbatim, and why</h2>
+ *
+ * <p>The monolith's base was
+ * {@code calculation.getFunction().apply(flowerBlock) + flowerBlock.getValue()}. The second term
+ * is <b>gone</b>, and it is the only deviation in this method.
+ *
+ * <p>That term was a growth-stage index: the monolith's {@code FlowerBlock.value} was an {@code int}
+ * in {@code 0..2} read straight off the block's raw data, so the line added between nothing and
+ * two pollen to a trip worth one bee's {@code getGatherAmount()} — noise, and nothing depended on
+ * it. {@link FlowerBlock#getValue()} on this platform is a {@code double} pollen amount in
+ * {@code [0, MAX_VALUE]}, and its {@code 0..2} predecessor exists as
+ * {@link FlowerBlock#valueForStage(int)} rather than as a stored field. Adding it would therefore
+ * add up to {@code 100} pollen to every trip — a hundred times the monolith's ceiling and about a
+ * hundred times a bee's real per-flight amount, so a full flower would pay two or three times what
+ * a bee's {@code POLLEN} stat says it is worth.
+ *
+ * <p>It would also be incoherent against {@link FlowerBlock#decrease(double)}: the base would be
+ * credited the flower's whole contents on <em>every</em> trip while the trip only costs it
+ * {@link PollenCalculation#DEFAULT_FLOWER_DECREASE}, so the block would mint pollen. The flower's
+ * value stays what the monolith's was in spirit — a three-step reservoir that one collection
+ * drains — and {@link PollenCalculation#DEFAULT_FLOWER_DECREASE} is what makes that literal.
+ *
+ * <h2>Never multiply a stat value in place</h2>
+ *
+ * <p>{@link StatHolder#getStatValue} hands back the <b>cached</b> {@link BigNumber}, not a copy —
+ * verified against the resolved {@code dev.matswuuu.simulator:plugin:1.0.0-SNAPSHOT} jar, where
+ * {@code SimulatorPlayer.getStatValue} is a {@code statValueCache.get(name)} and returns it
+ * directly. {@link BigNumber}'s arithmetic mutates its receiver, so a read followed by an in-place
+ * {@code multiply} would corrupt the player's stat cache for the rest of the session. Every read
+ * here goes through {@link BigNumber#toDouble()}; {@code PollenManagerCacheTest} is the pin.
+ *
+ * <h2>An unregistered stat name throws, and that is correct</h2>
+ *
+ * <p>The monolith's {@code StatMap.getValue} answered {@code 0} for a name it had never heard of.
+ * {@code SimulatorPlayer.getStatValue} throws {@link IllegalStateException} instead. Every name
+ * read here is in {@link BeeStatNames#allRequired()}, which {@code StatRegistry.validate} turns
+ * into a startup failure when {@code stat.yml} does not declare it — so a name that cannot be read
+ * is a name that cannot reach runtime on a booted server, and a missing one must not be a silent
+ * zero that quietly zeroes the economy.
+ *
+ * <h2>Threading: main thread</h2>
+ *
+ * <p>Not because of Bukkit — this class imports {@link Location} only for the lookup overload and
+ * never touches a {@code World} — but because it writes {@code BeeSwarmPlayer}'s {@code pollen}
+ * and {@code honey} and {@link FlowerBlock}'s {@code value}, all of which the tick loop and
+ * {@link FieldService#regrow(long)} also write. The monolith wrapped the flower decrease in
+ * {@code MinecraftServer.SERVER.postToMainThread(...)} because {@code collectPollen} was reachable
+ * from the client's AI thread; on this platform the bee chain runs from the server tick, so the
+ * post is gone and the call is made inline. See {@link FieldService#regrow(long)} for the same
+ * argument applied to the other side.
+ *
+ * <h2>What is not here</h2>
+ *
+ * <ul>
+ *   <li><b>The field-effect boost.</b> The monolith computed
+ *       {@code 1 + sum(FieldEffectContainer buffs for POLLEN on this field)} and multiplied the base
+ *       pollen by it. {@code SimulatorPlayer} has no effects store — an aura or a booster arrives
+ *       as a {@code StatProvider}, which is not the same thing — so there is no boost to read and
+ *       the multiplier list is gone rather than faked at {@code 1}.
+ *       {@link CalculationUtil#applyMultipliers} is the seam it comes back through.</li>
+ *   <li><b>{@code PlayerCollectPollenEvent}.</b> The monolith fired a cancellable Bukkit event
+ *       between the second capacity clamp and the pollen payout, and eight listeners hooked it: the
+ *       soul ability, the ant challenge, the random-item field, the sprout, the two gathering
+ *       passives, and the guide. Every one is a later wave and none has a Wave 1 listener, so the
+ *       event has nothing to serve. The consequence to remember: <b>nothing on this platform can
+ *       cancel a collection yet.</b></li>
+ *   <li><b>The two mod packets</b>, {@code SEND_CURSOR_MESSAGE} and
+ *       {@code COLLECT_POLLEN_FLOWER_BLOCK}. There is no {@code ModTransferManager} on this
+ *       platform and no {@code BssChannel} yet; they are the client-facing half of a Wave 3 change.
+ *       They are the only consumers of the {@code crit} flag and of the pre-conversion pollen
+ *       amount, which is why neither survives as a field on {@link CollectedPollenData}.</li>
+ *   <li><b>{@code guideService.completeRequirement(user, "collect-pollen", ...)}</b> — the
+ *       shipped {@code guide.yml} declares no such requirement, and wiring the guide store is a
+ *       quest-wave change. Same reasoning as {@code PollenConversionService}.</li>
+ *   <li><b>The bulk {@code collectPollen(Collection<FlowerBlock>, Calculation, Bee, AbstractAbility)}
+ *       overload</b>, which needs both {@code Bee} and {@code AbstractAbility}. Neither is ported.
+ *       It was the only caller of {@link CollectedPollenData#setMetadata}.</li>
+ * </ul>
+ *
+ * <h2>The constructor takes two arguments, and both are real</h2>
+ *
+ * <p>The monolith's took four — {@code playerService}, {@code fieldService}, {@code vipService},
+ * {@code guideService} — of which {@code playerService} is now {@link BeeSwarmPlayer}'s own
+ * setters, {@code vipService} only ever sent an info message on the unported bulk overload, and
+ * {@code guideService} is not ported. The {@link Random} is what
+ * {@link CalculationUtil#crit(Random, StatHolder, BigNumber)} already takes, and it is a parameter
+ * for the same reason it is one there: {@code CRITICAL_CHANCE} and {@code SUPER_CRITICAL_CHANCE} are
+ * read as probabilities, and a test that could not fix the roll could not assert an exact pollen
+ * total.
+ */
+@Slf4j
+public class PollenManager {
+
+    private final FieldService fieldService;
+    private final Random random;
+
+    public PollenManager(FieldService fieldService, Random random) {
+        this.fieldService = Objects.requireNonNull(fieldService, "fieldService");
+        this.random = Objects.requireNonNull(random, "random");
+    }
+
+    /**
+     * The monolith's location overload: resolves the flower block first and collects only if there
+     * is one.
+     *
+     * <p>It returns nothing, so a location with no flower is indistinguishable from a collection
+     * that paid nothing. The monolith had the same signature and the same gap; the callers that
+     * care — the heart wave and the walk-gathering passive — both want the amounts, and the
+     * {@link FlowerBlock} overload below is what they should use.
+     */
+    public void collectPollen(BeeSwarmPlayer player,
+                              Location location,
+                              PollenSource source,
+                              double collected) {
+        FlowerBlock flowerBlock = this.fieldService.getFlowerBlock(location);
+        if (flowerBlock != null) {
+            collectPollen(player, flowerBlock, source, collected);
+        }
+    }
+
+    /** The monolith's four-argument overload: a fixed amount and no extra conversion steps. */
+    public CollectedPollenData collectPollen(BeeSwarmPlayer player,
+                                             FlowerBlock flowerBlock,
+                                             PollenSource source,
+                                             double collected) {
+        return collectPollen(player, flowerBlock, source, PollenCalculation.fixed(collected));
+    }
+
+    /** The monolith's five-argument overload, for a caller that adds instant-conversion stats. */
+    public CollectedPollenData collectPollen(BeeSwarmPlayer player,
+                                             FlowerBlock flowerBlock,
+                                             PollenSource source,
+                                             double collected,
+                                             Collection<String> instantStats) {
+        return collectPollen(player, flowerBlock, source,
+                PollenCalculation.fixed(collected).withInstantStats(instantStats));
+    }
+
+    /**
+     * The monolith's {@code collectPollen}, ported.
+     *
+     * @param flowerBlock the flower to collect from. It is resolved through {@link FieldService},
+     *                    and a block that belongs to no field is a rejection — so a hand-built
+     *                    {@code FlowerBlock} is never collectable on its own
+     * @return what the call produced, or {@link CollectedPollenData#CollectedPollenData()} for
+     * every rejection, in which case {@link CollectedPollenData#source()} is {@code null}
+     */
+    public CollectedPollenData collectPollen(BeeSwarmPlayer player,
+                                             FlowerBlock flowerBlock,
+                                             PollenSource source,
+                                             PollenCalculation calculation) {
+        if (!flowerBlock.hasFlower() && source != PollenSource.BEE) {
+            return new CollectedPollenData();
+        }
+
+        Field field = this.fieldService.getField(flowerBlock);
+        if (field == null) {
+            return new CollectedPollenData();
+        }
+
+        // The monolith's user.getBees().getAmount(), which was getNotNullBees().size() - a count.
+        // BEES_AMOUNT is a different number ("how many fly out at once") and is not read here.
+        if (player.getBees().size() < field.getBeesRequired()) {
+            log.warn("{} collected pollen from field '{}', which needs {} bees and they have {}",
+                    player.getId(), field.getName(), field.getBeesRequired(), player.getBees().size());
+            return new CollectedPollenData();
+        }
+
+        PollenColor flowerColor = flowerBlock.getColor();
+
+        // The base is what the caller says the trip is worth, scaled by the two stat multipliers.
+        // PollenManagerChainTest.theFlowersOwnPollenIsNotAddedToThePayout is the pin.
+        BigNumber pollen = player.calculate(new BigNumber(calculation.function().apply(flowerBlock)),
+                BeeStatNames.POLLEN, BeeStatNames.pollen(flowerColor));
+        // Math.max(0, value), the epilogue of the monolith's CalculationUtil.calculate: a negative
+        // POLLEN or colour stat reaches it, and CalculationUtil.crit has the same floor on its own.
+        pollen = CalculationUtil.crit(this.random, player, pollen);
+
+        flowerBlock.decrease(calculation.flowerDecrease());
+
+        double userPollen = player.getPollen();
+        double userCapacity = player.getCapacity();
+        boolean infinitive = flowerBlock instanceof InfinitiveFlowerBlock;
+
+        // Clamp one: a full player collects nothing at all, not even honey.
+        if (!infinitive && userPollen >= userCapacity) {
+            player.setPollen(Math.max(userPollen, userCapacity));
+            return new CollectedPollenData();
+        }
+
+        double honey = 0D;
+        double remaining = pollen.toDouble();
+        boolean goo = flowerBlock.containsState(FlowerStateKey.GOO);
+
+        // GOO pays on top of the pollen rather than out of it - the one step that does not consume.
+        if (goo) {
+            honey += remaining * getStat(player, BeeStatNames.GOO, calculation);
+        }
+
+        double converted = remaining * getStat(player, BeeStatNames.INSTANT_CONVERSION, calculation);
+        honey += converted;
+        remaining -= converted;
+
+        converted = remaining * getStat(player, BeeStatNames.instantConversion(flowerColor),
+                calculation);
+        honey += converted;
+        remaining -= converted;
+
+        for (String instantStat : calculation.instantStats()) {
+            converted = remaining * getStat(player, instantStat, calculation);
+            honey += converted;
+            remaining -= converted;
+        }
+
+        if (goo) {
+            converted = remaining * getStat(player, BeeStatNames.GOO_CONVERSION, calculation);
+            honey += converted;
+            remaining -= converted;
+        }
+
+        honey *= getStat(player, BeeStatNames.HONEY_PER_POLLEN, calculation);
+
+        if (honey >= 1) {
+            player.setHoney(player.getHoney() + honey);
+        }
+
+        // Clamp two: the conversion can leave the player over capacity even though the trip itself
+        // would have fit. Honey is already paid at this point - see the class comment.
+        if (!infinitive && userPollen + remaining > userCapacity) {
+            player.setPollen(Math.max(userPollen, userCapacity));
+            return new CollectedPollenData();
+        }
+
+        if (remaining >= 1 && !infinitive) {
+            player.setPollen(player.getPollen() + remaining);
+        }
+
+        return new CollectedPollenData(honey, remaining, source);
+    }
+
+    /**
+     * One rate from the conversion chain: the player's stat for {@code statName} plus this call's
+     * override, read <b>bare</b>. See the class comment for why none of them is {@code 1 + value}.
+     *
+     * <p>{@link BigNumber#toDouble()}, never an in-place {@code multiply}: the value
+     * {@link StatHolder#getStatValue} hands back is the player's cache entry.
+     */
+    private static double getStat(StatHolder player,
+                                  String statName,
+                                  PollenCalculation calculation) {
+        return calculation.getStats(statName, player.getStatValue(statName).toDouble());
+    }
+
+}
