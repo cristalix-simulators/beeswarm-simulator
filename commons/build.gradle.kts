@@ -9,4 +9,13 @@ java {
 dependencies {
     implementation("dev.matswuuu.simulator:commons:1.0.0-SNAPSHOT")
     compileOnly(rootProject.libs.jakarta.validation)
+
+    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.4")
+}
+
+tasks {
+    test {
+        useJUnitPlatform()
+    }
 }
