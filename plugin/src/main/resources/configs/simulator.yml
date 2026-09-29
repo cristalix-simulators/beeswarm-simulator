@@ -1,5 +1,9 @@
 # Simulator-infrastructure prefixes. Values are env-overridable with a literal
 # fallback, so a bare local run boots without a deployment environment.
+#
+# Gameplay content lives in sibling files next to this one; the list of
+# placeholder entries and the wave that owns each is tracked in
+# plugin/src/main/resources/configs/README.md.
 simulator:
   permission: {}
   whitelist: {}
@@ -15,20 +19,3 @@ simulator:
         - ${MONGO_HOST:localhost:27017}
   player:
     defaultItemLimit: 50
-
-# Prefixes the platform registers but Wave 1 has not filled yet. Each needs at
-# least one entry, otherwise ConfigurationService.reload() throws on boot. They
-# are the whole of the remaining required-key surface:
-#
-#   simulator.aura            simulator.perk
-#   simulator.awakening       simulator.pet
-#   simulator.battlePass      simulator.quest
-#   simulator.booster         simulator.rebirth
-#   simulator.donate          simulator.resource
-#   simulator.event           simulator.shop
-#   simulator.guide           simulator.stat
-#   simulator.leaderboard     simulator.visual.donateButton
-#   simulator.lootBox         simulator.visual.object
-#                             simulator.visual.text
-#                             simulator.visual.tutorialButton
-#                             simulator.world

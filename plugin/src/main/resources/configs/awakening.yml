@@ -1,0 +1,40 @@
+# Awakening machines. Not planned for Beeswarm; the entries below only exist
+# because AwakeningConfig has nine required fields and no defaults.
+simulator:
+  awakening:
+    lazerDisplays:
+      '1':
+        location: awak-beam-1
+        display:
+          type: model
+          path: bedrock/lazer/lazer.model
+          texturePath: texture_1
+        scale: 0.9
+        size:
+          - 1
+          - 1
+    firstPhaseDuration: PT5S
+    secondPhaseDuration: PT5S
+    successPhaseDuration: PT2S
+    failedPhaseDuration: PT2S
+    successAnimation: idle
+    failedAnimation: idle
+    machines:
+      # placeholder - not planned
+      - id: '0'
+        objectTypes:
+          - pet
+        probabilities:
+          COMMON: 1.0
+        upgradePercents:
+          COMMON: 0.1
+        successProbabilityReductionPerLevel: 0.1
+        rezonitPrice: 1
+    statUpgradePercent: 0.1
+    protectionCatalyst:
+      # placeholder - not planned
+      name: awakening-protection-catalyst
+      displayName: §7Защитный катализатор
+      description: §7Placeholder item
+      textureDisplay:
+        path: simulator:textures/awakening/protection-catalyst.png

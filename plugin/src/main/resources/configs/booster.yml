@@ -1,0 +1,23 @@
+# Timed boosters. Wave 2 replaces this with the real booster catalogue.
+simulator:
+  booster:
+    boosters:
+      # placeholder until Wave 2
+      - type: stat-booster
+        name: honey-boost
+        displayName: §6Медовый буст
+        description: §7Удваивает мёд за пыльцу на 30 минут
+        itemDisplay:
+          type: bukkit-item
+          itemStack:
+            # 1.12 Material enum: HONEY_BOTTLE does not exist, GOLD_NUGGET is the
+            # closest honey-coloured stand-in until the item set is real.
+            material: GOLD_NUGGET
+        textureDisplay:
+          path: simulator:textures/booster/honey-boost.png
+        boosterType: GLOBAL
+        stat:
+          type: percent
+          name: HONEY_PER_POLLEN
+          value: 1.0
+        duration: pt30m

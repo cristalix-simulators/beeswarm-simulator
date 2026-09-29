@@ -1,0 +1,28 @@
+# Pets. Wave 2 replaces this with the real bestiary.
+simulator:
+  pet:
+    maxActivePets: 1
+    pets:
+      # placeholder until Wave 2
+      - name: worker-bee
+        displayName: §eРабочая пчела
+        description: §7Стартовая пчела, которую выводит пасека
+        modelDisplay:
+          path: bedrock/pets/bee.model
+          texturePath: texture
+          baseSize: 20
+          pos:
+            - -0.25
+            - -2
+            - 1
+        rarity: COMMON
+        stats:
+          count:
+            min: 1
+            max: 1
+          stats:
+            - type: percent
+              name: POLLEN
+              value:
+                min: 0.05
+                max: 0.05

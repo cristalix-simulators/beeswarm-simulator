@@ -41,3 +41,6 @@ bin/
 /beeswarm-resourcepack-bundler/cache
 /storage-link-helper/out.json
 gradle.properties
+
+### Log files ###
+logs/

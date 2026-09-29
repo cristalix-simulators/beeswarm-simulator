@@ -1,0 +1,72 @@
+# Player-facing stat catalogue.
+#
+# Every stat the game can read must have a definition here: StatService
+# initialises a player's stats from this set, and StatNormalizer clamps them to
+# [minValue, maxValue]. `type` picks the StatDefinition subclass - `flat` for an
+# additive amount, `percent` for a multiplier stored as a fraction (0.05 = +5%).
+#
+# This is the Wave 1 (Task 6) seed: the stats the pollen -> honey -> conversion
+# loop reads on day one. Task 6 replaces it with the full BeeStatNames set from
+# the monolith, so the entries below are a subset, not the final list.
+simulator:
+  stat:
+    stats:
+      - type: flat
+        name: POLLEN
+        displayName: §aПыльца
+        description: §7Сколько пыльцы пчела приносит за один вылет
+        textureDisplay:
+          path: simulator:textures/stat/pollen.png
+        defaultValue: 1.0
+        minValue: 0.0
+        maxValue: 1000.0
+
+      - type: flat
+        name: HONEY_PER_POLLEN
+        displayName: §6Мёд за пыльцу
+        description: §7Сколько мёда выплачивается за одну пыльцу
+        textureDisplay:
+          path: simulator:textures/stat/honey-per-pollen.png
+        defaultValue: 1.0
+        minValue: 0.0
+        maxValue: 10.0
+
+      - type: flat
+        name: POLLEN_COLLECT
+        displayName: §eСбор пыльцы
+        description: §7Сколько пыльцы даёт один взмах сачком
+        textureDisplay:
+          path: simulator:textures/stat/pollen-collect.png
+        defaultValue: 1.0
+        minValue: 0.0
+        maxValue: 1000.0
+
+      - type: percent
+        name: CRITICAL_CHANCE
+        displayName: §dШанс крита
+        description: §7Вероятность собрать crit-пыльцу
+        textureDisplay:
+          path: simulator:textures/stat/critical-chance.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10.0
+
+      - type: percent
+        name: CRITICAL_POWER
+        displayName: §dСила крита
+        description: §7Насколько больше crit-пыльцы даёт один crit
+        textureDisplay:
+          path: simulator:textures/stat/critical-power.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10.0
+
+      - type: percent
+        name: CONVERT_RATE
+        displayName: §bКонверсия
+        description: §7Доля пыльцы, которую улей успевает переработать в мёд
+        textureDisplay:
+          path: simulator:textures/stat/convert-rate.png
+        defaultValue: 0.0
+        minValue: 0.0
+        maxValue: 10.0

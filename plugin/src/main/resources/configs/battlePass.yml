@@ -1,0 +1,53 @@
+# Battle pass. Wave 2 replaces this with the real season and its reward tiers.
+simulator:
+  battlePass:
+    bundleLevels: 50
+    levels:
+      # placeholder until Wave 2
+      - requiredXp: 1000
+        rewardType: DIRECT
+        rewards:
+          - reward:
+              id: bp-free-01
+              type: stat
+              stat:
+                type: percent
+                name: CRITICAL_CHANCE
+                value: 0.05
+            icon:
+              type: textured
+              texture: simulator:textures/stat/critical-chance.png
+              scale: 1.0
+            quality:
+              id: common
+              title: §7Обычный
+              color: GRAY_LIGHT
+        premiumRewardType: DIRECT
+        premiumRewards:
+          - reward:
+              id: bp-premium-01
+              type: stat
+              stat:
+                type: percent
+                name: CRITICAL_CHANCE
+                value: 0.1
+            icon:
+              type: textured
+              texture: simulator:textures/stat/critical-chance.png
+              scale: 1.0
+            quality:
+              id: rare
+              title: §9Редкий
+              color: BLUE
+    questCategories:
+      # placeholder until Wave 2
+      - id: daily
+        displayName: §aЕжедневные
+        updateInterval: PT24H
+        quests:
+          - xpReward: 100
+            requirement:
+              id: bp-daily-collect
+              type: resource
+              resourceName: honey
+              value: 1000

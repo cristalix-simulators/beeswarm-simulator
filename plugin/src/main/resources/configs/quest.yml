@@ -1,0 +1,29 @@
+# Quest branches. Wave 2 replaces this with the real quest tree.
+simulator:
+  quest:
+    branches:
+      # placeholder until Wave 2
+      - id: apiary
+        displayName: §aПасека
+        quests:
+          - id: first-pollen
+            displayName: §aПервая пыльца
+            requirements:
+              - type: resource
+                id: first-pollen-requirement
+                resourceName: honey
+                value: 10
+            rewards:
+              - id: first-pollen-reward
+                type: stat
+                stat:
+                  type: percent
+                  name: CRITICAL_CHANCE
+                  value: 0.05
+            nodeSettings:
+              pos:
+                - 0
+                - 0
+              texture:
+                type: texture
+                path: simulator:textures/quest/critical-chance.png

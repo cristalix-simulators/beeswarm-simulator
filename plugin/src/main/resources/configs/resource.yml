@@ -1,0 +1,16 @@
+# Currencies. No wave owns this prefix yet - see the "unassigned" row in
+# configs/README.md. The entry below exists only because GameResourceConfig
+# requires at least one resource; the pollen / honey / souls economy is Wave 1's
+# job. `initialResources` sets what a new player starts with.
+simulator:
+  resource:
+    resources:
+      # placeholder - owner unassigned
+      - name: honey
+        displayName: §6Мёд
+        description: §7Основная валюта пасеки
+        textureDisplay:
+          path: simulator:textures/resource/honey.png
+
+    initialResources:
+      honey: 0

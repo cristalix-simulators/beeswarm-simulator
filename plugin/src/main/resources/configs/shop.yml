@@ -1,0 +1,15 @@
+# Shops. Wave 2 replaces this with the real shop network.
+simulator:
+  shop:
+    shops:
+      # placeholder until Wave 2
+      - id: apiary-shop
+        displayName: §aЛавка пасеки
+        paymentResources:
+          - honey
+        categories:
+          - displayName: §6Расходники
+            products:
+              - name: honey-boost
+                price:
+                  honey: 500

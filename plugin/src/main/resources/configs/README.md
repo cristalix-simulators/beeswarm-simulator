@@ -1,0 +1,82 @@
+# Beeswarm configs
+
+Served by `ClasspathConfigProvider("configs")` from
+`plugin/src/main/java/dev/matswuuu/simulator/beeswarm/config/BeeSwarmConfigModule.java`.
+
+Keys are **paths inside a merged tree**, not filenames. Every `*.yml` under `configs/` is parsed
+and deep-merged into one tree (arrays concatenate), then each `ConfigSupplier` binds by looking its
+prefix up as a dotted path. So `simulator.egg` may live in `egg.yml` and `simulator.incubator.autoGrower`
+in `incubator.yml`; the file a value lives in is a convention, not a binding rule.
+
+Values use `${ENV_VAR:fallback}` for environment overrides, or `${some.config.path}` to reference
+another key in the merged tree. A bare `${ENV_VAR}` throws `MissingValueException` when the variable
+is unset — always give a fallback.
+
+`PROFILE` must be set in the server environment: `ConfigurationService.setProfiles` runs before any
+file is read and throws `NullPointerException: profile must not be blank` otherwise.
+
+## Why some of this is placeholder content
+
+`ConfigurationService.reload()` throws on the first registered prefix whose bound instance violates
+its class's `@NotEmpty` / `@NotBlank` / `@NotNull` / `@Min` constraints, and `BaseConfigModule.init()`
+ends in `reload()`. The platform registers 54 prefixes (27 from `ConfigModule`, 4 from
+`BaseConfigModule`, 21 from `WadaConfigModule`, 2 from `WadaAddonsConfigModule`); 25 of them need at
+least one value, and an empty collection fails validation just as hard as a missing one. Everything
+below exists so the server can boot. Each row still needs real content before its wave ships.
+
+The 23 `wada.*` prefixes and `simulator.permission`, `simulator.whitelist`, `simulator.resourcePack`,
+`simulator.database.mongo`, `simulator.player`, `simulator.donate.vip`, `simulator.inventory`,
+`simulator.chat` and `simulator.visual.worldDisplay` need no entries — all of their fields are
+optional. They are not tracked here.
+
+| Prefix | File | Owning wave | Status |
+|---|---|---|---|
+| `simulator.stat` | `stat.yml` | Wave 1 (Task 6) | partial — 6 of the monolith's 47 `StatName`s; Task 6 replaces it |
+| `simulator.world` | `world.yml` | Wave 1 | real — the starting apiary; later worlds are Wave 1's job |
+| `simulator.resource` | `resource.yml` | **unassigned** | placeholder — one `honey` entry |
+| `simulator.aura` | `aura.yml` | Wave 2 | placeholder |
+| `simulator.battlePass` | `battlePass.yml` | Wave 2 | placeholder |
+| `simulator.booster` | `booster.yml` | Wave 2 | placeholder |
+| `simulator.guide` | `guide.yml` | Wave 2 | placeholder |
+| `simulator.leaderboard` | `leaderboard.yml` | Wave 2 | placeholder |
+| `simulator.lootBox` | `lootbox.yml` | Wave 2 | placeholder |
+| `simulator.perk` | `perk.yml` | Wave 2 | placeholder |
+| `simulator.pet` | `pet.yml` | Wave 2 | placeholder |
+| `simulator.quest` | `quest.yml` | Wave 2 | placeholder |
+| `simulator.shop` | `shop.yml` | Wave 2 | placeholder |
+| `simulator.visual.donateButton` | `visual.yml` | Wave 4 | placeholder |
+| `simulator.visual.object` | `visual.yml` | Wave 4 | placeholder |
+| `simulator.visual.text` | `visual.yml` | Wave 4 | placeholder |
+| `simulator.visual.tutorialButton` | `visual.yml` | Wave 4 | placeholder |
+| `simulator.donate` | `donate.yml` | Wave 3 | placeholder |
+| `simulator.awakening` | `awakening.yml` | not planned | placeholder |
+| `simulator.rebirth` | `rebirth.yml` | not planned | placeholder |
+| `simulator.event` | `event.yml` | not planned | **blocked — see below** |
+
+`simulator.resource` is the one prefix with no owner. It holds the game's currencies, which Wave 1
+introduces; the orchestrator needs to route it.
+
+## `simulator.event` is blocked on the platform, not on this config
+
+`event.yml` cannot bind, and no YAML can fix it. `EventProperties` is abstract and carries
+`@JsonTypeInfo(use = NAME, property = "type")` with an empty `@JsonSubTypes`, so the platform
+delegates event subtypes to each game. `AlienSimulatorPlugin` registers four of them on its
+`ObjectMapper` (`EggRescueProperties`, `GalacticBossProperties`, `MeteorShowerProperties`,
+`StarExpeditionProperties`); Beeswarm has no events, so no subtype is registered and the load fails
+with:
+
+```
+Could not resolve type id '...' as a subtype of `dev.matswuuu.simulator.event.config.EventProperties`:
+known type ids = []
+```
+
+`EventConfig.events` is `@NotEmpty`, so leaving it empty does not help either. The fix is one of:
+
+- drop `@NotEmpty` from `EventConfig.events` in `simulator-core` (a game that ships no events then
+  needs no entry), or
+- give Beeswarm a concrete `EventProperties` subclass and register it via
+  `ObjectMapperModule.configure(builder -> builder.registerSubtypes(...))`, the way
+  `AlienSimulatorPlugin` does.
+
+`ConfigResourcesTest.KNOWN_GAP` records this, and Task 4's boot smoke test will fail on
+`simulator.event` until one of the two lands.

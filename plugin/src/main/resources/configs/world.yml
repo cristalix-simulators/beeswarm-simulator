@@ -1,0 +1,20 @@
+# Worlds the player can be teleported to. `startingWorldId` must match the `id`
+# of one of the entries below - the platform rejects a dangling reference.
+#
+# Wave 1 seed: the starting apiary only. Later waves add the flower fields and
+# the raid worlds; each needs a `map` entry so WorldLoader can paste it.
+simulator:
+  world:
+    startingWorldId: 'apiary'
+    worlds:
+      - id: 'apiary'
+        displayName: §aПасека
+        description: >-
+          Стартовая пасека. Здесь пчёлы приносят первую пыльцу, а улей
+          перерабатывает её в мёд.
+        previewTexture:
+          path: simulator:textures/world/apiary.png
+        constantTime: 1000
+        map:
+          group: BeeSwarmSimulator
+          name: 'apiary'

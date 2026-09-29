@@ -1,0 +1,13 @@
+# Donate catalogue. Wave 3 replaces this with the real products and prices.
+simulator:
+  donate:
+    products:
+      # placeholder until Wave 3
+      - id: apiary-upgrade
+        display:
+          type: texture
+          path: simulator:textures/donate/apiary-upgrade.png
+        price:
+          '1': 499
+        category: GAME_ITEM
+        humanDescription: §7Улучшение пасеки

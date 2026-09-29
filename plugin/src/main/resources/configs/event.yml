@@ -1,0 +1,19 @@
+# Global events. Not planned for Beeswarm; see configs/README.md - the
+# platform's EventProperties is abstract with no registered subtypes, so this
+# list cannot be bound yet.
+simulator:
+  event:
+    events:
+      # placeholder - not planned, see configs/README.md
+      - type: placeholder
+        id: placeholder
+        displayName: §7Placeholder
+        description: §7Placeholder until an EventProperties subtype is registered
+        minPlayers: 1
+        maxPlayers: 1
+        previewTexture: simulator:textures/event/placeholder.png
+        tags:
+          - placeholder
+        time:
+          - '00:00'
+        duration: PT1H

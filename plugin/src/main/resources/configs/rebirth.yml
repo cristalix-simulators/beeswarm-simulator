@@ -1,0 +1,26 @@
+# Rebirth levels and their talent tree. Not planned for Beeswarm; the entry
+# below only exists because RebirthConfig requires both maps to be non-empty.
+simulator:
+  rebirth:
+    levels:
+      # placeholder - not planned
+      - rebirth: 1
+        mainRequirement:
+          type: resource
+          resourceName: honey
+          value: 100000
+        rewards:
+          - type: stat
+            stat:
+              type: percent
+              name: CONVERT_RATE
+              value: 0.05
+    talentNodes:
+      # placeholder - not planned
+      '1':
+        rewards:
+          - type: stat
+            stat:
+              type: percent
+              name: CONVERT_RATE
+              value: 0.01

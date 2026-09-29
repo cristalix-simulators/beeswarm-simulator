@@ -1,0 +1,21 @@
+# Loot boxes. Wave 2 replaces this with the real crate table.
+simulator:
+  lootBox:
+    lootBoxes:
+      # placeholder until Wave 2
+      - id: swarm-crate
+        itemDisplay:
+          type: bukkit-item
+          itemStack:
+            material: CHEST
+        location: lb-swarm-crate-0
+        textKey: loot-box-swarm-crate
+        currency: honey
+        price:
+          '1': 100
+          '3': 300
+        rewards:
+          - gameObjectId: worker-bee
+            probability: 1.0
+        settings:
+          title: §aЯщик роя

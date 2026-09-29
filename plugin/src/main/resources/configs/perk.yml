@@ -1,0 +1,10 @@
+# Passive perks. Wave 2 replaces this with the real perk tree.
+simulator:
+  perk:
+    perks:
+      # placeholder until Wave 2
+      - name: steady-wings
+        displayName: §bРовный взлёт
+        description: §7Пчёлы возвращаются с пыльцой на 5% быстрее
+        textureDisplay:
+          path: simulator:textures/perk/steady-wings.png

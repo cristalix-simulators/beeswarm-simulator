@@ -1,0 +1,27 @@
+# World-space visuals. Wave 4 replaces these with the real hive scenery; the
+# entries below only exist because each config requires a non-empty collection.
+simulator:
+  visual:
+    object:
+      groups:
+        # placeholder until Wave 4
+        - objectKeys:
+            - placeholder-object-0
+          changeInterval: pt5s
+    text:
+      texts:
+        # placeholder until Wave 4
+        - location: placeholder-text-0
+          text: §7Placeholder
+          scale: 2.5
+    donateButton:
+      buttons:
+        # placeholder until Wave 4
+        - location: placeholder-donate-button-0
+          price: 499
+          donateItemKey: apiary-upgrade
+    tutorialButton:
+      buttons:
+        # placeholder until Wave 4
+        - location: placeholder-tutorial-button-0
+          tutorialId: placeholder
