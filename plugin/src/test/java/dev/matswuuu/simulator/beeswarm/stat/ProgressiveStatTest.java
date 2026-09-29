@@ -1,9 +1,14 @@
 package dev.matswuuu.simulator.beeswarm.stat;
 
 import dev.matswuuu.simulator.stat.Stat;
+import dev.matswuuu.simulator.stat.persistent.StatDocument;
 import org.junit.jupiter.api.Test;
 
+import java.util.Map;
+import java.util.Set;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ProgressiveStatTest {
@@ -64,15 +69,33 @@ class ProgressiveStatTest {
     }
 
     /**
-     * {@code Stat.REGISTRY} is how the platform's document layer
-     * ({@code StatDocument.from}) maps a stat class back to a persisted {@code type}. Without
-     * this entry a {@link ProgressiveStat} has no persisted form.
+     * A guard, not a gap.
+     *
+     * <p>{@code Stat.REGISTRY} is not the type-name lookup config binding uses - it is what
+     * {@code StatDocument.from(stat)} consults to find a stat class's persisted form, and
+     * {@code StatDocument.REGISTRY} holds only {@code flat} and {@code percent}. Registering
+     * {@code progressive} without a {@code ProgressiveStatDocument} would leave
+     * {@code getSubclass("progressive")} null, and {@code getConstructor()} on that null is a
+     * {@code NullPointerException} inside the persistence path where a clear "unknown type"
+     * belongs.
+     *
+     * <p>So {@link ProgressiveStat} stays unregistered until the registration and a
+     * {@code ProgressiveStatDocument} land together. If the first assertion ever fails, the fix
+     * is to add the document in the same commit - never to delete the assertion.
      */
     @Test
-    void registryAcceptsTheProgressiveType() {
-        assertEquals(ProgressiveStat.class, Stat.REGISTRY.getSubclass(ProgressiveStat.TYPE),
-                "ProgressiveStat must be registered in Stat.REGISTRY, but it holds "
-                        + Stat.REGISTRY.getRegistry().values());
+    void noStatClassIsRegisteredWithoutAPersistedForm() {
+        assertNull(Stat.REGISTRY.getSubclass(ProgressiveStat.TYPE),
+                "progressive is registered in Stat.REGISTRY with no ProgressiveStatDocument, so"
+                        + " StatDocument.from() null-dereferences when it is saved. Add the"
+                        + " document alongside the registration, not instead of it.");
+
+        Set<String> persistable = StatDocument.REGISTRY.getRegistry().keySet();
+        for (Map.Entry<String, Class<? extends Stat>> entry : Stat.REGISTRY.getRegistry().entrySet()) {
+            assertTrue(persistable.contains(entry.getKey()),
+                    "stat type '" + entry.getKey() + "' (" + entry.getValue().getSimpleName()
+                            + ") is registered in Stat.REGISTRY with no StatDocument");
+        }
     }
 
 }

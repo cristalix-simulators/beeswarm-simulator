@@ -14,6 +14,12 @@
 # StatNormalizer.setMin raises anything below it - so a stat left at 0 would
 # come back as 4.9E-324 rather than a clean zero.
 #
+# `maxValue` TRUNCATES on every read, not on write: StatService applies
+# setMin/setMax inside getNormalizedValue, so getStatValue never returns
+# more than the cap no matter how much a booster or aura has added. Treat
+# the caps below as PROVISIONAL pending balance sign-off - none is derived
+# from the monolith's numbers. Raise a cap rather than raise the value.
+#
 # These are the names in BeeStatNames.allRequired() - the 16 constants plus
 # three composed names for each of the eight PollenColor values - and
 # POLLEN_COLLECT from the Task 4b seed. StatRegistry.register() fails startup
@@ -418,7 +424,8 @@ simulator:
         minValue: 0.0
         maxValue: 10000.0
 
-      - type: percent
+      # The Task 4b seed entry, unchanged: an amount per swing, not a fraction.
+      - type: flat
         name: POLLEN_COLLECT
         displayName: §eСбор пыльцы
         description: §7Сколько пыльцы даёт один взмах сачком
@@ -426,4 +433,4 @@ simulator:
           path: simulator:textures/stat/pollen-collect.png
         defaultValue: 1.0
         minValue: 0.0
-        maxValue: 10.0
+        maxValue: 1000.0

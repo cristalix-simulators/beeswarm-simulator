@@ -8,6 +8,7 @@ import dev.matswuuu.config.format.ConfigFormatRegistry;
 import dev.matswuuu.config.json.StringArrayToStringDeserializer;
 import dev.matswuuu.config.provider.ClasspathConfigProvider;
 import dev.matswuuu.config.wada.color.ColorDeserializer;
+import dev.matswuuu.simulator.beeswarm.stat.StatRegistry;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.game.GameObjectMixin;
 import dev.matswuuu.simulator.game.booster.config.BoosterItemDefinition;
@@ -213,6 +214,34 @@ class ConfigResourcesTest {
                         + "at runtime (Stat.canMerge rejects a different class; a mismatched\n"
                         + "StatRange.supports() returns false), so the effect never applies:\n"
                         + String.join("\n", mismatches));
+    }
+
+    /**
+     * The other direction, and the one that guards a boot failure.
+     *
+     * <p>{@link #statReferencesMatchTheDeclaredStatTypes()} checks that every stat some
+     * <em>other</em> config grants is declared in {@code simulator.stat}. This checks the
+     * converse: every name {@code BeeStatNames.allRequired()} returns is declared. The two do not
+     * imply each other, and nothing else covered this - a name added to {@code allRequired()}
+     * without a matching entry in {@code stat.yml} left a green build and a server that throws
+     * {@code IllegalStateException} from {@code StatRegistry.register} on boot.
+     *
+     * <p>It calls {@code StatRegistry.validate} rather than re-deriving the set, so this is
+     * literally the check the plugin's {@code init()} runs.
+     */
+    @Test
+    void everyRequiredStatNameIsDeclaredInSimulatorStat() {
+        BindResult bound = bindEverything();
+        StatConfig statConfig = (StatConfig) bound.instances().get("simulator.stat");
+        assertNotNull(statConfig, "simulator.stat did not bind, so it cannot declare anything");
+        assertFalse(statConfig.getStats().isEmpty(), "simulator.stat bound to an empty stat set");
+
+        List<String> missing = StatRegistry.validate(statConfig);
+        assertTrue(missing.isEmpty(),
+                "simulator.stat is missing definitions required by Beeswarm. Adding a name to"
+                        + " BeeStatNames.allRequired() without adding it here boots green and then"
+                        + " fails in production, on whichever player reads the stat first:\n"
+                        + String.join("\n", missing));
     }
 
     /** {@code stat name -> the 'type' discriminator the YAML uses}, from the bound simulator.stat. */

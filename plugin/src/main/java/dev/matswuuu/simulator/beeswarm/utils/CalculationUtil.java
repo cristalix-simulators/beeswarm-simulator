@@ -25,13 +25,14 @@ import java.util.Random;
 public class CalculationUtil {
 
     /**
-     * Applies plain multipliers in order. The {@code stats} argument is not read: the
-     * stat-name multipliers are {@link StatHolder#calculate(BigNumber, String...)}, and mixing
-     * the two in one call is what made the monolith's version hard to follow. It is kept so
-     * callers can pass the holder they already have.
+     * Applies plain multipliers in order, left to right.
+     *
+     * <p>There is no {@code StatHolder} parameter on purpose. Stat-name multipliers are
+     * {@link StatHolder#calculate(BigNumber, String...)}, and taking both in one call - as the
+     * monolith's single {@code calculate} did - is what made it impossible to see which half was
+     * doing the work. Callers hold the player anyway.
      */
-    public BigNumber applyMultipliers(StatHolder stats, BigNumber value,
-                                      Collection<Double> multipliers) {
+    public BigNumber applyMultipliers(BigNumber value, Collection<Double> multipliers) {
         BigNumber result = value.copy();
         for (Double multiplier : multipliers) {
             result = result.multiply(multiplier);

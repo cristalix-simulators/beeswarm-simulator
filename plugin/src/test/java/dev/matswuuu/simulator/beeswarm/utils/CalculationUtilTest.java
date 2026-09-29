@@ -76,8 +76,7 @@ class CalculationUtilTest {
 
     @Test
     void multipliersCompose() {
-        BigNumber result = CalculationUtil.applyMultipliers(
-                critStats(0, 0), new BigNumber(10.0), List.of(2.0, 3.0));
+        BigNumber result = CalculationUtil.applyMultipliers(new BigNumber(10.0), List.of(2.0, 3.0));
         assertEquals(60.0, result.toDouble(), EPSILON);
     }
 
@@ -88,7 +87,7 @@ class CalculationUtilTest {
     @Test
     void noMultipliersLeavesValueUnchanged() {
         BigNumber value = new BigNumber(10.0);
-        BigNumber result = CalculationUtil.applyMultipliers(critStats(0, 0), value, List.of());
+        BigNumber result = CalculationUtil.applyMultipliers(value, List.of());
 
         assertEquals(10.0, result.toDouble(), EPSILON);
         assertEquals(10.0, value.toDouble(), EPSILON);
