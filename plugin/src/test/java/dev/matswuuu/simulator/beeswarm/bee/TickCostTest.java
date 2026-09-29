@@ -1,0 +1,252 @@
+package dev.matswuuu.simulator.beeswarm.bee;
+
+import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler;
+import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.beeswarm.util.V3;
+import org.junit.jupiter.api.Test;
+
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/**
+ * What one tick costs, and how many block lookups it makes.
+ *
+ * <p>Brief step 5: "the expensive part is {@code BeeGatherHandler.getTargetBlock} — up to 5
+ * {@code getBlockAt} calls per <em>search</em> (the result is cached per bee afterwards). With 50
+ * bees per player, measure it."
+ *
+ * <p><b>Nothing here reaches Bukkit.</b> {@code isPollen} is the seam the loop uses for exactly
+ * this question, so counting it counts the block lookups without a chunk behind them. That also
+ * keeps Mockito out of the hot path: a stubbed mock records every invocation, and a 20-player
+ * measurement drives millions of them, which is enough to exhaust the 512 MB test JVM. It also makes
+ * the number a <b>lower bound</b> — a real {@code getBlockAt} on a loaded chunk costs more, and
+ * that is precisely the part a live server would have to measure.
+ */
+class TickCostTest {
+
+    private static final int BEES_PER_PLAYER = 50;
+
+    /**
+     * A controller with a gather handler registered and running, answering {@code isPollen} from a
+     * field so the block lookups can be counted and switched between the two cases the brief cares
+     * about: a bee that finds a target, and one standing on barren ground.
+     */
+    private static final class CostController extends ServerBeeEntityController {
+
+        int lookups = 0;
+        boolean pollenEverywhere = false;
+
+        CostController() {
+            // The gather handler is what calls isPollen, so without it there is nothing to count.
+            // gather() is a no-op because this measures the search, not the honey payout.
+            new BeeGatherHandler(this) {
+                @Override
+                public void gather(UUID playerId, int beeIndex, V3 block) {
+                }
+            };
+        }
+
+        @Override
+        public V3 getPlayerPosition(UUID playerId) {
+            // A fresh V3 per call, as production does — the value is stored by setTarget.
+            return new V3(0, 64, 0);
+        }
+
+        @Override
+        public boolean isPollen(UUID playerId, int x, int y, int z) {
+            this.lookups++;
+            return this.pollenEverywhere;
+        }
+    }
+
+    private static BeeSwarmPlayer playerWithBees(int bees) {
+        BeeSwarmPlayer player = new BeeSwarmPlayer(new UUID(1, 1));
+        for (int b = 0; b < bees; b++) {
+            player.getBees().add(new BeeSwarmPlayer.BeeEntry("basic", 44, 1_000L));
+        }
+        return player;
+    }
+
+    /**
+     * A bee's first search is a walk down at most five blocks below the player, so it costs 1 to 5
+     * lookups. This is the per-search figure the brief quotes.
+     */
+    @Test
+    void aBeesFirstSearchCostsAtMostFiveLookups() {
+        CostController controller = new CostController();
+        controller.pollenEverywhere = true;
+
+        controller.tick(playerWithBees(BEES_PER_PLAYER));
+
+        int perBee = controller.lookups / BEES_PER_PLAYER;
+        assertTrue(perBee >= 1 && perBee <= 5,
+                "getTargetBlock walks down at most five blocks below the player, so a bee's first "
+                        + "search costs 1 to 5 lookups, was " + perBee + " for " + BEES_PER_PLAYER
+                        + " bees (" + controller.lookups + " total)");
+    }
+
+    /**
+     * The brief's "cached per bee afterwards", and the reason a busy hive is affordable: a bee that
+     * <b>has</b> a target flies to it without searching again, so the cost is bounded by the
+     * 3-second gather window rather than by the tick count.
+     */
+    @Test
+    void aBeeThatHasATargetDoesNotSearchAgain() {
+        CostController controller = new CostController();
+        controller.pollenEverywhere = true;
+        BeeSwarmPlayer player = playerWithBees(BEES_PER_PLAYER);
+
+        controller.tick(player);
+        int afterFirst = controller.lookups;
+
+        for (int tick = 0; tick < 20; tick++) {
+            controller.tick(player);
+        }
+
+        assertEquals(0, controller.lookups - afterFirst,
+                "a bee with a target flies to it without another lookup. The first pass cost "
+                        + afterFirst + " lookups for " + BEES_PER_PLAYER + " bees.");
+    }
+
+    /**
+     * <b>The expensive case, and the one the brief's concern actually turns on.</b>
+     *
+     * <p>A bee that finds <em>nothing</em> is not cached. {@code BeeGatherHandler.getData} only
+     * stores a target when the search succeeds, so on barren ground the search repeats on the very
+     * next tick — 5 lookups per bee per tick, indefinitely, rather than 5 per 3-second window.
+     *
+     * <p>This is the monolith's behaviour verbatim ({@code getData} has the same shape there) and
+     * it is the number that decides whether a player standing in an empty field is cheap or
+     * expensive. It is asserted rather than left as a comment because the difference between 5
+     * lookups per bee per window and 5 per bee per tick is a factor of 60.
+     */
+    @Test
+    void aBeeThatFindsNothingReSearchesEveryTick() {
+        CostController controller = new CostController();
+        controller.pollenEverywhere = false;
+        BeeSwarmPlayer player = playerWithBees(BEES_PER_PLAYER);
+
+        controller.tick(player);
+        int afterFirst = controller.lookups;
+
+        for (int tick = 0; tick < 20; tick++) {
+            controller.tick(player);
+        }
+        int afterTwentyMore = controller.lookups - afterFirst;
+
+        int perTickPerBee = afterTwentyMore / 20 / BEES_PER_PLAYER;
+        assertTrue(perTickPerBee >= 1 && perTickPerBee <= 5,
+                "a failed search is not cached, so a bee on barren ground re-searches every tick: "
+                        + perTickPerBee + " lookups per bee per tick. First pass cost " + afterFirst
+                        + " for " + BEES_PER_PLAYER + " bees.");
+    }
+
+    /**
+     * The arithmetic cost, at a scale that stands in for a live server: 20 players x 50 bees, 400
+     * ticks, which is 20 simulated seconds at 20 Hz and 400 000 bee-steps.
+     *
+     * <p>Deliberately modest. The block lookups are counted exactly by the tests above, and the
+     * arithmetic is the cheap half; a larger number here would only make the suite slower without
+     * saying anything the counts do not.
+     */
+    @Test
+    void theArithmeticCostOfATickIsAFractionOfTheBudget() {
+        int players = 20;
+        int ticks = 400;
+        CostController controller = new CostController();
+        controller.pollenEverywhere = true;
+        BeeSwarmPlayer[] roster = new BeeSwarmPlayer[players];
+        for (int p = 0; p < players; p++) {
+            roster[p] = playerWithBees(BEES_PER_PLAYER);
+        }
+
+        // A few untimed passes, so the JIT has compiled the chain before anything is measured.
+        for (int warmup = 0; warmup < 20; warmup++) {
+            for (BeeSwarmPlayer player : roster) {
+                controller.tick(player);
+            }
+        }
+
+        long start = System.nanoTime();
+        for (int tick = 0; tick < ticks; tick++) {
+            for (BeeSwarmPlayer player : roster) {
+                controller.tick(player);
+            }
+        }
+        long elapsedNanos = System.nanoTime() - start;
+
+        double millisPerTick = elapsedNanos / 1_000_000.0 / ticks;
+        double microsPerBeeStep = elapsedNanos / 1_000.0
+                / (ticks * (double) players * BEES_PER_PLAYER);
+
+        System.out.printf("""
+                        [tick cost] %d players x %d bees, %d ticks (%.0f simulated seconds at 20 Hz)
+                          total          : %.1f ms
+                          per tick       : %.4f ms   (Bukkit budget is 50 ms)
+                          per bee step   : %.3f us
+                          budget used    : %.4f%%
+                        %n""",
+                players, BEES_PER_PLAYER, ticks, ticks * 0.05,
+                elapsedNanos / 1_000_000.0,
+                millisPerTick,
+                microsPerBeeStep,
+                millisPerTick / 50.0 * 100.0);
+
+        assertTrue(millisPerTick < 50.0,
+                "a tick must fit in the 50 ms Bukkit budget, was " + millisPerTick + " ms");
+    }
+
+    /**
+     * The same loop with the barren-ground case, because that is the one that searches every tick.
+     * The difference between this and the test above is the entire per-tick block-lookup cost.
+     */
+    @Test
+    void theBarrenGroundCaseIsTheExpensiveOne() {
+        int players = 20;
+        int ticks = 400;
+        BeeSwarmPlayer[] roster = new BeeSwarmPlayer[players];
+        CostController barren = new CostController();
+        barren.pollenEverywhere = false;
+        for (int p = 0; p < players; p++) {
+            roster[p] = playerWithBees(BEES_PER_PLAYER);
+        }
+
+        for (int warmup = 0; warmup < 20; warmup++) {
+            for (BeeSwarmPlayer player : roster) {
+                barren.tick(player);
+            }
+        }
+        barren.lookups = 0;
+
+        long start = System.nanoTime();
+        for (int tick = 0; tick < ticks; tick++) {
+            for (BeeSwarmPlayer player : roster) {
+                barren.tick(player);
+            }
+        }
+        long elapsedNanos = System.nanoTime() - start;
+
+        double millisPerTick = elapsedNanos / 1_000_000.0 / ticks;
+        double lookupsPerTick = barren.lookups / (double) ticks;
+        double lookupsPerBee = lookupsPerTick / (players * BEES_PER_PLAYER);
+
+        System.out.printf("""
+                        [tick cost, barren ground] %d players x %d bees, %d ticks
+                          per tick       : %.4f ms   (Bukkit budget is 50 ms)
+                          lookups / tick : %.0f  (%.1f per bee, every tick)
+                          budget used    : %.4f%%
+                        %n""",
+                players, BEES_PER_PLAYER, ticks,
+                millisPerTick,
+                lookupsPerTick,
+                lookupsPerBee,
+                millisPerTick / 50.0 * 100.0);
+
+        assertTrue(millisPerTick < 50.0,
+                "even the every-tick-search case must fit the 50 ms budget, was "
+                        + millisPerTick + " ms with " + lookupsPerTick + " lookups per tick");
+    }
+
+}

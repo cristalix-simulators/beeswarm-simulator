@@ -1,10 +1,17 @@
 package dev.matswuuu.simulator.beeswarm;
 
 import dev.matswuuu.simulator.SimulatorModule;
+import dev.matswuuu.simulator.beeswarm.bee.ServerBeeEntityController;
+import dev.matswuuu.simulator.beeswarm.bee.UnportedBeeProduction;
+import dev.matswuuu.simulator.beeswarm.bee.WorldHiveSlots;
+import dev.matswuuu.simulator.beeswarm.bee.controller.handler.ServerBeeHiveHandler;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
+import dev.matswuuu.simulator.beeswarm.hive.PollenConversionService;
+import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInitializer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
+import dev.matswuuu.simulator.player.SimulatorPlayer;
 import dev.matswuuu.simulator.player.SimulatorPlayerFactory;
 import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
 import dev.matswuuu.simulator.player.SimulatorPlayerService;
@@ -12,6 +19,7 @@ import org.bukkit.plugin.Plugin;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.Objects;
+import java.util.UUID;
 
 /**
  * The composition root. Everything the game owns is wired here and in
@@ -41,11 +49,34 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * {@code postInit()}, in that order. Anything the game builds for its own services belongs
      * here, between the platform's two halves, so that both {@code getPlayer*} hooks that run in
      * {@code postInit()} can see it.
+     *
+     * <h2>The order of the four statements below is load-bearing</h2>
+     *
+     * <p>{@link ServerBeeHiveHandler}'s constructor registers itself in the controller's handler
+     * chain, and {@link PollenConversionService} reads that chain back through
+     * {@code getHandler(BeeHiveHandler.class)} when a player runs dry. So the controller must exist
+     * before the service, and the service before the handler that takes it — otherwise
+     * {@code convert} takes the "no handler registered" branch of its own null check and warns on a
+     * path that is in fact wired.
+     *
+     * <p>{@code worldService} is readable here: {@code SimulatorModule} assigns it in
+     * {@code preInit()}, which has already run. That is the whole reason this wiring is in
+     * {@code registerBeans()} rather than in the constructor.
      */
     @Override
     protected void registerBeans() {
         super.registerBeans();
-        this.gameServices = new GameServices();
+
+        ServerBeeEntityController beeController = new ServerBeeEntityController();
+        PollenConversionService conversionService = new PollenConversionService(beeController);
+        new ServerBeeHiveHandler(
+                beeController,
+                new WorldHiveSlots(worldService),
+                conversionService,
+                new UnportedBeeProduction(),
+                this::findPlayer);
+
+        this.gameServices = new GameServices(beeController);
     }
 
     @Override
@@ -92,6 +123,33 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
     @Override
     protected SimulatorPlayerService<?> getPlayerService() {
         return new BeeSwarmPlayerService(donateService, configModule.getPlayerConfig());
+    }
+
+    /**
+     * Resolves a player id for the hive handler's payout.
+     *
+     * <p>A function rather than a direct call, because
+     * {@code dev.matswuuu.simulator.beeswarm.bee.controller.handler.ServerBeeHiveHandler} must stay
+     * unit-testable and {@link SimulatorPlayer#get(UUID)} is a static that goes through
+     * {@code Bukkit}, which a test cannot call. The composition root is the only place that knows
+     * how a player is resolved, so the seam lives here.
+     *
+     * <p>Main thread only, and it is: the sole caller is {@code makeHoney}, from inside the tick.
+     * Answers {@code null} for an absent player, which the handler treats as a logged-out race.
+     */
+    private BeeSwarmPlayer findPlayer(UUID playerId) {
+        return SimulatorPlayer.get(playerId);
+    }
+
+    @Override
+    public void postInit() {
+        super.postInit();
+        // Scheduled here rather than in registerBeans: SafeScheduler needs a running server's
+        // Bukkit scheduler, and postInit is the first hook that runs inside one. Starting earlier
+        // would work identically on a live server and be untestable on any host.
+        Objects.requireNonNull(gameServices, "registerBeans() must run before postInit()")
+                .beeController()
+                .start(plugin);
     }
 
 }
