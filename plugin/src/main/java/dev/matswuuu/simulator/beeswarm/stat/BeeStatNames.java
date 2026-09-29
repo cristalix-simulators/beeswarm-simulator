@@ -24,6 +24,24 @@ import java.util.Set;
  *       {@code StatHolder.calculate(value, name)} returns {@code value * 0.05}, so a caller
  *       wanting a bonus must apply {@code 1 + value} itself.</li>
  * </ul>
+ *
+ * <p><b>Three stats carry a monolith value that means the opposite under the rule above.</b> The
+ * monolith composed them with a bare {@code value *= stat}, so its {@code 1} meant "no bonus":
+ *
+ * <ul>
+ *   <li>{@link #CAPACITY_MULTIPLIER} — monolith {@code 1} = no bonus. Applying {@code 1 + value}
+ *       here gives <b>x2</b>. Use the raw value.</li>
+ *   <li>{@link #MOVE_SPEED} — monolith {@code 0.3} = x0.3 speed. {@code 1 + value} gives
+ *       <b>x1.3</b>. Use the raw value.</li>
+ *   <li>{@link #GOO} — monolith {@code 1.4} = x1.4. {@code 1 + value} gives <b>x2.4</b>. Use the
+ *       raw value.</li>
+ * </ul>
+ *
+ * <p>Nothing in Wave 1 reads these three, so there is no live bug. They are recorded here because
+ * this is where the next implementer looks, and the mistake is silent: the code compiles, the
+ * numbers are plausible, and the player simply gets twice the capacity. By contrast
+ * {@link #CONVERT_RATE} and {@link #HONEY_PER_POLLEN} genuinely are fractions — read the
+ * monolith before composing either.
  */
 @UtilityClass
 public class BeeStatNames {
