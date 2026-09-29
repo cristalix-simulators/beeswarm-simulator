@@ -53,13 +53,20 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
     }
 
     /**
-     * How much pollen one bee can carry, from the platform's {@code CAPACITY} stat.
+     * The base {@code CAPACITY} stat — the amount {@code stat.yml} calls "how much pollen the
+     * hive holds before conversion" — and nothing else.
      *
-     * <p>There is no field for it: {@code StatService} builds the stat from {@code simulator.stat}
-     * at boot and {@link #registerStat} adds to it, so the value belongs to the stat system rather
-     * than to this object. Reading it before anything registered the name throws
-     * {@code IllegalStateException} by design - {@code StatRegistry.register} is what turns that
-     * into a named startup failure instead of a per-player one.
+     * <p>It is <b>not</b> the final capacity. {@code CAPACITY_MULTIPLIER} is declared {@code type:
+     * percent}, and a percent stat is a fraction the platform does not apply for you: see
+     * {@code BeeStatNames}, where a caller wanting a bonus must apply {@code 1 + value} itself. So
+     * the multiplier is the caller's to read and combine. Folding it in here would hide a stat
+     * that the stat screens also show raw, and make the two disagree.
+     *
+     * <p>There is no field for any of it: {@code StatService} builds the stats from
+     * {@code simulator.stat} at boot and {@link #registerStat} adds to them, so the values belong
+     * to the stat system rather than to this object. Reading before anything registered the name
+     * throws {@code IllegalStateException} by design — {@code StatRegistry.register} is what turns
+     * that into a named startup failure instead of a per-player one.
      */
     public double getCapacity() {
         return getStatValue(BeeStatNames.CAPACITY).toDouble();
@@ -90,10 +97,12 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
     /**
      * One owned bee.
      *
-     * <p>Mutable with a no-arg constructor because it is a Jackson document element: the platform's
-     * persistence layer constructs these reflectively, so an immutable, record-shaped entry would
-     * not survive a round trip through Mongo. {@link #copy()} is how the document takes a snapshot
-     * instead of aliasing the player's live instance - see {@code BeeSwarmPlayerDocument}.
+     * <p>Mutable with a no-arg constructor because it is a Jackson document element: the load path
+     * calls {@code objectMapper.convertValue(document.toMap(), getDocumentClass())}, which
+     * constructs entries reflectively, so an immutable, record-shaped entry would not survive the
+     * round trip. {@link #copy()} is how the document takes a value snapshot instead of aliasing
+     * the player's live instance - see {@code BeeSwarmPlayerDocument} for why that is a choice
+     * rather than a thread-safety measure.
      *
      * <p>{@code type} is the bee species key as it appears in the bee config. {@code level} is
      * derived from {@code bond} by the bond curve; both are stored so a curve change does not
@@ -116,7 +125,10 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
             this.bond = bond;
         }
 
-        /** A detached duplicate, so a document never shares a {@code BeeEntry} with a player. */
+        /**
+         * A detached duplicate, so a document never shares a {@code BeeEntry} with a player and a
+         * later change to one is not visible through the other.
+         */
         public BeeEntry copy() {
             return new BeeEntry(type, level, bond);
         }

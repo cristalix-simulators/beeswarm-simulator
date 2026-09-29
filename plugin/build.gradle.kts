@@ -25,6 +25,12 @@ dependencies {
     }
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.4")
+    // SimulatorPlayer uses it.unimi.dsi fastutil internally, and it is not in the platform plugin
+    // jar at all — it reaches the test classpath only shaded inside diamondpaper. Declared so a
+    // diamondpaper bump cannot turn every SimulatorPlayer-constructing test into a
+    // NoClassDefFoundError whose stack trace points at simulator-core instead of at this build
+    // file. Mirrors simulator-core's own plugin/build.gradle.kts.
+    testRuntimeOnly("it.unimi.dsi:fastutil:8.5.18")
     testImplementation("org.mockito:mockito-core:5.14.2")
     testImplementation("gg.cristalix:diamondpaper:1.4.16")
 }

@@ -21,12 +21,21 @@ import java.util.stream.Collectors;
  * {@code super.read()} and finishing the job on the result, exactly as
  * {@code AlienSimulatorPlayerDocument} does.
  *
- * <h2>Both directions copy</h2>
+ * <h2>Both directions copy — a policy about what a document means, not a thread-safety measure</h2>
  *
- * <p>{@link #write} snapshots each {@link BeeSwarmPlayer.BeeEntry}, and {@link #read} makes new
- * ones. Neither document nor player aliases the other's bees. A save hands the document to the
- * persistence layer, which serialises it on another thread; sharing the live entries would write
- * every bond earned in the meantime and resurrect every bond spent in it.
+ * <p>{@link #write} snapshots each {@link BeeSwarmPlayer.BeeEntry} and {@link #read} makes new
+ * ones, so neither side aliases the other's bees. That is a <em>choice</em>, and it is worth being
+ * precise about why, because the obvious justification is false. {@code MongoModule.serialize()}
+ * calls {@code toDocument()} and {@code writeValueAsString(document)} on two adjacent lines, from
+ * the lambda handed to {@code setCacheUpdateHandler}, which {@code BukkitScheduler} runs
+ * synchronously on the main thread. The document never crosses a thread boundary and nothing can
+ * mutate the player mid-serialise.
+ *
+ * <p>The base class in fact aliases {@code purchasedDonate} and {@code statistics} by reference
+ * across that same window, so this field is already inconsistent with what the platform does
+ * elsewhere. It is inconsistent on purpose: a bee's bond is the one value a player would notice
+ * coming back, because losing it is a regression and gaining it is a bug that reads as a gift.
+ * A wave that adds a field here should make the same decision deliberately rather than by default.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -62,9 +71,10 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
     }
 
     /**
-     * A document with no {@code bees} key - a new account, or a row written before the field
-     * existed - still reads. Jackson runs the field initialiser for an absent key, so the list is
-     * empty rather than null and every {@code getBees()} caller is safe.
+     * {@code bees} may be null even though the field initialiser is not: {@code @Data} generates a
+     * public {@code setBees}, and a stored {@code {"bees": null}} makes Jackson call it with null
+     * rather than leave the key absent. The initialiser only covers an <em>absent</em> key, so this
+     * guard is the other half.
      */
     @Override
     public BeeSwarmPlayer read() {
@@ -72,7 +82,8 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
         player.setPollen(this.pollen);
         player.setHoney(this.honey);
         player.getBees().clear();
-        for (BeeSwarmPlayer.BeeEntry bee : this.bees) {
+        List<BeeSwarmPlayer.BeeEntry> source = this.bees == null ? List.of() : this.bees;
+        for (BeeSwarmPlayer.BeeEntry bee : source) {
             player.getBees().add(bee.copy());
         }
         return player;

@@ -38,13 +38,15 @@ class BeeSwarmPlayerDocumentTest {
     }
 
     /**
-     * {@code toDocument()} hands the document to the persistence layer, which serialises it on
-     * another thread some time later. If the document shared the player's own {@code BeeEntry}
-     * instances, every bond a bee earned in between would be written whether or not it was meant
-     * to be - and a bond spent in between would be silently resurrected.
+     * A later mutation is not visible <em>through the document</em>: {@code write} snapshots each
+     * entry rather than aliasing it, so the document keeps what the player had at save time.
+     *
+     * <p>This is a policy about what a document means, not a thread-safety measure. The platform
+     * serialises on the main thread, on the line after {@code toDocument()} returns, so nothing can
+     * race the copy in the first place.
      */
     @Test
-    void writeCopiesTheBeesSoLaterMutationCannotReachTheDocument() {
+    void writeCopiesTheBeesSoALaterMutationIsNotVisibleThroughTheDocument() {
         BeeSwarmPlayerDocument document = new BeeSwarmPlayerDocument();
         BeeSwarmPlayer player = new BeeSwarmPlayer(ID);
         BeeSwarmPlayer.BeeEntry bee = new BeeSwarmPlayer.BeeEntry("worker", 3, 100L);
@@ -58,9 +60,9 @@ class BeeSwarmPlayerDocumentTest {
         assertEquals(100L, document.getBees().get(0).getBond());
     }
 
-    /** The mirror image: a restored player owns its bees, so editing them cannot rewrite history. */
+    /** The mirror image: a restored player owns its bees, so editing them cannot rewrite the document. */
     @Test
-    void readCopiesTheBeesSoTheDocumentAndThePlayerDoNotShareThem() {
+    void readCopiesTheBeesSoTheRestoredPlayerDoesNotShareTheDocumentsEntries() {
         BeeSwarmPlayerDocument document = new BeeSwarmPlayerDocument();
         BeeSwarmPlayer player = new BeeSwarmPlayer(ID);
         player.getBees().add(new BeeSwarmPlayer.BeeEntry("queen", 7, 5L));
@@ -87,6 +89,22 @@ class BeeSwarmPlayerDocumentTest {
         assertTrue(restored.getBees().isEmpty());
     }
 
+    /**
+     * An <em>explicit</em> null is a different path from an absent key. {@code @Data} generates a
+     * public {@code setBees}, so Jackson calls it with null for a stored {@code {"bees": null}} and
+     * the field initialiser never runs. Without a guard the read throws, and the player cannot
+     * log in at all rather than merely starting with no bees.
+     */
+    @Test
+    void readingADocumentWithAnExplicitNullBeesKeyYieldsAnEmptyPlayer() {
+        BeeSwarmPlayerDocument document = new BeeSwarmPlayerDocument();
+        document.setBees(null);
+
+        BeeSwarmPlayer restored = document.read();
+
+        assertTrue(restored.getBees().isEmpty());
+    }
+
     @Test
     void factoryCreatesPlayersWithTheGivenIdAndDeclaresTheDocument() {
         BeeSwarmPlayerFactory factory = new BeeSwarmPlayerFactory();
@@ -96,9 +114,9 @@ class BeeSwarmPlayerDocumentTest {
     }
 
     /**
-     * The persistence layer is wired from {@code getDocumentClass()} but the document a save
-     * actually carries comes from {@link BeeSwarmPlayer#toDocument()}. If those two ever disagree
-     * the collection is annotated with a class the repository cannot instantiate.
+     * {@code getDocumentClass()} is the read path — {@code PlayerDataLoadEventListener} hands it to
+     * {@code objectMapper.convertValue} — and {@link BeeSwarmPlayer#toDocument()} is the write path.
+     * If the two ever name different classes, a save writes a shape the load cannot rebuild.
      */
     @Test
     void theDocumentAPlayerProducesIsTheOneTheFactoryDeclares() {

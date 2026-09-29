@@ -11,6 +11,8 @@ import dev.matswuuu.simulator.player.SimulatorPlayerService;
 import org.bukkit.plugin.Plugin;
 import tools.jackson.databind.ObjectMapper;
 
+import java.util.Objects;
+
 /**
  * The composition root. Everything the game owns is wired here and in
  * {@link #registerBeans()}, by hand — there is no DI framework in this project.
@@ -58,11 +60,17 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * {@code SimulatorModule} and this class is its subclass. Passing them one by one is what the
      * base constructor takes; the only game-specific argument is {@code gameServices}, kept first
      * so later waves do not disturb the platform block.
+     *
+     * <p>The {@code requireNonNull} is the whole point of the ordering. {@code gameServices} is a
+     * handoff between two methods, so a future edit that moves the assignment out of
+     * {@code registerBeans()} — or overrides the hook and forgets to call {@code super} — would
+     * otherwise surface as an initializer carrying a null bundle, discovered by the first player
+     * who logs in rather than at boot.
      */
     @Override
     protected SimulatorPlayerInitializer<?> getPlayerInitializer() {
         return new BeeSwarmPlayerInitializer(
-                gameServices,
+                Objects.requireNonNull(gameServices, "registerBeans() must run before postInit()"),
                 worldService, playerService, resourcePackService,
                 statService, gameObjectService, auraService, petService, perkService,
                 eventService, settingsService, notificationService, visualObjectService,

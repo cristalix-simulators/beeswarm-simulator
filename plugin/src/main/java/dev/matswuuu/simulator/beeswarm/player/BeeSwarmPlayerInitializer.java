@@ -31,7 +31,7 @@ import dev.matswuuu.simulator.world.SimulatorWorldService;
  * {@link GameServices} goes first, separated by a blank line from the platform block, because it is
  * the only argument that will change as the waves land: a later wave adds its swarm service to the
  * record and this constructor gains no parameter. {@code alien-simulator} appends eight game
- * services to the end of a 27-argument call instead, which is why nine of its call sites re-cast
+ * services to the end of a 27-argument call instead, which is why twelve of its call sites re-cast
  * {@code playerService} to get at them.
  *
  * <p><b>Do not pass the module in.</b> {@code SimulatorModule}'s service fields are
