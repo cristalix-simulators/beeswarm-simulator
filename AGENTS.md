@@ -13,11 +13,16 @@ project on the `dev.matswuuu.simulator` platform.
 
 ## Modules
 
-| Module | Java | Build tool | Entrypoint | Output |
-|--------|------|------------|------------|--------|
-| `commons` | 8 | plain library | — | jar |
-| `plugin` | 25 | ShadowJar | `BeeSwarmSimulatorPlugin` | `Simulator-plugin.jar` |
+| Module | Java | Build tool | Entrypoint | Build output |
+|--------|------|------------|------------|--------------|
+| `commons` | 8 | plain library | — | `commons-<version>.jar` |
+| `plugin` | 25 | ShadowJar | `BeeSwarmSimulatorPlugin` | `plugin-<version>.jar` |
 | `mod` | 8 | Cristalix Bundler | `BeeSwarmSimulatorMod` | `mod-bundle-<version>.jar` |
+
+The deploy name is separate: each deployable module's `ext.outputPath` in its
+`build.gradle.kts` places it as `game-server/plugins/Simulator-plugin.jar`
+and `game-server/mods/Simulator-mod.jar`. `deployment.gradle` and the Dockerfile
+use `sourcePath` for the local artifact and `outputPath` for the remote destination.
 
 ## Build
 
