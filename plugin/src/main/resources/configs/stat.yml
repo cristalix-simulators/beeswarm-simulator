@@ -9,6 +9,15 @@
 # NOT a multiplier: `StatHolder.calculate(value, NAME)` returns value * 0.05 for
 # a 5% bonus, so a caller that wants a bonus must apply `1 + value` itself.
 #
+# The VALUES are the monolith's where it had one, but the `type:` discriminators
+# are this platform's: the monolith's `percentage` and `countable` become `percent`
+# and `flat`, and its third type, `progressive`, does not bind at all (last
+# paragraph). A caller therefore still has to know which of this platform's two
+# conventions a given number was written for. CONVERT_RATE is the worked example:
+# the monolith's 1 was a bare multiplier on the hive's throughput, so
+# PollenConversionService reads it bare rather than as a `1 + value` bonus, and a
+# screen reading 50% means half the production converts.
+#
 # `minValue: 0.0` is written out on every entry on purpose. StatDefinition
 # defaults it to Double.MIN_VALUE, which is a tiny POSITIVE number, and
 # StatNormalizer.setMin raises anything below it - so a stat left at 0 would
@@ -16,9 +25,23 @@
 #
 # `maxValue` TRUNCATES on every read, not on write: StatService applies
 # setMin/setMax inside getNormalizedValue, so getStatValue never returns
-# more than the cap no matter how much a booster or aura has added. Treat
-# the caps below as PROVISIONAL pending balance sign-off - none is derived
-# from the monolith's numbers. Raise a cap rather than raise the value.
+# more than the cap no matter how much a booster or aura has added. Raise a
+# cap rather than raise the value.
+#
+# WHERE THE NUMBERS COME FROM. The monolith ships an authoritative
+# `beeswarm.stat.default-values` block and a separate `max-values` block, so
+# most of what follows is verbatim rather than invented:
+#   - 32 of the 40 `defaultValue`s are the monolith's, unchanged.
+#   - 9 `maxValue`s are the monolith's `max-values`, unchanged: CRITICAL_CHANCE
+#     and SUPER_CRITICAL_CHANCE at 0.8, and INSTANT_CONVERSION plus its WHITE,
+#     RED, BLUE, BOMB, FLAME and BUBBLE variants at 0.9. Those nine are caps,
+#     not display values, and a cap the monolith enforced is a cap to enforce.
+#   - STILL PROVISIONAL: the other 31 `maxValue`s, and the `defaultValue` of the
+#     8 entries with no monolith counterpart at all - BEES_AMOUNT, and the BEE,
+#     BOMB, TOOL, FLAME and BUBBLE variants of FIELD_CAPACITY, and
+#     INSTANT_BEE_CONVERSION and INSTANT_TOOL_CONVERSION. The monolith shipped
+#     neither a default nor a cap for any of them. They are placeholders, and
+#     they are the ones to revisit at balance sign-off.
 #
 # These are the names in BeeStatNames.allRequired() - the 16 constants plus
 # three composed names for each of the eight PollenColor values - and
@@ -60,7 +83,7 @@ simulator:
         description: §7Доля пыльцы, которую улей успевает переработать в мёд
         textureDisplay:
           path: simulator:textures/stat/convert-rate.png
-        defaultValue: 0.0
+        defaultValue: 1.0
         minValue: 0.0
         maxValue: 10.0
 
@@ -72,7 +95,7 @@ simulator:
           path: simulator:textures/stat/instant-conversion.png
         defaultValue: 0.0
         minValue: 0.0
-        maxValue: 10.0
+        maxValue: 0.9
 
       - type: flat
         name: GOO
@@ -80,7 +103,7 @@ simulator:
         description: §7Сколько гу осталось на пасеке
         textureDisplay:
           path: simulator:textures/stat/goo.png
-        defaultValue: 0.0
+        defaultValue: 1.4
         minValue: 0.0
         maxValue: 1000.0
 
@@ -102,7 +125,7 @@ simulator:
           path: simulator:textures/stat/critical-chance.png
         defaultValue: 0.0
         minValue: 0.0
-        maxValue: 10.0
+        maxValue: 0.8
 
       - type: percent
         name: CRITICAL_POWER
@@ -120,9 +143,9 @@ simulator:
         description: §7Вероятность собрать super-crit-пыльцу
         textureDisplay:
           path: simulator:textures/stat/super-critical-chance.png
-        defaultValue: 0.0
+        defaultValue: 0.01
         minValue: 0.0
-        maxValue: 10.0
+        maxValue: 0.8
 
       - type: percent
         name: SUPER_CRITICAL_POWER
@@ -150,7 +173,7 @@ simulator:
         description: §7Насколько больше ёмкости даёт бонус к ёмкости
         textureDisplay:
           path: simulator:textures/stat/capacity-multiplier.png
-        defaultValue: 0.0
+        defaultValue: 1.0
         minValue: 0.0
         maxValue: 10.0
 
@@ -160,7 +183,7 @@ simulator:
         description: §7Насколько быстрее летит пчела
         textureDisplay:
           path: simulator:textures/stat/move-speed.png
-        defaultValue: 0.0
+        defaultValue: 0.3
         minValue: 0.0
         maxValue: 10.0
 
@@ -202,7 +225,7 @@ simulator:
           path: simulator:textures/stat/instant-white-conversion.png
         defaultValue: 0.0
         minValue: 0.0
-        maxValue: 10.0
+        maxValue: 0.9
 
       - type: flat
         name: WHITE_FIELD_CAPACITY
@@ -232,7 +255,7 @@ simulator:
           path: simulator:textures/stat/instant-red-conversion.png
         defaultValue: 0.0
         minValue: 0.0
-        maxValue: 10.0
+        maxValue: 0.9
 
       - type: flat
         name: RED_FIELD_CAPACITY
@@ -262,7 +285,7 @@ simulator:
           path: simulator:textures/stat/instant-blue-conversion.png
         defaultValue: 0.0
         minValue: 0.0
-        maxValue: 10.0
+        maxValue: 0.9
 
       - type: flat
         name: BLUE_FIELD_CAPACITY
@@ -292,7 +315,7 @@ simulator:
           path: simulator:textures/stat/instant-bomb-conversion.png
         defaultValue: 0.0
         minValue: 0.0
-        maxValue: 10.0
+        maxValue: 0.9
 
       - type: flat
         name: BOMB_FIELD_CAPACITY
@@ -382,7 +405,7 @@ simulator:
           path: simulator:textures/stat/instant-flame-conversion.png
         defaultValue: 0.0
         minValue: 0.0
-        maxValue: 10.0
+        maxValue: 0.9
 
       - type: flat
         name: FLAME_FIELD_CAPACITY
@@ -412,7 +435,7 @@ simulator:
           path: simulator:textures/stat/instant-bubble-conversion.png
         defaultValue: 0.0
         minValue: 0.0
-        maxValue: 10.0
+        maxValue: 0.9
 
       - type: flat
         name: BUBBLE_FIELD_CAPACITY
@@ -431,6 +454,6 @@ simulator:
         description: §7Сколько пыльцы даёт один взмах сачком
         textureDisplay:
           path: simulator:textures/stat/pollen-collect.png
-        defaultValue: 1.0
+        defaultValue: 0.0
         minValue: 0.0
         maxValue: 1000.0

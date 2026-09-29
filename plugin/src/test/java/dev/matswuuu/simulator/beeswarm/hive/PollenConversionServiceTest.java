@@ -23,11 +23,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * The pollen to honey economy. See {@link PollenConversionService} for why {@code CONVERT_RATE} is
- * read bare as a multiplier, and what the shipped {@code stat.yml} default therefore does.
+ * read bare as a multiplier rather than as the {@code 1 + value} bonus this platform's {@code percent}
+ * convention would otherwise suggest.
  *
  * <p>Every test runs against a real {@link BeeSwarmPlayer} with real {@link FlatStat} /
  * {@link PercentStat} registrations rather than a {@code StatHolder} stub, because the cache in
- * {@code SimulatorPlayer.getStatValue} is exactly what one of these tests is about.
+ * {@code SimulatorPlayer.getStatValue} is exactly what one of these tests is about. None of them
+ * reads {@code stat.yml}: the stats are the test's own, so these cases pin the arithmetic and are
+ * unaffected by whatever default a config file ships.
  */
 class PollenConversionServiceTest {
 
@@ -87,7 +90,8 @@ class PollenConversionServiceTest {
     /**
      * A rate of zero pays nothing — the monolith's {@code instantConvert(user, 0, bypass = false)}
      * returned early — and, just as importantly, does not stop the hive. Pollen is still in the bank,
-     * so the bees keep orbiting and pay out as soon as the stat is raised.
+     * so the bees keep orbiting and pay out as soon as the stat comes back. This is a stat zeroed by
+     * an aura or a booster, not the default: {@code stat.yml} ships the monolith's {@code 1}.
      */
     @Test
     void aRateOfZeroPaysNothingAndLeavesTheHiveRunning() {

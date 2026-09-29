@@ -29,12 +29,12 @@ import java.util.Objects;
  * half the production converts. Applying {@code 1 + value} here would instead make a screen
  * reading {@code 0%} convert everything, and the {@code maxValue: 10.0} cap mean {@code x11}.
  *
- * <p><b>Reported, not fixed.</b> {@code stat.yml} ships {@code CONVERT_RATE: defaultValue: 0.0},
- * where the monolith shipped {@code 1}. With the shipped default the hive therefore converts
- * <b>nothing</b> until a balance pass raises it — a value, not a type, and {@code stat.yml} is a
- * frozen, validated file. Do not compensate for it here by adding {@code 1 +}; the same gap already
- * exists for {@code CAPACITY_MULTIPLIER} and {@code MOVE_SPEED}, and the stat screens and the
- * arithmetic are supposed to show the same number.
+ * <p><b>The default is the monolith's, and that is what makes the reading unambiguous.</b>
+ * {@code stat.yml} originally shipped {@code CONVERT_RATE: defaultValue: 0.0} — a placeholder, since
+ * a zero rate makes every conversion produce nothing — and was corrected to the monolith's
+ * {@code 1}. At {@code 1} the bare multiply and the {@code 1 + value} reading differ by exactly a
+ * factor of two, so the choice is no longer arguable from a default: the monolith multiplied by the
+ * raw value, and so does this. Do not "fix" it to {@code 1 + value}.
  *
  * <h2>{@link #convert} returns the honey it paid, and that is the only number a caller needs</h2>
  *
