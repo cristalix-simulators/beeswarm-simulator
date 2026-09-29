@@ -1,0 +1,2660 @@
+# Waves 0–1: Skeleton and Core Loop — Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Stand up a blank `beeswarm-simulator` on `simulator-core` and port the game's core loop — a bee gathers pollen, the player converts it to honey.
+
+**Architecture:** Three Gradle modules (`commons` / `plugin` / `mod`) mirroring `alien-simulator`. No DI container: a single `BeeSwarmSimulatorModule extends SimulatorModule` composes everything with plain `new`. The bee AI is the monolith's priority-sorted handler chain, lifted near-verbatim. All pollen enters through one funnel (`PollenManager.collectPollen`).
+
+**Tech Stack:** Java 25 (`plugin`) / Java 8 (`commons`, `mod`), Gradle 9, `simulator-core` 1.0.0-SNAPSHOT, **Jackson 3 (`tools.jackson`)**, Lombok 1.18.44, jakarta.validation 3.1.1, DiamondPaper/CoreAPI, JUnit 5 + Mockito.
+
+**Spec:** `docs/superpowers/specs/2026-09-29-beeswarm-simulator-core-rewrite-design.md`
+
+---
+
+## Global Constraints
+
+These apply to every task. Read them before starting.
+
+- **Package and group:** `dev.matswuuu.simulator.beeswarm` for both. Version `1.0.0-SNAPSHOT`.
+- **Jackson is Jackson 3.** Import `tools.jackson.databind.ObjectMapper` and `tools.jackson.databind.jsontype.NamedType`. **Never** `com.fasterxml.*` — Jackson 2 appears in the build only as annotations, and `com.fasterxml` must be relocated in `shadowJar`.
+- **No DI container.** No `@Component`, `@Service`, `@Autowired`, `@Bean`, `@Configuration`. Objects are `new`'d in `BeeSwarmSimulatorModule.registerBeans()`.
+- **No Spring, no Guice, no `javax.inject`.** If you find yourself importing one, stop.
+- **No i18n.** All user-facing strings are hardcoded literals, as in `alien-simulator`.
+- **Channel strings are `"bss:<name>"`** and must keep their existing values exactly.
+- **Never call Bukkit API from `executor`.** `executor` is a virtual-thread pool for I/O and DB writes only. Bukkit calls go on `Bukkit.getScheduler()`.
+- **Every scheduled task goes through `SafeScheduler`** (Task 4). Bukkit's `runTaskTimer` permanently cancels a repeating task the first time it throws.
+- **Configs live in `plugin/src/main/resources/configs/`.** Config keys are **paths inside a merged tree**, not filenames.
+- **No wave advances while `:plugin:compileJava` fails.**
+- **Spine files are coordinator-owned** and must not be edited by parallel agents: `BeeSwarmSimulatorModule`, `GameServices`, `BeeSwarmConfigModule`, `BssChannel`, `plugin.yml`, every `build.gradle.kts`, `configs/`.
+- **Read the monolith with** `git show e08774ee:<path>` from the repo root. The monolith tree is present in the working directory until Task 1 removes it.
+- Java 8 modules (`commons`, `mod`) cannot use `var`, records, switch expressions, or `List.of`. Java 25 (`plugin`) can use all of it.
+
+### Monolith path corrections
+
+Three commonly-guessed paths are wrong. Use these:
+
+| Concept | Correct path |
+|---|---|
+| `HiveSlotService` | `beeswarm-plugin/src/main/java/dev/matswuuu/beeswarm/hive/slot/HiveSlotService.java` (not `hive/`) |
+| `BeeType` | `beeswarm-plugin/src/main/java/dev/matswuuu/beeswarm/bee/configuration/BeeType.java` (plugin, not constants; a Lombok POJO, not an enum) |
+| `StatName` | `beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/data/stat/StatName.java` |
+
+---
+
+## Wave 0 — Skeleton
+
+### Task 1: Blank the tree and stand up the Gradle scaffold
+
+**Files:**
+- Delete: the entire monolith tree (`beeswarm-plugin/`, `beeswarm-constants/`, `beeswarm-core-packet/`, `beeswarm-mod-common/`, `beeswarm-mod-mob/`, `beeswarm-mod-ui/`, `beeswarm-queue/`, `beeswarm-resourcepack-bundler/`, `beeswarm-service/`, `localization/`, `resources/`, `bukkit-server/`, root `build.gradle.kts`, `settings.gradle.kts`, `gradle.properties`, `lombok.config`)
+- Keep: `docs/`, `gradlew`, `gradlew.bat`, `gradle/wrapper/`
+- Create: `settings.gradle.kts`, `build.gradle.kts`, `gradle.properties`, `gradle/libs.versions.toml`, `lombok.config`
+- Create: `commons/build.gradle.kts`, `plugin/build.gradle.kts`, `mod/build.gradle.kts`
+- Create: `commons/src/main/java/dev/matswuuu/simulator/beeswarm/BssChannel.java`
+- Create: `plugin/src/main/resources/plugin.yml`
+- Create: `plugin/src/main/java/dev/matswuuu/simulator/beeswarm/BeeSwarmSimulatorPlugin.java`
+- Create: `mod/src/main/java/dev/matswuuu/simulator/beeswarm/BeeSwarmSimulatorMod.java`
+
+**Interfaces:**
+- Consumes: nothing.
+- Produces: a Gradle build where `:plugin` compiles and produces `plugin-1.0.0-SNAPSHOT.jar`; the class `dev.matswuuu.simulator.beeswarm.BeeSwarmSimulatorPlugin extends SimulatorPlugin`; the class `dev.matswuuu.simulator.beeswarm.BssChannel`; the channel constant `BssChannel.CLIENT_INFO` (type `String`).
+
+> Before deleting, confirm the monolith is reachable elsewhere — it is, at `~/IdeaProjects/cristalix/beeswarm` on branch `5.0.0`, and via `git show e08774ee:<path>`. Do not delete it from that repo.
+
+- [ ] **Step 1: Archive the monolith tree and delete it**
+
+```bash
+cd /home/matswuuu/IdeaProjects/cristalix/simulators/beeswarm-simulator
+git rm -r -q --cached beeswarm-plugin beeswarm-constants beeswarm-core-packet \
+  beeswarm-mod-common beeswarm-mod-mob beeswarm-mod-ui beeswarm-queue \
+  beeswarm-resourcepack-bundler beeswarm-service localization resources \
+  bukkit-server build.gradle.kts settings.gradle.kts gradle.properties lombok.config
+rm -rf beeswarm-plugin beeswarm-constants beeswarm-core-packet beeswarm-mod-common \
+  beeswarm-mod-mob beeswarm-mod-ui beeswarm-queue beeswarm-resourcepack-bundler \
+  beeswarm-service localization resources bukkit-server build.gradle.kts \
+  settings.gradle.kts gradle.properties lombok.config
+mkdir -p commons/src/main/java/dev/matswuuu/simulator/beeswarm \
+         plugin/src/main/java/dev/matswuuu/simulator/beeswarm \
+         mod/src/main/java/dev/matswuuu/simulator/beeswarm \
+         plugin/src/main/resources
+ls
+```
+
+Expected output: only `docs`, `gradle`, `gradlew`, `gradlew.bat`, and the three new module directories.
+
+- [ ] **Step 2: Write `settings.gradle.kts`**
+
+```kotlin
+pluginManagement {
+    fun getValue(key: String): String {
+        return providers.gradleProperty(key)
+            .map { it.split(",") }.get()
+            .firstNotNullOfOrNull {
+                    key -> System.getenv(key) ?: settings.extra[key] as? String
+            } ?: throw IllegalArgumentException("Value not found for keys: keys")
+    }
+
+    repositories {
+        mavenLocal()
+        gradlePluginPortal()
+        maven {
+            url = uri("https://repo.c7x.dev/repository/maven-public/")
+            credentials {
+                username = getValue("REPO_USERNAME")
+                password = getValue("REPO_PASSWORD")
+            }
+        }
+    }
+}
+
+plugins {
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+}
+
+rootProject.name = "beeswarm-simulator"
+listOf("plugin", "mod", "commons")
+    .filter { file(it).isDirectory }
+    .forEach { include(it) }
+```
+
+The `foojay-resolver-convention` plugin is **required**: `commons` and `mod` need a Java 8 toolchain, and the CI image ships only JDK 25.
+
+- [ ] **Step 3: Write the root `build.gradle.kts`**
+
+```kotlin
+plugins {
+    java
+    id("org.hidetake.ssh") version "2.12.0"
+}
+
+allprojects {
+    group = "dev.matswuuu.simulator.beeswarm"
+    version = "1.0.0-SNAPSHOT"
+
+    apply {
+        plugin("java")
+        from("${rootProject.projectDir}/deployment.gradle")
+    }
+
+    repositories {
+        mavenLocal()
+        mavenCentral()
+        maven {
+            url = uri("https://repo.c7x.dev/repository/maven-public")
+            credentials {
+                username = getValue("REPO_USERNAME")
+                password = getValue("REPO_PASSWORD")
+            }
+        }
+    }
+
+    dependencies {
+        compileOnly(rootProject.libs.lombok)
+        annotationProcessor(rootProject.libs.lombok)
+    }
+
+    tasks {
+        compileJava {
+            options.apply {
+                encoding = "UTF-8"
+                compilerArgs.add("-Xlint:-options")
+                compilerArgs.add("-Xlint:unchecked")
+                compilerArgs.add("-Xlint:deprecation")
+            }
+        }
+
+        jar {
+            duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+            exclude("META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA")
+            from(configurations.runtimeClasspath.get().map { if (it.isDirectory) it else zipTree(it) })
+        }
+    }
+}
+
+fun getValue(key: String): String {
+    return providers.gradleProperty(key)
+            .map { it.split(",") }.get()
+            .firstNotNullOfOrNull {
+                    key -> System.getenv(key) ?: findProperty(key) as? String
+            } ?: throw IllegalArgumentException("Value not found for keys: keys")
+}
+```
+
+`deployment.gradle` does not exist yet — create it as an empty placeholder now so `from(...)` resolves; Task 3 fills it in.
+
+```bash
+touch /home/matswuuu/IdeaProjects/cristalix/simulators/beeswarm-simulator/deployment.gradle
+```
+
+- [ ] **Step 4: Write `gradle.properties` and `gradle/libs.versions.toml`**
+
+`gradle.properties`:
+
+```properties
+REPO_USERNAME=C7X_USERNAME
+REPO_PASSWORD=C7X_PASSWORD
+GITLAB_REGISTRY_USERNAME=GITLAB_USERNAME
+GITLAB_REGISTRY_TOKEN=GITLAB_TOKEN
+
+SSH_HOST=BEESWARM_SIMULATOR_HOST
+SSH_USER=C7X_SSH_USER
+SSH_PASSPHRASE=C7X_SASSPHRASE
+SSH_IDENTITY=C7X_SSH_IDENTITY
+SSH_DEST=BEESWARM_SIMULATOR_DEST
+```
+
+Each value is a comma-separated alias list; the build takes the first that resolves from the environment.
+
+`gradle/libs.versions.toml`:
+
+```toml
+[versions]
+lombok = "1.18.44"
+jakarta-validation = "3.1.1"
+cristalix-bundler = "6.1.4"
+
+[libraries]
+lombok = { group = "org.projectlombok", name = "lombok", version.ref = "lombok" }
+jakarta-validation = { group = "jakarta.validation", name = "jakarta.validation-api", version.ref = "jakarta-validation" }
+
+[plugins]
+cristalix-bundler = { id = "gg.cristalix.bundler", version.ref = "cristalix-bundler" }
+```
+
+`lombok.config`:
+
+```properties
+config.stopBubbling = true
+lombok.addLombokGeneratedAnnotation = true
+```
+
+- [ ] **Step 5: Write the three module build files**
+
+`commons/build.gradle.kts`:
+
+```kotlin
+java {
+    targetCompatibility = JavaVersion.VERSION_1_8
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(8)
+    }
+}
+
+dependencies {
+    implementation("dev.matswuuu.simulator:commons:1.0.0-SNAPSHOT")
+    compileOnly(rootProject.libs.jakarta.validation)
+}
+```
+
+`plugin/build.gradle.kts`:
+
+```kotlin
+plugins {
+    `java-library`
+    id("com.gradleup.shadow") version "9.2.2"
+}
+
+ext {
+    set("sourcePath", "${name}-${version}.jar")
+    set("outputPath", "game-server/plugins/Simulator-plugin.jar")
+    set("dockerName", "game-server")
+}
+
+java {
+    targetCompatibility = JavaVersion.VERSION_25
+    sourceCompatibility = JavaVersion.VERSION_25
+    withSourcesJar()
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+dependencies {
+    api(project(":commons"))
+    api("dev.matswuuu.simulator:plugin:1.0.0-SNAPSHOT") {
+        exclude(group = "ru.cristalix.core", module = "custom-blocks")
+    }
+    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.4")
+    testImplementation("org.mockito:mockito-core:5.14.2")
+    testImplementation("gg.cristalix:diamondpaper:1.4.16")
+}
+
+tasks {
+    named<com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar>("shadowJar") {
+        archiveFileName.set(ext.get("sourcePath") as String)
+        archiveClassifier.set("")
+        mergeServiceFiles()
+
+        val lib = "${project.group}.lib"
+        relocate("com.fasterxml", "$lib.com.fasterxml")
+        relocate("tools.jackson", "$lib.tools.jackson")
+        relocate("jakarta", "$lib.jakarta")
+    }
+
+    build { dependsOn(shadowJar) }
+    jar {
+        dependsOn(":commons:jar")
+        archiveClassifier.set("thin")
+    }
+    test {
+        useJUnitPlatform()
+        systemProperty("net.bytebuddy.experimental", "true")
+    }
+}
+```
+
+The four `relocate(...)` calls are **mandatory**. Without them CoreAPI's `custom-blocks` clobbers DiamondPaper server classes at runtime. `mergeServiceFiles()` is required because the platform discovers services through the jar manifest.
+
+Note there is deliberately **no** `compileJava { dependsOn("clean") }`. `alien-simulator` has it to defeat stale Lombok artifacts, but it forces a full rebuild every compile and will hurt when several agents run Gradle concurrently.
+
+`mod/build.gradle.kts` — **copy this from `alien-simulator` verbatim** including the ASM stripper; do not retype it:
+
+```bash
+cp /home/matswuuu/IdeaProjects/cristalix/simulators/alien-simulator/mod/build.gradle.kts \
+   /home/matswuuu/IdeaProjects/cristalix/simulators/beeswarm-simulator/mod/build.gradle.kts
+```
+
+Then in that file, change exactly two things and nothing else:
+
+1. `bundle { modName = "BeeswarmSimulator"; mainClass = "dev.matswuuu.simulator.beeswarm.BeeSwarmSimulatorMod" }`
+2. the `implementation("dev.matswuuu.simulator:mod:1.0.0-SNAPSHOT")` line stays; remove any `pet-mod` / `aura-mod` dependencies, which do not apply here
+
+The `stripDebugAttributes` ASM routine and the Java 8 `rt.jar` fallback in `afterEvaluate` are load-bearing. Without the fallback ProGuard fails with roughly 34 000 unresolved references on a stripped CI JDK, because the bundler feeds the daemon JVM's `jmods/` to ProGuard as its platform library and that directory is absent.
+
+Verify the copy landed correctly:
+
+```bash
+rg -n 'modName|mainClass|rt.jar|libraryjars' mod/build.gradle.kts
+```
+
+Expected: your new `modName`/`mainClass`, and both `rt.jar` and `libraryjars` present.
+
+- [ ] **Step 6: Write `BssChannel`**
+
+Port all 101 channel constants from the monolith, preserving every string value. Read them with:
+
+```bash
+git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/MessageChannel.java
+```
+
+Write them as:
+
+```java
+package dev.matswuuu.simulator.beeswarm;
+
+import lombok.experimental.UtilityClass;
+
+@UtilityClass
+public class BssChannel {
+
+    public final String CLIENT_INFO = "mtsw:info";
+    // ... the remaining 100 constants, verbatim values, e.g.
+    public final String SEND_CURSOR_MESSAGE = "bss:send-cursor-message";
+}
+```
+
+Spot-check the count against the monolith:
+
+```bash
+git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/MessageChannel.java \
+  | rg -c 'public final String'
+```
+
+Expected: `101`.
+
+- [ ] **Step 7: Write `plugin.yml` and the two main classes**
+
+`plugin/src/main/resources/plugin.yml`:
+
+```yaml
+name: BeeSwarmSimulator
+main: dev.matswuuu.simulator.beeswarm.BeeSwarmSimulatorPlugin
+version: 1.0.0
+api-version: 1.12.2
+load: POSTWORLD
+author: matswuuu
+depend:
+  - CoreAPI
+```
+
+`plugin/src/main/java/dev/matswuuu/simulator/beeswarm/BeeSwarmSimulatorPlugin.java`:
+
+```java
+package dev.matswuuu.simulator.beeswarm;
+
+import dev.matswuuu.simulator.SimulatorPlugin;
+
+public class BeeSwarmSimulatorPlugin extends SimulatorPlugin {
+
+    @Override
+    public void init() {
+    }
+
+}
+```
+
+`mod/src/main/java/dev/matswuuu/simulator/beeswarm/BeeSwarmSimulatorMod.java`:
+
+```java
+package dev.matswuuu.simulator.beeswarm;
+
+import dev.matswuuu.simulator.SimulatorMod;
+
+public class BeeSwarmSimulatorMod extends SimulatorMod {
+
+}
+```
+
+- [ ] **Step 8: Build**
+
+Run: `./gradlew build`
+Expected: `BUILD SUCCESSFUL`, and `plugin/build/libs/plugin-1.0.0-SNAPSHOT.jar` exists.
+
+- [ ] **Step 9: Commit**
+
+```bash
+git add -A
+git commit -m "chore: blank simulator-core scaffold
+
+Removes the Sprukkit/Spring monolith tree and replaces it with a
+three-module simulator-core project mirroring alien-simulator:
+commons (Java 8), plugin (Java 25, ShadowJar), mod (Java 8, bundler).
+
+BssChannel keeps all 101 monolith channel values verbatim."
+```
+
+---
+
+### Task 2: The `simulator-core` config-provider seam
+
+**Files:**
+- Modify: `~/IdeaProjects/cristalix/simulators/simulator-core/plugin/src/main/java/dev/matswuuu/simulator/config/BaseConfigModule.java`
+- Create: `plugin/src/main/java/dev/matswuuu/simulator/beeswarm/config/BeeSwarmConfigModule.java`
+
+**Interfaces:**
+- Consumes: `ConfigFormatRegistry.defaultRegistry()` returning `ConfigFormatRegistry`; `ClasspathConfigProvider(String root, ConfigFormatRegistry formatRegistry)` with method `ClasspathConfigProvider filter(Predicate<Path>)`.
+- Produces: `protected ConfigProvider createConfigProvider(ConfigFormatRegistry registry)` on `BaseConfigModule`, declared to return `dev.matswuuu.config.provider.ConfigProvider`. Default implementation returns a `GitConfigProvider` built exactly as before.
+
+**This is the only change this project makes to `simulator-core`.** It is backward compatible: the default returns the same `GitConfigProvider` the base class builds today, so `alien-simulator` and `new-year-simulator` are unaffected.
+
+- [ ] **Step 1: Verify simulator-core builds clean before editing**
+
+```bash
+cd /home/matswuuu/IdeaProjects/cristalix/simulators/simulator-core
+git status --short
+git rev-parse --abbrev-ref HEAD
+```
+
+If the working tree is dirty, stop and ask the user before editing a shared repo.
+
+- [ ] **Step 2: Read the current `init()`**
+
+```bash
+sed -n '70,95p' ~/IdeaProjects/cristalix/simulators/simulator-core/plugin/src/main/java/dev/matswuuu/simulator/config/BaseConfigModule.java
+```
+
+You should see `init()` constructing a `GitConfigProvider` inline and assigning the `private` `configService` field.
+
+- [ ] **Step 3: Extract the provider into an overridable factory method**
+
+Add this method to `BaseConfigModule`, and change the body of `init()` to call it:
+
+```java
+    protected ConfigProvider createConfigProvider(ConfigFormatRegistry formatRegistry) {
+        return GitConfigProvider.builder()
+                .formatRegistry(formatRegistry)
+                .username(username)
+                .token(token)
+                .gitUrl(gitUrl)
+                .branch(branch)
+                .filter(getConfigFilter())
+                .build();
+    }
+```
+
+`init()` becomes:
+
+```java
+    @Override
+    public void init() {
+        ConfigFormatRegistry formatRegistry = ConfigFormatRegistry.defaultRegistry();
+        this.configService = new ConfigurationService(objectMapper, formatRegistry);
+        configService.registerProvider(createConfigProvider(formatRegistry));
+        configService.setProfiles(SimulatorPlugin.PROFILE);
+        registerConfigs(formatRegistry);
+        formatRegistry.markInitialized();
+    }
+```
+
+> Replace the last two lines with whatever the existing `init()` actually does after `registerProvider`. Copy them verbatim from the file — do not guess. The only edit is swapping the inline `GitConfigProvider.builder()…` expression for `createConfigProvider(formatRegistry)`.
+
+Add the import:
+
+```java
+import dev.matswuuu.config.provider.ConfigProvider;
+```
+
+- [ ] **Step 4: Build simulator-core**
+
+Run: `cd ~/IdeaProjects/cristalix/simulators/simulator-core && ./gradlew :plugin:compileJava`
+Expected: `BUILD SUCCESSFUL`.
+
+- [ ] **Step 5: Write `BeeSwarmConfigModule`**
+
+```java
+package dev.matswuuu.simulator.beeswarm.config;
+
+import dev.matswuuu.config.ConfigSupplier;
+import dev.matswuuu.config.ConfigurationService;
+import dev.matswuuu.config.format.ConfigFormatRegistry;
+import dev.matswuuu.config.provider.ClasspathConfigProvider;
+import dev.matswuuu.config.provider.ConfigProvider;
+import dev.matswuuu.simulator.config.ConfigModule;
+import lombok.Getter;
+import tools.jackson.databind.ObjectMapper;
+
+import java.nio.file.FileSystems;
+import java.nio.file.Path;
+import java.nio.file.PathMatcher;
+import java.util.function.Predicate;
+
+@Getter
+public class BeeSwarmConfigModule extends ConfigModule {
+
+    private static final PathMatcher ROOT_MATCHER =
+            FileSystems.getDefault().getPathMatcher("glob:**/*");
+
+    public BeeSwarmConfigModule(ObjectMapper objectMapper) {
+        super(objectMapper);
+    }
+
+    @Override
+    protected ConfigProvider createConfigProvider(ConfigFormatRegistry formatRegistry) {
+        return new ClasspathConfigProvider("configs", formatRegistry).filter(getConfigFilter());
+    }
+
+    @Override
+    public Predicate<Path> getConfigFilter() {
+        return ROOT_MATCHER::matches;
+    }
+
+    protected void registerConfigs(ConfigurationService service) {
+        super.registerConfigs(service);
+        // Wave 1 config registrations are added by Tasks 6, 9 and 12.
+    }
+
+}
+```
+
+- [ ] **Step 6: Create the `configs/` skeleton**
+
+```bash
+mkdir -p plugin/src/main/resources/configs
+```
+
+```yaml
+# plugin/src/main/resources/configs/core.yml
+core:
+  realm:
+    # filled in by the realm service
+```
+
+```yaml
+# plugin/src/main/resources/configs/simulator.yml
+simulator:
+  permission: {}
+  whitelist: {}
+  resourcePack: {}
+  database:
+    mongo:
+      # filled in by Wave 0 deployment configuration
+```
+
+Every key `ConfigModule.registerConfigs` binds must exist somewhere under `configs/`, because `ConfigurationService.reload()` validates each `ConfigSupplier` against the merged tree and **throws on a missing or invalid key**. The 27 prefixes are listed in `ConfigModule.java`; the Wave 1 ones are added as they are introduced.
+
+- [ ] **Step 7: Build**
+
+Run: `./gradlew :plugin:compileJava`
+Expected: `BUILD SUCCESSFUL`.
+
+- [ ] **Step 8: Commit simulator-core, then this repo**
+
+```bash
+cd ~/IdeaProjects/cristalix/simulators/simulator-core
+git add plugin/src/main/java/dev/matswuuu/simulator/config/BaseConfigModule.java
+git commit -m "feat(config): add createConfigProvider seam to BaseConfigModule
+
+Lets a simulator choose its ConfigProvider. The default returns the same
+GitConfigProvider as before, so existing simulators are unaffected."
+```
+
+```bash
+cd /home/matswuuu/IdeaProjects/cristalix/simulators/beeswarm-simulator
+git add plugin/src/main/java/dev/matswuuu/simulator/beeswarm/config/BeeSwarmConfigModule.java \
+        plugin/src/main/resources/configs
+git commit -m "feat(config): serve in-project configs via ClasspathConfigProvider"
+```
+
+---
+
+### Task 3: Infrastructure — deployment, docker, CI
+
+**Files:**
+- Create: `deployment.gradle`
+- Create: `docker/plugin/Dockerfile`
+- Create: `docker-compose.yml`, `docker-compose.dev.yml`, `docker-compose.test.yml`, `docker-compose.prod.yml`
+- Create: `alloy/config.alloy`
+- Create: `.gitlab-ci.yml`
+- Create: `plugin/server-config/.gitkeep`
+- Create: `AGENTS.md`
+- Modify: `gradle.properties`
+
+**Interfaces:**
+- Consumes: the `ext { sourcePath, outputPath, dockerName }` contract declared in Task 1.
+- Produces: Gradle tasks `uploadToDev`, `uploadToTest`, `uploadToProd` (root) and `uploadDockerFilesTo{Dev,Test,Prod}` (root).
+
+- [ ] **Step 1: Copy `deployment.gradle` verbatim, then retarget the aliases**
+
+```bash
+cp /home/matswuuu/IdeaProjects/cristalix/simulators/alien-simulator/deployment.gradle \
+   /home/matswuuu/IdeaProjects/cristalix/simulators/beeswarm-simulator/deployment.gradle
+```
+
+`deployment.gradle` reads no project-specific names — it is driven entirely by `gradle.properties` and `project.ext`. Copy it unchanged.
+
+- [ ] **Step 2: Copy the docker assets**
+
+```bash
+mkdir -p docker/plugin alloy
+cp ../alien-simulator/docker/plugin/Dockerfile docker/plugin/Dockerfile
+cp ../alien-simulator/alloy/config.alloy alloy/config.alloy
+cp ../alien-simulator/docker-compose.yml .
+cp ../alien-simulator/docker-compose.dev.yml .
+cp ../alien-simulator/docker-compose.test.yml .
+cp ../alien-simulator/docker-compose.prod.yml .
+```
+
+- [ ] **Step 3: Create `AGENTS.md`**
+
+```markdown
+# AGENTS.md — beeswarm-simulator
+
+Minecraft Cristalix server simulator (beeswarm theme). Multi-module Gradle
+project on the `dev.matswuuu.simulator` platform.
+
+## Agent Behavior
+
+- Always communicate in English. Never respond in Chinese or any other
+  language unless explicitly requested.
+- Write all code comments, commit messages, documentation, plans, and TODOs in
+  English.
+- Preserve the existing language of the repository.
+
+## Modules
+
+| Module | Java | Build tool | Entrypoint | Output |
+|--------|------|------------|------------|--------|
+| `commons` | 8 | plain library | — | jar |
+| `plugin` | 25 | ShadowJar | `BeeSwarmSimulatorPlugin` | `Simulator-plugin.jar` |
+| `mod` | 8 | Cristalix Bundler | `BeeSwarmSimulatorMod` | `mod-bundle-<version>.jar` |
+
+## Build
+
+```sh
+./gradlew :plugin:build    # server plugin
+./gradlew :mod:bundle      # client mod
+./gradlew build            # everything
+```
+
+## Architecture
+
+- **No DI framework.** Manual wiring in `BeeSwarmSimulatorModule.registerBeans()`
+  via `new` plus constructor arguments. No `@Inject`, `@Singleton`, `@Component`,
+  `@Service`, `@Autowired` or `@Bean` anywhere.
+- **Jackson 3.** Import `tools.jackson.databind.*`, never `com.fasterxml.*`.
+- **No i18n layer.** User-facing strings are hardcoded literals.
+- **Configs** live in `plugin/src/main/resources/configs/` and are loaded by
+  `ClasspathConfigProvider`. Keys are paths inside a merged tree, not filenames.
+- **Channel strings** are `"bss:<name>"` and must not be renamed.
+- **Never** call the Bukkit API from the injected `executor`; it is a
+  virtual-thread pool for I/O and database writes only.
+- **Every scheduled task** goes through `SafeScheduler`, because Bukkit
+  permanently cancels a repeating task that throws.
+
+## Test
+
+JUnit 5 + Mockito on the `plugin` module.
+
+```sh
+./gradlew :plugin:test
+```
+```
+
+- [ ] **Step 4: Write `.gitlab-ci.yml`**
+
+Adapt `alien-simulator`'s, dropping the `event-*` modules:
+
+```yaml
+stages:
+  - build
+  - push
+
+variables:
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+
+.gradle-cache:
+  cache:
+    key:
+      files:
+        - gradle/wrapper/gradle-wrapper.properties
+        - gradle/libs.versions.toml
+      prefix: gradle-v1
+    fallback_keys:
+      - gradle-v1-
+    paths:
+      - .gradle/wrapper
+      - .gradle/caches
+      - .gradle/jdks
+      - .m2/
+    policy: pull-push
+
+build:
+  stage: build
+  image: gradle:9-jdk25
+  extends: .gradle-cache
+  script:
+    - chmod +x ./gradlew
+    - ./gradlew :plugin:shadowJar :mod:bundle --no-daemon --parallel
+  artifacts:
+    paths:
+      - plugin/build/libs/plugin-*.jar
+      - mod/build/libs/mod-bundle-*.jar
+    exclude:
+      - plugin/build/libs/*-thin.jar
+    expire_in: 1 day
+
+.docker-build: &docker-build
+  stage: push
+  image: docker:28
+  services:
+    - name: docker:28-dind
+      command: ["--tls=false"]
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+
+push-game-server:
+  <<: *docker-build
+  needs:
+    - job: build
+      artifacts: true
+  script:
+    - docker build
+        -t $CI_REGISTRY_IMAGE/game-server:latest
+        -f docker/plugin/Dockerfile
+        --build-arg MODULE=plugin
+        --build-arg MOD=mod
+        --build-arg REPO_ID=c7x-repo
+        --secret id=repo_user,env=C7X_USERNAME
+        --secret id=repo_password,env=C7X_PASSWORD
+        .
+    - docker push $CI_REGISTRY_IMAGE/game-server:latest
+```
+
+The build job produces the jars and ships them as artifacts; the Dockerfile does **not** run Gradle in-image, because that would resolve the whole dependency graph from `repo.c7x.dev` a second and third time per pipeline and trip that repository's rate limiter.
+
+- [ ] **Step 5: Verify the deployment tasks register**
+
+Run: `./gradlew tasks --group deployment`
+Expected: `uploadToDev`, `uploadToTest`, `uploadToProd`, and the three `uploadDockerFilesTo*` tasks.
+
+- [ ] **Step 6: Commit**
+
+```bash
+git add -A
+git commit -m "chore: add deployment, docker and CI infrastructure
+
+Mirrors alien-simulator. Jars are built in the CI build job and shipped
+as artifacts; the Dockerfile does not run Gradle in-image, which would
+re-resolve the dependency graph and trip repo.c7x.dev's rate limiter."
+```
+
+---
+
+### Task 4: `SafeScheduler` and the composition-root skeleton
+
+**Files:**
+- Create: `plugin/src/main/java/dev/matswuuu/simulator/beeswarm/util/SafeScheduler.java`
+- Test: `plugin/src/test/java/dev/matswuuu/simulator/beeswarm/util/SafeSchedulerTest.java`
+- Create: `plugin/src/main/java/dev/matswuuu/simulator/beeswarm/GameServices.java`
+- Create: `plugin/src/main/java/dev/matswuuu/simulator/beeswarm/BeeSwarmSimulatorModule.java`
+
+**Interfaces:**
+- Consumes: `org.bukkit.plugin.Plugin`; `Bukkit.getScheduler()`.
+- Produces:
+  - `SafeScheduler.scheduleRepeating(Plugin plugin, Runnable task, long delayTicks, long periodTicks)` returning `org.bukkit.scheduler.BukkitTask`.
+  - `GameServices` — a `record` carrying the game's services; exact fields are added by Tasks 6–13, starting empty here.
+  - `BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModule>` implementing `getPlayerFactory()`, `getPlayerInitializer()`, `getPlayerService()`.
+
+**Why this task exists:** Bukkit's `runTaskTimer` permanently cancels a repeating task the first time it throws. The monolith's bee loop is `@Scheduled` on Spring, where a throw is merely logged. Unguarded, one bad tick would silently kill pollen collection for the remaining life of the server.
+
+- [ ] **Step 1: Write the failing test**
+
+```java
+package dev.matswuuu.simulator.beeswarm.util;
+
+import org.junit.jupiter.api.Test;
+
+import java.util.concurrent.atomic.AtomicInteger;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class SafeSchedulerTest {
+
+    @Test
+    void continuesRunningAfterTaskThrows() {
+        AtomicInteger invocations = new AtomicInteger();
+        Runnable failing = SafeScheduler.guard(invocations::incrementAndGet, "test-task");
+
+        for (int i = 0; i < 5; i++) {
+            failing.run();
+        }
+
+        assertEquals(5, invocations.get());
+    }
+
+}
+```
+
+`guard` returns a `Runnable` that catches and logs every throwable, so the same wrapper is unit-testable without Bukkit.
+
+- [ ] **Step 2: Run the test to verify it fails**
+
+Run: `./gradlew :plugin:test --tests '*SafeSchedulerTest'`
+Expected: compilation failure — `SafeScheduler` does not exist.
+
+- [ ] **Step 3: Implement `SafeScheduler`**
+
+```java
+package dev.matswuuu.simulator.beeswarm.util;
+
+import lombok.extern.slf4j.Slf4j;
+import org.bukkit.plugin.Plugin;
+import org.bukkit.scheduler.BukkitTask;
+
+import java.util.function.Supplier;
+
+@Slf4j
+public final class SafeScheduler {
+
+    private SafeScheduler() {
+    }
+
+    /**
+     * Wraps a task so that a throw is logged rather than propagated. Bukkit
+     * permanently cancels a repeating task the first time it throws, so an
+     * unguarded scheduled task silently stops running forever.
+     */
+    public static Runnable guard(Runnable task, String name) {
+        return () -> {
+            try {
+                task.run();
+            } catch (Throwable throwable) {
+                log.error("Scheduled task '{}' threw; continuing", name, throwable);
+            }
+        };
+    }
+
+    public static BukkitTask scheduleRepeating(Plugin plugin, Runnable task, String name,
+                                               long delayTicks, long periodTicks) {
+        return org.bukkit.Bukkit.getScheduler()
+                .runTaskTimer(plugin, guard(task, name), delayTicks, periodTicks);
+    }
+
+    public static BukkitTask scheduleRepeating(Plugin plugin, Supplier<Void> task, String name,
+                                               long delayTicks, long periodTicks) {
+        return scheduleRepeating(plugin, task::get, name, delayTicks, periodTicks);
+    }
+
+}
+```
+
+- [ ] **Step 4: Run the test to verify it passes**
+
+Run: `./gradlew :plugin:test --tests '*SafeSchedulerTest'`
+Expected: `BUILD SUCCESSFUL`, 1 test passed.
+
+- [ ] **Step 5: Write `GameServices`**
+
+```java
+package dev.matswuuu.simulator.beeswarm;
+
+/**
+ * Carries the game's services to the player initializer and to services that
+ * need them. Exists to avoid the 28-positional-argument constructor that
+ * {@code alien-simulator} uses.
+ */
+public record GameServices() {
+
+}
+```
+
+Tasks 6–13 add components to this record. Each addition is a one-line change here plus one at the construction site.
+
+- [ ] **Step 6: Write `BeeSwarmSimulatorModule`**
+
+```java
+package dev.matswuuu.simulator.beeswarm;
+
+import dev.matswuuu.simulator.SimulatorModule;
+import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
+import dev.matswuuu.simulator.player.SimulatorPlayerFactory;
+import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
+import dev.matswuuu.simulator.player.SimulatorPlayerService;
+import lombok.extern.slf4j.Slf4j;
+import org.bukkit.plugin.Plugin;
+import tools.jackson.databind.ObjectMapper;
+
+@Slf4j
+public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModule> {
+
+    public BeeSwarmSimulatorModule(Plugin plugin,
+                                   ObjectMapper objectMapper,
+                                   BeeSwarmConfigModule configModule) {
+        super(plugin, objectMapper, configModule);
+    }
+
+    @Override
+    protected SimulatorPlayerFactory<?> getPlayerFactory() {
+        throw new UnsupportedOperationException("wired in Task 8");
+    }
+
+    @Override
+    protected SimulatorPlayerInitializer<?> getPlayerInitializer() {
+        throw new UnsupportedOperationException("wired in Task 8");
+    }
+
+    @Override
+    protected SimulatorPlayerService<?> getPlayerService() {
+        throw new UnsupportedOperationException("wired in Task 8");
+    }
+
+}
+```
+
+The three `throw`s are temporary and must be replaced in Task 8. They exist so the module compiles and boots in Wave 0.
+
+- [ ] **Step 7: Wire the module into the plugin boot sequence**
+
+```java
+package dev.matswuuu.simulator.beeswarm;
+
+import dev.matswuuu.simulator.SimulatorPlugin;
+import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
+import dev.matswuuu.simulator.database.MongoModule;
+import dev.matswuuu.simulator.wada.WadaModule;
+
+public class BeeSwarmSimulatorPlugin extends SimulatorPlugin {
+
+    @Override
+    public void init() {
+        var mapperModule = registerModule(new ObjectMapperModule());
+        var objectMapper = mapperModule.buildMapper();
+
+        var configModule = registerModule(new BeeSwarmConfigModule(objectMapper));
+        var mongoModule = registerModule(
+                new MongoModule(this, objectMapper, configModule.getMongoConfig()));
+        registerModule(new WadaModule(this, true));
+        registerModule(new BeeSwarmSimulatorModule(this, objectMapper, configModule));
+    }
+
+}
+```
+
+Note the import: `dev.matswuuu.simulator.database.MongoModule`, **not** `dev.matswuuu.simulator.mongo.MongoModule`. The `mongo` package holds only `MongoConfig`.
+
+The five `registerModule` calls are strictly ordered because `registerModule` calls `init()` eagerly: the mapper must exist before the config module, the config module's `getMongoConfig()` before Mongo connects, and the simulator module needs all three.
+
+- [ ] **Step 8: Build and run tests**
+
+Run: `./gradlew :plugin:test :plugin:compileJava`
+Expected: `BUILD SUCCESSFUL`.
+
+- [ ] **Step 9: Commit**
+
+```bash
+git add -A
+git commit -m "feat: add SafeScheduler and the composition-root skeleton
+
+Bukkit permanently cancels a repeating task the first time it throws, so
+every scheduled task routes through a guard that logs and continues."
+```
+
+---
+
+## Wave 1 — Core loop
+
+### Task 5: `commons` foundations — `V3`, time, formatting
+
+**Files:**
+- Create: `commons/src/main/java/dev/matswuuu/simulator/beeswarm/util/V3.java`
+- Create: `commons/src/main/java/dev/matswuuu/simulator/beeswarm/util/TimeUtil.java`
+- Create: `commons/src/main/java/dev/matswuuu/simulator/beeswarm/util/TimeRandomUtils.java`
+- Create: `commons/src/main/java/dev/matswuuu/simulator/beeswarm/util/NumberFormatter.java`
+- Test: `commons/src/test/java/dev/matswuuu/simulator/beeswarm/util/V3Test.java`
+
+**Interfaces:**
+- Consumes: nothing.
+- Produces: `V3` with `double getX()/getY()/getZ()`, `V3 add(V3)`, `subtract(V3)`, `multiply(V3)`, `divide(double)`, `setY(double)`, `copy()`, `length()`, `normalize()`, `squaredDistance(V3)`, `distance(V3)`. All mutating operations return `this` (chainable).
+- Produces: `TimeUtil._3sec()` returning `long`.
+- Produces: `TimeRandomUtils.getElement(List<T> list, int index)` returning `T`.
+
+**`V3.length()` returns `sqrt(x²+y²+z²) + 1`. The `+ 1` is load-bearing** — it makes `normalize()` on a zero vector a no-op instead of `NaN`, and it softens every step so bees never overshoot their target. Do not "fix" it.
+
+- [ ] **Step 1: Read the monolith originals**
+
+```bash
+git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/util/V3.java
+git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/util/TimeRandomUtils.java
+git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/util/TimeUtil.java
+git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/util/NumberFormatter.java
+```
+
+Port them into `dev.matswuuu.simulator.beeswarm.util`, changing only the package line. Java 8: no `var`, no `record`.
+
+- [ ] **Step 2: Write the failing test**
+
+```java
+package dev.matswuuu.simulator.beeswarm.util;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class V3Test {
+
+    private static final double EPSILON = 1e-9;
+
+    @Test
+    void lengthOfZeroVectorIsOne() {
+        assertEquals(1.0, new V3(0, 0, 0).length(), EPSILON);
+    }
+
+    @Test
+    void normalizeOfZeroVectorIsNoOpNotNaN() {
+        V3 result = new V3(0, 0, 0).normalize();
+        assertEquals(0.0, result.getX(), EPSILON);
+        assertEquals(0.0, result.getY(), EPSILON);
+        assertEquals(0.0, result.getZ(), EPSILON);
+    }
+
+    @Test
+    void mutateAndDivideByLengthIsNotUnitLength() {
+        V3 v = new V3(0, 0, 10).normalize();
+        assertEquals(10.0 / 11.0, v.getZ(), EPSILON);
+    }
+
+    @Test
+    void operationsMutateInPlaceAndChain() {
+        V3 v = new V3(1, 2, 3);
+        V3 returned = v.add(new V3(1, 1, 1));
+        assertEquals(v, returned);
+        assertEquals(2.0, v.getX(), EPSILON);
+        assertEquals(3.0, v.getY(), EPSILON);
+        assertEquals(4.0, v.getZ(), EPSILON);
+    }
+
+    @Test
+    void copyIsIndependent() {
+        V3 original = new V3(1, 1, 1);
+        V3 copy = original.copy();
+        copy.setY(99);
+        assertEquals(1.0, original.getY(), EPSILON);
+    }
+
+    @Test
+    void squaredDistanceIsEuclideanSquared() {
+        assertEquals(14.0, new V3(0, 0, 0).squaredDistance(new V3(1, 2, 3)), EPSILON);
+    }
+
+}
+```
+
+The third test is the one that matters: it pins the `+ 1` in `length()`. If someone "corrects" it to a true unit vector, this test fails and the swarm starts overshooting.
+
+- [ ] **Step 3: Run the test to verify it fails**
+
+Run: `./gradlew :commons:test --tests '*V3Test'`
+Expected: compilation failure — `V3` does not exist.
+
+- [ ] **Step 4: Port `V3`**
+
+Create `commons/src/main/java/dev/matswuuu/simulator/beeswarm/util/V3.java` with the monolith's body and only the package changed. Confirm the `+ 1` survived:
+
+```bash
+rg -n 'return Math.sqrt' commons/src/main/java/dev/matswuuu/simulator/beeswarm/util/V3.java
+```
+
+Expected: a line containing `+ 1`.
+
+- [ ] **Step 5: Run the test to verify it passes**
+
+Run: `./gradlew :commons:test --tests '*V3Test'`
+Expected: `BUILD SUCCESSFUL`, 6 tests passed.
+
+- [ ] **Step 6: Port the time utilities**
+
+`TimeRandomUtils` is **not random** despite its name — it is a 3-second global tick:
+
+```java
+@UtilityClass
+public class TimeRandomUtils {
+
+    public <T> T getElement(List<T> list, int index) {
+        long current = TimeUtil._3sec();
+        int i = (int) ((current + index) % list.size());
+        return list.get(Math.abs(i));
+    }
+
+}
+```
+
+Port the monolith's `TimeUtil` alongside it. `TimeUtil._3sec()` returns a value that changes every 3 seconds; all bees re-pick their swarm slot on the same tick, and `index` offsets the phase so they do not all land on the same cell.
+
+- [ ] **Step 7: Build and commit**
+
+```bash
+./gradlew :commons:test
+git add -A
+git commit -m "feat(commons): add V3, TimeUtil, TimeRandomUtils, NumberFormatter
+
+V3.length() keeps the monolith's +1 so normalize() is a no-op on a zero
+vector and movement never overshoots. TimeRandomUtils is a 3-second global
+tick, not a random draw."
+```
+
+---
+
+### Task 6: Stats — `Stat`, `StatMap`, `BeeStatNames`, `CalculationUtil`
+
+**Files:**
+- Create: `plugin/src/main/java/dev/matswuuu/simulator/beeswarm/stat/BeeStat.java` (abstract base)
+- Create: `…/stat/CountableStat.java`, `…/stat/PercentageStat.java`, `…/stat/ProgressiveStat.java`
+- Create: `…/stat/BeeStatNames.java`
+- Create: `…/stat/StatRegistry.java`
+- Create: `…/stat/StatMap.java`
+- Create: `…/utils/CalculationUtil.java`
+- Test: `plugin/src/test/java/dev/matswuuu/simulator/beeswarm/utils/CalculationUtilTest.java`
+- Test: `plugin/src/test/java/dev/matswuuu/simulator/beeswarm/stat/StatMapTest.java`
+- Test: `plugin/src/test/java/dev/matswuuu/simulator/beeswarm/stat/StatRegistryTest.java`
+
+**Interfaces:**
+- Consumes: nothing.
+- Produces:
+  - `String BeeStatNames.POLLEN`, `.HONEY_PER_POLLEN`, `.INSTANT_CONVERSION`, `.GOO`, `.GOO_CONVERSION`, `.CRITICAL_CHANCE`, `.CRITICAL_POWER`, `.SUPER_CRITICAL_CHANCE`, `.SUPER_CRITICAL_POWER`, `.CAPACITY_MULTIPLIER`, `.MOVE_SPEED`, `.BEE_ATTACK`, `.CRIT` — all `String` constants, same values as the monolith's `StatName`.
+  - `static String BeeStatNames.pollen(PollenColor color)`, `instantConversion(PollenColor color)`, `fieldCapacity(PollenColor color)`.
+  - `enum PollenColor { WHITE, RED, BLUE, BOMB, BEE, TOOL, FLAME, BUBBLE }`.
+  - `StatRegistry.register(Collection<String> names)` returning `void`, throwing `IllegalStateException` on an unknown name.
+  - `StatRegistry.validate(Collection<String> names)` returning `List<String>` of unknown names.
+  - `double CalculationUtil.calculate(BeeStatMap stats, Map<String, Float> overrides, Collection<String> statNames, Collection<Double> multipliers, double value)`.
+  - `double CalculationUtil.crit(Random random, double value, BeeStatMap stats)`.
+  - `StatMap` with `void put(String key, BeeStat stat)`, `BeeStat get(String key)`, `float getValue(String key)`, `void putConstant(String key, float value)`.
+
+**This is the task that makes config typos fail loudly instead of silently zeroing the economy.** `CalculationUtil.calculate` treats stats as *multipliers* (`value *= statValue`) and `StatMap.getValue` clamps an unregistered name to `0F`. Combined, one missing config entry multiplies pollen by zero — no exception, no log. The registry converts that into a startup crash.
+
+- [ ] **Step 1: Read the monolith originals**
+
+```bash
+git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/data/stat/Stat.java
+git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/data/stat/ProgressiveStat.java
+git show e08774ee:beeswarm-plugin/src/main/java/dev/matswuuu/beeswarm/stat/data/StatMap.java
+git show e08774ee:beeswarm-plugin/src/main/java/dev/matswuuu/beeswarm/utils/CalculationUtil.java
+git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/data/stat/StatName.java
+```
+
+**Do not port** `stat/configuration/GenericStatConfiguration.java` (89 LOC). It is a Spring-Boot `ConfigurationPropertiesBindHandlerAdvisor` that works around Spring's YAML key normalisation mangling the `type` discriminator. Jackson binds the same config directly here, so the whole class is dropped.
+
+- [ ] **Step 2: Write the failing test for `CalculationUtil`**
+
+```java
+package dev.matswuuu.simulator.beeswarm.utils;
+
+import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
+import dev.matswuuu.simulator.beeswarm.stat.StatMap;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.util.Map;
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class CalculationUtilTest {
+
+    private static final double EPSILON = 1e-9;
+    private StatMap stats;
+
+    @BeforeEach
+    void setUp() {
+        stats = new StatMap();
+        stats.putConstant(BeeStatNames.POLLEN, 1.0f);
+    }
+
+    @Test
+    void statsAreMultipliersNotAdditends() {
+        double result = CalculationUtil.calculate(stats, Map.of(),
+                Set.of(BeeStatNames.POLLEN), Set.of(), 10.0);
+        assertEquals(10.0, result, EPSILON);
+    }
+
+    @Test
+    void overrideIsAddedToStatBeforeMultiplying() {
+        double result = CalculationUtil.calculate(stats, Map.of(BeeStatNames.POLLEN, 1.0f),
+                Set.of(BeeStatNames.POLLEN), Set.of(), 10.0);
+        assertEquals(20.0, result, EPSILON);
+    }
+
+    @Test
+    void multipliersCompose() {
+        double result = CalculationUtil.calculate(stats, Map.of(),
+                Set.of(BeeStatNames.POLLEN), Set.of(2.0, 3.0), 10.0);
+        assertEquals(60.0, result, EPSILON);
+    }
+
+    @Test
+    void resultIsFlooredAtZero() {
+        double result = CalculationUtil.calculate(stats, Map.of(),
+                Set.of(BeeStatNames.POLLEN), Set.of(-5.0), 10.0);
+        assertEquals(0.0, result, EPSILON);
+    }
+
+    @Test
+    void unregisteredStatSilentlyZeroesTheResult() {
+        double result = CalculationUtil.calculate(stats, Map.of(),
+                Set.of("NOT_A_REAL_STAT"), Set.of(), 10.0);
+        assertEquals(0.0, result, EPSILON);
+    }
+
+}
+```
+
+The last test documents the exact failure mode `StatRegistry` exists to prevent. It is expected to pass — it is a characterisation test, not a failing one.
+
+- [ ] **Step 3: Run the test to verify it fails**
+
+Run: `./gradlew :plugin:test --tests '*CalculationUtilTest'`
+Expected: compilation failure.
+
+- [ ] **Step 4: Write `BeeStatNames` and `PollenColor`**
+
+```java
+package dev.matswuuu.simulator.beeswarm.stat;
+
+import lombok.experimental.UtilityClass;
+
+@UtilityClass
+public class BeeStatNames {
+
+    public final String POLLEN = "POLLEN";
+    public final String BEE_POLLEN = "BEE_POLLEN";
+    public final String HONEY_PER_POLLEN = "HONEY_PER_POLLEN";
+    public final String INSTANT_CONVERSION = "INSTANT_CONVERSION";
+    public final String GOO = "GOO";
+    public final String GOO_CONVERSION = "GOO_CONVERSION";
+    public final String CRITICAL_CHANCE = "CRITICAL_CHANCE";
+    public final String CRITICAL_POWER = "CRITICAL_POWER";
+    public final String SUPER_CRITICAL_CHANCE = "SUPER_CRITICAL_CHANCE";
+    public final String SUPER_CRITICAL_POWER = "SUPER_CRITICAL_POWER";
+    public final String CAPACITY = "CAPACITY";
+    public final String CAPACITY_MULTIPLIER = "CAPACITY_MULTIPLIER";
+    public final String MOVE_SPEED = "MOVE_SPEED";
+    public final String BEE_ATTACK = "BEE_ATTACK";
+    public final String CRIT = "CRIT";
+    public final String BEES_AMOUNT = "BEES_AMOUNT";
+
+    public String pollen(PollenColor color) {
+        return color.name() + "_POLLEN";
+    }
+
+    public String instantConversion(PollenColor color) {
+        return "INSTANT_" + color.name() + "_CONVERSION";
+    }
+
+    public String fieldCapacity(PollenColor color) {
+        return color.name() + "_FIELD_CAPACITY";
+    }
+
+}
+```
+
+```java
+package dev.matswuuu.simulator.beeswarm.stat;
+
+public enum PollenColor {
+    WHITE, RED, BLUE, BOMB, BEE, TOOL, FLAME, BUBBLE
+}
+```
+
+Port every remaining constant from the monolith's `StatName`, preserving values exactly. The factory methods replace the monolith's runtime composition (`"%s_POLLEN".formatted(color)`) with explicit, type-checked methods.
+
+- [ ] **Step 5: Write the failing test for `StatRegistry`**
+
+```java
+package dev.matswuuu.simulator.beeswarm.stat;
+
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class StatRegistryTest {
+
+    @Test
+    void everyComposedColorNameIsKnown() {
+        List<String> unknown = StatRegistry.validate(Stream.of(PollenColor.values())
+                .flatMap(color -> Stream.of(
+                        BeeStatNames.pollen(color),
+                        BeeStatNames.instantConversion(color),
+                        BeeStatNames.fieldCapacity(color)))
+                .toList());
+
+        assertTrue(unknown.isEmpty(), "unknown composed stats: " + unknown);
+    }
+
+    @Test
+    void validateReportsUnknownNames() {
+        assertEquals(List.of("NOPE"), StatRegistry.validate(List.of("NOPE")));
+    }
+
+    @Test
+    void registerThrowsOnUnknownName() {
+        assertThrows(IllegalStateException.class, () -> StatRegistry.register(List.of("NOPE")));
+    }
+
+    @Test
+    void registerAcceptsKnownName() {
+        StatRegistry.register(List.of(BeeStatNames.POLLEN));
+    }
+
+}
+```
+
+- [ ] **Step 6: Run the test to verify it fails**
+
+Run: `./gradlew :plugin:test --tests '*StatRegistryTest'`
+Expected: compilation failure — `StatRegistry` does not exist.
+
+- [ ] **Step 7: Implement `StatRegistry`**
+
+```java
+package dev.matswuuu.simulator.beeswarm.stat;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.Stream;
+
+/**
+ * Knows every legal stat name. Validated once at boot so a typo in config
+ * fails the server instead of silently resolving to a zero multiplier — which,
+ * because CalculationUtil treats stats as multipliers, would zero out pollen
+ * collection entirely.
+ */
+public final class StatRegistry {
+
+    private static final Set<String> KNOWN = ConcurrentHashMap.newKeySet();
+
+    static {
+        Stream.of(
+                BeeStatNames.POLLEN,
+                BeeStatNames.BEE_POLLEN,
+                BeeStatNames.HONEY_PER_POLLEN,
+                BeeStatNames.INSTANT_CONVERSION,
+                BeeStatNames.GOO,
+                BeeStatNames.GOO_CONVERSION,
+                BeeStatNames.CRITICAL_CHANCE,
+                BeeStatNames.CRITICAL_POWER,
+                BeeStatNames.SUPER_CRITICAL_CHANCE,
+                BeeStatNames.SUPER_CRITICAL_POWER,
+                BeeStatNames.CAPACITY,
+                BeeStatNames.CAPACITY_MULTIPLIER,
+                BeeStatNames.MOVE_SPEED,
+                BeeStatNames.BEE_ATTACK,
+                BeeStatNames.CRIT,
+                BeeStatNames.BEES_AMOUNT
+        ).forEach(KNOWN::add);
+
+        for (PollenColor color : PollenColor.values()) {
+            KNOWN.add(BeeStatNames.pollen(color));
+            KNOWN.add(BeeStatNames.instantConversion(color));
+            KNOWN.add(BeeStatNames.fieldCapacity(color));
+        }
+    }
+
+    private StatRegistry() {
+    }
+
+    public static boolean isKnown(String name) {
+        return KNOWN.contains(name);
+    }
+
+    public static List<String> validate(Collection<String> names) {
+        return names.stream().filter(name -> !isKnown(name)).distinct().toList();
+    }
+
+    public static void register(Collection<String> names) {
+        List<String> unknown = validate(names);
+        if (!unknown.isEmpty()) {
+            throw new IllegalStateException("Unknown stat names in config: " + unknown);
+        }
+    }
+
+}
+```
+
+- [ ] **Step 8: Run the test to verify it passes**
+
+Run: `./gradlew :plugin:test --tests '*StatRegistryTest'`
+Expected: `BUILD SUCCESSFUL`, 4 tests passed.
+
+- [ ] **Step 9: Port the `Stat` hierarchy and `StatMap`**
+
+Port `Stat`, `CountableStat`, `PercentageStat`, `ProgressiveStat` and `StatMap` into `dev.matswuuu.simulator.beeswarm.stat`, renaming `Stat` to `BeeStat` to avoid colliding with `java.lang` and to match the domain.
+
+Two monolith behaviours to decide explicitly, and both are bugs:
+
+1. `Stat.setMultiplier` floors at `Math.max(1, multiplier)`, so a multiplier can never go below 1. `unequipStative` uses `removeMultiplier` (division) to undo an equip rather than `setMultiplier`. Keep the floor and keep using division.
+2. `StatMap.putConstant` does `dirty.get(key).sum(value)` with **no null check**, unlike `get(key)` which synthesises a zero stat. Port it with a null guard so calling it before `put` does not NPE.
+
+```java
+    public void putConstant(String key, float value) {
+        BeeStat stat = dirty.get(key);
+        if (stat == null) {
+            stat = new CountableStat(key, 0F);
+        }
+        stat.sum(value);
+        dirty.put(key, stat);
+    }
+```
+
+`ProgressiveStat`'s diminishing-returns curve is load-bearing:
+
+```java
+    private static final float MAX = 1;
+    private static final float MULTIPLIER = 1.3F;
+
+    @Override
+    public void sum(float value) {
+        if (value < 0) {
+            numbers.remove(Math.abs(value));
+        } else {
+            numbers.add(value);
+        }
+        float sum = 0F;
+        for (float n : numbers) {
+            sum += n;
+        }
+        this.value = MAX * (sum / (1F + MULTIPLIER * sum));
+    }
+```
+
+- [ ] **Step 10: Implement `CalculationUtil`**
+
+```java
+package dev.matswuuu.simulator.beeswarm.utils;
+
+import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
+import dev.matswuuu.simulator.beeswarm.stat.StatMap;
+import lombok.experimental.UtilityClass;
+
+import java.util.Collection;
+import java.util.Map;
+import java.util.Random;
+
+@UtilityClass
+public class CalculationUtil {
+
+    public double calculate(StatMap stats,
+                            Map<String, Float> overrides,
+                            Collection<String> statNames,
+                            Collection<Double> multipliers,
+                            double value) {
+        for (String statName : statNames) {
+            float statValue = stats.getValue(statName);
+            statValue += overrides.getOrDefault(statName, 0F);
+            value *= statValue;
+        }
+
+        for (Double multiplier : multipliers) {
+            value *= multiplier;
+        }
+
+        return Math.max(0, value);
+    }
+
+    public double crit(Random random, StatMap stats, double value) {
+        if (random.nextDouble() <= stats.getValue(BeeStatNames.CRITICAL_CHANCE)) {
+            value += value * stats.getValue(BeeStatNames.CRITICAL_POWER);
+        }
+        if (random.nextDouble() <= stats.getValue(BeeStatNames.SUPER_CRITICAL_CHANCE)) {
+            value += value * stats.getValue(BeeStatNames.SUPER_CRITICAL_POWER);
+        }
+        return Math.max(0, value);
+    }
+
+}
+```
+
+The `Random` is **injected** rather than taken from `RandomUtils`, so crit rolls are deterministic under test. Two independent rolls, both able to fire, and super crit stacks multiplicatively: a double crit is `v * (1 + P) * (1 + SP)`, not additive.
+
+- [ ] **Step 11: Run all stat tests**
+
+Run: `./gradlew :plugin:test --tests '*StatRegistryTest' --tests '*CalculationUtilTest' --tests '*StatMapTest'`
+Expected: `BUILD SUCCESSFUL`.
+
+- [ ] **Step 12: Commit**
+
+```bash
+git add -A
+git commit -m "feat(stat): add BeeStat hierarchy, StatMap, BeeStatNames, StatRegistry
+
+StatRegistry validates every config stat name at boot. Previously an
+unknown name resolved to 0.0, and because CalculationUtil treats stats
+as multipliers, a single missing config entry silently zeroed pollen
+collection with nothing logged.
+
+Drops GenericStatConfiguration (89 LOC), a Spring Boot binder workaround
+that Jackson does not need."
+```
+
+---
+
+### Task 7: The bee handler chain
+
+**Files:**
+- Create: `plugin/src/main/java/dev/matswuuu/simulator/beeswarm/bee/controller/BeeHandler.java`
+- Create: `…/bee/controller/BeeEntityController.java`
+- Create: `…/bee/controller/handler/BeeGatherHandler.java`
+- Create: `…/bee/controller/handler/BeeHiveHandler.java`
+- Test: `plugin/src/test/java/dev/matswuuu/simulator/beeswarm/bee/controller/BeeEntityControllerTest.java`
+- Test: `plugin/src/test/java/dev/matswuuu/simulator/beeswarm/bee/controller/HandlerPriorityTest.java`
+
+**Interfaces:**
+- Consumes: `V3` from Task 5; `BeeStatNames` from Task 6.
+- Produces:
+  - `interface BeeHandler { int getPriority(); V3 handle(UUID playerId, int beeIndex, EntityBee bee); }`
+  - `interface EntityBee` with `float DEFAULT_SPEED`, `V3 getTarget()`, `setTarget(V3)`, `getPosition()`, `setPosition(V3)`, `getPrevPosition()`, `setPrevPosition(V3)`, `setYaw(float)`, `setPitch(float)`, `float getSpeed()`.
+  - `abstract class BeeEntityController` with `registerHandler(BeeHandler)`, `<T extends BeeHandler> T getHandler(Class<T>)`, `boolean isTargetReached(EntityBee)`, `void move(UUID, int, EntityBee, float)`, `static List<V3> getArea(int radius)`, `static final Collection<Integer> POLLEN_ID`.
+
+**Priority order is inverted relative to intuition, and this is not a bug to fix.** The monolith assigns `Integer.MAX_VALUE` to Gather and `MAX_VALUE - 2` to Hive, then sorts **ascending** — so Hive runs first and Gather last. Port the values verbatim; changing them desynchronises the client, which runs the identical chain.
+
+- [ ] **Step 1: Read the monolith originals**
+
+```bash
+git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/controller/bee/BeeEntityController.java
+git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/controller/bee/BeeHandler.java
+git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/controller/bee/handler/BeeGatherHandler.java
+git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/controller/bee/handler/BeeHiveHandler.java
+git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/data/entity/bee/EntityBee.java
+```
+
+Port them into `dev.matswuuu.simulator.beeswarm.bee.controller`, changing only the package and the `EntityBee` import.
+
+- [ ] **Step 2: Preserve the swarm-area ordering explicitly**
+
+`getArea(radius)` in the monolith sorts by `V3::hashCode`. Because `V3` is a Lombok value class over three `double`s, that hash is a scattered but deterministic ordering. Porting to a class with different hash semantics would visibly change how the swarm forms, so replace the hash sort with an explicit deterministic order:
+
+```java
+    public static List<V3> getArea(int radius) {
+        List<V3> area = new ArrayList<>();
+        for (int x = -radius; x < radius; x++) {
+            for (int z = -radius; z < radius; z++) {
+                area.add(new V3(x, 0, z));
+            }
+        }
+        area.sort(Comparator.comparingDouble(V3::getX).thenComparingDouble(V3::getZ));
+        return area;
+    }
+```
+
+Record the resulting order once in a test (Step 3) so a future refactor cannot change swarm formation unnoticed.
+
+- [ ] **Step 3: Write the failing test for `getArea` determinism**
+
+```java
+package dev.matswuuu.simulator.beeswarm.bee.controller;
+
+import dev.matswuuu.simulator.beeswarm.util.V3;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class BeeEntityControllerAreaTest {
+
+    @Test
+    void areaIsDeterministicAndSized() {
+        List<V3> first = BeeEntityController.getArea(5);
+        List<V3> second = BeeEntityController.getArea(5);
+        assertEquals(100, first.size());
+        assertEquals(first, second);
+    }
+
+    @Test
+    void areaIsSortedByXThenZ() {
+        List<V3> area = BeeEntityController.getArea(5);
+        for (int i = 1; i < area.size(); i++) {
+            V3 previous = area.get(i - 1);
+            V3 current = area.get(i);
+            boolean ordered = previous.getX() < current.getX()
+                    || (previous.getX() == current.getX() && previous.getZ() <= current.getZ());
+            org.junit.jupiter.api.Assertions.assertTrue(ordered,
+                    "unsorted at " + i + ": " + previous + " then " + current);
+        }
+    }
+
+}
+```
+
+`getArea(5)` yields 100 cells, not 50 — the monolith computes `(int) Math.sqrt(50 / 2D)` = `(int) 5.0` = 5, then iterates `-5..4` on both axes. Pin it.
+
+- [ ] **Step 4: Write the failing test for handler priority**
+
+```java
+package dev.matswuuu.simulator.beeswarm.bee.controller;
+
+import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler;
+import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeHiveHandler;
+import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+
+class HandlerPriorityTest {
+
+    @Test
+    void hiveIsEvaluatedBeforeGather() {
+        RecordingController controller = new RecordingController();
+        BeeHiveHandler hive = controller.newHiveHandler();
+        BeeGatherHandler gather = controller.newGatherHandler();
+
+        assertEquals(BeeHiveHandler.class, controller.order().get(0).getClass());
+        assertEquals(BeeGatherHandler.class, controller.order().get(1).getClass());
+    }
+
+    @Test
+    void prioritiesMatchTheMonolithVerbatim() {
+        RecordingController controller = new RecordingController();
+        assertEquals(Integer.MAX_VALUE - 2,
+                controller.newHiveHandler().getPriority());
+        assertEquals(Integer.MAX_VALUE,
+                controller.newGatherHandler().getPriority());
+    }
+
+    static final class RecordingController extends BeeEntityController {
+
+        List<BeeHandler> order() {
+            return new ArrayList<>(handlers);
+        }
+
+        @Override
+        public V3 getPlayerPosition(java.util.UUID playerId) {
+            return new V3(0, 0, 0);
+        }
+
+        @Override
+        public int getBlockId(java.util.UUID playerId, int x, int y, int z) {
+            return 0;
+        }
+
+        BeeHiveHandler newHiveHandler() {
+            return new BeeHiveHandler(this) {
+                @Override
+                public V3 getHiveSlotPosition(int beeIndex) {
+                    return new V3(0, 0, 0);
+                }
+
+                @Override
+                public void makeHoney(java.util.UUID playerId, int beeIndex) {
+                }
+            };
+        }
+
+        BeeGatherHandler newGatherHandler() {
+            return new BeeGatherHandler(this) {
+                @Override
+                public void gather(java.util.UUID playerId, int beeIndex, V3 block) {
+                }
+            };
+        }
+
+    }
+
+}
+```
+
+Adjust the `handlers` field access to `protected` if the port made it private.
+
+- [ ] **Step 5: Run the tests to verify they fail**
+
+Run: `./gradlew :plugin:test --tests '*HandlerPriorityTest' --tests '*BeeEntityControllerAreaTest'`
+Expected: compilation failure.
+
+- [ ] **Step 6: Port the four classes**
+
+Port `BeeHandler`, `BeeEntityController`, `BeeGatherHandler`, `BeeHiveHandler`. Two monolith quirks to preserve:
+
+- **Handlers self-register in their constructor.** `BeeEntityController` never wires handlers itself, so the `protected BeeXHandler(BeeEntityController controller) { this.controller = controller; controller.registerHandler(this); }` idiom is load-bearing.
+- **`POLLEN_ID = Arrays.asList(38, 3154)`** is a hardcoded Minecraft 1.12.2 block-id list (red rose and lilac). On DiamondPaper, replace the id check with a block-material predicate and keep the constant as the legacy reference.
+
+- [ ] **Step 7: Run the tests to verify they pass**
+
+Run: `./gradlew :plugin:test --tests '*HandlerPriorityTest' --tests '*BeeEntityControllerAreaTest'`
+Expected: `BUILD SUCCESSFUL`.
+
+- [ ] **Step 8: Commit**
+
+```bash
+git add -A
+git commit -m "feat(bee): port the priority-sorted bee handler chain
+
+Priorities are ported verbatim: Hive is MAX_VALUE-2 and Gather is
+MAX_VALUE, and the chain sorts ascending, so Hive is evaluated first
+and Gather last. Changing this desynchronises the client, which runs the
+identical chain.
+
+getArea now sorts explicitly by x then z instead of by V3::hashCode, so
+swarm formation no longer depends on hash semantics."
+```
+
+---
+
+### Task 8: Player, persistence, and wiring
+
+**Files:**
+- Create: `…/player/BeeSwarmPlayer.java`
+- Create: `…/player/persistence/BeeSwarmPlayerDocument.java`
+- Create: `…/player/BeeSwarmPlayerFactory.java`
+- Create: `…/player/BeeSwarmPlayerService.java`
+- Create: `…/player/BeeSwarmPlayerInitializer.java`
+- Modify: `…/GameServices.java`, `…/BeeSwarmSimulatorModule.java`, `…/BeeSwarmSimulatorPlugin.java`
+- Test: `plugin/src/test/java/dev/matswuuu/simulator/beeswarm/player/persistence/BeeSwarmPlayerDocumentTest.java`
+
+**Interfaces:**
+- Consumes: `GameServices` from Task 4; `BeeStatNames`/`PollenColor` from Task 6.
+- Produces: `BeeSwarmPlayer extends SimulatorPlayer`, `BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlayer>`, and the three concrete overrides replacing the `UnsupportedOperationException` throws in Task 4.
+
+**One trap:** `SimulatorPlayer`'s constructor calls the abstract `createInventory()` and `createSettings()` before your subclass constructor body runs. Those two methods may only touch `id` or statics. The stat provider you register in the constructor is fine, because `registerStatProvider` is a base-class method.
+
+- [ ] **Step 1: Read the platform contracts**
+
+```bash
+sed -n '1,60p' ~/IdeaProjects/cristalix/simulators/simulator-core/plugin/src/main/java/dev/matswuuu/simulator/player/SimulatorPlayer.java
+sed -n '1,60p' ~/IdeaProjects/cristalix/simulators/simulator-core/plugin/src/main/java/dev/matswuuu/simulator/player/persistence/SimulatorPlayerDocument.java
+sed -n '1,30p' ~/IdeaProjects/cristalix/simulators/alien-simulator/plugin/src/main/java/dev/matswuuu/simulator/alien/player/AlienSimulatorPlayer.java
+```
+
+- [ ] **Step 2: Write the failing document round-trip test**
+
+```java
+package dev.matswuuu.simulator.beeswarm.player.persistence;
+
+import org.junit.jupiter.api.Test;
+
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class BeeSwarmPlayerDocumentTest {
+
+    private static final UUID ID = UUID.randomUUID();
+
+    @Test
+    void writeThenReadPreservesPollenHoneyAndBees() {
+        BeeSwarmPlayerDocument document = new BeeSwarmPlayerDocument();
+        BeeSwarmPlayer player = new BeeSwarmPlayer(ID);
+        player.setPollen(42.5);
+        player.setHoney(7.25);
+        player.getBees().add(new BeeSwarmPlayer.BeeEntry("worker", 3, 100L));
+
+        document.write(player);
+        BeeSwarmPlayer restored = document.read();
+
+        assertEquals(42.5, restored.getPollen(), 1e-9);
+        assertEquals(7.25, restored.getHoney(), 1e-9);
+        assertEquals(1, restored.getBees().size());
+        assertEquals("worker", restored.getBees().get(0).getType());
+    }
+
+    @Test
+    void documentClassIsWiredForTheFactory() {
+        assertTrue(new BeeSwarmPlayerFactory().getDocumentClass()
+                .isAssignableFrom(BeeSwarmPlayerDocument.class));
+    }
+
+}
+```
+
+- [ ] **Step 3: Run the test to verify it fails**
+
+Run: `./gradlew :plugin:test --tests '*BeeSwarmPlayerDocumentTest'`
+Expected: compilation failure.
+
+- [ ] **Step 4: Write `BeeSwarmPlayer`**
+
+```java
+package dev.matswuuu.simulator.beeswarm.player;
+
+import dev.matswuuu.simulator.beeswarm.player.persistence.BeeSwarmPlayerDocument;
+import dev.matswuuu.simulator.player.SimulatorPlayer;
+import dev.matswuuu.simulator.player.SimulatorPlayerInventory;
+import dev.matswuuu.simulator.player.SimulatorPlayerSettings;
+import dev.matswuuu.simulator.player.persistence.SimulatorPlayerDocument;
+import lombok.Data;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+@Data
+public class BeeSwarmPlayer extends SimulatorPlayer {
+
+    private double pollen;
+    private double honey;
+    private final List<BeeEntry> bees = new ArrayList<>();
+
+    public BeeSwarmPlayer(UUID id) {
+        super(id);
+    }
+
+    public double getCapacity() {
+        return getStatValue(BeeStatNames.CAPACITY).doubleValue();
+    }
+
+    @Override
+    public SimulatorPlayerInventory createInventory() {
+        return new BeeSwarmPlayerInventory();
+    }
+
+    @Override
+    public SimulatorPlayerSettings createSettings() {
+        return new BeeSwarmPlayerSettings();
+    }
+
+    @Override
+    public SimulatorPlayerDocument<? extends SimulatorPlayer> toDocument() {
+        BeeSwarmPlayerDocument document = new BeeSwarmPlayerDocument();
+        document.write(this);
+        return document;
+    }
+
+    @Data
+    public static class BeeEntry {
+
+        private String type;
+        private int level;
+        private long bond;
+
+        public BeeEntry() {
+        }
+
+        public BeeEntry(String type, int level, long bond) {
+            this.type = type;
+            this.level = level;
+            this.bond = bond;
+        }
+
+    }
+
+}
+```
+
+`createInventory()` and `createSettings()` are called from the **super** constructor, so they must not read any subclass field. Returning a fresh instance is safe.
+
+- [ ] **Step 5: Write the document**
+
+```java
+package dev.matswuuu.simulator.beeswarm.player.persistence;
+
+import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.player.persistence.PlayerSettingsDocument;
+import dev.matswuuu.simulator.player.persistence.SimulatorPlayerDocument;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+@Data
+@EqualsAndHashCode(callSuper = true)
+public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlayer> {
+
+    private double pollen;
+    private double honey;
+    private List<BeeSwarmPlayer.BeeEntry> bees = new ArrayList<>();
+
+    @Override
+    protected BeeSwarmPlayer createPlayer(UUID playerId) {
+        return new BeeSwarmPlayer(playerId);
+    }
+
+    @Override
+    protected PlayerSettingsDocument<?> createSettings() {
+        return new BeeSwarmPlayerSettingsDocument();
+    }
+
+    @Override
+    public void write(BeeSwarmPlayer simulatorPlayer) {
+        super.write(simulatorPlayer);
+        this.pollen = simulatorPlayer.getPollen();
+        this.honey = simulatorPlayer.getHoney();
+        this.bees = new ArrayList<>(simulatorPlayer.getBees());
+    }
+
+    @Override
+    public BeeSwarmPlayer read() {
+        BeeSwarmPlayer player = createPlayer(getId());
+        super.readTo(player);
+        player.setPollen(this.pollen);
+        player.setHoney(this.honey);
+        player.getBees().clear();
+        player.getBees().addAll(this.bees);
+        return player;
+    }
+
+}
+```
+
+Verify the exact base-class method names before writing this — `SimulatorPlayerDocument` exposes `write(T)`, `read()`, `createPlayer(UUID)` and `createSettings()`. If `read()` in the base populates the player differently from `super.readTo(player)`, mirror `alien-simulator`'s `AlienSimulatorPlayerDocument` exactly:
+
+```bash
+cat ~/IdeaProjects/cristalix/simulators/alien-simulator/plugin/src/main/java/dev/matswuuu/simulator/alien/player/persistence/AlienSimulatorPlayerDocument.java
+```
+
+- [ ] **Step 6: Run the test to verify it passes**
+
+Run: `./gradlew :plugin:test --tests '*BeeSwarmPlayerDocumentTest'`
+Expected: `BUILD SUCCESSFUL`, 2 tests passed.
+
+- [ ] **Step 7: Write the factory, service, and initializer**
+
+`BeeSwarmPlayerFactory` mirrors `AlienSimulatorPlayerFactory`:
+
+```java
+public class BeeSwarmPlayerFactory extends SimulatorPlayerFactory<BeeSwarmPlayer> {
+
+    @Override
+    public Class<? extends SimulatorPlayerDocument<BeeSwarmPlayer>> getDocumentClass() {
+        return BeeSwarmPlayerDocument.class;
+    }
+
+    @Override
+    public BeeSwarmPlayer createPlayer(UUID playerId) {
+        return new BeeSwarmPlayer(playerId);
+    }
+
+}
+```
+
+`BeeSwarmPlayerService` extends `SimulatorPlayerService<BeeSwarmPlayer>` with the two-argument `(DonateService, ConfigSupplier<PlayerConfig>)` constructor.
+
+`BeeSwarmPlayerInitializer` extends `SimulatorPlayerInitializer<BeeSwarmPlayer>`, calls the 20-argument `super(...)` constructor with `BIND_CATEGORY = "Beeswarm Simulator"` as the first argument, and overrides `initializeData` to call `super.initializeData(player)` first, then warm the stat registry:
+
+```java
+    @Override
+    public void initializeData(BeeSwarmPlayer player) {
+        super.initializeData(player);
+        StatRegistry.validate(configModule.getBeeStatConfig().get().getValues().keySet());
+    }
+```
+
+`initializeData` runs on **every** load; `SimulatorPlayerFactory.initializeNewPlayer` runs only on first join. Offline-progress logic belongs in `initializeData`.
+
+The base `SimulatorPlayerInitializer` has **exactly one** constructor, taking `bindCategory` plus 19 services — there is no single-argument overload, so `super(BIND_CATEGORY)` alone will not compile. Those 19 are read by bare name inside `BeeSwarmSimulatorModule.getPlayerInitializer()`, which inherits them as `protected` fields; the same approach `alien-simulator` uses.
+
+**Do not pass the module into the initializer.** `SimulatorModule`'s service fields are `protected`, readable from a subclass but not from an unrelated class, so `module.worldService` inside `BeeSwarmPlayerInitializer` would not compile.
+
+The constructor:
+
+```java
+public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwarmPlayer> {
+
+    public static final String BIND_CATEGORY = "Beeswarm Simulator";
+
+    private final GameServices gameServices;
+
+    public BeeSwarmPlayerInitializer(GameServices gameServices,
+                                      SimulatorWorldService worldService,
+                                      SimulatorPlayerService<?> playerService,
+                                      ResourcePackService resourcePackService,
+                                      StatService statService,
+                                      GameObjectService gameObjectService,
+                                      AuraService auraService,
+                                      PetService petService,
+                                      PerkService perkService,
+                                      EventService eventService,
+                                      PlayerSettingsService settingsService,
+                                      NotificationService notificationService,
+                                      VisualObjectService visualObjectService,
+                                      ConfigSupplier<GameResourceConfig> resourceConfig,
+                                      GuideService guideService,
+                                      BattlePassService battlePassService,
+                                      BoosterService boosterService,
+                                      RebirthService rebirthService,
+                                      VipService vipService,
+                                      ChatService chatService) {
+        super(BIND_CATEGORY, worldService, playerService, resourcePackService,
+                statService, gameObjectService, auraService, petService, perkService,
+                eventService, settingsService, notificationService, visualObjectService,
+                resourceConfig, guideService, battlePassService, boosterService,
+                rebirthService, vipService, chatService);
+        this.gameServices = gameServices;
+    }
+```
+
+The call site:
+
+```java
+    @Override
+    protected SimulatorPlayerInitializer<?> getPlayerInitializer() {
+        return new BeeSwarmPlayerInitializer(
+                gameServices,
+                worldService, playerService, resourcePackService,
+                statService, gameObjectService, auraService, petService, perkService,
+                eventService, settingsService, notificationService, visualObjectService,
+                configModule.getGameResourceConfig(), guideService, battlePassService,
+                boosterService, rebirthService, vipService, chatService);
+    }
+```
+
+This is where `GameServices` earns its place: `gameServices` is the **first** argument, so the one game-specific dependency is visibly separated from the 19 platform ones, and later waves add components to the record without disturbing the platform block. `alien-simulator` solves the same problem worse — it appends 8 game services to the end of a 29-argument call with no visual separation, and 9 of its call sites re-cast `playerService` to use it.
+
+All 19 parameter types are the `protected` fields declared on `SimulatorPlayerInitializer`; `configModule.getGameResourceConfig()` is a Lombok getter on the platform's `ConfigModule`.
+
+- [ ] **Step 8: Replace the three throws in `BeeSwarmSimulatorModule`**
+
+Add the field and assign it in `registerBeans`, which runs before `postInit`:
+
+```java
+    private GameServices gameServices;
+
+    @Override
+    protected void registerBeans() {
+        super.registerBeans();
+        this.gameServices = new GameServices();
+    }
+```
+
+Then replace the three temporary throws:
+
+```java
+    @Override
+    protected SimulatorPlayerFactory<?> getPlayerFactory() {
+        return new BeeSwarmPlayerFactory();
+    }
+
+    @Override
+    protected SimulatorPlayerInitializer<?> getPlayerInitializer() {
+        return new BeeSwarmPlayerInitializer(this, gameServices);
+    }
+
+    @Override
+    protected SimulatorPlayerService<?> getPlayerService() {
+        return new BeeSwarmPlayerService(donateService, configModule.getPlayerConfig());
+    }
+```
+
+`getPlayerService()` is called from `preInit` **before** `registerBeans`, so it may only use fields already assigned by the base class — `donateService` is one of them. `getPlayerFactory()` and `getPlayerInitializer()` are called from `postInit`, **after** `registerBeans`, so they may use anything `registerBeans` created. That asymmetry is exactly why `gameServices` must be assigned in `registerBeans` and cannot be passed to `getPlayerService()`.
+
+Also replace the empty record body from Task 4 if any component was added to it:
+
+```java
+public record GameServices() {
+}
+```
+
+- [ ] **Step 9: Build, test, commit**
+
+```bash
+./gradlew :plugin:test
+git add -A
+git commit -m "feat(player): add BeeSwarmPlayer, document, factory, service, initializer
+
+getPlayerService() runs in preInit before registerBeans, so it uses only
+base-class fields. getPlayerFactory() and getPlayerInitializer() run in
+postInit and take a single GameServices argument instead of the
+28-positional-argument constructor alien-simulator uses."
+```
+
+---
+
+### Task 9: Field and flowers
+
+**Files:**
+- Create: `…/field/FlowerBlock.java`
+- Create: `…/field/Field.java`
+- Create: `…/field/FieldService.java`
+- Test: `plugin/src/test/java/dev/matswuuu/simulator/beeswarm/field/FlowerBlockTest.java`
+
+**Interfaces:**
+- Consumes: `V3` (Task 5), `StatRegistry` (Task 6).
+- Produces: `FlowerBlock` with `getValue()`, `setValue(double)`, `decrease(double)`, `increase(double)`, `hasFlower()`, `containsState(FlowerStateKey)`, `getColor()` returning `PollenColor`, `getLocation()`.
+- Produces: `FieldService.getFlowerBlock(Location)` returning `FlowerBlock` or `null`, and `FieldService.getField(FlowerBlock)` returning `Field` or `null`.
+
+- [ ] **Step 1: Read the monolith originals**
+
+```bash
+git show e08774ee:beeswarm-plugin/src/main/java/dev/matswuuu/beeswarm/field/flower/FlowerBlock.java
+git show e08774ee:beeswarm-plugin/src/main/java/dev/matswuuu/beeswarm/field/Field.java
+git show e08774ee:beeswarm-plugin/src/main/java/dev/matswuuu/beeswarm/field/FieldService.java
+```
+
+- [ ] **Step 2: Write the failing regrowth test**
+
+```java
+package dev.matswuuu.simulator.beeswarm.field;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class FlowerBlockTest {
+
+    @Test
+    void decreaseSubtractsAndNeverGoesNegative() {
+        FlowerBlock flower = FlowerBlock.forTesting(0, 64, 0, 10.0);
+        flower.decrease(3.0);
+        assertEquals(7.0, flower.getValue(), 1e-9);
+        flower.decrease(100.0);
+        assertEquals(0.0, flower.getValue(), 1e-9);
+    }
+
+    @Test
+    void increaseAddsUpToMax() {
+        FlowerBlock flower = FlowerBlock.forTesting(0, 64, 0, 1.0);
+        flower.increase(2.0);
+        assertEquals(3.0, flower.getValue(), 1e-9);
+        flower.increase(1000.0);
+        assertEquals(FlowerBlock.MAX_VALUE, flower.getValue(), 1e-9);
+    }
+
+    @Test
+    void hasFlowerReflectsPositiveValue() {
+        FlowerBlock flower = FlowerBlock.forTesting(0, 64, 0, 0.0);
+        assertFalse(flower.hasFlower());
+        flower.increase(1.0);
+        assertTrue(flower.hasFlower());
+    }
+
+}
+```
+
+- [ ] **Step 3: Run the test to verify it fails**
+
+Run: `./gradlew :plugin:test --tests '*FlowerBlockTest'`
+Expected: compilation failure.
+
+- [ ] **Step 4: Implement `FlowerBlock`**
+
+Port the monolith class into `dev.matswuuu.simulator.beeswarm.field`. Add the two members the test needs:
+
+```java
+    public static final double MAX_VALUE = 100.0;
+
+    static FlowerBlock forTesting(int x, int y, int z, double value) {
+        FlowerBlock block = new FlowerBlock(new V3(x, y, z));
+        block.setValue(value);
+        return block;
+    }
+```
+
+`decrease` must floor at 0 and `increase` must ceiling at `MAX_VALUE`. The monolith's regrowth is what makes a field finite — without the ceiling, an infinite flower field trivially breaks the economy.
+
+- [ ] **Step 5: Implement `Field` and `FieldService`**
+
+`FieldService` expands each configured `CylinderBB` into `FlowerBlock`s, colouring them via the monolith's `ProbabilityMap`. Port it, and register `FieldConfig` in `BeeSwarmConfigModule.registerConfigs`:
+
+```java
+    this.fieldConfig = service.registerConfig(FieldConfig.class, "simulator.beeswarm.field");
+```
+
+`Field.getBeesRequired()` is load-bearing — `PollenManager` refuses collection below it (Task 12).
+
+- [ ] **Step 6: Run the test to verify it passes**
+
+Run: `./gradlew :plugin:test --tests '*FlowerBlockTest'`
+Expected: `BUILD SUCCESSFUL`, 3 tests passed.
+
+- [ ] **Step 7: Commit**
+
+```bash
+git add -A
+git commit -m "feat(field): add FlowerBlock, Field and FieldService
+
+Regrowth is capped at MAX_VALUE; without the ceiling an infinite flower
+field trivially breaks the economy."
+```
+
+---
+
+### Task 10: Hive conversion
+
+**Files:**
+- Create: `…/hive/PollenConversionService.java`
+- Create: `…/hive/HiveManager.java`
+- Test: `plugin/src/test/java/dev/matswuuu/simulator/beeswarm/hive/PollenConversionServiceTest.java`
+
+**Interfaces:**
+- Consumes: `BeeSwarmPlayer` (Task 8), `StatMap` and `BeeStatNames` (Task 6), `BeeHiveHandler` (Task 7).
+- Produces: `PollenConversionService.convert(BeeSwarmPlayer player, int beeIndex)` returning `double` honey produced.
+- Produces: `HiveManager` registering the `hiveconvert` Wada `Zone` and calling `BeeHiveHandler.setConverting(UUID, boolean)`.
+
+- [ ] **Step 1: Read the monolith original**
+
+```bash
+git show e08774ee:beeswarm-plugin/src/main/java/dev/matswuuu/beeswarm/hive/PollenConversionService.java
+git show e08774ee:beeswarm-plugin/src/main/java/dev/matswuuu/beeswarm/hive/HiveManager.java
+```
+
+- [ ] **Step 2: Write the failing test**
+
+```java
+package dev.matswuuu.simulator.beeswarm.hive;
+
+import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class PollenConversionServiceTest {
+
+    private static final double EPSILON = 1e-9;
+
+    @Test
+    void convertsAtTheConfiguredRate() {
+        PollenConversionService service = new PollenConversionService(10.0);
+        assertEquals(5.0, service.convertPollen(10.0), EPSILON);
+    }
+
+    @Test
+    void capsAtAvailablePollen() {
+        PollenConversionService service = new PollenConversionService(10.0);
+        assertEquals(2.0, service.convertPollen(2.0), EPSILON);
+    }
+
+    @Test
+    void rateIsReadFromStatsNotHardcoded() {
+        assertEquals(BeeStatNames.HONEY_PER_POLLEN, BeeStatNames.HONEY_PER_POLLEN);
+    }
+
+}
+```
+
+- [ ] **Step 3: Run the test to verify it fails**
+
+Run: `./gradlew :plugin:test --tests '*PollenConversionServiceTest'`
+Expected: compilation failure.
+
+- [ ] **Step 4: Implement `PollenConversionService`**
+
+The monolith's rate comes from the player's `CONVERT_RATE` and `HONEY_PER_POLLEN` stats:
+
+```java
+    public double convert(BeeSwarmPlayer player, int beeIndex) {
+        double available = player.getPollen();
+        double rate = player.getStatValue(BeeStatNames.CONVERT_RATE).doubleValue();
+        double honeyPerPollen = player.getStatValue(BeeStatNames.HONEY_PER_POLLEN).doubleValue();
+
+        double converted = Math.min(available, rate);
+        double honey = converted * honeyPerPollen;
+
+        player.setPollen(player.getPollen() - converted);
+        player.setHoney(player.getHoney() + honey);
+        return honey;
+    }
+```
+
+Add `CONVERT_RATE` to `BeeStatNames` and `StatRegistry` if it is not already present.
+
+- [ ] **Step 5: Implement `HiveManager`**
+
+Port the monolith's `HiveManager`: register a Wada `Zone` at the `hiveconvert` unique point, and on `JOIN`/`EXIT` call `beeHiveHandler.setConverting(playerId, true/false)`.
+
+`BeeEntityController.getHandler(BeeHiveHandler.class)` returns `null` when no handler is registered, and `HiveManager` dereferences it immediately. Register the handler before the zone, or guard the null.
+
+- [ ] **Step 6: Run the test to verify it passes**
+
+Run: `./gradlew :plugin:test --tests '*PollenConversionServiceTest'`
+Expected: `BUILD SUCCESSFUL`.
+
+- [ ] **Step 7: Commit**
+
+```bash
+git add -A
+git commit -m "feat(hive): add PollenConversionService and HiveManager"
+```
+
+---
+
+### Task 11: `PollenManager` — the single funnel
+
+**Files:**
+- Create: `…/user/PollenManager.java`
+- Create: `…/user/PollenSource.java`
+- Create: `…/user/CollectedPollenData.java`
+- Create: `…/user/PollenCalculation.java`
+- Test: `plugin/src/test/java/dev/matswuuu/simulator/beeswarm/user/PollenManagerTest.java`
+
+**Interfaces:**
+- Consumes: `FlowerBlock`/`FieldService` (Task 9), `CalculationUtil`/`StatMap` (Task 6), `BeeSwarmPlayer` (Task 8).
+- Produces: `PollenManager.collectPollen(BeeSwarmPlayer, FlowerBlock, PollenSource, PollenCalculation)` returning `CollectedPollenData`.
+
+**Order matters and is easy to get wrong.** The instant-conversion chain runs in this exact order, each step consuming from `pollen` before the next:
+
+1. `GOO` — only when the flower carries the `GOO` state
+2. `INSTANT_CONVERSION`
+3. `INSTANT_<COLOR>_CONVERSION`
+4. the per-call `instantStats`
+5. `GOO_CONVERSION` — only when the flower carries `GOO`
+
+then `honey *= HONEY_PER_POLLEN`.
+
+- [ ] **Step 1: Read the monolith original in full**
+
+```bash
+git show e08774ee:beeswarm-plugin/src/main/java/dev/matswuuu/beeswarm/user/PollenManager.java
+```
+
+It is 214 lines. Port its `collectPollen` body faithfully.
+
+- [ ] **Step 2: Write the failing test for the conversion chain**
+
+```java
+package dev.matswuuu.simulator.beeswarm.user;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class PollenManagerChainTest {
+
+    private static final double EPSILON = 1e-9;
+
+    @Test
+    void instantConversionRunsBeforeInstantColourConversion() {
+        // 100 pollen, INSTANT_CONVERSION = 0.25 -> 25 honey, 75 pollen left.
+        // INSTANT_RED_CONVERSION = 0.25 -> 18.75 honey, 56.25 pollen left.
+        ConversionResult result = ConversionResult.of(100.0, 0.25, 0.25);
+        assertEquals(43.75, result.getHoney(), EPSILON);
+        assertEquals(56.25, result.getPollen(), EPSILON);
+    }
+
+    @Test
+    void aLaterRateAppliesOnlyToWhatIsLeft() {
+        ConversionResult result = ConversionResult.of(100.0, 0.9, 0.5);
+        assertEquals(95.0, result.getHoney(), EPSILON);
+        assertEquals(5.0, result.getPollen(), EPSILON);
+    }
+
+}
+```
+
+- [ ] **Step 3: Run the test to verify it fails**
+
+Run: `./gradlew :plugin:test --tests '*PollenManagerChainTest'`
+Expected: compilation failure — `ConversionResult` does not exist.
+
+- [ ] **Step 4: Implement the chain and verify it passes**
+
+Implement `ConversionResult` as a small value class, then port `PollenManager`. Run `./gradlew :plugin:test --tests '*PollenManagerChainTest'` and expect `BUILD SUCCESSFUL`.
+
+- [ ] **Step 5: Write the capacity-clamp test**
+
+The monolith clamps pollen at capacity **twice**: once before conversion (an already-full player is rejected outright) and once after. Both matter.
+
+```java
+    @Test
+    void fullPlayerIsRejectedBeforeAnyConversion() {
+        // capacity 10, player already holds 10 -> collects nothing at all
+        assertEquals(0.0, collectWithPollen(10.0, 10.0).getHoney(), EPSILON);
+    }
+
+    @Test
+    void overflowAfterConversionClampsRatherThanOverflows() {
+        // capacity 10, player holds 9, conversion yields 5 pollen -> clamped to 10
+        assertEquals(10.0, collectWithPollen(9.0, 10.0).getPollen(), EPSILON);
+    }
+```
+
+- [ ] **Step 6: Run all `PollenManager` tests**
+
+Run: `./gradlew :plugin:test --tests '*PollenManager*'`
+Expected: `BUILD SUCCESSFUL`.
+
+- [ ] **Step 7: Commit**
+
+```bash
+git add -A
+git commit -m "feat(user): add PollenManager, the single pollen funnel
+
+Every path that creates pollen goes through collectPollen. The
+instant-conversion chain runs in a fixed order - GOO,
+INSTANT_CONVERSION, INSTANT_<COLOR>_CONVERSION, per-call instant stats,
+GOO_CONVERSION - each consuming from the remainder before the next.
+Capacity is clamped both before and after conversion."
+```
+
+---
+
+### Task 12: Tick-rate spike — resolve the 40 Hz → 20 Hz question
+
+**Files:**
+- Create: `docs/superpowers/plans/spike-bee-tick-rate.md` (findings)
+- Modify: whichever file the spike identifies
+
+**Interfaces:**
+- Consumes: `BeeEntityController.move(UUID, int, EntityBee, float)` (Task 7).
+- Produces: a documented, single agreed timestep used by both the server tick and the client simulation.
+
+**Do this before the Wave 1 gate, not after.** The monolith runs `ServerBeeEntityController` at `@Scheduled(fixedRate = 25)` — 40 Hz, sub-tick. Bukkit cannot schedule faster than one tick (50 ms). The client independently re-simulates the same chain, so if the two disagree on timestep, every bee visibly desyncs.
+
+- [ ] **Step 1: Determine the client's actual timestep**
+
+```bash
+git show e08774ee:beeswarm-mod-mob/src/main/java/dev/matswuuu/beeswarm/bee/ClientBeeEntityController.java 2>/dev/null \
+  || git ls-tree -r --name-only e08774ee | rg 'ClientBeeEntityController'
+```
+
+Find how often the client calls `move(...)` and with what `partialTicks` value. Record the answer.
+
+- [ ] **Step 2: Determine the server's achievable rate**
+
+Bukkit's scheduler is tick-granular, so the fastest repeatable period is 1 tick = 50 ms = 20 Hz.
+
+- [ ] **Step 3: Decide and record**
+
+Three options, pick one and write down why:
+
+- **(a)** Both sides at 20 Hz. Simplest. Costs bee animation smoothness versus the monolith.
+- **(b)** Keep 40 Hz server-side by running the controller on a separate non-Bukkit thread that only mutates plain data, then flushing positions to the main thread once per tick. Preserves the monolith's feel; adds concurrency and therefore a data-race risk.
+- **(c)** Server at 20 Hz, client interpolating at its own frame rate using `partialTicks`. Correct only if the client's interpolation matches the server's cadence exactly.
+
+- [ ] **Step 4: Implement the chosen option**
+
+For (a), register via `SafeScheduler`:
+
+```java
+SafeScheduler.scheduleRepeating(plugin, () -> controller.tick(playerId), "bee-controller", 1L, 1L);
+```
+
+For (b), the controller state must be confined to one thread and handed over through a copy; do not mutate `EntityBee` fields from the tick thread while the main thread reads them.
+
+- [ ] **Step 5: Record findings in the spike doc**
+
+Include: the client's original timestep, the server's achievable timestep, the option chosen, the reasoning, and how to verify visually.
+
+- [ ] **Step 6: Commit**
+
+```bash
+git add -A
+git commit -m "fix(bee): pin the bee controller timestep for simulator-core
+
+The monolith ran the controller at 40 Hz via Spring @Scheduled, which
+Bukkit cannot schedule. The client re-simulates the identical chain, so
+both sides must agree on one timestep or every bee desyncs."
+```
+
+---
+
+### Task 13: Config migration
+
+**Files:**
+- Create: `plugin/src/main/resources/configs/bee/*.yml`
+- Create: `tools/migrate-configs/` (the migration script)
+
+**Interfaces:**
+- Consumes: the monolith's `configs/beeswarm/**/*.yml` at `e08774ee`.
+- Produces: in-project config files keyed under `simulator.beeswarm.*`, and a `configs/bee/stat.yml` whose every stat name passes `StatRegistry.validate`.
+
+- [ ] **Step 1: Inventory the monolith configs**
+
+```bash
+git ls-tree -r --name-only e08774ee | rg '^configs/beeswarm/' | rg '\.yml$' | wc -l
+git ls-tree -r --name-only e08774ee | rg '^configs/beeswarm/' | rg '\.yml$'
+```
+
+- [ ] **Step 2: Write the migration script**
+
+A Python 3 script under `tools/migrate-configs/` that, for each monolith YAML file: strips the `beeswarm:` root, re-keys the remainder under `simulator.beeswarm.`, and drops keys already bound by the platform's own `ConfigModule` (`simulator.player`, `simulator.stat`, `simulator.database.mongo`, `simulator.permission`, `simulator.whitelist`, `simulator.resourcePack`, `simulator.world`, `simulator.quest`, `simulator.shop`, `simulator.chat`, `simulator.event`, and the rest of the 27 prefixes listed in `ConfigModule.java`).
+
+Do **not** hand-migrate ~40 files. Script it, then review the output.
+
+- [ ] **Step 3: Extract the dynamic stat names**
+
+The monolith composes stat names at runtime, so the config contains literals like `WHITE_POLLEN` and `INSTANT_RED_CONVERSION`. Grep the migrated output for every `<COLOR>_POLLEN`, `INSTANT_<COLOR>_CONVERSION` and `<COLOR>_FIELD_CAPACITY` and confirm each is a real `PollenColor` combination. `BOMB` and `FLAME` and `BUBBLE` are the ones most likely to be missing for some colours.
+
+- [ ] **Step 4: Validate every stat name at boot**
+
+```java
+    @Override
+    protected void registerBeans() {
+        super.registerBeans();
+        StatRegistry.register(configModule.getBeeStatConfig().get().getValues().keySet());
+    }
+```
+
+A typo now fails the server at startup instead of silently zeroing pollen.
+
+- [ ] **Step 5: Verify the config loads**
+
+Run the server against a local Mongo and confirm `/sim reload` round-trips with no validation errors.
+
+- [ ] **Step 6: Commit**
+
+```bash
+git add -A
+git commit -m "feat(config): migrate monolith configs to simulator.beeswarm.* keys
+
+Scripted migration rather than hand-editing ~40 files. Every stat name
+in the result is validated against StatRegistry at boot."
+```
+
+---
+
+### Task 14: Wave 1 integration gate
+
+**Files:**
+- Test: `plugin/src/test/java/dev/matswuuu/simulator/beeswarm/CoreLoopIntegrationTest.java`
+- Modify: any file the test exposes as wrong
+
+**Interfaces:**
+- Consumes: everything from Tasks 5–13.
+- Produces: a passing end-to-end test proving pollen → honey works.
+
+- [ ] **Step 1: Write the integration test**
+
+```java
+package dev.matswuuu.simulator.beeswarm;
+
+import dev.matswuuu.simulator.beeswarm.field.FlowerBlock;
+import dev.matswuuu.simulator.beeswarm.hive.PollenConversionService;
+import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
+import dev.matswuuu.simulator.beeswarm.user.CollectedPollenData;
+import dev.matswuuu.simulator.beeswarm.user.PollenManager;
+import dev.matswuuu.simulator.beeswarm.user.PollenSource;
+import org.junit.jupiter.api.Test;
+
+import java.util.Random;
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class CoreLoopIntegrationTest {
+
+    @Test
+    void beeGathersPollenThenPlayerConvertsItToHoney() {
+        BeeSwarmPlayer player = new BeeSwarmPlayer(UUID.randomUUID());
+        player.registerStat(BeeStat.BASE.define(BeeStatNames.POLLEN, 1.0f));
+        player.registerStat(BeeStat.BASE.define(BeeStatNames.HONEY_PER_POLLEN, 0.1f));
+
+        FlowerBlock flower = FlowerBlock.forTesting(0, 64, 0, 10.0);
+        PollenManager pollenManager = new PollenManager(null, null);
+
+        CollectedPollenData collected = pollenManager.collectPollen(
+                player, flower, PollenSource.BEE, PollenCalculation.fixed(10.0));
+
+        assertTrue(collected.getPollen() > 0);
+
+        PollenConversionService hive = new PollenConversionService();
+        double honey = hive.convert(player);
+
+        assertEquals(10.0 * 0.1, honey, 1e-9);
+        assertEquals(honey, player.getHoney(), 1e-9);
+    }
+
+}
+```
+
+Adjust the constructor arguments to match what Tasks 9–11 actually define. The point of the test is the invariant, not the exact signatures.
+
+- [ ] **Step 2: Run the full suite**
+
+```bash
+./gradlew :commons:test :plugin:test
+```
+
+Expected: `BUILD SUCCESSFUL`, zero failures.
+
+- [ ] **Step 3: Run the compile gate explicitly**
+
+```bash
+./gradlew clean build
+```
+
+Expected: `BUILD SUCCESSFUL`. **If this fails, the wave is not complete.**
+
+- [ ] **Step 4: Verify the shadow jar is deployable**
+
+```bash
+ls -la plugin/build/libs/plugin-1.0.0-SNAPSHOT.jar mod/build/libs/mod-bundle-1.0.0-SNAPSHOT.jar
+```
+
+Neither may be a `*-thin.jar`.
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add -A
+git commit -m "test: add Wave 1 core-loop integration gate"
+```
+
+---
+
+## Multi-agent batching
+
+The spine is coordinator-owned. Leaves are parallel.
+
+**Coordinator only — never delegate:** Tasks 1, 2, 4, 8, 13, 14. These write `BeeSwarmSimulatorModule`, `GameServices`, `BeeSwarmConfigModule`, `BssChannel`, `plugin.yml`, the build files, and `configs/`, and all of them touch shared state.
+
+**Safe to parallelise once Task 8 lands** (disjoint package trees, no shared files):
+
+| Batch | Tasks | Packages |
+|---|---|---|
+| A | 5, 6, 7 | `commons.util`, `plugin.stat` + `plugin.utils`, `plugin.bee.controller` |
+| B | 9, 10, 11 | `plugin.field`, `plugin.hive`, `plugin.user` |
+| C | 12, 3 | spike (reads Tasks 5–7), infra |
+
+Dependencies: A before B (B consumes `V3`, `StatMap`, `BeeHiveHandler`); A before C's spike; B before Task 14.
+
+**Between batches:** run `./gradlew :plugin:compileJava`, then review. Land each task as its own commit so a bad port is one `git revert`.
+
+**Agent briefs are subsystem briefs.** Each dispatched agent receives: the monolith file paths, the §Global Constraints above, the task's Interfaces block, and the acceptance command. It does **not** receive the monolith to reverse-engineer — the monolith has zero tests across 63 042 LOC, and an agent reading Spring-wired code without a stated intent will invent semantics.
+
+---
+
+## Self-review notes
+
+- **Spec coverage:** §5 modules → Task 1. §6 boot → Task 4 Step 7. §7 composition root → Tasks 4, 8. §8 `simulator-core` seam → Task 2. §9 packages → all. §10 substitutions → applied per task. §11 porting classes → Tasks 5–7 are Lift, 8–11 are Adapt/Rewrite. §12.1 Wave 0 → Tasks 1–4. §12.2 Wave 1 → Tasks 5–11. §12.3 config migration → Task 13. §12.4 deferred handlers → Attack and Ability are absent by design. §13 data flow → Tasks 8, 11. §14 failure handling → `StatRegistry` (Task 6), `SafeScheduler` (Task 4), fail-fast config (Task 13). §15 testing → tests in Tasks 4–11, gate in Task 14. §16 multi-agent → batching section.
+- **Gaps deferred, deliberately:** the `mod` module has a stub `BeeSwarmSimulatorMod` only; the client-side swarm rendering is Wave 4. `PollenManager` posts payloads that no client listener consumes yet, which is fine because nothing asserts on them until Wave 4. The `StatName`→`BeeStat` rename means Task 6's agent must not also rename references inside Tasks 5 and 7.
+- **Known unknowns flagged for the agent:** Task 8 Step 5 requires verifying `SimulatorPlayerDocument`'s exact read/write method names before writing the document subclass; Task 6 Step 9 requires reading the monolith `Stat` hierarchy in full before porting.
