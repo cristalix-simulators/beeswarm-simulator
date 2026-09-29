@@ -26,10 +26,6 @@ class FlowerBlockCeilingTest {
 
     private static final double EPSILON = 1e-9;
 
-    private static FlowerBlock at(FieldPosition position) {
-        return new FlowerBlock("f", position, PollenColor.WHITE, 0.0);
-    }
-
     @Test
     void setValueCannotExceedTheCeiling() {
         FlowerBlock flower = FlowerBlock.forTesting(0, 64, 0, 10.0);
@@ -38,6 +34,20 @@ class FlowerBlockCeilingTest {
 
         assertEquals(FlowerBlock.MAX_VALUE, flower.getValue(), EPSILON,
                 "the setter wrote value raw, so an over-ceiling amount became an over-ceiling flower");
+    }
+
+    @Test
+    void setValueCollapsesNaNToZeroRatherThanPassingItThrough() {
+        FlowerBlock flower = FlowerBlock.forTesting(0, 64, 0, 10.0);
+
+        flower.setValue(Double.NaN);
+
+        assertEquals(0.0, flower.getValue(), EPSILON,
+                "Math.min(MAX_VALUE, NaN) is NaN and Math.max(0, NaN) is NaN, so the clamp does not "
+                        + "catch it. A NaN bricks the flower: hasFlower() stays false forever and "
+                        + "every later increase is NaN + x.");
+        flower.increase(5.0);
+        assertEquals(5.0, flower.getValue(), EPSILON, "the flower must still be usable afterwards");
     }
 
     @Test

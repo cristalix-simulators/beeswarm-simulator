@@ -45,9 +45,10 @@ import java.util.TreeMap;
  * {@code nextDouble(0, 0)} throws {@link IllegalArgumentException}, which is what
  * {@link #get()}'s {@code @throws} promises and what {@code ProbabilityMapTest} pins, while
  * {@code 0 * nextDouble()} quietly yields {@code 0.0} and falls through to
- * {@link NavigableMap#higherEntry(Object)} on an empty map for a
- * {@link java.util.NoSuchElementException} instead. Guard the empty case explicitly rather than
- * letting the exception type change under a caller that catches it.
+ * {@link NavigableMap#higherEntry(Object)} on an empty map. That method <em>returns null</em>
+ * rather than throwing, so the failure surfaces one line later as a
+ * {@link NullPointerException} from {@code getValue()}. Guard the empty case explicitly rather
+ * than letting the exception type change under a caller that catches it.
  *
  * @param <T> what is being picked
  */
@@ -100,11 +101,12 @@ public class ProbabilityMap<T> {
      * {@code sum} is not exactly representable — returns the first entry rather than throwing,
      * as the monolith's {@code headMap(index).isEmpty()} branch did.
      *
-     * @throws IllegalArgumentException if nothing was ever put in. Not the {@code higherEntry}
-     *                                  no-such-element the monolith's code appears to promise: with
-     *                                  an empty map {@code sum} is 0, and
+     * @throws IllegalArgumentException if nothing was ever put in. The monolith's code appears to
+     *                                  promise a no-such-element failure from {@code higherEntry},
+     *                                  but with an empty map {@code sum} is 0, and
      *                                  {@code nextDouble(0, 0)} rejects a zero-width range before
-     *                                  the map is ever consulted.
+     *                                  the map is ever consulted — so the map's emptiness is caught
+     *                                  here, not by a null return from {@code higherEntry}.
      */
     public T get() {
         double index = RANDOM.nextDouble(0, sum);

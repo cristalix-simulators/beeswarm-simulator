@@ -144,8 +144,8 @@ it:
 A zero colour weight — which means "never draws", and which the monolith used to exclude a colour
 from a field that is thematically about another one — *is* exercised: `strawberry` ships
 `BLUE: 0`, verbatim. The monolith had nine such weights across eight of its sixteen fields
-(`mountain` had the only `WHITE: 0`; the other eight are `BLUE: 0` or `RED: 0`), and `strawberry`
-is one of the two that shipped.
+(`mountain` had the only `WHITE: 0`; the other eight are `BLUE: 0` or `RED: 0`). Of the four
+shipped fields, `strawberry` is the only one carrying a zero weight.
 
 **`mid`, `radius` and `height` are placeholders and are not the monolith's values.** The monolith
 read each field's shape out of the Wada world-objects registry —

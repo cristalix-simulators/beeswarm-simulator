@@ -88,6 +88,11 @@ class FieldConfigTest {
 
         assertEquals(0, byName.get("sunflower").getValue());
         assertEquals(1, byName.get("strawberry").getValue());
+        // dandelion's stage cap selects the collapsed starting flower, and ant's sets the
+        // starting value of every flower in the only INFINITIVE field. Both were unpinned,
+        // so either could drift without a single test noticing.
+        assertEquals(0, byName.get("dandelion").getValue());
+        assertEquals(1, byName.get("ant").getValue(), "the only INFINITIVE field");
     }
 
     @Test
@@ -126,13 +131,23 @@ class FieldConfigTest {
 
         // strawberry carries a zero weight, verbatim from the monolith, so the shipped config does
         // exercise the "weight 0 means never draws" path. The monolith had nine zero weights across
-        // eight of its sixteen fields; this is one of the two that shipped.
+        // eight of its sixteen fields. Of the four fields that shipped, strawberry is the only
+        // one carrying a zero weight.
         Map<PollenColor, Double> strawberry = shippedConfig().getFieldsByName().get("strawberry")
                 .getColors();
 
         assertEquals(0.0, strawberry.get(PollenColor.BLUE), EPSILON);
         assertEquals(31.0, strawberry.get(PollenColor.WHITE), EPSILON);
         assertEquals(69.0, strawberry.get(PollenColor.RED), EPSILON);
+
+        // ant's weights were unpinned. It is the only INFINITIVE field, so these decide the
+        // colour of every flower that never depletes.
+        Map<PollenColor, Double> ant = shippedConfig().getFieldsByName().get("ant").getColors();
+
+        assertEquals(3, ant.size());
+        assertEquals(2.0, ant.get(PollenColor.WHITE), EPSILON);
+        assertEquals(35.0, ant.get(PollenColor.RED), EPSILON);
+        assertEquals(45.0, ant.get(PollenColor.BLUE), EPSILON);
     }
 
     @Test

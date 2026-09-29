@@ -131,6 +131,13 @@ public class FlowerBlock {
      * {@code FieldDefinition.value}, which constrains a YAML value and nothing else.
      */
     public void setValue(double value) {
+        // NaN first, because the clamp does not catch it: Math.min(MAX_VALUE, NaN) is NaN and
+        // Math.max(0, NaN) is NaN, so a NaN would pass straight through the ceiling. It bricks
+        // the flower — hasFlower() is permanently false and every later increase is NaN + x.
+        if (Double.isNaN(value)) {
+            this.value = 0;
+            return;
+        }
         this.value = Math.max(0, Math.min(MAX_VALUE, value));
     }
 
