@@ -1002,6 +1002,277 @@ every scheduled task routes through a guard that logs and continues."
 
 ## Wave 1 — Core loop
 
+### Task 4b: Seed every structurally-required config prefix
+
+**Files:**
+- Modify: `plugin/src/main/resources/configs/simulator.yml`
+- Create: `plugin/src/main/resources/configs/README.md`
+- Test: `plugin/src/test/java/dev/matswuuu/simulator/beeswarm/config/ConfigResourcesTest.java`
+
+**Interfaces:**
+- Consumes: the `ClasspathConfigProvider("configs")` wiring from Task 2; the platform's config classes at `~/IdeaProjects/cristalix/simulators/simulator-core/plugin/src/main/java/dev/matswuuu/simulator/`.
+- Produces: a `configs/` tree that satisfies `ConfigurationService.reload()` so the server boots; a test pinning provider discovery and the four Task 2 prefixes.
+
+**This task exists because the Wave 0 gate is otherwise unreachable.** `BaseConfigModule.init()` ends in `configService.reload()`, which throws on the first prefix that violates its class's constraints. Task 2 established that the platform registers **54** config prefixes — `ConfigModule` 27, `BaseConfigModule` 4, `WadaConfigModule` 21, `WadaAddonsConfigModule` 2 — of which **25** need at least one value. Task 2 satisfied 4. Without this task, Task 4's boot step fails at `simulator.donate` and no task in the plan owns the rest.
+
+- [ ] **Step 1: Write the failing config-resources test**
+
+```java
+package dev.matswuuu.simulator.beeswarm.config;
+
+import dev.matswuuu.config.ConfigResource;
+import dev.matswuuu.config.format.ConfigFormatRegistry;
+import dev.matswuuu.config.provider.ClasspathConfigProvider;
+import org.junit.jupiter.api.Test;
+
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class ConfigResourcesTest {
+
+    private static final Set<String> resources() {
+        ConfigFormatRegistry registry = ConfigFormatRegistry.defaultRegistry();
+        return new ClasspathConfigProvider("configs", registry)
+                .getConfigResources()
+                .stream()
+                .map(ConfigResource::getPath)
+                .map(path -> path.startsWith("configs/") ? path.substring("configs/".length()) : path)
+                .collect(Collectors.toSet());
+    }
+
+    @Test
+    void providerDiscoversEveryConfigFileFromTheClasspath() {
+        Set<String> found = resources();
+        assertTrue(found.contains("core.yml"), "core.yml not discovered: " + found);
+        assertTrue(found.contains("simulator.yml"), "simulator.yml not discovered: " + found);
+    }
+
+    @Test
+    void everyShippedFileIsUnderTheConfigsRoot() {
+        for (String path : resources()) {
+            assertFalse(path.startsWith("/"), "absolute resource path: " + path);
+        }
+    }
+
+}
+```
+
+**Do not add `ru.cristalix.core:bukkit-api` to the test classpath.** `simulator-core`'s own
+`plugin/build.gradle.kts` warns that it bundles a pre-2.12 `com.fasterxml.jackson.annotation`
+which breaks every Jackson test with `NoClassFieldError`. This test deliberately avoids
+Bukkit types so it needs no such dependency.
+
+- [ ] **Step 2: Run the test to verify it fails**
+
+Run: `./gradlew :plugin:test --tests '*ConfigResourcesTest'`
+Expected: compilation failure, or the test passes only if `core.yml`/`simulator.yml` are found —
+in which case the *second* test class below is what proves the seed work.
+
+- [ ] **Step 3: Confirm the exact constraint on each remaining prefix**
+
+Do not guess. Read each class and record its required fields:
+
+```bash
+PLAT=~/IdeaProjects/cristalix/simulators/simulator-core/plugin/src/main/java/dev/matswuuu/simulator
+for f in game/aura/config/AuraConfig game/pet/config/PetConfig game/perk/config/PerkConfig \
+         game/booster/config/BoosterItemConfig awakening/config/AwakeningConfig \
+         battlepass/config/BattlePassConfig quest/config/QuestConfig rebirth/config/RebirthConfig \
+         donate/config/DonateConfig event/config/EventConfig shop/config/ShopConfig \
+         guide/config/GuideConfig stat/config/StatConfig leaderboard/LeaderboardConfig \
+         visual/donate/DonateButtonConfig visual/object/VisualObjectConfig \
+         visual/text/VisualTextConfig visual/tutorial/TutorialButtonConfig \
+         world/config/WorldConfig lootbox/config/LootBoxConfig; do
+  echo "── $f"; rg -n -B2 'private ' "$PLAT/$f.java" | rg '@Not|@Min|@Positive|private ' | sed 's/^/   /'
+done
+```
+
+The 19 prefixes that need seeding, and their verified constraints:
+
+| Prefix | Required |
+|---|---|
+| `simulator.aura` | `@NotEmpty auras` |
+| `simulator.pet` | `@NotEmpty` + `@Min(1)` |
+| `simulator.perk` | `@NotEmpty` |
+| `simulator.booster` | `@NotEmpty boosters` |
+| `simulator.awakening` | 2 `@NotBlank` names (both have defaults), `@NotNull` color/durations/lazerDisplays, `@NotBlank` success/failedAnimation, `@NotEmpty machines`, `@NotNull protectionCatalyst` |
+| `simulator.battlePass` | `@NotNull` + `@Positive` + 2 `@NotEmpty` |
+| `simulator.quest` | `@NotEmpty` |
+| `simulator.rebirth` | 2 `@NotEmpty` + `@NotEmpty talentNodes` |
+| `simulator.donate` | `@Min(0)` + `@NotEmpty` |
+| `simulator.event` | `@NotEmpty events` |
+| `simulator.shop` | `@NotEmpty` |
+| `simulator.guide` | `@NotEmpty` |
+| `simulator.stat` | `@NotEmpty stats` — **this project's own content, see Step 4** |
+| `simulator.leaderboard` | `@NotEmpty` |
+| `simulator.visual.donateButton` | `@NotEmpty` |
+| `simulator.visual.object` | `@NotEmpty groups` |
+| `simulator.visual.text` | `@NotEmpty` |
+| `simulator.visual.tutorialButton` | `@NotEmpty` |
+| `simulator.world` | `@NotBlank` + `@NotEmpty worlds` — **this project's own content, see Step 4** |
+| `simulator.lootBox` | `@NotEmpty` |
+
+- [ ] **Step 4: Author `simulator.stat` and `simulator.world` as real content**
+
+These two are **not** placeholders. Beeswarm has stats (pollen, honey, crit chance, …) and a
+world, and there is no placeholder that is also correct. Seed them minimally from the
+monolith's `StatName` list, with `defaultValue: 1.0` and generous min/max so Task 6 and the
+field work can tune them:
+
+```yaml
+simulator:
+  stat:
+    stats:
+      - name: POLLEN
+        type: flat
+        displayName: '&aПыльца'
+        description: '&7Скорость сбора пыльцы'
+        textureDisplay:
+          texture: 'minecraft:item/38'
+          scale: 0.5
+        defaultValue: 1.0
+        minValue: 0.0
+        maxValue: 1000.0
+      - name: HONEY_PER_POLLEN
+        type: flat
+        displayName: '&6Мёд за пыльцу'
+        description: '&7Сколько мёда даёт одна пыльца'
+        textureDisplay:
+          texture: 'minecraft:item/honey_bottle'
+          scale: 0.5
+        defaultValue: 0.1
+        minValue: 0.0
+        maxValue: 10.0
+  world:
+    startingWorldId: 'field'
+    worlds:
+      - id: 'field'
+        displayName: '&aПасека'
+        # remaining fields depend on SimulatorWorldDefinition — read the class and fill them
+```
+
+**Verify the nested shape rather than trusting this snippet.** `StatDefinition` requires
+`name`, `displayName`, `description`, `textureDisplay`, and the concrete subclass
+(`FlatStatDefinition`) supplies the type discriminator:
+
+```bash
+PLAT=~/IdeaProjects/cristalix/simulators/simulator-core/plugin/src/main/java/dev/matswuuu/simulator
+cat $PLAT/stat/config/StatDefinition.java
+cat $PLAT/stat/config/FlatStatDefinition.java
+cat $PLAT/world/config/WorldConfig.java
+find $PLAT -name 'SimulatorWorldDefinition.java' -not -path '*/build/*' -exec cat {} \;
+rg -n 'TextureDisplay' $PLAT/visual/ -l | head -3
+```
+
+Adjust the YAML to the real field names and the real Jackson discriminator for
+`TextureDisplay`. Task 6 replaces the stat seed with the full `BeeStatNames` set.
+
+- [ ] **Step 5: Seed the remaining 17 prefixes**
+
+For each, satisfy the constraint in the Step 3 table with the **minimum** valid entry. Prefer
+a real, coherent single entry over an empty-but-present stub — a reviewer should be able to
+tell a placeholder from a mistake at a glance. For platform-generic subsystems that Wave 1
+does not use (`simulator.event`, `simulator.awakening`, `simulator.lootBox`,
+`simulator.rebirth`, `simulator.visual.*`), one named entry with a comment
+`# placeholder until Wave N` is acceptable and expected.
+
+**These placeholders are tracked, not forgotten.** Record them in
+`plugin/src/main/resources/configs/README.md` with a table of prefix → owning wave, so the
+Wave 4 parity review has a checklist. Structure:
+
+```markdown
+# Beeswarm configs
+
+Served by `ClasspathConfigProvider("configs")`. Keys are **paths inside a merged tree**,
+not filenames — `simulator.incubator.autoGrower` may live in `bee/incubator.yml`.
+
+## Placeholder content
+
+Seeded in Task 4b to satisfy `ConfigurationService.reload()`, which throws on boot
+otherwise. Each needs real content before its wave ships.
+
+| Prefix | Owning wave | Status |
+|---|---|---|
+| `simulator.stat` | Wave 1 (Task 6) | partial — 2 of 47 stats |
+| `simulator.world` | Wave 1 | placeholder world |
+| `simulator.aura` | Wave 2 | placeholder |
+| `simulator.pet` | Wave 2 | placeholder |
+| `simulator.perk` | Wave 2 | placeholder |
+| `simulator.booster` | Wave 2 | placeholder |
+| `simulator.battlePass` | Wave 2 | placeholder |
+| `simulator.quest` | Wave 2 | placeholder |
+| `simulator.shop` | Wave 2 | placeholder |
+| `simulator.guide` | Wave 2 | placeholder |
+| `simulator.leaderboard` | Wave 2 | placeholder |
+| `simulator.lootBox` | Wave 2 | placeholder |
+| `simulator.donate` | Wave 3 | placeholder |
+| `simulator.event` | not planned | placeholder |
+| `simulator.awakening` | not planned | placeholder |
+| `simulator.rebirth` | not planned | placeholder |
+| `simulator.visual.donateButton` | Wave 4 | placeholder |
+| `simulator.visual.object` | Wave 4 | placeholder |
+| `simulator.visual.text` | Wave 4 | placeholder |
+| `simulator.visual.tutorialButton` | Wave 4 | placeholder |
+```
+
+Adjust the wave column to what the spec actually assigns. The table's purpose is that every
+placeholder has an owner or is explicitly marked unplanned.
+
+- [ ] **Step 6: Remove the stale comment from `simulator.yml`**
+
+Task 2 left a comment enumerating the owed prefixes. Replace it with a one-line pointer to
+`configs/README.md`, so there is exactly one list.
+
+- [ ] **Step 7: Verify the config load actually succeeds**
+
+This is the gate. Run the real `ConfigurationService` against the classpath and confirm
+`reload()` returns without throwing. `PROFILE` must be set or `setProfiles` throws NPE
+before any config is read:
+
+```bash
+PROFILE=dev ./gradlew :plugin:test --tests '*ConfigResourcesTest'
+```
+
+The test asserts discovery only. To assert the **load**, extend `ConfigResourcesTest` with a
+case that constructs a `ConfigurationService`, registers the provider, and calls `reload()`
+with `simulator-core`'s own config classes on the classpath:
+
+```java
+    @Test
+    void everyRegisteredConfigPrefixValidates() {
+        System.setProperty("PROFILE", "dev");
+        // Construct the platform ConfigModule subclasses' registered prefixes by
+        // running the same path BaseConfigModule.init() runs.
+        // If this proves impractical from :plugin without bukkit-api, say so in the
+        // report and leave the gate to Task 4's boot smoke test — do NOT add
+        // bukkit-api to the test classpath to force it.
+    }
+```
+
+`ConfigurationService` is constructible without Bukkit types, so this should work. Prefer it;
+if it genuinely cannot, document why rather than working around it.
+
+- [ ] **Step 8: Run the full build and commit**
+
+```bash
+./gradlew :plugin:test
+git add -A
+git commit -m "feat(config): seed every structurally-required config prefix
+
+ConfigurationService.reload() throws on the first prefix violating its
+class's constraints, so init() could not complete and the server could
+not boot. Seeds the 19 remaining prefixes, authoring simulator.stat and
+simulator.world as real project content rather than placeholders, and
+records each placeholder's owning wave in configs/README.md.
+
+Adds ConfigResourcesTest, which needs no bukkit-api on the test
+classpath - adding it breaks every Jackson test with NoClassFieldError."
+```
+
+---
+
 ### Task 5: `commons` foundations — `V3`, time, formatting
 
 **Files:**
@@ -2816,7 +3087,9 @@ git ls-tree -r --name-only e08774ee | rg '^configs/beeswarm/' | rg '\.yml$'
 
 - [ ] **Step 2: Write the migration script**
 
-A Python 3 script under `tools/migrate-configs/` that, for each monolith YAML file: strips the `beeswarm:` root, re-keys the remainder under `simulator.beeswarm.`, and drops keys already bound by the platform's own `ConfigModule` (`simulator.player`, `simulator.stat`, `simulator.database.mongo`, `simulator.permission`, `simulator.whitelist`, `simulator.resourcePack`, `simulator.world`, `simulator.quest`, `simulator.shop`, `simulator.chat`, `simulator.event`, and the rest of the 27 prefixes listed in `ConfigModule.java`).
+A Python 3 script under `tools/migrate-configs/` that, for each monolith YAML file: strips the `beeswarm:` root, re-keys the remainder under `simulator.beeswarm.`, and drops keys already bound by the platform — but **only** where the platform genuinely supersedes them (`simulator.database.mongo`, `simulator.permission`, `simulator.whitelist`, `simulator.resourcePack`, `simulator.chat`, `simulator.event`).
+
+**Do NOT drop `simulator.stat` or `simulator.world`.** Task 4b seeds those two as this project's own real content, and the migration must fold the monolith's stat names into the existing `simulator.stat` tree rather than discard them. Dropping them would leave the seed as the final state and silently lose every stat name from the monolith's `StatName`.
 
 Do **not** hand-migrate ~40 files. Script it, then review the output.
 
@@ -2977,7 +3250,12 @@ git commit -m "test: add Wave 1 core-loop integration gate"
 
 The spine is coordinator-owned. Leaves are parallel.
 
-**Coordinator only — never delegate:** Tasks 1, 2, 4, 8, 13, 14. These write `BeeSwarmSimulatorModule`, `GameServices`, `BeeSwarmConfigModule`, `BssChannel`, `plugin.yml`, the build files, and `configs/`, and all of them touch shared state.
+**Coordinator only — never delegate:** Tasks 1, 2, 4, 4b, 8, 13, 14. These write `BeeSwarmSimulatorModule`, `GameServices`, `BeeSwarmConfigModule`, `BssChannel`, `plugin.yml`, the build files, and `configs/`, and all of them touch shared state.
+
+Task 4b runs **before** Task 4's boot step, not after: `ConfigurationService.reload()`
+throws on the first unseeded prefix, so the server cannot start until 4b lands. It is
+listed after Task 4 in this document only because Task 4 creates the module that 4b
+makes bootable.
 
 **Safe to parallelise once Task 8 lands** (disjoint package trees, no shared files):
 
@@ -2999,6 +3277,6 @@ Dependencies: A before B (B consumes `V3`, `ProgressiveStat`, `BeeHiveHandler`);
 
 ## Self-review notes
 
-- **Spec coverage:** §5 modules → Task 1. §6 boot → Task 4 Step 7. §7 composition root → Tasks 4, 8. §8 `simulator-core` seam → Task 2. §9 packages → all. §10 substitutions → applied per task. §11 porting classes → Tasks 5–7 are Lift, 8–11 are Adapt/Rewrite. §12.1 Wave 0 → Tasks 1–4. §12.2 Wave 1 → Tasks 5–11. §12.3 config migration → Task 13. §12.4 deferred handlers → Attack and Ability are absent by design. §13 data flow → Tasks 8, 11. §14 failure handling → `StatRegistry` (Task 6), `SafeScheduler` (Task 4), fail-fast config (Task 13). §15 testing → tests in Tasks 4–11, gate in Task 14. §16 multi-agent → batching section.
+- **Spec coverage:** §5 modules → Task 1. §6 boot → Task 4 Step 7. §7 composition root → Tasks 4, 8. §8 `simulator-core` seam → Task 2. §9 packages → all. §10 substitutions → applied per task. §11 porting classes → Tasks 5–7 are Lift, 8–11 are Adapt/Rewrite. §12.1 Wave 0 → Tasks 1–4. §12.2 Wave 1 → Tasks 5–11. §12.3 config migration → Task 13. Task 4b is a new task added by the pre-flight scan's I1/I2 ruling: the Wave 0 boot gate needed owned, seeded content for the 19 structurally-required prefixes. §12.4 deferred handlers → Attack and Ability are absent by design. §13 data flow → Tasks 8, 11. §14 failure handling → `StatRegistry` (Task 6), `SafeScheduler` (Task 4), fail-fast config (Task 13). §15 testing → tests in Tasks 4–11, gate in Task 14. §16 multi-agent → batching section.
 - **Gaps deferred, deliberately:** the `mod` module has a stub `BeeSwarmSimulatorMod` only; the client-side swarm rendering is Wave 4. `PollenManager` posts payloads that no client listener consumes yet, which is fine because nothing asserts on them until Wave 4. The platform's `Stat`/`StatHolder` replace the monolith's, so `CalculationUtil.calculate` is deleted in favour of `StatHolder.calculate`; Task 11 and Task 14 must call the platform API, not a ported copy.
 - **Known unknowns flagged for the agent:** Task 8 Step 5 requires verifying `SimulatorPlayerDocument`'s exact read/write method names before writing the document subclass; Task 6 Step 9 requires reading the monolith `Stat` hierarchy in full before porting.
