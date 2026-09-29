@@ -1,0 +1,34 @@
+# Simulator-infrastructure prefixes. Values are env-overridable with a literal
+# fallback, so a bare local run boots without a deployment environment.
+simulator:
+  permission: {}
+  whitelist: {}
+  resourcePack:
+    url: ${RESOURCE_PACK_URL:http://localhost:8080/resourcepack.zip}
+  database:
+    mongo:
+      user: ${MONGO_USER:mongo}
+      password: ${MONGO_PASSWORD:mongo}
+      database: ${MONGO_DATABASE:beeswarm}
+      playerCollection: ${MONGO_PLAYER_COLLECTION:players}
+      hosts:
+        - ${MONGO_HOST:localhost:27017}
+  player:
+    defaultItemLimit: 50
+
+# Prefixes the platform registers but Wave 1 has not filled yet. Each needs at
+# least one entry, otherwise ConfigurationService.reload() throws on boot. They
+# are the whole of the remaining required-key surface:
+#
+#   simulator.aura            simulator.perk
+#   simulator.awakening       simulator.pet
+#   simulator.battlePass      simulator.quest
+#   simulator.booster         simulator.rebirth
+#   simulator.donate          simulator.resource
+#   simulator.event           simulator.shop
+#   simulator.guide           simulator.stat
+#   simulator.leaderboard     simulator.visual.donateButton
+#   simulator.lootBox         simulator.visual.object
+#                             simulator.visual.text
+#                             simulator.visual.tutorialButton
+#                             simulator.world
