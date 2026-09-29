@@ -50,7 +50,7 @@ is dropped just as quietly. `ConfigResourcesTest.statReferencesMatchTheDeclaredS
 
 | Prefix | File | Owning wave | Status |
 |---|---|---|---|
-| `simulator.beeswarm.field` | `field.yml` | Wave 1 (Task 9) | **partial — the field data is verbatim, the geometry is not. See below.** |
+| `simulator.beeswarm.field` | `field.yml` | Wave 1 (Task 9) | **partial — 4 of the monolith's 16 fields, verbatim; the other 12 are deferred with the geometry. See below.** |
 | `simulator.stat` | `stat.yml` | Wave 1 (Task 6) | partial — 6 of the monolith's 47 `StatName`s; Task 6 replaces it |
 | `simulator.world` | `world.yml` | Wave 1 | real — the starting apiary; later worlds are Wave 1's job |
 | `simulator.resource` | `resource.yml` | **unassigned** | placeholder — one `honey` entry |
@@ -122,13 +122,30 @@ would look identical to one that died earlier.
 So this is a **config-binding** failure, not a confirmed **boot** failure. Do not upgrade the
 wording above to "the server will not start" until a boot has actually got past both blockers.
 
-## `simulator.beeswarm.field` — the data is verbatim, the shape is not
+## `simulator.beeswarm.field` — 4 of 16 fields, verbatim; the shape is invented
 
 `field.yml` is the only config file Task 9 added, and it is the first game prefix in the table.
-Everything in a field entry except the cylinder is copied exactly from the monolith's
-`beeswarm/world/field.yml`: the names, the `beesRequired` gates, the stage caps and the raw colour
-weights (`WHITE: 68, RED: 17, BLUE: 15` and so on, zero weights included, where a zero means "never
-draws").
+
+**The monolith's `beeswarm/world/field.yml` declares 16 fields. Four shipped: `sunflower`,
+`dandelion`, `strawberry` and `ant`.** Those four are copied exactly — names, `beesRequired`
+gates, stage caps, and the raw colour weights (`WHITE: 68, RED: 17, BLUE: 15` and so on, a zero
+meaning "never draws"). **The other 12 are deferred, not ported.** The deferred set is
+`mushroom`, `blueflower`, `clover`, `spider`, `bamboo`, `pineapple`, `stump`, `cactus`,
+`pumpkin`, `pinetree`, `rose` and `mountain`; adding one is a config edit, not a port.
+
+One gap in the shipped four is worth naming, because a reader counting `field.yml` will not see
+it:
+
+- **No shipped field has `fieldColor: BLUE`.** The monolith had four — `blueflower`, `bamboo`,
+  `stump`, `pinetree` — and all four are deferred. `FieldColor.BLUE` is therefore carried in the
+  enum and exercised by no config. It has no production effect in Wave 1 either: of the five
+  values only `INFINITIVE` decides anything, by selecting `InfinitiveFlowerBlock`.
+
+A zero colour weight — which means "never draws", and which the monolith used to exclude a colour
+from a field that is thematically about another one — *is* exercised: `strawberry` ships
+`BLUE: 0`, verbatim. The monolith had nine such weights across eight of its sixteen fields
+(`mountain` had the only `WHITE: 0`; the other eight are `BLUE: 0` or `RED: 0`), and `strawberry`
+is one of the two that shipped.
 
 **`mid`, `radius` and `height` are placeholders and are not the monolith's values.** The monolith
 read each field's shape out of the Wada world-objects registry —
@@ -139,6 +156,7 @@ the real apiary layout before a player can walk onto a field. `FieldArea` reprod
 monolith's expansion arithmetic, including its three-dimensional radius test, so only the three
 numbers are wrong; changing them changes nothing else.
 
-Two more fields were dropped rather than migrated, both because the systems behind them are later
-waves: `itemDrop` (the reward and item system) and `localizedName` (this project has no i18n
-layer — user-facing strings are hardcoded literals).
+Two *per-entry* keys were dropped rather than migrated, both because the systems behind them are
+later waves: `itemDrop` (the reward and item system) and `localizedName` (this project has no
+i18n layer — user-facing strings are hardcoded literals). Note that those are keys, not fields —
+the distinction matters, because the paragraph above is about which *entries* shipped.

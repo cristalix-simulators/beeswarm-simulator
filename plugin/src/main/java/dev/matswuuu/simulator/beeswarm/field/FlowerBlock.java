@@ -4,7 +4,6 @@ import dev.matswuuu.simulator.beeswarm.stat.PollenColor;
 import dev.matswuuu.simulator.beeswarm.util.TimeUtil;
 import dev.matswuuu.simulator.beeswarm.util.V3;
 import lombok.Getter;
-import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -33,12 +32,19 @@ import java.util.Map;
  *
  * <h2>Why the ceiling is the whole point</h2>
  *
- * <p>{@link #MAX_VALUE} is a hard cap and {@link #increase(double)} enforces it. The monolith
- * could not overflow because it was writing one of three block-data values; here it can, because
- * the value is unbounded arithmetic. An infinite flower field that regrows without a ceiling
- * accumulates pollen without limit and the economy has nothing left to be scarce about. This is
- * the one place where a faithful-looking port of the monolith's logic is a bug, and
- * {@code FlowerBlockTest.increaseAddsUpToMax} is the pin.
+ * <p>{@link #MAX_VALUE} is a hard cap, and {@link #setValue(double)} is the single place it is
+ * enforced — the constructor, {@link #increase(double)} and {@link #decrease(double)} all go
+ * through it. The monolith could not overflow because it was writing one of three block-data
+ * values; here the value is unbounded arithmetic, so every write path needs the bound and one of
+ * them did not have it. An infinite flower field that regrows without a ceiling accumulates pollen
+ * without limit and the economy has nothing left to be scarce about. This is the one place where a
+ * faithful-looking port of the monolith's logic is a bug; {@code FlowerBlockCeilingTest} is the
+ * pin, and {@code FlowerBlockTest.increaseAddsUpToMax} the arithmetic.
+ *
+ * <p>The bound is written as {@code max}/{@code min} rather than {@link Math#clamp}. Java 25 has
+ * {@code clamp}, nothing in this project uses it, and the two clamp operations {@code increase} and
+ * {@code decrease} already performed were written this way. Matching the surrounding code is worth
+ * more here than the shorter form.
  *
  * <p>{@link InfinitiveFlowerBlock} is capped here too. It is "infinite" because collection does not
  * take from it — the monolith's {@code decrease} no-op — not because its regrowth is unbounded.
@@ -61,7 +67,7 @@ import java.util.Map;
 public class FlowerBlock {
 
     /**
-     * The most pollen one flower can hold, and the ceiling {@link #increase(double)} clamps to.
+     * The most pollen one flower can hold, and the ceiling {@link #setValue(double)} clamps to.
      *
      * <p>Not a tuning value to be raised: see the class comment.
      */
@@ -89,16 +95,43 @@ public class FlowerBlock {
 
     private final Map<FlowerStateKey, FlowerStateData> states = new EnumMap<>(FlowerStateKey.class);
 
-    @Setter
-    private double value;
+    /**
+     * The pollen this flower holds, always inside {@code [0, MAX_VALUE]}.
+     *
+     * <p>Volatile because the regrowth sweep and the collection side both write it and they are
+     * both meant to be on the main thread, but nothing enforces that: a caller that gets the thread
+     * wrong then reads a stale value rather than a torn {@code double}. A {@code long} read is
+     * atomic on the JVM, a {@code double} is not, and {@code value} is a {@code double} — see
+     * {@code FieldService.regrow}, which must not be moved off the main thread.
+     */
+    private volatile double value;
 
-    private long lastIncrease;
+    /**
+     * When this flower last regrew, as a {@link TimeUtil#millis()} stamp. Volatile for the same
+     * reason as {@link #value}, and a {@code long} read is atomic even without it — {@code long} is
+     * declared here so that stays true if the field is ever widened.
+     */
+    private volatile long lastIncrease;
 
     public FlowerBlock(String field, FieldPosition position, PollenColor color, double value) {
         this.field = field;
         this.position = position;
         this.color = color;
-        this.value = value;
+        this.setValue(value);
+    }
+
+    /**
+     * The only place a value is admitted, so no path into a flower can miss the ceiling. The
+     * constructor, {@link #increase(double)} and {@link #decrease(double)} all go through it.
+     *
+     * <p>This was Lombok's generated setter, which assigned the field raw. {@code increase} and
+     * {@code decrease} clamped and this did not, so {@code setValue(1e9)} produced a flower holding
+     * a billion pollen and {@code setValue(-7)} a negative one, and neither {@code hasFlower()} nor
+     * the next regrowth step would have corrected it. The only guard was {@code @Max(2)} on
+     * {@code FieldDefinition.value}, which constrains a YAML value and nothing else.
+     */
+    public void setValue(double value) {
+        this.value = Math.max(0, Math.min(MAX_VALUE, value));
     }
 
     /**
@@ -156,12 +189,15 @@ public class FlowerBlock {
      * {@code increase()} took no argument so it could not be wrong; this one can, and a caller that
      * passed a negative amount would otherwise <em>remove</em> pollen from the block it was
      * regrowing.
+     *
+     * <p>Goes through {@link #setValue(double)} rather than clamping here, so the ceiling is
+     * enforced in exactly one place.
      */
     public void increase(double amount) {
         if (amount <= 0) {
             return;
         }
-        this.value = Math.min(MAX_VALUE, this.value + amount);
+        this.setValue(this.value + amount);
     }
 
     /**
@@ -181,12 +217,14 @@ public class FlowerBlock {
      * <p>Floors at zero rather than going negative: a negative value satisfies no predicate in the
      * game and would be an amount a later {@link #increase(double)} would have to climb out of. A
      * non-positive {@code amount} is ignored, for the reason given on {@link #increase(double)}.
+     *
+     * <p>Goes through {@link #setValue(double)}, as {@link #increase(double)} does.
      */
     public void decrease(double amount) {
         if (amount <= 0) {
             return;
         }
-        this.value = Math.max(0, this.value - amount);
+        this.setValue(this.value - amount);
     }
 
     /**

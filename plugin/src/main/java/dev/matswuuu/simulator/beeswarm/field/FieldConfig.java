@@ -17,7 +17,7 @@ import java.util.Map;
  * {@code beeswarm.field}, and a second {@code FieldConfiguration} bound to {@code field} — two
  * beans for one list. This is the one that survives.
  *
- * <p>{@link #getFields()} is {@code @NotEmpty} rather than optional, so a {@code field.yml} that
+ * <p>{@code getFields()} is {@code @NotEmpty} rather than optional, so a {@code field.yml} that
  * parses but declares nothing is a startup failure instead of a server with no fields and no
  * diagnostic. That is the same choice every other platform config bean makes, and it means
  * {@code field.yml} has to ship real content — see the file.

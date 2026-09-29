@@ -31,6 +31,24 @@ import java.util.TreeMap;
  * from outside this package should move it to {@code commons}, the Bukkit-free module it belongs
  * in. Do not add a second copy.
  *
+ * <h3>Moving it to {@code commons} is not a file move</h3>
+ *
+ * <p>{@code commons} compiles at <b>Java 8</b> and {@link #get()} calls
+ * {@code RANDOM.nextDouble(0, sum)} — the two-argument {@code nextDouble} is a
+ * {@code java.util.RandomGenerator} default method that arrived in <b>Java 17</b>, so that line
+ * does not compile there. Either bump {@code commons} to a newer toolchain, or rewrite the draw as
+ * {@code sum * RANDOM.nextDouble()}, which is what {@code nextDouble(0, sum)} is defined to be
+ * ({@code origin + bound * nextDouble()}, with {@code origin == 0}) and so preserves the
+ * distribution exactly.
+ *
+ * <p>Mind the empty map when you do. The rewrite stops rejecting a zero-width range:
+ * {@code nextDouble(0, 0)} throws {@link IllegalArgumentException}, which is what
+ * {@link #get()}'s {@code @throws} promises and what {@code ProbabilityMapTest} pins, while
+ * {@code 0 * nextDouble()} quietly yields {@code 0.0} and falls through to
+ * {@link NavigableMap#higherEntry(Object)} on an empty map for a
+ * {@link java.util.NoSuchElementException} instead. Guard the empty case explicitly rather than
+ * letting the exception type change under a caller that catches it.
+ *
  * @param <T> what is being picked
  */
 public class ProbabilityMap<T> {

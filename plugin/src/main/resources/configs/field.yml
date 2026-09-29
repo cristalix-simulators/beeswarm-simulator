@@ -1,12 +1,18 @@
 # Flower fields. `mid`, `radius` and `height` are the cylinder each field occupies, in the named
 # world; `FieldArea.positions()` expands it into one flower per block.
 #
-# Everything except the geometry is verbatim from the monolith's `beeswarm/world/field.yml`, down
-# to the raw colour weights. The geometry is NOT: the monolith read each field's shape out of the
-# Wada world-objects registry (`gameWorldService.getUniqueBoundingBox(name)`), which does not exist
-# on this platform. The values below are placeholders sized so a field is a single flower layer
-# rather than a whole map, and they have to be replaced with the real apiary layout before the
-# fields are anywhere near a player's view. See configs/README.md.
+# FOUR of the monolith's SIXTEEN fields, copied exactly: sunflower, dandelion, strawberry and ant.
+# The other twelve (mushroom, blueflower, clover, spider, bamboo, pineapple, stump, cactus, pumpkin,
+# pinetree, rose, mountain) are deferred, not ported. One consequence of that subset worth knowing:
+# no field here has `fieldColor: BLUE` (the monolith had four). A zero colour weight IS exercised -
+# strawberry ships `BLUE: 0`, verbatim from the monolith.
+#
+# Each shipped entry is verbatim from the monolith's `beeswarm/world/field.yml`, down to the raw
+# colour weights. Its geometry is NOT: the monolith read each field's shape out of the Wada
+# world-objects registry (`gameWorldService.getUniqueBoundingBox(name)`), which does not exist on
+# this platform. The values below are placeholders sized so a field is a single flower layer rather
+# than a whole map, and they have to be replaced with the real apiary layout before the fields are
+# anywhere near a player's view. See configs/README.md.
 #
 # `value` is the highest growth stage a flower here may start at (0..2). `beesRequired` is the gate
 # `PollenManager` applies before it will collect from the field - not a display value.

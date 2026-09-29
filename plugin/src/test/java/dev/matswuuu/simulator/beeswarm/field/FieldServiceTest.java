@@ -9,6 +9,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Modifier;
 import java.util.List;
 import java.util.Map;
 
@@ -290,8 +291,24 @@ class FieldServiceTest {
         assertTrue(thrown.getMessage().contains("'same'"), thrown.getMessage());
     }
 
-    // ---------------------------------------------------------------- emptiness
+    /**
+     * The sweep writes two fields on every flower, and nothing at runtime stops it being called from
+     * the wrong thread. {@code volatile} is the damage control: {@code value} is a {@code double},
+     * and a {@code double} read is not atomic on the JVM, so without it a wrong call could read a
+     * torn value rather than a stale one.
+     *
+     * <p>Reflective because there is no behavioural way to observe the modifier, and a behavioural
+     * test that passed either way is what let the javadoc invite the wrong call in the first place.
+     */
+    @Test
+    void theFieldsRegrowWritesAreVolatile() throws NoSuchFieldException {
+        assertTrue(Modifier.isVolatile(FlowerBlock.class.getDeclaredField("value").getModifiers()),
+                "value");
+        assertTrue(Modifier.isVolatile(FlowerBlock.class.getDeclaredField("lastIncrease").getModifiers()),
+                "lastIncrease");
+    }
 
+    // ---------------------------------------------------------------- emptiness
     @Test
     void aServiceOverNoFieldsIsUsableAndEmpty() {
         FieldService service = new FieldService(List.of());

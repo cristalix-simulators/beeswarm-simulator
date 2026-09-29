@@ -18,6 +18,21 @@ import java.util.Map;
  * as a reachable-field violation. It is not a display value and not a hint — a change here changes
  * what the game will pay out.
  *
+ * <h2>{@code getArea()} is not the monolith's {@code getArea()}</h2>
+ *
+ * <p>The monolith's {@code Field.area} was the {@code List<FlowerBlock>} the field was made of, read
+ * with {@code getArea()}. This renames that to {@link #getFlowers()} and <b>reuses the name
+ * {@link #getArea()} for the new {@link FieldArea} geometry</b>, which is the stand-in for the
+ * monolith's {@code CylinderBB} and is likewise per field.
+ *
+ * <p>That is a silent break, not a compile break, and it is the worst kind for a port. A
+ * mechanically-ported {@code for (var f : field.getArea())} still compiles: {@code getArea()} now
+ * returns a {@link FieldArea}, the loop variable becomes a {@link FieldPosition}, and
+ * {@code f.getValue()} or {@code f.getColor()} fails to resolve at the far end — or, if the body
+ * only used coordinates, quietly iterates positions where it meant to iterate flowers and produces
+ * no error at all. Anything coming from the monolith that iterated {@code getArea()} wants
+ * {@link #getFlowers()}.
+ *
  * <h2>What is not here</h2>
  *
  * <ul>
@@ -85,11 +100,21 @@ public class Field {
         return colors;
     }
 
+    /**
+     * The cylinder this field occupies.
+     *
+     * <p><b>Not</b> the monolith's {@code getArea()}, which returned the field's
+     * {@code List<FlowerBlock>}. That is {@link #getFlowers()} now. See the class comment.
+     */
     public FieldArea getArea() {
         return area;
     }
 
-    /** The flowers of this field, in placement order. Grown by {@link FieldService}. */
+    /**
+     * The flowers of this field, in placement order. Grown by {@link FieldService}.
+     *
+     * <p>This is the monolith's {@code Field.area}, renamed — see the class comment.
+     */
     public List<FlowerBlock> getFlowers() {
         return Collections.unmodifiableList(flowers);
     }

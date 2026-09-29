@@ -15,9 +15,9 @@ import org.bukkit.World;
  * record, with the world <em>name</em> instead of its hash so a flower block stays readable in a
  * stack trace.
  *
- * <p>An empty {@link #world()} is the sentinel for "not placed in a world". {@link #forTesting}
- * blocks carry one, and {@link FlowerBlock#getLocation()} refuses them rather than handing back
- * null.
+ * <p>An empty {@link #world()} is the sentinel for "not placed in a world".
+ * {@link FlowerBlock#forTesting} blocks carry one, and {@link FlowerBlock#getLocation()} refuses
+ * them rather than handing back null.
  */
 public record FieldPosition(String world, int x, int y, int z) {
 

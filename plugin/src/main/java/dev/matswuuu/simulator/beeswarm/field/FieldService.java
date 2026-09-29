@@ -168,9 +168,18 @@ public class FieldService {
      *
      * <p>The body of the monolith's {@code FieldBlockUpdateScheduled.update()}, without the Spring
      * annotation: it iterated every flower and grew the ones whose {@code nextIncrease} had passed.
-     * {@code now} is a parameter rather than a {@code System.currentTimeMillis()} read so the sweep
-     * can be tested — and so a caller running it on a non-main thread can pass a stamp it took on
-     * the main thread.
+     * Its {@code fixedRate = 1, SECONDS} becomes a
+     * {@link dev.matswuuu.simulator.beeswarm.util.SafeScheduler#scheduleRepeating} call, scheduled
+     * from the main thread.
+     *
+     * <p><b>Main thread only.</b> The {@code long} parameter is so a sweep can be tested, not so it
+     * can be relocated: this method touches no Bukkit type, so it looks safe on the injected
+     * virtual-thread {@code executor}, and it is not. It writes {@code FlowerBlock}'s {@code value}
+     * — a {@code double}, and a {@code double} read is not atomic on the JVM — and
+     * {@code lastIncrease} for every flower in every field, while the collection side reads and
+     * writes the same two fields from the main thread. Both are {@code volatile} so a wrong call is
+     * stale rather than torn, but that is damage control, not permission. {@code AGENTS.md} is
+     * explicit that the {@code executor} is for I/O and database writes only.
      *
      * <p>Flowers are visited in map order, which for a {@link HashMap} is unspecified. That is
      * harmless: every flower is independent and no state is read across them.
