@@ -119,10 +119,6 @@ fun stripDebugAttributes(bytes: ByteArray): ByteArray {
 }
 
 tasks {
-    compileJava {
-        dependsOn("clean")
-    }
-
     build {
         dependsOn(":commons:jar")
         dependsOn("bundle", "stripBundleDebugInfo")
