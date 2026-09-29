@@ -1,0 +1,107 @@
+# This file is shared by every profile, so it must NOT declare a top-level
+# `name:`. Compose resolves the project name from the first file in the -f list
+# that sets one, so a name here would override the per-profile names in
+# docker-compose.{dev,test,prod}.yml and put all profiles back on one project.
+x-defaults: &defaults
+  stdin_open: true
+  tty: true
+  dns:
+    - 8.8.8.8
+    - 1.1.1.1
+  environment:
+    TOWER_IP: tower.c7x.dev
+    TOWER_PORT: 8587
+#    CORE_MOD_DELIVERY: true
+
+services:
+  alloy:
+    image: grafana/alloy:latest
+    restart: unless-stopped
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - /etc/alloy/config.alloy
+    env_file:
+      - app_secrets.env
+    environment:
+      GRAFANA_ENV: ${GRAFANA_ENV:-prod}
+    volumes:
+      - ./alloy:/etc/alloy:ro
+      - ./game-server/logs:/var/log/beeswarm-simulator/game:ro
+      - ./event-server/logs:/var/log/beeswarm-simulator/event:ro
+      - ./event-service/logs:/var/log/beeswarm-simulator/event-service:ro
+      - ./booster-service/logs:/var/log/beeswarm-simulator/booster:ro
+      - ./bot-service/logs:/var/log/beeswarm-simulator/bot:ro
+
+  queue-server:
+    <<: *defaults
+    image: registry.gitlab.com/matswuuu_cristalix/simulators/core/queue:latest
+    secrets:
+      - app_secrets
+    volumes:
+      - ${HOME}/maps_cache:/home/root/maps_cache
+      - ./queue-server/dumps:/server/dumps
+      - ./queue-server/crash_logs:/server/crash_logs
+      - ./queue-server/logs:/server/logs
+    cap_add:
+      - SYS_PTRACE
+
+  game-server:
+    <<: *defaults
+    image: registry.gitlab.com/matswuuu_cristalix/simulators/beeswarm-simulator/game-server:latest
+    secrets:
+      - app_secrets
+    volumes:
+      - ${HOME}/maps_cache:/home/root/maps_cache
+      - ./game-server/dumps:/server/dumps
+      - ./game-server/crash_logs:/server/crash_logs
+      - ./game-server/logs:/server/logs
+    cap_add:
+      - SYS_PTRACE
+
+  event-server:
+    <<: *defaults
+    image: registry.gitlab.com/matswuuu_cristalix/simulators/beeswarm-simulator/event-server:latest
+    secrets:
+      - app_secrets
+    volumes:
+      - ${HOME}/maps_cache:/home/root/maps_cache
+      - ./event-server/dumps:/server/dumps
+      - ./event-server/crash_logs:/server/crash_logs
+      - ./event-server/logs:/server/logs
+    cap_add:
+      - SYS_PTRACE
+
+  event-service:
+    <<: *defaults
+    image: registry.gitlab.com/matswuuu_cristalix/simulators/core/event-service:latest
+    secrets:
+      - app_secrets
+    volumes:
+      - ./event-service/dumps:/dumps
+    cap_add:
+      - SYS_PTRACE
+
+  booster-service:
+    <<: *defaults
+    image: registry.gitlab.com/matswuuu_cristalix/simulators/core/booster-service:latest
+    secrets:
+      - app_secrets
+    volumes:
+      - ./booster-service/dumps:/dumps
+    cap_add:
+      - SYS_PTRACE
+
+  bot-service:
+    <<: *defaults
+    image: registry.gitlab.com/matswuuu_cristalix/simulators/core/bot-service:latest
+    secrets:
+      - app_secrets
+    volumes:
+      - ./bot-service/dumps:/dumps
+    cap_add:
+      - SYS_PTRACE
+
+secrets:
+  app_secrets:
+    file: app_secrets.env

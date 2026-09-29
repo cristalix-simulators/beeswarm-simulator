@@ -1,0 +1,76 @@
+stages:
+  - build
+  - push
+
+variables:
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+
+# NOTE: the image ships only JDK 25, but commons/mod require a Java 8 toolchain.
+# The Foojay resolver applied in settings.gradle.kts auto-provisions it.
+# .gradle/jdks is cached below so that JDK 8 is downloaded once, not on every job.
+.gradle-cache:
+  cache:
+    key:
+      files:
+        - gradle/wrapper/gradle-wrapper.properties
+        - gradle/libs.versions.toml
+      prefix: gradle-v1
+    fallback_keys:
+      - gradle-v1-
+    paths:
+      - .gradle/wrapper
+      - .gradle/caches
+      - .gradle/jdks
+      - .m2/
+    policy: pull-push
+
+build:
+  stage: build
+  image: gradle:9-jdk25
+  extends: .gradle-cache
+  script:
+    - chmod +x ./gradlew
+    - ./gradlew :plugin:shadowJar :mod:bundle --no-daemon --parallel
+  # The push jobs only assemble a runtime image, so the deployable jars travel as
+  # artifacts. The *-thin.jar is an intermediate consumed by the shadow jar, and
+  # mod also emits a *-raw-*.jar input for the bundler; neither is deployable.
+  artifacts:
+    paths:
+      - plugin/build/libs/plugin-*.jar
+      - mod/build/libs/mod-bundle-*.jar
+    exclude:
+      - plugin/build/libs/*-thin.jar
+    expire_in: 1 day
+
+.docker-build: &docker-build
+  stage: push
+  image: docker:28
+  services:
+    - name: docker:28-dind
+      command: ["--tls=false"]
+  variables:
+    # The docker:28 image bakes in DOCKER_TLS_CERTDIR=/certs, which would make the dind
+    # service listen on TLS 2376 while the client dials plaintext 2375. Pin plain TCP on
+    # both ends so the two always agree.
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+
+push-game-server:
+  <<: *docker-build
+  needs:
+    - job: build
+      artifacts: true
+  script:
+    - docker build
+        -t $CI_REGISTRY_IMAGE/game-server:latest
+        -f docker/plugin/Dockerfile
+        --build-arg MODULE=plugin
+        --build-arg MOD=mod
+        --build-arg REPO_ID=c7x-repo
+        --secret id=repo_user,env=C7X_USERNAME
+        --secret id=repo_password,env=C7X_PASSWORD
+        .
+    - docker push $CI_REGISTRY_IMAGE/game-server:latest

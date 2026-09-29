@@ -1,0 +1,25 @@
+# See docker-compose.test.yml for why the project name is pinned per profile.
+name: beeswarm-simulator-prod
+
+services:
+  game-server:
+    container_name: beeswarm-prod-game
+    ports:
+      - "51100:51100"
+    environment:
+      SERVER_PORT: 51100
+      REALM_TYPE: ASIM
+      REALM_ID: -1
+      CONFIG_GIT_URL: https://gitlab.com/Cristalix/butowka/matswuuu/nnnights/configs.git
+      CONFIG_GIT_BRANCH: dev
+      DB_COLLECTION: beeswarm-players-prod
+      JVM_OPTS: >
+        -Xms1G
+        -Xmx1G
+    volumes:
+      - ./game-server/plugins:/server/plugins
+      - ./game-server/mods:/server/mods
+    deploy:
+      resources:
+        limits:
+          memory: 1280M
