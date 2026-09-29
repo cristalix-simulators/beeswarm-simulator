@@ -25,6 +25,13 @@ variables:
       - .m2/
     policy: pull-push
 
+# NOTE: every Gradle invocation resolves REPO_USERNAME/REPO_PASSWORD at
+# configuration time, and their only alias is C7X_USERNAME/C7X_PASSWORD.
+# settings.gradle.kts has no fallback for them, so the pipeline fails at
+# settings evaluation without those CI/CD variables — with a
+# MissingPropertyException, not a Gradle dependency error. The same two
+# variables are passed to the image build as --secret env=, so nothing extra
+# is needed there.
 build:
   stage: build
   image: gradle:9-jdk25

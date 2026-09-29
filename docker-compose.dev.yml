@@ -4,7 +4,7 @@
 # pushes the game-server image, so `event-server:latest` is never published. The
 # blocks are kept verbatim for now; a follow-up decides whether to delete them.
 # REALM_TYPE / REALM_ID / port assignments below are also inherited placeholders
-# and are not tuned for this project. See task-3-report.md.
+# and are not tuned for this project. See docs/superpowers/plans/2026-09-29-beeswarm-waves-0-1-plan.md (Task 3 follow-up).
 #
 # See docker-compose.test.yml for why the project name is pinned per profile.
 name: beeswarm-simulator-dev
