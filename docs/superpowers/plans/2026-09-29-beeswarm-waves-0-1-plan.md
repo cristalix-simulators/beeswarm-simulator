@@ -197,14 +197,16 @@ REPO_PASSWORD=C7X_PASSWORD
 GITLAB_REGISTRY_USERNAME=GITLAB_USERNAME
 GITLAB_REGISTRY_TOKEN=GITLAB_TOKEN
 
-SSH_HOST=BEESWARM_SIMULATOR_HOST
+SSH_HOST=C7X_BEESWARM_HOST,BEESWARM_SIMULATOR_HOST
 SSH_USER=C7X_SSH_USER
-SSH_PASSPHRASE=C7X_SASSPHRASE
+SSH_PASSPHRASE=C7X_SSH_PASSPHRASE
 SSH_IDENTITY=C7X_SSH_IDENTITY
-SSH_DEST=BEESWARM_SIMULATOR_DEST
+SSH_DEST=C7X_BEESWARM_DEST,BEESWARM_SIMULATOR_DEST
 ```
 
 Each value is a comma-separated alias list; the build takes the first that resolves from the environment.
+
+> **Superseded by commit `b8eb9c63`.** `deployment.gradle`'s `getValue` falls back to the literal string when an alias list has exactly one element, so a single-element unresolvable alias resolves to its own placeholder instead of failing. `SSH_HOST` and `SSH_DEST` are therefore two-element lists with the unresolvable placeholder last. `C7X_SASSPHRASE` was a typo for `C7X_SSH_PASSPHRASE`. Copy these values, not the ones above.
 
 `gradle/libs.versions.toml`:
 
