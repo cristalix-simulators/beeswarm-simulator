@@ -1,0 +1,85 @@
+package dev.matswuuu.simulator.beeswarm.player;
+
+import dev.matswuuu.config.ConfigSupplier;
+import dev.matswuuu.simulator.beeswarm.GameServices;
+import dev.matswuuu.simulator.battlepass.BattlePassService;
+import dev.matswuuu.simulator.booster.BoosterService;
+import dev.matswuuu.simulator.chat.ChatService;
+import dev.matswuuu.simulator.event.EventService;
+import dev.matswuuu.simulator.game.GameObjectService;
+import dev.matswuuu.simulator.game.aura.AuraService;
+import dev.matswuuu.simulator.game.perk.PerkService;
+import dev.matswuuu.simulator.game.pet.PetService;
+import dev.matswuuu.simulator.game.resource.config.GameResourceConfig;
+import dev.matswuuu.simulator.guide.GuideService;
+import dev.matswuuu.simulator.notification.NotificationService;
+import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
+import dev.matswuuu.simulator.player.SimulatorPlayerService;
+import dev.matswuuu.simulator.rebirth.RebirthService;
+import dev.matswuuu.simulator.resourcepack.ResourcePackService;
+import dev.matswuuu.simulator.settings.PlayerSettingsService;
+import dev.matswuuu.simulator.stat.StatService;
+import dev.matswuuu.simulator.vip.VipService;
+import dev.matswuuu.simulator.visual.VisualObjectService;
+import dev.matswuuu.simulator.world.SimulatorWorldService;
+
+/**
+ * Beeswarm's player initializer: the platform's 19 services plus one {@link GameServices} bundle.
+ *
+ * <p>The base class has exactly one constructor - the bind category and 19 services, 20 arguments
+ * in a fixed order - so this class only reorders <em>where</em> the game-specific argument sits.
+ * {@link GameServices} goes first, separated by a blank line from the platform block, because it is
+ * the only argument that will change as the waves land: a later wave adds its swarm service to the
+ * record and this constructor gains no parameter. {@code alien-simulator} appends eight game
+ * services to the end of a 27-argument call instead, which is why nine of its call sites re-cast
+ * {@code playerService} to get at them.
+ *
+ * <p><b>Do not pass the module in.</b> {@code SimulatorModule}'s service fields are
+ * {@code protected} - readable from a subclass, invisible to an unrelated class - so a
+ * {@code module.worldService} here would not compile, and the workaround (a getter per service)
+ * trades one coupling for twenty.
+ *
+ * <p>Wave 1 overrides no hooks. Offline pollen and honey belong in {@code initializeData}, which
+ * runs on every load rather than only on first join, and there is no offline accrual yet.
+ */
+public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwarmPlayer> {
+
+    public static final String BIND_CATEGORY = "Beeswarm Simulator";
+
+    /**
+     * The game's own services. Nothing reads it yet - {@link GameServices} is an empty record in
+     * Wave 1 - and an unused field that a wave fills is cheaper than a 20-argument call it has to
+     * unpick.
+     */
+    private final GameServices gameServices;
+
+    public BeeSwarmPlayerInitializer(
+            GameServices gameServices,
+            SimulatorWorldService worldService,
+            SimulatorPlayerService<?> playerService,
+            ResourcePackService resourcePackService,
+            StatService statService,
+            GameObjectService gameObjectService,
+            AuraService auraService,
+            PetService petService,
+            PerkService perkService,
+            EventService eventService,
+            PlayerSettingsService settingsService,
+            NotificationService notificationService,
+            VisualObjectService visualObjectService,
+            ConfigSupplier<GameResourceConfig> resourceConfig,
+            GuideService guideService,
+            BattlePassService battlePassService,
+            BoosterService boosterService,
+            RebirthService rebirthService,
+            VipService vipService,
+            ChatService chatService) {
+        super(BIND_CATEGORY, worldService, playerService, resourcePackService,
+                statService, gameObjectService, auraService, petService, perkService,
+                eventService, settingsService, notificationService, visualObjectService,
+                resourceConfig, guideService, battlePassService, boosterService,
+                rebirthService, vipService, chatService);
+        this.gameServices = gameServices;
+    }
+
+}

@@ -1,0 +1,126 @@
+package dev.matswuuu.simulator.beeswarm.player;
+
+import dev.matswuuu.simulator.beeswarm.player.persistence.BeeSwarmPlayerDocument;
+import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
+import dev.matswuuu.simulator.player.SimulatorPlayer;
+import dev.matswuuu.simulator.player.SimulatorPlayerInventory;
+import dev.matswuuu.simulator.player.SimulatorPlayerSettings;
+import dev.matswuuu.simulator.player.persistence.SimulatorPlayerDocument;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * The player, holding the three things Wave 1 actually plays with: the pollen a bee is carrying,
+ * the honey the player has converted, and the bees themselves.
+ *
+ * <p>Everything else the monolith's {@code User} carried - donations, boosters, quest progress,
+ * settings beyond the platform's - is <b>not</b> here. The donate currency and the booster state
+ * are platform-owned ({@code SimulatorPlayer.getPurchasedDonate()} and {@code StatService}), and the
+ * quest, shop, battle pass and guide stores are separate documents the base class already holds. A
+ * port that duplicated them would have given Beeswarm two sources of truth for the same number.
+ *
+ * <h2>{@code createInventory()} and {@code createSettings()} run before this constructor</h2>
+ *
+ * <p>{@code SimulatorPlayer}'s constructor assigns {@code inventory} and {@code settings} from the
+ * two abstract factory methods, so both are called before the body below runs and before any field
+ * declared here is assigned. They may therefore only return a fresh instance and must never read
+ * {@code pollen}, {@code honey} or {@code bees}. Reading them would see {@code null} or
+ * {@link Boolean#FALSE} depending on when the read happened, which is not a bug you can reproduce.
+ */
+@Data
+@EqualsAndHashCode(callSuper = true)
+public class BeeSwarmPlayer extends SimulatorPlayer {
+
+    /** Pollen in flight, in the units the gather chain produces. */
+    private double pollen;
+
+    /** Honey banked by conversion. Nothing spends it in Wave 1; it is the score the waves build. */
+    private double honey;
+
+    /**
+     * Final on purpose, so the list identity survives the round trip and {@code document.read()}
+     * can refill it in place. A mutable list would also let a caller swap the whole list out from
+     * under the document's back; adding to it is the only mutation the game needs.
+     */
+    private final List<BeeEntry> bees = new ArrayList<>();
+
+    public BeeSwarmPlayer(UUID id) {
+        super(id);
+    }
+
+    /**
+     * How much pollen one bee can carry, from the platform's {@code CAPACITY} stat.
+     *
+     * <p>There is no field for it: {@code StatService} builds the stat from {@code simulator.stat}
+     * at boot and {@link #registerStat} adds to it, so the value belongs to the stat system rather
+     * than to this object. Reading it before anything registered the name throws
+     * {@code IllegalStateException} by design - {@code StatRegistry.register} is what turns that
+     * into a named startup failure instead of a per-player one.
+     */
+    public double getCapacity() {
+        return getStatValue(BeeStatNames.CAPACITY).toDouble();
+    }
+
+    @Override
+    public SimulatorPlayerInventory createInventory() {
+        return new BeeSwarmPlayerInventory();
+    }
+
+    /**
+     * The platform's own settings, un-subclassed. {@code SimulatorPlayerSettings} and
+     * {@code PlayerSettingsDocument} are both concrete, so a Beeswarm subclass would be two empty
+     * classes guarding nothing. The wave that adds a Beeswarm setting adds both here, in one move.
+     */
+    @Override
+    public SimulatorPlayerSettings createSettings() {
+        return new SimulatorPlayerSettings();
+    }
+
+    @Override
+    public SimulatorPlayerDocument<? extends SimulatorPlayer> toDocument() {
+        BeeSwarmPlayerDocument document = new BeeSwarmPlayerDocument();
+        document.write(this);
+        return document;
+    }
+
+    /**
+     * One owned bee.
+     *
+     * <p>Mutable with a no-arg constructor because it is a Jackson document element: the platform's
+     * persistence layer constructs these reflectively, so an immutable, record-shaped entry would
+     * not survive a round trip through Mongo. {@link #copy()} is how the document takes a snapshot
+     * instead of aliasing the player's live instance - see {@code BeeSwarmPlayerDocument}.
+     *
+     * <p>{@code type} is the bee species key as it appears in the bee config. {@code level} is
+     * derived from {@code bond} by the bond curve; both are stored so a curve change does not
+     * silently rewrite every existing player's bees. {@code bond} is the authoritative progress
+     * value and is what {@code BeeUtil.getBeeLevel(long)} reads.
+     */
+    @Data
+    public static class BeeEntry {
+
+        private String type;
+        private int level;
+        private long bond;
+
+        public BeeEntry() {
+        }
+
+        public BeeEntry(String type, int level, long bond) {
+            this.type = type;
+            this.level = level;
+            this.bond = bond;
+        }
+
+        /** A detached duplicate, so a document never shares a {@code BeeEntry} with a player. */
+        public BeeEntry copy() {
+            return new BeeEntry(type, level, bond);
+        }
+
+    }
+
+}

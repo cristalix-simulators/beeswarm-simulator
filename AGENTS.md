@@ -39,13 +39,14 @@ use `sourcePath` for the local artifact and `outputPath` for the remote destinat
   No `@Inject`, `@Singleton`, `@Component`, `@Service`, `@Autowired` or `@Bean`
   anywhere. *(`BeeSwarmSimulatorModule` extends simulator-core's
   `SimulatorModule<BeeSwarmConfigModule>`, which wires the platform-generic half
-  in `preInit()`. The module's own three `getPlayer*` methods still throw
-  `UnsupportedOperationException` until Task 8 supplies the player factory,
-  initializer and service; they are called from `preInit()` and `postInit()`, so
-  boot cannot pass `registerModule(new BeeSwarmSimulatorModule(...))` until
-  then. `registerBeans()` is the no-op override point simulator-core's
-  `AbstractModule` supplies, and is where services get wired once there are any
-  to wire — nothing overrides it today because there is nothing to register yet.)*
+  in `preInit()`, and then `AbstractModule.init()` runs `preInit()` →
+  `registerBeans()` → `postInit()` in that order. The subclass's three
+  `getPlayer*` methods supply the player service (from `preInit()`), and the
+  player factory and initializer (from `postInit()`). That asymmetry is
+  load-bearing: `getPlayerService()` runs before `registerBeans()`, so it may
+  only use fields the base class already assigned, and `GameServices` is built
+  in `registerBeans()` for the initializer alone. `alien-simulator` solves the
+  same problem worse, appending eight game services to a 27-argument call.)*
 - **Jackson 3.** Import `tools.jackson.databind.*`, never `com.fasterxml.*`.
 - **No i18n layer.** User-facing strings are hardcoded literals.
 - **Configs** live in `plugin/src/main/resources/configs/` and are loaded by
