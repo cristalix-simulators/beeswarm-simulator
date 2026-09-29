@@ -1,3 +1,8 @@
+# Unlike docker-compose.{dev,test}.yml and docker-compose.yml, this profile declares
+# no services inherited from alien-simulator -- game-server is the only one, and it
+# is the image CI actually pushes. REALM_TYPE / REALM_ID / port assignments are
+# still inherited placeholders. See task-3-report.md.
+#
 # See docker-compose.test.yml for why the project name is pinned per profile.
 name: beeswarm-simulator-prod
 
@@ -10,6 +15,12 @@ services:
       SERVER_PORT: 51100
       REALM_TYPE: ASIM
       REALM_ID: -1
+      # VESTIGIAL, inherited from alien-simulator: this project serves configs from
+      # the classpath (ClasspathConfigProvider("configs"), resources under
+      # plugin/src/main/resources/configs/) and never reads CONFIG_GIT_URL /
+      # CONFIG_GIT_BRANCH. The URL below is alien's private NNNights repo and is dead
+      # here; it is retained verbatim only so the profile stays compose-compatible.
+      # No replacement URL is known. See task-3-report.md.
       CONFIG_GIT_URL: https://gitlab.com/Cristalix/butowka/matswuuu/nnnights/configs.git
       CONFIG_GIT_BRANCH: dev
       DB_COLLECTION: beeswarm-players-prod

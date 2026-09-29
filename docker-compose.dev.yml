@@ -1,3 +1,11 @@
+# INHERITED FROM alien-simulator, NOT USED BY THIS PROJECT:
+# event-server, event-service, booster-service and bot-service are declared in this
+# profile but this project has no event server, and CI (.gitlab-ci.yml) only ever
+# pushes the game-server image, so `event-server:latest` is never published. The
+# blocks are kept verbatim for now; a follow-up decides whether to delete them.
+# REALM_TYPE / REALM_ID / port assignments below are also inherited placeholders
+# and are not tuned for this project. See task-3-report.md.
+#
 # See docker-compose.test.yml for why the project name is pinned per profile.
 name: beeswarm-simulator-dev
 

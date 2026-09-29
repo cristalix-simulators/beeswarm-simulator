@@ -1,3 +1,12 @@
+# INHERITED FROM alien-simulator, NOT USED BY THIS PROJECT:
+# queue-server, event-server, event-service, booster-service and bot-service are
+# declared here but this project has no event server, and CI (.gitlab-ci.yml) only
+# ever pushes the game-server image, so `event-server:latest` is never published.
+# These blocks are kept verbatim for now and are not wired to anything in this
+# repository; a follow-up decides whether to delete them. The alloy `event` target
+# in alloy/config.alloy is coupled to the event-server log mount below and is
+# equally dead. See task-3-report.md.
+#
 # This file is shared by every profile, so it must NOT declare a top-level
 # `name:`. Compose resolves the project name from the first file in the -f list
 # that sets one, so a name here would override the per-profile names in

@@ -1,3 +1,11 @@
+# INHERITED FROM alien-simulator, NOT USED BY THIS PROJECT:
+# queue-server, event-server, event-service, booster-service and bot-service are
+# declared in this profile but this project has no event server, and CI
+# (.gitlab-ci.yml) only ever pushes the game-server image, so `event-server:latest`
+# is never published. The blocks are kept verbatim for now; a follow-up decides
+# whether to delete them. REALM_TYPE / REALM_ID / port assignments below are also
+# inherited placeholders and are not tuned for this project. See task-3-report.md.
+#
 # restart.sh cds into <repo>/test before running compose, which would otherwise
 # name this project "test" -- the same project the SCP test env uses, so `down`
 # tears down SCP's containers. Pin the project name per profile instead.
