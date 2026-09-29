@@ -22,9 +22,11 @@ public class BeeSwarmSimulatorPlugin extends SimulatorPlugin {
         var objectMapper = mapperModule.buildMapper();
 
         var configModule = registerModule(new BeeSwarmConfigModule(objectMapper));
-        // The config module has already reloaded, so simulator.stat is bound. Validate it before
-        // anything can read a stat: a name it does not declare throws on first use, in
-        // production, one player action at a time.
+        // The config module has already reloaded, so simulator.stat is bound. Validate it here,
+        // before any module is registered: a name stat.yml does not declare throws from this
+        // line, at boot, naming every missing stat at once. Without it the throw comes from
+        // SimulatorPlayer.getStatValue instead - on whichever player's action read the stat
+        // first, one name at a time.
         StatRegistry.register(configModule.getStatConfig().get());
 
         var mongoModule = registerModule(

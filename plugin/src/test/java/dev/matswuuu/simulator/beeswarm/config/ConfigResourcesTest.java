@@ -8,6 +8,7 @@ import dev.matswuuu.config.format.ConfigFormatRegistry;
 import dev.matswuuu.config.json.StringArrayToStringDeserializer;
 import dev.matswuuu.config.provider.ClasspathConfigProvider;
 import dev.matswuuu.config.wada.color.ColorDeserializer;
+import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
 import dev.matswuuu.simulator.beeswarm.stat.StatRegistry;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.game.GameObjectMixin;
@@ -235,12 +236,18 @@ class ConfigResourcesTest {
         StatConfig statConfig = (StatConfig) bound.instances().get("simulator.stat");
         assertNotNull(statConfig, "simulator.stat did not bind, so it cannot declare anything");
         assertFalse(statConfig.getStats().isEmpty(), "simulator.stat bound to an empty stat set");
+        // validate() is allRequired() minus declared, so an emptied allRequired() would satisfy it
+        // while comparing nothing - the same vacuity this test exists to close, one level up.
+        assertFalse(BeeStatNames.allRequired().isEmpty(),
+                "No required stat names found - the guard is not looking anywhere");
 
         List<String> missing = StatRegistry.validate(statConfig);
         assertTrue(missing.isEmpty(),
-                "simulator.stat is missing definitions required by Beeswarm. Adding a name to"
-                        + " BeeStatNames.allRequired() without adding it here boots green and then"
-                        + " fails in production, on whichever player reads the stat first:\n"
+                "simulator.stat is missing definitions required by Beeswarm. Add each of these\n"
+                        + "to configs/stat.yml, or the server will not start: BeeSwarmSimulatorPlugin\n"
+                        + ".init() calls StatRegistry.register unconditionally, so a name declared in\n"
+                        + "BeeStatNames.allRequired() but absent here throws IllegalStateException at\n"
+                        + "boot with this same list:\n"
                         + String.join("\n", missing));
     }
 
