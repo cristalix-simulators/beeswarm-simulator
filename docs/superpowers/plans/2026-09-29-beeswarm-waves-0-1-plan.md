@@ -3008,62 +3008,201 @@ Capacity is clamped both before and after conversion."
 
 ---
 
-### Task 12: Tick-rate spike — resolve the 40 Hz → 20 Hz question
+### Task 12: Bee tick loop — 20 Hz main thread with a compensated step
 
 **Files:**
-- Create: `docs/superpowers/plans/spike-bee-tick-rate.md` (findings)
-- Modify: whichever file the spike identifies
+- Create: `plugin/src/main/java/dev/matswuuu/simulator/beeswarm/bee/ServerBeeEntityController.java`
+- Test: `plugin/src/test/java/dev/matswuuu/simulator/beeswarm/bee/TickCompensationTest.java`
 
 **Interfaces:**
-- Consumes: `BeeEntityController.move(UUID, int, EntityBee, float)` (Task 7).
-- Produces: a documented, single agreed timestep used by both the server tick and the client simulation.
+- Consumes: `BeeEntityController.move(UUID, int, EntityBee, float)` (Task 7); `SafeScheduler` (Task 4).
+- Produces: `ServerBeeEntityController.tick()` — the whole-player AI pass — and a documented `STEP_SCALE`.
 
-**Do this before the Wave 1 gate, not after.** The monolith runs `ServerBeeEntityController` at `@Scheduled(fixedRate = 25)` — 40 Hz, sub-tick. Bukkit cannot schedule faster than one tick (50 ms). The client independently re-simulates the same chain, so if the two disagree on timestep, every bee visibly desyncs.
+**The spike ran ahead of this task and overturned its premise. Read this before writing a line.**
 
-- [ ] **Step 1: Determine the client's actual timestep**
+The plan originally assumed "if the server and client disagree about the simulation timestep,
+every bee visibly desyncs." **That is false.** The server never transmits a bee position. The
+client re-simulates the AI purely to draw a client-side fake armor stand, and it already runs
+at a different cadence from the server today. Established with six independent lines of evidence:
 
-```bash
-git show e08774ee:beeswarm-mod-mob/src/main/java/dev/matswuuu/beeswarm/bee/ClientBeeEntityController.java 2>/dev/null \
-  || git ls-tree -r --name-only e08774ee | rg 'ClientBeeEntityController'
-```
+1. `ClientBee` is created locally with a random *negative* entity id, invisible, never
+   registered server-side. `setPosition → teleport` is the entire render output; no packet leaves.
+2. The 146-line channel list has exactly two bee channels — `HIVE_BEE_CREATE` (name, index) and
+   `BEE_UPDATE` (index, bond, gifted). Neither carries a position.
+3. Every client-side effect hook is an **empty body**: `ClientBeeGatherHandler.gather`,
+   `ClientBeeAttackHandler.attack`, `ClientBeeHiveHandler.makeHoney`. The client re-runs the
+   targeting half and discards every effect.
+4. The server pushes discrete *events* (`MOB_DAMAGE`, `HIVE_CONVERT`, token spawn), never
+   per-tick state.
+5. Bee speed is never transmitted — both sides re-derive it from bond/level via the same formula.
+6. The two sides already pick *different* target mobs from two independent `TreeMap`s.
 
-Find how often the client calls `move(...)` and with what `partialTicks` value. Record the answer.
+There is no reconciliation step a timestep change could break. **Leave the client alone.**
 
-- [ ] **Step 2: Determine the server's achievable rate**
+**The plan also had `partialTicks` backwards.** The *server* passes the literal `0.5F`
+(`ServerBeeEntityController:97`). The *client* passes `Enginex.getPartialTicks()` — a live
+sawtooth in `[0,1)` with a 50 ms period, once per render frame, gated at ≥10 ms.
 
-Bukkit's scheduler is tick-granular, so the fastest repeatable period is 1 tick = 50 ms = 20 Hz.
+**The real consequence is economic, not visual — and it is the whole point of this task.**
+`makeHoney` and `gather` are invoked *from inside* the AI loop and are gated on **arrival**:
 
-- [ ] **Step 3: Decide and record**
+- Hive: `720° / 7°` per arrival ≈ 103 arrivals per batch. 40 Hz → 2.6 s per batch; 20 Hz → 5.2 s.
+  **Honey income halves.**
+- Gather: 2 arrivals required inside a **3-second wall-clock window**. At 20 Hz bees arrive
+  later and many **miss the window entirely** and re-pick a target. Pollen income drops by
+  *more than* 2×.
 
-Three options, pick one and write down why:
+Every cadence-sensitive behaviour is gated on arrival, and arrival rate = `rate × t × step`.
+So **one knob restores all of them**: `40 Hz × 0.5 == 20 Hz × 1.0`.
 
-- **(a)** Both sides at 20 Hz. Simplest. Costs bee animation smoothness versus the monolith.
-- **(b)** Keep 40 Hz server-side by running the controller on a separate non-Bukkit thread that only mutates plain data, then flushing positions to the main thread once per tick. Preserves the monolith's feel; adds concurrency and therefore a data-race risk.
-- **(c)** Server at 20 Hz, client interpolating at its own frame rate using `partialTicks`. Correct only if the client's interpolation matches the server's cadence exactly.
-
-- [ ] **Step 4: Implement the chosen option**
-
-For (a), register via `SafeScheduler`:
+- [ ] **Step 1: Write the failing compensation test**
 
 ```java
-SafeScheduler.scheduleRepeating(plugin, () -> controller.tick(playerId), "bee-controller", 1L, 1L);
+package dev.matswuuu.simulator.beeswarm.bee;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class TickCompensationTest {
+
+    private static final double EPSILON = 1e-6;
+
+    /**
+     * Travel speed per second is rate * t * step, where step = (speed + SPEED_MULTIPLIER) *
+     * d/(d+1). The 0.5 constant cancels, so the only thing that matters is that
+     * rate * t is preserved across the 40 Hz -> 20 Hz change.
+     */
+    private static double travelPerSecond(double rate, double timestep) {
+        return rate * timestep;
+    }
+
+    @Test
+    void twentyHzAtDoubleStepMatchesFortyHzAtHalfStep() {
+        assertEquals(travelPerSecond(40, 0.5), travelPerSecond(20, 1.0), EPSILON);
+    }
+
+    @Test
+    void uncompensatedTwentyHzWouldHalveArrivalRate() {
+        double monolith = travelPerSecond(40, 0.5);
+        double naive = travelPerSecond(20, 0.5);
+        assertEquals(monolith / 2.0, naive, EPSILON);
+    }
+
+    @Test
+    void shippedStepCompensatesExactly() {
+        assertEquals(travelPerSecond(40, 0.5),
+                travelPerSecond(20, ServerBeeEntityController.STEP), EPSILON);
+    }
+
+}
 ```
 
-For (b), the controller state must be confined to one thread and handed over through a copy; do not mutate `EntityBee` fields from the tick thread while the main thread reads them.
+- [ ] **Step 2: Run the test to verify it fails**
 
-- [ ] **Step 5: Record findings in the spike doc**
+Run: `./gradlew :plugin:test --tests '*TickCompensationTest'`
+Expected: compilation failure — `ServerBeeEntityController` does not exist.
 
-Include: the client's original timestep, the server's achievable timestep, the option chosen, the reasoning, and how to verify visually.
+- [ ] **Step 3: Implement `ServerBeeEntityController`**
+
+```java
+package dev.matswuuu.simulator.beeswarm.bee;
+
+import dev.matswuuu.simulator.beeswarm.util.SafeScheduler;
+import dev.matswuuu.simulator.player.SimulatorPlayer;
+import lombok.extern.slf4j.Slf4j;
+import org.bukkit.Bukkit;
+import org.bukkit.plugin.Plugin;
+
+/**
+ * The bee AI pass. One global tick, all online players, main thread.
+ *
+ * <p>The monolith ran this at 40 Hz on a plain virtual-thread scheduler and called
+ * {@code Bukkit.getPlayer} / {@code getNMSWorld} / {@code getBlockAt} from it, unsynchronised.
+ * That is not reproducible in this codebase: {@code AGENTS.md} forbids Bukkit calls off the
+ * main thread, and Bukkit cannot schedule 25 ms anyway.
+ *
+ * <p>So the loop is 20 Hz on the main thread, and {@link #STEP} compensates. Every
+ * cadence-sensitive behaviour — travel, arrival, the hive's 720-degree spin, pollen gathering
+ * inside its 3-second window — is gated on arrival, and arrival rate is {@code rate * t * step}.
+ * {@code 40 * 0.5 == 20 * 1.0}, so halving the rate and doubling the step preserves all of them.
+ * Without it, a naive port would silently halve honey income and cost more than half of pollen.
+ *
+ * <p>The client is deliberately untouched. It re-simulates the same chain purely to draw a
+ * cosmetic armor stand, at its own frame rate, and has never received a position from the
+ * server — see the tick-rate spike in the ledger.
+ */
+@Slf4j
+public class ServerBeeEntityController {
+
+    /** The monolith's literal step. Kept for reference; not used. */
+    public static final float MONOLITH_STEP = 0.5F;
+
+    /**
+     * Compensates {@link #MONOLITH_STEP} for the halved tick rate. Do not instead raise
+     * {@code SPEED_MULTIPLIER} in the shared {@code BeeEntityController}: that lives in the
+     * shared module and the client uses it too, so doubling it would push the client's cosmetic
+     * bees from ~1.5x to ~3x the server's speed.
+     */
+    public static final float STEP = 1.0F;
+
+    public static final long PERIOD_TICKS = 1L;
+
+    public void start(Plugin plugin, Iterable<SimulatorPlayer> players) {
+        SafeScheduler.scheduleRepeating(plugin, () -> tick(players),
+                "bee-controller", PERIOD_TICKS, PERIOD_TICKS);
+    }
+
+    void tick(Iterable<SimulatorPlayer> players) {
+        for (SimulatorPlayer player : players) {
+            // delegate to the per-player controller built in Task 7
+        }
+    }
+
+}
+```
+
+Wire the body to Task 7's `BeeEntityController.move(playerId, i, bee, STEP)`. Main thread only —
+this is the whole reason for the rate change.
+
+- [ ] **Step 4: Run the test to verify it passes**
+
+Run: `./gradlew :plugin:test --tests '*TickCompensationTest'`
+Expected: `BUILD SUCCESSFUL`, 3 tests passed.
+
+- [ ] **Step 5: Measure main-thread cost before the Wave 1 gate**
+
+The expensive part is `BeeGatherHandler.getTargetBlock` — up to 5 `getBlockAt` calls per
+*search* (the result is cached per bee afterwards). With 50 bees per player, measure it.
+
+If it is too hot, the platform's answer is activation-range culling
+(`FakeEntityAPI.setActivationRange`), **not** a faster off-thread loop. Do not resurrect the
+monolith's off-thread design to solve a performance problem.
+
+Record the measurement in the report.
 
 - [ ] **Step 6: Commit**
 
 ```bash
 git add -A
-git commit -m "fix(bee): pin the bee controller timestep for simulator-core
+git commit -m "fix(bee): 20 Hz main-thread bee loop with a compensated step
 
-The monolith ran the controller at 40 Hz via Spring @Scheduled, which
-Bukkit cannot schedule. The client re-simulates the identical chain, so
-both sides must agree on one timestep or every bee desyncs."
+The monolith ran the AI at 40 Hz on a plain virtual-thread scheduler and
+called Bukkit.getPlayer / getNMSWorld / getBlockAt from it, unsynchronised.
+Bukkit cannot schedule 25 ms and this codebase forbids Bukkit calls off
+the main thread, so the loop is 20 Hz on the main thread.
+
+The rate change is not cosmetic. makeHoney and gather are invoked from
+inside the loop and gated on arrival: the hive needs ~103 arrivals per
+batch (2.6s at 40 Hz, 5.2s at 20 Hz) and gathering needs two arrivals
+inside a 3-second wall-clock window that bees would start missing. Every
+cadence-sensitive behaviour is rate * t * step, and 40 * 0.5 == 20 * 1.0,
+so STEP compensates at a single call site. Without it honey income halves
+and pollen income drops by more than half.
+
+The client is untouched. It re-simulates the same chain purely to draw a
+cosmetic armor stand and has never received a position from the server,
+so there is no timestep to reconcile and no desync to cause."
 ```
 
 ---
