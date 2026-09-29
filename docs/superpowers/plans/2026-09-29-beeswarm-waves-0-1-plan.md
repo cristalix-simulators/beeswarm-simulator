@@ -1280,13 +1280,46 @@ classpath - adding it breaks every Jackson test with NoClassFieldError."
 - Create: `commons/src/main/java/dev/matswuuu/simulator/beeswarm/util/TimeUtil.java`
 - Create: `commons/src/main/java/dev/matswuuu/simulator/beeswarm/util/TimeRandomUtils.java`
 - Create: `commons/src/main/java/dev/matswuuu/simulator/beeswarm/util/NumberFormatter.java`
+- Create: `commons/src/main/java/dev/matswuuu/simulator/beeswarm/util/BeeUtil.java` — **level and speed only, see below**
 - Test: `commons/src/test/java/dev/matswuuu/simulator/beeswarm/util/V3Test.java`
+- Test: `commons/src/test/java/dev/matswuuu/simulator/beeswarm/util/BeeUtilTest.java`
 
 **Interfaces:**
 - Consumes: nothing.
 - Produces: `V3` with `double getX()/getY()/getZ()`, `V3 add(V3)`, `subtract(V3)`, `multiply(V3)`, `divide(double)`, `setY(double)`, `copy()`, `length()`, `normalize()`, `squaredDistance(V3)`, `distance(V3)`. All mutating operations return `this` (chainable).
 - Produces: `TimeUtil._3sec()` returning `long`.
 - Produces: `TimeRandomUtils.getElement(List<T> list, int index)` returning `T`.
+- Produces: `BeeUtil.MAX_LEVEL` (`int`), `BeeUtil.BOND_PER_LEVEL` (`TreeMap<Long, Integer>`), `BeeUtil.getBeeLevel(long bond)` returning `int`, `BeeUtil.getSpeed(int level, boolean gifted)` returning `float`.
+
+**`BeeUtil`, the self-contained half — added in Task 7 fix round 1.** The design spec
+(`§12.2` Wave 1, item 1, "commons foundations — `util/*` (`V3`, `NumberFormatter`, `Humanizer`,
+`TimeUtil`, `BeeUtil`, `probability`, `range`)") puts `BeeUtil` in this task's slot; this task's
+brief omitted it, so it fell between spec and plan and `EntityBee.getLevel()` / `getSpeed()`
+(Task 7) had no implementation and no owner.
+
+These four members need only a `long` and a `boolean`, so they are self-contained and belong here:
+
+```bash
+git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/util/BeeUtil.java
+```
+
+Port **only** `MAX_LEVEL`, `BOND_PER_LEVEL` (with its static initialiser), `getBeeLevel(long)` and
+`getSpeed(int, boolean)`. The `getSpeed` formula is `EntityBee.DEFAULT_SPEED + level / (gifted ?
+700F : 900F)`, and `DEFAULT_SPEED` is `0.04F` — but `EntityBee` does not exist yet at Task 5, so
+declare the literal `0.04F` in `BeeUtil` and have Task 7's `EntityBee.DEFAULT_SPEED` reference it,
+rather than the other way round.
+
+The rest of the class does **not** belong here and must wait for a task that owns bee data:
+`getNextBond`, `getAmount(int, boolean, ...)`, and every overload taking `BeeData` or `EntityBee`
+(`getGather`, `getProduction`, `getDamage`, `getSpeed(EntityBee)`), plus `getTotalGifted`,
+`getMinLevel`, `getMaxLevel`. Those are the `data.entity.bee` layer, which is Wave 1's player work
+(Task 8), and they are why `BeeUtil` needs the bee types at all.
+
+**Why the level and speed half is not optional.** With neither implemented, a bee's speed is
+whatever its holder returns, and a holder that falls back to `DEFAULT_SPEED` gets a step of `0.54`
+forever. At `MAX_LEVEL = 44` the real value is `0.58889` non-gifted (**+9.1%**) and `0.60286`
+gifted (**+11.6%**). Since every cadence-sensitive behaviour is `rate × t × step`, that is a
+permanent **8-11% income loss per bee**, with no compile error and no failing test anywhere.
 
 **`V3.length()` returns `sqrt(x²+y²+z²) + 1`. The `+ 1` is load-bearing** — it makes `normalize()` on a zero vector a no-op instead of `NaN`, and it softens every step so bees never overshoot their target. Do not "fix" it.
 
@@ -1297,9 +1330,10 @@ git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/util/V3
 git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/util/TimeRandomUtils.java
 git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/util/TimeUtil.java
 git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/util/NumberFormatter.java
+git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/util/BeeUtil.java
 ```
 
-Port them into `dev.matswuuu.simulator.beeswarm.util`, changing only the package line. Java 8: no `var`, no `record`.
+Port them into `dev.matswuuu.simulator.beeswarm.util`, changing only the package line. Java 8: no `var`, no `record`. `BeeUtil` is the exception: port only the four members named above, and drop the imports of `BeeData`/`BeeTypeData`/`EntityBee` with the overloads that need them.
 
 - [ ] **Step 2: Write the failing test**
 
