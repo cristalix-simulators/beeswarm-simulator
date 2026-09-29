@@ -1141,122 +1141,268 @@ tick, not a random draw."
 
 ---
 
-### Task 6: Stats — `Stat`, `StatMap`, `BeeStatNames`, `CalculationUtil`
+### Task 6: Stats — adopt the platform stat system
 
 **Files:**
-- Create: `plugin/src/main/java/dev/matswuuu/simulator/beeswarm/stat/BeeStat.java` (abstract base)
-- Create: `…/stat/CountableStat.java`, `…/stat/PercentageStat.java`, `…/stat/ProgressiveStat.java`
-- Create: `…/stat/BeeStatNames.java`
-- Create: `…/stat/StatRegistry.java`
-- Create: `…/stat/StatMap.java`
-- Create: `…/utils/CalculationUtil.java`
-- Test: `plugin/src/test/java/dev/matswuuu/simulator/beeswarm/utils/CalculationUtilTest.java`
-- Test: `plugin/src/test/java/dev/matswuuu/simulator/beeswarm/stat/StatMapTest.java`
+- Create: `plugin/src/main/java/dev/matswuuu/simulator/beeswarm/stat/ProgressiveStat.java`
+- Create: `plugin/src/main/java/dev/matswuuu/simulator/beeswarm/stat/ProgressiveStatDefinition.java`
+- Create: `plugin/src/main/java/dev/matswuuu/simulator/beeswarm/stat/BeeStatNames.java`
+- Create: `plugin/src/main/java/dev/matswuuu/simulator/beeswarm/stat/PollenColor.java`
+- Create: `plugin/src/main/java/dev/matswuuu/simulator/beeswarm/stat/StatRegistry.java`
+- Create: `plugin/src/main/java/dev/matswuuu/simulator/beeswarm/utils/CalculationUtil.java`
+- Test: `plugin/src/test/java/dev/matswuuu/simulator/beeswarm/stat/ProgressiveStatTest.java`
 - Test: `plugin/src/test/java/dev/matswuuu/simulator/beeswarm/stat/StatRegistryTest.java`
+- Test: `plugin/src/test/java/dev/matswuuu/simulator/beeswarm/utils/CalculationUtilTest.java`
 
 **Interfaces:**
-- Consumes: nothing.
+- Consumes: the platform's stat system, `dev.matswuuu.simulator.stat.*`:
+  - `Stat` (abstract; `public static final TypeRegistry<Stat> REGISTRY`)
+  - `FlatStat`, `PercentStat`
+  - `StatHolder` — `registerStat(Stat)`, `registerStatProvider(StatProvider)`, `setStatNormalizer(StatNormalizer)`, `BigNumber getStatValue(String)`, `BigNumber calculate(BigNumber value, String... statNames)`
+  - `StatConfig` — `Set<StatDefinition> stats`, `Set<Stat> defaultStats`
+  - `StatDefinition` — `name`, `displayName`, `description`, `textureDisplay`, `defaultValue`, `minValue`, `maxValue`, `abstract Stat createStat()`
 - Produces:
-  - `String BeeStatNames.POLLEN`, `.HONEY_PER_POLLEN`, `.INSTANT_CONVERSION`, `.GOO`, `.GOO_CONVERSION`, `.CRITICAL_CHANCE`, `.CRITICAL_POWER`, `.SUPER_CRITICAL_CHANCE`, `.SUPER_CRITICAL_POWER`, `.CAPACITY_MULTIPLIER`, `.MOVE_SPEED`, `.BEE_ATTACK`, `.CRIT` — all `String` constants, same values as the monolith's `StatName`.
-  - `static String BeeStatNames.pollen(PollenColor color)`, `instantConversion(PollenColor color)`, `fieldCapacity(PollenColor color)`.
+  - `ProgressiveStat extends PercentStat` with `String TYPE = "progressive"`, `List<Double> numbers`, `void add(double)`, `void remove(double)`, and an overridden `merge(Stat)` that recomputes `value` from `numbers`.
+  - `ProgressiveStatDefinition extends StatDefinition` returning `new ProgressiveStat()` from `createStat()`.
+  - `String BeeStatNames.POLLEN`, `.BEE_POLLEN`, `.HONEY_PER_POLLEN`, `.CONVERT_RATE`, `.INSTANT_CONVERSION`, `.GOO`, `.GOO_CONVERSION`, `.CRITICAL_CHANCE`, `.CRITICAL_POWER`, `.SUPER_CRITICAL_CHANCE`, `.SUPER_CRITICAL_POWER`, `.CAPACITY`, `.CAPACITY_MULTIPLIER`, `.MOVE_SPEED`, `.BEE_ATTACK`, `.BEES_AMOUNT` — all `String` constants, values copied from the monolith's `StatName`.
+  - `static String BeeStatNames.pollen(PollenColor)`, `instantConversion(PollenColor)`, `fieldCapacity(PollenColor)`.
   - `enum PollenColor { WHITE, RED, BLUE, BOMB, BEE, TOOL, FLAME, BUBBLE }`.
-  - `StatRegistry.register(Collection<String> names)` returning `void`, throwing `IllegalStateException` on an unknown name.
-  - `StatRegistry.validate(Collection<String> names)` returning `List<String>` of unknown names.
-  - `double CalculationUtil.calculate(BeeStatMap stats, Map<String, Float> overrides, Collection<String> statNames, Collection<Double> multipliers, double value)`.
-  - `double CalculationUtil.crit(Random random, double value, BeeStatMap stats)`.
-  - `StatMap` with `void put(String key, BeeStat stat)`, `BeeStat get(String key)`, `float getValue(String key)`, `void putConstant(String key, float value)`.
+  - `StatRegistry.register(StatConfig config)` returning `void`, throwing `IllegalStateException` when a stat name referenced by Beeswarm's config is absent from the platform's `StatConfig`.
+  - `StatRegistry.validate(StatConfig config)` returning `List<String>` of missing names.
+  - `double CalculationUtil.crit(Random random, StatHolder stats, BigNumber value)`.
+  - `BigNumber CalculationUtil.applyMultipliers(StatHolder stats, BigNumber value, Collection<Double> multipliers)`.
 
-**This is the task that makes config typos fail loudly instead of silently zeroing the economy.** `CalculationUtil.calculate` treats stats as *multipliers* (`value *= statValue`) and `StatMap.getValue` clamps an unregistered name to `0F`. Combined, one missing config entry multiplies pollen by zero — no exception, no log. The registry converts that into a startup crash.
+**Do NOT port the monolith's `Stat`, `StatMap`, `CountableStat`, or `PercentageStat`.** The platform already ships `dev.matswuuu.simulator.stat.Stat` / `FlatStat` / `PercentStat`, and `StatHolder.calculate(BigNumber, String...)` already multiplies a value by named stats — exactly the semantics of the monolith's `CalculationUtil.calculate`. Porting a second stat system would put two competing `Stat` hierarchies on the same player.
 
-- [ ] **Step 1: Read the monolith originals**
+`ProgressiveStat` is the one piece worth porting: the diminishing-returns curve `x / (1 + 1.3x)` has no platform equivalent, and `Stat.REGISTRY` plus `StatDefinition.createStat()` exist precisely so a game can add a subtype.
+
+**Why `StatRegistry` exists.** An unregistered stat name resolves to `0`, and the platform's `calculate` multiplies by it — so one missing config entry silently zeroes pollen collection with nothing logged. The registry converts that into a startup crash.
+
+- [ ] **Step 1: Read the platform stat system**
 
 ```bash
-git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/data/stat/Stat.java
-git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/data/stat/ProgressiveStat.java
-git show e08774ee:beeswarm-plugin/src/main/java/dev/matswuuu/beeswarm/stat/data/StatMap.java
-git show e08774ee:beeswarm-plugin/src/main/java/dev/matswuuu/beeswarm/utils/CalculationUtil.java
-git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/data/stat/StatName.java
+PLAT=~/IdeaProjects/cristalix/simulators/simulator-core
+cat $PLAT/commons/src/main/java/dev/matswuuu/simulator/stat/Stat.java
+cat $PLAT/commons/src/main/java/dev/matswuuu/simulator/stat/PercentStat.java
+cat $PLAT/plugin/src/main/java/dev/matswuuu/simulator/stat/StatHolder.java
+cat $PLAT/plugin/src/main/java/dev/matswuuu/simulator/stat/config/StatDefinition.java
+cat $PLAT/plugin/src/main/java/dev/matswuuu/simulator/stat/config/StatConfig.java
+sed -n '40,75p' $PLAT/plugin/src/main/java/dev/matswuuu/simulator/stat/StatService.java
 ```
 
-**Do not port** `stat/configuration/GenericStatConfiguration.java` (89 LOC). It is a Spring-Boot `ConfigurationPropertiesBindHandlerAdvisor` that works around Spring's YAML key normalisation mangling the `type` discriminator. Jackson binds the same config directly here, so the whole class is dropped.
+- [ ] **Step 2: Read the monolith originals you still need**
 
-- [ ] **Step 2: Write the failing test for `CalculationUtil`**
+```bash
+git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/data/stat/ProgressiveStat.java
+git show e08774ee:beeswarm-constants/src/main/java/dev/matswuuu/beeswarm/data/stat/StatName.java
+git show e08774ee:beeswarm-plugin/src/main/java/dev/matswuuu/beeswarm/utils/CalculationUtil.java
+```
+
+**Do not port** `stat/configuration/GenericStatConfiguration.java` (89 LOC). It is a Spring-Boot `ConfigurationPropertiesBindHandlerAdvisor` working around Spring's YAML key normalisation; Jackson binds the config directly here.
+
+- [ ] **Step 3: Write the failing test for `ProgressiveStat`**
 
 ```java
-package dev.matswuuu.simulator.beeswarm.utils;
+package dev.matswuuu.simulator.beeswarm.stat;
 
-import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
-import dev.matswuuu.simulator.beeswarm.stat.StatMap;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.Map;
-import java.util.Set;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class CalculationUtilTest {
+class ProgressiveStatTest {
 
-    private static final double EPSILON = 1e-9;
-    private StatMap stats;
+    private static final double EPSILON = 1e-6;
 
-    @BeforeEach
-    void setUp() {
-        stats = new StatMap();
-        stats.putConstant(BeeStatNames.POLLEN, 1.0f);
+    private ProgressiveStat stat() {
+        ProgressiveStat stat = new ProgressiveStat();
+        stat.setName("TEST");
+        stat.setValue(0);
+        return stat;
     }
 
     @Test
-    void statsAreMultipliersNotAdditends() {
-        double result = CalculationUtil.calculate(stats, Map.of(),
-                Set.of(BeeStatNames.POLLEN), Set.of(), 10.0);
-        assertEquals(10.0, result, EPSILON);
+    void curveSaturatesBelowOne() {
+        ProgressiveStat stat = stat();
+        for (int i = 0; i < 10; i++) {
+            stat.add(1.0);
+        }
+        assertTrue(stat.getValue() > 0);
+        assertTrue(stat.getValue() < 1.0, "curve must not reach 1.0, got " + stat.getValue());
     }
 
     @Test
-    void overrideIsAddedToStatBeforeMultiplying() {
-        double result = CalculationUtil.calculate(stats, Map.of(BeeStatNames.POLLEN, 1.0f),
-                Set.of(BeeStatNames.POLLEN), Set.of(), 10.0);
-        assertEquals(20.0, result, EPSILON);
+    void firstUnitYieldsOneOverTwoPointThree() {
+        ProgressiveStat stat = stat();
+        stat.add(1.0);
+        assertEquals(1.0 / 2.3, stat.getValue(), EPSILON);
     }
 
     @Test
-    void multipliersCompose() {
-        double result = CalculationUtil.calculate(stats, Map.of(),
-                Set.of(BeeStatNames.POLLEN), Set.of(2.0, 3.0), 10.0);
-        assertEquals(60.0, result, EPSILON);
+    void removalUndoesAnAddition() {
+        ProgressiveStat stat = stat();
+        stat.add(2.0);
+        double after = stat.getValue();
+        stat.remove(2.0);
+        assertEquals(0.0, stat.getValue(), EPSILON);
+        assertTrue(after > 0);
     }
 
     @Test
-    void resultIsFlooredAtZero() {
-        double result = CalculationUtil.calculate(stats, Map.of(),
-                Set.of(BeeStatNames.POLLEN), Set.of(-5.0), 10.0);
-        assertEquals(0.0, result, EPSILON);
+    void removingAnUnaddedValueIsANoOp() {
+        ProgressiveStat stat = stat();
+        stat.add(2.0);
+        double before = stat.getValue();
+        stat.remove(99.0);
+        assertEquals(before, stat.getValue(), EPSILON);
     }
 
     @Test
-    void unregisteredStatSilentlyZeroesTheResult() {
-        double result = CalculationUtil.calculate(stats, Map.of(),
-                Set.of("NOT_A_REAL_STAT"), Set.of(), 10.0);
-        assertEquals(0.0, result, EPSILON);
+    void registryAcceptsTheProgressiveType() {
+        assertTrue(dev.matswuuu.simulator.stat.Stat.REGISTRY.getTypes()
+                .containsValue(ProgressiveStat.class),
+                "ProgressiveStat must be registered in Stat.REGISTRY");
     }
 
 }
 ```
 
-The last test documents the exact failure mode `StatRegistry` exists to prevent. It is expected to pass — it is a characterisation test, not a failing one.
+`stat()` starts with an **empty** `numbers` list. Adding to the monolith's initial `[0]` entry would make `remove` leave a stray `0` behind and the "removal undoes an addition" case would still pass — for the wrong reason. So the initial value is **no entry**, and every `add` appends.
 
-- [ ] **Step 3: Run the test to verify it fails**
+- [ ] **Step 4: Run the test to verify it fails**
 
-Run: `./gradlew :plugin:test --tests '*CalculationUtilTest'`
-Expected: compilation failure.
+Run: `./gradlew :plugin:test --tests '*ProgressiveStatTest'`
+Expected: compilation failure — `ProgressiveStat` does not exist.
 
-- [ ] **Step 4: Write `BeeStatNames` and `PollenColor`**
+- [ ] **Step 5: Implement `ProgressiveStat`**
+
+```java
+package dev.matswuuu.simulator.beeswarm.stat;
+
+import dev.matswuuu.simulator.stat.PercentStat;
+import dev.matswuuu.simulator.stat.Stat;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@ToString(callSuper = true)
+@EqualsAndHashCode(callSuper = true)
+public class ProgressiveStat extends PercentStat {
+
+    public static final String TYPE = "progressive";
+
+    private static final double MAX = 1;
+    private static final double MULTIPLIER = 1.3;
+
+    private final List<Double> numbers = new ArrayList<>();
+
+    public void add(double value) {
+        if (value <= 0) {
+            return;
+        }
+        numbers.add(value);
+        recompute();
+    }
+
+    public void remove(double value) {
+        numbers.remove(Math.abs(value));
+        recompute();
+    }
+
+    private void recompute() {
+        double sum = 0;
+        for (double number : numbers) {
+            sum += number;
+        }
+        setValue(sum == 0 ? 0 : MAX * (sum / (1 + MULTIPLIER * sum)));
+    }
+
+    @Override
+    public void merge(Stat stat) {
+        if (!(stat instanceof ProgressiveStat other)) {
+            throw new IllegalStateException("Different stat type");
+        }
+        if (!other.getName().equals(getName())) {
+            throw new IllegalStateException("Different stat");
+        }
+        other.numbers.forEach(numbers::add);
+        recompute();
+    }
+
+    @Override
+    public Stat copy() {
+        ProgressiveStat stat = new ProgressiveStat();
+        stat.setName(getName());
+        stat.setDisplayName(getDisplayName());
+        stat.setTextureDisplay(getTextureDisplay());
+        stat.numbers.addAll(this.numbers);
+        stat.recompute();
+        return stat;
+    }
+
+}
+```
+
+`remove` uses exact `Double` removal, so removing a value never added is a no-op — that is the monolith's behaviour and the fourth test pins it.
+
+- [ ] **Step 6: Implement `ProgressiveStatDefinition` and register the type**
+
+```java
+package dev.matswuuu.simulator.beeswarm.stat;
+
+import dev.matswuuu.simulator.stat.Stat;
+import dev.matswuuu.simulator.stat.config.StatDefinition;
+
+public class ProgressiveStatDefinition extends StatDefinition {
+
+    @Override
+    public Stat createStat() {
+        ProgressiveStat stat = new ProgressiveStat();
+        stat.setName(getName());
+        stat.setDisplayName(getDisplayName());
+        stat.setTextureDisplay(getTextureDisplay());
+        stat.setValue(getDefaultValue());
+        return stat;
+    }
+
+}
+```
+
+Registration happens once, from the plugin's `init()`, **before** any module is registered — `Stat.REGISTRY` is consulted when config is bound, and `StatService.registerStats` runs per player load:
+
+```java
+Stat.REGISTRY.registerSubtype(ProgressiveStat.TYPE, ProgressiveStat.class);
+```
+
+Verify the method name against `TypeRegistry`:
+
+```bash
+rg -n 'public' ~/IdeaProjects/cristalix/simulators/simulator-core/commons/src/main/java/dev/matswuuu/simulator/TypeRegistry.java
+```
+
+- [ ] **Step 7: Run the test to verify it passes**
+
+Run: `./gradlew :plugin:test --tests '*ProgressiveStatTest'`
+Expected: `BUILD SUCCESSFUL`, 5 tests passed.
+
+- [ ] **Step 8: Write `PollenColor` and `BeeStatNames`**
+
+```java
+package dev.matswuuu.simulator.beeswarm.stat;
+
+public enum PollenColor {
+    WHITE, RED, BLUE, BOMB, BEE, TOOL, FLAME, BUBBLE
+}
+```
 
 ```java
 package dev.matswuuu.simulator.beeswarm.stat;
 
 import lombok.experimental.UtilityClass;
+
+import java.util.List;
 
 @UtilityClass
 public class BeeStatNames {
@@ -1264,6 +1410,7 @@ public class BeeStatNames {
     public final String POLLEN = "POLLEN";
     public final String BEE_POLLEN = "BEE_POLLEN";
     public final String HONEY_PER_POLLEN = "HONEY_PER_POLLEN";
+    public final String CONVERT_RATE = "CONVERT_RATE";
     public final String INSTANT_CONVERSION = "INSTANT_CONVERSION";
     public final String GOO = "GOO";
     public final String GOO_CONVERSION = "GOO_CONVERSION";
@@ -1275,7 +1422,6 @@ public class BeeStatNames {
     public final String CAPACITY_MULTIPLIER = "CAPACITY_MULTIPLIER";
     public final String MOVE_SPEED = "MOVE_SPEED";
     public final String BEE_ATTACK = "BEE_ATTACK";
-    public final String CRIT = "CRIT";
     public final String BEES_AMOUNT = "BEES_AMOUNT";
 
     public String pollen(PollenColor color) {
@@ -1290,28 +1436,36 @@ public class BeeStatNames {
         return color.name() + "_FIELD_CAPACITY";
     }
 
+    public List<String> allRequired() {
+        List<String> names = new java.util.ArrayList<>(List.of(
+                POLLEN, BEE_POLLEN, HONEY_PER_POLLEN, CONVERT_RATE,
+                INSTANT_CONVERSION, GOO, GOO_CONVERSION,
+                CRITICAL_CHANCE, CRITICAL_POWER,
+                SUPER_CRITICAL_CHANCE, SUPER_CRITICAL_POWER,
+                CAPACITY, CAPACITY_MULTIPLIER, MOVE_SPEED, BEE_ATTACK, BEES_AMOUNT));
+        for (PollenColor color : PollenColor.values()) {
+            names.add(pollen(color));
+            names.add(instantConversion(color));
+            names.add(fieldCapacity(color));
+        }
+        return names;
+    }
+
 }
 ```
+
+`CONVERT_RATE` is included unconditionally. Every other constant comes from the monolith's `StatName` with its value copied verbatim.
+
+- [ ] **Step 9: Write the failing test for `StatRegistry`**
 
 ```java
 package dev.matswuuu.simulator.beeswarm.stat;
 
-public enum PollenColor {
-    WHITE, RED, BLUE, BOMB, BEE, TOOL, FLAME, BUBBLE
-}
-```
-
-Port every remaining constant from the monolith's `StatName`, preserving values exactly. The factory methods replace the monolith's runtime composition (`"%s_POLLEN".formatted(color)`) with explicit, type-checked methods.
-
-- [ ] **Step 5: Write the failing test for `StatRegistry`**
-
-```java
-package dev.matswuuu.simulator.beeswarm.stat;
-
+import dev.matswuuu.simulator.stat.config.FlatStatDefinition;
+import dev.matswuuu.simulator.stat.config.StatConfig;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
-import java.util.stream.Stream;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -1319,227 +1473,297 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class StatRegistryTest {
 
-    @Test
-    void everyComposedColorNameIsKnown() {
-        List<String> unknown = StatRegistry.validate(Stream.of(PollenColor.values())
-                .flatMap(color -> Stream.of(
-                        BeeStatNames.pollen(color),
-                        BeeStatNames.instantConversion(color),
-                        BeeStatNames.fieldCapacity(color)))
+    private static StatConfig configWith(String... names) {
+        StatConfig config = new StatConfig();
+        config.setStats(Set.of(names).stream()
+                .map(name -> {
+                    FlatStatDefinition definition = new FlatStatDefinition();
+                    definition.setName(name);
+                    definition.setDefaultValue(1.0);
+                    return definition;
+                })
                 .toList());
-
-        assertTrue(unknown.isEmpty(), "unknown composed stats: " + unknown);
+        return config;
     }
 
     @Test
-    void validateReportsUnknownNames() {
-        assertEquals(List.of("NOPE"), StatRegistry.validate(List.of("NOPE")));
+    void everyComposedColorNameMustBeDeclared() {
+        List<String> required = BeeStatNames.allRequired();
+        StatConfig config = configWith(required.toArray(String[]::new));
+        assertTrue(StatRegistry.validate(config).isEmpty());
     }
 
     @Test
-    void registerThrowsOnUnknownName() {
-        assertThrows(IllegalStateException.class, () -> StatRegistry.register(List.of("NOPE")));
+    void missingNameIsReported() {
+        StatConfig config = configWith(BeeStatNames.POLLEN);
+        assertEquals(
+                java.util.List.of(BeeStatNames.HONEY_PER_POLLEN, BeeStatNames.CONVERT_RATE),
+                StatRegistry.validate(config).stream().limit(2).sorted().toList());
     }
 
     @Test
-    void registerAcceptsKnownName() {
-        StatRegistry.register(List.of(BeeStatNames.POLLEN));
+    void registerThrowsWhenNamesAreMissing() {
+        assertThrows(IllegalStateException.class,
+                () -> StatRegistry.register(configWith(BeeStatNames.POLLEN)));
+    }
+
+    @Test
+    void registerAcceptsCompleteConfig() {
+        StatRegistry.register(configWith(BeeStatNames.allRequired().toArray(String[]::new)));
     }
 
 }
 ```
 
-- [ ] **Step 6: Run the test to verify it fails**
+- [ ] **Step 10: Run the test to verify it fails**
 
 Run: `./gradlew :plugin:test --tests '*StatRegistryTest'`
 Expected: compilation failure — `StatRegistry` does not exist.
 
-- [ ] **Step 7: Implement `StatRegistry`**
+- [ ] **Step 11: Implement `StatRegistry`**
 
 ```java
 package dev.matswuuu.simulator.beeswarm.stat;
 
-import java.util.Collection;
+import dev.matswuuu.simulator.stat.config.StatConfig;
+import dev.matswuuu.simulator.stat.config.StatDefinition;
+
 import java.util.List;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.stream.Stream;
+import java.util.stream.Collectors;
 
 /**
- * Knows every legal stat name. Validated once at boot so a typo in config
- * fails the server instead of silently resolving to a zero multiplier — which,
- * because CalculationUtil treats stats as multipliers, would zero out pollen
- * collection entirely.
+ * Fails startup when a stat name Beeswarm depends on is absent from the
+ * platform's stat config. Without it an unregistered name resolves to 0, and
+ * StatHolder.calculate multiplies by it, silently zeroing pollen collection.
  */
 public final class StatRegistry {
-
-    private static final Set<String> KNOWN = ConcurrentHashMap.newKeySet();
-
-    static {
-        Stream.of(
-                BeeStatNames.POLLEN,
-                BeeStatNames.BEE_POLLEN,
-                BeeStatNames.HONEY_PER_POLLEN,
-                BeeStatNames.INSTANT_CONVERSION,
-                BeeStatNames.GOO,
-                BeeStatNames.GOO_CONVERSION,
-                BeeStatNames.CRITICAL_CHANCE,
-                BeeStatNames.CRITICAL_POWER,
-                BeeStatNames.SUPER_CRITICAL_CHANCE,
-                BeeStatNames.SUPER_CRITICAL_POWER,
-                BeeStatNames.CAPACITY,
-                BeeStatNames.CAPACITY_MULTIPLIER,
-                BeeStatNames.MOVE_SPEED,
-                BeeStatNames.BEE_ATTACK,
-                BeeStatNames.CRIT,
-                BeeStatNames.BEES_AMOUNT
-        ).forEach(KNOWN::add);
-
-        for (PollenColor color : PollenColor.values()) {
-            KNOWN.add(BeeStatNames.pollen(color));
-            KNOWN.add(BeeStatNames.instantConversion(color));
-            KNOWN.add(BeeStatNames.fieldCapacity(color));
-        }
-    }
 
     private StatRegistry() {
     }
 
-    public static boolean isKnown(String name) {
-        return KNOWN.contains(name);
+    public static List<String> validate(StatConfig config) {
+        Set<String> declared = config.getStats().stream()
+                .map(StatDefinition::getName)
+                .collect(Collectors.toUnmodifiableSet());
+        return BeeStatNames.allRequired().stream()
+                .filter(name -> !declared.contains(name))
+                .sorted()
+                .toList();
     }
 
-    public static List<String> validate(Collection<String> names) {
-        return names.stream().filter(name -> !isKnown(name)).distinct().toList();
-    }
-
-    public static void register(Collection<String> names) {
-        List<String> unknown = validate(names);
-        if (!unknown.isEmpty()) {
-            throw new IllegalStateException("Unknown stat names in config: " + unknown);
+    public static void register(StatConfig config) {
+        List<String> missing = validate(config);
+        if (!missing.isEmpty()) {
+            throw new IllegalStateException(
+                    "simulator.stat is missing definitions required by Beeswarm: " + missing);
         }
     }
 
 }
 ```
 
-- [ ] **Step 8: Run the test to verify it passes**
+- [ ] **Step 12: Run the test to verify it passes**
 
 Run: `./gradlew :plugin:test --tests '*StatRegistryTest'`
 Expected: `BUILD SUCCESSFUL`, 4 tests passed.
 
-- [ ] **Step 9: Port the `Stat` hierarchy and `StatMap`**
-
-Port `Stat`, `CountableStat`, `PercentageStat`, `ProgressiveStat` and `StatMap` into `dev.matswuuu.simulator.beeswarm.stat`, renaming `Stat` to `BeeStat` to avoid colliding with `java.lang` and to match the domain.
-
-Two monolith behaviours to decide explicitly, and both are bugs:
-
-1. `Stat.setMultiplier` floors at `Math.max(1, multiplier)`, so a multiplier can never go below 1. `unequipStative` uses `removeMultiplier` (division) to undo an equip rather than `setMultiplier`. Keep the floor and keep using division.
-2. `StatMap.putConstant` does `dirty.get(key).sum(value)` with **no null check**, unlike `get(key)` which synthesises a zero stat. Port it with a null guard so calling it before `put` does not NPE.
-
-```java
-    public void putConstant(String key, float value) {
-        BeeStat stat = dirty.get(key);
-        if (stat == null) {
-            stat = new CountableStat(key, 0F);
-        }
-        stat.sum(value);
-        dirty.put(key, stat);
-    }
-```
-
-`ProgressiveStat`'s diminishing-returns curve is load-bearing:
-
-```java
-    private static final float MAX = 1;
-    private static final float MULTIPLIER = 1.3F;
-
-    @Override
-    public void sum(float value) {
-        if (value < 0) {
-            numbers.remove(Math.abs(value));
-        } else {
-            numbers.add(value);
-        }
-        float sum = 0F;
-        for (float n : numbers) {
-            sum += n;
-        }
-        this.value = MAX * (sum / (1F + MULTIPLIER * sum));
-    }
-```
-
-- [ ] **Step 10: Implement `CalculationUtil`**
+- [ ] **Step 13: Write the failing test for `CalculationUtil`**
 
 ```java
 package dev.matswuuu.simulator.beeswarm.utils;
 
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
-import dev.matswuuu.simulator.beeswarm.stat.StatMap;
-import lombok.experimental.UtilityClass;
+import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.stat.Stat;
+import dev.matswuuu.simulator.stat.StatHolder;
+import org.junit.jupiter.api.Test;
 
-import java.util.Collection;
-import java.util.Map;
+import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
-@UtilityClass
-public class CalculationUtil {
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-    public double calculate(StatMap stats,
-                            Map<String, Float> overrides,
-                            Collection<String> statNames,
-                            Collection<Double> multipliers,
-                            double value) {
-        for (String statName : statNames) {
-            float statValue = stats.getValue(statName);
-            statValue += overrides.getOrDefault(statName, 0F);
-            value *= statValue;
+class CalculationUtilTest {
+
+    private static final double EPSILON = 1e-9;
+
+    private static final class FixedHolder implements StatHolder {
+
+        private final double value;
+
+        FixedHolder(double value) {
+            this.value = value;
         }
 
-        for (Double multiplier : multipliers) {
-            value *= multiplier;
+        @Override
+        public void registerStat(Stat stat) {
         }
 
-        return Math.max(0, value);
+        @Override
+        public void registerStatProvider(dev.matswuuu.simulator.stat.StatProvider statProvider) {
+        }
+
+        @Override
+        public void setStatNormalizer(dev.matswuuu.simulator.stat.StatNormalizer normalizer) {
+        }
+
+        @Override
+        public BigNumber getStatValue(String statName) {
+            return new BigNumber(value);
+        }
+
     }
 
-    public double crit(Random random, StatMap stats, double value) {
-        if (random.nextDouble() <= stats.getValue(BeeStatNames.CRITICAL_CHANCE)) {
-            value += value * stats.getValue(BeeStatNames.CRITICAL_POWER);
+    /** Always returns a value below any threshold, so a crit never fires. */
+    private static final class NeverCrits extends Random {
+
+        @Override
+        public double nextDouble() {
+            return 0.5;
         }
-        if (random.nextDouble() <= stats.getValue(BeeStatNames.SUPER_CRITICAL_CHANCE)) {
-            value += value * stats.getValue(BeeStatNames.SUPER_CRITICAL_POWER);
-        }
-        return Math.max(0, value);
+
+    }
+
+    @Test
+    void multipliersCompose() {
+        BigNumber result = CalculationUtil.applyMultipliers(
+                new FixedHolder(1.0), new BigNumber(10.0), List.of(2.0, 3.0));
+        assertEquals(60.0, result.doubleValue(), EPSILON);
+    }
+
+    @Test
+    void noMultipliersLeavesValueUnchanged() {
+        BigNumber result = CalculationUtil.applyMultipliers(
+                new FixedHolder(1.0), new BigNumber(10.0), List.of());
+        assertEquals(10.0, result.doubleValue(), EPSILON);
+    }
+
+    @Test
+    void critLeavesValueAloneWhenBothRollsFail() {
+        BigNumber result = CalculationUtil.crit(new NeverCrits(), new FixedHolder(0.0), new BigNumber(10.0));
+        assertEquals(10.0, result.doubleValue(), EPSILON);
+    }
+
+    @Test
+    void superCritStacksMultiplicativelyNotAdditively() {
+        // chance always met (roll 0.0 <= 0.0), power 1.0 -> 10 * 2 = 20, twice -> 10 * 2 * 2 = 40
+        Random alwaysCrits = new Random() {
+            @Override
+            public double nextDouble() {
+                return 0.0;
+            }
+        };
+        BigNumber result = CalculationUtil.crit(alwaysCrits, new FixedHolder(0.0), new BigNumber(10.0));
+        assertEquals(40.0, result.doubleValue(), EPSILON);
+    }
+
+    @Test
+    void critNeverReturnsNegative() {
+        Random alwaysCrits = new Random() {
+            @Override
+            public double nextDouble() {
+                return 0.0;
+            }
+        };
+        BigNumber result = CalculationUtil.crit(alwaysCrits, new FixedHolder(-5.0), new BigNumber(10.0));
+        assertEquals(0.0, result.doubleValue(), EPSILON);
+    }
+
+    @Test
+    void statNamesAreMultipliersNotAdditends() {
+        // A holder returning 1.0 for every stat must leave the value untouched.
+        BigNumber viaPlatform = new FixedHolder(1.0).calculate(new BigNumber(10.0), BeeStatNames.POLLEN);
+        assertEquals(10.0, viaPlatform.doubleValue(), EPSILON);
     }
 
 }
 ```
 
-The `Random` is **injected** rather than taken from `RandomUtils`, so crit rolls are deterministic under test. Two independent rolls, both able to fire, and super crit stacks multiplicatively: a double crit is `v * (1 + P) * (1 + SP)`, not additive.
+- [ ] **Step 14: Run the test to verify it fails**
 
-- [ ] **Step 11: Run all stat tests**
+Run: `./gradlew :plugin:test --tests '*CalculationUtilTest'`
+Expected: compilation failure — `CalculationUtil` does not exist.
 
-Run: `./gradlew :plugin:test --tests '*StatRegistryTest' --tests '*CalculationUtilTest' --tests '*StatMapTest'`
-Expected: `BUILD SUCCESSFUL`.
+- [ ] **Step 15: Implement `CalculationUtil`**
 
-- [ ] **Step 12: Commit**
+```java
+package dev.matswuuu.simulator.beeswarm.utils;
+
+import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
+import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.stat.StatHolder;
+import lombok.experimental.UtilityClass;
+
+import java.util.Collection;
+import java.util.Random;
+
+@UtilityClass
+public class CalculationUtil {
+
+    public BigNumber applyMultipliers(StatHolder stats, BigNumber value,
+                                      Collection<Double> multipliers) {
+        BigNumber result = value.copy();
+        for (Double multiplier : multipliers) {
+            result = result.multiply(new BigNumber(multiplier));
+        }
+        return result;
+    }
+
+    public BigNumber crit(Random random, StatHolder stats, BigNumber value) {
+        BigNumber result = value.copy();
+        if (random.nextDouble() <= stats.getStatValue(BeeStatNames.CRITICAL_CHANCE).doubleValue()) {
+            result = result.add(result.multiply(stats.getStatValue(BeeStatNames.CRITICAL_POWER)));
+        }
+        if (random.nextDouble() <= stats.getStatValue(BeeStatNames.SUPER_CRITICAL_CHANCE).doubleValue()) {
+            result = result.add(result.multiply(stats.getStatValue(BeeStatNames.SUPER_CRITICAL_POWER)));
+        }
+        if (result.signum() < 0) {
+            return new BigNumber(0);
+        }
+        return result;
+    }
+
+}
+```
+
+The `Random` is **injected**, so crit rolls are deterministic under test. Two independent rolls, both able to fire, and super crit stacks multiplicatively: a double crit is `v * (1 + P) * (1 + SP)`.
+
+Verify `BigNumber`'s exact API before writing — its arithmetic method names and whether they mutate or return new instances matter:
+
+```bash
+rg -n 'public ' ~/IdeaProjects/cristalix/simulators/simulator-core/commons/src/main/java/dev/matswuuu/simulator/number/BigNumber.java
+```
+
+The semantic requirement is fixed regardless: crit adds `value * power` to the current value, twice, and floors the result at 0.
+
+- [ ] **Step 16: Run all Task 6 tests**
+
+Run: `./gradlew :plugin:test --tests '*StatRegistryTest' --tests '*CalculationUtilTest' --tests '*ProgressiveStatTest'`
+Expected: `BUILD SUCCESSFUL`, 15 tests passed.
+
+- [ ] **Step 17: Commit**
 
 ```bash
 git add -A
-git commit -m "feat(stat): add BeeStat hierarchy, StatMap, BeeStatNames, StatRegistry
+git commit -m "feat(stat): adopt the platform stat system, port ProgressiveStat
 
-StatRegistry validates every config stat name at boot. Previously an
-unknown name resolved to 0.0, and because CalculationUtil treats stats
-as multipliers, a single missing config entry silently zeroed pollen
-collection with nothing logged.
+simulator-core already ships Stat/FlatStat/PercentStat/StatService/
+StatHolder, and StatHolder.calculate(BigNumber, String...) already
+multiplies by named stats - the exact semantics of the monolith's
+CalculationUtil.calculate. Porting a second stat hierarchy would have put
+two competing Stat classes on the same player.
 
-Drops GenericStatConfiguration (89 LOC), a Spring Boot binder workaround
-that Jackson does not need."
+Ported ProgressiveStat alone: its diminishing-returns curve x/(1+1.3x) has
+no platform equivalent, and Stat.REGISTRY plus StatDefinition.createStat()
+exist so a game can add a subtype.
+
+StatRegistry fails startup when a required stat name is missing from
+simulator.stat, converting a silent zeroing of the economy into a crash."
 ```
 
 ---
-
 ### Task 7: The bee handler chain
 
 **Files:**
@@ -2224,7 +2448,7 @@ field trivially breaks the economy."
 - Test: `plugin/src/test/java/dev/matswuuu/simulator/beeswarm/hive/PollenConversionServiceTest.java`
 
 **Interfaces:**
-- Consumes: `BeeSwarmPlayer` (Task 8), `StatMap` and `BeeStatNames` (Task 6), `BeeHiveHandler` (Task 7).
+- Consumes: `BeeSwarmPlayer` (Task 8), `BeeStatNames` and the platform's `StatHolder` (Task 6), `BeeHiveHandler` (Task 7).
 - Produces: `PollenConversionService.convert(BeeSwarmPlayer player, int beeIndex)` returning `double` honey produced.
 - Produces: `HiveManager` registering the `hiveconvert` Wada `Zone` and calling `BeeHiveHandler.setConverting(UUID, boolean)`.
 
@@ -2325,7 +2549,7 @@ git commit -m "feat(hive): add PollenConversionService and HiveManager"
 - Test: `plugin/src/test/java/dev/matswuuu/simulator/beeswarm/user/PollenManagerTest.java`
 
 **Interfaces:**
-- Consumes: `FlowerBlock`/`FieldService` (Task 9), `CalculationUtil`/`StatMap` (Task 6), `BeeSwarmPlayer` (Task 8).
+- Consumes: `FlowerBlock`/`FieldService` (Task 9), `CalculationUtil`/`StatHolder` (Task 6), `BeeSwarmPlayer` (Task 8).
 - Produces: `PollenManager.collectPollen(BeeSwarmPlayer, FlowerBlock, PollenSource, PollenCalculation)` returning `CollectedPollenData`.
 
 **Order matters and is easy to get wrong.** The instant-conversion chain runs in this exact order, each step consuming from `pollen` before the next:
@@ -2348,10 +2572,25 @@ It is 214 lines. Port its `collectPollen` body faithfully.
 
 - [ ] **Step 2: Write the failing test for the conversion chain**
 
+The chain is asserted through the real `collectPollen`, not through a
+throwaway helper type. `InstantStatHolder` is a test double implementing the
+platform's `StatHolder`, so each stat can be given an exact value.
+
 ```java
 package dev.matswuuu.simulator.beeswarm.user;
 
+import dev.matswuuu.simulator.beeswarm.field.FlowerBlock;
+import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
+import dev.matswuuu.simulator.beeswarm.stat.PollenColor;
+import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.stat.Stat;
+import dev.matswuuu.simulator.stat.StatHolder;
+import dev.matswuuu.simulator.stat.StatNormalizer;
+import dev.matswuuu.simulator.stat.StatProvider;
 import org.junit.jupiter.api.Test;
+
+import java.util.HashMap;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -2359,51 +2598,122 @@ class PollenManagerChainTest {
 
     private static final double EPSILON = 1e-9;
 
+    static final class InstantStatHolder implements StatHolder {
+
+        private final Map<String, Double> values = new HashMap<>();
+
+        InstantStatHolder set(String name, double value) {
+            values.put(name, value);
+            return this;
+        }
+
+        @Override
+        public void registerStat(Stat stat) {
+        }
+
+        @Override
+        public void registerStatProvider(StatProvider statProvider) {
+        }
+
+        @Override
+        public void setStatNormalizer(StatNormalizer normalizer) {
+        }
+
+        @Override
+        public BigNumber getStatValue(String statName) {
+            return new BigNumber(values.getOrDefault(statName, 1.0));
+        }
+
+    }
+
+    private static CollectedPollenData collect(Map<String, Double> stats, double pollen,
+                                              String instantColor) {
+        InstantStatHolder holder = new InstantStatHolder();
+        stats.forEach(holder::set);
+        PollenManager manager = new PollenManager(holder, new java.util.Random(1));
+        FlowerBlock flower = FlowerBlock.forTesting(0, 64, 0, 10.0);
+        flower.setState(FlowerStateKey.GOO, false);
+        return manager.collectPollen(holder, flower, PollenSource.BEE,
+                PollenCalculation.fixed(pollen), instantColor);
+    }
+
     @Test
     void instantConversionRunsBeforeInstantColourConversion() {
-        // 100 pollen, INSTANT_CONVERSION = 0.25 -> 25 honey, 75 pollen left.
-        // INSTANT_RED_CONVERSION = 0.25 -> 18.75 honey, 56.25 pollen left.
-        ConversionResult result = ConversionResult.of(100.0, 0.25, 0.25);
+        // 100 pollen; INSTANT_CONVERSION 0.25 -> 25 honey, 75 left;
+        // INSTANT_RED_CONVERSION 0.25 -> 18.75 honey, 56.25 left.
+        CollectedPollenData result = collect(Map.of(
+                BeeStatNames.INSTANT_CONVERSION, 0.25,
+                BeeStatNames.instantConversion(PollenColor.RED), 0.25,
+                BeeStatNames.HONEY_PER_POLLEN, 1.0), 100.0, PollenColor.RED.name());
+
         assertEquals(43.75, result.getHoney(), EPSILON);
         assertEquals(56.25, result.getPollen(), EPSILON);
     }
 
     @Test
     void aLaterRateAppliesOnlyToWhatIsLeft() {
-        ConversionResult result = ConversionResult.of(100.0, 0.9, 0.5);
+        CollectedPollenData result = collect(Map.of(
+                BeeStatNames.INSTANT_CONVERSION, 0.9,
+                BeeStatNames.instantConversion(PollenColor.RED), 0.5,
+                BeeStatNames.HONEY_PER_POLLEN, 1.0), 100.0, PollenColor.RED.name());
+
         assertEquals(95.0, result.getHoney(), EPSILON);
         assertEquals(5.0, result.getPollen(), EPSILON);
+    }
+
+    @Test
+    void honeyPerPollenScalesTheTotal() {
+        CollectedPollenData result = collect(Map.of(
+                BeeStatNames.INSTANT_CONVERSION, 1.0,
+                BeeStatNames.HONEY_PER_POLLEN, 0.5), 100.0, PollenColor.WHITE.name());
+
+        assertEquals(50.0, result.getHoney(), EPSILON);
+        assertEquals(0.0, result.getPollen(), EPSILON);
     }
 
 }
 ```
 
+If `FlowerBlock.setState` / `FlowerStateKey` do not exist in the shape this test
+needs, add them in Task 9 — the state flag is what gates the `GOO` steps of the
+chain, so the test depends on it.
+
 - [ ] **Step 3: Run the test to verify it fails**
 
 Run: `./gradlew :plugin:test --tests '*PollenManagerChainTest'`
-Expected: compilation failure — `ConversionResult` does not exist.
+Expected: compilation failure — `PollenManager` does not exist.
 
-- [ ] **Step 4: Implement the chain and verify it passes**
+- [ ] **Step 4: Port `PollenManager` and verify the chain tests pass**
 
-Implement `ConversionResult` as a small value class, then port `PollenManager`. Run `./gradlew :plugin:test --tests '*PollenManagerChainTest'` and expect `BUILD SUCCESSFUL`.
+Port `collectPollen` faithfully. The chain consumes from `pollen` before each
+next step, which is what the three tests pin.
 
-- [ ] **Step 5: Write the capacity-clamp test**
+Run: `./gradlew :plugin:test --tests '*PollenManagerChainTest'`
+Expected: `BUILD SUCCESSFUL`, 3 tests passed.
 
-The monolith clamps pollen at capacity **twice**: once before conversion (an already-full player is rejected outright) and once after. Both matter.
+- [ ] **Step 5: Write the capacity-clamp tests**
+
+The monolith clamps pollen at capacity **twice**: once before conversion (an
+already-full player is rejected outright) and once after. Both matter, and both
+are easy to drop when porting.
 
 ```java
     @Test
     void fullPlayerIsRejectedBeforeAnyConversion() {
         // capacity 10, player already holds 10 -> collects nothing at all
-        assertEquals(0.0, collectWithPollen(10.0, 10.0).getHoney(), EPSILON);
+        assertEquals(0.0, collectAtCapacity(10.0, 10.0).getHoney(), EPSILON);
     }
 
     @Test
     void overflowAfterConversionClampsRatherThanOverflows() {
         // capacity 10, player holds 9, conversion yields 5 pollen -> clamped to 10
-        assertEquals(10.0, collectWithPollen(9.0, 10.0).getPollen(), EPSILON);
+        assertEquals(10.0, collectAtCapacity(9.0, 10.0).getPollen(), EPSILON);
     }
 ```
+
+`collectAtCapacity(heldPollen, capacity)` builds a player holding `heldPollen`
+with `CAPACITY` set to `capacity` and calls `collectPollen`, mirroring the
+`collect(...)` helper above.
 
 - [ ] **Step 6: Run all `PollenManager` tests**
 
@@ -2552,6 +2862,10 @@ in the result is validated against StatRegistry at boot."
 
 - [ ] **Step 1: Write the integration test**
 
+The invariant: a bee gathers pollen, the player converts pollen to honey, and
+the honey lands on the player. Stats come from the platform's `StatConfig` /
+`StatDefinition` mechanism, not from a ported stat hierarchy.
+
 ```java
 package dev.matswuuu.simulator.beeswarm;
 
@@ -2560,11 +2874,13 @@ import dev.matswuuu.simulator.beeswarm.hive.PollenConversionService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
 import dev.matswuuu.simulator.beeswarm.user.CollectedPollenData;
+import dev.matswuuu.simulator.beeswarm.user.PollenCalculation;
 import dev.matswuuu.simulator.beeswarm.user.PollenManager;
 import dev.matswuuu.simulator.beeswarm.user.PollenSource;
+import dev.matswuuu.simulator.stat.FlatStat;
+import dev.matswuuu.simulator.stat.Stat;
 import org.junit.jupiter.api.Test;
 
-import java.util.Random;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -2572,32 +2888,56 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CoreLoopIntegrationTest {
 
+    private static final double EPSILON = 1e-9;
+
+    private static BeeSwarmPlayer playerWith(double pollen, double honeyPerPollen) {
+        BeeSwarmPlayer player = new BeeSwarmPlayer(UUID.randomUUID());
+        player.registerStat(flat(BeeStatNames.POLLEN, 1.0));
+        player.registerStat(flat(BeeStatNames.HONEY_PER_POLLEN, honeyPerPollen));
+        player.registerStat(flat(BeeStatNames.CONVERT_RATE, 10.0));
+        player.registerStat(flat(BeeStatNames.CAPACITY, 1000.0));
+        player.setPollen(pollen);
+        return player;
+    }
+
+    private static Stat flat(String name, double value) {
+        FlatStat stat = new FlatStat();
+        stat.setName(name);
+        stat.setValue(value);
+        return stat;
+    }
+
     @Test
     void beeGathersPollenThenPlayerConvertsItToHoney() {
-        BeeSwarmPlayer player = new BeeSwarmPlayer(UUID.randomUUID());
-        player.registerStat(BeeStat.BASE.define(BeeStatNames.POLLEN, 1.0f));
-        player.registerStat(BeeStat.BASE.define(BeeStatNames.HONEY_PER_POLLEN, 0.1f));
+        BeeSwarmPlayer player = playerWith(0.0, 0.1);
 
         FlowerBlock flower = FlowerBlock.forTesting(0, 64, 0, 10.0);
-        PollenManager pollenManager = new PollenManager(null, null);
+        PollenManager pollenManager = new PollenManager(player, new java.util.Random(1));
 
         CollectedPollenData collected = pollenManager.collectPollen(
-                player, flower, PollenSource.BEE, PollenCalculation.fixed(10.0));
+                player, flower, PollenSource.BEE, PollenCalculation.fixed(10.0),
+                dev.matswuuu.simulator.beeswarm.stat.PollenColor.WHITE.name());
 
-        assertTrue(collected.getPollen() > 0);
+        assertTrue(collected.getPollen() > 0, "bee should have gathered pollen");
 
-        PollenConversionService hive = new PollenConversionService();
-        double honey = hive.convert(player);
+        double honey = new PollenConversionService().convert(player);
 
-        assertEquals(10.0 * 0.1, honey, 1e-9);
-        assertEquals(honey, player.getHoney(), 1e-9);
+        assertEquals(collected.getPollen() * 0.1, honey, EPSILON);
+        assertEquals(honey, player.getHoney(), EPSILON);
+        assertEquals(0.0, player.getPollen(), EPSILON);
     }
 
 }
 ```
 
-Adjust the constructor arguments to match what Tasks 9–11 actually define. The point of the test is the invariant, not the exact signatures.
+Adjust constructor arguments to match what Tasks 9–11 actually produced. The
+assertions are the invariant, and they are the point of the gate.
 
+- [ ] **Step 2: Run the full suite**
+
+```bash
+./gradlew :commons:test :plugin:test
+```
 - [ ] **Step 2: Run the full suite**
 
 ```bash
@@ -2645,7 +2985,9 @@ The spine is coordinator-owned. Leaves are parallel.
 | B | 9, 10, 11 | `plugin.field`, `plugin.hive`, `plugin.user` |
 | C | 12, 3 | spike (reads Tasks 5–7), infra |
 
-Dependencies: A before B (B consumes `V3`, `StatMap`, `BeeHiveHandler`); A before C's spike; B before Task 14.
+Dependencies: A before B (B consumes `V3`, `ProgressiveStat`, `BeeHiveHandler`); A before C's spike; B before Task 14.
+
+**Ruling:** execute sequentially, not in parallel batches. Tasks 4, 8 and 13 all write spine files, and parallel leaves would race on `BssChannel`, the build files and `build/` output. The batching table records package disjointness for future use, not this run's schedule.
 
 **Between batches:** run `./gradlew :plugin:compileJava`, then review. Land each task as its own commit so a bad port is one `git revert`.
 
@@ -2656,5 +2998,5 @@ Dependencies: A before B (B consumes `V3`, `StatMap`, `BeeHiveHandler`); A befor
 ## Self-review notes
 
 - **Spec coverage:** §5 modules → Task 1. §6 boot → Task 4 Step 7. §7 composition root → Tasks 4, 8. §8 `simulator-core` seam → Task 2. §9 packages → all. §10 substitutions → applied per task. §11 porting classes → Tasks 5–7 are Lift, 8–11 are Adapt/Rewrite. §12.1 Wave 0 → Tasks 1–4. §12.2 Wave 1 → Tasks 5–11. §12.3 config migration → Task 13. §12.4 deferred handlers → Attack and Ability are absent by design. §13 data flow → Tasks 8, 11. §14 failure handling → `StatRegistry` (Task 6), `SafeScheduler` (Task 4), fail-fast config (Task 13). §15 testing → tests in Tasks 4–11, gate in Task 14. §16 multi-agent → batching section.
-- **Gaps deferred, deliberately:** the `mod` module has a stub `BeeSwarmSimulatorMod` only; the client-side swarm rendering is Wave 4. `PollenManager` posts payloads that no client listener consumes yet, which is fine because nothing asserts on them until Wave 4. The `StatName`→`BeeStat` rename means Task 6's agent must not also rename references inside Tasks 5 and 7.
+- **Gaps deferred, deliberately:** the `mod` module has a stub `BeeSwarmSimulatorMod` only; the client-side swarm rendering is Wave 4. `PollenManager` posts payloads that no client listener consumes yet, which is fine because nothing asserts on them until Wave 4. The platform's `Stat`/`StatHolder` replace the monolith's, so `CalculationUtil.calculate` is deleted in favour of `StatHolder.calculate`; Task 11 and Task 14 must call the platform API, not a ported copy.
 - **Known unknowns flagged for the agent:** Task 8 Step 5 requires verifying `SimulatorPlayerDocument`'s exact read/write method names before writing the document subclass; Task 6 Step 9 requires reading the monolith `Stat` hierarchy in full before porting.
