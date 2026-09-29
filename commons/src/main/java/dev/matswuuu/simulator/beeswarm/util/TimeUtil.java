@@ -12,7 +12,14 @@ import java.util.TimeZone;
 @UtilityClass
 public class TimeUtil {
 
-    public static long currentTimeMillis = -1;
+    /**
+     * Test seam: at {@code -1} the wall clock is used, any other value is
+     * returned verbatim by {@link #millis()}. Written only from the main thread
+     * or from a test, hence {@code volatile} — this project runs a
+     * virtual-thread executor, and a plain {@code long} write gives neither
+     * visibility nor atomicity across threads.
+     */
+    public static volatile long currentTimeMillis = -1;
 
     public long millis() {
         return currentTimeMillis == -1 ?

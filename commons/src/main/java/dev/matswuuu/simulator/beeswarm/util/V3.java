@@ -4,6 +4,28 @@ import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 
+/**
+ * Mutable three-component vector, ported verbatim from the monolith.
+ *
+ * <h2>No {@code equals}/{@code hashCode}, deliberately</h2>
+ *
+ * <p>This class deliberately inherits identity equality from {@code Object}.
+ * {@code BeeEntityController.getArea} sorts by {@code V3::hashCode} and the
+ * monolith stores {@code V3} instances in {@code HashSet}s, so swarm slot
+ * ordering is derived from identity hash codes — non-deterministic across JVM
+ * runs, which is how it has always behaved.
+ *
+ * <p>Do not add {@code @Data} or {@code @EqualsAndHashCode} to make an
+ * assertion read better. Value equality would reorder swarm formation and
+ * change which bee picks which cell, and <em>no test in this module would
+ * fail</em>, because the code that would silently change still lives in the
+ * monolith rather than here.
+ *
+ * <p>Consequently, assert "the operation returned {@code this}" with
+ * {@code assertSame}, never {@code assertEquals}.
+ *
+ * @see V3#length() for the other load-bearing quirk in this class
+ */
 @ToString
 @Accessors(chain = true)
 @Setter
@@ -82,6 +104,15 @@ public class V3 {
         return this;
     }
 
+    /**
+     * Euclidean length plus one.
+     *
+     * <p>The {@code + 1} is load-bearing and must not be "corrected": it makes
+     * {@link #normalize()} a no-op on a zero vector instead of producing
+     * {@code 0 / 0 = NaN}, and it softens every step so movement lands slightly
+     * short of its target and never overshoots. {@code V3Test} pins it — if that
+     * test fails, this method is wrong, not the test.
+     */
     public double length() {
         return Math.sqrt((x * x) + (y * y) + (z * z)) + 1;
     }

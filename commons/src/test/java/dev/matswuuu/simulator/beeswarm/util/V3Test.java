@@ -3,6 +3,7 @@ package dev.matswuuu.simulator.beeswarm.util;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
 class V3Test {
 
@@ -31,7 +32,9 @@ class V3Test {
     void operationsMutateInPlaceAndChain() {
         V3 v = new V3(1, 2, 3);
         V3 returned = v.add(new V3(1, 1, 1));
-        assertEquals(v, returned);
+        // assertSame, not assertEquals: V3 deliberately has no equals, and this
+        // test must keep pinning "returns this" if equals is ever added.
+        assertSame(v, returned);
         assertEquals(2.0, v.getX(), EPSILON);
         assertEquals(3.0, v.getY(), EPSILON);
         assertEquals(4.0, v.getZ(), EPSILON);
