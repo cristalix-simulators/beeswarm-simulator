@@ -3048,9 +3048,11 @@ sawtooth in `[0,1)` with a 50 ms period, once per render frame, gated at ≥10 m
 
 - Hive: `720° / 7°` per arrival ≈ 103 arrivals per batch. 40 Hz → 2.6 s per batch; 20 Hz → 5.2 s.
   **Honey income halves.**
-- Gather: 2 arrivals required inside a **3-second wall-clock window**. At 20 Hz bees arrive
-  later and many **miss the window entirely** and re-pick a target. Pollen income drops by
-  *more than* 2×.
+- Gather: **36 arrivals** required inside a **3-second wall-clock window** (corrected in
+  Task 7 — this was previously mis-stated as 2). `data.setLeans` is only written when pitch
+  reaches 0 or 70, so the stored counter stays 0 while pitch ramps 2,4,…,70; arrival 35 stores
+  `leans=1` and arrival 36 collects. At 20 Hz bees arrive later and many **miss the window
+  entirely** and re-pick a target.
 
 Every cadence-sensitive behaviour is gated on arrival, and arrival rate = `rate × t × step`.
 So **one knob restores all of them**: `40 Hz × 0.5 == 20 Hz × 1.0`.
