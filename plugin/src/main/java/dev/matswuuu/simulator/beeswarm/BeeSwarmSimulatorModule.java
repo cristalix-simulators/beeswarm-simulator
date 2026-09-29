@@ -75,7 +75,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 statService, gameObjectService, auraService, petService, perkService,
                 eventService, settingsService, notificationService, visualObjectService,
                 configModule.getGameResourceConfig(), guideService, battlePassService,
-                boosterService, rebirthService, vipService, chatService);
+                boosterService, rebirthService, vipService, chatService, leaderboardService);
     }
 
     /**

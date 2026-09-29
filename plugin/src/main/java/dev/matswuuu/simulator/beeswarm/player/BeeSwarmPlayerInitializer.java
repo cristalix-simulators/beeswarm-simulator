@@ -5,6 +5,7 @@ import dev.matswuuu.simulator.beeswarm.GameServices;
 import dev.matswuuu.simulator.battlepass.BattlePassService;
 import dev.matswuuu.simulator.booster.BoosterService;
 import dev.matswuuu.simulator.chat.ChatService;
+import dev.matswuuu.simulator.leaderboard.LeaderboardService;
 import dev.matswuuu.simulator.event.EventService;
 import dev.matswuuu.simulator.game.GameObjectService;
 import dev.matswuuu.simulator.game.aura.AuraService;
@@ -42,16 +43,18 @@ import dev.matswuuu.simulator.world.SimulatorWorldService;
  * <p>Wave 1 overrides no hooks. Offline pollen and honey belong in {@code initializeData}, which
  * runs on every load rather than only on first join, and there is no offline accrual yet.
  *
- * <p><b>The 19 platform arguments below are pinned to the published artifact, not to
- * simulator-core's source tree.</b> This project depends on
- * {@code dev.matswuuu.simulator:plugin:1.0.0-SNAPSHOT} as a released jar, and Gradle prefers the
- * remote timestamped build over {@code mavenLocal} for SNAPSHOTs — so the source tree is not what
- * this compiles against. As of writing the two DIVERGE: the tree's
- * {@code SimulatorPlayerInitializer} has gained a trailing {@code LeaderboardService} (21
- * arguments) while the published jar still has 20. This constructor therefore targets the jar.
- * <b>If a simulator-core publish adds or removes a constructor parameter, this call site breaks,
- * and that is the intended failure — it is loud, not silent. Fix by moving both repositories in
- * the same change; never by widening this call to match an unreleased tree.
+ * <p><b>This call site tracks the published artifact, not simulator-core's source tree.</b> This
+ * project depends on {@code dev.matswuuu.simulator:plugin:1.0.0-SNAPSHOT} as a released jar, and
+ * Gradle prefers the remote timestamped build over {@code mavenLocal} for SNAPSHOTs — so the
+ * source tree is not necessarily what this compiles against.
+ *
+ * <p>This has already bitten once. The tree's {@code SimulatorPlayerInitializer} gained a trailing
+ * {@code LeaderboardService} (20 arguments → 21) while the published jar still had 20; the branch
+ * was written against the jar, and a later publish broke the build with a constructor-arity
+ * error. That is the intended failure mode: loud, immediately diagnosable, and fixed in one place.
+ * <b>When a simulator-core publish changes this constructor, update the whole parameter list
+ * here and in {@code BeeSwarmSimulatorModule.getPlayerInitializer()} in the same change</b> — they
+ * are two halves of one signature, and the compiler will not tell you about the other one.
  */
 public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwarmPlayer> {
 
@@ -84,12 +87,13 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
             BoosterService boosterService,
             RebirthService rebirthService,
             VipService vipService,
-            ChatService chatService) {
+            ChatService chatService,
+            LeaderboardService leaderboardService) {
         super(BIND_CATEGORY, worldService, playerService, resourcePackService,
                 statService, gameObjectService, auraService, petService, perkService,
                 eventService, settingsService, notificationService, visualObjectService,
                 resourceConfig, guideService, battlePassService, boosterService,
-                rebirthService, vipService, chatService);
+                rebirthService, vipService, chatService, leaderboardService);
         this.gameServices = gameServices;
     }
 
