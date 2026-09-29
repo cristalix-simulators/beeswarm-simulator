@@ -79,6 +79,21 @@ public abstract class BeeGatherHandler implements BeeHandler {
     }
 
     /**
+     * The wall clock, as a seam.
+     *
+     * <p><b>Not</b> {@code TimeUtil.millis()}, on purpose: that one is a global mutable static
+     * that tests pin, and a gather window that stopped running whenever a test pinned it would be
+     * a worse bug than an untestable one. This is per-handler instead — nothing else can move it,
+     * production never overrides it, and a test can advance it without touching global state.
+     *
+     * <p>Override in a test to prove the window actually expires. {@link #GATHER_WINDOW_MILLIS} is
+     * the load-bearing constant in this class and Task 12's whole economy argument rests on it.
+     */
+    protected long now() {
+        return System.currentTimeMillis();
+    }
+
+    /**
      * Picks a pollen block within five blocks below the player, or {@code null} if there is none
      * in that column of the search area.
      *
@@ -121,13 +136,13 @@ public abstract class BeeGatherHandler implements BeeHandler {
                 return null;
             }
 
-            data = new GatheringBeeData(target);
+            data = new GatheringBeeData(target, now());
             map.put(beeIndex, data);
         }
 
-        // Deliberately System.currentTimeMillis(), not TimeUtil.millis(): the window is wall clock
-        // and must keep running if the test seam is pinned.
-        if (data.getStartTime() < System.currentTimeMillis() - GATHER_WINDOW_MILLIS) {
+        // The window is wall clock, deliberately read through now() rather than the global
+        // TimeUtil test seam — see now().
+        if (data.getStartTime() < now() - GATHER_WINDOW_MILLIS) {
             removeData(playerId, beeIndex);
             return null;
         }
@@ -197,14 +212,15 @@ public abstract class BeeGatherHandler implements BeeHandler {
     /** A bee's chosen target and how far through its lean it is. */
     private static final class GatheringBeeData {
 
-        private final long startTime = System.currentTimeMillis();
+        private final long startTime;
         private final V3 target;
 
         private float pitch;
         private int leans;
 
-        private GatheringBeeData(V3 target) {
+        private GatheringBeeData(V3 target, long startTime) {
             this.target = target;
+            this.startTime = startTime;
         }
 
         long getStartTime() {

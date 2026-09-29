@@ -207,16 +207,39 @@ class BeeEntityControllerTest {
 
     @Test
     void isTargetReachedUsesASquaredDistanceOfOneHundredth() {
-        // squaredDistance <= 0.01, i.e. within 0.1 blocks. 0.05 and 0.2 are used rather than the
-        // exact 0.1 boundary because 0.1 * 0.1 == 0.010000000000000002 in binary floating point.
+        // squaredDistance <= 0.01, i.e. within 0.1 blocks.
+        //
+        // The three negative cases are spread deliberately. A single one is not enough: 0.2 * 0.2
+        // is 0.04000000000000001, so with only 0.05 / 0.2 the test still passes when the threshold
+        // is loosened from 0.01 to 0.04. 0.15 squares to 0.0225, which is clear of both ends, so
+        // the mutation is caught. The exact 0.1 boundary is avoided because 0.1 * 0.1 is
+        // 0.010000000000000002 in binary floating point and would test the ULP, not the rule.
         TestBees.StubController controller = new TestBees.StubController();
         var bee = new TestBees.StubBee(new V3(0, 0, 0));
 
         bee.setTarget(new V3(0.05, 0, 0));
-        assertTrue(controller.isTargetReached(bee));
+        assertTrue(controller.isTargetReached(bee), "squared 0.0025 is inside");
+
+        bee.setTarget(new V3(0.15, 0, 0));
+        assertFalse(controller.isTargetReached(bee), "squared 0.0225 is outside 0.01");
 
         bee.setTarget(new V3(0.2, 0, 0));
-        assertFalse(controller.isTargetReached(bee));
+        assertFalse(controller.isTargetReached(bee), "squared 0.0400 is well outside");
+    }
+
+    @Test
+    void theArrivalThresholdIsNotLoosenedByFourTimes() {
+        // The single assertion a reviewer has to be able to mutate: change 0.01 to 0.04 in
+        // BeeEntityController.isTargetReached and this fails. 0.01 gates arrival for BOTH handlers,
+        // and every income figure in the plan is a function of it.
+        TestBees.StubController controller = new TestBees.StubController();
+        var bee = new TestBees.StubBee(new V3(0, 0, 0));
+
+        for (double distance : new double[]{0.15, 0.2, 0.5, 1.0}) {
+            bee.setTarget(new V3(distance, 0, 0));
+            assertFalse(controller.isTargetReached(bee),
+                    "a bee " + distance + " blocks out has not arrived");
+        }
     }
 
     @Test
@@ -230,28 +253,29 @@ class BeeEntityControllerTest {
     // ---------------------------------------------------------------- pollen
 
     /**
-     * {@code POLLEN_ID} is a hardcoded Minecraft 1.12.2 numeric block-id list. DiamondPaper has no
-     * numeric block ids, so the <em>check</em> is now a material name and the constant survives
-     * only as the historical record of what it used to mean. It is pinned so a future cleanup
-     * cannot quietly re-point it at whatever the modern ids happen to be.
+     * The two pollen ids, verbatim from the monolith and both live on this platform.
+     *
+     * <p>38 is {@code Material.RED_ROSE} — {@code RED_ROSE} is the <b>1.12.2</b> name; 1.13 renamed
+     * it to {@code POPPY}, which does not exist here. 3154 is a Cristalix custom block called
+     * {@code torchflower}, not a lilac, and it has no {@code Material} at all. Verified by running
+     * the resolved platform jars; see {@code BeeEntityController.POLLEN_ID}.
      */
     @Test
-    void pollenIdKeepsTheLegacyOneTwelveTwoBlockIds() {
+    void pollenIdIsRedRoseAndTheCustomTorchflowerBlock() {
         assertEquals(List.of(38, 3154), List.copyOf(BeeEntityController.POLLEN_ID));
+        assertTrue(BeeEntityController.isPollenBlock(38));
+        assertTrue(BeeEntityController.isPollenBlock(3154));
     }
 
     @Test
-    void pollenMaterialIsRedRoseOrLilac() {
-        assertTrue(BeeEntityController.isPollenMaterial("RED_ROSE"));
-        assertTrue(BeeEntityController.isPollenMaterial("LILAC"));
-        assertFalse(BeeEntityController.isPollenMaterial("DANDELION"));
-        assertFalse(BeeEntityController.isPollenMaterial("PEONY"));
-        assertFalse(BeeEntityController.isPollenMaterial("POPPY"),
-                "RED_ROSE is the 1.13+ name for poppy; keep one spelling, not two");
-        assertFalse(BeeEntityController.isPollenMaterial("AIR"));
-        assertFalse(BeeEntityController.isPollenMaterial("red_rose"), "Material.name() is upper case");
-        assertFalse(BeeEntityController.isPollenMaterial(""));
-        assertFalse(BeeEntityController.isPollenMaterial(null));
+    void pollenBlockRejectsEverythingElseIncludingTheUnloadedChunkSentinel() {
+        assertFalse(BeeEntityController.isPollenBlock(-1),
+                "the monolith's unloaded-chunk answer, which meant 'not pollen'");
+        assertFalse(BeeEntityController.isPollenBlock(0), "air");
+        assertFalse(BeeEntityController.isPollenBlock(175), "the flat-scheme id someone might guess");
+        assertFalse(BeeEntityController.isPollenBlock(37), "adjacent to 38, to catch an off-by-one");
+        assertFalse(BeeEntityController.isPollenBlock(3153), "adjacent to 3154");
+        assertFalse(BeeEntityController.isPollenBlock(Integer.MAX_VALUE));
     }
 
     @Test

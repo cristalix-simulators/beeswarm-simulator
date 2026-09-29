@@ -106,8 +106,116 @@ class BeeGatherHandlerTest {
         assertDoesNotThrow(() -> gather.removeData(new UUID(1, 1), 99));
     }
 
+    // ---------------------------------------------------------------- the search area
+
+    /**
+     * The gather-side twin of {@code BeeEntityControllerTest.theControllersOwnAreaIsNeverMutated}.
+     *
+     * <p>{@code gatheringArea} is a <em>handler</em> field: one list, built once, shared by every
+     * player on the server. {@code getTargetBlock} adds the player's position to the chosen cell
+     * in place, so without the {@code copy()} the first player's position would permanently drag
+     * the whole search grid toward them and every other player's search would start from a
+     * corrupted origin. Delete the {@code .copy()} and this fails.
+     */
+    @Test
+    void theSearchAreaIsNotDraggedTowardTheFirstPlayer() {
+        var gather = handler();
+        var bee = new TestBees.StubBee(new V3(0, 64, 0));
+
+        controller.playerPosition = new V3(0, 64, 0);
+        V3 first = gather.handle(PLAYER, 0, bee);
+
+        controller.playerPosition = new V3(1000, 70, -2000);
+        V3 second = gather.handle(new UUID(1, 1), 0, bee);
+
+        // Same cell, two players: the two targets must differ by exactly the player delta.
+        assertEquals(1000.0, second.getX() - first.getX(), 1e-9);
+        assertEquals(6.0, second.getY() - first.getY(), 1e-9,
+                "y follows the player's own y, which is where the search starts");
+        assertEquals(-2000.0, second.getZ() - first.getZ(), 1e-9);
+    }
+
+    // ---------------------------------------------------------------- the window
+
+    /**
+     * The 3-second window is the most load-bearing constant in this class and Task 12's whole
+     * economy argument rests on it.
+     *
+     * <p><b>Every offset below is a literal, never {@code GATHER_WINDOW_MILLIS} itself.</b> A test
+     * that steps the clock by {@code GATHER_WINDOW_MILLIS + 1} and asserts expiry passes for
+     * <em>any</em> value of the constant — including {@code 30L}, which was what shipped
+     * untested. Hard-coded offsets are what make a wrong window fail.
+     */
+    @Test
+    void theWindowIsThreeSecondsWide() {
+        assertEquals(3_000L, BeeGatherHandler.GATHER_WINDOW_MILLIS);
+    }
+
+    @Test
+    void aTargetIsKeptInsideTheWindowAndDroppedJustOutsideIt() {
+        controller.playerPosition = new V3(0, 64, 0);
+        var bee = beeAtBlock();
+
+        // 2,999 ms in: still the same target. Move the player so a re-pick is observable.
+        long[] clock = {1_000_000L};
+        var gather = timedHandler(clock);
+        TestBees.assertComponents(BLOCK, gather.handle(PLAYER, 0, bee));
+        controller.playerPosition = new V3(1000, 64, 0);
+        clock[0] += 2_999L;
+        V3 kept = gather.handle(PLAYER, 0, bee);
+        assertEquals(-7.0, kept.getX(), 1e-9, "2,999 ms in, the stale cell is still valid");
+
+        // The check is a strict `<`, so 3,000 ms exactly is still inside; 3,001 is not.
+        clock[0] += 1L;
+        assertEquals(-7.0, gather.handle(PLAYER, 0, bee).getX(), 1e-9,
+                "the boundary itself is inclusive");
+
+        clock[0] += 1L;
+        assertNull(gather.handle(PLAYER, 0, bee),
+                "3,001 ms in, the target is dropped and the chain falls through to the fallback");
+        assertEquals(0, gathered.size());
+
+        V3 rePicked = gather.handle(PLAYER, 0, bee);
+        // The same first cell of getArea(7), (-7, 0, -7), now offset by the player's new position.
+        assertEquals(993.0, rePicked.getX(), 1e-9, "and re-picked from that new position");
+        assertEquals(64.0, rePicked.getY(), 1e-9);
+        assertEquals(-7.0, rePicked.getZ(), 1e-9);
+        assertEquals(2F, bee.pitch, "with the lean restarted");
+    }
+
+    @Test
+    void anExpiredTargetIsRePickedFromThePlayersCurrentPosition() {
+        long[] clock = {1_000_000L};
+        controller.playerPosition = new V3(0, 64, 0);
+        var gather = timedHandler(clock);
+        var bee = beeAtBlock();
+        gather.handle(PLAYER, 0, bee);
+
+        controller.playerPosition = new V3(1000, 64, 0);
+        clock[0] += 9_999L;
+        gather.handle(PLAYER, 0, bee);
+        V3 rePicked = gather.handle(PLAYER, 0, bee);
+
+        assertEquals(993.0, rePicked.getX(), 1e-9);
+    }
+
     private BeeGatherHandler handler() {
         return new BeeGatherHandler(controller) {
+            @Override
+            public void gather(UUID playerId, int beeIndex, V3 block) {
+                gathered.add(block);
+            }
+        };
+    }
+
+    /** The same handler with {@link BeeGatherHandler#now()} driven by {@code clock[0]}. */
+    private BeeGatherHandler timedHandler(long[] clock) {
+        return new BeeGatherHandler(controller) {
+            @Override
+            protected long now() {
+                return clock[0];
+            }
+
             @Override
             public void gather(UUID playerId, int beeIndex, V3 block) {
                 gathered.add(block);

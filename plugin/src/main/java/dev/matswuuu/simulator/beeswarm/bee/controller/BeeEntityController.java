@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -41,30 +40,25 @@ public abstract class BeeEntityController {
     private static final double SPEED_MULTIPLIER = 0.5;
 
     /**
-     * The monolith's Minecraft 1.12.2 numeric block ids for the two pollen blocks — red rose and
-     * lilac.
+     * The two pollen blocks, as the numeric block ids this platform actually reports.
      *
-     * <p><b>Reference only; nothing reads it.</b> The platform has no numeric block ids, so the
-     * check that used to be {@code POLLEN_ID.contains(getBlockId(...))} is now
-     * {@link #isPollenMaterial(String)}. The constant is kept because it records what the original
-     * content was built against, and because an id-to-material mapping is a decision for whoever
-     * authors the field content (Task 9) — not something to guess at here.
+     * <p>Both entries are live and neither is a lilac:
+     * <ul>
+     *   <li><b>38</b> is {@code Material.RED_ROSE}. Verified by running the resolved platform jars
+     *       (JDK 25, {@code gg.cristalix:diamondpaper:1.4.16} +
+     *       {@code ru.cristalix.core:bukkit-api:1.17.0}): {@code Material.RED_ROSE.getId() == 38}
+     *       and {@code Material.getMaterial(38) == RED_ROSE}. {@code RED_ROSE} is the 1.12.2 name;
+     *       1.13 renamed it to {@code POPPY}, which does <b>not</b> exist on this platform.</li>
+     *   <li><b>3154</b> is <b>not</b> a lilac and has no {@code Material} at all. It is a Cristalix
+     *       custom block: {@code javap -c} on {@code gg.cristalix.core.addon.DBlocks} gives
+     *       {@code sipush 3154 / ldc "torchflower" / new PlantBlock} — a torchflower backported
+     *       into the 3xxx custom-id range. {@code Material.getMaterial(3154) == null}, and
+     *       {@code getMaterial("TORCHFLOWER") == null} too.</li>
+     * </ul>
+     *
+     * @see #isPollenBlock(int) for why the id is the only identifier that covers both
      */
     public static final Collection<Integer> POLLEN_ID = List.of(38, 3154);
-
-    /**
-     * The modern equivalents of {@link #POLLEN_ID}: {@code Material.RED_ROSE} and
-     * {@code Material.LILAC}, as {@link org.bukkit.Material#name()} strings.
-     *
-     * <p>Strings, not {@code Material} constants, so that this class — and the check that calls it
-     * — needs no Bukkit type and is unit-testable. {@code :plugin}'s test classpath must not gain
-     * {@code ru.cristalix.core:bukkit-api}: it breaks the Jackson tests with a
-     * {@code NoClassFieldError}. The caller passes {@code block.getType().name()}.
-     *
-     * <p>Both entries are the <em>block</em> form. Potted variants are not listed because nothing
-     * in Beeswarm places them.
-     */
-    public static final Set<String> POLLEN_MATERIALS = Set.of("RED_ROSE", "LILAC");
 
     /**
      * The swarm cells, in the order {@link #move} hands them out.
@@ -115,12 +109,13 @@ public abstract class BeeEntityController {
 
     /**
      * Whether the block at these world coordinates is a pollen block. Replaces the monolith's
-     * {@code int getBlockId}, which has no equivalent on the current platform.
+     * {@code int getBlockId}, and asks the world directly instead of routing through an id.
      *
-     * <p>Implement it with {@link #isPollenMaterial(String)} against the block's
-     * {@code getType().name()}. The monolith's answer for an unloaded chunk was {@code -1}, which
-     * is not in {@code POLLEN_ID} and so meant "not pollen"; returning {@code false} for an
-     * unloaded chunk preserves that exactly.
+     * <p>Implement it with {@link #isPollenBlock(int)} against
+     * {@code block.getTypeId()}. <b>Not</b> {@code block.getType()} — see
+     * {@link #isPollenBlock(int)}. The monolith's answer for an unloaded chunk was {@code -1},
+     * which is not in {@link #POLLEN_ID} and so meant "not pollen"; returning {@code false} for
+     * an unloaded chunk preserves that exactly.
      */
     public abstract boolean isPollen(UUID playerId, int x, int y, int z);
 
@@ -135,12 +130,24 @@ public abstract class BeeEntityController {
     }
 
     /**
-     * Whether a {@code Material.name()} is one of the pollen blocks. Case-sensitive, because
-     * {@code Material.name()} is upper case; a lower-case name means the caller passed something
-     * that is not a material name.
+     * Whether a numeric block id is one of the pollen blocks. The only identifier that works for
+     * both of them.
+     *
+     * <p><b>Do not route this through {@code Material}.</b> On this platform
+     * {@code CraftBlock.getType()} is {@code Material.getMaterial(getTypeId())}, and
+     * {@code Material.getMaterial(3154)} is {@code null} — the torchflower is a custom block with
+     * no {@code Material} constant. So {@code block.getType().name()} throws a
+     * {@code NullPointerException} on half the flower set, and a material-name predicate can only
+     * ever match {@code RED_ROSE}. {@code block.getTypeId()} goes straight to the NMS block id and
+     * answers for both; it is an {@code org.bukkit.block.Block} method, so the caller needs no
+     * NMS import.
+     *
+     * <p>Kept free of Bukkit types so it is unit-testable: {@code :plugin}'s test classpath must not
+     * gain {@code ru.cristalix.core:bukkit-api}, which breaks the Jackson tests with a
+     * {@code NoClassFieldError}.
      */
-    public static boolean isPollenMaterial(String materialName) {
-        return materialName != null && POLLEN_MATERIALS.contains(materialName);
+    public static boolean isPollenBlock(int blockTypeId) {
+        return POLLEN_ID.contains(blockTypeId);
     }
 
     /** Adds a handler and re-sorts the chain. Called from each handler's constructor. */
