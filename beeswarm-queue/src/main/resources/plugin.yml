@@ -1,5 +1,0 @@
-name: "BeeSwarm"
-main: "dev.matswuuu.beeswarm.BeeSwarmQueuePlugin"
-version: "0.0.3"
-api-version: "1.12.2"
-author: "matswuuu"

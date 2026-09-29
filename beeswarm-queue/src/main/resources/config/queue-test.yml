@@ -1,9 +1,0 @@
-spring:
-  config:
-    activate:
-      on-profile: "test"
-sprukkit:
-  queue:
-    realmType: "TEST"
-    groupName: "BeeSwarm"
-    #title: "beeswarm.queue.default-subtitle"

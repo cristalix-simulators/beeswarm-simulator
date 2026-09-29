@@ -1,9 +1,0 @@
-{
-  "beeswarm": {
-    "notification": {
-      "restart": {
-        "left-until": "§cДо рестарта осталось: %s сек."
-      }
-    }
-  }
-}

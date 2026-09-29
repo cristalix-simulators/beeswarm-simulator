@@ -1,35 +1,11 @@
 [versions]
-lombok = "1.18.36"
-annotations = "26.0.2"
-spring = "3.5.3"
-spring-dependency-management = "1.1.7"
-sprukkit = "0.0.8"
-cristalix-bundler = "6.0.6"
-jgrapht = "1.5.2"
-
-log4j = "2.25.3"
-slf4j = "2.0.17"
-
-[plugins]
-spring-boot = { id = "org.springframework.boot", version.ref = "spring" }
-spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "spring-dependency-management" }
-cristalix-bundler = { id = "gg.cristalix.bundler", version.ref = "cristalix-bundler" }
+lombok = "1.18.44"
+jakarta-validation = "3.1.1"
+cristalix-bundler = "6.1.4"
 
 [libraries]
 lombok = { group = "org.projectlombok", name = "lombok", version.ref = "lombok" }
-annotations = { group = "org.jetbrains", name = "annotations", version.ref = "annotations" }
+jakarta-validation = { group = "jakarta.validation", name = "jakarta.validation-api", version.ref = "jakarta-validation" }
 
-log4j-core = { group = "org.apache.logging.log4j", name = "log4j-core", version.ref = "log4j" }
-log4j-api = { group = "org.apache.logging.log4j", name = "log4j-api", version.ref = "log4j" }
-log4j-slf4j2-impl = { group = "org.apache.logging.log4j", name = "log4j-slf4j2-impl", version.ref = "log4j" }
-log4j-jul = { group = "org.apache.logging.log4j", name = "log4j-jul", version.ref = "log4j" }
-slf4j-api = { group = "org.slf4j", name = "slf4j-api", version.ref = "slf4j" }
-
-sprukkit = { group = "dev.matswuuu.sprukkit", name = "sprukkit-plugin", version = "0.0.9-test" }
-sprukkit-service = { group = "dev.matswuuu.sprukkit", name = "sprukkit-service", version.ref = "sprukkit" }
-sprukkit-mod = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod", version.ref = "sprukkit" }
-sprukkit-mod-addons = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod-addons", version.ref = "sprukkit" }
-sprukkit-queue-server = { group = "dev.matswuuu.sprukkit", name = "queue-server", version.ref = "sprukkit" }
-sprukkit-queue-api = { group = "dev.matswuuu.sprukkit", name = "queue-api", version.ref = "sprukkit" }
-
-jgrapht = { group = "org.jgrapht", name = "jgrapht-core", version.ref = "jgrapht" }
+[plugins]
+cristalix-bundler = { id = "gg.cristalix.bundler", version.ref = "cristalix-bundler" }

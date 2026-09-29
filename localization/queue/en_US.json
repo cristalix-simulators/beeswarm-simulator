@@ -1,8 +1,0 @@
-{
-  "beeswarm": {
-    "queue": {
-      "default-subtitle": "Ищем свободные сервера!",
-      "restarting-subtitle": "Перезагрузка серверов "
-    }
-  }
-}

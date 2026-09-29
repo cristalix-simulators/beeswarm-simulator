@@ -1,9 +1,0 @@
-{
-  "beeswarm": {
-    "alert": {
-      "restart": {
-        "restart-scheduled": "§cЗапланирован рестарт в %s МСК по причине: %s"
-      }
-    }
-  }
-}
