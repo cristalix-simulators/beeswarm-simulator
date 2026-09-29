@@ -41,6 +41,17 @@ import dev.matswuuu.simulator.world.SimulatorWorldService;
  *
  * <p>Wave 1 overrides no hooks. Offline pollen and honey belong in {@code initializeData}, which
  * runs on every load rather than only on first join, and there is no offline accrual yet.
+ *
+ * <p><b>The 19 platform arguments below are pinned to the published artifact, not to
+ * simulator-core's source tree.</b> This project depends on
+ * {@code dev.matswuuu.simulator:plugin:1.0.0-SNAPSHOT} as a released jar, and Gradle prefers the
+ * remote timestamped build over {@code mavenLocal} for SNAPSHOTs — so the source tree is not what
+ * this compiles against. As of writing the two DIVERGE: the tree's
+ * {@code SimulatorPlayerInitializer} has gained a trailing {@code LeaderboardService} (21
+ * arguments) while the published jar still has 20. This constructor therefore targets the jar.
+ * <b>If a simulator-core publish adds or removes a constructor parameter, this call site breaks,
+ * and that is the intended failure — it is loud, not silent. Fix by moving both repositories in
+ * the same change; never by widening this call to match an unreleased tree.
  */
 public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwarmPlayer> {
 
