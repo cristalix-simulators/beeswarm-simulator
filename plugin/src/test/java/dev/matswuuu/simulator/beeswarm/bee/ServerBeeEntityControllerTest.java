@@ -55,6 +55,7 @@ class ServerBeeEntityControllerTest {
         final List<Integer> movedIndices = new ArrayList<>();
         final List<Float> stepsUsed = new ArrayList<>();
         Integer throwOnIndex = null;
+        Integer throwOnSeedIndex = null;
 
         TestController() {
             Location location = new Location(this.world,
@@ -90,6 +91,20 @@ class ServerBeeEntityControllerTest {
         List<BeeHandler> chain() {
             return this.handlers;
         }
+
+        @Override
+        public V3 getPlayerPosition(UUID playerId) {
+            if (this.throwOnSeedIndex != null) {
+                // The seed is asked for once per bee, in roster order, so counting calls reproduces
+                // the index being seeded without needing the loop to pass it.
+                if (this.seedCalls++ == this.throwOnSeedIndex) {
+                    throw new IllegalStateException("No online player for " + playerId);
+                }
+            }
+            return super.getPlayerPosition(playerId);
+        }
+
+        int seedCalls = 0;
     }
 
     private static BeeSwarmPlayer playerWithBees(int count) {
@@ -241,6 +256,27 @@ class ServerBeeEntityControllerTest {
 
         assertEquals(List.of(0, 2, 3), controller.movedIndices,
                 "the bees after the failure still moved, which is the point of the per-bee guard");
+    }
+
+    /**
+     * A throw from {@code getPlayerPosition} — the seed, not {@code move} — must not cost the tick
+     * either.
+     *
+     * <p>This is the case the per-bee guard did <em>not</em> cover while the seed sat outside the
+     * {@code try}: a player who leaves between the online snapshot and their own pass aborts every
+     * remaining bee <em>and</em> every remaining player, contradicting the contract the class
+     * advertises. A bee whose seeding failed keeps a null position and is simply retried next tick.
+     */
+    @Test
+    void aThrowWhileSeedingABeeDoesNotStopTheOthers() {
+        TestController controller = new TestController();
+        controller.throwOnSeedIndex = 1;
+
+        controller.tick(playerWithBees(4));
+
+        assertEquals(List.of(0, 2, 3), controller.movedIndices,
+                "a failure to seed bee 1 must not skip bees 2 and 3, which is why the seed is inside "
+                        + "the per-bee try rather than before it");
     }
 
     /**

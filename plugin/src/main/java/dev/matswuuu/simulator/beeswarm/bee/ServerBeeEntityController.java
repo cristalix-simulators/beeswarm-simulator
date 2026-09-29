@@ -37,22 +37,47 @@ import java.util.UUID;
  * faster than one tick (50 ms) and {@code AGENTS.md} forbids Bukkit off the main thread, so the
  * rate is 20 Hz on the main thread and nothing else about the design moves.
  *
- * <p><b>The rate change is economic, not cosmetic.</b> {@code makeHoney} and {@code gather} are
- * invoked from inside this loop and are gated on <em>arrival</em>:
+ * <p><b>The rate change is economic, not cosmetic — and {@link #STEP} does not fix all of it.</b>
+ * {@code makeHoney} and {@code gather} both run inside this loop, and both are gated on
+ * <em>arrivals</em>, i.e. on the number of times a bee reaches a target. An arrival costs one tick
+ * regardless of how far that tick carried the bee, so the tick rate divides income and the step
+ * multiplier does not enter the count at all. What {@code STEP} controls is how long each
+ * <em>journey</em> takes, i.e. how many arrivals fit inside a fixed window. Those are different
+ * quantities and only the second is compensated.
+ *
+ * <p>Concretely, at the shipped rate:
  *
  * <ul>
- *   <li>the hive needs {@code 720 / 7} ≈ 103 arrivals per batch — 2.6 s at 40 Hz, 5.2 s at 20 Hz,
- *       so honey income halves;</li>
- *   <li>a gather needs <b>36</b> arrivals inside a 3-second wall-clock window, and at 20 Hz many
- *       bees miss the window entirely and re-pick a target — so pollen income drops by more than
- *       half.</li>
+ *   <li><b>The hive.</b> {@link dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeHiveHandler}
+ *       needs {@code 720 / 7}, so 103 landings, for one batch. That is pure counting and is
+ *       entirely step-independent: <b>2.575 s at 40 Hz, 5.150 s at 20 Hz</b> — exactly double.
+ *       Honey income is therefore <b>~41–48% lower</b> than the monolith's, and no value of
+ *       {@code STEP} changes that by one tick.</li>
+ *   <li><b>Gathering.</b> A gather needs <b>36</b> arrivals inside
+ *       {@link dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler#GATHER_WINDOW_MILLIS}
+ *       (3 s). The bob alone is 36 ticks — <b>0.90 s at 40 Hz, 1.80 s at 20 Hz</b> — so the travel
+ *       budget left over shrinks from 2.10 s to 1.20 s. Since the search reaches roughly 17 blocks
+ *       and the farthest start that still completes 36 arrivals falls from about <b>18.8 blocks
+ *       to 9.7</b>, a large share of targets now miss the window, the choice is dropped and
+ *       re-picked, and pollen income drops as well.</li>
  * </ul>
  *
- * <p>Every one of those is {@code rate × t × step}, and {@code 40 × 0.5 == 20 × 1.0}, so one
- * constant restores all of them. {@link TickCompensationTest} pins that, and pins it against the
- * real {@link BeeEntityController#getPosition} arithmetic rather than against a local lambda.
+ * <p><b>What {@code STEP} does restore is the journey time itself</b>, and it does so very
+ * precisely: a bee covering 10 blocks takes 1250 ms at 20 Hz × 1.0 against 1275 ms at 40 Hz × 0.5,
+ * so the compensation is exact for travel and slightly conservative. {@link TickCompensationTest}
+ * pins that, and pins it against the real {@link BeeEntityController#getPosition} arithmetic
+ * rather than against a local lambda. The arrival counts above are asserted separately, and they
+ * are <b>not</b> equal across the two rates — that is the finding, not an oversight, and the test
+ * that demonstrates it is deliberately left failing until a human decides the remedy.
  *
- * <p><b>The only place this is compensated is the {@code STEP} argument below.</b> Not by raising
+ * <p><b>The remedy is escalated, not applied here, because both live in frozen files.</b> Either
+ * {@code BeeHiveHandler.YAW_PER_LANDING} goes 7 → 14, making a batch ~52 arrivals ≈ 2.6 s at
+ * 20 Hz; or {@code BeeGatherHandler.GATHER_WINDOW_MILLIS} goes 3000 → 6000, restoring the 2.1 s
+ * travel budget. The second is smaller and more honest — 36 arrivals is a <em>visual</em> bob,
+ * not an economy constant, so stretching its window costs nothing but a slower bob. <b>Which one
+ * is a product decision, not a port decision.</b>
+ *
+ * <p><b>The only place travel is compensated is the {@code STEP} argument below.</b> Not by raising
  * {@code SPEED_MULTIPLIER} in {@link BeeEntityController}: that constant is shared with the client,
  * which re-runs the same chain to draw its cosmetic bees, so doubling it would push those from
  * ~1.5× to ~3× the server's speed.
@@ -90,6 +115,11 @@ public class ServerBeeEntityController extends BeeEntityController {
 
     /**
      * Compensates {@link #MONOLITH_STEP} for the halved tick rate: {@code 40 × 0.5 == 20 × 1.0}.
+     *
+     * <p><b>This restores travel time, and nothing else.</b> Income is gated on arrival
+     <em>counts</em>, which cost one tick each however far the tick carried the bee, so they are
+     * untouched by this constant — see the class comment for the exact shortfall and for the two
+     * candidate remedies, both of which are frozen.
      *
      * <p>Do not instead raise {@code SPEED_MULTIPLIER} in {@link BeeEntityController}. That constant
      * lives in the shared module and the client uses it too, so doubling it would push the client's
@@ -138,13 +168,21 @@ public class ServerBeeEntityController extends BeeEntityController {
                 continue;
             }
             online.add(simulatorPlayer.getId());
-            tick(simulatorPlayer);
+            // Per-player, not just per-bee: a throw here would otherwise skip every remaining
+            // player too, which is the same "one bad bee costs the tick" failure one level up.
+            try {
+                tick(simulatorPlayer);
+            } catch (RuntimeException e) {
+                log.error("Error while ticking bees of {}", simulatorPlayer.getId(), e);
+            }
         }
         bees.keySet().retainAll(online);
     }
 
     /**
-     * The online players, in world order. Overridable for the same reason {@link #player(UUID)} is.
+     * The online players, in whatever order the platform reports them — {@code Bukkit} guarantees
+     * no ordering here, and nothing downstream depends on one. Overridable for the same reason
+     * {@link #player(UUID)} is.
      */
     protected Iterable<? extends Player> onlinePlayers() {
         return Bukkit.getOnlinePlayers();
@@ -185,11 +223,16 @@ public class ServerBeeEntityController extends BeeEntityController {
             if (bee == null) {
                 continue;
             }
-            if (bee.getPosition() == null) {
-                // A fresh V3 from getPlayerPosition, so no two bees alias one another's seed.
-                bee.setPosition(getPlayerPosition(player.getId()));
-            }
             try {
+                if (bee.getPosition() == null) {
+                    // A fresh V3 from getPlayerPosition, so no two bees alias one another's seed.
+                    // Inside the try, not outside it: getPlayerPosition throws for a player who
+                    // left between the snapshot and this pass, and seeding outside the guard would
+                    // abort every remaining bee AND every remaining player, contradicting the
+                    // contract this class advertises. A bee whose seeding failed keeps a null
+                    // position and is retried next tick, which is the same as never having ticked.
+                    bee.setPosition(getPlayerPosition(player.getId()));
+                }
                 move(player.getId(), i, bee, STEP);
             } catch (RuntimeException e) {
                 log.error("Error while moving bee {} of {}", i, player.getId(), e);

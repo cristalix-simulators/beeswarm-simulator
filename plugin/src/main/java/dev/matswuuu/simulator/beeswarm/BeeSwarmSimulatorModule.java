@@ -144,9 +144,12 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
     @Override
     public void postInit() {
         super.postInit();
-        // Scheduled here rather than in registerBeans: SafeScheduler needs a running server's
-        // Bukkit scheduler, and postInit is the first hook that runs inside one. Starting earlier
-        // would work identically on a live server and be untestable on any host.
+        // Scheduled here rather than in registerBeans, and the reason is ordering, not
+        // availability: SimulatorModule.preInit() already schedules eight Bukkit tasks, so this is
+        // NOT the first hook to run inside a live server and should not be described as one. What
+        // makes postInit the right place is that gameServices is assigned in registerBeans(), and
+        // registerBeans is also where the controller's world hooks become resolvable. Starting any
+        // earlier would find a null controller.
         Objects.requireNonNull(gameServices, "registerBeans() must run before postInit()")
                 .beeController()
                 .start(plugin);

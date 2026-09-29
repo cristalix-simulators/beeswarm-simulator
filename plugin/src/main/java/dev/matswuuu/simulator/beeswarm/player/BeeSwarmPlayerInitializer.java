@@ -61,9 +61,11 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
     public static final String BIND_CATEGORY = "Beeswarm Simulator";
 
     /**
-     * The game's own services. Nothing reads it yet - {@link GameServices} is an empty record in
-     * Wave 1 - and an unused field that a wave fills is cheaper than a 20-argument call it has to
-     * unpick.
+     * The game's own services.
+     *
+     * <p>DOC DRIFT (this file is frozen; fix when the freeze lifts): this used to say
+     * {@code GameServices} was an empty record in Wave 1. Task 12 gave it one component, the
+     * {@code ServerBeeEntityController}, which this class does not yet read.
      */
     private final GameServices gameServices;
 

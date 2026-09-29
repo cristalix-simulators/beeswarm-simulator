@@ -33,13 +33,13 @@ import java.util.function.Function;
  * The conversion service therefore has to be constructed <em>before</em> this one, and whatever
  * registers the zone has to be constructed after it.
  *
- * <h2>Nothing constructs this yet, and that is deliberate</h2>
+ * <h2>DOC DRIFT (this file is frozen; fix when the freeze lifts)</h2>
  *
- * <p>Both data sources are seams with no implementation: {@link HiveSlotSource} waits on hive
- * slots and {@link BeeProductionSource} on the bee-type config, both later waves. Wiring this into
- * the composition root with a placeholder would give a hive that orbits an arbitrary point and pays
- * out an arbitrary amount, which is harder to notice and easier to ship wrong than a missing
- * handler. The tick loop that runs the chain is a later task too, and it constructs this.
+ * <p>Task 12 now constructs this, at {@code BeeSwarmSimulatorModule.registerBeans()}, with real
+ * seams: {@code WorldHiveSlots} for {@link HiveSlotSource} and {@code UnportedBeeProduction} for
+ * {@link BeeProductionSource}. The second throws rather than paying a placeholder, so the "harder to
+ * notice and easier to ship wrong" risk this section warned about is still prevented — but the claim
+ * that nothing constructs it is no longer true.
  */
 public class ServerBeeHiveHandler extends BeeHiveHandler {
 

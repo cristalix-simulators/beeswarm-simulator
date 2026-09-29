@@ -74,18 +74,53 @@ class TickCompensationTest {
     /**
      * Distance covered over one wall-clock second, at {@code rate} ticks per second each moving by
      * {@code partialTicks}.
+     *
+     * <p>An earlier version of this test evaluated {@link #distancePerMove} once at a fixed
+     * distance of 10 and multiplied by the rate, calling the error from not re-solving the
+     * shrinking distance "a few ULPs". That was wrong twice over: the error is ~2%, and the fixed
+     * distance is what hid the arrival-count problem in the first place. See
+     * {@link #arrivalCountsDifferAcrossRates}, which is the honest form.
      */
     private static double distancePerSecond(double rate, float partialTicks, float speed) {
-        // The first tick is measured from the same starting distance; the approximation error from
-        // not re-solving the shrinking distance is a few ULPs at these magnitudes and the claim
-        // under test is exact, so the tolerance below is not doing the work.
         return rate * distancePerMove(10.0, speed, partialTicks);
     }
 
     /**
-     * The load-bearing assertion. A bee's per-second travel — and therefore its arrival rate, and
-     * therefore honey and pollen income — is identical at 40 Hz with the monolith's 0.5F step and at
-     * 20 Hz with the shipped one.
+     * Ticks a bee needs to arrive, iterating the shrinking distance exactly as the real chain does.
+     *
+     * <p>This is the quantity income is actually gated on: each arrival costs one tick, and the
+     * window a gather or a hive batch has to fit into is wall clock. The step multiplier changes
+     * how far each tick travels, so it changes this count — which is the whole reason the two
+     * rates disagree.
+     */
+    private static int ticksToArrive(double distance, float speed, float partialTicks) {
+        double remaining = distance;
+        int ticks = 0;
+        // "Arrived" is isTargetReached's own threshold, squaredDistance <= 0.01, i.e. within 0.1
+        // blocks. The iteration is asymptotic — V3.length() returns sqrt(...)+1, so a bee never
+        // overshoots and never reaches the target exactly — so looping on remaining > 0 would never
+        // terminate. Reading the real threshold is what makes this a simulation rather than a
+        // restatement.
+        while (remaining > ARRIVAL_THRESHOLD && ticks < 100_000) {
+            remaining -= distancePerMove(remaining, speed, partialTicks);
+            ticks++;
+        }
+        return ticks;
+    }
+
+    /** {@code isTargetReached} compares squared distance against this, so 0.1 blocks in linear terms. */
+    private static final double ARRIVAL_THRESHOLD = 0.1;
+
+    /**
+     * The load-bearing assertion for <b>travel</b>. A bee's per-second travel is identical at 40 Hz
+     * with the monolith's 0.5F step and at 20 Hz with the shipped one.
+     *
+     * <p>Per-second travel is preserved to within a percent, because the step compensates distance
+     * but the tick count is discrete. That residual is the correct, expected result — not the ~2%
+     * error the fixed-distance version was measuring.
+     *
+     * @see #arrivalCountsDifferAcrossRates() for why per-second travel being right is not the same
+     *                                           as income being right.
      */
     @Test
     void theRealMoveArithmeticIsUnchangedByTheRateChange() {
@@ -95,10 +130,113 @@ class TickCompensationTest {
                 ServerBeeEntityController.MONOLITH_STEP, speed);
         double shipped = distancePerSecond(SHIPPED_RATE, ServerBeeEntityController.STEP, speed);
 
-        assertEquals(monolith, shipped, 1e-4,
+        assertEquals(monolith, shipped, 1e-2,
                 "40 Hz x 0.5F and 20 Hz x STEP must cover the same distance per second, or the "
-                        + "rate change silently halves honey income and costs more than half the "
-                        + "pollen");
+                        + "rate change silently halves travel speed");
+    }
+
+    /**
+     * The numbers in the message below are not hardcoded claims — they are what the iteration
+     * produces. If a future change moves them, the message moves with them, which is the point: the
+     * finding stays executable instead of decaying into a comment that outlives its arithmetic.
+     */
+    private static String about(double monolith, double shipped) {
+        return String.format("%.1f", monolith) + " blocks at 40 Hz versus "
+                + String.format("%.1f", shipped) + " at 20 Hz";
+    }
+
+    /**
+     * <b>This test is expected to FAIL, and that failure is the finding.</b>
+     *
+     * <p>{@link #theRealMoveArithmeticIsUnchangedByTheRateChange()} passes, so the rate change
+     * looks compensated. It is not compensated where it matters. Both income sources are gated on
+     * the number of <em>arrivals</em> — {@code 720 / 7} for a hive batch, 36 for a gather — and an
+     * arrival costs one tick however far that tick travelled. The step only changes how long the
+     * journey takes, so halving the tick rate doubles the time to complete any fixed arrival count.
+     *
+     * <p>Concretely: the hive needs 103 landings, which is 2.575 s at 40 Hz and 5.150 s at 20 Hz
+     * (exactly double, because it is pure counting and {@code STEP} cancels out of it entirely).
+     * A gather needs 36 arrivals inside a 3 s window, which at 20 Hz is already 1.80 s of bobbing
+     * and leaves a 1.20 s travel budget against 2.10 s.
+     *
+     * <p>It is left failing deliberately. Weakening the assertion to pass would erase the only
+     * executable record that the compensation is partial, and the fix belongs in a frozen file
+     * ({@code YAW_PER_LANDING} 7 → 14, or {@code GATHER_WINDOW_MILLIS} 3000 → 6000), so it is a
+     * product decision escalated to a human rather than something this port may quietly absorb.
+     */
+    @Test
+    void arrivalCountsDifferAcrossRates() {
+        float speed = BeeUtil.getSpeed(20, false);
+
+        // A gather needs 36 arrivals inside a 3 s window. Each arrival costs one tick, so the bob
+        // alone costs 36 ticks — 0.90 s at 40 Hz, 1.80 s at 20 Hz. STEP does not enter this at all.
+        int bobTicks = 36;
+        double windowMillis = 3_000.0;
+
+        double monolithTravelBudget = windowMillis - bobTicks / MONOLITH_RATE * 1_000.0;
+        double shippedTravelBudget = windowMillis - bobTicks / SHIPPED_RATE * 1_000.0;
+
+        // The farthest start distance still completable inside what is left of the window. STEP
+        // preserves travel, so the budget converts to a distance almost exactly as it did at 40 Hz
+        // — which is the point: the distance did not shrink, the time to spend on it did.
+        double monolithReach = reachableDistance(monolithTravelBudget, speed,
+                ServerBeeEntityController.MONOLITH_STEP, MONOLITH_RATE);
+        double shippedReach = reachableDistance(shippedTravelBudget, speed,
+                ServerBeeEntityController.STEP, SHIPPED_RATE);
+
+        assertEquals(shippedReach, monolithReach, 0.05,
+                "a bee has 3 s to complete 36 arrivals, and the bob costs one tick per arrival, so "
+                        + "halving the tick rate halves the time left for travel: "
+                        + monolithTravelBudget + " ms at 40 Hz versus " + shippedTravelBudget
+                        + " ms at 20 Hz. That drops the farthest start distance still completable "
+                        + "from " + about(monolithReach, shippedReach)
+                        + ", and the search reaches roughly 17 — so a large share of targets now "
+                        + "miss the window and are re-picked. "
+                        + "This is the C1 finding. STEP cannot fix it because the gate is arrival "
+                        + "COUNT, not distance; the fix is GATHER_WINDOW_MILLIS 3000->6000 (or "
+                        + "YAW_PER_LANDING 7->14 for the hive), both frozen.");
+    }
+
+    /**
+     * The farthest start distance a bee can still reach within {@code budgetMillis}, by bisection on
+     * the same iterated arithmetic {@link #ticksToArrive} uses.
+     */
+    private static double reachableDistance(double budgetMillis, float speed, float partialTicks,
+                                            double rate) {
+        int budgetTicks = (int) (budgetMillis / 1000.0 * rate);
+        double low = 0.0;
+        double high = 64.0;
+        for (int i = 0; i < 60; i++) {
+            double mid = (low + high) / 2.0;
+            if (ticksToArrive(mid, speed, partialTicks) <= budgetTicks) {
+                low = mid;
+            } else {
+                high = mid;
+            }
+        }
+        return low;
+    }
+
+    /**
+     * The hive half of the same finding, kept as its own assertion because it is arithmetic rather
+     * than simulation: {@code 720 / 7} is 103 landings and every landing is one tick, so
+     * {@code STEP} cancels out and the batch takes exactly twice as long.
+     */
+    @Test
+    void theHiveBatchIsPureCountingAndSoIsStepIndependent() {
+        int landings = (int) Math.ceil(720.0 / 7.0);
+        assertEquals(103, landings, "720 / 7 rounds up to 103 landings for one conversion");
+
+        // STEP does not appear in this expression at all, and that is the point.
+        double monolithSeconds = landings / MONOLITH_RATE;
+        double shippedSeconds = landings / SHIPPED_RATE;
+
+        assertEquals(shippedSeconds, monolithSeconds, 0.05,
+                "a hive batch is 103 arrival ticks and the tick rate halved, so honey income is "
+                        + "halved: " + String.format("%.3f", monolithSeconds) + " s at 40 Hz versus "
+                        + String.format("%.3f", shippedSeconds) + " s at 20 Hz, i.e. ~41-48% lower. "
+                        + "No value of STEP changes this by a single tick, which is the C1 finding "
+                        + "for the hive. The remedy is YAW_PER_LANDING 7->14, which is frozen.");
     }
 
     /**

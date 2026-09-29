@@ -39,6 +39,19 @@ import java.util.List;
  * different slots after an unsorted build. Ties keep the map's own order, which
  * {@code getPoints} copies out of a {@code LinkedHashMap}-backed list.
  *
+ * <h2>All worlds, not the start world — a deliberate divergence</h2>
+ *
+ * <p>The monolith read <b>one</b> world. This reads every world the service reports, which is a
+ * real difference and is stated here rather than left implicit, because of the ordering above: a
+ * second world declaring {@code hiveslot} would silently renumber every bee's slot. That is
+ * harmless today — the Wave 1 world config ships a single world, {@code apiary} — and the
+ * alternative, hard-coding a start world, would be a different guess.
+ *
+ * <p>To keep the order total rather than platform-dependent, worlds are visited in id order and
+ * each map's points in declaration order before the y-sort, so the sequence is reproducible on any
+ * server. If a multi-world hiveslot ever becomes real, the fix is to filter to the player's world
+ * here, not to widen anything downstream.
+ *
  * <h2>A map with no {@code hiveslot} point is empty, not a boot failure</h2>
  *
  * <p>The Wave 1 world config ships one world, {@code apiary}, and whether its map declares the
@@ -84,11 +97,16 @@ public class WorldHiveSlots implements HiveSlotSource {
 
     private static List<V3> read(SimulatorWorldService worldService) {
         List<V3> points = new ArrayList<>();
-        for (SimulatorWorld world : worldService.getWorlds()) {
-            world.getMap().getPoints(POINT_NAME).stream()
+        // Worlds are visited in id order and each map's points in declaration order, so the
+        // combined encounter order is deterministic. That is what makes the y-sort below a *total*
+        // order even where two slots share a height. The monolith read a single world and had this
+        // for free; see the class comment.
+        for (SimulatorWorld world : worldService.getWorlds().stream()
+                .sorted(Comparator.comparing(SimulatorWorld::getId)).toList()) {
+            points.addAll(world.getMap().getPoints(POINT_NAME).stream()
                     .map(point -> point.getLocation())
                     .map(location -> new V3(location.getX(), location.getY(), location.getZ()))
-                    .forEach(points::add);
+                    .toList());
         }
 
         if (points.isEmpty()) {
@@ -103,7 +121,13 @@ public class WorldHiveSlots implements HiveSlotSource {
         return points;
     }
 
-    /** Bottom to top, because the bee index is the slot index. */
+    /**
+     * Bottom to top, because the bee index is the slot index.
+     *
+     * <p>A stable sort on y alone, over a deterministically-ordered input — worlds by id, points by
+     * declaration order. That makes the result a total order, so two slots at the same height keep a
+     * defined position instead of whatever the platform happened to return.
+     */
     private static List<V3> sorted(List<V3> points) {
         List<V3> slots = new ArrayList<>(points);
         slots.sort(Comparator.comparingDouble(V3::getY));

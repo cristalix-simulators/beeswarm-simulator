@@ -107,6 +107,20 @@ class BeeSwarmWiringTest {
     }
 
     @Test
+    void slotsAtTheSameHeightKeepTheInputOrder() {
+        // The tie-break half of "the order is load-bearing". A plain sort on y leaves ties in
+        // whatever order the platform enumerated the worlds, and that would make slot 1 mean
+        // different coordinates on two servers. Fixing the input order (worlds by id, points by
+        // declaration) before the stable y-sort is what makes the result total.
+        WorldHiveSlots slots = new WorldHiveSlots(List.of(
+                new V3(0, 64, 3), new V3(0, 64, 1), new V3(0, 64, 2)));
+
+        assertEquals(3.0, slots.position(0).getZ());
+        assertEquals(1.0, slots.position(1).getZ());
+        assertEquals(2.0, slots.position(2).getZ());
+    }
+
+    @Test
     void aSlotIsHandedOutAsAFreshVectorPerCall() {
         // The value goes straight into bee.setTarget, which stores it. A shared instance would be
         // aliased by every converting bee, and one bee's target would overwrite another's.
