@@ -16,9 +16,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -168,13 +168,20 @@ class PollenConversionServiceTest {
     }
 
     /**
-     * The hazard the monolith walked into: it dereferenced {@code getHandler} without checking. Here
-     * a missing handler can only mean the composition root built the conversion service without
-     * building {@code ServerBeeHiveHandler}, so it is named rather than surfacing as an NPE from
-     * inside the tick loop, once per bee per spin.
+     * A missing {@link BeeHiveHandler} costs a log line and nothing else.
+     *
+     * <p>This used to throw. {@code SafeScheduler.guard} catches {@code Throwable}, so the throw
+     * never reached the log as a failure of the tick — it aborted the <em>rest</em> of it, skipping
+     * every other bee and every other player, and leaving {@code BeeHiveHandler.handle} short of
+     * {@code setMovingTowardsPlayer(true)} so the paying bee's spin state was half-updated. A wiring
+     * bug must not be able to do that, so the service logs and returns.
+     *
+     * <p>The assertion that matters is the return value: {@code convert} handing back the honey it
+     * paid is what proves control returned to the caller, which is the whole difference between a
+     * warned-about tick and an aborted one.
      */
     @Test
-    void runningTheHiveDryWithNoHandlerRegisteredFailsLoudly() {
+    void aMissingHiveHandlerWarnsRatherThanAbortingTheCallersTick() {
         BeeSwarmPlayer lonely = new BeeSwarmPlayer(PLAYER_ID);
         lonely.registerStat(percent(BeeStatNames.CONVERT_RATE, 1.0));
         lonely.registerStat(flat(BeeStatNames.HONEY_PER_POLLEN, 1.0));
@@ -182,10 +189,11 @@ class PollenConversionServiceTest {
 
         PollenConversionService unwired = new PollenConversionService(new TestBees.StubController());
 
-        IllegalStateException thrown =
-                assertThrows(IllegalStateException.class, () -> unwired.convert(lonely, 1.0));
+        double honey = assertDoesNotThrow(() -> unwired.convert(lonely, 1.0),
+                "a wiring bug must not abort the tick it happens on");
 
-        assertTrue(thrown.getMessage().contains("BeeHiveHandler"), thrown.getMessage());
+        assertEquals(0.5, honey, EPSILON, "the conversion still paid; only the stop was skipped");
+        assertEquals(0.0, lonely.getPollen(), EPSILON, "and the unusable remainder is still cleared");
     }
 
     /** Registers the two stats conversion reads, at the given values, and banks the pollen. */

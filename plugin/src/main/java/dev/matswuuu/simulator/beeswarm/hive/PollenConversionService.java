@@ -4,6 +4,7 @@ import dev.matswuuu.simulator.beeswarm.bee.controller.BeeEntityController;
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeHiveHandler;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.Objects;
 
@@ -66,6 +67,7 @@ import java.util.Objects;
  * who runs the hive dry while standing in the zone must stop spinning, or the bees orbit forever
  * for nothing.
  */
+@Slf4j
 public class PollenConversionService {
 
     /**
@@ -129,19 +131,29 @@ public class PollenConversionService {
     /**
      * Turns this player's conversion off.
      *
-     * <p><b>The null is a tripwire, not a guard.</b> {@code getHandler} returns {@code null} when
-     * nothing registered a handler, and the monolith dereferenced it immediately. Here the only
-     * caller of {@code convert} is {@code ServerBeeHiveHandler.makeHoney}, so reaching this line
-     * with no handler registered means the composition root built the conversion service without
-     * building the handler — a wiring bug that would otherwise surface as an NPE from inside the
-     * tick loop, once per bee per spin. A named exception costs nothing and says what to fix.
+     * <p><b>A missing handler is warned about, not thrown on.</b> {@code getHandler} returns
+     * {@code null} when nothing registered a handler. The monolith dereferenced that immediately;
+     * this used to throw a named {@code IllegalStateException} instead, on the argument that an NPE
+     * once per bee per spin is a bad way to hear about a wiring bug. That reasoning was wrong about
+     * where the failure lands. {@code SafeScheduler.guard} catches {@code Throwable} and logs, so
+     * the throw never propagates out of the tick — it aborts the <em>rest</em> of it, which means
+     * every other bee and every other player is skipped for that tick, and
+     * {@code BeeHiveHandler.handle} never reaches {@code setMovingTowardsPlayer(true)}, leaving the
+     * paying bee's spin state half-updated. A wiring bug must not be able to cost a tick, so this
+     * logs and returns.
+     *
+     * <p>The path is unreachable by construction once Task 12 wires the handler: the only caller of
+     * {@code convert} is {@code ServerBeeHiveHandler.makeHoney}, so reaching it with no handler
+     * registered means the composition root built this service without building the handler. That is
+     * worth a loud line in the log and nothing more.
      */
     private void stopConverting(BeeSwarmPlayer player) {
         BeeHiveHandler handler = beeEntityController.getHandler(BeeHiveHandler.class);
         if (handler == null) {
-            throw new IllegalStateException(
-                    "Pollen conversion ran without a registered BeeHiveHandler, so it cannot stop "
-                            + "itself. Construct ServerBeeHiveHandler before the first conversion.");
+            log.warn("Pollen conversion ran without a registered BeeHiveHandler, so it cannot stop "
+                    + "itself; the hive will keep spinning until the player leaves the zone. "
+                    + "Construct ServerBeeHiveHandler before the first conversion.");
+            return;
         }
         handler.setConverting(player.getId(), false);
     }

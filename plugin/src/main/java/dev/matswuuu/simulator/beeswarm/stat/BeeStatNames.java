@@ -25,23 +25,40 @@ import java.util.Set;
  *       wanting a bonus must apply {@code 1 + value} itself.</li>
  * </ul>
  *
- * <p><b>Three stats carry a monolith value that means the opposite under the rule above.</b> The
- * monolith composed them with a bare {@code value *= stat}, so its {@code 1} meant "no bonus":
+ * <p><b>Three stats are composed as bare multipliers, and must stay that way.</b> The monolith
+ * multiplied by the raw value in all three, so its {@code 1} meant "no bonus" and its {@code 0.3}
+ * meant "three tenths", not "plus three tenths":
  *
  * <ul>
- *   <li>{@link #CAPACITY_MULTIPLIER} — monolith {@code 1} = no bonus. Applying {@code 1 + value}
- *       here gives <b>x2</b>. Use the raw value.</li>
- *   <li>{@link #MOVE_SPEED} — monolith {@code 0.3} = x0.3 speed. {@code 1 + value} gives
- *       <b>x1.3</b>. Use the raw value.</li>
- *   <li>{@link #GOO} — monolith {@code 1.4} = x1.4. {@code 1 + value} gives <b>x2.4</b>. Use the
- *       raw value.</li>
+ *   <li>{@link #CAPACITY_MULTIPLIER} — {@code User}: {@code getValue(CAPACITY_MULTIPLIER) *
+ *       fieldMultiplier}. Monolith default {@code 1} = no bonus; applying {@code 1 + value} here
+ *       gives <b>x2</b>.</li>
+ *   <li>{@link #MOVE_SPEED} — {@code User}: {@code getValue(MOVE_SPEED) * multiplier}. Monolith
+ *       default {@code 0.3} = x0.3 speed; applying {@code 1 + value} gives <b>x1.3</b>.</li>
+ *   <li>{@link #GOO} — {@code PollenManager}: {@code honey += pollen * getValue(GOO)}. Monolith
+ *       default {@code 1.4} = x1.4 goo; applying {@code 1 + value} gives <b>x2.4</b>.</li>
  * </ul>
  *
- * <p>Nothing in Wave 1 reads these three, so there is no live bug. They are recorded here because
- * this is where the next implementer looks, and the mistake is silent: the code compiles, the
- * numbers are plausible, and the player simply gets twice the capacity. By contrast
- * {@link #CONVERT_RATE} and {@link #HONEY_PER_POLLEN} genuinely are fractions — read the
- * monolith before composing either.
+ * <p>That is a claim about the monolith's <em>numbers</em>, not about the platform's types, and the
+ * two do not line up: {@link #CAPACITY_MULTIPLIER} and {@link #MOVE_SPEED} are declared
+ * {@code type: percent}, so the "apply {@code 1 + value} yourself" rule above does govern them, and
+ * {@link #GOO} is declared {@code type: flat}, so that rule does not apply to it at all. Read the
+ * raw value in all three.
+ *
+ * <p>{@link #CONVERT_RATE} is a fourth and is the one already read: it is declared
+ * {@code type: percent}, and {@code PollenConversionService} reads it bare as a multiplier for the
+ * same reason. Do not "fix" that call site to {@code 1 + value}.
+ *
+ * <p><b>{@link #GOO}'s declared type looks wrong, and is left alone on purpose.</b> Its two siblings
+ * are {@code percent}. The monolith's {@code percentage} maps cleanly onto {@code percent}, and
+ * {@code 1.4} would then read as {@code 140%} on a stat screen, which is what the {@code stat.yml}
+ * header says a {@code percent} stat means; as {@code flat} it reads as a bare {@code 1.4}. The
+ * practical cost is that {@code Stat.canMerge} compares {@code getClass()}, so a {@code PercentStat}
+ * granted by an aura or a booster for {@code GOO} would be <b>silently dropped</b> rather than
+ * merged — no exception, no log, just a stat that does nothing. Nothing reads {@code GOO} yet
+ * ({@code FlowerStateKey} holds the name for the goo field effect, which {@code PollenManager} will
+ * use), so there is no live bug. Deciding whether goo is an amount or a multiplier is a balance call
+ * for whoever implements it, not a config edit to make while nothing reads it.
  */
 @UtilityClass
 public class BeeStatNames {
