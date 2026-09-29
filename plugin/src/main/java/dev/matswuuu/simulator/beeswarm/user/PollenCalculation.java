@@ -1,6 +1,7 @@
 package dev.matswuuu.simulator.beeswarm.user;
 
 import dev.matswuuu.simulator.beeswarm.field.FlowerBlock;
+import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
 import lombok.Getter;
 import lombok.experimental.Accessors;
 
@@ -72,7 +73,17 @@ public final class PollenCalculation {
      *
      * <p>The monolith used {@code StatName.INSTANT_BOMB_CONVERSION},
      * {@code INSTANT_FLAME_CONVERSION} and {@code INSTANT_BUBBLE_CONVERSION} here — all later
-     * waves' abilities — and {@code Set.of()} everywhere else.
+     * waves' abilities — and {@code Set.of()} everywhere else. All three are in
+     * {@link BeeStatNames#allRequired()}, so they will read once their abilities are ported.
+     *
+     * <p><b>Nothing here is validated, and nothing can be.</b> These are caller-supplied stat
+     * names, so {@code StatRegistry} has never seen them and the startup check that covers the six
+     * fixed names in {@link PollenManager} says nothing about these. A name that is not registered
+     * on the player throws {@link IllegalStateException} from {@code getStatValue} — inside the
+     * tick loop, where {@code SafeScheduler.guard} catches it. Adding its stat to {@code stat.yml}
+     * and granting it through a {@code StatProvider} is the caller's job, and the deliberate cost
+     * of that is a louder failure than the monolith's silent {@code 0}. See {@link PollenManager}
+     * for the full argument.
      */
     private final Collection<String> instantStats;
 

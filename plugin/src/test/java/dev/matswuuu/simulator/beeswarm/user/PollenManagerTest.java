@@ -208,17 +208,21 @@ class PollenManagerTest {
      *
      * <p>Its condition was {@code pollen >= 1 && !(flowerBlock instanceof InfinitiveFlowerBlock)},
      * so an infinite block produced a full, reportable {@code CollectedPollenData} and credited the
-     * player nothing. It reads like a monolith bug: "infinite" is about what collection takes
-     * <em>out of the block</em> — {@link InfinitiveFlowerBlock#decrease(double)} is the no-op — not
-     * about whether the player may keep what came out. The second clamp has the same guard and the
-     * same question, and the {@code InfinitiveFlowerBlock} javadoc explicitly says the caller
-     * "still awards the pollen and still refuses to overfill the player's capacity".
+     * player nothing. Honey is not guarded the same way and is banked in full — which is what makes
+     * this an oddity rather than a consistent rule.
+     *
+     * <p>It reads like a monolith bug: "infinite" is about what collection takes <em>out of the
+     * block</em> — {@link InfinitiveFlowerBlock#decrease(double)} is the no-op — not about whether
+     * the player may keep what came out. The two capacity clamps carry the same {@code !infinitive}
+     * guard, and unlike the payout that part is defensible: a field that cannot be emptied cannot
+     * be the reason a collection is refused.
      *
      * <p>Kept verbatim and pinned, because the alternative is changing the economy of the ant field
-     * in a port. The fix, when someone decides on it, is to drop the two
-     * {@code && !infinitive} guards and let the first clamp stand — a capacity test is about the
-     * player, not about the block type, and the second clamp is redundant for a block that cannot
-     * be emptied.
+     * in a port. The fix, when someone decides on it, is to drop the {@code && !infinitive} guard
+     * from the payout line alone and leave the clamps as they are. Note that
+     * {@code InfinitiveFlowerBlock}'s own class javadoc asserts the opposite of what this test
+     * pins; that file is a completed task and is not edited here, so this test is the record of the
+     * actual behaviour.
      */
     @Test
     void anInfinitiveFlowerReportsItsPollenButDoesNotBankIt() {
@@ -509,6 +513,130 @@ class PollenManagerTest {
         assertEquals(7.0, holder.getPollen(), EPSILON, "a negative stat never removes pollen");
     }
 
+    // ---------------------------------------------------------------- the crit rolls
+
+    /**
+     * A crit is a live system, not a decoration: {@code stat.yml} ships
+     * {@code SUPER_CRITICAL_CHANCE} at {@code 0.01}, so one gather in a hundred rolls a super crit
+     * on a default player today. It currently has no effect only because
+     * {@code SUPER_CRITICAL_POWER} ships at {@code 0.0}.
+     *
+     * <p>That combination is exactly what a test suite tends to pass over — the feature is on, the
+     * numbers are neutral, and nothing asserts the roll happens. An earlier version of this fixture
+     * forced both chances to zero for every caller, which meant <em>no test could make a crit
+     * happen at all</em>, and replacing the crit call with just its floor failed nothing in the
+     * whole class. The chance is now a plain defaulted stat, so a test can ask for one.
+     *
+     * <p>Base 100, chance 1.0, power 1.0, and {@code PollenFixtures.FixedRoll} returns 0.5, which
+     * {@code roll > chance} is false for — so the roll always succeeds and the crit always fires.
+     */
+    @Test
+    void aSuperCriticalHitDoublesThePayout() {
+        FieldService service = fieldService(0, FieldColor.WHITE);
+        BeeSwarmPlayer holder = player(Map.of(
+                BeeStatNames.SUPER_CRITICAL_CHANCE, 1.0,
+                BeeStatNames.SUPER_CRITICAL_POWER, 1.0));
+
+        CollectedPollenData result = managerOver(service).collectPollen(holder,
+                PollenFixtures.flower(service), PollenSource.TOOL, PollenCalculation.fixed(100.0));
+
+        assertEquals(200.0, result.pollen(), EPSILON, "100 + 100 * 1");
+        assertEquals(0.0, result.honey(), EPSILON);
+    }
+
+    /** The ordinary crit is a separate roll against a separate chance, and fires on its own. */
+    @Test
+    void aCriticalHitDoublesThePayout() {
+        FieldService service = fieldService(0, FieldColor.WHITE);
+        BeeSwarmPlayer holder = player(Map.of(
+                BeeStatNames.CRITICAL_CHANCE, 1.0,
+                BeeStatNames.CRITICAL_POWER, 1.0));
+
+        CollectedPollenData result = managerOver(service).collectPollen(holder,
+                PollenFixtures.flower(service), PollenSource.TOOL, PollenCalculation.fixed(100.0));
+
+        assertEquals(200.0, result.pollen(), EPSILON);
+    }
+
+    /**
+     * Both rolls are live and they stack multiplicatively, so a refactor that dropped or reordered
+     * <em>one</em> of them would pay 200 here instead of 400. Neither is redundant with the other.
+     */
+    @Test
+    void aDoubleCritStacksToFourTimes() {
+        FieldService service = fieldService(0, FieldColor.WHITE);
+        BeeSwarmPlayer holder = player(Map.of(
+                BeeStatNames.CRITICAL_CHANCE, 1.0,
+                BeeStatNames.CRITICAL_POWER, 1.0,
+                BeeStatNames.SUPER_CRITICAL_CHANCE, 1.0,
+                BeeStatNames.SUPER_CRITICAL_POWER, 1.0));
+
+        CollectedPollenData result = managerOver(service).collectPollen(holder,
+                PollenFixtures.flower(service), PollenSource.TOOL, PollenCalculation.fixed(100.0));
+
+        assertEquals(400.0, result.pollen(), EPSILON, "100 * 2 * 2, not 100 * 4 by addition");
+    }
+
+    /**
+     * The other half of the gate. A power with no chance behind it pays nothing, which is why the
+     * shipped {@code SUPER_CRITICAL_POWER} of {@code 0.0} is inert rather than wrong: the stat is
+     * live and its value is simply zero.
+     */
+    @Test
+    void aPowerWithoutAChanceBehindItPaysNothing() {
+        FieldService service = fieldService(0, FieldColor.WHITE);
+        BeeSwarmPlayer holder = player(Map.of(
+                BeeStatNames.CRITICAL_CHANCE, 0.0,
+                BeeStatNames.CRITICAL_POWER, 10.0,
+                BeeStatNames.SUPER_CRITICAL_CHANCE, 0.0,
+                BeeStatNames.SUPER_CRITICAL_POWER, 10.0));
+
+        CollectedPollenData result = managerOver(service).collectPollen(holder,
+                PollenFixtures.flower(service), PollenSource.TOOL, PollenCalculation.fixed(100.0));
+
+        assertEquals(100.0, result.pollen(), EPSILON,
+                "power 10 at chance 0 is a rolled miss, and the roll is fixed at 0.5");
+    }
+
+    /**
+     * A crit is rolled on the pollen <em>before</em> the chain, so the inflated amount is what
+     * converts. {@code INSTANT_CONVERSION 0.5} against a crited 200 pays 100 honey and leaves 100
+     * pollen; against an uncrited 100 it would have paid 50 and left 50.
+     */
+    @Test
+    void aCritIsRolledBeforeTheChainSoTheInflatedPollenConverts() {
+        FieldService service = fieldService(0, FieldColor.WHITE);
+        BeeSwarmPlayer holder = player(Map.of(
+                BeeStatNames.SUPER_CRITICAL_CHANCE, 1.0,
+                BeeStatNames.SUPER_CRITICAL_POWER, 1.0,
+                BeeStatNames.INSTANT_CONVERSION, 0.5));
+
+        CollectedPollenData result = managerOver(service).collectPollen(holder,
+                PollenFixtures.flower(service), PollenSource.TOOL, PollenCalculation.fixed(100.0));
+
+        assertEquals(100.0, result.honey(), EPSILON, "half of the crited 200");
+        assertEquals(100.0, result.pollen(), EPSILON);
+    }
+
+    /**
+     * The floor that rides along with the rolls, seen from this side. A crit at a negative power
+     * takes the value below zero and {@code CalculationUtil.crit} puts it back, so a bad stat cannot
+     * hand a player a debt.
+     */
+    @Test
+    void aCritAtANegativePowerIsFlooredAtZero() {
+        FieldService service = fieldService(0, FieldColor.WHITE);
+        BeeSwarmPlayer holder = player(Map.of(
+                BeeStatNames.SUPER_CRITICAL_CHANCE, 1.0,
+                BeeStatNames.SUPER_CRITICAL_POWER, -5.0));
+
+        CollectedPollenData result = managerOver(service).collectPollen(holder,
+                PollenFixtures.flower(service), PollenSource.TOOL, PollenCalculation.fixed(100.0));
+
+        assertEquals(0.0, result.pollen(), EPSILON, "100 + 100 * -5 is -400, floored to 0");
+        assertEquals(0.0, holder.getPollen(), EPSILON, "and it is not a withdrawal either");
+    }
+
     // ---------------------------------------------------------------- the overloads
 
     /** The location overload resolves the block and collects from it, or does nothing. */
@@ -610,7 +738,7 @@ class PollenManagerTest {
     @Test
     void theManagerRefusesToBeBuiltWithoutItsDependencies() {
         assertThrows(NullPointerException.class,
-                () -> new PollenManager(null, new PollenFixtures.NeverCrits()));
+                () -> new PollenManager(null, new PollenFixtures.FixedRoll()));
         assertThrows(NullPointerException.class,
                 () -> new PollenManager(fieldService(0, FieldColor.WHITE), null));
     }

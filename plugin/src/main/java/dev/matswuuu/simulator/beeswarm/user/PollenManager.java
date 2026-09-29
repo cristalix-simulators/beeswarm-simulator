@@ -113,17 +113,27 @@ import java.util.Random;
  * <h2>A bee may collect from an empty flower; nothing else may</h2>
  *
  * <p>{@code !flowerBlock.hasFlower() && source != PollenSource.BEE} is the monolith's first line
- * and it is a real asymmetry. A bee whose {@code POLLEN_COLLECT} gives nothing still flies the
- * trip, so an empty flower still pays the trip; the net striking bare ground does not. Porting it
- * as {@code if (!hasFlower()) return} would make bees abandon barren blocks mid-animation and
- * re-pick, and {@link dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler}
- * measures the cost of exactly that.
+ * and it is a real asymmetry. A bee whose trip pays nothing still flies the trip, so an empty block
+ * still costs it the flight; the net striking bare ground does not. Porting it as
+ * {@code if (!hasFlower()) return} would make bees abandon barren blocks mid-animation and re-pick,
+ * and {@link dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler} measures the
+ * cost of exactly that.
  *
- * <h2>The one line that is not ported verbatim, and why</h2>
+ * <p>It is worth being precise about the first half, because the obvious reading of it is wrong:
+ * this method never reads {@code POLLEN_COLLECT}. A bee's trip is worth whatever its caller put in
+ * the {@link PollenCalculation}, and a zero there — the shipped {@code stat.yml} value of that stat
+ * is {@code 0.0}, and it is the net's per-swing stat rather than the bee's — makes the trip worth
+ * nothing <em>and still happen</em>. {@link PollenSource#BEE} exempts the bee from the barren-block
+ * check so that "nothing came back" is an outcome, not a reason to abandon the animation.
+ *
+ * <h2>The one payout-arithmetic deviation, and why</h2>
  *
  * <p>The monolith's base was
  * {@code calculation.getFunction().apply(flowerBlock) + flowerBlock.getValue()}. The second term
- * is <b>gone</b>, and it is the only deviation in this method.
+ * is <b>gone</b>, and it is the only deviation to the arithmetic of what a collection is worth.
+ * Two further lines differ from the monolith for reasons of their own — the field-effect boost is
+ * gone, and the flower decrease is synchronous rather than posted to the main thread — and both are
+ * documented in "What is not here" and under "Threading".
  *
  * <p>That term was a growth-stage index: the monolith's {@code FlowerBlock.value} was an {@code int}
  * in {@code 0..2} read straight off the block's raw data, so the line added between nothing and
@@ -150,14 +160,35 @@ import java.util.Random;
  * {@code multiply} would corrupt the player's stat cache for the rest of the session. Every read
  * here goes through {@link BigNumber#toDouble()}; {@code PollenManagerCacheTest} is the pin.
  *
- * <h2>An unregistered stat name throws, and that is correct</h2>
+ * <h2>An unregistered stat name throws — but only six of the nine names are guaranteed</h2>
  *
  * <p>The monolith's {@code StatMap.getValue} answered {@code 0} for a name it had never heard of.
- * {@code SimulatorPlayer.getStatValue} throws {@link IllegalStateException} instead. Every name
- * read here is in {@link BeeStatNames#allRequired()}, which {@code StatRegistry.validate} turns
- * into a startup failure when {@code stat.yml} does not declare it — so a name that cannot be read
- * is a name that cannot reach runtime on a booted server, and a missing one must not be a silent
- * zero that quietly zeroes the economy.
+ * {@code SimulatorPlayer.getStatValue} throws {@link IllegalStateException} instead, which is the
+ * better failure — a silent zero quietly zeroes the economy.
+ *
+ * <p><b>Six</b> of the names read here are in {@link BeeStatNames#allRequired()}, which
+ * {@code StatRegistry.validate} turns into a startup failure when {@code stat.yml} does not declare
+ * it: {@code POLLEN}, {@code <COLOR>_POLLEN}, {@code GOO}, {@code INSTANT_CONVERSION},
+ * {@code INSTANT_<COLOR>_CONVERSION} (all eight colours) and {@code HONEY_PER_POLLEN}, plus
+ * {@code CAPACITY} and the four {@code CRITICAL_*} / {@code SUPER_CRITICAL_*} names. For those a
+ * name that cannot be read is a name that cannot reach runtime on a booted server.
+ *
+ * <p><b>The per-call {@link PollenCalculation#instantStats} are not covered by that.</b> They are
+ * caller-supplied, so {@code StatRegistry} has never seen them and the startup check says nothing
+ * about them. The monolith's own callers passed {@code INSTANT_BOMB_CONVERSION},
+ * {@code INSTANT_FLAME_CONVERSION} and {@code INSTANT_BUBBLE_CONVERSION} — all three <em>are</em> in
+ * {@code allRequired()}, so those three abilities will work once ported — but nothing enforces that
+ * for a caller who does not.
+ *
+ * <p>So a later wave passing a name that is neither declared nor registered gets an
+ * {@link IllegalStateException} from inside the tick loop, where {@code SafeScheduler.guard} catches
+ * it and skips every other bee and player for that tick. The fix belongs with the name, not here:
+ * an ability that wants an extra conversion step adds its stat to {@code stat.yml} and grants it
+ * through a {@code StatProvider}, the same as any other stat. Deliberately <b>not</b> validated in
+ * {@link PollenCalculation#withInstantStats(Collection)}: {@code allRequired()} is a
+ * {@code StatRegistry} startup invariant, checking it per call would be a hot-path cost that still
+ * could not see whether the <em>player</em> registered the name, and it would reject the arbitrary
+ * names the chain's own tests use to prove per-call steps work.
  *
  * <h2>Threading: main thread</h2>
  *
@@ -180,11 +211,28 @@ import java.util.Random;
  *       the multiplier list is gone rather than faked at {@code 1}.
  *       {@link CalculationUtil#applyMultipliers} is the seam it comes back through.</li>
  *   <li><b>{@code PlayerCollectPollenEvent}.</b> The monolith fired a cancellable Bukkit event
- *       between the second capacity clamp and the pollen payout, and eight listeners hooked it: the
- *       soul ability, the ant challenge, the random-item field, the sprout, the two gathering
- *       passives, and the guide. Every one is a later wave and none has a Wave 1 listener, so the
- *       event has nothing to serve. The consequence to remember: <b>nothing on this platform can
- *       cancel a collection yet.</b></li>
+ *       between the second capacity clamp and the pollen payout, and <b>seven</b> listeners hooked
+ *       it. Six are abilities and field mechanics: the soul ability, the ant challenge, the
+ *       random-item field, the sprout, and the bubble and flame gathering passives. The seventh,
+ *       {@code listener.pollen.GamePlayerCollectPollenEventListener}, is the one that matters
+ *       here, because it is not a later wave's feature — it is the quest and leaderboard
+ *       subsystem, and it ran on <em>every</em> collection: four {@code UserCompleteTaskEvent}s
+ *       ({@code COLLECT_<COLOR>_POLLEN_FROM_FIELD}, {@code COLLECT_<COLOR>_POLLEN},
+ *       {@code COLLECT_ANY_POLLEN_FROM_FIELD}, {@code COLLECT_ANY_POLLEN}, plus
+ *       {@code COLLECT_GOO_FROM_FIELD} and {@code COLLECT_GOO} on a goo flower) and a per-colour
+ *       {@code addLeaderboardData(<COLOR>_POLLEN, pollen)}. Several events and a leaderboard write
+ *       per gather, per player, is the largest single thing this port drops, and it is a quest-wave
+ *       change rather than a collection change — which is why it is named here rather than left for
+ *       whoever first looks for a missing leaderboard. The cancellation hook goes with it:
+ *       <b>nothing on this platform can cancel a collection yet.</b></li>
+ *   <li><b>The {@code addHoney} side effects.</b> The monolith's
+ *       {@code playerService.addHoney(user, honey)} was not just a setter: it also fired
+ *       {@code UserCompleteTaskEvent(MAKE_HONEY, honey)} and wrote
+ *       {@code addLeaderboardData(TOTAL_HONEY, honey)}. The port's equivalent is the bare
+ *       {@code player.setHoney(...)} below, so both are gone — the same two omissions
+ *       {@link dev.matswuuu.simulator.beeswarm.hive.PollenConversionService} records for its own
+ *       call, and the reason the two are written the same way. The platform's quest and
+ *       leaderboard stores are reachable from {@code SimulatorPlayer}; neither is wired.</li>
  *   <li><b>The two mod packets</b>, {@code SEND_CURSOR_MESSAGE} and
  *       {@code COLLECT_POLLEN_FLOWER_BLOCK}. There is no {@code ModTransferManager} on this
  *       platform and no {@code BssChannel} yet; they are the client-facing half of a Wave 3 change.

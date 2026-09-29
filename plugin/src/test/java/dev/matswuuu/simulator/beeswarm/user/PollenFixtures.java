@@ -112,13 +112,18 @@ final class PollenFixtures {
     }
 
     /**
-     * A {@code Random} that always rolls the same number.
+     * A {@code Random} that always rolls {@code 0.5}.
      *
-     * <p>{@code CalculationUtil.crit} skips a crit when {@code roll > chance}, so a roll of
-     * {@code 0.5} against a chance of {@code 0} never crits. Both chances are pinned to zero in
-     * {@link #player} whatever a caller asks for, so no roll could crit anyway.
+     * <p>{@code CalculationUtil.crit} skips a crit when {@code roll > chance}, so this roll never
+     * crits against a chance of {@code 0} and <b>always</b> crits against a chance of {@code 0.5}
+     * or more. Both ends of that are what the tests need, and neither is a dice result: a crit is
+     * a coin flip in production and a fixed number here.
+     *
+     * <p>Every manager built by {@link #managerOver(FieldService)} rolls this. A test that wants a
+     * crit sets the chance to {@code 1.0} and gets one on every collection, which is what makes
+     * {@code PollenManagerTest.theCritsAreRolledOnThePollenBeforeTheChain} possible at all.
      */
-    static final class NeverCrits extends Random {
+    static final class FixedRoll extends Random {
 
         @Override
         public double nextDouble() {
@@ -145,8 +150,9 @@ final class PollenFixtures {
 
     }
 
+    /** A manager over this field whose crit rolls are fixed rather than random. See {@link FixedRoll}. */
     static PollenManager managerOver(FieldService service) {
-        return new PollenManager(service, new NeverCrits());
+        return new PollenManager(service, new FixedRoll());
     }
 
     static PollenManager managerOver(int beesRequired, FieldColor fieldColor) {
@@ -205,6 +211,20 @@ final class PollenFixtures {
      * instant stat the test made up, for instance — is registered as {@code percent} at the value
      * given. {@code SimulatorPlayer.getStatValue} throws for a name nothing registered, so an
      * unlisted name has to be registered for {@code collectPollen} to reach the end of the chain.
+     *
+     * <h2>The crit chances are defaulted, not overridden</h2>
+     *
+     * <p>Both crit chances default to {@code 0.0} like every other missing name, and a caller
+     * <em>may</em> set them. This used to be the other way round: the two chances were forced to
+     * zero whatever the map said, so that no absolute assertion could depend on a roll. That was
+     * defensible as a default and indefensible as an override, because it meant <b>no test could
+     * make a crit happen through {@code collectPollen} at all</b> — and the crits are live, since
+     * {@code stat.yml} ships {@code SUPER_CRITICAL_CHANCE} at {@code 0.01}. A mutation run
+     * confirmed the gap: replacing the crit call with just its floor failed nothing.
+     *
+     * <p>So the default is a default, and {@link #AlwaysCrits} plus a chance of {@code 1.0} is how
+     * a test asks for a crit. Every other test is unaffected, because none of them sets either
+     * name and the default is still zero.
      */
     static BeeSwarmPlayer player(Map<String, Double> stats) {
         BeeSwarmPlayer player = new BeeSwarmPlayer(PLAYER_ID);
@@ -214,16 +234,13 @@ final class PollenFixtures {
         values.putIfAbsent(BeeStatNames.pollen(PollenColor.WHITE), DEFAULT_MULTIPLIER);
         values.putIfAbsent(BeeStatNames.pollen(PollenColor.RED), DEFAULT_MULTIPLIER);
         values.putIfAbsent(BeeStatNames.HONEY_PER_POLLEN, DEFAULT_MULTIPLIER);
+        values.putIfAbsent(BeeStatNames.CRITICAL_CHANCE, 0.0);
+        values.putIfAbsent(BeeStatNames.SUPER_CRITICAL_CHANCE, 0.0);
         for (String name : FLAT_NAMES) {
             player.registerStat(flat(name, values.getOrDefault(name, 0.0)));
         }
         for (String name : PERCENT_NAMES) {
-            // A crit would make every absolute assertion a function of the roll.
-            double value = BeeStatNames.CRITICAL_CHANCE.equals(name)
-                    || BeeStatNames.SUPER_CRITICAL_CHANCE.equals(name)
-                    ? 0.0
-                    : values.getOrDefault(name, 0.0);
-            player.registerStat(percent(name, value));
+            player.registerStat(percent(name, values.getOrDefault(name, 0.0)));
         }
         List<String> known = java.util.stream.Stream.concat(FLAT_NAMES.stream(), PERCENT_NAMES.stream())
                 .toList();

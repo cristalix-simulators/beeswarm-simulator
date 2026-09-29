@@ -28,7 +28,10 @@ import static org.junit.jupiter.api.Assertions.assertSame;
  * <p>Asserted through the real {@link PollenManager#collectPollen} rather than through a helper, so
  * what is under test is the order the game runs and not a restatement of it. The only things stubbed
  * are the field (assembled in code, as {@code FieldServiceTest} does) and the crit roll, which
- * {@code PollenFixtures.NeverCrits} fixes at a value that never crits.
+ * {@code PollenFixtures.FixedRoll}, which returns the same number every time. It never crits
+ * against the chance of {@code 0.0} that every other test in this class leaves configured, and
+ * always crits against a chance of {@code 1.0} — so no assertion here depends on a dice roll
+ * and the crit cases live in {@code PollenManagerTest}.
  *
  * <p>Every rate is given an exact value on a real {@link BeeSwarmPlayer}, so each assertion below
  * fails unless that particular stat was read and composed in the right order — see
