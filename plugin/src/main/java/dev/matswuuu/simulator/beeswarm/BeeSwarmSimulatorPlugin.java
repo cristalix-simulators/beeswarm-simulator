@@ -1,11 +1,30 @@
 package dev.matswuuu.simulator.beeswarm;
 
 import dev.matswuuu.simulator.SimulatorPlugin;
+import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
+import dev.matswuuu.simulator.database.MongoModule;
+import dev.matswuuu.simulator.jackson.ObjectMapperModule;
+import dev.matswuuu.simulator.wada.WadaModule;
 
 public class BeeSwarmSimulatorPlugin extends SimulatorPlugin {
 
+    /**
+     * The order of the five registrations below is load-bearing: {@link #registerModule} calls
+     * {@code init()} eagerly, so each module must be fully initialised before the next one reads
+     * it. The object mapper first (the config module binds through it), the config module second
+     * ({@code MongoModule} needs its resolved {@code MongoConfig}), wada third, and the
+     * composition root last — it consumes all three.
+     */
     @Override
     public void init() {
+        var mapperModule = registerModule(new ObjectMapperModule());
+        var objectMapper = mapperModule.buildMapper();
+
+        var configModule = registerModule(new BeeSwarmConfigModule(objectMapper));
+        var mongoModule = registerModule(
+                new MongoModule(this, objectMapper, configModule.getMongoConfig()));
+        registerModule(new WadaModule(this, true));
+        registerModule(new BeeSwarmSimulatorModule(this, objectMapper, configModule));
     }
 
 }
