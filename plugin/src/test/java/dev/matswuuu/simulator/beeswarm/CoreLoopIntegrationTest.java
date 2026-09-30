@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm;
 
+import dev.matswuuu.simulator.beeswarm.bee.BeeGatherAmountSource;
 import dev.matswuuu.simulator.beeswarm.bee.ServerBee;
 import dev.matswuuu.simulator.beeswarm.bee.ServerBeeEntityController;
 import dev.matswuuu.simulator.beeswarm.bee.UnportedBeeProduction;
@@ -8,6 +9,7 @@ import dev.matswuuu.simulator.beeswarm.bee.controller.TestBees;
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler;
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeHiveHandler;
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.ServerBeeHiveHandler;
+import dev.matswuuu.simulator.beeswarm.bee.handler.ServerBeeGatherHandler;
 import dev.matswuuu.simulator.beeswarm.field.Field;
 import dev.matswuuu.simulator.beeswarm.field.FieldArea;
 import dev.matswuuu.simulator.beeswarm.field.FieldColor;
@@ -84,15 +86,18 @@ import static org.mockito.Mockito.when;
  *       {@code BeeSwarmSimulatorModule} boots, that {@code plugin.yml} loads, or that Bukkit
  *       schedules {@link ServerBeeEntityController#start} - {@code ConfigResourcesTest} covers the
  *       config half of that and records the same limit in its own javadoc.</li>
- *   <li><b>It is not a full round trip.</b> {@code ServerBeeGatherHandler} was never built: it needs
- *       the unported bee-type {@code gatherAmount} and a {@code FieldService} the composition root
- *       does not build. {@link Gate.ServerGatherSeam} stands in for it and the seam's only
- *       substituted input is the trip's worth. What runs for real is the search, the flight, the
- *       36-arrival bob, the resolution back to a {@link FlowerBlock}, and the collection.</li>
- *   <li><b>The bee's production amount is substituted</b>, because it comes from
- *       {@code beeType.yml}. {@link UnportedBeeProduction} throws rather than guessing, and
- *       {@link #theProductionAmountIsTheOnlySubstitutionAndTheRealSourceRefuses()} keeps that
- *       honest.</li>
+ *   <li><b>It is a full round trip, and both handlers are production.</b> The gate used to stand a
+ *       {@code ServerGatherSeam} in for a class that did not exist; it now drives the real
+ *       {@link dev.matswuuu.simulator.beeswarm.bee.handler.ServerBeeGatherHandler}, so the search,
+ *       the flight, the 36-arrival bob, the resolution back to a {@link FlowerBlock}, the pricing by
+ *       {@code BEE_POLLEN} and the collection are all the code a live server runs. The substituted
+ *       input on this side is the trip's worth, and only that.</li>
+ *   <li><b>The bee's two per-type amounts are substituted</b>, because both come from
+ *       {@code beeType.yml}: {@link FixedProduction} for the hive and {@link FixedGatherAmount} for
+ *       the gather. Both real sources — {@link UnportedBeeProduction} and
+ *       {@link dev.matswuuu.simulator.beeswarm.bee.UnportedBeeGatherAmount} — throw rather than
+ *       guess, and {@link #theProductionAmountIsTheOnlySubstitutionAndTheRealSourceRefuses()} keeps
+ *       the hive half of that honest.</li>
  *   <li><b>The roster bookkeeping around the loop is not here.</b> The gate drives
  *       {@link BeeEntityController#move}, which is the per-bee body of the package-private
  *       {@code ServerBeeEntityController.tick}, because that method is not visible from this package.
@@ -117,11 +122,15 @@ import static org.mockito.Mockito.when;
  *       {@link PollenManager} never reads it - a bee's trip is worth whatever the caller put in the
  *       {@link PollenCalculation} - so a zero there is inert on this path.
  *       {@link #theGatherPathReadsTheCallersTripValueAndNotPollenCollect()} says so.</li>
- *   <li><b>{@link UnportedBeeProduction} throws</b>. Structurally unreachable today: the only caller
+ *   <li><b>{@code UnportedBeeProduction} throws</b>. Structurally unreachable today: the only caller
  *       of {@code setConverting} is {@code ServerBeeHiveHandler.setConverting} itself, which nothing
  *       calls. It throws rather than answering {@code 0} because a zero makes a hive spin the full
  *       720 degrees and pay nothing, forever, without logging.</li>
- *   <li><b>There is no {@code ServerBeeGatherHandler}</b>, as above.</li>
+ *   <li><b>The perk multiplier is {@code 1}.</b> The monolith's {@code Perk.DOUBLE_POLLEN} makes a
+ *       trip {@code x4}; perks are Wave 2 and nothing can hold {@code "double_pollen"} today, so
+ *       {@code ServerBeeGatherHandler.POLLEN_PERK_MULTIPLIER} ships at the {@code 1D} branch. Every
+ *       absolute pollen figure below is therefore "what the monolith paid a player with no perk".
+ *       {@code ServerBeeGatherHandlerTest.thePerkMultiplierIsOneSoATripIsUnchangedByIt} pins it.</li>
  * </ol>
  *
  * <h2>Two arrival counts this gate exists to pin</h2>
@@ -284,9 +293,9 @@ class CoreLoopIntegrationTest {
         for (int trip = 1; trip <= 3; trip++) {
             int expected = trip;
             int ticks = this.gate.runUntil(
-                    () -> this.gate.gather.deliveries.size() == expected, 400, "bee trip " + expected);
+                    () -> this.gate.delivered.deliveries.size() == expected, 400, "bee trip " + expected);
 
-            assertEquals(68F, this.gate.gather.lastBobPitch, 0.0,
+            assertEquals(68F, this.gate.delivered.lastBobPitch, 0.0,
                     "trip " + expected + " must have cost the whole 36-arrival bob");
             assertEquals(FlowerBlock.MAX_VALUE - trip * FlowerBlock.increaseStep(),
                     this.gate.flower().getValue(), EPSILON,
@@ -313,7 +322,7 @@ class CoreLoopIntegrationTest {
         assertEquals(0.0, this.gate.player.getPollen(), EPSILON);
         assertEquals(List.of(true, false), this.gate.hive.notices,
                 "the hive was started by the test and stopped itself when the bank ran dry");
-        assertEquals(3, this.gate.gather.deliveries.size(),
+        assertEquals(3, this.gate.delivered.deliveries.size(),
                 "and the gather never ran while the hive held the bee, so the totals above are not "
                         + "double counted");
     }
@@ -355,7 +364,7 @@ class CoreLoopIntegrationTest {
             if (firstArrival == 0 && this.gate.bee.getPitch() != 0F) {
                 firstArrival = this.gate.ticks();
             }
-            if (!this.gate.gather.deliveries.isEmpty()) {
+            if (!this.gate.delivered.deliveries.isEmpty()) {
                 delivered = this.gate.ticks();
             }
             assertTrue(this.gate.ticks() <= TRIP_TICKS + 1,
@@ -378,11 +387,15 @@ class CoreLoopIntegrationTest {
                         + "fitting in 6 s of ticks at 20 Hz would not fit the real window either, "
                         + "and the handler would drop the target and re-pick - a retry loop rather "
                         + "than merely less pollen");
-        assertEquals(68F, this.gate.gather.lastBobPitch, 0.0,
+        assertEquals(68F, this.gate.delivered.lastBobPitch, 0.0,
                 "and the pitch the chain had reached on the delivering arrival is 70 - 2, read off "
                         + "the bee rather than restated from the handler's arithmetic");
         assertEquals(TRIP, this.gate.player.getPollen(), EPSILON,
                 "and the trip landed in the bank, which is the whole point of the bob");
+        assertEquals(List.of(0), this.gate.gatherAmount.asked,
+                "and the amount was asked for with the bee's roster index, which is the index the "
+                        + "chain ran on and the hive slot - the same 0 ServerBeeHiveHandler is given, "
+                        + "so one source answering both would be answering about the same bee");
         assertEquals(6_000L, BeeGatherHandler.GATHER_WINDOW_MILLIS,
                 "6 s, doubled from the monolith's 3 to buy the travel budget back at 20 Hz");
     }
@@ -677,7 +690,7 @@ class CoreLoopIntegrationTest {
 
     /** A fresh controller, handlers, player and bee over {@link #fields}, for one scenario. */
     private Gate newGate(Map<String, Double> statOverrides) {
-        return new Gate(this.fields, this.funnel, statOverrides);
+        return new Gate(this.fields, statOverrides);
     }
 
     /**
@@ -685,8 +698,14 @@ class CoreLoopIntegrationTest {
      * bare multipliers. {@code HONEY_PER_POLLEN} sits here rather than with the percents: the
      * monolith multiplied by the raw value, so {@code 0} means "pay nothing" and not "double it",
      * and the declared type does not change that. See {@link BeeStatNames}.
+     *
+     * <p>{@code BEE_POLLEN} joins the list because the gate now drives the real gather handler,
+     * which is that stat's only reader. Its shipped default is {@code 1.0}, so pinning it here at
+     * {@code 1.0} keeps every pollen figure below equal to the bare trip amount — which is what
+     * makes "three trips bank 30" a statement about the loop rather than about the balance.
      */
     private static final List<String> FLAT_NAMES = List.of(
+            BeeStatNames.BEE_POLLEN,
             BeeStatNames.POLLEN,
             BeeStatNames.pollen(PollenColor.WHITE),
             BeeStatNames.CAPACITY,
@@ -739,6 +758,7 @@ class CoreLoopIntegrationTest {
      */
     private static BeeSwarmPlayer player(Map<String, Double> statOverrides) {
         Map<String, Double> values = new HashMap<>();
+        values.put(BeeStatNames.BEE_POLLEN, 1.0);
         values.put(BeeStatNames.POLLEN, 1.0);
         values.put(BeeStatNames.pollen(PollenColor.WHITE), 1.0);
         values.put(BeeStatNames.CAPACITY, CAPACITY);
@@ -804,21 +824,21 @@ class CoreLoopIntegrationTest {
 
         private final Controller controller;
         private final RecordingHive hive;
-        private final ServerGatherSeam gather;
         private final FixedProduction production;
+        private final RecordingFunnel delivered;
+        private final FixedGatherAmount gatherAmount;
         private final BeeSwarmPlayer player;
         private final ServerBee bee;
         private final SlotCounter slots = new SlotCounter();
         private int ticks;
 
         /**
-         * @param loopFields the field service, handed straight to the controller and the gather seam
-         *                   and deliberately not stored: it is the same instance as this class's
-         *                   {@code fields}, and a field that shadows it would give the two names to
-         *                   one object
+         * @param loopFields the field service, handed straight to the controller and the gather
+         *                   handler and deliberately not stored: it is the same instance as this
+         *                   class's {@code fields}, and a field that shadows it would give the two
+         *                   names to one object
          */
-        private Gate(FieldService loopFields, PollenManager funnel,
-                     Map<String, Double> statOverrides) {
+        private Gate(FieldService loopFields, Map<String, Double> statOverrides) {
             this.controller = new Controller(loopFields);
             this.production = new FixedProduction();
             this.player = player(statOverrides);
@@ -829,8 +849,21 @@ class CoreLoopIntegrationTest {
                     id -> PLAYER_ID.equals(id) ? this.player : null;
             this.hive = new RecordingHive(this.controller, this.slots,
                     new PollenConversionService(this.controller), this.production, lookup);
-            this.gather = new ServerGatherSeam(this.controller, loopFields, funnel, lookup, TRIP,
-                    this.bee);
+            this.delivered = new RecordingFunnel(loopFields, this.bee);
+            this.gatherAmount = new FixedGatherAmount();
+
+            // The composition root's graph: the real handler, registering itself into the chain as a
+            // side effect of its constructor. Only player(UUID) is replaced - the one Bukkit call -
+            // so the search, the flight, the bob, the Location, the FieldService lookup, the
+            // BEE_POLLEN pricing and the delivery are all production code.
+            Controller wired = this.controller;
+            new ServerBeeGatherHandler(this.controller, loopFields, this.delivered,
+                    this.gatherAmount, lookup) {
+                @Override
+                protected Player player(UUID playerId) {
+                    return wired.bukkitPlayer();
+                }
+            };
         }
 
         /** The block the gather search reaches, resolved through the production lookup. */
@@ -867,7 +900,7 @@ class CoreLoopIntegrationTest {
                     fail("The gate never got as far as " + what + ": " + budget + " ticks and it had "
                             + "not happened. bank " + this.player.getPollen() + " of capacity "
                             + this.player.getCapacity() + ", honey " + this.player.getHoney()
-                            + ", deliveries " + this.gather.deliveries.size()
+                            + ", deliveries " + this.delivered.deliveries.size()
                             + ", payouts " + this.production.asked.size()
                             + ", flower " + this.flower().getValue()
                             + ", bee at " + this.bee.getPosition() + " targeting "
@@ -910,6 +943,12 @@ class CoreLoopIntegrationTest {
             this.bukkit = mock(Player.class);
             when(this.bukkit.getLocation()).thenReturn(new Location(mock(World.class),
                     PLAYER_POSITION.getX(), PLAYER_POSITION.getY(), PLAYER_POSITION.getZ()));
+            // The gather handler needs a World to build the Location it hands FieldService, and it
+            // reads it off the Bukkit player rather than off isPollen - so the world has to be
+            // named, not just present. Same name the flowers are keyed under. Built before the when,
+            // because stubbing inside an argument expression is Mockito's unfinished-stubbing error.
+            World world = namedWorld();
+            when(this.bukkit.getWorld()).thenReturn(world);
         }
 
         @Override
@@ -917,80 +956,20 @@ class CoreLoopIntegrationTest {
             return this.bukkit;
         }
 
+        /**
+         * The mocked Bukkit player, for the gather handler's {@code player(UUID)} override.
+         *
+         * <p>Exposed because {@code player(UUID)} is {@code protected} on a class in another
+         * package, and the anonymous {@link ServerBeeGatherHandler} this class installs is not a
+         * subclass of it.
+         */
+        private Player bukkitPlayer() {
+            return this.bukkit;
+        }
+
         @Override
         public boolean isPollen(UUID playerId, int x, int y, int z) {
             return this.planted.contains(new FieldPosition(WORLD, x, y, z));
-        }
-
-    }
-
-    /**
-     * The stand-in for {@code ServerBeeGatherHandler}, which was never built because it needs the
-     * unported bee-type {@code gatherAmount}.
-     *
-     * <p>Everything except the trip's worth is the production path: the handler is the real
-     * {@link BeeGatherHandler}, so the search, the six-second window, the 36-arrival bob and the
-     * per-bee state are all real, and the delivery resolves the chosen block back through
-     * {@link FieldService#getFlowerBlock(Location)} and collects through
-     * {@link PollenManager#collectPollen}.
-     *
-     * <p><b>What the real handler will additionally do at that point is a prediction, not a fact.</b>
-     * It has not been written, and {@code PollenManager} already names the things a
-     * {@code ServerBeeGatherHandler} would plausibly do here and does not do: fire a cancellable
-     * {@code PlayerCollectPollenEvent}, complete a guide requirement, run the quest and leaderboard
-     * side effects. If the real handler does any of those at this call site, the funnel's return
-     * value will change and this seam will be the thing that has to follow. The gate cannot know
-     * which, because the monolith's version is not here to read.
-     *
-     * <p>A block that does not resolve throws rather than being skipped. The search only offers a
-     * block it has already been told is pollen, so a miss means the two halves disagree about the
-     * world, and a silently shorter delivery list is the worse failure to debug.
-     */
-    private static final class ServerGatherSeam extends BeeGatherHandler {
-
-        private final FieldService fields;
-        private final PollenManager funnel;
-        private final Function<UUID, BeeSwarmPlayer> lookup;
-        private final double tripValue;
-        private final ServerBee bee;
-        private final List<CollectedPollenData> deliveries = new ArrayList<>();
-
-        /**
-         * The pitch the bee had reached on the arrival that delivered.
-         *
-         * <p>Recorded here because the reading has to be taken <em>inside</em> the tick the delivery
-         * happens on: {@code BeeGatherHandler} writes the descending 68 and then returns {@code
-         * null}, and a returning {@code null} means the chain claimed nothing, so {@code move} falls
-         * through to the swarm formation and levels the pitch back to zero in the same tick. Reading
-         * the bee afterwards always says 0.
-         */
-        private double lastBobPitch = -1.0;
-
-        private ServerGatherSeam(ServerBeeEntityController controller,
-                                 FieldService fields,
-                                 PollenManager funnel,
-                                 Function<UUID, BeeSwarmPlayer> lookup,
-                                 double tripValue,
-                                 ServerBee bee) {
-            super(controller);
-            this.fields = fields;
-            this.funnel = funnel;
-            this.lookup = lookup;
-            this.tripValue = tripValue;
-            this.bee = bee;
-        }
-
-        @Override
-        public void gather(UUID playerId, int beeIndex, V3 block) {
-            this.lastBobPitch = this.bee.getPitch();
-            FlowerBlock flower = this.fields.getFlowerBlock(locationAt(block));
-            if (flower == null) {
-                throw new IllegalStateException("The gather search chose " + block
-                        + ", which the gate's field does not cover");
-            }
-            BeeSwarmPlayer owner = this.lookup.apply(playerId);
-            this.deliveries.add(this.funnel.collectPollen(owner, flower, PollenSource.BEE,
-                    PollenCalculation.fixed(this.tripValue)));
         }
 
     }
@@ -1060,7 +1039,13 @@ class CoreLoopIntegrationTest {
 
     }
 
-    /** The stand-in for {@code beeType.yml}'s per-bee production, recording what it was asked. */
+    /**
+     * The stand-in for {@code beeType.yml}'s per-bee production, recording what it was asked.
+     *
+     * <p>Named rather than a lambda for the reason {@code UnportedBeeProduction} refuses rather than
+     * returning {@code 0}: an anonymous {@code (player, index) -> 20} is indistinguishable from a
+     * stub that measures nothing. {@link FixedGatherAmount} is the same argument on the gather side.
+     */
     private static final class FixedProduction implements BeeProductionSource {
 
         private final List<Integer> asked = new ArrayList<>();
@@ -1075,14 +1060,80 @@ class CoreLoopIntegrationTest {
     }
 
     /**
+     * The stand-in for {@code beeType.yml}'s per-bee gather amount, recording what it was asked.
+     *
+     * <p>Only substituted input on the gather side, exactly as {@link FixedProduction} is on the hive
+     * side, and for the same reason: the wave that ports the bee types replaces both. It records the
+     * index it was handed so a delivery is attributable to a bee, which is the only thing the gate
+     * asserts about it.
+     */
+    private static final class FixedGatherAmount implements BeeGatherAmountSource {
+
+        private final List<Integer> asked = new ArrayList<>();
+        private final double amount = TRIP;
+
+        @Override
+        public double gatherAmount(BeeSwarmPlayer player, int beeIndex) {
+            this.asked.add(beeIndex);
+            return this.amount;
+        }
+
+    }
+
+    /**
+     * The real {@link PollenManager}, with the deliveries recorded so the gate can count them.
+     *
+     * <p>Subclassing rather than mocking, so the whole conversion chain — the two capacity clamps,
+     * {@code GOO}, the instant conversions, the crits and the flower decrease — is production code
+     * underneath the record. The override hooks the four-argument {@code collectPollen} the handler
+     * actually calls and delegates immediately.
+     *
+     * <p><b>The pitch is readable here and nowhere else.</b>
+     * {@link dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler} writes the
+     * descending 68 and then returns {@code null}, and a {@code null} from the chain means {@code move}
+     * falls through to the swarm formation and levels the pitch back to zero in the same tick. Reading
+     * the bee after the delivery always says 0.
+     */
+    private static final class RecordingFunnel extends PollenManager {
+
+        private final ServerBee bee;
+        private final List<CollectedPollenData> deliveries = new ArrayList<>();
+
+        /** See above: the pitch the bee held on the arrival that delivered. */
+        private double lastBobPitch = -1.0;
+
+        private RecordingFunnel(FieldService fields, ServerBee bee) {
+            super(fields, new FixedRoll());
+            this.bee = bee;
+        }
+
+        @Override
+        public CollectedPollenData collectPollen(BeeSwarmPlayer player,
+                                                 FlowerBlock flowerBlock,
+                                                 PollenSource source,
+                                                 double collected) {
+            this.lastBobPitch = this.bee.getPitch();
+            CollectedPollenData data = super.collectPollen(player, flowerBlock, source, collected);
+            this.deliveries.add(data);
+            return data;
+        }
+
+    }
+
+    /**
      * A Bukkit location over a mocked world, so {@link FieldService#getFlowerBlock(Location)} and
      * {@link FieldPosition#of(Location)} run the production lookup rather than a reimplementation of
      * it. The world is named, because that name is the key the service holds its flowers under.
      */
     private static Location locationAt(V3 where) {
+        return new Location(namedWorld(), where.getX(), where.getY(), where.getZ());
+    }
+
+    /** The one mocked world every world-facing seam in this gate answers from. */
+    private static World namedWorld() {
         World world = mock(World.class);
         when(world.getName()).thenReturn(WORLD);
-        return new Location(world, where.getX(), where.getY(), where.getZ());
+        return world;
     }
 
 }

@@ -2,15 +2,19 @@ package dev.matswuuu.simulator.beeswarm;
 
 import dev.matswuuu.simulator.SimulatorModule;
 import dev.matswuuu.simulator.beeswarm.bee.ServerBeeEntityController;
+import dev.matswuuu.simulator.beeswarm.bee.UnportedBeeGatherAmount;
 import dev.matswuuu.simulator.beeswarm.bee.UnportedBeeProduction;
 import dev.matswuuu.simulator.beeswarm.bee.WorldHiveSlots;
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.ServerBeeHiveHandler;
+import dev.matswuuu.simulator.beeswarm.bee.handler.ServerBeeGatherHandler;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
+import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.hive.PollenConversionService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInitializer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
+import dev.matswuuu.simulator.beeswarm.user.PollenManager;
 import dev.matswuuu.simulator.player.SimulatorPlayer;
 import dev.matswuuu.simulator.player.SimulatorPlayerFactory;
 import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
@@ -19,6 +23,7 @@ import org.bukkit.plugin.Plugin;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.Objects;
+import java.util.Random;
 import java.util.UUID;
 
 /**
@@ -50,7 +55,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * here, between the platform's two halves, so that both {@code getPlayer*} hooks that run in
      * {@code postInit()} can see it.
      *
-     * <h2>The order of the four statements below is load-bearing</h2>
+     * <h2>The order of the statements below is load-bearing</h2>
      *
      * <p>{@link ServerBeeHiveHandler}'s constructor registers itself in the controller's handler
      * chain, and {@link PollenConversionService} reads that chain back through
@@ -58,6 +63,20 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * before the service, and the service before the handler that takes it — otherwise
      * {@code convert} takes the "no handler registered" branch of its own null check and warns on a
      * path that is in fact wired.
+     *
+     * <p>The gather half has the same shape for the same reason:
+     * {@link ServerBeeGatherHandler} also registers itself, and it is the only production caller of
+     * {@link PollenManager#collectPollen}, so without this {@code new} line the bee chain flies the
+     * whole 36-arrival bob and banks nothing. {@link FieldService} and {@link PollenManager} are
+     * built here and nowhere else, and in that order — the manager needs the service, and the
+     * service needs the field config, which {@code configModule} has already registered by the time
+     * {@code preInit()} has run.
+     *
+     * <p>The {@link Random} is production's own, because {@code PollenManager} takes one so that the
+     * crit rolls are deterministic under test and genuinely random everywhere else. The two unported
+     * seams — {@link UnportedBeeProduction} and {@link UnportedBeeGatherAmount} — are passed the same
+     * way: they throw by name rather than paying a placeholder. Only the gather one is reachable
+     * today, so only the gather one will be seen in a log; see its class comment.
      *
      * <p>{@code worldService} is readable here: {@code SimulatorModule} assigns it in
      * {@code preInit()}, which has already run. That is the whole reason this wiring is in
@@ -74,6 +93,14 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 new WorldHiveSlots(worldService),
                 conversionService,
                 new UnportedBeeProduction(),
+                this::findPlayer);
+
+        FieldService fieldService = new FieldService(configModule.getFieldConfig());
+        new ServerBeeGatherHandler(
+                beeController,
+                fieldService,
+                new PollenManager(fieldService, new Random()),
+                new UnportedBeeGatherAmount(),
                 this::findPlayer);
 
         this.gameServices = new GameServices(beeController);
@@ -126,16 +153,19 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
     }
 
     /**
-     * Resolves a player id for the hive handler's payout.
+     * Resolves a player id for a handler's payout — the hive's honey and the bee's pollen.
      *
      * <p>A function rather than a direct call, because
-     * {@code dev.matswuuu.simulator.beeswarm.bee.controller.handler.ServerBeeHiveHandler} must stay
+     * {@code dev.matswuuu.simulator.beeswarm.bee.controller.handler.ServerBeeHiveHandler} and
+     * {@code dev.matswuuu.simulator.beeswarm.bee.handler.ServerBeeGatherHandler} must stay
      * unit-testable and {@link SimulatorPlayer#get(UUID)} is a static that goes through
      * {@code Bukkit}, which a test cannot call. The composition root is the only place that knows
-     * how a player is resolved, so the seam lives here.
+     * how a player is resolved, so the seam lives here and both handlers take the same method
+     * reference.
      *
-     * <p>Main thread only, and it is: the sole caller is {@code makeHoney}, from inside the tick.
-     * Answers {@code null} for an absent player, which the handler treats as a logged-out race.
+     * <p>Main thread only, and it is: the sole callers are {@code makeHoney} and {@code gather},
+     * from inside the tick. Answers {@code null} for an absent player, which both handlers treat as
+     * a logged-out race.
      */
     private BeeSwarmPlayer findPlayer(UUID playerId) {
         return SimulatorPlayer.get(playerId);

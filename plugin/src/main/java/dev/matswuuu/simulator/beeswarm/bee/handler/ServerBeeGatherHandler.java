@@ -1,0 +1,214 @@
+package dev.matswuuu.simulator.beeswarm.bee.handler;
+
+import dev.matswuuu.simulator.beeswarm.bee.BeeGatherAmountSource;
+import dev.matswuuu.simulator.beeswarm.bee.controller.BeeEntityController;
+import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler;
+import dev.matswuuu.simulator.beeswarm.field.FieldService;
+import dev.matswuuu.simulator.beeswarm.field.FlowerBlock;
+import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
+import dev.matswuuu.simulator.beeswarm.user.PollenManager;
+import dev.matswuuu.simulator.beeswarm.user.PollenSource;
+import dev.matswuuu.simulator.beeswarm.util.V3;
+import dev.matswuuu.simulator.beeswarm.utils.CalculationUtil;
+import dev.matswuuu.simulator.number.BigNumber;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.entity.Player;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
+import java.util.function.Function;
+
+/**
+ * The server half of gathering: the one that turns a completed bob into banked pollen. Ported from
+ * the monolith's {@code dev.matswuuu.beeswarm.bee.handler.ServerBeeGatherHandler}.
+ *
+ * <p>Everything up to {@link #gather} is {@link BeeGatherHandler} and is already ported — the
+ * search, the six-second window, the 36-arrival bob and the per-bee state. This class is the part
+ * that could not be: it is the first production caller of
+ * {@link PollenManager#collectPollen}, and without it no bee on a live server ever collected
+ * anything. The monolith also ran the chain on the client to draw cosmetic bees and left its
+ * subclass's {@code gather} empty so the re-simulation would not pay twice; the {@code mod} module
+ * has no bee code in this port, so only the server subclass exists and the two are not mirrored.
+ *
+ * <h2>Read the player twice, on purpose</h2>
+ *
+ * <p>Two lookups answer two different questions and neither can answer the other's:
+ *
+ * <ul>
+ *   <li><b>{@link #playerLookup}</b> resolves the {@link BeeSwarmPlayer} the monolith's
+ *       {@code GamePlayerUtil.getGamePlayer} returned. It is a {@code Function} for the reason
+ *       {@link dev.matswuuu.simulator.beeswarm.bee.controller.handler.ServerBeeHiveHandler}
+ *       documents: {@code SimulatorPlayer.get(UUID)} is a static that goes through {@code Bukkit},
+ *       which a unit test cannot call, so the composition root is the only place that knows how a
+ *       player is resolved.</li>
+ *   <li><b>{@link #player(UUID)}} resolves the Bukkit {@code Player} for its {@link World}.</b>
+ *       {@link BeeSwarmPlayer} carries a {@code SimulatorWorld} and no Bukkit one, and
+ *       {@link FieldService#getFlowerBlock(Location)} keys its flowers by world <em>name</em>, so
+ *       the {@code Location} has to be built over a real world. This is the same seam
+ *       {@code ServerBeeEntityController} uses for {@code isPollen}, which reads
+ *       {@code player.getWorld()} the same way, and it is overridable for the same reason.</li>
+ * </ul>
+ *
+ * <p>A player who left between the tick that chose the target and the tick that delivered it
+ * resolves to {@code null} in both, and the delivery is dropped. That is a normal race — the quit is
+ * a Bukkit event and the chain may run once more before it is processed — so it is returned from
+ * quietly, the same way {@code makeHoney} treats the same race and the same way the monolith's
+ * {@code GamePlayerUtil} returning nothing would have been.
+ *
+ * <h2>No chunk is touched here, and that is not an oversight</h2>
+ *
+ * <p>{@link FieldService#getFlowerBlock(Location)} is a map lookup on
+ * {@code (world name, block x, block y, block z)} — it reads no block and needs no loaded chunk. The
+ * one call on this path that does touch the world is {@code BeeEntityController.isPollen}, during
+ * the search, and that is where {@link dev.matswuuu.simulator.beeswarm.field.PollenBlocks}'s
+ * unloaded-chunk guard lives. A {@code V3} cannot be looked up directly, hence the {@code Location},
+ * and that is the whole reason one is built: it carries the world, not because a block is read.
+ *
+ * <h2>The perk multiplier is a documented {@code 1}, not a stub</h2>
+ *
+ * <p>The monolith multiplied by {@code 4D} when the player held {@code Perk.DOUBLE_POLLEN} and by
+ * {@code 1D} otherwise. Perks are Wave 2: the platform has a generic VIP perk set
+ * ({@code dev.matswuuu.simulator.game.perk.Perk}, loaded from config) but nothing can hold the
+ * string {@code "double_pollen"}, so <b>every</b> player evaluates to the {@code 1D} branch today.
+ *
+ * <p>That is what makes {@link #POLLEN_PERK_MULTIPLIER} a constant rather than a second seam, and it
+ * is a different claim from {@link dev.matswuuu.simulator.beeswarm.bee.UnportedBeeGatherAmount}'s. A
+ * throwing seam is right where no value is known; a {@code 1D} multiplier is right where the value
+ * is known and the <em>condition</em> is not, because multiplying by it is exact rather than
+ * approximate — a trip pays precisely what the bee's amount and stats say, which is what the
+ * monolith paid a player with no perk. A {@code PerkMultiplierSource} seam would have to answer
+ * {@code 1D} for every possible input today, which is the definition of a constant wearing a seam's
+ * name, and it would be a second near-identical unported seam to point at the same missing wave.
+ *
+ * <p>The multiplication is <b>kept in the chain</b> rather than deleted, so the omission is visible
+ * in the arithmetic instead of absent from it, and Wave 2 has one obvious place to change. Do not
+ * "simplify" {@link #tripValue} by dropping {@link CalculationUtil#applyMultipliers}.
+ *
+ * <h2>What is not here</h2>
+ *
+ * <ul>
+ *   <li><b>{@code BeeGatherEvent}.</b> The monolith fired it whenever the collection returned a
+ *       source, and no such class is ported. None is invented here: the omission is a recorded one
+ *       from the Wave 0/1 final review, and inventing an event here would invent a contract for
+ *       whoever later adds the real one. The trigger condition is preserved instead — a delivery
+ *       with {@code PollenSource#BEE} that was accepted — so the fire is one line when the event
+ *       arrives.</li>
+ *   <li><b>{@code PlayerCollectPollenEvent} and the quest and leaderboard writes.</b> Neither the
+ *       event nor any listener exists, and {@link PollenManager} already records the same omission
+ *       for its own callers — see its class comment, "What is not here". Nothing is duplicated
+ *       here.</li>
+ * </ul>
+ *
+ * <h2>Threading: main thread</h2>
+ *
+ * <p>{@link #player(UUID)} is Bukkit and {@link FieldService#getFlowerBlock(Location)} is not, but
+ * {@link PollenManager#collectPollen} writes the player's pollen and the flower's value, so this is
+ * main-thread only. That is where it is: {@link BeeGatherHandler#handle} runs from the tick loop,
+ * and it must never be reached from the injected {@code executor}.
+ *
+ * <h2>DOC DRIFT (fix when the package settles)</h2>
+ *
+ * <p>This class lives in {@code bee.handler}, which is where the monolith's did. Its sibling
+ * {@code ServerBeeHiveHandler} is in {@code bee.controller.handler}, beside the abstract
+ * {@link BeeGatherHandler} it extends — so the two concrete handlers are in different packages.
+ * Both answers are defensible and only one of them is right; the composition root and the tests
+ * import this one from here, and moving it is a package rename with no behavioural change.
+ */
+public class ServerBeeGatherHandler extends BeeGatherHandler {
+
+    /**
+     * The {@code Perk.DOUBLE_POLLEN} multiplier, which is {@code 4} in the monolith and {@code 1}
+     * here. See "The perk multiplier is a documented {@code 1}, not a stub" above.
+     */
+    public static final double POLLEN_PERK_MULTIPLIER = 1D;
+
+    private final FieldService fieldService;
+    private final PollenManager pollenManager;
+    private final BeeGatherAmountSource gatherAmount;
+
+    /**
+     * How a player id becomes the {@link BeeSwarmPlayer}. See "Read the player twice, on purpose".
+     */
+    private final Function<UUID, BeeSwarmPlayer> playerLookup;
+
+    public ServerBeeGatherHandler(BeeEntityController beeEntityController,
+                                  FieldService fieldService,
+                                  PollenManager pollenManager,
+                                  BeeGatherAmountSource gatherAmount,
+                                  Function<UUID, BeeSwarmPlayer> playerLookup) {
+        super(beeEntityController);
+        this.fieldService = Objects.requireNonNull(fieldService, "fieldService");
+        this.pollenManager = Objects.requireNonNull(pollenManager, "pollenManager");
+        this.gatherAmount = Objects.requireNonNull(gatherAmount, "gatherAmount");
+        this.playerLookup = Objects.requireNonNull(playerLookup, "playerLookup");
+    }
+
+    /**
+     * The Bukkit player for this id, or {@code null}.
+     *
+     * <p>Overridable so a unit test can drive the world hook without a live server — the same reason
+     * {@code ServerBeeEntityController.player(UUID)} and {@code BeeGatherHandler.now()} are
+     * overridable. Production never overrides it.
+     */
+    protected Player player(UUID playerId) {
+        return Bukkit.getPlayer(playerId);
+    }
+
+    /**
+     * One completed bob: the block the search chose is resolved back to a
+     * {@link FlowerBlock}, the trip is priced, and the pollen is banked.
+     *
+     * <p>A block that resolves to no flower is dropped, exactly as the monolith's
+     * {@code if (flowerBlock == null) return}. It is reachable: the search only offers a block
+     * {@code isPollen} accepted, and the field that covers the block lives in a configured world,
+     * so a field declared in a different world from the player's is a cell the search can pick and
+     * the lookup cannot resolve.
+     */
+    @Override
+    public void gather(UUID playerId, int beeIndex, V3 block) {
+        BeeSwarmPlayer owner = this.playerLookup.apply(playerId);
+        Player bukkitPlayer = player(playerId);
+        if (owner == null || bukkitPlayer == null) {
+            return;
+        }
+
+        Location location = new Location(bukkitPlayer.getWorld(),
+                block.getX(), block.getY(), block.getZ());
+        FlowerBlock flowerBlock = this.fieldService.getFlowerBlock(location);
+        if (flowerBlock == null) {
+            return;
+        }
+
+        // PollenSource.BEE on purpose: PollenManager exempts the bee from the barren-block refusal,
+        // so "this trip came back with nothing" is an outcome and not a reason to abandon the
+        // animation. See PollenManager's class comment.
+        this.pollenManager.collectPollen(owner, flowerBlock, PollenSource.BEE,
+                tripValue(owner, beeIndex));
+    }
+
+    /**
+     * What one trip is worth: the bee's own amount, scaled by {@link BeeStatNames#BEE_POLLEN} and
+     * then by {@link #POLLEN_PERK_MULTIPLIER}, floored at zero.
+     *
+     * <p>The floor is the monolith's, not this platform's: its {@code CalculationUtil.calculate}
+     * ended with {@code Math.max(0, value)}, and a negative {@code BEE_POLLEN} reaches it.
+     * {@link dev.matswuuu.simulator.beeswarm.hive.PollenConversionService} does its own flooring
+     * for the same reason on the hive side.
+     *
+     * <p>{@code BEE_POLLEN} is the first reader of that stat in this repository. It is declared in
+     * {@code stat.yml} as {@code type: flat} at {@code defaultValue: 1.0} and is in
+     * {@link BeeStatNames#allRequired()}, so {@code StatRegistry} turns a missing declaration into a
+     * startup failure and a booted server always has it.
+     */
+    private double tripValue(BeeSwarmPlayer owner, int beeIndex) {
+        BigNumber value = owner.calculate(
+                new BigNumber(this.gatherAmount.gatherAmount(owner, beeIndex)),
+                BeeStatNames.BEE_POLLEN);
+        value = CalculationUtil.applyMultipliers(value, List.of(POLLEN_PERK_MULTIPLIER));
+        return Math.max(0D, value.toDouble());
+    }
+
+}
