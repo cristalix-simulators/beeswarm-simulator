@@ -20,10 +20,18 @@ simulator:
                   type: percent
                   name: CRITICAL_CHANCE
                   value: 0.05
+            # NodeSettings.size is @NotNull with @Size(min = 2, max = 2), so it is
+            # required, not optional. Its absence fails the whole simulator.quest
+            # prefix at reload() and the plugin cannot boot — which is what the
+            # ConfigResourcesTest failure below is. The platform ships no default;
+            # alien-simulator's own quest configs set it explicitly.
             nodeSettings:
               pos:
                 - 0
                 - 0
+              size:
+                - 128
+                - 128
               texture:
                 type: texture
                 path: simulator:textures/quest/critical-chance.png
