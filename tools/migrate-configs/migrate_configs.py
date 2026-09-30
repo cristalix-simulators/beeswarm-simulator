@@ -126,6 +126,40 @@ class MigrationError(Exception):
 SUMMARY = "Migrate the monolith's config tree onto the simulator-core key layout."
 
 
+#: Resolved by ``repo_root()`` on first use. ``None`` means "not looked up yet", which is
+#: why it cannot share a default with the path the walk starts from.
+_REPO_ROOT: Path | None = None
+
+
+#: ``leak_scanned_tree`` includes these alongside the config tree, so a comment or a doc
+#: example here that quotes a value from a dropped or superseded prefix fails ``--check``.
+#: The test suite is deliberately not here: it has to hold the real UUIDs and a real leaked
+#: URL as fixtures, and including it would make the guard permanently red.
+TOOL_PROSE = (Path(__file__).resolve(), Path(__file__).resolve().with_name("README.md"))
+
+
+def repo_root() -> Path:
+    """This repository, found from where the tool itself lives rather than from ``$PWD``.
+
+    ``settings.gradle.kts`` rather than ``.git`` because a worktree or a submodule has a
+    ``.git`` *file*, not a directory, and because the layout anchor is what the tool already
+    depends on. The result is cached: it cannot change while the process runs.
+    """
+    global _REPO_ROOT
+    if _REPO_ROOT is None:
+        here = Path(__file__).resolve()
+        for candidate in here.parents:
+            if (candidate / "settings.gradle.kts").is_file():
+                _REPO_ROOT = candidate
+                break
+        else:
+            raise MigrationError(
+                "Cannot locate the repository root (no settings.gradle.kts above "
+                f"{here}). The tool must live inside the project it migrates."
+            )
+    return _REPO_ROOT
+
+
 # --------------------------------------------------------------------------------------
 # YAML subset reader
 # --------------------------------------------------------------------------------------
@@ -499,25 +533,43 @@ def dump_yaml(document: Any, header: Sequence[str] = ()) -> str:
 # --------------------------------------------------------------------------------------
 
 
-def load_monolith(ref: str, prefix: str, workdir: Path) -> dict[str, str]:
+def load_monolith(ref: str, prefix: str, workdir: Path, cwd: Path | None = None) -> dict[str, str]:
     """Every ``.yml`` under ``prefix`` at ``ref``, keyed by path relative to ``prefix``.
 
     Read with ``git archive`` rather than by checking the commit out, so the tool
     needs no worktree and cannot disturb one.
+
+    **Both** git invocations run with ``cwd`` pinned to the repository root, and that is not
+    belt-and-braces. ``git ls-tree <commit> <pathspec>`` resolves the pathspec **relative to
+    the current directory**, so the same call returns 136 paths from the repo root and
+    **zero** from ``tools/migrate-configs/`` -- and the failure arrives as "No .yml files
+    under ... at e08774ee", which reads like a missing monolith rather than a wrong working
+    directory. The resolved file list is repo-root-relative too, so ``archive`` needs the
+    same treatment; without it the tar member names would not match ``prefix`` and the
+    ``split`` below would return the full path instead of the relative one.
+
+    Defaulting to ``repo_root()`` rather than ``Path.cwd()`` is the whole point: the tool
+    resolves its own location, so it does not care where it was invoked from.
     """
+    git_cwd = cwd if cwd is not None else repo_root()
     listing = subprocess.run(
         ["git", "ls-tree", "-r", "--name-only", ref, prefix],
         check=True,
         capture_output=True,
         text=True,
+        cwd=git_cwd,
     ).stdout.split()
     files = [path for path in listing if path.endswith(".yml")]
     if not files:
-        raise MigrationError(f"No .yml files under {prefix} at {ref}")
+        raise MigrationError(
+            f"No .yml files under {prefix} at {ref}, resolved from {git_cwd}. If that commit "
+            f"really does hold the monolith's config tree, then {git_cwd} is not its repository."
+        )
     archive = subprocess.run(
         ["git", "archive", "--format=tar", ref, *files],
         check=True,
         capture_output=True,
+        cwd=git_cwd,
     ).stdout
     result: dict[str, str] = {}
     with tarfile_open(archive, workdir) as archive_file:
@@ -1472,14 +1524,6 @@ def replace_generated_region(readme: str, region: str) -> str:
 # --------------------------------------------------------------------------------------
 
 
-def repo_root() -> Path:
-    here = Path(__file__).resolve()
-    for candidate in here.parents:
-        if (candidate / "settings.gradle.kts").is_file():
-            return candidate
-    raise MigrationError("Cannot locate the repository root (no settings.gradle.kts above this script)")
-
-
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=SUMMARY)
     parser.add_argument("--check", action="store_true",
@@ -1499,7 +1543,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                       for path in base.rglob("*.yml")}
     else:
         with tempfile.TemporaryDirectory() as directory:
-            discovered = load_monolith(args.monolith_ref, MONOLITH_PREFIX, Path(directory))
+            # `cwd=root` rather than letting load_monolith resolve it: main has already
+            # resolved the root, and passing it keeps the two invocations identical.
+            discovered = load_monolith(args.monolith_ref, MONOLITH_PREFIX, Path(directory), root)
     # Sort here rather than trusting either source's order. A generated artifact whose row
     # order depends on how the tree was discovered is not reproducible, and --check has to
     # be able to say "identical" without knowing how the caller found the files.
@@ -1594,9 +1640,9 @@ def _merge_shipped(shipped: dict[str, Any]) -> dict[str, Any]:
 
 def leak_scanned_tree(shipped: dict[str, Any], generated: dict[Path, str],
                       readme: str) -> dict[str, Any]:
-    """Everything ``check_superseded`` scans: the parsed YAML, the writes, and the README.
+    """Everything ``check_superseded`` scans: the parsed YAML, the writes, and the prose.
 
-    Three things wider than the obvious one, each a hole I would rather close than document.
+    Four things wider than the obvious one, each a hole I would rather close than document.
 
     **The writes.** ``generated`` and ``readme`` are what this run is *about* to put on
     disk. Scanning only what is already there means a leak introduced by this run is caught
@@ -1607,9 +1653,10 @@ def leak_scanned_tree(shipped: dict[str, Any], generated: dict[Path, str],
     tool writes. Prose is exactly where a copy-pasted value ends up, so it is scanned as
     text.
 
-    **The tool's own source.** ``migrate_configs.py`` embeds no monolith content today, but
-    it is a file this change set writes and the report quotes it. One line to include, and
-    it makes the guarantee "nothing this task adds" rather than "nothing in configs/*.yml".
+    **The tool's own source and its README.** Both are files this change set writes, and
+    both are places a comment or a doc example would quote a value verbatim. The
+    *test suite* is deliberately excluded: it has to hold the real UUIDs and a real leaked
+    URL as fixtures, so including it would make the guard permanently red.
 
     Each generated artifact contributes both its parsed document and its raw text, because
     the parser drops comments and a value pasted into a comment is as leaked as one pasted
@@ -1617,15 +1664,15 @@ def leak_scanned_tree(shipped: dict[str, Any], generated: dict[Path, str],
     """
     merged = _merge_shipped(shipped)
     for relative, content in generated.items():
-        # Both the parsed document and the raw text: the parser drops comments, and a value
-        # pasted into a comment is exactly as leaked as one pasted into a field. Keyed by
-        # path so two artifacts with the same top-level keys do not shadow one another.
+        # Both the parsed document and the raw text, keyed by path so two artifacts with the
+        # same top-level keys do not shadow one another before the merge.
         _deep_merge(merged, {f"{relative} (parsed)": parse_yaml(content, str(relative))})
         _deep_merge(merged, {f"{relative} (raw)": content})
     _deep_merge(merged, {"<configs/README.md>": readme})
-    tool_source = Path(__file__).resolve()
-    if tool_source.is_file():
-        _deep_merge(merged, {str(tool_source): tool_source.read_text(encoding="utf-8")})
+    for source in TOOL_PROSE:
+        path = source.resolve()
+        if path.is_file():
+            _deep_merge(merged, {str(path): path.read_text(encoding="utf-8")})
     return merged
 
 

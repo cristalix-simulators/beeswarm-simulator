@@ -4,11 +4,33 @@ The scripted migration from the monolith's Spring config tree to this platform's
 `simulator.beeswarm.*` key layout, and the checklist that tracks everything it
 deliberately left behind.
 
+## Running it
+
+**From anywhere.** The tool resolves the repository from its own location, not from
+`$PWD`, so these are equivalent and none of them is the "right" one:
+
 ```sh
 python3 tools/migrate-configs/migrate_configs.py           # write the generated artifacts
 python3 tools/migrate-configs/migrate_configs.py --check   # verify; exit 1 on drift
-python3 -m unittest discover -s tools/migrate-configs      # 71 tests, no dependencies
+python3 tools/migrate-configs/test_migrate_configs.py      # the suite
 ```
+
+`cd tools/migrate-configs && python3 test_migrate_configs.py` and running either script
+from `/tmp` all work. That is deliberate and it is tested — see
+`LocationIndependenceTest`. It was not always true: `git ls-tree <commit> <pathspec>`
+resolves the pathspec **relative to the current directory**, so before the `cwd` pin the
+tool returned all 136 files from the repo root and **zero** from its own directory, and 33
+of the suite's tests errored with `No .yml files under ... at e08774ee` — a message that
+points at the commit rather than at the working directory. Both `git` calls are pinned now,
+and the error names the directory it resolved from.
+
+`--monolith-dir <path>` reads an extracted monolith tree instead of going through git, for
+when the commit is not in this clone.
+
+**The test count below is approximate.** It is written by hand because a README cannot
+count its own suite, and a hand-written count is exactly the class of thing that goes
+stale — the round-1 review found three of them. Trust `python3 … test_migrate_configs.py`
+for the real number.
 
 ## Why a script and not 136 hand-edits
 
@@ -81,6 +103,16 @@ Values from `reconciled` and `partial` prefixes *are* quoted, because a divergen
 finding. There are exactly two such sites — `check_realm` (`readableName`, `maxPlayers`,
 `groupName`, `extraSlots`) and `check_world` (the map ids) — and neither prefix holds a
 secret.
+
+> **This constrains how the tool may be commented.** `migrate_configs.py` and **this
+> file** are both part of the scanned tree, so a comment or a doc example in either that
+> quotes a value from a dropped or superseded prefix — a UUID, a pinned URL, a group name —
+> will fail `--check`, and would have committed that value to the repository on the way.
+> Describe such values by *shape* ("the five player UUIDs under `groupMembers`", "a pinned
+> resource-pack URL"), which is what this file does. Neither embeds one today, and that is a
+> property worth keeping rather than an accident. The **test suite is deliberately excluded**
+> from the scan: it has to hold the real UUIDs and a real leaked URL as fixtures, so
+> including it would make the guard permanently red.
 
 **It never guesses.** A monolith type it has no mapping for raises rather than defaulting;
 a file no rule matches raises; a YAML construct the reader does not implement raises; a

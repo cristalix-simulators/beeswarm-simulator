@@ -11,6 +11,7 @@ migration that is not additive. Those are what these cover.
 import contextlib
 import functools
 import io
+import os
 import sys
 import tempfile
 import unittest
@@ -22,6 +23,8 @@ import migrate_configs as m  # noqa: E402
 from migrate_configs import MigrationError  # noqa: E402
 
 CONFIGS = m.repo_root() / m.CONFIGS_DIR
+REPO = m.repo_root()
+TOOL_DIR = Path(__file__).resolve().parent
 
 
 def configs(name: str) -> str:
@@ -34,6 +37,24 @@ def monolith() -> dict[str, str]:
     test method would dominate the run."""
     with tempfile.TemporaryDirectory() as directory:
         return m.load_monolith(m.MONOLITH_REF, m.MONOLITH_PREFIX, Path(directory))
+
+
+def monolith_from(cwd: Path) -> dict[str, str]:
+    """``monolith()``, but with the process's working directory pinned to ``cwd``.
+
+    A test that shells out to ``cd`` proves nothing about the test suite, so the directory
+    change is done with ``os.chdir`` and undone in a ``finally``. What it is really for is
+    the *subprocess* environment: ``git ls-tree <commit> <pathspec>`` resolves the pathspec
+    relative to the current directory, so a tool that inherited the caller's ``$PWD``
+    returned 136 files from the repo root and zero from ``tools/migrate-configs/``.
+    """
+    previous = Path.cwd()
+    os.chdir(cwd)
+    try:
+        with tempfile.TemporaryDirectory() as directory:
+            return m.load_monolith(m.MONOLITH_REF, m.MONOLITH_PREFIX, Path(directory))
+    finally:
+        os.chdir(previous)
 
 
 def records() -> list[m.Record]:
@@ -530,6 +551,67 @@ class EndToEndTest(unittest.TestCase):
         self.assertEqual(exit_code, 0, output.getvalue())
 
 
+class LocationIndependenceTest(unittest.TestCase):
+    """The tool resolves its own repository, not the caller's working directory.
+
+    `git ls-tree <commit> <pathspec>` resolves the pathspec relative to the current
+    directory. Before this, `load_monolith` inherited the caller's `$PWD`, so it returned
+    136 files from the repo root and **zero** from `tools/migrate-configs/` — and 33 of the
+    suite's tests errored with "No .yml files under ... at e08774ee", which reads like a
+    missing monolith rather than a wrong directory.
+    """
+
+    def test_load_monolith_works_from_the_tool_directory(self):
+        self.assertEqual(len(monolith_from(TOOL_DIR)), 136)
+        self.assertEqual(monolith_from(TOOL_DIR), dict(sorted(monolith().items())))
+
+    def test_load_monolith_works_from_the_repo_root(self):
+        self.assertEqual(len(monolith_from(REPO)), 136)
+
+    def test_load_monolith_works_from_outside_the_repository(self):
+        with tempfile.TemporaryDirectory() as outside:
+            self.assertEqual(len(monolith_from(Path(outside))), 136)
+
+    def test_the_failure_message_names_the_directory_it_resolved_from(self):
+        # The old message was "No .yml files under <prefix> at <ref>", which points at the
+        # commit. A reader hitting it has no way to learn the real cause, which was the
+        # whole reason this was a latent trap rather than an honest error.
+        #
+        # A real repository with a prefix that holds nothing, so the empty-listing branch
+        # is reached. A non-repository would fail earlier, in git itself, and prove nothing.
+        with tempfile.TemporaryDirectory() as workdir:
+            with self.assertRaises(MigrationError) as caught:
+                m.load_monolith(m.MONOLITH_REF, "no/such/prefix", Path(workdir), REPO)
+        message = str(caught.exception)
+        self.assertIn("is not its repository", message)
+        self.assertIn(str(REPO), message, "the message must name the directory it resolved from")
+
+    def test_main_is_location_independent(self):
+        # The whole entry point, not just the loader: `main` resolves the configs directory
+        # and reads the tool's own source by path, and both have to be absolute for this to
+        # hold. A `--check` that passed from one directory and failed from another would be
+        # exactly the trap being closed.
+        results = {}
+        for label, directory in (("tool", TOOL_DIR), ("root", REPO)):
+            previous = Path.cwd()
+            os.chdir(directory)
+            try:
+                with contextlib.redirect_stdout(io.StringIO()) as output:
+                    results[label] = m.main(["--check"])
+            finally:
+                os.chdir(previous)
+            self.assertEqual(results[label], 0, f"from {label}: {output.getvalue()}")
+        self.assertEqual(results["tool"], results["root"])
+
+    def test_repo_root_is_found_from_the_tool_not_the_process(self):
+        # And it is the real repository, found by walking up from __file__.
+        self.assertTrue((m.repo_root() / "settings.gradle.kts").is_file())
+        self.assertEqual(m.repo_root(), REPO)
+        self.assertTrue(m.repo_root().is_absolute())
+        # Cached, so a second call cannot be confused by a chdir in between.
+        self.assertIs(m.repo_root(), m.repo_root())
+
+
 class FindingsTest(unittest.TestCase):
     def test_identifying_values_skips_keys_and_short_scalars(self):
         # A key is structure, not content: the monolith's mongo block and ours both have a
@@ -675,8 +757,8 @@ class FindingsTest(unittest.TestCase):
                                "type": {"commonsprout": {"probability": 0.5}}}}}}, findings)
         self.assertEqual(findings.failures, [])
 
-    def test_the_guard_covers_the_readme_and_the_tools_own_source(self):
-        # `configs.glob("*.yml")` used to skip the 248-line README this tool writes, which
+    def test_the_guard_covers_the_readme_and_the_tools_own_prose(self):
+        # `configs.glob("*.yml")` used to skip the 250-line README this tool writes, which
         # is where a copy-pasted value would end up. A comment counts too: the YAML parser
         # drops those, and a value pasted into one is as leaked as one pasted into a field.
         uuid = "b05e4b16-2b9c-11ee-8a22-a620890c036c"
@@ -686,7 +768,18 @@ class FindingsTest(unittest.TestCase):
             f"# a prose leak: {uuid}\n",
         )
         self.assertIn(uuid, m.identifying_values(scanned))
-        self.assertIn(str(Path(m.__file__).resolve()), scanned)
+        sources = [str(Path(m.__file__).resolve()), str(TOOL_DIR / "README.md")]
+        for source in sources:
+            with self.subTest(source=source):
+                self.assertIn(source, scanned)
+
+    def test_the_test_suite_is_excluded_from_the_guard_on_purpose(self):
+        # It has to hold the real UUIDs and a real leaked URL as fixtures, so scanning it
+        # would make `--check` permanently red. Stated here so the exclusion is a decision
+        # someone can see rather than an accident someone reverses.
+        scanned_names = {path.name for path in m.TOOL_PROSE}
+        self.assertEqual(scanned_names, {"migrate_configs.py", "README.md"})
+        self.assertNotIn(Path(__file__).name, scanned_names)
 
     def test_the_shipped_field_entries_are_the_monoliths(self):
         findings = m.Findings()
