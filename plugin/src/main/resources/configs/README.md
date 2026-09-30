@@ -71,7 +71,7 @@ is dropped just as quietly. `ConfigResourcesTest.statReferencesMatchTheDeclaredS
 | `simulator.donate` | `donate.yml` | Wave 3 | placeholder |
 | `simulator.awakening` | `awakening.yml` | not planned | placeholder |
 | `simulator.rebirth` | `rebirth.yml` | not planned | placeholder |
-| `simulator.event` | `event.yml` | not planned | **blocked — see below** |
+| `simulator.event` | `event.yml` | Wave 3 | placeholder — one entry, and it is a placeholder. See below. |
 
 `simulator.resource` is the one prefix with no owner. It holds the game's currencies, which Wave 1
 introduces; the orchestrator needs to route it.
@@ -101,51 +101,84 @@ least trustworthy thing in either file and the first thing a text pass should re
 Regenerate with `python3 tools/migrate-configs/migrate_configs.py`, or verify with `--check`; the
 migration is additive, so a second run is a no-op. See `tools/migrate-configs/README.md`.
 
-## `simulator.event` is blocked on the platform, not on this config
+## `simulator.event` is a placeholder, and binding it took a subtype
 
-`event.yml` cannot bind, and no YAML can fix it. `EventProperties` is abstract and carries
-`@JsonTypeInfo(use = NAME, property = "type")` with an empty `@JsonSubTypes`, so the platform
-delegates event subtypes to each game. `AlienSimulatorPlugin` registers four of them on its
-`ObjectMapper` (`EggRescueProperties`, `GalacticBossProperties`, `MeteorShowerProperties`,
-`StarExpeditionProperties`); Beeswarm has no events, so no subtype is registered and the load fails
-with:
+`event.yml` used to be the one prefix **no YAML could fix**, and it is worth keeping the reason,
+because the same shape will bite any future game that ships no events. `EventProperties` is abstract
+and carries `@JsonTypeInfo(use = NAME, property = "type")` with an empty `@JsonSubTypes`, so the
+platform delegates event subtype registration to each game. `AlienSimulatorPlugin` registers four of
+them on its `ObjectMapper` (`EggRescueProperties`, `GalacticBossProperties`,
+`MeteorShowerProperties`, `StarExpeditionProperties`); Beeswarm registered none, so every entry in
+`simulator.event.events` failed to bind with:
 
 ```
 Could not resolve type id '...' as a subtype of `dev.matswuuu.simulator.event.config.EventProperties`:
 known type ids = []
 ```
 
-`EventConfig.events` is `@NotEmpty`, so leaving it empty does not help either. Registering a
-subtype is **not sufficient on its own**: `EventProperties.titleItemStack` is also `@NotNull`, so
-without that key the load fails a second time, on validation instead of on the type id.
-`event.yml` supplies it, and its single entry is otherwise complete. The fix is one of:
+`EventConfig.events` is `@NotEmpty`, so leaving the list empty did not help either — that satisfies
+the shape and not the contract. **Task 15** took the second of the two options and left
+`simulator-core` alone: `PlaceholderEventProperties`, an empty `EventProperties` subclass (the same
+shape as alien's `EggRescueProperties`), registered from `BeeSwarmSimulatorPlugin.init()` via
+`ObjectMapperModule.configure(builder -> builder.registerSubtypes(...))`, with the one matching
+entry in `event.yml`. `ConfigResourcesTest.KNOWN_GAP` is now **empty**, and should stay empty —
+a prefix reappearing there is a boot failure, not a documentation debt.
 
-- drop `@NotEmpty` from `EventConfig.events` in `simulator-core` (a game that ships no events then
-  needs no entry), or
-- give Beeswarm a concrete `EventProperties` subclass and register it via
-  `ObjectMapperModule.configure(builder -> builder.registerSubtypes(...))`, the way
-  `AlienSimulatorPlugin` does.
+Two things about the entry that are not obvious from the shape:
 
-`ConfigResourcesTest.KNOWN_GAP` records this, and the gap stays open until one of the two lands.
+- **Registering a subtype is not sufficient on its own.** `EventProperties.titleItemStack` is
+  `@NotNull`, so without that key the load fails a *second* time, on validation instead of on the
+  type id. `ItemStackProperties` needs no `type:` of its own — its `@JsonTypeInfo` sets
+  `defaultImpl = ItemStackProperties.class` — and `material` must be a 1.12 enum name
+  (`GOLD_NUGGET`; `HONEY_BOTTLE` does not exist, see `booster.yml`).
+- **`time` must be quoted.** It is a `Set<@NotNull LocalTime>`, so the values are ISO-8601 local
+  times and have to reach Jackson as strings. YAML 1.1 reads a bare `00:00` as a sexagesimal
+  integer, so `'00:00'` is quoted.
+
+**The placeholder is not an event, but it is not inert either.** It adds no fields, so it carries no
+behaviour: no arena, no world, no reward, no handler, and nothing spawns. What it is *not* is
+unread — the platform's `SimulatorModule.registerBeans()` builds an `EventService` from
+`configModule.getEventConfig()`, and that service reads the list. Two paths would surface it to
+players, and neither is declared in `configs/`: `EventService.updateTexts()` runs every 20 ticks and,
+while no event is active, renders `getNextEvent()` — which resolves to this entry, since its only
+time is `00:00` — into every world text whose object carries the `event-text` metadata flag; and
+`EventMenu` lists every `getEventIds()` entry, but only opens for a player standing in a world zone
+tagged `event-portal`. **Both tags are map-level, not config-level** — `BaseWorld.getZone` comes from
+`dev.matswuuu.world:world`, and the flag is a property of the placed world-text object — so nothing in
+this repo can prove they are absent from a shipped map. Treat "invisible" as a property of the current
+maps, not as a guarantee the config makes; a `texts:` entry like the `placeholder-text-0` in
+`visual.yml` is *not* flagged unless its map object is. The remaining path needs no map at all: an
+`EventStartPayload` with `eventId: placeholder` from the tower would resolve this entry and actually
+start it, so keep the id one the tower will never send.
+
+The name says `placeholder` because that is what it is, and a production config reading
+`type: placeholder` is more useful than one that reads like a real event. The monolith's real events
+are in-game (celebration/easter, challenge/ant) and belong to **Wave 3**: add the real subtype beside
+this one then, and delete this class and its entry.
 
 ### What is proven, and what is not
 
-**Proven:** `ConfigurationService.reload()` throws on `simulator.event`. It is the *only* prefix
-it throws on — `ConfigResourcesTest.everyRegisteredConfigPrefixValidates` asserts that the set of
-failing prefixes is exactly `{simulator.event}`, so 50 of the 55 registered prefixes bind and 4
-are skipped for environment reasons. `simulator.beeswarm.field` was added to that set by Task 9 and
-binds: `FieldConfigTest` additionally feeds the shipped `field.yml` to a real `FieldService`, so
+**Proven:** `ConfigurationService.reload()` succeeds for **all 54 prefixes it can bind**. It is no
+longer throwing on anything — `ConfigResourcesTest.everyRegisteredConfigPrefixValidates` asserts
+that the set of failing prefixes is exactly `{}`, so 51 of the 55 registered prefixes bind and 4
+are skipped for environment reasons (`UNRESOLVABLE_ON_TEST_CLASSPATH`: `core.realm`,
+`simulator.database.mongo`, `simulator.donate`, `simulator.leaderboard`, none of which is a config
+defect). Before Task 15 that call was false for `simulator.event`, and since
+`BaseConfigModule.init()` ends in `reload()` and `BeeSwarmSimulatorPlugin.init()` registers the
+config module eagerly, the throw landed **before Mongo, before Wada and before the composition
+root** — the plugin could not enable. `simulator.beeswarm.field` was added to the binding set by
+Task 9; `FieldConfigTest` additionally feeds the shipped `field.yml` to a real `FieldService`, so
 "it binds" and "the game can use it" are both covered.
 
-**Not proven:** that the server refuses to boot because of it. As of Task 4 no boot gets far
-enough to reach config binding, for two reasons that have nothing to do with this prefix — the
-composition root's three `getPlayer*` methods throw from `SimulatorModule.preInit()` and
-`postInit()`, and CoreAPI blocks indefinitely in `ISocketClient.waitForHandshake()` on a host that
-cannot reach `tower.c7x.dev:8587`. The two blockers mask each other: a boot that failed here
-would look identical to one that died earlier.
+**Not proven:** that the server boots. No boot from this host reaches config binding at all, for two
+reasons that have nothing to do with config — the composition root's three `getPlayer*` methods
+throw from `SimulatorModule.preInit()` and `postInit()`, and CoreAPI blocks indefinitely in
+`ISocketClient.waitForHandshake()` on a host that cannot reach `tower.c7x.dev:8587`. The remaining
+blockers still mask each other: a boot that died in `reload()` would have looked identical to one
+that died earlier.
 
-So this is a **config-binding** failure, not a confirmed **boot** failure. Do not upgrade the
-wording above to "the server will not start" until a boot has actually got past both blockers.
+Do not upgrade the wording above to "the server boots" until a boot has actually got past both
+blockers.
 
 ## `simulator.beeswarm.field` — 4 of 16 fields, verbatim; the shape is invented
 

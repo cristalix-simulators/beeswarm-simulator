@@ -1,25 +1,44 @@
-# Global events. Not planned for Beeswarm; see configs/README.md - the
-# platform's EventProperties is abstract with no registered subtypes, so this
-# list cannot be bound yet.
+# Global events. Beeswarm has none, and EventConfig.events is @NotEmpty anyway, so this
+# file carries exactly one entry: PlaceholderEventProperties, the empty EventProperties
+# subclass registered as a NamedType from BeeSwarmSimulatorPlugin.init(). It exists so
+# ConfigurationService.reload() can get past simulator.event and the server can boot.
+#
+# It is not an event: no arena, no world, no reward, nothing spawns. It is not inert either -
+# the platform's EventService reads this list, and this entry is what getNextEvent() resolves
+# to. Two things would surface it: a world text object flagged `event-text` (updateTexts would
+# render a "Placeholder" countdown into it every second), and an `event-portal` world zone
+# (EventMenu would list it). Both are map-level, not config-level, so nothing here can prove
+# they are absent from a shipped map. The third path needs no map: an EventStartPayload with
+# eventId "placeholder" would actually start this entry, so keep the id one the tower will
+# never send.
+#
+# The monolith's real events are in-game (celebration/easter, challenge/ant) and belong to
+# Wave 3 - replace this entry then. See configs/README.md and the class javadoc.
 simulator:
   event:
     events:
-      # placeholder - not planned, see configs/README.md
+      # PlaceholderEventProperties.TYPE. Must match the NamedType registration, or the
+      # load fails with InvalidTypeIdException: known type ids = [].
       - type: placeholder
         id: placeholder
         displayName: §7Placeholder
-        description: §7Placeholder until an EventProperties subtype is registered
+        description: §7Placeholder until Wave 3 ships a real event
         minPlayers: 1
         maxPlayers: 1
         previewTexture: simulator:textures/event/placeholder.png
         tags:
           - placeholder
+        # time is Set<@NotNull LocalTime>, so these are ISO-8601 local times. Quote them:
+        # YAML 1.1 reads a bare 00:00 as a sexagesimal integer, and the value has to
+        # arrive at Jackson as the string "00:00".
         time:
           - '00:00'
+        # duration is @DurationMin(minutes = 1), so ISO-8601 and at least a minute.
         duration: PT1H
-        # EventProperties.titleItemStack is @NotNull. Registering an
-        # EventProperties subtype is not enough on its own - without this key
-        # the load fails a second time, on validation instead of on type id.
+        # titleItemStack is @NotNull. Registering an EventProperties subtype is not
+        # enough on its own - without this key the load fails a second time, on
+        # validation instead of on the type id. ItemStackProperties needs no `type`:
+        # its @JsonTypeInfo has defaultImpl = ItemStackProperties.class.
         # 1.12 Material enum: HONEY_BOTTLE does not exist, see booster.yml.
         titleItemStack:
           material: GOLD_NUGGET

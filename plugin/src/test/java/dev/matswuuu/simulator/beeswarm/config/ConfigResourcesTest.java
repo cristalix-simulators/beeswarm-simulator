@@ -8,6 +8,7 @@ import dev.matswuuu.config.format.ConfigFormatRegistry;
 import dev.matswuuu.config.json.StringArrayToStringDeserializer;
 import dev.matswuuu.config.provider.ClasspathConfigProvider;
 import dev.matswuuu.config.wada.color.ColorDeserializer;
+import dev.matswuuu.simulator.beeswarm.event.PlaceholderEventProperties;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
 import dev.matswuuu.simulator.beeswarm.stat.StatRegistry;
 import dev.matswuuu.simulator.game.GameObject;
@@ -92,24 +93,38 @@ class ConfigResourcesTest {
 
     /**
      * Prefixes the shipped YAML is known not to satisfy yet, for a reason that is not a YAML
-     * problem. {@code simulator.event} is the only one: {@code EventProperties} is abstract and
-     * carries {@code @JsonTypeInfo(property = "type")} with an empty {@code @JsonSubTypes}, so the
-     * platform delegates event subtypes to each game. {@code AlienSimulatorPlugin} registers four of
-     * them on its ObjectMapper; Beeswarm has no events, so no subtype is registered and every
-     * entry in {@code simulator.event.events} fails to bind with
-     * {@code InvalidTypeIdException: Could not resolve type id '...' as a subtype of EventProperties:
-     * known type ids = []}. Empty events would satisfy @NotEmpty's shape but not its contract, so
-     * no YAML can fix this - it needs a platform change (drop @NotEmpty) or a Java subtype.
+     * problem. <b>Empty.</b>
      *
-     * <p>What is proven here is the <b>binding</b> failure, not a boot failure. This test asserts
-     * that {@code simulator.event} is the only prefix {@code reload()} throws on. That the server
-     * would then refuse to start is UNPROVEN, because as of Task 4 no boot reaches config binding
-     * at all: the composition root's three getPlayer* methods throw from
+     * <p>It held {@code simulator.event} until Task 15, and held it because no YAML could fix it:
+     * {@code EventProperties} is abstract and carries {@code @JsonTypeInfo(property = "type")} with
+     * an empty {@code @JsonSubTypes}, so the platform delegates event subtypes to each game.
+     * {@code AlienSimulatorPlugin} registers four of them on its ObjectMapper; Beeswarm had none,
+     * and every entry in {@code simulator.event.events} therefore failed to bind with
+     * {@code InvalidTypeIdException: Could not resolve type id '...' as a subtype of EventProperties:
+     * known type ids = []}. Empty events would have satisfied {@code @NotEmpty}'s shape but not its
+     * contract, so the prefix was unsatisfiable by config alone.
+     *
+     * <p>Task 15 closed it the way {@code alien-simulator} does rather than in simulator-core:
+     * {@link PlaceholderEventProperties}, an empty {@code EventProperties} subclass, registered as
+     * a {@code NamedType} from {@code BeeSwarmSimulatorPlugin.init()} and mirrored into
+     * {@link #platformConfigMapper()} below, with one matching entry in {@code event.yml}. It is
+     * an empty subclass: no behaviour, no arena, no spawn - but see its javadoc, because the
+     * platform's {@code EventService} does read the list, and this entry is what
+     * {@code getNextEvent()} resolves to.
+     *
+     * <p><b>Keep this set empty.</b> A prefix reappearing here is a boot failure, not a
+     * documentation debt: {@code reload()} throws on the first of them, before Mongo, before Wada
+     * and before the composition root. Add to it only for a cause that genuinely cannot be fixed
+     * from this repo, and say what it is.
+     *
+     * <p>What is proven is the <b>binding</b>, not a boot. {@code reload()} succeeding for all 54
+     * prefixes is now the strongest claim this test supports, and it is a real one: before Task 15
+     * that call was false. A boot is still UNPROVEN, because no boot reaches config binding from
+     * this host at all - the composition root's three getPlayer* methods throw from
      * {@code SimulatorModule.preInit()} and {@code postInit()}, and CoreAPI blocks indefinitely in
-     * {@code ISocketClient.waitForHandshake()} on a host that cannot reach the tower. Do not
-     * record this as a confirmed boot failure until a boot has actually got past both.
+     * {@code ISocketClient.waitForHandshake()} on a host that cannot reach the tower.
      */
-    private static final Set<String> KNOWN_GAP = Set.of("simulator.event");
+    private static final Set<String> KNOWN_GAP = Set.of();
 
     private static Set<String> resources() {
         ConfigFormatRegistry registry = ConfigFormatRegistry.defaultRegistry();
@@ -159,7 +174,7 @@ class ConfigResourcesTest {
         assertEquals(new TreeSet<>(KNOWN_GAP), bound.broken(),
                 "A shipped config file does not satisfy its config class. reload() throws on the\n"
                         + "first such prefix, so the server cannot boot. Fix the YAML - or, if the\n"
-                        + "gap is a platform defect like simulator.event, update KNOWN_GAP and say\n"
+                        + "cause genuinely cannot be fixed from this repo, update KNOWN_GAP and say\n"
                         + "why: " + bound.causes());
     }
 
@@ -447,6 +462,12 @@ class ConfigResourcesTest {
      * {@code ru.cristalix.core:bukkit-api}. Everything that shapes how a config file is parsed
      * (the polymorphic mixins, the ItemStack/Color/Vector/BigNumber deserializers) is identical, so
      * a config that binds here binds on the server.
+     *
+     * <p>The one addition is {@link PlaceholderEventProperties}, which the plugin registers on its
+     * own mapper from {@code BeeSwarmSimulatorPlugin.init()}. A game-specific subtype has to be
+     * mirrored here too: the mirror is the only mapper this test binds through, so leaving it out
+     * would have {@code KNOWN_GAP} keep {@code simulator.event} for a reason that has nothing to do
+     * with the shipped YAML.
      */
     private static JsonMapper platformConfigMapper() {
         SimpleModule module = new SimpleModule();
@@ -481,6 +502,7 @@ class ConfigResourcesTest {
                 .addMixIn(DonateSettings.class,
                         dev.matswuuu.config.wada.addons.donate.mixin.DonateSettingsMixin.class)
                 .registerSubtypes(new NamedType(BukkitItemDisplay.class, BukkitItemDisplay.TYPE))
+                .registerSubtypes(new NamedType(PlaceholderEventProperties.class, PlaceholderEventProperties.TYPE))
                 .build();
     }
 
