@@ -3,6 +3,8 @@ package dev.matswuuu.simulator.beeswarm;
 import dev.matswuuu.simulator.SimulatorPlugin;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
 import dev.matswuuu.simulator.beeswarm.event.PlaceholderEventProperties;
+import dev.matswuuu.simulator.beeswarm.item.BssTool;
+import dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument;
 import dev.matswuuu.simulator.beeswarm.stat.StatRegistry;
 import dev.matswuuu.simulator.database.MongoModule;
 import dev.matswuuu.simulator.jackson.ObjectMapperModule;
@@ -20,14 +22,27 @@ public class BeeSwarmSimulatorPlugin extends SimulatorPlugin {
      */
     @Override
     public void init() {
-        // The configure(...) call is load-bearing and not decoration: EventProperties is abstract
-        // with an empty @JsonSubTypes, so the platform delegates event subtype registration to each
-        // game. Without this, simulator.event fails to resolve its own type id and reload() throws
-        // here, before Mongo, before Wada and before the composition root. Beeswarm has no events,
-        // so the only subtype registered is the placeholder that satisfies @NotEmpty.
+        // The configure(...) call is load-bearing and not decoration. It registers the two
+        // polymorphic families the platform delegates to each game, and both fail the same way:
+        // silently at boot, loudly on the first player.
+        //
+        // EventProperties is abstract with an empty @JsonSubTypes, so simulator.event cannot
+        // resolve its own type id without this; Beeswarm has no events, so the only subtype
+        // registered is the placeholder that satisfies @NotEmpty.
+        //
+        // GameObjectDocument is the other half of the same problem, one wave later.
+        // PlayerInventoryDocument holds Map<String, List<GameObjectDocument<?>>>, and
+        // GameObjectDocument carries @JsonTypeInfo(property = "type") itself, so reading a
+        // player's inventory back out of Mongo needs a NamedType for BssItemDocument or every
+        // stored tool fails with InvalidTypeIdException: "Could not resolve type id 'tool'".
+        // GameObjectDocument.REGISTRY - the manual map GameObjectDocument.from() reads - is a
+        // *different* registry and is populated in BeeSwarmSimulatorModule.registerBeans(); it
+        // covers the write direction, this covers the read direction, and neither implies the
+        // other. The type string must be BssTool.TYPE so both agree on what "tool" means.
         var mapperModule = registerModule(new ObjectMapperModule())
                 .configure(builder -> builder.registerSubtypes(
-                        new NamedType(PlaceholderEventProperties.class, PlaceholderEventProperties.TYPE)
+                        new NamedType(PlaceholderEventProperties.class, PlaceholderEventProperties.TYPE),
+                        new NamedType(BssItemDocument.class, BssTool.TYPE)
                 ));
         var objectMapper = mapperModule.buildMapper();
 

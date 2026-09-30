@@ -1,0 +1,101 @@
+package dev.matswuuu.simulator.beeswarm.item;
+
+import dev.matswuuu.simulator.game.GameObject;
+import dev.matswuuu.simulator.stat.HasStats;
+import dev.matswuuu.simulator.stat.Stat;
+import dev.matswuuu.simulator.visual.display.Display;
+import dev.matswuuu.simulator.visual.display.item.BukkitItemDisplay;
+import dev.matswuuu.simulator.visual.display.texture.TextureDisplay;
+import lombok.Data;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * The base of every Beeswarm item, and the platform's {@link GameObject} + {@link HasStats} pair
+ * put together. {@link BssTool} is the only subtype this slice ships; the monolith's armour,
+ * sprinkler and amulet families become siblings of it.
+ *
+ * <p>There is no ported item registry here, and that is a decision rather than an omission. The
+ * monolith had {@code ItemService} (99 LOC) + {@code ItemConfiguration} (81) + {@code ItemMixin}
+ * (56) + a 22-entry static {@code AbstractItem.TYPE_MAP} that two more classes mutated at
+ * class-load time. All four are superseded by {@code GameObject.REGISTRY} +
+ * {@code GameObjectService} + {@code GameObjectDefinition} + {@code GameObjectFactory} +
+ * {@code GameObjectDocument}, which are already built, already hot-reloading and already
+ * validated. Porting the registry would have given Beeswarm two of each.
+ *
+ * <h2>What is deliberately absent</h2>
+ *
+ * <ul>
+ *   <li><b>{@code TYPE}.</b> {@code BoosterItem} and {@code StatBoosterItem} each carry one
+ *       because the platform's {@code getSection} switches on them. {@code BssTool.TYPE} is the
+ *       only type string in this family and it is what
+ *       {@code SimulatorPlayerInventory.getSection} falls through to {@code OTHER} on, so an
+ *       abstract base with no instances must not claim one.</li>
+ *   <li><b>{@code amount} / {@link dev.matswuuu.simulator.game.CountableItem}.</b> A tool is a
+ *       singleton per name, not a stack. The monolith's {@code ItemModifier} hardcoded
+ *       {@code getAmount() = 1} for the same reason.</li>
+ *   <li><b>{@link dev.matswuuu.simulator.game.IdentifiableGameObject}.</b> Two players holding
+ *       the {@code scooper} hold the same tool; a per-instance UUID would be an identity nothing
+ *       needs. {@code Amulet} is the one monolith item that does need one, and it is a later
+ *       slice.</li>
+ * </ul>
+ *
+ * <p><b>{@link #getStats()} is the live list, not a copy.</b> That is the same contract
+ * {@code SimulatorPlayer}'s own aura and pet providers rely on — {@code getStatValue} only reads
+ * what a provider returns, and the providers are re-evaluated on every cache miss. It is also
+ * what makes {@code normalize} cheap. The monolith's {@code Stative.getStats()} returned copies,
+ * but its readers ({@code ToolManager}, {@code CalculationUtil}) only read too, so no behaviour
+ * changes. Anything that needs a mutable stat must copy it first, as
+ * {@code FlatStat.copy()} is for.
+ */
+@Data
+public abstract class BssItem implements GameObject, HasStats {
+
+    private String name;
+    private String displayName;
+
+    /**
+     * The empty string unless the config says otherwise, and the empty string is the monolith's
+     * own value: {@code EquipableItem.getDescription()} overrode {@code AbstractItem}'s i18n
+     * fallback with {@code return ""} for every equipable, so a tool's description carried nothing
+     * and its tooltip was its stat lines. {@link ToolItemFactory#normalize} coerces a missing
+     * definition value to {@code ""} rather than leaving it null, so a client never has to render
+     * a null. See {@link #getExtraDescription()}.
+     */
+    private String description = "";
+
+    private TextureDisplay textureDisplay;
+    private BukkitItemDisplay itemDisplay;
+
+    /**
+     * The monolith's {@code EquipableItem.buffs : Map<String, Stat>}, as a list.
+     *
+     * <p>It is a list rather than a map because the monolith's key was the stat's {@code name}
+     * in all 20 tools, verbatim and without exception — a keyed map would be a second place for
+     * the same string to live and disagree with itself. {@link dev.matswuuu.simulator.stat.Stat}
+     * carries the name, and {@code Stat.canMerge} compares that name, so one is enough.
+     */
+    private List<Stat> stats = new ArrayList<>();
+
+    @Override
+    public Display getDisplay() {
+        return textureDisplay;
+    }
+
+    /**
+     * The stats as the client sees them, sorted by name. {@link HasStats#getDisplayStats()}
+     * already does this; it is wired to {@link GameObject#getExtraDescription()} so a tool's
+     * tooltip is its buff lines and nothing invented.
+     *
+     * <p>Every line is {@code Stat.getWithName()}, which is {@code displayName + " " + colour +
+     * value} — so a stat that {@code StatService.enrich} never touched renders the literal string
+     * {@code "null +800"}. That is why {@link ToolItemFactory#normalize} enriches every buff: a
+     * missing {@code enrich} is not a cosmetic difference, it is a blank stat screen.
+     */
+    @Override
+    public List<String> getExtraDescription() {
+        return getDisplayStats();
+    }
+
+}

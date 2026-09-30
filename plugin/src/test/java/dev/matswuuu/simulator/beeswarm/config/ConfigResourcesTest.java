@@ -72,7 +72,17 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class ConfigResourcesTest {
+/**
+ * The Wave 0 config gate, and the owner of the mapper every other config-shaped test binds
+ * through.
+ *
+ * <p>Public for one reason: {@code BssItemDefinitionTest} and {@code BssItemWiringTest} bind the
+ * real {@code item.yml} and round-trip a real player document, and they use
+ * {@link #platformConfigMapper()} rather than building a mapper of their own. A second copy of
+ * that mapper is a second thing to keep in step with the plugin's, and the whole value of the
+ * mirror is that a config which binds through it binds on the server.
+ */
+public class ConfigResourcesTest {
 
     private static final String CONFIGS_ROOT = "configs/";
 
@@ -185,7 +195,14 @@ class ConfigResourcesTest {
             "simulator.pet",
             "simulator.rebirth",
             "simulator.quest",
-            "simulator.battlePass"
+            "simulator.battlePass",
+            // Wave 2's item slice. Every tool buff is a Stat, and twelve of the twenty tools carry
+            // a *_POLLEN buff that the monolith declared `percentage` while simulator.stat declares
+            // it `flat` - the exact mismatch this guard exists for, and a silent one at runtime
+            // (Stat.canMerge returns false for a different class, so the buff would be dropped with
+            // no exception and no log). A prefix is only covered by being listed here, so leaving
+            // this out would have made item.yml the one stat-granting file nothing checks.
+            "simulator.beeswarm.item.shopItem.tool"
     );
 
     /**
@@ -463,13 +480,21 @@ class ConfigResourcesTest {
      * (the polymorphic mixins, the ItemStack/Color/Vector/BigNumber deserializers) is identical, so
      * a config that binds here binds on the server.
      *
-     * <p>The one addition is {@link PlaceholderEventProperties}, which the plugin registers on its
-     * own mapper from {@code BeeSwarmSimulatorPlugin.init()}. A game-specific subtype has to be
-     * mirrored here too: the mirror is the only mapper this test binds through, so leaving it out
-     * would have {@code KNOWN_GAP} keep {@code simulator.event} for a reason that has nothing to do
-     * with the shipped YAML.
+     * <p>The two additions are the {@link NamedType}s the plugin registers on its own mapper from
+     * {@code BeeSwarmSimulatorPlugin.init()}: {@link PlaceholderEventProperties}, which
+     * {@code EventProperties}' empty {@code @JsonSubTypes} makes the platform's job, and
+     * {@link dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument}, which
+     * {@code GameObjectDocument}'s own {@code @JsonTypeInfo(property = "type")} needs in order to
+     * read a stored tool back. A game-specific subtype has to be mirrored here too: the mirror is
+     * the only mapper this test binds through, so leaving one out would have {@code KNOWN_GAP} keep
+     * a prefix for a reason that has nothing to do with the shipped YAML.
+     *
+     * <p>Public because {@code BssItemDefinitionTest} and {@code BssItemWiringTest} bind the real
+     * {@code item.yml} and round-trip a real player document through it. Sharing the one mapper
+     * rather than copying it is the point: a second copy could drift from the gate's and a config
+     * could pass here and fail on the server.
      */
-    private static JsonMapper platformConfigMapper() {
+    public static JsonMapper platformConfigMapper() {
         SimpleModule module = new SimpleModule();
         module.setSerializerModifier(new BackingFieldSerializerModifier());
         module.addDeserializer(String.class, new StringArrayToStringDeserializer());
@@ -503,6 +528,9 @@ class ConfigResourcesTest {
                         dev.matswuuu.config.wada.addons.donate.mixin.DonateSettingsMixin.class)
                 .registerSubtypes(new NamedType(BukkitItemDisplay.class, BukkitItemDisplay.TYPE))
                 .registerSubtypes(new NamedType(PlaceholderEventProperties.class, PlaceholderEventProperties.TYPE))
+                .registerSubtypes(new NamedType(
+                        dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument.class,
+                        dev.matswuuu.simulator.beeswarm.item.BssTool.TYPE))
                 .build();
     }
 

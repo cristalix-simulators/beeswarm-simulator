@@ -242,12 +242,14 @@ class ClassificationTest(unittest.TestCase):
         for record in records():
             statuses[record.status] = statuses.get(record.status, 0) + 1
         self.assertEqual(sum(statuses.values()), 136)
-        # 1 migrated + 2 partial + 2 reconciled + 8 dropped = 13 files decided now.
-        self.assertEqual(statuses["migrated"], 1)
+        # 2 migrated + 2 partial + 2 reconciled + 8 dropped = 14 files decided now. The second
+        # migrated row is Task 17's tool.yml, the first Wave 2 file whose subsystem exists, so it
+        # moved from `deferred` to `migrated` -- which is why deferred fell by one, not two.
+        self.assertEqual(statuses["migrated"], 2)
         self.assertEqual(statuses["partial"], 2)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 8)
-        self.assertEqual(statuses["deferred"], 123)
+        self.assertEqual(statuses["deferred"], 122)
 
     def test_dropped_only_names_platform_superseded_prefixes(self):
         for record in records():
@@ -410,16 +412,19 @@ class StatMigrationTest(unittest.TestCase):
         for suffix, count in (("_POLLEN", 8), ("INSTANT", 8), ("_FIELD_CAPACITY", 8)):
             with self.subTest(family=suffix):
                 self.assertEqual(len([n for n in composed if suffix in n]), count)
-        # And every one of the 39 required names is a subset of what the catalogue declares.
+        # And every required name is a subset of what the catalogue declares.
         self.assertLessEqual(set(m.required_stat_names()), set(composed) | set(m.BEE_STAT_CONSTANTS))
 
     def test_required_names_match_the_java_side(self):
         # A re-derivation of BeeStatNames.allRequired(). The JVM enforces the real one
         # (ConfigResourcesTest.everyRequiredStatNameIsDeclaredInSimulatorStat); this is the
         # copy that lets --check report a missing name without starting a JVM.
+        # 19 constants + 24 composed = 43, less the one collision (BEE_POLLEN is both a constant
+        # and pollen(PollenColor.BEE)) = 42. Task 17 added the three tool stats to the constants,
+        # so this was 39 before it and the two sides have to move together.
         names = m.required_stat_names()
-        self.assertEqual(len(names), 39)
-        self.assertEqual(len(set(names)), 39, "BEE_POLLEN is both a constant and a composed name")
+        self.assertEqual(len(names), 42)
+        self.assertEqual(len(set(names)), 42, "BEE_POLLEN is both a constant and a composed name")
         for name in names:
             with self.subTest(name=name):
                 self.assertIn(name, self.merged)

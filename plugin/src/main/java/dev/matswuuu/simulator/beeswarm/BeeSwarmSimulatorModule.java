@@ -10,11 +10,17 @@ import dev.matswuuu.simulator.beeswarm.bee.handler.ServerBeeGatherHandler;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.hive.PollenConversionService;
+import dev.matswuuu.simulator.beeswarm.item.BssEquipment;
+import dev.matswuuu.simulator.beeswarm.item.BssTool;
+import dev.matswuuu.simulator.beeswarm.item.ToolItemFactory;
+import dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInitializer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
 import dev.matswuuu.simulator.beeswarm.user.PollenManager;
+import dev.matswuuu.simulator.game.GameObject;
+import dev.matswuuu.simulator.game.persistent.GameObjectDocument;
 import dev.matswuuu.simulator.player.SimulatorPlayer;
 import dev.matswuuu.simulator.player.SimulatorPlayerFactory;
 import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
@@ -81,6 +87,33 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * <p>{@code worldService} is readable here: {@code SimulatorModule} assigns it in
      * {@code preInit()}, which has already run. That is the whole reason this wiring is in
      * {@code registerBeans()} rather than in the constructor.
+     *
+     * <h2>The four item registrations below are ordered, and every one of them is silent when wrong</h2>
+     *
+     * <p>{@code GameObject.REGISTRY} → {@code GameObjectDocument.REGISTRY} →
+     * {@code gameObjectService.registerConfig} → {@code gameObjectService.registerFactory}, in that
+     * order, mirroring {@code AlienSimulatorModule}. It is the same order for a different set of
+     * reasons, and none of them is checked by the compiler:
+     *
+     * <ul>
+     *   <li>{@code registerSubtype} first because {@code GameObjectDocument.from} reads
+     *       {@code GameObject.REGISTRY} to learn a type string, and gets {@code null} — not a
+     *       throw — for an unregistered class, so a missing first line surfaces as {@code
+     *       "Unknown object type: null"}.</li>
+     *   <li>The document subtype before the config, because the config is what makes items
+     *       exist, and an item that exists with nowhere to be saved throws on the first player's
+     *       save rather than at boot.</li>
+     *   <li>The factory last because {@code GameObjectService.create} resolves it by the
+     *       definition's class, and it is the only registration that can be made to work by
+     *       accident if the order is wrong.</li>
+     * </ul>
+     *
+     * <p>The <em>order</em> is not observable from a unit test — the four write to independent
+     * structures, and no ordering of them changes an outcome, which is itself why the order is a
+     * review-time invariant rather than a runtime one. {@code BssItemWiringTest} therefore pins
+     * presence and order from this file's source, which is the only thing that can see a
+     * composition root needing a live server, and pins each registration's <em>effect</em> by
+     * removing it and asserting the specific failure it causes.
      */
     @Override
     protected void registerBeans() {
@@ -103,7 +136,12 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 new UnportedBeeGatherAmount(),
                 this::findPlayer);
 
-        this.gameServices = new GameServices(beeController);
+        GameObject.REGISTRY.registerSubtype(BssTool.TYPE, BssTool.class);
+        GameObjectDocument.REGISTRY.registerSubtype(BssTool.TYPE, BssItemDocument.class);
+        gameObjectService.registerConfig(configModule.getItemConfig());
+        gameObjectService.registerFactory(new ToolItemFactory(statService));
+
+        this.gameServices = new GameServices(beeController, new BssEquipment(gameObjectService));
     }
 
     @Override

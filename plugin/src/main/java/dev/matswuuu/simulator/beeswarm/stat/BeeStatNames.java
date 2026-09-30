@@ -80,6 +80,30 @@ public class BeeStatNames {
     public final String BEE_ATTACK = "BEE_ATTACK";
     public final String BEES_AMOUNT = "BEES_AMOUNT";
 
+    /**
+     * The three stats a tool grants, added for Wave 2's item slice.
+     *
+     * <p>They were declared in {@code simulator.stat} before this slice — {@code POLLEN_COLLECT} in
+     * the hand-written {@code stat.yml}, {@code TOOL_SPEED} and {@code PATCHES_COLLECT} in the
+     * generated {@code stat-monolith.yml} — but they were not <em>required</em>, so nothing would
+     * have noticed their removal. {@code stat.yml} is hand-edited, and deleting three lines from it
+     * would have left a green build and a server that throws
+     * {@code IllegalStateException: Stat 'TOOL_SPEED' is not registered} from
+     * {@code getStatValue} on whichever player first swung a net. {@link StatRegistry} is the guard
+     * that turns that into a named startup failure, and it only guards what
+     * {@link #allRequired()} lists.
+     *
+     * <p>All three are declared {@code type: flat}, and every tool buff for them is {@code flat}
+     * too. Twelve <em>other</em> tool buffs are not: the monolith declared them {@code percentage}
+     * on {@code WHITE/RED/BLUE_POLLEN}, which this platform's catalogue declares {@code flat}, and
+     * {@code configs/item.yml} says what they became and why the two agree numerically. {@code
+     * ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes} now covers
+     * {@code simulator.beeswarm.item.shopItem.tool} and enforces the matching half.
+     */
+    public final String TOOL_SPEED = "TOOL_SPEED";
+    public final String PATCHES_COLLECT = "PATCHES_COLLECT";
+    public final String POLLEN_COLLECT = "POLLEN_COLLECT";
+
     public String pollen(PollenColor color) {
         return color.name() + "_POLLEN";
     }
@@ -100,6 +124,10 @@ public class BeeStatNames {
      * {@code pollen(PollenColor.BEE)}, so the two collide - the monolith declared it once too,
      * as a single stat meaning both "pollen a bee carries" and "bee-coloured pollen". Listing
      * it twice would only duplicate an entry in a startup error message.
+     *
+     * <p>It is also what {@code ConfigResourcesTest} counts, and what
+     * {@code tools/migrate-configs}' Python copy of this list is diffed against - a name added
+     * here without a matching {@code simulator.stat} entry fails both.
      */
     public List<String> allRequired() {
         Set<String> names = new LinkedHashSet<>(List.of(
@@ -107,7 +135,8 @@ public class BeeStatNames {
                 INSTANT_CONVERSION, GOO, GOO_CONVERSION,
                 CRITICAL_CHANCE, CRITICAL_POWER,
                 SUPER_CRITICAL_CHANCE, SUPER_CRITICAL_POWER,
-                CAPACITY, CAPACITY_MULTIPLIER, MOVE_SPEED, BEE_ATTACK, BEES_AMOUNT));
+                CAPACITY, CAPACITY_MULTIPLIER, MOVE_SPEED, BEE_ATTACK, BEES_AMOUNT,
+                TOOL_SPEED, PATCHES_COLLECT, POLLEN_COLLECT));
         for (PollenColor color : PollenColor.values()) {
             names.add(pollen(color));
             names.add(instantConversion(color));

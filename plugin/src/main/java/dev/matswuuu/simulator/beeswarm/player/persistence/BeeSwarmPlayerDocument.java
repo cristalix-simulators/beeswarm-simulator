@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.player.persistence;
 
+import dev.matswuuu.simulator.beeswarm.item.EquipmentSlot;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.player.persistence.SimulatorPlayerDocument;
 import dev.matswuuu.simulator.settings.persistence.PlayerSettingsDocument;
@@ -7,19 +8,30 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
- * What Beeswarm adds to the platform's player document: the pollen, the honey and the bees.
+ * What Beeswarm adds to the platform's player document: the pollen, the honey, the bees and the
+ * equipment.
  *
  * <p>The base {@code SimulatorPlayerDocument} owns the id, inventory, settings, donate, statistics,
  * quest/shop/battle-pass stores and the aura/pet selection; {@link #write} and {@link #read} delegate
- * to it first and then apply this class's three fields. The base's {@code read()} returns the
+ * to it first and then apply this class's four fields. The base's {@code read()} returns the
  * populated player - there is no {@code readTo(player)} - so overriding means calling
  * {@code super.read()} and finishing the job on the result, exactly as
  * {@code AlienSimulatorPlayerDocument} does.
+ *
+ * <p><b>{@code equipment} has no platform counterpart, which is why it is here.</b>
+ * {@code PlayerInventoryDocument} persists the item multimap and nothing else, so the
+ * slot-to-name map on {@link dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInventory} would
+ * be lost on every restart without this field — the monolith kept it on {@code User} as
+ * {@code Map<EquipmentKey, String>} and there was nowhere else for it to go. It is applied in
+ * {@link #read()} <em>after</em> {@code super.read()}, because the base's read is what installs the
+ * freshly created inventory the map belongs to.
  *
  * <h2>Both directions copy — a policy about what a document means, not a thread-safety measure</h2>
  *
@@ -36,6 +48,11 @@ import java.util.stream.Collectors;
  * elsewhere. It is inconsistent on purpose: a bee's bond is the one value a player would notice
  * coming back, because losing it is a regression and gaining it is a bug that reads as a gift.
  * A wave that adds a field here should make the same decision deliberately rather than by default.
+ *
+ * <p><b>The equipment map is copied for a second, real reason</b>, which the bees do not have:
+ * the map is not only a value, it is the live inventory's. Aliasing it would let a document that a
+ * save is still reading observe an {@code equip} that happened in between, so {@code write} hands
+ * over a fresh {@link EnumMap} and {@code read} installs one.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -44,6 +61,7 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
     private double pollen;
     private double honey;
     private List<BeeSwarmPlayer.BeeEntry> bees = new ArrayList<>();
+    private Map<EquipmentSlot, String> equipment = new EnumMap<>(EquipmentSlot.class);
 
     @Override
     protected BeeSwarmPlayer createPlayer(UUID playerId) {
@@ -68,13 +86,16 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
         this.bees = simulatorPlayer.getBees().stream()
                 .map(BeeSwarmPlayer.BeeEntry::copy)
                 .collect(Collectors.toCollection(ArrayList::new));
+        this.equipment = new EnumMap<>(simulatorPlayer.getInventory().getEquipment());
     }
 
     /**
      * {@code bees} may be null even though the field initialiser is not: {@code @Data} generates a
      * public {@code setBees}, and a stored {@code {"bees": null}} makes Jackson call it with null
      * rather than leave the key absent. The initialiser only covers an <em>absent</em> key, so this
-     * guard is the other half.
+     * guard is the other half. {@code equipment} gets the same guard for the same reason, and it
+     * matters more: a null here would throw NPE out of {@code new EnumMap<>(null)} on the next
+     * equip rather than at load, which is a worse place to find out.
      */
     @Override
     public BeeSwarmPlayer read() {
@@ -86,6 +107,12 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
         for (BeeSwarmPlayer.BeeEntry bee : source) {
             player.getBees().add(bee.copy());
         }
+        // super.read() installed the inventory createInventory() built, so this is the one map
+        // instance the player will use. Replaced wholesale rather than mutated: the document's map
+        // belongs to the document, and the player's belongs to the player.
+        player.getInventory().setEquipment(this.equipment == null
+                ? new EnumMap<>(EquipmentSlot.class)
+                : new EnumMap<>(this.equipment));
         return player;
     }
 

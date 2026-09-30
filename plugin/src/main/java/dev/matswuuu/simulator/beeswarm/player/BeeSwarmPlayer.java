@@ -30,6 +30,22 @@ import java.util.UUID;
  * declared here is assigned. They may therefore only return a fresh instance and must never read
  * {@code pollen}, {@code honey} or {@code bees}. Reading them would see {@code null} or
  * {@link Boolean#FALSE} depending on when the read happened, which is not a bug you can reproduce.
+ *
+ * <h2>Why the equipment StatProvider is registered here and not in {@code BssEquipment}</h2>
+ *
+ * <p>{@link BeeSwarmPlayerInventory#getEquippedStats()} is this player's one Beeswarm stat source,
+ * and it has to be handed to {@code SimulatorPlayer.registerStatProvider} exactly once. The
+ * obvious alternative — register a provider inside {@code equip} — is a leak:
+ * {@code SimulatorPlayer} keeps providers in a {@code Set<StatProvider>} and offers no
+ * {@code unregisterStatProvider}, so one per equip would accumulate for the life of the player.
+ * The constructor is the only place that runs once per player and has a
+ * {@link BeeSwarmPlayerInventory} to read: the base constructor assigns {@code inventory} before
+ * this body, so the cast-free {@code getInventory().getEquippedStats()} below is already safe,
+ * and it is a lambda so nothing is read at registration time anyway.
+ *
+ * <p>{@code BssEquipment} therefore only invalidates the stat cache on a change, which is the
+ * other half of the same contract — {@code getStatValue} caches its composed value, so a provider
+ * that can change without the provider set changing needs the cache dropped by hand.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -50,6 +66,10 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
 
     public BeeSwarmPlayer(UUID id) {
         super(id);
+        // The base class has already registered its aura and active-pet providers, and assigned
+        // `inventory`. This is the third and last of them. Read lazily - the equipment map is
+        // restored from the document after this constructor, in BeeSwarmPlayerDocument.read().
+        registerStatProvider(() -> getInventory().getEquippedStats());
     }
 
     /**
@@ -75,6 +95,22 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
     @Override
     public SimulatorPlayerInventory createInventory() {
         return new BeeSwarmPlayerInventory();
+    }
+
+    /**
+     * The inventory, narrowed to Beeswarm's, so the equipment map is reachable without a cast at
+     * every call site. The platform's own {@code StatHolder.getSettings()} narrows the same way, for
+     * the same reason.
+     *
+     * <p>The cast cannot fail. {@link #createInventory()} is the only thing that ever constructs
+     * one, {@code SimulatorPlayer}'s constructor is its only other writer, and
+     * {@code PlayerInventoryDocument.to} rebuilds through {@code createInventory()} — so every
+     * instance this player can hold came from here. A future subclass that overrode
+     * {@code createInventory()} with a foreign type would fail loudly at the first
+     * {@code getEquipment()}, which is the outcome to want.
+     */
+    public BeeSwarmPlayerInventory getInventory() {
+        return (BeeSwarmPlayerInventory) super.getInventory();
     }
 
     /**
