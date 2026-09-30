@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.player;
 
+import dev.matswuuu.simulator.beeswarm.badge.BssBadgeData;
 import dev.matswuuu.simulator.beeswarm.player.persistence.BeeSwarmPlayerDocument;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
 import dev.matswuuu.simulator.number.BigNumber;
@@ -12,12 +13,15 @@ import lombok.EqualsAndHashCode;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 /**
  * The player, holding the two things Wave 1 actually plays with: the pollen a bee is carrying, and
- * the bees themselves — plus the honey, which is no longer a field.
+ * the bees themselves — plus the honey, which is no longer a field, and the badges, which arrived
+ * with Task 24.
  *
  * <p>Everything else the monolith's {@code User} carried - donations, boosters, quest progress,
  * settings beyond the platform's - is <b>not</b> here. The donate currency and the booster state
@@ -78,19 +82,24 @@ import java.util.UUID;
  *
  * <h2>Why the equipment StatProvider is registered here and not in {@code BssEquipment}</h2>
  *
- * <p>{@link BeeSwarmPlayerInventory#getEquippedStats()} is this player's one Beeswarm stat source,
- * and it has to be handed to {@code SimulatorPlayer.registerStatProvider} exactly once. The
- * obvious alternative — register a provider inside {@code equip} — is a leak:
- * {@code SimulatorPlayer} keeps providers in a {@code Set<StatProvider>} and offers no
- * {@code unregisterStatProvider}, so one per equip would accumulate for the life of the player.
- * The constructor is the only place that runs once per player and has a
- * {@link BeeSwarmPlayerInventory} to read: the base constructor assigns {@code inventory} before
- * this body, so the cast-free {@code getInventory().getEquippedStats()} below is already safe,
- * and it is a lambda so nothing is read at registration time anyway.
+ * <p>{@link BeeSwarmPlayerInventory#getEquippedStats()} is this player's one stat source registered
+ * <em>at construction</em>, and it has to be handed to
+ * {@code SimulatorPlayer.registerStatProvider} exactly once. The obvious alternative — register a
+ * provider inside {@code equip} — is a leak: {@code SimulatorPlayer} keeps providers in a
+ * {@code Set<StatProvider>} and offers no {@code unregisterStatProvider}, so one per equip would
+ * accumulate for the life of the player. The constructor is the only place that runs once per
+ * player and has a {@link BeeSwarmPlayerInventory} to read: the base constructor assigns
+ * {@code inventory} before this body, so the cast-free {@code getInventory().getEquippedStats()}
+ * below is already safe, and it is a lambda so nothing is read at registration time anyway.
  *
  * <p>{@code BssEquipment} therefore only invalidates the stat cache on a change, which is the
  * other half of the same contract — {@code getStatValue} caches its composed value, so a provider
  * that can change without the provider set changing needs the cache dropped by hand.
+ *
+ * <p><b>The badge provider is the one Beeswarm stat source that is <em>not</em> registered here,
+ * and the constructor's own comment says why.</b> It needs the badge catalogue, which is a config
+ * prefix, and this constructor is reached from {@code BeeSwarmPlayerDocument.createPlayer} with
+ * nothing but a UUID.
  */
 @Slf4j
 @Data
@@ -122,11 +131,41 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
      */
     private final List<BeeEntry> bees = new ArrayList<>();
 
+    /**
+     * Badge progress, keyed by badge name, and the third {@code GameServices} component's state.
+     *
+     * <p>The monolith's {@code User.badges} — a {@code Map<String, BadgeData>} on the player, and
+     * the only place a badge's rank and progress lived there too. Persisted by
+     * {@link BeeSwarmPlayerDocument} beside the pollen and the bees.
+     *
+     * <p><b>It is a counter, and that is a design decision this slice had to make before writing
+     * anything.</b> Every one of the twenty-three badges counts a monotonically accumulating
+     * quantity, and the platform's only state-derived requirement mechanism reads a
+     * <em>balance</em> — a badge driven that way reopens the moment the player spends the currency.
+     * The same reasoning is why Task 4 declared {@code honey-earned} beside {@code honey}, and it
+     * is why no counter resource is declared here: this map <em>is</em> the counter, and the one
+     * requirement whose counter already exists as a platform resource
+     * ({@code makehoney}'s) reads the same number.
+     * {@link dev.matswuuu.simulator.beeswarm.badge.BssBadgeService} has the argument in full.
+     *
+     * <p>Final, and a {@code LinkedHashMap}, for {@link #bees}'s reason — the document refills it in
+     * place rather than replacing it, and insertion order is the catalogue's order, so a menu
+     * listing the badges does not have to sort them.
+     */
+    private final Map<String, BssBadgeData> badges = new LinkedHashMap<>();
+
     public BeeSwarmPlayer(UUID id) {
         super(id);
         // The base class has already registered its aura and active-pet providers, and assigned
         // `inventory`. This is the third and last of them. Read lazily - the equipment map is
         // restored from the document after this constructor, in BeeSwarmPlayerDocument.read().
+        //
+        // The badge provider is NOT registered here, and the asymmetry is load-bearing: it needs the
+        // badge catalogue, which is a registered config prefix, and a player's constructor is
+        // reached from BeeSwarmPlayerDocument.createPlayer with nothing but a UUID. It is
+        // registered by BssBadgeService.register from SimulatorPlayerInitializer.initializeData
+        // instead, which is the platform's own per-player hook and the one GameServices exists to
+        // reach.
         registerStatProvider(() -> getInventory().getEquippedStats());
     }
 

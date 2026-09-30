@@ -889,6 +889,51 @@ RULES: tuple[Rule, ...] = (
     # `festive-gift` has no row because the monolith's FestiveGift class has no YAML file anywhere in
     # its tree; there are no values to migrate and inventing some would be inventing balance. The row
     # that says so is in configs/ability.yml, where a reader of the numbers will find it.
+    # Task 24, the badges. The last Wave 2 subsystem with no platform support at all - a genuine
+    # port rather than a catalogue - and the prefix is the one the `game` catch-all would have
+    # produced anyway: the monolith's badge.yml is at the bare top-level `badge` key (one of the
+    # fourteen roots that are not their directory name), which GAME_ROOTS maps to
+    # `simulator.beeswarm.badge`. So the target is unchanged and the rule exists to move the status.
+    #
+    # What the slice re-keyed, all of it load-bearing:
+    #   badge.badges -> simulator.beeswarm.badge.badges (the `list`-shaped walk is gone; a bean binds
+    #     at a prefix)
+    #   `localizedName` DROPPED - this project has no i18n layer, so a
+    #     `beeswarm.badges.makehoney.localizedname` key names a localisation entry nothing reads.
+    #   `imagePath: honey` -> `textureDisplay.path` with the simulator:textures/ prefix every other
+    #     file in configs/ uses. The names after the prefix are the monolith's, under
+    #     resources/textures/gui/badge/, and nothing reads them yet - the badge menu is client code
+    #     and the mod module has no UI.
+    #   `requirement` -> the BssBadgeRequirement ENUM, so a typo is a reload() failure rather than a
+    #     badge that never matches. Only the NINE the file names; the monolith's QuestRequirement has
+    #     27 constants and the other 18 are quest-tree nodes.
+    #   `requirementValue` -> `progressKey`, because "value" already means two other things there.
+    #   `buff: NAME` + `buffValues: [...]` -> `buffs: [{name, type, value}, ...]`, ONE ENTRY PER RANK.
+    #     The monolith declared no type at all - it came from the player's stat registry at merge
+    #     time - so a config in that shape cannot express a wrong type and cannot be checked, and a
+    #     wrong type is dropped silently (Stat.canMerge compares getClass()). Carrying the stat as a
+    #     List<Stat> is what puts all 23 x 7 = 161 of them inside
+    #     ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes.
+    #
+    # The VALUES are the monolith's unchanged, which is the finding rather than an omission: three
+    # Wave 2 slices had to convert a number - the boosters' `multiplier - 1.0` and the bear
+    # abilities' `defaultValue * (m - 1)` - because the monolith MULTIPLIED where this platform
+    # ADDS. A badge buff did neither, because the monolith's own StatUtil summed the value onto the
+    # player's stat and read it back with the multiplier still at its default 1. Nine of the
+    # eighteen distinct names are `flat` here and `percentage` in the monolith's own stats.yml,
+    # because they are amounts. See configs/badge.yml.
+    Rule("badge", _path_is("beeswarm/badge.yml"),
+         "simulator.beeswarm.badge", "migrated", "2",
+         "all 23 badges, and 23 not 24 - the monolith's I18N names two more (coconut, pepper) that "
+         "have no entry in its badge.yml, and its 16-field ladder is 15 badges long because no "
+         "badge keys on `ant`; localizedName is dropped (no i18n layer here), imagePath becomes "
+         "textureDisplay.path under the simulator:textures/ prefix, requirement becomes the "
+         "BssBadgeRequirement enum (9 of the monolith's 27), and `buff` + `buffValues` becomes a "
+         "List<Stat> of one entry per rank so the 161 stat references are type-checkable at all - "
+         "which matters because Stat.canMerge drops a mismatched bonus silently. The 322 numbers "
+         "are the monolith's UNCHANGED: this buff was summed, not multiplied, so there is no "
+         "minus-1.0 conversion here, and 9 of the 18 stat names are flat where the monolith said "
+         "percentage because they are amounts"),
     Rule("ability", _path_under("beeswarm/bee/ability/"),
          "simulator.beeswarm.ability.<kind>", "migrated", "2",
          "all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since "

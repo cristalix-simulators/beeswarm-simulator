@@ -26,8 +26,10 @@ import java.lang.reflect.RecordComponent;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.logging.Logger;
 
@@ -341,19 +343,96 @@ public class BssItemWiringTest {
     // --- what the composition root is required to look like after this slice ---
 
     @Test
-    void gameServicesGainedTheEquipmentComponentAndNothingElse() {
+    void gameServicesCarriesThreeComponentsAndOnlyOneIsStillUnread() {
         List<String> components = List.of(GameServices.class.getRecordComponents())
                 .stream()
                 .map(RecordComponent::getName)
                 .toList();
 
-        // The instruction this slice was given: GameServices gains one component and
-        // BeeSwarmPlayerInitializer gains no parameter. The record is the bundle that makes a
-        // later service reachable without the alien-simulator shape of eight services appended to
-        // a 27-argument call, so its component list is a contract rather than an implementation
-        // detail - and the second component is documented in GameServices' own javadoc as
-        // unread, which is the honest state of it today.
-        assertEquals(List.of("beeController", "equipment"), components);
+        // The instruction each slice was given: GameServices gains the component its subsystem
+        // needs, and BeeSwarmPlayerInitializer gains no parameter. The record is the bundle that
+        // makes a later service reachable without the alien-simulator shape of eight services
+        // appended to a 27-argument call, so its component list is a contract rather than an
+        // implementation detail.
+        //
+        // It was two components through the ability and shop slices - beeController and equipment -
+        // and this assertion said exactly that. Task 24 added `badges`, so the assertion changed.
+        // It was NOT weakened: the rule GameServices states is not "two components" but "no
+        // component nothing reads", and that is the claim below - one component, `equipment`, is
+        // still unread, and it is named as the exception rather than becoming an open-ended list.
+        assertEquals(List.of("beeController", "equipment", "badges"), components,
+                "three components, in the order the record declares them. If a future wave adds a "
+                        + "fourth, this is where it is named - and the comment on `equipment` below "
+                        + "is the list of what is still unread");
+    }
+
+    @Test
+    void theOnlyUnreadGameServicesComponentIsTheEquipment() {
+        // GameServices' own rule: a component nothing reads is a lie the compiler cannot catch, so
+        // every component must have a reader and the exceptions are named. This decides "has a
+        // reader" MECHANICALLY: a component is read if and only if some file outside the record
+        // itself calls its accessor, `componentName()`.
+        //
+        // That is why the previous revision of this class, which asserted a literal set against a
+        // literal constant in the same file, was worthless: it could not fail for any edit to the
+        // repository. This one fails the day a fourth component arrives unread, and it fails the
+        // day `equipment` gets a caller - which is what GameServices' javadoc asks the reader to do.
+        //
+        // `beeController` and `badges` are read - by BeeSwarmSimulatorModule.postInit and by
+        // BeeSwarmPlayerInitializer.initializeData respectively - and that the second of those is a
+        // real reader rather than an assumed one is what
+        // BssBadgeWiringTest.thePlayerInitializerRegistersTheBadgeProviderOnEveryLoad asserts from
+        // the other side.
+        Set<String> unread = new LinkedHashSet<>();
+        for (RecordComponent component : GameServices.class.getRecordComponents()) {
+            if (countAccessorUses(component.getName()) == 0) {
+                unread.add(component.getName());
+            }
+        }
+
+        assertEquals(Set.of("equipment"), unread,
+                "the components of GameServices that nothing calls. BssEquipment's one production "
+                        + "caller in the monolith was ChangeEquipmentPayloadListener on "
+                        + "bss:change-equipment, a client-payload slice, so it is the documented "
+                        + "exception. Delete it from this set when a caller appears, and check "
+                        + "GameServices' rule still holds");
+    }
+
+    /**
+     * How many files outside {@code GameServices.java} call {@code componentName()}.
+     *
+     * <p>A source sweep rather than a reflection sweep because a reader is a <em>call</em>, and the
+     * bytecode of a call is a getter invocation on an inlined record instance that reflection cannot
+     * distinguish from any other. Reading the text finds exactly the thing being claimed.
+     *
+     * <p>Deliberately <b>not</b> counting occurrences inside the record's own file: the record
+     * declares the accessors, so every component would otherwise read as called and the check would
+     * be vacuous in the other direction.
+     */
+    private static int countAccessorUses(String componentName) {
+        String needle = "." + componentName + "()";
+        int uses = 0;
+        Path root = Path.of("src/main/java/dev/matswuuu/simulator/beeswarm");
+        if (!Files.isDirectory(root)) {
+            root = Path.of("plugin/src/main/java/dev/matswuuu/simulator/beeswarm");
+        }
+        try (var files = Files.walk(root)) {
+            for (Path file : files.filter(path -> path.toString().endsWith(".java")).toList()) {
+                if (file.getFileName().toString().equals("GameServices.java")) {
+                    continue;
+                }
+                String text = Files.readString(file);
+                int at = text.indexOf(needle);
+                while (at >= 0) {
+                    uses++;
+                    at = text.indexOf(needle, at + needle.length());
+                }
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("Cannot sweep " + root + " for GameServices accessor "
+                    + "uses. This test would silently find none and pass.", e);
+        }
+        return uses;
     }
 
     @Test
@@ -422,16 +501,19 @@ public class BssItemWiringTest {
      * there is a <b>failure</b>: the alternative is a skip, and a skip on the one test that can
      * see the composition root is the same vacuity the rest of this class is written against.
      *
-     * <p>The roots are the package and the two subpackages the composition-root files live in
-     * ({@code beeswarm/}, {@code beeswarm/config/}); the config module was added for
-     * {@code BssArmorWiringTest.theConfigModuleRegistersTheArmourPrefix}, which is the only
-     * assertion in the item family that needs a file outside the root package.
+     * <p>The roots are the package and the three subpackages the composition-root files live in
+     * ({@code beeswarm/}, {@code beeswarm/config/}, {@code beeswarm/player/}); the config module was
+     * added for {@code BssArmorWiringTest.theConfigModuleRegistersTheArmourPrefix}, which is the
+     * only assertion in the item family that needs a file outside the root package, and
+     * {@code player/} for Task 24's {@code BeeSwarmPlayerInitializer.initializeData}.
      */
     public static String readSource(String fileName) {
         for (String root : List.of("src/main/java/dev/matswuuu/simulator/beeswarm/",
                 "src/main/java/dev/matswuuu/simulator/beeswarm/config/",
+                "src/main/java/dev/matswuuu/simulator/beeswarm/player/",
                 "plugin/src/main/java/dev/matswuuu/simulator/beeswarm/",
-                "plugin/src/main/java/dev/matswuuu/simulator/beeswarm/config/")) {
+                "plugin/src/main/java/dev/matswuuu/simulator/beeswarm/config/",
+                "plugin/src/main/java/dev/matswuuu/simulator/beeswarm/player/")) {
             Path path = Path.of(root, fileName);
             if (Files.isRegularFile(path)) {
                 try {

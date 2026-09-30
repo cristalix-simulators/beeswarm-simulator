@@ -25,6 +25,7 @@ import dev.matswuuu.simulator.beeswarm.ability.triangulate.TriangulationAbilityC
 import dev.matswuuu.simulator.beeswarm.ability.vicious.ImpaleConfig;
 import dev.matswuuu.simulator.beeswarm.ability.vicious.ShootingSpikeConfig;
 import dev.matswuuu.simulator.beeswarm.ability.water.WaterAbilityConfig;
+import dev.matswuuu.simulator.beeswarm.badge.BssBadgeConfig;
 import dev.matswuuu.simulator.beeswarm.field.FieldConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
@@ -117,6 +118,23 @@ public class BeeSwarmConfigModule extends ConfigModule {
     private ConfigSupplier<BssAmuletConfig> amuletConfig;
 
     /**
+     * The badge catalogue, on {@code simulator.beeswarm.badge} — the fifth game prefix, and the
+     * first one that is not an item catalogue.
+     *
+     * <p>The prefix is the one {@code tools/migrate-configs} already derived for the monolith's
+     * {@code beeswarm/badge.yml}, whose key path is the bare top-level {@code badge} rather than a
+     * {@code beeswarm.} path, so the tool's {@code GAME_ROOTS} mapping is used verbatim and no rule
+     * override was needed.
+     *
+     * <p><b>And it is not a {@code GameObjectConfig}.</b> Every other game prefix here hands its
+     * bean to {@code gameObjectService.registerConfig}, which is what gives it a name index, a
+     * factory and a persisted document. A badge is none of those: nothing grants one, nothing buys
+     * one, and its progress is a per-player number rather than an instance. See
+     * {@link dev.matswuuu.simulator.beeswarm.badge.BssBadgeConfig}.
+     */
+    private ConfigSupplier<BssBadgeConfig> badgeConfig;
+
+    /**
      * The prefix of each ability config, in the same order as {@link #abilityConfigs}.
      *
      * <p>Two parallel lists rather than a {@code Map<ConfigSupplier<?>, String>}: {@code
@@ -150,13 +168,15 @@ public class BeeSwarmConfigModule extends ConfigModule {
     protected void registerConfigs(ConfigurationService service) {
         super.registerConfigs(service);
         // The platform's own 27 prefixes are registered by ConfigModule; Task 9's field prefix is
-        // the first of Wave 1's, Task 17's tool prefix the first of Wave 2's, and Task 18's armour
-        // and Task 19's amulet prefixes the second and third. Three beans rather than one with three
-        // lists, because the platform binds one class per prefix - see BssArmorConfig.
+        // the first of Wave 1's, Task 17's tool prefix the first of Wave 2's, Task 18's armour
+        // and Task 19's amulet prefixes the second and third, and Task 24's badge prefix the
+        // fourth. Three beans rather than one with three lists, because the platform binds one
+        // class per prefix - see BssArmorConfig.
         this.fieldConfig = service.registerConfig(FieldConfig.class, "simulator.beeswarm.field");
         this.itemConfig = service.registerConfig(BssItemConfig.class, "simulator.beeswarm.item.shopItem.tool");
         this.armorConfig = service.registerConfig(BssArmorConfig.class, "simulator.beeswarm.item.shopItem.armor");
         this.amuletConfig = service.registerConfig(BssAmuletConfig.class, "simulator.beeswarm.item.shopItem.amulet");
+        this.badgeConfig = service.registerConfig(BssBadgeConfig.class, "simulator.beeswarm.badge");
 
         // The eighteen bee-ability prefixes. One bean per kind, because the eighteen kinds have
         // eighteen different shapes and ConfigurationService.registerConfig binds one class at one

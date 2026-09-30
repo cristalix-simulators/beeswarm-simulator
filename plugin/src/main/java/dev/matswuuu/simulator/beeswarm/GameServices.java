@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm;
 
+import dev.matswuuu.simulator.beeswarm.badge.BssBadgeService;
 import dev.matswuuu.simulator.beeswarm.bee.ServerBeeEntityController;
 import dev.matswuuu.simulator.beeswarm.item.BssEquipment;
 
@@ -39,6 +40,24 @@ import dev.matswuuu.simulator.beeswarm.item.BssEquipment;
  * <p><b>Delete this paragraph's exception when a caller appears</b>, and check
  * {@code GameServices}'s rule above still holds. A component that has been reachable for two waves
  * and still is not is a different failure from one that never was.
+ *
+ * <h2>{@code badges} is a component with a caller, and the caller is the reason it is a component</h2>
+ *
+ * <p>{@link BssBadgeService} could have been built in the composition root and left there, the way
+ * {@code AbilityService} is — a statement with no assignment. It could not: the badge <em>bonuses</em>
+ * reach {@code getStatValue} through a per-player {@code StatProvider}, and the platform's only
+ * per-player hook is {@code SimulatorPlayerInitializer.initializeData}, which is constructed with
+ * this record. So the service is reachable from exactly one place, exactly once, and the record is
+ * how.
+ *
+ * <p>Unlike {@link BssEquipment}, though, it <b>is</b> read: {@code BssBadgeService.register} is
+ * called on every login, so a promotion on a player's second session reaches their stat value. The
+ * two components that do <em>not</em> pay out today are the two that cannot — the equipment's
+ * callers were client payloads, and a badge's producers are the collection funnel and the mob and
+ * ability systems, all later waves. {@code BssBadgeService}'s class comment names the two lines
+ * that would wire the first of them, in a frozen package.
  */
-public record GameServices(ServerBeeEntityController beeController, BssEquipment equipment) {
+public record GameServices(ServerBeeEntityController beeController,
+                           BssEquipment equipment,
+                           BssBadgeService badges) {
 }

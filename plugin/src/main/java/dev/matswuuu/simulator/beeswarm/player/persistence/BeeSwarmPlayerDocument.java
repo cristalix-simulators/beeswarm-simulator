@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.player.persistence;
 
+import dev.matswuuu.simulator.beeswarm.badge.BssBadgeData;
 import dev.matswuuu.simulator.beeswarm.item.EquipmentSlot;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.player.persistence.SimulatorPlayerDocument;
@@ -9,13 +10,15 @@ import lombok.EqualsAndHashCode;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
- * What Beeswarm adds to the platform's player document: the pollen, the bees and the equipment.
+ * What Beeswarm adds to the platform's player document: the pollen, the bees, the equipment and the
+ * badges.
  *
  * <p>The base {@code SimulatorPlayerDocument} owns the id, inventory, settings, donate, statistics,
  * quest/shop/battle-pass stores and the aura/pet selection; {@link #write} and {@link #read} delegate
@@ -67,6 +70,15 @@ import java.util.stream.Collectors;
  * the map is not only a value, it is the live inventory's. Aliasing it would let a document that a
  * save is still reading observe an {@code equip} that happened in between, so {@code write} hands
  * over a fresh {@link EnumMap} and {@code read} installs one.
+ *
+ * <p><b>{@code badges} is copied for that same reason and one more.</b> It is the live map
+ * {@code BssBadgeService.record} mutates in place on every promotion, and it is read on every
+ * {@code getStatValue} cache miss through {@code BssBadgeStatProvider} — so a document aliasing it
+ * would be holding the same object a running player is writing to, and {@code read} would install a
+ * map the player already had values in. {@link BssBadgeData#copy()} gives each entry its own.
+ * Declared as a {@code Map} and filled as a {@link LinkedHashMap} for
+ * {@link dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInventory}'s reason: Jackson builds
+ * the setter's argument from the declared type, and the runtime type is restored here.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -75,6 +87,7 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
     private double pollen;
     private List<BeeSwarmPlayer.BeeEntry> bees = new ArrayList<>();
     private Map<EquipmentSlot, String> equipment = new EnumMap<>(EquipmentSlot.class);
+    private Map<String, BssBadgeData> badges = new LinkedHashMap<>();
 
     @Override
     protected BeeSwarmPlayer createPlayer(UUID playerId) {
@@ -99,6 +112,9 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
                 .map(BeeSwarmPlayer.BeeEntry::copy)
                 .collect(Collectors.toCollection(ArrayList::new));
         this.equipment = new EnumMap<>(simulatorPlayer.getInventory().getEquipment());
+        Map<String, BssBadgeData> snapshot = new LinkedHashMap<>();
+        simulatorPlayer.getBadges().forEach((name, badge) -> snapshot.put(name, badge.copy()));
+        this.badges = snapshot;
     }
 
     /**
@@ -107,7 +123,9 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
      * rather than leave the key absent. The initialiser only covers an <em>absent</em> key, so this
      * guard is the other half. {@code equipment} gets the same guard for the same reason, and it
      * matters more: a null here would throw NPE out of {@code new EnumMap<>(null)} on the next
-     * equip rather than at load, which is a worse place to find out.
+     * equip rather than at load, which is a worse place to find out. {@code badges} is the same
+     * shape, and it is the reason a player saved by a build from before this slice comes back with
+     * an empty badge map rather than an NPE on the first promotion.
      */
     @Override
     public BeeSwarmPlayer read() {
@@ -127,6 +145,10 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
         player.getInventory().setEquipment(this.equipment == null
                 ? new EnumMap<>(EquipmentSlot.class)
                 : new EnumMap<>(this.equipment));
+        player.getBadges().clear();
+        if (this.badges != null) {
+            this.badges.forEach((name, badge) -> player.getBadges().put(name, badge.copy()));
+        }
         return player;
     }
 

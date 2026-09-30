@@ -269,7 +269,29 @@ public class ConfigResourcesTest {
             "simulator.beeswarm.ability.bomb",
             "simulator.beeswarm.ability.boost",
             "simulator.beeswarm.ability.easter-bunny",
-            "simulator.beeswarm.ability.pollen-mark"
+            "simulator.beeswarm.ability.pollen-mark",
+
+            // Task 24, the badges. 23 badges x 7 ranks = 161 references, and they are references
+            // only because the buff is a `List<Stat>`: the monolith declared a stat NAME plus seven
+            // numbers and no type at all, so a config in that shape cannot express a wrong type and
+            // therefore cannot be checked - and a wrong type is dropped silently, by
+            // Stat.canMerge comparing getClass() in getStatValue.
+            //
+            // Nine of the eighteen distinct names are retyped against simulator.stat, and they are
+            // the same nine names the tool, armour, amulet and booster slices each retyped again:
+            // HONEY_PER_POLLEN, WHITE_POLLEN, RED_POLLEN, BLUE_POLLEN, BOMB_POLLEN, TOOL_POLLEN,
+            // BEE_POLLEN, RED_FIELD_CAPACITY and BLUE_FIELD_CAPACITY are all `percentage` in the
+            // monolith's own stats.yml and all `flat` here, because they are AMOUNTS. The monolith's
+            // badge numbers read like rates - a CONVERT_RATE ladder of 0.3 / 0.6 / 0.9 - which is
+            // exactly the bait: a `PercentStat` for a flat name would have bound, validated, and
+            // granted nothing, for the whole 161-reference catalogue.
+            //
+            // This prefix is the one where the collector has to reach a LEAF through two levels of
+            // the game's own beans - BssBadgeConfig -> BssBadgeDefinition -> Stat - and both of
+            // those classes are in dev.matswuuu.simulator.beeswarm.badge, so the
+            // startsWith("dev.matswuuu.simulator.") descent opens them. The per-prefix assertion
+            // below is what would notice if it stopped.
+            "simulator.beeswarm.badge"
     );
 
     /**

@@ -73,13 +73,27 @@ class BssAbilityWiringTest {
         // It is NOT a GameServices component, and this is the assertion for the rule GameServices
         // states: a component nothing reads is a lie the compiler cannot catch. The day a Wave 3
         // handler reads it, this fails and the component is added in the same commit.
-        assertTrue(module.contains("new GameServices(beeController, new BssEquipment(gameObjectService))"),
-                "GameServices still has exactly its two components. Nothing reads an AbilityService "
-                        + "yet and its class comment says the component arrives with its first "
-                        + "reader, so a third argument here would be a field nothing reads - the "
-                        + "same lie in a smaller package.");
+        //
+        // The check was `module.contains("new GameServices(beeController, new BssEquipment(...))")`,
+        // which pinned the record's ARITY and not the rule: Task 24 added a third component,
+        // `badges`, and the assertion failed while the rule still held - the badge service has a
+        // reader, and AbilityService still does not. So it now asks the question directly: is
+        // `AbilityService` named as a GameServices component anywhere? That fails only when an
+        // AbilityService is put in the bundle, and keeps passing when an unrelated component with
+        // a real reader joins it, which is the change the old assertion could not distinguish.
+        assertFalse(module.contains("new GameServices(beeController, new BssEquipment(gameObjectService), ability"),
+                "BeeSwarmSimulatorModule hands an AbilityService to GameServices. Nothing reads one "
+                        + "yet: ServerBeeAbilityHandler arrives with Wave 3 and needs TokenService, "
+                        + "and until then the component would be a field nothing reads. If this "
+                        + "fails because the third argument is now something ELSE, the assertion is "
+                        + "what should be reconsidered and its javadoc rewritten - not deleted:\n"
+                        + module);
+        assertFalse(module.matches("(?s).*new GameServices\\([^)]*AbilityService[^)]*\\).*"),
+                "and no form of it either. The class name appears in this file only in comments "
+                        + "explaining why nothing constructs one, so the pattern is anchored on the "
+                        + "construction rather than the mention:\n" + module);
         assertTrue(module.contains("new AbilityService(configModule.getAbilityKinds())"),
-                "and the index is built from the config module's kinds, so the two lists that could "
+                "the index is built from the config module's kinds, so the two lists that could "
                         + "drift (the prefixes and the KIND constants) are the same list");
     }
 

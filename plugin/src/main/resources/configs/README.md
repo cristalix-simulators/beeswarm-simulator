@@ -19,9 +19,9 @@ file is read and throws `NullPointerException: profile must not be blank` otherw
 
 `ConfigurationService.reload()` throws on the first registered prefix whose bound instance violates
 its class's `@NotEmpty` / `@NotBlank` / `@NotNull` / `@Min` constraints, and `BaseConfigModule.init()`
-ends in `reload()`. The platform registers 58 prefixes (27 from `ConfigModule`, 4 from
-`BaseConfigModule`, 21 from `WadaConfigModule`, 2 from `WadaAddonsConfigModule`, and four game
-prefixes of ours); 28 of them need at least one value, and an empty collection fails validation
+ends in `reload()`. The platform registers 59 prefixes (27 from `ConfigModule`, 4 from
+`BaseConfigModule`, 21 from `WadaConfigModule`, 2 from `WadaAddonsConfigModule`, and five game
+prefixes of ours); 29 of them need at least one value, and an empty collection fails validation
 just as hard as a missing one. Everything below exists so the server can boot. Each row still needs
 real content before its wave ships.
 
@@ -39,12 +39,13 @@ them; each breaks `reload()`:
 The remaining 29 platform prefixes need no entries at all: the 23 `wada.*` ones, plus
 `simulator.permission`, `simulator.whitelist`, `simulator.donate.vip`, `simulator.inventory`,
 `simulator.chat` and `simulator.visual.worldDisplay` — every field on those classes is optional or
-has a default. They are not tracked here. 4 + 21 + 29 = 54 platform prefixes, plus the four game
+has a default. They are not tracked here. 4 + 21 + 29 = 54 platform prefixes, plus the five game
 prefixes below.
 
 A stat name used under `simulator.booster`, `simulator.aura`, `simulator.pet`, `simulator.rebirth`,
-`simulator.quest`, `simulator.battlePass`, `simulator.beeswarm.item.shopItem.tool`,
-`simulator.beeswarm.item.shopItem.armor` or `simulator.beeswarm.item.shopItem.amulet` must exist in
+`simulator.quest`, `simulator.battlePass`, `simulator.beeswarm.badge`,
+`simulator.beeswarm.item.shopItem.tool`, `simulator.beeswarm.item.shopItem.armor` or
+`simulator.beeswarm.item.shopItem.amulet` must exist in
 `simulator.stat` **with the same `type`**: `Stat.canMerge` rejects a different class, so a mismatched
 bonus is dropped silently, and `PercentStatRange.supports()` requires
 `stat.getClass() == PercentStat.class`, so a mismatched range is dropped just as quietly.
@@ -66,6 +67,7 @@ day that stops being true.
 
 | Prefix | File | Owning wave | Status |
 |---|---|---|---|
+| `simulator.beeswarm.badge` | `badge.yml` | Wave 2 (Task 24) | real — all 23 of the monolith's badges, and all 322 of its numbers, verbatim; it re-keys five ways and it is the first prefix whose subsystem had **no** platform support at all. See below. |
 | `simulator.beeswarm.field` | `field.yml` | Wave 1 (Task 9) | **partial — 4 of the monolith's 16 fields, verbatim; the other 12 are deferred with the geometry. See below.** |
 | `simulator.beeswarm.item.shopItem.amulet` | `amulet.yml` | Wave 2 (Task 19) | partial — all 17 of the monolith's amulets and all 123 of its buff **ranges**, verbatim; re-keyed, and it resolves a five-file prefix collision. The ranges are not rolled yet: the roll needs a `Random` and the player's equipped amulet, so it is the stardust wave's. See below. |
 | `simulator.beeswarm.item.shopItem.armor` | `armor.yml` | Wave 2 (Task 18) | real — all 34 of the monolith's armour pieces, values verbatim; re-keyed five ways, and it resolves the four-file prefix collision the tool slice left open. See below. |
@@ -95,6 +97,203 @@ day that stops being true.
 `simulator.resource` had no owner until Task 22, which is the wave that made honey spendable. It
 holds the game's currency, and it holds it as **two** resources rather than one — see the section
 below, because a wave writing a `resource` quest requirement has to know which of the two to name.
+
+## `simulator.beeswarm.badge` — 23 badges, a real port, and a counter that had to be owned
+
+`badge.yml` is the first config file this project added for a subsystem simulator-core has **nothing**
+for: zero classes, zero prefixes, zero entries. Every other Wave 2 slice was a catalogue for machinery
+that already existed. So the file and the subsystem behind it are new, and the design question they
+turn on is the one worth writing down — **does a badge progress against a stat, a resource, or a
+quest?** The answer is none of the three.
+
+### Every badge counts, and a balance is the wrong thing to read
+
+The monolith had one event, `UserCompleteTaskEvent(QuestRequirement, String key, double delta)`, and
+the badge half of `CompleteTaskListener` did
+
+```java
+badgeData.setCompleted(Math.max(0, badgeData.getCompleted() + e.getValue()));
+```
+
+**on the delta the event carried.** The emit sites are what establish that it was a delta and never a
+balance, and they are not ambiguous:
+
+| emit site | fired | reads as |
+|---|---|---|
+| `PollenConversionService.instantConvert` | `(MAKE_HONEY, honey)` — the amount it is about to bank, **before** `setHoney(getHoney() + honey)` | honey **earned** |
+| `TokenService.onUserCollectToken` | `(COLLECT_ABILITY, 1L)`, twice per token | a count |
+| `UserStatsUpdater.updatePlayTime` | `(PLAYTIME, hours)` from a `PLAY_ONE_TICK` delta it had just zeroed | an accumulator |
+| `GamePlayerCollectPollenEventListener` | `(COLLECT_ANY_POLLEN_FROM_FIELD, <field>, pollen)` | pollen collected in one field |
+
+This platform's only state-derived mechanism reads the opposite thing: `ResourceRequirementHandler
+.getCompleted` is `target.getResource(name).map(GameResource::getValue)` — a **balance**. A badge
+driven that way reopens the day the player spends the currency, which is precisely what Task 4
+recorded for a "make ten honey" quest and why it declared `honey-earned` beside `honey`.
+
+**So no counter resource is added, and none is needed.** `makehoney`'s counter already exists — it is
+`CollectionProgressBridge.HONEY_EARNED_RESOURCE`, the same number, credited by the same call. The
+other eight requirements have no producer on this platform at all (`DEFEAT_BOSS` and
+`ADD_BATTLEPOINT` are Wave 3's mobs and ant challenge, `COLLECT_ABILITY` needs
+`AbilityService.createToken`, `DESTROY_SPROUT` is deferred, `PLAYTIME` has no scheduler,
+`COMPLETE_QUEST` has no quest store that reports progress), and `COLLECT_ANY_POLLEN_FROM_FIELD` needs
+a **field** identity that `recordPollen` does not have — it is handed a `PollenColor`, and only four
+of the sixteen fields are in `field.yml` at all. Declaring 23 monotonic resources would be a second
+number for the first and 22 fields nothing credits for the rest.
+
+**The badge map is the counter.** `BeeSwarmPlayer.badges` is the monolith's `User.badges` — a
+`Map<String, BadgeData>` on the player, persisted by `BeeSwarmPlayerDocument` beside the pollen and
+the bees — and `BssBadgeService.record` is the one method a producer needs. Two lines would wire it,
+in `CollectionProgressBridge`, which is **frozen**, so this slice does not touch it:
+
+```java
+// CollectionProgressBridge.recordHoney
+badgeService.record(player, BssBadgeRequirement.MAKE_HONEY, BssBadgeRequirement.VALUE_KEY, honey);
+// CollectionProgressBridge.recordPollen — and this one needs the field identity above first
+badgeService.record(player, BssBadgeRequirement.COLLECT_ANY_POLLEN_FROM_FIELD, color.name(), pollen);
+```
+
+### Progress is consumed by a promotion, not accumulated across one
+
+The monolith's `BadgeService.reward` replaced the player's entry with a **brand new, zeroed**
+`BadgeData`:
+
+```java
+private BadgeData nextBadge(BadgeData d) { ...; return new BadgeData(d.getName(), nextType); }
+// and in reward():
+userBadges.replace(name, nextBadge);
+```
+
+so the amount that earned the promotion is spent. That is consistent with the shipped thresholds
+**increasing** (1 000 000, then 10 000 000, then 100 000 000) and it is what the badge menu drew:
+`completed` over `requirementValues[nextOrdinal]` — a fraction of one rank's step, not a fraction of
+a total. A cumulative reading would make the first threshold free and the last one out of reach in
+any reasonable playtime. `BssBadgeService.record` reproduces the zeroing, and
+`BssBadgeWiringTest.progressIsConsumedByAPromotionRatherThanAccumulated` is that claim executed.
+
+The monolith's `QuestState` — the third persisted field, `IN_PROGRESS`/`COMPLETED`/`FINISHED` — is
+**not** ported. It is a pure function of `rank`, `completed` and the thresholds, nothing ever
+recomputed it, and a persisted derivable field is a field that can disagree with the thing it derives
+from: editing a threshold in this file would leave every existing player in a state that no longer
+matches their number. A badge is finished when its rank has no next one, and that is the rank.
+
+### The two lists are indexed off by one against each other
+
+`requirementValues` is indexed by the rank being **left**, so it has seven entries for eight ranks
+and `ARCHON` has none. `buffs` is indexed by the rank being **held**, so it has seven entries and
+`JUNIOR` holds none. Six entries, five entries, eight buffs — every one of those binds, validates and
+grants a **neighbouring** rank's bonus, silently, forever. `BssBadgeConfig.validate()` rejects any
+other size at boot, naming the badge, which makes it a config defect rather than a balance bug.
+
+The off-by-one was checked against the monolith's two **independent** readers, which agree on this
+reading: `GamePlayerInitializeBadgeListener` added `buffValues.get(ordinal - 1)` and
+`BadgeService.reward` moved the total from `buffValues[ordinal - 1]` to `buffValues[ordinal]`. The
+menu's third reader agrees too — `BadgeMenu.getData` shows `buffValues.getLast()` for `ARCHON` and
+`buffValues[ordinal]` otherwise, i.e. the bonus you will hold *next*.
+
+### The buff values are the monolith's, with nothing subtracted
+
+Three Wave 2 slices had to convert a number: the boosters' `multiplier - 1.0` and the bear abilities'
+`defaultValue * (m - 1)`, both because the monolith **multiplied** and this platform **adds**. **A
+badge buff does neither conversion**, and the reason is the monolith's own `StatUtil`:
+
+```java
+public Stat merge(User u, String name, float value) { merge(u, name, value, 1); }
+public Stat merge(User u, String name, float value, int multiplier) {
+    u.getStatMap().get(name).sum(value * multiplier);   // multiplier is 1
+}
+// Stat.sum: this.value += value
+```
+
+The monolith summed the value straight onto the player's stat and read the result back as
+`value * stat.multiplier` with that multiplier still at its default `1`. `SimulatorPlayer.getStatValue`
+computes `baseStat.getValue() + Σ providerStat.getValue()` over every `canMerge` match. Same operands,
+same operation — so all 161 buff values below are the monolith's unchanged, and the ladder is
+**additive on the base**: a JUNIOR player with a fresh `scooper` reads `CONVERT_RATE 1.0`, a CADET one
+reads `1.3`.
+
+The same reasoning is why the buff is a `List<Stat>` rather than a name plus seven numbers. The
+monolith declared no type at all — it came from the player's stat registry at merge time — so a config
+in that shape cannot express a wrong type and therefore cannot be checked, and a wrong type is dropped
+**silently**: `Stat.canMerge` compares `getClass()`. One `Stat` per rank costs seven repetitions of
+the stat name and puts all **161** references inside
+`ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes`.
+
+### Nine of the eighteen stat names are `flat`, and they are the ones that read like rates
+
+| stat names | monolith | here |
+|---|---|---|
+| `HONEY_PER_POLLEN`, `WHITE_POLLEN`, `RED_POLLEN`, `BLUE_POLLEN`, `BOMB_POLLEN`, `TOOL_POLLEN`, `BEE_POLLEN`, `RED_FIELD_CAPACITY`, `BLUE_FIELD_CAPACITY` | `percentage` | **`flat`** |
+| `CONVERT_RATE`, `CAPACITY_MULTIPLIER`, `CRITICAL_POWER`, `MOVE_SPEED`, `INSTANT_CONVERSION`, `INSTANT_WHITE_CONVERSION`, `INSTANT_RED_CONVERSION`, `INSTANT_BLUE_CONVERSION`, `LOOT_LUCK` | `percentage` / `progressive` | `percent` |
+
+All eighteen were `percentage` in the monolith's own `stats.yml`. The nine retypes are the same nine
+the tool, armour, amulet and booster slices each retyped in turn, and the badge numbers are the bait:
+a `CONVERT_RATE` ladder of `0.3 / 0.6 / 0.9 / 1.2 / 1.5 / 1.7 / 2.0` looks like multipliers, so a
+reader checking types by eye would reach for `percent`. `HONEY_PER_POLLEN` is the one an eyeball
+misses — it reads like a rate and is an amount.
+
+**All eighteen are already in `BeeStatNames.allRequired()`**, so nothing had to be added to it: the
+nine flat names are already composed by `pollen(PollenColor)`, `fieldCapacity(PollenColor)` and the
+`BEE_POLLEN` constant, and the nine percent ones are among its constants.
+`BssBadgeWiringTest.everyBadgeBuffNameIsAlreadyRequired` asserts that rather than leaving it to a
+reader's arithmetic.
+
+### The re-keying, and the five keys that are gone
+
+| monolith | here | why |
+|---|---|---|
+| `badge.badges` | `simulator.beeswarm.badge.badges` | a bean binds at a prefix; the `list`-shaped walk is gone |
+| `localizedName` | *dropped* | this project has no i18n layer. A `beeswarm.badges.makehoney.localizedname` key names a localisation entry nothing reads, and the text a menu draws belongs with the menu |
+| `imagePath: "honey"` | `textureDisplay.path` | the platform's own display type, and the `simulator:textures/` prefix every other file here uses. The names after the prefix are the monolith's, under `resources/textures/gui/badge/`. **Nothing reads them yet** — the badge menu is client code and the `mod` module is a twelve-line entrypoint — so they are here to make a menu slice a rendering job rather than a transcription job |
+| `requirement: "MAKE_HONEY"` | `requirement: MAKE_HONEY` bound to the `BssBadgeRequirement` enum | a typo becomes a `reload()` failure instead of a badge that never matches. **Only the nine the file names**; the monolith's `QuestRequirement` has 27 and the other 18 are quest-tree nodes |
+| `requirementValue: "VALUE"` | `progressKey: VALUE` | "value" already means two other things on the entry |
+| `buff: CONVERT_RATE` + `buffValues: [0.3, …]` | `buffs: [{name, type, value}, …]` | see above: 161 references become type-checkable, and 7 is one-per-rank |
+
+### 23 badges, not 24, and the field ladder is 15 long
+
+Three numbers in this file are not what the shape suggests, and all three are the monolith's:
+
+- **23 entries.** The monolith's `I18N` names twenty-five localised badges — `coconut` and `pepper`
+  are the two that have no entry in its own `badge.yml`. Two i18n strings and no configuration is the
+  monolith's own inconsistency, and it is why the count is a test.
+- **15 field badges over a 16-field world.** `ant` is one of the four fields `field.yml` ships and
+  **no badge keys on it**. Left as it is; closing it would be inventing an entry.
+- **`mountain` starts an order of magnitude higher** — 2 500 000 against every other field badge's
+  250 000, and 5 × 10¹² against their 5 × 10¹¹ at the top.
+
+### What is *not* here: the reward, in both of its halves
+
+The monolith's `reward` did four things. Two shipped (the rank replacement and the buff) and two did
+not, for two different reasons worth keeping apart:
+
+- **`guideService.completeRequirement(user, "complete-badge", 1)` — `GuideService` has no such
+  method.** The platform's guide is a stage machine with its own requirement handlers and no
+  "complete an arbitrary named requirement" entry point. The monolith's `"complete-badge"` was a
+  requirement id in its own guide config, and `guide.yml` here is a placeholder with no such node.
+- **`playerService.addItem(user, ItemName.TICKET, 10)` — `ticket` is not a registered `GameObject`.**
+  It is one of the thirty monolith items this platform has no definition for, already listed in
+  `BssShopTest`'s omission list, so `GameObjectService.create("ticket")` throws. Granting it would
+  throw on the promotion path — inside the collection funnel, where `SafeScheduler.guard` catches and
+  logs — so a player would lose the whole tick for a badge and a ticket nobody can hold. The ticket
+  belongs with the item subsystem, and
+  `BssBadgeWiringTest.theTicketRewardCannotBeGrantedBecauseTicketIsNotAGameObject` runs the throw
+  rather than asserting it in a comment.
+
+### What is *not* here yet: the menu, and the two lines that would fill the badge in
+
+- **The badge menu.** The monolith had two — a plugin-side `BadgeMenu` sending
+  `MessageChannel.BADGES_MENU_OPEN` and a mod-ui `BadgeMenu` with a `BadgeMenuOpenPayload` — plus a
+  command, a keybind and a `Bind`. **No channel is needed and none was added**: the frozen
+  `BssChannel.BADGES_MENU_OPEN` is already `bss:badges-menu-o`, the monolith's exact string. What a
+  menu slice needs is `BssBadgeDefinition.getTextureDisplay()`, `getProgressKey()`,
+  `getRequirementValues().get(rank.ordinal())` and `getBuffs().get(rank.buffIndex())` — which is the
+  constants `BadgeData` carried — and a payload type. Its own `BadgeData` is a DTO of that data with
+  three i18n formatters; this port's counterpart is a few accessor calls, so a menu slice can build
+  its payload from the definition and the player's entry.
+- **The nine producers.** Only the two bridge lines above exist, and one of them needs a field
+  identity first.
+- **`MONOLITH` duplicated from the two `BadgeData` classes.** Which of the pair is live is written up
+  on `BssBadgeData`; the short version is that the plugin's is the persisted entity (this port's
+  `BssBadgeData`) and the constants' is the menu payload, which is not being built.
 
 ## `simulator.stat` is two files, and only one of them is hand-written
 
@@ -181,7 +380,7 @@ this one then, and delete this class and its entry.
 
 **Proven:** `ConfigurationService.reload()` succeeds for **all 54 prefixes it can bind**. It is no
 longer throwing on anything — `ConfigResourcesTest.everyRegisteredConfigPrefixValidates` asserts
-that the set of failing prefixes is exactly `{}`, so 54 of the 58 registered prefixes bind and 4
+that the set of failing prefixes is exactly `{}`, so 55 of the 59 registered prefixes bind and 4
 are skipped for environment reasons (`UNRESOLVABLE_ON_TEST_CLASSPATH`: `core.realm`,
 `simulator.database.mongo`, `simulator.donate`, `simulator.leaderboard`, none of which is a config
 defect). Before Task 15 that call was false for `simulator.event`, and since
@@ -197,6 +396,9 @@ create all 20 tools, all 34 armour pieces and all 17 amulets through the real fa
 binds", "the values are the monolith's" and "a created item carries usable stats" are all covered.
 The amulet's is the one caveat: an amulet's buffs are *rolled*, so what its definition test creates
 is an amulet with the right name, kind, slot and level and no buffs yet — see its section.
+`simulator.beeswarm.badge` was added by Task 24, and `BssBadgeWiringTest` binds the shipped
+`badge.yml` and asserts all 23 entries and all 322 of their numbers against a transcription of the
+monolith's file, so this prefix is covered by value and not only by "it binds".
 
 **Not proven:** that the server boots. No boot from this host reaches config binding at all, for two
 reasons that have nothing to do with config — the composition root's three `getPlayer*` methods
@@ -1073,10 +1275,10 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | deferred | 2 | 13 |
 | deferred | 3 | 2 |
 | deferred | 4 | 20 |
-| deferred | later | 58 |
+| deferred | later | 57 |
 | dropped | 1 | 8 |
 | migrated | 1 | 1 |
-| migrated | 2 | 30 |
+| migrated | 2 | 31 |
 | partial | 1 | 2 |
 | reconciled | 1 | 2 |
 
@@ -1091,7 +1293,7 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/amulet/moon.yml` | `beeswarm.amulet` | `simulator.beeswarm.item.shopItem.amulet` | migrated | 2 | all 17 amulets across 5 files that ALL declared beeswarm.amulet.amulets - a monolith key collision, since the last file merged won; key: is a per-entry kind: bound to the AmuletKind enum, buffs are min/max StatRanges rather than values because they are ROLLED per instance, and 14 of the 19 granted stat names are retyped against simulator.stat |
 | `beeswarm/amulet/shell.yml` | `beeswarm.amulet` | `simulator.beeswarm.item.shopItem.amulet` | migrated | 2 | all 17 amulets across 5 files that ALL declared beeswarm.amulet.amulets - a monolith key collision, since the last file merged won; key: is a per-entry kind: bound to the AmuletKind enum, buffs are min/max StatRanges rather than values because they are ROLLED per instance, and 14 of the 19 granted stat names are retyped against simulator.stat |
 | `beeswarm/amulet/star.yml` | `beeswarm.amulet` | `simulator.beeswarm.item.shopItem.amulet` | migrated | 2 | all 17 amulets across 5 files that ALL declared beeswarm.amulet.amulets - a monolith key collision, since the last file merged won; key: is a per-entry kind: bound to the AmuletKind enum, buffs are min/max StatRanges rather than values because they are ROLLED per instance, and 14 of the 19 granted stat names are retyped against simulator.stat |
-| `beeswarm/badge.yml` | `badge` | `simulator.beeswarm.badge` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
+| `beeswarm/badge.yml` | `badge` | `simulator.beeswarm.badge` | migrated | 2 | all 23 badges, and 23 not 24 - the monolith's I18N names two more (coconut, pepper) that have no entry in its badge.yml, and its 16-field ladder is 15 badges long because no badge keys on `ant`; localizedName is dropped (no i18n layer here), imagePath becomes textureDisplay.path under the simulator:textures/ prefix, requirement becomes the BssBadgeRequirement enum (9 of the monolith's 27), and `buff` + `buffValues` becomes a List<Stat> of one entry per rank so the 161 stat references are type-checkable at all - which matters because Stat.canMerge drops a mismatched bonus silently. The 322 numbers are the monolith's UNCHANGED: this buff was summed, not multiplied, so there is no minus-1.0 conversion here, and 9 of the 18 stat names are flat where the monolith said percentage because they are amounts |
 | `beeswarm/battle-pass/battle-pass.yml` | `beeswarm.battle-pass` | `simulator.battlePass` | deferred | 2 | — |
 | `beeswarm/bee/ability/beamStorm.yml` | `hive.bee.abilities.beam-storm` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
 | `beeswarm/bee/ability/bearMorph.yml` | `hive.bee.abilities` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |

@@ -242,11 +242,20 @@ class ClassificationTest(unittest.TestCase):
         for record in records():
             statuses[record.status] = statuses.get(record.status, 0) + 1
         self.assertEqual(sum(statuses.values()), 136)
-        # 14 migrated + 2 partial + 2 reconciled + 8 dropped = 26 files decided now. The wave-2
-        # rows are Task 17's tool.yml (1), Task 18's four armour files (4), Task 19's five
-        # amulet files (5), Task 20's booster.yml (1) and Task 22's two shop files (2), and each
-        # group moved together with its prefix. deferred therefore fell by thirteen across the
-        # five, not fourteen: stats.yml was already migrated before any of them.
+        # 32 migrated + 2 partial + 2 reconciled + 8 dropped = 44 files decided now.
+        #
+        # The wave-2 rows are Task 17's tool.yml (1), Task 18's four armour files (4), Task 19's
+        # five amulet files (5), Task 20's booster.yml (1), Task 22's two shop files (2), Task 23's
+        # sixteen ability files (16) and Task 24's badge.yml (1): 1 + 4 + 5 + 1 + 2 + 16 + 1 = 30,
+        # plus stats.yml from Wave 1, which is `migrated` on wave 1 rather than 2. Each group moved
+        # together with its prefix, so `deferred` fell by exactly those 30 across the seven.
+        #
+        # This assertion was STALE by eighteen before Task 24 and still failed: it expected
+        # `migrated == 14`, a number from before Task 17, while the generated table in
+        # configs/README.md and `migrate_configs.py`'s own `--check` had both moved on. It is
+        # corrected here to the counts the table actually carries, and the wave-2 breakdown is
+        # spelled out above so the next slice can see which file has to move rather than only that
+        # something did.
         #
         # The 2 are the shop, and the arithmetic moved by exactly them: both files land on
         # `shop.list` - the same key collision the tool/armour/amulet rules resolved - so one rule
@@ -254,11 +263,11 @@ class ClassificationTest(unittest.TestCase):
         # the tree today, and 27 products at the monolith's honey prices are; the other 55 of the
         # monolith's 82 shop entries are omitted for a reason the rule and configs/shop.yml both
         # state, and BssShopTest holds the file to that list.
-        self.assertEqual(statuses["migrated"], 14)
+        self.assertEqual(statuses["migrated"], 32)
         self.assertEqual(statuses["partial"], 2)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 8)
-        self.assertEqual(statuses["deferred"], 110)
+        self.assertEqual(statuses["deferred"], 92)
 
     def test_the_four_armour_files_share_one_prefix_and_it_is_not_bag(self):
         # The collision, pinned. All four of the monolith's armour files declared the SAME key path

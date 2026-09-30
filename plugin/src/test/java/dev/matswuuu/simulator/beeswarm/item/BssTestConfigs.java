@@ -4,6 +4,7 @@ import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.config.ConfigurationService;
 import dev.matswuuu.config.format.ConfigFormatRegistry;
 import dev.matswuuu.config.provider.ClasspathConfigProvider;
+import dev.matswuuu.simulator.beeswarm.badge.BssBadgeConfig;
 import dev.matswuuu.simulator.beeswarm.config.ConfigResourcesTest;
 import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
@@ -178,8 +179,21 @@ public final class BssTestConfigs {
     }
 
     /**
-     * The currency catalogue, on {@code simulator.resource} — the sixth recipe, and the one the
-     * collapse of the two honey stores made load-bearing: {@code honey} is now a
+     * The badge catalogue, on {@code simulator.beeswarm.badge} — the seventh recipe, and the first
+     * one whose bean is <b>not</b> a {@code GameObjectConfig}. That is why this is a plain
+     * {@code ConfigSupplier<BssBadgeConfig>} and not a wired {@code GameObjectService}: a badge is
+     * not an item, nothing grants one, and its progress is a per-player number rather than an
+     * instance. {@code dev.matswuuu.simulator.beeswarm.badge.BssBadgeWiringTest} lives in a
+     * different package for the same reason the booster and shop recipes do — a seventh binding
+     * recipe written inside the badge package would be a second thing to keep in step with this
+     * one.
+     */
+    public static ConfigSupplier<BssBadgeConfig> badgeConfig() {
+        return supplier(BssBadgeConfig.class, "simulator.beeswarm.badge");
+    }
+
+    /**
+     * The currency catalogue, on {@code simulator.resource} — the sixth recipe, and the one the     * collapse of the two honey stores made load-bearing: {@code honey} is now a
      * {@code GameObject} in the platform's inventory document rather than a field on
      * {@code dev.matswuuu.simulator.beeswarm.player.persistence.BeeSwarmPlayerDocument}, so every
      * fixture that needs a player to hold a balance builds it from the definitions bound here, by

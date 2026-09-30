@@ -40,10 +40,22 @@ import dev.matswuuu.simulator.world.SimulatorWorldService;
  * {@code module.worldService} here would not compile, and the workaround (a getter per service)
  * trades one coupling for twenty.
  *
- * <p>Wave 1 overrides no hooks. Offline pollen and honey belong in {@code initializeData}, which
- * runs on every load rather than only on first join, and there is no offline accrual yet.
+ * <p>Wave 1 overrode no hooks. Task 24 overrides one, and the choice is forced: a badge's bonus
+ * reaches {@code getStatValue} through a per-player {@code StatProvider}, and
+ * {@code SimulatorPlayer} offers no way to register one after construction except from here —
+ * {@code registerStatProvider} is public but the only caller-shaped place a game owns is
+ * {@code initializeData}, which runs on every load. Registering it in
+ * {@link dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer}'s constructor instead is not an
+ * option, because the badge catalogue is a config prefix and that constructor is reached from
+ * {@code BeeSwarmPlayerDocument.createPlayer} with nothing but a UUID.
  *
- * <p><b>This call site tracks the published artifact, not simulator-core's source tree.</b> This
+ * <p>{@code super.initializeData} runs first, deliberately: it is what calls
+ * {@code statService.registerStats}, and a stat read before that throws
+ * {@code IllegalStateException: Stat 'X' is not registered}. The badge service seeds entries and
+ * registers a provider, and reads no stat value, so the order is belt and braces — but the reverse
+ * order would be a latent trap for whatever a later wave adds here.
+ *
+ * <p>This call site tracks the published artifact, not simulator-core's source tree. This
  * project depends on {@code dev.matswuuu.simulator:plugin:1.0.0-SNAPSHOT} as a released jar, and
  * Gradle prefers the remote timestamped build over {@code mavenLocal} for SNAPSHOTs — so the
  * source tree is not necessarily what this compiles against.
@@ -65,7 +77,8 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
      *
      * <p>DOC DRIFT (this file is frozen; fix when the freeze lifts): this used to say
      * {@code GameServices} was an empty record in Wave 1. Task 12 gave it one component, the
-     * {@code ServerBeeEntityController}, which this class does not yet read.
+     * {@code ServerBeeEntityController}, which this class does not yet read, and Task 24 gave it a
+     * third, the {@code BssBadgeService}, which it does — see {@link #initializeData}.
      */
     private final GameServices gameServices;
 
@@ -97,6 +110,27 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
                 resourceConfig, guideService, battlePassService, boosterService,
                 rebirthService, vipService, chatService, leaderboardService);
         this.gameServices = gameServices;
+    }
+
+    /**
+     * The one hook this class overrides: hand the player their badge bonuses and seed every
+     * configured badge at {@code JUNIOR}.
+     *
+     * <p>{@code super.initializeData} first, so the player's stats are registered before anything
+     * that could read one. Then {@link dev.matswuuu.simulator.beeswarm.badge.BssBadgeService#register},
+     * which does the two things the monolith's {@code GamePlayerInitializeBadgeListener} did on
+     * every login: put an entry in the player's badge map for each configured badge, and make its
+     * bonus visible to {@code getStatValue}.
+     *
+     * <p><b>Nothing here needs a scheduled task and nothing here touches Bukkit.</b> The monolith
+     * ran the seeding from a {@code @GenericEventHandler} on {@code GamePlayerInitializeEvent}; this
+     * is the platform's own equivalent lifecycle hook, so {@code SafeScheduler} is not involved and
+     * the injected {@code executor} is not either.
+     */
+    @Override
+    public void initializeData(BeeSwarmPlayer simulatorPlayer) {
+        super.initializeData(simulatorPlayer);
+        gameServices.badges().register(simulatorPlayer);
     }
 
 }

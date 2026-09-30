@@ -2,6 +2,7 @@ package dev.matswuuu.simulator.beeswarm;
 
 import dev.matswuuu.simulator.SimulatorModule;
 import dev.matswuuu.simulator.beeswarm.ability.AbilityService;
+import dev.matswuuu.simulator.beeswarm.badge.BssBadgeService;
 import dev.matswuuu.simulator.beeswarm.bee.ServerBeeEntityController;
 import dev.matswuuu.simulator.beeswarm.bee.UnportedBeeGatherAmount;
 import dev.matswuuu.simulator.beeswarm.bee.UnportedBeeProduction;
@@ -253,7 +254,20 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 Objects.requireNonNull(beeswarmPlayerService,
                         "getPlayerService() runs inside preInit(), before registerBeans()")));
 
-        this.gameServices = new GameServices(beeController, new BssEquipment(gameObjectService));
+        // The badge catalogue, and the one GameServices component whose reader is this module's own
+        // initializer. It is built here rather than left as a statement like AbilityService above
+        // because the badge BONUSES reach getStatValue through a per-player StatProvider, and the
+        // platform's only per-player hook is SimulatorPlayerInitializer.initializeData - which is
+        // constructed with GameServices. So a reader exists and the record is how it is reached.
+        //
+        // BssBadgeService's constructor is where configs/badge.yml's structural invariants are
+        // checked: the two per-rank lists are indexed off by one against each other and a wrong
+        // size binds, validates, and grants a NEIGHBOURING rank's bonus forever. A boot failure
+        // naming the badge is the difference between a config defect and a balance bug.
+        BssBadgeService badgeService = new BssBadgeService(configModule.getBadgeConfig());
+
+        this.gameServices = new GameServices(beeController, new BssEquipment(gameObjectService),
+                badgeService);
     }
 
     @Override
