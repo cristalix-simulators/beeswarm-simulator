@@ -46,54 +46,66 @@ static String getPathSize(File path) {
     return "${format.format(mb)} MB"
 }
 
-ext.sshHosts = [
-        dev: [
-                host: getValue("SSH_HOST"),
-                user: getValue("SSH_USER"),
-                passphrase: getValue("SSH_PASSPHRASE"),
-                identity: file(getValue("SSH_IDENTITY")),
-                dest: getValue("SSH_DEST") + "/dev"
-        ],
-        test: [
-                host: getValue("SSH_HOST"),
-                user: getValue("SSH_USER"),
-                passphrase: getValue("SSH_PASSPHRASE"),
-                identity: file(getValue("SSH_IDENTITY")),
-                dest: getValue("SSH_DEST") + "/test"
-        ],
-        prod: [
-                host: getValue("SSH_HOST"),
-                user: getValue("SSH_USER"),
-                passphrase: getValue("SSH_PASSPHRASE"),
-                identity: file(getValue("SSH_IDENTITY")),
-                dest: getValue("SSH_DEST") + "/prod"
-        ]
-]
+// Names only. The VALUES are resolved lazily inside resolveSshHost(), because this file is
+// applied from allprojects { apply { from(...) } }, so anything evaluated at the top level runs
+// at CONFIGURATION time on EVERY Gradle invocation — a plain `./gradlew build` included. That is
+// why these are single-element alias lists in gradle.properties: getValue's
+// `if (value == null && keys.length == 1) value = keys[0]` fallback is what lets an ordinary build
+// configure without SSH credentials in the environment. Widening any alias to a second entry
+// removes that fallback and breaks configuration for everyone, not just uploads — a regression
+// that shipped once as b8eb9c63 and was reverted in 35afa35a.
+ext.sshEnvironmentNames = ["dev", "test", "prod"]
 
-ssh {
-    remotes {
-        sshHosts.each { name, cfg ->
-            delegate."$name" {
-                host = cfg.host
-                user = cfg.user
-                passphrase = cfg.passphrase
-                identity = cfg.identity
-            }
-        }
-    }
+ext.resolveSshHost = { environment ->
+    [
+            host: getValue("SSH_HOST"),
+            user: getValue("SSH_USER"),
+            passphrase: getValue("SSH_PASSPHRASE"),
+            identity: file(getValue("SSH_IDENTITY")),
+            dest: getValue("SSH_DEST") + "/" + environment
+    ]
 }
 
-sshHosts.each { name, cfg ->
+// No static remotes: the values are not known until an upload task runs. Each task configures
+// the connection itself, inside doLast, so a missing credential fails the UPLOAD and not the
+// build.
+
+sshEnvironmentNames.each { name ->
     tasks.register("uploadTo${name.capitalize()}") {
         group = "deployment"
         dependsOn("build")
+        // Only a project that declares ext.sourcePath/ext.outputPath has a deployable artifact.
+        // The task is still registered everywhere so `./gradlew tasks --group deployment` lists a
+        // stable set, but on any other project it fails with a message rather than with
+        // "Cannot get property 'sourcePath' ... as it does not exist", which is what it used to do.
+        onlyIf {
+            def hasArtifact = project.ext.has("sourcePath") && project.ext.has("outputPath")
+            if (!hasArtifact) {
+                logger.lifecycle("Skipping :${project.name}:uploadTo${name.capitalize()} — " +
+                        "it declares no ext.sourcePath/ext.outputPath, so it has nothing to deploy.")
+            }
+            hasArtifact
+        }
         doLast {
+            // Resolved HERE, not at configuration time. A missing SSH credential now fails this
+            // upload and nothing else, which is what the previous eager form could not do.
+            def cfg = project.ext.resolveSshHost(name)
             def from = project.layout.buildDirectory.file("libs/${project.ext.sourcePath}").get().asFile
             def into = "${cfg.dest}/${project.ext.outputPath}"
             logger.lifecycle("Uploading from '${from}' to '${into}'. Size: ${getFileSize(from)}")
 
             ssh.run {
-                session(ssh.remotes[name]) {
+                // The ssh plugin wants a named remote rather than an ad-hoc session, so register
+                // one per execution. Done inside doLast because that is when cfg is known.
+                // create() RETURNS the Remote; looking it up by name afterwards yields null and
+                // Groovy cannot resolve session(null, closure) against the four overloads.
+                def remote = remotes.create(name) {
+                    host = cfg.host
+                    user = cfg.user
+                    passphrase = cfg.passphrase
+                    identity = cfg.identity
+                }
+                session(remote) {
                     put from: from, into: into
                 }
             }
@@ -104,6 +116,7 @@ sshHosts.each { name, cfg ->
         tasks.register("uploadDockerFilesTo${name.capitalize()}") {
             group = "deployment"
             doLast {
+                def cfg = project.ext.resolveSshHost(name)
                 def dockerAssets = [
                         rootProject.file("docker-compose.yml"),
                         rootProject.file("docker-compose.dev.yml"),
@@ -118,7 +131,13 @@ sshHosts.each { name, cfg ->
                 }
 
                 ssh.run {
-                    session(ssh.remotes[name]) {
+                    def remote = remotes.create(name) {
+                        host = cfg.host
+                        user = cfg.user
+                        passphrase = cfg.passphrase
+                        identity = cfg.identity
+                    }
+                    session(remote) {
                         dockerAssets.each { asset ->
                             put from: asset, into: cfg.dest
                         }

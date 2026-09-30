@@ -38,7 +38,10 @@ build:
   extends: .gradle-cache
   script:
     - chmod +x ./gradlew
-    - ./gradlew :plugin:shadowJar :mod:bundle --no-daemon --parallel
+    # :mod:stripBundleDebugInfo is the task that rewrites the bundle jar in place. Omitting it
+    # ships an unstripped mod from CI while every local build ships a stripped one — an
+    # obfuscation asymmetry that only shows up on a test server.
+    - ./gradlew :plugin:shadowJar :mod:bundle :mod:stripBundleDebugInfo --no-daemon --parallel
   # The push jobs only assemble a runtime image, so the deployable jars travel as
   # artifacts. The *-thin.jar is an intermediate consumed by the shadow jar, and
   # mod also emits a *-raw-*.jar input for the bundler; neither is deployable.
