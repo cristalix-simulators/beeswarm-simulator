@@ -10,9 +10,12 @@ import dev.matswuuu.simulator.beeswarm.bee.handler.ServerBeeGatherHandler;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.hive.PollenConversionService;
+import dev.matswuuu.simulator.beeswarm.item.ArmorItemFactory;
+import dev.matswuuu.simulator.beeswarm.item.BssArmor;
 import dev.matswuuu.simulator.beeswarm.item.BssEquipment;
 import dev.matswuuu.simulator.beeswarm.item.BssTool;
 import dev.matswuuu.simulator.beeswarm.item.ToolItemFactory;
+import dev.matswuuu.simulator.beeswarm.item.persistent.BssArmorDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
@@ -88,7 +91,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * {@code preInit()}, which has already run. That is the whole reason this wiring is in
      * {@code registerBeans()} rather than in the constructor.
      *
-     * <h2>The four item registrations below are ordered, and every one of them is silent when wrong</h2>
+     * <h2>The eight item registrations below are ordered, and every one of them is silent when wrong</h2>
      *
      * <p>{@code GameObject.REGISTRY} → {@code GameObjectDocument.REGISTRY} →
      * {@code gameObjectService.registerConfig} → {@code gameObjectService.registerFactory}, in that
@@ -108,12 +111,16 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      *       accident if the order is wrong.</li>
      * </ul>
      *
-     * <p>The <em>order</em> is not observable from a unit test — the four write to independent
-     * structures, and no ordering of them changes an outcome, which is itself why the order is a
-     * review-time invariant rather than a runtime one. {@code BssItemWiringTest} therefore pins
-     * presence and order from this file's source, which is the only thing that can see a
-     * composition root needing a live server, and pins each registration's <em>effect</em> by
-     * removing it and asserting the specific failure it causes.
+     * <p><b>The tool's four registrations are followed by the armour's four, in the same order,
+     * and the two groups are not interleaved.</b> The order is not observable from a unit test —
+     * the eight write to independent structures, and no ordering of them changes an outcome,
+     * which is itself why the order is a review-time invariant rather than a runtime one.
+     * {@code BssItemWiringTest} and {@code BssArmorWiringTest} therefore pin presence and order
+     * from this file's source, which is the only thing that can see a composition root needing a
+     * live server, and pin each registration's <em>effect</em> by removing it and asserting the
+     * specific failure it causes. Interleaving the two families would still work; grouping them
+     * is what makes "the armour is registered in the same four steps, next to the tool's" a
+     * thing a reader can check with their eyes.
      */
     @Override
     protected void registerBeans() {
@@ -140,6 +147,11 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         GameObjectDocument.REGISTRY.registerSubtype(BssTool.TYPE, BssItemDocument.class);
         gameObjectService.registerConfig(configModule.getItemConfig());
         gameObjectService.registerFactory(new ToolItemFactory(statService));
+
+        GameObject.REGISTRY.registerSubtype(BssArmor.TYPE, BssArmor.class);
+        GameObjectDocument.REGISTRY.registerSubtype(BssArmor.TYPE, BssArmorDocument.class);
+        gameObjectService.registerConfig(configModule.getArmorConfig());
+        gameObjectService.registerFactory(new ArmorItemFactory(statService));
 
         this.gameServices = new GameServices(beeController, new BssEquipment(gameObjectService));
     }

@@ -3,7 +3,9 @@ package dev.matswuuu.simulator.beeswarm;
 import dev.matswuuu.simulator.SimulatorPlugin;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
 import dev.matswuuu.simulator.beeswarm.event.PlaceholderEventProperties;
+import dev.matswuuu.simulator.beeswarm.item.BssArmor;
 import dev.matswuuu.simulator.beeswarm.item.BssTool;
+import dev.matswuuu.simulator.beeswarm.item.persistent.BssArmorDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument;
 import dev.matswuuu.simulator.beeswarm.stat.StatRegistry;
 import dev.matswuuu.simulator.database.MongoModule;
@@ -33,16 +35,20 @@ public class BeeSwarmSimulatorPlugin extends SimulatorPlugin {
         // GameObjectDocument is the other half of the same problem, one wave later.
         // PlayerInventoryDocument holds Map<String, List<GameObjectDocument<?>>>, and
         // GameObjectDocument carries @JsonTypeInfo(property = "type") itself, so reading a
-        // player's inventory back out of Mongo needs a NamedType for BssItemDocument or every
-        // stored tool fails with InvalidTypeIdException: "Could not resolve type id 'tool'".
+        // player's inventory back out of Mongo needs a NamedType for every document class a stored
+        // item can be, or every stored tool and mask fails with InvalidTypeIdException: "Could not
+        // resolve type id 'tool'".
         // GameObjectDocument.REGISTRY - the manual map GameObjectDocument.from() reads - is a
         // *different* registry and is populated in BeeSwarmSimulatorModule.registerBeans(); it
         // covers the write direction, this covers the read direction, and neither implies the
-        // other. The type string must be BssTool.TYPE so both agree on what "tool" means.
+        // other. The type string must be BssTool.TYPE / BssArmor.TYPE so both agree on what
+        // "tool" and "armor" mean, and there is one NamedType per document class because the
+        // documents are siblings rather than subtypes - see BssArmorDocument.
         var mapperModule = registerModule(new ObjectMapperModule())
                 .configure(builder -> builder.registerSubtypes(
                         new NamedType(PlaceholderEventProperties.class, PlaceholderEventProperties.TYPE),
-                        new NamedType(BssItemDocument.class, BssTool.TYPE)
+                        new NamedType(BssItemDocument.class, BssTool.TYPE),
+                        new NamedType(BssArmorDocument.class, BssArmor.TYPE)
                 ));
         var objectMapper = mapperModule.buildMapper();
 

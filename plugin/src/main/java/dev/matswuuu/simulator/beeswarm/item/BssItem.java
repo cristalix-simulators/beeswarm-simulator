@@ -13,8 +13,8 @@ import java.util.List;
 
 /**
  * The base of every Beeswarm item, and the platform's {@link GameObject} + {@link HasStats} pair
- * put together. {@link BssTool} is the only subtype this slice ships; the monolith's armour,
- * sprinkler and amulet families become siblings of it.
+ * put together. {@link BssTool} and {@link BssArmor} are the two subtypes this project ships; the
+ * monolith's sprinkler and amulet families become siblings of them.
  *
  * <p>There is no ported item registry here, and that is a decision rather than an omission. The
  * monolith had {@code ItemService} (99 LOC) + {@code ItemConfiguration} (81) + {@code ItemMixin}
@@ -24,21 +24,29 @@ import java.util.List;
  * {@code GameObjectDocument}, which are already built, already hot-reloading and already
  * validated. Porting the registry would have given Beeswarm two of each.
  *
+ * <p><b>No {@code slot} field, but an abstract {@link #getSlot()}.</b> The slot is on the subtypes
+ * and the accessor is on the base, because the two disagree about <em>how</em>: {@link BssTool}'s
+ * is a {@code final} constant because a tool <em>is</em> the tool slot, while {@link BssArmor}'s
+ * is a mutable definition field because the monolith's {@code ArmorItem} was one class for all 34
+ * pieces across four slots. A field here could satisfy neither without becoming non-final, which
+ * would have silently given {@code BssTool} a setter the compiler currently refuses to generate.
+ *
  * <h2>What is deliberately absent</h2>
  *
  * <ul>
  *   <li><b>{@code TYPE}.</b> {@code BoosterItem} and {@code StatBoosterItem} each carry one
- *       because the platform's {@code getSection} switches on them. {@code BssTool.TYPE} is the
- *       only type string in this family and it is what
+ *       because the platform's {@code getSection} switches on them. {@code BssTool.TYPE} and
+ *       {@code BssArmor.TYPE} are the only type strings in this family and they are what
  *       {@code SimulatorPlayerInventory.getSection} falls through to {@code OTHER} on, so an
  *       abstract base with no instances must not claim one.</li>
  *   <li><b>{@code amount} / {@link dev.matswuuu.simulator.game.CountableItem}.</b> A tool is a
  *       singleton per name, not a stack. The monolith's {@code ItemModifier} hardcoded
- *       {@code getAmount() = 1} for the same reason.</li>
+ *       {@code getAmount() = 1} for the same reason. {@code Amulet} is the one monolith item that
+ *       does need a stack count, and it is a later slice.</li>
  *   <li><b>{@link dev.matswuuu.simulator.game.IdentifiableGameObject}.</b> Two players holding
  *       the {@code scooper} hold the same tool; a per-instance UUID would be an identity nothing
- *       needs. {@code Amulet} is the one monolith item that does need one, and it is a later
- *       slice.</li>
+ *       needs. So is a mask. {@code Amulet} is the one monolith item that does need one, and it is
+ *       a later slice.</li>
  * </ul>
  *
  * <p><b>{@link #getStats()} is the live list, not a copy.</b> That is the same contract
@@ -97,5 +105,26 @@ public abstract class BssItem implements GameObject, HasStats {
     public List<String> getExtraDescription() {
         return getDisplayStats();
     }
+
+    /**
+     * The one slot this item can be equipped in — never null for a tool, and non-null for armour
+     * from the moment a factory or a document has written it.
+     *
+     * <p><b>Declared here as an abstract accessor with no field behind it.</b> There is no
+     * {@code slot} field on this class, because there is no such thing as a base item that is not
+     * equippable: {@code BssTool} needs a {@code final} constant so {@code @Data} generates no
+     * setter, and {@code BssArmor} needs a mutable field its definition writes. A field here could
+     * satisfy neither without becoming non-final, which would have silently handed
+     * {@code BssTool} a setter the compiler currently refuses to generate. An abstract method
+     * satisfies both, and it makes "every value of the equipment map knows its slot" a
+     * compile-time contract: {@code Map<EquipmentSlot, String>} is keyed by the enum and holds
+     * items resolved out of the inventory, so every consumer would otherwise have to instanceof.
+     *
+     * <p>Nullable only for a {@link BssArmor} restored from a document written before its
+     * {@code slot} field existed, which {@link BssEquipment#equip} refuses rather than writing
+     * through — an {@code EnumMap.put(null, …)} answers {@code null} on the next read, which is an
+     * equipped-looking slot that grants nothing.
+     */
+    public abstract EquipmentSlot getSlot();
 
 }

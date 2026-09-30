@@ -23,6 +23,7 @@ import java.util.UUID;
 import java.util.logging.Logger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -204,7 +205,9 @@ class BssEquipmentTest {
         equipment.equip(player, "scooper");
         assertEquals(800.0, player.getStatValue(BeeStatNames.TOOL_SPEED).toDouble(), EPSILON);
 
-        Optional<BssTool> removed = equipment.unequip(player, EquipmentSlot.TOOL);
+        // Optional<BssItem>, since the armour slice: the slot can hold a tool or a piece of
+        // armour and the method reports whichever it found.
+        Optional<BssItem> removed = equipment.unequip(player, EquipmentSlot.TOOL);
 
         assertTrue(removed.isPresent());
         assertEquals("scooper", removed.get().getName());
@@ -407,12 +410,39 @@ class BssEquipmentTest {
     }
 
     @Test
-    void theSlotIsTheItemsOwnAndThereIsOnlyOne() {
-        // A tool's slot is a property of the type, so the map cannot disagree with the item in it.
-        // When the armour and sprinkler families land, this is the assertion that stops a
-        // sprinkler from being equipped into the tool slot.
-        assertEquals(List.of(EquipmentSlot.TOOL), List.of(EquipmentSlot.values()));
-        assertEquals(EquipmentSlot.TOOL, new BssTool().getSlot());
+    void theSlotIsTheItemsOwnAndOnlyItsOwn() {
+        // A slot is the item's own, so the map cannot disagree with the item in it - and after the
+        // armour slice that is a statement about five constants rather than one, which is the
+        // assertion slice 1 left for whoever ported a second family. It was written when
+        // EquipmentSlot had exactly one constant; it is now stronger, because "each slot belongs to
+        // exactly one type" cannot be checked while there is only one type.
+        assertEquals(EquipmentSlot.TOOL, new BssTool().getSlot(),
+                "a tool's slot is a property of the type, and the only one it can have");
+        assertFalse(EquipmentSlot.TOOL.isArmor(),
+                "and the tool slot is not an armour slot, so BssArmorConfig rejects a piece that "
+                        + "declares it - which is the half of this that a fourth constant would "
+                        + "otherwise have broken silently");
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            assertEquals(slot != EquipmentSlot.TOOL, slot.isArmor(),
+                    slot + " answers isArmor() wrong; the switch in EquipmentSlot is exhaustive on "
+                            + "purpose so a new constant cannot compile until this is decided");
+        }
+    }
+
+    @Test
+    void anArmourIsNotTheToolsSlot() {
+        // The other half of the same invariant, stated from the armour's side, because armour's
+        // slot is DATA and a data slot can name a slot it does not belong in. It cannot name a
+        // slot that does not exist (Jackson refuses an unknown constant), and it cannot name the
+        // tool slot (BssArmorConfig.getDefinitions() throws by name at registration) - and the
+        // second is asserted by BssArmorDefinitionTest, where the throwing lives.
+        BssArmor helmet = new BssArmor();
+        helmet.setName("helmet");
+        helmet.setSlot(EquipmentSlot.HAT);
+
+        assertEquals(EquipmentSlot.HAT, helmet.getSlot());
+        assertNotEquals(EquipmentSlot.TOOL, helmet.getSlot());
+        assertTrue(EquipmentSlot.HAT.isArmor());
     }
 
     /** The one sanctioned way into a Beeswarm inventory. */

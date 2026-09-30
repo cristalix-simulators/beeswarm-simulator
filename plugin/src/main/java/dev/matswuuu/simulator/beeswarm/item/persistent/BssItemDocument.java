@@ -42,9 +42,15 @@ import lombok.EqualsAndHashCode;
  * {@code BeeSwarmSimulatorModule.registerBeans()} does both, in that order, and
  * {@code BssItemWiringTest} mutates each in turn to prove it.
  *
- * <p>The name is also why the class is {@code BssItemDocument} and not
- * {@code BssToolDocument}: the armour, sprinkler and amulet slices will register their subtypes
- * against this same class.
+ * <p><b>It is the tool's document, not the family's.</b> The class name says
+ * {@code BssItemDocument} because it is the natural name for "an item's document" and because
+ * {@code GameObjectDocument} is generic in the item type — but {@code GameObjectDocument<T>} is
+ * typed, and a hat is not a {@code BssTool}, so armour needed its own
+ * {@link BssArmorDocument} rather than a second subtype of this one. Two classes for two item
+ * types, each registered under its own type string, each with its own
+ * {@code NamedType} on the plugin's {@code ObjectMapper}. That is the platform's shape too:
+ * {@code AuraDocument}, {@code PetDocument} and {@code StatBoosterItemDocument} are three
+ * classes, not one with three subclasses.
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

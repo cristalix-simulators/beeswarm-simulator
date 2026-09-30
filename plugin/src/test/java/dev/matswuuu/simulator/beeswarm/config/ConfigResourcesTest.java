@@ -202,7 +202,19 @@ public class ConfigResourcesTest {
             // (Stat.canMerge returns false for a different class, so the buff would be dropped with
             // no exception and no log). A prefix is only covered by being listed here, so leaving
             // this out would have made item.yml the one stat-granting file nothing checks.
-            "simulator.beeswarm.item.shopItem.tool"
+            "simulator.beeswarm.item.shopItem.tool",
+            // Task 18, the armour. The same trap in THIRTEEN more stat names, because the monolith
+            // declared 29 of its 48 stats `percentage` and the platform's catalogue describes
+            // POLLEN, GOO, BEE_ATTACK and every *_POLLEN as flat amounts: 58 of the 154 armour
+            // buffs would have bound, validated and granted nothing. `DEFENSE` is the awkward one -
+            // the monolith called it `progressive`, which does not bind from YAML at all, so it
+            // could not have been carried over under any type and had to become the `percent` that
+            // simulator.stat declares.
+            //
+            // Listing the prefix is the only thing that covers it: armor.yml is a game prefix, the
+            // test walks no file it was not told about, and the failure is invisible to both the
+            // compiler and a green suite.
+            "simulator.beeswarm.item.shopItem.armor"
     );
 
     /**
@@ -482,17 +494,19 @@ public class ConfigResourcesTest {
      *
      * <p>The two additions are the {@link NamedType}s the plugin registers on its own mapper from
      * {@code BeeSwarmSimulatorPlugin.init()}: {@link PlaceholderEventProperties}, which
-     * {@code EventProperties}' empty {@code @JsonSubTypes} makes the platform's job, and
-     * {@link dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument}, which
+     * {@code EventProperties}' empty {@code @JsonSubTypes} makes the platform's job, and the two
+     * item documents — {@link dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument} and
+     * {@link dev.matswuuu.simulator.beeswarm.item.persistent.BssArmorDocument} — which
      * {@code GameObjectDocument}'s own {@code @JsonTypeInfo(property = "type")} needs in order to
-     * read a stored tool back. A game-specific subtype has to be mirrored here too: the mirror is
-     * the only mapper this test binds through, so leaving one out would have {@code KNOWN_GAP} keep
-     * a prefix for a reason that has nothing to do with the shipped YAML.
+     * read a stored tool or mask back. A game-specific subtype has to be mirrored here too: the
+     * mirror is the only mapper this test binds through, so leaving one out would have
+     * {@code KNOWN_GAP} keep a prefix for a reason that has nothing to do with the shipped YAML.
      *
-     * <p>Public because {@code BssItemDefinitionTest} and {@code BssItemWiringTest} bind the real
-     * {@code item.yml} and round-trip a real player document through it. Sharing the one mapper
-     * rather than copying it is the point: a second copy could drift from the gate's and a config
-     * could pass here and fail on the server.
+     * <p>Public because {@code BssItemDefinitionTest}, {@code BssArmorDefinitionTest} and
+     * {@code BssItemWiringTest} bind the real {@code item.yml} and {@code armor.yml} and
+     * round-trip a real player document through it. Sharing the one mapper rather than copying it
+     * is the point: a second copy could drift from the gate's and a config could pass here and
+     * fail on the server.
      */
     public static JsonMapper platformConfigMapper() {
         SimpleModule module = new SimpleModule();
@@ -531,6 +545,9 @@ public class ConfigResourcesTest {
                 .registerSubtypes(new NamedType(
                         dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument.class,
                         dev.matswuuu.simulator.beeswarm.item.BssTool.TYPE))
+                .registerSubtypes(new NamedType(
+                        dev.matswuuu.simulator.beeswarm.item.persistent.BssArmorDocument.class,
+                        dev.matswuuu.simulator.beeswarm.item.BssArmor.TYPE))
                 .build();
     }
 

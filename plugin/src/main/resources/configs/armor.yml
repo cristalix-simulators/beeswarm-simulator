@@ -1,0 +1,701 @@
+# All 34 pieces of armour, from the monolith's four files under
+# beeswarm/item/equipable/armor/ at e08774ee: hat.yml (9), bag.yml (13), belt.yml (6) and
+# boots.yml (6). Every name, every slot and all 154 buff values are the monolith's,
+# verbatim; nothing was added, dropped or rounded. Re-keyed in four ways, all of them
+# below and in configs/README.md.
+#
+#   THE MONOLITH PUT ALL FOUR FILES ON ONE KEY, AND THAT IS A BUG, NOT A SCHEME.
+#
+#     hat.yml, bag.yml, belt.yml and boots.yml each declare
+#         item.shopItem.armor.bag.list
+#     Four files, one path. The merged tree keeps whichever bound last, so three of the
+#     four armour families were unreachable in the monolith - a belt could not be obtained
+#     from belt.yml at all. The migration tool inherited the collision faithfully, because
+#     it reads key paths rather than file names, and slice 1 flagged it for this slice.
+#     Resolved below by `slot`, not by four prefixes: see "WHY ONE PREFIX" further down.
+#
+#   item.shopItem.armor.bag.list -> simulator.beeswarm.item.shopItem.armor.armors
+#     The prefix is the one the migration tool had already reserved for the family
+#     (simulator.beeswarm.item.shopItem.armor), minus the `bag` that was never this
+#     family's name. The `.armors` leaf is `ToolDefinition`'s `.tools`: the platform binds
+#     a bean at a prefix, and a field called `list` would be a name that says nothing.
+#   `type: armor` per entry     -> dropped
+#     Every entry said it and the prefix already says it. ArmorDefinition is concrete, so
+#     there is no type discriminator to resolve - the same answer the tool slice gave.
+#   `part: HAT`                 -> `slot: HAT`
+#     Renamed because `part` on a BssItem is ambiguous - a tool has a part too, and the
+#     tool's is the constant EquipmentSlot.TOOL - and `slot` is what EquipmentSlot and
+#     BeeSwarmPlayerInventory already call it. Same values, verbatim.
+#   buffs: {NAME: {...}}       -> stats: [{...}]
+#     A list, for the reason ToolDefinition gives: the map key duplicated the stat's own
+#     `name` in all 154 of them. Stat.canMerge compares Stat.name, so one copy suffices.
+#
+# WHY ONE PREFIX AND A `slot` FIELD, RATHER THAN FOUR PREFIXES.
+#
+# The tool's slot is a constant because a tool IS the tool slot: BssTool's type has
+# exactly one value, so the value is a property of the type and not data. Armour is the
+# opposite shape. The monolith's ArmorItem was a bare EquipableItem - 30-odd entries
+# across four slots, discriminated by nothing but this `part` - so "which slot" is a
+# property of the ENTRY. Making it a constant here would need four types (BssHat, BssBag,
+# BssBelt, BssBoots) for a three-field difference, and four types means four
+# GameObject.REGISTRY strings that the config cannot choose between: the prefix says
+# `armor`, so there is nothing to resolve them from, and the inventory section would get
+# four strings for one family. That is a strictly worse version of the tool's trick.
+#
+# Four prefixes would move the slot out of the data and into the file layout, which no
+# Java code can see: ...armor.hat/.bag/.belt/.boots is four ConfigSuppliers (the platform
+# binds one class per prefix) plus an aggregating GameObjectConfig to join them, because
+# GameObjectService.registerConfig takes a single ConfigSupplier. What four prefixes would
+# buy is that `slot` cannot be WRONG - and one typed field already gets that, better:
+#
+#   `slot` binds straight to the EquipmentSlot constant, so `slot: HEAD`, `slot: hat` or
+#   `slot: TOOL` on a hat is a BINDING FAILURE at reload(), i.e. a boot failure, not a
+#   value that quietly equips a mask in the tool slot. A per-entry String would be the
+#   weak version of this; an enum is not. BssArmorConfig.getDefinitions() then rejects a
+#   TOOL slot by name, so even a legal-looking constant is caught.
+#
+# THE BUFF TYPES, AND WHY FOURTEEN OF TWENTY-FIVE ARE `flat` WHERE THE MONOLITH SAID
+# `percentage`. THIS IS THE SAME TRAP slice 1 FOUND IN item.yml, IN THIRTEEN MORE NAMES.
+#
+#   Stat.canMerge compares getClass() and returns false for a mismatch, so a PercentStat
+#   granted for a stat simulator.stat declares flat is SILENTLY DROPPED - no exception, no
+#   log, no warning, just a buff that does nothing, forever. The file would have bound,
+#   validated, and granted nothing.
+#
+# The authority is simulator.stat, never the monolith's own `type:` - the monolith
+# declared 29 of its 48 stats `percentage` and 11 `progressive`, including POLLEN, GOO and
+# every *_POLLEN, and
+# the platform's catalogue describes those as amounts ("how much one swing gives"). The
+# rule applied to every one of the 154 buffs is: take the type simulator.stat declares for
+# that name.
+#
+#   14 renamed AND retyped, percentage/countable -> flat:
+#     POLLEN, BEE_POLLEN, GOO, CAPACITY, BEE_ATTACK, WHITE_POLLEN, RED_POLLEN,
+#     BLUE_POLLEN, BOMB_POLLEN, FLAME_POLLEN, BUBBLE_POLLEN, WHITE_FIELD_CAPACITY,
+#     RED_FIELD_CAPACITY, BLUE_FIELD_CAPACITY
+#   1 retyped with no counterpart at all, progressive -> percent:
+#     DEFENSE - see DEFENSE IS THE ONE NUMBER THAT CHANGED MEANING, below.
+#   10 pure renames, percentage -> percent, matching what simulator.stat declares:
+#     BEE_ABILITY_RATE, CAPACITY_MULTIPLIER, CONVERT_RATE, GOO_CONVERSION, LOOT_LUCK,
+#     INSTANT_CONVERSION, INSTANT_RED_CONVERSION, INSTANT_BLUE_CONVERSION,
+#     INSTANT_FLAME_CONVERSION, INSTANT_BUBBLE_CONVERSION
+#
+# The VALUES are the monolith's and they still mean the same number. The monolith composed
+# a buff by summation too: StatUtil.merge calls playerStat.sum(stat.multipliedValue() * m),
+# Stat.sum is `value += value`, and every armour buff's `multiplier` is the default 1 - so
+# a `percentage` buff landed on `base + value`, and so does SimulatorPlayer.getStatValue
+# (`result += providerStat.getValue()`). CAPACITY is the clearest case: a `countable` 200
+# on a base of 0 is 200 here and 200 there. GOO is the one worth double-checking, because
+# its base is not zero: `percentage` 0.75 on a base of 1.4 is 2.15 in the monolith and
+# 2.15 here. The two are the same operation on the same operands.
+#
+# THE ONE VISIBLE CONSEQUENCE OF `percentage` -> `flat`: SMALL AMOUNTS RENDER AS A GREY ZERO.
+#
+#   Stat.getColor and Stat.getPrefix both Math.floor the value first, and FlatStat
+#   .getDisplayValue floors again, so a flat amount of 0.05 - the helmet's POLLEN, and the
+#   smallest buff in this file - shows as "§aПыльца §70": no +, no fraction, grey. A PercentStat
+#   would have shown "+5%" and granted NOTHING, because Stat.canMerge compares getClass() and
+#   POLLEN is declared flat. So this is a stat-screen resolution problem, not a balance one, and
+#   it belongs to the text/UI pass rather than to this file. It is called out because the tools'
+#   *_POLLEN buffs are 0.35-1.25 and clear the floor, so a reader comparing the two files would
+#   otherwise think something had been dropped. 57 of the 154 buffs are below 1.0.
+#
+# DEFENSE IS THE ONE NUMBER THAT CHANGED MEANING, AND IT IS DOCUMENTED RATHER THAN FIXED.
+#
+# The monolith declared DEFENSE `progressive`, and its ProgressiveStat.sum is a
+# diminishing-returns curve: value = 1 * (sum / (1 + 1.3 * sum)). Its own buffs.yml fed
+# 0.05..0.45 into that curve, so a full hat (0.15) plus full boots (0.05) reached
+# 0.20 / (1 + 1.3*0.20) = 0.1587, not 0.20. This platform has no curve in
+# getStatValue - it adds - so 0.20 here is 0.20, and the sum saturates at nothing: the
+# 0.9 maxValue in stat-monolith.yml is the only cap left.
+#
+# `progressive` is not an option in this file either: StatDefinitionMixin hardcodes
+# @JsonSubTypes with only flat and percent, so a `progressive` buff does not bind from YAML
+# at all, and ProgressiveStat is documented as unreachable from configuration until the
+# platform can resolve the type. So DEFENSE is `percent` here because that is what
+# simulator.stat declares, and the flat-sum reading is a deliberate, visible divergence
+# from the monolith's curve. It is a balance call for whoever tunes defence, not a config
+# edit to make here: the alternative is a buff that binds and grants nothing.
+#
+# EVERY BUFF IS A CONSTANT, SO NONE OF THEM IS A StatRangeSet. A StatRangeSet is a roll -
+# random() shuffles its ranges and takes count.random() of them - which is what the
+# monolith's StatItemModifierDefinition needed for a modifier granting a random subset. A
+# gummy-mask's BUBBLE_POLLEN is 0.25 on every server, every player, every swing; expressing
+# that as a range would turn a balance constant into a dice roll. StatRangeSet belongs to
+# the modifier slice (beeswarm/item/modifier/stat-modifier.yml), not to this one.
+#
+# ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes covers this prefix, so a
+# future edit that reintroduces a mismatched type fails the build rather than shipping a
+# dead buff. Three armour-only stat names - BEE_ABILITY_RATE, DEFENSE and LOOT_LUCK - are
+# additionally in BeeStatNames.allRequired(), so deleting them from stat.yml or
+# stat-monolith.yml fails the boot rather than the first hat a player wears.
+simulator:
+  beeswarm:
+    item:
+      shopItem:
+        armor:
+          armors:
+            - name: helmet
+              slot: HAT
+              stats:
+                - name: POLLEN
+                  type: flat
+                  value: 0.05
+                - name: DEFENSE
+                  type: percent
+                  value: 0.15
+            - name: ocelot-hat
+              slot: HAT
+              stats:
+                - name: POLLEN
+                  type: flat
+                  value: 0.15
+                - name: BEE_ABILITY_RATE
+                  type: percent
+                  value: 0.05
+                - name: DEFENSE
+                  type: percent
+                  value: 0.1
+            - name: beekeepers-mask
+              slot: HAT
+              stats:
+                - name: POLLEN
+                  type: flat
+                  value: 0.2
+                - name: BEE_POLLEN
+                  type: flat
+                  value: 0.2
+                - name: BEE_ABILITY_RATE
+                  type: percent
+                  value: 0.1
+                - name: DEFENSE
+                  type: percent
+                  value: 0.25
+            - name: honey-mask
+              slot: HAT
+              stats:
+                - name: WHITE_POLLEN
+                  type: flat
+                  value: 0.75
+                - name: INSTANT_CONVERSION
+                  type: percent
+                  value: 0.05
+                - name: POLLEN
+                  type: flat
+                  value: 0.2
+                - name: BEE_POLLEN
+                  type: flat
+                  value: 0.25
+                - name: CAPACITY_MULTIPLIER
+                  type: percent
+                  value: 0.25
+                - name: BEE_ABILITY_RATE
+                  type: percent
+                  value: 0.15
+                - name: DEFENSE
+                  type: percent
+                  value: 0.2
+            - name: fire-mask
+              slot: HAT
+              stats:
+                - name: RED_POLLEN
+                  type: flat
+                  value: 1
+                - name: INSTANT_RED_CONVERSION
+                  type: percent
+                  value: 0.15
+                - name: INSTANT_FLAME_CONVERSION
+                  type: percent
+                  value: 0.5
+                - name: CAPACITY_MULTIPLIER
+                  type: percent
+                  value: 0.25
+                - name: BEE_POLLEN
+                  type: flat
+                  value: 0.15
+                - name: DEFENSE
+                  type: percent
+                  value: 0.3
+            - name: bubble-mask
+              slot: HAT
+              stats:
+                - name: BLUE_POLLEN
+                  type: flat
+                  value: 1
+                - name: INSTANT_BLUE_CONVERSION
+                  type: percent
+                  value: 0.15
+                - name: BUBBLE_POLLEN
+                  type: flat
+                  value: 0.25
+                - name: INSTANT_BUBBLE_CONVERSION
+                  type: percent
+                  value: 0.15
+                - name: CAPACITY_MULTIPLIER
+                  type: percent
+                  value: 0.25
+                - name: BEE_POLLEN
+                  type: flat
+                  value: 0.15
+                - name: DEFENSE
+                  type: percent
+                  value: 0.2
+            - name: demon-mask
+              slot: HAT
+              stats:
+                - name: RED_POLLEN
+                  type: flat
+                  value: 1.25
+                - name: INSTANT_RED_CONVERSION
+                  type: percent
+                  value: 0.25
+                - name: FLAME_POLLEN
+                  type: flat
+                  value: 0.25
+                - name: POLLEN
+                  type: flat
+                  value: 0.25
+                - name: INSTANT_FLAME_CONVERSION
+                  type: percent
+                  value: 0.5
+                - name: CAPACITY_MULTIPLIER
+                  type: percent
+                  value: 0.5
+                - name: RED_FIELD_CAPACITY
+                  type: flat
+                  value: 0.5
+                - name: BEE_ATTACK
+                  type: flat
+                  value: 0.25
+                - name: DEFENSE
+                  type: percent
+                  value: 0.4
+                - name: BEE_ABILITY_RATE
+                  type: percent
+                  value: 0.2
+            - name: diamond-mask
+              slot: HAT
+              stats:
+                - name: BLUE_POLLEN
+                  type: flat
+                  value: 1.25
+                - name: INSTANT_BLUE_CONVERSION
+                  type: percent
+                  value: 0.15
+                - name: BUBBLE_POLLEN
+                  type: flat
+                  value: 0.5
+                - name: INSTANT_BUBBLE_CONVERSION
+                  type: percent
+                  value: 0.2
+                - name: POLLEN
+                  type: flat
+                  value: 0.25
+                - name: CAPACITY_MULTIPLIER
+                  type: percent
+                  value: 1.5
+                - name: BLUE_FIELD_CAPACITY
+                  type: flat
+                  value: 0.5
+                - name: DEFENSE
+                  type: percent
+                  value: 0.3
+                - name: BEE_ABILITY_RATE
+                  type: percent
+                  value: 0.2
+            - name: gummy-mask
+              slot: HAT
+              stats:
+                - name: WHITE_POLLEN
+                  type: flat
+                  value: 1.25
+                - name: GOO
+                  type: flat
+                  value: 0.75
+                - name: GOO_CONVERSION
+                  type: percent
+                  value: 0.1
+                - name: INSTANT_CONVERSION
+                  type: percent
+                  value: 0.05
+                - name: POLLEN
+                  type: flat
+                  value: 0.25
+                - name: CAPACITY_MULTIPLIER
+                  type: percent
+                  value: 0.5
+                - name: WHITE_FIELD_CAPACITY
+                  type: flat
+                  value: 0.5
+                - name: DEFENSE
+                  type: percent
+                  value: 0.3
+                - name: BEE_ABILITY_RATE
+                  type: percent
+                  value: 0.2
+            - name: pouch
+              slot: BAG
+              stats:
+                - name: CAPACITY
+                  type: flat
+                  value: 200
+            - name: jar
+              slot: BAG
+              stats:
+                - name: CAPACITY
+                  type: flat
+                  value: 750
+            - name: backpack
+              slot: BAG
+              stats:
+                - name: CAPACITY
+                  type: flat
+                  value: 3500
+            - name: canister
+              slot: BAG
+              stats:
+                - name: CAPACITY
+                  type: flat
+                  value: 10000
+                - name: CONVERT_RATE
+                  type: percent
+                  value: 0.3
+            - name: mega-jug
+              slot: BAG
+              stats:
+                - name: CAPACITY
+                  type: flat
+                  value: 25000
+                - name: CONVERT_RATE
+                  type: percent
+                  value: 0.4
+            - name: compressor
+              slot: BAG
+              stats:
+                - name: CAPACITY
+                  type: flat
+                  value: 50000
+                - name: CONVERT_RATE
+                  type: percent
+                  value: 0.55
+            - name: elite-barrel
+              slot: BAG
+              stats:
+                - name: CAPACITY
+                  type: flat
+                  value: 125000
+                - name: CONVERT_RATE
+                  type: percent
+                  value: 0.7
+            - name: port-o-hive
+              slot: BAG
+              stats:
+                - name: CAPACITY
+                  type: flat
+                  value: 250000
+                - name: CONVERT_RATE
+                  type: percent
+                  value: 1
+                - name: INSTANT_CONVERSION
+                  type: percent
+                  value: 0.05
+            - name: porcelain-port-o-hive
+              slot: BAG
+              stats:
+                - name: CAPACITY
+                  type: flat
+                  value: 500000
+                - name: CONVERT_RATE
+                  type: percent
+                  value: 2.5
+                - name: INSTANT_CONVERSION
+                  type: percent
+                  value: 0.1
+                - name: WHITE_POLLEN
+                  type: flat
+                  value: 0.5
+                - name: RED_POLLEN
+                  type: flat
+                  value: 0.1
+                - name: BLUE_POLLEN
+                  type: flat
+                  value: 0.1
+            - name: red-port-o-hive
+              slot: BAG
+              stats:
+                - name: CAPACITY
+                  type: flat
+                  value: 375000
+                - name: CONVERT_RATE
+                  type: percent
+                  value: 1.5
+                - name: INSTANT_RED_CONVERSION
+                  type: percent
+                  value: 0.1
+                - name: RED_POLLEN
+                  type: flat
+                  value: 0.1
+            - name: blue-port-o-hive
+              slot: BAG
+              stats:
+                - name: CAPACITY
+                  type: flat
+                  value: 375000
+                - name: CONVERT_RATE
+                  type: percent
+                  value: 1.5
+                - name: INSTANT_BLUE_CONVERSION
+                  type: percent
+                  value: 0.1
+                - name: BLUE_POLLEN
+                  type: flat
+                  value: 0.1
+            - name: quantum-storage
+              slot: BAG
+              stats:
+                - name: CAPACITY
+                  type: flat
+                  value: 750000
+                - name: CONVERT_RATE
+                  type: percent
+                  value: 3
+                - name: INSTANT_CONVERSION
+                  type: percent
+                  value: 0.15
+                - name: WHITE_POLLEN
+                  type: flat
+                  value: 0.75
+                - name: RED_POLLEN
+                  type: flat
+                  value: 0.15
+                - name: BLUE_POLLEN
+                  type: flat
+                  value: 0.15
+            - name: cosmic-vault
+              slot: BAG
+              stats:
+                - name: CAPACITY
+                  type: flat
+                  value: 1000000
+                - name: CONVERT_RATE
+                  type: percent
+                  value: 4
+                - name: INSTANT_CONVERSION
+                  type: percent
+                  value: 0.2
+                - name: WHITE_POLLEN
+                  type: flat
+                  value: 1
+                - name: RED_POLLEN
+                  type: flat
+                  value: 0.2
+                - name: BLUE_POLLEN
+                  type: flat
+                  value: 0.2
+                - name: BEE_ABILITY_RATE
+                  type: percent
+                  value: 0.1
+            - name: belt-pocket
+              slot: BELT
+              stats:
+                - name: CAPACITY
+                  type: flat
+                  value: 5000
+                - name: LOOT_LUCK
+                  type: percent
+                  value: 0.25
+                - name: CONVERT_RATE
+                  type: percent
+                  value: 0.05
+            - name: belt-bag
+              slot: BELT
+              stats:
+                - name: CAPACITY
+                  type: flat
+                  value: 25000
+                - name: LOOT_LUCK
+                  type: percent
+                  value: 0.5
+                - name: CONVERT_RATE
+                  type: percent
+                  value: 0.1
+            - name: mondo-belt-bag
+              slot: BELT
+              stats:
+                - name: CAPACITY
+                  type: flat
+                  value: 100000
+                - name: LOOT_LUCK
+                  type: percent
+                  value: 0.75
+                - name: CONVERT_RATE
+                  type: percent
+                  value: 0.2
+            - name: honey-combelt
+              slot: BELT
+              stats:
+                - name: CAPACITY
+                  type: flat
+                  value: 150000
+                - name: LOOT_LUCK
+                  type: percent
+                  value: 1
+                - name: CAPACITY_MULTIPLIER
+                  type: percent
+                  value: 0.25
+                - name: CONVERT_RATE
+                  type: percent
+                  value: 0.3
+                - name: BOMB_POLLEN
+                  type: flat
+                  value: 0.1
+            - name: quantum-belt
+              slot: BELT
+              stats:
+                - name: CAPACITY
+                  type: flat
+                  value: 300000
+                - name: LOOT_LUCK
+                  type: percent
+                  value: 1.5
+                - name: CAPACITY_MULTIPLIER
+                  type: percent
+                  value: 0.5
+                - name: CONVERT_RATE
+                  type: percent
+                  value: 0.4
+                - name: BOMB_POLLEN
+                  type: flat
+                  value: 0.2
+                - name: BEE_ABILITY_RATE
+                  type: percent
+                  value: 0.1
+            - name: cosmic-belt
+              slot: BELT
+              stats:
+                - name: CAPACITY
+                  type: flat
+                  value: 500000
+                - name: LOOT_LUCK
+                  type: percent
+                  value: 2
+                - name: CAPACITY_MULTIPLIER
+                  type: percent
+                  value: 0.75
+                - name: CONVERT_RATE
+                  type: percent
+                  value: 0.5
+                - name: BOMB_POLLEN
+                  type: flat
+                  value: 0.3
+                - name: BEE_ABILITY_RATE
+                  type: percent
+                  value: 0.15
+                - name: WHITE_POLLEN
+                  type: flat
+                  value: 0.1
+                - name: RED_POLLEN
+                  type: flat
+                  value: 0.1
+                - name: BLUE_POLLEN
+                  type: flat
+                  value: 0.1
+            - name: basic-boots
+              slot: BOOTS
+              stats:
+                - name: POLLEN
+                  type: flat
+                  value: 0.01
+                - name: DEFENSE
+                  type: percent
+                  value: 0.05
+            - name: hiking-boots
+              slot: BOOTS
+              stats:
+                - name: POLLEN
+                  type: flat
+                  value: 0.03
+                - name: DEFENSE
+                  type: percent
+                  value: 0.1
+            - name: beekeepers-boots
+              slot: BOOTS
+              stats:
+                - name: POLLEN
+                  type: flat
+                  value: 0.05
+                - name: DEFENSE
+                  type: percent
+                  value: 0.2
+                - name: BEE_POLLEN
+                  type: flat
+                  value: 0.2
+            - name: gummy-boots
+              slot: BOOTS
+              stats:
+                - name: GOO
+                  type: flat
+                  value: 0.25
+                - name: POLLEN
+                  type: flat
+                  value: 0.1
+                - name: CONVERT_RATE
+                  type: percent
+                  value: 2
+                - name: BEE_ATTACK
+                  type: flat
+                  value: 0.1
+                - name: DEFENSE
+                  type: percent
+                  value: 0.3
+            - name: quantum-boots
+              slot: BOOTS
+              stats:
+                - name: GOO
+                  type: flat
+                  value: 0.5
+                - name: POLLEN
+                  type: flat
+                  value: 0.15
+                - name: CONVERT_RATE
+                  type: percent
+                  value: 3
+                - name: BEE_ATTACK
+                  type: flat
+                  value: 0.2
+                - name: DEFENSE
+                  type: percent
+                  value: 0.4
+                - name: BEE_ABILITY_RATE
+                  type: percent
+                  value: 0.1
+            - name: cosmic-boots
+              slot: BOOTS
+              stats:
+                - name: GOO
+                  type: flat
+                  value: 0.75
+                - name: POLLEN
+                  type: flat
+                  value: 0.2
+                - name: CONVERT_RATE
+                  type: percent
+                  value: 4
+                - name: BEE_ATTACK
+                  type: flat
+                  value: 0.3
+                - name: DEFENSE
+                  type: percent
+                  value: 0.45
+                - name: BEE_ABILITY_RATE
+                  type: percent
+                  value: 0.15
+                - name: WHITE_POLLEN
+                  type: flat
+                  value: 0.1
+                - name: RED_POLLEN
+                  type: flat
+                  value: 0.1
+                - name: BLUE_POLLEN
+                  type: flat
+                  value: 0.1

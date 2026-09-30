@@ -112,7 +112,7 @@ class BssItemWiringTest {
     }
 
     /** The three registrations, in the order {@code registerBeans()} makes them. */
-    private static GameObjectService wiredService() {
+    static GameObjectService wiredService() {
         GameObjectService service = new GameObjectService();
         service.registerConfig(BssTestConfigs.itemConfig());
         service.registerFactory(new ToolItemFactory(BssTestConfigs.statService()));
@@ -396,7 +396,7 @@ class BssItemWiringTest {
     // --- helpers ---
 
     /** {@code BeeSwarmSimulatorModule.registerBeans()}, read from the project's own source. */
-    private static String registerBeansBody() {
+    static String registerBeansBody() {
         String source = readSource("BeeSwarmSimulatorModule.java");
         int start = source.indexOf("protected void registerBeans()");
         assertTrue(start >= 0, "registerBeans() is gone from BeeSwarmSimulatorModule:\n" + source);
@@ -411,10 +411,17 @@ class BssItemWiringTest {
      * because {@code registerBeans()} cannot be invoked without a live server. A file that is not
      * there is a <b>failure</b>: the alternative is a skip, and a skip on the one test that can
      * see the composition root is the same vacuity the rest of this class is written against.
+     *
+     * <p>The roots are the package and the two subpackages the composition-root files live in
+     * ({@code beeswarm/}, {@code beeswarm/config/}); the config module was added for
+     * {@code BssArmorWiringTest.theConfigModuleRegistersTheArmourPrefix}, which is the only
+     * assertion in the item family that needs a file outside the root package.
      */
-    private static String readSource(String fileName) {
+    static String readSource(String fileName) {
         for (String root : List.of("src/main/java/dev/matswuuu/simulator/beeswarm/",
-                "plugin/src/main/java/dev/matswuuu/simulator/beeswarm/")) {
+                "src/main/java/dev/matswuuu/simulator/beeswarm/config/",
+                "plugin/src/main/java/dev/matswuuu/simulator/beeswarm/",
+                "plugin/src/main/java/dev/matswuuu/simulator/beeswarm/config/")) {
             Path path = Path.of(root, fileName);
             if (Files.isRegularFile(path)) {
                 try {

@@ -242,14 +242,36 @@ class ClassificationTest(unittest.TestCase):
         for record in records():
             statuses[record.status] = statuses.get(record.status, 0) + 1
         self.assertEqual(sum(statuses.values()), 136)
-        # 2 migrated + 2 partial + 2 reconciled + 8 dropped = 14 files decided now. The second
-        # migrated row is Task 17's tool.yml, the first Wave 2 file whose subsystem exists, so it
-        # moved from `deferred` to `migrated` -- which is why deferred fell by one, not two.
-        self.assertEqual(statuses["migrated"], 2)
+        # 6 migrated + 2 partial + 2 reconciled + 8 dropped = 18 files decided now. The wave-2 rows
+        # are Task 17's tool.yml (1) and Task 18's four armour files (4), and they moved together
+        # with their prefixes -- which is why deferred fell by four, not five: stats.yml was
+        # already migrated before either.
+        self.assertEqual(statuses["migrated"], 6)
         self.assertEqual(statuses["partial"], 2)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 8)
-        self.assertEqual(statuses["deferred"], 122)
+        self.assertEqual(statuses["deferred"], 118)
+
+    def test_the_four_armour_files_share_one_prefix_and_it_is_not_bag(self):
+        # The collision, pinned. All four of the monolith's armour files declared the SAME key path
+        # (`item.shopItem.armor.bag.list`), so the merged tree kept whichever bound last and three
+        # of the four families were unreachable. The migration tool was faithful to that bug; Task
+        # 18 resolved it, and the shape of the fix is that all four now point at one prefix with
+        # no `bag` segment in it. A future rule that re-adds `bag`, or that splits them onto four
+        # prefixes the platform does not register, fails here rather than in a boot log.
+        armour = [
+            record for record in records()
+            if record.source.startswith("beeswarm/item/equipable/armor/")
+        ]
+        self.assertEqual(4, len(armour))
+        for record in armour:
+            with self.subTest(source=record.source):
+                self.assertEqual("simulator.beeswarm.item.shopItem.armor", record.target)
+                self.assertNotIn("bag", record.target)
+                self.assertEqual("migrated", record.status)
+                # The monolith's own key is still recorded verbatim, collision and all: the table
+                # documents what the files said, which is how a reader spots the bug.
+                self.assertEqual("item.shopItem.armor.bag", record.monolith_key)
 
     def test_dropped_only_names_platform_superseded_prefixes(self):
         for record in records():
@@ -419,12 +441,13 @@ class StatMigrationTest(unittest.TestCase):
         # A re-derivation of BeeStatNames.allRequired(). The JVM enforces the real one
         # (ConfigResourcesTest.everyRequiredStatNameIsDeclaredInSimulatorStat); this is the
         # copy that lets --check report a missing name without starting a JVM.
-        # 19 constants + 24 composed = 43, less the one collision (BEE_POLLEN is both a constant
-        # and pollen(PollenColor.BEE)) = 42. Task 17 added the three tool stats to the constants,
-        # so this was 39 before it and the two sides have to move together.
+        # 22 constants + 24 composed = 46, less the one collision (BEE_POLLEN is both a constant
+        # and pollen(PollenColor.BEE)) = 45. Task 17 added the three tool stats and Task 18 the
+        # three armour-only ones, so this was 39 before either and the two sides have to move
+        # together.
         names = m.required_stat_names()
-        self.assertEqual(len(names), 42)
-        self.assertEqual(len(set(names)), 42, "BEE_POLLEN is both a constant and a composed name")
+        self.assertEqual(len(names), 45)
+        self.assertEqual(len(set(names)), 45, "BEE_POLLEN is both a constant and a composed name")
         for name in names:
             with self.subTest(name=name):
                 self.assertIn(name, self.merged)

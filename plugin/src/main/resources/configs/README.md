@@ -19,9 +19,9 @@ file is read and throws `NullPointerException: profile must not be blank` otherw
 
 `ConfigurationService.reload()` throws on the first registered prefix whose bound instance violates
 its class's `@NotEmpty` / `@NotBlank` / `@NotNull` / `@Min` constraints, and `BaseConfigModule.init()`
-ends in `reload()`. The platform registers 56 prefixes (27 from `ConfigModule`, 4 from
-`BaseConfigModule`, 21 from `WadaConfigModule`, 2 from `WadaAddonsConfigModule`, and two game
-prefixes of ours); 27 of them need at least one value, and an empty collection fails validation
+ends in `reload()`. The platform registers 57 prefixes (27 from `ConfigModule`, 4 from
+`BaseConfigModule`, 21 from `WadaConfigModule`, 2 from `WadaAddonsConfigModule`, and three game
+prefixes of ours); 28 of them need at least one value, and an empty collection fails validation
 just as hard as a missing one. Everything below exists so the server can boot. Each row still needs
 real content before its wave ships.
 
@@ -39,11 +39,12 @@ them; each breaks `reload()`:
 The remaining 29 platform prefixes need no entries at all: the 23 `wada.*` ones, plus
 `simulator.permission`, `simulator.whitelist`, `simulator.donate.vip`, `simulator.inventory`,
 `simulator.chat` and `simulator.visual.worldDisplay` — every field on those classes is optional or
-has a default. They are not tracked here. 4 + 21 + 29 = 54 platform prefixes, plus the two game
+has a default. They are not tracked here. 4 + 21 + 29 = 54 platform prefixes, plus the three game
 prefixes below.
 
 A stat name used under `simulator.booster`, `simulator.aura`, `simulator.pet`, `simulator.rebirth`,
-`simulator.quest` or `simulator.battlePass` must exist in `simulator.stat` **with the same `type`**:
+`simulator.quest`, `simulator.battlePass`, `simulator.beeswarm.item.shopItem.tool` or
+`simulator.beeswarm.item.shopItem.armor` must exist in `simulator.stat` **with the same `type`**:
 `Stat.canMerge` rejects a different class, so a mismatched bonus is dropped silently, and
 `PercentStatRange.supports()` requires `stat.getClass() == PercentStat.class`, so a mismatched range
 is dropped just as quietly. `ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes` enforces it.
@@ -51,6 +52,7 @@ is dropped just as quietly. `ConfigResourcesTest.statReferencesMatchTheDeclaredS
 | Prefix | File | Owning wave | Status |
 |---|---|---|---|
 | `simulator.beeswarm.field` | `field.yml` | Wave 1 (Task 9) | **partial — 4 of the monolith's 16 fields, verbatim; the other 12 are deferred with the geometry. See below.** |
+| `simulator.beeswarm.item.shopItem.armor` | `armor.yml` | Wave 2 (Task 18) | real — all 34 of the monolith's armour pieces, values verbatim; re-keyed five ways, and it resolves the four-file prefix collision the tool slice left open. See below. |
 | `simulator.beeswarm.item.shopItem.tool` | `item.yml` | Wave 2 (Task 17) | real — all 20 of the monolith's tools, values verbatim; re-keyed in four ways. See below. |
 | `simulator.stat` | `stat.yml` + `stat-monolith.yml` | Wave 1 (Task 6, Task 13) | real — all 48 of the monolith's `StatName`s, plus the 8 this platform composes. `stat.yml` is hand-written; `stat-monolith.yml` is generated. See below. |
 | `simulator.world` | `world.yml` | Wave 1 | real — the starting apiary; later worlds are Wave 1's job |
@@ -161,7 +163,7 @@ this one then, and delete this class and its entry.
 
 **Proven:** `ConfigurationService.reload()` succeeds for **all 54 prefixes it can bind**. It is no
 longer throwing on anything — `ConfigResourcesTest.everyRegisteredConfigPrefixValidates` asserts
-that the set of failing prefixes is exactly `{}`, so 52 of the 56 registered prefixes bind and 4
+that the set of failing prefixes is exactly `{}`, so 53 of the 57 registered prefixes bind and 4
 are skipped for environment reasons (`UNRESOLVABLE_ON_TEST_CLASSPATH`: `core.realm`,
 `simulator.database.mongo`, `simulator.donate`, `simulator.leaderboard`, none of which is a config
 defect). Before Task 15 that call was false for `simulator.event`, and since
@@ -170,10 +172,11 @@ config module eagerly, the throw landed **before Mongo, before Wada and before t
 root** — the plugin could not enable. `simulator.beeswarm.field` was added to the binding set by
 Task 9; `FieldConfigTest` additionally feeds the shipped `field.yml` to a real `FieldService`, so
 "it binds" and "the game can use it" are both covered. `simulator.beeswarm.item.shopItem.tool` was
-added by Task 17, the first Wave 2 prefix, and `BssItemDefinitionTest` goes further: it binds the
-shipped `item.yml` into a real `GameObjectService` and creates all 20 tools through the real
-factory, so "it binds", "the values are the monolith's" and "a created tool carries usable stats"
-are all covered.
+added by Task 17 and `simulator.beeswarm.item.shopItem.armor` by Task 18, the first two Wave 2
+prefixes, and `BssItemDefinitionTest` and `BssArmorDefinitionTest` go further: they bind the
+shipped `item.yml` and `armor.yml` into a real `GameObjectService` and create all 20 tools and all
+34 armour pieces through the real factories, so "it binds", "the values are the monolith's" and
+"a created item carries usable stats" are all covered.
 
 **Not proven:** that the server boots. No boot from this host reaches config binding at all, for two
 reasons that have nothing to do with config — the composition root's three `getPlayer*` methods
@@ -242,9 +245,147 @@ written. Four things about the shape are not the monolith's:
 **The prefix is the reserved one, not a shorter one.** `simulator.beeswarm.item` is already
 reserved for the monolith's `beeswarm.item.limit` caps, and binding a bean at the *parent* of a
 path another bean binds would have the two overwrite each other's subtree on every reload. The cost
-is a `...tool.tools` key, which is honest about what the file holds. The four `armor/*` files still
-collide on one prefix (`...armor.bag`) — that collision is untouched and belongs to whichever slice
-ports armour.
+is a `...tool.tools` key, which is honest about what the file holds. The four `armor/*` files
+collided on one prefix (`...armor.bag`) — **Task 18 resolved that, and the collision was the
+monolith's own bug rather than the tool's reservation**; see the next section.
+
+## `simulator.beeswarm.item.shopItem.armor` — all 34 pieces, and a four-file collision resolved
+
+`armor.yml` is the second Wave 2 file to ship values, and the third game prefix.
+`item/equipable/armor/` held **four** files — `hat.yml` (9 pieces), `bag.yml` (13), `belt.yml` (6)
+and `boots.yml` (6) — and all 34 shipped, with every name, slot and all **154** buff values the
+monolith's, checked mechanically against `e08774ee` before the file was written.
+
+### The collision was a monolith bug, and the tool inherited it faithfully
+
+**All four files declared the same key path.** Every one of them opens
+`item.shopItem.armor.bag.list`, not just `bag.yml`:
+
+```
+item.shopItem.armor.bag.list
+```
+
+Four files, one path. The merged tree keeps whichever bound last, so **three of the four armour
+families were unreachable in the monolith** — a belt could not be obtained from `belt.yml` at all.
+The migration tool was not wrong to map all four to `simulator.beeswarm.item.shopItem.armor.bag`;
+it reads key paths rather than file names, and faithfully carried a bug forward, which is what
+`classify()` is for. Task 18 gives the family one prefix with no `bag` segment in it and resolves
+the four into a per-entry `slot:`.
+
+### One prefix and a `slot:`, rather than four prefixes
+
+The tool's slot is a constant because a tool **is** the tool slot: `BssTool` has exactly one value,
+so the value is a property of the type and putting it in YAML would have been 20 chances to get it
+wrong. Armour is the opposite shape — the monolith's `ArmorItem` was an empty `EquipableItem`
+subclass, one class for all 34 pieces across four slots, discriminated by nothing but its `part`.
+So "which slot" is a property of the **entry**, and it is data here.
+
+That leaves two honest arrangements, and this is why not four prefixes:
+
+| arrangement | what it buys | what it costs |
+|---|---|---|
+| **one prefix + `slot:`** (chosen) | the slot sits next to the piece it describes, in one reviewable list | nothing, because `slot` is *typed* |
+| four prefixes (`...armor.hat`, `.bag`, `.belt`, `.boots`) | `slot` cannot be *wrong* | the slot moves into the file layout, which no Java code can see: four `ConfigSupplier`s (the platform binds one class per prefix) plus an aggregating `GameObjectConfig` to join them, because `GameObjectService.registerConfig` takes a single `ConfigSupplier`. And a mask is still one class, so nothing at the type level stops a hat from being filed as a boot. |
+
+The guarantee four prefixes would have bought is the one the typed field gets for free, and gets
+**better**: `slot` is an `EquipmentSlot`, so Jackson resolves `HAT` to the constant and
+`slot: HEAD` — or `slot: hat` — is a **binding failure at `reload()`**, which throws before Mongo,
+before Wada and before the composition root. The server does not start. A per-entry `String` would
+have been the weak version of this; an enum is not. The one hole typing leaves open is
+`slot: TOOL`, a legal constant on an illegal piece, and `BssArmorConfig.getDefinitions()` closes it
+by name at registration.
+
+Making the slot a constant instead would need four types — `BssHat`, `BssBag`, `BssBelt`,
+`BssBoots` — which is worse than either of the above: `GameObject.REGISTRY` is keyed by a type
+string, so four classes means four strings, and nothing in the config could choose between them
+because `ArmorDefinition` is concrete and the prefix already says `armor`.
+
+### Fourteen buffs are `flat` where the monolith said `percentage`, and one changed meaning
+
+This is slice 1's sharpest edge, in thirteen more names. `Stat.canMerge` compares `getClass()` and
+returns false for a mismatch, so a `PercentStat` granted for a stat `simulator.stat` declares
+`flat` is **silently dropped** — no exception, no log, just a buff that does nothing, forever. The
+file would have bound, validated, and granted nothing. The authority is `simulator.stat`, never the
+monolith's own `type:` — the monolith declared 29 of its 48 stats `percentage` and 11 `progressive`,
+including `POLLEN`, `GOO` and every `*_POLLEN`, all of which this platform's catalogue describes as
+amounts.
+
+| stat names | monolith | here | entries |
+|---|---|---|---|
+| `POLLEN`, `BEE_POLLEN`, `GOO`, `BEE_ATTACK`, `WHITE_POLLEN`, `RED_POLLEN`, `BLUE_POLLEN`, `BOMB_POLLEN`, `FLAME_POLLEN`, `BUBBLE_POLLEN`, `WHITE_FIELD_CAPACITY`, `RED_FIELD_CAPACITY`, `BLUE_FIELD_CAPACITY` | `percentage` | **`flat`** | 58 |
+| `CAPACITY` | `countable` | **`flat`** | 19 |
+| `DEFENSE` | `progressive` | **`percent`** | 15 |
+| `BEE_ABILITY_RATE`, `CAPACITY_MULTIPLIER`, `CONVERT_RATE`, `GOO_CONVERSION`, `LOOT_LUCK`, `INSTANT_CONVERSION`, `INSTANT_RED_CONVERSION`, `INSTANT_BLUE_CONVERSION`, `INSTANT_FLAME_CONVERSION`, `INSTANT_BUBBLE_CONVERSION` | `percentage` | `percent` | 62 |
+
+58 + 19 + 15 + 62 = 154, which is every buff in the file.
+
+`ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes` covers this prefix, and
+`BssArmorDefinitionTest` asserts the same invariant by value, so a prefix that forgets to be listed
+is still caught.
+
+**The numbers are unchanged and still mean the same number, and that is not automatic.** The
+monolith composed a buff by summation too: `StatUtil.merge` calls
+`playerStat.sum(stat.multipliedValue() * m)`, `Stat.sum` is `value += value`, and every armour
+buff's `multiplier` is the default `1` — so a `percentage` buff landed on `base + value`, and so
+does `SimulatorPlayer.getStatValue` (`result += providerStat.getValue()`). `CAPACITY` is the
+clearest case: a `countable` `200` on a base of `0` is `200` in both. `GOO` is the one worth
+double-checking, because its base is not zero — `percentage` `0.75` on a base of `1.4` is `2.15` in
+the monolith and `2.15` here. The same operation on the same operands.
+
+**`DEFENSE` is the one number that changed meaning, and it is documented rather than fixed.** The
+monolith declared it `progressive`, and its `ProgressiveStat.sum` is a diminishing-returns curve,
+`value = 1 * (sum / (1 + 1.3 * sum))`. A full hat (`0.15`) plus full boots (`0.05`) therefore
+reached `0.20 / (1 + 1.3 * 0.20)` = **0.1587**, not `0.20`. This platform has no curve in
+`getStatValue` — it adds — so `0.20` here is `0.20`, and the sum saturates at nothing;
+`stat-monolith.yml`'s `maxValue: 0.9` is the only cap left. `progressive` is not an option in this
+file either: `StatDefinitionMixin` hardcodes its `@JsonSubTypes` with only `flat` and `percent`, and
+`ProgressiveStat` is documented as unreachable from configuration until the platform can resolve
+the type. So `DEFENSE` is `percent` because that is what `simulator.stat` declares, and the flat-sum
+reading is a deliberate, visible divergence for whoever tunes defence. The alternative — a buff
+that binds and grants nothing — is strictly worse.
+
+**And there is one visible cost of the `percentage` → `flat` port, on the stat screen.**
+`Stat.getColor` and `Stat.getPrefix` both `Math.floor` the value first, and
+`FlatStat.getDisplayValue` floors again, so a flat amount of `0.05` renders as `§aПыльца §70` — a
+grey zero, no `+`, no fraction. **116 of the 154 buffs are below 1.0**, so most of this file's stat
+lines render grey. A `PercentStat` would have rendered `+5%` and granted *nothing*. It is a
+resolution problem for the text/UI pass, not a balance one, and it is called out because the
+tools' `*_POLLEN` buffs are 0.35–1.25 and clear the floor — a reader comparing the two files would
+otherwise think something had been dropped.
+
+### Every buff is a constant, so none of them is a `StatRangeSet`
+
+All 154 buffs are single scalars: a gummy-mask's `BUBBLE_POLLEN` is `0.25` on every server, every
+player, every swing. A `StatRangeSet` is a **roll** — `random()` shuffles its ranges and takes
+`count.random()` of them — which is what the monolith's `StatItemModifierDefinition` needed for a
+modifier granting a random subset, and what slice 1 rejected for the tool for the same reason.
+Expressing a balance constant as a range turns it into a dice roll. `StatRangeSet` belongs to the
+modifier slice (`beeswarm/item/modifier/stat-modifier.yml`), not to this one.
+
+### Three armour-only stat names became required
+
+`DEFENSE`, `BEE_ABILITY_RATE` and `LOOT_LUCK` were declared in `simulator.stat` before this slice
+(all three in the generated `stat-monolith.yml`, from the monolith's own 48 `StatName`s) but were
+not in `BeeStatNames.allRequired()`. Deleting one from a hand-edited file would have left a green
+build and a server throwing `Stat 'DEFENSE' is not registered` from `getStatValue` on whichever
+player first put on a mask. All three are now required, and the Python copy in
+`tools/migrate-configs/migrate_configs.py` was moved with them. The other 22 names armour grants
+were already required — 9 are among the 16 original constants (`POLLEN`, `BEE_POLLEN`, `GOO`,
+`GOO_CONVERSION`, `CONVERT_RATE`, `INSTANT_CONVERSION`, `CAPACITY`, `CAPACITY_MULTIPLIER`,
+`BEE_ATTACK`) and the other 13 are composed by
+`BeeStatNames.pollen/instantConversion/fieldCapacity`.
+
+### What is *not* here yet
+
+Armour is reachable — `BssEquipment.equip`/`unequip`, persisted through its own
+`BssArmorDocument`, and its buffs reach `getStatValue` through the **same single** `StatProvider`
+the tool uses, because `BeeSwarmPlayerInventory.getEquippedStats()` walks the slots and does not
+know or care what kind of item is in each. But **nothing in production calls it**, exactly as for
+the tool: the monolith's only callers were `ChangeEquipmentPayloadListener` on
+`bss:change-equipment` and a starter-kit listener, and both are later slices. No shop entry, no
+admin command, no starter kit, and no armour-set bonus — the monolith had none of those as config
+either. `DEFENSE` is read by nothing yet (`stat-monolith.yml` declares it, this file grants it, and
+no damage path multiplies by it), and neither is `LOOT_LUCK` or `BEE_ABILITY_RATE`.
 
 ### The twelve `*_POLLEN` buffs are `flat` here, and that is a real translation
 
@@ -298,10 +439,10 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | deferred | 2 | 16 |
 | deferred | 3 | 2 |
 | deferred | 4 | 20 |
-| deferred | later | 84 |
+| deferred | later | 80 |
 | dropped | 1 | 8 |
 | migrated | 1 | 1 |
-| migrated | 2 | 1 |
+| migrated | 2 | 5 |
 | partial | 1 | 2 |
 | reconciled | 1 | 2 |
 
@@ -346,10 +487,10 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/item/booster.yml` | `item.special.donatebooster` | `simulator.booster` | deferred | 2 | both files land on item.special |
 | `beeswarm/item/donate-booster-pack.yml` | `item.special.donateboosterpack` | `simulator.booster` | deferred | 2 | both files land on item.special |
 | `beeswarm/item/egg.yml` | `item.base.egg` | `simulator.beeswarm.item.base.egg` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/item/equipable/armor/bag.yml` | `item.shopItem.armor.bag` | `simulator.beeswarm.item.shopItem.armor.bag` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/item/equipable/armor/belt.yml` | `item.shopItem.armor.bag` | `simulator.beeswarm.item.shopItem.armor.bag` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/item/equipable/armor/boots.yml` | `item.shopItem.armor.bag` | `simulator.beeswarm.item.shopItem.armor.bag` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/item/equipable/armor/hat.yml` | `item.shopItem.armor.bag` | `simulator.beeswarm.item.shopItem.armor.bag` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
+| `beeswarm/item/equipable/armor/bag.yml` | `item.shopItem.armor.bag` | `simulator.beeswarm.item.shopItem.armor` | migrated | 2 | all 34 pieces across 4 files that ALL declared item.shopItem.armor.bag.list - a monolith key collision, since the last file merged won; part: is a per-entry slot: bound to EquipmentSlot, and 14 of the 25 granted stat names are flat where the monolith said percentage because simulator.stat declares them flat |
+| `beeswarm/item/equipable/armor/belt.yml` | `item.shopItem.armor.bag` | `simulator.beeswarm.item.shopItem.armor` | migrated | 2 | all 34 pieces across 4 files that ALL declared item.shopItem.armor.bag.list - a monolith key collision, since the last file merged won; part: is a per-entry slot: bound to EquipmentSlot, and 14 of the 25 granted stat names are flat where the monolith said percentage because simulator.stat declares them flat |
+| `beeswarm/item/equipable/armor/boots.yml` | `item.shopItem.armor.bag` | `simulator.beeswarm.item.shopItem.armor` | migrated | 2 | all 34 pieces across 4 files that ALL declared item.shopItem.armor.bag.list - a monolith key collision, since the last file merged won; part: is a per-entry slot: bound to EquipmentSlot, and 14 of the 25 granted stat names are flat where the monolith said percentage because simulator.stat declares them flat |
+| `beeswarm/item/equipable/armor/hat.yml` | `item.shopItem.armor.bag` | `simulator.beeswarm.item.shopItem.armor` | migrated | 2 | all 34 pieces across 4 files that ALL declared item.shopItem.armor.bag.list - a monolith key collision, since the last file merged won; part: is a per-entry slot: bound to EquipmentSlot, and 14 of the 25 granted stat names are flat where the monolith said percentage because simulator.stat declares them flat |
 | `beeswarm/item/equipable/sprinkler/sprinkler-structure.yml` | `game.world` | `simulator.beeswarm.world.boxes` | deferred | 4 | 17 bounding-box ids, and the boxes themselves came from the Wada registry -- this is the evidence that field geometry was never in config |
 | `beeswarm/item/equipable/sprinkler/sprinkler.yml` | `item.shopItem.sprinkler` | `simulator.beeswarm.item.shopItem.sprinkler` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/item/equipable/tool/tool.yml` | `item.shopItem.tool` | `simulator.beeswarm.item.shopItem.tool` | migrated | 2 | all 20 tools; buffs re-keyed to stats, and the 12 percentage *_POLLEN buffs are flat here because simulator.stat declares them flat |

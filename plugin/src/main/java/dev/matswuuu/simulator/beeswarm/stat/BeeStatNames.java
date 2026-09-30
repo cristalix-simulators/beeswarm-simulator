@@ -104,6 +104,39 @@ public class BeeStatNames {
     public final String PATCHES_COLLECT = "PATCHES_COLLECT";
     public final String POLLEN_COLLECT = "POLLEN_COLLECT";
 
+    /**
+     * The three stats an armour piece grants that no tool does, added for the armour slice.
+     *
+     * <p>They are ordinary monolith {@code StatName}s — they were in the file's 48 and the
+     * migration tool had already folded all 48 into {@code simulator.stat}, {@code DEFENSE} and
+     * {@code LOOT_LUCK} into the generated {@code stat-monolith.yml} and
+     * {@code BEE_ABILITY_RATE} likewise. What they were <em>not</em> was <b>required</b>, and that
+     * is what this group is for: nothing would have noticed their removal, and removing
+     * {@code DEFENSE} would have left a green build and a server that throws
+     * {@code IllegalStateException: Stat 'DEFENSE' is not registered} from {@code getStatValue} on
+     * whichever player first put on a mask. {@link StatRegistry} is the guard that turns that into
+     * a named startup failure, and it only guards what {@link #allRequired()} lists.
+     *
+     * <p>The other 22 names armour grants were already required — 9 of them are among the 16
+     * original constants ({@code POLLEN}, {@code BEE_POLLEN}, {@code GOO}, {@code GOO_CONVERSION},
+     * {@code CONVERT_RATE}, {@code INSTANT_CONVERSION}, {@code CAPACITY},
+     * {@code CAPACITY_MULTIPLIER}, {@code BEE_ATTACK}) and the other 13 are composed by
+     * {@link #pollen(PollenColor)}, {@link #instantConversion(PollenColor)} and
+     * {@link #fieldCapacity(PollenColor)}.
+     *
+     * <p><b>{@code DEFENSE} is {@code percent} and the armour buffs are {@code percent} to
+     * match.</b> The monolith declared it {@code progressive}, whose {@code ProgressiveStat.sum}
+     * is a diminishing-returns curve ({@code x / (1 + 1.3x)}); this platform has no curve in
+     * {@code getStatValue} — it adds — and {@code progressive} does not bind from YAML at all
+     * ({@code StatDefinitionMixin} hardcodes its {@code @JsonSubTypes}). The port is therefore to
+     * {@code percent}, which is what {@code simulator.stat} declares and what the buffs had to
+     * become, and it is a <b>visible divergence</b>: full hat plus full boots is 0.20 here where
+     * the monolith's curve made it 0.1587. {@code configs/armor.yml} has the long form.
+     */
+    public final String DEFENSE = "DEFENSE";
+    public final String BEE_ABILITY_RATE = "BEE_ABILITY_RATE";
+    public final String LOOT_LUCK = "LOOT_LUCK";
+
     public String pollen(PollenColor color) {
         return color.name() + "_POLLEN";
     }
@@ -136,7 +169,8 @@ public class BeeStatNames {
                 CRITICAL_CHANCE, CRITICAL_POWER,
                 SUPER_CRITICAL_CHANCE, SUPER_CRITICAL_POWER,
                 CAPACITY, CAPACITY_MULTIPLIER, MOVE_SPEED, BEE_ATTACK, BEES_AMOUNT,
-                TOOL_SPEED, PATCHES_COLLECT, POLLEN_COLLECT));
+                TOOL_SPEED, PATCHES_COLLECT, POLLEN_COLLECT,
+                DEFENSE, BEE_ABILITY_RATE, LOOT_LUCK));
         for (PollenColor color : PollenColor.values()) {
             names.add(pollen(color));
             names.add(instantConversion(color));
