@@ -2,6 +2,8 @@ package dev.matswuuu.simulator.beeswarm.bee;
 
 import dev.matswuuu.simulator.beeswarm.bee.controller.BeeEntityController;
 import dev.matswuuu.simulator.beeswarm.bee.controller.TestBees;
+import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler;
+import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeHiveHandler;
 import dev.matswuuu.simulator.beeswarm.util.BeeUtil;
 import dev.matswuuu.simulator.beeswarm.util.V3;
 import org.junit.jupiter.api.Test;
@@ -146,55 +148,55 @@ class TickCompensationTest {
     }
 
     /**
-     * <b>This test is expected to FAIL, and that failure is the finding.</b>
+     * The gather half: the travel budget inside the window is restored, so the reachable target
+     * matches the monolith's again.
      *
-     * <p>{@link #theRealMoveArithmeticIsUnchangedByTheRateChange()} passes, so the rate change
-     * looks compensated. It is not compensated where it matters. Both income sources are gated on
-     * the number of <em>arrivals</em> — {@code 720 / 7} for a hive batch, 36 for a gather — and an
-     * arrival costs one tick however far that tick travelled. The step only changes how long the
-     * journey takes, so halving the tick rate doubles the time to complete any fixed arrival count.
+     * <p>This failed in fix round 1 at {@code 18.8 blocks at 40 Hz versus 9.7 at 20 Hz}, which was
+     * the C1 finding. It passes now because {@code GATHER_WINDOW_MILLIS} went 3000 → 6000 and the
+     * travel budget went back to 3.6 s at 20 Hz — <b>not</b> because the assertion moved. The
+     * claim is unchanged: what is asserted is the shipped constant's effect, not a remembered
+     * number, so a third change to the window would fail here again.
      *
-     * <p>Concretely: the hive needs 103 landings, which is 2.575 s at 40 Hz and 5.150 s at 20 Hz
-     * (exactly double, because it is pure counting and {@code STEP} cancels out of it entirely).
-     * A gather needs 36 arrivals inside a 3 s window, which at 20 Hz is already 1.80 s of bobbing
-     * and leaves a 1.20 s travel budget against 2.10 s.
-     *
-     * <p>It is left failing deliberately. Weakening the assertion to pass would erase the only
-     * executable record that the compensation is partial, and the fix belongs in a frozen file
-     * ({@code YAW_PER_LANDING} 7 → 14, or {@code GATHER_WINDOW_MILLIS} 3000 → 6000), so it is a
-     * product decision escalated to a human rather than something this port may quietly absorb.
+     * <p>Note the shipped budget is now slightly <em>more</em> generous than the monolith's
+     * (3.60 s against 2.10 s), which is why the assertion is {@code shippedReach <= monolithReach}
+     * with a lower bound rather than equality: doubling the window over-corrects on paper. That is
+     * the accepted cost of parity by doubling rather than by a derived constant.
      */
     @Test
     void arrivalCountsDifferAcrossRates() {
         float speed = BeeUtil.getSpeed(20, false);
 
-        // A gather needs 36 arrivals inside a 3 s window. Each arrival costs one tick, so the bob
+        // A gather needs 36 arrivals inside the window. Each arrival costs one tick, so the bob
         // alone costs 36 ticks — 0.90 s at 40 Hz, 1.80 s at 20 Hz. STEP does not enter this at all.
         int bobTicks = 36;
-        double windowMillis = 3_000.0;
+        // The monolith's window, as a literal so the comparison is against what the monolith had
+        // rather than against whatever this port happens to ship. The shipped side reads the
+        // constant, so a third change to the window shows up here as a real difference.
+        double monolithWindowMillis = 3_000.0;
+        double shippedWindowMillis = BeeGatherHandler.GATHER_WINDOW_MILLIS;
 
-        double monolithTravelBudget = windowMillis - bobTicks / MONOLITH_RATE * 1_000.0;
-        double shippedTravelBudget = windowMillis - bobTicks / SHIPPED_RATE * 1_000.0;
+        double monolithTravelBudget = monolithWindowMillis - bobTicks / MONOLITH_RATE * 1_000.0;
+        double shippedTravelBudget = shippedWindowMillis - bobTicks / SHIPPED_RATE * 1_000.0;
 
         // The farthest start distance still completable inside what is left of the window. STEP
         // preserves travel, so the budget converts to a distance almost exactly as it did at 40 Hz
-        // — which is the point: the distance did not shrink, the time to spend on it did.
+        // — which is the point: the distance shrank because the time to spend on it did, and
+        // widening the window is what gives it back.
         double monolithReach = reachableDistance(monolithTravelBudget, speed,
                 ServerBeeEntityController.MONOLITH_STEP, MONOLITH_RATE);
         double shippedReach = reachableDistance(shippedTravelBudget, speed,
                 ServerBeeEntityController.STEP, SHIPPED_RATE);
 
-        assertEquals(shippedReach, monolithReach, 0.05,
-                "a bee has 3 s to complete 36 arrivals, and the bob costs one tick per arrival, so "
-                        + "halving the tick rate halves the time left for travel: "
-                        + monolithTravelBudget + " ms at 40 Hz versus " + shippedTravelBudget
-                        + " ms at 20 Hz. That drops the farthest start distance still completable "
-                        + "from " + about(monolithReach, shippedReach)
-                        + ", and the search reaches roughly 17 — so a large share of targets now "
-                        + "miss the window and are re-picked. "
-                        + "This is the C1 finding. STEP cannot fix it because the gate is arrival "
-                        + "COUNT, not distance; the fix is GATHER_WINDOW_MILLIS 3000->6000 (or "
-                        + "YAW_PER_LANDING 7->14 for the hive), both frozen.");
+        // Parity is "at least as far as the monolith managed", not equality: doubling the window
+        // over-corrects on paper (a 4.20 s budget against the monolith's 2.10 s). A lower bound is
+        // the honest form of that. Before the window was doubled this read 9.7 against 18.8.
+        assertTrue(shippedReach >= monolithReach,
+                "a bee must be able to reach every target the monolith could: the travel budget "
+                        + "is " + String.format("%.0f", shippedTravelBudget) + " ms at 20 Hz against "
+                        + String.format("%.0f", monolithTravelBudget) + " ms at 40 Hz, giving "
+                        + about(monolithReach, shippedReach) + ". If this fails, the window no longer "
+                        + "covers the bob plus the travel to a target the search can reach, and "
+                        + "targets are being dropped and re-picked.");
     }
 
     /**
@@ -218,25 +220,53 @@ class TickCompensationTest {
     }
 
     /**
-     * The hive half of the same finding, kept as its own assertion because it is arithmetic rather
-     * than simulation: {@code 720 / 7} is 103 landings and every landing is one tick, so
-     * {@code STEP} cancels out and the batch takes exactly twice as long.
+     * The hive half: a batch still costs about 2.6 s, because {@code YAW_PER_LANDING} was doubled
+     * to 14.
+     *
+     * <p>This failed in fix round 1 at {@code 2.575 s at 40 Hz versus 5.150 s at 20 Hz}, which was
+     * the C1 finding. It passes now because the per-landing yaw halved the arrival count, and
+     * <b>not</b> because the assertion moved: the claim is still "STEP does not appear here", and
+     * the expression still has no step term in it. That is the property worth keeping — if someone
+     * later "fixes" the cadence by touching the step instead, this test cannot see it, and
+     * {@link #theHiveBatchArrivalCountIsTheConstant} is what would catch that.
      */
     @Test
     void theHiveBatchIsPureCountingAndSoIsStepIndependent() {
-        int landings = (int) Math.ceil(720.0 / 7.0);
-        assertEquals(103, landings, "720 / 7 rounds up to 103 landings for one conversion");
+        int shippedLandings =
+                (int) Math.ceil(BeeHiveHandler.SPIN_DEGREES / BeeHiveHandler.YAW_PER_LANDING);
 
-        // STEP does not appear in this expression at all, and that is the point.
-        double monolithSeconds = landings / MONOLITH_RATE;
-        double shippedSeconds = landings / SHIPPED_RATE;
+        // STEP does not appear in either expression, and that is the whole point: a batch is a
+        // count of arrival ticks, and an arrival costs one tick however far that tick travelled.
+        // So the only way to keep a batch's duration across a halved rate is to halve the count.
+        double shippedSeconds = shippedLandings / SHIPPED_RATE;
+        // The monolith's own figure, spelled with its literal 7 so this cannot follow the constant.
+        double monolithSeconds = Math.ceil(720.0 / 7.0) / MONOLITH_RATE;
 
-        assertEquals(shippedSeconds, monolithSeconds, 0.05,
-                "a hive batch is 103 arrival ticks and the tick rate halved, so honey income is "
-                        + "halved: " + String.format("%.3f", monolithSeconds) + " s at 40 Hz versus "
-                        + String.format("%.3f", shippedSeconds) + " s at 20 Hz, i.e. ~41-48% lower. "
-                        + "No value of STEP changes this by a single tick, which is the C1 finding "
-                        + "for the hive. The remedy is YAW_PER_LANDING 7->14, which is frozen.");
+        assertEquals(monolithSeconds, shippedSeconds, 0.05,
+                "a hive batch must still take about as long as the monolith's did, and the only "
+                        + "lever is the arrival count: " + String.format("%.3f", monolithSeconds)
+                        + " s for 103 landings at 40 Hz versus " + String.format("%.3f", shippedSeconds)
+                        + " s for " + shippedLandings + " at 20 Hz. No value of STEP changes either "
+                        + "number by a tick, which is why YAW_PER_LANDING is the constant that "
+                        + "carries the compensation for this cycle.");
+    }
+
+    /**
+     * The arrival count itself, pinned against the literals rather than derived from the constant.
+     *
+     * <p>The claim the derivation-based test above cannot make: that the count is <b>52</b>, not 52
+     * because the constant happens to divide into that. {@code 720 / 14} is 51.43, so the 52nd
+     * landing crosses the threshold. Reading {@code SPIN_DEGREES} and {@code YAW_PER_LANDING} as
+     * literals is the same discipline as the gather window's literal offsets — a test that computes
+     * its expectation from the constant it is testing cannot fail.
+     */
+    @Test
+    void theHiveBatchArrivalCountIsTheConstant() {
+        assertEquals(720F, BeeHiveHandler.SPIN_DEGREES, 0.0, "two full turns");
+        assertEquals(14F, BeeHiveHandler.YAW_PER_LANDING, 0.0,
+                "doubled from the monolith's 7 to halve the arrival count at 20 Hz");
+        assertEquals(52, (int) Math.ceil(720F / 14F),
+                "720 / 14 is 51.43, so the 52nd landing crosses the threshold");
     }
 
     /**

@@ -37,12 +37,21 @@ import java.util.UUID;
  * "simplified" to two arrivals — {@code BeeEntityControllerTest} pins the count, and Task 12's
  * economy depends on it.
  *
- * <h2>The three-second window is wall clock, not a tick count</h2>
+ * <h2>The six-second window is wall clock, and it is the compensation for this cycle</h2>
  *
  * <p>A bee has {@link #GATHER_WINDOW_MILLIS} from the moment it picks a target to complete the
- * whole 36-arrival cycle, or the choice is dropped and re-picked. This is why Task 12's tick-rate
- * change is not cosmetic: arrival rate is {@code rate * t * step}, and bees that arrive later miss
- * the window entirely. {@code 40 Hz * 0.5 == 20 Hz * 1.0} preserves it.
+ * whole 36-arrival cycle, or the choice is dropped and re-picked.
+ *
+ * <p>Arrival rate is <b>not</b> {@code rate * t * step}. The bob is gated on a count of arrivals,
+ * and an arrival costs one tick however far that tick travelled, so {@code 40 Hz * 0.5 == 20 Hz *
+ * 1.0} does not preserve it — that product only preserves travel. The bob therefore doubled from
+ * 0.90 s to 1.80 s, and the 3-second window it lived in left barely any travel budget: 1.20 s
+ * against the 2.10 s the monolith had. The reachable target collapsed from ~18.8 blocks to ~9.7
+ * while the search reaches ~17, so most targets were abandoned and re-picked.
+ *
+ * <p>The window is where that gets bought back, and pollen is the input to the only economy in the
+ * game, so the human decision was income parity over a slower-looking bob. It buys back the travel
+ * budget; it does not make the bob faster, it just stops the deadline from expiring underneath it.
  *
  * <h2>State is keyed by (player, beeIndex)</h2>
  *
@@ -55,8 +64,16 @@ public abstract class BeeGatherHandler implements BeeHandler {
     /**
      * How long a chosen target stays valid. It has to cover the travel time plus the whole
      * 36-arrival bob, or a distant flower block is abandoned mid-animation and re-picked.
+     *
+     * <p><b>This is 6 seconds, not the monolith's 3, and the doubling restores pollen income.</b>
+     * The bob is arrival-gated, so 36 arrivals cost 0.90 s at 40 Hz and 1.80 s at 20 Hz — the step
+     * constant does not touch it. That left a travel budget of 2.10 s at 40 Hz and only 1.20 s at
+     * 20 Hz, which collapsed the farthest start distance still completable from about 18.8 blocks
+     * to about 9.7, while targets are chosen from {@code getArea(7)} and start up to ~17 blocks
+     * away. Most targets were missed, dropped and re-picked — a retry loop, not merely less pollen.
+     * Doubling the window puts the travel budget back.
      */
-    public static final long GATHER_WINDOW_MILLIS = 3_000L;
+    public static final long GATHER_WINDOW_MILLIS = 6_000L;
 
     private final Map<UUID, Map<Integer, GatheringBeeData>> gatheringBeeMap = new HashMap<>();
 

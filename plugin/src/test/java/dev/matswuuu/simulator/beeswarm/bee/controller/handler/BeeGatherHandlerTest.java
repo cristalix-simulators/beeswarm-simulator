@@ -138,17 +138,20 @@ class BeeGatherHandlerTest {
     // ---------------------------------------------------------------- the window
 
     /**
-     * The 3-second window is the most load-bearing constant in this class and Task 12's whole
-     * economy argument rests on it.
+     * The window is the most load-bearing constant in this class, and Task 12's economy argument
+     * rests on it. It is 6 seconds, doubled from the monolith's 3 to restore the travel budget at
+     * 20 Hz — see {@link BeeGatherHandler#GATHER_WINDOW_MILLIS}.
      *
      * <p><b>Every offset below is a literal, never {@code GATHER_WINDOW_MILLIS} itself.</b> A test
      * that steps the clock by {@code GATHER_WINDOW_MILLIS + 1} and asserts expiry passes for
      * <em>any</em> value of the constant — including {@code 30L}, which was what shipped
-     * untested. Hard-coded offsets are what make a wrong window fail.
+     * untested. Hard-coded offsets are what make a wrong window fail. That is also why these
+     * offsets had to be re-timed rather than derived when the constant was doubled: 2 999 and
+     * 3 001 are still boundary literals, just at 5 999 and 6 001 now.
      */
     @Test
-    void theWindowIsThreeSecondsWide() {
-        assertEquals(3_000L, BeeGatherHandler.GATHER_WINDOW_MILLIS);
+    void theWindowIsSixSecondsWide() {
+        assertEquals(6_000L, BeeGatherHandler.GATHER_WINDOW_MILLIS);
     }
 
     @Test
@@ -156,23 +159,23 @@ class BeeGatherHandlerTest {
         controller.playerPosition = new V3(0, 64, 0);
         var bee = beeAtBlock();
 
-        // 2,999 ms in: still the same target. Move the player so a re-pick is observable.
+        // 5,999 ms in: still the same target. Move the player so a re-pick is observable.
         long[] clock = {1_000_000L};
         var gather = timedHandler(clock);
         TestBees.assertComponents(BLOCK, gather.handle(PLAYER, 0, bee));
         controller.playerPosition = new V3(1000, 64, 0);
-        clock[0] += 2_999L;
+        clock[0] += 5_999L;
         V3 kept = gather.handle(PLAYER, 0, bee);
-        assertEquals(-7.0, kept.getX(), 1e-9, "2,999 ms in, the stale cell is still valid");
+        assertEquals(-7.0, kept.getX(), 1e-9, "5,999 ms in, the stale cell is still valid");
 
-        // The check is a strict `<`, so 3,000 ms exactly is still inside; 3,001 is not.
+        // The check is a strict `<`, so 6,000 ms exactly is still inside; 6,001 is not.
         clock[0] += 1L;
         assertEquals(-7.0, gather.handle(PLAYER, 0, bee).getX(), 1e-9,
                 "the boundary itself is inclusive");
 
         clock[0] += 1L;
         assertNull(gather.handle(PLAYER, 0, bee),
-                "3,001 ms in, the target is dropped and the chain falls through to the fallback");
+                "6,001 ms in, the target is dropped and the chain falls through to the fallback");
         assertEquals(0, gathered.size());
 
         V3 rePicked = gather.handle(PLAYER, 0, bee);
@@ -192,6 +195,8 @@ class BeeGatherHandlerTest {
         gather.handle(PLAYER, 0, bee);
 
         controller.playerPosition = new V3(1000, 64, 0);
+        // Well past the boundary either way, so this one did not need re-timing at 3s -> 6s. A
+        // literal regardless, for the same tautology reason as the boundary offsets above.
         clock[0] += 9_999L;
         gather.handle(PLAYER, 0, bee);
         V3 rePicked = gather.handle(PLAYER, 0, bee);

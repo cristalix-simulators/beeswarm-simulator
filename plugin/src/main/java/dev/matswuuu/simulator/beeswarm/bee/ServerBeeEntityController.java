@@ -45,7 +45,8 @@ import java.util.UUID;
  * <em>journey</em> takes, i.e. how many arrivals fit inside a fixed window. Those are different
  * quantities and only the second is compensated.
  *
- * <p>Concretely, at the shipped rate:
+ * <p>Concretely, and in the terms that caused it — the numbers in this list are the <em>damage</em>,
+ * measured before the two frozen constants were re-derived. What ships is further down.
  *
  * <ul>
  *   <li><b>The hive.</b> {@link dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeHiveHandler}
@@ -66,16 +67,26 @@ import java.util.UUID;
  * precisely: a bee covering 10 blocks takes 1250 ms at 20 Hz × 1.0 against 1275 ms at 40 Hz × 0.5,
  * so the compensation is exact for travel and slightly conservative. {@link TickCompensationTest}
  * pins that, and pins it against the real {@link BeeEntityController#getPosition} arithmetic
- * rather than against a local lambda. The arrival counts above are asserted separately, and they
- * are <b>not</b> equal across the two rates — that is the finding, not an oversight, and the test
- * that demonstrates it is deliberately left failing until a human decides the remedy.
+ * rather than against a local lambda.
  *
- * <p><b>The remedy is escalated, not applied here, because both live in frozen files.</b> Either
- * {@code BeeHiveHandler.YAW_PER_LANDING} goes 7 → 14, making a batch ~52 arrivals ≈ 2.6 s at
- * 20 Hz; or {@code BeeGatherHandler.GATHER_WINDOW_MILLIS} goes 3000 → 6000, restoring the 2.1 s
- * travel budget. The second is smaller and more honest — 36 arrivals is a <em>visual</em> bob,
- * not an economy constant, so stretching its window costs nothing but a slower bob. <b>Which one
- * is a product decision, not a port decision.</b>
+ * <p><b>The arrival-count gap above is closed — in the two frozen constants, not here.</b> Both
+ * cycles were re-derived for 20 Hz, because both are gated on a count the step cannot reach:
+ *
+ * <ul>
+ *   <li>{@code BeeHiveHandler.YAW_PER_LANDING} 7 → 14, halving a batch to ~52 arrivals so it still
+ *       takes ~2.6 s. Honey parity.</li>
+ *   <li>{@code BeeGatherHandler.GATHER_WINDOW_MILLIS} 3000 → 6000, restoring the travel budget so
+ *       every target the monolith could reach is reachable again. Pollen parity.</li>
+ * </ul>
+ *
+ * <p>This is a <b>completed</b> fix, not an open defect: the human chose income parity over bob
+ * smoothness, which is the right trade for a game whose entire loop is pollen → honey. So read the
+ * step section above as scoping — "travel only" is what this constant does, and the other two
+ * constants are where the rest of the compensation lives. The bob is visibly slower as a result,
+ * and that was the accepted price.
+ *
+ * <p>All three are load-bearing. If a future cadence change arrives, all three need re-deriving,
+ * and the assertion that fails first is the one about whichever cycle nobody re-checked.
  *
  * <p><b>The only place travel is compensated is the {@code STEP} argument below.</b> Not by raising
  * {@code SPEED_MULTIPLIER} in {@link BeeEntityController}: that constant is shared with the client,

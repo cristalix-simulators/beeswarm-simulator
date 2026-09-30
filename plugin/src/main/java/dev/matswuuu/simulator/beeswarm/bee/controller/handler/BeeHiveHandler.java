@@ -25,19 +25,42 @@ import java.util.concurrent.ConcurrentHashMap;
  *
  * <h2>The spin is arrival-gated, and that is the whole economy of the hive</h2>
  *
- * <p>Every landing advances the yaw by 7 degrees, and a batch of 720 degrees calls
- * {@link #makeHoney}. So one conversion is {@code 720 / 7} ≈ 103 landings, and honey income is
- * proportional to the landing rate. Task 12 changes the tick rate and compensates with
- * {@code partialTicks}; without that compensation a 40 Hz → 20 Hz change would halve honey income.
- * Do not shorten the spin to "fix" cadence.
+ * <p>Every landing advances the yaw by {@link #YAW_PER_LANDING} degrees, and a batch of
+ * {@link #SPIN_DEGREES} degrees calls {@link #makeHoney}. So one conversion is
+ * {@code 720 / 14} ≈ 52 landings, and honey income is proportional to the landing rate.
+ *
+ * <p><b>Why the constant is doubled from the monolith's 7.</b> The tick rate moved from 40 Hz to
+ * 20 Hz, and {@code partialTicks} does not reach this cycle. A landing costs one tick however far
+ * that tick travelled, so a batch is a count of arrivals, not a duration: it took 2.575 s at 40 Hz
+ * and 5.150 s at 20 Hz, exactly double, and no value of the step constant changes that by a tick.
+ * Honey is the game's income, so the human decision was income parity over bob smoothness, and the
+ * per-landing yaw is where that parity is bought.
+ *
+ * <p>So the earlier advice not to shorten the spin <b>reverses</b> under this value. Shortening it
+ * now genuinely halves honey, because the gate is an arrival count rather than a duration — which
+ * is exactly why the compensation for this cycle lives in {@link #YAW_PER_LANDING} and not in the
+ * step. If a future cadence change arrives, this constant is the one to re-derive, and the test to
+ * re-read is {@code BeeHiveHandlerTest.paysOutAfterOneFullTurnOfLandings}.
  *
  * <p>State is per player and reset by {@link #setConverting}, not per bee: entering the zone
  * installs a fresh map, leaving removes it.
  */
 public abstract class BeeHiveHandler implements BeeHandler {
 
-    /** Degrees added to the yaw on each landing. */
-    public static final float YAW_PER_LANDING = 7F;
+    /**
+     * Degrees added to the yaw on each landing.
+     *
+     * <p><b>This is 14, not the monolith's 7, and the doubling is the compensation for THIS
+     * cycle.</b> The spin is arrival-gated: a landing costs one tick however far that tick carried
+     * the bee, so {@code ServerBeeEntityController.STEP} cannot touch it. A batch is
+     * {@code 720 / YAW_PER_LANDING} arrival ticks, so halving the tick rate doubled the time to
+     * complete one — 2.575 s at 40 Hz against 5.150 s at 20 Hz. Doubling the yaw halves the arrival
+     * count and puts the batch back to ~2.6 s, restoring honey income.
+     *
+     * <p>Do not "fix" cadence by shortening the spin. With this value in place, a shorter spin
+     * genuinely halves honey, because arrivals are counted rather than timed.
+     */
+    public static final float YAW_PER_LANDING = 14F;
 
     /** Total spin of one conversion. Two full turns, so the end position matches the start. */
     public static final float SPIN_DEGREES = 360F * 2F;

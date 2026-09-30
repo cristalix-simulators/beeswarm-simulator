@@ -65,9 +65,15 @@ class BeeHiveHandlerTest {
             }
         }
 
-        // 720 / 7 == 102.857, so the 103rd spin step crosses the threshold. That is call 1 for the
-        // fly-to-player, call 2 for the first spin, hence 104.
-        assertEquals(104, paidOnCall, "one conversion is 103 landings plus the approach");
+        // 720 / 14 == 51.43, so the 52nd spin step crosses the threshold. That is call 1 for the
+        // fly-to-player, call 2 for the first spin, hence 53.
+        //
+        // This asserts a CALL COUNT, not the constant, which is why it had to be retimed when
+        // YAW_PER_LANDING doubled from 7 to 14. It is the test that pins the arrival count a hive
+        // batch costs, and that count is the thing the 20 Hz tick rate broke — the step constant
+        // cannot reach it. The constant is asserted separately, against bee.yaw, in
+        // theTwoTestsAbove.
+        assertEquals(53, paidOnCall, "one conversion is 52 landings plus the approach");
         assertEquals(List.of(0), paid);
     }
 
