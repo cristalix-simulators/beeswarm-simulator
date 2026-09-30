@@ -81,7 +81,7 @@ class TickCompensationTest {
      * distance of 10 and multiplied by the rate, calling the error from not re-solving the
      * shrinking distance "a few ULPs". That was wrong twice over: the error is ~2%, and the fixed
      * distance is what hid the arrival-count problem in the first place. See
-     * {@link #arrivalCountsDifferAcrossRates}, which is the honest form.
+     * {@link #theShippedGatherWindowReachesAtLeastAsFarAsTheMonoliths}, which is the honest form.
      */
     private static double distancePerSecond(double rate, float partialTicks, float speed) {
         return rate * distancePerMove(10.0, speed, partialTicks);
@@ -117,12 +117,23 @@ class TickCompensationTest {
      * The load-bearing assertion for <b>travel</b>. A bee's per-second travel is identical at 40 Hz
      * with the monolith's 0.5F step and at 20 Hz with the shipped one.
      *
-     * <p>Per-second travel is preserved to within a percent, because the step compensates distance
-     * but the tick count is discrete. That residual is the correct, expected result — not the ~2%
-     * error the fixed-distance version was measuring.
+     * <p><b>This asserts exact equality, and the tolerance is floating-point slack only.</b>
+     * {@link #distancePerSecond} is linear in {@code partialTicks}, so
+     * {@code 40 * dpm(10, 0.5)} and {@code 20 * dpm(10, 1.0)} are bit-identical and the true
+     * residual is {@code 0.0}. The re-review verified that by tightening the tolerance to
+     * {@code 1e-9} with everything still green.
      *
-     * @see #arrivalCountsDifferAcrossRates() for why per-second travel being right is not the same
-     *                                           as income being right.
+     * <p>An earlier round relaxed this tolerance from {@code 1e-4} to {@code 1e-2} and gave a
+     * "~1 percent residual" justification. That relaxation did no work and was not disclosed when it
+     * was made. It has been reverted.
+     *
+     * <p>The <b>real</b> travel residual is a different quantity and does live in the low percents:
+     * 1250 ms at 20 Hz × 1.0 against 1275 ms at 40 Hz × 0.5 for a 10-block journey. That is a
+     * property of the discrete tick loop — a tick either happens or does not — not of this
+     * expression, and it is measured by
+     * {@link #theShippedGatherWindowReachesAtLeastAsFarAsTheMonoliths()}, which iterates to
+     * arrival rather than multiplying a fixed distance by a rate. Per-second travel being right is
+     * also not the same as income being right, for the reason that test exists.
      */
     @Test
     void theRealMoveArithmeticIsUnchangedByTheRateChange() {
@@ -132,7 +143,7 @@ class TickCompensationTest {
                 ServerBeeEntityController.MONOLITH_STEP, speed);
         double shipped = distancePerSecond(SHIPPED_RATE, ServerBeeEntityController.STEP, speed);
 
-        assertEquals(monolith, shipped, 1e-2,
+        assertEquals(monolith, shipped, 1e-9,
                 "40 Hz x 0.5F and 20 Hz x STEP must cover the same distance per second, or the "
                         + "rate change silently halves travel speed");
     }
@@ -148,22 +159,28 @@ class TickCompensationTest {
     }
 
     /**
-     * The gather half: the travel budget inside the window is restored, so the reachable target
-     * matches the monolith's again.
+     * The gather half: the travel budget inside the shipped window covers every target the game can
+     * actually ask a bee to travel to.
      *
-     * <p>This failed in fix round 1 at {@code 18.8 blocks at 40 Hz versus 9.7 at 20 Hz}, which was
-     * the C1 finding. It passes now because {@code GATHER_WINDOW_MILLIS} went 3000 → 6000 and the
-     * travel budget went back to 3.6 s at 20 Hz — <b>not</b> because the assertion moved. The
-     * claim is unchanged: what is asserted is the shipped constant's effect, not a remembered
-     * number, so a third change to the window would fail here again.
+     * <p>The baseline is {@link #MAX_GATHER_START_DISTANCE} (16.06 blocks), <b>not</b> the monolith's
+     * own reach. An earlier version compared against {@code monolithReach} = 18.81, a distance no
+     * target can ever be: {@code getArea} runs {@code -radius .. radius - 1}, so
+     * {@code getArea(5)} is x,z ∈ [-5, 4] and {@code getArea(7)} is x,z ∈ [-7, 6], and the worst
+     * pairing is 11 + 11 horizontally with 4 vertically = √258 = 16.06. The test was measuring
+     * headroom the game does not have.
      *
-     * <p>Note the shipped budget is now slightly <em>more</em> generous than the monolith's
-     * (3.60 s against 2.10 s), which is why the assertion is {@code shippedReach <= monolithReach}
-     * with a lower bound rather than equality: doubling the window over-corrects on paper. That is
-     * the accepted cost of parity by doubling rather than by a derived constant.
+     * <p>Polarity is {@code >=}, not equality: "at least as far as the monolith managed" is the right
+     * direction, because over-correction costs bob time (a latent visual cost) while
+     * under-correction costs pollen (the game's only income). The shipped budget is 4.20 s against
+     * the monolith's 2.10 s, so it over-corrects by design.
+     *
+     * <p>Red in fix round 1 (9.7 reachable against 16.06 real targets), green after
+     * {@code GATHER_WINDOW_MILLIS} went 3000 → 6000 — because the constant changed, not the claim.
+     * {@link #theShippedGatherWindowIsNeverShorterThanTheMonoliths()} carries the same parity claim
+     * without any reach model, so between the two neither a shortened window nor a wrong model passes.
      */
     @Test
-    void arrivalCountsDifferAcrossRates() {
+    void theShippedGatherWindowReachesAtLeastAsFarAsTheMonoliths() {
         float speed = BeeUtil.getSpeed(20, false);
 
         // A gather needs 36 arrivals inside the window. Each arrival costs one tick, so the bob
@@ -187,17 +204,66 @@ class TickCompensationTest {
         double shippedReach = reachableDistance(shippedTravelBudget, speed,
                 ServerBeeEntityController.STEP, SHIPPED_RATE);
 
-        // Parity is "at least as far as the monolith managed", not equality: doubling the window
-        // over-corrects on paper (a 4.20 s budget against the monolith's 2.10 s). A lower bound is
-        // the honest form of that. Before the window was doubled this read 9.7 against 18.8.
-        assertTrue(shippedReach >= monolithReach,
-                "a bee must be able to reach every target the monolith could: the travel budget "
-                        + "is " + String.format("%.0f", shippedTravelBudget) + " ms at 20 Hz against "
-                        + String.format("%.0f", monolithTravelBudget) + " ms at 40 Hz, giving "
-                        + about(monolithReach, shippedReach) + ". If this fails, the window no longer "
-                        + "covers the bob plus the travel to a target the search can reach, and "
-                        + "targets are being dropped and re-picked.");
+        assertTrue(shippedReach >= MAX_GATHER_START_DISTANCE,
+                "a bee must be able to reach every target the game can ask of it. The worst real "
+                        + "start->target is " + String.format("%.2f", MAX_GATHER_START_DISTANCE)
+                        + " blocks (a swarm-idled bee at the far edge of getArea(5) heading for the "
+                        + "far edge of getArea(7), 5 below), and the shipped window leaves "
+                        + String.format("%.0f", shippedTravelBudget) + " ms of travel, reaching "
+                        + String.format("%.2f", shippedReach) + " blocks. The monolith's own 3 s "
+                        + "window reached only " + String.format("%.2f", monolithReach)
+                        + ". If this fails, distant targets are dropped and re-picked, which is a "
+                        + "retry loop rather than merely less pollen.");
     }
+
+    /**
+     * The same parity claim with no model in it at all.
+     *
+     * <p>{@link #theShippedGatherWindowReachesAtLeastAsFarAsTheMonoliths()} is only as strong as
+     * its reach model, and the model is a hand-derived approximation of {@code ticksToArrive}. This
+     * assertion cannot be satisfied by a model error at all: it says the port must never ship a
+     * gather window shorter than the monolith's own 3 s, whatever the arithmetic says.
+     *
+     * <p>This is the assertion that would have caught the loosened bound. Sweeping the window, the
+     * reach model passed for anything above about 2136 ms — 29% <em>shorter</em> than the monolith's
+     * own 3000, which is precisely the direction the fix had moved. This one does not.
+     */
+    @Test
+    void theShippedGatherWindowIsNeverShorterThanTheMonoliths() {
+        assertTrue(BeeGatherHandler.GATHER_WINDOW_MILLIS >= MONOLITH_GATHER_WINDOW_MILLIS,
+                "the port must not ship a gather window shorter than the monolith's "
+                        + MONOLITH_GATHER_WINDOW_MILLIS + " ms; it ships "
+                        + BeeGatherHandler.GATHER_WINDOW_MILLIS + " ms. Income parity was the "
+                        + "explicit decision, and a window below the monolith's gives it back — "
+                        + "the bob costs twice the wall clock at 20 Hz, so anything less than the "
+                        + "monolith's window is a net loss of the travel budget.");
+    }
+
+    /** The monolith's {@code GATHER_WINDOW_MILLIS}, as a literal so this cannot follow the constant. */
+    private static final long MONOLITH_GATHER_WINDOW_MILLIS = 3_000L;
+
+    /**
+     * The farthest start→target distance the code can ask a bee to travel, in blocks.
+     *
+     * <p>Derived, not observed, and each term is checkable against the source:
+     *
+     * <ul>
+     *   <li>{@link BeeEntityController#getArea} runs {@code for (x = -radius; x < radius; x++)}, so
+     *       {@code getArea(5)} is x,z ∈ [-5, 4] and {@code getArea(7)} is x,z ∈ [-7, 6]. A bee
+     *       idles in the swarm formation ({@code getArea(5)}, via
+     *       {@code getArea((int) Math.sqrt(50 / 2D))}) and a target is drawn from
+     *       {@code getArea(7)}, so the worst horizontal gap is
+     *       {@code max(|-7 - 4|, |6 - (-5)|)} = 11 on each axis.</li>
+     *   <li>{@link dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler#getTargetBlock}
+     *       scans {@code while (py > 0 && playerY - py < 5)}, so a target is 0 to 4 blocks below
+     *       the player, and the bee is at the player's own height. Worst vertical gap 4.</li>
+     *   <li>√(11² + 11² + 4²) = √258 = <b>16.06</b>.</li>
+     * </ul>
+     *
+     * <p>A bee seeded <em>at the player</em> rather than in a swarm cell has a worst case of
+     * √(7² + 7² + 4²) = √114 = 10.68, so 16.06 is the true bound and this is the harder case.
+     */
+    private static final double MAX_GATHER_START_DISTANCE = 16.06;
 
     /**
      * The farthest start distance a bee can still reach within {@code budgetMillis}, by bisection on
@@ -265,7 +331,9 @@ class TickCompensationTest {
         assertEquals(720F, BeeHiveHandler.SPIN_DEGREES, 0.0, "two full turns");
         assertEquals(14F, BeeHiveHandler.YAW_PER_LANDING, 0.0,
                 "doubled from the monolith's 7 to halve the arrival count at 20 Hz");
-        assertEquals(52, (int) Math.ceil(720F / 14F),
+        // The input comes from the constants, so a change to either can fail this; the expectation
+        // is a literal, so the assertion is not two literals comparing themselves.
+        assertEquals(52, (int) Math.ceil(BeeHiveHandler.SPIN_DEGREES / BeeHiveHandler.YAW_PER_LANDING),
                 "720 / 14 is 51.43, so the 52nd landing crosses the threshold");
     }
 

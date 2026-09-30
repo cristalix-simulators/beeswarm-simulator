@@ -52,8 +52,9 @@ import java.util.UUID;
  *   <li><b>The hive.</b> {@link dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeHiveHandler}
  *       needs {@code 720 / 7}, so 103 landings, for one batch. That is pure counting and is
  *       entirely step-independent: <b>2.575 s at 40 Hz, 5.150 s at 20 Hz</b> — exactly double.
- *       Honey income is therefore <b>~41–48% lower</b> than the monolith's, and no value of
- *       {@code STEP} changes that by one tick.</li>
+ *       Honey income is therefore <b>exactly 50% lower</b> than the monolith's — 103 arrivals is
+ *       103 arrivals at either rate — and no value of {@code STEP} changes that by one tick. (A
+ *       combined honey-and-pollen figure for both cycles is ~41–48%; the hive alone is 50%.)</li>
  *   <li><b>Gathering.</b> A gather needs <b>36</b> arrivals inside
  *       {@link dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler#GATHER_WINDOW_MILLIS}
  *       (3 s). The bob alone is 36 ticks — <b>0.90 s at 40 Hz, 1.80 s at 20 Hz</b> — so the travel
@@ -87,6 +88,12 @@ import java.util.UUID;
  *
  * <p>All three are load-bearing. If a future cadence change arrives, all three need re-deriving,
  * and the assertion that fails first is the one about whichever cycle nobody re-checked.
+ *
+ * <p><b>And the cost is latent, not banked.</b> The visible half of the trade is a 1.80 s bob
+ * instead of 0.90 s and 14° spin jumps instead of 7°, but nothing reads
+ * {@link dev.matswuuu.simulator.beeswarm.bee.controller.EntityBee#getYaw()} in Wave 1 and
+ * {@code mod/} references neither handler, so no one can see either today. It becomes observable
+ * when the client is ported — which is the point to re-visit this decision, not now.
  *
  * <p><b>The only place travel is compensated is the {@code STEP} argument below.</b> Not by raising
  * {@code SPEED_MULTIPLIER} in {@link BeeEntityController}: that constant is shared with the client,
@@ -128,9 +135,12 @@ public class ServerBeeEntityController extends BeeEntityController {
      * Compensates {@link #MONOLITH_STEP} for the halved tick rate: {@code 40 × 0.5 == 20 × 1.0}.
      *
      * <p><b>This restores travel time, and nothing else.</b> Income is gated on arrival
-     <em>counts</em>, which cost one tick each however far the tick carried the bee, so they are
-     * untouched by this constant — see the class comment for the exact shortfall and for the two
-     * candidate remedies, both of which are frozen.
+     * <em>counts</em>, which cost one tick each however far the tick carried the bee, so they are
+     * untouched by this constant. The class comment has the full accounting; the short version is
+     * that the compensation for the two arrival-gated cycles lives in
+     * {@code BeeHiveHandler.YAW_PER_LANDING} and
+     * {@link dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler#GATHER_WINDOW_MILLIS},
+     * both of which are now applied.
      *
      * <p>Do not instead raise {@code SPEED_MULTIPLIER} in {@link BeeEntityController}. That constant
      * lives in the shared module and the client uses it too, so doubling it would push the client's

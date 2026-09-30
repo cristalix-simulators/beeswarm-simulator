@@ -115,12 +115,14 @@ class TickCostTest {
      *
      * <p>A bee that finds <em>nothing</em> is not cached. {@code BeeGatherHandler.getData} only
      * stores a target when the search succeeds, so on barren ground the search repeats on the very
-     * next tick — 5 lookups per bee per tick, indefinitely, rather than 5 per 3-second window.
+     * next tick — 5 lookups per bee per tick, indefinitely, rather than 5 per window.
      *
      * <p>This is the monolith's behaviour verbatim ({@code getData} has the same shape there) and
      * it is the number that decides whether a player standing in an empty field is cheap or
      * expensive. It is asserted rather than left as a comment because the difference between 5
-     * lookups per bee per window and 5 per bee per tick is a factor of 60.
+     * lookups per bee per window and 5 per bee per tick is a factor of the tick count per window:
+     * 120 at the shipped 6 s window and 20 Hz. (It was 60 before the window was doubled in fix
+     * round 2, which made this figure worse, not better.)
      */
     @Test
     void aBeeThatFindsNothingReSearchesEveryTick() {

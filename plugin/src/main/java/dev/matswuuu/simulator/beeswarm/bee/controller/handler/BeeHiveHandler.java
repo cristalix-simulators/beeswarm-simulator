@@ -107,7 +107,8 @@ public abstract class BeeHiveHandler implements BeeHandler {
     }
 
     /**
-     * Flies the bee to the player, then orbits its hive slot spinning 7 degrees per landing, until
+     * Flies the bee to the player, then orbits its hive slot spinning {@link #YAW_PER_LANDING}
+     * degrees per landing, until
      * the turn is complete.
      *
      * <p>Returns {@code null} — declining, so the chain continues — whenever this player is not

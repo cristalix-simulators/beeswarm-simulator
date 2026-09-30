@@ -116,7 +116,7 @@ public abstract class BeeGatherHandler implements BeeHandler {
      *
      * <p>Every call is a block query, up to five of them, which is the most expensive thing in the
      * AI loop. The result is cached per bee in {@link #gatheringBeeMap}, so this runs once per
-     * three-second window per bee and not once per tick. Task 12 measures the cost.
+     * {@link #GATHER_WINDOW_MILLIS} window per bee and not once per tick. Task 12 measures the cost.
      */
     private V3 getTargetBlock(UUID playerId, int beeIndex) {
         V3 playerPosition = beeEntityController.getPlayerPosition(playerId);
