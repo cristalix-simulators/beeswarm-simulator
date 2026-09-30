@@ -15,6 +15,7 @@ import dev.matswuuu.simulator.beeswarm.field.FieldPosition;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.field.FlowerBlock;
 import dev.matswuuu.simulator.beeswarm.hive.BeeProductionSource;
+import dev.matswuuu.simulator.beeswarm.hive.HiveSlotSource;
 import dev.matswuuu.simulator.beeswarm.hive.PollenConversionService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
@@ -99,8 +100,9 @@ import static org.mockito.Mockito.when;
  *       {@code ServerBeeEntityControllerTest}'s subject, not this one's.</li>
  *   <li><b>The hive slot is the player's own position.</b> {@code WorldHiveSlots} puts it somewhere
  *       else, so no flight to or from a slot is exercised. That keeps a batch a pure arrival count,
- *       which is the quantity the 20 Hz change is settled on; travel is
- *       {@code TickCompensationTest}'s subject.</li>
+ *       which is the quantity the 20 Hz change is settled on; the travel rate itself is
+ *       {@code TickCompensationTest}'s subject, though {@link #TRAVEL_TICKS} below does pin the
+ *       gather side of it.</li>
  * </ul>
  *
  * <h2>Four things here look like failures and are not</h2>
@@ -134,13 +136,19 @@ import static org.mockito.Mockito.when;
  *   <li><b>The hive: {@link BeeHiveHandler#YAW_PER_LANDING} is 14, so one 720 degree batch is
  *       {@code ceil(720 / 14)} = 52 landings</b> - 2.6 s at 20 Hz against the monolith's 103
  *       landings at 40 Hz, or 2.575 s. Pinned by
- *       {@link #aHiveBatchIsFiftyTwoLandingsAndFiftyThreeTicks()}.</li>
+ *       {@link #aHiveBatchIsFiftyTwoLandingsAndFiftyThreeTicks()}, which measures the landings rather
+ *       than deriving them.</li>
  *   <li><b>Gathering: 36 arrivals inside {@link BeeGatherHandler#GATHER_WINDOW_MILLIS} = 6000 ms.</b>
- *       Pinned by {@link #aGatherCostsThirtySixArrivalsAndTheWholeTripFitsInsideTheWindow()}.</li>
+ *       Pinned by {@link #aGatherCostsThirtySixArrivalsAndTheWholeTripFitsInsideTheWindow()}, which
+ *       measures the arrivals and pins the 26 ticks of flight that reach them.</li>
  * </ul>
  *
- * <p>If either expectation drifts from those numbers, something is wrong and the two constants are
- * the first place to look. The gate is not allowed to be adjusted to match a moved constant.
+ * <p><b>How each count is measured matters, and the obvious observable is a trap.</b> The yaw the
+ * chain leaves on the bee is {@code d * (ceil(720 / d) - 1)}, which is 714 for every {@code d} from
+ * 6 to 102 - including the monolith's 7 - so it cannot pin the constant it is a function of. The
+ * count of slot lookups is {@code ceil(720 / d) - 1}, which is 51 at 14 and 102 at 7, and
+ * {@code ceil(720 / d) - 1 == 51} has exactly one integer solution. If a future change makes one of
+ * these numbers move, the constant is what moved; do not adjust the expectation to match it.
  */
 class CoreLoopIntegrationTest {
 
@@ -171,13 +179,43 @@ class CoreLoopIntegrationTest {
     private static final double CAPACITY = 1e6;
 
     /**
-     * The gather window in ticks, as a literal: {@code 6 s x 20 Hz}.
+     * The gather window as a <b>tick budget</b>, as a literal: {@code 6 s x 20 Hz}.
      *
      * <p>Written out rather than read from {@link BeeGatherHandler#GATHER_WINDOW_MILLIS}, so a test
      * that derived its own bound from the constant it is testing could not fail - the same discipline
      * {@code BeeGatherHandlerTest.theWindowIsSixSecondsWide} uses for its boundary offsets.
+     *
+     * <p><b>It is a budget, not the deadline.</b> The gate does not override
+     * {@link BeeGatherHandler#now()}, so the handler's real expiry check runs against wall clock while
+     * the gate's 62 iterations finish in microseconds - the window can never expire here. What this
+     * literal <em>is</em> a pin on is the tick arithmetic: a trip whose search, flight and 36 arrivals
+     * stop fitting in 6 s worth of ticks at 20 Hz would not fit the real window either, and the
+     * actual expiry behaviour is {@code BeeGatherHandlerTest}'s, with an overridden clock.
+     *
+     * <p>The 20 Hz it encodes is asserted against
+     * {@link ServerBeeEntityController#PERIOD_TICKS} inside
+     * {@link #aGatherCostsThirtySixArrivalsAndTheWholeTripFitsInsideTheWindow()}, so the budget and the
+     * cadence cannot drift apart inside this file.
      */
     private static final int WINDOW_TICKS = 120;
+
+    /**
+     * Ticks a bee spends flying from the player to the block the gather search picks: 9.9 blocks with
+     * a level-1 bee at the shipped step.
+     *
+     * <p>Measured, not derived, and now <b>pinned</b>. The first version of this class left it
+     * unpinned - only the 36 arrivals were asserted and the travel was reported - which left 58 ticks
+     * of slack where a bee taking twice as long to arrive would still have passed. That slack is what
+     * let {@link ServerBeeEntityController#STEP} go back to the monolith's {@code 0.5F} without this
+     * gate noticing; {@code TickCompensationTest} caught it, this class did not.
+     */
+    private static final int TRAVEL_TICKS = 26;
+
+    /**
+     * Ticks for the whole trip: {@link #TRAVEL_TICKS} of flight plus the 36 arrivals, measured from
+     * the first tick the gate drives to the tick the delivery lands on.
+     */
+    private static final int TRIP_TICKS = TRAVEL_TICKS + 36;
 
     private FieldService fields;
     private PollenManager funnel;
@@ -290,13 +328,26 @@ class CoreLoopIntegrationTest {
      * last is the tick the delivery lands on, and nothing in between can be anything else, because a
      * tick that is not an arrival leaves the pitch where it was.
      *
-     * <p>The tick bound is the integration-level half of the window: the search, the flight and the
-     * bob together have to fit in what is left of {@code GATHER_WINDOW_MILLIS} after the bob's own 36
-     * ticks, or a distant target is dropped and re-picked. Measured it is about 26 ticks of flight
-     * from 9.9 blocks plus the 36 arrivals, against a 120-tick window.
+     * <p><b>All three tick figures are pinned, none of them derived.</b> {@link #TRAVEL_TICKS} of
+     * flight, {@link #TRIP_TICKS} for the whole trip, and the 36 arrivals - the last two as literals,
+     * the first as a difference of two measured ticks. The first version of this class asserted only
+     * the arrivals and left the travel as a reported observation, which meant a bee twice as slow
+     * would still have passed; {@code STEP} back at the monolith's {@code 0.5F} is exactly that and
+     * it did.
+     *
+     * <p>{@link #WINDOW_TICKS} is compared against the same total as a <b>budget</b>, not as the
+     * handler's deadline - the gate does not override {@link BeeGatherHandler#now()}, so the expiry
+     * check runs against wall clock and can never fire here. What the budget says is that the search,
+     * the flight and the bob fit in 6 s worth of ticks at the shipped cadence; how the window behaves
+     * at its boundary is {@code BeeGatherHandlerTest}'s, with an overridden clock.
      */
     @Test
     void aGatherCostsThirtySixArrivalsAndTheWholeTripFitsInsideTheWindow() {
+        assertEquals(1L, ServerBeeEntityController.PERIOD_TICKS,
+                "the window budget above is 6 s at 20 Hz, and 20 Hz is one Bukkit tick. If the "
+                        + "cadence moves, the travel and trip figures in this class stop meaning "
+                        + "anything and have to be re-derived rather than nudged");
+
         int firstArrival = 0;
         int delivered = 0;
         while (delivered == 0) {
@@ -307,8 +358,8 @@ class CoreLoopIntegrationTest {
             if (!this.gate.gather.deliveries.isEmpty()) {
                 delivered = this.gate.ticks();
             }
-            assertTrue(this.gate.ticks() <= WINDOW_TICKS,
-                    "the trip never arrived inside the " + WINDOW_TICKS + "-tick window: bee at "
+            assertTrue(this.gate.ticks() <= TRIP_TICKS + 1,
+                    "the trip is running past the figure this class pins: bee at "
                             + this.gate.bee.getPosition() + " targeting " + this.gate.bee.getTarget()
                             + ", flower " + this.gate.flower().getValue());
         }
@@ -317,6 +368,16 @@ class CoreLoopIntegrationTest {
                 "arrivals 1..35 climb two degrees each to 70 and the 36th takes the -2 branch, so a "
                         + "completed bob is 36 arrival ticks. The bob is arrival-gated, which is why "
                         + "STEP does not shorten it and why the window had to be widened instead");
+        assertEquals(TRAVEL_TICKS, firstArrival - 1,
+                "9.9 blocks at a level-1 bee's speed and the shipped step is 26 ticks of flight. This "
+                        + "is the figure that closes the gate's one remaining blind spot: a bee twice "
+                        + "as slow reaches the target in 52 and fails here");
+        assertEquals(TRIP_TICKS, delivered, "and the whole trip is the flight plus the 36 arrivals");
+        assertTrue(TRIP_TICKS <= WINDOW_TICKS,
+                TRIP_TICKS + " ticks against a " + WINDOW_TICKS + "-tick budget: a trip that stops "
+                        + "fitting in 6 s of ticks at 20 Hz would not fit the real window either, "
+                        + "and the handler would drop the target and re-pick - a retry loop rather "
+                        + "than merely less pollen");
         assertEquals(68F, this.gate.gather.lastBobPitch, 0.0,
                 "and the pitch the chain had reached on the delivering arrival is 70 - 2, read off "
                         + "the bee rather than restated from the handler's arithmetic");
@@ -329,11 +390,18 @@ class CoreLoopIntegrationTest {
     /**
      * The hive half on its own, and the second arrival count.
      *
-     * <p>Two batches, both observed from the chain. The batch cost asserted is the steady-state one:
-     * after a payout the bee spends a single tick re-joining the slot and every tick after that is a
-     * landing, so 53 ticks separate two payouts and 52 of those are landings. The first batch costs
-     * one more, because a bee that has not been given a target yet is not "at" anything for one
-     * tick - which is why the measurement is the <em>second</em> batch.
+     * <p>Two batches, both observed from the chain. <b>The landing count is measured, not inferred
+     * from the constant.</b> {@link SlotCounter#queries} counts how often {@code BeeHiveHandler} asked
+     * the slot source for a target, and every landing below the threshold does that while the paying
+     * landing does not - so the count is exactly {@code ceil(720 / d) - 1}, which for
+     * {@code d = YAW_PER_LANDING} is 51 at 14 and 102 at 7. That is the pin on the constant, and it
+     * is not degenerate: {@code ceil(720 / d) - 1 == 51} admits exactly one integer {@code d} in
+     * {@code 1..720}.
+     *
+     * <p>The tick cost is asserted too, and it is the <em>second</em> batch that is measured: after a
+     * payout the bee spends one tick re-joining the slot and every tick after that is a landing, so
+     * 53 ticks separate two payouts. The first batch costs one more, because a bee that has not been
+     * given a target yet is not "at" anything for one tick.
      *
      * <p>52 landings at 20 Hz is 2.6 s, against the monolith's 103 at 40 Hz and 2.575 s. The
      * compensation for the halved tick rate is {@link BeeHiveHandler#YAW_PER_LANDING} and nothing
@@ -347,18 +415,27 @@ class CoreLoopIntegrationTest {
 
         int first = this.gate.runUntil(() -> this.gate.production.asked.size() == 1, 600,
                 "the first hive payout");
+        int slotQueriesAtFirstPayout = this.gate.slots.queries;
         int second = this.gate.runUntil(() -> this.gate.production.asked.size() == 2, 600,
                 "the second hive payout");
 
-        assertEquals(714F, this.gate.bee.getYaw(), 0.0,
-                "the last yaw the bee was told about is 14 x 51, so 51 landings reached it and the "
-                        + "52nd is the one that crosses 720 and pays. Read straight off the chain, so "
-                        + "a changed YAW_PER_LANDING or a changed threshold fails here instead of "
-                        + "silently halving income");
+        assertEquals(51, this.gate.slots.queries - slotQueriesAtFirstPayout,
+                "51 of the 52 landings asked the slot source where to go; the 52nd does not, because "
+                        + "it is the one that crosses 720 and pays. ceil(720 / d) - 1 == 51 has "
+                        + "exactly one integer solution, d = 14, so this is the assertion that pins "
+                        + "YAW_PER_LANDING - and it is 102 at the monolith's 7, so it fails there");
         assertEquals(53, second,
-                "a batch is 52 landings plus the one tick the bee spends re-joining its slot. The "
+                "a batch is 52 landings plus the one tick the bee spends re-joining its slot, which "
+                        + "is the 51 slot queries above plus the paying landing and the re-join. The "
                         + "first batch took " + first + " ticks, one more, because a bee with no "
                         + "target is not at anything for its first tick");
+        assertEquals(714F, this.gate.bee.getYaw(), 0.0,
+                "the last yaw the chain wrote to the bee, which is d * (ceil(720/d) - 1). "
+                        + "WARNING: that expression is degenerate - it is 714 for every d from 6 to "
+                        + "102, including the monolith's 7 - so this line pins the chain's bookkeeping "
+                        + "and its payout threshold, NOT YAW_PER_LANDING. The two assertions above are "
+                        + "what pin the constant; if they are ever loosened or deleted, this line "
+                        + "will stay green and that is expected");
         assertEquals(2 * PRODUCTION, this.gate.player.getHoney(), EPSILON,
                 "and both batches paid, so the loop is not merely reaching the threshold");
     }
@@ -526,8 +603,15 @@ class CoreLoopIntegrationTest {
      */
     @Test
     void theProductionAmountIsTheOnlySubstitutionAndTheRealSourceRefuses() {
-        assertEquals(PRODUCTION, this.gate.production.productionAmount(this.gate.player, 0), 0.0,
-                "the gate's stand-in, inside the monolith's ordinary-bee range of 20 to 250");
+        // The range, not an equality against the constant that initialises the stand-in: the
+        // previous version of this line was `assertEquals(PRODUCTION, productionAmount(...))`, which
+        // compares a field to its own initialiser and so can never fail however far the number drifts.
+        // The monolith's ordinary bee carried 20 and its legendary diamond bee 250, so a stand-in
+        // outside that band would be inventing a balance number rather than standing in for one.
+        assertTrue(PRODUCTION >= 20.0 && PRODUCTION <= 250.0,
+                "the gate's stand-in is " + PRODUCTION + ", which has to be inside the monolith's "
+                        + "ordinary-bee-to-legendary range of 20 to 250 or it is a balance decision "
+                        + "rather than a substitution");
 
         UnsupportedOperationException thrown = assertThrows(UnsupportedOperationException.class,
                 () -> new UnportedBeeProduction().productionAmount(this.gate.player, 0),
@@ -622,16 +706,33 @@ class CoreLoopIntegrationTest {
             BeeStatNames.SUPER_CRITICAL_POWER);
 
     /**
-     * A player with every stat the loop reads registered at the shipped value, except for
-     * {@code CAPACITY}, which is granted.
+     * A player with every stat the loop reads registered, at the values {@code stat.yml} had when
+     * this class was written - <b>not read from it</b>, with two deliberate exceptions.
      *
-     * <p>The values are {@code stat.yml}'s own, so nothing here is moved by a balance edit, and
-     * {@link #shippedDefaultValue} reads the two that matter to see they are still the shipped ones.
-     * The crit chances are the shipped values too - {@code CRITICAL_CHANCE} 0.0 and
-     * {@code SUPER_CRITICAL_CHANCE} 0.01 - rather than forced to zero: the crits are live systems and
-     * {@link FixedRoll} returns 0.5, which is greater than both, so they do not fire. Every absolute
-     * number in this class is therefore also a statement that no crit happened, which a real
-     * {@code Random} would have made a dice result.
+     * <p>The exceptions: {@code CAPACITY} is granted {@link #CAPACITY} rather than the shipped
+     * {@code 0.0}, and {@code POLLEN_COLLECT} is left at the shipped {@code 0.0} precisely so
+     * {@link #theGatherPathReadsTheCallersTripValueAndNotPollenCollect()} can read the file and prove
+     * the gather path ignores it. Those two are the only numbers the gate reasons about rather than
+     * asserts an arithmetic identity over.
+     *
+     * <p>Everything else is pinned as a literal here on purpose. Routing them through
+     * {@link #shippedDefaultValue} would make a rebalance of {@code HONEY_PER_POLLEN} or
+     * {@code CONVERT_RATE} fail a gate that is asserting the <em>composition</em> - that the payout is
+     * production times rate times honey-per-pollen - and not the balance. A balance change should be a
+     * deliberate act against these literals, where it is visible, rather than a silent drift that
+     * makes a composition test fail for the wrong reason.
+     *
+     * <p>{@code GOO} is left at {@code 0.0} against the shipped {@code 1.4}, and that is the one
+     * value that is <em>not</em> {@code stat.yml}'s. The gate's flower carries no
+     * {@link FlowerStateData} for it, so {@code PollenManager} never reads the rate; pinning it at
+     * {@code 1.4} would mean that if a GOO state ever did appear on this field the flagship's
+     * numbers would change for a reason that has nothing to do with what it is testing.
+     *
+     * <p>The crit chances are {@code stat.yml}'s values too - {@code CRITICAL_CHANCE} {@code 0.0} and
+     * {@code SUPER_CRITICAL_CHANCE} {@code 0.01} - and the crits are live systems rather than
+     * decoration. {@link FixedRoll} returns {@code 0.5}, which exceeds both, so they do not fire, and
+     * every absolute number in this class is therefore also a statement that no crit happened - which
+     * a real {@code Random} would have made a dice result.
      *
      * <p>One bee, because the field's {@code beesRequired} is 1 and {@code PollenManager} refuses a
      * player who does not clear that gate.
@@ -701,19 +802,24 @@ class CoreLoopIntegrationTest {
      */
     private final class Gate {
 
-        private final FieldService fields;
         private final Controller controller;
         private final RecordingHive hive;
         private final ServerGatherSeam gather;
         private final FixedProduction production;
         private final BeeSwarmPlayer player;
         private final ServerBee bee;
+        private final SlotCounter slots = new SlotCounter();
         private int ticks;
 
-        private Gate(FieldService fields, PollenManager funnel,
+        /**
+         * @param loopFields the field service, handed straight to the controller and the gather seam
+         *                   and deliberately not stored: it is the same instance as this class's
+         *                   {@code fields}, and a field that shadows it would give the two names to
+         *                   one object
+         */
+        private Gate(FieldService loopFields, PollenManager funnel,
                      Map<String, Double> statOverrides) {
-            this.fields = fields;
-            this.controller = new Controller(fields);
+            this.controller = new Controller(loopFields);
             this.production = new FixedProduction();
             this.player = player(statOverrides);
             this.bee = new ServerBee(this.player.getBees().get(0));
@@ -721,14 +827,15 @@ class CoreLoopIntegrationTest {
             this.bee.setPosition(PLAYER_POSITION.copy());
             Function<UUID, BeeSwarmPlayer> lookup =
                     id -> PLAYER_ID.equals(id) ? this.player : null;
-            this.hive = new RecordingHive(this.controller,
+            this.hive = new RecordingHive(this.controller, this.slots,
                     new PollenConversionService(this.controller), this.production, lookup);
-            this.gather = new ServerGatherSeam(this.controller, fields, funnel, lookup, TRIP, this.bee);
+            this.gather = new ServerGatherSeam(this.controller, loopFields, funnel, lookup, TRIP,
+                    this.bee);
         }
 
         /** The block the gather search reaches, resolved through the production lookup. */
         private FlowerBlock flower() {
-            FlowerBlock flower = this.fields.getFlowerBlock(locationAt(searchTarget()));
+            FlowerBlock flower = fields.getFlowerBlock(locationAt(searchTarget()));
             assertNotNull(flower, "the gate's field must cover the block the search picks");
             return flower;
         }
@@ -782,9 +889,14 @@ class CoreLoopIntegrationTest {
      * <p>{@code isPollen} is overridden rather than mocked, and that is the one place the gate
      * answers a question about the world from the field instead: the production implementation asks
      * {@code PollenBlocks} about a {@code Block}, which needs a loaded chunk and a real
-     * {@code getTypeId()}, and {@code PollenBlocksTest} is that method's subject. Answering from the
-     * field's own block positions is the same predicate for a world a field is planted in, and it
-     * makes the gather search find a real flower rather than a stubbed boolean.
+     * {@code getTypeId()}, and {@code PollenBlocksTest} is that method's subject. The override is
+     * <b>not</b> the same predicate on today's world, and the gate does not pretend otherwise: nothing
+     * in this repository plants blocks - {@code FlowerBlock}'s own class comment says it never writes
+     * to a block, and Wave 3 owns that - so the production implementation would answer {@code false}
+     * at every position the gate asks about. What the override buys is that the gather search reaches
+     * a real {@link FlowerBlock} of a real field instead of a stubbed boolean, which is what makes
+     * the gather half an integration rather than a mock exercise. The day the world is planted, the
+     * two agree; until then they do not, and the real one is the one that matters.
      */
     private static final class Controller extends ServerBeeEntityController {
 
@@ -820,7 +932,15 @@ class CoreLoopIntegrationTest {
      * {@link BeeGatherHandler}, so the search, the six-second window, the 36-arrival bob and the
      * per-bee state are all real, and the delivery resolves the chosen block back through
      * {@link FieldService#getFlowerBlock(Location)} and collects through
-     * {@link PollenManager#collectPollen} exactly as the real handler will.
+     * {@link PollenManager#collectPollen}.
+     *
+     * <p><b>What the real handler will additionally do at that point is a prediction, not a fact.</b>
+     * It has not been written, and {@code PollenManager} already names the things a
+     * {@code ServerBeeGatherHandler} would plausibly do here and does not do: fire a cancellable
+     * {@code PlayerCollectPollenEvent}, complete a guide requirement, run the quest and leaderboard
+     * side effects. If the real handler does any of those at this call site, the funnel's return
+     * value will change and this seam will be the thing that has to follow. The gate cannot know
+     * which, because the monolith's version is not here to read.
      *
      * <p>A block that does not resolve throws rather than being skipped. The search only offers a
      * block it has already been told is pollen, so a miss means the two halves disagree about the
@@ -890,17 +1010,52 @@ class CoreLoopIntegrationTest {
 
         private final List<Boolean> notices = new ArrayList<>();
 
+        /**
+         * The gate's landing count: how many times {@code BeeHiveHandler} has asked where the hive
+         * slot is.
+         *
+         * <p><b>Measured, because the other observable is degenerate.</b> The handler returns the
+         * slot on every tick that reaches the bottom of {@code handle}: that is every landing whose
+         * yaw is still under 720, and the paying landing is the one that returns the player position
+         * instead. So the count between two payouts is {@code ceil(720 / YAW_PER_LANDING) - 1} - 51
+         * at the shipped 14, 102 at the monolith's 7 - which pins the constant, where the yaw the
+         * bee is left holding is {@code d * (ceil(720/d) - 1)} and is 714 for both.
+         *
+         * <p>A named class rather than a lambda because the counter is the point: a
+         * {@code index -> PLAYER_POSITION.copy()} is indistinguishable from a stub that measures
+         * nothing, and the same reasoning {@code UnportedBeeProduction} gives for refusing to return
+         * {@code 0}. It is also a separate object for a second reason - {@code this} cannot be
+         * referenced in a {@code super(...)} argument, so an inline counter method would not compile
+         * where the slot source has to be passed.
+         */
+        private final SlotCounter slots;
+
         private RecordingHive(ServerBeeEntityController controller,
+                              SlotCounter slots,
                               PollenConversionService conversionService,
                               BeeProductionSource beeProduction,
                               Function<UUID, BeeSwarmPlayer> lookup) {
-            super(controller, index -> PLAYER_POSITION.copy(), conversionService, beeProduction,
-                    lookup);
+            super(controller, slots, conversionService, beeProduction, lookup);
+            this.slots = slots;
         }
 
         @Override
         protected void notifyClient(UUID playerId, boolean converting) {
             this.notices.add(converting);
+        }
+
+    }
+
+    /** Where the gate's hive slot is, and how often it was asked. See {@link RecordingHive#slots}. */
+    private static final class SlotCounter implements HiveSlotSource {
+
+        private int queries;
+
+        @Override
+        public V3 position(int beeIndex) {
+            this.queries++;
+            // The player's own position, so a batch is a pure arrival count; see the class comment.
+            return PLAYER_POSITION.copy();
         }
 
     }
