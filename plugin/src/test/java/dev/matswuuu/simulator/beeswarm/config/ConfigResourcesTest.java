@@ -231,7 +231,45 @@ public class ConfigResourcesTest {
             // validated, granted nothing - and left this guard looking at zero references for
             // amulet.yml while still passing. The per-prefix assertion below is what makes that a
             // failure rather than a silence.
-            "simulator.beeswarm.item.shopItem.amulet"
+            "simulator.beeswarm.item.shopItem.amulet",
+
+            // Task 23, the bee abilities. FIVE prefixes rather than one, because the abilities are
+            // bound one bean per kind (dev.matswuuu.simulator.beeswarm.ability.AbilityConfig) and a
+            // prefix in this list is a prefix the walk is told about - so the five that grant a stat
+            // are listed and the thirteen that grant none are not.
+            //
+            //   simulator.beeswarm.ability.bear-morph   14 buffs, and every one was a `multiplier`
+            //                                                 in the monolith. FIVE of the stat names
+            //                                                 are flat here where the monolith said
+            //                                                 percentage (POLLEN, BEE_POLLEN,
+            //                                                 TOOL_POLLEN, BOMB_POLLEN, BEE_ATTACK)
+            //                                                 and one - DEFENSE - was `progressive`,
+            //                                                 which does not bind from YAML under ANY
+            //                                                 type. So all 14 would have bound,
+            //                                                 validated and granted nothing.
+            //   simulator.beeswarm.ability.bomb          6 x BOMB_POLLEN, the same retyping.
+            //   simulator.beeswarm.ability.boost        9 entries, 10 buffs: WHITE_POLLEN,
+            //                                                 RED_POLLEN, BLUE_POLLEN and BEE_ATTACK
+            //                                                 are flat, the rest percent.
+            //   simulator.beeswarm.ability.easter-bunny  6 buffs, and the awkward one: its buffs live
+            //                                                 in a LIST of Bunny records rather than in
+            //                                                 a `buffs:` map, so the collector has to
+            //                                                 walk a list of beans before it finds
+            //                                                 them. HONEY_PER_POLLEN is read by
+            //                                                 PollenConversionService and is flat here,
+            //                                                 percentage in the monolith.
+            //   simulator.beeswarm.ability.pollen-mark  one POLLEN buff, flat.
+            //
+            // The twelve absent prefixes are absent because they grant nothing, and listing one
+            // would now FAIL the build rather than pass silently: the blind-prefix assertion below
+            // was added in Task 19 after watching this guard pass over all 123 amulet ranges.
+            // soul-reaper is the sharpest of them - it is an AbstractBoostAbility with neither
+            // `buffs` nor `maxAmount`, so it is a boost by class and not by content.
+            "simulator.beeswarm.ability.bear-morph",
+            "simulator.beeswarm.ability.bomb",
+            "simulator.beeswarm.ability.boost",
+            "simulator.beeswarm.ability.easter-bunny",
+            "simulator.beeswarm.ability.pollen-mark"
     );
 
     /**
@@ -392,15 +430,29 @@ public class ConfigResourcesTest {
             if (!node.getClass().getName().startsWith("dev.matswuuu.simulator.")) {
                 continue;
             }
-            for (Field field : node.getClass().getDeclaredFields()) {
-                if (Modifier.isStatic(field.getModifiers())) {
-                    continue;
-                }
-                try {
-                    field.setAccessible(true);
-                    pending.add(field.get(node));
-                } catch (ReflectiveOperationException | RuntimeException ignored) {
-                    // A field this JVM will not open is a field the guard does not need.
+            // Up the hierarchy, not just the node's own class. `getDeclaredFields()` alone was a
+            // second vacuity in this walk, found by Task 23: `AbstractBoostAbility` declares `buffs`,
+            // so a `Bomb`, a `BoostAbility`, a `BearMorphAbility` and a `Mark` all carry their stats
+            // in a SUPERCLASS field and the guard saw none of them - `simulator.beeswarm.ability.
+            // bear-morph (0 references)` on a prefix that grants fourteen buffs. The per-prefix
+            // assertion below caught it, which is the second time it has earned its keep.
+            //
+            // The walk stops at the first class outside `dev.matswuuu.simulator.`, because that is
+            // where the platforms begin (see the guard above) - `Object` has no declared fields
+            // anyway, and stopping keeps a JDK or Bukkit superclass from being reflected over.
+            for (Class<?> type = node.getClass();
+                 type != null && type.getName().startsWith("dev.matswuuu.simulator.");
+                 type = type.getSuperclass()) {
+                for (Field field : type.getDeclaredFields()) {
+                    if (Modifier.isStatic(field.getModifiers())) {
+                        continue;
+                    }
+                    try {
+                        field.setAccessible(true);
+                        pending.add(field.get(node));
+                    } catch (ReflectiveOperationException | RuntimeException ignored) {
+                        // A field this JVM will not open is a field the guard does not need.
+                    }
                 }
             }
         }

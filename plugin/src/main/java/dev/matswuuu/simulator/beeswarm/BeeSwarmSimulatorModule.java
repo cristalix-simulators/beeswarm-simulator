@@ -1,6 +1,7 @@
 package dev.matswuuu.simulator.beeswarm;
 
 import dev.matswuuu.simulator.SimulatorModule;
+import dev.matswuuu.simulator.beeswarm.ability.AbilityService;
 import dev.matswuuu.simulator.beeswarm.bee.ServerBeeEntityController;
 import dev.matswuuu.simulator.beeswarm.bee.UnportedBeeGatherAmount;
 import dev.matswuuu.simulator.beeswarm.bee.UnportedBeeProduction;
@@ -192,6 +193,20 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 conversionService,
                 new UnportedBeeProduction(),
                 this::findPlayer);
+
+        // The ability catalogue's index, and the only statement here with no assignment. It is
+        // built for what its constructor does: AbilityService reads all eighteen ability suppliers
+        // and throws if two kinds declare the same ability name, so a duplicated name in
+        // ability.yml is a failure here - at boot, in the composition root - rather than an
+        // ability no bee can ever reach, discovered in Wave 3.
+        //
+        // It is NOT a GameServices component, and that is the rule GameServices states: a
+        // component nothing reads is a lie the compiler cannot catch. Nothing reads it today -
+        // ServerBeeAbilityHandler is not ported (it needs Wave 3's TokenService, and
+        // BeeAbilityHandler's javadoc explains why registering a subclass now would cost players
+        // their swarm formation and pay nothing). The wave that registers that handler gives this
+        // a reader and adds the component in the same commit.
+        new AbilityService(configModule.getAbilityKinds());
 
         FieldService fieldService = new FieldService(configModule.getFieldConfig());
         new ServerBeeGatherHandler(

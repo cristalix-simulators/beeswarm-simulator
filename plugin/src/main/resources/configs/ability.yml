@@ -1,0 +1,574 @@
+# The bee ability catalogue: 35 abilities across 18 kinds, from the monolith's sixteen
+# `beeswarm/bee/ability/*.yml` files.
+#
+# WHERE THE NUMBERS COME FROM. Every value below is the monolith's, verbatim. What changed is
+# the *shape* of the keys, and there are three changes worth reading before the first number.
+#
+#   - `class: dev.matswuuu.beeswarm.hive.bee.ability.<pkg>.<Name>` is GONE. The monolith read it
+#     with `Class.forName` and then deserialised into that class; a typo there threw at boot and a
+#     *missing* key returned null and the ability vanished. Here the class is the prefix: one
+#     prefix per kind, one bean per kind, so `radius` cannot be a legal field on a heart-wave and
+#     a misspelt kind is a bind failure rather than a silence. See
+#     dev.matswuuu.simulator.beeswarm.ability.AbilityConfig for why that is eighteen prefixes
+#     and not one polymorphic bean.
+#   - `name:` stays, because a kind is not a name: `bear-morph` has five entries, `bomb` six and
+#     `boost` nine. It is the key `AbilityService` indexes by and the key a bee's ability slot
+#     will name — see `beeType.yml`, which is not ported yet.
+#   - `type:` is POLLEN | ATTACK | OTHER, resolved to an enum, so a typo is a boot failure.
+#
+# THE MONOLITH'S OWN KEY COLLISION, RESOLVED. Four of the sixteen files — bearMorph.yml,
+# bomb.yml, boost.yml and vicious.yml — all declared the bare `hive.bee.abilities`, so the
+# merged tree kept whichever bound last and three of the four families were unreachable.
+# `tools/migrate-configs` could only reserve one `simulator.beeswarm.ability` for all four. The
+# other twelve prefixes below are the ones it reserved verbatim; these six are the split. It is
+# the same fix BssArmorConfig applied to `item.shopItem.armor.bag.list`.
+#
+# `festive-gift` IS NOT HERE, and no class was written for it either. The monolith's
+# `FestiveGift` — `players: int` and `items: Map<String, Integer>`, handing items to the N players
+# nearest the token — has no YAML file anywhere in its tree: no `festiveGift.yml`, and nothing in
+# the sixteen files names the key. So there are no values to migrate, and inventing some would be
+# inventing balance. Writing the class without the values would have been the stub this slice was
+# told not to write, so the nineteenth of the nineteen abilities is deliberately absent and the
+# only trace of it is this paragraph. When an event that grants gifts lands, the class and this
+# prefix arrive together.
+#
+# THE FIVE STATS THAT ARE `flat` HERE AND WERE `percentage` IN THE MONOLITH — the whole reason
+# this file is under ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes. `Stat.canMerge`
+# compares `getClass()`, so a PercentStat offered to a stat the player's registry holds as a
+# FlatStat is skipped with no exception and no log: the buff would bind, validate, and grant
+# nothing, forever.
+#
+#   POLLEN, BEE_POLLEN, TOOL_POLLEN, BOMB_POLLEN, BEE_ATTACK   flat, default 1.0
+#   HONEY_PER_POLLEN                                           flat, default 1.0
+#   MOVE_SPEED, CRITICAL_CHANCE, CRITICAL_POWER                percent  (unchanged)
+#   INSTANT_CONVERSION, INSTANT_BOMB_CONVERSION, DEFENSE       percent  (unchanged)
+#   LOOT_LUCK                                                   percent  (unchanged)
+#
+# THE MULTIPLIERS, AND THE ONLY THING IN THIS FILE THAT IS NOT A TRANSCRIPTION. Every buff in
+# bearMorph.yml — all fifteen — was declared `type: percentage, multiplier: m`. The monolith's
+# `Stat` had `value` plus a separate `multiplier` (default 1, clamped to >= 1 by setMultiplier),
+# and `StatUtil.merge` did BOTH `playerStat.sum(stat.value * stat.multiplier * m)` and
+# `playerStat.addMultiplier(stat.multiplier)`. This platform's `Stat` has only `value`, and both
+# `PercentStat.merge` and `FlatStat.merge` add. So each `m` became `defaultValue * (m - 1)`:
+#
+#   POLLEN            m=2    default 1.0 -> flat    1.0     (1.0 -> 2.0)
+#   BEE_POLLEN        m=2    default 1.0 -> flat    1.0
+#   TOOL_POLLEN       m=2    default 1.0 -> flat    1.0
+#   BOMB_POLLEN       m=2    default 1.0 -> flat    1.0
+#   BEE_ATTACK        m=2    default 1.0 -> flat    1.0
+#   POLLEN            m=2.5  default 1.0 -> flat    1.5     (science bear)
+#   MOVE_SPEED        m=1.07 default 0.3 -> percent 0.021
+#   DEFENSE           m=1.5  default 0.0 -> percent 0.0     <- dead in the monolith too
+#   CRITICAL_CHANCE   m=1.1  default 0.0 -> percent 0.0     <- dead in the monolith too
+#   CRITICAL_POWER    m=2    default 0.0 -> percent 0.0     <- dead in the monolith too
+#   INSTANT_CONVERSION     m=1.1 default 0.0 -> percent 0.0
+#   INSTANT_BOMB_CONVERSION m=1.1 default 0.0 -> percent 0.0
+#
+# The three (five) zeroes were zeroes in the monolith as well: `sum(0 * m) = 0` and
+# `multipliedValue()` of a zero-valued stat is zero however many times its multiplier is raised.
+# They are carried as 0.0 rather than dropped, because a table that silently omits five buffs is
+# worse than one that shows five zeroes. `DEFENSE` was also typed `progressive`, which cannot be
+# bound from YAML at all — StatDefinitionMixin hardcodes its own @JsonSubTypes and never consults
+# the registry — so it could not have been carried over under any type.
+#
+# THE CONVERSION IS EXACT ONLY AT THE STAT'S DECLARED DEFAULT. `x2` is a relative bonus; this
+# platform's stats are absolute. A player already holding twice the default POLLEN from an amulet
+# gets the same +1.0 the fresh player does rather than another doubling. Every bear declares
+# `maxAmount: 1`, so the bears do not stack with each other; they compose with other sources
+# differently. That is the price of a `Stat` with no multiplier, and it is a balance-visible
+# decision the human should know was taken here rather than discovered in game.
+#
+# FOUR ABILITIES NO BEE CAN PRODUCE. ice-blast, soul-ascender, soul-reaper and water are declared
+# here and granted to nothing: `beeType.yml` — the file that decides which abilities a bee has —
+# names thirty-one abilities and none of those four. They are ported because dropping them would
+# make the catalogued set differ from the monolith's invisibly, and `AbilityService.select` only
+# reaches an ability through a bee's slot, so they are catalogue entries nothing points at until
+# that file lands and changes.
+#
+# WHAT THIS FILE DOES NOT YET DO. Nothing flies a bee to produce any of these. `ServerBeeAbilityHandler`
+# needs a TokenService — AbstractToken with an NMS AxisAlignedBB, a per-player token table, a
+# collect event and eighteen listeners — and TokenService is Wave 3. `BeeAbilityHandler` is ported
+# (the chain contract and its priority) and nothing constructs it; see its class comment for why
+# registering a subclass today would be worse than having none. So this file's effect right now is
+# that all 35 abilities, their 41 buffs and their derived arithmetic bind, validate and are
+# type-checked against simulator.stat at boot, where before this wave the prefix was `deferred`
+# and nothing looked at them at all.
+simulator:
+  beeswarm:
+    ability:
+
+      # --- beamStorm.yml: one entry ------------------------------------------------------
+      beam-storm:
+        abilities:
+          - name: beam-storm
+            type: POLLEN
+            sound: beam-storm
+            baseAmount: 25
+            perLevel: 2
+
+      # --- bearMorph.yml: five entries, and the only `multiplier` buffs in the monolith ----
+      bear-morph:
+        abilities:
+          - name: black-bear-morph
+            type: POLLEN
+            sound: black-bear-morph
+            duration: 30
+            maxAmount: 1
+            skin: blackbear
+            buffs:
+              POLLEN:
+                name: POLLEN
+                type: flat
+                value: 1.0
+              BEE_POLLEN:
+                name: BEE_POLLEN
+                type: flat
+                value: 1.0
+              TOOL_POLLEN:
+                name: TOOL_POLLEN
+                type: flat
+                value: 1.0
+
+          - name: brown-bear-morph
+            type: POLLEN
+            sound: bear-morph
+            duration: 30
+            maxAmount: 1
+            skin: brownbear
+            buffs:
+              POLLEN:
+                name: POLLEN
+                type: flat
+                value: 1.0
+              BOMB_POLLEN:
+                name: BOMB_POLLEN
+                type: flat
+                value: 1.0
+              TOOL_POLLEN:
+                name: TOOL_POLLEN
+                type: flat
+                value: 1.0
+
+          # The panda bear's DEFENSE was the monolith's only `progressive` buff in this file.
+          # 0.0, not 0.75: `DEFENSE` defaults to 0.0 and `0.0 * 1.5` is 0.0. It was dead there too.
+          - name: panda-bear-morph
+            type: ATTACK
+            sound: bear-morph
+            duration: 30
+            maxAmount: 1
+            skin: pandabear
+            buffs:
+              MOVE_SPEED:
+                name: MOVE_SPEED
+                type: percent
+                value: 0.021
+              DEFENSE:
+                name: DEFENSE
+                type: percent
+                value: 0.0
+              BEE_ATTACK:
+                name: BEE_ATTACK
+                type: flat
+                value: 1.0
+
+          # Both of the polar bear's buffs are 0.0 for the same reason as DEFENSE above:
+          # CRITICAL_CHANCE and CRITICAL_POWER both default to 0.0.
+          - name: polar-bear-morph
+            type: ATTACK
+            sound: bear-morph
+            duration: 30
+            maxAmount: 1
+            skin: polarbear
+            buffs:
+              CRITICAL_CHANCE:
+                name: CRITICAL_CHANCE
+                type: percent
+                value: 0.0
+              CRITICAL_POWER:
+                name: CRITICAL_POWER
+                type: percent
+                value: 0.0
+
+          - name: science-bear-morph
+            type: POLLEN
+            sound: bear-morph
+            duration: 30
+            maxAmount: 1
+            skin: sciencebear
+            buffs:
+              INSTANT_CONVERSION:
+                name: INSTANT_CONVERSION
+                type: percent
+                value: 0.0
+              INSTANT_BOMB_CONVERSION:
+                name: INSTANT_BOMB_CONVERSION
+                type: percent
+                value: 0.0
+              POLLEN:
+                name: POLLEN
+                type: flat
+                value: 1.5
+
+      # --- bomb.yml: six entries, two tiers across three colours ----------------------------
+      bomb:
+        abilities:
+          - name: buzz-bomb
+            type: POLLEN
+            duration: 4
+            sound: bomb
+            maxAmount: 10
+            buffs:
+              BOMB_POLLEN:
+                name: BOMB_POLLEN
+                type: flat
+                value: 0.04
+            pollenAmount: 1
+            pollenBlocks: 9
+            color: ANY
+
+          - name: red-bomb
+            type: POLLEN
+            duration: 4
+            sound: bomb
+            maxAmount: 10
+            buffs:
+              BOMB_POLLEN:
+                name: BOMB_POLLEN
+                type: flat
+                value: 0.05
+            pollenAmount: 1
+            pollenBlocks: 9
+            color: RED
+
+          - name: blue-bomb
+            type: POLLEN
+            duration: 4
+            sound: bomb
+            maxAmount: 10
+            buffs:
+              BOMB_POLLEN:
+                name: BOMB_POLLEN
+                type: flat
+                value: 0.05
+            pollenAmount: 1
+            pollenBlocks: 9
+            color: BLUE
+
+          - name: buzz-bomb-plus
+            type: POLLEN
+            duration: 4
+            sound: bomb
+            maxAmount: 10
+            buffs:
+              BOMB_POLLEN:
+                name: BOMB_POLLEN
+                type: flat
+                value: 0.08
+            pollenAmount: 4
+            pollenBlocks: 9
+            color: ANY
+
+          - name: red-bomb-plus
+            type: POLLEN
+            duration: 4
+            sound: bomb
+            maxAmount: 10
+            buffs:
+              BOMB_POLLEN:
+                name: BOMB_POLLEN
+                type: flat
+                value: 0.1
+            pollenAmount: 2
+            pollenBlocks: 9
+            color: RED
+
+          - name: blue-bomb-plus
+            type: POLLEN
+            duration: 4
+            sound: bomb
+            maxAmount: 10
+            buffs:
+              BOMB_POLLEN:
+                name: BOMB_POLLEN
+                type: flat
+                value: 0.1
+            pollenAmount: 2
+            pollenBlocks: 9
+            color: BLUE
+
+      # --- boost.yml: nine entries, the largest kind -----------------------------------------
+      boost:
+        abilities:
+          - name: white-boost
+            type: POLLEN
+            duration: 15
+            maxAmount: 10
+            buffs:
+              WHITE_POLLEN:
+                name: WHITE_POLLEN
+                type: flat
+                value: 0.2
+
+          - name: red-boost
+            type: POLLEN
+            duration: 15
+            maxAmount: 10
+            buffs:
+              RED_POLLEN:
+                name: RED_POLLEN
+                type: flat
+                value: 0.2
+
+          - name: blue-boost
+            type: POLLEN
+            duration: 15
+            maxAmount: 10
+            buffs:
+              BLUE_POLLEN:
+                name: BLUE_POLLEN
+                type: flat
+                value: 0.2
+
+          - name: haste
+            type: POLLEN
+            sound: haste
+            duration: 20
+            maxAmount: 10
+            buffs:
+              MOVE_SPEED:
+                name: MOVE_SPEED
+                type: percent
+                value: 0.015
+
+          # +1.0 on a stat whose default is 1.0 and whose maxValue is 1000.0: a hundred percent
+          # for thirty seconds, stacking to nothing (maxAmount: 1). That is the monolith's number.
+          - name: baby-love
+            type: POLLEN
+            duration: 30
+            maxAmount: 1
+            buffs:
+              POLLEN:
+                name: POLLEN
+                type: flat
+                value: 1.0
+              LOOT_LUCK:
+                name: LOOT_LUCK
+                type: percent
+                value: 0.25
+
+          # type: OTHER — eligible wherever the player is, not only in a field.
+          - name: focus
+            type: OTHER
+            sound: focus
+            duration: 20
+            maxAmount: 10
+            buffs:
+              CRITICAL_CHANCE:
+                name: CRITICAL_CHANCE
+                type: percent
+                value: 0.03
+
+          - name: rage
+            type: ATTACK
+            duration: 45
+            maxAmount: 3
+            buffs:
+              BEE_ATTACK:
+                name: BEE_ATTACK
+                type: flat
+                value: 0.2
+
+          - name: melody
+            type: OTHER
+            sound: melody
+            duration: 30
+            maxAmount: 1
+            buffs:
+              CRITICAL_POWER:
+                name: CRITICAL_POWER
+                type: percent
+                value: 1.0
+
+          # maxAmount: 50 — and +1.0 on POLLEN each. Fifty stacked inspires is the monolith's
+          # balance and is NOT this file's to change; see the note on CAPACITY and POLLEN_COLLECT
+          # in configs/stat.yml for the other two numbers this project deliberately left at 0.0.
+          - name: inspire
+            type: POLLEN
+            duration: 6
+            maxAmount: 50
+            buffs:
+              POLLEN:
+                name: POLLEN
+                type: flat
+                value: 1.0
+
+      # --- celebration/easter-bunny.yml: one entry, three bunnies, six buffs ----------------
+      easter-bunny:
+        abilities:
+          - name: easter-bunny
+            type: POLLEN
+            radius: 4.0
+            lifetime: 10000
+            lifetimePerLevel: 500
+            bunnies:
+              - type: BROWN
+                buffs:
+                  POLLEN:
+                    name: POLLEN
+                    type: flat
+                    value: 0.5
+                  BEE_POLLEN:
+                    name: BEE_POLLEN
+                    type: flat
+                    value: 0.5
+              - type: BLACK
+                buffs:
+                  BOMB_POLLEN:
+                    name: BOMB_POLLEN
+                    type: flat
+                    value: 0.5
+                  MOVE_SPEED:
+                    name: MOVE_SPEED
+                    type: percent
+                    value: 0.2
+              - type: GOLD
+                buffs:
+                  INSTANT_CONVERSION:
+                    name: INSTANT_CONVERSION
+                    type: percent
+                    value: 0.05
+                  # Read by PollenConversionService, not by a gather. Still had to be retyped:
+                  # HONEY_PER_POLLEN is flat in simulator.stat and percentage in the monolith.
+                  HONEY_PER_POLLEN:
+                    name: HONEY_PER_POLLEN
+                    type: flat
+                    value: 0.03
+
+      # --- flower-tsunami.yml: one entry ---------------------------------------------------
+      flower-tsunami:
+        abilities:
+          - name: flower-tsunami
+            type: POLLEN
+            baseRadius: 3.0
+            radiusPerLevel: 0.5
+            baseDuration: 5.0
+            durationPerLevel: 0.3
+
+      # --- glob.yml: one entry -------------------------------------------------------------
+      glob:
+        abilities:
+          - name: glob
+            type: POLLEN
+            sound: gumdrop
+            radius: 3
+
+      # --- gumdropBarrage.yml: one entry ----------------------------------------------------
+      gumdrop-barrage:
+        abilities:
+          - name: gumdrop-barrage
+            type: POLLEN
+            sound: gumdrop-barrage
+            radius: 13
+            amount: 13
+
+      # --- heart-wave.yml: one entry -------------------------------------------------------
+      heart-wave:
+        abilities:
+          # size is a DIVISOR (beeLevel / 3, floored at 1) and bond a MULTIPLIER (80 * beeLevel).
+          # The monolith's comment on bond said "beeLevel * size"; the code said bond * beeLevel.
+          - name: heart-wave
+            type: POLLEN
+            size: 3
+            bond: 80
+
+      # --- ice-blast.yml: one entry, granted to no bee --------------------------------------
+      ice-blast:
+        abilities:
+          - name: ice-blast
+            type: POLLEN
+            radius: 5
+            pollenAmount: 7
+            levelMultiplier: 0.8
+
+      # --- mark.yml: one entry. The ability is `pollen-mark`; the prefix keeps the file's name.
+      pollen-mark:
+        abilities:
+          - name: pollen-mark
+            type: POLLEN
+            modelPath: pollen-mark-model
+            size: 7.0
+            perLevelDuration: 200
+            duration: 7.0
+            maxAmount: 10
+            buffs:
+              POLLEN:
+                name: POLLEN
+                type: flat
+                value: 0.5
+
+      # --- soul-ascender.yml: one entry, and it grants nothing at all ------------------------
+      soul-ascender:
+        abilities:
+          - name: soul-ascender
+            type: POLLEN
+
+      # --- soul-reaper.yml: one entry, and it grants nothing at all -------------------------
+      # The only AbstractBoostAbility in the catalogue that declares neither buffs nor maxAmount.
+      # Both are the monolith's Java defaults (an empty map and 0), kept rather than invented.
+      # Which is why this prefix is NOT in ConfigResourcesTest's stat-referencing prefixes: the
+      # guard fails a listed prefix it finds no Stat in.
+      soul-reaper:
+        abilities:
+          - name: soul-reaper
+            type: POLLEN
+
+      # --- tokenLink.yml: one entry, no numbers ---------------------------------------------
+      token-link:
+        abilities:
+          - name: token-link
+            type: OTHER
+            sound: token-link
+
+      # --- triangulation.yml: one entry -----------------------------------------------------
+      triangulation:
+        abilities:
+          - name: triangulation
+            type: POLLEN
+            duration: 3.0
+            pollen: 10
+            pollenPerLevel: 2
+
+      # --- vicious.yml: two entries --------------------------------------------------------
+      impale:
+        abilities:
+          - name: impale
+            type: ATTACK
+            sound: impale
+            minDamage: 550
+            maxDamage: 4000
+            damagePercent: 0.005
+
+      shooting-spike:
+        abilities:
+          # No damagePercent: the monolith's shooting spike dealt nextInt(25, 130), not a fraction
+          # of anything. maxDamage is therefore EXCLUSIVE for this ability and inclusive for impale.
+          - name: shooting-spike
+            type: ATTACK
+            sound: impale
+            spikes: 1
+            minDamage: 25
+            maxDamage: 130
+            radius: 10
+            slowDuration: 5
+
+      # --- water.yml: one entry ------------------------------------------------------------
+      water:
+        abilities:
+          # duration: 10000 is the monolith's own number in the wrong unit — every other ability's
+          # duration is seconds (4, 15, 45). getDuration0() turned it into 10000 * 1000 ms, i.e.
+          # a hundred minutes. Kept verbatim: WaterAbility's javadoc says why, and the Wave 3
+          # listener that would surface it is the only thing that can settle which was meant.
+          - name: water
+            type: POLLEN
+            radius: 5
+            duration: 10000.0

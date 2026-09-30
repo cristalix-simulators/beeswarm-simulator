@@ -875,6 +875,27 @@ RULES: tuple[Rule, ...] = (
          "collision, since the last file merged won; key: is a per-entry kind: bound to the "
          "AmuletKind enum, buffs are min/max StatRanges rather than values because they are ROLLED "
          "per instance, and 14 of the 19 granted stat names are retyped against simulator.stat"),
+    # Task 23, the bee abilities. The first `hive`-rooted file to move off `later`, and the only
+    # prefix family that needed SPLITTING rather than renaming.
+    #
+    # Sixteen files, seventeen rows below: the sixteen that exist, plus the one that does not. Four
+    # of the sixteen - bearMorph, bomb, boost and vicious - all declared the bare `hive.bee.abilities`,
+    # so the merged tree kept whichever bound last and three of the four families were unreachable;
+    # the `game` catch-all below cannot express that, because a Rule has ONE target and these four
+    # need four. So each gets its own Rule, and each carries a `kind:` on its entries where the
+    # monolith carried a `class:` string resolved with Class.forName - a typo there threw at boot and
+    # a MISSING key returned null and the ability vanished. Here the class IS the prefix.
+    #
+    # `festive-gift` has no row because the monolith's FestiveGift class has no YAML file anywhere in
+    # its tree; there are no values to migrate and inventing some would be inventing balance. The row
+    # that says so is in configs/ability.yml, where a reader of the numbers will find it.
+    Rule("ability", _path_under("beeswarm/bee/ability/"),
+         "simulator.beeswarm.ability.<kind>", "migrated", "2",
+         "all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since "
+         "Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 "
+         "files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - "
+         "the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), "
+         "exact only at the stat's declared default"),
     # ---- Wave 3 / 4: platform prefixes owned by later waves ----------------------------
     Rule("donate", _path_is("sprukkit/core/donate.yml", "sprukkit/wada/menu/donate-menu.yml"),
          "simulator.donate", "deferred", "3",

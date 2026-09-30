@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.bee;
 
+import dev.matswuuu.simulator.beeswarm.bee.controller.TestBees;
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.util.V3;
@@ -251,4 +252,92 @@ class TickCostTest {
                         + millisPerTick + " ms with " + lookupsPerTick + " lookups per tick");
     }
 
+
+    /**
+     * The cost of the handler Wave 3 adds, measured rather than estimated.
+     *
+     * <p>This is the one test in the class that is about a handler <b>production does not
+     * register</b>. {@code ServerBeeAbilityHandler} needs Wave 3's {@code TokenService}, so nothing
+     * constructs it — see {@code BeeAbilityHandler}'s class comment — and the shipped chain is two
+     * handlers long. That is the right answer today, but "an extra handler per bee per tick at
+     * 20 Hz" is a number a reviewer should see rather than trust, so this measures it.
+     *
+     * <p>The same 20 players x 50 bees x 400 ticks as
+     * {@link #theArithmeticCostOfATickIsAFractionOfTheBudget()}, with one extra handler registered
+     * between Hive and Gather. The ability handler here is the cheapest shape it can have: a
+     * {@code getToken} that immediately returns {@code null}. That is deliberate and it is the
+     * <b>upper bound on the saving</b>, not a lower bound on the cost — the real handler's
+     * {@code getToken} resolves a player, reads a Bukkit {@code Player}, possibly rescans the blocks
+     * around them and draws an ability, which is where the real cost lives and which is Wave 3's to
+     * measure. What this shows is the floor: one extra virtual call, one map lookup and one
+     * null-check per bee per tick, against the block-lookup cost the two shipped handlers already
+     * pay.
+     *
+     * <p>Nothing here is Bukkit and no assertion on wall-clock time is tight; the assertion is that
+     * the extra handler is a small fraction of the tick, with a generous factor so the test is not
+     * flaky on a loaded CI machine.
+     */
+    @Test
+    void aThirdHandlerCostsAFractionOfATick() {
+        int players = 20;
+        int ticks = 400;
+
+        // Each configuration measured twice, in both orders, and the MINIMUM of each pair kept. The
+        // per-handler cost here is a fraction of a microsecond against a chain that takes well under
+        // a millisecond, so a single sample of each would be dominated by JIT and GC noise and the
+        // delta could easily come out negative or 50%. Two orders, best-of-two, is the cheapest
+        // thing that is not a lie.
+        double without = Math.min(measure(players, ticks, false), measure(players, ticks, false));
+        double with = Math.min(measure(players, ticks, true), measure(players, ticks, true));
+
+        double microsPerBeeStep = (with - without) / 1_000.0 / (ticks * (double) players * BEES_PER_PLAYER);
+        System.out.printf("""
+                        [tick cost, third handler] %d players x %d bees, %d ticks
+                          without it   : %.4f ms/tick
+                          with it      : %.4f ms/tick
+                          difference   : %.4f ms/tick  (%.4f%% of the 50 ms Bukkit budget)
+                          per bee step : %.4f us
+                        %n""",
+                players, BEES_PER_PLAYER, ticks, without, with, with - without,
+                (with - without) / 50.0 * 100.0, microsPerBeeStep);
+
+        assertTrue(with < 50.0,
+                "a tick must fit in the 50 ms Bukkit budget with the extra handler too, was "
+                        + with + " ms");
+        // The load-bearing bound. 1000 bee-steps at 20 Hz with an extra handler is 1000 extra
+        // calls a tick, and this says that is still well under a millisecond - 2% of the budget -
+        // so the decision NOT to register it yet is about correctness (no token to collect), never
+        // about affordability. If this ever fails, the answer is not to raise the number.
+        assertTrue(with - without < 1.0,
+                "the third handler added " + (with - without) + " ms per tick for " + players
+                        + " players x " + BEES_PER_PLAYER + " bees, which is over 1 ms and 2% of "
+                        + "the Bukkit budget on its own");
+    }
+
+    /** One timed pass over {@code players x BEES_PER_PLAYER} bees, with or without the handler. */
+    private static double measure(int players, int ticks, boolean withAbilityHandler) {
+        CostController controller = new CostController();
+        controller.pollenEverywhere = true;
+        if (withAbilityHandler) {
+            TestBees.newDecliningAbilityHandler(controller);
+        }
+        BeeSwarmPlayer[] roster = new BeeSwarmPlayer[players];
+        for (int p = 0; p < players; p++) {
+            roster[p] = playerWithBees(BEES_PER_PLAYER);
+        }
+        for (int warmup = 0; warmup < 20; warmup++) {
+            for (BeeSwarmPlayer player : roster) {
+                controller.tick(player);
+            }
+        }
+        long start = System.nanoTime();
+        for (int tick = 0; tick < ticks; tick++) {
+            for (BeeSwarmPlayer player : roster) {
+                controller.tick(player);
+            }
+        }
+        // The parentheses matter: `System.nanoTime() - start / 1_000_000.0` would divide the epoch
+        // reading by a million and subtract, which is a number near 1e14 and not a duration.
+        return (System.nanoTime() - start) / 1_000_000.0 / ticks;
+    }
 }

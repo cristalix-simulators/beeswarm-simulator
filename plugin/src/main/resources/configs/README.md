@@ -848,6 +848,175 @@ are typed by its own catalogue — `item.yml` and `armor.yml`, both already cove
 stat-referencing prefix, and `BssShopTest.theShopGrantsNoStatAndSoIsNotAStatReferencingPrefix` says
 so from the other direction.
 
+## `simulator.beeswarm.ability.*` — 35 abilities in 18 prefixes, and the subsystem that does not exist yet
+
+All 35 of the monolith's ability entries, from its sixteen files under `beeswarm/bee/ability/`,
+across **eighteen** prefixes — one per kind of ability.
+
+### Nothing on this platform can produce an ability, and the file is still worth having
+
+The whole of the monolith's ability lifecycle was a token. `ServerBeeAbilityHandler.getToken` built
+an `AbstractToken` per flight, the bee flew to it, `spawnToken` handed it to `TokenService`, and
+`TokenService.tick` resolved it to a player by intersecting `net.minecraft.server.v1_12_R1
+.AxisAlignedBB`s and fired `UserCollectTokenEvent` to one of **eighteen** listeners, each of which
+did `instanceof <SomeAbility>` and applied the effect. Every one of those steps is outside Wave 2:
+
+- `AbstractToken.getBoundingBox()` and the `PlayerUtil.getEntity(player).boundingBox` intersection
+  are the monolith's own NMS wrappers, `sprukkit`'s, over a 1.12.2 server. This platform is
+  DiamondPaper 1.4.16 (1.17) and has no equivalent.
+- `TokenService` needs `GamePlayerService`, `MessageService` and `SchedulerService` — Spring beans
+  of a container this project does not have — and `UserCollectTokenEvent` is a Spring event with no
+  analogue here. (`EventService` is a scheduled arena lifecycle, not a bus.)
+- `User.getTargetMobs()`, which `getAbilityType` reads to choose `ATTACK` over `POLLEN`, is the mob
+  system (Wave 3), and "which field is the player standing in" is not a notion this port has.
+- The passability ray-trace behind the `ATTACK` area scan needs the NMS `World`.
+- `beeType.yml` — which is where a bee's ability slots (`AbilitySlot`: `probability`, `gifted`)
+  come from — is `simulator.beeswarm.bee`, still `deferred`.
+
+So `ServerBeeAbilityHandler` is **not** registered. `BeeAbilityHandler` — the chain contract, its
+`Integer.MAX_VALUE - 2` priority and its `handle` shape — is ported and nothing constructs it,
+because a bee that left the swarm for a point in the field and arrived at a token nothing collects
+would cost a player their formation and their pollen trip once every 10–45 seconds and pay nothing
+for it. `BssAbilityWiringTest.theCompositionRootRegistersNoAbilityHandler` pins that.
+
+What the file buys today is that 35 abilities, 37 buffs and six derived arithmetic methods **bind,
+validate and are type-checked against `simulator.stat` at boot**, where before this wave the prefix
+was `deferred` and nothing looked at them at all.
+
+### One prefix per kind, and why not one
+
+`ConfigurationService.registerConfig` takes a `(class, prefix)` pair, so a prefix binds exactly one
+shape, and the eighteen kinds have eighteen genuinely different shapes (`BeamStorm` is `(int, int)`,
+`Glob` is `(int)`, `BearMorphAbility` is `(String, Map<String, Stat>)`, `EasterBunnyAbility` is a
+list of bunny records). One bean carrying every field as optional would have let `radius` be a legal
+field on a heart-wave. The alternative — one bean holding a polymorphic `List<AbstractAbility>` —
+needs `@JsonTypeInfo` and `@JsonSubTypes`, which live in `com.fasterxml.jackson.annotation` **even in
+Jackson 3**; `AGENTS.md` forbids that package, the `:plugin` shadow jar relocates it, and
+`ru.cristalix.core:bukkit-api` may not go on the test classpath precisely because it bundles a
+pre-2.12 copy of those annotations.
+
+So `class:` is gone from every entry and the **class is the prefix**: `simulator.beeswarm.ability.bomb`
+binds a `BombConfig` and nothing else. The monolith read `class:` with `Class.forName` and threw on a
+typo at boot, but a *missing* `class:` key returned `null` and the ability vanished silently; a wrong
+kind here is a bind failure at `reload()`.
+
+### The four-file collision, split four ways
+
+`bearMorph.yml`, `bomb.yml`, `boost.yml` and `vicious.yml` **all** declared the bare
+`hive.bee.abilities`, so the merged tree kept whichever bound last and three of the four families
+were unreachable. `tools/migrate-configs` could only reserve one `simulator.beeswarm.ability` for
+them. The other twelve prefixes are the ones it had already reserved, verbatim; these six are the
+split. It is the same fix `BssArmorConfig` applied to `item.shopItem.armor.bag.list`.
+
+### Thirty buffs are retyped, and one stat type could not have been carried over at all
+
+`Stat.canMerge` compares `getClass()`, so a `PercentStat` offered to a stat the player's registry
+holds as a `FlatStat` is skipped with no exception and no log. In `simulator.beeswarm.ability.*` that
+is **every** buff the monolith typed `percentage` on an amount:
+
+| buff | monolith | here | buffs affected |
+|---|---|---|---|
+| `POLLEN`, `BEE_POLLEN`, `TOOL_POLLEN`, `BOMB_POLLEN`, `BEE_ATTACK`, `HONEY_PER_POLLEN` | `percentage` | `flat` | 14 bear + 6 bomb + 4 boost + 4 bunny + 1 mark = 29 |
+| `DEFENSE` | `progressive` | `percent` | 1 — 30 retyped in all, out of 37 |
+
+`DEFENSE` is the awkward one: `progressive` **does not bind from YAML at all** —
+`StatDefinitionMixin` hardcodes its own `@JsonSubTypes` and never consults `Stat.REGISTRY`, which is
+what `ProgressiveStatDefinition`'s javadoc has been saying since Task 4. It could not have been
+carried over under any type. `MOVE_SPEED`, `CRITICAL_CHANCE`, `CRITICAL_POWER`, `LOOT_LUCK`,
+`INSTANT_CONVERSION` and `INSTANT_BOMB_CONVERSION` were already `percentage` in the monolith and are
+`percent` here, and are unchanged.
+
+The five prefixes that grant a stat are in `ConfigResourcesTest`'s `STAT_REFERENCING_PREFIXES`
+(`bear-morph`, `bomb`, `boost`, `easter-bunny`, `pollen-mark`); the thirteen that grant none are not,
+because the guard now **fails** a listed prefix it finds no `Stat` in.
+
+### `bearMorph.yml` is the only file that used `multiplier`, and a `multiplier` does not exist here
+
+The monolith's `Stat` had `value` plus a separate `multiplier` (default `1`, and `setMultiplier`
+clamps it to `>= 1`), and `StatUtil.merge` did **both** `playerStat.sum(stat.value * stat.multiplier *
+m)` and `playerStat.addMultiplier(stat.multiplier)`. This platform's `Stat` has only `value`, and both
+`PercentStat.merge` and `FlatStat.merge` **add**. So every one of the fifteen bear buffs became
+`defaultValue * (m - 1)` — the same "minus 1.0 because the monolith multiplied and this platform
+adds" the booster slice applied:
+
+```
+POLLEN            m=2    default 1.0 -> flat    1.0     (1.0 -> 2.0)
+BEE_POLLEN        m=2    default 1.0 -> flat    1.0
+TOOL_POLLEN       m=2    default 1.0 -> flat    1.0
+BOMB_POLLEN       m=2    default 1.0 -> flat    1.0
+BEE_ATTACK        m=2    default 1.0 -> flat    1.0
+POLLEN            m=2.5  default 1.0 -> flat    1.5     (science bear)
+MOVE_SPEED        m=1.07 default 0.3 -> percent 0.021
+DEFENSE           m=1.5  default 0.0 -> percent 0.0     <- dead in the monolith too
+CRITICAL_CHANCE   m=1.1  default 0.0 -> percent 0.0     <- dead in the monolith too
+CRITICAL_POWER    m=2    default 0.0 -> percent 0.0     <- dead in the monolith too
+INSTANT_CONVERSION     m=1.1 default 0.0 -> percent 0.0
+INSTANT_BOMB_CONVERSION m=1.1 default 0.0 -> percent 0.0
+```
+
+**Five of the fifteen are zero, and they were zero in the monolith too.** The monolith's merge does
+`sum(0 * m) = 0` and then raises the player's own multiplier, and a stat whose `value` is `0` stays
+`0` however many times its multiplier is raised. They are carried as `0.0` rather than dropped,
+because a table that silently omits five buffs is worse than one that shows five zeroes — and
+`AbilityCatalogueTest.everyMultiplierBuffIsItsDefaultScaledByTheMonolithsMultiplier` pins the whole
+table, so a balance pass cannot quietly edit one.
+
+**The conversion is exact only at the stat's declared default**, and that is a balance-visible
+decision rather than a transcription detail. `x2` is a *relative* bonus and this platform's stats are
+*absolute*: a player already holding twice the default `POLLEN` from an amulet receives the same
+`+1.0` the fresh player does rather than another doubling. Every bear declares `maxAmount: 1`, so the
+bears do not stack with each other; they compose with other sources differently. If that is not the
+intent, the fix is a `StatProvider`-level rescale (the shape `BssAmulet#rescale` already uses) and
+not a bigger number here.
+
+### `festive-gift` is the nineteenth class and it is absent on purpose
+
+The monolith's `FestiveGift` — `players: int` and `items: Map<String, Integer>`, handing items to the
+N players nearest the token — has **no YAML file anywhere in its tree**: no `festiveGift.yml`, and
+nothing in the sixteen files names the key. There are no values to migrate, and inventing some would
+be inventing balance. Writing the class without the values would have been a shape with no data and
+no caller, so there is no `FestiveGift` class and no `festive-gift` prefix. Eighteen and 35 are the
+numbers this slice owes, and `AbilityCatalogueTest` pins both.
+
+### Four abilities are declared and granted to no bee
+
+`ice-blast`, `soul-ascender`, `soul-reaper` and `water` are configured, bound, indexable and
+**never selectable**: `beeType.yml` names thirty-one abilities and not these four.
+`AbilityService.select` only reaches an ability through a bee's slot, so they are catalogue entries
+nothing points at until that file lands and changes. They are ported because dropping them would
+make the catalogued set differ from the monolith's in a way nothing could see.
+
+### Two numbers that are wrong, and are kept
+
+`water`'s `duration: 10000` is the monolith's own number in the wrong unit — every other ability's
+duration is seconds (`4`, `15`, `45`), and `AbstractAbility.getDuration0()` turned `10000` into
+`10000 * 1000` ms, a hundred minutes. Either the author meant milliseconds and wrote a seconds field,
+or a water ability really does last a hundred minutes, and **nothing in this repository can tell
+which**. So it is carried verbatim, `WaterAbility`'s javadoc says why, and
+`AbilityCatalogueTest.watersDurationIsTheMonolithsAndNotACorrection` is what stops somebody "fixing"
+it silently.
+
+`soul-reaper` is an `AbstractBoostAbility` that declares **neither `buffs` nor `maxAmount`** — the
+reward for completing the soul was "get the token", and the buff was never filled in on either side.
+Both fields are the monolith's Java defaults (an empty map and `0`), kept. Its prefix is deliberately
+**not** in `STAT_REFERENCING_PREFIXES` for exactly that reason.
+
+### What is *not* here yet
+
+Everything in "Nothing on this platform can produce an ability" above, plus:
+
+- **`AbilityService.createToken`.** It built a `Location`, added the player to
+  `ability.getAvailablePlayers()` and pushed `HIVE_BEE_TOKEN_SPAWN`. The channel **is** on
+  `BssChannel` already and stays frozen; the token is not.
+- **The per-bee ability map.** The monolith copied `probability` and `gifted` onto a fresh ability
+  instance per bee (`AbilityService.createAbility` overwrote them after deserialising). Here one
+  definition is shared and the bee-side pair is `AbilitySlot`, so a `Stat` is not shared between two
+  bees' buffs. `AbilityService.select(slots, type, beeGifted)` takes it as parameters because
+  `BeeEntry` has `type`, `level` and `bond` and no abilities.
+- **The client half.** `ClientBeeAbilityHandler`, `BeamStormManager`, `SpawnBeeAbilityListener`,
+  `MarkLinkRenderer`, `MarkZone` and the eighteen activate listeners are all `mod`-module or
+  `beeswarm-mod-ui` code, and the `mod` module has no bee code in this port.
+
 ## `simulator.resource` — the currency, and why it is two resources
 
 `honey` is the **balance**: what the player has, what the shop spends
@@ -904,10 +1073,10 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | deferred | 2 | 13 |
 | deferred | 3 | 2 |
 | deferred | 4 | 20 |
-| deferred | later | 75 |
+| deferred | later | 58 |
 | dropped | 1 | 8 |
 | migrated | 1 | 1 |
-| migrated | 2 | 13 |
+| migrated | 2 | 30 |
 | partial | 1 | 2 |
 | reconciled | 1 | 2 |
 
@@ -924,23 +1093,23 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/amulet/star.yml` | `beeswarm.amulet` | `simulator.beeswarm.item.shopItem.amulet` | migrated | 2 | all 17 amulets across 5 files that ALL declared beeswarm.amulet.amulets - a monolith key collision, since the last file merged won; key: is a per-entry kind: bound to the AmuletKind enum, buffs are min/max StatRanges rather than values because they are ROLLED per instance, and 14 of the 19 granted stat names are retyped against simulator.stat |
 | `beeswarm/badge.yml` | `badge` | `simulator.beeswarm.badge` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/battle-pass/battle-pass.yml` | `beeswarm.battle-pass` | `simulator.battlePass` | deferred | 2 | — |
-| `beeswarm/bee/ability/beamStorm.yml` | `hive.bee.abilities.beam-storm` | `simulator.beeswarm.ability.beam-storm` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/bee/ability/bearMorph.yml` | `hive.bee.abilities` | `simulator.beeswarm.ability` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/bee/ability/bomb.yml` | `hive.bee.abilities` | `simulator.beeswarm.ability` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/bee/ability/boost.yml` | `hive.bee.abilities` | `simulator.beeswarm.ability` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/bee/ability/celebration/easter-bunny.yml` | `hive.bee.abilities.easter-bunny` | `simulator.beeswarm.ability.easter-bunny` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/bee/ability/flower-tsunami.yml` | `hive.bee.abilities.flower-tsunami` | `simulator.beeswarm.ability.flower-tsunami` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/bee/ability/glob.yml` | `hive.bee.abilities.glob` | `simulator.beeswarm.ability.glob` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/bee/ability/gumdropBarrage.yml` | `hive.bee.abilities.gumdrop-barrage` | `simulator.beeswarm.ability.gumdrop-barrage` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/bee/ability/heart-wave.yml` | `hive.bee.abilities.heart-wave` | `simulator.beeswarm.ability.heart-wave` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/bee/ability/ice-blast.yml` | `hive.bee.abilities.ice-blast` | `simulator.beeswarm.ability.ice-blast` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/bee/ability/mark.yml` | `hive.bee.abilities.pollen-mark` | `simulator.beeswarm.ability.pollen-mark` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/bee/ability/soul-ascender.yml` | `hive.bee.abilities.soul-ascender` | `simulator.beeswarm.ability.soul-ascender` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/bee/ability/soul-reaper.yml` | `hive.bee.abilities.soul-reaper` | `simulator.beeswarm.ability.soul-reaper` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/bee/ability/tokenLink.yml` | `hive.bee.abilities.token-link` | `simulator.beeswarm.ability.token-link` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/bee/ability/triangulation.yml` | `hive.bee.abilities.triangulation` | `simulator.beeswarm.ability.triangulation` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/bee/ability/vicious.yml` | `hive.bee.abilities` | `simulator.beeswarm.ability` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/bee/ability/water.yml` | `hive.bee.abilities.water` | `simulator.beeswarm.ability.water` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
+| `beeswarm/bee/ability/beamStorm.yml` | `hive.bee.abilities.beam-storm` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
+| `beeswarm/bee/ability/bearMorph.yml` | `hive.bee.abilities` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
+| `beeswarm/bee/ability/bomb.yml` | `hive.bee.abilities` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
+| `beeswarm/bee/ability/boost.yml` | `hive.bee.abilities` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
+| `beeswarm/bee/ability/celebration/easter-bunny.yml` | `hive.bee.abilities.easter-bunny` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
+| `beeswarm/bee/ability/flower-tsunami.yml` | `hive.bee.abilities.flower-tsunami` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
+| `beeswarm/bee/ability/glob.yml` | `hive.bee.abilities.glob` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
+| `beeswarm/bee/ability/gumdropBarrage.yml` | `hive.bee.abilities.gumdrop-barrage` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
+| `beeswarm/bee/ability/heart-wave.yml` | `hive.bee.abilities.heart-wave` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
+| `beeswarm/bee/ability/ice-blast.yml` | `hive.bee.abilities.ice-blast` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
+| `beeswarm/bee/ability/mark.yml` | `hive.bee.abilities.pollen-mark` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
+| `beeswarm/bee/ability/soul-ascender.yml` | `hive.bee.abilities.soul-ascender` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
+| `beeswarm/bee/ability/soul-reaper.yml` | `hive.bee.abilities.soul-reaper` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
+| `beeswarm/bee/ability/tokenLink.yml` | `hive.bee.abilities.token-link` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
+| `beeswarm/bee/ability/triangulation.yml` | `hive.bee.abilities.triangulation` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
+| `beeswarm/bee/ability/vicious.yml` | `hive.bee.abilities` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
+| `beeswarm/bee/ability/water.yml` | `hive.bee.abilities.water` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
 | `beeswarm/bee/bee.yml` | `beeswarm.bee` | `simulator.beeswarm.bee` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/bee/beeType.yml` | `beeswarm.bee` | `simulator.beeswarm.bee` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/beeswarm.yml` | `beeswarm` | `simulator.beeswarm` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |

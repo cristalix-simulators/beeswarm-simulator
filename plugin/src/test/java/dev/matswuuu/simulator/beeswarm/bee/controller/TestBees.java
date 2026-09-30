@@ -2,6 +2,7 @@ package dev.matswuuu.simulator.beeswarm.bee.controller;
 
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler;
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeHiveHandler;
+import dev.matswuuu.simulator.beeswarm.bee.handler.BeeAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.util.TimeUtil;
 import dev.matswuuu.simulator.beeswarm.util.V3;
 import org.junit.jupiter.api.Assertions;
@@ -246,6 +247,38 @@ public final class TestBees {
             public void gather(UUID playerId, int beeIndex, V3 block) {
             }
         };
+    }
+
+    /**
+     * A {@link BeeAbilityHandler} that always claims with {@code target}, so the chain tests can put
+     * one in the middle and prove it is consulted.
+     *
+     * <p>{@link BeeAbilityHandler}'s two hooks are {@code protected}, so an anonymous subclass in
+     * another package can override them — this factory lives here rather than in
+     * {@code BeeAbilityHandlerTest} because {@code HandlerPriorityTest} needs the same double from
+     * the other side of the package boundary, and one double the two agree on is what makes "the
+     * ability handler sits between Hive and Gather" a claim about the chain rather than about two
+     * separately-written stubs.
+     */
+    public static BeeAbilityHandler newAbilityHandler(BeeEntityController controller, V3 target) {
+        return new BeeAbilityHandler(controller) {
+            @Override
+            protected V3 getToken(UUID playerId, int beeIndex) {
+                return target;
+            }
+
+            @Override
+            protected void spawnToken(UUID playerId, int beeIndex) {
+            }
+        };
+    }
+
+    /**
+     * The same double, but declining — {@code null} from {@code getToken} — which is what an idle
+     * player looks like to the chain, and what lets a test reach the handler after it.
+     */
+    public static BeeAbilityHandler newDecliningAbilityHandler(BeeEntityController controller) {
+        return newAbilityHandler(controller, null);
     }
 
 }

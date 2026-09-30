@@ -5,6 +5,26 @@ import dev.matswuuu.config.ConfigurationService;
 import dev.matswuuu.config.format.ConfigFormatRegistry;
 import dev.matswuuu.config.provider.ClasspathConfigProvider;
 import dev.matswuuu.config.provider.ConfigProvider;
+import dev.matswuuu.simulator.beeswarm.ability.AbilityConfig;
+import dev.matswuuu.simulator.beeswarm.ability.AbilityService.AbilityKindConfig;
+import dev.matswuuu.simulator.beeswarm.ability.beamstorm.BeamStormConfig;
+import dev.matswuuu.simulator.beeswarm.ability.bearmorph.BearMorphConfig;
+import dev.matswuuu.simulator.beeswarm.ability.bomb.BombConfig;
+import dev.matswuuu.simulator.beeswarm.ability.boost.BoostAbilityConfig;
+import dev.matswuuu.simulator.beeswarm.ability.easterbunny.EasterBunnyConfig;
+import dev.matswuuu.simulator.beeswarm.ability.flowertsunami.FlowerTsunamiAbilityConfig;
+import dev.matswuuu.simulator.beeswarm.ability.goo.GlobConfig;
+import dev.matswuuu.simulator.beeswarm.ability.goo.GumdropBarrageConfig;
+import dev.matswuuu.simulator.beeswarm.ability.heartwave.HeartWaveAbilityConfig;
+import dev.matswuuu.simulator.beeswarm.ability.ice.IceBlastAbilityConfig;
+import dev.matswuuu.simulator.beeswarm.ability.mark.MarkConfig;
+import dev.matswuuu.simulator.beeswarm.ability.soul.SoulAscenderAbilityConfig;
+import dev.matswuuu.simulator.beeswarm.ability.soul.SoulReaperAbilityConfig;
+import dev.matswuuu.simulator.beeswarm.ability.tokenlink.TokenLinkConfig;
+import dev.matswuuu.simulator.beeswarm.ability.triangulate.TriangulationAbilityConfig;
+import dev.matswuuu.simulator.beeswarm.ability.vicious.ImpaleConfig;
+import dev.matswuuu.simulator.beeswarm.ability.vicious.ShootingSpikeConfig;
+import dev.matswuuu.simulator.beeswarm.ability.water.WaterAbilityConfig;
 import dev.matswuuu.simulator.beeswarm.field.FieldConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
@@ -16,10 +36,25 @@ import tools.jackson.databind.ObjectMapper;
 import java.nio.file.FileSystems;
 import java.nio.file.Path;
 import java.nio.file.PathMatcher;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Predicate;
 
 @Getter
 public class BeeSwarmConfigModule extends ConfigModule {
+
+    /**
+     * The prefix every ability kind sits under. Eighteen of them, one per kind; see
+     * {@link AbilityConfig} for why there is not one.
+     *
+     * <p>Thirteen of the eighteen are the prefix {@code tools/migrate-configs} had already
+     * reserved for the corresponding monolith file, verbatim; the other five are the split of
+     * the bare {@code simulator.beeswarm.ability} it had to use for {@code bearMorph.yml},
+     * {@code bomb.yml}, {@code boost.yml} and {@code vicious.yml} because all four declared the
+     * same {@code hive.bee.abilities} key. (The four files are five prefixes: {@code vicious.yml}
+     * declares both {@code impale} and {@code shooting-spike}.)
+     */
+    private static final String ABILITY_PREFIX = "simulator.beeswarm.ability.";
 
     private static final PathMatcher ROOT_MATCHER =
             FileSystems.getDefault().getPathMatcher("glob:**/*");
@@ -81,6 +116,22 @@ public class BeeSwarmConfigModule extends ConfigModule {
      */
     private ConfigSupplier<BssAmuletConfig> amuletConfig;
 
+    /**
+     * The prefix of each ability config, in the same order as {@link #abilityConfigs}.
+     *
+     * <p>Two parallel lists rather than a {@code Map<ConfigSupplier<?>, String>}: {@code
+     * ConfigSupplier} has no usable identity beyond {@code equals}, the lookup happens once per
+     * {@link #getAbilityKinds()} call, and two lists keep the halves in construction order by
+     * construction rather than by agreement.
+     */
+    private final List<String> abilityKinds = new ArrayList<>();
+
+    /**
+     * The eighteen ability beans, in {@link #abilityKinds} order. See {@link AbilityConfig} for why
+     * there is one per kind and {@link #getAbilityKinds()} for who reads them.
+     */
+    private final List<ConfigSupplier<? extends AbilityConfig>> abilityConfigs = new ArrayList<>();
+
     public BeeSwarmConfigModule(ObjectMapper objectMapper) {
         super(objectMapper);
     }
@@ -106,6 +157,78 @@ public class BeeSwarmConfigModule extends ConfigModule {
         this.itemConfig = service.registerConfig(BssItemConfig.class, "simulator.beeswarm.item.shopItem.tool");
         this.armorConfig = service.registerConfig(BssArmorConfig.class, "simulator.beeswarm.item.shopItem.armor");
         this.amuletConfig = service.registerConfig(BssAmuletConfig.class, "simulator.beeswarm.item.shopItem.amulet");
+
+        // The eighteen bee-ability prefixes. One bean per kind, because the eighteen kinds have
+        // eighteen different shapes and ConfigurationService.registerConfig binds one class at one
+        // prefix - dev.matswuuu.simulator.beeswarm.ability.AbilityConfig argues why a single
+        // polymorphic bean was not an option (it needs @JsonTypeInfo, and Jackson 3's annotations
+        // live in com.fasterxml, which AGENTS.md forbids).
+        //
+        // Four of the sixteen monolith files - bearMorph, bomb, boost and vicious - all declared the
+        // bare `hive.bee.abilities` key, and tools/migrate-configs could only reserve one
+        // `simulator.beeswarm.ability` for them. Splitting them is the same fix BssArmorConfig
+        // applied to `item.shopItem.armor.bag.list`, and the other twelve prefixes are the ones the
+        // migration tool already reserved, verbatim.
+        //
+        // `festive-gift` is NOT here and its reason is worth one line: the monolith's
+        // FestiveGift class has no YAML file anywhere in its tree, so there are no values to
+        // migrate. Registering the prefix would bind a bean whose @NotEmpty list is empty and turn
+        // reload() into a boot failure on a correct config.
+        registerAbility(service, BeamStormConfig.KIND, BeamStormConfig.class);
+        registerAbility(service, BearMorphConfig.KIND, BearMorphConfig.class);
+        registerAbility(service, BombConfig.KIND, BombConfig.class);
+        registerAbility(service, BoostAbilityConfig.KIND, BoostAbilityConfig.class);
+        registerAbility(service, EasterBunnyConfig.KIND, EasterBunnyConfig.class);
+        registerAbility(service, FlowerTsunamiAbilityConfig.KIND, FlowerTsunamiAbilityConfig.class);
+        registerAbility(service, GlobConfig.KIND, GlobConfig.class);
+        registerAbility(service, GumdropBarrageConfig.KIND, GumdropBarrageConfig.class);
+        registerAbility(service, HeartWaveAbilityConfig.KIND, HeartWaveAbilityConfig.class);
+        registerAbility(service, IceBlastAbilityConfig.KIND, IceBlastAbilityConfig.class);
+        registerAbility(service, MarkConfig.KIND, MarkConfig.class);
+        registerAbility(service, SoulAscenderAbilityConfig.KIND, SoulAscenderAbilityConfig.class);
+        registerAbility(service, SoulReaperAbilityConfig.KIND, SoulReaperAbilityConfig.class);
+        registerAbility(service, TokenLinkConfig.KIND, TokenLinkConfig.class);
+        registerAbility(service, TriangulationAbilityConfig.KIND, TriangulationAbilityConfig.class);
+        registerAbility(service, ImpaleConfig.KIND, ImpaleConfig.class);
+        registerAbility(service, ShootingSpikeConfig.KIND, ShootingSpikeConfig.class);
+        registerAbility(service, WaterAbilityConfig.KIND, WaterAbilityConfig.class);
     }
 
+    /**
+     * Every ability prefix, paired with its kind.
+     *
+     * <p>The kind is written next to the {@code registerConfig} call that creates the supplier, so
+     * the two facts that have to agree — the prefix and the bean's
+     * {@link AbilityConfig#kind()} — are on the same line, and
+     * {@link dev.matswuuu.simulator.beeswarm.ability.AbilityService#byName()} fails boot if they
+     * ever stop agreeing.
+     *
+     * <p>{@link ConfigSupplier} does not expose its prefix: its whole surface is {@code get()} and
+     * {@code onReload}, and it is deliberately not asked to. That is why the kind is a second list
+     * rather than read back off the supplier — and why {@link #registerAbility}
+     * appends to both in one place, since two hand-written lists would be two things to forget.
+     *
+     * <p>Order is {@code configs/ability.yml}'s order. Nothing depends on it — the catalogue is
+     * indexed by name — but a stable order is what makes a duplicate-name error reproducible.
+     */
+    public List<AbilityKindConfig> getAbilityKinds() {
+        List<AbilityKindConfig> kinds = new ArrayList<>(abilityConfigs.size());
+        for (int i = 0; i < abilityConfigs.size(); i++) {
+            kinds.add(new AbilityKindConfig(abilityKinds.get(i), abilityConfigs.get(i)));
+        }
+        return List.copyOf(kinds);
+    }
+
+    /**
+     * Registers one ability kind and records the prefix it went to.
+     *
+     * @param kind   the prefix's last segment, which is also the constant the bean returns from
+     *               {@link AbilityConfig#kind()}
+     * @param config the bean to bind there
+     */
+    private void registerAbility(ConfigurationService service, String kind,
+                                 Class<? extends AbilityConfig> config) {
+        this.abilityConfigs.add(service.registerConfig(config, ABILITY_PREFIX + kind));
+        this.abilityKinds.add(kind);
+    }
 }
