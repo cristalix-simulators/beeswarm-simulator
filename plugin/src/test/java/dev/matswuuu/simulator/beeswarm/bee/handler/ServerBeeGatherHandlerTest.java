@@ -9,6 +9,7 @@ import dev.matswuuu.simulator.beeswarm.field.FieldArea;
 import dev.matswuuu.simulator.beeswarm.field.FieldColor;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.beeswarm.quest.TestBridges;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
 import dev.matswuuu.simulator.beeswarm.stat.PollenColor;
 import dev.matswuuu.simulator.beeswarm.user.PollenManager;
@@ -121,7 +122,7 @@ class ServerBeeGatherHandlerTest {
         this.fields = new FieldService(List.of(new Field(
                 FIELD, 1, 0, FieldColor.WHITE, Map.of(PollenColor.WHITE, 100.0),
                 new FieldArea(WORLD, FIELD_MID, 1, 0))));
-        this.funnel = new PollenManager(this.fields, new FixedRoll());
+        this.funnel = new PollenManager(this.fields, new FixedRoll(), TestBridges.recording());
 
         World world = mock(World.class);
         when(world.getName()).thenReturn(WORLD);

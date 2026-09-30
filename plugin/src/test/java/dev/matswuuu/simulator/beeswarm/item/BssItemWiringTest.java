@@ -90,8 +90,15 @@ import static org.mockito.Mockito.when;
  * reading a registry, and it is the difference between a test that would notice the line being
  * deleted and one that would not. It <b>fails</b> if the file is not where it expects rather than
  * skipping, because a skip here is exactly the vacuity this class exists to avoid.
+ *
+ * <p><b>Public for one reason</b>: {@code registerBeansBody()} and {@link #readSource} are how a
+ * test in another package asserts something about the composition root, and
+ * {@code CollectionProgressBridgeTest.theCompositionRootBuildsOneBridgeAndGivesItToBothPaySites}
+ * needs them for exactly that. A copy of the path list in the second class would be a second thing
+ * to keep in step with this one's, and it is the file's location that has to stay right - which is
+ * the whole reason this class fails rather than skips.
  */
-class BssItemWiringTest {
+public class BssItemWiringTest {
 
     private static final UUID PLAYER_ID = new UUID(9, 13);
 
@@ -396,7 +403,7 @@ class BssItemWiringTest {
     // --- helpers ---
 
     /** {@code BeeSwarmSimulatorModule.registerBeans()}, read from the project's own source. */
-    static String registerBeansBody() {
+    public static String registerBeansBody() {
         String source = readSource("BeeSwarmSimulatorModule.java");
         int start = source.indexOf("protected void registerBeans()");
         assertTrue(start >= 0, "registerBeans() is gone from BeeSwarmSimulatorModule:\n" + source);
@@ -417,7 +424,7 @@ class BssItemWiringTest {
      * {@code BssArmorWiringTest.theConfigModuleRegistersTheArmourPrefix}, which is the only
      * assertion in the item family that needs a file outside the root package.
      */
-    static String readSource(String fileName) {
+    public static String readSource(String fileName) {
         for (String root : List.of("src/main/java/dev/matswuuu/simulator/beeswarm/",
                 "src/main/java/dev/matswuuu/simulator/beeswarm/config/",
                 "plugin/src/main/java/dev/matswuuu/simulator/beeswarm/",

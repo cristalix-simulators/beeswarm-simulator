@@ -20,6 +20,7 @@ import dev.matswuuu.simulator.beeswarm.hive.BeeProductionSource;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotSource;
 import dev.matswuuu.simulator.beeswarm.hive.PollenConversionService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.beeswarm.quest.TestBridges;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
 import dev.matswuuu.simulator.beeswarm.stat.PollenColor;
 import dev.matswuuu.simulator.beeswarm.user.CollectedPollenData;
@@ -245,7 +246,7 @@ class CoreLoopIntegrationTest {
                         FieldColor.WHITE,
                         Map.of(PollenColor.WHITE, 100.0),
                         new FieldArea(WORLD, searchTarget(), 1, 0))));
-        this.funnel = new PollenManager(this.fields, new FixedRoll());
+        this.funnel = new PollenManager(this.fields, new FixedRoll(), TestBridges.recording());
         // A stage-0 field starts its flowers at a third of a full one, which is what makes every
         // flower in it worth the same. The gate wants a full one, so the reservoir has all three of
         // its steps to spend: three default-cost collections empty a flower.
@@ -848,7 +849,7 @@ class CoreLoopIntegrationTest {
             Function<UUID, BeeSwarmPlayer> lookup =
                     id -> PLAYER_ID.equals(id) ? this.player : null;
             this.hive = new RecordingHive(this.controller, this.slots,
-                    new PollenConversionService(this.controller), this.production, lookup);
+                    new PollenConversionService(this.controller, TestBridges.recording()), this.production, lookup);
             this.delivered = new RecordingFunnel(loopFields, this.bee);
             this.gatherAmount = new FixedGatherAmount();
 
@@ -1103,7 +1104,7 @@ class CoreLoopIntegrationTest {
         private double lastBobPitch = -1.0;
 
         private RecordingFunnel(FieldService fields, ServerBee bee) {
-            super(fields, new FixedRoll());
+            super(fields, new FixedRoll(), TestBridges.recording());
             this.bee = bee;
         }
 

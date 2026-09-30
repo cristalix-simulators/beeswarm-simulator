@@ -3,6 +3,8 @@ package dev.matswuuu.simulator.beeswarm.hive;
 import dev.matswuuu.simulator.beeswarm.bee.controller.BeeEntityController;
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeHiveHandler;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.beeswarm.quest.BssLeaderboardKey;
+import dev.matswuuu.simulator.beeswarm.quest.CollectionProgressBridge;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
 import lombok.extern.slf4j.Slf4j;
 
@@ -10,9 +12,10 @@ import java.util.Objects;
 
 /**
  * Turns the pollen a player has gathered into honey. Ported from the monolith's
- * {@code dev.matswuuu.beeswarm.hive.PollenConversionService}, minus the four side effects the
- * platform has no equivalent for yet (guide requirement, quest event, leaderboard, i18n message).
- * See "What is not here" below.
+ * {@code dev.matswuuu.beeswarm.hive.PollenConversionService}, minus the two side effects the
+ * platform has no equivalent for yet (guide requirement, i18n message) and with the other two
+ * (quest event, leaderboard write) rewired onto {@link CollectionProgressBridge}. See "What is not
+ * here" below.
  *
  * <h2>{@code CONVERT_RATE} is a MULTIPLIER, and that contradicts its declared type</h2>
  *
@@ -52,10 +55,12 @@ import java.util.Objects;
  *       a stat provider, which needs no change here.</li>
  *   <li>{@code guideService.completeRequirement(user, "convert-honey", honey)},
  *       {@code new UserCompleteTaskEvent(...)} and
- *       {@code playerService.addLeaderboardData(user, LeaderboardKey.TOTAL_HONEY, honey)}. The
- *       platform's quest and guide stores exist and are reachable from {@code SimulatorPlayer}, but
- *       wiring them is a quest-wave change, not a conversion change — and
- *       {@code LeaderboardKey} has no Beeswarm instance yet.</li>
+ *       {@code playerService.addLeaderboardData(user, LeaderboardKey.TOTAL_HONEY, honey)}. The last
+ *       two are {@link CollectionProgressBridge#recordHoney}, called on the line that banks the
+ *       field; the first has no platform counterpart — {@code GuideService} exposes
+ *       {@code completeRequirement} only through its own stage handlers, and wiring the guide store
+ *       is a guide-wave change. {@code LeaderboardKey} has no Beeswarm instance of its own yet
+ *       either, so the criterion names live in {@link BssLeaderboardKey}.</li>
  *   <li>{@code MessageUtil.sendMessage(...)}. There is no i18n layer here and no message utility;
  *       the two user-facing strings the monolith sent on this path are a UI change.</li>
  * </ul>
@@ -80,10 +85,19 @@ public class PollenConversionService {
     public static final double MINIMUM_POLLEN = 1.0;
 
     private final BeeEntityController beeEntityController;
+    private final CollectionProgressBridge collectionProgress;
 
-    public PollenConversionService(BeeEntityController beeEntityController) {
+    /**
+     * {@code collectionProgress} is <b>required</b> for the same reason it is on
+     * {@link dev.matswuuu.simulator.beeswarm.user.PollenManager}: a second overload that left it out
+     * would be a hive that pays honey the player can see and no quest or leaderboard can, which is
+     * the invisible defect the monolith's {@code UserCompleteTaskEvent} used to hide behind.
+     */
+    public PollenConversionService(BeeEntityController beeEntityController,
+                                   CollectionProgressBridge collectionProgress) {
         this.beeEntityController =
                 Objects.requireNonNull(beeEntityController, "beeEntityController");
+        this.collectionProgress = Objects.requireNonNull(collectionProgress, "collectionProgress");
     }
 
     /**
@@ -117,6 +131,10 @@ public class PollenConversionService {
         if (converted > 0.0) {
             honey = converted * player.getStatValue(BeeStatNames.HONEY_PER_POLLEN).toDouble();
             player.setHoney(player.getHoney() + honey);
+            // The monolith's playerService.addHoney fired UserCompleteTaskEvent(MAKE_HONEY, honey)
+            // and addLeaderboardData(TOTAL_HONEY, honey) from this one line. Inside the guard, after
+            // the setter: the bridge reports what was banked, and only what was banked.
+            this.collectionProgress.recordHoney(player, honey);
             player.setPollen(Math.max(available - converted, 0.0));
         }
 

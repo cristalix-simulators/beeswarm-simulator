@@ -6,6 +6,7 @@ import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.field.FlowerBlock;
 import dev.matswuuu.simulator.beeswarm.field.InfinitiveFlowerBlock;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.beeswarm.quest.TestBridges;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
 import dev.matswuuu.simulator.beeswarm.stat.PollenColor;
 import dev.matswuuu.simulator.beeswarm.util.V3;
@@ -738,9 +739,9 @@ class PollenManagerTest {
     @Test
     void theManagerRefusesToBeBuiltWithoutItsDependencies() {
         assertThrows(NullPointerException.class,
-                () -> new PollenManager(null, new PollenFixtures.FixedRoll()));
+                () -> new PollenManager(null, new PollenFixtures.FixedRoll(), TestBridges.recording()));
         assertThrows(NullPointerException.class,
-                () -> new PollenManager(fieldService(0, FieldColor.WHITE), null));
+                () -> new PollenManager(fieldService(0, FieldColor.WHITE), null, TestBridges.recording()));
     }
 
     // ---------------------------------------------------------------- helpers

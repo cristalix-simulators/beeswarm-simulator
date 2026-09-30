@@ -1,8 +1,47 @@
-# Quest branches. Wave 2 replaces this with the real quest tree.
+# Quest branches.
+#
+# # What this file is, honestly
+#
+# The monolith's quest tree is nine files — beeswarm/quest/{black-bear,brown-bear,bunny,cupid,
+# mother-bear,panda-bear,polar-bear,science-bear}.yml — that ALL declared the same key
+# `beeswarm.quest`, so they collided and the one that merged last won. Only 9 bear/bunny quest
+# definitions survive out of the monolith's full tree, and configs/README.md records the prefix as
+# `deferred | 2`. Porting them is a later wave; what ships here is the smallest tree that proves
+# the collection wiring is real, and it is not fictional in the way the old placeholder was.
+#
+# # Why the mechanism is `resource` and not an accumulate-on-event requirement
+#
+# The platform's RequirementService has two mechanisms and only one can be driven from this repo.
+# `resource` and `rebirth` are STATE-DERIVED: ResourceRequirementHandler.getCompleted reads
+# `player.getResource(name).getValue()`, so a quest advances simply because the resource rose. The
+# other eleven requirement types are PROGRESS-INCREMENTED and need a registered
+# AbstractRequirementListener plus a Delegate that writes into the context's store — and the
+# platform ships GuideRequirementDelegateListener and BattlePassRequirementDelegateListener but no
+# QuestRequirementDelegateListener. Nothing anywhere writes QuestData.requirementsProgress. So a
+# quest on `open-loot-box` would report zero forever no matter what a game called.
+#
+# That is why CollectionProgressBridge credits the `honey` resource: a `resource` requirement with
+# `resourceName: honey` is the one requirement a collection can actually move.
+#
+# # Why only honey
+#
+# `configs/resource.yml` is frozen for this wave and declares exactly one resource, `honey`. There
+# is no pollen resource, and a `resourceName: pollen` requirement would read `orElse(BigNumber.ZERO)`
+# and report zero progress forever — the silent failure this tree exists to rule out. Pollen is
+# credited to the `ANY_POLLEN` and `<COLOR>_POLLEN` leaderboard criteria instead, which is where
+# the monolith credited it per colour anyway. The `COLLECT_*_FROM_FIELD` and `COLLECT_GOO` quest
+# lines need cumulative resources in a resource.yml that is not unfrozen yet.
+#
+# # The balance caveat, stated once
+#
+# `UserCompleteTaskEvent(MAKE_HONEY, honey)` accumulated; a `resource` requirement reads a
+# BALANCE. Nothing spends honey today — `subtractResource` is reachable only from the shop and the
+# loot box, neither ported — so the two agree. When the shop lands, these two quests want a
+# monotonic `TOTAL_HONEY_MADE` counter resource instead of `honey`, or a player who completes one
+# and then spends will see it reopen.
 simulator:
   quest:
     branches:
-      # placeholder until Wave 2
       - id: apiary
         displayName: §aПасека
         quests:
@@ -20,11 +59,10 @@ simulator:
                   type: percent
                   name: CRITICAL_CHANCE
                   value: 0.05
-            # NodeSettings.size is @NotNull with @Size(min = 2, max = 2), so it is
-            # required, not optional. Its absence fails the whole simulator.quest
-            # prefix at reload() and the plugin cannot boot — which is what the
-            # ConfigResourcesTest failure below is. The platform ships no default;
-            # alien-simulator's own quest configs set it explicitly.
+            # NodeSettings.size is @NotNull with @Size(min = 2, max = 2), so it is required, not
+            # optional. Its absence fails the whole simulator.quest prefix at reload() and the
+            # plugin cannot boot — which is what the ConfigResourcesTest failure below is. The
+            # platform ships no default; alien-simulator's own quest configs set it explicitly.
             nodeSettings:
               pos:
                 - 0
@@ -35,3 +73,43 @@ simulator:
               texture:
                 type: texture
                 path: simulator:textures/quest/critical-chance.png
+
+          # The second node exists so the tree is a tree. `parents` is a real edge that the quest
+          # menu and the platform's CompleteQuestRequirementHandler read, and a one-node branch
+          # would leave that field unexercised by anything shipped. It is also the node that makes
+          # the wiring demonstrable end to end: one requirement at 10 honey and one at 100 means a
+          # player's progress crosses one threshold and then the other, so a test can tell "the
+          # requirement moved" apart from "the requirement is trivially complete".
+          #
+          # `pos` is moved to x=256 so the two nodes do not overlap on the quest board; `size` is
+          # the same 128x128 the first node uses, and both are required for the reason above.
+          - id: apiary-novice
+            displayName: §aУверенный пасечник
+            parents:
+              - first-pollen
+            requirements:
+              - type: resource
+                id: apiary-novice-requirement
+                resourceName: honey
+                value: 100
+            rewards:
+              - id: apiary-novice-reward
+                type: stat
+                stat:
+                  # SUPER_CRITICAL_CHANCE is `type: percent` in simulator.stat, and
+                  # ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes walks this prefix
+                  # and fails on any stat whose declared type differs from the type used here. A
+                  # wrong type on a quest reward binds, validates, and grants nothing.
+                  type: percent
+                  name: SUPER_CRITICAL_CHANCE
+                  value: 0.01
+            nodeSettings:
+              pos:
+                - 256
+                - 0
+              size:
+                - 128
+                - 128
+              texture:
+                type: texture
+                path: simulator:textures/quest/super-critical-chance.png

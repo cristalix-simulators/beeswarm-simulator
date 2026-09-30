@@ -6,6 +6,7 @@ import dev.matswuuu.simulator.beeswarm.field.FlowerBlock;
 import dev.matswuuu.simulator.beeswarm.field.FlowerStateKey;
 import dev.matswuuu.simulator.beeswarm.field.InfinitiveFlowerBlock;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.beeswarm.quest.CollectionProgressBridge;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
 import dev.matswuuu.simulator.beeswarm.stat.PollenColor;
 import dev.matswuuu.simulator.beeswarm.utils.CalculationUtil;
@@ -214,25 +215,23 @@ import java.util.Random;
  *       between the second capacity clamp and the pollen payout, and <b>seven</b> listeners hooked
  *       it. Six are abilities and field mechanics: the soul ability, the ant challenge, the
  *       random-item field, the sprout, and the bubble and flame gathering passives. The seventh,
- *       {@code listener.pollen.GamePlayerCollectPollenEventListener}, is the one that matters
- *       here, because it is not a later wave's feature — it is the quest and leaderboard
- *       subsystem, and it ran on <em>every</em> collection: four {@code UserCompleteTaskEvent}s
- *       ({@code COLLECT_<COLOR>_POLLEN_FROM_FIELD}, {@code COLLECT_<COLOR>_POLLEN},
- *       {@code COLLECT_ANY_POLLEN_FROM_FIELD}, {@code COLLECT_ANY_POLLEN}, plus
- *       {@code COLLECT_GOO_FROM_FIELD} and {@code COLLECT_GOO} on a goo flower) and a per-colour
- *       {@code addLeaderboardData(<COLOR>_POLLEN, pollen)}. Several events and a leaderboard write
- *       per gather, per player, is the largest single thing this port drops, and it is a quest-wave
- *       change rather than a collection change — which is why it is named here rather than left for
- *       whoever first looks for a missing leaderboard. The cancellation hook goes with it:
- *       <b>nothing on this platform can cancel a collection yet.</b></li>
- *   <li><b>The {@code addHoney} side effects.</b> The monolith's
+ *       {@code listener.pollen.GamePlayerCollectPollenEventListener}, was the quest and leaderboard
+ *       subsystem and is now {@link CollectionProgressBridge} — its four {@code UserCompleteTaskEvent}s
+ *       collapse into one resource credit, and its per-colour leaderboard write into two criteria,
+ *       because {@code ResourceRequirement} is the platform's only quest mechanism that can be
+ *       driven from here. <b>The cancellation hook is still gone: nothing on this platform can
+ *       cancel a collection.</b> The four ability listeners arrive with their abilities.</li>
+ *   <li><b>The {@code addHoney} task event.</b> The monolith's
  *       {@code playerService.addHoney(user, honey)} was not just a setter: it also fired
  *       {@code UserCompleteTaskEvent(MAKE_HONEY, honey)} and wrote
- *       {@code addLeaderboardData(TOTAL_HONEY, honey)}. The port's equivalent is the bare
- *       {@code player.setHoney(...)} below, so both are gone — the same two omissions
- *       {@link dev.matswuuu.simulator.beeswarm.hive.PollenConversionService} records for its own
- *       call, and the reason the two are written the same way. The platform's quest and
- *       leaderboard stores are reachable from {@code SimulatorPlayer}; neither is wired.</li>
+ *       {@code addLeaderboardData(TOTAL_HONEY, honey)}. Both are now
+ *       {@link CollectionProgressBridge#recordHoney}, called on the line below that banks the
+ *       field, and the same hook covers
+ *       {@link dev.matswuuu.simulator.beeswarm.hive.PollenConversionService}'s own payout — which is
+ *       why the two are written the same way. The {@code addLeaderboardData} call had no
+ *       counterpart at all: this platform has no such method, and
+ *       {@code ru.cristalix.core.statistic.IPlayerStatisticService#addStatistic} is what stands in
+ *       for it.</li>
  *   <li><b>The two mod packets</b>, {@code SEND_CURSOR_MESSAGE} and
  *       {@code COLLECT_POLLEN_FLOWER_BLOCK}. There is no {@code ModTransferManager} on this
  *       platform and no {@code BssChannel} yet; they are the client-facing half of a Wave 3 change.
@@ -246,12 +245,12 @@ import java.util.Random;
  *       It was the only caller of {@link CollectedPollenData#setMetadata}.</li>
  * </ul>
  *
- * <h2>The constructor takes two arguments, and both are real</h2>
+ * <h2>The constructor takes three arguments, and the third is the one that matters</h2>
  *
  * <p>The monolith's took four — {@code playerService}, {@code fieldService}, {@code vipService},
  * {@code guideService} — of which {@code playerService} is now {@link BeeSwarmPlayer}'s own
- * setters, {@code vipService} only ever sent an info message on the unported bulk overload, and
- * {@code guideService} is not ported. The {@link Random} is what
+ * setters plus {@link CollectionProgressBridge}, {@code vipService} only ever sent an info message
+ * on the unported bulk overload, and {@code guideService} is not ported. The {@link Random} is what
  * {@link CalculationUtil#crit(Random, StatHolder, BigNumber)} already takes, and it is a parameter
  * for the same reason it is one there: {@code CRITICAL_CHANCE} and {@code SUPER_CRITICAL_CHANCE} are
  * read as probabilities, and a test that could not fix the roll could not assert an exact pollen
@@ -262,10 +261,23 @@ public class PollenManager {
 
     private final FieldService fieldService;
     private final Random random;
+    private final CollectionProgressBridge collectionProgress;
 
-    public PollenManager(FieldService fieldService, Random random) {
+    /**
+     * {@code collectionProgress} is <b>required</b>, and deliberately so.
+     *
+     * <p>There is no one-argument overload and no nullable bridge. A second constructor that left
+     * it out would be a collection path that banked pollen and honey and reported neither — green
+     * build, green suite, no income — which is the defect class this port has been bitten by
+     * repeatedly, and which is exactly what the monolith's Spring listener was invisible about. Six
+     * call sites pass one; the test fixtures pass a recording one.
+     */
+    public PollenManager(FieldService fieldService,
+                         Random random,
+                         CollectionProgressBridge collectionProgress) {
         this.fieldService = Objects.requireNonNull(fieldService, "fieldService");
         this.random = Objects.requireNonNull(random, "random");
+        this.collectionProgress = Objects.requireNonNull(collectionProgress, "collectionProgress");
     }
 
     /**
@@ -391,6 +403,9 @@ public class PollenManager {
 
         if (honey >= 1) {
             player.setHoney(player.getHoney() + honey);
+            // Inside the guard and after the setter, so the bridge reports the honey that was
+            // banked and only honey that was banked. See CollectionProgressBridge.
+            this.collectionProgress.recordHoney(player, honey);
         }
 
         // Clamp two: the conversion can leave the player over capacity even though the trip itself
@@ -402,6 +417,9 @@ public class PollenManager {
 
         if (remaining >= 1 && !infinitive) {
             player.setPollen(player.getPollen() + remaining);
+            // Post-conversion remainder, not the trip's BigNumber: this is the amount that reached
+            // the bank, and the !infinitive half is why an infinite reservoir credits no pollen.
+            this.collectionProgress.recordPollen(player, flowerColor, remaining);
         }
 
         return new CollectedPollenData(honey, remaining, source);

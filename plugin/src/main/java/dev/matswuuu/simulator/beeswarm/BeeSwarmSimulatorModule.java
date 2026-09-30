@@ -24,6 +24,8 @@ import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInitializer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
+import dev.matswuuu.simulator.beeswarm.quest.CollectionProgressBridge;
+import dev.matswuuu.simulator.beeswarm.quest.StatisticLeaderboardWriter;
 import dev.matswuuu.simulator.beeswarm.user.PollenManager;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.game.persistent.GameObjectDocument;
@@ -32,6 +34,8 @@ import dev.matswuuu.simulator.player.SimulatorPlayerFactory;
 import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
 import dev.matswuuu.simulator.player.SimulatorPlayerService;
 import org.bukkit.plugin.Plugin;
+import ru.cristalix.core.CoreApi;
+import ru.cristalix.core.statistic.IPlayerStatisticService;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.Objects;
@@ -94,6 +98,26 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * {@code preInit()}, which has already run. That is the whole reason this wiring is in
      * {@code registerBeans()} rather than in the constructor.
      *
+     * <h2>The bridge is built first, and both pay sites take it as a required argument</h2>
+     *
+     * <p>{@link CollectionProgressBridge} is the first statement of the method, ahead of both
+     * {@link PollenConversionService} and {@link PollenManager}, because neither has a constructor
+     * that can build one. That is the point of them requiring it: a collection path that banked
+     * pollen and honey and reported neither would be a green build, a green suite, and no income —
+     * which is the defect class this port has been bitten by seven times, and the one the monolith's
+     * Spring event bus made invisible rather than absent.
+     *
+     * <p>It needs {@code leaderboardService}, which is a {@code protected} field assigned in
+     * {@code preInit()}, and {@code executor}, which is {@code AbstractModule}'s virtual-thread
+     * pool. Both are the only handles this project has on the platform's statistic service:
+     * {@code LeaderboardService} holds an {@code IPlayerStatisticService} privately and registers
+     * it in the {@code CoreApi} registry, and it is read-only besides — it ranks by
+     * {@code requestRating} and never writes, so the write goes to the statistic service directly
+     * through {@link StatisticLeaderboardWriter}. Resolving that service through {@code CoreApi} in
+     * the composition root is also what keeps the only {@code ru.cristalix.core} reference in the
+     * game out of every test: {@code ru.cristalix.core:bukkit-api} may not be on the
+     * {@code :plugin} test classpath.
+     *
      * <h2>The twelve item registrations below are ordered, and every one of them is silent when wrong</h2>
      *
      * <p>{@code GameObject.REGISTRY} → {@code GameObjectDocument.REGISTRY} →
@@ -129,8 +153,21 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
     protected void registerBeans() {
         super.registerBeans();
 
+        // The collection->quest/leaderboard bridge, built before either pay site because both of
+        // them take it as a required constructor argument. `leaderboardService` is readable here -
+        // SimulatorModule assigned it in preInit() - and it is the only handle on the platform's
+        // statistic service: LeaderboardService holds one privately and registers it in the CoreApi
+        // registry, so this is where the lookup belongs. `executor` is AbstractModule's virtual-thread
+        // pool, which is exactly what a Mongo write belongs on; calling addStatistic inline from
+        // collectPollen would put a database round trip on the server tick.
+        CollectionProgressBridge collectionProgress = new CollectionProgressBridge(
+                new StatisticLeaderboardWriter(
+                        CoreApi.get().getService(IPlayerStatisticService.class)),
+                this.executor);
+
         ServerBeeEntityController beeController = new ServerBeeEntityController();
-        PollenConversionService conversionService = new PollenConversionService(beeController);
+        PollenConversionService conversionService =
+                new PollenConversionService(beeController, collectionProgress);
         new ServerBeeHiveHandler(
                 beeController,
                 new WorldHiveSlots(worldService),
@@ -142,7 +179,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         new ServerBeeGatherHandler(
                 beeController,
                 fieldService,
-                new PollenManager(fieldService, new Random()),
+                new PollenManager(fieldService, new Random(), collectionProgress),
                 new UnportedBeeGatherAmount(),
                 this::findPlayer);
 

@@ -8,6 +8,7 @@ import dev.matswuuu.simulator.beeswarm.hive.BeeProductionSource;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotSource;
 import dev.matswuuu.simulator.beeswarm.hive.PollenConversionService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.beeswarm.quest.TestBridges;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
 import dev.matswuuu.simulator.beeswarm.util.V3;
 import dev.matswuuu.simulator.stat.FlatStat;
@@ -49,7 +50,8 @@ class BeeSwarmWiringTest {
     private static ServerBeeEntityController wired(HiveSlotSource slots,
                                                     BeeProductionSource production) {
         ServerBeeEntityController controller = new ServerBeeEntityController();
-        PollenConversionService conversion = new PollenConversionService(controller);
+        PollenConversionService conversion =
+                new PollenConversionService(controller, TestBridges.recording());
         new ServerBeeHiveHandler(controller, slots, conversion, production, id -> null);
         return controller;
     }
@@ -82,7 +84,8 @@ class BeeSwarmWiringTest {
         player.registerStat(flat(BeeStatNames.HONEY_PER_POLLEN, 1.0));
         player.setPollen(1_000_000.0);
 
-        PollenConversionService conversion = new PollenConversionService(new ServerBeeEntityController());
+        PollenConversionService conversion = new PollenConversionService(
+                new ServerBeeEntityController(), TestBridges.recording());
 
         assertEquals(0.0, conversion.convert(player, 0.0),
                 "a placeholder zero would spin the hive and pay nothing, without logging");
@@ -196,7 +199,7 @@ class BeeSwarmWiringTest {
         new ServerBeeHiveHandler(
                 controller,
                 index -> { throw new AssertionError("the slot seam must not be read while idle"); },
-                new PollenConversionService(controller),
+                new PollenConversionService(controller, TestBridges.recording()),
                 (player, index) -> { throw new AssertionError("production must not be read while idle"); },
                 id -> null);
 

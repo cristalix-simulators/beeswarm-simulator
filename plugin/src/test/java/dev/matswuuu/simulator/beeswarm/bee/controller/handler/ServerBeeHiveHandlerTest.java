@@ -6,6 +6,7 @@ import dev.matswuuu.simulator.beeswarm.hive.BeeProductionSource;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotSource;
 import dev.matswuuu.simulator.beeswarm.hive.PollenConversionService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.beeswarm.quest.TestBridges;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
 import dev.matswuuu.simulator.beeswarm.util.V3;
 import dev.matswuuu.simulator.stat.FlatStat;
@@ -45,7 +46,7 @@ class ServerBeeHiveHandlerTest {
     private final ServerBeeHiveHandler handler = new TestableServerBeeHiveHandler(
             controller,
             index -> slots.get(index),
-            new PollenConversionService(controller),
+            new PollenConversionService(controller, TestBridges.recording()),
             (who, index) -> {
                 assertSame(player, who, "the production source is asked about the looked-up player");
                 productionQueries.add(index);

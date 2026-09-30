@@ -8,6 +8,7 @@ import dev.matswuuu.simulator.beeswarm.field.FlowerBlock;
 import dev.matswuuu.simulator.beeswarm.field.FlowerStateData;
 import dev.matswuuu.simulator.beeswarm.field.FlowerStateKey;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.beeswarm.quest.TestBridges;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
 import dev.matswuuu.simulator.beeswarm.stat.PollenColor;
 import dev.matswuuu.simulator.beeswarm.util.V3;
@@ -82,6 +83,20 @@ final class PollenFixtures {
     /**
      * The stats the collection path reads as {@code type: flat} in the shipped {@code stat.yml}.
      * Every one of them is a bare multiplier or an amount; see {@link BeeStatNames}.
+     *
+     * <p><b>{@code HONEY_PER_POLLEN} is here and is an AMOUNT, not a rate.</b> It used to sit in
+     * {@link #PERCENT_NAMES}, which is a claim about {@code stat.yml} that was simply false: the
+     * shipped file declares it {@code type: flat}, {@code defaultValue: 1.0},
+     * {@code maxValue: 10.0}, "сколько мёда выплачивается за одну пыльцу" - honey per one pollen,
+     * scaled by nothing. It is the single stat in this project that slice 3 already found a draft
+     * mis-typing, and a fixture that calls it a percentage is the same mis-typing in the one file
+     * every chain assertion is built on.
+     *
+     * <p>The change is <b>behaviourally inert</b> and deliberately so: {@code FlatStat} and
+     * {@code PercentStat} each hold a bare {@code double value} and {@code getValue()} returns it
+     * unchanged, and {@code SimulatorPlayer.getStatValue} reduces a stat to
+     * {@code new BigNumber(stat.getValue())} whatever its class. Nothing about a chain number moves.
+     * What moves is the sentence a reader takes away.
      */
     private static final List<String> FLAT_NAMES = List.of(
             BeeStatNames.POLLEN,
@@ -89,6 +104,7 @@ final class PollenFixtures {
             BeeStatNames.pollen(PollenColor.RED),
             BeeStatNames.GOO,
             BeeStatNames.CAPACITY,
+            BeeStatNames.HONEY_PER_POLLEN,
             BeeStatNames.CRITICAL_POWER,
             BeeStatNames.SUPER_CRITICAL_POWER);
 
@@ -97,7 +113,6 @@ final class PollenFixtures {
      * config's, not in how they are read: all of them are read bare.
      */
     private static final List<String> PERCENT_NAMES = List.of(
-            BeeStatNames.HONEY_PER_POLLEN,
             BeeStatNames.CONVERT_RATE,
             BeeStatNames.INSTANT_CONVERSION,
             BeeStatNames.GOO_CONVERSION,
@@ -152,7 +167,7 @@ final class PollenFixtures {
 
     /** A manager over this field whose crit rolls are fixed rather than random. See {@link FixedRoll}. */
     static PollenManager managerOver(FieldService service) {
-        return new PollenManager(service, new FixedRoll());
+        return new PollenManager(service, new FixedRoll(), TestBridges.recording());
     }
 
     static PollenManager managerOver(int beesRequired, FieldColor fieldColor) {

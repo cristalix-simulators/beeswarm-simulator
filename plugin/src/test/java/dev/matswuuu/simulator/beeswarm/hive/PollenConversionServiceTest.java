@@ -4,6 +4,7 @@ import dev.matswuuu.simulator.beeswarm.bee.controller.EntityBee;
 import dev.matswuuu.simulator.beeswarm.bee.controller.TestBees;
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeHiveHandler;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.beeswarm.quest.TestBridges;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
 import dev.matswuuu.simulator.beeswarm.util.V3;
 import dev.matswuuu.simulator.stat.FlatStat;
@@ -42,7 +43,8 @@ class PollenConversionServiceTest {
     private final List<UUID> stopped = new ArrayList<>();
     private final BeeHiveHandler hive = new RecordingHiveHandler(controller, stopped);
     private final BeeSwarmPlayer player = new BeeSwarmPlayer(PLAYER_ID);
-    private final PollenConversionService service = new PollenConversionService(controller);
+    private final PollenConversionService service =
+            new PollenConversionService(controller, TestBridges.recording());
 
     @Test
     void convertsAWholeProductionAtARateOfOne() {
@@ -187,7 +189,8 @@ class PollenConversionServiceTest {
         lonely.registerStat(flat(BeeStatNames.HONEY_PER_POLLEN, 1.0));
         lonely.setPollen(0.5);
 
-        PollenConversionService unwired = new PollenConversionService(new TestBees.StubController());
+        PollenConversionService unwired = new PollenConversionService(
+                new TestBees.StubController(), TestBridges.recording());
 
         double honey = assertDoesNotThrow(() -> unwired.convert(lonely, 1.0),
                 "a wiring bug must not abort the tick it happens on");
