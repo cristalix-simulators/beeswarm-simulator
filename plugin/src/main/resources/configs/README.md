@@ -1358,13 +1358,13 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 
 | Status | Wave | Files |
 |---|---|---|
-| deferred | 2 | 12 |
+| deferred | 2 | 11 |
 | deferred | 3 | 2 |
 | deferred | 4 | 20 |
 | deferred | later | 57 |
 | dropped | 1 | 8 |
 | migrated | 1 | 1 |
-| migrated | 2 | 32 |
+| migrated | 2 | 33 |
 | partial | 1 | 2 |
 | reconciled | 1 | 2 |
 
@@ -1380,7 +1380,7 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/amulet/shell.yml` | `beeswarm.amulet` | `simulator.beeswarm.item.shopItem.amulet` | migrated | 2 | all 17 amulets across 5 files that ALL declared beeswarm.amulet.amulets - a monolith key collision, since the last file merged won; key: is a per-entry kind: bound to the AmuletKind enum, buffs are min/max StatRanges rather than values because they are ROLLED per instance, and 14 of the 19 granted stat names are retyped against simulator.stat |
 | `beeswarm/amulet/star.yml` | `beeswarm.amulet` | `simulator.beeswarm.item.shopItem.amulet` | migrated | 2 | all 17 amulets across 5 files that ALL declared beeswarm.amulet.amulets - a monolith key collision, since the last file merged won; key: is a per-entry kind: bound to the AmuletKind enum, buffs are min/max StatRanges rather than values because they are ROLLED per instance, and 14 of the 19 granted stat names are retyped against simulator.stat |
 | `beeswarm/badge.yml` | `badge` | `simulator.beeswarm.badge` | migrated | 2 | all 23 badges, and 23 not 24 - the monolith's I18N names two more (coconut, pepper) that have no entry in its badge.yml, and its 16-field ladder is 15 badges long because no badge keys on `ant`; localizedName is dropped (no i18n layer here), imagePath becomes textureDisplay.path under the simulator:textures/ prefix, requirement becomes the BssBadgeRequirement enum (9 of the monolith's 27), and `buff` + `buffValues` becomes a List<Stat> of one entry per rank so the 161 stat references are type-checkable at all - which matters because Stat.canMerge drops a mismatched bonus silently. The 322 numbers are the monolith's UNCHANGED: this buff was summed, not multiplied, so there is no minus-1.0 conversion here, and 9 of the 18 stat names are flat where the monolith said percentage because they are amounts |
-| `beeswarm/battle-pass/battle-pass.yml` | `beeswarm.battle-pass` | `simulator.battlePass` | deferred | 2 | — |
+| `beeswarm/battle-pass/battle-pass.yml` | `beeswarm.battle-pass` | `simulator.battlePass` | migrated | 2 | three tiers and three quest categories, and NOT the monolith's fifty tiers or twenty missions: their rewards are twelve item names from five families this tree has not ported plus two p13n client models, and eleven of their twelve criteria have no platform Requirement subtype at all. The only registerable item rewards are the four *-local-booster names, and both reward lists are @NotEmpty, so a level carrying only a migrated free reward could not bind. Every criterion is a buy-shop-product COUNTER and not the honey BALANCE the previous revision shipped, because a resource criterion in a battle pass quest reads the player's pocket - BigNumberRequirementHandler overrides supports and needs no delegate - and reopens on the first purchase |
 | `beeswarm/bee/ability/beamStorm.yml` | `hive.bee.abilities.beam-storm` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
 | `beeswarm/bee/ability/bearMorph.yml` | `hive.bee.abilities` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
 | `beeswarm/bee/ability/bomb.yml` | `hive.bee.abilities` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |

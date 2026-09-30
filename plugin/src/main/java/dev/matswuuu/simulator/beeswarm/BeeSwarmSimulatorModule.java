@@ -3,6 +3,8 @@ package dev.matswuuu.simulator.beeswarm;
 import dev.matswuuu.simulator.SimulatorModule;
 import dev.matswuuu.simulator.beeswarm.ability.AbilityService;
 import dev.matswuuu.simulator.beeswarm.badge.BssBadgeService;
+import dev.matswuuu.simulator.beeswarm.battlepass.BssBattlePassProgression;
+import dev.matswuuu.simulator.beeswarm.battlepass.BssBattlePassShopProgressListener;
 import dev.matswuuu.simulator.beeswarm.bee.ServerBeeEntityController;
 import dev.matswuuu.simulator.beeswarm.bee.UnportedBeeGatherAmount;
 import dev.matswuuu.simulator.beeswarm.bee.UnportedBeeProduction;
@@ -269,6 +271,39 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         shopService.registerShopHandler(new BssShopHandler(gameObjectService,
                 Objects.requireNonNull(beeswarmPlayerService,
                         "getPlayerService() runs inside preInit(), before registerBeans()")));
+
+        // The battle pass progression, and the ONLY registration the battle pass needs. Not a
+        // GameServices component: the platform owns every other half (BattlePassService,
+        // BattlePassMenu, BattlePassCommand, the four listeners, the 1200-tick reset, and the
+        // `simulator.battlePass` prefix that configModule.getBattlePassConfig() hands back), and
+        // this is reached from RequirementService, which SimulatorModule already hands the
+        // platform's own listeners. Adding a field to GameServices for it would be a component
+        // whose reader is a service rather than this project's initializer - the lie GameServices
+        // exists to avoid.
+        //
+        // What is missing is the one thing the platform does not have: a code path from a
+        // completed quest to a tier. `PlayerBattlePassStore.setXp` has no caller in the resolved
+        // simulator-core plugin jar (build 972) outside the persistence document, `setLevel` is only
+        // reached by a premium PURCHASE, and `BattlePassQuest.xpReward` is read by BattlePassMenu
+        // to draw a number and never granted. So a tier could not advance from progress at all.
+        // BssBattlePassProgression is that roll, and BssBattlePassShopProgressListener is the write
+        // that triggers it.
+        //
+        // `requirementService` and `battlePassService` are both `protected` SimulatorModule fields
+        // assigned in preInit(), which has already run - the same reason the shop line above can
+        // read `beeswarmPlayerService`.
+        //
+        // Registered rather than merely constructed because RequirementService.registerListener
+        // is the only entry point, and ShopService.buy - the platform's, not this repository's -
+        // is the pay site that fires BuyShopProductRequirement with a GuideRequirementContext. The
+        // listener is a GuideShopRequirementListener so the criterion it honours is exactly the one
+        // the platform fires; see its class comment for why the platform's own
+        // BattlePassRequirementDelegateListener can never be reached, and for why the criterion is
+        // a buy-shop-product and not the honey balance the monolith's placeholder asked for.
+        requirementService.registerListener(new BssBattlePassShopProgressListener(
+                configModule.getBattlePassConfig(),
+                requirementService,
+                new BssBattlePassProgression(configModule.getBattlePassConfig())));
 
         // The badge catalogue, and the one GameServices component whose reader is this module's own
         // initializer. It is built here rather than left as a statement like AbilityService above

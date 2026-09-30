@@ -10,6 +10,7 @@ import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssItemConfig;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.battlepass.config.BattlePassConfig;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.game.GameObjectService;
 import dev.matswuuu.simulator.game.booster.config.BoosterItemConfig;
@@ -305,6 +306,20 @@ public final class BssTestConfigs {
      */
     public static ConfigSupplier<PerkConfig> perkConfig() {
         return supplier(PerkConfig.class, "simulator.perk");
+    }
+
+    /**
+     * The battle pass season, on the platform's own prefix.
+     *
+     * <p>The one binding recipe here for a prefix <b>this project does not register</b>:
+     * {@code simulator.battlePass} is bound by {@code ConfigModule}, and
+     * {@link dev.matswuuu.simulator.beeswarm.BeeSwarmConfigModule} inherits that line. Stating it
+     * here rather than in a battle-pass-local recipe is the point of the class: the recipe is the
+     * {@code platformConfigMapper} mirror, and a second copy of it is a second thing that can drift
+     * from the gate's.
+     */
+    public static ConfigSupplier<BattlePassConfig> battlePassConfig() {
+        return supplier(BattlePassConfig.class, "simulator.battlePass");
     }
 
     private static <T> ConfigSupplier<T> supplier(Class<T> configClass, String prefix) {

@@ -242,14 +242,14 @@ class ClassificationTest(unittest.TestCase):
         for record in records():
             statuses[record.status] = statuses.get(record.status, 0) + 1
         self.assertEqual(sum(statuses.values()), 136)
-        # 33 migrated + 2 partial + 2 reconciled + 8 dropped = 45 files decided now.
+        # 34 migrated + 2 partial + 2 reconciled + 8 dropped = 46 files decided now.
         #
         # The wave-2 rows are Task 17's tool.yml (1), Task 18's four armour files (4), Task 19's
         # five amulet files (5), Task 20's booster.yml (1), Task 22's two shop files (2), Task 23's
-        # sixteen ability files (16), Task 24's badge.yml (1) and Task 25's perks.yml (1):
-        # 1 + 4 + 5 + 1 + 2 + 16 + 1 + 1 = 31, plus stats.yml from Wave 1, which is `migrated` on
-        # wave 1 rather than 2. Each group moved together with its prefix, so `deferred` fell by
-        # exactly those 31 across the eight.
+        # sixteen ability files (16), Task 24's badge.yml (1), Task 25's perks.yml (1) and Task
+        # 26's battle-pass.yml (1): 1 + 4 + 5 + 1 + 2 + 16 + 1 + 1 + 1 = 32, plus stats.yml from
+        # Wave 1, which is `migrated` on wave 1 rather than 2. Each group moved together with its
+        # prefix, so `deferred` fell by exactly those 32 across the nine.
         #
         # This assertion was STALE by eighteen before Task 24 and still failed: it expected
         # `migrated == 14`, a number from before Task 17, while the generated table in
@@ -264,7 +264,7 @@ class ClassificationTest(unittest.TestCase):
         # the tree today, and 27 products at the monolith's honey prices are; the other 55 of the
         # monolith's 82 shop entries are omitted for a reason the rule and configs/shop.yml both
         # state, and BssShopTest holds the file to that list.
-        self.assertEqual(statuses["migrated"], 33)
+        self.assertEqual(statuses["migrated"], 34)
         self.assertEqual(statuses["partial"], 2)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 8)
@@ -274,7 +274,7 @@ class ClassificationTest(unittest.TestCase):
         # numbers and a reader who had to work out which one was the real story. Pinning the
         # DECIDED set and deriving the rest means exactly one number can drift, and it is the one
         # the breakdown above is written to explain.
-        self.assertEqual(statuses["deferred"], 136 - 33 - 2 - 2 - 8)
+        self.assertEqual(statuses["deferred"], 136 - 34 - 2 - 2 - 8)
 
     def test_the_four_armour_files_share_one_prefix_and_it_is_not_bag(self):
         # The collision, pinned. All four of the monolith's armour files declared the SAME key path

@@ -790,7 +790,56 @@ RULES: tuple[Rule, ...] = (
          "categories named after the monolith's own '# tools'/'# bags' comment headers, and 55 of "
          "the 82 entries are omitted for a stated reason - priced in items, not a registered "
          "GameObject, or free (honeyPrice 0 fails @Positive)"),
-    Rule("battle-pass", _path_under("beeswarm/battle-pass/"), "simulator.battlePass", "deferred", "2", ""),
+    # Task 26, the battle pass. `deferred` -> `migrated`, and it is the third Wave 2 prefix in a row
+    # the platform already owned: ConfigModule binds BattlePassConfig on `simulator.battlePass` and
+    # SimulatorModule builds BattlePassService, BattlePassMenu, BattlePassCommand, the four
+    # listeners, the BattlePassRequirementDelegateListener and the 1200-tick reset. So the config is
+    # nearly all of it - but not all of it, and the two halves that are not are the reason this note
+    # is longer than the booster's.
+    #
+    # The monolith's fifty tiers are NOT here. Their rewards are twelve item names from five
+    # families this tree has not ported (`item.base.treat`, `item.special.magicBean`,
+    # `item.craftable.usable.boost`, ... - all `deferred | later`) plus two `clazz: "p13n"` client
+    # 3-D model ids. A `game-object` reward naming an unregistered name binds, validates, and then
+    # throws out of GameObjectService.create on the first claim, AFTER the claim is recorded - so
+    # only the four names that resolve are carried (`white-`, `red-`, `blue-` and `luck-local-
+    # booster`, which are simulator.booster's StatBoosterItemDefinitions), at the monolith's own
+    # quantities. `rewards` and `premiumRewards` are BOTH @NotEmpty, so a level carrying only a
+    # migrated free reward cannot bind at all; three levels, not one, because PlayerBattlePassStore.xp
+    # is progress WITHIN a level and a one-rung ladder can never be left. `bundleLevels` is 3 for the
+    # same reason: it is what a SPECIAL purchase adds, and 50 would hand a buyer tier 51 of a
+    # three-tier pass.
+    #
+    # The monolith's twenty missions are NOT here either, and that is the platform's requirement
+    # catalogue rather than this wave's schedule. Eleven of its twelve `type:` values - LOG_IN,
+    # EQUIP_ITEM, FEED_TREAT_TO_BEE, KILL_MOB, DESTROY_SPROUT, USE_ITEM,
+    # REACH_ANT_CHALLENGE_SCORE, COLLECT_ANY_POLLEN, CRAFT_ITEM - have no `Requirement` subtype at
+    # all. Its tenth, BUY_ITEM, becomes `buy-shop-product`, and its eleventh, COMPLETE_QUEST, has a
+    # subtype that can be READ but is never WRITTEN (no registered AbstractRequirementListener fires
+    # on it), so it is absent rather than shipped inert. Three categories - hourly, daily, seasonal -
+    # are the monolith's three `updatePeriod` values.
+    #
+    # And the criterion is `buy-shop-product` rather than the `resource`/`honey` the previous
+    # revision of this file shipped, which is the counting-vs-balance answer with a bytecode
+    # reference: BigNumberRequirementHandler OVERRIDES AbstractRequirementHandler.supports with
+    # GenericUtils.matchByGenericSuperClass and asks for no delegate, so a `resource` criterion in a
+    # battle pass quest reads `player.getResource(name).getValue()` - a BALANCE - and reopens the
+    # moment the player spends it at the (ported) shop. BuyShopProductRequirementHandler does not
+    # override supports, so it needs a delegate, SimulatorModule gives it a
+    # BattlePassRequirementContext.HANDLER, and the read resolves to the platform's own accumulating
+    # questProgress table instead. See configs/battlePass.yml's header and
+    # BssBattlePassWiringTest.aResourceBackedCriterionReadsTheBalanceAndReopensOnASpend.
+    Rule("battle-pass", _path_under("beeswarm/battle-pass/"), "simulator.battlePass", "migrated", "2",
+         "three tiers and three quest categories, and NOT the monolith's fifty tiers or twenty "
+         "missions: their rewards are twelve item names from five families this tree has not ported "
+         "plus two p13n client models, and eleven of their twelve criteria have no platform "
+         "Requirement subtype at all. The only registerable item rewards are the four "
+         "*-local-booster names, and both reward lists are @NotEmpty, so a level carrying only a "
+         "migrated free reward could not bind. Every criterion is a buy-shop-product COUNTER and not "
+         "the honey BALANCE the previous revision shipped, because a resource criterion in a battle "
+         "pass quest reads the player's pocket - BigNumberRequirementHandler overrides supports and "
+         "needs no delegate - and reopens on the first purchase"),
+
     # Task 20, the booster slice. This is the second Wave 2 prefix to move from `deferred`
     # (structure only) to `migrated` (values in the tree today), and it is the first one where the
     # subsystem was never ported at all: simulator-core already ships StatBoosterItem,
