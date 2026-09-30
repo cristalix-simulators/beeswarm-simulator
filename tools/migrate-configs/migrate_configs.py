@@ -828,7 +828,47 @@ RULES: tuple[Rule, ...] = (
          "a donate-booster-pack item holding a LIST of booster names; BoosterDonateProcessor grants "
          "one definition by id and has no list form, so this is a Wave 3 donate-menu item"),
     Rule("lootbox", _path_is("beeswarm/item/lootbox/modifier-lootbox.yml"), "simulator.lootBox", "deferred", "2", ""),
-    Rule("perk", _path_is("beeswarm/perks.yml"), "simulator.perk", "deferred", "2", ""),
+    # Task 25, the perk slice. The fourth Wave 2 prefix to move from `deferred` (structure only) to
+    # `migrated` (values in the tree today), and the one where the platform owns so much that the
+    # config is not the whole gap. simulator-core ships `Perk` and `VipPerk` in `commons`,
+    # `PerkDefinition` / `VipPerkDefinition` / `PerkConfig`, `PerkFactory` / `VipPerkFactory`, the
+    # `PerkProvider` extension point and `PerkService` with its `registerPerkProvider` and
+    # `initializePerks`. `ConfigModule` line 105 registers `PerkConfig.class` on `simulator.perk`, so
+    # the prefix was ALREADY bound before this slice; `SimulatorModule` registers both
+    # `GameObject.REGISTRY` subtypes, both factories and the config, builds the `PerkService`, and
+    # `SimulatorPlayerInitializer.initializeData` calls `initializePerks` on every login.
+    # `SimulatorPlayer.hasPerk(String)` is the monolith's `User.hasPerk`, and the menu is the
+    # platform's too - `OpenPlayerInventoryPayload.perks` and simulator-core's own `InventoryMenu`
+    # `perkLayout`.
+    #
+    # NINE entries, not the monolith's seven. The two extras are the platform's and both are
+    # load-bearing in opposite ways. `vip-perk` LOUD: `PerkService`'s VIP provider does
+    # `gameObjectService.create("vip-perk")` and `GameObjectService` keys definitions by
+    # `getName()`, so the entry must be NAMED that, and without it `requireDefinition` throws from
+    # `initializePerks` on every VIP login. `cargo-module` is LOUDER because it is silent: it is
+    # `CargoModuleDonateProcessor.ID`, which `SimulatorPlayerService.initializeInventory` tests
+    # before merging `simulator.player.cargoModuleLimits` into the inventory limits, and a missing
+    # definition is never an error - the branch is simply never true. It is the platform's collapsed
+    # form of the monolith's `amulet-storage` (50) and `modifier-storage` (300), generalised into one
+    # perk over a per-type limit map; the two monolith names are ALSO declared, because the Wave 3
+    # donate menu sells them by id, and the 50 and the 300 belong in `simulator.player` on the item
+    # wave.
+    #
+    # The invented `steady-wings` placeholder is gone, and the text is the monolith's own
+    # `localization/item/perk/en_US.json` verbatim - including its contradiction with the code,
+    # which called `honey_speed` "2 times" and `double_pollen` "double" while multiplying both by
+    # 4. The 4 is a Java constant in `BssPerk` because `PerkDefinition` cannot carry a number; that
+    # is the whole of the re-keying, because there is no re-keying to do. The dropped
+    # `Действует до конца текущего сезона` line is the one thing that did not survive: a platform
+    # `Perk` has a single `description` String and no per-perk expiry field. See configs/perk.yml.
+    Rule("perk", _path_is("beeswarm/perks.yml"), "simulator.perk", "migrated", "2",
+         "all 7 of the monolith's perks, and 9 entries: the platform additionally needs a definition "
+         "NAMED `vip-perk` (PerkService creates it by name, so a VIP login throws without it) and one "
+         "named `cargo-module` (CargoModuleDonateProcessor.ID, read by SimulatorPlayerService."
+         "initializeInventory and silently never true without it, the collapsed form of the two "
+         "storage perks); a perk grants NO stat on this platform, so the monolith's 4D multipliers are "
+         "BssPerk constants and the prefix must stay out of ConfigResourcesTest."
+         "STAT_REFERENCING_PREFIXES"),
     Rule("guide", _path_is("sprukkit/guide.yml"), "simulator.guide", "deferred", "2", ""),
     # Task 17, the tool slice. The first Wave 2 prefix whose subsystem actually exists, so it moves
     # from `deferred` (structure only) to `migrated` (values in the tree today). The rule has to

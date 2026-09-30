@@ -8,6 +8,7 @@ import dev.matswuuu.simulator.beeswarm.field.Field;
 import dev.matswuuu.simulator.beeswarm.field.FieldArea;
 import dev.matswuuu.simulator.beeswarm.field.FieldColor;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
+import dev.matswuuu.simulator.beeswarm.perk.BssPerk;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.quest.TestBridges;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
@@ -194,25 +195,58 @@ class ServerBeeGatherHandlerTest {
     }
 
     /**
-     * The perk multiplier ships as {@code 1}, which is not a placeholder.
+     * Both halves of the perk multiplier, measured as deliveries rather than read off a constant.
      *
-     * <p>The monolith multiplied by {@code 4D} for {@code Perk.DOUBLE_POLLEN} and by {@code 1D}
-     * otherwise. Perks are Wave 2 and nothing can hold {@code "double_pollen"} today, so every
-     * player takes the {@code 1D} branch and the trip is worth exactly its amount times
-     * {@code BEE_POLLEN}. The literal below is the pin: it is {@code 4} in the monolith, so a change
-     * to the value would be a balance decision that has to be visible.
+     * <p>This replaced a pin on {@code ServerBeeGatherHandler.POLLEN_PERK_MULTIPLIER == 1.0}, which
+     * was true for two waves because nothing could hold the string {@code "double_pollen"} and the
+     * class said so in a comment. The perk slice gave {@code configs/perk.yml} the name and this
+     * handler the lookup, so the constant is the monolith's {@code 4} and the pin had to become an
+     * assertion about what a player banks.
+     *
+     * <p>It is strictly stronger than what it replaces on both ends. The old test proved the
+     * no-perk branch was exact ({@code 1 x BEE_POLLEN 1 x TRIP == TRIP}); this keeps that and adds
+     * the branch the monolith actually shipped, so a {@code 4} that was never applied, applied twice,
+     * or applied to the wrong side of {@code BEE_POLLEN} each fail here. A constant assertion could
+     * not: {@code 1D} and {@code 4D} were both "the constant".
+     *
+     * <p>The perk is granted by putting a platform {@link dev.matswuuu.simulator.game.perk.Perk} in
+     * the player's set, which is what {@code PerkService.initializePerks} leaves behind. The full
+     * route — a purchased donate id through the platform's own service and the shipped config — is
+     * {@code dev.matswuuu.simulator.beeswarm.perk.BssPerkWiringTest}'s; this is the handler's own
+     * contract, and the two are deliberately not the same test.
      */
     @Test
-    void thePerkMultiplierIsOneSoATripIsUnchangedByIt() {
-        assertEquals(1.0, ServerBeeGatherHandler.POLLEN_PERK_MULTIPLIER, 0.0,
-                "the monolith's DOUBLE_POLLEN multiplier is 4; Wave 1 ships the no-perk branch, and "
-                        + "it has to be an explicit 1 rather than a multiplier that is not applied");
+    void theDoublePollenPerkMultipliesTheTripAndItsAbsenceLeavesItExact() {
+        assertEquals(4.0, ServerBeeGatherHandler.POLLEN_PERK_MULTIPLIER, 0.0,
+                "the public constant is the monolith's 4D, kept so a balance change is visible in one "
+                        + "place. Nothing in production reads it - the lookup goes through BssPerk - so "
+                        + "without this assertion it could drift from the value actually applied and no "
+                        + "test would notice, which is the same 'a constant nobody reads' trap "
+                        + "BssPerkWiringTest.speedWalkIsDeclaredAndInertAndSaysWhy is about");
+        assertEquals(1.0, ServerBeeGatherHandler.pollenPerkMultiplier(this.owner), 0.0,
+                "no perk, so the monolith's 1D branch - kept as an explicit 1 rather than a skipped "
+                        + "multiplication");
 
-        // The arithmetic half: with BEE_POLLEN at 1 the bank is the bare amount, not a scaled one.
         flyToTarget();
 
         assertEquals(TRIP, this.owner.getPollen(), 1e-9,
                 "1 x BEE_POLLEN 1 x TRIP is TRIP, so the multiplication is exact rather than skipped");
+
+        // The other branch, on a second player so the first one's bank is not the baseline.
+        this.owner = player(Map.of());
+        dev.matswuuu.simulator.game.perk.Perk perk =
+                new dev.matswuuu.simulator.game.perk.Perk();
+        perk.setName(BssPerk.DOUBLE_POLLEN);
+        this.owner.getPerks().add(perk);
+
+        assertEquals(4.0, ServerBeeGatherHandler.pollenPerkMultiplier(this.owner), 0.0,
+                "and the monolith's DOUBLE_POLLEN 4D for a player who holds it");
+
+        flyToTarget();
+
+        assertEquals(4.0 * TRIP, this.owner.getPollen(), 1e-9,
+                "the same trip banks four times as much, so the multiplier is applied to the priced "
+                        + "trip rather than skipped, doubled, or applied before BEE_POLLEN");
     }
 
     /**

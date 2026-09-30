@@ -2,6 +2,7 @@ package dev.matswuuu.simulator.beeswarm.hive;
 
 import dev.matswuuu.simulator.beeswarm.bee.controller.BeeEntityController;
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeHiveHandler;
+import dev.matswuuu.simulator.beeswarm.perk.BssPerk;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.quest.BssLeaderboardKey;
 import dev.matswuuu.simulator.beeswarm.quest.CollectionProgressBridge;
@@ -46,13 +47,26 @@ import java.util.Objects;
  * makes the service's own tests assert on the economy directly and gives the caller something it
  * can log or forward; nothing in Wave 1 does, so the value is currently unused outside tests.
  *
+ * <h2>{@code honey_speed} is here, and it is a multiplier rather than a stat</h2>
+ *
+ * <p>The monolith read {@code gamePlayer.getSubscriptions().containsKey("honey_speed") ? 4D : 1D}
+ * as the last of {@code CalculationUtil.calculate}'s multipliers, so the {@code 4} scaled the pollen
+ * about to be converted and {@code Math.min(pollen, getPollen())} clamped the perked result to the
+ * bank. {@link #convert} keeps that order: the multiplication, then the clamp, then the
+ * {@code HONEY_PER_POLLEN} payment.
+ *
+ * <p>It is a {@link BssPerk} constant and not a {@code Stat}, which is a platform constraint rather
+ * than a preference: {@code PerkDefinition} has four fields — {@code name}, {@code displayName},
+ * {@code description}, {@code textureDisplay} — and no stat, so a perk <em>cannot</em> grant one.
+ * Every perk in the monolith was a boolean tested at a call site that then chose a number in Java,
+ * and that is the shape the port has. The gather side is the twin of this line and reads the same
+ * way; see {@code ServerBeeGatherHandler.pollenPerkMultiplier}. It was a documented omission for
+ * two waves ("this platform has no subscription store, so the multiplier is gone rather than
+ * faked") and Wave 2's perk slice is what closed it.
+ *
  * <h2>What is not here</h2>
  *
  * <ul>
- *   <li>The {@code honey_speed} subscription's {@code x4} multiplier. The monolith read
- *       {@code gamePlayer.getSubscriptions().containsKey("honey_speed")}; this platform has no
- *       subscription store, so the multiplier is gone rather than faked. A subscription arrives as
- *       a stat provider, which needs no change here.</li>
  *   <li>{@code guideService.completeRequirement(user, "convert-honey", honey)},
  *       {@code new UserCompleteTaskEvent(...)} and
  *       {@code playerService.addLeaderboardData(user, LeaderboardKey.TOTAL_HONEY, honey)}. The last
@@ -125,7 +139,13 @@ public class PollenConversionService {
     public double convert(BeeSwarmPlayer player, double productionAmount) {
         double available = player.getPollen();
         double rate = player.getStatValue(BeeStatNames.CONVERT_RATE).toDouble();
-        double converted = Math.min(Math.max(0.0, productionAmount * rate), available);
+        // honey_speed, in the monolith's position: it scaled the amount that was about to be
+        // converted, and the clamp to the bank came AFTER it. Applying it to `rate` instead would
+        // be the same multiplication on the same product, so the two are indistinguishable here -
+        // but keeping the monolith's order is what makes the clamp's meaning readable: a perked
+        // player is still capped by what they actually hold.
+        double honeySpeed = BssPerk.honeySpeedMultiplier(player);
+        double converted = Math.min(Math.max(0.0, productionAmount * rate * honeySpeed), available);
 
         double honey = 0.0;
         if (converted > 0.0) {

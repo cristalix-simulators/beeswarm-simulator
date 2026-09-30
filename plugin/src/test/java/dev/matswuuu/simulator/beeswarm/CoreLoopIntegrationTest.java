@@ -128,11 +128,13 @@ import dev.matswuuu.simulator.beeswarm.item.BssTestConfigs;
  *       of {@code setConverting} is {@code ServerBeeHiveHandler.setConverting} itself, which nothing
  *       calls. It throws rather than answering {@code 0} because a zero makes a hive spin the full
  *       720 degrees and pay nothing, forever, without logging.</li>
- *   <li><b>The perk multiplier is {@code 1}.</b> The monolith's {@code Perk.DOUBLE_POLLEN} makes a
- *       trip {@code x4}; perks are Wave 2 and nothing can hold {@code "double_pollen"} today, so
- *       {@code ServerBeeGatherHandler.POLLEN_PERK_MULTIPLIER} ships at the {@code 1D} branch. Every
- *       absolute pollen figure below is therefore "what the monolith paid a player with no perk".
- *       {@code ServerBeeGatherHandlerTest.thePerkMultiplierIsOneSoATripIsUnchangedByIt} pins it.</li>
+ *   <li><b>No fixture here holds a perk.</b> The monolith's {@code Perk.DOUBLE_POLLEN} makes a trip
+ *       {@code x4}, and {@code ServerBeeGatherHandler.pollenPerkMultiplier} now asks per player —
+ *       but none of these fixtures is granted one, so every absolute pollen figure below is "what
+ *       the monolith paid a player with no perk".
+ *       {@code ServerBeeGatherHandlerTest.theDoublePollenPerkMultipliesTheTripAndItsAbsenceLeavesItExact}
+ *       measures both branches, and {@code dev.matswuuu.simulator.beeswarm.perk.BssPerkWiringTest}
+ *       drives them with a perk the platform's own {@code PerkService} granted.</li>
  * </ol>
  *
  * <h2>Two arrival counts this gate exists to pin</h2>

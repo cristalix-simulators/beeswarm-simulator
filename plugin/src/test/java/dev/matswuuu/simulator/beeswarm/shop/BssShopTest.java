@@ -961,12 +961,18 @@ class BssShopTest {
      * <p>{@code PerkDefinition} carries {@code name}, {@code displayName}, {@code description} and
      * {@code textureDisplay} and <b>no stat</b> — read off the resolved
      * {@code dev.matswuuu.simulator:plugin:1.0.0-SNAPSHOT} jar with {@code javap}, where the class
-     * has exactly those four fields, and {@code VipPerkDefinition} adds none. So the
-     * {@code steady-wings} entry in {@code configs/perk.yml} grants nothing, mismatched or
-     * otherwise, and adding {@code simulator.perk} to {@code STAT_REFERENCING_PREFIXES} would trip
-     * that test's zero-references assertion rather than strengthen it. A reflection sweep is the
-     * check that keeps this true: the day {@code PerkDefinition} grows a {@link Stat}, the guard
-     * needs the prefix and this test says so.
+     * has exactly those four fields, and {@code VipPerkDefinition} adds none. So the nine entries in
+     * {@code configs/perk.yml} grant nothing, mismatched or otherwise, and adding
+     * {@code simulator.perk} to {@code STAT_REFERENCING_PREFIXES} would trip that test's
+     * zero-references assertion rather than strengthen it. A reflection sweep is the check that keeps
+     * this true: the day {@code PerkDefinition} grows a {@link Stat}, the guard needs the prefix and
+     * this test says so.
+     *
+     * <p>The perk slice added the wider version of the same claim —
+     * {@code BssPerkWiringTest.aPerkGrantsNoStatEvenThroughItsSuperclass} walks the class hierarchy
+     * rather than {@code getDeclaredFields()} alone, which is the vacuity Task 23 found in this
+     * project's own collector, and it also asserts that {@code simulator.perk} is absent from the
+     * guard's list as a <em>value</em> rather than as a line of source.
      */
     @Test
     void perkDefinitionsGrantNoStatAndSoCannotHideAMismatch() {

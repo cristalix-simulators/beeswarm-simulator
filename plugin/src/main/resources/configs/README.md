@@ -60,10 +60,14 @@ and asserts the same thing from the other side, so the day a product grows a sta
 names the fix (re-type it against `simulator.stat` *and* add the prefix).
 
 `simulator.perk` is absent for a different and more interesting reason: `PerkDefinition` carries
-`name`, `displayName`, `description` and `textureDisplay` and **no stat at all**, so the shipped
-`steady-wings` entry grants nothing, mismatched or otherwise.
+`name`, `displayName`, `description` and `textureDisplay` and **no stat at all**, so every entry
+grants nothing, mismatched or otherwise — a perk on this platform is a *name* the call sites test,
+and the two numbers the monolith attached to perks (`double_pollen`'s and `honey_speed`'s `4D`) are
+Java constants in `BssPerk`, not config values, because the platform's bean cannot carry them.
 `BssShopTest.perkDefinitionsGrantNoStatAndSoCannotHideAMismatch` is a reflection sweep that fails the
-day that stops being true.
+day that stops being true, and `BssPerkWiringTest.aPerkGrantsNoStatEvenThroughItsSuperclass` is the
+wider version that also walks the class hierarchy and asserts the prefix is absent from the guard's
+list as a value.
 
 | Prefix | File | Owning wave | Status |
 |---|---|---|---|
@@ -81,7 +85,7 @@ day that stops being true.
 | `simulator.guide` | `guide.yml` | Wave 2 | placeholder |
 | `simulator.leaderboard` | `leaderboard.yml` | Wave 2 | placeholder |
 | `simulator.lootBox` | `lootbox.yml` | Wave 2 | placeholder |
-| `simulator.perk` | `perk.yml` | Wave 2 | placeholder |
+| `simulator.perk` | `perk.yml` | Wave 2 (Task 25) | real — all 7 of the monolith's perks, and **9** entries: the platform needs a definition *named* `vip-perk` and one named `cargo-module`, and grants no stat at all. See below. |
 | `simulator.pet` | `pet.yml` | Wave 2 | placeholder |
 | `simulator.quest` | `quest.yml` | Wave 2 | placeholder |
 | `simulator.shop` | `shop.yml` | Wave 2 (Task 22) | real — 10 shops and 27 products, every honey price the monolith's own honey-priced shops carried, verbatim; re-keyed in four ways, and 55 of the monolith's 82 entries are omitted for a stated reason. See below. |
@@ -1050,6 +1054,88 @@ are typed by its own catalogue — `item.yml` and `armor.yml`, both already cove
 stat-referencing prefix, and `BssShopTest.theShopGrantsNoStatAndSoIsNotAStatReferencingPrefix` says
 so from the other direction.
 
+## `simulator.perk` — 9 entries for 7 perks, because the platform needs two names of its own
+
+Every perk the monolith sold, and the whole of the perk data model. A platform `PerkDefinition` is a
+name plus three display fields, so this file is a catalogue of names and nothing else — and the two
+names the platform needs are as load-bearing as the seven the monolith had.
+
+### The platform owns the subsystem, and `simulator.perk` was already a bound prefix
+
+`ConfigModule` line 105 registers `PerkConfig.class` on `simulator.perk`, so this was never a prefix
+this project had to create. `SimulatorModule` registers both `GameObject.REGISTRY` subtypes (lines
+440-441), both factories (494-495) and the config (502), and builds the `PerkService` (506).
+`SimulatorPlayerInitializer.initializeData` line 127 calls `initializePerks` on every login, and
+`SimulatorPlayer.hasPerk(String)` is the monolith's `User.hasPerk`. The menu is the platform's too:
+`OpenPlayerInventoryPayload.perks` carries them to the mod and simulator-core's own `InventoryMenu`
+lays them out in its `perkLayout`. So there was **no registration to add** and the file is most of
+the slice.
+
+What the platform does not have is anything that *hands* a perk over, and that is the one line of
+Java this prefix owed: `BssPerkDonateProcessor`, the monolith's
+`PlayerSucceedDonatePerkEventListener`. `DonateService.getDonateProcessor` throws
+`IllegalStateException("No donate processor found for %s")` when nothing claims a product, and
+`SimulatorModule` registers eleven processors of which **none** claims a perk name — so a purchase of
+`double_pollen` was billed, merged into `purchasedDonate`, and then thrown. The player was charged
+and told the item could not be issued, and the perk did not arrive until they reconnected.
+
+### `vip-perk` and `cargo-module` are the two that are not the monolith's
+
+They fail in opposite ways, which is why neither can be left to a later wave.
+
+- **`vip-perk` (`type: vip-perk`) is loud.** `PerkService`'s second built-in provider is
+  `gameObjectService.create("vip-perk")`, and `GameObjectService` keys `allDefinitions` by
+  `GameObjectDefinition#getName()` — **not** by type. So the entry has to be *named* `vip-perk`.
+  Without it `requireDefinition` throws on every VIP login, and the initializer calls
+  `initializePerks` on *every* login. It is `VipPerkDefinition` rather than a `PerkDefinition`
+  because that is the one subtype `PerkDefinition`'s `@JsonSubTypes` declares, and because
+  `PerkService` calls `VipPerk#setEndTime` on the result.
+- **`cargo-module` is louder, because it is silent.** `SimulatorPlayerService.initializeInventory`
+  reads `hasPerk(CargoModuleDonateProcessor.ID)` — the literal `"cargo-module"` — and merges
+  `PlayerConfig.cargoModuleLimits` into the inventory limits when it is true. A missing definition is
+  not an error anywhere: the branch is simply never taken, the extra slots are never granted, and
+  nothing logs.
+
+`cargo-module` is the platform's **collapsed** form of the monolith's two storage perks
+(`amulet-storage`, 50 amulet slots, and `modifier-storage`, 300 modifier slots, both read at limit
+time in the monolith's `ItemService`). Both monolith names are *also* declared, because the Wave 3
+donate menu sells them by id. The 50 and the 300 themselves belong in
+`simulator.player.cargoModuleLimits`, which is `simulator.yml`'s prefix and the **item wave's** half,
+not this file's. So `cargo-module` is reachable today and grants nothing, and that is a stated gap.
+
+### Nothing here grants a stat, and nothing here could
+
+`javap -p` on the resolved `dev.matswuuu.simulator:plugin:1.0.0-SNAPSHOT` jar (sha1-prefix
+`596a1ccc0cdd859378734bd856b4a095fae2498b`) shows `PerkDefinition` with exactly four declared fields
+— `name`, `displayName`, `description`, `textureDisplay` — and `VipPerkDefinition` adding none. So
+`simulator.perk` cannot hide a `Stat.canMerge` type mismatch, and it must **not** be added to
+`ConfigResourcesTest.STAT_REFERENCING_PREFIXES`: that test fails any listed prefix from which it
+collects zero references, so listing a prefix that grants no stat breaks the guard rather than
+strengthening it. `BssShopTest.perkDefinitionsGrantNoStatAndSoCannotHideAMismatch` is the existing
+reflection sweep; `BssPerkWiringTest.aPerkGrantsNoStatEvenThroughItsSuperclass` is the wider one,
+which walks the class hierarchy and asserts the prefix's absence from the guard's list as a value.
+
+The consequence for the port is the load-bearing one: **every perk effect in the monolith was applied
+at a call site, as a multiplier chosen in Java** — never as a config value, because the bean cannot
+hold one. The monolith's `4D` for `double_pollen` (`ServerBeeGatherHandler`) and its `4D` for
+`honey_speed` (`PollenConversionService`) are `BssPerk` constants; `speed-walk`'s `1.15` has no
+application site here at all, because the monolith applied it in a `User.getWalkSpeed()` override
+this port has no counterpart for. No number in this file is one the game reads.
+
+### The text contradicts the code, and both are carried as the monolith had them
+
+The monolith's own localisation — `localization/item/perk/en_US.json`, its only perk localisation —
+calls `honey_speed` "в 2 раза" and names `double_pollen` "Двойная пыльца", while the code it shipped
+multiplied **both** by 4. The names and the descriptions below are the monolith's, verbatim; the 4 is
+the monolith's code, verbatim. One of the two is a balance or copy decision for a human and this port
+does not get to pick which, so the contradiction is recorded rather than resolved.
+
+The `§cДействует до конца текущего сезона` line every one of those descriptions ended with is the
+one thing that did **not** survive. A platform `Perk` has a single `description` String and no
+per-perk expiry field; `getExtraDescription()` exists only on `VipPerk`, whose expiry the platform
+computes from `vipEndTime`. There is no season subsystem here to date an expiry against, so the line
+would have been a promise nothing could keep.
+
 ## `simulator.beeswarm.ability.*` — 35 abilities in 18 prefixes, and the subsystem that does not exist yet
 
 All 35 of the monolith's ability entries, from its sixteen files under `beeswarm/bee/ability/`,
@@ -1272,13 +1358,13 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 
 | Status | Wave | Files |
 |---|---|---|
-| deferred | 2 | 13 |
+| deferred | 2 | 12 |
 | deferred | 3 | 2 |
 | deferred | 4 | 20 |
 | deferred | later | 57 |
 | dropped | 1 | 8 |
 | migrated | 1 | 1 |
-| migrated | 2 | 31 |
+| migrated | 2 | 32 |
 | partial | 1 | 2 |
 | reconciled | 1 | 2 |
 
@@ -1357,7 +1443,7 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/mob/snail.yml` | `mob` | `simulator.beeswarm.mob` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/mob/spider.yml` | `mob` | `simulator.beeswarm.mob` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/mob/werewolf.yml` | `mob` | `simulator.beeswarm.mob` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/perks.yml` | `beeswarm.perk` | `simulator.perk` | deferred | 2 | — |
+| `beeswarm/perks.yml` | `beeswarm.perk` | `simulator.perk` | migrated | 2 | all 7 of the monolith's perks, and 9 entries: the platform additionally needs a definition NAMED `vip-perk` (PerkService creates it by name, so a VIP login throws without it) and one named `cargo-module` (CargoModuleDonateProcessor.ID, read by SimulatorPlayerService.initializeInventory and silently never true without it, the collapsed form of the two storage perks); a perk grants NO stat on this platform, so the monolith's 4D multipliers are BssPerk constants and the prefix must stay out of ConfigResourcesTest.STAT_REFERENCING_PREFIXES |
 | `beeswarm/phenomenon/draught.yml` | `beeswarm.phenomenon.draught` | `simulator.beeswarm.phenomenon.draught` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/phenomenon/goo-slime.yml` | `beeswarm.phenomenon.goo-slime` | `simulator.beeswarm.phenomenon.goo-slime` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/phenomenon/phenomenon.yml` | `beeswarm.phenomenon` | `simulator.beeswarm.phenomenon` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |

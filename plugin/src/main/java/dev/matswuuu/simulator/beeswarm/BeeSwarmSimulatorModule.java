@@ -22,6 +22,7 @@ import dev.matswuuu.simulator.beeswarm.item.ToolItemFactory;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssAmuletDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssArmorDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument;
+import dev.matswuuu.simulator.beeswarm.perk.BssPerkDonateProcessor;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInitializer;
@@ -231,6 +232,21 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         GameObjectDocument.REGISTRY.registerSubtype(BssAmulet.TYPE, BssAmuletDocument.class);
         gameObjectService.registerConfig(configModule.getAmuletConfig());
         gameObjectService.registerFactory(new AmuletItemFactory(statService));
+
+        // The perk donate processor, and the last of the three DonateProcessors this project owns
+        // of a family the platform started. SimulatorModule registers eleven of them and none
+        // claims a perk name, so buying `double_pollen` was billed, merged into purchasedDonate,
+        // and then thrown out of DonateService.getDonateProcessor as
+        // IllegalStateException("No donate processor found for %s") - the player charged and told
+        // the item could not be issued, and the perk not arriving until they reconnected. This is
+        // the same shape as the shop line below: the platform built the service and left one
+        // registration for the game, and both are silent until money moves.
+        //
+        // `gameObjectService` is the same field the three item registrations above use, and
+        // `perkService` is a `protected` SimulatorModule field assigned in preInit() - readable
+        // here for the reason this method is where the wiring lives. NOT a GameServices component:
+        // DonateService is the reader, and it holds the processor in its own set.
+        donateService.registerProcessor(new BssPerkDonateProcessor(gameObjectService, perkService));
 
         // The one line the shop needs, and the whole of what this project owns of it.
         // SimulatorModule built ShopService, ShopMenu, the BuyShopProduct/OpenShopMenu payload

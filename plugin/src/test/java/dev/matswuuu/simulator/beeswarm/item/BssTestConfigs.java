@@ -13,6 +13,7 @@ import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.game.GameObjectService;
 import dev.matswuuu.simulator.game.booster.config.BoosterItemConfig;
+import dev.matswuuu.simulator.game.perk.config.PerkConfig;
 import dev.matswuuu.simulator.game.resource.GameResource;
 import dev.matswuuu.simulator.game.resource.GameResourceFactory;
 import dev.matswuuu.simulator.game.resource.config.GameResourceConfig;
@@ -285,6 +286,25 @@ public final class BssTestConfigs {
                 + " resource. defaultItemLimit is " + playerConfig().get().getDefaultItemLimit()
                 + " and inventoryBaseLimits is " + playerConfig().get().getInventoryBaseLimits());
         return player;
+    }
+
+    /**
+     * The perk catalogue, on the platform's own {@code simulator.perk} prefix — the eighth recipe.
+     *
+     * <p>Like {@link #boosterConfig()} and {@link #shopConfig()} it is not a
+     * {@code dev.matswuuu.simulator.beeswarm.*} game prefix: {@code ConfigModule} line 105
+     * registers {@code PerkConfig.class} on {@code simulator.perk}, {@code BeeSwarmConfigModule}
+     * inherits that, and {@code SimulatorModule.preInit()} hands the supplier to
+     * {@code gameObjectService.registerConfig} at line 502 and builds the {@code PerkService} at
+     * line 506. So the port owns perk VALUES only.
+     *
+     * <p>Used by {@code dev.matswuuu.simulator.beeswarm.perk.BssPerkWiringTest}, which lives in a
+     * different package for the same reason the booster, shop and badge recipes do — an eighth
+     * binding recipe written inside the perk package would be a second thing to keep in step with
+     * this one.
+     */
+    public static ConfigSupplier<PerkConfig> perkConfig() {
+        return supplier(PerkConfig.class, "simulator.perk");
     }
 
     private static <T> ConfigSupplier<T> supplier(Class<T> configClass, String prefix) {

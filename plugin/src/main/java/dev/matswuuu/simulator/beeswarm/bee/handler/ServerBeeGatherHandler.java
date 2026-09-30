@@ -5,6 +5,7 @@ import dev.matswuuu.simulator.beeswarm.bee.controller.BeeEntityController;
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.field.FlowerBlock;
+import dev.matswuuu.simulator.beeswarm.perk.BssPerk;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
 import dev.matswuuu.simulator.beeswarm.user.PollenManager;
@@ -67,25 +68,24 @@ import java.util.function.Function;
  * unloaded-chunk guard lives. A {@code V3} cannot be looked up directly, hence the {@code Location},
  * and that is the whole reason one is built: it carries the world, not because a block is read.
  *
- * <h2>The perk multiplier is a documented {@code 1}, not a stub</h2>
+ * <h2>The perk multiplier is a per-player question, and the {@code 1} branch is still there</h2>
  *
  * <p>The monolith multiplied by {@code 4D} when the player held {@code Perk.DOUBLE_POLLEN} and by
- * {@code 1D} otherwise. Perks are Wave 2: the platform has a generic VIP perk set
- * ({@code dev.matswuuu.simulator.game.perk.Perk}, loaded from config) but nothing can hold the
- * string {@code "double_pollen"}, so <b>every</b> player evaluates to the {@code 1D} branch today.
+ * {@code 1D} otherwise. For two waves this was a constant {@code 1D} with a comment saying perks
+ * were Wave 2 and nothing could hold the string {@code "double_pollen"}; Wave 2's perk slice gave
+ * {@code configs/perk.yml} the name and this class the lookup, so {@link #pollenPerkMultiplier}
+ * asks per player and the constant is the {@code 4} again.
  *
- * <p>That is what makes {@link #POLLEN_PERK_MULTIPLIER} a constant rather than a second seam, and it
- * is a different claim from {@link dev.matswuuu.simulator.beeswarm.bee.UnportedBeeGatherAmount}'s. A
- * throwing seam is right where no value is known; a {@code 1D} multiplier is right where the value
- * is known and the <em>condition</em> is not, because multiplying by it is exact rather than
- * approximate — a trip pays precisely what the bee's amount and stats say, which is what the
- * monolith paid a player with no perk. A {@code PerkMultiplierSource} seam would have to answer
- * {@code 1D} for every possible input today, which is the definition of a constant wearing a seam's
- * name, and it would be a second near-identical unported seam to point at the same missing wave.
- *
- * <p>The multiplication is <b>kept in the chain</b> rather than deleted, so the omission is visible
- * in the arithmetic instead of absent from it, and Wave 2 has one obvious place to change. Do not
+ * <p>Two things were kept from that placeholder, and both are deliberate. The no-perk branch is the
+ * literal {@code 1} rather than a skipped multiplication, because multiplying by it is exact rather
+ * than approximate — a trip pays precisely what the bee's amount and stats say, which is what the
+ * monolith paid a player with no perk. And the multiplication stays <b>in the chain</b> rather than
+ * being deleted, so the perk is visible in the arithmetic instead of absent from it. Do not
  * "simplify" {@link #tripValue} by dropping {@link CalculationUtil#applyMultipliers}.
+ *
+ * <p>It is a {@code BssPerk} constant and not a {@code Stat}, and that is not a shortcut: the
+ * platform's {@code PerkDefinition} has four fields and no stat, so a perk cannot grant one even in
+ * principle. The multiplier is chosen in Java at the call site, exactly as the monolith chose it.
  *
  * <h2>What is not here</h2>
  *
@@ -120,10 +120,17 @@ import java.util.function.Function;
 public class ServerBeeGatherHandler extends BeeGatherHandler {
 
     /**
-     * The {@code Perk.DOUBLE_POLLEN} multiplier, which is {@code 4} in the monolith and {@code 1}
-     * here. See "The perk multiplier is a documented {@code 1}, not a stub" above.
+     * The {@code Perk.DOUBLE_POLLEN} multiplier, which is {@code 4} in the monolith.
+     *
+     * <p>It was a constant of {@code 1} for two waves because nothing could hold the string
+     * {@code "double_pollen"}; it is now {@link dev.matswuuu.simulator.beeswarm.perk.BssPerk}'s and
+     * is asked per player, because the perk exists. The no-perk branch is still the literal
+     * {@code 1} the monolith wrote, and it is applied as a multiplier rather than skipped so the
+     * perk stays visible in the arithmetic.
+     *
+     * @see #pollenPerkMultiplier(BeeSwarmPlayer)
      */
-    public static final double POLLEN_PERK_MULTIPLIER = 1D;
+    public static final double POLLEN_PERK_MULTIPLIER = BssPerk.DOUBLE_POLLEN_MULTIPLIER;
 
     private final FieldService fieldService;
     private final PollenManager pollenManager;
@@ -144,6 +151,18 @@ public class ServerBeeGatherHandler extends BeeGatherHandler {
         this.pollenManager = Objects.requireNonNull(pollenManager, "pollenManager");
         this.gatherAmount = Objects.requireNonNull(gatherAmount, "gatherAmount");
         this.playerLookup = Objects.requireNonNull(playerLookup, "playerLookup");
+    }
+
+    /**
+     * The perk half of {@link #POLLEN_PERK_MULTIPLIER}, for one player: the monolith's
+     * {@code gamePlayer.getSubscriptions().containsKey(Perk.DOUBLE_POLLEN) ? 4D : 1D}, verbatim.
+     *
+     * @throws NullPointerException if the player is {@code null}, which cannot happen on the
+     *                              {@link #gather} path — it returns before pricing a trip with no
+     *                              owner — and would be a wiring bug rather than a race
+     */
+    public static double pollenPerkMultiplier(BeeSwarmPlayer owner) {
+        return BssPerk.doublePollenMultiplier(owner);
     }
 
     /**
@@ -191,7 +210,7 @@ public class ServerBeeGatherHandler extends BeeGatherHandler {
 
     /**
      * What one trip is worth: the bee's own amount, scaled by {@link BeeStatNames#BEE_POLLEN} and
-     * then by {@link #POLLEN_PERK_MULTIPLIER}, floored at zero.
+     * then by {@link #pollenPerkMultiplier(BeeSwarmPlayer)}, floored at zero.
      *
      * <p>The floor is the monolith's, not this platform's: its {@code CalculationUtil.calculate}
      * ended with {@code Math.max(0, value)}, and a negative {@code BEE_POLLEN} reaches it.
@@ -207,7 +226,7 @@ public class ServerBeeGatherHandler extends BeeGatherHandler {
         BigNumber value = owner.calculate(
                 new BigNumber(this.gatherAmount.gatherAmount(owner, beeIndex)),
                 BeeStatNames.BEE_POLLEN);
-        value = CalculationUtil.applyMultipliers(value, List.of(POLLEN_PERK_MULTIPLIER));
+        value = CalculationUtil.applyMultipliers(value, List.of(pollenPerkMultiplier(owner)));
         return Math.max(0D, value.toDouble());
     }
 
