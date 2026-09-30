@@ -304,7 +304,7 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/sprout/rare-sprout.yml` | `sprout.type.raresprout` | `simulator.beeswarm.sprout.type.raresprout` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/sprout/sprout-structure.yml` | `game.world` | `simulator.beeswarm.world.boxes` | deferred | 4 | 17 bounding-box ids, and the boxes themselves came from the Wada registry -- this is the evidence that field geometry was never in config |
 | `beeswarm/sprout/sprout.yml` | `sprout` | `simulator.beeswarm.sprout` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/stats.yml` | `beeswarm.stat` | `simulator.stat` | migrated | 1 | the monolith's 47 StatNames, folded into the platform's stat catalogue |
+| `beeswarm/stats.yml` | `beeswarm.stat` | `simulator.stat` | migrated | 1 | the monolith's 48 StatNames, folded into the platform's stat catalogue |
 | `beeswarm/structure/antAccessor.yml` | `structure` | `simulator.beeswarm.structure` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/structure/blender.yml` | `structure` | `simulator.beeswarm.structure` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/structure/booster.yml` | `structure` | `simulator.beeswarm.structure` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
@@ -370,34 +370,16 @@ Only the files that have either. Spring's `spring.config.activate.on-profile` be
 | `sprukkit/wada/npc/shop/large-shop.yml` | — | `${beeswarm.version}` |
 | `sprukkit/wada/npc/tutorial-menu.yml` | — | `${beeswarm.version}` |
 
-Not one value was printed. The monolith's `beeswarm/discord.yml` holds a bot token and `sprukkit/core/permission.yml` holds five player UUIDs; this tool reads key paths, type discriminators and placeholder *names*, and writes out only what it invents, so a secret cannot reach a generated file.
+**No value from a dropped or superseded prefix reaches a generated file.** The monolith's `beeswarm/discord.yml` holds a bot token and `sprukkit/core/permission.yml` holds five player UUIDs, the latter as *mapping keys* under `groupMembers`; this tool reads key paths, type discriminators and placeholder *names*, so neither can appear here, and `check_superseded` asserts it over the whole tree it produces, `configs/README.md` and this file's own source included.
+
+The narrower claim is the one that is true of the rest of this region: values from `reconciled` and `partial` prefixes *are* quoted, because a divergence is the finding. There are exactly two such sites, and neither prefix is one that holds a secret — `check_realm` (readableName, maxPlayers, groupName, extraSlots) and `check_world` (the map ids). `partial` rows quote no values at all, only counts.
 
 ### Findings the checklist cannot hold
 
-* field.yml: 4 of the monolith's 16 fields shipped (ant, dandelion, strawberry, sunflower); 12 deferred (bamboo, blueflower, cactus, clover, mountain, mushroom, pineapple, pinetree, pumpkin, rose, spider, stump)
-* field.yml: height, mid, radius, world have no monolith counterpart -- the monolith read them from the Wada world-objects registry, and the registry itself is only ever a list of ids (see the bounding-boxes rows in the checklist below)
-* simulator.stat declares 56 names: 48 of the monolith's 48, plus 8 this platform composes and the monolith never declared
-* 8 monolith files dropped: 7 on platform-superseded prefixes (simulator.chat, simulator.database.mongo, simulator.permission, simulator.resourcePack, simulator.whitelist) and 1 with no analogue here (Spring Boot's own server configuration)
-* world.yml: 1 of the monolith's 7 worlds shipped; its maps are start-1, gate_5, gate_10, gate_15, gate_20, gate_25, gate_30 against this project's apiary. The monolith's gates are `beesRequired` thresholds, so they belong to the wave that adds the maps rather than to this one.
-* core.yml: realm readableName is 'Bee Swarm Simulator #%REALM_ID%', the monolith had 'BeeSwarm #$realmId'
-* core.yml: realm maxPlayers is 100, the monolith had 125
-* core.yml: realm groupName is None, the monolith had 'BeeSwarm'
-* core.yml: realm extraSlots is None, the monolith had 15
-* core.yml: the monolith's realm keys status have no counterpart on this platform; `RealmInitializer` derives them. Its `id` was a Spring `${REALM_TYPE}`/`${REALM_ID}` pair, which this platform does not read -- and note the monolith's `readableName` was `"BeeSwarm #$realmId"`, a SpEL placeholder Spring never resolved, whereas `%REALM_ID%` here is substituted by `RealmInitializer.ID_PLACEHOLDER`.
-* `hive.bee.abilities` holds 35 ability entries across 17 files, so the file tree understates it
-* `beeswarm.amulet.amulets` holds 17 amulet entries across 5 files, so the file tree understates it
-* `sprout.type` holds 7 sprout type entries across 7 files, so the file tree understates it
-* `shop.list` holds 25 shop entries across 2 files, so the file tree understates it
-* `beeswarm.quest.giver` holds 8 quest entries across 8 files, so the file tree understates it
-* `mob.enemy` holds 19 mob entries across 9 files, so the file tree understates it
-* `sprukkit.wada.npc` holds 11 npc entries across 11 files, so the file tree understates it
-* `item.shopItem` holds 6 shop item entries across 6 files, so the file tree understates it
-* `item.base` holds 5 item entries across 5 files, so the file tree understates it
-* `item.special` holds 7 special item entries across 7 files, so the file tree understates it
 
 ### Dynamic stat names, and the gaps in them
 
-The monolith composed three stat names per pollen colour at runtime, so its YAML holds only the literals it happened to reach. Composed over all eight `PollenColor` values the set is 24 pollen + 24 instant-conversion + 24 field-capacity names; the monolith declared **8 / 6 / 3** of them. Every name below is declared here, and the ones the monolith left out are marked as gaps rather than filled with an invented number:
+The monolith composed three stat names per pollen colour at runtime, so its YAML holds only the literals it happened to reach. Composed over all eight `PollenColor` values that is 8 + 8 + 8 = **24** names, and the monolith declared **8 / 6 / 3** of them. Every name below is declared here, and the ones the monolith left out are marked as gaps rather than filled with an invented number:
 
 
 | Composed name | In the monolith | In `simulator.stat` | Monolith value |
@@ -427,6 +409,6 @@ The monolith composed three stat names per pollen colour at runtime, so its YAML
 | `INSTANT_BUBBLE_CONVERSION` | yes | yes | default 0, max 0.9 |
 | `BUBBLE_FIELD_CAPACITY` | **no — a gap** | yes | — |
 
-So the gaps are: **7** of the 24 composed names, and all 24 pollen names are present. A name no wave reads costs nothing to declare -- `PollenColor`'s own javadoc says so -- which is why the catalogue declares all 24 rather than only the 17 the monolith reached. Every gap is declared with this platform's placeholder `defaultValue`/`maxValue`, not a monolith number, because there is no monolith number to migrate.
+So the gaps are **7** of the 24 composed names -- 8 colours x 3 templates -- and all of them fall in `INSTANT_<COLOR>_CONVERSION` (6 of 8 present) and `<COLOR>_FIELD_CAPACITY` (3 of 8 present). All 8 `<COLOR>_POLLEN` names are present; the missing ones are exactly the 7 the monolith never reached. A name no wave reads costs nothing to declare -- `PollenColor`'s own javadoc says so -- which is why the catalogue declares all 24 rather than the 17 the monolith has. Every gap is declared with this platform's placeholder `defaultValue`/`maxValue`, not a monolith number, because there is no monolith number to migrate.
 
 <!-- END GENERATED -->

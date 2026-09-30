@@ -19,6 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import migrate_configs as m  # noqa: E402
+from migrate_configs import MigrationError  # noqa: E402
 
 CONFIGS = m.repo_root() / m.CONFIGS_DIR
 
@@ -358,15 +359,38 @@ class StatMigrationTest(unittest.TestCase):
         self.assertEqual(m.platform_type("LOOT_LUCK", "percentage"), "percent")
         self.assertEqual(m.platform_type("TOOL_SPEED", "countable"), "flat")
 
-    def test_an_unmapped_progressive_type_is_an_error_not_a_guess(self):
-        with self.assertRaises(m.MigrationError):
-            m.platform_type("SOME_NEW_NAME", "progressive")
+    def test_an_unmapped_type_is_an_error_not_a_guess(self):
+        # `progressive` is *mapped* to None, which is a decision that needs an override.
+        # A type the table has never heard of is a different failure, and a
+        # `.get(monolith_type, "flat")` default turned it into a silent `flat` -- the one
+        # mistake this file must not make, because a wrong type is a stat that quietly
+        # does nothing rather than an error.
+        for monolith_type in ("progressive", "compound", "Ratio", ""):
+            with self.subTest(monolith_type=monolith_type):
+                with self.assertRaises(MigrationError) as caught:
+                    m.platform_type("SOME_NEW_NAME", monolith_type)
+                self.assertIn("SOME_NEW_NAME", str(caught.exception))
 
     def test_every_review_table_entry_is_used(self):
         # A stale row is a row nobody looked at, and a name with no display text cannot be
         # written at all, so keep the two tables exactly as wide as the migration.
         self.assertEqual(set(m.STAT_TYPE_OVERRIDES) - set(self.entries), set())
         self.assertEqual(set(m.STAT_DISPLAY) - set(self.entries), set())
+
+    def test_the_composed_name_set_is_24_not_72(self):
+        # The prose in the generated region has to state a denominator that is true, and
+        # this is the number it derives. An earlier draft said "24 composed names" and then
+        # "all 24 <COLOR>_POLLEN", which cannot both be right -- there are 8 pollen names,
+        # 8 instant-conversion names and 8 field-capacity names.
+        composed = m.composed_names()
+        self.assertEqual(len(composed), 24)
+        self.assertEqual(len(set(composed)), 24)
+        self.assertEqual(len(m.POLLEN_COLORS), 8)
+        for suffix, count in (("_POLLEN", 8), ("INSTANT", 8), ("_FIELD_CAPACITY", 8)):
+            with self.subTest(family=suffix):
+                self.assertEqual(len([n for n in composed if suffix in n]), count)
+        # And every one of the 39 required names is a subset of what the catalogue declares.
+        self.assertLessEqual(set(m.required_stat_names()), set(composed) | set(m.BEE_STAT_CONSTANTS))
 
     def test_required_names_match_the_java_side(self):
         # A re-derivation of BeeStatNames.allRequired(). The JVM enforces the real one
@@ -486,12 +510,39 @@ class EndToEndTest(unittest.TestCase):
             ))
         self.assertEqual(from_dir, dict(sorted(monolith().items())))
 
+    def test_monolith_dir_agrees_with_git_through_main(self):
+        """The one that would catch a deleted sort in ``main``.
+
+        The dict-comparison above is about the *inputs*; it cannot see a regression in
+        ``main``'s own ordering, because it never calls ``main``. This one does: extract the
+        monolith to a directory, run the real entry point against it, and require the same
+        verdict. ``Path.rglob`` and ``git archive`` do not sort alike, so an unsorted
+        ``main`` reorders a checklist row and this fails.
+        """
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory) / "configs"
+            for source, text in monolith().items():
+                target = base / source
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(text, encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                exit_code = m.main(["--check", "--monolith-dir", str(base)])
+        self.assertEqual(exit_code, 0, output.getvalue())
+
 
 class FindingsTest(unittest.TestCase):
     def test_identifying_values_skips_keys_and_short_scalars(self):
         # A key is structure, not content: the monolith's mongo block and ours both have a
-        # `database` key, and matching on that would flag a correct seed as a leak.
+        # `database` key, and matching on that would flag a correctly-shaped seed as a leak.
+        # The two blocks are told apart by their *values* -- the monolith's bare
+        # `${MONGO_DATABASE}` against this project's `${MONGO_DATABASE:beeswarm}`.
         self.assertEqual(m.identifying_values({"a": 0, "b": True, "c": "short"}), set())
+        self.assertNotIn("database", m.identifying_values({"database": "whatever"}))
+        self.assertEqual(
+            m.identifying_values({"database": "${MONGO_DATABASE}"})
+            & m.identifying_values({"database": "${MONGO_DATABASE:beeswarm}"}),
+            set(),
+        )
         self.assertIn("https://storage.c7x.dev/x.zip",
                       m.identifying_values({"url": "https://storage.c7x.dev/x.zip"}))
 
@@ -501,11 +552,85 @@ class FindingsTest(unittest.TestCase):
             {"localhost:27017", "xxxxxxxx"},
         )
 
+    def test_a_uuid_key_is_content_and_is_collected(self):
+        # The monolith's five player identities sit in permission.groupMembers, where the
+        # UUID is the mapping KEY and the permission group is the value. A value-only scan
+        # saw none of them while claiming to catch "a leaked personal UUID".
+        members = m.parse_yaml(monolith()["sprukkit/core/permission.yml"], "p")
+        group_members = members["sprukkit"]["core"]["permission"]["groupMembers"]
+        self.assertEqual(len(group_members), 5)
+        for uuid in group_members:
+            with self.subTest(uuid=uuid):
+                self.assertIn(uuid, m.identifying_values(members))
+                self.assertIsNotNone(m.UUID_PATTERN.fullmatch(uuid))
+
+    def test_a_uuid_key_is_collected_wherever_it_nests(self):
+        uuid = "b05e4b16-2b9c-11ee-8a22-a620890c036c"
+        for node in (
+            {uuid: "GAME_DEVELOPER"},
+            {"groups": [{uuid: "GAME_DEVELOPER"}]},
+            {"a": {"b": {"c": [{uuid: "GAME_DEVELOPER"}]}}},
+            [{uuid: "GAME_DEVELOPER"}],
+        ):
+            with self.subTest(node=node):
+                self.assertIn(uuid, m.identifying_values(node))
+
+    def test_a_key_that_is_not_a_uuid_is_still_excluded(self):
+        # The narrowness is the point: the exclusion must not re-open, or every correctly
+        # shaped `database`/`url` seed reads as a leak again.
+        self.assertEqual(
+            m.identifying_values({"resource-pack": {"url": "https://example.invalid/a.zip"}}),
+            {"https://example.invalid/a.zip"},
+        )
+        # Truncated, so not a UUID, so still structure.
+        self.assertNotIn("b05e4b16-2b9c-11ee-8a22",
+                         m.identifying_values({"b05e4b16-2b9c-11ee-8a22": "not a full UUID"}))
+
+    def test_a_uuid_is_lifted_out_of_a_longer_string(self):
+        # A value pasted mid-sentence into the README is as leaked as one pasted into a
+        # field, and matching the whole string would find neither.
+        uuid = "b05e4b16-2b9c-11ee-8a22-a620890c036c"
+        for node in (f"owner {uuid} joined", f"owner_{uuid}", [f"see {uuid}"]):
+            with self.subTest(node=node):
+                self.assertIn(uuid, m.identifying_values(node))
+
     def test_no_superseded_prefix_carries_a_monolith_value(self):
         findings = m.Findings()
         m.check_superseded(records(), monolith(),
                            m.parse_yaml(configs("simulator.yml"), "simulator.yml"), findings)
         self.assertEqual(findings.failures, [])
+
+    def test_a_leaked_player_uuid_is_caught(self):
+        """The real shape, not a synthetic value.
+
+        `permission.yml`'s five UUIDs are keys. This is the case the previous test suite
+        missed: it proved the guard on a `url` value and then claimed a personal UUID was
+        covered. `simulator.permission` ships empty, so the leak this describes is the only
+        thing there would be to find.
+        """
+        permission = m.parse_yaml(monolith()["sprukkit/core/permission.yml"], "p")
+        group_members = permission["sprukkit"]["core"]["permission"]["groupMembers"]
+        findings = m.Findings()
+        m.check_superseded(records(), monolith(),
+                           {"simulator": {"permission": {"groups": group_members}}}, findings)
+        reported = " ".join(findings.failures)
+        for uuid in group_members:
+            with self.subTest(uuid=uuid):
+                self.assertIn(uuid, reported)
+                self.assertIn("sprukkit/core/permission.yml", reported)
+        # The permission group names travel as the values and are caught too, so the count
+        # is the five UUIDs plus however many group names the file holds.
+        self.assertGreaterEqual(len(findings.failures), len(group_members))
+
+    def test_a_leaked_uuid_as_a_key_is_caught_even_without_its_value(self):
+        # Only the UUID migrates; the group name is dropped. A scan that saw values alone
+        # would find nothing here, which is the blind spot in its purest form.
+        findings = m.Findings()
+        m.check_superseded(records(), monolith(),
+                           {"simulator": {"permission": {"owners": [
+                               "b05e4b16-2b9c-11ee-8a22-a620890c036c"]}}}, findings)
+        self.assertEqual(len(findings.failures), 1, findings.failures)
+        self.assertIn("b05e4b16-2b9c-11ee-8a22-a620890c036c", findings.failures[0])
 
     def test_a_leaked_monolith_value_is_caught(self):
         findings = m.Findings()
@@ -521,6 +646,47 @@ class FindingsTest(unittest.TestCase):
         )
         self.assertEqual(len(findings.failures), 1)
         self.assertIn("leaked.zip", findings.failures[0])
+
+    def test_the_guard_follows_the_status_not_the_target(self):
+        # Re-targeting a rule must not silently disable the guard for that file, which is
+        # what keying off PLATFORM_SUPERSEDED did.
+        findings = m.Findings()
+        records = [m.Record(source="sprukkit/resource-pack.yml", rule="resource-pack",
+                            monolith_key="sprukkit.resource-pack",
+                            target="simulator.somethingElseEntirely", status="dropped",
+                            wave="1", note="")]
+        m.check_superseded(
+            records,
+            {"sprukkit/resource-pack.yml":
+                "sprukkit:\n  resource-pack:\n    url: https://storage.c7x.dev/leaked.zip\n"},
+            {"simulator": {"resourcePack": {"url": "https://storage.c7x.dev/leaked.zip"}}},
+            findings,
+        )
+        self.assertEqual(len(findings.failures), 1, findings.failures)
+        self.assertIn("simulator.somethingElseEntirely", findings.failures[0])
+
+    def test_a_file_that_is_only_deferred_is_not_scanned(self):
+        # The mirror of the above: rescoping to `status == "dropped"` must not turn every
+        # deferred file into a leak candidate. `sprout.type.commonsprout` is in both trees
+        # by coincidence and is not a leak.
+        findings = m.Findings()
+        m.check_superseded(records(), monolith(),
+                           {"simulator": {"beeswarm": {"sprout": {
+                               "type": {"commonsprout": {"probability": 0.5}}}}}}, findings)
+        self.assertEqual(findings.failures, [])
+
+    def test_the_guard_covers_the_readme_and_the_tools_own_source(self):
+        # `configs.glob("*.yml")` used to skip the 248-line README this tool writes, which
+        # is where a copy-pasted value would end up. A comment counts too: the YAML parser
+        # drops those, and a value pasted into one is as leaked as one pasted into a field.
+        uuid = "b05e4b16-2b9c-11ee-8a22-a620890c036c"
+        scanned = m.leak_scanned_tree(
+            {"stat.yml": m.parse_yaml(configs("stat.yml"), "stat.yml")},
+            {m.CONFIGS_DIR / "stat-monolith.yml": f"# a comment leak: {uuid}\nsimulator: {{}}\n"},
+            f"# a prose leak: {uuid}\n",
+        )
+        self.assertIn(uuid, m.identifying_values(scanned))
+        self.assertIn(str(Path(m.__file__).resolve()), scanned)
 
     def test_the_shipped_field_entries_are_the_monoliths(self):
         findings = m.Findings()

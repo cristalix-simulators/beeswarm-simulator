@@ -7,7 +7,7 @@ deliberately left behind.
 ```sh
 python3 tools/migrate-configs/migrate_configs.py           # write the generated artifacts
 python3 tools/migrate-configs/migrate_configs.py --check   # verify; exit 1 on drift
-python3 -m unittest discover -s tools/migrate-configs      # 57 tests, no dependencies
+python3 -m unittest discover -s tools/migrate-configs      # 71 tests, no dependencies
 ```
 
 ## Why a script and not 136 hand-edits
@@ -66,12 +66,28 @@ A duplicate key, a tab, an anchor, an alias, a tag or a multi-document stream al
 the run rather than being interpreted. A parser that mis-reads a value produces a
 plausible, wrong migration, which is worse than no migration.
 
-## Two things it deliberately does not do
+## Three things it deliberately does not do
 
-**It never prints a value.** It reads key paths, type discriminators and placeholder
-*names*. The monolith's `beeswarm/discord.yml` holds a bot token and
-`sprukkit/core/permission.yml` holds five player UUIDs; neither can reach a generated
-file, because the tool only ever writes out what it invented.
+**It prints no value from a dropped or superseded prefix.** It reads key paths, type
+discriminators and placeholder *names*. The monolith's `beeswarm/discord.yml` holds a bot
+token and `sprukkit/core/permission.yml` holds five player UUIDs — the latter as *mapping
+keys* under `groupMembers`, which is why `identifying_values` collects a UUID found in a
+key as well as one found in a value, and lifts a UUID out of a longer string rather than
+only matching it whole. `check_superseded` asserts this over the whole tree the run
+produces: the merged `configs/*.yml`, the artifacts about to be written, the 250-line
+`configs/README.md`, and this tool's own source.
+
+Values from `reconciled` and `partial` prefixes *are* quoted, because a divergence is the
+finding. There are exactly two such sites — `check_realm` (`readableName`, `maxPlayers`,
+`groupName`, `extraSlots`) and `check_world` (the map ids) — and neither prefix holds a
+secret.
+
+**It never guesses.** A monolith type it has no mapping for raises rather than defaulting;
+a file no rule matches raises; a YAML construct the reader does not implement raises; a
+monolith root with no `GAME_ROOTS` entry raises. The module docstring's promise is
+load-bearing, and `test_an_unmapped_type_is_an_error_not_a_guess` is what keeps it honest —
+note it covers `"compound"` as well as the one type that happens to be in the table, because
+covering only that one is what let the `.get(..., "flat")` default hide.
 
 **It does not overwrite a migrated value.** Where this project's tree deliberately
 diverges from the monolith — `core.yml`'s `maxPlayers`, `field.yml`'s placeholder

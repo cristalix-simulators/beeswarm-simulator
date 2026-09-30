@@ -16,9 +16,11 @@ So the migration is three separable things, and this tool does all three:
    platform prefix it belongs to and a status, from an ordered rule table.  A file
    that matches no rule is a hard error, so a monolith file added later cannot be
    skipped silently.
-2. **Migrate the values Wave 1 consumes.**  The monolith's 47 ``StatName``s are
-   folded into the ``simulator.stat`` catalogue (which this project owns -- it is
-   not platform-owned content and must not be dropped).
+2. **Migrate the values Wave 1 consumes.**  The monolith's ``StatName``s -- all 48 of them,
+   counted by :func:`monolith_stats` rather than written down here, because a hard-coded
+   count in a docstring is a claim that rots -- are folded into the ``simulator.stat``
+   catalogue (which this project owns: it is not platform-owned content and must not be
+   dropped).
 3. **Record everything else as a checklist.**  Every deferred monolith file lands
    in a generated table in ``configs/README.md`` with its source path, its
    monolith key, its target key, its owning wave and its reason.  That table is
@@ -662,7 +664,7 @@ def _path_under(*prefixes: str) -> Callable[[str], bool]:
 RULES: tuple[Rule, ...] = (
     # ---- Wave 1: migrated, because Wave 1 reads it ------------------------------------
     Rule("stat", _path_is("beeswarm/stats.yml"), "simulator.stat", "migrated", "1",
-         "the monolith's 47 StatNames, folded into the platform's stat catalogue"),
+         "the monolith's {stat_count} StatNames, folded into the platform's stat catalogue"),
     Rule("field", _path_is("beeswarm/world/field.yml"), "simulator.beeswarm.field", "partial", "1",
          "4 of 16 fields; mid/radius/height are placeholders, the monolith read them from the world registry"),
     Rule("world", _path_is("beeswarm/world.yml"), "simulator.world", "partial", "1",
@@ -924,11 +926,38 @@ def required_stat_names() -> list[str]:
     return names
 
 
+def composed_names() -> list[str]:
+    """The 24 stat names the monolith composed at runtime, in declaration order.
+
+    Eight ``PollenColor`` values x three templates, so **24** -- not 24+24+24. An earlier
+    draft of the shipped prose said "24 composed names" and then "all 24
+    ``<COLOR>_POLLEN``", which reads as 24 pollen names when there are 8, and the two
+    halves of that sentence cannot both be right. The number is derived here so the
+    denominator in the prose is whatever the code says it is.
+    """
+    return [template.format(color=color) for color in POLLEN_COLORS
+            for template in ("{color}_POLLEN", "INSTANT_{color}_CONVERSION",
+                             "{color}_FIELD_CAPACITY")]
+
+
 def platform_type(name: str, monolith_type: str) -> str:
-    """The platform's ``type:`` discriminator for a monolith stat name."""
+    """The platform's ``type:`` discriminator for a monolith stat name.
+
+    Three outcomes, and the third is the point: an override, a mechanical mapping, or a
+    hard error. A ``.get(..., "flat")`` default would turn a fourth monolith type into a
+    silent ``flat``, which is the one failure this file must not have -- a wrong ``type`` is
+    not an error anywhere downstream, it is a stat that quietly does nothing
+    (``Stat.canMerge`` compares ``getClass()``).
+    """
     if name in STAT_TYPE_OVERRIDES:
         return STAT_TYPE_OVERRIDES[name]
-    mapped = MONOLITH_TYPE_TO_PLATFORM.get(monolith_type, "flat")
+    if monolith_type not in MONOLITH_TYPE_TO_PLATFORM:
+        raise MigrationError(
+            f"{name}: the monolith type is {monolith_type!r}, which is not in "
+            f"MONOLITH_TYPE_TO_PLATFORM (which knows {sorted(MONOLITH_TYPE_TO_PLATFORM)}). Add "
+            f"the mapping, or an override in STAT_TYPE_OVERRIDES. This tool does not guess a type."
+        )
+    mapped = MONOLITH_TYPE_TO_PLATFORM[monolith_type]
     if mapped is None:
         raise MigrationError(
             f"{name}: the monolith type is {monolith_type!r}, which has no platform counterpart "
@@ -1095,25 +1124,51 @@ def check_stats(stats: dict[str, Any], declared: dict[str, dict[str, Any]], find
     )
 
 
-def identifying_values(node: Any, minimum: int = 8) -> set[str]:
-    """Every distinctive *value* in a subtree.
+#: A UUID in canonical 8-4-4-4-12 form. The monolith's five player identities live in
+#: ``sprukkit.core.permission.groupMembers``, where the UUID is the mapping KEY and the
+#: permission group is the value. So the key is the secret, which is the one shape an
+#: otherwise-sound value-only scan cannot see.
+#:
+#: ``search`` rather than ``fullmatch``, and that matters for two of the three places a
+#: leaked UUID turns up: a key like ``owner_b05e4b16-...`` and a value pasted mid-sentence
+#: into the README. Matching the whole string would find neither.
+UUID_PATTERN = re.compile(
+    r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+)
 
-    Two things are excluded on purpose. **Keys**, because a key is structure rather than
-    content -- the monolith's mongo block and ours both have a ``database`` key, and
-    matching on that would flag every correctly-shaped seed as a leak. And **short
-    scalars**, because a bare ``0`` or ``true`` says nothing about where a value came from.
-    What is left is what actually matters when a prefix is superseded: a leaked URL, a
-    leaked class name, a leaked group name, a leaked personal UUID.
+
+def identifying_values(node: Any, minimum: int = 8) -> set[str]:
+    """Every distinctive *value* in a subtree, plus any UUID in a key or a value.
+
+    Three exclusions, and one deliberate exception to the biggest of them.
+
+    **Short scalars** are excluded: a bare ``0`` or ``true`` says nothing about where a
+    value came from.
+
+    **Keys** are excluded as structure rather than content -- the monolith's mongo block and
+    ours both have a ``database`` key, and matching on that would flag every correctly-shaped
+    seed as a leak. **Except** a UUID, wherever in the key it appears. That exclusion was
+    written before anyone checked where the monolith's player identities actually sit, and
+    they sit in keys: a value-only scan sees none of them. The exception is narrow by
+    construction -- a UUID cannot be a structural key that two independently-authored configs
+    would both use, so it does not re-open the ``database`` case.
+
+    A UUID is also lifted out of a longer string rather than only matched whole, because a
+    value pasted into a README sentence is as leaked as one pasted into a field. The
+    containing string is still added whole as well, so nothing is lost by doing so.
     """
     found: set[str] = set()
     if isinstance(node, dict):
-        for value in node.values():
+        for key, value in node.items():
+            found |= {match.group(0) for match in UUID_PATTERN.finditer(str(key))}
             found |= identifying_values(value, minimum)
     elif isinstance(node, list):
         for value in node:
             found |= identifying_values(value, minimum)
-    elif isinstance(node, str) and len(node) >= minimum:
-        found.add(node)
+    elif isinstance(node, str):
+        if len(node) >= minimum:
+            found.add(node)
+        found |= {match.group(0) for match in UUID_PATTERN.finditer(node)}
     return found
 
 
@@ -1126,21 +1181,33 @@ def check_superseded(records: list[Record], monolith: dict[str, Any], shipped: d
     ``simulator.resourcePack`` so the server can boot, and the README's four-row table
     records that they are load-bearing. What must not happen is the monolith's own content
     turning up under them, and only a value comparison can tell the two apart.
+
+    **Scope is ``status == "dropped"``, not the target set.** Keying off
+    ``PLATFORM_SUPERSEDED`` meant that re-targeting a rule -- pointing ``resource-pack`` at
+    some other prefix, say -- silently disabled the guard for that file, which is the exact
+    shape of change a reviewer would make and not think to re-test the guard for. Status is
+    the decision, and the decision is what must be enforced.
+
+    ``shipped`` must be the tree **as this run will leave it**: the merged files on disk plus
+    the artifacts about to be written. Checking the pre-write tree would mean a leak this
+    run introduces is only caught by the *next* ``--check``, and callers do not always run
+    one.
     """
     shipped_values = identifying_values(shipped)
-    for prefix in PLATFORM_SUPERSEDED:
-        for record in records:
-            if record.target != prefix:
-                continue
-            # `monolith` holds raw file text, so parse before comparing: comparing a whole
-            # file against a value list would silently never match, which reads as "clean".
-            monolith_values = identifying_values(parse_yaml(monolith[record.source], record.source))
-            for value in sorted(monolith_values & shipped_values):
-                findings.fail(
-                    f"{value!r} is the monolith's, from {record.source}, and it also appears in this "
-                    f"project's config tree. {prefix} is platform-superseded, so the monolith's "
-                    f"value must not have been migrated under a new name."
-                )
+    for record in records:
+        if record.status != "dropped":
+            continue
+        # `monolith` holds raw file text, so parse before comparing: comparing a whole
+        # file against a value list would silently never match, which reads as "clean".
+        monolith_values = identifying_values(parse_yaml(monolith[record.source], record.source))
+        for value in sorted(monolith_values & shipped_values):
+            findings.fail(
+                f"{value!r} is the monolith's, from {record.source}, and it also appears in this "
+                f"project's config tree. {record.source} is dropped"
+                + (f" onto the platform-superseded prefix {record.target}" if record.target != "—"
+                   else " because it has no analogue here")
+                + ", so the monolith's value must not have been migrated under a new name."
+            )
     dropped = sorted(record.target for record in records if record.status == "dropped")
     findings.note(
         f"{len(dropped)} monolith files dropped: {len([r for r in dropped if r != '—'])} on "
@@ -1201,8 +1268,8 @@ def check_realm(monolith_document: Any, shipped_document: Any, findings: Finding
 
 #: Monolith key paths that more than one file contributes to, with the noun they hold.
 #: These are the places where the file tree lies about size: ``ability/bearMorph.yml``
-#: declares five abilities, one per bear, and ``sprukkit/wada/npc/`` holds twelve files
-#: that all land on one key.
+#: declares five abilities, one per bear, and the eleven files under
+#: ``sprukkit/wada/npc/`` all land on one key.
 SHARED_KEYS = (
     ("hive.bee.abilities", "ability"),
     ("beeswarm.amulet.amulets", "amulet"),
@@ -1283,7 +1350,9 @@ def render_checklist(records: list[Record], findings: Findings, stats: dict[str,
     lines.append("| Monolith file | Monolith key | Target prefix | Status | Wave | Note |")
     lines.append("|---|---|---|---|---|---|")
     for record in records:
-        note = record.note or "—"
+        note = record.note.format(stat_count=len(stats)) if "{stat_count}" in record.note \
+            else record.note
+        note = note or "—"
         lines.append(
             f"| `{record.source}` | `{record.monolith_key}` | `{record.target}` | {record.status} "
             f"| {record.wave} | {note} |"
@@ -1310,10 +1379,18 @@ def render_checklist(records: list[Record], findings: Findings, stats: dict[str,
         lines.append(f"| `{record.source}` | {profiles} | {len(record.placeholders) and refs or '—'} |")
     lines.append("")
     lines.append(
-        "Not one value was printed. The monolith's `beeswarm/discord.yml` holds a bot token and "
-        "`sprukkit/core/permission.yml` holds five player UUIDs; this tool reads key paths, type "
-        "discriminators and placeholder *names*, and writes out only what it invents, so a secret "
-        "cannot reach a generated file."
+        "**No value from a dropped or superseded prefix reaches a generated file.** The "
+        "monolith's `beeswarm/discord.yml` holds a bot token and `sprukkit/core/permission.yml` "
+        "holds five player UUIDs, the latter as *mapping keys* under `groupMembers`; this tool "
+        "reads key paths, type discriminators and placeholder *names*, so neither can appear "
+        "here, and `check_superseded` asserts it over the whole tree it produces, "
+        "`configs/README.md` and this file's own source included.\n"
+        "\n"
+        "The narrower claim is the one that is true of the rest of this region: values from "
+        "`reconciled` and `partial` prefixes *are* quoted, because a divergence is the finding. "
+        "There are exactly two such sites, and neither prefix is one that holds a secret — "
+        "`check_realm` (readableName, maxPlayers, groupName, extraSlots) and `check_world` (the "
+        "map ids). `partial` rows quote no values at all, only counts."
     )
     lines.append("")
     lines.append("### Findings the checklist cannot hold")
@@ -1325,10 +1402,10 @@ def render_checklist(records: list[Record], findings: Findings, stats: dict[str,
         "### Dynamic stat names, and the gaps in them\n"
         "\n"
         "The monolith composed three stat names per pollen colour at runtime, so its YAML holds "
-        "only the literals it happened to reach. Composed over all eight `PollenColor` values the "
-        "set is 24 pollen + 24 instant-conversion + 24 field-capacity names; the monolith "
-        "declared **8 / 6 / 3** of them. Every name below is declared here, and the ones the "
-        "monolith left out are marked as gaps rather than filled with an invented number:\n"
+        "only the literals it happened to reach. Composed over all eight `PollenColor` values that "
+        "is 8 + 8 + 8 = **24** names, and the monolith declared **8 / 6 / 3** of them. Every name "
+        "below is declared here, and the ones the monolith left out are marked as gaps rather than "
+        "filled with an invented number:\n"
     )
     lines.append("")
     lines.append("| Composed name | In the monolith | In `simulator.stat` | Monolith value |")
@@ -1342,13 +1419,28 @@ def render_checklist(records: list[Record], findings: Findings, stats: dict[str,
                 f"{('default ' + str(record['default']) + ', max ' + str(record['max'])) if record else '—'} |"
             )
     lines.append("")
+    composed = composed_names()
+    present = [name for name in composed if name in stats]
+    by_family = {
+        "<COLOR>_POLLEN": [n for n in composed if n.endswith("_POLLEN")],
+        "INSTANT_<COLOR>_CONVERSION": [n for n in composed if n.startswith("INSTANT_")],
+        "<COLOR>_FIELD_CAPACITY": [n for n in composed if n.endswith("_FIELD_CAPACITY")],
+    }
     lines.append(
-        f"So the gaps are: **{sum(1 for c in POLLEN_COLORS for t in ('INSTANT_{color}_CONVERSION', '{color}_FIELD_CAPACITY') if t.format(color=c) not in stats)}**"
-        f" of the 24 composed names, and all 24 pollen names are present. A name no wave reads "
-        "costs nothing to declare -- `PollenColor`'s own javadoc says so -- which is why the "
-        "catalogue declares all 24 rather than only the 17 the monolith reached. Every gap is "
-        "declared with this platform's placeholder `defaultValue`/`maxValue`, not a monolith "
-        "number, because there is no monolith number to migrate."
+        f"So the gaps are **{len(composed) - len(present)}** of the {len(composed)} composed names"
+        f" -- {len(POLLEN_COLORS)} colours x 3 templates -- and all of them fall in "
+        + " and ".join(
+            f"`{family}` ({len(found)} of {len(names)} present)"
+            for family, names in by_family.items() if len(found := [n for n in names if n in stats])
+                     < len(names)
+        )
+        + f". All {len(by_family['<COLOR>_POLLEN'])} `<COLOR>_POLLEN` names are present; the "
+        f"missing ones are exactly the {len(composed) - len(present)} the monolith never reached. "
+        "A name no wave reads costs nothing to declare -- `PollenColor`'s own javadoc says so -- "
+        f"which is why the catalogue declares all {len(composed)} rather than the "
+        f"{len(present)} the monolith has. Every gap is declared with this platform's "
+        "placeholder `defaultValue`/`maxValue`, not a monolith number, because there is no "
+        "monolith number to migrate."
     )
     lines.append("")
     lines.append(GENERATED_END)
@@ -1438,16 +1530,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     declared = dict(shipped_stat_names)
     declared.update(platform_stats(migrated))
 
-    check_fields(parse_yaml(monolith["beeswarm/world/field.yml"], "beeswarm/world/field.yml"),
-                 shipped["field.yml"], findings)
-    check_stats(stats, declared, findings)
-    check_superseded(records, monolith, _merge_shipped(shipped), findings)
-    check_world(parse_yaml(monolith["beeswarm/world.yml"], "beeswarm/world.yml"),
-                shipped["world.yml"], findings)
-    check_realm(parse_yaml(monolith["sprukkit/core/realm.yml"], "sprukkit/core/realm.yml"),
-                shipped["core.yml"], findings)
-    check_entry_counts(monolith, findings)
-
     migrated_names = sorted(set(stats) - set(shipped_stat_names))
     generated = {
         CONFIGS_DIR / "stat-monolith.yml": dump_yaml(migrated, stat_header(stats, migrated_names)),
@@ -1456,6 +1538,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     region = render_checklist(records, findings, stats)
     readme = readme_path.read_text(encoding="utf-8")
     updated_readme = replace_generated_region(readme, region)
+
+    check_fields(parse_yaml(monolith["beeswarm/world/field.yml"], "beeswarm/world/field.yml"),
+                 shipped["field.yml"], findings)
+    check_stats(stats, declared, findings)
+    check_superseded(records, monolith, leak_scanned_tree(shipped, generated, updated_readme),
+                     findings)
+    check_world(parse_yaml(monolith["beeswarm/world.yml"], "beeswarm/world.yml"),
+                shipped["world.yml"], findings)
+    check_realm(parse_yaml(monolith["sprukkit/core/realm.yml"], "sprukkit/core/realm.yml"),
+                shipped["core.yml"], findings)
+    check_entry_counts(monolith, findings)
 
     for failure in findings.failures:
         print(f"FAIL  {failure}", file=sys.stderr)
@@ -1496,6 +1589,43 @@ def _merge_shipped(shipped: dict[str, Any]) -> dict[str, Any]:
     merged: dict[str, Any] = {}
     for document in shipped.values():
         _deep_merge(merged, document)
+    return merged
+
+
+def leak_scanned_tree(shipped: dict[str, Any], generated: dict[Path, str],
+                      readme: str) -> dict[str, Any]:
+    """Everything ``check_superseded`` scans: the parsed YAML, the writes, and the README.
+
+    Three things wider than the obvious one, each a hole I would rather close than document.
+
+    **The writes.** ``generated`` and ``readme`` are what this run is *about* to put on
+    disk. Scanning only what is already there means a leak introduced by this run is caught
+    by the next ``--check``, and not every caller runs one -- a plain write-and-exit run would
+    report success.
+
+    **The README.** ``configs.glob("*.yml")`` skips it, and it is the largest artifact the
+    tool writes. Prose is exactly where a copy-pasted value ends up, so it is scanned as
+    text.
+
+    **The tool's own source.** ``migrate_configs.py`` embeds no monolith content today, but
+    it is a file this change set writes and the report quotes it. One line to include, and
+    it makes the guarantee "nothing this task adds" rather than "nothing in configs/*.yml".
+
+    Each generated artifact contributes both its parsed document and its raw text, because
+    the parser drops comments and a value pasted into a comment is as leaked as one pasted
+    into a field.
+    """
+    merged = _merge_shipped(shipped)
+    for relative, content in generated.items():
+        # Both the parsed document and the raw text: the parser drops comments, and a value
+        # pasted into a comment is exactly as leaked as one pasted into a field. Keyed by
+        # path so two artifacts with the same top-level keys do not shadow one another.
+        _deep_merge(merged, {f"{relative} (parsed)": parse_yaml(content, str(relative))})
+        _deep_merge(merged, {f"{relative} (raw)": content})
+    _deep_merge(merged, {"<configs/README.md>": readme})
+    tool_source = Path(__file__).resolve()
+    if tool_source.is_file():
+        _deep_merge(merged, {str(tool_source): tool_source.read_text(encoding="utf-8")})
     return merged
 
 
