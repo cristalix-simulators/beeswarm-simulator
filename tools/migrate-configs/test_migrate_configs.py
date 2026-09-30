@@ -1,0 +1,569 @@
+"""Tests for the config migration tool.
+
+``python3 -m unittest discover -s tools/migrate-configs`` — no third-party
+dependencies, so this runs anywhere the tool does.
+
+The interesting cases are the ones where being wrong is silent: a YAML subset parser
+that mis-reads a value, a classification rule that quietly stops matching, and a
+migration that is not additive. Those are what these cover.
+"""
+
+import contextlib
+import functools
+import io
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import migrate_configs as m  # noqa: E402
+
+CONFIGS = m.repo_root() / m.CONFIGS_DIR
+
+
+def configs(name: str) -> str:
+    return (CONFIGS / name).read_text(encoding="utf-8")
+
+
+@functools.lru_cache(maxsize=1)
+def monolith() -> dict[str, str]:
+    """The monolith's config tree, from git. Loaded once: 136 `git archive` reads per
+    test method would dominate the run."""
+    with tempfile.TemporaryDirectory() as directory:
+        return m.load_monolith(m.MONOLITH_REF, m.MONOLITH_PREFIX, Path(directory))
+
+
+def records() -> list[m.Record]:
+    return [m.classify(source, text) for source, text in monolith().items()]
+
+
+def by_source() -> dict[str, m.Record]:
+    return {record.source: record for record in records()}
+
+
+class YamlSubsetTest(unittest.TestCase):
+    """The reader. It must understand the subset the two trees use and refuse the rest."""
+
+    def test_block_mapping_and_scalars(self):
+        self.assertEqual(
+            m.parse_yaml("a: 1\nb: two\nc: true\nd: null\ne: 1.5\nf:\n", "t"),
+            {"a": 1, "b": "two", "c": True, "d": None, "e": 1.5, "f": None},
+        )
+
+    def test_quoted_keys_and_values(self):
+        parsed = m.parse_yaml("'a b': \"x: y\"\n\"c\": 'it''s'\n", "t")
+        self.assertEqual(parsed, {"a b": "x: y", "c": "it's"})
+
+    def test_nested_block_mapping(self):
+        self.assertEqual(m.parse_yaml("a:\n  b:\n    c: 1\n", "t"), {"a": {"b": {"c": 1}}})
+
+    def test_block_sequence_of_scalars(self):
+        self.assertEqual(m.parse_yaml("a:\n  - 1\n  - 2\n", "t"), {"a": [1, 2]})
+
+    def test_block_sequence_of_mappings(self):
+        # The shape every stat definition and every field entry uses.
+        parsed = m.parse_yaml(
+            "fields:\n  - name: sunflower\n    value: 0\n  - name: ant\n    value: 1\n", "t"
+        )
+        self.assertEqual(
+            parsed, {"fields": [{"name": "sunflower", "value": 0}, {"name": "ant", "value": 1}]}
+        )
+
+    def test_flow_collections(self):
+        # `simulator.permission: {}` on our side, `boundingBox: [0, 0, 0, 1, 2.45, 1]` on the
+        # monolith's. Both are single-line, and neither is optional.
+        self.assertEqual(
+            m.parse_yaml("a: {}\nb: [1, 2, 3]\nc: {k: v}\n", "t"),
+            {"a": {}, "b": [1, 2, 3], "c": {"k": "v"}},
+        )
+
+    def test_flow_collection_with_spaces_and_quotes(self):
+        self.assertEqual(
+            m.parse_yaml("a: [ 0, 0, 0, 1, 2.45, 1 ]\nb: ['x, y', z]\n", "t"),
+            {"a": [0, 0, 0, 1, 2.45, 1], "b": ["x, y", "z"]},
+        )
+
+    def test_comments_are_dropped_but_a_glued_hash_is_not(self):
+        parsed = m.parse_yaml("a: 80 # beeLevel * size\nb: 'x # y'\nc: http://h/p#frag\n", "t")
+        self.assertEqual(parsed, {"a": 80, "b": "x # y", "c": "http://h/p#frag"})
+
+    def test_block_scalar_is_folded_into_one_scalar(self):
+        parsed = m.parse_yaml(
+            "menu:\n  text: >\n    $i18n(a.b.c)\n    second line\n  other: 1\n", "t"
+        )
+        # Folding is lossy on purpose (this reader inventories, it never writes a parsed
+        # document back out), but the *text* must survive and must not swallow `other`.
+        self.assertEqual(parsed["menu"]["text"], "$i18n(a.b.c) second line")
+        self.assertEqual(parsed["menu"]["other"], 1)
+
+    def test_refuses_tab_indentation(self):
+        with self.assertRaises(m.MigrationError):
+            m.parse_yaml("a:\n\tb: 1\n", "t")
+
+    def test_refuses_a_multi_document_stream(self):
+        with self.assertRaises(m.MigrationError):
+            m.parse_yaml("---\na: 1\n", "t")
+
+    def test_refuses_anchors_aliases_and_tags(self):
+        # None are in the two trees today. If one appears, the tool must stop rather than
+        # read `*ref` as the string "*ref" and carry it into a generated file.
+        for text in ("a: &anchor 1\n", "a: *anchor\n", "a: !!str 1\n"):
+            with self.subTest(text=text), self.assertRaises(m.MigrationError):
+                m.parse_yaml(text, "t")
+
+    def test_refuses_a_duplicate_key(self):
+        # YAML would silently keep the last one; a migration built on that is a coin flip.
+        with self.assertRaises(m.MigrationError):
+            m.parse_yaml("a: 1\na: 2\n", "t")
+
+    def test_refuses_unbalanced_flow(self):
+        with self.assertRaises(m.MigrationError):
+            m.parse_yaml("a: [1, 2\n", "t")
+
+    def test_empty_document(self):
+        self.assertIsNone(m.parse_yaml("# only a comment\n\n", "t"))
+
+
+class YamlWriterTest(unittest.TestCase):
+    """The writer round-trips through the reader, which is the property that matters."""
+
+    def test_round_trip(self):
+        document = {
+            "simulator": {
+                "stat": {
+                    "stats": [
+                        {
+                            "type": "flat",
+                            "name": "GOO",
+                            "displayName": "§2Гу",
+                            "description": "§7Сколько гу осталось",
+                            "textureDisplay": {"path": "simulator:textures/stat/goo.png"},
+                            "defaultValue": 1.4,
+                            "minValue": 0.0,
+                            "maxValue": 1000.0,
+                        },
+                        {
+                            "type": "percent",
+                            "name": "X",
+                            "displayName": "§a: b",
+                            "description": "",
+                            "textureDisplay": {"path": "p"},
+                            "defaultValue": 0.0,
+                            "minValue": 0.0,
+                            "maxValue": 10.0,
+                        },
+                    ]
+                }
+            }
+        }
+        self.assertEqual(m.parse_yaml(m.dump_yaml(document), "t"), document)
+
+    def test_quotes_the_values_that_would_otherwise_change_type(self):
+        rendered = m.dump_yaml({"a": "1", "b": "true", "c": "null", "d": "x: y", "e": ""})
+        self.assertEqual(
+            m.parse_yaml(rendered, "t"),
+            {"a": "1", "b": "true", "c": "null", "d": "x: y", "e": ""},
+        )
+
+
+class ClassificationTest(unittest.TestCase):
+    """Every rule, and the failure mode the table exists to prevent."""
+
+    def test_every_monolith_file_is_classified(self):
+        self.assertEqual(len(monolith()), 136)
+        for source, text in monolith().items():
+            record = m.classify(source, text)
+            with self.subTest(source=source):
+                self.assertIn(
+                    record.status, ("migrated", "partial", "reconciled", "deferred", "dropped")
+                )
+                self.assertTrue(record.monolith_key)
+                if source == "application.yml":
+                    # Spring Boot's own server.port and actuator endpoints. Recorded as
+                    # dropped with no target, which is a decision, not a gap.
+                    self.assertEqual(record.target, "—")
+                else:
+                    self.assertNotEqual(record.target, "—", f"{source} matched no target")
+
+    def test_an_unmatched_file_is_an_error_not_a_skip(self):
+        # `beeswarm/` has a catch-all rule that derives the target from the key, so the
+        # files that can be silently skipped are the ones outside it.
+        with self.assertRaises(m.MigrationError) as caught:
+            m.classify("sprukkit/something-new.yml", "sprukkit:\n  thing: 1\n")
+        self.assertIn("no classification rule matched", str(caught.exception))
+
+    def test_a_new_game_file_is_classified_rather_than_rejected(self):
+        # The catch-all's whole job: a monolith file added later still gets a target, and
+        # still lands in the checklist as deferred.
+        record = m.classify("beeswarm/bee/ability/telekinesis.yml",
+                            "hive:\n  bee:\n    abilities:\n      telekinesis:\n        type: POLLEN\n")
+        self.assertEqual(record.target, "simulator.beeswarm.ability.telekinesis")
+        self.assertEqual(record.status, "deferred")
+
+    def test_a_new_game_file_under_a_new_root_is_rejected(self):
+        # GAME_ROOTS is the allow-list for roots. A new one needs a decision, not a guess.
+        with self.assertRaises(m.MigrationError) as caught:
+            m.classify("beeswarm/whatever.yml", "brandnewroot:\n  a: 1\n")
+        self.assertIn("No GAME_ROOTS entry", str(caught.exception))
+
+    def test_a_multi_root_file_needs_its_own_rule(self):
+        # `game` derives its target from the key, and a file with two keys has no single
+        # target. Better a hard error than a coin flip.
+        with self.assertRaises(m.MigrationError) as caught:
+            m.classify("beeswarm/anything.yml", "beeswarm:\n  a: 1\nhive:\n  b: 2\n")
+        self.assertIn("exactly one key path", str(caught.exception))
+
+    def test_status_totals_add_up(self):
+        statuses: dict[str, int] = {}
+        for record in records():
+            statuses[record.status] = statuses.get(record.status, 0) + 1
+        self.assertEqual(sum(statuses.values()), 136)
+        # 1 migrated + 2 partial + 2 reconciled + 8 dropped = 13 files decided now.
+        self.assertEqual(statuses["migrated"], 1)
+        self.assertEqual(statuses["partial"], 2)
+        self.assertEqual(statuses["reconciled"], 2)
+        self.assertEqual(statuses["dropped"], 8)
+        self.assertEqual(statuses["deferred"], 123)
+
+    def test_dropped_only_names_platform_superseded_prefixes(self):
+        for record in records():
+            if record.status == "dropped" and record.target != "—":
+                with self.subTest(source=record.source):
+                    self.assertIn(record.target, m.PLATFORM_SUPERSEDED)
+
+    def test_simulator_stat_and_world_are_never_dropped(self):
+        # The corrected drop-list: these two are this project's own content.
+        index = by_source()
+        self.assertEqual(index["beeswarm/stats.yml"].status, "migrated")
+        self.assertEqual(index["beeswarm/stats.yml"].target, "simulator.stat")
+        self.assertEqual(index["beeswarm/world.yml"].target, "simulator.world")
+        self.assertNotEqual(index["beeswarm/world.yml"].status, "dropped")
+
+    def test_game_roots_collapse_the_monoliths_redundant_segments(self):
+        self.assertEqual(m.game_target("beeswarm.bee.beeTypes"), "simulator.beeswarm.bee.beeTypes")
+        self.assertEqual(
+            m.game_target("hive.bee.abilities.heart-wave"), "simulator.beeswarm.ability.heart-wave"
+        )
+        self.assertEqual(m.game_target("hive.bee.abilities"), "simulator.beeswarm.ability")
+        self.assertEqual(
+            m.game_target("sprout.type.commonsprout"), "simulator.beeswarm.sprout.type.commonsprout"
+        )
+
+    def test_an_unmapped_root_is_an_error(self):
+        with self.assertRaises(m.MigrationError):
+            m.game_target("nosuchroot.thing")
+
+    def test_spring_profiles_come_from_both_places_spring_puts_them(self):
+        activate = "spring:\n  config:\n    activate:\n      on-profile: \"dev,test,prod\"\n"
+        self.assertEqual(
+            m.spring_profiles(m.parse_yaml(activate, "t"), "sprukkit/core/realm.yml"),
+            ("dev", "test", "prod"),
+        )
+        # sprukkit-dev.yml names its profile in the file name instead.
+        self.assertEqual(
+            m.spring_profiles(m.parse_yaml("a: 1\n", "t"), "sprukkit/sprukkit-test.yml"), ("test",)
+        )
+        self.assertEqual(m.spring_profiles(m.parse_yaml("a: 1\n", "t"), "sprukkit/world.yml"), ())
+
+    def test_placeholder_names_are_extracted_not_resolved(self):
+        found = m.placeholders(
+            'a: "${MONGO_HOST:localhost:27017}"\n'
+            'b: "${beeswarm.version}"\n'
+            'c: "https://h/v${beeswarm.version}/x.png"\n'
+        )
+        self.assertEqual(found, ("MONGO_HOST", "beeswarm.version"))
+
+    def test_the_monoliths_keys_are_not_its_file_names(self):
+        # The premise of the whole exercise, pinned: `ability/bearMorph.yml` is at
+        # `hive.bee.abilities` and holds five entries, and `item/inventory.yml` is at
+        # `item.base.other`.
+        index = by_source()
+        self.assertEqual(index["beeswarm/bee/ability/bearMorph.yml"].monolith_key,
+                         "hive.bee.abilities")
+        self.assertEqual(index["beeswarm/item/inventory.yml"].monolith_key, "item.base.other")
+        self.assertEqual(index["beeswarm/structure/structure.yml"].monolith_key, "game.world")
+        self.assertEqual(index["sprukkit/core/realm.yml"].monolith_key,
+                         "spring.config.activate + sprukkit.core.realm")
+
+
+class StatMigrationTest(unittest.TestCase):
+    """The additive part, and the review table behind it."""
+
+    def setUp(self):
+        self.stats = m.monolith_stats(
+            m.parse_yaml(monolith()["beeswarm/stats.yml"], "beeswarm/stats.yml"), "beeswarm/stats.yml"
+        )
+        self.shipped = m.platform_stats(m.parse_yaml(configs("stat.yml"), "stat.yml"))
+        self.migrated = m.migrate_stats(self.stats, self.shipped)
+        self.entries = {e["name"]: e for e in self.migrated["simulator"]["stat"]["stats"]}
+        self.merged = dict(self.shipped)
+        self.merged.update(m.platform_stats(self.migrated))
+
+    def test_the_monolith_declares_48_names(self):
+        # A count worth pinning: the README's earlier "47" was an off-by-one, and a
+        # migration that quietly lost a name would not notice.
+        self.assertEqual(len(self.stats), 48)
+
+    def test_migration_adds_exactly_what_is_missing(self):
+        self.assertEqual(sorted(self.entries), sorted(set(self.stats) - set(self.shipped)))
+        self.assertEqual(len(self.entries), 16)
+        self.assertEqual(set(self.entries) & set(self.shipped), set())
+
+    def test_migration_is_idempotent(self):
+        # The property the whole design rests on: run it again and it has nothing to add.
+        self.assertEqual(m.migrate_stats(self.stats, self.merged)["simulator"]["stat"]["stats"], [])
+
+    def test_every_migrated_entry_is_complete(self):
+        # StatDefinition: name/displayName/description are @NotBlank, textureDisplay @NotNull.
+        for name, entry in self.entries.items():
+            with self.subTest(name=name):
+                self.assertIn(entry["type"], ("flat", "percent"))
+                for key in ("name", "displayName", "description"):
+                    self.assertTrue(entry[key].strip())
+                self.assertTrue(entry["textureDisplay"]["path"].endswith(".png"))
+                self.assertLessEqual(entry["minValue"], entry["defaultValue"])
+                self.assertLessEqual(entry["defaultValue"], entry["maxValue"])
+
+    def test_the_monoliths_own_numbers_survive(self):
+        self.assertEqual(self.entries["PATCHES_COLLECT"]["maxValue"], 50.0)   # max-values
+        self.assertEqual(self.entries["DEFENSE"]["maxValue"], 0.9)            # max-values
+        self.assertEqual(self.entries["SOUL_COUNT"]["defaultValue"], 50.0)    # default-values
+        self.assertEqual(self.entries["BOND_TREATS"]["defaultValue"], 1.0)    # default-values
+
+    def test_a_percent_cap_is_not_an_amount_cap(self):
+        # The monolith capped 2 of the 16; the rest fall back by type, and a 1000 cap on a
+        # fraction would read as 100000% on a stat screen.
+        uncapped = {"MOB_RESPAWN_TIME", "BOND_TREATS", "BEE_COLORLESS_ATTACK", "BEE_RED_ATTACK",
+                    "BEE_BLUE_ATTACK", "JUMP_POWER", "LOOT_LUCK", "BEE_ABILITY_RATE",
+                    "QUEST_PROGRESS", "TOOL_SPEED", "SOUL_COUNT", "SPRINKLER_COUNT",
+                    "SPRINKLER_RADIUS", "SPRINKLER_RATE"}
+        self.assertEqual(set(self.entries), uncapped | {"PATCHES_COLLECT", "DEFENSE"})
+        for name, entry in self.entries.items():
+            with self.subTest(name=name):
+                self.assertLessEqual(entry["maxValue"], m.DEFAULT_MAX_BY_TYPE[entry["type"]])
+                if name in uncapped:
+                    self.assertEqual(entry["maxValue"], m.DEFAULT_MAX_BY_TYPE[entry["type"]])
+
+    def test_the_type_table_overrides_the_mechanical_mapping(self):
+        # BEE_ATTACK is `flat` in stat.yml, so its three colour siblings must be too:
+        # Stat.canMerge compares getClass(), so a different type drops the bonus silently.
+        for name in ("BEE_COLORLESS_ATTACK", "BEE_RED_ATTACK", "BEE_BLUE_ATTACK"):
+            with self.subTest(name=name):
+                self.assertEqual(m.platform_type(name, "percentage"), "flat")
+        # The monolith's `progressive` has no platform counterpart, so DEFENSE is a review.
+        self.assertEqual(m.platform_type("DEFENSE", "progressive"), "percent")
+        # And the mechanical cases still are mechanical.
+        self.assertEqual(m.platform_type("LOOT_LUCK", "percentage"), "percent")
+        self.assertEqual(m.platform_type("TOOL_SPEED", "countable"), "flat")
+
+    def test_an_unmapped_progressive_type_is_an_error_not_a_guess(self):
+        with self.assertRaises(m.MigrationError):
+            m.platform_type("SOME_NEW_NAME", "progressive")
+
+    def test_every_review_table_entry_is_used(self):
+        # A stale row is a row nobody looked at, and a name with no display text cannot be
+        # written at all, so keep the two tables exactly as wide as the migration.
+        self.assertEqual(set(m.STAT_TYPE_OVERRIDES) - set(self.entries), set())
+        self.assertEqual(set(m.STAT_DISPLAY) - set(self.entries), set())
+
+    def test_required_names_match_the_java_side(self):
+        # A re-derivation of BeeStatNames.allRequired(). The JVM enforces the real one
+        # (ConfigResourcesTest.everyRequiredStatNameIsDeclaredInSimulatorStat); this is the
+        # copy that lets --check report a missing name without starting a JVM.
+        names = m.required_stat_names()
+        self.assertEqual(len(names), 39)
+        self.assertEqual(len(set(names)), 39, "BEE_POLLEN is both a constant and a composed name")
+        for name in names:
+            with self.subTest(name=name):
+                self.assertIn(name, self.merged)
+
+    def test_the_catalogue_covers_every_monolith_name(self):
+        self.assertEqual(len(self.merged), 56)
+        self.assertEqual(set(self.stats) - set(self.merged), set())
+
+    def test_the_shipped_generated_file_is_what_the_tool_would_write(self):
+        # The idempotency check, from the test side: stat.yml + the shipped
+        # stat-monolith.yml must already be closed under the migration.
+        shipped_generated = m.platform_stats(m.parse_yaml(configs("stat-monolith.yml"),
+                                                          "stat-monolith.yml"))
+        self.assertEqual(m.migrate_stats(self.stats, {**self.shipped, **shipped_generated})
+                         ["simulator"]["stat"]["stats"], [])
+        self.assertEqual(shipped_generated, {k: v for k, v in self.merged.items()
+                                             if k not in self.shipped})
+
+
+class GeneratedRegionTest(unittest.TestCase):
+    """The README region is a tool-owned region of a hand-written file, so the splice has
+    to be exact or a prose edit gets eaten."""
+
+    def test_appends_when_absent(self):
+        region = m.GENERATED_BEGIN + "\nbody\n" + m.GENERATED_END
+        self.assertEqual(m.replace_generated_region("prose\n", region), "prose\n\n" + region + "\n")
+
+    def test_replaces_in_place_and_leaves_the_prose_alone(self):
+        old = m.GENERATED_BEGIN + "\nold\n" + m.GENERATED_END
+        new = m.GENERATED_BEGIN + "\nnew\n" + m.GENERATED_END
+        text = f"before\n\n{old}\n\nafter\n"
+        self.assertEqual(m.replace_generated_region(text, new), f"before\n\n{new}\n\nafter\n")
+
+    def test_is_idempotent(self):
+        region = m.GENERATED_BEGIN + "\nbody\n" + m.GENERATED_END
+        once = m.replace_generated_region("before\n", region)
+        self.assertEqual(m.replace_generated_region(once, region), once)
+
+    def test_a_region_without_markers_is_an_error(self):
+        # Otherwise every run would append another copy, and the README would grow a
+        # checklist nobody can regenerate.
+        with self.assertRaises(m.MigrationError):
+            m.replace_generated_region("prose\n", "REGION")
+
+    def test_a_half_removed_marker_is_an_error(self):
+        with self.assertRaises(m.MigrationError):
+            m.replace_generated_region("prose\n" + m.GENERATED_BEGIN + "\nold\n",
+                                       m.GENERATED_BEGIN + "\nn\n" + m.GENERATED_END)
+
+    def test_the_checklist_states_the_root_count_it_computed(self):
+        # A hard-coded "fourteen" would rot the moment the monolith is re-read, and it was
+        # only right by luck; this pins that the number is derived.
+        findings = m.Findings()
+        m.check_entry_counts(monolith(), findings)
+        rendered = m.render_checklist(records(), findings, m.monolith_stats(
+            m.parse_yaml(monolith()["beeswarm/stats.yml"], "s"), "s"))
+        roots = sorted({r.monolith_key.split(" ")[0].split(".")[0] for r in records()})
+        self.assertIn(f"**{len(roots)} different top-level keys**", rendered)
+        self.assertEqual(len(roots), 14)
+        # `hive` is the abilities tree, `spring` is Spring Boot's, and neither is a directory
+        # name anywhere in the monolith.
+        self.assertIn("`hive`", rendered)
+        self.assertIn("`spring`", rendered)
+
+    def test_a_table_row_has_as_many_cells_as_its_header(self):
+        # `application.yml` holds four key paths and lands in a markdown table; a pipe
+        # inside that cell would end it and shift every column after it.
+        findings = m.Findings()
+        m.check_entry_counts(monolith(), findings)
+        rendered = m.render_checklist(records(), findings, m.monolith_stats(
+            m.parse_yaml(monolith()["beeswarm/stats.yml"], "s"), "s"))
+        header_width = 0
+        for line in rendered.splitlines():
+            if not line.startswith("|"):
+                header_width = 0
+                continue
+            width = line.count("|")
+            if not header_width:
+                header_width = width
+            self.assertEqual(width, header_width, line)
+
+
+class EndToEndTest(unittest.TestCase):
+    """`main` end to end, because the pieces are only worth anything together."""
+
+    def test_the_shipped_artifacts_are_what_the_tool_would_write(self):
+        # main() reports every finding on stdout; a test run should be readable.
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            exit_code = m.main(["--check"])
+        self.assertEqual(
+            exit_code, 0,
+            "configs/stat-monolith.yml or the README region is stale; run "
+            f"{m.repo_root() / 'tools/migrate-configs/migrate_configs.py'}. Tool said:\n{output.getvalue()}",
+        )
+
+    def test_both_discovery_modes_see_the_same_tree_in_the_same_order(self):
+        # A generated artifact whose row order depends on how the tree was found is not
+        # reproducible, and --check could not say "identical" without knowing that. `main`
+        # sorts after loading; this is the same guarantee on the inputs.
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory) / "configs"
+            for source, text in monolith().items():
+                target = base / source
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(text, encoding="utf-8")
+            from_dir = dict(sorted(
+                (str(path.relative_to(base)), path.read_text(encoding="utf-8"))
+                for path in base.rglob("*.yml")
+            ))
+        self.assertEqual(from_dir, dict(sorted(monolith().items())))
+
+
+class FindingsTest(unittest.TestCase):
+    def test_identifying_values_skips_keys_and_short_scalars(self):
+        # A key is structure, not content: the monolith's mongo block and ours both have a
+        # `database` key, and matching on that would flag a correct seed as a leak.
+        self.assertEqual(m.identifying_values({"a": 0, "b": True, "c": "short"}), set())
+        self.assertIn("https://storage.c7x.dev/x.zip",
+                      m.identifying_values({"url": "https://storage.c7x.dev/x.zip"}))
+
+    def test_identifying_values_walks_lists_and_nested_maps(self):
+        self.assertEqual(
+            m.identifying_values({"hosts": ["localhost:27017"], "a": {"b": ["xxxxxxxx"]}}),
+            {"localhost:27017", "xxxxxxxx"},
+        )
+
+    def test_no_superseded_prefix_carries_a_monolith_value(self):
+        findings = m.Findings()
+        m.check_superseded(records(), monolith(),
+                           m.parse_yaml(configs("simulator.yml"), "simulator.yml"), findings)
+        self.assertEqual(findings.failures, [])
+
+    def test_a_leaked_monolith_value_is_caught(self):
+        findings = m.Findings()
+        records = [m.Record(source="sprukkit/resource-pack.yml", rule="resource-pack",
+                            monolith_key="sprukkit.resource-pack", target="simulator.resourcePack",
+                            status="dropped", wave="1", note="")]
+        m.check_superseded(
+            records,
+            {"sprukkit/resource-pack.yml":
+                "sprukkit:\n  resource-pack:\n    url: https://storage.c7x.dev/leaked.zip\n"},
+            {"simulator": {"resourcePack": {"url": "https://storage.c7x.dev/leaked.zip"}}},
+            findings,
+        )
+        self.assertEqual(len(findings.failures), 1)
+        self.assertIn("leaked.zip", findings.failures[0])
+
+    def test_the_shipped_field_entries_are_the_monoliths(self):
+        findings = m.Findings()
+        m.check_fields(
+            m.parse_yaml(monolith()["beeswarm/world/field.yml"], "f"),
+            m.parse_yaml(configs("field.yml"), "field.yml"),
+            findings,
+        )
+        self.assertEqual(findings.failures, [])
+
+    def test_an_edited_migrated_field_value_is_caught(self):
+        findings = m.Findings()
+        document = m.parse_yaml(configs("field.yml"), "field.yml")
+        document["simulator"]["beeswarm"]["field"]["fields"][0]["colors"]["WHITE"] = 99
+        m.check_fields(m.parse_yaml(monolith()["beeswarm/world/field.yml"], "f"), document, findings)
+        self.assertEqual(len(findings.failures), 1)
+        self.assertIn("colors", findings.failures[0])
+
+    def test_a_field_the_monolith_never_had_is_caught(self):
+        findings = m.Findings()
+        document = m.parse_yaml(configs("field.yml"), "field.yml")
+        document["simulator"]["beeswarm"]["field"]["fields"].append(
+            {"name": "moonflower", "beesRequired": 0, "value": 0, "fieldColor": "WHITE",
+             "colors": {"WHITE": 100}}
+        )
+        m.check_fields(m.parse_yaml(monolith()["beeswarm/world/field.yml"], "f"), document, findings)
+        self.assertTrue(any("moonflower" in failure for failure in findings.failures))
+
+    def test_a_dangling_starting_world_is_caught(self):
+        findings = m.Findings()
+        document = m.parse_yaml(configs("world.yml"), "world.yml")
+        document["simulator"]["world"]["startingWorldId"] = "nowhere"
+        m.check_world(m.parse_yaml(monolith()["beeswarm/world.yml"], "w"), document, findings)
+        self.assertEqual(len(findings.failures), 1)
+
+    def test_the_shared_key_counts_are_real(self):
+        # 17 ability files hold 35 abilities, so a reader who assumed one entry per file
+        # would be wrong by a factor of two on the tree that looks most regular.
+        findings = m.Findings()
+        m.check_entry_counts(monolith(), findings)
+        self.assertTrue(any("35 ability entries across 17 files" in note for note in findings.notes))
+        self.assertTrue(any("19 mob entries across 9 files" in note for note in findings.notes))
+
+
+if __name__ == "__main__":
+    unittest.main()

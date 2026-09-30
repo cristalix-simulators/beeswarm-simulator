@@ -44,3 +44,8 @@ gradle.properties
 
 ### Log files ###
 logs/
+
+### Python ###
+# tools/migrate-configs is a stdlib-only script; its bytecode is not source.
+__pycache__/
+*.py[cod]

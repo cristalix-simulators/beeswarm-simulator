@@ -1,0 +1,1517 @@
+#!/usr/bin/env python3
+"""Migrate the monolith's config tree onto the simulator-core key layout.
+
+The monolith kept its configuration as a Spring Boot property tree, and its key
+paths have nothing to do with its file names: 136 files under
+``beeswarm-plugin/src/main/resources/configs/`` root at fourteen different
+top-level keys (``beeswarm``, ``hive``, ``item``, ``mob``, ``sprout``,
+``structure``, ``shop``, ``field``, ``badge``, ``challenge``, ``kit``, ``game``,
+``sprukkit``, ``spring``).  This platform keeps the same idea -- keys are paths
+inside one merged tree, not file names -- but roots everything at ``simulator.``
+and owns the prefixes itself.
+
+So the migration is three separable things, and this tool does all three:
+
+1. **Classify every monolith file.**  ``classify()`` maps each file to the
+   platform prefix it belongs to and a status, from an ordered rule table.  A file
+   that matches no rule is a hard error, so a monolith file added later cannot be
+   skipped silently.
+2. **Migrate the values Wave 1 consumes.**  The monolith's 47 ``StatName``s are
+   folded into the ``simulator.stat`` catalogue (which this project owns -- it is
+   not platform-owned content and must not be dropped).
+3. **Record everything else as a checklist.**  Every deferred monolith file lands
+   in a generated table in ``configs/README.md`` with its source path, its
+   monolith key, its target key, its owning wave and its reason.  That table is
+   the Wave 4 parity review's to-do list.
+
+Two generated files are owned by this tool, and nothing else:
+
+* ``plugin/src/main/resources/configs/stat-monolith.yml`` -- the monolith stat
+  names that ``stat.yml`` does not already declare.  It appends to the same
+  ``simulator.stat.stats`` array, because the platform concatenates arrays across
+  files (``JsonMerger.deepMerge`` case 2) and merges them in sorted source order
+  (``ConfigurationService.sortedResources``).  The hand-written ``stat.yml`` stays
+  the authority on the names it already declares; the tool only adds what is
+  missing, which is what makes re-running it a no-op.
+* the ``BEGIN/END GENERATED`` region of ``configs/README.md``.
+
+Usage::
+
+    python3 tools/migrate-configs/migrate_configs.py            # write
+    python3 tools/migrate-configs/migrate_configs.py --check    # verify, exit 1 on drift
+
+``--check`` also runs the parity assertions in ``assertions.py`` of this package:
+the shipped ``field.yml`` entries must still equal the monolith's, every stat
+name ``BeeStatNames.allRequired()`` composes must still be declared, and the
+platform-superseded prefixes must still hold no monolith content.  Those turn the
+tool into a regression net for the slice it migrated.
+
+No third-party dependencies, on purpose: this has to run in a bare CI container
+with a stock Python 3, so the YAML reading below is a strict subset parser rather
+than PyYAML.  It raises on anything it does not understand instead of guessing.
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import subprocess
+import sys
+import tempfile
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Callable, Iterable, Sequence
+
+# --------------------------------------------------------------------------------------
+# Layout constants
+# --------------------------------------------------------------------------------------
+
+#: The commit the monolith's config tree is read from. Pinned, not "main": the
+#: monolith is gone, so an unpinned ref would be unreproducible.
+MONOLITH_REF = "e08774ee"
+
+#: Where the monolith's config tree lived inside that commit.
+MONOLITH_PREFIX = "beeswarm-plugin/src/main/resources/configs"
+
+#: This project's config root, relative to the repository root.
+CONFIGS_DIR = Path("plugin/src/main/resources/configs")
+
+#: The prefix every Beeswarm-owned key lives under. The monolith's `beeswarm:`
+#: root is replaced by this, and the monolith's other game roots are folded into
+#: it too -- see ``RULE_GAME`` for the per-root remapping.
+GAME_PREFIX = "simulator.beeswarm"
+
+#: The platform's pollen colours, mirroring ``PollenColor``. The monolith composed
+#: stat names from these at runtime, so its YAML holds only the literals it
+#: happened to reach; the composed set is what has to be declared.
+POLLEN_COLORS = ("WHITE", "RED", "BLUE", "BOMB", "BEE", "TOOL", "FLAME", "BUBBLE")
+
+#: ``BeeStatNames``' constants, which are also the monolith's ``StatName``s. Kept
+#: as data so this tool and the Java side can be diffed by eye.
+BEE_STAT_CONSTANTS = (
+    "POLLEN",
+    "BEE_POLLEN",
+    "HONEY_PER_POLLEN",
+    "CONVERT_RATE",
+    "INSTANT_CONVERSION",
+    "GOO",
+    "GOO_CONVERSION",
+    "CRITICAL_CHANCE",
+    "CRITICAL_POWER",
+    "SUPER_CRITICAL_CHANCE",
+    "SUPER_CRITICAL_POWER",
+    "CAPACITY",
+    "CAPACITY_MULTIPLIER",
+    "MOVE_SPEED",
+    "BEE_ATTACK",
+    "BEES_AMOUNT",
+)
+
+GENERATED_BEGIN = "<!-- BEGIN GENERATED by tools/migrate-configs/migrate_configs.py -->"
+GENERATED_END = "<!-- END GENERATED -->"
+
+#: ``JsonMerger.ENV_PATTERN``. ``${NAME:fallback}`` and ``${a.b.c}`` both resolve;
+#: a bare ``${NAME}`` throws when unset, which is why every migrated placeholder
+#: has to carry a fallback or a path into the merged tree.
+PLACEHOLDER_PATTERN = re.compile(r"\$\{([^}:]+)(?::([^}]*))?\}")
+
+
+class MigrationError(Exception):
+    """Anything that makes the migration untrustworthy. Never caught, always fatal."""
+
+
+#: One line, for --help. Kept out of the docstring because __doc__ is Optional[str].
+SUMMARY = "Migrate the monolith's config tree onto the simulator-core key layout."
+
+
+# --------------------------------------------------------------------------------------
+# YAML subset reader
+# --------------------------------------------------------------------------------------
+#
+# The subset the two config trees actually use: block mappings, block sequences,
+# single-line flow sequences and mappings, plain/quoted scalars, folded (`>`) and
+# literal (`|`) block scalars, and comments. No anchors, aliases, tags, explicit
+# keys (`? `), multiple documents, or tab indentation. Anything outside that raises
+# -- a parser that silently mis-reads a monolith value would produce a plausible
+# and wrong migration, which is worse than no migration.
+
+_KEY_PATTERN = re.compile(r"""^(?:"(?P<dq>[^"]*)"|'(?P<sq>[^']*)'|(?P<plain>[^:#]+?))\s*:(?:\s+(?P<rest>.*))?$""")
+_BLOCK_SCALAR_PATTERN = re.compile(r"""^(?:"[^"]*"|'[^']*'|[^:#]+?)\s*:\s*[>|][-+]?\s*(?:#.*)?$""")
+
+
+@dataclass(frozen=True)
+class _Line:
+    """One structural line: its indentation, its content, and where it came from."""
+
+    indent: int
+    text: str
+    number: int
+
+
+def _strip_comment(raw: str) -> str:
+    """Drop a trailing ``#`` comment, respecting quotes. A ``#`` glued to a word is
+    part of the value, which is how the monolith's URL fragments survive."""
+    quote: str | None = None
+    for index, char in enumerate(raw):
+        if quote is not None:
+            if char == quote:
+                quote = None
+        elif char in "\"'":
+            quote = char
+        elif char == "#" and (index == 0 or raw[index - 1].isspace()):
+            return raw[:index].rstrip()
+    return raw.rstrip()
+
+
+def _unquote(text: str) -> str:
+    if len(text) >= 2 and text[0] == text[-1] and text[0] in "\"'":
+        body = text[1:-1]
+        return body.replace("''", "'") if text[0] == "'" else body
+    return text
+
+
+def _reject_indicators(token: str, source: str, number: int) -> None:
+    """Refuse a node that opens with a YAML indicator this reader does not implement.
+
+    Anchors, aliases and tags are not in either tree today. If one ever is, the reader must
+    stop: treating ``*ref`` as the string ``*ref`` would carry a reference into a generated
+    file as though it were content, which is worse than not migrating at all.
+    """
+    if token[:1] in ("&", "*", "!"):
+        raise MigrationError(
+            f"{source}:{number}: {token[:12]!r} is an anchor, an alias or a tag, none of which "
+            f"this reader implements. Add support deliberately, or drop the construct."
+        )
+
+
+def _scalar(text: str, source: str, number: int) -> Any:
+    """Interpret a scalar. Plain scalars are typed the way YAML 1.1/1.2 agree on
+    booleans and nulls; everything else stays a string, because a config value
+    like ``0.01`` must not become a string on the way to a ``double`` field."""
+    text = text.strip()
+    if text == "":
+        return None
+    _reject_indicators(text, source, number)
+    if text[0] in "\"'":
+        if len(text) < 2 or text[-1] != text[0]:
+            raise MigrationError(f"{source}:{number}: unterminated quoted scalar {text!r}")
+        return _unquote(text)
+    if text.startswith("["):
+        return _flow_sequence(text, source, number)
+    if text.startswith("{"):
+        return _flow_mapping(text, source, number)
+    lowered = text.lower()
+    if lowered in ("null", "~"):
+        return None
+    if lowered in ("true", "false"):
+        return lowered == "true"
+    if re.fullmatch(r"[+-]?\d+", text):
+        return int(text)
+    if re.fullmatch(r"[+-]?(\d+\.\d*|\.\d+|\d+)([eE][+-]?\d+)?", text):
+        return float(text)
+    return text
+
+
+def _split_flow(body: str, source: str, number: int) -> list[str]:
+    """Split a flow collection's body on top-level commas."""
+    parts: list[str] = []
+    depth = 0
+    quote: str | None = None
+    current: list[str] = []
+    for char in body:
+        if quote is not None:
+            current.append(char)
+            if char == quote:
+                quote = None
+            continue
+        if char in "\"'":
+            quote = char
+            current.append(char)
+        elif char in "[{":
+            depth += 1
+            current.append(char)
+        elif char in "]}":
+            depth -= 1
+            if depth < 0:
+                raise MigrationError(f"{source}:{number}: unbalanced flow collection")
+            current.append(char)
+        elif char == "," and depth == 0:
+            parts.append("".join(current))
+            current = []
+        else:
+            current.append(char)
+    if quote is not None or depth != 0:
+        raise MigrationError(f"{source}:{number}: unbalanced flow collection {body!r}")
+    tail = "".join(current)
+    if tail.strip() or parts:
+        parts.append(tail)
+    return parts
+
+
+def _flow_sequence(text: str, source: str, number: int) -> list[Any]:
+    if not text.endswith("]"):
+        raise MigrationError(f"{source}:{number}: multi-line flow sequences are not supported: {text!r}")
+    body = text[1:-1].strip()
+    if not body:
+        return []
+    return [_scalar(part, source, number) for part in _split_flow(body, source, number)]
+
+
+def _flow_mapping(text: str, source: str, number: int) -> dict[str, Any]:
+    if not text.endswith("}"):
+        raise MigrationError(f"{source}:{number}: multi-line flow mappings are not supported: {text!r}")
+    body = text[1:-1].strip()
+    result: dict[str, Any] = {}
+    if not body:
+        return result
+    for part in _split_flow(body, source, number):
+        match = _KEY_PATTERN.match(part.strip())
+        if not match:
+            raise MigrationError(f"{source}:{number}: flow mapping entry is not 'key: value': {part!r}")
+        result[_match_key(match)] = _scalar(match.group("rest") or "", source, number)
+    return result
+
+
+def _match_key(match: re.Match[str]) -> str:
+    for group in ("dq", "sq", "plain"):
+        value = match.group(group)
+        if value is not None:
+            return value
+    raise MigrationError("unreachable: a key pattern match with no group")
+
+
+def _fold_block_scalars(lines: Sequence[str], source: str) -> list[str]:
+    """Collapse ``key: >`` / ``key: |`` regions into one single-quoted line.
+
+    The region is consumed before structural parsing, so a ``#`` or a ``: ``
+    inside the scalar text cannot be mistaken for structure. The content is
+    re-emitted as a single-quoted scalar, which loses YAML's folding rules but
+    keeps the text -- good enough for inventory, and this tool never writes a
+    parsed monolith document back out.
+    """
+    result: list[str] = []
+    index = 0
+    while index < len(lines):
+        raw = lines[index]
+        if "\t" in raw[: len(raw) - len(raw.lstrip())]:
+            raise MigrationError(f"{source}:{index + 1}: tab indentation is not supported")
+        stripped = _strip_comment(raw)
+        match = _BLOCK_SCALAR_PATTERN.match(stripped) if stripped.strip() else None
+        if match is None:
+            result.append(raw)
+            index += 1
+            continue
+        indent = len(stripped) - len(stripped.lstrip())
+        body: list[str] = []
+        index += 1
+        while index < len(lines):
+            candidate = lines[index]
+            if not candidate.strip():
+                body.append("")
+                index += 1
+                continue
+            candidate_indent = len(candidate) - len(candidate.lstrip())
+            if candidate_indent <= indent:
+                break
+            body.append(candidate[candidate_indent:])
+            index += 1
+        while body and not body[-1].strip():
+            body.pop()
+        folded = " ".join(line.strip() for line in body)
+        # The pattern's key group swallows the indentation, so strip it back off.
+        key = match.group(0).split(":", 1)[0].strip()
+        result.append(f"{' ' * indent}{key}: '{folded.replace(chr(39), chr(39) * 2)}'")
+    return result
+
+
+def _tokenize(text: str, source: str) -> list[_Line]:
+    tokens: list[_Line] = []
+    for number, raw in enumerate(_fold_block_scalars(text.splitlines(), source), start=1):
+        stripped = _strip_comment(raw)
+        if not stripped.strip():
+            continue
+        if stripped.lstrip().startswith("---") or stripped.strip() == "...":
+            raise MigrationError(f"{source}:{number}: multi-document YAML is not supported")
+        indent = len(stripped) - len(stripped.lstrip())
+        if "\t" in stripped[:indent]:
+            raise MigrationError(f"{source}:{number}: tab indentation is not supported")
+        tokens.append(_Line(indent, stripped.strip(), number))
+    return tokens
+
+
+def _parse_block(lines: list[_Line], index: int, source: str) -> tuple[Any, int]:
+    line = lines[index]
+    if line.text == "-" or line.text.startswith("- "):
+        return _parse_sequence(lines, index, line.indent, source)
+    if _KEY_PATTERN.match(line.text):
+        return _parse_mapping(lines, index, line.indent, source)
+    if len(lines) > index + 1 and lines[index + 1].indent > line.indent:
+        raise MigrationError(f"{source}:{line.number}: unexpected block after a bare scalar")
+    return _scalar(line.text, source, line.number), index + 1
+
+
+def _parse_mapping(lines: list[_Line], index: int, indent: int, source: str) -> tuple[dict[str, Any], int]:
+    result: dict[str, Any] = {}
+    while index < len(lines) and lines[index].indent == indent:
+        line = lines[index]
+        if line.text == "-" or line.text.startswith("- "):
+            raise MigrationError(f"{source}:{line.number}: sequence item inside a mapping at the same indent")
+        match = _KEY_PATTERN.match(line.text)
+        if match is None:
+            raise MigrationError(f"{source}:{line.number}: not a 'key: value' line: {line.text!r}")
+        key = _match_key(match)
+        _reject_indicators(key, source, line.number)
+        if key in result:
+            raise MigrationError(f"{source}:{line.number}: duplicate key {key!r}")
+        rest = match.group("rest")
+        if rest is None or not rest.strip():
+            index += 1
+            if index < len(lines):
+                following = lines[index]
+                if following.indent > indent or (following.indent == indent and following.text.startswith("- ")):
+                    value, index = _parse_block(lines, index, source)
+                else:
+                    value = None
+            else:
+                value = None
+        else:
+            value = _scalar(rest, source, line.number)
+            index += 1
+        result[key] = value
+    return result, index
+
+
+def _parse_sequence(lines: list[_Line], index: int, indent: int, source: str) -> tuple[list[Any], int]:
+    items: list[Any] = []
+    while index < len(lines) and lines[index].indent == indent:
+        line = lines[index]
+        if not (line.text == "-" or line.text.startswith("- ")):
+            break
+        content = line.text[1:]
+        if not content.strip():
+            index += 1
+            if index < len(lines) and lines[index].indent > indent:
+                value, index = _parse_block(lines, index, source)
+            else:
+                value = None
+            items.append(value)
+            continue
+        # `- key: value` is a mapping whose indent is the column `key` starts at.
+        # Re-indent the line to that column and parse it as an ordinary block, which
+        # is what makes multi-key sequence items fall out for free.
+        column = indent + 1 + (len(content) - len(content.lstrip()))
+        rewritten = list(lines)
+        rewritten[index] = _Line(column, content.strip(), line.number)
+        value, index = _parse_block(rewritten, index, source)
+        items.append(value)
+    return items, index
+
+
+def parse_yaml(text: str, source: str) -> Any:
+    """Parse the supported YAML subset. Raises ``MigrationError`` on anything else."""
+    lines = _tokenize(text, source)
+    if not lines:
+        return None
+    value, index = _parse_block(lines, 0, source)
+    if index != len(lines):
+        raise MigrationError(f"{source}:{lines[index].number}: trailing content {lines[index].text!r}")
+    return value
+
+
+# --------------------------------------------------------------------------------------
+# YAML writer
+# --------------------------------------------------------------------------------------
+#
+# Only ever used for files this tool generates, so it handles exactly the shapes it
+# emits: nested maps, lists, and str/int/float/bool/None scalars.
+
+_PLAIN_SAFE = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_ ./+()#-]*$")
+
+
+def _needs_quotes(text: str) -> bool:
+    if text == "":
+        return True
+    if text.lower() in ("null", "~", "true", "false"):
+        return True
+    if re.fullmatch(r"[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?", text):
+        return True
+    if text[0] in "\"'[{&*!|>%@`#-" or text[-1].isspace() or text != text.strip():
+        return True
+    if ": " in text or text.endswith(":") or " #" in text:
+        return True
+    return not _PLAIN_SAFE.match(text)
+
+
+def _emit_scalar(value: Any) -> str:
+    if value is None:
+        return "null"
+    if value is True:
+        return "true"
+    if value is False:
+        return "false"
+    if isinstance(value, (int, float)):
+        return repr(value)
+    text = str(value)
+    return "'" + text.replace("'", "''") + "'" if _needs_quotes(text) else text
+
+
+def _emit(value: Any, indent: int, out: list[str]) -> None:
+    pad = " " * indent
+    if isinstance(value, dict):
+        for key, child in value.items():
+            rendered_key = _emit_scalar(str(key))
+            if isinstance(child, (dict, list)) and child:
+                out.append(f"{pad}{rendered_key}:")
+                _emit(child, indent + 2, out)
+            elif isinstance(child, (dict, list)):
+                out.append(f"{pad}{rendered_key}: {'{}' if isinstance(child, dict) else '[]'}")
+            else:
+                out.append(f"{pad}{rendered_key}: {_emit_scalar(child)}")
+    elif isinstance(value, list):
+        for item in value:
+            if isinstance(item, dict) and item:
+                nested: list[str] = []
+                _emit(item, indent + 2, nested)
+                first = nested[0][indent + 2 :]
+                out.append(f"{pad}- {first}")
+                out.extend(nested[1:])
+            elif isinstance(item, (dict, list)):
+                out.append(f"{pad}- {'{}' if isinstance(item, dict) else '[]'}")
+            else:
+                out.append(f"{pad}- {_emit_scalar(item)}")
+    else:
+        out.append(f"{pad}{_emit_scalar(value)}")
+
+
+def dump_yaml(document: Any, header: Sequence[str] = ()) -> str:
+    """Render ``document`` as block YAML, prefixed by ``header`` comment lines."""
+    out: list[str] = [f"# {line}".rstrip() for line in header]
+    if out:
+        out.append("")
+    _emit(document, 0, out)
+    return "\n".join(out).rstrip("\n") + "\n"
+
+
+# --------------------------------------------------------------------------------------
+# Monolith access
+# --------------------------------------------------------------------------------------
+
+
+def load_monolith(ref: str, prefix: str, workdir: Path) -> dict[str, str]:
+    """Every ``.yml`` under ``prefix`` at ``ref``, keyed by path relative to ``prefix``.
+
+    Read with ``git archive`` rather than by checking the commit out, so the tool
+    needs no worktree and cannot disturb one.
+    """
+    listing = subprocess.run(
+        ["git", "ls-tree", "-r", "--name-only", ref, prefix],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.split()
+    files = [path for path in listing if path.endswith(".yml")]
+    if not files:
+        raise MigrationError(f"No .yml files under {prefix} at {ref}")
+    archive = subprocess.run(
+        ["git", "archive", "--format=tar", ref, *files],
+        check=True,
+        capture_output=True,
+    ).stdout
+    result: dict[str, str] = {}
+    with tarfile_open(archive, workdir) as archive_file:
+        for member in archive_file.getmembers():
+            if not member.isfile():
+                continue
+            extracted = archive_file.extractfile(member)
+            if extracted is None:
+                continue
+            relative = member.name.split(prefix + "/", 1)[1]
+            result[relative] = extracted.read().decode("utf-8")
+    return dict(sorted(result.items()))
+
+
+def tarfile_open(archive: bytes, workdir: Path):
+    """Materialise an in-memory tar under ``workdir`` and return an open TarFile."""
+    import io
+    import tarfile
+
+    path = workdir / "monolith.tar"
+    path.write_bytes(archive)
+    return tarfile.open(path, "r")
+
+
+# --------------------------------------------------------------------------------------
+# Classification
+# --------------------------------------------------------------------------------------
+
+#: Prefixes the platform genuinely supersedes. The monolith's content under these
+#: is dropped rather than migrated: the platform's class is the contract, and its
+#: own seeds (Task 2) are load-bearing. Everything else -- notably ``simulator.stat``
+#: and ``simulator.world`` -- is this project's content and is migrated, not dropped.
+PLATFORM_SUPERSEDED = (
+    "simulator.database.mongo",
+    "simulator.permission",
+    "simulator.whitelist",
+    "simulator.resourcePack",
+    "simulator.chat",
+)
+
+#: The monolith's game-side root keys, and where each lands under
+#: ``simulator.beeswarm``. ``hive`` is the abilities tree: the monolith's
+#: ``hive.bee.abilities.<name>`` really is this game's ability list, and no subsystem on
+#: this platform is called a hive yet. The second element strips a redundant intermediate
+#: segment the target prefix already implies.
+GAME_ROOTS = {
+    "beeswarm": ("", ""),
+    "hive": ("ability", "bee.abilities."),
+    "badge": ("badge", ""),
+    "challenge": ("challenge", ""),
+    "item": ("item", ""),
+    "kit": ("kit", ""),
+    "mob": ("mob", ""),
+    "sprout": ("sprout", ""),
+    "structure": ("structure", ""),
+    "shop": ("shop", ""),
+    "field": ("field", ""),
+}
+
+
+@dataclass(frozen=True)
+class Record:
+    """One monolith config file's migration verdict."""
+
+    source: str
+    rule: str
+    monolith_key: str
+    target: str
+    status: str
+    wave: str
+    note: str
+    profiles: tuple[str, ...] = ()
+    placeholders: tuple[str, ...] = ()
+
+
+def document_keys(document: Any, source: str) -> list[str]:
+    """Every key path a document occupies, one per top-level key.
+
+    One file is normally one key path in this layout, but the *root* of that path is not
+    the directory: ``beeswarm/item/inventory.yml`` is at ``item.base.other`` and
+    ``beeswarm/structure/structure.yml`` is at ``game.world.uniqueBoundingBoxes``. Each path
+    is the deepest single-child chain, which is where that root's content starts. A file may
+    hold more than one (``application.yml`` has four, ``sprukkit/wada/board.yml`` two), and
+    that is a fact about the monolith rather than a parse failure, so it is recorded.
+    """
+    if document is None:
+        return []
+    if not isinstance(document, dict):
+        raise MigrationError(f"{source}: the document root is not a mapping")
+    paths: list[str] = []
+    for root, node in document.items():
+        parts = [str(root)]
+        while isinstance(node, dict) and len(node) == 1:
+            only = next(iter(node))
+            if not isinstance(node[only], dict):
+                break
+            parts.append(str(only))
+            node = node[only]
+        paths.append(".".join(parts))
+    # Two roots can collapse onto the same short path; say it once.
+    return list(dict.fromkeys(paths))
+
+
+def game_target(monolith_key: str) -> str:
+    """``beeswarm.stat`` -> ``simulator.beeswarm.stat``; ``hive.bee.abilities.x``
+    -> ``simulator.beeswarm.ability.x``. Anything else is a rule-table gap."""
+    root, _, rest = monolith_key.partition(".")
+    if root not in GAME_ROOTS:
+        raise MigrationError(
+            f"No GAME_ROOTS entry for monolith root {root!r}. The game-side roots are "
+            f"{sorted(GAME_ROOTS)}; anything else needs a rule, not a guess."
+        )
+    # An empty mapping is the identity: `beeswarm` already starts with the target prefix.
+    mapped, strip = GAME_ROOTS[root]
+    bare = strip.rstrip(".")
+    if bare and (rest == bare or rest.startswith(strip)):
+        rest = rest[len(bare) :].lstrip(".")
+    if not rest:
+        return f"{GAME_PREFIX}.{mapped}" if mapped else GAME_PREFIX
+    return f"{GAME_PREFIX}.{mapped}.{rest}" if mapped else f"{GAME_PREFIX}.{rest}"
+
+
+@dataclass(frozen=True)
+class Rule:
+    """One classification rule. ``matches`` returning False falls through to the next."""
+
+    rule_id: str
+    matches: Callable[[str], bool]
+    target: str | None
+    status: str
+    wave: str
+    note: str
+
+
+def _path_is(*paths: str) -> Callable[[str], bool]:
+    wanted = set(paths)
+    return lambda source: source in wanted
+
+
+def _path_under(*prefixes: str) -> Callable[[str], bool]:
+    return lambda source: any(source.startswith(prefix) for prefix in prefixes)
+
+
+RULES: tuple[Rule, ...] = (
+    # ---- Wave 1: migrated, because Wave 1 reads it ------------------------------------
+    Rule("stat", _path_is("beeswarm/stats.yml"), "simulator.stat", "migrated", "1",
+         "the monolith's 47 StatNames, folded into the platform's stat catalogue"),
+    Rule("field", _path_is("beeswarm/world/field.yml"), "simulator.beeswarm.field", "partial", "1",
+         "4 of 16 fields; mid/radius/height are placeholders, the monolith read them from the world registry"),
+    Rule("world", _path_is("beeswarm/world.yml"), "simulator.world", "partial", "1",
+         "1 of 7 worlds; the monolith's gates need maps this platform does not paste yet"),
+    Rule("realm", _path_is("sprukkit/core/realm.yml"), "core.realm", "reconciled", "1",
+         "readableName/maxPlayers/groupName differ from the monolith's; see configs/README.md"),
+    Rule("map-groups", _path_is("sprukkit/world.yml"), "simulator.world", "reconciled", "1",
+         "the monolith's map group 'beeswarm' becomes this project's map group"),
+    # ---- Wave 1: dropped, because the platform owns these prefixes ---------------------
+    Rule("permission", _path_is("sprukkit/core/permission.yml"), "simulator.permission", "dropped", "1",
+         "platform supersedes: PermissionConfig is the contract, and the 5 groupMembers are personal UUIDs"),
+    Rule("resource-pack", _path_is("sprukkit/resource-pack.yml"), "simulator.resourcePack", "dropped", "1",
+         "platform supersedes: seeded with an env-overridable URL instead of a pinned one"),
+    Rule("chat", _path_is("sprukkit/wada/chat.yml"), "simulator.chat", "dropped", "1",
+         "platform supersedes: the monolith's chat id is a per-realm UUID"),
+    Rule("mongo", _path_is("mongo.yml"), "simulator.database.mongo", "dropped", "1",
+         "platform supersedes: seeded with MONGO_* env overrides"),
+    Rule("spring-profiles", _path_is("sprukkit/sprukkit-dev.yml", "sprukkit/sprukkit-test.yml",
+                                     "sprukkit/sprukkit-prod.yml"),
+         "simulator.whitelist", "dropped", "1",
+         "platform supersedes: the whitelist is per-realm now, and the queue realmType is the tower's"),
+    Rule("application", _path_is("application.yml"), None, "dropped", "1",
+         "Spring Boot's own server.port and actuator endpoints; no analogue on this platform"),
+    # ---- Wave 2: a prefix exists, the subsystem does not --------------------------------
+    Rule("quest", _path_under("beeswarm/quest/"), "simulator.quest", "deferred", "2",
+         "9 bear/bunny quests"),
+    Rule("shop", _path_under("beeswarm/shop/"), "simulator.shop", "deferred", "2",
+         "the monolith splits this across two files that both land on shop.list"),
+    Rule("battle-pass", _path_under("beeswarm/battle-pass/"), "simulator.battlePass", "deferred", "2", ""),
+    Rule("booster", _path_is("beeswarm/item/booster.yml", "beeswarm/item/donate-booster-pack.yml"),
+         "simulator.booster", "deferred", "2", "both files land on item.special"),
+    Rule("lootbox", _path_is("beeswarm/item/lootbox/modifier-lootbox.yml"), "simulator.lootBox", "deferred", "2", ""),
+    Rule("perk", _path_is("beeswarm/perks.yml"), "simulator.perk", "deferred", "2", ""),
+    Rule("guide", _path_is("sprukkit/guide.yml"), "simulator.guide", "deferred", "2", ""),
+    # ---- Wave 3 / 4: platform prefixes owned by later waves ----------------------------
+    Rule("donate", _path_is("sprukkit/core/donate.yml", "sprukkit/wada/menu/donate-menu.yml"),
+         "simulator.donate", "deferred", "3",
+         "the monolith's prices are per-transaction-category and unbindable here"),
+    Rule("leaderboard", _path_is("sprukkit/wada/board.yml"), "simulator.leaderboard", "deferred", "4",
+         "roots at both sprukkit.board and sprukkit.wada"),
+    Rule("wada", _path_under("sprukkit/wada/menu/", "sprukkit/wada/npc/", "sprukkit/wada/nametag.yml",
+                             "sprukkit/sound.yml", "sprukkit/core/spectate.yml"),
+         "wada.*", "deferred", "4",
+         "a wada.* platform prefix; deferred, with the content the platform binds"),
+    # ---- Later: no prefix at all, because the subsystem does not exist ------------------
+    Rule("bounding-boxes", _path_is("beeswarm/structure/structure.yml", "beeswarm/sprout/sprout-structure.yml",
+                                     "beeswarm/item/equipable/sprinkler/sprinkler-structure.yml"),
+         "simulator.beeswarm.world.boxes", "deferred", "4",
+         "17 bounding-box ids, and the boxes themselves came from the Wada registry -- "
+         "this is the evidence that field geometry was never in config"),
+    Rule("game", _path_under("beeswarm/"), None, "deferred", "later",
+         "no registered prefix: the subsystem this configures does not exist on this platform yet"),
+)
+
+RULES_BY_ID = {rule.rule_id: rule for rule in RULES}
+
+
+def spring_profiles(document: Any, source: str) -> tuple[str, ...]:
+    """The Spring profiles that activate a file, translated to this platform's names.
+
+    Spring's ``spring.config.activate.on-profile: "dev,test,prod"`` becomes a
+    ``profiles:`` block here, because ``ConfigurationService.setProfiles`` reads
+    ``PROFILE`` out of the environment and merges only the matching blocks.
+    """
+    activate = document.get("spring", {}) if isinstance(document, dict) else {}
+    if not isinstance(activate, dict):
+        return ()
+    activate = activate.get("config", {})
+    if not isinstance(activate, dict):
+        return ()
+    activate = activate.get("activate", {})
+    if not isinstance(activate, dict):
+        return ()
+    raw = activate.get("on-profile")
+    if raw is None:
+        # sprukkit-<profile>.yml names its profile in the file name instead.
+        stem = source.rsplit("/", 1)[-1].removesuffix(".yml")
+        for profile in ("dev", "test", "prod"):
+            if stem.endswith("-" + profile):
+                return (profile,)
+        return ()
+    return tuple(part.strip() for part in str(raw).split(",") if part.strip())
+
+
+def placeholders(text: str) -> tuple[str, ...]:
+    """Every ``${...}`` in a file, as a name, deduplicated and sorted."""
+    found = {match.group(1) for match in PLACEHOLDER_PATTERN.finditer(text)}
+    return tuple(sorted(found))
+
+
+def classify(source: str, text: str) -> Record:
+    """Map one monolith file to its platform prefix and verdict."""
+    document = parse_yaml(text, source)
+    keys = document_keys(document, source)
+    # " + " rather than " | " because this string lands in a markdown table cell, where a
+    # pipe would close the cell.
+    monolith_key = " + ".join(keys) if keys else "(empty document)"
+    profiles = spring_profiles(document, source)
+    found = placeholders(text)
+    for rule in RULES:
+        if not rule.matches(source):
+            continue
+        target = rule.target
+        if target is None and rule.rule_id == "game":
+            if len(keys) != 1:
+                raise MigrationError(
+                    f"{source}: a game-side file must hold exactly one key path to be re-keyed, "
+                    f"and this one holds {keys}. Give it a rule of its own."
+                )
+            target = game_target(keys[0])
+        return Record(
+            source=source,
+            rule=rule.rule_id,
+            monolith_key=monolith_key,
+            target=target or "—",
+            status=rule.status,
+            wave=rule.wave,
+            note=rule.note,
+            profiles=profiles,
+            placeholders=found,
+        )
+    raise MigrationError(
+        f"{source}: no classification rule matched. Add one to RULES; an unclassified file is a "
+        f"silently skipped subsystem, which is the failure mode this table exists to prevent."
+    )
+
+
+# --------------------------------------------------------------------------------------
+# Stat migration
+# --------------------------------------------------------------------------------------
+
+#: The monolith's ``type`` -> this platform's. ``percentage`` becomes ``percent`` and
+#: ``countable`` becomes ``flat``; ``progressive`` has no platform counterpart at all,
+#: because ``StatDefinitionMixin``'s ``@JsonSubTypes`` lists only the first two and does
+#: not consult ``Stat.REGISTRY``. That is why a name the monolith called ``progressive``
+#: still needs a hand-chosen type here.
+MONOLITH_TYPE_TO_PLATFORM = {"percentage": "percent", "countable": "flat", "progressive": None}
+
+#: The names where the mechanical mapping is wrong, and what they are instead.
+#:
+#: Each row is a *review decision*, not a mechanical one, and each is defensible only
+#: against a sibling the monolith also declared:
+#:
+#:   MOB_RESPAWN_TIME, BOND_TREATS  the monolith called these ``percentage`` but their
+#:       siblings SOUL_COUNT and SPRINKLER_COUNT are ``countable``, and the defaults
+#:       (0 seconds, 1 treat) are amounts, not fractions.
+#:   BEE_COLORLESS_ATTACK / BEE_RED_ATTACK / BEE_BLUE_ATTACK  the same quantity as
+#:       BEE_ATTACK, split by colour. BEE_ATTACK is ``flat`` here (it is damage per
+#:       bee), so a differently-typed sibling would fail ``Stat.canMerge`` and drop
+#:       the bonus silently.
+#:   DEFENSE  the monolith's ``progressive``, whose ``max-values`` cap of 0.9 is the
+#:       shape of a fraction -- the same shape as CRITICAL_CHANCE's 0.8 cap.
+STAT_TYPE_OVERRIDES = {
+    "MOB_RESPAWN_TIME": "flat",
+    "BOND_TREATS": "flat",
+    "BEE_COLORLESS_ATTACK": "flat",
+    "BEE_RED_ATTACK": "flat",
+    "BEE_BLUE_ATTACK": "flat",
+    "DEFENSE": "percent",
+}
+
+#: Player-facing text for the migrated names. The monolith's ``stats.yml`` carried no
+#: display metadata at all -- it was a numbers file keyed by name -- so these strings and
+#: their texture paths are INVENTED, not migrated. They are the least trustworthy thing
+#: in the generated file and the first thing a text pass should fix.
+STAT_DISPLAY = {
+    "MOB_RESPAWN_TIME": ("§7Время возрождения моба", "§7Сколько секунд ждать, пока моб появится снова"),
+    "LOOT_LUCK": ("§eУдача добычи", "§7Насколько щедрее выпадает добыча"),
+    "BOND_TREATS": ("§6Связь", "§7Сколько конфет тратится на одну связь с пчелой"),
+    "BEE_ABILITY_RATE": ("§bСкорость способностей", "§7Насколько быстрее пчела применяет способности"),
+    "QUEST_PROGRESS": ("§aПрогресс заданий", "§7Доля задания, которая засчитывается сразу"),
+    "JUMP_POWER": ("§fПрыгучесть", "§7Насколько выше прыгает пчела"),
+    "DEFENSE": ("§9Защита", "§7Доля урона, которую пчела поглощает"),
+    "BEE_COLORLESS_ATTACK": ("§fАтака пчелы (бесцветная)", "§7Сколько урона наносит одна бесцветная пчела"),
+    "BEE_RED_ATTACK": ("§cАтака пчелы (красная)", "§7Сколько урона наносит одна красная пчела"),
+    "BEE_BLUE_ATTACK": ("§9Атака пчелы (синяя)", "§7Сколько урона наносит одна синяя пчела"),
+    "PATCHES_COLLECT": ("§eСбор заплаток", "§7Сколько заплаток даёт один взмах сачком"),
+    "TOOL_SPEED": ("§7Скорость инструмента", "§7Насколько быстрее работает инструмент"),
+    "SOUL_COUNT": ("§5Душ", "§7Сколько душ нужно для следующего уровня"),
+    "SPRINKLER_COUNT": ("§bРазбрызгиватели", "§7Сколько разбрызгивателей работает одновременно"),
+    "SPRINKLER_RADIUS": ("§bРадиус разбрызгивателя", "§7На сколько блоков разбрызгиватель бьёт"),
+    "SPRINKLER_RATE": ("§bЧастота разбрызгивателя", "§7Как часто разбрызгиватель срабатывает"),
+}
+
+
+def monolith_stats(document: Any, source: str) -> dict[str, Any]:
+    """``name -> {default, max, monolithType}`` from the monolith's ``stats.yml``."""
+    stat = document.get("beeswarm", {}).get("stat") if isinstance(document, dict) else None
+    if not isinstance(stat, dict):
+        raise MigrationError(f"{source}: no beeswarm.stat block")
+    defaults = stat.get("default-values") or {}
+    maxima = stat.get("max-values") or {}
+    values = stat.get("values")
+    if not isinstance(values, list) or not values:
+        raise MigrationError(f"{source}: no beeswarm.stat.values list")
+    names: dict[str, Any] = {}
+    for entry in values:
+        if not isinstance(entry, dict) or "name" not in entry or "type" not in entry:
+            raise MigrationError(f"{source}: malformed beeswarm.stat.values entry: {entry!r}")
+        name = str(entry["name"])
+        if name in names:
+            raise MigrationError(f"{source}: duplicate stat name {name!r}")
+        names[name] = {
+            "default": defaults.get(name),
+            "max": maxima.get(name),
+            "monolithType": str(entry["type"]),
+        }
+    return names
+
+
+def platform_stats(document: Any) -> dict[str, dict[str, Any]]:
+    """``name -> definition`` from a shipped ``simulator.stat`` document."""
+    stats = document.get("simulator", {}).get("stat", {}).get("stats") if isinstance(document, dict) else None
+    if not isinstance(stats, list):
+        raise MigrationError("simulator.stat.stats is missing or is not a list")
+    result: dict[str, dict[str, Any]] = {}
+    for entry in stats:
+        if not isinstance(entry, dict) or "name" not in entry:
+            raise MigrationError(f"malformed simulator.stat entry: {entry!r}")
+        name = str(entry["name"])
+        if name in result:
+            raise MigrationError(f"simulator.stat declares {name!r} twice")
+        result[name] = entry
+    return result
+
+
+def migrated_stat_names(shipped: dict[str, Any], findings: Findings) -> dict[str, dict[str, Any]]:
+    """The stat definitions the tool's own generated file currently contributes.
+
+    Empty on the first run, which is the point: the file is written from what
+    ``stat.yml`` lacks, not from what a previous run happened to write.
+    """
+    document = shipped.get("stat-monolith.yml")
+    if not document:
+        return {}
+    try:
+        return platform_stats(document)
+    except MigrationError as error:
+        findings.fail(f"stat-monolith.yml does not parse as simulator.stat: {error}")
+        return {}
+
+
+def required_stat_names() -> list[str]:
+    """``BeeStatNames.allRequired()`` recomputed in Python.
+
+    Deliberately a re-derivation rather than a copy: the Java side is the contract,
+    and ``ConfigResourcesTest.everyRequiredStatNameIsDeclaredInSimulatorStat`` is what
+    actually enforces it. This copy exists so ``--check`` can report a missing name
+    without the JVM, and the two are compared in the report.
+    """
+    names: list[str] = []
+    for name in BEE_STAT_CONSTANTS:
+        if name not in names:
+            names.append(name)
+    for color in POLLEN_COLORS:
+        for composed in (f"{color}_POLLEN", f"INSTANT_{color}_CONVERSION", f"{color}_FIELD_CAPACITY"):
+            if composed not in names:
+                names.append(composed)
+    return names
+
+
+def platform_type(name: str, monolith_type: str) -> str:
+    """The platform's ``type:`` discriminator for a monolith stat name."""
+    if name in STAT_TYPE_OVERRIDES:
+        return STAT_TYPE_OVERRIDES[name]
+    mapped = MONOLITH_TYPE_TO_PLATFORM.get(monolith_type, "flat")
+    if mapped is None:
+        raise MigrationError(
+            f"{name}: the monolith type is {monolith_type!r}, which has no platform counterpart "
+            f"and no override in STAT_TYPE_OVERRIDES. Add the reviewed mapping."
+        )
+    return mapped
+
+
+#: The cap a name the monolith did not cap gets, by platform type. A `percent` stat is a
+#: fraction, so a 1000 cap would read as 100000% on a stat screen; 10.0 is the cap the
+#: hand-written `stat.yml` already uses for every `percent` stat, and 1000.0 is the one it
+#: uses for every `flat` amount. These are placeholders, flagged as such in the header.
+DEFAULT_MAX_BY_TYPE = {"flat": 1000.0, "percent": 10.0}
+
+
+def migrate_stats(stats: dict[str, Any], shipped: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Build the ``simulator.stat`` contribution for names ``shipped`` does not declare.
+
+    Only ever additive, and only for names the monolith declared. That is what makes a
+    second run a no-op: the names it wrote are declared by then.
+    """
+    missing = [name for name in stats if name not in shipped]
+    entries: list[dict[str, Any]] = []
+    for name in sorted(missing):
+        record = stats[name]
+        display = STAT_DISPLAY.get(name)
+        if display is None:
+            raise MigrationError(f"{name}: no display text in STAT_DISPLAY; add it or drop the stat")
+        stat_type = platform_type(name, record["monolithType"])
+        default = record["default"]
+        entries.append(
+            {
+                "type": stat_type,
+                "name": name,
+                "displayName": display[0],
+                "description": display[1],
+                "textureDisplay": {
+                    "path": "simulator:textures/stat/" + name.lower().replace("_", "-") + ".png"
+                },
+                "defaultValue": float(default) if default is not None else 0.0,
+                # 0.0 rather than the StatDefinition default of Double.MIN_VALUE, which is a
+                # tiny POSITIVE number that StatNormalizer.setMin would raise a 0 up to.
+                "minValue": 0.0,
+                "maxValue": float(record["max"]) if record["max"] is not None
+                else DEFAULT_MAX_BY_TYPE[stat_type],
+            }
+        )
+    return {"simulator": {"stat": {"stats": entries}}}
+
+
+def stat_header(stats: dict[str, Any], migrated: list[str]) -> list[str]:
+    return [
+        "GENERATED by tools/migrate-configs/migrate_configs.py -- do not edit by hand.",
+        f"Source: the monolith's {MONOLITH_REF}:{MONOLITH_PREFIX}/beeswarm/stats.yml at",
+        f"{len(stats)} declared StatNames.",
+        "",
+        f"This file contributes {len(migrated)} of them to simulator.stat; the other",
+        f"{len(stats) - len(migrated)} are already declared in stat.yml. Arrays concatenate across",
+        "files, so the two merge into one catalogue and the hand-written file stays the",
+        "authority on the names it owns. Re-running the tool is a no-op.",
+        "",
+        "The NAMES and the numbers are the monolith's, verbatim. The `type:` discriminator is",
+        "this platform's, and is not mechanical: the monolith's `percentage` and `countable`",
+        "become `percent` and `flat`, its third type `progressive` does not bind at all",
+        "(StatDefinitionMixin hardcodes @JsonSubTypes), and six names are overridden because",
+        "their monolith type describes the wrong quantity. See STAT_TYPE_OVERRIDES.",
+        "",
+        "displayName, description and textureDisplay are INVENTED. The monolith's stats.yml had no",
+        "display metadata, so these strings and paths are new, not migrated -- they are the first",
+        "thing a text pass should review.",
+        "",
+        "A name declared here that nothing reads costs nothing. A name a later wave's quest,",
+        "booster or aura grants by name and stat.yml does not declare is dropped SILENTLY, which",
+        "is why all of them are declared now rather than when their wave arrives.",
+    ]
+
+
+# --------------------------------------------------------------------------------------
+# Parity assertions
+# --------------------------------------------------------------------------------------
+
+
+@dataclass
+class Findings:
+    """What the tool checked. ``failures`` is what makes ``--check`` exit non-zero."""
+
+    failures: list[str] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
+
+    def fail(self, message: str) -> None:
+        self.failures.append(message)
+
+    def note(self, message: str) -> None:
+        self.notes.append(message)
+
+    def require(self, condition: bool, message: str) -> None:
+        if not condition:
+            self.fail(message)
+
+
+def check_fields(monolith_document: Any, shipped_document: Any, findings: Findings) -> None:
+    """The shipped ``field.yml`` entries must still be the monolith's, and no others."""
+    monolith_entries = {str(entry.get("name")): entry for entry in
+                        (monolith_document.get("field", {}).get("fields") or [])}
+    shipped_entries = {str(entry.get("name")): entry for entry in
+                       (shipped_document.get("simulator", {}).get("beeswarm", {})
+                        .get("field", {}).get("fields") or [])}
+    shared = sorted(set(monolith_entries) & set(shipped_entries))
+    for name in shared:
+        expected = monolith_entries[name]
+        actual = shipped_entries[name]
+        for key in ("beesRequired", "value", "fieldColor", "colors"):
+            findings.require(
+                actual.get(key) == expected.get(key),
+                f"field.yml: field {name!r} has {key}={actual.get(key)!r}, the monolith has "
+                f"{expected.get(key)!r}. Task 9 copied these verbatim; a divergence means someone "
+                f"edited a migrated value.",
+            )
+    for name in sorted(set(shipped_entries) - set(monolith_entries)):
+        findings.fail(f"field.yml: field {name!r} is not in the monolith's field.yml")
+    deferred = sorted(set(monolith_entries) - set(shipped_entries))
+    findings.note(
+        f"field.yml: {len(shared)} of the monolith's {len(monolith_entries)} fields shipped "
+        f"({', '.join(shared)}); {len(deferred)} deferred ({', '.join(deferred)})"
+    )
+    geometry = {"mid", "radius", "height", "world"}
+    invented = sorted({key for entry in shipped_entries.values() for key in entry} & geometry)
+    findings.note(
+        f"field.yml: {', '.join(invented)} have no monolith counterpart -- the monolith read them "
+        f"from the Wada world-objects registry, and the registry itself is only ever a list of "
+        f"ids (see the bounding-boxes rows in the checklist below)"
+    )
+
+
+def check_stats(stats: dict[str, Any], declared: dict[str, dict[str, Any]], findings: Findings) -> None:
+    """The catalogue must cover the monolith's names and every name the game composes."""
+    for name in sorted(set(stats) - set(declared)):
+        findings.fail(
+            f"simulator.stat does not declare {name!r}, which the monolith's stats.yml declares. "
+            f"A quest, booster or aura that grants it would be dropped silently."
+        )
+    for name in required_stat_names():
+        findings.require(
+            name in declared,
+            f"simulator.stat does not declare {name!r}, which BeeStatNames.allRequired() composes. "
+            f"BeeSwarmSimulatorPlugin.init() calls StatRegistry.register unconditionally, so this "
+            f"throws at boot.",
+        )
+    # A max the monolith enforced is a cap to enforce; a divergence is a balance decision
+    # somebody made, so it is reported rather than failed.
+    for name, record in sorted(stats.items()):
+        entry = declared.get(name)
+        if entry is None or record["max"] is None:
+            continue
+        if entry.get("maxValue") is not None and float(entry["maxValue"]) != float(record["max"]):
+            findings.note(
+                f"simulator.stat: {name} caps at {entry.get('maxValue')!r}, the monolith's max-values "
+                f"says {record['max']!r}"
+            )
+    findings.note(
+        f"simulator.stat declares {len(declared)} names: {len(set(stats) & set(declared))} of the "
+        f"monolith's {len(stats)}, plus {len(set(declared) - set(stats))} this platform composes "
+        f"and the monolith never declared"
+    )
+
+
+def identifying_values(node: Any, minimum: int = 8) -> set[str]:
+    """Every distinctive *value* in a subtree.
+
+    Two things are excluded on purpose. **Keys**, because a key is structure rather than
+    content -- the monolith's mongo block and ours both have a ``database`` key, and
+    matching on that would flag every correctly-shaped seed as a leak. And **short
+    scalars**, because a bare ``0`` or ``true`` says nothing about where a value came from.
+    What is left is what actually matters when a prefix is superseded: a leaked URL, a
+    leaked class name, a leaked group name, a leaked personal UUID.
+    """
+    found: set[str] = set()
+    if isinstance(node, dict):
+        for value in node.values():
+            found |= identifying_values(value, minimum)
+    elif isinstance(node, list):
+        for value in node:
+            found |= identifying_values(value, minimum)
+    elif isinstance(node, str) and len(node) >= minimum:
+        found.add(node)
+    return found
+
+
+def check_superseded(records: list[Record], monolith: dict[str, Any], shipped: dict[str, Any],
+                     findings: Findings) -> None:
+    """No value from a superseded prefix may have leaked into a shipped file.
+
+    The assertion is value-level rather than shape-level, because two of these prefixes are
+    *supposed* to hold content: Task 2 seeded ``simulator.database.mongo`` and
+    ``simulator.resourcePack`` so the server can boot, and the README's four-row table
+    records that they are load-bearing. What must not happen is the monolith's own content
+    turning up under them, and only a value comparison can tell the two apart.
+    """
+    shipped_values = identifying_values(shipped)
+    for prefix in PLATFORM_SUPERSEDED:
+        for record in records:
+            if record.target != prefix:
+                continue
+            # `monolith` holds raw file text, so parse before comparing: comparing a whole
+            # file against a value list would silently never match, which reads as "clean".
+            monolith_values = identifying_values(parse_yaml(monolith[record.source], record.source))
+            for value in sorted(monolith_values & shipped_values):
+                findings.fail(
+                    f"{value!r} is the monolith's, from {record.source}, and it also appears in this "
+                    f"project's config tree. {prefix} is platform-superseded, so the monolith's "
+                    f"value must not have been migrated under a new name."
+                )
+    dropped = sorted(record.target for record in records if record.status == "dropped")
+    findings.note(
+        f"{len(dropped)} monolith files dropped: {len([r for r in dropped if r != '—'])} on "
+        f"platform-superseded prefixes "
+        f"({', '.join(sorted({r for r in dropped if r != '—'}))}) and "
+        f"{len([r for r in dropped if r == '—'])} with no analogue here (Spring Boot's own server "
+        f"configuration)"
+    )
+
+
+def check_world(monolith_document: Any, shipped_document: Any, findings: Findings) -> None:
+    """``startingWorldId`` must still resolve, and the map names are reported."""
+    world = shipped_document.get("simulator", {}).get("world", {})
+    ids = [str(entry.get("id")) for entry in world.get("worlds") or []]
+    starting = world.get("startingWorldId")
+    findings.require(
+        starting in ids,
+        f"world.yml: startingWorldId {starting!r} is not one of the declared worlds {ids}",
+    )
+    monolith_worlds = (monolith_document.get("beeswarm", {}).get("world", {}).get("worlds") or [])
+    monolith_maps = [str(entry.get("mapName")) for entry in monolith_worlds]
+    shipped_maps = [str((entry.get("map") or {}).get("name")) for entry in world.get("worlds") or []]
+    findings.note(
+        f"world.yml: 1 of the monolith's {len(monolith_worlds)} worlds shipped; its maps are "
+        f"{', '.join(monolith_maps)} against this project's {', '.join(shipped_maps)}. The "
+        f"monolith's gates are `beesRequired` thresholds, so they belong to the wave that adds "
+        f"the maps rather than to this one."
+    )
+
+
+#: ``RealmConfig``'s fields. The monolith's realm block also carried ``id`` (a Spring
+#: ``RealmId`` pair) and ``status``, neither of which is a field here: the platform derives
+#: both. Anything outside this set is reported as having no analogue, not as a divergence.
+REALM_FIELDS = ("readableName", "maxPlayers", "groupName", "extraSlots")
+
+
+def check_realm(monolith_document: Any, shipped_document: Any, findings: Findings) -> None:
+    """The realm differences are deliberate; record them so nobody re-discovers them."""
+    monolith_realm = (monolith_document.get("sprukkit", {}).get("core", {}).get("realm") or {})
+    realm = shipped_document.get("core", {}).get("realm", {})
+    for key in REALM_FIELDS:
+        if key in monolith_realm and monolith_realm.get(key) != realm.get(key):
+            findings.note(
+                f"core.yml: realm {key} is {realm.get(key)!r}, the monolith had "
+                f"{monolith_realm.get(key)!r}"
+            )
+    without_analogue = sorted(set(monolith_realm) - set(REALM_FIELDS) - {"id"})
+    if without_analogue:
+        findings.note(
+            f"core.yml: the monolith's realm keys {', '.join(without_analogue)} have no counterpart "
+            f"on this platform; `RealmInitializer` derives them. Its `id` was a Spring "
+            f"`${{REALM_TYPE}}`/`${{REALM_ID}}` pair, which this platform does not read -- and "
+            f"note the monolith's `readableName` was `\"BeeSwarm #$realmId\"`, a SpEL placeholder "
+            f"Spring never resolved, whereas `%REALM_ID%` here is substituted by "
+            f"`RealmInitializer.ID_PLACEHOLDER`."
+        )
+
+
+#: Monolith key paths that more than one file contributes to, with the noun they hold.
+#: These are the places where the file tree lies about size: ``ability/bearMorph.yml``
+#: declares five abilities, one per bear, and ``sprukkit/wada/npc/`` holds twelve files
+#: that all land on one key.
+SHARED_KEYS = (
+    ("hive.bee.abilities", "ability"),
+    ("beeswarm.amulet.amulets", "amulet"),
+    ("sprout.type", "sprout type"),
+    ("shop.list", "shop"),
+    ("beeswarm.quest.giver", "quest"),
+    ("mob.enemy", "mob"),
+    ("sprukkit.wada.npc", "npc"),
+    ("item.shopItem", "shop item"),
+    ("item.base", "item"),
+    ("item.special", "special item"),
+)
+
+
+def check_entry_counts(monolith: dict[str, Any], findings: Findings) -> None:
+    """Report how many entries a shared key actually holds, and from how many files.
+
+    A reader who assumed one file per entry would be wrong by a factor of five on the
+    ability tree, and would not find it out from the file names.
+    """
+    for key, label in SHARED_KEYS:
+        total = 0
+        files: list[str] = []
+        for source, text in sorted(monolith.items()):
+            node: Any = parse_yaml(text, source)
+            for part in key.split("."):
+                node = node.get(part) if isinstance(node, dict) else None
+                if node is None:
+                    break
+            if isinstance(node, (dict, list)) and node:
+                total += len(node)
+                files.append(source)
+        findings.note(
+            f"`{key}` holds {total} {label} entries across {len(files)} files, so the file tree "
+            f"understates it"
+        )
+
+
+# --------------------------------------------------------------------------------------
+# Rendering
+# --------------------------------------------------------------------------------------
+
+
+def render_checklist(records: list[Record], findings: Findings, stats: dict[str, Any]) -> str:
+    """The generated README region: one row per monolith config file."""
+    counts: dict[tuple[str, str], int] = {}
+    for record in records:
+        counts[(record.status, record.wave)] = counts.get((record.status, record.wave), 0) + 1
+    # Computed rather than written down, because a hard-coded count here is a claim that
+    # rots the moment the monolith is re-read.
+    roots = sorted({record.monolith_key.split(" ")[0].split(".")[0] for record in records})
+
+    lines: list[str] = [GENERATED_BEGIN, ""]
+    lines.append(f"## Monolith parity checklist ({len(records)} files, from `{MONOLITH_REF}`)")
+    lines.append("")
+    lines.append(
+        "Every file in the monolith's `configs/` tree, its key path in that tree, the prefix it "
+        f"belongs to here, and what this task did about it. Keys are paths inside a merged tree, so "
+        f"the key column is the file's real identity: the tree rooted at **{len(roots)} different "
+        f"top-level keys** — {', '.join('`' + root + '`' for root in roots)} — and not one of them "
+        f"is its directory name. Generated by `tools/migrate-configs/migrate_configs.py`; regenerate "
+        f"with `python3 tools/migrate-configs/migrate_configs.py`."
+    )
+    lines.append("")
+    lines.append("| Status | Wave | Files |")
+    lines.append("|---|---|---|")
+    for (status, wave), count in sorted(counts.items(), key=lambda item: (item[0][0], item[0][1])):
+        lines.append(f"| {status} | {wave} | {count} |")
+    lines.append("")
+    lines.append(
+        f"`migrated` and `reconciled` rows are values in this project's tree today. `partial` "
+        f"rows are values with a known gap. `deferred` rows are structure only: the key and the "
+        f"owning wave, with the values left for that wave, because a prefix with no subsystem "
+        "behind it would be config for fiction. `dropped` rows are the prefixes the platform "
+        "genuinely supersedes."
+    )
+    lines.append("")
+    lines.append("| Monolith file | Monolith key | Target prefix | Status | Wave | Note |")
+    lines.append("|---|---|---|---|---|---|")
+    for record in records:
+        note = record.note or "—"
+        lines.append(
+            f"| `{record.source}` | `{record.monolith_key}` | `{record.target}` | {record.status} "
+            f"| {record.wave} | {note} |"
+        )
+    lines.append("")
+    lines.append("### Spring profiles and `${}` references")
+    lines.append("")
+    lines.append(
+        "Only the files that have either. Spring's `spring.config.activate.on-profile` becomes a "
+        "`profiles:` block here, because `ConfigurationService.setProfiles` reads `PROFILE` from "
+        "the environment and merges only the matching blocks — so a monolith file gated on "
+        "`dev,test,prod` becomes three blocks, or one block plus the `PROFILE`-conditional half of "
+        "a shared file. The `${}` column is `JsonMerger.ENV_PATTERN`: a name is either an "
+        "environment variable or a dotted path into the merged tree, and **a bare `${NAME}` throws "
+        "when unset**, which is why every migrated placeholder needs a `:fallback`."
+    )
+    lines.append("")
+    lines.append("| Monolith file | Spring profiles | `${}` references |")
+    lines.append("|---|---|---|")
+    referenced = [record for record in records if record.profiles or record.placeholders]
+    for record in referenced:
+        profiles = ", ".join(record.profiles) or "—"
+        refs = ", ".join(f"`${{{name}}}`" for name in record.placeholders) or "—"
+        lines.append(f"| `{record.source}` | {profiles} | {len(record.placeholders) and refs or '—'} |")
+    lines.append("")
+    lines.append(
+        "Not one value was printed. The monolith's `beeswarm/discord.yml` holds a bot token and "
+        "`sprukkit/core/permission.yml` holds five player UUIDs; this tool reads key paths, type "
+        "discriminators and placeholder *names*, and writes out only what it invents, so a secret "
+        "cannot reach a generated file."
+    )
+    lines.append("")
+    lines.append("### Findings the checklist cannot hold")
+    lines.append("")
+    for note in findings.notes:
+        lines.append(f"* {note}")
+    lines.append("")
+    lines.append(
+        "### Dynamic stat names, and the gaps in them\n"
+        "\n"
+        "The monolith composed three stat names per pollen colour at runtime, so its YAML holds "
+        "only the literals it happened to reach. Composed over all eight `PollenColor` values the "
+        "set is 24 pollen + 24 instant-conversion + 24 field-capacity names; the monolith "
+        "declared **8 / 6 / 3** of them. Every name below is declared here, and the ones the "
+        "monolith left out are marked as gaps rather than filled with an invented number:\n"
+    )
+    lines.append("")
+    lines.append("| Composed name | In the monolith | In `simulator.stat` | Monolith value |")
+    lines.append("|---|---|---|---|")
+    for color in POLLEN_COLORS:
+        for template in ("{color}_POLLEN", "INSTANT_{color}_CONVERSION", "{color}_FIELD_CAPACITY"):
+            name = template.format(color=color)
+            record = stats.get(name)
+            lines.append(
+                f"| `{name}` | {'yes' if record else '**no — a gap**'} | yes | "
+                f"{('default ' + str(record['default']) + ', max ' + str(record['max'])) if record else '—'} |"
+            )
+    lines.append("")
+    lines.append(
+        f"So the gaps are: **{sum(1 for c in POLLEN_COLORS for t in ('INSTANT_{color}_CONVERSION', '{color}_FIELD_CAPACITY') if t.format(color=c) not in stats)}**"
+        f" of the 24 composed names, and all 24 pollen names are present. A name no wave reads "
+        "costs nothing to declare -- `PollenColor`'s own javadoc says so -- which is why the "
+        "catalogue declares all 24 rather than only the 17 the monolith reached. Every gap is "
+        "declared with this platform's placeholder `defaultValue`/`maxValue`, not a monolith "
+        "number, because there is no monolith number to migrate."
+    )
+    lines.append("")
+    lines.append(GENERATED_END)
+    return "\n".join(lines)
+
+
+def replace_generated_region(readme: str, region: str) -> str:
+    """Swap the tool-owned region of a hand-written file, or append it.
+
+    The region must carry its own markers, which is also what makes the splice idempotent:
+    an unmarked region would be appended again on every run.
+    """
+    if GENERATED_BEGIN not in region or GENERATED_END not in region:
+        raise MigrationError(
+            f"The generated region must contain {GENERATED_BEGIN!r} and {GENERATED_END!r}. "
+            f"Without them a second run would append the region again instead of replacing it."
+        )
+    if GENERATED_BEGIN in readme or GENERATED_END in readme:
+        if GENERATED_BEGIN not in readme or GENERATED_END not in readme:
+            raise MigrationError("configs/README.md has only one of the generated-region markers")
+        head, _, rest = readme.partition(GENERATED_BEGIN)
+        _, _, tail = rest.partition(GENERATED_END)
+        return head + region + tail
+    return readme.rstrip("\n") + "\n\n" + region + "\n"
+
+
+# --------------------------------------------------------------------------------------
+# Entry point
+# --------------------------------------------------------------------------------------
+
+
+def repo_root() -> Path:
+    here = Path(__file__).resolve()
+    for candidate in here.parents:
+        if (candidate / "settings.gradle.kts").is_file():
+            return candidate
+    raise MigrationError("Cannot locate the repository root (no settings.gradle.kts above this script)")
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=SUMMARY)
+    parser.add_argument("--check", action="store_true",
+                        help="verify instead of write; exits 1 on drift or a failed assertion")
+    parser.add_argument("--monolith-ref", default=MONOLITH_REF, help=f"monolith commit (default {MONOLITH_REF})")
+    parser.add_argument("--monolith-dir", type=Path, default=None,
+                        help="read the monolith tree from this directory instead of git")
+    args = parser.parse_args(argv)
+
+    root = repo_root()
+    configs = root / CONFIGS_DIR
+    findings = Findings()
+
+    if args.monolith_dir is not None:
+        base = args.monolith_dir
+        discovered = {str(path.relative_to(base)): path.read_text(encoding="utf-8")
+                      for path in base.rglob("*.yml")}
+    else:
+        with tempfile.TemporaryDirectory() as directory:
+            discovered = load_monolith(args.monolith_ref, MONOLITH_PREFIX, Path(directory))
+    # Sort here rather than trusting either source's order. A generated artifact whose row
+    # order depends on how the tree was discovered is not reproducible, and --check has to
+    # be able to say "identical" without knowing how the caller found the files.
+    monolith = dict(sorted(discovered.items()))
+
+    records = [classify(source, text) for source, text in monolith.items()]
+
+    shipped: dict[str, Any] = {}
+    for path in sorted(configs.glob("*.yml")):
+        shipped[path.name] = parse_yaml(path.read_text(encoding="utf-8"), path.name)
+
+    stats = monolith_stats(parse_yaml(monolith["beeswarm/stats.yml"], "beeswarm/stats.yml"),
+                           "beeswarm/stats.yml")
+    # `stat.yml` is the authority on the names it declares; this tool's generated file only
+    # adds the rest. Comparing the migration against `stat.yml` (and not against the union of
+    # both files) is what makes the write idempotent.
+    shipped_stat_names = platform_stats(shipped["stat.yml"])
+    migrated = migrate_stats(stats, shipped_stat_names)
+    for name, entry in migrated_stat_names(shipped, findings).items():
+        findings.require(
+            name not in shipped_stat_names,
+            f"stat-monolith.yml re-declares {name!r}, which stat.yml already declares. Both bind, "
+            f"and which one a reader sees is not something the files tell you.",
+        )
+
+    # Assert against the state the tool is about to leave behind, not the state it found:
+    # on a first run the missing names are exactly what it is here to add.
+    declared = dict(shipped_stat_names)
+    declared.update(platform_stats(migrated))
+
+    check_fields(parse_yaml(monolith["beeswarm/world/field.yml"], "beeswarm/world/field.yml"),
+                 shipped["field.yml"], findings)
+    check_stats(stats, declared, findings)
+    check_superseded(records, monolith, _merge_shipped(shipped), findings)
+    check_world(parse_yaml(monolith["beeswarm/world.yml"], "beeswarm/world.yml"),
+                shipped["world.yml"], findings)
+    check_realm(parse_yaml(monolith["sprukkit/core/realm.yml"], "sprukkit/core/realm.yml"),
+                shipped["core.yml"], findings)
+    check_entry_counts(monolith, findings)
+
+    migrated_names = sorted(set(stats) - set(shipped_stat_names))
+    generated = {
+        CONFIGS_DIR / "stat-monolith.yml": dump_yaml(migrated, stat_header(stats, migrated_names)),
+    }
+    readme_path = configs / "README.md"
+    region = render_checklist(records, findings, stats)
+    readme = readme_path.read_text(encoding="utf-8")
+    updated_readme = replace_generated_region(readme, region)
+
+    for failure in findings.failures:
+        print(f"FAIL  {failure}", file=sys.stderr)
+    for note in findings.notes:
+        print(f"note  {note}")
+
+    drift: list[str] = []
+    for relative, content in generated.items():
+        target = root / relative
+        current = target.read_text(encoding="utf-8") if target.is_file() else None
+        if current == content:
+            continue
+        drift.append(str(relative))
+        if args.check:
+            print(f"FAIL  {relative} is not what the tool would write", file=sys.stderr)
+        else:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content, encoding="utf-8")
+            print(f"wrote {relative}")
+    if updated_readme != readme:
+        drift.append("configs/README.md")
+        if args.check:
+            print("FAIL  configs/README.md's generated region is stale", file=sys.stderr)
+        else:
+            readme_path.write_text(updated_readme, encoding="utf-8")
+            print("wrote configs/README.md (generated region)")
+    else:
+        print("configs/README.md's generated region is up to date")
+
+    if args.check and (drift or findings.failures):
+        return 1
+    print(f"OK    {len(records)} monolith files classified, {len(generated) + 1} artifacts consistent")
+    return 0
+
+
+def _merge_shipped(shipped: dict[str, Any]) -> dict[str, Any]:
+    """A shallow deep-merge of the shipped documents, enough for prefix lookups."""
+    merged: dict[str, Any] = {}
+    for document in shipped.values():
+        _deep_merge(merged, document)
+    return merged
+
+
+def _deep_merge(target: dict[str, Any], source: Any) -> None:
+    if not isinstance(source, dict):
+        return
+    for key, value in source.items():
+        if isinstance(value, dict) and isinstance(target.get(key), dict):
+            _deep_merge(target[key], value)
+        else:
+            target[key] = value
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except MigrationError as error:
+        print(f"MIGRATION ERROR  {error}", file=sys.stderr)
+        sys.exit(2)

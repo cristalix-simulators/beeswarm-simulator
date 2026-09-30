@@ -49,6 +49,11 @@
 # if any of the required ones goes missing; ConfigResourcesTest fails the build
 # if another config file grants one of them under the wrong type.
 #
+# This file is NOT the whole catalogue. stat-monolith.yml holds the 16 monolith
+# StatNames this file does not declare, and the two merge into one set of 56
+# because the platform concatenates arrays across files. That file is generated
+# by tools/migrate-configs/migrate_configs.py; see tools/migrate-configs/README.md.
+#
 # `type: progressive` is not usable here yet: StatDefinitionMixin carries a
 # hardcoded @JsonSubTypes list and does not consult Stat.REGISTRY, so the
 # ProgressiveStat this module ships cannot be bound from YAML until the platform
