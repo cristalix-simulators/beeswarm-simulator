@@ -763,8 +763,33 @@ RULES: tuple[Rule, ...] = (
     # ---- Wave 2: a prefix exists, the subsystem does not --------------------------------
     Rule("quest", _path_under("beeswarm/quest/"), "simulator.quest", "deferred", "2",
          "9 bear/bunny quests"),
-    Rule("shop", _path_under("beeswarm/shop/"), "simulator.shop", "deferred", "2",
-         "the monolith splits this across two files that both land on shop.list"),
+    # Task 22, the shop slice. The third Wave 2 prefix to move from `deferred` (structure only) to
+    # `migrated` (values in the tree today), and like the booster it needed no subsystem: simulator-
+    # core already ships ShopService, ShopMenu, the BuyShopProduct/OpenShopMenu payload listeners,
+    # the NPC listener, PlayerShopStore and its document, and SimulatorModule builds all of them
+    # and calls shopService.init. What it does NOT ship is a ShopHandler - registerShopHandler is
+    # called from nowhere in simulator-core - so ShopService.buy throws
+    # IllegalStateException("No shop handler proceed purchase") and the one line of Java this slice
+    # owes is the grant. The catalogue held one invented `honey-boost` placeholder, which was also
+    # a boot failure: ShopService.init calls gameObjectService.create on every product name, and
+    # no registered config declares `honey-boost`.
+    #
+    # Ten shops and twenty-seven products, every honey price the monolith's own honey-priced shops
+    # carried, verbatim. `shop.list` becomes `simulator.shop.shops`, `- name:` becomes `id:`, the
+    # flat items list becomes `categories` - and the categories are the monolith's OWN `# tools` /
+    # `# bags` comment headers, so only two of its five groupings survive. 55 of the 82 monolith
+    # entries are omitted for one of three stated reasons, and BssShopTest holds the file to that
+    # list: 22 priced in items (ShopProductDefinition.price is a resource map, and carrying the
+    # honey half alone would be invented balance), 30 not a registered GameObject (the modifier
+    # lootboxes, the eggs, the tickets, the five sprinklers), and 2 free - `honeyPrice: 0` fails
+    # @Positive on a Map<String, Long> price. See configs/shop.yml.
+    Rule("shop", _path_under("beeswarm/shop/"),
+         "simulator.shop", "migrated", "2",
+         "10 shops and 27 products at the monolith's honey prices; the monolith's two files both "
+         "landed on shop.list, shop.list becomes simulator.shop.shops, the flat items list becomes "
+         "categories named after the monolith's own '# tools'/'# bags' comment headers, and 55 of "
+         "the 82 entries are omitted for a stated reason - priced in items, not a registered "
+         "GameObject, or free (honeyPrice 0 fails @Positive)"),
     Rule("battle-pass", _path_under("beeswarm/battle-pass/"), "simulator.battlePass", "deferred", "2", ""),
     # Task 20, the booster slice. This is the second Wave 2 prefix to move from `deferred`
     # (structure only) to `migrated` (values in the tree today), and it is the first one where the

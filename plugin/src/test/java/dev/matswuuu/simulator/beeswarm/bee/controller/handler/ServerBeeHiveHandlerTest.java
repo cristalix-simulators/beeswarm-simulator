@@ -22,6 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import dev.matswuuu.simulator.beeswarm.item.BssTestConfigs;
 
 /**
  * The server half of the hive chain. Everything the handler does is delegation — to the slot source,
@@ -38,7 +39,10 @@ class ServerBeeHiveHandlerTest {
     private final TestBees.StubController controller = new TestBees.StubController();
     private final List<Boolean> clientNotices = new ArrayList<>();
     private final List<Integer> productionQueries = new ArrayList<>();
-    private final BeeSwarmPlayer player = new BeeSwarmPlayer(PLAYER_ID);
+    // withBalance(0.0): honey is a GameResource since the shop landed, so a bare player has none
+    // and its balance reads zero whatever the hive pays.
+    private final BeeSwarmPlayer player =
+            BssTestConfigs.withBalance(new BeeSwarmPlayer(PLAYER_ID), 0.0);
 
     private final List<V3> slots = List.of(new V3(1, 0, 0), new V3(2, 0, 0), new V3(3, 0, 0));
     private final double productionAmount = 5.0;

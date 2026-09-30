@@ -21,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import dev.matswuuu.simulator.beeswarm.item.BssTestConfigs;
 
 /**
  * The pollen to honey economy. See {@link PollenConversionService} for why {@code CONVERT_RATE} is
@@ -42,7 +43,12 @@ class PollenConversionServiceTest {
     private final TestBees.StubController controller = new TestBees.StubController();
     private final List<UUID> stopped = new ArrayList<>();
     private final BeeHiveHandler hive = new RecordingHiveHandler(controller, stopped);
-    private final BeeSwarmPlayer player = new BeeSwarmPlayer(PLAYER_ID);
+    // withBalance(0.0), not a bare player: honey is a GameResource since the shop landed, and a
+    // player holding none reads zero from getHoney() and takes nothing from setHoney(). Every
+    // honey assertion below is about PollenConversionService, so the store has to be there for
+    // the test to be about anything.
+    private final BeeSwarmPlayer player =
+            BssTestConfigs.withBalance(new BeeSwarmPlayer(PLAYER_ID), 0.0);
     private final PollenConversionService service =
             new PollenConversionService(controller, TestBridges.recording());
 
@@ -184,7 +190,7 @@ class PollenConversionServiceTest {
      */
     @Test
     void aMissingHiveHandlerWarnsRatherThanAbortingTheCallersTick() {
-        BeeSwarmPlayer lonely = new BeeSwarmPlayer(PLAYER_ID);
+        BeeSwarmPlayer lonely = BssTestConfigs.withBalance(new BeeSwarmPlayer(PLAYER_ID), 0.0);
         lonely.registerStat(percent(BeeStatNames.CONVERT_RATE, 1.0));
         lonely.registerStat(flat(BeeStatNames.HONEY_PER_POLLEN, 1.0));
         lonely.setPollen(0.5);

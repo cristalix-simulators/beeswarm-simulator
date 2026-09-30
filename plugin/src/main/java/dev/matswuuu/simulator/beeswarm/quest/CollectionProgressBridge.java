@@ -71,47 +71,42 @@ import java.util.concurrent.Executor;
  * requirement reads. That is the whole wiring, and it is why this class is smaller than the
  * monolith's listener.
  *
- * <h2>Honey is credited to a resource, and pollen is not — and the frozen config is why</h2>
+ * <h2>Honey is banked on the player; the counter is credited here</h2>
  *
- * <p>{@code configs/resource.yml} is frozen for this wave and declares exactly one resource,
- * {@code honey}. There is no pollen resource, and inventing one is not an option: a
- * {@code ResourceRequirement} naming an undeclared resource reads {@code orElse(BigNumber.ZERO)}
- * and would report zero progress forever, which is the silent failure this class exists to stop.
- * So pollen goes to the leaderboard criteria — where the monolith credited it anyway, per colour —
- * and honey goes to <em>both</em>. When {@code resource.yml} is unfrozen, a {@code pollen} entry
- * and a {@link #POLLEN_RESOURCE} constant are a two-line change here, and every collection already
- * passes through the method that would carry it.
+ * <p>{@code configs/resource.yml} declares two resources, and they are two different questions.
+ * {@code honey} is the <b>balance</b> — what the player has, what the shop spends, and what
+ * {@link dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer#getHoney()} reads.
+ * {@code honey-earned} is the <b>counter</b> — every honey this player has ever been paid, which
+ * only ever goes up. {@link #recordHoney} credits the counter and records the leaderboard criterion;
+ * the balance is banked by the pay site's own {@code setHoney} call, which is what makes the two
+ * the same number rather than two numbers that have to be kept in step.
  *
- * <h2>There are two stores for honey, and they are not redundant</h2>
+ * <p><b>Why two resources rather than one.</b> A {@code resource} quest requirement reads a
+ * <em>balance</em>: {@code ResourceRequirementHandler.getCompleted} is
+ * {@code target.getResource(name).map(GameResource::getValue)}. The monolith's counter for the same
+ * number accumulated — {@code UserCompleteTaskEvent(MAKE_HONEY, honey)} only ever went up — so on a
+ * single store the day the shop spends honey, a "make ten honey" quest that was complete becomes
+ * incomplete again. There is no platform mechanism for the other reading:
+ * {@code GameResourceDefinition} has no monotonic flag, and of the thirteen
+ * {@code dev.matswuuu.simulator.requirement.config.Requirement} subtypes
+ * ({@code AwakeObject}, {@code BigNumber}, {@code BuyShopProduct}, {@code CompleteQuest},
+ * {@code GoToPoint}, {@code JoinEvent}, {@code Location}, {@code OpenLootBox}, {@code Rebirth},
+ * {@code Reborn}, {@code Resource}, {@code TalkWithNpc}, {@code TeleportToWorld}) only
+ * {@code ResourceRequirement} can be driven from a collection, and only {@code BigNumberRequirement}
+ * under {@code ResourceRequirement} reads a resource at all. So a {@code MAKE_HONEY} line on this
+ * platform <b>must</b> name a resource nothing ever subtracts from, and that is
+ * {@link #HONEY_EARNED_RESOURCE}.
  *
- * <p>{@code BeeSwarmPlayer.honey} is a field on the player document. The {@code honey}
- * {@code GameResource} is an entry in the platform's inventory document. Both now hold the number,
- * and that is a real duplication:
+ * <p><b>A quest asking for a balance is still a legitimate quest</b>, and {@code quest.yml}'s
+ * shipped requirement names {@code honey} on purpose. "Have 1000 honey" and "have made 1000 honey"
+ * are different lines of the tree, and the second one is the one that needs the counter. Both are
+ * readable now.
  *
- * <ul>
- *   <li>The field is what the economy reads. {@code getHoney()} is what the funnel and the hive add
- *       to, and it is what the shop will spend. Replacing it is a persistence change with nothing
- *       to gain while nothing spends honey.</li>
- *   <li>The resource is what the platform's own machinery reads. A {@code resource} requirement
- *       has no other input, and the shop and the loot box price everything in resources
- *       ({@code GameResourceCurrencyAdapter}, {@code SimulatorPlayerService} line 143). Honey is
- *       the game's currency, so the currency belongs where the platform looks for currencies.</li>
- * </ul>
- *
- * <p>They collapse into one when the shop wave lands, by making {@code getHoney()} read the
- * resource and dropping the field. Until then this class keeps them in step on the same line that
- * banks the field, which is the only place that knows both happened, and
- * {@code CollectionProgressBridgeTest} pins that they agree.
- *
- * <h2>And that is a semantic difference from the monolith, stated plainly</h2>
- *
- * <p>{@code UserCompleteTaskEvent(MAKE_HONEY, honey)} accumulated: the counter only ever went up.
- * A {@code resource} requirement reads a <b>balance</b>, so the day the shop spends honey, a "make
- * ten honey" quest that was complete becomes incomplete again. That is the platform's mechanism
- * used as designed, not a fault in this wiring, and the fix is a monotonic counter resource — which
- * is a {@code resource.yml} entry, which is frozen. Nothing spends honey today
- * ({@code subtractResource} is reachable only from the shop and the loot box, neither ported), so
- * the two readings coincide right now and the test pins that they do.
+ * <p><b>What the monolith's pollen resources are still missing</b> is unchanged from the previous
+ * revision of this class: the six per-colour and goo {@code resource} requirements its quest tree
+ * declared need one cumulative resource each, and inventing their numbers here would be inventing
+ * balance. The leaderboard criteria cover the same ground for display, and
+ * {@code BssLeaderboardKey} is the place that says so.
  *
  * <h2>What is credited is what the player received, never what the trip was worth</h2>
  *
@@ -151,10 +146,9 @@ import java.util.concurrent.Executor;
  * resource. The rest were {@code COLLECT_<COLOR>_POLLEN_FROM_FIELD},
  * {@code COLLECT_ANY_POLLEN_FROM_FIELD}, and the goo pair {@code COLLECT_GOO_FROM_FIELD} /
  * {@code COLLECT_GOO}. Each of those is a <b>separate line of the quest tree</b> — a node counting
- * a narrower thing — not a second counter for the same collection, and a {@code resource}
- * requirement can only be satisfied by a resource the platform declares. They need cumulative
- * resources in a {@code resource.yml} that is frozen for this wave, and inventing the numbers now
- * would put made-up balance into config.
+ * a narrower thing — not a second counter for the same collection, and each needs its own
+ * cumulative resource for the same reason {@link #HONEY_EARNED_RESOURCE} needs one. Naming them
+ * would be inventing balance, and a counter nothing names is a field nothing reads.
  *
  * @see dev.matswuuu.simulator.beeswarm.user.PollenManager the pollen pay site
  * @see dev.matswuuu.simulator.beeswarm.hive.PollenConversionService the hive pay site
@@ -163,17 +157,22 @@ import java.util.concurrent.Executor;
 public class CollectionProgressBridge {
 
     /**
-     * The {@code GameResource} a honey credit lands on, and the name a quest's
-     * {@code resourceName} must use to see it.
+     * The monotonic honey counter: every honey this player has ever been paid, and the name a
+     * {@code MAKE_HONEY} quest's {@code resourceName} must use to see a total rather than a
+     * balance.
      *
-     * <p>This string is a <b>contract with {@code configs/resource.yml}</b> and nothing in the
-     * compiler holds the two together: a rename there leaves this crediting a resource no player
-     * has, which {@link #creditResource} then reports by name on every collection. The shipped
-     * file declares {@code - name: honey} and {@code initialResources: {honey: 0}}, which is what
-     * makes {@code SimulatorPlayerInitializer} hand every player a zeroed {@code honey} resource
-     * on login — so the credit cannot reach the missing-resource path in production.
+     * <p>See the class comment for why a balance cannot serve that purpose, and
+     * {@link dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer#HONEY_RESOURCE} for the balance
+     * this one sits beside.
+     *
+     * <p>Like that constant, a bare string nothing in the compiler ties to the YAML: a rename in
+     * {@code configs/resource.yml} leaves this crediting a resource no player holds, which
+     * {@link #creditResource} then reports by name on every collection. The shipped file declares
+     * {@code - name: honey-earned} and {@code initialResources: {honey-earned: 0}}, which is what
+     * makes {@code SimulatorPlayerInitializer} hand every player a zeroed counter on login — so the
+     * credit cannot reach the missing-resource path in production.
      */
-    public static final String HONEY_RESOURCE = "honey";
+    public static final String HONEY_EARNED_RESOURCE = "honey-earned";
 
     private final LeaderboardWriter leaderboardWriter;
     private final Executor executor;
@@ -201,23 +200,32 @@ public class CollectionProgressBridge {
     }
 
     /**
-     * Reports honey the player has just been paid: credits the {@link #HONEY_RESOURCE} resource,
-     * which is what a {@code resource} quest requirement reads, and records the
+     * Reports honey the player has just been paid: credits the {@link #HONEY_EARNED_RESOURCE}
+     * counter, which is what a {@code MAKE_HONEY} quest requirement reads, and records the
      * {@link BssLeaderboardKey#TOTAL_HONEY} criterion.
      *
-     * <p>The resource credit is a {@link BigNumber} add touching nothing outside the player, so it
+     * <p><b>The balance is not credited here.</b> {@code PollenManager} and
+     * {@code PollenConversionService} each bank it on the line above with
+     * {@code player.setHoney(player.getHoney() + honey)}, and that call now writes the
+     * {@code honey} resource itself. Crediting {@code honey} again from here would pay every
+     * collection twice, silently, with no exception and no log — which is the defect class this port
+     * keeps meeting, and the reason the two honey stores were collapsed rather than kept in step.
+     * See {@link dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer}.
+     *
+     * <p>The counter credit is a {@link BigNumber} add touching nothing outside the player, so it
      * is inline on the main thread. Only the Mongo write is handed to the executor.
      *
      * <p>Both call sites gate on their own conditions before reaching here — {@code honey >= 1} in
      * the funnel, {@code converted > 0} in the hive — so this is not re-gating, and a sub-unit
      * amount is credited rather than dropped. That is not an oversight: the hive pays honey for any
      * positive conversion, so a floor here would silently discard small but real income the
-     * player's own balance has already received.
+     * player's own balance has already received — and unlike the balance, a counter cannot be
+     * reconstructed, because nothing else records it.
      *
      * @param honey the amount banked, never a pre-multiplier total
      */
     public void recordHoney(SimulatorPlayer player, double honey) {
-        creditResource(player, HONEY_RESOURCE, honey);
+        creditResource(player, HONEY_EARNED_RESOURCE, honey);
         write(player.getId(), BssLeaderboardKey.TOTAL_HONEY, honey);
     }
 
@@ -235,7 +243,7 @@ public class CollectionProgressBridge {
      *
      * <p>{@code error} rather than {@code warn} because this is unreachable in production — the
      * initializer seeds every declared resource — so reaching it means the shipped config and
-     * {@link #HONEY_RESOURCE} disagree, which is a fact a human has to fix.
+     * {@link #HONEY_EARNED_RESOURCE} disagree, which is a fact a human has to fix.
      */
     private void creditResource(SimulatorPlayer player, String resourceName, double amount) {
         if (player.getResource(resourceName).isEmpty()) {

@@ -26,6 +26,7 @@ import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInitializer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
 import dev.matswuuu.simulator.beeswarm.quest.CollectionProgressBridge;
 import dev.matswuuu.simulator.beeswarm.quest.StatisticLeaderboardWriter;
+import dev.matswuuu.simulator.beeswarm.shop.BssShopHandler;
 import dev.matswuuu.simulator.beeswarm.user.PollenManager;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.game.persistent.GameObjectDocument;
@@ -58,6 +59,23 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * see the three overrides below for which hook runs when.
      */
     private GameServices gameServices;
+
+    /**
+     * {@link #getPlayerService()}'s return value, kept under its concrete type.
+     *
+     * <p>{@code SimulatorModule.playerService} is declared {@code SimulatorPlayerService<?>}, and
+     * {@code addItem} is the one method a shop handler cannot do without — it is the only public
+     * way to put an item in a player's inventory, {@code SimulatorPlayerInventory.addItem} being
+     * package-private. So the game needs the type the base class erased, and the two ways to get it
+     * are both bad: an unchecked cast at the call site, which is the {@code alien-simulator} shape
+     * {@link GameServices} exists to avoid, or a field of the base class's type that this one
+     * shadows, which leaves two fields of the same name meaning different things to two classes.
+     *
+     * <p>So the narrowing happens once, in the one method that constructs the service, and
+     * {@link #getPlayerInitializer()} keeps reading the base class's wildcard field — it only needs
+     * the platform type anyway.
+     */
+    private BeeSwarmPlayerService beeswarmPlayerService;
 
     public BeeSwarmSimulatorModule(Plugin plugin,
                                    ObjectMapper objectMapper,
@@ -198,6 +216,28 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         gameObjectService.registerConfig(configModule.getAmuletConfig());
         gameObjectService.registerFactory(new AmuletItemFactory(statService));
 
+        // The one line the shop needs, and the whole of what this project owns of it.
+        // SimulatorModule built ShopService, ShopMenu, the BuyShopProduct/OpenShopMenu payload
+        // listeners and the NPC listener in preInit(), and ShopService.init() has already parsed
+        // simulator.shop by postInit(). What it has is a Set<ShopHandler<?>> nobody filled:
+        // registerShopHandler is called from nowhere in simulator-core, and ShopService.buy throws
+        // IllegalStateException("No shop handler proceed purchase") when no handler claims a
+        // product. So without this line the shop takes honey and hands over nothing.
+        //
+        // `playerService` is readable here: preInit() assigned it at line 482, and it is the only
+        // public way to put an item in a player's inventory, because SimulatorPlayerInventory
+        // .addItem is package-private. `gameObjectService` builds a fresh item per purchase rather
+        // than handing every buyer the prototype ShopService.init created at boot - see
+        // BssShopHandler for why.
+        //
+        // Nothing else about the shop is registered here, deliberately: ShopDefinition,
+        // ShopCategory, ShopProduct, ShopMenu, PlayerShopStore and PlayerShopStoreDocument are all
+        // simulator-core's, and BssShopTest asserts the absence of anything else so a later wave
+        // does not re-register one of them.
+        shopService.registerShopHandler(new BssShopHandler(gameObjectService,
+                Objects.requireNonNull(beeswarmPlayerService,
+                        "getPlayerService() runs inside preInit(), before registerBeans()")));
+
         this.gameServices = new GameServices(beeController, new BssEquipment(gameObjectService));
     }
 
@@ -219,8 +259,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * {@code registerBeans()} — or overrides the hook and forgets to call {@code super} — would
      * otherwise surface as an initializer carrying a null bundle, discovered by the first player
      * who logs in rather than at boot.
-     */
-    @Override
+     */    @Override
     protected SimulatorPlayerInitializer<?> getPlayerInitializer() {
         return new BeeSwarmPlayerInitializer(
                 Objects.requireNonNull(gameServices, "registerBeans() must run before postInit()"),
@@ -237,14 +276,21 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * {@link #registerBeans()}. So this method may only touch what the base class has already
      * assigned: {@code donateService} and {@code configModule} are both set by then, while
      * {@code statService}, {@code gameObjectService} and {@code guideService} are not — which is
-     * why {@link #gameServices} cannot be an argument here, and why {@code BeeSwarmPlayerService}
+     * why {@link #gameServices} cannot be an argument here, and why {@link BeeSwarmPlayerService}
      * takes only the two the base constructor needs.
+     *
+     * <p>The result is also stored under its concrete type, because the base class erases it to
+     * {@code SimulatorPlayerService<?>} and the shop handler needs {@code addItem}. See
+     * {@link #beeswarmPlayerService} for why the narrowing is here and not at the call site. It
+     * runs before {@link #registerBeans()}, which is what makes the field readable there.
      *
      * @see SimulatorPlayerService
      */
     @Override
     protected SimulatorPlayerService<?> getPlayerService() {
-        return new BeeSwarmPlayerService(donateService, configModule.getPlayerConfig());
+        this.beeswarmPlayerService =
+                new BeeSwarmPlayerService(donateService, configModule.getPlayerConfig());
+        return this.beeswarmPlayerService;
     }
 
     /**

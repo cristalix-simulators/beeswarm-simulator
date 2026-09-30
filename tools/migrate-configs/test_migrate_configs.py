@@ -242,16 +242,23 @@ class ClassificationTest(unittest.TestCase):
         for record in records():
             statuses[record.status] = statuses.get(record.status, 0) + 1
         self.assertEqual(sum(statuses.values()), 136)
-        # 12 migrated + 2 partial + 2 reconciled + 8 dropped = 24 files decided now. The wave-2
+        # 14 migrated + 2 partial + 2 reconciled + 8 dropped = 26 files decided now. The wave-2
         # rows are Task 17's tool.yml (1), Task 18's four armour files (4), Task 19's five
-        # amulet files (5) and Task 20's booster.yml (1), and each group moved together with its
-        # prefix. deferred therefore fell by eleven across the four, not twelve: stats.yml was
-        # already migrated before any of them.
-        self.assertEqual(statuses["migrated"], 12)
+        # amulet files (5), Task 20's booster.yml (1) and Task 22's two shop files (2), and each
+        # group moved together with its prefix. deferred therefore fell by thirteen across the
+        # five, not fourteen: stats.yml was already migrated before any of them.
+        #
+        # The 2 are the shop, and the arithmetic moved by exactly them: both files land on
+        # `shop.list` - the same key collision the tool/armour/amulet rules resolved - so one rule
+        # covering `beeswarm/shop/` moves both at once. `migrated` is a claim about VALUES being in
+        # the tree today, and 27 products at the monolith's honey prices are; the other 55 of the
+        # monolith's 82 shop entries are omitted for a reason the rule and configs/shop.yml both
+        # state, and BssShopTest holds the file to that list.
+        self.assertEqual(statuses["migrated"], 14)
         self.assertEqual(statuses["partial"], 2)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 8)
-        self.assertEqual(statuses["deferred"], 112)
+        self.assertEqual(statuses["deferred"], 110)
 
     def test_the_four_armour_files_share_one_prefix_and_it_is_not_bag(self):
         # The collision, pinned. All four of the monolith's armour files declared the SAME key path

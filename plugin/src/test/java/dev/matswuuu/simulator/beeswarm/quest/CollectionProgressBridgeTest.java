@@ -14,6 +14,7 @@ import dev.matswuuu.simulator.beeswarm.field.FlowerBlock;
 import dev.matswuuu.simulator.beeswarm.hive.PollenConversionService;
 import dev.matswuuu.simulator.beeswarm.item.BssItemWiringTest;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.beeswarm.player.persistence.BeeSwarmPlayerDocument;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
 import dev.matswuuu.simulator.beeswarm.stat.PollenColor;
 import dev.matswuuu.simulator.beeswarm.user.CollectedPollenData;
@@ -51,6 +52,7 @@ import java.util.Set;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -202,12 +204,24 @@ class CollectionProgressBridgeTest {
     }
 
     /**
-     * The bridge's constant and the shipped quest requirement name the same resource. A rename on
-     * either side without the other leaves a quest that reads {@code orElse(BigNumber.ZERO)}
-     * forever, and nothing in the compiler sees it.
+     * The bridge's counter, the balance, and the shipped quest requirement — three names, and the
+     * question each answers.
+     *
+     * <p><b>This test replaced a simpler one, and the change is the finding.</b> It used to assert
+     * that the bridge credits exactly the resource {@code quest.yml} names. The shop wave collapsed
+     * the two honey stores into one, so the bridge no longer credits the balance at all: the pay
+     * site's own {@code setHoney} writes it, and the bridge credits a <em>second</em> resource,
+     * {@link CollectionProgressBridge#HONEY_EARNED_RESOURCE}, which only ever goes up. A
+     * {@code resource} requirement reads a balance, so "have 1000 honey" and "have made 1000 honey"
+     * are different lines of the quest tree and the second one needs the counter.
+     *
+     * <p>So the assertion is now three claims instead of one, and each is stronger than what it
+     * replaced: the shipped requirement names the balance (as it always did), the balance is
+     * declared, and the counter is declared <em>and seeded</em> — which is the half that was
+     * unreachable before, because before this wave there was no counter to seed.
      */
     @Test
-    void theBridgeCreditsTheResourceTheShippedQuestRequirementNames() {
+    void theBridgeCreditsTheCounterWhileTheShippedQuestRequirementNamesTheBalance() {
         QuestConfig quests = supplier(QuestConfig.class, "simulator.quest").get();
 
         Set<String> named = new LinkedHashSet<>();
@@ -218,50 +232,112 @@ class CollectionProgressBridgeTest {
 
         assertFalse(named.isEmpty(), "quest.yml declares no resource requirement, so there is "
                 + "nothing for the bridge to be checked against");
-        assertEquals(Set.of(CollectionProgressBridge.HONEY_RESOURCE), named,
-                "quest.yml names a resource the bridge does not credit, or the bridge credits one no "
-                        + "quest asks about");
+        assertEquals(Set.of(BeeSwarmPlayer.HONEY_RESOURCE), named,
+                "quest.yml names a resource that is not the balance. Every requirement it ships is a "
+                        + "'have N honey' line, and a balance is what a resource requirement reads. "
+                        + "A MAKE_HONEY line belongs here too and would name "
+                        + "CollectionProgressBridge.HONEY_EARNED_RESOURCE instead - which is why the "
+                        + "next assertion is about the counter being declared and not about this set "
+                        + "staying at one element");
+        assertNotEquals(BeeSwarmPlayer.HONEY_RESOURCE,
+                CollectionProgressBridge.HONEY_EARNED_RESOURCE,
+                "the two resources are two questions - what the player has, and what they were ever "
+                        + "paid - and one store under two names would be a balance, which the shop "
+                        + "can spend");
     }
 
     /**
-     * And the resource is <em>declared</em>, not merely named. {@code initialResources} is what
-     * makes {@code SimulatorPlayerInitializer} hand every player a zeroed resource on login, so a
-     * missing entry is a credit that logs an error on every collection instead of paying.
+     * Both resources are <em>declared</em>, not merely named. {@code initialResources} is what makes
+     * {@code SimulatorPlayerInitializer} hand every player a zeroed resource on login, so a missing
+     * entry is a credit that logs an error on every collection instead of paying — for the counter
+     * that is a silent loss, because unlike the balance nothing else records it.
      */
     @Test
-    void theShippedResourceConfigDeclaresTheHoneyResourceItCredits() {
+    void theShippedResourceConfigDeclaresBothTheBalanceAndTheCounter() {
         GameResourceConfig config = supplier(GameResourceConfig.class, "simulator.resource").get();
 
         Set<String> declared = new LinkedHashSet<>();
         for (GameResourceDefinition definition : config.getResources()) {
             declared.add(definition.getName());
         }
-        assertTrue(declared.contains(CollectionProgressBridge.HONEY_RESOURCE),
-                "configs/resource.yml does not declare it: " + declared);
-        assertTrue(config.getInitialResources().containsKey(CollectionProgressBridge.HONEY_RESOURCE),
-                "and initialResources does not seed it");
+        assertTrue(declared.contains(BeeSwarmPlayer.HONEY_RESOURCE),
+                "configs/resource.yml does not declare the balance: " + declared);
+        assertTrue(declared.contains(CollectionProgressBridge.HONEY_EARNED_RESOURCE),
+                "and does not declare the counter, so every collection would log an error from "
+                        + "creditResource instead of crediting anything. The balance is still the "
+                        + "shipped file's own entry, so this is the shop wave's addition: " + declared);
+        assertTrue(config.getInitialResources().containsKey(BeeSwarmPlayer.HONEY_RESOURCE),
+                "and initialResources seeds the balance");
+        assertTrue(config.getInitialResources()
+                        .containsKey(CollectionProgressBridge.HONEY_EARNED_RESOURCE),
+                "and the counter: " + config.getInitialResources());
     }
 
     /**
-     * The two stores for honey, pinned. {@code BeeSwarmPlayer.honey} is a document field and the
-     * {@code honey} resource is an inventory entry; the bridge keeps them in step on the line that
-     * banks the field. When the shop wave collapses them into one, this is the test that should
-     * fail.
+     * The two stores for honey are one store, and the counter is beside it rather than in step with
+     * it. This test is the replacement the previous version of this file named: it said "when the
+     * shop wave collapses them into one, this is the test that should fail", and the wave landed, so
+     * it failed and the claim it used to make - that the two agree - became a tautology.
+     *
+     * <p>What replaces it is three claims that were not checkable before, and each one fails for a
+     * different edit:
+     *
+     * <ul>
+     *   <li><b>{@link BeeSwarmPlayerDocument} has no {@code honey} field.</b> A re-added one is a
+     *       second store, and the shop could not spend it while {@code getHoney()} read the other
+     *       half. Reflection rather than {@code getDeclaredFields().length}, so the failure names
+     *       the field.</li>
+     *   <li><b>The balance and the counter hold different numbers after the same trip.</b> That is
+     *       the whole point of two resources, and it is the assertion the old test's "they agree"
+     *       could not make: a bridge that credited the counter with nothing, or credited the
+     *       balance a second time, breaks one side of it.</li>
+     *   <li><b>Spending the balance leaves the counter alone.</b> A spend is what the shop does, and
+     *       it is the event the monolith's accumulating counter had to survive. Here it is done
+     *       through {@code subtractResource}, which is the platform's own call that
+     *       {@code SimulatorPlayerService.takeItems} makes — the one after the shop's price check.
+     *       The old pair of stores made this untestable, because a spend and a collect both moved
+     *       the field and only one moved the resource.</li>
+     * </ul>
      */
     @Test
-    void theResourceAndThePlayersOwnHoneyFieldNeverDiverge() {
+    void honeyHasOneStoreAndACounterBesideIt() {
+        assertEquals(List.of(), java.util.Arrays.stream(BeeSwarmPlayerDocument.class.getDeclaredFields())
+                        .filter(field -> field.getName().equals("honey"))
+                        .map(java.lang.reflect.Field::getName).toList(),
+                "BeeSwarmPlayerDocument declares a honey field again, so there are two stores: the "
+                        + "resource the platform and the shop can see, and a number they cannot. The "
+                        + "collapse is what let the shop spend honey at all");
+
         BeeSwarmPlayer player = playerWithHoneyResource();
 
         Funnel funnel = funnel(FieldColor.WHITE, PollenColor.WHITE);
-        collect(funnel, player, 20.0);
-        assertTrue(player.getHoney() > 0.0, "the fixture paid no honey");
-        assertEquals(player.getHoney(), honeyResource(player), EPSILON,
-                "the funnel banked honey on one side of the line and not the other");
+        CollectedPollenData collected = collect(funnel, player, 20.0);
+        assertEquals(collected.honey(), player.getHoney(), EPSILON,
+                "the funnel banked exactly what it paid, and the balance reads back the same number");
+        assertEquals(collected.honey(), honeyEarned(player), EPSILON,
+                "and the counter, credited from the same call, holds the same amount");
+        assertEquals(collected.honey(), this.leaderboard.total(BssLeaderboardKey.TOTAL_HONEY), EPSILON,
+                "and so does the leaderboard criterion, which is the third copy of this number and "
+                        + "the one that cannot be reconstructed");
 
+        // The spend. SimulatorPlayerService.takeItems is subtractResource, which is what
+        // ShopService.buy calls once a handler has granted the product.
+        player.subtractResource(BeeSwarmPlayer.HONEY_RESOURCE, 4.0);
+        assertEquals(6.0, player.getHoney(), EPSILON, "a spend lowers the balance");
+        assertEquals(collected.honey(), honeyEarned(player), EPSILON,
+                "and leaves the counter alone, which is what makes a 'make ten honey' quest a "
+                        + "completed quest rather than one that reopens on the next purchase");
+        assertEquals(collected.honey(), this.leaderboard.total(BssLeaderboardKey.TOTAL_HONEY), EPSILON,
+                "and the criterion with it");
+
+        // And the second pay site still credits the counter, so a player who only ever runs the
+        // hive has a counter at all. 40 pollen at rate 1 and 1 honey per pollen is 40 honey, on top
+        // of the 6 the trip left behind.
         player.setPollen(1_000.0);
-        conversion().convert(player, 40.0);
-        assertEquals(player.getHoney(), honeyResource(player), EPSILON,
-                "the hive banked honey on one side of the line and not the other");
+        double hiveHoney = conversion().convert(player, 40.0);
+        assertEquals(46.0, player.getHoney(), EPSILON, "6 banked plus the hive's 40");
+        assertEquals(collected.honey() + hiveHoney, honeyEarned(player), EPSILON,
+                "and the counter accumulated both, which is the one thing a balance cannot do");
     }
 
     // --- the leaderboard half: per-colour attribution ---
@@ -487,6 +563,9 @@ class CollectionProgressBridgeTest {
         assertTrue(honey > 0.0 && honey < 1.0,
                 "the fixture must land under one honey, got " + honey);
         assertEquals(honey, player.getHoney(), EPSILON, "the player was paid it");
+        assertEquals(honey, honeyEarned(player), EPSILON,
+                "and the counter recorded it, so a 'make ten honey' quest can see a total rather "
+                        + "than a balance");
         assertEquals(honey, this.leaderboard.total(BssLeaderboardKey.TOTAL_HONEY), EPSILON,
                 "and the leaderboard was told about it too. A floor inside the bridge would drop "
                         + "this and the test above would not notice, because every other amount here "
@@ -520,11 +599,12 @@ class CollectionProgressBridgeTest {
      * replaces: the pin said "the credit is lost", this says "the credit arrives, and it arrives at
      * the value the bridge computed" — the number the funnel earned, not merely a non-zero.
      *
-     * <p><b>The two honey stores can be reconciled.</b> That is what the old message asked a future
-     * reader to check before touching anything, and it is now done: nothing in
-     * {@code CollectionProgressBridge} was changed to route around the defect, because nothing was
-     * ever changed. What this test now guards is that the fix stays fixed — a reversion would put
-     * {@code 0.0} back here and the message says so.
+     * <p><b>This now asserts the counter, and the balance is asserted by
+     * {@link #honeyHasOneStoreAndACounterBesideIt()}.</b> The bridge no longer credits the balance
+     * — the pay site's own {@code setHoney} writes it, and the two used to be two stores — so the
+     * credit this test is about lands on {@code honey-earned}. That is the resource a
+     * {@code MAKE_HONEY} quest reads, and it is the one a sub-unit amount is most dangerous on:
+     * unlike the balance, a counter cannot be reconstructed from anything else.
      */
     @Test
     void aResourceTotalBelowOneReachesTheResource() {
@@ -533,14 +613,18 @@ class CollectionProgressBridgeTest {
         double honey = conversion().convert(player, 1.0);
 
         assertTrue(honey > 0.0 && honey < 1.0, "the fixture must land under one honey");
-        assertEquals(honey, honeyResource(player), EPSILON,
-                "and the sub-unit credit reaches the resource at the value the funnel earned. "
+        assertEquals(honey, honeyEarned(player), EPSILON,
+                "and the sub-unit credit reaches the counter at the value the funnel earned. "
                         + "BigNumber.compareTo used to compare exponents before mantissas, so 0.001 "
                         + "was (1.0, -3), compared as less than ZERO, and addResource's setMin wiped "
                         + "it; simulator-core fixed that and this is the guard against a reversion. "
                         + "If this reads 0.0, the fix is gone - do NOT route around it in the "
                         + "bridge, which is what the old version of this test was written to "
                         + "prevent.");
+        assertEquals(honey, honeyResource(player), EPSILON,
+                "and the balance holds the same amount, because the hive's own setHoney banked it "
+                        + "there and the bridge did not touch it. Two resources and two jobs: a "
+                        + "double credit here would be a silent one, with no exception and no log");
     }
 
     // --- the criteria themselves ---
@@ -608,12 +692,8 @@ class CollectionProgressBridgeTest {
     // --- fixtures ---
 
     /**
-     * A player holding a real {@code honey} resource, seeded the way
-     * {@code SimulatorPlayerInitializer} seeds it on login.
-     */
-    /**
-     * A player holding a real {@code honey} resource, seeded the way
-     * {@code SimulatorPlayerInitializer} seeds it on login.
+     * A player holding both real {@code honey} resources, seeded the way
+     * {@code SimulatorPlayerInitializer} seeds them on login.
      *
      * <p>{@code rates} sets the <b>final</b> value of each rate, not an addition to it. A test that
      * wanted to override one would reach for {@code registerStatProvider}, and that would silently
@@ -645,12 +725,21 @@ class CollectionProgressBridgeTest {
         player.getInventory().setLimits(new HashMap<>(playerConfig.getInventoryBaseLimits()));
         player.getInventory().setDefaultItemLimit(playerConfig.getDefaultItemLimit());
 
-        GameResource resource = this.gameObjects.create(CollectionProgressBridge.HONEY_RESOURCE);
-        resource.setValue(BigNumber.ZERO.copy());
-        assertTrue(player.addResource(resource) == resource,
-                "the fixture could not place the honey resource - defaultItemLimit is "
-                        + playerConfig.getDefaultItemLimit() + " and inventoryBaseLimits is "
-                        + playerConfig.getInventoryBaseLimits());
+        // BOTH honey resources, seeded the way SimulatorPlayerInitializer seeds them: one per
+        // GameResourceDefinition in simulator.resource, each at initialResources (0). The balance is
+        // what the pay site banks; the counter is what this class's bridge credits. A fixture that
+        // seeded only the balance would reach creditResource's missing-resource branch on every
+        // collection, which logs and returns - so every honeyEarned() assertion here would be
+        // reading a resource the player does not have.
+        for (String resourceName : List.of(BeeSwarmPlayer.HONEY_RESOURCE,
+                CollectionProgressBridge.HONEY_EARNED_RESOURCE)) {
+            GameResource resource = this.gameObjects.create(resourceName);
+            resource.setValue(BigNumber.ZERO.copy());
+            assertTrue(player.addResource(resource) == resource,
+                    "the fixture could not place the " + resourceName + " resource - "
+                            + "defaultItemLimit is " + playerConfig.getDefaultItemLimit()
+                            + " and inventoryBaseLimits is " + playerConfig.getInventoryBaseLimits());
+        }
 
         for (String name : RATE_NAMES) {
             player.registerStat(flat(name, rate(name, rates)));
@@ -727,8 +816,15 @@ class CollectionProgressBridgeTest {
             BeeStatNames.SUPER_CRITICAL_CHANCE,
             BeeStatNames.SUPER_CRITICAL_POWER);
 
+    /** The balance, which the pay site banks and the shop spends. */
     private static double honeyResource(BeeSwarmPlayer player) {
-        return player.requireResource(CollectionProgressBridge.HONEY_RESOURCE).getValue().toDouble();
+        return player.requireResource(BeeSwarmPlayer.HONEY_RESOURCE).getValue().toDouble();
+    }
+
+    /** The counter, which the bridge credits and nothing ever subtracts from. */
+    private static double honeyEarned(BeeSwarmPlayer player) {
+        return player.requireResource(CollectionProgressBridge.HONEY_EARNED_RESOURCE)
+                .getValue().toDouble();
     }
 
     private PollenConversionService conversion() {
@@ -770,7 +866,7 @@ class CollectionProgressBridgeTest {
     private static ResourceRequirement honeyRequirement(double value) {
         ResourceRequirement requirement = new ResourceRequirement();
         requirement.setId("honey-requirement");
-        requirement.setResourceName(CollectionProgressBridge.HONEY_RESOURCE);
+        requirement.setResourceName(BeeSwarmPlayer.HONEY_RESOURCE);
         requirement.setValue(new BigNumber(value));
         return requirement;
     }

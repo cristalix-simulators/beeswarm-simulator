@@ -15,15 +15,29 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
- * What Beeswarm adds to the platform's player document: the pollen, the honey, the bees and the
- * equipment.
+ * What Beeswarm adds to the platform's player document: the pollen, the bees and the equipment.
  *
  * <p>The base {@code SimulatorPlayerDocument} owns the id, inventory, settings, donate, statistics,
  * quest/shop/battle-pass stores and the aura/pet selection; {@link #write} and {@link #read} delegate
- * to it first and then apply this class's four fields. The base's {@code read()} returns the
+ * to it first and then apply this class's three fields. The base's {@code read()} returns the
  * populated player - there is no {@code readTo(player)} - so overriding means calling
  * {@code super.read()} and finishing the job on the result, exactly as
  * {@code AlienSimulatorPlayerDocument} does.
+ *
+ * <p><b>There is no {@code honey} field here, and that is the point of the shop wave.</b> Honey is
+ * a {@code honey} {@code GameResource}, which is a {@code GameObject}, which the base class already
+ * persists through {@code PlayerInventoryDocument} → {@code GameObjectDocument.from} →
+ * {@code GameResourceDocument}, and restores through the same route before {@link #read()}'s body
+ * runs. So a second copy here was a second number to keep in step, and the shop is what stopped it
+ * being one: {@code ShopProductDefinition.price} is a map of resource names, so a shop can only
+ * spend a balance the platform can see. {@code BeeSwarmPlayer.getHoney()} and
+ * {@code setHoney(double)} are views onto that resource now.
+ *
+ * <p><b>A stored {@code {"honey": 7.25}} is read as an absent key and ignored.</b> Nothing in this
+ * class looks for it, and that is deliberate: nothing has ever been written under that key by a
+ * build that could spend honey, because until this wave the shop did not exist. Jackson is
+ * configured by the plugin's own {@code ObjectMapperModule}, and a document that no longer declares
+ * a property is not an error there.
  *
  * <p><b>{@code equipment} has no platform counterpart, which is why it is here.</b>
  * {@code PlayerInventoryDocument} persists the item multimap and nothing else, so the
@@ -59,7 +73,6 @@ import java.util.stream.Collectors;
 public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlayer> {
 
     private double pollen;
-    private double honey;
     private List<BeeSwarmPlayer.BeeEntry> bees = new ArrayList<>();
     private Map<EquipmentSlot, String> equipment = new EnumMap<>(EquipmentSlot.class);
 
@@ -82,7 +95,6 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
     public void write(BeeSwarmPlayer simulatorPlayer) {
         super.write(simulatorPlayer);
         this.pollen = simulatorPlayer.getPollen();
-        this.honey = simulatorPlayer.getHoney();
         this.bees = simulatorPlayer.getBees().stream()
                 .map(BeeSwarmPlayer.BeeEntry::copy)
                 .collect(Collectors.toCollection(ArrayList::new));
@@ -101,7 +113,9 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
     public BeeSwarmPlayer read() {
         BeeSwarmPlayer player = super.read();
         player.setPollen(this.pollen);
-        player.setHoney(this.honey);
+        // Honey is not set here on purpose: super.read() has already restored the `honey`
+        // GameResource from PlayerInventoryDocument, and BeeSwarmPlayer.getHoney() reads that.
+        // Writing an absolute value over it would clobber a balance the base class just restored.
         player.getBees().clear();
         List<BeeSwarmPlayer.BeeEntry> source = this.bees == null ? List.of() : this.bees;
         for (BeeSwarmPlayer.BeeEntry bee : source) {

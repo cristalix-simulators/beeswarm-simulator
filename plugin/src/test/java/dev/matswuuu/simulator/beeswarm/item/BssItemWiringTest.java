@@ -209,7 +209,10 @@ public class BssItemWiringTest {
         BeeSwarmPlayer player = playerHolding("scooper");
         new BssEquipment(wiredService()).equip(player, "scooper");
         player.setPollen(1234.5);
-        player.setHoney(99.0);
+        // Honey since the shop landed, so the round trip carries a balance as a GameResource in the
+        // platform's PlayerInventoryDocument rather than as a field of Beeswarm's own. The
+        // GameResourceDocument NamedType it needs is the mirror's, added by the shop slice.
+        BssTestConfigs.withBalance(player, 99.0);
 
         BeeSwarmPlayerDocument document = (BeeSwarmPlayerDocument) player.toDocument();
         BeeSwarmPlayer restored = document.read();

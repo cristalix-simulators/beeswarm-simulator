@@ -609,6 +609,14 @@ public class ConfigResourcesTest {
                 // StatDocument" on every amulet round trip.
                 .registerSubtypes(new NamedType(FlatStatDocument.class, FlatStat.TYPE))
                 .registerSubtypes(new NamedType(PercentStatDocument.class, PercentStat.TYPE))
+                // The platform's own resource-document id, mirrored for the same reason as the pair
+                // above. Since the shop wave collapsed the two honey stores into one, `honey` IS a
+                // stored GameObjectDocument rather than a field on the Beeswarm document, so every
+                // test that round-trips a player with a balance needs the stored {"type":"resource"}
+                // to resolve. `BssShopTest` and `BeeSwarmPlayerDocumentTest` both do.
+                .registerSubtypes(new NamedType(
+                        dev.matswuuu.simulator.game.resource.persistent.GameResourceDocument.class,
+                        dev.matswuuu.simulator.game.resource.GameResource.TYPE))
                 // The platform's own booster-document id, mirrored for the same reason as the pair
                 // above and NOT because a booster is a game item. `BssBoosterWiringTest` round-trips
                 // a stored StatBoosterItem, and `GameObjectDocument`'s own @JsonTypeInfo means the

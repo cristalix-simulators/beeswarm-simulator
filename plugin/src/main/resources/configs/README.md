@@ -50,6 +50,20 @@ bonus is dropped silently, and `PercentStatRange.supports()` requires
 `stat.getClass() == PercentStat.class`, so a mismatched range is dropped just as quietly.
 `ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes` enforces it.
 
+**`simulator.shop` is deliberately absent from that list, and adding it would break the guard rather
+than strengthen it.** A `ShopProductDefinition` holds a `GameObject` name and a resource price and no
+`Stat` or `StatRange` at all, so the walk would collect zero references from it — and that test fails
+any listed prefix from which it collects none, precisely so a prefix cannot claim coverage it does not
+have. `BssShopTest.theShopGrantsNoStatAndSoIsNotAStatReferencingPrefix` walks the bound `ShopConfig`
+and asserts the same thing from the other side, so the day a product grows a stat field, the failure
+names the fix (re-type it against `simulator.stat` *and* add the prefix).
+
+`simulator.perk` is absent for a different and more interesting reason: `PerkDefinition` carries
+`name`, `displayName`, `description` and `textureDisplay` and **no stat at all**, so the shipped
+`steady-wings` entry grants nothing, mismatched or otherwise.
+`BssShopTest.perkDefinitionsGrantNoStatAndSoCannotHideAMismatch` is a reflection sweep that fails the
+day that stops being true.
+
 | Prefix | File | Owning wave | Status |
 |---|---|---|---|
 | `simulator.beeswarm.field` | `field.yml` | Wave 1 (Task 9) | **partial — 4 of the monolith's 16 fields, verbatim; the other 12 are deferred with the geometry. See below.** |
@@ -58,7 +72,7 @@ bonus is dropped silently, and `PercentStatRange.supports()` requires
 | `simulator.beeswarm.item.shopItem.tool` | `item.yml` | Wave 2 (Task 17) | real — all 20 of the monolith's tools, values verbatim; re-keyed in four ways. See below. |
 | `simulator.stat` | `stat.yml` + `stat-monolith.yml` | Wave 1 (Task 6, Task 13) | real — all 48 of the monolith's `StatName`s, plus the 8 this platform composes. `stat.yml` is hand-written; `stat-monolith.yml` is generated. See below. |
 | `simulator.world` | `world.yml` | Wave 1 | real — the starting apiary; later worlds are Wave 1's job |
-| `simulator.resource` | `resource.yml` | **unassigned** | placeholder — one `honey` entry |
+| `simulator.resource` | `resource.yml` | Wave 2 (Task 22) | real — the game's currency, and **two** entries rather than one: the `honey` balance and the `honey-earned` counter. See below. |
 | `simulator.aura` | `aura.yml` | Wave 2 | placeholder |
 | `simulator.battlePass` | `battlePass.yml` | Wave 2 | placeholder |
 | `simulator.booster` | `booster.yml` | Wave 2 (Task 20) | real — all 12 of the monolith's purchased boosters, values re-keyed four ways. See below. |
@@ -68,7 +82,7 @@ bonus is dropped silently, and `PercentStatRange.supports()` requires
 | `simulator.perk` | `perk.yml` | Wave 2 | placeholder |
 | `simulator.pet` | `pet.yml` | Wave 2 | placeholder |
 | `simulator.quest` | `quest.yml` | Wave 2 | placeholder |
-| `simulator.shop` | `shop.yml` | Wave 2 | placeholder |
+| `simulator.shop` | `shop.yml` | Wave 2 (Task 22) | real — 10 shops and 27 products, every honey price the monolith's own honey-priced shops carried, verbatim; re-keyed in four ways, and 55 of the monolith's 82 entries are omitted for a stated reason. See below. |
 | `simulator.visual.donateButton` | `visual.yml` | Wave 4 | placeholder |
 | `simulator.visual.object` | `visual.yml` | Wave 4 | placeholder |
 | `simulator.visual.text` | `visual.yml` | Wave 4 | placeholder |
@@ -78,8 +92,9 @@ bonus is dropped silently, and `PercentStatRange.supports()` requires
 | `simulator.rebirth` | `rebirth.yml` | not planned | placeholder |
 | `simulator.event` | `event.yml` | Wave 3 | placeholder — one entry, and it is a placeholder. See below. |
 
-`simulator.resource` is the one prefix with no owner. It holds the game's currencies, which Wave 1
-introduces; the orchestrator needs to route it.
+`simulator.resource` had no owner until Task 22, which is the wave that made honey spendable. It
+holds the game's currency, and it holds it as **two** resources rather than one — see the section
+below, because a wave writing a `resource` quest requirement has to know which of the two to name.
 
 ## `simulator.stat` is two files, and only one of them is hand-written
 
@@ -728,6 +743,156 @@ the only mitigation available from config; the title format is simulator-core's.
   `BssChannel.USE_ITEMS` = `bss:use-items` has no server-side listener, and the mod module is a
   twelve-line entrypoint, so nothing in this repository sends either. No channel was added.
 
+## `simulator.shop` — 27 products at the monolith's prices, and 55 that cannot be
+
+Ten shops and twenty-seven products, every honey price the monolith's own honey-priced shops carried,
+verbatim. One line of Beeswarm Java, and it is the one the platform does not own.
+
+### What simulator-core already had, so nothing of it was written here
+
+`ShopService` parses this prefix, checks a purchase limit, checks the balance with
+`SimulatorPlayerService.hasEnoughItems`, records the purchase in `PlayerShopStore`, takes the price,
+fires `BuyShopProductRequirement` and notifies the player. `ShopMenu` serves `OpenShopMenuPayload`
+and `BuyShopProductPayload`; `PlayerFlexibleNpcInteractShopEventListener` opens a shop from an NPC's
+`shop` metadata. `SimulatorModule` builds all of them in `preInit()` / `registerPayloads()` and calls
+`shopService.init(...)` in `postInit()`; `ConfigModule` registers the prefix. Verified against the
+resolved `dev.matswuuu.simulator:plugin:1.0.0-SNAPSHOT` at sha1
+`2e5ab3c4d0c597f755d33601ac94df8210c7342f` (published 2026-09-30 22:16), not the source tree.
+
+**`registerShopHandler` is called from nowhere in simulator-core.** That is the whole gap:
+`ShopService.buy` walks a `Set<ShopHandler<?>>` it was never given and throws
+`IllegalStateException("No shop handler proceed purchase")` when none claims a product. So
+`BssShopHandler` is the one class this slice adds — ten lines that grant the product through
+`SimulatorPlayerService.addItem` — and
+`BeeSwarmSimulatorModule.registerBeans()` is the one line that registers it.
+`BssShopTest.withoutTheHandlerTheShopTakesNothingAndThrows` is that fact executed: build the same
+`ShopService` without the handler and the purchase throws, and the player keeps their honey.
+
+### Why the catalogue was a boot failure before, and is not now
+
+The previous `shop.yml` held one invented product, `honey-boost`. `ShopService.init` calls
+`gameObjectService.create(name)` for every product, which is `requireDefinition`, which **throws** —
+and nothing in `item.yml`, `armor.yml`, `amulet.yml`, `booster.yml` or `resource.yml` declares that
+name. The server could not start. `BssShopTest.everyNotRegisteredProductReallyIsUnbuildable` pins
+the shape of that failure against the platform's own exception.
+
+### The re-keying, and the one part of it that is transcription
+
+| Monolith | Here | Why |
+|---|---|---|
+| `shop.list` | `simulator.shop.shops` | the platform binds a bean at a prefix |
+| `- name: <npc>` | `id: <npc>` + a `displayName` | `ShopDefinition`'s identifier is `id`, and the id is what the NPC listener reads out of the NPC's `shop` metadata — so the monolith's names are kept verbatim and a Wada NPC's metadata stays meaningful. The `displayName`s are **invented**; the field is `@NotBlank` and the monolith had none |
+| one flat `items` list | `categories` | `ShopCategoryDefinition.products` is `@NotEmpty` |
+| `honeyPrice: <n>` | `price: {honey: <n>}` | `ShopProductDefinition.price` is a `Map<String, Long>` of **resource** names, and honey is the only one this port declares that any of these products was priced in |
+| `limit: -1` | *omitted* | `ShopProductDefinition.limit` already defaults to `BigNumber(-1)`, and `ShopProduct.isLimitExceeded` is `limit.greaterThan(0) && …` — so the default **is** unlimited, which is what every product here meant |
+| `itemPrice: {…}` | *dropped* | see the omission list |
+
+**The categories are the monolith's own `# tools` / `# hats` / `# bags` / `# belts` / `# boots`
+comment headers**, in that order, so only two of the five groupings survive. That is transcription, not
+invention — with one exception: `configs/shop.yml` writes `§fИнструменты` and `§fРюкзаки`, because
+the comment headers carry no display text and the field is `@NotBlank`.
+
+### 55 of the monolith's 82 entries are omitted, and `BssShopTest` holds the file to that list
+
+`BssShopTest.theOmittedProductsAreAllStillOmittedForOneOfTheThreeStatedReasons` walks all 82
+monolith entries and requires each to be either shipped at its own price or covered by exactly one of
+three reasons. A product quietly dropped, a price quietly changed, or a shipped product the fixture
+has no row for all fail it.
+
+1. **Not a registered `GameObject` (30).** The ten modifier lootboxes, `gold-egg`, `star-treat`, the
+   four `certain-egg-*`, `basic-egg`, `treat`, `royal-jelly`, `gumdrops`, `ant-pass`, `stinger`,
+   `magic-bean`, `glitter`, `hive-slot`, `ticket`, and the five sprinklers (sprinklers are deferred:
+   `simulator.beeswarm.item.shopItem.sprinkler` has no registered prefix). A name nothing registers
+   throws inside `ShopService.init`, at boot.
+2. **Priced in items, or in both (23).** `itemPrice: {pineapple: 5, moon-charm: 1}` has no
+   representation in a resource map. Carrying the honey half alone would make each item strictly
+   cheaper than the monolith made it — invented balance — and dropping the honey half would make it
+   free. The products are absent and come back with the item subsystem: `helmet`, `belt-pocket`,
+   `basic-boots`, `ocelot-hat`, `belt-bag`, `hiking-boots`, `beekeepers-mask`, `mondo-belt-bag`,
+   `beekeepers-boots`, `void-vacuum`, `bubble-mask`, `diamond-mask`, `plasma-scythe`, `fire-mask`,
+   `demon-mask`, `honey-mask`, `quantum-collector`, `honey-combelt`, `cosmic-clipper`, `gummy-mask`,
+   `gummy-boots`, `moon-amulet`. **Three whole shops vanish for this reason alone** — `badge-shop`,
+   `gummy-shop` and `sprinkler-shop` — and `products` is `@NotEmpty`, so a shop with nothing in it
+   could not be declared at all.
+3. **Free (2).** `ShopProductDefinition.price` is `Map<@NotBlank String, @Positive Long>`, so
+   `honeyPrice: 0` is a **validation failure**, and a product with no price at all violates
+   `@NotEmpty`. `scooper` and `pouch` are the monolith's starter items; this platform has no starter
+   kit, so they are not shop products. `BssShopTest.aZeroPricedProductIsAValidationFailure` runs the
+   validator rather than restating the annotation.
+
+### What the five amulet shops lose, and it is a gameplay fact
+
+The monolith's `bronze-s-shop` … `emerald-s-shop` each also declared `giftedBees: 3 / 7 / 12 / 17 /
+25`, so buying a star amulet also handed over bees. A `ShopProductDefinition` grants exactly one
+`GameObject`, so that half does not exist here. The five shops' ids are kept verbatim anyway, one
+per NPC as the monolith had it, and the `color` / `size` / `yaw` / `disposable` keys on the same
+entries are Wada NPC geometry (`sprukkit/wada/npc/shop/*.yml`, a `wada.*` prefix this project does
+not bind) with no `ShopDefinition` field to live in.
+
+### The two things a shop of this shape can get wrong, and are pinned
+
+- **Sharing one item instance between every buyer.** `ShopService.init` creates each product's
+  `GameObject` once, at boot. Harmless for a tool; destructive for a `BssAmulet`, whose buffs are
+  rolled per instance and which is an `IdentifiableGameObject` precisely so two players' amulets of
+  one definition differ. `BssShopHandler` asks `GameObjectService.create(name)` for a fresh one per
+  purchase, and `BssShopTest.twoBuyersOfAnAmuletGetTwoDistinctAmulets` asserts two ids.
+- **Granting a stack of N to a singleton.** `quantity` is a loop of `addItem` calls, one per unit,
+  and the platform decides what a unit is: a `CountableItem` merges by `getStackKey()` (the name),
+  anything else is appended. No shipped product has a quantity other than the default `1`.
+
+### Nothing here grants a stat
+
+`ShopProductDefinition` holds a `GameObject` name and a resource price, and the buffs an item carries
+are typed by its own catalogue — `item.yml` and `armor.yml`, both already covered by
+`ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes`. So `simulator.shop` is not a
+stat-referencing prefix, and `BssShopTest.theShopGrantsNoStatAndSoIsNotAStatReferencingPrefix` says
+so from the other direction.
+
+## `simulator.resource` — the currency, and why it is two resources
+
+`honey` is the **balance**: what the player has, what the shop spends
+(`ShopProductDefinition.price` is a map of resource names, and `SimulatorPlayerService.takeItems`
+subtracts), and what a `resource` quest requirement reading "have N honey" sees.
+`honey-earned` is the **counter**: every honey this player has ever been paid, which nothing ever
+subtracts from.
+
+**There is no third option, and the platform does not offer one.** A `ResourceRequirement` reads a
+*balance* — `ResourceRequirementHandler.getCompleted` is
+`target.getResource(name).map(GameResource::getValue)` — and the monolith's counter for the same
+number accumulated, because `UserCompleteTaskEvent(MAKE_HONEY, honey)` only ever went up. On one
+store, the first purchase at the shop makes a completed "make ten honey" quest incomplete again.
+`GameResourceDefinition` carries no monotonic flag, and of the thirteen
+`dev.matswuuu.simulator.requirement.config.Requirement` subtypes only `ResourceRequirement` reads a
+resource at all, so a `MAKE_HONEY` line **must** name a resource nothing ever subtracts from.
+
+The shipped `battlePass.yml` makes the shape visible: its `bp-daily-collect` requirement is
+`type: resource, resourceName: honey, value: 1000`, which is a balance requirement and is correct as
+one. It is `simulator.quest`'s tree that will need a `honey-earned` line, and that is the quest
+wave's file.
+
+### The balance used to be stored twice, and the shop is what stopped it
+
+Until this wave `BeeSwarmPlayer` carried a `double honey` field **and** the platform's inventory
+document carried a `honey` `GameResource`, and `CollectionProgressBridgeTest` pinned that they agreed.
+A shop can only spend a balance the platform can see, so the field is gone:
+`BeeSwarmPlayer.getHoney()` and `setHoney(double)` are now views onto the resource, and
+`BeeSwarmPlayerDocument` no longer declares a `honey` field at all. The accessors were kept rather
+than the two pay sites rewritten, because both live in `user/PollenManager` and
+`hive/PollenConversionService`, which this wave may not edit.
+
+`CollectionProgressBridge` credits the **counter** now, not the balance — crediting both would have
+paid every collection twice, silently, the day the two stores became one store. That is the whole
+reason the bridge and the pay site can no longer each touch the same resource, and it is worth
+naming because the alternative is invisible: no exception, no log, and a player's balance at double
+the rate the leaderboard reports.
+
+`CollectionProgressBridgeTest.honeyHasOneStoreAndACounterBesideIt` replaces the old
+"they never diverge" test, which the previous revision of this README predicted would fail — and did,
+because a claim that two stores agree becomes a tautology once they are one store. The replacement
+makes three claims that were not checkable before: the document declares no `honey` field, the
+balance and the counter hold the same number after a collection, and **spending the balance leaves the
+counter alone**.
+
 <!-- BEGIN GENERATED by tools/migrate-configs/migrate_configs.py -->
 
 ## Monolith parity checklist (136 files, from `e08774ee`)
@@ -736,13 +901,13 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 
 | Status | Wave | Files |
 |---|---|---|
-| deferred | 2 | 15 |
+| deferred | 2 | 13 |
 | deferred | 3 | 2 |
 | deferred | 4 | 20 |
 | deferred | later | 75 |
 | dropped | 1 | 8 |
 | migrated | 1 | 1 |
-| migrated | 2 | 11 |
+| migrated | 2 | 13 |
 | partial | 1 | 2 |
 | reconciled | 1 | 2 |
 
@@ -836,8 +1001,8 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/quest/polar-bear.yml` | `beeswarm.quest` | `simulator.quest` | deferred | 2 | 9 bear/bunny quests |
 | `beeswarm/quest/science-bear.yml` | `beeswarm.quest` | `simulator.quest` | deferred | 2 | 9 bear/bunny quests |
 | `beeswarm/realm-menu.yml` | `beeswarm.realm.selection-menu` | `simulator.beeswarm.realm.selection-menu` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/shop/largeShop.yml` | `shop` | `simulator.shop` | deferred | 2 | the monolith splits this across two files that both land on shop.list |
-| `beeswarm/shop/smallShop.yml` | `shop` | `simulator.shop` | deferred | 2 | the monolith splits this across two files that both land on shop.list |
+| `beeswarm/shop/largeShop.yml` | `shop` | `simulator.shop` | migrated | 2 | 10 shops and 27 products at the monolith's honey prices; the monolith's two files both landed on shop.list, shop.list becomes simulator.shop.shops, the flat items list becomes categories named after the monolith's own '# tools'/'# bags' comment headers, and 55 of the 82 entries are omitted for a stated reason - priced in items, not a registered GameObject, or free (honeyPrice 0 fails @Positive) |
+| `beeswarm/shop/smallShop.yml` | `shop` | `simulator.shop` | migrated | 2 | 10 shops and 27 products at the monolith's honey prices; the monolith's two files both landed on shop.list, shop.list becomes simulator.shop.shops, the flat items list becomes categories named after the monolith's own '# tools'/'# bags' comment headers, and 55 of the 82 entries are omitted for a stated reason - priced in items, not a registered GameObject, or free (honeyPrice 0 fails @Positive) |
 | `beeswarm/sprout/common-sprout.yml` | `sprout.type.commonsprout` | `simulator.beeswarm.sprout.type.commonsprout` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/sprout/emerald-sprout.yml` | `sprout.type.emeraldsprout` | `simulator.beeswarm.sprout.type.emeraldsprout` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/sprout/epic-sprout.yml` | `sprout.type.epicsprout` | `simulator.beeswarm.sprout.type.epicsprout` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |

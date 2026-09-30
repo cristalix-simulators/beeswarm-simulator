@@ -7,6 +7,7 @@ import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.field.FlowerBlock;
 import dev.matswuuu.simulator.beeswarm.field.FlowerStateData;
 import dev.matswuuu.simulator.beeswarm.field.FlowerStateKey;
+import dev.matswuuu.simulator.beeswarm.item.BssTestConfigs;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.quest.TestBridges;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
@@ -242,7 +243,12 @@ final class PollenFixtures {
      * name and the default is still zero.
      */
     static BeeSwarmPlayer player(Map<String, Double> stats) {
-        BeeSwarmPlayer player = new BeeSwarmPlayer(PLAYER_ID);
+        // withBalance(0.0), and it is load-bearing: honey is a GameResource since the shop landed,
+        // so a bare player holds none, getHoney() reads 0.0 and setHoney writes nothing. Every
+        // honey assertion in PollenManagerTest, PollenConversionServiceTest and
+        // CoreLoopIntegrationTest is built on this fixture, and all of them would then be asserting
+        // that a collection paid nothing.
+        BeeSwarmPlayer player = BssTestConfigs.withBalance(new BeeSwarmPlayer(PLAYER_ID), 0.0);
         Map<String, Double> values = new HashMap<>(stats);
         values.putIfAbsent(BeeStatNames.CAPACITY, DEFAULT_CAPACITY);
         values.putIfAbsent(BeeStatNames.POLLEN, DEFAULT_MULTIPLIER);

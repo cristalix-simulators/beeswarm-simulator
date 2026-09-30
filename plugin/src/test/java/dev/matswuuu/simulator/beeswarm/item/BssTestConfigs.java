@@ -9,7 +9,16 @@ import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssItemConfig;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.game.GameObject;
+import dev.matswuuu.simulator.game.GameObjectService;
 import dev.matswuuu.simulator.game.booster.config.BoosterItemConfig;
+import dev.matswuuu.simulator.game.resource.GameResource;
+import dev.matswuuu.simulator.game.resource.GameResourceFactory;
+import dev.matswuuu.simulator.game.resource.config.GameResourceConfig;
+import dev.matswuuu.simulator.game.resource.config.GameResourceDefinition;
+import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.player.config.PlayerConfig;
+import dev.matswuuu.simulator.shop.config.ShopConfig;
 import dev.matswuuu.simulator.stat.StatService;
 import dev.matswuuu.simulator.stat.config.StatConfig;
 
@@ -28,11 +37,11 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  * {@code ConfigSupplier} has two abstract methods and so is not a functional interface.
  *
  * <p><b>Public since the booster slice, for one reason.</b> It was package-private, which was
- * correct while every user was in {@code dev.matswuuu.simulator.beeswarm.item}. A fifth binding
- * recipe written inside the booster package would have been a second thing to keep in step with
- * this one, and this is the one the README's own rule points at: one recipe per prefix, all built
- * the same way. The class has no state and no mutable static, so widening it costs nothing that
- * a second copy would not.
+ * correct while every user was in {@code dev.matswuuu.simulator.beeswarm.item}. A binding recipe
+ * written inside the booster or the shop package would have been a second thing to keep in step
+ * with this one, and this is the one the README's own rule points at: one recipe per prefix, all
+ * built the same way. The class has no state and no mutable static, so widening it costs nothing
+ * that a second copy would not.
  *
  * <p>{@link #withRealStats(BeeSwarmPlayer)} is the half that is easy to leave out and fatal to
  * leave out. {@code SimulatorPlayer}'s default {@code StatNormalizer} is
@@ -144,6 +153,131 @@ public final class BssTestConfigs {
                 BoosterItemConfig.class, "simulator.booster");
         configuration.reload();
         assertNotNull(supplier.get(), "simulator.booster did not bind");
+        return supplier;
+    }
+
+    /**
+     * The shop catalogue, on the platform's own {@code simulator.shop} prefix — the fifth recipe,
+     * and the second that is not a {@code dev.matswuuu.simulator.beeswarm.*} game prefix.
+     * {@code ConfigModule} registers it, {@code BeeSwarmConfigModule} inherits it, and
+     * {@code SimulatorModule.preInit()} both builds {@code ShopService} over it and calls
+     * {@code shopService.init(configModule.getShopConfig().get())}. Which is why this is a
+     * supplier and not a new config module: the port owns the products, not the bean.
+     *
+     * <p>Used by {@code dev.matswuuu.simulator.beeswarm.shop.BssShopTest}, which lives in a
+     * different package for the same reason the booster one did — a fifth binding recipe written
+     * inside the shop package would be a second thing to keep in step with this one.
+     */
+    public static ConfigSupplier<ShopConfig> shopConfig() {
+        ConfigurationService configuration = configuration();
+        ConfigSupplier<ShopConfig> supplier =
+                configuration.registerConfig(ShopConfig.class, "simulator.shop");
+        configuration.reload();
+        assertNotNull(supplier.get(), "simulator.shop did not bind");
+        return supplier;
+    }
+
+    /**
+     * The currency catalogue, on {@code simulator.resource} — the sixth recipe, and the one the
+     * collapse of the two honey stores made load-bearing: {@code honey} is now a
+     * {@code GameObject} in the platform's inventory document rather than a field on
+     * {@code dev.matswuuu.simulator.beeswarm.player.persistence.BeeSwarmPlayerDocument}, so every
+     * fixture that needs a player to hold a balance builds it from the definitions bound here, by
+     * the same route {@code SimulatorPlayerInitializer} uses on login.
+     *
+     * <p>A supplier and not a wired {@code GameObjectService}, because a service also needs the
+     * three item factories and only some callers want those. {@code BssShopTest.wiredObjects()}
+     * composes the two.
+     */
+    public static ConfigSupplier<GameResourceConfig> resourceConfig() {
+        return supplier(GameResourceConfig.class, "simulator.resource");
+    }
+
+    /**
+     * {@code simulator.player}, for the inventory limits. The seventh recipe, and the reason a shop
+     * fixture cannot be a bare {@code new BeeSwarmPlayer(id)}:
+     * {@code SimulatorPlayerInventory.addItem} refuses an item once its section is at the limit, and
+     * {@code defaultItemLimit} is an {@code int} that defaults to {@code 0}, so a player with no
+     * limits drops every resource it is given and every balance assertion passes for the wrong
+     * reason. {@code SimulatorPlayerService.initializeInventory} is what sets them on a server.
+     */
+    public static ConfigSupplier<PlayerConfig> playerConfig() {
+        return supplier(PlayerConfig.class, "simulator.player");
+    }
+
+    /**
+     * Applies the shipped inventory limits to a player, the way
+     * {@code SimulatorPlayerService.initializeInventory} does on every login.
+     *
+     * <p>Kept separate from {@link #withBalance} because four fixtures need the limits for a tool
+     * and never touch a balance, and a limit is the half that silently drops an item.
+     */
+    public static BeeSwarmPlayer withInventoryLimits(BeeSwarmPlayer player) {
+        PlayerConfig config = playerConfig().get();
+        player.getInventory().setLimits(new java.util.HashMap<>(config.getInventoryBaseLimits()));
+        player.getInventory().setDefaultItemLimit(config.getDefaultItemLimit());
+        return player;
+    }
+
+    /**
+     * Gives a player a honey balance, and the inventory limits it needs to hold one.
+     *
+     * <p><b>Every fixture that asserts on honey needs this, and the shop wave is why.</b> Honey is
+     * a {@code GameResource} — a {@code GameObject} in the platform's inventory document — because
+     * a shop can only spend a balance the platform can see, and
+     * {@code ShopProductDefinition.price} is a map of resource names. Before that, honey was a
+     * {@code double} field on {@link dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer} and a
+     * bare {@code new BeeSwarmPlayer(id)} could hold one. Now
+     * {@code BeeSwarmPlayer.getHoney()} reads the resource and answers {@code 0} when it is absent,
+     * and {@code setHoney} writes nothing — so a fixture that does not call this sees a player whose
+     * honey is always zero, and every honey assertion in this repository would fail for the same
+     * uninteresting reason.
+     *
+     * <p>Three things have to be in place, and each fails differently: the limits, or
+     * {@code addItem} refuses at {@code LIMIT_REACHED} because {@code defaultItemLimit} is
+     * {@code 0}; {@code GameObject.REGISTRY}, or
+     * {@code SimulatorPlayerInventory.getSection} gets a null type and {@code addItem} throws an
+     * NPE naming nothing; and a bound {@code simulator.resource}, or there is no definition to
+     * create the resource from. The registry is a one-shot global, so it is installed here rather
+     * than left to each caller.
+     *
+     * <p>Idempotent in the sense that matters: a second call replaces the value rather than adding a
+     * second resource, because {@code GameObjectDocument.from} would then write two and
+     * {@code getResource} would return whichever came first.
+     */
+    public static BeeSwarmPlayer withBalance(BeeSwarmPlayer player, double honey) {
+        GameObject.REGISTRY.registerSubtype(GameResource.TYPE, GameResource.class);
+        withInventoryLimits(player);
+
+        GameResourceDefinition definition = resourceConfig().get().getResources().stream()
+                .filter(candidate -> candidate.getName().equals(BeeSwarmPlayer.HONEY_RESOURCE))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError("simulator.resource declares no "
+                        + BeeSwarmPlayer.HONEY_RESOURCE));
+        // create(definition) rather than a hand-built GameResource, because it is the only route
+        // that gives the resource its display name and texture from the config.
+        GameObjectService resources = new GameObjectService();
+        resources.registerFactory(new GameResourceFactory());
+        GameResource balance = resources.create(definition);
+        balance.setValue(new BigNumber(honey));
+
+        GameResource existing = player.getResource(BeeSwarmPlayer.HONEY_RESOURCE).orElse(null);
+        if (existing != null) {
+            existing.setValue(new BigNumber(honey));
+            return player;
+        }
+        GameResource placed = player.addResource(balance);
+        assertNotNull(placed, "could not place the " + BeeSwarmPlayer.HONEY_RESOURCE
+                + " resource. defaultItemLimit is " + playerConfig().get().getDefaultItemLimit()
+                + " and inventoryBaseLimits is " + playerConfig().get().getInventoryBaseLimits());
+        return player;
+    }
+
+    private static <T> ConfigSupplier<T> supplier(Class<T> configClass, String prefix) {
+        ConfigurationService configuration = configuration();
+        ConfigSupplier<T> supplier = configuration.registerConfig(configClass, prefix);
+        configuration.reload();
+        assertNotNull(supplier.get(), prefix + " did not bind");
         return supplier;
     }
 

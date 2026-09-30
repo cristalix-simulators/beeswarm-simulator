@@ -66,6 +66,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
+import dev.matswuuu.simulator.beeswarm.item.BssTestConfigs;
 
 /**
  * The Wave 1 gate: <b>pollen reaches the funnel, and the conversion arithmetic is right.</b>
@@ -768,7 +769,9 @@ class CoreLoopIntegrationTest {
         values.put(BeeStatNames.SUPER_CRITICAL_CHANCE, 0.01);
         values.putAll(statOverrides);
 
-        BeeSwarmPlayer built = new BeeSwarmPlayer(PLAYER_ID);
+        // withBalance(0.0): honey is a GameResource since the shop landed, so a bare player holds
+        // none and every getHoney() here would read 0.0 whatever the loop earned.
+        BeeSwarmPlayer built = BssTestConfigs.withBalance(new BeeSwarmPlayer(PLAYER_ID), 0.0);
         for (String name : FLAT_NAMES) {
             built.registerStat(flat(name, values.getOrDefault(name, 0.0)));
         }

@@ -1,13 +1,20 @@
 package dev.matswuuu.simulator.beeswarm.player.persistence;
 
+import dev.matswuuu.simulator.beeswarm.item.BssTestConfigs;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
+import dev.matswuuu.simulator.game.GameObjectService;
+import dev.matswuuu.simulator.game.resource.GameResource;
+import dev.matswuuu.simulator.game.resource.GameResourceFactory;
+import dev.matswuuu.simulator.number.BigNumber;
 import org.junit.jupiter.api.Test;
 
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class BeeSwarmPlayerDocumentTest {
@@ -15,12 +22,22 @@ class BeeSwarmPlayerDocumentTest {
     private static final UUID ID = UUID.randomUUID();
     private static final double EPSILON = 1e-9;
 
+    /**
+     * A resource catalogue, built once for the class. {@code SimulatorPlayerInitializer} does this
+     * at boot; a document test needs it only so that a balance can exist to be persisted.
+     */
+    private static GameObjectService gameObjects() {
+        GameObjectService objects = new GameObjectService();
+        objects.registerConfig(BssTestConfigs.resourceConfig());
+        objects.registerFactory(new GameResourceFactory());
+        return objects;
+    }
+
     @Test
-    void writeThenReadPreservesPollenHoneyAndBees() {
+    void writeThenReadPreservesPollenAndBees() {
         BeeSwarmPlayerDocument document = new BeeSwarmPlayerDocument();
         BeeSwarmPlayer player = new BeeSwarmPlayer(ID);
         player.setPollen(42.5);
-        player.setHoney(7.25);
         player.getBees().add(new BeeSwarmPlayer.BeeEntry("worker", 3, 100L));
 
         document.write(player);
@@ -28,13 +45,64 @@ class BeeSwarmPlayerDocumentTest {
 
         assertEquals(ID, restored.getId());
         assertEquals(42.5, restored.getPollen(), EPSILON);
-        assertEquals(7.25, restored.getHoney(), EPSILON);
         assertEquals(1, restored.getBees().size());
 
         BeeSwarmPlayer.BeeEntry bee = restored.getBees().get(0);
         assertEquals("worker", bee.getType());
         assertEquals(3, bee.getLevel());
         assertEquals(100L, bee.getBond());
+    }
+
+    /**
+     * Honey survives a save, and it now does it as a resource rather than as a field of this
+     * document.
+     *
+     * <p><b>The name of the test it used to be part of is the change.</b> It was
+     * {@code writeThenReadPreservesPollenHoneyAndBees}, and it called {@code player.setHoney(7.25)}
+     * on a player holding no honey resource — which worked while {@code honey} was a field and
+     * cannot work now, because {@code setHoney} writes the {@code honey} {@code GameResource} and
+     * a bare {@code new BeeSwarmPlayer(id)} has none. The shop wave is what made that true: a shop
+     * can only spend a balance the platform can see, so the balance became the resource.
+     *
+     * <p>So the field assertion moved to where it belongs and became a <em>document-level</em>
+     * claim: {@link #thereIsNoHoneyFieldOnThisDocumentAnyMore()} pins the removal, and
+     * {@code dev.matswuuu.simulator.beeswarm.shop.BssShopTest#honeyIsPersistedAsAResourceAndSurvivesASaveRoundTrip}
+     * is the test that round-trips a balance through the real mapper — which is the only way to see
+     * that {@code GameResourceDocument} resolves, that {@code read()} restores the inventory before
+     * its own body runs, and that the balance is not clobbered afterwards.
+     */
+    @Test
+    void aPlayerHoldingABalanceWritesNoHoneyFieldButKeepsTheBalance() {
+        BeeSwarmPlayerDocument document = new BeeSwarmPlayerDocument();
+        BeeSwarmPlayer player = new BeeSwarmPlayer(ID);
+        GameResource balance = gameObjects().create(BeeSwarmPlayer.HONEY_RESOURCE);
+        balance.setValue(new BigNumber(7.25));
+        player.getInventory().setDefaultItemLimit(50);
+        assertSame(balance, player.addResource(balance), "the fixture could not hold a balance");
+        player.setPollen(42.5);
+
+        document.write(player);
+        BeeSwarmPlayer restored = document.read();
+
+        assertEquals(42.5, restored.getPollen(), EPSILON);
+        assertEquals(7.25, restored.getHoney(), EPSILON,
+                "the balance went through the platform's own inventory document, which is what "
+                        + "simulator-core's GameResourceDocument carries");
+    }
+
+    /**
+     * The second store is gone, and this is the assertion that says so. A re-added {@code honey}
+     * field would be a number the platform and the shop cannot see, and the old
+     * {@code getHoney()} would have to choose between the two.
+     */
+    @Test
+    void thereIsNoHoneyFieldOnThisDocumentAnymore() {
+        for (var field : BeeSwarmPlayerDocument.class.getDeclaredFields()) {
+            assertNotEquals("honey", field.getName(),
+                    "BeeSwarmPlayerDocument declares a honey field again. Honey is a GameResource "
+                            + "in the platform's inventory document since the shop landed, and a "
+                            + "second copy here is a number nothing can spend");
+        }
     }
 
     /**
@@ -85,6 +153,9 @@ class BeeSwarmPlayerDocumentTest {
         BeeSwarmPlayer restored = new BeeSwarmPlayerDocument().read();
 
         assertEquals(0.0, restored.getPollen(), EPSILON);
+        // Honey is a resource, and an empty document has none: getHoney() answers 0 rather than
+        // throwing, because a throw here would land in SafeScheduler.guard and cost a tick. See
+        // BeeSwarmPlayer's javadoc.
         assertEquals(0.0, restored.getHoney(), EPSILON);
         assertTrue(restored.getBees().isEmpty());
     }
