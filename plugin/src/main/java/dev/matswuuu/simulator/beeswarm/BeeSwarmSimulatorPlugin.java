@@ -3,8 +3,10 @@ package dev.matswuuu.simulator.beeswarm;
 import dev.matswuuu.simulator.SimulatorPlugin;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
 import dev.matswuuu.simulator.beeswarm.event.PlaceholderEventProperties;
+import dev.matswuuu.simulator.beeswarm.item.BssAmulet;
 import dev.matswuuu.simulator.beeswarm.item.BssArmor;
 import dev.matswuuu.simulator.beeswarm.item.BssTool;
+import dev.matswuuu.simulator.beeswarm.item.persistent.BssAmuletDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssArmorDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument;
 import dev.matswuuu.simulator.beeswarm.stat.StatRegistry;
@@ -41,14 +43,15 @@ public class BeeSwarmSimulatorPlugin extends SimulatorPlugin {
         // GameObjectDocument.REGISTRY - the manual map GameObjectDocument.from() reads - is a
         // *different* registry and is populated in BeeSwarmSimulatorModule.registerBeans(); it
         // covers the write direction, this covers the read direction, and neither implies the
-        // other. The type string must be BssTool.TYPE / BssArmor.TYPE so both agree on what
-        // "tool" and "armor" mean, and there is one NamedType per document class because the
-        // documents are siblings rather than subtypes - see BssArmorDocument.
+        // other. The type string must be BssTool.TYPE / BssArmor.TYPE / BssAmulet.TYPE so both agree
+        // on what "tool", "armor" and "amulet" mean, and there is one NamedType per document class
+        // because the documents are siblings rather than subtypes - see BssArmorDocument.
         var mapperModule = registerModule(new ObjectMapperModule())
                 .configure(builder -> builder.registerSubtypes(
                         new NamedType(PlaceholderEventProperties.class, PlaceholderEventProperties.TYPE),
                         new NamedType(BssItemDocument.class, BssTool.TYPE),
-                        new NamedType(BssArmorDocument.class, BssArmor.TYPE)
+                        new NamedType(BssArmorDocument.class, BssArmor.TYPE),
+                        new NamedType(BssAmuletDocument.class, BssAmulet.TYPE)
                 ));
         var objectMapper = mapperModule.buildMapper();
 

@@ -19,8 +19,8 @@ file is read and throws `NullPointerException: profile must not be blank` otherw
 
 `ConfigurationService.reload()` throws on the first registered prefix whose bound instance violates
 its class's `@NotEmpty` / `@NotBlank` / `@NotNull` / `@Min` constraints, and `BaseConfigModule.init()`
-ends in `reload()`. The platform registers 57 prefixes (27 from `ConfigModule`, 4 from
-`BaseConfigModule`, 21 from `WadaConfigModule`, 2 from `WadaAddonsConfigModule`, and three game
+ends in `reload()`. The platform registers 58 prefixes (27 from `ConfigModule`, 4 from
+`BaseConfigModule`, 21 from `WadaConfigModule`, 2 from `WadaAddonsConfigModule`, and four game
 prefixes of ours); 28 of them need at least one value, and an empty collection fails validation
 just as hard as a missing one. Everything below exists so the server can boot. Each row still needs
 real content before its wave ships.
@@ -39,19 +39,21 @@ them; each breaks `reload()`:
 The remaining 29 platform prefixes need no entries at all: the 23 `wada.*` ones, plus
 `simulator.permission`, `simulator.whitelist`, `simulator.donate.vip`, `simulator.inventory`,
 `simulator.chat` and `simulator.visual.worldDisplay` — every field on those classes is optional or
-has a default. They are not tracked here. 4 + 21 + 29 = 54 platform prefixes, plus the three game
+has a default. They are not tracked here. 4 + 21 + 29 = 54 platform prefixes, plus the four game
 prefixes below.
 
 A stat name used under `simulator.booster`, `simulator.aura`, `simulator.pet`, `simulator.rebirth`,
-`simulator.quest`, `simulator.battlePass`, `simulator.beeswarm.item.shopItem.tool` or
-`simulator.beeswarm.item.shopItem.armor` must exist in `simulator.stat` **with the same `type`**:
-`Stat.canMerge` rejects a different class, so a mismatched bonus is dropped silently, and
-`PercentStatRange.supports()` requires `stat.getClass() == PercentStat.class`, so a mismatched range
-is dropped just as quietly. `ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes` enforces it.
+`simulator.quest`, `simulator.battlePass`, `simulator.beeswarm.item.shopItem.tool`,
+`simulator.beeswarm.item.shopItem.armor` or `simulator.beeswarm.item.shopItem.amulet` must exist in
+`simulator.stat` **with the same `type`**: `Stat.canMerge` rejects a different class, so a mismatched
+bonus is dropped silently, and `PercentStatRange.supports()` requires
+`stat.getClass() == PercentStat.class`, so a mismatched range is dropped just as quietly.
+`ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes` enforces it.
 
 | Prefix | File | Owning wave | Status |
 |---|---|---|---|
 | `simulator.beeswarm.field` | `field.yml` | Wave 1 (Task 9) | **partial — 4 of the monolith's 16 fields, verbatim; the other 12 are deferred with the geometry. See below.** |
+| `simulator.beeswarm.item.shopItem.amulet` | `amulet.yml` | Wave 2 (Task 19) | partial — all 17 of the monolith's amulets and all 123 of its buff **ranges**, verbatim; re-keyed, and it resolves a five-file prefix collision. The ranges are not rolled yet: the roll needs a `Random` and the player's equipped amulet, so it is the stardust wave's. See below. |
 | `simulator.beeswarm.item.shopItem.armor` | `armor.yml` | Wave 2 (Task 18) | real — all 34 of the monolith's armour pieces, values verbatim; re-keyed five ways, and it resolves the four-file prefix collision the tool slice left open. See below. |
 | `simulator.beeswarm.item.shopItem.tool` | `item.yml` | Wave 2 (Task 17) | real — all 20 of the monolith's tools, values verbatim; re-keyed in four ways. See below. |
 | `simulator.stat` | `stat.yml` + `stat-monolith.yml` | Wave 1 (Task 6, Task 13) | real — all 48 of the monolith's `StatName`s, plus the 8 this platform composes. `stat.yml` is hand-written; `stat-monolith.yml` is generated. See below. |
@@ -163,7 +165,7 @@ this one then, and delete this class and its entry.
 
 **Proven:** `ConfigurationService.reload()` succeeds for **all 54 prefixes it can bind**. It is no
 longer throwing on anything — `ConfigResourcesTest.everyRegisteredConfigPrefixValidates` asserts
-that the set of failing prefixes is exactly `{}`, so 53 of the 57 registered prefixes bind and 4
+that the set of failing prefixes is exactly `{}`, so 54 of the 58 registered prefixes bind and 4
 are skipped for environment reasons (`UNRESOLVABLE_ON_TEST_CLASSPATH`: `core.realm`,
 `simulator.database.mongo`, `simulator.donate`, `simulator.leaderboard`, none of which is a config
 defect). Before Task 15 that call was false for `simulator.event`, and since
@@ -172,11 +174,13 @@ config module eagerly, the throw landed **before Mongo, before Wada and before t
 root** — the plugin could not enable. `simulator.beeswarm.field` was added to the binding set by
 Task 9; `FieldConfigTest` additionally feeds the shipped `field.yml` to a real `FieldService`, so
 "it binds" and "the game can use it" are both covered. `simulator.beeswarm.item.shopItem.tool` was
-added by Task 17 and `simulator.beeswarm.item.shopItem.armor` by Task 18, the first two Wave 2
-prefixes, and `BssItemDefinitionTest` and `BssArmorDefinitionTest` go further: they bind the
-shipped `item.yml` and `armor.yml` into a real `GameObjectService` and create all 20 tools and all
-34 armour pieces through the real factories, so "it binds", "the values are the monolith's" and
-"a created item carries usable stats" are all covered.
+added by Task 17, `...armor` by Task 18 and `...amulet` by Task 19 — the three Wave 2 item prefixes
+— and `BssItemDefinitionTest`, `BssArmorDefinitionTest` and `BssAmuletDefinitionTest` go further:
+they bind the shipped `item.yml`, `armor.yml` and `amulet.yml` into a real `GameObjectService` and
+create all 20 tools, all 34 armour pieces and all 17 amulets through the real factories, so "it
+binds", "the values are the monolith's" and "a created item carries usable stats" are all covered.
+The amulet's is the one caveat: an amulet's buffs are *rolled*, so what its definition test creates
+is an amulet with the right name, kind, slot and level and no buffs yet — see its section.
 
 **Not proven:** that the server boots. No boot from this host reaches config binding at all, for two
 reasons that have nothing to do with config — the composition root's three `getPlayer*` methods
@@ -387,6 +391,170 @@ admin command, no starter kit, and no armour-set bonus — the monolith had none
 either. `DEFENSE` is read by nothing yet (`stat-monolith.yml` declares it, this file grants it, and
 no damage path multiplies by it), and neither is `LOOT_LUCK` or `BEE_ABILITY_RATE`.
 
+## `simulator.beeswarm.item.shopItem.amulet` — all 17 amulets, a five-file collision resolved,
+and the one item whose buffs are rolled rather than configured
+
+`amulet.yml` is the third Wave 2 file to ship values, and the fourth game prefix.
+`beeswarm/amulet/` held **five** catalogue files — `ant.yml` (5), `shell.yml` (5), `star.yml` (5),
+`moon.yml` (1) and `king-beetle.yml` (1) — and all 17 shipped, with every name, kind and all **123**
+buff ranges and `min`/`max` pairs the monolith's, checked mechanically against `e08774ee` before the
+file was written.
+
+### The collision was a monolith bug again, five files wide
+
+**All five files declared the same key path.** Every one of them opens `beeswarm.amulet.amulets`,
+not just one:
+
+```
+beeswarm.amulet.amulets
+```
+
+Five files, one path. The merged tree keeps whichever bound last, so **four of the five amulet
+families were unreachable in the monolith** — a star amulet could not be obtained from `star.yml`
+at all. This is the armour slice's bug exactly, at `beeswarm/amulet/amulets` rather than
+`item.shopItem.armor.bag.list`, and the migration tool reported it before the fix was written:
+"`beeswarm.amulet.amulets` holds 17 amulet entries across 5 files, so the file tree understates it".
+Task 19 gives the family one prefix holding all seventeen.
+
+### Why `simulator.beeswarm.item.shopItem.amulet` and not the reserved `simulator.beeswarm.amulet`
+
+The migration tool reserved `simulator.beeswarm.amulet` for this content, and the two disagree on
+one point: the **sixth** file. `beeswarm/amulet/amulet.yml` is a different thing on the same key —
+`upgrade-level-period`, `upgrade-price-multiplier` and the `changeReward` price list — so that
+prefix now names both a 17-entry item catalogue and an upgrade economy. One prefix would mean
+either the economy's keys sitting in a class with no field for them, or this catalogue taking the
+parent of a subsystem that has its own file.
+
+`...item.shopItem.amulet` says what this is (the third `shopItem` family, beside `tool` and
+`armor`), leaves `simulator.beeswarm.amulet` free for the economy it was really reserved for, and
+puts all three catalogues under one tree the config gate already walks. The generated table below
+still marks `beeswarm/amulet/amulet.yml` as **`deferred`** — that one file is the upgrade economy
+and nothing here reads it.
+
+### Six `EquipmentKey` amulet constants became one `EquipmentSlot` constant and a `kind`
+
+The monolith declared `ANT_AMULET SHELL_AMULET MOON_AMULET KING_BEETLE_AMULET VICIOUS_AMULET
+STAR_AMULET` — six slots, so a player could wear six amulets at once and `AmuletMap` keyed the worn
+ones by `EquipmentKey`. **Each of the six carried the inventory slot id `337`, the same id as
+`SPRINKLER`.** A player wears one amulet *and* places one sprinkler, so seven slots sharing one id
+is a defect, not a redundancy: the second one placed displaces the first.
+
+`EquipmentSlot` carries **no id at all**, so the collision cannot exist here — `AMULET` and a
+future `SPRINKLER` are two constants and therefore two entries of the equipment map, whatever the
+client draws them in. What is left of the six constants is the part that is a property of the
+thing rather than of the place it goes, and that is `AmuletKind`: five constants, `ANT SHELL MOON
+KING_BEETLE STAR`. **`VICIOUS_AMULET` is not ported** — no `beeswarm/amulet/vicious.yml` exists and
+none of the seventeen entries names that key, so a constant would be a value nothing can name.
+
+The cost of six becoming one is real and is not hidden: a player wearing an ant amulet and a star
+amulet at the same time is a behaviour the monolith had and this does not. Swapping amulets is
+still an equip (`BssEquipment.equip` replaces the slot), which is what the monolith's
+`ChangeAmuletsPayload` did anyway.
+
+### This is the one definition in the family whose buffs are **ranges**
+
+`ToolDefinition.stats` and `ArmorDefinition.stats` are fixed `List<Stat>`s, and both javadocs argue
+at length that a `StatRangeSet` is the wrong shape for them: a balance constant must not become a
+dice roll. **That argument does not transfer, and the difference is why the amulet is a third type.**
+A tool's `TOOL_SPEED` is 800 on every server, every player, every swing; an amulet's `WHITE_POLLEN`
+is drawn from `-0.1 … 0.3` once, when the amulet is created, and never again.
+
+So the **config** holds ranges (`AmuletBuff.range`, a platform `StatRange`), and the **instance**
+holds the rolled values (`BssAmulet.originalStats`, persisted by `BssAmuletDocument`). That is why
+`AmuletItemFactory.normalize` re-applies everything *except* the stats, why its idempotence has a
+different argument from its siblings', and why an amulet's document is the only one in the family
+that persists stats at all.
+
+### The buff types: **ten `flat`, four `percent`, five unchanged**
+
+The monolith's amulet buff had **no type at all**. `AmuletDefinition.Buff` was `name`, `min`, `max`
+and `probability`; `AmuletService.generate` built the stat through `statService.getStat(name, value)`,
+so the type came from the *player's stat registry* rather than from the buff. "The monolith's type"
+for each of these is therefore whatever its own `stats.yml` said, and 14 of the 19 differ from ours.
+
+| stat names | monolith | here | why |
+|---|---|---|---|
+| `POLLEN`, `WHITE_POLLEN`, `RED_POLLEN`, `BLUE_POLLEN`, `BEE_POLLEN`, `BEE_ATTACK`, `GOO`, `TOOL_POLLEN`, `BOND_TREATS`, `HONEY_PER_POLLEN` | `percentage` | **`flat`** | `stat.yml` calls each of them an amount (`defaultValue` 1.0 or 1.4). Carried over as `percent` they would have bound, validated and granted **nothing** — `Stat.canMerge` compares `getClass()`, and `PercentStatRange.supports()` requires `stat.getClass() == PercentStat.class`. `HONEY_PER_POLLEN` is the one an eyeball misses: it reads like a rate and is an amount. |
+| `DEFENSE`, `GOO_CONVERSION`, `INSTANT_CONVERSION`, `CRITICAL_CHANCE` | `progressive` | **`percent`** | `progressive` **does not bind from YAML at all** — `StatDefinitionMixin` and `StatRangeMixin` hardcode their `@JsonSubTypes` with only `flat` and `percent` — so these four could not have been carried over under any type. `DEFENSE` is the armour slice's documented case; the other three are new. |
+| `CONVERT_RATE`, `CRITICAL_POWER`, `MOVE_SPEED`, `CAPACITY_MULTIPLIER`, `BEE_ABILITY_RATE` | `percentage` | `percent` | already correct |
+
+10 + 4 + 5 = 19, which is every distinct name the seventeen entries roll, across 123 range entries.
+
+**The four `progressive` retypes are a visible balance divergence, and it is documented rather than
+fixed.** The monolith's `ProgressiveStat.sum` is a diminishing-returns curve,
+`value = sum / (1 + 1.3 * sum)`, so two rolled `0.05` `CRITICAL_CHANCE` buffs reach
+`0.1 / (1 + 0.13)` = **0.0885**. This platform has no curve in `getStatValue` — it adds, through
+`Stat.merge` — so the same two buffs are **0.10**. `BssAmuletDefinitionTest` pins both numbers.
+The alternative is a buff that binds and grants nothing, which is strictly worse.
+
+**And the grey-zero cost the armour slice already documents applies here too.** `Stat.getColor`
+and `Stat.getPrefix` both `Math.floor` first and `FlatStat.getDisplayValue` floors again, so every
+range in this file whose upper bound is below 1.0 — most of them — renders a grey `§70` with no
+`+`. It is a stat-screen resolution problem for the text/UI pass, not a balance one.
+
+### `probability` and `buffsAmount` are bound and validated, and not yet consumed
+
+Eleven of the 123 entries carry `probability: 1`, and all eleven say `1`: `CONVERT_RATE` on six
+amulets and `CAPACITY_MULTIPLIER` on the five stars. In the monolith those two are *always* rolled,
+independently of how many ranges the roll takes — that is the whole mechanism by which an ant amulet
+always has a `CONVERT_RATE`. Eleven entries declare `buffsAmount`, and the other six (all five ant
+and the moon amulet) rely on the monolith's default, `ceil(buffs.size() / 2)`;
+`AmuletDefinition.getBuffsAmount()` is that line, verbatim.
+
+`BssAmuletConfig.getDefinitions()` closes the two holes nothing else can see: a buff range with no
+`name` (which would build a stat nobody can read) or no `value` (`StatRange.value` has **no field
+initialiser**, so a range with no `value:` block binds to `null` and `DoubleRange.random()` throws on
+the first drop), and a `buffsAmount` outside `1 … buffs.size()` (the roll takes `subList(0, count)`,
+so an over-large count is an `IndexOutOfBoundsException` at generation time). Note that
+`buffsAmount: 0` is **not** the bad case — it is the monolith's "absent".
+
+### One amulet-only stat name became required
+
+`BOND_TREATS` was declared in `simulator.stat` before this slice — in the generated
+`stat-monolith.yml`, `type: flat`, an amount of treats per bond — but was not in
+`BeeStatNames.allRequired()`. Deleting it from a hand-edited file would have left a green build and
+a server throwing `Stat 'BOND_TREATS' is not registered` from `getStatValue` on whichever player
+first wore a moon amulet. It is now required, and the Python copy in
+`tools/migrate-configs/migrate_configs.py` moved with it.
+
+`TOOL_POLLEN`, the shell amulet's other new buff, is **deliberately not a constant**: `PollenColor`
+has a `TOOL` colour, so `allRequired()` already composed it as `pollen(PollenColor.TOOL)` and
+required it. A constant would be a second source for a name the composition already owns, which is
+how `BEE_POLLEN` came to sit in both lists. The other seventeen names were already required.
+
+### What is *not* here yet
+
+**The roll.** This file describes the ranges an amulet's buffs are rolled *from*; nothing rolls
+them. The monolith's `DefaultAmuletStatHandler` shuffles, takes `buffsAmount`, adds every buff whose
+`probability` passes, then draws each value inside its range and clamps the negatives — and it also
+holds `negativeCount`, which limits how many negatives a replacement amulet may roll when the
+player already wears one of that kind. All of that needs a `Random` and the player's currently
+equipped amulet, so it belongs with the stardust wave.
+`AmuletItemFactory.create` therefore produces an amulet with no buffs yet, which is the monolith's
+`new Amulet()` before `AmuletService.generate` fills it in.
+
+**The upgrade economy.** `upgrade-level-period`, `upgrade-price-multiplier` and `changeReward` are
+in `beeswarm/amulet/amulet.yml` and stay `deferred`.
+
+**`Amulet.STAT_MULTIPLIER` is ported; the upgrade that raises `level` is not.** `BssAmulet.rescale()`
+multiplies every rolled buff by `max(1, 1.01^(level-1))` and is idempotent, and
+`BssAmuletDocument` persists the *unmultiplied* roll plus the level so `setLevel` is reversible —
+which is the monolith's `originalStats` shape. Nothing in production calls `setLevel` yet.
+
+**The stash.** The monolith held up to 50 amulets per player (`AmuletMap.MAX_SIZE`), one per kind
+worn. `BeeSwarmPlayerDocument.equipment` is a `Map<EquipmentSlot, String>` and resolves through
+`SimulatorPlayerInventory.getItem(String name)`, so with **two amulets of the same definition** in
+one inventory the slot resolves to whichever the multimap yields first — silently, with the wrong
+level's buffs if the two differ. This slice ships the half that fixes it (a per-instance `UUID`,
+persisted, addressable through `getItem(UUID)`) and not the map entry that would carry it, because
+changing a persisted `Map<EquipmentSlot, String>` is a data migration and belongs with the stash and
+upgrade wave. `BssAmuletWiringTest.twoAmuletsOfOneDefinitionMakeTheSlotAmbiguousAndThatIsTheKnownLimit`
+pins the current behaviour so nobody discovers it in production.
+
+**Nothing in production calls `equip` for an amulet either**, exactly as for the tool and the armour:
+the monolith's callers were `ChangeAmuletsPayloadListener` on `bss:change-amulets`, a stardust
+listener, and the shops — all later slices. `BOND_TREATS` is read by nothing yet.
+
 ### The twelve `*_POLLEN` buffs are `flat` here, and that is a real translation
 
 This is the one place a number kept its value and its *meaning* was translated, so it is worth
@@ -439,10 +607,10 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | deferred | 2 | 16 |
 | deferred | 3 | 2 |
 | deferred | 4 | 20 |
-| deferred | later | 80 |
+| deferred | later | 75 |
 | dropped | 1 | 8 |
 | migrated | 1 | 1 |
-| migrated | 2 | 5 |
+| migrated | 2 | 10 |
 | partial | 1 | 2 |
 | reconciled | 1 | 2 |
 
@@ -452,11 +620,11 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 |---|---|---|---|---|---|
 | `application.yml` | `spring.application + logging.level + server + management` | `—` | dropped | 1 | Spring Boot's own server.port and actuator endpoints; no analogue on this platform |
 | `beeswarm/amulet/amulet.yml` | `beeswarm.amulet` | `simulator.beeswarm.amulet` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/amulet/ant.yml` | `beeswarm.amulet` | `simulator.beeswarm.amulet` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/amulet/king-beetle.yml` | `beeswarm.amulet` | `simulator.beeswarm.amulet` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/amulet/moon.yml` | `beeswarm.amulet` | `simulator.beeswarm.amulet` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/amulet/shell.yml` | `beeswarm.amulet` | `simulator.beeswarm.amulet` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/amulet/star.yml` | `beeswarm.amulet` | `simulator.beeswarm.amulet` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
+| `beeswarm/amulet/ant.yml` | `beeswarm.amulet` | `simulator.beeswarm.item.shopItem.amulet` | migrated | 2 | all 17 amulets across 5 files that ALL declared beeswarm.amulet.amulets - a monolith key collision, since the last file merged won; key: is a per-entry kind: bound to the AmuletKind enum, buffs are min/max StatRanges rather than values because they are ROLLED per instance, and 14 of the 19 granted stat names are retyped against simulator.stat |
+| `beeswarm/amulet/king-beetle.yml` | `beeswarm.amulet` | `simulator.beeswarm.item.shopItem.amulet` | migrated | 2 | all 17 amulets across 5 files that ALL declared beeswarm.amulet.amulets - a monolith key collision, since the last file merged won; key: is a per-entry kind: bound to the AmuletKind enum, buffs are min/max StatRanges rather than values because they are ROLLED per instance, and 14 of the 19 granted stat names are retyped against simulator.stat |
+| `beeswarm/amulet/moon.yml` | `beeswarm.amulet` | `simulator.beeswarm.item.shopItem.amulet` | migrated | 2 | all 17 amulets across 5 files that ALL declared beeswarm.amulet.amulets - a monolith key collision, since the last file merged won; key: is a per-entry kind: bound to the AmuletKind enum, buffs are min/max StatRanges rather than values because they are ROLLED per instance, and 14 of the 19 granted stat names are retyped against simulator.stat |
+| `beeswarm/amulet/shell.yml` | `beeswarm.amulet` | `simulator.beeswarm.item.shopItem.amulet` | migrated | 2 | all 17 amulets across 5 files that ALL declared beeswarm.amulet.amulets - a monolith key collision, since the last file merged won; key: is a per-entry kind: bound to the AmuletKind enum, buffs are min/max StatRanges rather than values because they are ROLLED per instance, and 14 of the 19 granted stat names are retyped against simulator.stat |
+| `beeswarm/amulet/star.yml` | `beeswarm.amulet` | `simulator.beeswarm.item.shopItem.amulet` | migrated | 2 | all 17 amulets across 5 files that ALL declared beeswarm.amulet.amulets - a monolith key collision, since the last file merged won; key: is a per-entry kind: bound to the AmuletKind enum, buffs are min/max StatRanges rather than values because they are ROLLED per instance, and 14 of the 19 granted stat names are retyped against simulator.stat |
 | `beeswarm/badge.yml` | `badge` | `simulator.beeswarm.badge` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/battle-pass/battle-pass.yml` | `beeswarm.battle-pass` | `simulator.battlePass` | deferred | 2 | — |
 | `beeswarm/bee/ability/beamStorm.yml` | `hive.bee.abilities.beam-storm` | `simulator.beeswarm.ability.beam-storm` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |

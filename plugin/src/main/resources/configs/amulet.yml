@@ -1,0 +1,970 @@
+# All 17 amulets, from the monolith's five files under beeswarm/amulet/ at e08774ee:
+# ant.yml (5), shell.yml (5), star.yml (5), moon.yml (1) and king-beetle.yml (1). Every
+# name, every kind, every buff range and every probability is the monolith's, verbatim;
+# nothing was added, dropped or rounded. Re-keyed, and there are five things to say about
+# it.
+#
+#   THE MONOLITH PUT ALL FIVE FILES ON ONE KEY, AND THAT IS A BUG, NOT A SCHEME.
+#
+#     ant.yml, shell.yml, star.yml, moon.yml and king-beetle.yml each declare
+#         beeswarm.amulet.amulets
+#     Five files, one path - exactly the armour slice's `item.shopItem.armor.bag.list`, and
+#     the migration tool inherited it faithfully because it reads key paths rather than
+#     file names (`tools/migrate-configs` reports it as
+#     "`beeswarm.amulet.amulets` holds 17 amulet entries across 5 files"). Resolved here
+#     by ONE prefix holding all 17, rather than by five prefixes: see "WHY ONE PREFIX".
+#
+#   beeswarm.amulet.amulets    -> simulator.beeswarm.item.shopItem.amulet.amulets
+#     The prefix is the one the migration tool had reserved (simulator.beeswarm.amulet),
+#     moved under ...item.shopItem alongside its two siblings. See "WHY THIS PREFIX".
+#     The `.amulets` leaf is `AmuletDefinition`'s `.amulets`, as `ToolDefinition`'s is
+#     `.tools` and `ArmorDefinition`'s `.armors`.
+#   key: ANT_AMULET             -> kind: ANT
+#     The monolith had SIX EquipmentKey constants for amulets (ANT_, SHELL_, MOON_,
+#     KING_BEETLE_, VICIOUS_ and STAR_AMULET), each carrying the inventory slot id 337 -
+#     the same 337 as SPRINKLER, which is why a player could not wear an amulet and place
+#     a sprinkler at the same time. EquipmentSlot here carries no id at all and has one
+#     AMULET constant, so the collision does not exist; the kind survives as data because
+#     the generation subsystem branches on it. VICIOUS_AMULET is not carried: no amulet
+#     definition ever used it, and a constant nothing can name is a lie the compiler
+#     cannot catch. See AmuletKind.
+#   buffs: [{name,min,max,probability}] -> buffs: [{range: {type,name,value:{min,max}}, probability}]
+#     Re-keyed in THREE ways, and the first is the one that matters:
+#       * `type:` is ADDED, because the monolith's AmuletDefinition.Buff had no type at
+#         all. Its stat object was built at generation time by
+#         `statService.getStat(name, value)`, so the type came from the player's stat
+#         registry rather than from the buff. Ten of the nineteen names here are `flat`
+#         where the monolith's catalogue said `percentage` and four are `percent` where it
+#         said `progressive` - see "THE BUFF TYPES" below. Carried over as the monolith
+#         had them, they would have bound, validated and granted NOTHING, silently.
+#       * min/max became a `StatRange`, the platform's own min/max pair, so the range is
+#         typed at the same place the type is and ConfigResourcesTest can check it. This is
+#         the ONE case in the item family where a range rather than a scalar is correct:
+#         a tool's TOOL_SPEED is 800 on every server, every player, every swing, while an
+#         amulet's buff is ROLLED per instance, so the balance number is a range and the
+#         rolled value is instance state (BssAmulet.originalStats).
+#       * the buff entry is wrapped in `range:` so the per-buff `probability` - which is a
+#         fact about WHEN the buff is rolled, not about the numbers it rolls between - is
+#         a sibling key rather than a key inside the range. Without the wrapper the two
+#         would have to share one object, and StatRange has no field for it.
+#   upgradeItems / stardustAmount   -> dropped
+#     Both are the generation and upgrade economy: stardustAmount is how much stardust a
+#     drop yields and upgradeItems is the ticket/jelly cost of the next level. Neither is
+#     read by the item pipeline - an amulet's stats are rolled once, at creation, and then
+#     belong to the instance - and neither has a subsystem here. They come back with the
+#     stardust wave, which is also the wave that implements AmuletService.generate.
+#
+# WHY THIS PREFIX, AND NOT THE RESERVED simulator.beeswarm.amulet
+#
+# The migration tool reserved `simulator.beeswarm.amulet` for this content, and the two
+# disagree on one point only: the sixth monolith file. `beeswarm/amulet/amulet.yml` is a
+# different thing on the same key - upgrade-level-period, upgrade-price-multiplier and the
+# changeReward price list - so that prefix now names both a 17-entry item catalogue and an
+# upgrade economy. Binding the catalogue there would either put the economy's keys in a
+# class that has no field for them or take the parent of a subsystem that has its own file.
+# `...item.shopItem.amulet` says what this is (the third shopItem family, beside tool and
+# armour), leaves `simulator.beeswarm.amulet` free for the economy it was really reserved
+# for, and puts all three catalogues under the one tree the config gate already walks.
+#
+# WHY ONE PREFIX, RATHER THAN FIVE
+#
+# Five prefixes would move the amulet KIND out of the data and into the file layout, which
+# no Java code can see - and unlike the armour's `slot:`, nothing needs it to. There is one
+# worn amulet slot whatever the kind is (see EquipmentSlot), the kind is a string the
+# generation subsystem branches on, and a five-way split would need five ConfigSuppliers
+# plus an aggregating GameObjectConfig, because GameObjectService.registerConfig takes a
+# single ConfigSupplier. It would also leave 16 of the 17 definitions in a prefix whose
+# only content is one entry, which is what the monolith's collision looked like from the
+# inside.
+#
+# THE BUFF TYPES. THIS IS THE SAME TRAP slices 1 AND 2 FOUND, IN NINE MORE NAMES AND FOUR
+# `progressive` ONES.
+#
+#   Stat.canMerge compares getClass() and returns false for a mismatch, so a
+#   PercentStatRange whose stat simulator.stat declares flat is dropped with no exception
+#   and no log: the buff binds, validates, and does nothing, forever.
+#
+#   TEN ARE `flat` WHERE THE MONOLITH SAID `percentage`:
+#     POLLEN, WHITE_POLLEN, RED_POLLEN, BLUE_POLLEN, BEE_POLLEN, TOOL_POLLEN, BEE_ATTACK,
+#     GOO, BOND_TREATS, HONEY_PER_POLLEN
+#   Five of the eight *_POLLEN names, TOOL_POLLEN and HONEY_PER_POLLEN are flat amounts in
+#   stat.yml, BOND_TREATS is a flat amount of treats in stat-monolith.yml, and GOO is
+#   `flat` for the reason BeeStatNames gives at length: stat.yml calls it an amount while
+#   the monolith called it a percentage, and canMerge compares classes rather than intent.
+#   HONEY_PER_POLLEN is the one an eyeball misses - it reads like a rate - and it is a flat
+#   amount of honey per pollen with defaultValue 1.0, so the moon amulet's -0.02 - 0.08
+#   would have granted nothing at all as a PercentStat.
+#
+#   FOUR ARE `percent` WHERE THE MONOLITH SAID `progressive`:
+#     DEFENSE, GOO_CONVERSION, INSTANT_CONVERSION, CRITICAL_CHANCE
+#   `progressive` DOES NOT BIND FROM YAML AT ALL - StatDefinitionMixin hardcodes its
+#   @JsonSubTypes - so these four could not have been carried over under any type. They
+#   became the `percent` that simulator.stat declares. This is a VISIBLE divergence from
+#   the monolith, not a cosmetic one: ProgressiveStat sums with a diminishing-returns
+#   curve, value = sum / (1 + 1.3 * sum), while this platform has no curve in
+#   getStatValue - it adds. Two rolled 0.05 CRITICAL_CHANCE buffs are 0.0962 on the
+#   monolith and 0.10 here. The armour slice documented the same divergence for DEFENSE;
+#   this is the other three. Armor.yml has the long form for its own names.
+#
+#   FIVE NEEDED NO CHANGE: CONVERT_RATE, CRITICAL_POWER, MOVE_SPEED, CAPACITY_MULTIPLIER and
+#   BEE_ABILITY_RATE are `percentage` in the monolith and `percent` here. Ten + four + five =
+#   nineteen, which is every distinct name the seventeen entries roll.
+#
+#   ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes walks this prefix because
+#   it is in STAT_REFERENCING_PREFIXES, and it finds the ranges because
+#   collectStatReferences descends through dev.matswuuu.simulator beans until it reaches a
+#   Stat or a StatRange leaf. AmuletBuff is in that package on purpose: a hand-rolled buff
+#   class holding two doubles would have left the guard looking at nothing and this file
+#   would have been the one stat-granting file nothing checked.
+#
+# WHAT THIS FILE DOES NOT YET DO
+#
+# It describes the ranges an amulet's buffs are ROLLED FROM; it does not roll them. The
+# roll is the monolith's `DefaultAmuletStatHandler` - shuffle, take `buffsAmount` (or
+# ceil(buffs/2) when the key is absent, which is what the nine ant/moon entries rely on),
+# add every buff whose probability passes, then draw each value inside its range and clamp
+# the negatives - and it needs a Random and the player's currently equipped amulet of the
+# same kind, so it belongs with the stardust wave rather than with the item pipeline. What
+# this slice ships is where a rolled amulet's numbers are STORED: BssAmulet.originalStats,
+# persisted by BssAmuletDocument, scaled by the amulet's level and read by the one
+# StatProvider BeeSwarmPlayer already registers. AmuletItemFactory.create therefore
+# produces an amulet with no buffs yet, which is the monolith's `new Amulet()` before
+# AmuletService.generate fills it in - not a defect, but the seam the next wave writes.
+#
+# The upgrade economy (upgrade-level-period, upgrade-price-multiplier, changeReward) is in
+# beeswarm/amulet/amulet.yml and stays deferred; this is a different key on a different
+# concern, and the README's generated table still says so for that one file.
+
+simulator:
+  beeswarm:
+    item:
+      shopItem:
+        amulet:
+          amulets:
+            - name: bronze-ant-amulet
+              kind: ANT
+              buffs:
+                - range:
+                    type: percent
+                    name: CONVERT_RATE
+                    value:
+                      min: -0.15
+                      max: 0.33
+                  probability: 1
+                - range:
+                    type: flat
+                    name: RED_POLLEN
+                    value:
+                      min: -0.01
+                      max: 0.05
+                - range:
+                    type: flat
+                    name: BLUE_POLLEN
+                    value:
+                      min: -0.01
+                      max: 0.05
+                - range:
+                    type: flat
+                    name: WHITE_POLLEN
+                    value:
+                      min: -0.01
+                      max: 0.02
+
+            - name: silver-ant-amulet
+              kind: ANT
+              buffs:
+                - range:
+                    type: percent
+                    name: CONVERT_RATE
+                    value:
+                      min: -0.41
+                      max: 0.59
+                  probability: 1
+                - range:
+                    type: flat
+                    name: RED_POLLEN
+                    value:
+                      min: -0.01
+                      max: 0.05
+                - range:
+                    type: flat
+                    name: BLUE_POLLEN
+                    value:
+                      min: -0.01
+                      max: 0.05
+                - range:
+                    type: flat
+                    name: WHITE_POLLEN
+                    value:
+                      min: -0.01
+                      max: 0.05
+                - range:
+                    type: percent
+                    name: CRITICAL_CHANCE
+                    value:
+                      min: -0.01
+                      max: 0.01
+                - range:
+                    type: percent
+                    name: CRITICAL_POWER
+                    value:
+                      min: -0.03
+                      max: 0.09
+                - range:
+                    type: percent
+                    name: MOVE_SPEED
+                    value:
+                      min: -0.01
+                      max: 0.04
+
+            - name: gold-ant-amulet
+              kind: ANT
+              buffs:
+                - range:
+                    type: percent
+                    name: CONVERT_RATE
+                    value:
+                      min: -0.61
+                      max: 0.77
+                  probability: 1
+                - range:
+                    type: flat
+                    name: RED_POLLEN
+                    value:
+                      min: -0.05
+                      max: 0.15
+                - range:
+                    type: flat
+                    name: BLUE_POLLEN
+                    value:
+                      min: -0.05
+                      max: 0.15
+                - range:
+                    type: flat
+                    name: WHITE_POLLEN
+                    value:
+                      min: -0.05
+                      max: 0.15
+                - range:
+                    type: percent
+                    name: CRITICAL_CHANCE
+                    value:
+                      min: -0.01
+                      max: 0.02
+                - range:
+                    type: percent
+                    name: CRITICAL_POWER
+                    value:
+                      min: -0.07
+                      max: 0.21
+                - range:
+                    type: percent
+                    name: MOVE_SPEED
+                    value:
+                      min: -0.02
+                      max: 0.05
+
+            - name: diamond-ant-amulet
+              kind: ANT
+              buffs:
+                - range:
+                    type: percent
+                    name: CONVERT_RATE
+                    value:
+                      min: -0.4
+                      max: 1
+                  probability: 1
+                - range:
+                    type: flat
+                    name: RED_POLLEN
+                    value:
+                      min: -0.1
+                      max: 0.25
+                - range:
+                    type: flat
+                    name: BLUE_POLLEN
+                    value:
+                      min: -0.1
+                      max: 0.25
+                - range:
+                    type: flat
+                    name: WHITE_POLLEN
+                    value:
+                      min: -0.1
+                      max: 0.25
+                - range:
+                    type: percent
+                    name: CRITICAL_CHANCE
+                    value:
+                      min: -0.01
+                      max: 0.03
+                - range:
+                    type: percent
+                    name: CRITICAL_POWER
+                    value:
+                      min: -0.15
+                      max: 0.5
+                - range:
+                    type: percent
+                    name: MOVE_SPEED
+                    value:
+                      min: -0.03
+                      max: 0.07
+                - range:
+                    type: flat
+                    name: BEE_ATTACK
+                    value:
+                      min: -0.05
+                      max: 0.25
+
+            - name: emerald-ant-amulet
+              kind: ANT
+              buffs:
+                - range:
+                    type: percent
+                    name: CONVERT_RATE
+                    value:
+                      min: -0.2
+                      max: 1.1
+                  probability: 1
+                - range:
+                    type: flat
+                    name: RED_POLLEN
+                    value:
+                      min: -0.1
+                      max: 0.3
+                - range:
+                    type: flat
+                    name: BLUE_POLLEN
+                    value:
+                      min: -0.1
+                      max: 0.3
+                - range:
+                    type: flat
+                    name: WHITE_POLLEN
+                    value:
+                      min: -0.1
+                      max: 0.3
+                - range:
+                    type: percent
+                    name: CRITICAL_CHANCE
+                    value:
+                      min: -0.01
+                      max: 0.03
+                - range:
+                    type: percent
+                    name: CRITICAL_POWER
+                    value:
+                      min: -0.15
+                      max: 0.5
+                - range:
+                    type: percent
+                    name: MOVE_SPEED
+                    value:
+                      min: -0.05
+                      max: 0.1
+                - range:
+                    type: flat
+                    name: BEE_ATTACK
+                    value:
+                      min: -0.2
+                      max: 0.35
+                - range:
+                    type: flat
+                    name: POLLEN
+                    value:
+                      min: -0.01
+                      max: 0.05
+
+            - name: bronze-shell-amulet
+              kind: SHELL
+              buffsAmount: 2
+              buffs:
+                - range:
+                    type: flat
+                    name: GOO
+                    value:
+                      min: -0.01
+                      max: 0.02
+                - range:
+                    type: flat
+                    name: POLLEN
+                    value:
+                      min: -0.01
+                      max: 0.01
+                - range:
+                    type: flat
+                    name: WHITE_POLLEN
+                    value:
+                      min: -0.08
+                      max: 0.14
+                - range:
+                    type: percent
+                    name: GOO_CONVERSION
+                    value:
+                      min: -0.02
+                      max: 0.03
+                - range:
+                    type: percent
+                    name: DEFENSE
+                    value:
+                      min: -0.02
+                      max: 0.03
+                - range:
+                    type: percent
+                    name: CONVERT_RATE
+                    value:
+                      min: -0.05
+                      max: 0.1
+                - range:
+                    type: flat
+                    name: TOOL_POLLEN
+                    value:
+                      min: -0.01
+                      max: 0.01
+
+            - name: silver-shell-amulet
+              kind: SHELL
+              buffsAmount: 2
+              buffs:
+                - range:
+                    type: flat
+                    name: GOO
+                    value:
+                      min: -0.01
+                      max: 0.03
+                - range:
+                    type: flat
+                    name: POLLEN
+                    value:
+                      min: -0.01
+                      max: 0.02
+                - range:
+                    type: flat
+                    name: WHITE_POLLEN
+                    value:
+                      min: -0.15
+                      max: 0.2
+                - range:
+                    type: percent
+                    name: GOO_CONVERSION
+                    value:
+                      min: -0.03
+                      max: 0.04
+                - range:
+                    type: percent
+                    name: DEFENSE
+                    value:
+                      min: -0.03
+                      max: 0.04
+                - range:
+                    type: percent
+                    name: CONVERT_RATE
+                    value:
+                      min: -0.1
+                      max: 0.15
+                - range:
+                    type: flat
+                    name: TOOL_POLLEN
+                    value:
+                      min: -0.03
+                      max: 0.06
+
+            - name: gold-shell-amulet
+              kind: SHELL
+              buffsAmount: 3
+              buffs:
+                - range:
+                    type: flat
+                    name: GOO
+                    value:
+                      min: -0.05
+                      max: 0.08
+                - range:
+                    type: flat
+                    name: POLLEN
+                    value:
+                      min: -0.02
+                      max: 0.03
+                - range:
+                    type: flat
+                    name: WHITE_POLLEN
+                    value:
+                      min: -0.21
+                      max: 0.25
+                - range:
+                    type: percent
+                    name: GOO_CONVERSION
+                    value:
+                      min: -0.04
+                      max: 0.06
+                - range:
+                    type: percent
+                    name: DEFENSE
+                    value:
+                      min: -0.04
+                      max: 0.05
+                - range:
+                    type: percent
+                    name: CONVERT_RATE
+                    value:
+                      min: -0.15
+                      max: 0.25
+                - range:
+                    type: flat
+                    name: TOOL_POLLEN
+                    value:
+                      min: -0.06
+                      max: 0.1
+
+            - name: diamond-shell-amulet
+              kind: SHELL
+              buffsAmount: 3
+              buffs:
+                - range:
+                    type: flat
+                    name: GOO
+                    value:
+                      min: -0.08
+                      max: 0.1
+                - range:
+                    type: flat
+                    name: POLLEN
+                    value:
+                      min: -0.03
+                      max: 0.04
+                - range:
+                    type: flat
+                    name: WHITE_POLLEN
+                    value:
+                      min: -0.26
+                      max: 0.3
+                - range:
+                    type: percent
+                    name: GOO_CONVERSION
+                    value:
+                      min: -0.06
+                      max: 0.08
+                - range:
+                    type: percent
+                    name: DEFENSE
+                    value:
+                      min: -0.05
+                      max: 0.05
+                - range:
+                    type: percent
+                    name: CONVERT_RATE
+                    value:
+                      min: -0.3
+                      max: 0.4
+                - range:
+                    type: flat
+                    name: TOOL_POLLEN
+                    value:
+                      min: -0.1
+                      max: 0.15
+
+            - name: emerald-shell-amulet
+              kind: SHELL
+              buffsAmount: 4
+              buffs:
+                - range:
+                    type: flat
+                    name: GOO
+                    value:
+                      min: -0.11
+                      max: 0.15
+                - range:
+                    type: flat
+                    name: POLLEN
+                    value:
+                      min: -0.04
+                      max: 0.05
+                - range:
+                    type: flat
+                    name: WHITE_POLLEN
+                    value:
+                      min: -0.32
+                      max: 0.4
+                - range:
+                    type: percent
+                    name: GOO_CONVERSION
+                    value:
+                      min: -0.08
+                      max: 0.1
+                - range:
+                    type: percent
+                    name: DEFENSE
+                    value:
+                      min: -0.05
+                      max: 0.05
+                - range:
+                    type: percent
+                    name: CONVERT_RATE
+                    value:
+                      min: -0.4
+                      max: 0.5
+                - range:
+                    type: flat
+                    name: TOOL_POLLEN
+                    value:
+                      min: -0.16
+                      max: 0.2
+
+            - name: bronze-star-amulet
+              kind: STAR
+              buffsAmount: 2
+              buffs:
+                - range:
+                    type: percent
+                    name: CAPACITY_MULTIPLIER
+                    value:
+                      min: 0.25
+                      max: 0.25
+                  probability: 1
+                - range:
+                    type: flat
+                    name: POLLEN
+                    value:
+                      min: -0.05
+                      max: 0.15
+                - range:
+                    type: flat
+                    name: WHITE_POLLEN
+                    value:
+                      min: -0.1
+                      max: 0.5
+                - range:
+                    type: flat
+                    name: RED_POLLEN
+                    value:
+                      min: -0.1
+                      max: 0.5
+                - range:
+                    type: flat
+                    name: BLUE_POLLEN
+                    value:
+                      min: -0.1
+                      max: 0.5
+                - range:
+                    type: flat
+                    name: BEE_POLLEN
+                    value:
+                      min: -0.1
+                      max: 0.5
+                - range:
+                    type: percent
+                    name: INSTANT_CONVERSION
+                    value:
+                      min: -0.01
+                      max: 0.01
+                - range:
+                    type: percent
+                    name: BEE_ABILITY_RATE
+                    value:
+                      min: -0.02
+                      max: 0.05
+                - range:
+                    type: percent
+                    name: CRITICAL_CHANCE
+                    value:
+                      min: -0.03
+                      max: 0.05
+
+            - name: silver-star-amulet
+              kind: STAR
+              buffsAmount: 3
+              buffs:
+                - range:
+                    type: percent
+                    name: CAPACITY_MULTIPLIER
+                    value:
+                      min: 0.5
+                      max: 0.5
+                  probability: 1
+                - range:
+                    type: flat
+                    name: POLLEN
+                    value:
+                      min: -0.05
+                      max: 0.2
+                - range:
+                    type: flat
+                    name: WHITE_POLLEN
+                    value:
+                      min: -0.2
+                      max: 0.6
+                - range:
+                    type: flat
+                    name: RED_POLLEN
+                    value:
+                      min: -0.2
+                      max: 0.6
+                - range:
+                    type: flat
+                    name: BLUE_POLLEN
+                    value:
+                      min: -0.2
+                      max: 0.6
+                - range:
+                    type: flat
+                    name: BEE_POLLEN
+                    value:
+                      min: -0.2
+                      max: 0.6
+                - range:
+                    type: percent
+                    name: INSTANT_CONVERSION
+                    value:
+                      min: -0.02
+                      max: 0.02
+                - range:
+                    type: percent
+                    name: BEE_ABILITY_RATE
+                    value:
+                      min: -0.04
+                      max: 0.08
+                - range:
+                    type: percent
+                    name: CRITICAL_CHANCE
+                    value:
+                      min: -0.04
+                      max: 0.08
+
+            - name: gold-star-amulet
+              kind: STAR
+              buffsAmount: 4
+              buffs:
+                - range:
+                    type: percent
+                    name: CAPACITY_MULTIPLIER
+                    value:
+                      min: 0.75
+                      max: 0.75
+                  probability: 1
+                - range:
+                    type: flat
+                    name: POLLEN
+                    value:
+                      min: -0.1
+                      max: 0.25
+                - range:
+                    type: flat
+                    name: WHITE_POLLEN
+                    value:
+                      min: -0.3
+                      max: 0.7
+                - range:
+                    type: flat
+                    name: RED_POLLEN
+                    value:
+                      min: -0.3
+                      max: 0.7
+                - range:
+                    type: flat
+                    name: BLUE_POLLEN
+                    value:
+                      min: -0.3
+                      max: 0.7
+                - range:
+                    type: flat
+                    name: BEE_POLLEN
+                    value:
+                      min: -0.3
+                      max: 0.7
+                - range:
+                    type: percent
+                    name: INSTANT_CONVERSION
+                    value:
+                      min: -0.02
+                      max: 0.02
+                - range:
+                    type: percent
+                    name: BEE_ABILITY_RATE
+                    value:
+                      min: -0.06
+                      max: 0.12
+                - range:
+                    type: percent
+                    name: CRITICAL_CHANCE
+                    value:
+                      min: -0.06
+                      max: 0.12
+
+            - name: diamond-star-amulet
+              kind: STAR
+              buffsAmount: 5
+              buffs:
+                - range:
+                    type: percent
+                    name: CAPACITY_MULTIPLIER
+                    value:
+                      min: 1
+                      max: 1
+                  probability: 1
+                - range:
+                    type: flat
+                    name: POLLEN
+                    value:
+                      min: -0.15
+                      max: 0.3
+                - range:
+                    type: flat
+                    name: WHITE_POLLEN
+                    value:
+                      min: -0.5
+                      max: 0.8
+                - range:
+                    type: flat
+                    name: RED_POLLEN
+                    value:
+                      min: -0.5
+                      max: 0.8
+                - range:
+                    type: flat
+                    name: BLUE_POLLEN
+                    value:
+                      min: -0.5
+                      max: 0.8
+                - range:
+                    type: flat
+                    name: BEE_POLLEN
+                    value:
+                      min: -0.5
+                      max: 0.8
+                - range:
+                    type: percent
+                    name: INSTANT_CONVERSION
+                    value:
+                      min: -0.04
+                      max: 0.04
+                - range:
+                    type: percent
+                    name: BEE_ABILITY_RATE
+                    value:
+                      min: -0.08
+                      max: 0.15
+                - range:
+                    type: percent
+                    name: CRITICAL_CHANCE
+                    value:
+                      min: -0.08
+                      max: 0.15
+
+            - name: emerald-star-amulet
+              kind: STAR
+              buffsAmount: 6
+              buffs:
+                - range:
+                    type: percent
+                    name: CAPACITY_MULTIPLIER
+                    value:
+                      min: 1.25
+                      max: 1.75
+                  probability: 1
+                - range:
+                    type: flat
+                    name: POLLEN
+                    value:
+                      min: -0.2
+                      max: 0.4
+                - range:
+                    type: flat
+                    name: WHITE_POLLEN
+                    value:
+                      min: -0.6
+                      max: 0.9
+                - range:
+                    type: flat
+                    name: RED_POLLEN
+                    value:
+                      min: -0.6
+                      max: 0.9
+                - range:
+                    type: flat
+                    name: BLUE_POLLEN
+                    value:
+                      min: -0.6
+                      max: 0.9
+                - range:
+                    type: flat
+                    name: BEE_POLLEN
+                    value:
+                      min: -0.6
+                      max: 0.9
+                - range:
+                    type: percent
+                    name: INSTANT_CONVERSION
+                    value:
+                      min: -0.05
+                      max: 0.05
+                - range:
+                    type: percent
+                    name: BEE_ABILITY_RATE
+                    value:
+                      min: -0.1
+                      max: 0.18
+                - range:
+                    type: percent
+                    name: CRITICAL_CHANCE
+                    value:
+                      min: -0.1
+                      max: 0.18
+
+            - name: moon-amulet
+              kind: MOON
+              buffs:
+                - range:
+                    type: percent
+                    name: CONVERT_RATE
+                    value:
+                      min: -0.1
+                      max: 0.2
+                  probability: 1
+                - range:
+                    type: flat
+                    name: WHITE_POLLEN
+                    value:
+                      min: -0.2
+                      max: 0.5
+                - range:
+                    type: flat
+                    name: BOND_TREATS
+                    value:
+                      min: -0.03
+                      max: 0.1
+                - range:
+                    type: flat
+                    name: HONEY_PER_POLLEN
+                    value:
+                      min: -0.02
+                      max: 0.08
+                - range:
+                    type: percent
+                    name: INSTANT_CONVERSION
+                    value:
+                      min: -0.01
+                      max: 0.05
+
+            - name: king-beetle-amulet
+              kind: KING_BEETLE
+              buffsAmount: 2
+              buffs:
+                - range:
+                    type: flat
+                    name: WHITE_POLLEN
+                    value:
+                      min: -0.1
+                      max: 0.3
+                - range:
+                    type: flat
+                    name: RED_POLLEN
+                    value:
+                      min: -0.1
+                      max: 0.3
+                - range:
+                    type: flat
+                    name: BLUE_POLLEN
+                    value:
+                      min: -0.1
+                      max: 0.3

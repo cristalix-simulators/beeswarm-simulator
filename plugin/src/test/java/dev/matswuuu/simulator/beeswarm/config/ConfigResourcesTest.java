@@ -29,6 +29,8 @@ import dev.matswuuu.simulator.stat.config.PercentStatDefinition;
 import dev.matswuuu.simulator.stat.config.StatConfig;
 import dev.matswuuu.simulator.stat.config.StatDefinition;
 import dev.matswuuu.simulator.stat.config.StatDefinitionMixin;
+import dev.matswuuu.simulator.stat.persistent.FlatStatDocument;
+import dev.matswuuu.simulator.stat.persistent.PercentStatDocument;
 import dev.matswuuu.simulator.stat.range.FlatStatRange;
 import dev.matswuuu.simulator.stat.range.PercentStatRange;
 import dev.matswuuu.simulator.stat.range.StatRange;
@@ -214,7 +216,22 @@ public class ConfigResourcesTest {
             // Listing the prefix is the only thing that covers it: armor.yml is a game prefix, the
             // test walks no file it was not told about, and the failure is invisible to both the
             // compiler and a green suite.
-            "simulator.beeswarm.item.shopItem.armor"
+            "simulator.beeswarm.item.shopItem.armor",
+            // Task 19, the amulet. The same trap in TEN more stat names and, unlike the two
+            // siblings, FOUR `progressive` ones - CRITICAL_CHANCE, GOO_CONVERSION, DEFENSE and
+            // INSTANT_CONVERSION, none of which binds from YAML under any type. The amulet's buff is
+            // a StatRange rather than a Stat (its values are rolled per instance), and
+            // collectStatReferences stops at a StatRange leaf exactly as it stops at a Stat, so the
+            // guard sees all 123 of them.
+            //
+            // The other thing this prefix needed was for the collector to be able to REACH them: the
+            // buff entry is `dev.matswuuu.simulator.beeswarm.item.AmuletBuff`, and
+            // collectStatReferences only descends through beans whose class name starts with
+            // `dev.matswuuu.simulator.`. A hand-rolled entry holding two doubles would have bound,
+            // validated, granted nothing - and left this guard looking at zero references for
+            // amulet.yml while still passing. The per-prefix assertion below is what makes that a
+            // failure rather than a silence.
+            "simulator.beeswarm.item.shopItem.amulet"
     );
 
     /**
@@ -236,10 +253,20 @@ public class ConfigResourcesTest {
         assertFalse(declared.isEmpty(), "simulator.stat bound to an empty stat set");
 
         List<String> mismatches = new ArrayList<>();
-        int references = 0;
+        // Per-prefix, not just in total. `references > 0` answers "is the guard looking anywhere at
+        // all", which a prefix that contributes nothing does not disturb: one prefix out of
+        // STAT_REFERENCING_PREFIXES can silently become invisible to this walk - a buff type that is
+        // not a Stat and not a StatRange, a field the collector's `startsWith("dev.matswuuu.")`
+        // descent refuses to open - and the guard would keep passing over it. That is the vacuity
+        // class this project has now been bitten by repeatedly, so a listed prefix that yields
+        // nothing is a failure naming the prefix rather than a quiet hole. Task 19 added the check
+        // after mutating AmuletBuff's range away from StatRange and watching the guard pass over
+        // all 123 amulet ranges.
+        Map<String, Integer> referencesPerPrefix = new LinkedHashMap<>();
         for (String prefix : STAT_REFERENCING_PREFIXES) {
             Object config = bound.instances().get(prefix);
             assertNotNull(config, prefix + " did not bind, so its stat references cannot be checked");
+            int references = 0;
             for (StatReference reference : collectStatReferences(config, prefix)) {
                 references++;
                 String actual = declared.get(reference.statName());
@@ -251,9 +278,22 @@ public class ConfigResourcesTest {
                                     + reference.statType() + "'"));
                 }
             }
+            referencesPerPrefix.put(prefix, references);
         }
 
-        assertTrue(references > 0, "No stat references found - the guard is not looking anywhere");
+        List<String> blind = referencesPerPrefix.entrySet().stream()
+                .filter(entry -> entry.getValue() == 0)
+                .map(entry -> entry.getKey() + " (0 references)")
+                .toList();
+        assertTrue(blind.isEmpty(),
+                "A prefix in STAT_REFERENCING_PREFIXES that this walk finds no stat reference in. It "
+                        + "is listed, so the guard claims to cover it, and it would cover nothing:\n"
+                        + String.join("\n", blind) + "\nEither it no longer grants a stat - remove it "
+                        + "from the list - or its stat is not reachable as a dev.matswuuu.simulator "
+                        + "Stat or StatRange leaf, which is how Task 19's AmuletBuff.range had to be "
+                        + "shaped.");
+        assertTrue(referencesPerPrefix.values().stream().mapToInt(Integer::intValue).sum() > 0,
+                "No stat references found at all - the guard is not looking anywhere");
         assertTrue(mismatches.isEmpty(),
                 "Stat references that do not match simulator.stat. A wrong type is dropped silently\n"
                         + "at runtime (Stat.canMerge rejects a different class; a mismatched\n"
@@ -492,15 +532,25 @@ public class ConfigResourcesTest {
      * (the polymorphic mixins, the ItemStack/Color/Vector/BigNumber deserializers) is identical, so
      * a config that binds here binds on the server.
      *
-     * <p>The two additions are the {@link NamedType}s the plugin registers on its own mapper from
-     * {@code BeeSwarmSimulatorPlugin.init()}: {@link PlaceholderEventProperties}, which
-     * {@code EventProperties}' empty {@code @JsonSubTypes} makes the platform's job, and the two
-     * item documents — {@link dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument} and
-     * {@link dev.matswuuu.simulator.beeswarm.item.persistent.BssArmorDocument} — which
+     * <p>The additions are the {@link NamedType}s this project needs beyond the platform's own: the
+     * three item documents —
+     * {@link dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument},
+     * {@link dev.matswuuu.simulator.beeswarm.item.persistent.BssArmorDocument} and
+     * {@link dev.matswuuu.simulator.beeswarm.item.persistent.BssAmuletDocument} — which
      * {@code GameObjectDocument}'s own {@code @JsonTypeInfo(property = "type")} needs in order to
-     * read a stored tool or mask back. A game-specific subtype has to be mirrored here too: the
-     * mirror is the only mapper this test binds through, so leaving one out would have
-     * {@code KNOWN_GAP} keep a prefix for a reason that has nothing to do with the shipped YAML.
+     * read a stored tool, mask or amulet back;
+     * {@link PlaceholderEventProperties}, which {@code EventProperties}' empty
+     * {@code @JsonSubTypes} makes the platform's job; and the platform's own
+     * {@code FlatStatDocument}/{@code PercentStatDocument} pair, which the amulet document's
+     * {@code originalStats} list needs for the same reason — a {@code StatDocument} carries its own
+     * {@code @JsonTypeInfo} and its own {@code REGISTRY}, so a stored amulet's rolled buffs cannot
+     * be read back without the ids {@code "flat"} and {@code "percent"} resolving here too. That last
+     * pair is not a game addition at all; the mirror had simply never needed it, because nothing in
+     * {@code simulator.beeswarm.*} held a {@code StatDocument} until Task 19.
+     *
+     * <p>A game-specific subtype has to be mirrored here: the mirror is the only mapper this test
+     * binds through, so leaving one out would have {@code KNOWN_GAP} keep a prefix for a reason that
+     * has nothing to do with the shipped YAML.
      *
      * <p>Public because {@code BssItemDefinitionTest}, {@code BssArmorDefinitionTest} and
      * {@code BssItemWiringTest} bind the real {@code item.yml} and {@code armor.yml} and
@@ -548,6 +598,17 @@ public class ConfigResourcesTest {
                 .registerSubtypes(new NamedType(
                         dev.matswuuu.simulator.beeswarm.item.persistent.BssArmorDocument.class,
                         dev.matswuuu.simulator.beeswarm.item.BssArmor.TYPE))
+                .registerSubtypes(new NamedType(
+                        dev.matswuuu.simulator.beeswarm.item.persistent.BssAmuletDocument.class,
+                        dev.matswuuu.simulator.beeswarm.item.BssAmulet.TYPE))
+                // The platform's own stat-document ids, mirrored because
+                // BssAmuletDocument.originalStats is a List<StatDocument<?>> and StatDocument has its
+                // own @JsonTypeInfo. The plugin's mapper gets these from simulator-core's
+                // ObjectMapperModule; the mirror builds its own and would otherwise throw
+                // InvalidTypeIdException: "Could not resolve type id 'flat' as a subtype of
+                // StatDocument" on every amulet round trip.
+                .registerSubtypes(new NamedType(FlatStatDocument.class, FlatStat.TYPE))
+                .registerSubtypes(new NamedType(PercentStatDocument.class, PercentStat.TYPE))
                 .build();
     }
 

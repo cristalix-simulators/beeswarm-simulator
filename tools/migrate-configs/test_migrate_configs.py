@@ -242,15 +242,15 @@ class ClassificationTest(unittest.TestCase):
         for record in records():
             statuses[record.status] = statuses.get(record.status, 0) + 1
         self.assertEqual(sum(statuses.values()), 136)
-        # 6 migrated + 2 partial + 2 reconciled + 8 dropped = 18 files decided now. The wave-2 rows
-        # are Task 17's tool.yml (1) and Task 18's four armour files (4), and they moved together
-        # with their prefixes -- which is why deferred fell by four, not five: stats.yml was
-        # already migrated before either.
-        self.assertEqual(statuses["migrated"], 6)
+        # 11 migrated + 2 partial + 2 reconciled + 8 dropped = 23 files decided now. The wave-2
+        # rows are Task 17's tool.yml (1), Task 18's four armour files (4) and Task 19's five
+        # amulet files (5), and each group moved together with its prefix. deferred therefore fell
+        # by ten across the three, not eleven: stats.yml was already migrated before any of them.
+        self.assertEqual(statuses["migrated"], 11)
         self.assertEqual(statuses["partial"], 2)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 8)
-        self.assertEqual(statuses["deferred"], 118)
+        self.assertEqual(statuses["deferred"], 113)
 
     def test_the_four_armour_files_share_one_prefix_and_it_is_not_bag(self):
         # The collision, pinned. All four of the monolith's armour files declared the SAME key path
@@ -441,13 +441,23 @@ class StatMigrationTest(unittest.TestCase):
         # A re-derivation of BeeStatNames.allRequired(). The JVM enforces the real one
         # (ConfigResourcesTest.everyRequiredStatNameIsDeclaredInSimulatorStat); this is the
         # copy that lets --check report a missing name without starting a JVM.
-        # 22 constants + 24 composed = 46, less the one collision (BEE_POLLEN is both a constant
-        # and pollen(PollenColor.BEE)) = 45. Task 17 added the three tool stats and Task 18 the
-        # three armour-only ones, so this was 39 before either and the two sides have to move
-        # together.
+        # 23 constants + 24 composed = 47, less the one collision (BEE_POLLEN is both a constant
+        # and pollen(PollenColor.BEE)) = 46. Task 17 added the three tool stats, Task 18 the three
+        # armour-only ones and Task 19 the one amulet-only one, so this was 39 before any of the
+        # three and the two sides have to move together.
         names = m.required_stat_names()
-        self.assertEqual(len(names), 45)
-        self.assertEqual(len(set(names)), 45, "BEE_POLLEN is both a constant and a composed name")
+        self.assertEqual(len(names), 46)
+        self.assertEqual(len(set(names)), 46, "BEE_POLLEN is both a constant and a composed name")
+        # Task 19's one, named rather than only counted, so losing it is a named failure. It is the
+        # ONLY genuinely amulet-only name: the shell amulet's other new buff, TOOL_POLLEN, was
+        # already required as pollen(PollenColor.TOOL), because PollenColor has a TOOL colour -
+        # which is why it is asserted below through the composed set rather than added as a
+        # constant that would collide with it.
+        self.assertIn("BOND_TREATS", names)
+        self.assertIn("TOOL_POLLEN", m.composed_names())
+        self.assertNotIn("TOOL_POLLEN", m.BEE_STAT_CONSTANTS,
+                         "a constant here would be a second source for a name allRequired() "
+                         "already composes, which is how BEE_POLLEN ended up in both")
         for name in names:
             with self.subTest(name=name):
                 self.assertIn(name, self.merged)

@@ -5,6 +5,7 @@ import dev.matswuuu.config.ConfigurationService;
 import dev.matswuuu.config.format.ConfigFormatRegistry;
 import dev.matswuuu.config.provider.ClasspathConfigProvider;
 import dev.matswuuu.simulator.beeswarm.config.ConfigResourcesTest;
+import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssItemConfig;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
@@ -15,8 +16,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
  * The shipped configs, bound for a test that needs them. Shared by {@link BssItemDefinitionTest},
- * {@link BssArmorDefinitionTest}, {@link BssEquipmentTest} and {@link BssItemWiringTest} so there is
- * one binding recipe in this package rather than four that can drift.
+ * {@link BssArmorDefinitionTest}, {@link BssAmuletDefinitionTest}, {@link BssEquipmentTest} and
+ * {@link BssItemWiringTest} so there is one binding recipe in this package rather than four that can
+ * drift.
  *
  * <p>Everything binds through {@link ConfigResourcesTest#platformConfigMapper()} — the gate's own
  * mirror of the plugin's {@code ObjectMapperModule} — so a config that binds here binds on the
@@ -84,7 +86,7 @@ final class BssTestConfigs {
      * The armour catalogue, on its own prefix. A second {@code ConfigurationService} rather than a
      * shared one, because {@link #itemConfig()} and this cannot coexist in a single service without
      * a second {@code reload()} whose failure would be attributed to whichever prefix sorted first.
-     * One binding recipe per prefix, both built the same way.
+     * One binding recipe per prefix, all built the same way.
      */
     static ConfigSupplier<BssArmorConfig> armorConfig() {
         ConfigurationService configuration = configuration();
@@ -92,6 +94,21 @@ final class BssTestConfigs {
                 "simulator.beeswarm.item.shopItem.armor");
         configuration.reload();
         assertNotNull(supplier.get(), "simulator.beeswarm.item.shopItem.armor did not bind");
+        return supplier;
+    }
+
+    /**
+     * The amulet catalogue, on the third {@code shopItem} prefix, same recipe again. The seventeen
+     * entries bound here carry <em>ranges</em> rather than values, so the recipe is the same but
+     * what comes out is not comparable to the other two: nothing is rolled by this method. See
+     * {@code configs/amulet.yml}'s "WHAT THIS FILE DOES NOT YET DO".
+     */
+    static ConfigSupplier<BssAmuletConfig> amuletConfig() {
+        ConfigurationService configuration = configuration();
+        ConfigSupplier<BssAmuletConfig> supplier = configuration.registerConfig(BssAmuletConfig.class,
+                "simulator.beeswarm.item.shopItem.amulet");
+        configuration.reload();
+        assertNotNull(supplier.get(), "simulator.beeswarm.item.shopItem.amulet did not bind");
         return supplier;
     }
 

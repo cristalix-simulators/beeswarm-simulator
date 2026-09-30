@@ -137,6 +137,33 @@ public class BeeStatNames {
     public final String BEE_ABILITY_RATE = "BEE_ABILITY_RATE";
     public final String LOOT_LUCK = "LOOT_LUCK";
 
+    /**
+     * The one stat an amulet grants that no tool and no armour piece does, added for the amulet
+     * slice: the moon amulet's third buff, and the only one of the nineteen names the seventeen
+     * amulet definitions grant that was neither already an original constant nor already composed
+     * by {@link #pollen(PollenColor)}, {@link #instantConversion(PollenColor)} or
+     * {@link #fieldCapacity(PollenColor)}.
+     *
+     * <p>It was <b>declared</b> before this slice — in the generated {@code stat-monolith.yml}, and
+     * {@code type: flat}, an amount of treats per bond — and it was <b>not required</b>, which is
+     * the state that lets a hand-edited {@code stat.yml} lose a name with a green build and a
+     * server that throws {@code IllegalStateException: Stat 'BOND_TREATS' is not registered} from
+     * {@code getStatValue} on whichever player first wore a moon amulet. {@link StatRegistry} is the
+     * guard that turns that into a named startup failure, and it only guards what
+     * {@link #allRequired()} lists. It is the more fragile of the two candidates for that reason:
+     * it lives in the file {@code tools/migrate-configs} regenerates, so a regeneration is the one
+     * moment a name could be dropped from under a list that says it is required.
+     *
+     * <p><b>The shell amulet's {@code TOOL_POLLEN} is deliberately not a constant.</b> It is the
+     * other buff no other family grants, and it was already required — as
+     * {@code pollen(PollenColor.TOOL)}, because {@link PollenColor} has a {@code TOOL} colour. Adding
+     * a constant for it would be a second source for a name {@link #allRequired()} composes, which
+     * is exactly how {@code BEE_POLLEN} came to sit in both the constant list and the composed one.
+     * Callers write {@link #pollen(PollenColor#TOOL)}, as
+     * {@code BssAmuletDefinitionTest} does.
+     */
+    public final String BOND_TREATS = "BOND_TREATS";
+
     public String pollen(PollenColor color) {
         return color.name() + "_POLLEN";
     }
@@ -160,7 +187,10 @@ public class BeeStatNames {
      *
      * <p>It is also what {@code ConfigResourcesTest} counts, and what
      * {@code tools/migrate-configs}' Python copy of this list is diffed against - a name added
-     * here without a matching {@code simulator.stat} entry fails both.
+     * here without a matching {@code simulator.stat} entry fails both. The copy is
+     * {@code BEE_STAT_CONSTANTS} there, and its {@code test_required_names_match_the_java_side}
+     * counts 46: 23 constants plus 24 composed names, less the one collision where
+     * {@code BEE_POLLEN} is both a constant and {@code pollen(PollenColor.BEE)}.
      */
     public List<String> allRequired() {
         Set<String> names = new LinkedHashSet<>(List.of(
@@ -170,7 +200,8 @@ public class BeeStatNames {
                 SUPER_CRITICAL_CHANCE, SUPER_CRITICAL_POWER,
                 CAPACITY, CAPACITY_MULTIPLIER, MOVE_SPEED, BEE_ATTACK, BEES_AMOUNT,
                 TOOL_SPEED, PATCHES_COLLECT, POLLEN_COLLECT,
-                DEFENSE, BEE_ABILITY_RATE, LOOT_LUCK));
+                DEFENSE, BEE_ABILITY_RATE, LOOT_LUCK,
+                BOND_TREATS));
         for (PollenColor color : PollenColor.values()) {
             names.add(pollen(color));
             names.add(instantConversion(color));

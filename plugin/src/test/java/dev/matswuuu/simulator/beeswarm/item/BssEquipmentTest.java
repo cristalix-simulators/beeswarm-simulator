@@ -15,12 +15,15 @@ import org.bukkit.Server;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -110,6 +113,7 @@ class BssEquipmentTest {
     @BeforeAll
     static void installGlobals() {
         GameObject.REGISTRY.registerSubtype(BssTool.TYPE, BssTool.class);
+        GameObject.REGISTRY.registerSubtype(BssAmulet.TYPE, BssAmulet.class);
         statService = BssTestConfigs.statService();
 
         Server server = mock(Server.class);
@@ -412,21 +416,39 @@ class BssEquipmentTest {
     @Test
     void theSlotIsTheItemsOwnAndOnlyItsOwn() {
         // A slot is the item's own, so the map cannot disagree with the item in it - and after the
-        // armour slice that is a statement about five constants rather than one, which is the
-        // assertion slice 1 left for whoever ported a second family. It was written when
-        // EquipmentSlot had exactly one constant; it is now stronger, because "each slot belongs to
-        // exactly one type" cannot be checked while there is only one type.
+        // armour slice that is a statement about five constants rather than one, and after the
+        // amulet slice about six. It was written when EquipmentSlot had exactly one constant; it is
+        // now stronger, because "each slot belongs to exactly one type" cannot be checked while
+        // there is only one type.
         assertEquals(EquipmentSlot.TOOL, new BssTool().getSlot(),
                 "a tool's slot is a property of the type, and the only one it can have");
-        assertFalse(EquipmentSlot.TOOL.isArmor(),
-                "and the tool slot is not an armour slot, so BssArmorConfig rejects a piece that "
-                        + "declares it - which is the half of this that a fourth constant would "
-                        + "otherwise have broken silently");
-        for (EquipmentSlot slot : EquipmentSlot.values()) {
-            assertEquals(slot != EquipmentSlot.TOOL, slot.isArmor(),
-                    slot + " answers isArmor() wrong; the switch in EquipmentSlot is exhaustive on "
-                            + "purpose so a new constant cannot compile until this is decided");
-        }
+        assertEquals(EquipmentSlot.AMULET, new BssAmulet().getSlot(),
+                "and an amulet's is a property of its type too - the monolith's six amulet "
+                        + "EquipmentKeys became one constant and the kind became AmuletKind, so there "
+                        + "is no such thing as an amulet equipped in the hat slot");
+
+        // Both halves of the armour question, stated as the two SETS rather than as a per-element
+        // loop. The previous form was `slot != EquipmentSlot.TOOL`, which Task 19 genuinely
+        // invalidated - AMULET is not TOOL and is not an armour slot - and whose replacement could
+        // easily have been `slot != EquipmentSlot.TOOL && slot != EquipmentSlot.AMULET`, still a
+        // negation that answers "false" for any seventh constant a later slice adds and so never
+        // makes anyone look. Naming both sets means a new constant fails until it is put in one of
+        // them, which is the same reason EquipmentSlot.isArmor() is an exhaustive switch.
+        assertEquals(Set.of(EquipmentSlot.HAT, EquipmentSlot.BAG, EquipmentSlot.BELT,
+                        EquipmentSlot.BOOTS),
+                Arrays.stream(EquipmentSlot.values())
+                        .filter(EquipmentSlot::isArmor)
+                        .collect(Collectors.toSet()),
+                "the armour slots are exactly the four BssArmor can declare, so BssArmorConfig's "
+                        + "rejection of a TOOL or an AMULET slot is a rejection of the only two "
+                        + "constants that are not armour slots");
+        assertEquals(Set.of(EquipmentSlot.TOOL, EquipmentSlot.AMULET),
+                Arrays.stream(EquipmentSlot.values())
+                        .filter(slot -> !slot.isArmor())
+                        .collect(Collectors.toSet()),
+                "and the non-armour slots are exactly TOOL and AMULET - the tool and the amulet, "
+                        + "which the equipment map treats identically: one name per slot, replaced "
+                        + "on equip");
     }
 
     @Test
@@ -436,12 +458,17 @@ class BssEquipmentTest {
         // slot that does not exist (Jackson refuses an unknown constant), and it cannot name the
         // tool slot (BssArmorConfig.getDefinitions() throws by name at registration) - and the
         // second is asserted by BssArmorDefinitionTest, where the throwing lives.
+        //
+        // AMULET joins TOOL in the set of constants BssArmorConfig rejects, and the reason it is
+        // named here rather than left to the set assertion above is that it is the one a reader is
+        // most likely to reach for: an amulet is not armour, and its slot is not an armour slot.
         BssArmor helmet = new BssArmor();
         helmet.setName("helmet");
         helmet.setSlot(EquipmentSlot.HAT);
 
         assertEquals(EquipmentSlot.HAT, helmet.getSlot());
         assertNotEquals(EquipmentSlot.TOOL, helmet.getSlot());
+        assertNotEquals(EquipmentSlot.AMULET, helmet.getSlot());
         assertTrue(EquipmentSlot.HAT.isArmor());
     }
 
