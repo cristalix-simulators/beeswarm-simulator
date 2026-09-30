@@ -494,46 +494,53 @@ class CollectionProgressBridgeTest {
     }
 
     /**
-     * The sub-one honey above reaches the player and the leaderboard and <b>not</b> the quest
-     * resource, and the reason is a defect in the platform's {@code BigNumber} rather than anything
-     * this bridge does. Pinned here because it is the one place where the two honey stores are
-     * known to disagree, and because the honest response is to name it rather than to route around
-     * it in game code.
+     * <b>This test used to assert the opposite, and the change is the finding.</b>
      *
-     * <p><b>The mechanism.</b> {@code ResourcePlayer.addResource(String, BigNumber)} is
-     * {@code existingValue.add(value); existingValue.setMin(BigNumber.ZERO);} — and
-     * {@code BigNumber.compareTo} is
-     * {@code if (exponent != other.exponent) return Long.compare(exponent, other.exponent);}.
-     * {@code normalize()} keeps every non-zero mantissa in {@code [1, 10)}, so exponent order
-     * <em>is</em> magnitude order and that comparison is right for two non-zero numbers. It is
-     * wrong against zero: {@code ZERO} is the one value {@code normalize()} leaves unnormalized, so
-     * a total of {@code 0.001} is {@code (1.0, -3)}, its exponent differs from {@code ZERO}'s
-     * {@code 0}, and {@code compareTo} answers "less than zero" without ever looking at the
-     * mantissa. {@code setMin} therefore sets the total back to zero. The zero case is special-cased
-     * only when <em>both</em> mantissas are zero, which is exactly the case that is not the problem.
+     * <p>It was written during Task 20 as a pin on a defect: {@code ResourcePlayer.addResource} is
+     * {@code existingValue.add(value); existingValue.setMin(BigNumber.ZERO);}, and
+     * {@code BigNumber.compareTo} was {@code if (exponent != other.exponent) return
+     * Long.compare(exponent, other.exponent);}. {@code normalize()} keeps every non-zero mantissa in
+     * {@code [1, 10)}, so exponent order is magnitude order and that comparison is correct for two
+     * non-zero numbers — it is wrong only against zero, which {@code normalize()} leaves
+     * unnormalised. So a total of {@code 0.001} was {@code (1.0, -3)}, its exponent differed from
+     * {@code ZERO}'s {@code 0}, {@code compareTo} answered "less than zero" without looking at the
+     * mantissa, and {@code setMin} set the total back to zero. The bridge banked sub-unit honey and
+     * the resource did not.
      *
-     * <p><b>What is left unfixed, and why.</b> The fix is one line in
-     * {@code BigNumber.compareTo} — treat a zero mantissa as less than any positive one — and that
-     * is simulator-core, which this port does not edit. Working around it here would mean a
-     * hand-rolled mutation in place of {@code addResource}, duplicating a platform method and
-     * diverging from it the moment it is fixed. The exposure is nil today: the funnel pays honey
-     * only at {@code >= 1} and the hive's production source is
-     * {@code UnportedBeeProduction}, which throws, so no sub-unit amount reaches the bridge at all.
-     * It becomes real when the production source lands, and the assertion below is what will say so.
+     * <p><b>simulator-core fixed it</b> — {@code compareTo} now decides a zero operand by the other
+     * operand's <em>sign</em>, compares sign before magnitude, and only falls back to mantissas when
+     * the exponents are equal. The pinned artifact is
+     * {@code dev.matswuuu.simulator:commons:1.0.0-SNAPSHOT} at sha1-prefix
+     * {@code 12aa799585c7a30ee8bb56e70ae6fa415adaacf7}, published mid-session on 2026-09-30 and
+     * picked up by the build. {@code dev.matswuuu.simulator.beeswarm.stat.StatNormalizerClampTest}
+     * is the wider version of the same fix, across all fifty-six declared stats and three
+     * fractional stat bonuses rather than one resource credit.
+     *
+     * <p>So the assertion is now the positive one, and it is strictly stronger than the pin it
+     * replaces: the pin said "the credit is lost", this says "the credit arrives, and it arrives at
+     * the value the bridge computed" — the number the funnel earned, not merely a non-zero.
+     *
+     * <p><b>The two honey stores can be reconciled.</b> That is what the old message asked a future
+     * reader to check before touching anything, and it is now done: nothing in
+     * {@code CollectionProgressBridge} was changed to route around the defect, because nothing was
+     * ever changed. What this test now guards is that the fix stays fixed — a reversion would put
+     * {@code 0.0} back here and the message says so.
      */
     @Test
-    void aResourceTotalBelowOneIsClampedToZeroByBigNumberCompareTo() {
+    void aResourceTotalBelowOneReachesTheResource() {
         BeeSwarmPlayer player = playerWithHoneyResource(Map.of(BeeStatNames.CONVERT_RATE, 0.001));
         player.setPollen(100.0);
         double honey = conversion().convert(player, 1.0);
 
         assertTrue(honey > 0.0 && honey < 1.0, "the fixture must land under one honey");
-        assertEquals(0.0, honeyResource(player), EPSILON,
-                "BigNumber.compareTo compares exponents before mantissas, so 0.001 is (1.0, -3), "
-                        + "compares as less than ZERO, and setMin wipes the credit. If this now fails "
-                        + "because the value survived, simulator-core fixed compareTo and this test "
-                        + "and the two honey stores can be reconciled - do not work around it in "
-                        + "the bridge before checking.");
+        assertEquals(honey, honeyResource(player), EPSILON,
+                "and the sub-unit credit reaches the resource at the value the funnel earned. "
+                        + "BigNumber.compareTo used to compare exponents before mantissas, so 0.001 "
+                        + "was (1.0, -3), compared as less than ZERO, and addResource's setMin wiped "
+                        + "it; simulator-core fixed that and this is the guard against a reversion. "
+                        + "If this reads 0.0, the fix is gone - do NOT route around it in the "
+                        + "bridge, which is what the old version of this test was written to "
+                        + "prevent.");
     }
 
     // --- the criteria themselves ---

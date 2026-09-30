@@ -242,15 +242,16 @@ class ClassificationTest(unittest.TestCase):
         for record in records():
             statuses[record.status] = statuses.get(record.status, 0) + 1
         self.assertEqual(sum(statuses.values()), 136)
-        # 11 migrated + 2 partial + 2 reconciled + 8 dropped = 23 files decided now. The wave-2
-        # rows are Task 17's tool.yml (1), Task 18's four armour files (4) and Task 19's five
-        # amulet files (5), and each group moved together with its prefix. deferred therefore fell
-        # by ten across the three, not eleven: stats.yml was already migrated before any of them.
-        self.assertEqual(statuses["migrated"], 11)
+        # 12 migrated + 2 partial + 2 reconciled + 8 dropped = 24 files decided now. The wave-2
+        # rows are Task 17's tool.yml (1), Task 18's four armour files (4), Task 19's five
+        # amulet files (5) and Task 20's booster.yml (1), and each group moved together with its
+        # prefix. deferred therefore fell by eleven across the four, not twelve: stats.yml was
+        # already migrated before any of them.
+        self.assertEqual(statuses["migrated"], 12)
         self.assertEqual(statuses["partial"], 2)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 8)
-        self.assertEqual(statuses["deferred"], 113)
+        self.assertEqual(statuses["deferred"], 112)
 
     def test_the_four_armour_files_share_one_prefix_and_it_is_not_bag(self):
         # The collision, pinned. All four of the monolith's armour files declared the SAME key path

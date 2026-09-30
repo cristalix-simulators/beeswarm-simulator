@@ -609,6 +609,18 @@ public class ConfigResourcesTest {
                 // StatDocument" on every amulet round trip.
                 .registerSubtypes(new NamedType(FlatStatDocument.class, FlatStat.TYPE))
                 .registerSubtypes(new NamedType(PercentStatDocument.class, PercentStat.TYPE))
+                // The platform's own booster-document id, mirrored for the same reason as the pair
+                // above and NOT because a booster is a game item. `BssBoosterWiringTest` round-trips
+                // a stored StatBoosterItem, and `GameObjectDocument`'s own @JsonTypeInfo means the
+                // stored {"type":"stat-booster"} has to resolve as a GameObjectDocument subtype for
+                // the read to happen at all. The plugin's mapper gets it from simulator-core's
+                // ObjectMapperModule; the mirror builds its own, so it has to be given it here. See
+                // "A game-specific subtype has to be mirrored here" above - the rule is about the
+                // mirror being the only mapper these tests bind through, and it applies equally to a
+                // platform subtype this slice's tests happen to need.
+                .registerSubtypes(new NamedType(
+                        dev.matswuuu.simulator.game.booster.persistent.StatBoosterItemDocument.class,
+                        dev.matswuuu.simulator.game.booster.StatBoosterItem.TYPE))
                 .build();
     }
 

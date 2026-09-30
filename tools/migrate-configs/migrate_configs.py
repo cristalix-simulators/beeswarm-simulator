@@ -766,8 +766,42 @@ RULES: tuple[Rule, ...] = (
     Rule("shop", _path_under("beeswarm/shop/"), "simulator.shop", "deferred", "2",
          "the monolith splits this across two files that both land on shop.list"),
     Rule("battle-pass", _path_under("beeswarm/battle-pass/"), "simulator.battlePass", "deferred", "2", ""),
-    Rule("booster", _path_is("beeswarm/item/booster.yml", "beeswarm/item/donate-booster-pack.yml"),
-         "simulator.booster", "deferred", "2", "both files land on item.special"),
+    # Task 20, the booster slice. This is the second Wave 2 prefix to move from `deferred`
+    # (structure only) to `migrated` (values in the tree today), and it is the first one where the
+    # subsystem was never ported at all: simulator-core already ships StatBoosterItem,
+    # BoosterItemFactory, BoosterService with its two stat handlers, UseBoosterItemHandler,
+    # BoosterDonateProcessor and the Wada booster GUI, and SimulatorModule makes every registration
+    # and SimulatorPlayerInitializer.initializeData hands each player the two StatProviders. So
+    # there was no Java to write - only a catalogue, which held one invented `honey-boost`
+    # placeholder against the monolith's twelve.
+    #
+    # The twelve are re-keyed in four ways and every one of them is load-bearing. `type:
+    # donate-booster` is gone because there is no such platform type; the monolith's `buff` string
+    # becomes a `stat:` object with a `type:` the monolith never declared, and three of the six
+    # names - WHITE/RED/BLUE_POLLEN - are `flat` here because simulator.stat declares them flat
+    # amounts, where the monolith's own catalogue called its buffs `percentage` (the same
+    # Stat.canMerge trap the tool, armour and amulet rules above record). `range:` becomes
+    # `boosterType:`. And the values are converted, not copied: the monolith applied `value` as a
+    # bare multiplier (`Stat.addMultiplier` does `multiplier *= value`, read as `value *
+    # multiplier`) and this platform's getStatValue only ever ADDS a provider stat, so
+    # `stat.value` is the monolith's value minus 1.0. See configs/booster.yml.
+    Rule("booster", _path_is("beeswarm/item/booster.yml"),
+         "simulator.booster", "migrated", "2",
+         "all 12 purchased boosters; type: donate-booster is the platform's stat-booster, range: "
+         "becomes boosterType:, buff: becomes a stat: with the three *_POLLEN names retyped to flat "
+         "because simulator.stat declares them flat, and every value is the monolith's minus 1.0 "
+         "because the monolith multiplied and this platform adds"),
+    # The pack stays deferred and gets its own row, which is the only reason it was ever shared
+    # with the twelve. Both files land under `item.special`, but on different leaves -
+    # `item.special.donateboosterpack.list` against `item.special.donatebooster.list` - so the
+    # shared row was a statement about the parent, not a key collision. The pack has no platform
+    # type either way: `BoosterDonateProcessor` grants one BoosterItemDefinition by id and has no
+    # list form, and PlayerSucceedDonateBoosterEventListener is what expanded the list, so this is
+    # a Wave 3 donate-menu item rather than a booster definition.
+    Rule("booster-pack", _path_is("beeswarm/item/donate-booster-pack.yml"),
+         "simulator.booster", "deferred", "2",
+         "a donate-booster-pack item holding a LIST of booster names; BoosterDonateProcessor grants "
+         "one definition by id and has no list form, so this is a Wave 3 donate-menu item"),
     Rule("lootbox", _path_is("beeswarm/item/lootbox/modifier-lootbox.yml"), "simulator.lootBox", "deferred", "2", ""),
     Rule("perk", _path_is("beeswarm/perks.yml"), "simulator.perk", "deferred", "2", ""),
     Rule("guide", _path_is("sprukkit/guide.yml"), "simulator.guide", "deferred", "2", ""),

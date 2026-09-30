@@ -61,7 +61,7 @@ bonus is dropped silently, and `PercentStatRange.supports()` requires
 | `simulator.resource` | `resource.yml` | **unassigned** | placeholder — one `honey` entry |
 | `simulator.aura` | `aura.yml` | Wave 2 | placeholder |
 | `simulator.battlePass` | `battlePass.yml` | Wave 2 | placeholder |
-| `simulator.booster` | `booster.yml` | Wave 2 | placeholder |
+| `simulator.booster` | `booster.yml` | Wave 2 (Task 20) | real — all 12 of the monolith's purchased boosters, values re-keyed four ways. See below. |
 | `simulator.guide` | `guide.yml` | Wave 2 | placeholder |
 | `simulator.leaderboard` | `leaderboard.yml` | Wave 2 | placeholder |
 | `simulator.lootBox` | `lootbox.yml` | Wave 2 | placeholder |
@@ -135,7 +135,8 @@ Two things about the entry that are not obvious from the shape:
   `@NotNull`, so without that key the load fails a *second* time, on validation instead of on the
   type id. `ItemStackProperties` needs no `type:` of its own — its `@JsonTypeInfo` sets
   `defaultImpl = ItemStackProperties.class` — and `material` must be a 1.12 enum name
-  (`GOLD_NUGGET`; `HONEY_BOTTLE` does not exist, see `booster.yml`).
+  (`GOLD_NUGGET`; `HONEY_BOTTLE` does not exist — see `booster.yml`, which is the other file that
+  declares one, and which says why its twelve booster icons are invented).
 - **`time` must be quoted.** It is a `Set<@NotNull LocalTime>`, so the values are ISO-8601 local
   times and have to reach Jackson as strings. YAML 1.1 reads a bare `00:00` as a sexagesimal
   integer, so `'00:00'` is quoted.
@@ -596,6 +597,137 @@ later slices. There is also no shop entry, no admin command and no dig handler: 
 pinned by value in `BssItemDefinitionTest` because `ToolManager` read it as the swing cooldown, but
 nothing reads it yet on this platform.
 
+## `simulator.booster` — all 12 purchased boosters, and the one prefix with no ported code behind it
+
+`booster.yml` holds the monolith's twelve `donate-booster` entries from
+`e08774ee:beeswarm-plugin/src/main/resources/configs/beeswarm/item/booster.yml`, verbatim by name,
+`range:`, `buff:`, `duration:` and `value:`. It is the only prefix in the project that had to be
+filled in without a single line of Java being written, and the reason is worth recording.
+
+### simulator-core already owns the whole booster system
+
+`StatBoosterItem`, `StatBoosterItemDefinition`, `BoosterItemConfig`, `BoosterItemFactory`,
+`StatBoosterItemDocument`, `UseBoosterItemHandler`, `BoosterService` with `GlobalStatBoosterHandler`
+and `LocalStatBoosterHandler`, `BoosterCommand`, `BoosterThxCommand`, `BoosterDonateProcessor` and
+the Wada booster GUI all exist. `SimulatorModule` makes every registration the file depends on, and
+`SimulatorPlayerInitializer.initializeData` hands each player the two `StatProvider`s through
+`registerBoosterProviders` while `destroy` invalidates them. `GameObjectDocument.REGISTRY` holds
+`stat-booster → StatBoosterItemDocument` in simulator-core's own static initialiser, so a stored
+booster already resolves. `configModule.getBoosterItemConfig()` is `ConfigModule`'s own line, so
+`simulator.booster` was a registered prefix before this slice ran — holding one invented
+`honey-boost` entry.
+
+So `BeeSwarmSimulatorModule.registerBeans()` registers **no** booster, and
+`BssBoosterWiringTest.theCompositionRootRegistersNoBoosterBecauseThePlatformDoes` asserts that
+absence. `GameServices` gained no component. What the slice added is the catalogue and the evidence
+that it works.
+
+### The values are the monolith's minus 1.0, and that is the whole re-keying
+
+The monolith's `DonateBoosterItem.value` is a **bare multiplier**: `StatBoosterHandler.applyBooster`
+called `addMultiplier(value)`, which is `multiplier *= value`, and the stat was read as
+`value * multiplier`. This platform has no multiplicative path — `SimulatorPlayer.getStatValue` sums
+`baseStat.getValue()` plus every provider stat for which `canMerge` holds, and
+`StatBoosterHandler.createBonusStat` puts `booster.getValue()` into that stat. A booster here can
+only ever add, so
+
+```
+stat.value  ==  monolith value  -  1.0
+```
+
+which is exact for the eight boosters on a base of 1.0. For the four on a base of 0.0 —
+`LOOT_LUCK` and `INSTANT_CONVERSION` — it is a **visible divergence, and the monolith's own bug**:
+`x2.0` on `0.0` is `0.0`, so four of the monolith's twelve boosters multiplied a zero and granted
+nothing, silently, forever. The additive rule brings them to life. Carrying `0.0` forward instead
+would have preserved a booster named "luck" that grants no luck.
+
+### Three buff names are `flat` here, and the monolith declared no type at all
+
+`DonateBoosterItem` held a bare `buff` string, so the type has to come from `simulator.stat` or the
+entry is a no-op: `Stat.canMerge` compares `getClass()` and `getStatValue` skips a provider stat
+that does not merge, with no exception and no log. `WHITE_POLLEN`, `RED_POLLEN` and `BLUE_POLLEN`
+are `flat` amounts of pollen per swing where the monolith's catalogue called its buffs
+`percentage` — the same trap the tool, armour and amulet slices each found, in six names this time.
+`ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes` already walks this prefix;
+`BssBoosterWiringTest.everyBoostersBuffMergesIntoItsDeclaredStat` runs the stronger version, the
+`canMerge` predicate itself against the live declared stat.
+
+### Every entry needs an `itemDisplay`, and nothing validates that
+
+`GlobalStatBoosterHandler.sendBoosterTitle` does `definition.getItemDisplay().<ItemStack>getItem()`
+with no null check, and it runs on every activation of a GLOBAL booster — after the tower has
+already taken the purchase. `itemDisplay` is optional on `BoosterItemDefinition`, so a definition
+without one is a `NullPointerException` on a live server with a green build. All twelve carry one.
+The materials are 1.12 `Material` names and are **invented**; so are every `displayName`,
+`description` and `textureDisplay.path`, because the monolith's entries had no display fields at all
+and `displayName`/`description` are `@NotBlank`.
+
+### Three of the bonuses were fractional, and a platform defect made them inert — until it was fixed mid-slice
+
+`BigNumber.compareTo` used to be
+
+```
+if (exponent != other.exponent) return Long.compare(exponent, other.exponent);
+return Double.compare(mantissa, other.mantissa);
+```
+
+which is correct for two non-zero numbers — `normalize()` keeps every non-zero mantissa in
+`[1, 10)`, so exponent order *is* magnitude order — and wrong against **zero**, which `normalize()`
+leaves at exponent 0. Both directions fired, because `StatService.getNormalizedValue` calls
+`setMin` and then `setMax`:
+
+- a composed value **below 1.0** was judged *less* than the declared `minValue: 0.0` and wiped, so
+  `luck-local-booster` (+0.7) and both `INSTANT_CONVERSION` boosters (+0.25, +0.15) granted nothing;
+- a composed **zero** was judged *greater* than a sub-unit cap and raised to it, so a fresh player
+  with no booster and no equipment read `INSTANT_CONVERSION 0.9` and `CRITICAL_CHANCE 0.8`.
+
+The second is far wider than the booster: **eleven of the fifty-six stats in `simulator.stat` read a
+number other than the one they declare**, including every per-colour `INSTANT_*_CONVERSION` and
+`DEFENSE` at their 0.9 caps. `StatNormalizerClampTest` pins all eleven by name.
+
+**simulator-core fixed `compareTo` on 2026-09-30**, mid-slice — a zero operand is now decided by the
+other operand's *sign*, sign is compared before magnitude, and the mantissa is only consulted when
+the two exponents are equal. Pinned artifact: `dev.matswuuu.simulator:commons:1.0.0-SNAPSHOT`, sha1
+`12aa799585c7a30ee8bb56e70ae6fa415adaacf7`. All twelve of these boosters now work, and the fix also
+retired Task 4's pin in `CollectionProgressBridgeTest`, which had recorded a sub-unit honey credit
+being wiped by `addResource`'s `setMin(BigNumber.ZERO)`.
+
+The values in this file are the faithful ones and were **never inflated to dodge the defect** — that
+is the only reason the numbers are still right now that it is gone. `BssBoosterWiringTest` asserts
+all twelve reach `getStatValue` at `simulator.stat`'s base plus the shipped bonus.
+
+### The booster card will show the bonus where the monolith showed the multiplier
+
+`GlobalStatBoosterHandler.buildBooster` and `LocalStatBoosterHandler.buildBooster` both set the Wada
+card title to `"x" + booster.getValue()`, and after the conversion above that value is the *additive
+bonus*: `white-global-booster` renders as "x1.0" on a booster that doubles, and
+`LocalStatBoosterHandler` even formats it as an integer, so `+0.7` reads "x0". The card's subtitle is
+`description`, which this file owns, so every description states the real effect in words. That is
+the only mitigation available from config; the title format is simulator-core's.
+
+### What is *not* here yet
+
+- **`donate-booster-pack`** (`booster-global-pack`, `booster-local-pack`): a donate item holding a
+  *list* of booster names, expanded by `PlayerSucceedDonateBoosterEventListener`.
+  `BoosterDonateProcessor` grants one definition by id and has no list form, so this is a Wave 3
+  donate-menu item. The migration tool now gives it its own checklist row.
+- **The eleven craftable consumables** in `beeswarm/item/usable/boostItem.yml` — `stinger`,
+  `blue-extract`, `red-extract`, `enzyme`, `oil`, `glue`, `tropical-drink`, `purple-potion`,
+  `super-smoothie` and two more. Also monolith `type: stat-booster`, also with a `buffs` map of
+  several stats at once, and a **different mechanic**: `StatBoosterItem` holds one stat and
+  `BoosterService.startBooster` goes to the tower for a queue id and a start broadcast, whereas a
+  `purple-potion` lasts 1200 seconds, grants eleven buffs and carries an `unusable` set naming the
+  six other potions it cancels. That set alone needs new persistent state on the player, which is a
+  `BeeSwarmPlayerDocument` migration. A consumables wave, not this one.
+- **Which of the twelve a player can buy.** `simulator.donate` is a Wave 3 placeholder and is one of
+  the four prefixes `ConfigResourcesTest` cannot bind on the test classpath, because
+  `DonateProductProperties` names a `ru.cristalix.core` type. `BoosterDonateProcessor` picks the
+  boosters up by id with no further wiring once that file exists.
+- **A client that presses the button.** The use path is `UseBoosterItemHandler` on
+  `UseItemPayload.CHANNEL` = `sim:use-item`, which is the platform's channel. The frozen
+  `BssChannel.USE_ITEMS` = `bss:use-items` has no server-side listener, and the mod module is a
+  twelve-line entrypoint, so nothing in this repository sends either. No channel was added.
+
 <!-- BEGIN GENERATED by tools/migrate-configs/migrate_configs.py -->
 
 ## Monolith parity checklist (136 files, from `e08774ee`)
@@ -604,13 +736,13 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 
 | Status | Wave | Files |
 |---|---|---|
-| deferred | 2 | 16 |
+| deferred | 2 | 15 |
 | deferred | 3 | 2 |
 | deferred | 4 | 20 |
 | deferred | later | 75 |
 | dropped | 1 | 8 |
 | migrated | 1 | 1 |
-| migrated | 2 | 10 |
+| migrated | 2 | 11 |
 | partial | 1 | 2 |
 | reconciled | 1 | 2 |
 
@@ -652,8 +784,8 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/challenge/ant.yml` | `challenge.ant` | `simulator.beeswarm.challenge.ant` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/discord.yml` | `beeswarm.discord` | `simulator.beeswarm.discord` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/flame.yml` | `beeswarm.flame` | `simulator.beeswarm.flame` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/item/booster.yml` | `item.special.donatebooster` | `simulator.booster` | deferred | 2 | both files land on item.special |
-| `beeswarm/item/donate-booster-pack.yml` | `item.special.donateboosterpack` | `simulator.booster` | deferred | 2 | both files land on item.special |
+| `beeswarm/item/booster.yml` | `item.special.donatebooster` | `simulator.booster` | migrated | 2 | all 12 purchased boosters; type: donate-booster is the platform's stat-booster, range: becomes boosterType:, buff: becomes a stat: with the three *_POLLEN names retyped to flat because simulator.stat declares them flat, and every value is the monolith's minus 1.0 because the monolith multiplied and this platform adds |
+| `beeswarm/item/donate-booster-pack.yml` | `item.special.donateboosterpack` | `simulator.booster` | deferred | 2 | a donate-booster-pack item holding a LIST of booster names; BoosterDonateProcessor grants one definition by id and has no list form, so this is a Wave 3 donate-menu item |
 | `beeswarm/item/egg.yml` | `item.base.egg` | `simulator.beeswarm.item.base.egg` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/item/equipable/armor/bag.yml` | `item.shopItem.armor.bag` | `simulator.beeswarm.item.shopItem.armor` | migrated | 2 | all 34 pieces across 4 files that ALL declared item.shopItem.armor.bag.list - a monolith key collision, since the last file merged won; part: is a per-entry slot: bound to EquipmentSlot, and 14 of the 25 granted stat names are flat where the monolith said percentage because simulator.stat declares them flat |
 | `beeswarm/item/equipable/armor/belt.yml` | `item.shopItem.armor.bag` | `simulator.beeswarm.item.shopItem.armor` | migrated | 2 | all 34 pieces across 4 files that ALL declared item.shopItem.armor.bag.list - a monolith key collision, since the last file merged won; part: is a per-entry slot: bound to EquipmentSlot, and 14 of the 25 granted stat names are flat where the monolith said percentage because simulator.stat declares them flat |
