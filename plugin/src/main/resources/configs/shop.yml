@@ -61,7 +61,7 @@
 #      (yellow/orange-modifier-{common,uncommon,rare,epic,legendary}-lootbox - the platform
 #      has no GameObject for a loot box), gold-egg, star-treat, certain-egg-photon,
 #      certain-egg-flower, certain-egg-vicious, certain-egg-gummy, basic-egg, treat,
-#      royal-jelly, gumdrops, ant-pass, stinger, magic-bean, glitter, hive-slot, ticket,
+#      royal-jelly, ant-pass, stinger, glitter, hive-slot, ticket,
 #      and the five sprinklers (sprinklers are deferred: `simulator.beeswarm.item.shopItem
 #      .sprinkler` has no registered prefix).
 #   2. PRICED IN ITEMS, NOT IN HONEY, OR IN BOTH. `price` is a resource map, so
@@ -73,7 +73,13 @@
 #      beekeepers-mask, mondo-belt-bag, beekeepers-boots, void-vacuum, bubble-mask,
 #      diamond-mask, plasma-scythe, fire-mask, demon-mask, honey-mask, quantum-collector,
 #      honey-combelt, cosmic-clipper, gummy-mask, gummy-boots, and moon-amulet (which the
-#      monolith priced at 110 moon-charm and no honey at all).
+#      monolith priced at 110 moon-charm and no honey at all). Two more joined this list with
+#      the special-item wave, for the same reason and after it: `gumdrops` and `magic-bean` were
+#      here under rule 1 because configs/specialItem.yml did not exist, and moving to rule 2
+#      because the monolith priced them in items only - `itemPrice: {ticket: 1}` and
+#      `itemPrice: {ticket: 250}`, both with no honeyPrice at all. They are now buildable GameObjects
+#      and are still absent here, which is the whole of the change: the reason moved, the outcome
+#      did not. BssShopTest asserts both halves.
 #      Three whole shops vanish for this reason alone: badge-shop (honey-mask,
 #      quantum-collector, honey-combelt - all three), gummy-shop (cosmic-clipper,
 #      gummy-mask, gummy-boots) and sprinkler-shop (sprinklers). ShopCategoryDefinition

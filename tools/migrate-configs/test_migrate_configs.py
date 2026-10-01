@@ -264,7 +264,12 @@ class ClassificationTest(unittest.TestCase):
         # the tree today, and 27 products at the monolith's honey prices are; the other 55 of the
         # monolith's 82 shop entries are omitted for a reason the rule and configs/shop.yml both
         # state, and BssShopTest holds the file to that list.
-        self.assertEqual(statuses["migrated"], 34)
+        # Task 27's five files moved `deferred` -> `migrated` and nothing else did, so the count
+        # moved by exactly 5: 34 + 5 = 39. It is the five `item/special/*.yml` files, and the fact
+        # that they did NOT collide is the reason this slice is worth a number rather than a shrug -
+        # see the special-item rule in migrate_configs.py. `deferred` is derived below, so it fell
+        # by the same 5 on its own.
+        self.assertEqual(statuses["migrated"], 39)
         self.assertEqual(statuses["partial"], 2)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 8)
@@ -274,7 +279,7 @@ class ClassificationTest(unittest.TestCase):
         # numbers and a reader who had to work out which one was the real story. Pinning the
         # DECIDED set and deriving the rest means exactly one number can drift, and it is the one
         # the breakdown above is written to explain.
-        self.assertEqual(statuses["deferred"], 136 - 34 - 2 - 2 - 8)
+        self.assertEqual(statuses["deferred"], 136 - 39 - 2 - 2 - 8)
 
     def test_the_four_armour_files_share_one_prefix_and_it_is_not_bag(self):
         # The collision, pinned. All four of the monolith's armour files declared the SAME key path

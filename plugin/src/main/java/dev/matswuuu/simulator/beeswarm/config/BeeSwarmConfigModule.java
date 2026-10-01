@@ -30,6 +30,7 @@ import dev.matswuuu.simulator.beeswarm.field.FieldConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssItemConfig;
+import dev.matswuuu.simulator.beeswarm.item.special.config.BssSpecialItemConfig;
 import dev.matswuuu.simulator.config.ConfigModule;
 import lombok.Getter;
 import tools.jackson.databind.ObjectMapper;
@@ -118,6 +119,32 @@ public class BeeSwarmConfigModule extends ConfigModule {
     private ConfigSupplier<BssAmuletConfig> amuletConfig;
 
     /**
+     * The special-item catalogue, on {@code simulator.beeswarm.item.special} — the fourth
+     * {@code shopItem} sibling, beside the tool, the armour and the amulet.
+     *
+     * <p><b>One prefix for the monolith's five files.</b> {@code tools/migrate-configs} reserved
+     * five — {@code .special.gumdrops}, {@code .special.jellyBeans}, {@code .special.magicBean},
+     * {@code .special.microConverter}, {@code .special.nightBell} — one per file, because it derives
+     * a target from a key path and each of the five files sat on its own. They are one here because
+     * {@code ConfigurationService.registerConfig} binds one class at one prefix, so five prefixes
+     * means five beans and five suppliers for a family whose five members differ only in what a use
+     * handler does with them.
+     *
+     * <p><b>And unlike the armour and amulet, these five do not collide.</b> Each sat on its own
+     * key ({@code item.special.gumdrops.list} and so on), so there is no key-collision bug being
+     * fixed here — the collapse is the platform's one-bean-per-family cost, not a repair. The five
+     * <em>names</em> are untouched inside one {@code items} array, and they are what
+     * {@code GameObjectService}, the shop's {@code productId} and {@code UseItemPayload.itemName}
+     * all address.
+     *
+     * <p><b>It grants no stat</b>, and that is why it is absent from
+     * {@code ConfigResourcesTest}'s {@code STAT_REFERENCING_PREFIXES} — that test fails any listed
+     * prefix yielding zero references, so listing this one would be a build failure rather than
+     * coverage. See {@code configs/specialItem.yml}'s header.
+     */
+    private ConfigSupplier<BssSpecialItemConfig> specialItemConfig;
+
+    /**
      * The badge catalogue, on {@code simulator.beeswarm.badge} — the fifth game prefix, and the
      * first one that is not an item catalogue.
      *
@@ -167,15 +194,17 @@ public class BeeSwarmConfigModule extends ConfigModule {
     @Override
     protected void registerConfigs(ConfigurationService service) {
         super.registerConfigs(service);
-        // The platform's own 27 prefixes are registered by ConfigModule; Task 9's field prefix is
+        // The platform's 27 prefixes are registered by ConfigModule; Task 9's field prefix is
         // the first of Wave 1's, Task 17's tool prefix the first of Wave 2's, Task 18's armour
-        // and Task 19's amulet prefixes the second and third, and Task 24's badge prefix the
-        // fourth. Three beans rather than one with three lists, because the platform binds one
-        // class per prefix - see BssArmorConfig.
+        // and Task 19's amulet prefixes the second and third, Task 24's badge prefix the
+        // fourth, and Task 27's special-item prefix the fifth. Six beans rather than one with
+        // five lists, because the platform binds one class per prefix - see BssArmorConfig and
+        // BssSpecialItemConfig.
         this.fieldConfig = service.registerConfig(FieldConfig.class, "simulator.beeswarm.field");
         this.itemConfig = service.registerConfig(BssItemConfig.class, "simulator.beeswarm.item.shopItem.tool");
         this.armorConfig = service.registerConfig(BssArmorConfig.class, "simulator.beeswarm.item.shopItem.armor");
         this.amuletConfig = service.registerConfig(BssAmuletConfig.class, "simulator.beeswarm.item.shopItem.amulet");
+        this.specialItemConfig = service.registerConfig(BssSpecialItemConfig.class, "simulator.beeswarm.item.special");
         this.badgeConfig = service.registerConfig(BssBadgeConfig.class, "simulator.beeswarm.badge");
 
         // The eighteen bee-ability prefixes. One bean per kind, because the eighteen kinds have

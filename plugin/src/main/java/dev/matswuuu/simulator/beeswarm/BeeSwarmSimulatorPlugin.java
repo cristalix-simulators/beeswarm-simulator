@@ -9,6 +9,8 @@ import dev.matswuuu.simulator.beeswarm.item.BssTool;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssAmuletDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssArmorDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument;
+import dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItem;
+import dev.matswuuu.simulator.beeswarm.item.special.persistent.BssSpecialItemDocument;
 import dev.matswuuu.simulator.beeswarm.stat.StatRegistry;
 import dev.matswuuu.simulator.database.MongoModule;
 import dev.matswuuu.simulator.jackson.ObjectMapperModule;
@@ -18,7 +20,7 @@ import tools.jackson.databind.jsontype.NamedType;
 public class BeeSwarmSimulatorPlugin extends SimulatorPlugin {
 
     /**
-     * The order of the five registrations below is load-bearing: {@link #registerModule} calls
+     * The order of the six registrations below is load-bearing: {@link #registerModule} calls
      * {@code init()} eagerly, so each module must be fully initialised before the next one reads
      * it. The object mapper first (the config module binds through it), the config module second
      * ({@code MongoModule} needs its resolved {@code MongoConfig}), wada third, and the
@@ -43,15 +45,17 @@ public class BeeSwarmSimulatorPlugin extends SimulatorPlugin {
         // GameObjectDocument.REGISTRY - the manual map GameObjectDocument.from() reads - is a
         // *different* registry and is populated in BeeSwarmSimulatorModule.registerBeans(); it
         // covers the write direction, this covers the read direction, and neither implies the
-        // other. The type string must be BssTool.TYPE / BssArmor.TYPE / BssAmulet.TYPE so both agree
-        // on what "tool", "armor" and "amulet" mean, and there is one NamedType per document class
-        // because the documents are siblings rather than subtypes - see BssArmorDocument.
+        // other. The type string must be BssTool.TYPE / BssArmor.TYPE / BssAmulet.TYPE /
+        // BssSpecialItem.TYPE so both agree on what "tool", "armor", "amulet" and "special" mean,
+        // and there is one NamedType per document class because the documents are siblings rather
+        // than subtypes - see BssArmorDocument.
         var mapperModule = registerModule(new ObjectMapperModule())
                 .configure(builder -> builder.registerSubtypes(
                         new NamedType(PlaceholderEventProperties.class, PlaceholderEventProperties.TYPE),
                         new NamedType(BssItemDocument.class, BssTool.TYPE),
                         new NamedType(BssArmorDocument.class, BssArmor.TYPE),
-                        new NamedType(BssAmuletDocument.class, BssAmulet.TYPE)
+                        new NamedType(BssAmuletDocument.class, BssAmulet.TYPE),
+                        new NamedType(BssSpecialItemDocument.class, BssSpecialItem.TYPE)
                 ));
         var objectMapper = mapperModule.buildMapper();
 

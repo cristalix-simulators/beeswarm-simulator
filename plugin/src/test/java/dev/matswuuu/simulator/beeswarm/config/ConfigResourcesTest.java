@@ -607,12 +607,13 @@ public class ConfigResourcesTest {
      * a config that binds here binds on the server.
      *
      * <p>The additions are the {@link NamedType}s this project needs beyond the platform's own: the
-     * three item documents —
+     * four item documents —
      * {@link dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument},
-     * {@link dev.matswuuu.simulator.beeswarm.item.persistent.BssArmorDocument} and
-     * {@link dev.matswuuu.simulator.beeswarm.item.persistent.BssAmuletDocument} — which
-     * {@code GameObjectDocument}'s own {@code @JsonTypeInfo(property = "type")} needs in order to
-     * read a stored tool, mask or amulet back;
+     * {@link dev.matswuuu.simulator.beeswarm.item.persistent.BssArmorDocument},
+     * {@link dev.matswuuu.simulator.beeswarm.item.persistent.BssAmuletDocument} and
+     * {@link dev.matswuuu.simulator.beeswarm.item.special.persistent.BssSpecialItemDocument} —
+     * which {@code GameObjectDocument}'s own {@code @JsonTypeInfo(property = "type")} needs in order
+     * to read a stored tool, mask, amulet or special item back;
      * {@link PlaceholderEventProperties}, which {@code EventProperties}' empty
      * {@code @JsonSubTypes} makes the platform's job; and the platform's own
      * {@code FlatStatDocument}/{@code PercentStatDocument} pair, which the amulet document's
@@ -675,6 +676,15 @@ public class ConfigResourcesTest {
                 .registerSubtypes(new NamedType(
                         dev.matswuuu.simulator.beeswarm.item.persistent.BssAmuletDocument.class,
                         dev.matswuuu.simulator.beeswarm.item.BssAmulet.TYPE))
+                // Task 27, the special items. The same reason as the three above and for the same
+                // family shape: GameObjectDocument's own @JsonTypeInfo cannot resolve a stored
+                // {"type":"special"} without it, so a player holding a gumdrop fails to load with
+                // InvalidTypeIdException on their next login rather than at boot. Mirrored here
+                // because the mirror is the only mapper this test class and BssTestConfigs bind
+                // through - see "A game-specific subtype has to be mirrored here".
+                .registerSubtypes(new NamedType(
+                        dev.matswuuu.simulator.beeswarm.item.special.persistent.BssSpecialItemDocument.class,
+                        dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItem.TYPE))
                 // The platform's own stat-document ids, mirrored because
                 // BssAmuletDocument.originalStats is a List<StatDocument<?>> and StatDocument has its
                 // own @JsonTypeInfo. The plugin's mapper gets these from simulator-core's

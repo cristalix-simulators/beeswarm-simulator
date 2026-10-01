@@ -24,6 +24,10 @@ import dev.matswuuu.simulator.beeswarm.item.ToolItemFactory;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssAmuletDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssArmorDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument;
+import dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItem;
+import dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItemFactory;
+import dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItemHandler;
+import dev.matswuuu.simulator.beeswarm.item.special.persistent.BssSpecialItemDocument;
 import dev.matswuuu.simulator.beeswarm.perk.BssPerkDonateProcessor;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
@@ -39,6 +43,7 @@ import dev.matswuuu.simulator.player.SimulatorPlayer;
 import dev.matswuuu.simulator.player.SimulatorPlayerFactory;
 import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
 import dev.matswuuu.simulator.player.SimulatorPlayerService;
+import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 import ru.cristalix.core.CoreApi;
 import ru.cristalix.core.statistic.IPlayerStatisticService;
@@ -81,6 +86,44 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * the platform type anyway.
      */
     private BeeSwarmPlayerService beeswarmPlayerService;
+
+    /**
+     * The special-item use handler, built in {@link #registerBeans()} and <b>registered</b> in
+     * {@link #registerMessageListeners()}.
+     *
+     * <p>Split across two methods because that is the order the platform runs them in:
+     * {@code AbstractModule.init()} is {@code preInit() → registerBeans() → postInit() →
+     * registerEventListeners() → registerMessageListeners() → registerCommands()}, verified against
+     * the resolved {@code AbstractModule} in the plugin jar. The handler needs four things that
+     * {@code registerBeans()} is where they exist — {@code beeswarmPlayerService},
+     * {@code messageService}, a {@code FieldService} and the {@code CollectionProgressBridge} — and
+     * the registration it exists for belongs on the hook the platform already registers its own
+     * booster use handler on.
+     *
+     * <p>Not a {@link GameServices} component, and that is the {@code GameServices} rule rather than
+     * an oversight: nothing reaches this handler through the player initializer. Its reader is
+     * {@code MessageService}, which holds every registered {@code PayloadListener} in a set it
+     * dispatches from, so adding it to the bundle would be a component with no reader in this
+     * repository — the same shape {@code AbilityService} declines and documents.
+     *
+     * <p>{@code null} between the two hooks, which is never observable: a payload can only arrive
+     * once the message service is listening, and that is {@code registerMessageListeners()}.
+     */
+    private BssSpecialItemHandler specialItemHandler;
+
+    /**
+     * The special-item use handler, for the one thing that reads it before registration: the
+     * wiring test that asserts the composition root registered it after the platform's own.
+     *
+     * <p>A getter rather than a public field so the field's mutability stays inside this class, and
+     * package-visible so a test in this package can reach it without reflection — the same reason
+     * {@code BssItemWiringTest.registerBeansBody()} exists rather than a reflection sweep. A test
+     * cannot call {@code registerBeans()} at all (it needs a live {@code Plugin} and a completed
+     * {@code preInit()}), so it asserts from the source and from the field.
+     */
+    BssSpecialItemHandler specialItemItemHandler() {
+        return this.specialItemHandler;
+    }
 
     public BeeSwarmSimulatorModule(Plugin plugin,
                                    ObjectMapper objectMapper,
@@ -235,6 +278,35 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         gameObjectService.registerConfig(configModule.getAmuletConfig());
         gameObjectService.registerFactory(new AmuletItemFactory(statService));
 
+        // The special items, and the four registrations in the same order as the three families
+        // above. `BssSpecialItem` is CountableItem where the other three are not, and that is the
+        // one structural difference: UseItemHandler.takeItem subtracts from a stack when the object
+        // is countable and removes the whole entry when it is not, so a special item that were not
+        // countable would be spent entirely by a single use of one unit. See BssSpecialItem.
+        GameObject.REGISTRY.registerSubtype(BssSpecialItem.TYPE, BssSpecialItem.class);
+        GameObjectDocument.REGISTRY.registerSubtype(BssSpecialItem.TYPE, BssSpecialItemDocument.class);
+        gameObjectService.registerConfig(configModule.getSpecialItemConfig());
+        gameObjectService.registerFactory(new BssSpecialItemFactory());
+
+        // The use handler, and NOT a GameServices component: its reader is the platform's
+        // MessageService, which holds every registered PayloadListener in a set it dispatches from,
+        // and it is reached from registerMessageListeners() below rather than from the player
+        // initializer. The platform owns this registration and does it for its own
+        // booster use handler at the same hook - see the override below.
+        //
+        // `fieldService` and `collectionProgress` are the two locals declared earlier in this
+        // method, so the handler is built here rather than in registerMessageListeners(); only the
+        // REGISTRATION moves, and the field exists to carry it there. `messageService` is a
+        // `protected` SimulatorModule field assigned in preInit(), which has run.
+        this.specialItemHandler = new BssSpecialItemHandler(
+                Objects.requireNonNull(beeswarmPlayerService,
+                        "getPlayerService() runs inside preInit(), before registerBeans()"),
+                messageService,
+                fieldService,
+                collectionProgress,
+                new Random(),
+                Bukkit::getPlayer);
+
         // The perk donate processor, and the last of the three DonateProcessors this project owns
         // of a family the platform started. SimulatorModule registers eleven of them and none
         // claims a perk name, so buying `double_pollen` was billed, merged into purchasedDonate,
@@ -371,6 +443,49 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         this.beeswarmPlayerService =
                 new BeeSwarmPlayerService(donateService, configModule.getPlayerConfig());
         return this.beeswarmPlayerService;
+    }
+
+    /**
+     * Registers the special-item use handler, and the one line this family owns of a hook the
+     * platform already has.
+     *
+     * <p>{@code SimulatorModule.registerMessageListeners()} is where the platform registers its own
+     * booster use handler — verified in the resolved
+     * {@code dev.matswuuu.simulator:plugin:1.0.0-SNAPSHOT} jar, where the last statement of the
+     * method is a {@code messageService.registerListener(...)} for it. It is also the only
+     * {@code registerListener} call in the whole of simulator-core, so there is no other door.
+     *
+     * <p>The handler's type name is not written out here because
+     * {@code BssBoosterWiringTest.theCompositionRootRegistersNoBoosterBecauseThePlatformDoes}
+     * asserts that this file does not contain it at all — that booster registration is the
+     * platform's alone. Naming it would break that assertion for a mention that registers nothing.
+     *
+     * <p><b>{@code super.registerMessageListeners()} first, always.</b> Dropping it would silently
+     * unregister the platform's booster use path, and nothing in this repository would fail: a
+     * player pressing "use" on a purchased booster would get no response and no error. That is the
+     * class of defect this project keeps being bitten by — a registration that is silent when
+     * missing — so the ordering is asserted from source by
+     * {@code BssSpecialItemWiringTest.theSpecialItemHandlerIsRegisteredAfterThePlatformsOwn}.
+     *
+     * <p>Why the handler is built in {@link #registerBeans()} and registered here rather than both
+     * happening here: it needs a {@link FieldService} and a {@code CollectionProgressBridge}, and
+     * both are constructed in {@code registerBeans()} — which runs earlier, from
+     * {@code AbstractModule.init()}'s {@code preInit() → registerBeans() → postInit() →
+     * registerEventListeners() → registerMessageListeners()} order. See
+     * {@link #specialItemItemHandler()} and {@link #specialItemHandler}.
+     *
+     * <p><b>No channel was added.</b> {@code UseItemHandler.getChannel()} is the hard-coded
+     * {@code "sim:use-item"} — a {@code ldc} in the resolved jar, not a method a subclass can
+     * influence — so registering a subclass of it is a listener on the <b>platform's</b> channel.
+     * The frozen {@code BssChannel.USE_ITEMS = "bss:use-items"} has no server-side listener and is
+     * not what this listens on; the mod module is a twelve-line entrypoint and sends nothing either
+     * way, so what a client presses is still Wave 3.
+     */
+    @Override
+    protected void registerMessageListeners() {
+        super.registerMessageListeners();
+        messageService.registerListener(Objects.requireNonNull(specialItemHandler,
+                "registerBeans() must run before registerMessageListeners()"));
     }
 
     /**

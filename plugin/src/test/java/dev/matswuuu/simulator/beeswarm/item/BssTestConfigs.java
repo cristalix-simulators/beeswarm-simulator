@@ -9,6 +9,7 @@ import dev.matswuuu.simulator.beeswarm.config.ConfigResourcesTest;
 import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssItemConfig;
+import dev.matswuuu.simulator.beeswarm.item.special.config.BssSpecialItemConfig;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.battlepass.config.BattlePassConfig;
 import dev.matswuuu.simulator.game.GameObject;
@@ -320,6 +321,26 @@ public final class BssTestConfigs {
      */
     public static ConfigSupplier<BattlePassConfig> battlePassConfig() {
         return supplier(BattlePassConfig.class, "simulator.battlePass");
+    }
+
+    /**
+     * The special-item catalogue, on {@code simulator.beeswarm.item.special} — the ninth recipe.
+     *
+     * <p>Same shape as the armour and amulet ones: a second {@code ConfigurationService} rather
+     * than a shared one, because two prefixes cannot coexist in a single service without a second
+     * {@code reload()} whose failure would be attributed to whichever prefix sorted first. One
+     * binding recipe per prefix, all built the same way.
+     *
+     * <p>Used by {@code dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItemWiringTest},
+     * which lives in a different package for the same reason the booster, shop, badge, perk and
+     * battle-pass recipes do — a ninth binding recipe written inside the special-item package
+     * would be a second thing to keep in step with this one.
+     *
+     * <p>Its factory takes no {@link StatService}, unlike the two recipes beside it, and
+     * {@code BssSpecialItemFactory}'s javadoc says why: there is no stat in this family to enrich.
+     */
+    public static ConfigSupplier<BssSpecialItemConfig> specialItemConfig() {
+        return supplier(BssSpecialItemConfig.class, "simulator.beeswarm.item.special");
     }
 
     private static <T> ConfigSupplier<T> supplier(Class<T> configClass, String prefix) {

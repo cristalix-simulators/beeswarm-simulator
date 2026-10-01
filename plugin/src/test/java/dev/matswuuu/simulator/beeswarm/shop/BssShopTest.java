@@ -24,6 +24,7 @@ import dev.matswuuu.simulator.battlepass.config.BattlePassConfig;
 import dev.matswuuu.simulator.game.persistent.GameObjectDocument;
 import dev.matswuuu.simulator.game.perk.config.PerkDefinition;
 import dev.matswuuu.simulator.game.resource.GameResource;
+import dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItemFactory;
 import dev.matswuuu.simulator.game.resource.GameResourceFactory;
 import dev.matswuuu.simulator.game.resource.config.GameResourceConfig;
 import dev.matswuuu.simulator.number.BigNumber;
@@ -231,12 +232,12 @@ class BssShopTest {
             // --- smallShop.yml: the vending machines
             new MonolithProduct("basic-egg-shop", "basic-egg", null, Omitted.NOT_REGISTERED),
             new MonolithProduct("treat-shop", "treat", 10000L, Omitted.NOT_REGISTERED),
-            new MonolithProduct("gumdrop-shop", "gumdrops", null, Omitted.NOT_REGISTERED),
+            new MonolithProduct("gumdrop-shop", "gumdrops", null, Omitted.ITEM_PRICE),
             new MonolithProduct("viciousegg-shop", "certain-egg-vicious", null, Omitted.NOT_REGISTERED),
             new MonolithProduct("jelly-shop", "royal-jelly", 100000L, Omitted.NOT_REGISTERED),
             new MonolithProduct("ant-pass-shop", "ant-pass", null, Omitted.NOT_REGISTERED),
             new MonolithProduct("stinger-shop", "stinger", null, Omitted.NOT_REGISTERED),
-            new MonolithProduct("magicbeanshop", "magic-bean", null, Omitted.NOT_REGISTERED),
+            new MonolithProduct("magicbeanshop", "magic-bean", null, Omitted.ITEM_PRICE),
             new MonolithProduct("glittershop", "glitter", null, Omitted.NOT_REGISTERED),
             new MonolithProduct("hive-slot-shop", "hive-slot", null, Omitted.NOT_REGISTERED),
             new MonolithProduct("ticket-sshop", "ticket", null, Omitted.NOT_REGISTERED),
@@ -383,6 +384,23 @@ class BssShopTest {
             }
         }
         assertEquals(List.of(), wronglyRegistered, String.join("\n", wronglyRegistered));
+
+        // The other direction, and the one the special-item slice moved: a monolith product that
+        // was NOT_REGISTERED because nothing declared it, and now IS declared. `gumdrops` and
+        // `magic-bean` were both in the vending-machine list with `itemPrice: {ticket: N}` and no
+        // honeyPrice at all, so their omission reason changed from "no GameObject exists for this
+        // name" to "the price is an item map" - and the second is still an omission, but for a
+        // reason that is about the SHOP and no longer about this platform being unable to build it.
+        for (String nowBuildable : List.of("gumdrops", "magic-bean")) {
+            assertTrue(objects.getDefinition(nowBuildable).isPresent(),
+                    nowBuildable + " is now declared by configs/specialItem.yml, so the reason it "
+                            + "cannot be a shop product is the itemPrice map and not a missing "
+                            + "GameObject. Keeping the NOT_REGISTERED row would make this rule "
+                            + "pass for a name this platform can now build, which is exactly the "
+                            + "state the row said could not happen");
+            assertEquals(Omitted.ITEM_PRICE, monolithByName().get(nowBuildable).omitted(),
+                    nowBuildable + " changed omission reason and the fixture must say which");
+        }
 
         IllegalStateException thrown = assertThrows(IllegalStateException.class,
                 () -> objects.create("yellow-modifier-common-lootbox"),
@@ -1065,7 +1083,9 @@ class BssShopTest {
         objects.registerConfig(BssTestConfigs.armorConfig());
         objects.registerConfig(BssTestConfigs.amuletConfig());
         objects.registerConfig(BssTestConfigs.resourceConfig());
+        objects.registerConfig(BssTestConfigs.specialItemConfig());
         objects.registerFactory(new ToolItemFactory(statService));
+        objects.registerFactory(new BssSpecialItemFactory());
         objects.registerFactory(new ArmorItemFactory(statService));
         objects.registerFactory(new AmuletItemFactory(statService));
         objects.registerFactory(new GameResourceFactory());

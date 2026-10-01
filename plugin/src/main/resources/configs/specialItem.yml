@@ -1,0 +1,116 @@
+# The five `item.special` items, from the monolith's
+# beeswarm/item/special/{gumdrops,jellyBeans,magicBean,microConverter,nightBell}.yml at e08774ee.
+# All five entries, verbatim in name and type. Five ways re-keyed, all of them load-bearing.
+#
+#   FIVE PREFIXES -> ONE. The migration tool reserved
+#   `simulator.beeswarm.item.special.{gumdrops,jellyBeans,microConverter,magicBean,nightBell}`,
+#   one per file, because it derives a target from a key path and each of the five files sat on its
+#   own. They are one prefix here because `ConfigurationService.registerConfig` binds ONE class at
+#   ONE prefix and `GameObjectService.registerConfig` takes a single ConfigSupplier - so five
+#   prefixes means five beans, five suppliers, five factories, five document classes and five
+#   NamedTypes for a family whose members differ only in what a use handler does with them.
+#   This is the armour and amulet collapse applied to five files that do NOT collide: the difference
+#   is that the collapse here is the platform's one-bean-per-family cost rather than a monolith key
+#   collision. See BssSpecialKind.
+#
+#   item.special.<x>.list -> simulator.beeswarm.item.special.items
+#     The monolith's ItemConfiguration walked the merged tree until it hit the first `list` array, so
+#     the key was structural rather than a name. The platform binds a bean at a prefix instead, and
+#     a field called `list` would be a name that says nothing.
+#
+#   `type: <x>` -> `kind: <X>`
+#     The monolith resolved the type string through `AbstractItem.TYPE_MAP`, a static HashMap that
+#     two further classes mutated at class-load time and whose `getObjectType` THREW for an
+#     unregistered class. `kind:` is bound to the BssSpecialKind enum, so a typo is a reload()
+#     failure naming the entry rather than an item nothing can use, and BssSpecialItemHandler's
+#     switch on it is exhaustive - a sixth kind will not compile without touching the handler.
+#
+#   The five NAMES are the monolith's own and are not touched, because they are what
+#   `GameObjectService` keys definitions by, what the shop's `productId` names, and what a client
+#   sends in `UseItemPayload.itemName`. `jellybeans` is the one the monolith spelled without the
+#   hyphen while every other one carries it; that is carried verbatim.
+#
+#   The five TYPE_MAP keys are NOT carried as five sections, and the section is `special` for all
+#   five. `SimulatorPlayerInventory.getSection` is a two-entry lookupswitch on "aura" and "pet" with
+#   `default: "other"` (javap, resolved plugin jar), so all five land in `other` exactly as the
+#   monolith's five did, and `simulator.player` ships only `defaultItemLimit: 50` with no per-type
+#   table to tell them apart.
+#
+# # THIS FAMILY GRANTS NO STAT, AND THAT IS A CLAIM THE GUARD ENFORCES
+#
+# There is no `buffs` and no `stats` anywhere below, and none in the five monolith files. That is
+# not an omission here: it is the whole of the five files, each of which is a name and nothing else
+# except jelly beans' `beansAmount`. A special item's effect happens when it is USED, not while it
+# is held, so it has nothing to merge into `getStatValue` and it is not `HasStats` - see
+# BssSpecialItem.
+#
+# It matters because `ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes` FAILS any listed
+# prefix that yields zero references. So `simulator.beeswarm.item.special` must stay OUT of
+# `STAT_REFERENCING_PREFIXES` - listing it would be a build failure, not an improvement.
+# `BssSpecialItemDefinitionTest.theDefinitionGrantsNoStatAndSoIsNotAStatReferencingPrefix` asserts
+# both halves: that the definition class holds no `Stat` field through its whole hierarchy (the
+# Task 23 vacuity), and that the prefix is absent from the guard's list as a VALUE read off
+# `ConfigResourcesTest`, not as a line of source. Mutation: adding the prefix to the list fails the
+# suite, which is the direction that proves the claim.
+#
+# The two stats this family READS are both already required by `BeeStatNames.allRequired()` and
+# already `flat` in stat.yml: `HONEY_PER_POLLEN` (read bare by the micro converter - see
+# BssSpecialItemHandler#instantConvert) and `CAPACITY` (read bare for the 0.8 threshold). Neither
+# is granted here, so neither can hide a `Stat.canMerge` mismatch, and no new stat name is needed.
+# The goo this family PRODUCES is what `PollenManager` reads `GOO` and `GOO_CONVERSION` for, and
+# those are `flat` in stat.yml and already `flat` in armor.yml and amulet.yml - see
+# BssGooService#honey.
+simulator:
+  beeswarm:
+    item:
+      special:
+        items:
+          # type: gumdrops -> kind: GUMDROPS. The monolith's Gumdrops held no fields: its whole
+          # definition was `AbstractItem implements UsableItem` and the behaviour lived in
+          # GooService's listener. What it does is put `FlowerStateKey.GOO` on nearby flowers, and
+          # the radius (10) and amount (10) are a Java constant in the monolith's listener - see
+          # BssSpecialItemHandler.GOO_RADIUS and GOO_AMOUNT. Not config: promoting a listener
+          # literal into a file is a claim the file does not make.
+          - name: gumdrops
+            kind: GUMDROPS
+
+          # type: jelly-beans -> kind: JELLY_BEANS. `beansAmount: 6` is the monolith's own and the
+          # only per-use number in the family, so it IS carried here - the other four files hold no
+          # number at all.
+          #
+          # The monolith's whole `beans:` and `sharingBonusBean:` block is COMMENTED OUT in
+          # jellyBeans.yml, and so is the entire body of JellyBeansManager, and so is the
+          # `TYPE_MAP.put("jelly-beans", ...)` line. So the monolith shipped a jelly-bean item whose
+          # activation gate ran and whose body did not. Those seven beans are not written down here:
+          # inventing buffs the monolith never committed to is inventing balance, and the seven
+          # `name:`/`buffs:` pairs are recoverable from the file it is commented out in.
+          #
+          # `beansAmount` counts BEAN SPAWNS per activation, which is not the stack size - see
+          # BssSpecialItemDefinition#getBeansAmount. It has no reader until the body returns.
+          - name: jellybeans
+            kind: JELLY_BEANS
+            beansAmount: 6
+
+          # type: magic-bean -> kind: MAGIC_BEAN. No fields; the monolith's five-bee gate and its
+          # INFINITIVE-field gate are constants in BssSpecialItemHandler, and the sprout it spawns is
+          # a subsystem this tree has not ported.
+          - name: magic-bean
+            kind: MAGIC_BEAN
+
+          # type: micro-converter -> kind: MICRO_CONVERTER. No fields; the capacity threshold
+          # (0.8) is a constant in BssSpecialItemHandler for the same reason.
+          #
+          # This is the only kind in the family that pays out, so it is the only one that touches
+          # the honey store - and it touches it the way BssSpecialItemHandler#instantConvert
+          # documents: the balance at the pay site and the `honey-earned` COUNTER through
+          # CollectionProgressBridge.recordHoney. A second producer that credited the balance
+          # would reopen a completed "make ten honey" quest the first time the player spent the
+          # honey at the shop.
+          - name: micro-converter
+            kind: MICRO_CONVERTER
+
+          # type: night-bell -> kind: NIGHT_BELL. No fields; the time (12250) is a constant in
+          # BssSpecialItemHandler, and the use is refused because the monolith's DayTimeService is
+          # a scheduler and an event, not a setter.
+          - name: night-bell
+            kind: NIGHT_BELL

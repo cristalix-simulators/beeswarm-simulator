@@ -876,6 +876,53 @@ RULES: tuple[Rule, ...] = (
          "simulator.booster", "deferred", "2",
          "a donate-booster-pack item holding a LIST of booster names; BoosterDonateProcessor grants "
          "one definition by id and has no list form, so this is a Wave 3 donate-menu item"),
+    # Task 27, the special-item slice. FIVE monolith files -> ONE prefix, which is the opposite of
+    # every other multi-file rule above and the reason this one exists rather than a `game`
+    # catch-all row.
+    #
+    # Those five files do NOT collide: each sits on its own `item.special.<name>` leaf, so the
+    # shared-key finding above reports one entry each and no merge happened. The tool's `game`
+    # catch-all would have filed them at `simulator.beeswarm.item.special.gumdrops` (and .jellyBeans
+    # and three more) - and each of those prefixes is WRONG, because
+    # `ConfigurationService.registerConfig` binds ONE class at ONE prefix and
+    # `GameObjectService.registerConfig` takes a single ConfigSupplier. Five prefixes means five
+    # beans, five suppliers, five factories, five document classes and five NamedTypes for a family
+    # whose members differ only in what a use handler does with them. One prefix, `items:`, five
+    # entries: the amulet and armour collapse again, and the reason it was worth a decision here is
+    # that these files never forced it.
+    #
+    # Re-keyed three ways, all mechanical: `item.special.<x>.list` -> `...special.items` because the
+    # monolith's ItemConfiguration walked the merged tree until it hit the first `list` array, so the
+    # key was structural rather than a name; `type:` -> `kind:` bound to the BssSpecialKind enum
+    # because the monolith resolved that string through AbstractItem.TYPE_MAP, a static HashMap two
+    # other classes mutated at class-load time and whose getObjectType THREW for an unknown class;
+    # and the five TYPE_MAP keys are NOT carried, so all five land in the `other` inventory section -
+    # which is what the monolith's five did too, since SimulatorPlayerInventory.getSection is a
+    # two-entry switch on "aura"/"pet" with default "other".
+    #
+    # The VALUES are the monolith's unchanged, and the one number in the family is carried:
+    # `beansAmount: 6` off jellyBeans.yml. The other four files hold no number at all - the goo
+    # radius, the five-bee gate, the 0.8 capacity threshold and the 12250 time were all Java
+    # literals in listeners, and promoting a listener's literal into a file is a claim the file does
+    # not make. What is NOT carried is jellyBeans.yml's whole `beans:`/`sharingBonusBean:` block and
+    # jellyBeansManager's entire activation body, because all of it is COMMENTED OUT in the monolith
+    # - so a config that carried those seven beans would be inventing balance the monolith never
+    # committed to. See configs/specialItem.yml.
+    Rule("special-item", _path_is("beeswarm/item/special/gumdrops.yml",
+                                  "beeswarm/item/special/jellyBeans.yml",
+                                  "beeswarm/item/special/magicBean.yml",
+                                  "beeswarm/item/special/microConverter.yml",
+                                  "beeswarm/item/special/nightBell.yml"),
+         "simulator.beeswarm.item.special", "migrated", "2",
+         "all 5 items across 5 files that did NOT collide but still collapse to ONE prefix, because "
+         "this platform binds one ConfigSupplier per family and five prefixes would mean five beans "
+         "and five factories for five items that differ only in what a use handler does with them; "
+         "item.special.<x>.list becomes ...special.items, type: becomes the BssSpecialKind enum "
+         "rather than the monolith's AbstractItem.TYPE_MAP string, the five names are the "
+         "monolith's verbatim (including `jellybeans`, unhyphenated), and beansAmount 6 is the only "
+         "number in the family - jellyBeans.yml's seven beans and its sharingBonusBean are NOT "
+         "carried because they are commented out in the monolith, as is that item's entire "
+         "activation body"),
     Rule("lootbox", _path_is("beeswarm/item/lootbox/modifier-lootbox.yml"), "simulator.lootBox", "deferred", "2", ""),
     # Task 25, the perk slice. The fourth Wave 2 prefix to move from `deferred` (structure only) to
     # `migrated` (values in the tree today), and the one where the platform owns so much that the
