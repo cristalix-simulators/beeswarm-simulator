@@ -8,6 +8,7 @@ import dev.matswuuu.simulator.beeswarm.badge.BssBadgeConfig;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeFeedConfig;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig;
 import dev.matswuuu.simulator.beeswarm.config.ConfigResourcesTest;
+import dev.matswuuu.simulator.beeswarm.entity.mob.enemy.EnemyMobConfiguration;
 import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssItemConfig;
@@ -452,6 +453,21 @@ public final class BssTestConfigs {
      */
     public static ConfigSupplier<BssBeeFeedConfig> beeFeedConfig() {
         return supplier(BssBeeFeedConfig.class, "simulator.beeswarm.bee.feed");
+    }
+
+    /**
+     * The nine enemy mobs, on {@code simulator.beeswarm.mob} — the next recipe after the bee-feed
+     * one, and the first whose bean is a plain catalogue rather than a {@code GameObjectConfig}.
+     *
+     * <p>Public and living in {@code dev.matswuuu.simulator.beeswarm.item} for the same reason the
+     * badge one is: one binding recipe per prefix, and a recipe written inside the
+     * {@code dev.matswuuu.simulator.beeswarm.entity.mob} package would be a second thing to keep in
+     * step with this one. {@link ConfigResourcesTest} already walks every registered prefix, so this
+     * recipe's real job is to hand the bound catalogue to the tests that assert the nine
+     * definitions' arithmetic.
+     */
+    public static ConfigSupplier<EnemyMobConfiguration> enemyMobConfig() {
+        return supplier(EnemyMobConfiguration.class, "simulator.beeswarm.mob");
     }
 
     private static <T> ConfigSupplier<T> supplier(Class<T> configClass, String prefix) {

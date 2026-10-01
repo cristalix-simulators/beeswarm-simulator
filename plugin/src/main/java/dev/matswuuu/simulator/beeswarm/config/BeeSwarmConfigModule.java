@@ -28,6 +28,7 @@ import dev.matswuuu.simulator.beeswarm.ability.water.WaterAbilityConfig;
 import dev.matswuuu.simulator.beeswarm.badge.BssBadgeConfig;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeFeedConfig;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig;
+import dev.matswuuu.simulator.beeswarm.entity.mob.enemy.EnemyMobConfiguration;
 import dev.matswuuu.simulator.beeswarm.field.FieldConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
@@ -313,6 +314,28 @@ public class BeeSwarmConfigModule extends ConfigModule {
      */
     private final List<ConfigSupplier<? extends AbilityConfig>> abilityConfigs = new ArrayList<>();
 
+    /**
+     * The nine enemy mobs, on {@code simulator.beeswarm.mob} — the first prefix this module
+     * registers under {@code mob}.
+     *
+     * <p>The prefix is the one {@code tools/migrate-configs} had already reserved for the monolith's
+     * {@code beeswarm/mob/*.yml}: those nine files all declared the single key {@code mob.enemy},
+     * and {@code document_keys} collapses a key whose value is a list, so all nine rows of the
+     * generated checklist point at {@code simulator.beeswarm.mob} and nothing at a per-mob prefix.
+     * The child key is {@code mobs} because {@code ConfigurationService.registerConfig} binds one
+     * class at one prefix and a class cannot be a list — the same shape as
+     * {@code simulator.beeswarm.bee.beeTypes}.
+     *
+     * <p><b>Nothing reads this supplier yet, and that is the finding rather than an oversight.</b>
+     * See {@link dev.matswuuu.simulator.beeswarm.entity.mob.EnemyMobService}'s class comment for the
+     * four-link spawn chain and which links this repository has: the catalogue is ported, the map
+     * point lookup is ported, and the two that would make a mob exist — the NMS entity and the
+     * {@code spawnArea} geometry — do not exist on this platform. The prefix is registered so the
+     * nine definitions bind and validate at boot rather than sitting in a file nothing reads, and
+     * {@code BssEnemyMobWiringTest} pins that no handler consumes it yet.
+     */
+    private ConfigSupplier<EnemyMobConfiguration> enemyMobConfig;
+
     public BeeSwarmConfigModule(ObjectMapper objectMapper) {
         super(objectMapper);
     }
@@ -352,6 +375,15 @@ public class BeeSwarmConfigModule extends ConfigModule {
         // The child prefix of simulator.beeswarm.bee, and the only one this module has. Safe in both
         // directions because Jackson 3 ignores an unknown property by default; see BssBeeFeedConfig.
         this.beeFeedConfig = service.registerConfig(BssBeeFeedConfig.class, "simulator.beeswarm.bee.feed");
+
+        // The nine enemy mobs, on simulator.beeswarm.mob. The first prefix under `mob`, and the
+        // prefix tools/migrate-configs had already reserved for the monolith's nine mob files, all
+        // of which declared the single key `mob.enemy`. Registered so the
+        // definitions BIND and VALIDATE at boot rather than sitting in a file nothing reads -
+        // nothing consumes them yet, which is this field's javadoc and BssEnemyMobWiringTest's
+        // subject, not a reason to leave the catalogue out of the tree.
+        this.enemyMobConfig = service.registerConfig(EnemyMobConfiguration.class,
+                "simulator.beeswarm.mob");
 
         // The eighteen bee-ability prefixes. One bean per kind, because the eighteen kinds have
         // eighteen different shapes and ConfigurationService.registerConfig binds one class at one

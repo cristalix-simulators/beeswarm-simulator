@@ -164,6 +164,34 @@ public class BeeStatNames {
      */
     public final String BOND_TREATS = "BOND_TREATS";
 
+    /**
+     * The one stat the mob slice made required, and it was already declared — which is exactly why
+     * adding it was necessary rather than optional.
+     *
+     * <p>It has been in the generated {@code stat-monolith.yml} since Task 23, declared
+     * {@code type: flat} at {@code defaultValue: 0.0}, because the migration tool's
+     * {@code STAT_TYPE_OVERRIDES} retypes it from the monolith's {@code percentage}: the tool's own
+     * reason is that its siblings {@code SOUL_COUNT} and {@code SPRINKLER_COUNT} are
+     * {@code countable} and that "0 seconds, 1 treat — amounts, not fractions". So it is a
+     * <b>duration in seconds</b> expressed as an amount, and it is the reason the platform's
+     * "apply {@code 1 + value} yourself" rule does not govern it.
+     *
+     * <p><b>Read it bare, like {@link #CAPACITY_MULTIPLIER} and {@link #CONVERT_RATE}.</b>
+     * {@link dev.matswuuu.simulator.beeswarm.entity.mob.EnemyMobService#respawnCooldown} computes
+     * {@code (long) (cooldownMillis * (1 - value))}, so a value is a <em>fraction removed</em>: the
+     * default {@code 0.0} is the full cooldown and applying {@code 1 + value} to it would make
+     * every mob respawn at twice its cooldown instead of never changing.
+     *
+     * <p>Why it is in {@link #allRequired()} and was not before: it was declared but not required,
+     * which is the fragile state {@link #BOND_TREATS} and {@link #DEFENSE} were added to close for
+     * the same reason. A hand-edit to the generated {@code stat-monolith.yml} — or a regeneration
+     * that dropped it — would have left a green build and a server that throws
+     * {@code IllegalStateException} from {@code getStatValue} inside {@code EnemyMobService}, which
+     * runs from the tick loop where {@code SafeScheduler.guard} catches it and skips every other
+     * bee and every other player.
+     */
+    public final String MOB_RESPAWN_TIME = "MOB_RESPAWN_TIME";
+
     public String pollen(PollenColor color) {
         return color.name() + "_POLLEN";
     }
@@ -189,8 +217,10 @@ public class BeeStatNames {
      * {@code tools/migrate-configs}' Python copy of this list is diffed against - a name added
      * here without a matching {@code simulator.stat} entry fails both. The copy is
      * {@code BEE_STAT_CONSTANTS} there, and its {@code test_required_names_match_the_java_side}
-     * counts 46: 23 constants plus 24 composed names, less the one collision where
-     * {@code BEE_POLLEN} is both a constant and {@code pollen(PollenColor.BEE)}.
+     * counts 47: 24 constants plus 24 composed names, less the one collision where
+     * {@code BEE_POLLEN} is both a constant and {@code pollen(PollenColor.BEE)}. That count is a
+     * literal on the Python side, so adding a constant here fails that test until it is bumped -
+     * which is the point of it.
      */
     public List<String> allRequired() {
         Set<String> names = new LinkedHashSet<>(List.of(
@@ -201,7 +231,7 @@ public class BeeStatNames {
                 CAPACITY, CAPACITY_MULTIPLIER, MOVE_SPEED, BEE_ATTACK, BEES_AMOUNT,
                 TOOL_SPEED, PATCHES_COLLECT, POLLEN_COLLECT,
                 DEFENSE, BEE_ABILITY_RATE, LOOT_LUCK,
-                BOND_TREATS));
+                BOND_TREATS, MOB_RESPAWN_TIME));
         for (PollenColor color : PollenColor.values()) {
             names.add(pollen(color));
             names.add(instantConversion(color));

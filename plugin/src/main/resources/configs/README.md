@@ -45,13 +45,17 @@ prefixes below.
 A stat name used under `simulator.booster`, `simulator.aura`, `simulator.pet`, `simulator.rebirth`,
 `simulator.quest`, `simulator.battlePass`, `simulator.beeswarm.badge`,
 `simulator.beeswarm.item.shopItem.tool`, `simulator.beeswarm.item.shopItem.armor` or
-`simulator.beeswarm.item.shopItem.amulet` must exist in
+`simulator.beeswarm.item.shopItem.amulet` (and the other prefixes listed in
+`ConfigResourcesTest.STAT_REFERENCING_PREFIXES`, which is the authoritative list) must exist in
 `simulator.stat` **with the same `type`**: `Stat.canMerge` rejects a different class, so a mismatched
 bonus is dropped silently, and `PercentStatRange.supports()` requires
 `stat.getClass() == PercentStat.class`, so a mismatched range is dropped just as quietly.
 `ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes` enforces it.
 
-**`simulator.shop` is deliberately absent from that list, and adding it would break the guard rather
+**`simulator.beeswarm.mob` is absent for the same reason as the two below it: a `BssEnemyMobDefinition`
+holds no `Stat` and no `StatRange`, so the walk would collect zero references from it.
+
+`simulator.shop` is deliberately absent from that list, and adding it would break the guard rather
 than strengthen it.** A `ShopProductDefinition` holds a `GameObject` name and a resource price and no
 `Stat` or `StatRange` at all, so the walk would collect zero references from it — and that test fails
 any listed prefix from which it collects none, precisely so a prefix cannot claim coverage it does not
@@ -1500,6 +1504,136 @@ the donate-gated extra), and nothing enforces the gate: `modifier-slot` is a Wav
 this repo does not define, and a gate on a capability nothing can purchase is a gate that is always
 closed.
 
+## Task 32 — enemy mobs, and the finding that there is no source of them
+
+`simulator.beeswarm.mob`, all nine of the monolith's `mob.enemy` entries from nine files, verbatim
+in every number. One prefix, one bean (`EnemyMobConfiguration`) and one entry bean
+(`BssEnemyMobDefinition`), and one flat rule in `tools/migrate-configs` that moves nine rows from
+`deferred | later` to `partial | 3` without moving the prefix — which is the shape every rule has
+taken, because the tool's `game_target()` already derived `simulator.beeswarm.mob` from `mob.enemy`
+(a key whose value is a list, so `document_keys` collapsed it to `mob`).
+
+### There is no source of mobs on this platform, and that is the finding
+
+The monolith's chain is four links. This repository has the data for two of them.
+
+1. **`EnemyMobConfiguration`** read `mob.enemy` and deserialised nine mobs onto each player's
+   `User.mobs`. **Ported.**
+2. **`AreaMobSpawnTask`** ran at 1 Hz and asked, per mob, whether the player was inside
+   `mob.getSpawnArea()`. **The area resolves to nothing here.** The monolith's
+   `BoundingBoxDeserializer` answered a name with a `FieldService` field if one existed and otherwise
+   with a Wada world-object box, then grew it five blocks taller — and `configs/field.yml`'s own
+   header says that the second of those "does not exist on this platform" and that **twelve of the
+   sixteen fields are deferred**. Six of the nine mobs name a field that is not ported (`spider`,
+   `mushroom`, `pineapple`, `blueflower`, `rose`, `cactus`) and the other three (`cavebear`,
+   `kingbeetle`, `stumpsnail`) name boxes that nothing reads. So the column below is carried data,
+   not a resolved one.
+3. **`EnemyMobService.getSpawnLocation`** read the map point `enemy-mob/<name>`. **Ported**, with the
+   same "an absent point is a warning, not a boot failure" rule `hiveconvert` and `hiveslot` use. The
+   platform has **no group-scoped point lookup**: verified in the resolved
+   `dev.matswuuu.world:world:1.0.0-SNAPSHOT` jar, `BaseWorld.getPoints(String)` is `points.get(name)`
+   (a group) while `findPoints(String group, String name)` — which `getPoint(group, name)` delegates
+   to — walks *every* group and ignores its first argument, so the two-argument `getPoint` is a
+   global name lookup and cannot express "the `enemy-mob` point called `spider%1`". The service reads
+   the group itself and filters by name, which is both narrower and what the monolith meant.
+4. **`AreaMobManager`** built an NMS `EntityMonster` subclass, targeted the player and added the mob
+   to `User.targetMobs`. **Unported**, and `targetMobs` — the map `BeeAttackHandler` reads — is a
+   transient list only this step ever populated.
+
+So a bee on this platform has nothing to target, and **`ServerBeeAttackHandler` is not registered**.
+`BeeAttackHandler` itself *is* ported: the chain contract at `Integer.MAX_VALUE - 1`, the three hooks,
+the `<= 2.5` squared-distance hit and the "return the mob position even after attacking" rule that
+makes a bee commit to one mob without a state flag. `HandlerPriorityTest` now pins all four chain
+positions — hive/ability tie → attack → gather — and `BssEnemyMobWiringTest` pins that nothing
+constructs a subclass.
+
+The argument is the same one slice 7 made about the ability handler and it is worth stating precisely
+because the two cases are *not* symmetric. A registered ability handler would have **claimed** every
+bee every 10–45 seconds and delivered nothing: a measurable cost to a player's swarm formation and
+pollen income. A registered attack handler would **decline** before touching a player, a position or
+a stat, because `handle` reads the empty target map and returns `null`. Registering it would be inert —
+which is still the wrong answer, because an inert component with no reader is the lie `GameServices`
+exists to prevent. And it is not free of work: a `ServerBeeAttackHandler` needs a `CooldownService`
+(the monolith's came from `sprukkit`, which is not a dependency here), the per-colour `BEE_*_ATTACK`
+stats, a crit roll and an entity head rotation, none of which exists.
+
+### Four keys are dropped, and the file does not carry them either
+
+| Monolith key | Verdict | Why |
+|---|---|---|
+| `class:` | **dropped** | `Class.forName` over `TexturedEnemyEntity` / `BedrockEnemyEntity`, so Jackson could pick a subclass per entry and the entity's NBT could write *either* a Bedrock model path *or* a resource-pack texture. Those classes are link 4 above and do not exist here. The information `class:` selected is carried instead by `modelPath` and `texturePath`, and `BssEnemyMobDefinition.isBedrockModelled()` is the portable half of the same branch. A shipped config full of FQCNs naming classes that are not here is worse than neither key — it reads as a reference to something real. |
+| `reward:` | **dropped** | The largest block in all nine files; `scorpion.yml` alone lists a hundred modifier rolls with a per-rarity weight table. `List<AbstractReward>` of `BATTLE_POINTS` leaderboard writes, item drops with `min`/`max`/`probability`, and `item-modifier` rolls. The payout side is `UserAttackEnemyMobEvent` → `UserDefeatEnemyMobEvent` → listeners, none ported, and nothing in this slice reads a reward. Same call `configs/bee.yml` made dropping `passives:`. |
+| `honeyReward:` | **dropped** | Declared by exactly one mob (`scorpion`, `1000`). Grepping `e08774ee` for `honeyReward` returns this key and nothing that reads it. |
+| `spawnArea:`, `boundingBox:`, `scale:` | **carried, read by nothing** | All three are consumed by links 2 and 4. `spawnArea` is the load-bearing one and is the paragraph above. |
+
+The drop is asserted twice, and the second assertion is the one that matters: `EnemyMobConfiguration`
+has no property for any of the three, and **Jackson 3 ignores unknown properties by default**, so had
+`configs/mob.yml` kept them the file would have bound perfectly and ~900 lines of reward table would
+have been discarded with no error anywhere.
+`EnemyMobConfigTest.theThreeDroppedKeysAreAbsentFromTheShippedFileToo` reads the resource body with
+whole-line comments stripped and fails if any of the three keys appears — and separately counts nine
+`- name: '` entries, so the assertion cannot pass on an empty body.
+
+### The one prefix the migration tool moved nine rows for, and the two it did not
+
+`beeswarm/mob/ant.yml` (the ant family, key `mob.ant`) and
+`beeswarm/mob/event/rogue-vicious-bee.yml` (key `beeswarm.mob.rogue-vicious-bee`) share the
+directory and configure subsystems with no platform counterpart at all. A `_path_under("beeswarm/
+mob/")` would have taken **eleven** files and been wrong about two, silently, because the generated
+table would simply show them as partial. So the rule is a list of nine explicit paths, and
+`test_the_mob_rule_moves_nine_files_and_not_the_two_that_share_their_directory` checks all nine by
+name and both of the others by name.
+
+### Three numbers the config holds and a reader would get wrong
+
+- **`cavebear`'s health is 12959, not 12960.** `12 * 0.6` is `7.199999999999999` in binary floating
+  point, so `(int)(1800 * that)` truncates one lower. It is the only shipped mob whose health is not
+  the decimal-arithmetic answer, and `EnemyMobTest.healthIsTheTruncatedLevelScaledValue` pins it as a
+  literal so a future "fix" to the constant has to change a named number.
+- **`stumpsnail`'s health saturates at `Integer.MAX_VALUE`, not wraps negative.** Its
+  `maxHealth: 2000000000` at level 6 gives a product of ~7.2e9, and Java's narrowing `double → int`
+  conversion *saturates*. An earlier draft of the test asserted a wrap and failed, which is how the
+  language rule got written down; it is also what the monolith got, same cast in the same language.
+- **Six names carry a `%1` suffix and the lookup uses it.** `spider%1`, `ladybug%1`, `mantis%1`,
+  `rhino_beetle%1`, `scorpion%1`, `werewolf%1` — and the map's `enemy-mob` point is named after the
+  definition, so the map point is literally named `spider%1`. `EnemyMob.getOriginalName()` is the
+  suffixed string for exactly that reason and `getName()` is the display form. The three names with
+  no suffix are exactly the three bosses.
+
+### `MOB_RESPAWN_TIME` became *required*, and it is read bare
+
+`EnemyMobService.respawnCooldown` is `(long) (mob.getRespawnCooldown() * (1 - t))` where `t` is the
+stat plus the perk's `0.15`. The stat was **declared** in `stat-monolith.yml` since Task 23 and
+`flat` — the migration tool's `STAT_TYPE_OVERRIDES` retypes it from the monolith's `percentage` and
+says why ("0 seconds, 1 treat — amounts, not fractions") — but it was not *required*, which is the
+state that lets a regenerated generated-file lose a name silently. `BEE_STAT_CONSTANTS` and
+`BeeStatNames.allRequired()` now carry it, so `ConfigResourcesTest.
+everyRequiredStatNameIsDeclaredInSimulatorStat` fails the build if it disappears; proven by mutation.
+
+It is read **bare**, like `CAPACITY_MULTIPLIER` and `CONVERT_RATE`: a value is a fraction *removed*,
+so the shipped default of `0.0` is the full cooldown, and applying `1 + value` would double every
+cooldown on a server where nobody bought the stat. There is deliberately **no clamp at zero** — a
+value above 1 makes the product negative, and `(long)` keeps the sign, which every
+`deathTime < now - cooldown` comparison reads as "due long ago".
+
+One sub-millisecond divergence is recorded rather than hidden: `getStatValue` answers a `BigNumber`
+and its `toDouble()` is a decimal round trip, so `new BigNumber(0.3).toDouble()` is `0.30000000000000004`.
+Adding the perk gives `0.45000000000000007` where the monolith's pure-double arithmetic gives
+`0.44999999999999996`; those straddle the truncation, so a stat of `0.3` with the perk is 23759999 ms
+here against 23760000 ms in the monolith. On a twelve-hour cooldown that is nothing, and a
+pure-double reimplementation would be off by a millisecond — which is why
+`EnemyMobServiceTest` pins both the agreeing case (`0.25`) and the differing one (`0.3`).
+
+### `simulator.beeswarm.mob` is deliberately **not** in `STAT_REFERENCING_PREFIXES`
+
+`mob.yml` grants no stat: the monolith's `reward:` entries were leaderboard writes and item drops,
+neither of which is a `Stat` or `StatRange` leaf, and the reward table is dropped here anyway. Listing
+the prefix would make `statReferencesMatchTheDeclaredStatTypes` fail its own "0 references" assertion —
+which is that guard working, not the guard being wrong. Proven both ways by mutation: adding the
+prefix to the list fails the gate with the prefix named, and
+`BssEnemyMobWiringTest.theMobPrefixGrantsNoStatAndSoIsNotInTheStatReferencingList` fails if it is
+there.
+
 <!-- BEGIN GENERATED by tools/migrate-configs/migrate_configs.py -->
 
 ## Monolith parity checklist (136 files, from `e08774ee`)
@@ -1511,12 +1645,13 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | deferred | 2 | 10 |
 | deferred | 3 | 2 |
 | deferred | 4 | 20 |
-| deferred | later | 46 |
+| deferred | later | 37 |
 | dropped | 1 | 8 |
 | migrated | 1 | 1 |
 | migrated | 2 | 44 |
 | partial | 1 | 2 |
 | partial | 2 | 1 |
+| partial | 3 | 9 |
 | reconciled | 1 | 2 |
 
 `migrated` and `reconciled` rows are values in this project's tree today. `partial` rows are values with a known gap. `deferred` rows are structure only: the key and the owning wave, with the values left for that wave, because a prefix with no subsystem behind it would be config for fiction. `dropped` rows are the prefixes the platform genuinely supersedes.
@@ -1584,16 +1719,16 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/item/usable/glitter.yml` | `item.craftable.usable.glitter` | `simulator.beeswarm.item.craftable.usable.glitter` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/kit-start.yml` | `kit.start.items` | `simulator.beeswarm.kit.start.items` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/mob/ant.yml` | `mob` | `simulator.beeswarm.mob` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/mob/cave-bear.yml` | `mob` | `simulator.beeswarm.mob` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
+| `beeswarm/mob/cave-bear.yml` | `mob` | `simulator.beeswarm.mob` | partial | 3 | all 9 enemy definitions verbatim in name, type, entityTypeId, level, maxHealth, damage, speed, size, scale, respawnCooldown, saveHealth and box; `class:` becomes the modelPath/texturePath pair it selected, and `reward:` plus `honeyReward:` are dropped (no ported consumer, and absent from the shipped file so there is no Jackson unknown-property quiet drop). boundingBox, spawnArea and scale are carried and read by NOTHING yet - spawnArea resolves to nothing on this platform at all, which is why no mob can spawn and no ServerBeeAttackHandler is registered |
 | `beeswarm/mob/event/rogue-vicious-bee.yml` | `beeswarm.mob.rogue-vicious-bee` | `simulator.beeswarm.mob.rogue-vicious-bee` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/mob/king-beetle.yml` | `mob` | `simulator.beeswarm.mob` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/mob/ladybug.yml` | `mob` | `simulator.beeswarm.mob` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/mob/mantis.yml` | `mob` | `simulator.beeswarm.mob` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/mob/rhino-beetle.yml` | `mob` | `simulator.beeswarm.mob` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/mob/scorpion.yml` | `mob` | `simulator.beeswarm.mob` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/mob/snail.yml` | `mob` | `simulator.beeswarm.mob` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/mob/spider.yml` | `mob` | `simulator.beeswarm.mob` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/mob/werewolf.yml` | `mob` | `simulator.beeswarm.mob` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
+| `beeswarm/mob/king-beetle.yml` | `mob` | `simulator.beeswarm.mob` | partial | 3 | all 9 enemy definitions verbatim in name, type, entityTypeId, level, maxHealth, damage, speed, size, scale, respawnCooldown, saveHealth and box; `class:` becomes the modelPath/texturePath pair it selected, and `reward:` plus `honeyReward:` are dropped (no ported consumer, and absent from the shipped file so there is no Jackson unknown-property quiet drop). boundingBox, spawnArea and scale are carried and read by NOTHING yet - spawnArea resolves to nothing on this platform at all, which is why no mob can spawn and no ServerBeeAttackHandler is registered |
+| `beeswarm/mob/ladybug.yml` | `mob` | `simulator.beeswarm.mob` | partial | 3 | all 9 enemy definitions verbatim in name, type, entityTypeId, level, maxHealth, damage, speed, size, scale, respawnCooldown, saveHealth and box; `class:` becomes the modelPath/texturePath pair it selected, and `reward:` plus `honeyReward:` are dropped (no ported consumer, and absent from the shipped file so there is no Jackson unknown-property quiet drop). boundingBox, spawnArea and scale are carried and read by NOTHING yet - spawnArea resolves to nothing on this platform at all, which is why no mob can spawn and no ServerBeeAttackHandler is registered |
+| `beeswarm/mob/mantis.yml` | `mob` | `simulator.beeswarm.mob` | partial | 3 | all 9 enemy definitions verbatim in name, type, entityTypeId, level, maxHealth, damage, speed, size, scale, respawnCooldown, saveHealth and box; `class:` becomes the modelPath/texturePath pair it selected, and `reward:` plus `honeyReward:` are dropped (no ported consumer, and absent from the shipped file so there is no Jackson unknown-property quiet drop). boundingBox, spawnArea and scale are carried and read by NOTHING yet - spawnArea resolves to nothing on this platform at all, which is why no mob can spawn and no ServerBeeAttackHandler is registered |
+| `beeswarm/mob/rhino-beetle.yml` | `mob` | `simulator.beeswarm.mob` | partial | 3 | all 9 enemy definitions verbatim in name, type, entityTypeId, level, maxHealth, damage, speed, size, scale, respawnCooldown, saveHealth and box; `class:` becomes the modelPath/texturePath pair it selected, and `reward:` plus `honeyReward:` are dropped (no ported consumer, and absent from the shipped file so there is no Jackson unknown-property quiet drop). boundingBox, spawnArea and scale are carried and read by NOTHING yet - spawnArea resolves to nothing on this platform at all, which is why no mob can spawn and no ServerBeeAttackHandler is registered |
+| `beeswarm/mob/scorpion.yml` | `mob` | `simulator.beeswarm.mob` | partial | 3 | all 9 enemy definitions verbatim in name, type, entityTypeId, level, maxHealth, damage, speed, size, scale, respawnCooldown, saveHealth and box; `class:` becomes the modelPath/texturePath pair it selected, and `reward:` plus `honeyReward:` are dropped (no ported consumer, and absent from the shipped file so there is no Jackson unknown-property quiet drop). boundingBox, spawnArea and scale are carried and read by NOTHING yet - spawnArea resolves to nothing on this platform at all, which is why no mob can spawn and no ServerBeeAttackHandler is registered |
+| `beeswarm/mob/snail.yml` | `mob` | `simulator.beeswarm.mob` | partial | 3 | all 9 enemy definitions verbatim in name, type, entityTypeId, level, maxHealth, damage, speed, size, scale, respawnCooldown, saveHealth and box; `class:` becomes the modelPath/texturePath pair it selected, and `reward:` plus `honeyReward:` are dropped (no ported consumer, and absent from the shipped file so there is no Jackson unknown-property quiet drop). boundingBox, spawnArea and scale are carried and read by NOTHING yet - spawnArea resolves to nothing on this platform at all, which is why no mob can spawn and no ServerBeeAttackHandler is registered |
+| `beeswarm/mob/spider.yml` | `mob` | `simulator.beeswarm.mob` | partial | 3 | all 9 enemy definitions verbatim in name, type, entityTypeId, level, maxHealth, damage, speed, size, scale, respawnCooldown, saveHealth and box; `class:` becomes the modelPath/texturePath pair it selected, and `reward:` plus `honeyReward:` are dropped (no ported consumer, and absent from the shipped file so there is no Jackson unknown-property quiet drop). boundingBox, spawnArea and scale are carried and read by NOTHING yet - spawnArea resolves to nothing on this platform at all, which is why no mob can spawn and no ServerBeeAttackHandler is registered |
+| `beeswarm/mob/werewolf.yml` | `mob` | `simulator.beeswarm.mob` | partial | 3 | all 9 enemy definitions verbatim in name, type, entityTypeId, level, maxHealth, damage, speed, size, scale, respawnCooldown, saveHealth and box; `class:` becomes the modelPath/texturePath pair it selected, and `reward:` plus `honeyReward:` are dropped (no ported consumer, and absent from the shipped file so there is no Jackson unknown-property quiet drop). boundingBox, spawnArea and scale are carried and read by NOTHING yet - spawnArea resolves to nothing on this platform at all, which is why no mob can spawn and no ServerBeeAttackHandler is registered |
 | `beeswarm/perks.yml` | `beeswarm.perk` | `simulator.perk` | migrated | 2 | all 7 of the monolith's perks, and 9 entries: the platform additionally needs a definition NAMED `vip-perk` (PerkService creates it by name, so a VIP login throws without it) and one named `cargo-module` (CargoModuleDonateProcessor.ID, read by SimulatorPlayerService.initializeInventory and silently never true without it, the collapsed form of the two storage perks); a perk grants NO stat on this platform, so the monolith's 4D multipliers are BssPerk constants and the prefix must stay out of ConfigResourcesTest.STAT_REFERENCING_PREFIXES |
 | `beeswarm/phenomenon/draught.yml` | `beeswarm.phenomenon.draught` | `simulator.beeswarm.phenomenon.draught` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/phenomenon/goo-slime.yml` | `beeswarm.phenomenon.goo-slime` | `simulator.beeswarm.phenomenon.goo-slime` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |

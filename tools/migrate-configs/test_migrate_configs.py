@@ -315,14 +315,36 @@ class ClassificationTest(unittest.TestCase):
         # `simulator.beeswarm.item.lootbox`, which is a stronger claim than a status: it says the
         # platform's crate could not hold this game's crate at all.
         #
+        # Task 32, the mob slice, moved NINE and it is the first time `partial` moved by more than
+        # one file in a single slice:
+        #
+        #   beeswarm/mob/{spider,cave-bear,king-beetle,ladybug,mantis,rhino-beetle,
+        #                   scorpion,snail,werewolf}.yml     deferred -> partial   +9 partial
+        #
+        # 2 + 1 + 9 = 12 partial. `migrated` did not move: every one of the nine lands on
+        # `simulator.beeswarm.mob` with values in the tree today (all nine enemy definitions, verbatim),
+        # but three keys are dropped and three more are carried with no reader, so `partial` is the
+        # honest verdict rather than the generous one. It is also the first slice where ONE rule moved
+        # NINE files, and the first whose rule is a list of nine explicit paths - because
+        # `beeswarm/mob/ant.yml` (the ant family, under `mob.ant`) and
+        # `beeswarm/mob/event/rogue-vicious-bee.yml` share the directory and must NOT move, so
+        # `_path_under("beeswarm/mob/")` would have taken eleven files and been wrong about two.
+        #
+        # The decisive half of the decision is not in the counts at all: there is NO SOURCE OF MOBS on
+        # this platform. `spawnArea` resolves to nothing (six of the nine name a field that is deferred
+        # and three name a Wada box that does not exist here), and the NMS entity that would stand in
+        # that area is unported. That is why the nine are `partial` AND why no ServerBeeAttackHandler
+        # is registered - see `EnemyMobService`'s class comment in the plugin and the `mob` rule.
+        #
         # The totals are the same five assertions this test always made, and this block is STRONGER
         # than the one it replaces rather than merely different, because
         # test_the_modifier_files_are_generated_and_the_crate_left_the_platforms_lootbox below
-        # checks those two files BY NAME and the prefix each now targets. A bare `45` would have
-        # accepted any two rules moving at all, which is exactly the drift these breakdown paragraphs
-        # exist to prevent.
+        # checks those two files BY NAME and the prefix each now targets, and
+        # test_the_mob_rule_moves_nine_files_and_not_the_two_that_share_their_directory below does
+        # the same for these nine. A bare `45` would have accepted any two rules moving at all, which
+        # is exactly the drift these breakdown paragraphs exist to prevent.
         self.assertEqual(statuses["migrated"], 45)
-        self.assertEqual(statuses["partial"], 3)
+        self.assertEqual(statuses["partial"], 12)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 8)
         # DERIVED, and this is the part Task 25 made stronger rather than merely different. `migrated`
@@ -331,7 +353,35 @@ class ClassificationTest(unittest.TestCase):
         # numbers and a reader who had to work out which one was the real story. Pinning the
         # DECIDED set and deriving the rest means exactly one number can drift, and it is the one
         # the breakdown above is written to explain.
-        self.assertEqual(statuses["deferred"], 136 - 45 - 3 - 2 - 8)
+        self.assertEqual(statuses["deferred"], 136 - 45 - 12 - 2 - 8)
+
+    def test_the_mob_rule_moves_nine_files_and_not_the_two_that_share_their_directory(self):
+        # The `mob` rule is a list of NINE explicit paths, and that is a claim worth checking rather
+        # than a shape worth assuming: `beeswarm/mob/` also holds `ant.yml` (the ant family, key
+        # `mob.ant`) and `event/rogue-vicious-bee.yml` (key `beeswarm.mob.rogue-vicious-bee`), and
+        # BOTH configure subsystems with no platform counterpart at all. A `_path_under("beeswarm/
+        # mob/")` would have taken eleven files and been wrong about two - and wrong silently, since
+        # the generated table would simply show them as partial.
+        moved = {source: record for source, record in by_source().items()
+                 if record.rule == "mob"}
+        self.assertEqual(9, len(moved))
+        for source in ("beeswarm/mob/spider.yml", "beeswarm/mob/cave-bear.yml",
+                       "beeswarm/mob/king-beetle.yml", "beeswarm/mob/ladybug.yml",
+                       "beeswarm/mob/mantis.yml", "beeswarm/mob/rhino-beetle.yml",
+                       "beeswarm/mob/scorpion.yml", "beeswarm/mob/snail.yml",
+                       "beeswarm/mob/werewolf.yml"):
+            record = moved.get(source)
+            self.assertIsNotNone(record, source + " did not move")
+            self.assertEqual("partial", record.status, source)
+            self.assertEqual("3", record.wave, source)
+            self.assertEqual("simulator.beeswarm.mob", record.target, source)
+
+        # And the two that must NOT have moved, named.
+        for source in ("beeswarm/mob/ant.yml", "beeswarm/mob/event/rogue-vicious-bee.yml"):
+            record = by_source()[source]
+            self.assertNotEqual("mob", record.rule,
+                                source + " is an unported subsystem and must stay on the catch-all")
+            self.assertEqual("deferred", record.status, source)
 
     def test_the_modifier_files_are_generated_and_the_crate_left_the_platforms_lootbox(self):
         # The two rules Task 31 added, checked for the two facts that are easy to lose and
@@ -550,13 +600,18 @@ class StatMigrationTest(unittest.TestCase):
         # A re-derivation of BeeStatNames.allRequired(). The JVM enforces the real one
         # (ConfigResourcesTest.everyRequiredStatNameIsDeclaredInSimulatorStat); this is the
         # copy that lets --check report a missing name without starting a JVM.
-        # 23 constants + 24 composed = 47, less the one collision (BEE_POLLEN is both a constant
-        # and pollen(PollenColor.BEE)) = 46. Task 17 added the three tool stats, Task 18 the three
-        # armour-only ones and Task 19 the one amulet-only one, so this was 39 before any of the
-        # three and the two sides have to move together.
+        # 24 constants + 24 composed = 48, less the one collision (BEE_POLLEN is both a constant
+        # and pollen(PollenColor.BEE)) = 47. Task 17 added the three tool stats, Task 18 the three
+        # armour-only ones, Task 19 the one amulet-only one and Task 32 MOB_RESPAWN_TIME, so this
+        # was 39 before any of the four and the two sides have to move together.
         names = m.required_stat_names()
-        self.assertEqual(len(names), 46)
-        self.assertEqual(len(set(names)), 46, "BEE_POLLEN is both a constant and a composed name")
+        self.assertEqual(len(names), 47)
+        self.assertEqual(len(set(names)), 47, "BEE_POLLEN is both a constant and a composed name")
+        # Task 32's one, named rather than only counted, for the reason BOND_TREATS is: it is read
+        # by EnemyMobService.respawnCooldown from inside the bee tick, so losing it is a server that
+        # throws where SafeScheduler.guard swallows it. It was declared in simulator.stat before the
+        # mob slice and not *required*, which is the state that lets the generated file lose a name.
+        self.assertIn("MOB_RESPAWN_TIME", names)
         # Task 19's one, named rather than only counted, so losing it is a named failure. It is the
         # ONLY genuinely amulet-only name: the shell amulet's other new buff, TOOL_POLLEN, was
         # already required as pollen(PollenColor.TOOL), because PollenColor has a TOOL colour -

@@ -3,12 +3,16 @@ package dev.matswuuu.simulator.beeswarm.bee.controller;
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler;
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeHiveHandler;
 import dev.matswuuu.simulator.beeswarm.bee.handler.BeeAbilityHandler;
+import dev.matswuuu.simulator.beeswarm.bee.handler.BeeAttackHandler;
 import dev.matswuuu.simulator.beeswarm.util.TimeUtil;
 import dev.matswuuu.simulator.beeswarm.util.V3;
 import org.junit.jupiter.api.Assertions;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.SortedMap;
+import java.util.TreeMap;
 import java.util.UUID;
 
 /**
@@ -279,6 +283,76 @@ public final class TestBees {
      */
     public static BeeAbilityHandler newDecliningAbilityHandler(BeeEntityController controller) {
         return newAbilityHandler(controller, null);
+    }
+
+    /**
+     * A {@link BeeAttackHandler} that claims with {@code target} whenever it is given at least one
+     * mob, so the chain tests can put one between the ability handler and gather and prove it is
+     * consulted.
+     *
+     * <p>One mob, always the same {@code target}, and {@link BeeAttackHandler}'s hooks are
+     * {@code protected} so an anonymous subclass in another package can override all three. The
+     * counter is how {@link #newRecordingAttackHandler} tells an attack happened from a mere claim.
+     *
+     * <p>Nothing in production constructs one: see {@link BeeAttackHandler}'s class comment for why
+     * there is no source of mobs on this platform, and {@code BeeAttackHandlerTest} for the same
+     * reasoning from the handler's side.
+     */
+    public static BeeAttackHandler newAttackHandler(BeeEntityController controller, V3 target) {
+        return newRecordingAttackHandler(controller, target).handler;
+    }
+
+    /**
+     * The same, with the counters the attack tests need: how many times {@code attack} was called
+     * and with which bee index.
+     *
+     * <p>A record holding a {@link V3} would compare by identity, so the two handlers the record
+     * exposes are the real objects and the counters are plain ints.
+     */
+    public static AttackProbe newRecordingAttackHandler(BeeEntityController controller, V3 target) {
+        AttackProbe probe = new AttackProbe();
+        probe.handler = new BeeAttackHandler(controller) {
+            @Override
+            protected SortedMap<V3, Integer> getTargetMobs(UUID playerId) {
+                if (target == null) {
+                    return Collections.emptySortedMap();
+                }
+                // An explicit comparator, and NOT new TreeMap<>(): V3 has no Comparable and no
+                // equals/hashCode, so a natural-order TreeMap throws ClassCastException from
+                // put(). The monolith had the same constraint and the same answer - its
+                // getTargetMobs built `new TreeMap<>(Comparator.comparingDouble(o ->
+                // o.squaredDistance(playerPosition)))` - and one mob makes any total order correct.
+                SortedMap<V3, Integer> mobs = new TreeMap<>((a, b) -> 0);
+                mobs.put(target, 0);
+                return mobs;
+            }
+
+            @Override
+            protected V3 getBeePosition(UUID playerId, int beeIndex, int targetIndex) {
+                probe.beePositions.add(beeIndex);
+                return target;
+            }
+
+            @Override
+            protected void attack(UUID playerId, int beeIndex) {
+                probe.attacks.add(beeIndex);
+            }
+        };
+        return probe;
+    }
+
+    /** The doubles one attack handler exposes, plus what its two hooks recorded. */
+    public static final class AttackProbe {
+
+        /** {@code null} until {@link #newRecordingAttackHandler} has built it. */
+        public BeeAttackHandler handler;
+
+        /** The bee indices {@code getBeePosition} was asked for, in order. */
+        public final List<Integer> beePositions = new ArrayList<>();
+
+        /** The bee indices {@code attack} was called for, in order. */
+        public final List<Integer> attacks = new ArrayList<>();
+
     }
 
 }
