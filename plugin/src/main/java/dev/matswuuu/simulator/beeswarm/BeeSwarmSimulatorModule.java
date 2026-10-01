@@ -54,12 +54,15 @@ import dev.matswuuu.simulator.beeswarm.item.treat.persistent.BssTreatDocument;
 import dev.matswuuu.simulator.beeswarm.perk.BssPerkDonateProcessor;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
+import dev.matswuuu.simulator.beeswarm.effect.BssEffectService;
+import dev.matswuuu.simulator.beeswarm.effect.BssFieldEffectService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInitializer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
 import dev.matswuuu.simulator.beeswarm.quest.CollectionProgressBridge;
 import dev.matswuuu.simulator.beeswarm.quest.StatisticLeaderboardWriter;
 import dev.matswuuu.simulator.beeswarm.shop.BssShopHandler;
 import dev.matswuuu.simulator.beeswarm.user.PollenManager;
+import dev.matswuuu.simulator.beeswarm.util.SafeScheduler;
 import dev.matswuuu.simulator.beeswarm.util.V3;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.game.persistent.GameObjectDocument;
@@ -75,6 +78,7 @@ import ru.cristalix.core.CoreApi;
 import ru.cristalix.core.statistic.IPlayerStatisticService;
 import tools.jackson.databind.ObjectMapper;
 
+import java.util.Collection;
 import java.util.Objects;
 import java.util.Random;
 import java.util.UUID;
@@ -176,6 +180,34 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      */
     ModifierLootboxHandler modifierLootboxItemHandler() {
         return this.modifierLootboxHandler;
+    }
+
+    /**
+     * The effect service, built in {@link #registerBeans()} and <b>scheduled</b> in
+     * {@link #postInit()}.
+     *
+     * <p>A field for the same reason {@link #specialItemHandler} is one: it is constructed where
+     * {@code statService} and {@code beeswarmPlayerService} both exist, and it is consumed by a
+     * later hook. {@code null} between the two, which is never observable — a repeating task cannot
+     * fire before the plugin is enabled.
+     *
+     * <p><b>Not a {@link GameServices} component</b>, and that is the {@code GameServices} rule
+     * rather than an oversight: {@code initializeData} does not need it. The expiry sweep needs no
+     * per-player hook at all — it walks the online players the scheduler hands it — and a component
+     * the initializer never reads is the lie {@code GameServices} exists to prevent.
+     *
+     * @see dev.matswuuu.simulator.beeswarm.effect.BssEffectService
+     */
+    private BssEffectService effectService;
+
+    /**
+     * The effect service, for the wiring test that asserts {@code postInit()} scheduled it through
+     * {@link dev.matswuuu.simulator.beeswarm.util.SafeScheduler} and with the monolith's one-second
+     * period. Package-visible for the reason {@link #specialItemItemHandler()} is: nothing can call
+     * {@code postInit()} in a test, so the claim is asserted from source and from this field.
+     */
+    BssEffectService effectService() {
+        return this.effectService;
     }
 
     public BeeSwarmSimulatorModule(Plugin plugin,
@@ -648,6 +680,33 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // naming the badge is the difference between a config defect and a balance bug.
         BssBadgeService badgeService = new BssBadgeService(configModule.getBadgeConfig());
 
+        // The effect system, and the fourth hand whose stat provider BeeSwarmPlayer's constructor
+        // registers. `statService` is needed because an effect's buffs are enriched when they start
+        // - `StatService.enrich` writes displayName and textureDisplay, and an un-enriched stat
+        // renders as the literal string "null +800" on a stat screen. `System::currentTimeMillis` is
+        // the clock, injected so a test can drive expiry without waiting out a 900-second dice; see
+        // BssEffectService's class comment, which is the long version of that.
+        //
+        // `this::onlineBeeswarmPlayers` is the third seam of this shape in this file, after
+        // `this::findPlayer` and `this::findPosition`, and for the same reason: the platform's
+        // SimulatorPlayerService has NO online-player accessor (javap against the resolved
+        // 20261001.214404-998 jar - its whole public surface is addItem/takeItem/takeItemsByIds/
+        // hasEnoughItems/addItems/takeItems/getResources/initializeInventory), so the composition
+        // root is the only place that knows how a player is enumerated. Main thread only, and it is:
+        // the only caller is BssEffectService.expireAllOnline, from inside a Bukkit repeating task.
+        this.effectService = new BssEffectService(
+                statService,
+                System::currentTimeMillis,
+                this::onlineBeeswarmPlayers);
+
+        // The field-effect executor, FieldEffectManager, and a statement with no assignment for
+        // GameServices' reason: its three callers in the monolith were the dice and glitter use
+        // handlers, and neither item family is ported (`item/` is frozen for this wave and
+        // `item/usable/{boostItem,diceItem,glitter}.yml` have no prefix here). See
+        // BssFieldEffectService's class comment for the whole argument, and for the two client
+        // payloads it deliberately does not send.
+        new BssFieldEffectService(this.effectService);
+
         this.gameServices = new GameServices(beeController, new BssEquipment(gameObjectService),
                 badgeService);
     }
@@ -813,6 +872,52 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         Objects.requireNonNull(gameServices, "registerBeans() must run before postInit()")
                 .beeController()
                 .start(plugin);
+
+        // The effect expiry sweep, and the fourth task this file schedules. It goes through
+        // SafeScheduler because an effect loop that dies silently is this project's signature
+        // failure: Bukkit PERMANENTLY cancels a repeating task the first time it throws, with no
+        // warning, so an unguarded expiry loop would leave every buff in the game frozen at whatever
+        // it was when it died and nothing would say so.
+        //
+        // Scheduled from the main thread here and never from the injected `executor`, which is a
+        // virtual-thread pool for I/O and database writes.
+        //
+        // EXPIRY_PERIOD_TICKS is 20 - one second - which is the monolith's
+        // `@Scheduled(fixedRate = 1, TimeUnit.SECONDS)`. It is also the size of the window in which a
+        // container that has just ended still contributes, because the effect StatProvider has no
+        // clock to filter with; BssEffectService records that trade in full.
+        SafeScheduler.scheduleRepeating(plugin,
+                Objects.requireNonNull(effectService,
+                        "registerBeans() must run before postInit()")::expireAllOnline,
+                BssEffectService.TASK_NAME,
+                BssEffectService.EXPIRY_PERIOD_TICKS,
+                BssEffectService.EXPIRY_PERIOD_TICKS);
+    }
+
+    /**
+     * Every online player, narrowed to Beeswarm's.
+     *
+     * <p>The third seam of this shape in this file — see {@link #findPlayer(UUID)} and
+     * {@link #findPosition(SimulatorPlayer)} for the first two — and the reason is that
+     * {@code SimulatorPlayerService} has no online-player accessor. Verified with {@code javap -p}
+     * against the resolved {@code dev.matswuuu.simulator:plugin:1.0.0-SNAPSHOT} build
+     * {@code 20261001.214404-998}, where its declared public methods are {@code initializeInventory},
+     * {@code addItem}, {@code takeItem}, {@code takeItemsByIds}, {@code getResources},
+     * {@code hasEnoughItems} (twice), {@code addItems} and {@code takeItems} and nothing else.
+     *
+     * <p>Filters a non-{@link BeeSwarmPlayer} bungee player out rather than throwing a
+     * {@code ClassCastException} from inside the expiry task — where {@link SafeScheduler} would
+     * catch it and <em>every</em> effect would stop expiring for the rest of the server's life.
+     *
+     * <p>Main thread only, and it is: {@link Bukkit#getOnlinePlayers()} is Bukkit API and the sole
+     * caller is a Bukkit repeating task.
+     */
+    private Collection<BeeSwarmPlayer> onlineBeeswarmPlayers() {
+        return Bukkit.getOnlinePlayers().stream()
+                .map(player -> player.getBungeePlayer())
+                .filter(BeeSwarmPlayer.class::isInstance)
+                .map(BeeSwarmPlayer.class::cast)
+                .toList();
     }
 
 }

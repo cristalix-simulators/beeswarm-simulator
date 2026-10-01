@@ -1,6 +1,9 @@
 package dev.matswuuu.simulator.beeswarm.player;
 
 import dev.matswuuu.simulator.beeswarm.badge.BssBadgeData;
+import dev.matswuuu.simulator.beeswarm.effect.BssEffectMap;
+import dev.matswuuu.simulator.beeswarm.effect.BssEffectService;
+import dev.matswuuu.simulator.beeswarm.effect.BssEffectStatProvider;
 import dev.matswuuu.simulator.beeswarm.player.persistence.BeeSwarmPlayerDocument;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
 import dev.matswuuu.simulator.number.BigNumber;
@@ -100,6 +103,11 @@ import java.util.UUID;
  * and the constructor's own comment says why.</b> It needs the badge catalogue, which is a config
  * prefix, and this constructor is reached from {@code BeeSwarmPlayerDocument.createPlayer} with
  * nothing but a UUID.
+ *
+ * <p><b>The effect provider is the fourth, and it is registered here for the badge's reason
+ * inverted.</b> An effect needs no catalogue — only this player — so the constructor is sufficient,
+ * and it is the one place that runs exactly once per player and has the map to read. Its state is
+ * {@link #effects}, which is the monolith's {@code User.effects}.
  */
 @Slf4j
 @Data
@@ -154,6 +162,21 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
      */
     private final Map<String, BssBadgeData> badges = new LinkedHashMap<>();
 
+    /**
+     * The player's running effects — the monolith's {@code User.effects}, an {@code EffectMap} on
+     * the player and the only place an effect lived there.
+     *
+     * <p>On the player rather than in a service, and that is the same decision {@link #bees} and
+     * {@link #badges} record: this is per-player state the document has to refill, so it belongs
+     * beside them. A service holding {@code Map<UUID, BssEffectMap>} would be a second owner of the
+     * same thing with no second writer.
+     *
+     * <p>Initialised with the <b>system clock</b>, and it does not hold a clock at all — see
+     * {@link BssEffectMap}'s class comment for the two doors time comes through instead, and
+     * {@link BssEffectService} for why a clock cannot be handed to the provider this map feeds.
+     */
+    private final BssEffectMap effects = new BssEffectMap();
+
     public BeeSwarmPlayer(UUID id) {
         super(id);
         // The base class has already registered its aura and active-pet providers, and assigned
@@ -167,6 +190,18 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
         // instead, which is the platform's own per-player hook and the one GameServices exists to
         // reach.
         registerStatProvider(() -> getInventory().getEquippedStats());
+
+        // The EFFECT provider, the fourth and final one. Here rather than from
+        // initializeData for the badge's reason inverted: an effect needs no config, only this
+        // player, so the constructor is enough - and this is the only place that runs exactly once
+        // per player and has the map to read. Registering one per effect would accumulate for the
+        // life of the player, because SimulatorPlayer keeps its providers in a Set and offers no
+        // unregisterStatProvider; read off the resolved 1.0.0-SNAPSHOT jar with javap -p, which is
+        // where BssEffectStatProvider's class comment records it too.
+        //
+        // A lambda and not a BssEffectStatProvider instance, for the reason the line above is a
+        // lambda: nothing is read at registration time, and the effect map is still empty.
+        registerStatProvider(() -> getEffects().activeStats());
     }
 
     /**

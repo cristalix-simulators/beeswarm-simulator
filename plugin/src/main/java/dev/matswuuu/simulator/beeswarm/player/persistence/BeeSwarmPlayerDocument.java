@@ -1,6 +1,9 @@
 package dev.matswuuu.simulator.beeswarm.player.persistence;
 
 import dev.matswuuu.simulator.beeswarm.badge.BssBadgeData;
+import dev.matswuuu.simulator.beeswarm.effect.BssEffectContainerDocument;
+import dev.matswuuu.simulator.beeswarm.effect.BssEffectMap;
+import dev.matswuuu.simulator.beeswarm.effect.BssEffectService;
 import dev.matswuuu.simulator.beeswarm.item.EquipmentSlot;
 import dev.matswuuu.simulator.beeswarm.item.modifier.AttachedItemModifiers;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
@@ -19,7 +22,7 @@ import java.util.stream.Collectors;
 
 /**
  * What Beeswarm adds to the platform's player document: the pollen, the bees, the equipment, the
- * socketed item modifiers and the badges.
+ * socketed item modifiers, the badges and the running effects.
  *
  * <p>The base {@code SimulatorPlayerDocument} owns the id, inventory, settings, donate, statistics,
  * quest/shop/battle-pass stores and the aura/pet selection; {@link #write} and {@link #read} delegate
@@ -114,6 +117,29 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
 
     private Map<String, BssBadgeData> badges = new LinkedHashMap<>();
 
+    /**
+     * The player's running, <em>saveable</em> effects, one row per container.
+     *
+     * <p>Added by the effect slice, and it is a plain addition rather than a migration: a document
+     * written before this field existed has no such key, {@link #read()} installs nothing, and the
+     * player simply has no effects — the same good failure {@link #itemModifiers} records.
+     *
+     * <p><b>Only the {@code shouldBeSaved} half is here</b>, so the list is
+     * {@code player.getEffects().persisted()} rather than {@code values()}. The monolith's
+     * {@code EffectMap} made exactly this distinction ({@code effects} versus {@code dirtyEffects});
+     * an ability's boost is {@code shouldBeSaved() == false} and an unsaved container that came
+     * back would be a buff the player never earned again.
+     *
+     * <p><b>The wall-clock window is stored</b> — {@code start} and {@code end}, on
+     * {@link BssEffectContainerDocument}. That is the whole reason an effect is persisted: a
+     * 1200-second super-smoothie has to come back with the 600 seconds it had left, and
+     * {@link BssEffectMap}'s constructor does not restart it. What it does do is
+     * {@link BssEffectService#restore} below, which is the monolith's
+     * {@code EffectService.onModLoaded} {@code removeIf(isEnded)} and the only thing standing
+     * between a save taken three hours ago and a permanent buff.
+     */
+    private List<BssEffectContainerDocument> effects = new ArrayList<>();
+
     @Override
     protected BeeSwarmPlayer createPlayer(UUID playerId) {
         return new BeeSwarmPlayer(playerId);
@@ -153,6 +179,11 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
         Map<String, BssBadgeData> snapshot = new LinkedHashMap<>();
         simulatorPlayer.getBadges().forEach((name, badge) -> snapshot.put(name, badge.copy()));
         this.badges = snapshot;
+        // `persisted()`, not `values()`: an unsaved effect is real for this session and must not
+        // come back on the next login. Each row is a fresh document holding its own StatDocuments,
+        // so a save can never alias the live container's Stat instances - the same reason the bees,
+        // the equipment map and the badges are all copied here.
+        this.effects = BssEffectContainerDocument.fromAll(simulatorPlayer.getEffects().persisted());
     }
 
     /**
@@ -204,6 +235,17 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
         if (this.badges != null) {
             this.badges.forEach((name, badge) -> player.getBadges().put(name, badge.copy()));
         }
+        // Refilled in place rather than replaced, for #bees' reason and `effects` being final: a
+        // fresh BssEffectMap would be the same document's map and the player's is the live one.
+        player.getEffects().clear();
+        BssEffectContainerDocument.toAll(this.effects)
+                .forEach(container -> player.getEffects().put(container));
+        // THEN the stale-save prune, and it is after the install for the only reason that order
+        // works: a container whose window closed while the player was offline must not be in the map
+        // at all, and the map has no time filter of its own (BssEffectMap's class comment is the
+        // long version). The cache invalidation inside restore() is belt and braces on a fresh
+        // player, but it is the documented protocol and this is the documented caller.
+        BssEffectService.restore(player, System.currentTimeMillis());
         return player;
     }
 
