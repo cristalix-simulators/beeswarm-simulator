@@ -5,9 +5,8 @@ import dev.matswuuu.simulator.beeswarm.ability.AbilityService;
 import dev.matswuuu.simulator.beeswarm.badge.BssBadgeService;
 import dev.matswuuu.simulator.beeswarm.battlepass.BssBattlePassProgression;
 import dev.matswuuu.simulator.beeswarm.battlepass.BssBattlePassShopProgressListener;
+import dev.matswuuu.simulator.beeswarm.bee.BeeTypeAmounts;
 import dev.matswuuu.simulator.beeswarm.bee.ServerBeeEntityController;
-import dev.matswuuu.simulator.beeswarm.bee.UnportedBeeGatherAmount;
-import dev.matswuuu.simulator.beeswarm.bee.UnportedBeeProduction;
 import dev.matswuuu.simulator.beeswarm.bee.WorldHiveSlots;
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.ServerBeeHiveHandler;
 import dev.matswuuu.simulator.beeswarm.bee.handler.ServerBeeGatherHandler;
@@ -21,6 +20,12 @@ import dev.matswuuu.simulator.beeswarm.item.BssArmor;
 import dev.matswuuu.simulator.beeswarm.item.BssEquipment;
 import dev.matswuuu.simulator.beeswarm.item.BssTool;
 import dev.matswuuu.simulator.beeswarm.item.ToolItemFactory;
+import dev.matswuuu.simulator.beeswarm.item.egg.BssEgg;
+import dev.matswuuu.simulator.beeswarm.item.egg.BssEggFactory;
+import dev.matswuuu.simulator.beeswarm.item.egg.BssEggHatchService;
+import dev.matswuuu.simulator.beeswarm.item.egg.config.BssCertainEggConfig;
+import dev.matswuuu.simulator.beeswarm.item.egg.config.DerivedConfigSupplier;
+import dev.matswuuu.simulator.beeswarm.item.egg.persistent.BssEggDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssAmuletDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssArmorDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument;
@@ -155,10 +160,27 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * {@code preInit()} has run.
      *
      * <p>The {@link Random} is production's own, because {@code PollenManager} takes one so that the
-     * crit rolls are deterministic under test and genuinely random everywhere else. The two unported
-     * seams — {@link UnportedBeeProduction} and {@link UnportedBeeGatherAmount} — are passed the same
-     * way: they throw by name rather than paying a placeholder. Only the gather one is reachable
-     * today, so only the gather one will be seen in a log; see its class comment.
+     * crit rolls are deterministic under test and genuinely random everywhere else, and because
+     * {@code BssEggHatchService} takes one for the same reason.
+     *
+     * <p><b>The two bee-amount seams are {@link BeeTypeAmounts} and they no longer refuse.</b> They
+     * were {@code UnportedBeeProduction} and {@code UnportedBeeGatherAmount}, both of which threw
+     * because {@code beeType.yml} was not ported; {@code configs/bee.yml} now carries all thirty-seven
+     * of its entries, and one class answers both interfaces because the monolith read both numbers off
+     * one {@code BeeType} record through one curve. This is the single functional win of this slice:
+     * {@code PollenConversionService} is untouched and the amount arriving at it is finally real.
+     *
+     * <p><b>What is still not reachable is the TRIGGER, and it is worth being exact about.</b>
+     * {@code BeeProductionSource} is called from exactly one place,
+     * {@code ServerBeeHiveHandler.makeHoney}, which {@code BeeHiveHandler.handle} reaches only after a
+     * full 720&deg; spin of a bee that belongs to a player {@code setConverting(playerId, true)} put in
+     * {@code convertingBeeMap} — and nothing in the tree calls that. It is the unbuilt
+     * {@code HiveManager}, whose constructor has to pass a real source for this class to be replaced
+     * at all, and that was true of the throw as well. What changed is that everything downstream of
+     * the trigger now works: the roster can be non-empty (an egg hatches), a bee's production resolves
+     * to the monolith's number, and the conversion banks it. Three of the four links did not exist a
+     * slice ago; the fourth is the zone, and it is the same one {@code ServerBeeHiveHandler}'s own
+     * javadoc records.
      *
      * <p>{@code worldService} is readable here: {@code SimulatorModule} assigns it in
      * {@code preInit()}, which has already run. That is the whole reason this wiring is in
@@ -234,11 +256,15 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         ServerBeeEntityController beeController = new ServerBeeEntityController();
         PollenConversionService conversionService =
                 new PollenConversionService(beeController, collectionProgress);
+
+        // The two per-bee-type amounts, one class answering both seams, and the SUPPLIER rather than
+        // a bound bean: a /sim reload rebinds `simulator.beeswarm.bee` into a fresh instance, so a
+        // captured bean would freeze every production amount at boot.
         new ServerBeeHiveHandler(
                 beeController,
                 new WorldHiveSlots(worldService),
                 conversionService,
-                new UnportedBeeProduction(),
+                new BeeTypeAmounts(configModule.getBeeTypeConfig()),
                 this::findPlayer);
 
         // The ability catalogue's index, and the only statement here with no assignment. It is
@@ -260,7 +286,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 beeController,
                 fieldService,
                 new PollenManager(fieldService, new Random(), collectionProgress),
-                new UnportedBeeGatherAmount(),
+                new BeeTypeAmounts(configModule.getBeeTypeConfig()),
                 this::findPlayer);
 
         GameObject.REGISTRY.registerSubtype(BssTool.TYPE, BssTool.class);
@@ -287,6 +313,51 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         GameObjectDocument.REGISTRY.registerSubtype(BssSpecialItem.TYPE, BssSpecialItemDocument.class);
         gameObjectService.registerConfig(configModule.getSpecialItemConfig());
         gameObjectService.registerFactory(new BssSpecialItemFactory());
+
+        // The eggs, and the first family registered in FIVE registrations rather than four, because
+        // the monolith declared four eggs in a file and generated thirty-seven more from the bee types
+        // at config time (`CertainEggConfiguration`, an ItemProvider). Both land in the same
+        // `GameObjectService.allDefinitions` map keyed by name, so they are one namespace and one
+        // extra `registerConfig` over the usual four covers all forty-one.
+        //
+        // `registerSubtype` and `registerConfig` come first, exactly as for the three families above,
+        // and the order is the one `BssItemDocument` documents: `GameObjectDocument.from` reads
+        // `GameObject.REGISTRY` to learn a type string and gets null - not a throw - for a class
+        // nothing registered, so a missing first line surfaces as "Unknown object type: null" on the
+        // first player's save.
+        //
+        // The SECOND registerConfig is the generated catalogue, and `DerivedConfigSupplier` is what
+        // lets a computed GameObjectConfig reach `registerConfig(ConfigSupplier)` at all - ConfigSupplier
+        // has two abstract methods and there is no provider mechanism on this platform. Its
+        // `onReload` fires both halves against the same instance, which is what makes a `/sim reload`
+        // that adds a bee type add its certain egg in the same pass; see that class.
+        GameObject.REGISTRY.registerSubtype(BssEgg.TYPE, BssEgg.class);
+        GameObjectDocument.REGISTRY.registerSubtype(BssEgg.TYPE, BssEggDocument.class);
+        gameObjectService.registerConfig(configModule.getEggConfig());
+        gameObjectService.registerConfig(new DerivedConfigSupplier<>(
+                new BssCertainEggConfig(configModule.getBeeTypeConfig())));
+        gameObjectService.registerFactory(new BssEggFactory());
+
+        // The hatch service, and NOT a GameServices component: nothing reaches it through the player
+        // initializer. Its reader in the monolith was `UserUseSlotItemEvent`, a client payload on
+        // `bss:slot_item_use`, and this slice builds no UI - the mod module is a twelve-line stub and
+        // sends nothing either way. So it is a statement with no assignment, which is the same shape
+        // `AbilityService` above takes and the same reason: a component nothing reads is the lie
+        // GameServices exists to prevent. It is built HERE rather than in
+        // `registerMessageListeners()` because it needs `gameObjectService`, which is a `protected`
+        // SimulatorModule field assigned in preInit() - the hook that owns the payload listener does
+        // not run until after registerBeans().
+        //
+        // What it IS for today is being reachable at all: it is the only producer of a
+        // `BeeSwarmPlayer.BeeEntry`, so without it the roster is always empty, the tick has nothing to
+        // move and `BeeProductionSource` is never asked about anything. BssEggWiringTest drives it
+        // directly, which is how the chain is exercised while the trigger is still missing.
+        new BssEggHatchService(
+                configModule.getBeeTypeConfig(),
+                gameObjectService,
+                Objects.requireNonNull(beeswarmPlayerService,
+                        "getPlayerService() runs inside preInit(), before registerBeans()"),
+                new Random());
 
         // The use handler, and NOT a GameServices component: its reader is the platform's
         // MessageService, which holds every registered PayloadListener in a set it dispatches from,

@@ -5,10 +5,12 @@ import dev.matswuuu.config.ConfigurationService;
 import dev.matswuuu.config.format.ConfigFormatRegistry;
 import dev.matswuuu.config.provider.ClasspathConfigProvider;
 import dev.matswuuu.simulator.beeswarm.badge.BssBadgeConfig;
+import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig;
 import dev.matswuuu.simulator.beeswarm.config.ConfigResourcesTest;
 import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssItemConfig;
+import dev.matswuuu.simulator.beeswarm.item.egg.config.BssEggConfig;
 import dev.matswuuu.simulator.beeswarm.item.special.config.BssSpecialItemConfig;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.battlepass.config.BattlePassConfig;
@@ -341,6 +343,36 @@ public final class BssTestConfigs {
      */
     public static ConfigSupplier<BssSpecialItemConfig> specialItemConfig() {
         return supplier(BssSpecialItemConfig.class, "simulator.beeswarm.item.special");
+    }
+
+    /**
+     * The bee-type catalogue, on {@code simulator.beeswarm.bee} — the tenth recipe, and the first one
+     * whose bean is not about an item.
+     *
+     * <p>A plain {@code ConfigSupplier}, not a wired {@code GameObjectService}, for
+     * {@code BssBadgeConfig}'s reason: a bee type is not an item, so there is no factory to compose.
+     * {@link dev.matswuuu.simulator.beeswarm.bee.BeeTypeAmounts} takes this supplier directly rather
+     * than a bound bean, which is what makes a {@code /sim reload}'s changed {@code productionAmount}
+     * visible on a bee's next spin.
+     */
+    public static ConfigSupplier<BssBeeTypeConfig> beeTypeConfig() {
+        return supplier(BssBeeTypeConfig.class, "simulator.beeswarm.bee");
+    }
+
+    /**
+     * The four declared eggs, on {@code simulator.beeswarm.item.base.egg} — the eleventh recipe.
+     *
+     * <p>A supplier rather than a service for the same reason as
+     * {@link #specialItemConfig()}: a test that only wants the four definitions has no use for a
+     * factory. A test that wants the thirty-seven generated certain eggs composes the two itself —
+     * {@code dev.matswuuu.simulator.beeswarm.item.egg.BssEggWiringTest} does it through the real
+     * {@link dev.matswuuu.simulator.beeswarm.item.egg.config.DerivedConfigSupplier} and the real
+     * {@link dev.matswuuu.simulator.beeswarm.item.egg.config.BssCertainEggConfig}, because that pair
+     * <em>is</em> what the composition root registers and a hand-built list would prove nothing about
+     * it.
+     */
+    public static ConfigSupplier<BssEggConfig> eggConfig() {
+        return supplier(BssEggConfig.class, "simulator.beeswarm.item.base.egg");
     }
 
     private static <T> ConfigSupplier<T> supplier(Class<T> configClass, String prefix) {

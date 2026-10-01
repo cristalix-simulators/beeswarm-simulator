@@ -3,7 +3,7 @@ package dev.matswuuu.simulator.beeswarm;
 import dev.matswuuu.simulator.beeswarm.bee.BeeGatherAmountSource;
 import dev.matswuuu.simulator.beeswarm.bee.ServerBee;
 import dev.matswuuu.simulator.beeswarm.bee.ServerBeeEntityController;
-import dev.matswuuu.simulator.beeswarm.bee.UnportedBeeProduction;
+import dev.matswuuu.simulator.beeswarm.bee.BeeTypeAmounts;
 import dev.matswuuu.simulator.beeswarm.bee.controller.BeeEntityController;
 import dev.matswuuu.simulator.beeswarm.bee.controller.TestBees;
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler;
@@ -19,6 +19,7 @@ import dev.matswuuu.simulator.beeswarm.field.FlowerBlock;
 import dev.matswuuu.simulator.beeswarm.hive.BeeProductionSource;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotSource;
 import dev.matswuuu.simulator.beeswarm.hive.PollenConversionService;
+import dev.matswuuu.simulator.beeswarm.item.BssTestConfigs;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.quest.TestBridges;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
@@ -94,12 +95,13 @@ import dev.matswuuu.simulator.beeswarm.item.BssTestConfigs;
  *       the flight, the 36-arrival bob, the resolution back to a {@link FlowerBlock}, the pricing by
  *       {@code BEE_POLLEN} and the collection are all the code a live server runs. The substituted
  *       input on this side is the trip's worth, and only that.</li>
- *   <li><b>The bee's two per-type amounts are substituted</b>, because both come from
- *       {@code beeType.yml}: {@link FixedProduction} for the hive and {@link FixedGatherAmount} for
- *       the gather. Both real sources — {@link UnportedBeeProduction} and
- *       {@link dev.matswuuu.simulator.beeswarm.bee.UnportedBeeGatherAmount} — throw rather than
- *       guess, and {@link #theProductionAmountIsTheOnlySubstitutionAndTheRealSourceRefuses()} keeps
- *       the hive half of that honest.</li>
+ *   <li><b>The bee's two per-type amounts are substituted</b>: {@link FixedProduction} for the hive
+ *       and {@link FixedGatherAmount} for the gather. Both come from {@code beeType.yml}, which this
+ *       project's Wave 2 egg slice ported — the shipped {@link BeeTypeAmounts} answers both, and
+ *       {@link #theProductionAmountIsTheOnlySubstitutionAndTheShippedSourcePaysTheMonolithsNumbers()}
+ *       keeps the hive half of the substitution honest by measuring the real one beside it. The
+ *       substitutes remain because this gate's job is to make a batch a pure arrival count, and a
+ *       catalogue lookup per bee would not be.</li>
  *   <li><b>The roster bookkeeping around the loop is not here.</b> The gate drives
  *       {@link BeeEntityController#move}, which is the per-bee body of the package-private
  *       {@code ServerBeeEntityController.tick}, because that method is not visible from this package.
@@ -124,10 +126,11 @@ import dev.matswuuu.simulator.beeswarm.item.BssTestConfigs;
  *       {@link PollenManager} never reads it - a bee's trip is worth whatever the caller put in the
  *       {@link PollenCalculation} - so a zero there is inert on this path.
  *       {@link #theGatherPathReadsTheCallersTripValueAndNotPollenCollect()} says so.</li>
- *   <li><b>{@code UnportedBeeProduction} throws</b>. Structurally unreachable today: the only caller
- *       of {@code setConverting} is {@code ServerBeeHiveHandler.setConverting} itself, which nothing
- *       calls. It throws rather than answering {@code 0} because a zero makes a hive spin the full
- *       720 degrees and pay nothing, forever, without logging.</li>
+ *   <li><b>The hive's TRIGGER is still unreachable.</b> The only caller of {@code setConverting} is
+ *       {@code ServerBeeHiveHandler.setConverting} itself, which nothing calls — the unbuilt
+ *       {@code HiveManager} and its {@code hiveconvert} zone. That was the one thing this gate could
+ *       not reach, and it still cannot; what the bee-type slice changed is that everything downstream
+ *       of it now works, so the day the zone lands there is a wired path rather than a thrown one.</li>
  *   <li><b>No fixture here holds a perk.</b> The monolith's {@code Perk.DOUBLE_POLLEN} makes a trip
  *       {@code x4}, and {@code ServerBeeGatherHandler.pollenPerkMultiplier} now asks per player —
  *       but none of these fixtures is granted one, so every absolute pollen figure below is "what
@@ -604,22 +607,25 @@ class CoreLoopIntegrationTest {
     }
 
     /**
-     * The production amount is the gate's one substituted number, and the real source says so loudly
-     * rather than paying nothing.
+     * The production amount is the gate's one substituted number, and the shipped source is measured
+     * beside it rather than assumed.
      *
      * <p>The arithmetic half is
      * {@link #theHivePaysProductionTimesRateTimesHoneyPerPollen(double)}, which shows the gate's honey
      * moves with the substituted input and so is not reading a constant of its own. This is the
-     * honesty half: the shipped {@link UnportedBeeProduction} refuses by name, and a gate that
-     * quietly used a fixed number would be indistinguishable from one that had ported
-     * {@code beeType.yml}.
+     * honesty half, and its subject changed when {@code beeType.yml} was ported: it used to assert
+     * that the shipped source <em>refused</em>, because a gate that quietly used a fixed number was
+     * then indistinguishable from one that had ported the config. Now the config is ported, so the
+     * claim is that the gate's stand-in sits inside the band the real one spans and that the real one
+     * answers the monolith's own numbers.
      *
-     * <p>Partly overlaps
-     * {@code BeeSwarmWiringTest.theUnportedProductionSourceRefusesRatherThanPayingNothing},
-     * deliberately: that one is about the wiring, this one is about what the gate stands in for.
+     * <p>Partly overlaps {@code BeeSwarmWiringTest.theShippedProductionSourceAnswersTheMonolithsNumber},
+     * deliberately: that one is about the wiring, this one is about what the gate stands in for. The
+     * difference is that this class's {@code gate.player} has no bee in it by default — the assertion
+     * below builds one, so the comparison is made through the same call the hive makes.
      */
     @Test
-    void theProductionAmountIsTheOnlySubstitutionAndTheRealSourceRefuses() {
+    void theProductionAmountIsTheOnlySubstitutionAndTheShippedSourcePaysTheMonolithsNumbers() {
         // The range, not an equality against the constant that initialises the stand-in: the
         // previous version of this line was `assertEquals(PRODUCTION, productionAmount(...))`, which
         // compares a field to its own initialiser and so can never fail however far the number drifts.
@@ -630,12 +636,26 @@ class CoreLoopIntegrationTest {
                         + "ordinary-bee-to-legendary range of 20 to 250 or it is a balance decision "
                         + "rather than a substitution");
 
-        UnsupportedOperationException thrown = assertThrows(UnsupportedOperationException.class,
-                () -> new UnportedBeeProduction().productionAmount(this.gate.player, 0),
-                "the shipped source must still refuse, or the hive would spin 720 degrees and pay "
-                        + "nothing on every batch, forever, without logging");
-        assertTrue(thrown.getMessage().contains("beeType.yml"),
-                "and it has to name what is missing: " + thrown.getMessage());
+        // And the real source, over the shipped catalogue, through the same interface the hive holds.
+        // A level-1 basic bee is (int)(20 * (1 + 2 * 1)) = 60 and a level-1 diamond bee 750, so a
+        // stand-in of PRODUCTION is demonstrably NOT what the configuration produces — which is the
+        // point of substituting it.
+        BeeProductionSource shipped = new BeeTypeAmounts(BssTestConfigs.beeTypeConfig());
+        // The gate's fixture bee is called `ordinary`, which the catalogue has never heard of - which
+        // is itself the assertion below. Name it `basic` first so the shipped source has something it
+        // can resolve, and so the stand-in and the real source are asked the same question.
+        BeeSwarmPlayer.BeeEntry bee = this.gate.player.getBees().get(0);
+        String before = bee.getType();
+        bee.setType("basic");
+        assertEquals(60.0, shipped.productionAmount(this.gate.player, 0), EPSILON,
+                "a level-1 `basic` in the monolith's beeType.yml carries productionAmount 20 and "
+                        + "PRODUCTION is 2, so (int)(20 * 3) = 60. This is the number the hive pays "
+                        + "per batch for this bee when it is not stubbed, and it is deliberately NOT "
+                        + "PRODUCTION");
+        assertEquals(PRODUCTION, this.gate.production.productionAmount(this.gate.player, 0),
+                "and the stand-in is still what the gate's own batches use, so the substitution is "
+                        + "visible rather than quietly equal");
+        bee.setType(before);
     }
 
     // ---------------------------------------------------------------- the shipped configuration
@@ -1008,7 +1028,7 @@ class CoreLoopIntegrationTest {
          *
          * <p>A named class rather than a lambda because the counter is the point: a
          * {@code index -> PLAYER_POSITION.copy()} is indistinguishable from a stub that measures
-         * nothing, and the same reasoning {@code UnportedBeeProduction} gives for refusing to return
+         * nothing, and the same reasoning {@code FixedProduction} gives for being a named class
          * {@code 0}. It is also a separate object for a second reason - {@code this} cannot be
          * referenced in a {@code super(...)} argument, so an inline counter method would not compile
          * where the slot source has to be passed.
@@ -1048,9 +1068,11 @@ class CoreLoopIntegrationTest {
     /**
      * The stand-in for {@code beeType.yml}'s per-bee production, recording what it was asked.
      *
-     * <p>Named rather than a lambda for the reason {@code UnportedBeeProduction} refuses rather than
-     * returning {@code 0}: an anonymous {@code (player, index) -> 20} is indistinguishable from a
-     * stub that measures nothing. {@link FixedGatherAmount} is the same argument on the gather side.
+     * <p>Named rather than a lambda because the counter is the claim: an anonymous
+     * {@code (player, index) -> 20} is indistinguishable from a stub that measures nothing, and the
+     * hive half of this gate exists to count batches. {@link FixedGatherAmount} is the same argument
+     * on the gather side, and {@code theProductionAmountIsTheOnlySubstitutionAndTheShippedSourcePaysTheMonolithsNumbers}
+     * is what keeps both honest against the real catalogue.
      */
     private static final class FixedProduction implements BeeProductionSource {
 

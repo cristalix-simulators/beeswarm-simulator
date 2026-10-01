@@ -1,19 +1,21 @@
 package dev.matswuuu.simulator.beeswarm.bee.handler;
 
 import dev.matswuuu.simulator.beeswarm.bee.BeeGatherAmountSource;
-import dev.matswuuu.simulator.beeswarm.bee.UnportedBeeGatherAmount;
+import dev.matswuuu.simulator.beeswarm.bee.BeeTypeAmounts;
 import dev.matswuuu.simulator.beeswarm.bee.controller.TestBees;
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler;
 import dev.matswuuu.simulator.beeswarm.field.Field;
 import dev.matswuuu.simulator.beeswarm.field.FieldArea;
 import dev.matswuuu.simulator.beeswarm.field.FieldColor;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
+import dev.matswuuu.simulator.beeswarm.item.BssTestConfigs;
 import dev.matswuuu.simulator.beeswarm.perk.BssPerk;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.quest.TestBridges;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
 import dev.matswuuu.simulator.beeswarm.stat.PollenColor;
 import dev.matswuuu.simulator.beeswarm.user.PollenManager;
+import dev.matswuuu.simulator.beeswarm.util.BeeUtil;
 import dev.matswuuu.simulator.beeswarm.util.V3;
 import dev.matswuuu.simulator.stat.FlatStat;
 import dev.matswuuu.simulator.stat.PercentStat;
@@ -48,12 +50,14 @@ import static org.mockito.Mockito.when;
  * registrations on the platform's own stat cache, and the real {@link BeeGatherHandler} search and
  * 36-arrival bob above it.
  *
- * <p><b>The one substituted input is the gather amount</b>, which comes from the unported
- * {@code beeType.yml}. It stands in through a {@link FixedGatherAmount} here, and the shipped
- * {@link UnportedBeeGatherAmount} is exercised separately by
- * {@link #theShippedSourceRefusesByNameRatherThanPayingNothing()} and
- * {@link #aZeroGatherAmountWouldBobAndDeliverNothingForever()} — the last of which is the argument
- * for refusing rather than answering zero, checked against the real handler instead of a comment.
+ * <p><b>The one substituted input is the gather amount.</b> It came from {@code beeType.yml}, which
+ * this slice ported, so {@link FixedGatherAmount} is no longer standing in for anything: it is a
+ * fixture that lets every other test in this class state its expected pollen as {@code TRIP} rather
+ * than as a product of a config lookup and a level. The shipped {@link BeeTypeAmounts} is exercised
+ * in its own right by {@link #theShippedSourceAnswersTheMonolithsNumberForTheBeesType()} and
+ * {@link #aBeeWhoseTypeTheCatalogueLostFailsTheDeliveryLoudlyRatherThanPayingNothing()}, and the
+ * argument for refusing rather than answering zero is still checked against the real handler by
+ * {@link #aZeroGatherAmountWouldBobAndDeliverNothingForever()}.
  *
  * <h2>The bob is {@code BeeGatherHandlerTest}'s; this class only needs it to finish</h2>
  *
@@ -78,8 +82,18 @@ class ServerBeeGatherHandlerTest {
      */
     private static final V3 FIELD_MID = new V3(-7, 64, -7);
 
-    /** What one trip is worth: the stand-in for the unported bee type's {@code gatherAmount}. */
+    /** What one trip is worth: a fixture, standing in for nothing since the catalogue was ported. */
     private static final double TRIP = 10.0;
+
+    /**
+     * The bond that buys {@link BeeUtil#MAX_LEVEL}, read off the curve rather than copied out of it.
+     *
+     * <p>It is {@link Long#MAX_VALUE}, because {@code 10 * 2.7^42} is about 1.3e19 and
+     * {@code Math.round} saturates rather than wrapping — {@code BeeUtil}'s class comment makes that
+     * the reason the last key is a real maximum. Using the key rather than the literal means a curve
+     * change moves this test's expectation with it.
+     */
+    private static final long BOND_AT_MAX_LEVEL = BeeUtil.BOND_PER_LEVEL.lastKey();
 
     /** Enormous, because the shipped {@code CAPACITY} is {@code 0.0} and would refuse everything. */
     private static final double CAPACITY = 1e9;
@@ -319,37 +333,76 @@ class ServerBeeGatherHandlerTest {
                         + "that orbits the player and never gathers");
     }
 
-    // ---------------------------------------------------------------- the unported amount
+    // ---------------------------------------------------------------- the shipped amount
 
+    /**
+     * THE replacement for the old refusal test, and strictly stronger: it was
+     * {@code theShippedSourceRefusesByNameRatherThanPayingNothing}, which proved the shipped source
+     * threw because {@code beeType.yml} was missing. That claim is gone because the config is here,
+     * so this asserts the positive one instead — the shipped source answers the monolith's own number,
+     * read off the shipped catalogue, at two levels and two species.
+     *
+     * <p>Two species and two levels on purpose. One species pins the config lookup and the level
+     * scaling together, and a species whose base is 2 with a level curve would leave a mutation of
+     * either half invisible: {@code (int)(2 * 3)} and {@code (int)(20 * 3)} differ only in which
+     * number was read, and a {@code PRODUCTION_PERCENT} of 0 would still produce the level-1 case.
+     */
     @Test
-    void theShippedSourceRefusesByNameRatherThanPayingNothing() {
-        UnsupportedOperationException thrown = assertThrows(UnsupportedOperationException.class,
-                () -> new UnportedBeeGatherAmount().gatherAmount(this.owner, 0),
-                "the shipped source must refuse, or every bee flies the whole bob and banks nothing, "
-                        + "forever, without logging");
+    void theShippedSourceAnswersTheMonolithsNumberForTheBeesType() {
+        BeeTypeAmounts shipped = new BeeTypeAmounts(BssTestConfigs.beeTypeConfig());
 
-        assertTrue(thrown.getMessage().contains("beeType.yml"),
-                "names the missing config, or the next reader inherits a mystery: "
-                        + thrown.getMessage());
+        assertEquals(BeeUtil.MAX_LEVEL, BeeUtil.getBeeLevel(BOND_AT_MAX_LEVEL),
+                "the constant this test's second figure is built from has to BE the maximum level, "
+                        + "or the curve is not what the arithmetic below claims");
+
+        // `basic` carries gatherAmount 2 in the monolith's beeType.yml, and GATHER_PERCENT is 0.1.
+        assertEquals(2.0, shipped.gatherAmount(beeOf("basic", 0L), 0), 1e-9,
+                "a level-1 basic bee gathers (int)(2 * 1.1) truncated = 2, which is the monolith's "
+                        + "BeeUtil.getAmount(1, false, 2, 0.1, 0.25)");
+        assertEquals(10.0, shipped.gatherAmount(beeOf("basic", BOND_AT_MAX_LEVEL), 0), 1e-9,
+                "and at level " + BeeUtil.MAX_LEVEL + " it is (int)(2 * 5.4) = 10, so the 0.1 level "
+                        + "step is read rather than a constant");
+
+        // `bear` carries gatherAmount 10 — five times `basic` — so a lookup that returned the wrong
+        // bee type would be caught even at level 1, where the curve multiplies by 1.1.
+        assertEquals(11.0, shipped.gatherAmount(beeOf("bear", 0L), 0), 1e-9,
+                "a level-1 bear gathers (int)(10 * 1.1) = 11, so the species' own gatherAmount was "
+                        + "read rather than a default");
     }
 
     /**
-     * The refusal reaches the tick, loudly, rather than being swallowed into a zero.
+     * The shipped source's remaining failure is a bee whose species the catalogue lost, and it is
+     * <b>louder than the placeholder it replaced</b>: the old source threw on every call naming a
+     * missing file, this one throws naming the specific species, and only when it happens.
      *
-     * <p>The next test shows what answering {@code 0} would cost, so this one is the pair of ends of
-     * the same argument, checked against the real handler rather than asserted in a comment.
+     * <p>This is the old {@code theRefusalSurfacesOutOfTheDeliveryRatherThanBeingAbsorbed}, kept and
+     * re-pointed. That test proved a throw escaped the delivery rather than being absorbed into a
+     * silent zero; the property it was protecting — a lost trip must be loud — still needs protecting,
+     * and the failure that can cause it now is a config that shrank under a saved player rather than
+     * a config that was never written. {@code BssBeeTypeConfig.requireByName} is what raises it.
      */
     @Test
-    void theRefusalSurfacesOutOfTheDeliveryRatherThanBeingAbsorbed() {
-        ServerBeeGatherHandler gather = handler(new UnportedBeeGatherAmount(), this::resolve);
+    void aBeeWhoseTypeTheCatalogueLostFailsTheDeliveryLoudlyRatherThanPayingNothing() {
+        this.owner = player(Map.of());
+        this.owner.getBees().set(0, new BeeSwarmPlayer.BeeEntry("a-bee-that-no-longer-exists", 1, 0L));
+        ServerBeeGatherHandler gather = handler(new BeeTypeAmounts(BssTestConfigs.beeTypeConfig()),
+                this::resolve);
 
-        UnsupportedOperationException thrown = assertThrows(UnsupportedOperationException.class,
-                () -> flyToTarget(gather), "the throw has to escape the delivery, not be caught here");
+        IllegalStateException thrown = assertThrows(IllegalStateException.class,
+                () -> flyToTarget(gather),
+                "the throw has to escape the delivery, not be caught and turned into a zero");
 
-        assertTrue(thrown.getMessage().contains("beeType.yml"), thrown.getMessage());
+        assertTrue(thrown.getMessage().contains("a-bee-that-no-longer-exists"), thrown.getMessage());
         assertEquals(0.0, this.owner.getPollen(), 1e-9,
                 "the trip is lost, but it is lost loudly - ServerBeeEntityController.tick catches "
                         + "per bee and logs, rather than the whole tick aborting");
+    }
+
+    /** A single-bee player holding a bee of {@code type} at {@code bond}. */
+    private BeeSwarmPlayer beeOf(String type, long bond) {
+        BeeSwarmPlayer owner = player(Map.of());
+        owner.getBees().set(0, new BeeSwarmPlayer.BeeEntry(type, 1, bond));
+        return owner;
     }
 
     /**
@@ -479,12 +532,14 @@ class ServerBeeGatherHandlerTest {
     }
 
     /**
-     * The stand-in for {@code beeType.yml}'s per-bee gather amount.
+     * The per-bee gather amount as a fixture, standing in for nothing.
      *
-     * <p>A named class rather than a lambda for the reason {@code UnportedBeeGatherAmount} refuses
-     * rather than answering zero: {@code (player, index) -> 0} is indistinguishable from a
-     * deliberate balance decision, and the test that documents the difference needs to say which
-     * one it is holding.
+     * <p>It used to stand in for the unported {@code beeType.yml}, which is why it is a named class
+     * rather than a lambda — {@code (player, index) -> 0} is indistinguishable from a deliberate
+     * balance decision, and the test that documents the difference
+     * ({@link #aZeroGatherAmountWouldBobAndDeliverNothingForever()}) needs to say which one it holds.
+     * That argument still holds now that the config is ported: the zero fixture is the one under
+     * suspicion, and it has to be nameable as a fixture to be nameable as a suspect.
      */
     private static final class FixedGatherAmount implements BeeGatherAmountSource {
 

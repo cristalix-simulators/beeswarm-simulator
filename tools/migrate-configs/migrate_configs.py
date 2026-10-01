@@ -1070,6 +1070,67 @@ RULES: tuple[Rule, ...] = (
          "are the monolith's UNCHANGED: this buff was summed, not multiplied, so there is no "
          "minus-1.0 conversion here, and 9 of the 18 stat names are flat where the monolith said "
          "percentage because they are amounts"),
+    # Wave 2's egg slice. `deferred | later` -> `migrated | 2`, and it is the first `migrated` rule
+    # whose file this project did NOT keep at its reserved prefix in one piece - so this note is the
+    # second half of the beeType rule below.
+    #
+    # All four entries, verbatim in name and rarity; `type: egg` becomes `kind: RANDOM` (the
+    # monolith resolved it through a static TYPE_MAP that two classes mutated at class-load time and
+    # whose getObjectType THREW for an unregistered class). The 37 CERTAIN eggs are NOT in the file,
+    # because they were not in the monolith's either: CertainEggConfiguration was an ItemProvider
+    # that looped beeService.getBeeTypes() at config time. Here they are computed by
+    # BssCertainEggConfig from simulator.beeswarm.bee - the same loop, returning
+    # GameObjectConfig.getDefinitions(), which is the platform's extension point for a generated
+    # catalogue. Writing them out as a static list would have been the migration's usual sin: a
+    # second place for the same fact to live, so a new species in bee.yml would need a hand-written
+    # egg here too and nothing would say so.
+    #
+    # Nothing is retyped and nothing is converted, because the file holds no stats and no
+    # placeholder math. Neither kind carries a texture or a description here, and both absences are
+    # the monolith's own: its ItemConfiguration and CertainEggConfiguration set neither, drawing the
+    # picture from the item-name convention and the display name through I18NPattern.
+    Rule("egg", _path_is("beeswarm/item/egg.yml"),
+         "simulator.beeswarm.item.base.egg", "migrated", "2",
+         "all 4 declared eggs, verbatim in name and rarity, `type: egg` becomes `kind: RANDOM`; the "
+         "37 certain eggs are NOT in the file because they were not in the monolith's either - "
+         "CertainEggConfiguration was an ItemProvider that generated one per bee type at config "
+         "time, and here they are computed from simulator.beeswarm.bee by BssCertainEggConfig, so a "
+         "new species gains an egg with no second edit. No texture and no description in either "
+         "kind: the monolith set neither, drawing the picture from the item-name convention and the "
+         "display name through I18NPattern"),
+    # Wave 2's egg slice again, and the rule that retires the most load-bearing throw in the tree.
+    # `deferred | later` -> `migrated | 2`. All 37 bee types, every name, colour, rarity and all
+    # three numbers verbatim.
+    #
+    # THREE of the monolith's nine fields per entry are dropped and each one is a reason rather than
+    # an omission. `passives:` was defaulted to empty in the class and appears in NO entry of its own
+    # file. `abilities:` is a per-bee probability roll whose abilities are ALREADY ported (all 35, in
+    # ability.yml) but whose CONSUMER is not - ServerBeeAbilityHandler does not exist, which is the
+    # gap slice 7 recorded - so a roll nothing reads is a dice result nothing reads. `giftedBonus:`
+    # is ~30 Stat entries that only a GIFTED bee could read, and no bee on this platform can be
+    # gifted: BeeEntry is frozen at type/level/bond and ServerBee.isGifted() is a constant false for
+    # that reason. Carrying it would also put ~30 stat references in this prefix where one mistyped
+    # type is dropped SILENTLY by Stat.canMerge.
+    #
+    # So this prefix grants no stat and stays OUT of ConfigResourcesTest.STAT_REFERENCING_PREFIXES,
+    # which FAILS any listed prefix yielding zero references. The gifting wave adds giftedBonus AND
+    # retypes it in the same commit.
+    #
+    # The three numbers are boxed Integer + @NotNull + @PositiveOrZero rather than int: `baby` really
+    # carries `damage: 0`, so @Positive is wrong for all three, and on a primitive an absent key is
+    # indistinguishable from a literal zero - a typo in this 37-entry file would silently halve a
+    # bee's income. This is what retired UnportedBeeProduction and UnportedBeeGatherAmount, the two
+    # seams that THREW on every hive payout and every completed flight.
+    Rule("bee-type", _path_is("beeswarm/bee/beeType.yml"),
+         "simulator.beeswarm.bee", "migrated", "2",
+         "all 37 bee types, every name, colour, rarity and all three numbers verbatim; passives: "
+         "(empty in the class and in every entry), abilities: (a per-bee probability roll whose "
+         "consumer is the unported ServerBeeAbilityHandler) and giftedBonus: (~30 Stats only a "
+         "gifted bee could read, and no bee on this platform can be gifted) are dropped, each for a "
+         "stated reason. The three numbers are boxed Integer + @NotNull + @PositiveOrZero because "
+         "baby carries a real `damage: 0` and a primitive cannot tell an absent key from a zero. "
+         "This is what retired UnportedBeeProduction and UnportedBeeGatherAmount, the two seams that "
+         "threw on every hive payout and every completed flight"),
     Rule("ability", _path_under("beeswarm/bee/ability/"),
          "simulator.beeswarm.ability.<kind>", "migrated", "2",
          "all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since "

@@ -611,9 +611,10 @@ public class ConfigResourcesTest {
      * {@link dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument},
      * {@link dev.matswuuu.simulator.beeswarm.item.persistent.BssArmorDocument},
      * {@link dev.matswuuu.simulator.beeswarm.item.persistent.BssAmuletDocument} and
-     * {@link dev.matswuuu.simulator.beeswarm.item.special.persistent.BssSpecialItemDocument} —
+     * {@link dev.matswuuu.simulator.beeswarm.item.special.persistent.BssSpecialItemDocument} and
+     * {@link dev.matswuuu.simulator.beeswarm.item.egg.persistent.BssEggDocument} —
      * which {@code GameObjectDocument}'s own {@code @JsonTypeInfo(property = "type")} needs in order
-     * to read a stored tool, mask, amulet or special item back;
+     * to read a stored tool, mask, amulet, special item or egg back;
      * {@link PlaceholderEventProperties}, which {@code EventProperties}' empty
      * {@code @JsonSubTypes} makes the platform's job; and the platform's own
      * {@code FlatStatDocument}/{@code PercentStatDocument} pair, which the amulet document's
@@ -685,6 +686,12 @@ public class ConfigResourcesTest {
                 .registerSubtypes(new NamedType(
                         dev.matswuuu.simulator.beeswarm.item.special.persistent.BssSpecialItemDocument.class,
                         dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItem.TYPE))
+                // The egg, for the same reason as the four above and the same family shape: a stored
+                // {"type":"egg"} has to resolve, or a player holding a basic-egg fails to load with
+                // InvalidTypeIdException on their next login rather than at boot.
+                .registerSubtypes(new NamedType(
+                        dev.matswuuu.simulator.beeswarm.item.egg.persistent.BssEggDocument.class,
+                        dev.matswuuu.simulator.beeswarm.item.egg.BssEgg.TYPE))
                 // The platform's own stat-document ids, mirrored because
                 // BssAmuletDocument.originalStats is a List<StatDocument<?>> and StatDocument has its
                 // own @JsonTypeInfo. The plugin's mapper gets these from simulator-core's

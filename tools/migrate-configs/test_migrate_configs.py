@@ -269,7 +269,16 @@ class ClassificationTest(unittest.TestCase):
         # that they did NOT collide is the reason this slice is worth a number rather than a shrug -
         # see the special-item rule in migrate_configs.py. `deferred` is derived below, so it fell
         # by the same 5 on its own.
-        self.assertEqual(statuses["migrated"], 39)
+        #
+        # Wave 2's egg slice moved TWO more, `deferred | later` -> `migrated | 2`, so the count moved
+        # by exactly 2: 39 + 2 = 41. They are `beeswarm/bee/beeType.yml` and
+        # `beeswarm/item/egg.yml`, and they are the only two files a slice has ever moved out of the
+        # catch-all `game` rule into one of their own - both because each of them retired a THROW
+        # rather than filling in a value, which is the only reason to write a rule that specific.
+        # `beeswarm/bee/bee.yml` did NOT move and is still `deferred | later`: it lands on the SAME
+        # prefix, but its five keys are all feeding-and-gifting numbers and no treat exists on this
+        # platform, so there is nothing in it to migrate yet.
+        self.assertEqual(statuses["migrated"], 41)
         self.assertEqual(statuses["partial"], 2)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 8)
@@ -279,7 +288,7 @@ class ClassificationTest(unittest.TestCase):
         # numbers and a reader who had to work out which one was the real story. Pinning the
         # DECIDED set and deriving the rest means exactly one number can drift, and it is the one
         # the breakdown above is written to explain.
-        self.assertEqual(statuses["deferred"], 136 - 39 - 2 - 2 - 8)
+        self.assertEqual(statuses["deferred"], 136 - 41 - 2 - 2 - 8)
 
     def test_the_four_armour_files_share_one_prefix_and_it_is_not_bag(self):
         # The collision, pinned. All four of the monolith's armour files declared the SAME key path

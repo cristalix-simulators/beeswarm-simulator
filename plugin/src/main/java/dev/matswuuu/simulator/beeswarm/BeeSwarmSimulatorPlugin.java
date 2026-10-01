@@ -8,6 +8,8 @@ import dev.matswuuu.simulator.beeswarm.item.BssArmor;
 import dev.matswuuu.simulator.beeswarm.item.BssTool;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssAmuletDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssArmorDocument;
+import dev.matswuuu.simulator.beeswarm.item.egg.BssEgg;
+import dev.matswuuu.simulator.beeswarm.item.egg.persistent.BssEggDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument;
 import dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItem;
 import dev.matswuuu.simulator.beeswarm.item.special.persistent.BssSpecialItemDocument;
@@ -20,7 +22,7 @@ import tools.jackson.databind.jsontype.NamedType;
 public class BeeSwarmSimulatorPlugin extends SimulatorPlugin {
 
     /**
-     * The order of the six registrations below is load-bearing: {@link #registerModule} calls
+     * The order of the seven registrations below is load-bearing: {@link #registerModule} calls
      * {@code init()} eagerly, so each module must be fully initialised before the next one reads
      * it. The object mapper first (the config module binds through it), the config module second
      * ({@code MongoModule} needs its resolved {@code MongoConfig}), wada third, and the
@@ -55,7 +57,12 @@ public class BeeSwarmSimulatorPlugin extends SimulatorPlugin {
                         new NamedType(BssItemDocument.class, BssTool.TYPE),
                         new NamedType(BssArmorDocument.class, BssArmor.TYPE),
                         new NamedType(BssAmuletDocument.class, BssAmulet.TYPE),
-                        new NamedType(BssSpecialItemDocument.class, BssSpecialItem.TYPE)
+                        new NamedType(BssSpecialItemDocument.class, BssSpecialItem.TYPE),
+                        // One id for all forty-one eggs. The monolith had two TYPE_MAP keys, `egg` and
+                        // `certain-egg`, and SimulatorPlayerInventory.getSection answers `other` for
+                        // both anyway - so splitting them would have bought two document classes, two
+                        // sections and two limits for a distinction nothing reads.
+                        new NamedType(BssEggDocument.class, BssEgg.TYPE)
                 ));
         var objectMapper = mapperModule.buildMapper();
 

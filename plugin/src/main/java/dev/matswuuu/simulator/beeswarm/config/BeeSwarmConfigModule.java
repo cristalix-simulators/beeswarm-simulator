@@ -26,10 +26,12 @@ import dev.matswuuu.simulator.beeswarm.ability.vicious.ImpaleConfig;
 import dev.matswuuu.simulator.beeswarm.ability.vicious.ShootingSpikeConfig;
 import dev.matswuuu.simulator.beeswarm.ability.water.WaterAbilityConfig;
 import dev.matswuuu.simulator.beeswarm.badge.BssBadgeConfig;
+import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig;
 import dev.matswuuu.simulator.beeswarm.field.FieldConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssItemConfig;
+import dev.matswuuu.simulator.beeswarm.item.egg.config.BssEggConfig;
 import dev.matswuuu.simulator.beeswarm.item.special.config.BssSpecialItemConfig;
 import dev.matswuuu.simulator.config.ConfigModule;
 import lombok.Getter;
@@ -162,6 +164,46 @@ public class BeeSwarmConfigModule extends ConfigModule {
     private ConfigSupplier<BssBadgeConfig> badgeConfig;
 
     /**
+     * The bee-type catalogue, on {@code simulator.beeswarm.bee} — the sixth game prefix, and the
+     * first whose bean is not about an item at all.
+     *
+     * <p>{@code tools/migrate-configs} reserved this for the monolith's
+     * {@code beeswarm/bee/beeType.yml}, and <b>also</b> for {@code beeswarm/bee/bee.yml}: the tool's
+     * {@code document_keys} walks the deepest single-child chain of a document's top-level key, and
+     * both files collapse onto {@code beeswarm.bee}. {@code configs/bee.yml} therefore carries the
+     * thirty-seven bee types and not the second file's five feeding-and-gifting keys; see that file's
+     * header and {@link dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig}.
+     *
+     * <p>Not a {@code GameObjectConfig} and not registered with {@code gameObjectService}: a bee type
+     * is not an item, it has no texture or display name, and there is no instance of it to build.
+     * {@code BssBadgeConfig} is the sibling shape.
+     *
+     * <p><b>It is read by two consumers from two packages</b>, which is why it is a config prefix and
+     * not a constant: {@link dev.matswuuu.simulator.beeswarm.bee.BeeTypeAmounts} resolves a bee's
+     * production and gather amounts through it, and
+     * {@link dev.matswuuu.simulator.beeswarm.item.egg.config.BssCertainEggConfig} derives one certain
+     * egg per entry from it.
+     */
+    private ConfigSupplier<BssBeeTypeConfig> beeTypeConfig;
+
+    /**
+     * The four declared eggs, on {@code simulator.beeswarm.item.base.egg} — the sixth {@code item}
+     * prefix after the tool, the armour, the amulet and the special items, and the first at
+     * {@code ...item.base.} rather than {@code ...item.shopItem.}.
+     *
+     * <p>The prefix is the one the migration tool had already reserved for the monolith's
+     * {@code beeswarm/item/egg.yml}. It sits at {@code item.base} rather than {@code item.shopItem}
+     * because the monolith's key path was {@code item.base.egg} — the eggs are not shop goods in that
+     * file, they are a {@code base} catalogue, and the migration tool derived the target from the key
+     * rather than from the folder.
+     *
+     * <p>Only the four declared eggs. The thirty-seven generated certain eggs come from a SECOND
+     * {@code gameObjectService.registerConfig} of {@link BssCertainEggConfig} — see its class comment
+     * for why they are computed rather than written out.
+     */
+    private ConfigSupplier<BssEggConfig> eggConfig;
+
+    /**
      * The prefix of each ability config, in the same order as {@link #abilityConfigs}.
      *
      * <p>Two parallel lists rather than a {@code Map<ConfigSupplier<?>, String>}: {@code
@@ -197,15 +239,17 @@ public class BeeSwarmConfigModule extends ConfigModule {
         // The platform's 27 prefixes are registered by ConfigModule; Task 9's field prefix is
         // the first of Wave 1's, Task 17's tool prefix the first of Wave 2's, Task 18's armour
         // and Task 19's amulet prefixes the second and third, Task 24's badge prefix the
-        // fourth, and Task 27's special-item prefix the fifth. Six beans rather than one with
-        // five lists, because the platform binds one class per prefix - see BssArmorConfig and
-        // BssSpecialItemConfig.
+        // fourth, Task 27's special-item prefix the fifth, and this slice's bee-type and egg
+        // prefixes the sixth and seventh. Seven beans rather than one with six lists, because
+        // the platform binds one class per prefix - see BssArmorConfig and BssSpecialItemConfig.
         this.fieldConfig = service.registerConfig(FieldConfig.class, "simulator.beeswarm.field");
         this.itemConfig = service.registerConfig(BssItemConfig.class, "simulator.beeswarm.item.shopItem.tool");
         this.armorConfig = service.registerConfig(BssArmorConfig.class, "simulator.beeswarm.item.shopItem.armor");
         this.amuletConfig = service.registerConfig(BssAmuletConfig.class, "simulator.beeswarm.item.shopItem.amulet");
         this.specialItemConfig = service.registerConfig(BssSpecialItemConfig.class, "simulator.beeswarm.item.special");
         this.badgeConfig = service.registerConfig(BssBadgeConfig.class, "simulator.beeswarm.badge");
+        this.beeTypeConfig = service.registerConfig(BssBeeTypeConfig.class, "simulator.beeswarm.bee");
+        this.eggConfig = service.registerConfig(BssEggConfig.class, "simulator.beeswarm.item.base.egg");
 
         // The eighteen bee-ability prefixes. One bean per kind, because the eighteen kinds have
         // eighteen different shapes and ConfigurationService.registerConfig binds one class at one

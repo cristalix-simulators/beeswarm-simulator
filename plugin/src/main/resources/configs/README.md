@@ -1010,6 +1010,19 @@ has no row for all fail it.
    `magic-bean`, `glitter`, `hive-slot`, `ticket`, and the five sprinklers (sprinklers are deferred:
    `simulator.beeswarm.item.shopItem.sprinkler` has no registered prefix). A name nothing registers
    throws inside `ShopService.init`, at boot.
+
+   > **Amended by Wave 2's egg slice: six of these thirty now resolve.** `basic-egg`, `gold-egg`
+   > and the four `certain-egg-*` are registered `GameObject`s — `BssEgg.TYPE` → `BssEgg`,
+   > `BssEggDocument`, `BssEggConfig` at `simulator.beeswarm.item.base.egg`, and the **thirty-seven**
+   > certain eggs generated from `simulator.beeswarm.bee` (the monolith generated them too, from
+   > `CertainEggConfiguration`). They stay omitted from `configs/shop.yml` because **nothing in this
+   > tree can USE an egg yet** — the monolith used one by placing it in a hive slot, a client payload
+   > on `bss:slot_item_use`, and this slice builds no UI — so a shop entry would sell an item that
+   > does nothing. `BssEggHatchService` is the hatch and has no production caller; see its class
+   > comment. `silver-egg` and `diamond-egg` were never in the monolith's shop either. The other
+   > twenty-four are unchanged and still unresolved, and the count above is left at 30 because
+   > `BssShopTest.theOmittedProductsAreAllStillOmittedForOneOfTheThreeStatedReasons` walks
+   > `configs/shop.yml`, which this slice did not touch.
 2. **Priced in items, or in both (23).** `itemPrice: {pineapple: 5, moon-charm: 1}` has no
    representation in a resource map. Carrying the honey half alone would make each item strictly
    cheaper than the monolith made it — invented balance — and dropping the honey half would make it
@@ -1361,10 +1374,10 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | deferred | 2 | 11 |
 | deferred | 3 | 2 |
 | deferred | 4 | 20 |
-| deferred | later | 52 |
+| deferred | later | 50 |
 | dropped | 1 | 8 |
 | migrated | 1 | 1 |
-| migrated | 2 | 38 |
+| migrated | 2 | 40 |
 | partial | 1 | 2 |
 | reconciled | 1 | 2 |
 
@@ -1399,7 +1412,7 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/bee/ability/vicious.yml` | `hive.bee.abilities` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
 | `beeswarm/bee/ability/water.yml` | `hive.bee.abilities.water` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
 | `beeswarm/bee/bee.yml` | `beeswarm.bee` | `simulator.beeswarm.bee` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/bee/beeType.yml` | `beeswarm.bee` | `simulator.beeswarm.bee` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
+| `beeswarm/bee/beeType.yml` | `beeswarm.bee` | `simulator.beeswarm.bee` | migrated | 2 | all 37 bee types, every name, colour, rarity and all three numbers verbatim; passives: (empty in the class and in every entry), abilities: (a per-bee probability roll whose consumer is the unported ServerBeeAbilityHandler) and giftedBonus: (~30 Stats only a gifted bee could read, and no bee on this platform can be gifted) are dropped, each for a stated reason. The three numbers are boxed Integer + @NotNull + @PositiveOrZero because baby carries a real `damage: 0` and a primitive cannot tell an absent key from a zero. This is what retired UnportedBeeProduction and UnportedBeeGatherAmount, the two seams that threw on every hive payout and every completed flight |
 | `beeswarm/beeswarm.yml` | `beeswarm` | `simulator.beeswarm` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/bubble.yml` | `beeswarm.bubble` | `simulator.beeswarm.bubble` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/celebration/easter.yml` | `beeswarm.celebration.easter` | `simulator.beeswarm.celebration.easter` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
@@ -1408,7 +1421,7 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/flame.yml` | `beeswarm.flame` | `simulator.beeswarm.flame` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/item/booster.yml` | `item.special.donatebooster` | `simulator.booster` | migrated | 2 | all 12 purchased boosters; type: donate-booster is the platform's stat-booster, range: becomes boosterType:, buff: becomes a stat: with the three *_POLLEN names retyped to flat because simulator.stat declares them flat, and every value is the monolith's minus 1.0 because the monolith multiplied and this platform adds |
 | `beeswarm/item/donate-booster-pack.yml` | `item.special.donateboosterpack` | `simulator.booster` | deferred | 2 | a donate-booster-pack item holding a LIST of booster names; BoosterDonateProcessor grants one definition by id and has no list form, so this is a Wave 3 donate-menu item |
-| `beeswarm/item/egg.yml` | `item.base.egg` | `simulator.beeswarm.item.base.egg` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
+| `beeswarm/item/egg.yml` | `item.base.egg` | `simulator.beeswarm.item.base.egg` | migrated | 2 | all 4 declared eggs, verbatim in name and rarity, `type: egg` becomes `kind: RANDOM`; the 37 certain eggs are NOT in the file because they were not in the monolith's either - CertainEggConfiguration was an ItemProvider that generated one per bee type at config time, and here they are computed from simulator.beeswarm.bee by BssCertainEggConfig, so a new species gains an egg with no second edit. No texture and no description in either kind: the monolith set neither, drawing the picture from the item-name convention and the display name through I18NPattern |
 | `beeswarm/item/equipable/armor/bag.yml` | `item.shopItem.armor.bag` | `simulator.beeswarm.item.shopItem.armor` | migrated | 2 | all 34 pieces across 4 files that ALL declared item.shopItem.armor.bag.list - a monolith key collision, since the last file merged won; part: is a per-entry slot: bound to EquipmentSlot, and 14 of the 25 granted stat names are flat where the monolith said percentage because simulator.stat declares them flat |
 | `beeswarm/item/equipable/armor/belt.yml` | `item.shopItem.armor.bag` | `simulator.beeswarm.item.shopItem.armor` | migrated | 2 | all 34 pieces across 4 files that ALL declared item.shopItem.armor.bag.list - a monolith key collision, since the last file merged won; part: is a per-entry slot: bound to EquipmentSlot, and 14 of the 25 granted stat names are flat where the monolith said percentage because simulator.stat declares them flat |
 | `beeswarm/item/equipable/armor/boots.yml` | `item.shopItem.armor.bag` | `simulator.beeswarm.item.shopItem.armor` | migrated | 2 | all 34 pieces across 4 files that ALL declared item.shopItem.armor.bag.list - a monolith key collision, since the last file merged won; part: is a per-entry slot: bound to EquipmentSlot, and 14 of the 25 granted stat names are flat where the monolith said percentage because simulator.stat declares them flat |

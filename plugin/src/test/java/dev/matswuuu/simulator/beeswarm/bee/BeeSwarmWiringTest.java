@@ -7,9 +7,11 @@ import dev.matswuuu.simulator.beeswarm.bee.controller.handler.ServerBeeHiveHandl
 import dev.matswuuu.simulator.beeswarm.hive.BeeProductionSource;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotSource;
 import dev.matswuuu.simulator.beeswarm.hive.PollenConversionService;
+import dev.matswuuu.simulator.beeswarm.item.BssTestConfigs;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.quest.TestBridges;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
+import dev.matswuuu.simulator.beeswarm.util.BeeUtil;
 import dev.matswuuu.simulator.beeswarm.util.V3;
 import dev.matswuuu.simulator.stat.FlatStat;
 import org.bukkit.Location;
@@ -30,16 +32,24 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 /**
- * The composition root's two unported seams, and the fact that wiring them is safe today.
+ * The composition root's two hive seams, and the fact that wiring them is safe while the hive is idle.
  *
- * <p>Neither is reachable yet: {@code HiveSlotSource} is read only by
+ * <p>Neither is read until a player is in {@code convertingBeeMap}: {@code HiveSlotSource} only by
  * {@link ServerBeeHiveHandler#getHiveSlotPosition}, and {@code BeeProductionSource} only by
- * {@code makeHoney}, and neither is reached until a player is in {@code convertingBeeMap}. These
- * tests exist so that the day {@code HiveManager} arrives, the failure is a test rather than a
- * player's silently lost income.
+ * {@code makeHoney}. These tests exist so that the day {@code HiveManager} arrives, the failure is a
+ * test rather than a player's silently lost income.
+ *
+ * <p><b>One of the two is no longer a seam at all.</b> {@code BeeProductionSource} used to be answered
+ * by {@code UnportedBeeProduction}, which threw on every call; it is answered now by
+ * {@link BeeTypeAmounts}, and {@link #theShippedProductionSourceAnswersTheMonolithsNumber()} is the
+ * positive replacement for the refusal test this class used to open with. The other three uses below
+ * are not about the amount — they are about registration and decline — so they hand the REAL source in
+ * rather than a lambda that throws, because a throwing stand-in in a test about something else is one
+ * more thing to keep in step with the wiring.
  */
 class BeeSwarmWiringTest {
 
+    private static final double EPSILON = 1e-9;
     private static final UUID PLAYER_ID = new UUID(3, 4);
     private static final V3 AT_ORIGIN = new V3(0, 0, 0);
 
@@ -56,19 +66,68 @@ class BeeSwarmWiringTest {
         return controller;
     }
 
+    /**
+     * The composition root's own production source, over the shipped catalogue.
+     *
+     * <p>So the three tests below that are about registration and decline run the same object the
+     * server runs rather than a stand-in that happens to satisfy a constructor.
+     */
+    private static BeeProductionSource shippedProduction() {
+        return new BeeTypeAmounts(BssTestConfigs.beeTypeConfig());
+    }
+
     // --- the production source ---
 
+    /**
+     * THE replacement for {@code theUnportedProductionSourceRefusesRatherThanPayingNothing}, and
+     * strictly stronger: that test proved the shipped source threw because {@code beeType.yml} was
+     * missing. The config is ported, so the claim is now the positive one — the shipped source answers
+     * the monolith's own numbers, and they are the numbers this project refused to invent.
+     *
+     * <p>The two endpoints the old throw's message named ({@code basic} at 20 and {@code diamond} at
+     * 250) are asserted directly, plus one level scaling on each, because a source that returned the
+     * bare config number would satisfy the level-1 cases alone and a {@code PRODUCTION_PERCENT} of
+     * zero would satisfy the level-1 cases too.
+     */
     @Test
-    void theUnportedProductionSourceRefusesRatherThanPayingNothing() {
+    void theShippedProductionSourceAnswersTheMonolithsNumber() {
+        BeeProductionSource source = new BeeTypeAmounts(BssTestConfigs.beeTypeConfig());
+
+        assertEquals(60.0, source.productionAmount(oneBee("basic"), 0), EPSILON,
+                "the monolith's beeType.yml gives `basic` productionAmount 20 and PRODUCTION is 2, so a "
+                        + "level-1 basic bee is (int)(20 * 3) = 60");
+        assertEquals(750.0, source.productionAmount(oneBee("diamond"), 0), EPSILON,
+                "and `diamond` 250 -> (int)(250 * 3) = 750. These are the two endpoints the retired "
+                        + "UnportedBeeProduction refused rather than invent, at the level it refused "
+                        + "at");
+        assertEquals(1780.0,
+                source.productionAmount(oneBee("basic", BeeUtil.BOND_PER_LEVEL.lastKey()), 0), EPSILON,
+                "and at level " + BeeUtil.MAX_LEVEL + " a basic bee is (int)(20 * 89) = 1780, so the "
+                        + "twice-a-level step is read and not a constant");
+    }
+
+    /**
+     * A bee naming a species {@code configs/bee.yml} no longer declares fails by name.
+     *
+     * <p>The one failure the real source still has, and the reason it is better than the throw it
+     * replaced: this names the offending species rather than a missing file, and it only happens to a
+     * player whose saved bee lost its entry. A silent zero here would be the exact defect the retired
+     * class refused to be.
+     */
+    @Test
+    void theShippedSourceNamesABeeWhoseSpeciesIsGone() {
+        BeeProductionSource source = new BeeTypeAmounts(BssTestConfigs.beeTypeConfig());
+
+        IllegalStateException thrown = assertThrows(IllegalStateException.class,
+                () -> source.productionAmount(oneBee("not-a-real-bee"), 0));
+        assertTrue(thrown.getMessage().contains("not-a-real-bee"), thrown.getMessage());
+    }
+
+    /** A one-bee player, at level 1 unless {@code bond} says otherwise. */
+    private static BeeSwarmPlayer oneBee(String type, long... bond) {
         BeeSwarmPlayer player = new BeeSwarmPlayer(PLAYER_ID);
-        BeeProductionSource source = new UnportedBeeProduction();
-
-        UnsupportedOperationException thrown = assertThrows(UnsupportedOperationException.class,
-                () -> source.productionAmount(player, 0));
-
-        // The message has to name what is missing, or the next reader inherits a mystery.
-        assertTrue(thrown.getMessage().contains("beeType.yml"),
-                "names the missing config: " + thrown.getMessage());
+        player.getBees().add(new BeeSwarmPlayer.BeeEntry(type, 1, bond.length == 0 ? 0L : bond[0]));
+        return player;
     }
 
     /**
@@ -79,7 +138,7 @@ class BeeSwarmWiringTest {
      */
     @Test
     void aZeroProductionSourcePaysNothingOnEverySpin() {
-        BeeSwarmPlayer player = new BeeSwarmPlayer(PLAYER_ID);
+        BeeSwarmPlayer player = oneBee("basic");
         player.registerStat(flat(BeeStatNames.CONVERT_RATE, 1.0));
         player.registerStat(flat(BeeStatNames.HONEY_PER_POLLEN, 1.0));
         player.setPollen(1_000_000.0);
@@ -172,7 +231,7 @@ class BeeSwarmWiringTest {
     @Test
     void aHandlerRegistersItselfSoTheConversionServiceCanFindIt() {
         ServerBeeEntityController controller = wired(index -> AT_ORIGIN.copy(),
-                new UnportedBeeProduction());
+                shippedProduction());
 
         assertNotNull(controller.getHandler(BeeHiveHandler.class),
                 "PollenConversionService reads the chain back through getHandler, so registration "
@@ -220,7 +279,7 @@ class BeeSwarmWiringTest {
     @Test
     void anIdleHiveDeclinesRatherThanClaimingTheBee() {
         ServerBeeEntityController controller = wired(index -> AT_ORIGIN.copy(),
-                new UnportedBeeProduction());
+                shippedProduction());
         BeeHandler hive = controller.getHandler(BeeHiveHandler.class);
 
         assertNull(hive.handle(PLAYER_ID, 0, new TestBees.StubBee(AT_ORIGIN.copy())),
@@ -233,7 +292,7 @@ class BeeSwarmWiringTest {
         // converting state, and nothing calls it yet — so the seams are unreachable no matter what
         // shape the bee is in. This pins that the decline is about the player's state, not geometry.
         ServerBeeEntityController controller = wired(index -> AT_ORIGIN.copy(),
-                new UnportedBeeProduction());
+                shippedProduction());
         TestBees.StubBee bee = new TestBees.StubBee(AT_ORIGIN.copy());
         bee.setTarget(AT_ORIGIN.copy());
 
