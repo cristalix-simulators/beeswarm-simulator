@@ -12,6 +12,8 @@ import dev.matswuuu.simulator.beeswarm.bee.controller.handler.ServerBeeHiveHandl
 import dev.matswuuu.simulator.beeswarm.bee.handler.ServerBeeGatherHandler;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
+import dev.matswuuu.simulator.beeswarm.hive.HiveManager;
+import dev.matswuuu.simulator.beeswarm.hive.HiveZone;
 import dev.matswuuu.simulator.beeswarm.hive.PollenConversionService;
 import dev.matswuuu.simulator.beeswarm.item.ArmorItemFactory;
 import dev.matswuuu.simulator.beeswarm.item.AmuletItemFactory;
@@ -42,6 +44,7 @@ import dev.matswuuu.simulator.beeswarm.quest.CollectionProgressBridge;
 import dev.matswuuu.simulator.beeswarm.quest.StatisticLeaderboardWriter;
 import dev.matswuuu.simulator.beeswarm.shop.BssShopHandler;
 import dev.matswuuu.simulator.beeswarm.user.PollenManager;
+import dev.matswuuu.simulator.beeswarm.util.V3;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.game.persistent.GameObjectDocument;
 import dev.matswuuu.simulator.player.SimulatorPlayer;
@@ -49,6 +52,8 @@ import dev.matswuuu.simulator.player.SimulatorPlayerFactory;
 import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
 import dev.matswuuu.simulator.player.SimulatorPlayerService;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import ru.cristalix.core.CoreApi;
 import ru.cristalix.core.statistic.IPlayerStatisticService;
@@ -174,13 +179,12 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * {@code BeeProductionSource} is called from exactly one place,
      * {@code ServerBeeHiveHandler.makeHoney}, which {@code BeeHiveHandler.handle} reaches only after a
      * full 720&deg; spin of a bee that belongs to a player {@code setConverting(playerId, true)} put in
-     * {@code convertingBeeMap} — and nothing in the tree calls that. It is the unbuilt
-     * {@code HiveManager}, whose constructor has to pass a real source for this class to be replaced
-     * at all, and that was true of the throw as well. What changed is that everything downstream of
-     * the trigger now works: the roster can be non-empty (an egg hatches), a bee's production resolves
-     * to the monolith's number, and the conversion banks it. Three of the four links did not exist a
-     * slice ago; the fourth is the zone, and it is the same one {@code ServerBeeHiveHandler}'s own
-     * javadoc records.
+     * {@code convertingBeeMap} — and the only caller of that is now {@link HiveManager}, built four
+     * statements below. What changed in this slice is that the last link exists: a player who steps
+     * onto the map's {@code hiveconvert} zone with pollen in the bank starts converting, and the
+     * spin pays honey. The trigger is the platform's {@code ZoneIntersectionService} — see
+     * {@link HiveManager} for what the platform owns and what it does not — so nothing here
+     * schedules a task, and a map without the point is a no-op rather than a boot failure.
      *
      * <p>{@code worldService} is readable here: {@code SimulatorModule} assigns it in
      * {@code preInit()}, which has already run. That is the whole reason this wiring is in
@@ -266,6 +270,42 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 conversionService,
                 new BeeTypeAmounts(configModule.getBeeTypeConfig()),
                 this::findPlayer);
+
+        // The hive's TRIGGER, and the fourth and last link: it is the only caller of setConverting in
+        // the whole repository, so before this line a proven payout could not be started on a live
+        // server no matter how much pollen a player banked. Everything downstream of it already
+        // worked as of the bee-type slice, which is what makes this the whole remaining gap.
+        //
+        // It is a ZoneIntersectionListener, so the platform owns the four-tick tick, the JOIN/LEAVE
+        // diff and the quit path - the monolith's Wada Zone and its Spring quit listener both. All
+        // this line does is hand the platform a predicate and two callbacks, which is why the class
+        // is thirty lines rather than the monolith's Spring component.
+        //
+        // ORDER IS LOAD-BEARING and it is the same constraint the two statements above record:
+        // HiveManager reads the chain back through getHandler(BeeHiveHandler.class) from onEnter and
+        // onExit, and the chain is populated as a side effect of ServerBeeHiveHandler's constructor.
+        // Built before the handler, a player who walked onto the zone in the first four ticks after
+        // this method ran would find no handler, warn, and stay unconverted until they left and came
+        // back.
+        //
+        // `this::findPosition` is the platform's position read, in the same seam shape as the
+        // `this::findPlayer` above: the composition root is the only place that knows how a player is
+        // resolved from a Bukkit entity. Main thread only, and it is - ZoneIntersectionService's
+        // updateStates is a Bukkit repeating task.
+        //
+        // NOT a GameServices component: its only reader is the platform's ZoneIntersectionService,
+        // which holds registered listeners in a set of its own, exactly as PollenConversionService
+        // above is reachable only through beeController.getHandler.
+        zoneIntersectionService.addListener(new HiveManager(
+                beeController,
+                // The zone resolves from an Optional, not requireLocation("hiveconvert"). The
+                // platform's requireLocation throws IllegalStateException on a missing point, and
+                // this line runs inside registerBeans() - so a map that does not declare the point
+                // would take the plugin down before postInit() starts the bee tick. A missing point
+                // logs one WARN naming the scanned world ids and makes every predicate answer false,
+                // which is the same contract WorldHiveSlots has for hiveslot. See HiveZone.
+                new HiveZone(worldService),
+                this::findPosition));
 
         // The ability catalogue's index, and the only statement here with no assignment. It is
         // built for what its constructor does: AbilityService reads all eighteen ability suppliers
@@ -576,6 +616,33 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      */
     private BeeSwarmPlayer findPlayer(UUID playerId) {
         return SimulatorPlayer.get(playerId);
+    }
+
+    /**
+     * Where a player is, for the hive zone's predicate.
+     *
+     * <p>A function rather than a direct call for the same reason {@link #findPlayer(UUID)} is one:
+     * {@link HiveManager} must be unit-testable and {@code SimulatorPlayer.getPlayer()} is a static
+     * that goes through {@code Bukkit.getPlayer}, which a test cannot call. The composition root is
+     * the only place that knows how a player is resolved from a Bukkit entity, so the seam lives
+     * here.
+     *
+     * <p><b>Returns {@code null} for a player Bukkit cannot name</b>, and {@code null} is a real
+     * answer rather than a failure: the platform's {@code ZoneIntersectionListener.getPlayers()}
+     * walks {@code Bukkit.getOnlinePlayers()} and a player can quit between that snapshot and this
+     * call, which is the same logged-out race {@code ServerBeeHiveHandler.makeHoney} drops. The
+     * predicate reads {@code null} as "not in the zone".
+     *
+     * <p>Main thread only, and it is: the sole caller is {@code HiveManager.isIntersecting}, from
+     * inside {@code ZoneIntersectionService.updateStates}, which is a Bukkit repeating task.
+     */
+    private V3 findPosition(SimulatorPlayer player) {
+        Player bukkit = player.getPlayer();
+        if (bukkit == null) {
+            return null;
+        }
+        Location location = bukkit.getLocation();
+        return new V3(location.getX(), location.getY(), location.getZ());
     }
 
     @Override
