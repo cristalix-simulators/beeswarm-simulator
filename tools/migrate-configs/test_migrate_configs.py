@@ -275,11 +275,33 @@ class ClassificationTest(unittest.TestCase):
         # `beeswarm/item/egg.yml`, and they are the only two files a slice has ever moved out of the
         # catch-all `game` rule into one of their own - both because each of them retired a THROW
         # rather than filling in a value, which is the only reason to write a rule that specific.
-        # `beeswarm/bee/bee.yml` did NOT move and is still `deferred | later`: it lands on the SAME
-        # prefix, but its five keys are all feeding-and-gifting numbers and no treat exists on this
-        # platform, so there is nothing in it to migrate yet.
-        self.assertEqual(statuses["migrated"], 41)
-        self.assertEqual(statuses["partial"], 2)
+        # `beeswarm/bee/bee.yml` did NOT move at that point and stayed `deferred | later`: it lands on
+        # the SAME prefix as beeType.yml, its five keys are all feeding-and-gifting numbers, and no
+        # treat existed on this platform. BOTH halves of that sentence stopped being true when the
+        # treat slice landed, which is why it is quoted rather than deleted.
+        #
+        # Wave 2's treat slice moved THREE, and by three different amounts, which is why this is a
+        # separate paragraph rather than another line on the list above:
+        #
+        #   beeswarm/item/treat.yml    deferred -> migrated   +1 migrated
+        #   beeswarm/item/jelly.yml    deferred -> migrated   +1 migrated
+        #   beeswarm/bee/bee.yml       deferred -> partial    +1 partial
+        #
+        # 41 + 2 = 43 migrated and 2 + 1 = 3 partial. The jelly is a second migrated file because the
+        # transform's rarity ladder is portable even though its gifting is not - a slice that ports a
+        # subsystem half a family at a time still moves the file, and the note says which half.
+        #
+        # The third is the interesting one, and it is the first time `partial` has moved for a reason
+        # other than a monolith file with placeholders in it. `bee.yml` shares its prefix with
+        # `beeType.yml`, which already binds `BssBeeTypeConfig` there, and ConfigurationService binds
+        # one class at one prefix - so the single key worth carrying needed a prefix of its own
+        # (`simulator.beeswarm.bee.feed`, the only CHILD prefix in the tree) and the file is `partial`
+        # rather than `migrated` because one of its five keys is not carried. Three of the other four
+        # are named in the `bee-feed` rule: `egg-returnable` is already a Java constant,
+        # `favourite-food` was DEAD in the monolith, and `treat-giftable` plus `treat-gift-amount`
+        # gate a gifting path that cannot fire.
+        self.assertEqual(statuses["migrated"], 43)
+        self.assertEqual(statuses["partial"], 3)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 8)
         # DERIVED, and this is the part Task 25 made stronger rather than merely different. `migrated`
@@ -288,7 +310,7 @@ class ClassificationTest(unittest.TestCase):
         # numbers and a reader who had to work out which one was the real story. Pinning the
         # DECIDED set and deriving the rest means exactly one number can drift, and it is the one
         # the breakdown above is written to explain.
-        self.assertEqual(statuses["deferred"], 136 - 41 - 2 - 2 - 8)
+        self.assertEqual(statuses["deferred"], 136 - 43 - 3 - 2 - 8)
 
     def test_the_four_armour_files_share_one_prefix_and_it_is_not_bag(self):
         # The collision, pinned. All four of the monolith's armour files declared the SAME key path

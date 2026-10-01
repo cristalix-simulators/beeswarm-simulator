@@ -1,0 +1,117 @@
+# Both jellies, from the monolith's beeswarm/item/jelly.yml at e08774ee.
+# All 2 entries, verbatim in name, in giftedChance and in every chance. Re-keyed once.
+#
+#   item.base.jelly.list  ->  simulator.beeswarm.item.base.jelly.jellies
+#     The prefix the migration tool already reserved for this file, and the same two re-keyings
+#     `egg.yml` records: the monolith's key path was STRUCTURAL (its `ItemConfiguration` walked the
+#     merged tree to the first `list` array), so `list` is replaced by a name that says what the
+#     array holds. `eggs` and `treats` are the siblings; `jellies` is the awkward plural and is
+#     still better than `jellys`.
+#
+#   `type: jelly` per entry  ->  dropped
+#     Every entry said it and the prefix already says it. `BssJellyDefinition` is concrete, so
+#     there is no discriminator to resolve. `BssJelly.TYPE` is what both registries key on and what
+#     a stored jelly is written with.
+#
+# # WHAT `chances` IS, AND WHY THE ORDER OF THE FILE IS NOT ITS ORDER
+#
+# `chances` is a RARITY LADDER and it is walked, not sampled. `BssJelly.chanceLadder()` re-keys it
+# into a `TreeMap` ordered by the chance VALUE, ascending, which is what the monolith's
+# `Jelly.getChances()` did with `Comparator.comparingDouble(chances::get)`. So the effective order
+# for royal-jelly is MYTHIC (0.00002), LEGENDARY (0.0002), EPIC (0.001538), RARE (1.0) - which is
+# the REVERSE of the file, and is the point: the value is a per-jelly price and the key is a rung.
+#
+# Two consequences, both of them load-bearing, and both asserted in BssJellyWiringTest:
+#
+#   1. `getGuaranteedRequired(rarity) = (int)(1 / chance)`, so the ladder answers "how many jellies
+#      do I have to spend to be GUARANTEED this rarity". RARE costs 1, EPIC costs 649, LEGENDARY
+#      5000, MYTHIC 50 000 000 for royal-jelly. A player who spends 5000 gets LEGENDARY guaranteed,
+#      and then spends the remaining budget walking DOWN the ladder towards the common end.
+#   2. The extra units walk DOWN, never up. `getNext` is `chances.lowerKey(current)`, and the ladder
+#      is ascending by chance, so the next rung is always the more common one. A jelly rerolls a bee
+#      to a random species of a rarity it can afford, weighted towards RARE - it is a reroll, not an
+#      upgrade, and the direction is the monolith's.
+#
+# # A TIE IN `chances` IS A CONFIG DEFECT, AND THE JELLY IS REFUSED
+#
+# The monolith keyed that TreeMap by the chance value, so two rarities sharing a value compare EQUAL
+# and the second `put` silently REPLACES the first: one rarity vanishes from the ladder with no
+# error, and a jelly silently becomes easier. Neither shipped jelly has a tie, so this is invisible
+# today - which is exactly the shape of defect this port keeps being bitten by. `chanceLadder()`
+# detects it and refuses instead, naming both rarities.
+#
+# # `availableRarities` IS A GATE, NOT A ROLL RANGE
+#
+# It is `Set<Rarity>` in the monolith and it is read once, by `JellyManager.transformBee`:
+#
+#   if (!jelly.getAvailableRarities().contains(bee.getBeeType().getRarity())) return 0;
+#
+# So it says "a bee of this rarity may be fed into this jelly at all". Both shipped jellies declare
+# COMMON, RARE, EPIC, LEGENDARY and MYTHIC, which is every rarity a bee type can have EXCEPT EVENT
+# and SECRET - and that is the whole mechanic: a jelly refuses to touch an event or a secret bee,
+# because `EggManager.transform` replaces the bee in place and `BeeService.createBee` would have to
+# hand back a certain egg for the one it destroyed. `BssJellyTransformService` refuses by name and
+# consumes nothing, exactly as the monolith returned 0.
+#
+# # `giftedChance` IS CARRIED AND NEVER READ, AND THAT IS A NAMED GAP
+#
+# The monolith rolled it twice per use - once for the guaranteed step and once per extra unit - and
+# passed the result to `EggManager.transform`, which called `BeeService.giftBee` to merge the bee
+# type's `giftedBonus` stat map in or out. NONE of that is reachable here: `BeeEntry` is a frozen
+# document element holding `type`, `level` and `bond`, so there is nowhere for a `gifted` flag to
+# live, `ServerBee.isGifted()` is a constant `false` for that reason, and every `giftedBonus` the
+# monolith attached is absent from `configs/bee.yml` because a stat only a gifted bee can read would
+# be silently dropped by `Stat.canMerge`. The number is carried so the gifting wave finds it, and it
+# is carried on `BssJelly` rather than dropped so this file needs no second edit then. Royal jelly
+# is 0.004 and star jelly is 1 - the second one would gift every bee it touched.
+#
+# # NO TEXTURE AND NO DESCRIPTION
+#
+# The monolith's `ItemConfiguration` set four keys per entry above (`type`, `name`, `giftedChance`,
+# `chances`, `availableRarities`) and nothing else: no texture, no display name, no description. Same
+# reason as `treat.yml` and `egg.yml` - the picture came from the item-name convention and the
+# display name from `I18NPattern`, and this project has no i18n layer.
+#
+# # THIS FAMILY GRANTS NO STAT
+#
+# `Jelly` extended `AbstractItem` and declared no `buffs`, so there is no `stats` list here and this
+# prefix must stay OUT of `ConfigResourcesTest`'s `STAT_REFERENCING_PREFIXES` - the test fails any
+# listed prefix that yields zero references. `BssJellyWiringTest.theJellyGrantsNoStatAndSoThisIsNot
+# AStatReferencingPrefix` asserts both halves.
+simulator:
+  beeswarm:
+    item:
+      base:
+        jelly:
+          jellies:
+            # Royal jelly. RARE is the guaranteed rung at one jelly; everything above it is bought
+            # with luck and then walked back down towards RARE by the extra units.
+            - name: royal-jelly
+              giftedChance: 0.004
+              chances:
+                RARE: 1
+                EPIC: 0.001538
+                LEGENDARY: 0.0002
+                MYTHIC: 0.00002
+              availableRarities:
+                - COMMON
+                - RARE
+                - EPIC
+                - LEGENDARY
+                - MYTHIC
+            # Star jelly. The same ladder with three much friendlier numbers, and a giftedChance of
+            # 1 - it would gift every bee it touched, which is unreachable while BeeEntry has no
+            # gifted field. See the header.
+            - name: star-jelly
+              giftedChance: 1
+              chances:
+                RARE: 1
+                EPIC: 0.1
+                LEGENDARY: 0.02
+                MYTHIC: 0.0003
+              availableRarities:
+                - COMMON
+                - RARE
+                - EPIC
+                - LEGENDARY
+                - MYTHIC

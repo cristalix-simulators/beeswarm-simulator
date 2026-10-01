@@ -1,0 +1,90 @@
+# Every treat, from the monolith's beeswarm/item/treat.yml at e08774ee.
+# All 9 entries, verbatim in name and in bond. Re-keyed once.
+#
+#   item.base.treat.list  ->  simulator.beeswarm.item.base.treat.treats
+#     `tools/migrate-configs` derives a target from a document's deepest single-child key chain, so
+#     `item.base.treat` is the path it recorded and `simulator.beeswarm.item.base.treat` is the
+#     prefix it already reserved for this file. The monolith's key was STRUCTURAL rather than a
+#     name - its `ItemConfiguration` walked the merged tree until it hit the first `list` array - so
+#     `list` would be a name that says nothing. `BssEggConfig` names the same array `eggs` for the
+#     same reason.
+#
+#   `type: treat` per entry  ->  dropped
+#     Every entry said it, and the prefix already says it. BssTreatDefinition is concrete, so there
+#     is no type discriminator to resolve and nothing to replace the monolith's 56-line ItemMixin
+#     with. `BssTreat.TYPE` is the string both registries key on, and it is what
+#     `GameObjectDocument.from` writes into a stored document.
+#
+# # THIS IS THE FILE THAT MAKES `bond` WRITABLE, AND THAT IS THE WHOLE POINT OF IT
+#
+# `BeeEntry.bond` has been read since Task 8 and written by nothing. `ServerBee.getBond()` clamps it,
+# `ServerBee.getLevel()` calls `BeeUtil.getBeeLevel(getBond())`, and `BeeUtil.getSpeed(level, gifted)`
+# turns that level into the step size - so bee level, and through it the arrival rate and the whole
+# `rate x t x step` economy, has been a CONSTANT. A hive full of level-1 bees was the only hive this
+# tree could produce. `BssTreatFeedService.feed` is the writer, and this file is where its numbers
+# come from.
+#
+# `bond` is `type: long` and is NOT normalised to a level boundary, and `configs/bee.yml`'s header
+# says why at length. The curve is `BeeUtil.BOND_PER_LEVEL`, a step function of TOTAL accumulated
+# bond - 0, 10, 27, 73, 197, ... - not a per-level residue, so there is no residue to keep and
+# subtracting a threshold would DE-level the bee rather than normalise it.
+#
+# # NO TEXTURE AND NO DESCRIPTION, AND NEITHER IS AN OMISSION
+#
+# The monolith's `ItemConfiguration` set two keys per entry above (`type` and `name`) plus the
+# family-specific one, `bond`, and nothing else: no texture, no display name, no description. It drew
+# the picture from the item-name convention (`resources/textures/item/treat/strawberry.png`) and the
+# display name through `I18NPattern`, and this project has no i18n layer. So `displayName` falls back
+# to the slug and `description` is the empty string, which is what `TreatItemFactory` applies - the
+# same treatment `egg.yml` records.
+#
+# `moon-charm` has no entry in `resources/textures/item/treat/` either, and no entry is invented for
+# it. The eight that do are blueberry, coconut, neon-berry, pineapple, star-treat, strawberry,
+# sunflower-seed and treat; the ninth is declared, bound, priced and feedable with no picture, which
+# is a claim the client draws and this file cannot check.
+#
+# # THIS FAMILY GRANTS NO STAT
+#
+# There is no `buffs` and no `stats` below, and none in the monolith's treat.yml, because `Treat`
+# extended `AbstractItem` and declared no `buffs`. It matters because
+# `ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes` FAILS any listed prefix that yields
+# zero references, so `simulator.beeswarm.item.base.treat` must stay OUT of
+# `STAT_REFERENCING_PREFIXES` - listing it would be a build failure, not coverage. `BssTreatFeedService`
+# READS one stat, `BOND_TREATS`, and reading is not granting.
+#
+# `BssTreatWiringTest.theTreatGrantsNoStatAndSoThisIsNotAStatReferencingPrefix` asserts both halves:
+# that no field on `BssTreat` through its whole hierarchy is a `Stat`, and that the prefix is absent
+# from the guard's list read as a VALUE off `ConfigResourcesTest`.
+simulator:
+  beeswarm:
+    item:
+      base:
+        treat:
+          treats:
+            # The five ordinary treats. All 25 bond, all of the monolith's own numbers.
+            - name: sunflower-seed
+              bond: 25
+            - name: strawberry
+              bond: 25
+            - name: pineapple
+              bond: 25
+            - name: blueberry
+              bond: 25
+            - name: coconut
+              bond: 25
+            - name: moon-charm
+              bond: 25
+            # The two strong ones, and the spread is the monolith's: 500 and 1000 against 25 is
+            # forty treats for the value of one. Both are far past the level-5 threshold of 197,
+            # which is exactly why a treat can push a bee several levels in one bite and why bond
+            # must not be rounded down to the nearest threshold - the excess is the player's.
+            - name: neon-berry
+              bond: 500
+            - name: star-treat
+              bond: 1000
+            # The monolith's odd one out: `treat: 1`, the plainest treat in the game and the only
+            # one worth a single bond. Carried verbatim because it is a balance number the author
+            # chose, not a default - a `defaultValue: 1` on the field would bind an absent key to
+            # the same thing and make the entry undeletable in the file's own terms.
+            - name: treat
+              bond: 1

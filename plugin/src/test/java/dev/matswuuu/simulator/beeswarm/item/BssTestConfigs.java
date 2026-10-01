@@ -5,13 +5,16 @@ import dev.matswuuu.config.ConfigurationService;
 import dev.matswuuu.config.format.ConfigFormatRegistry;
 import dev.matswuuu.config.provider.ClasspathConfigProvider;
 import dev.matswuuu.simulator.beeswarm.badge.BssBadgeConfig;
+import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeFeedConfig;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig;
 import dev.matswuuu.simulator.beeswarm.config.ConfigResourcesTest;
 import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssItemConfig;
 import dev.matswuuu.simulator.beeswarm.item.egg.config.BssEggConfig;
+import dev.matswuuu.simulator.beeswarm.item.jelly.config.BssJellyConfig;
 import dev.matswuuu.simulator.beeswarm.item.special.config.BssSpecialItemConfig;
+import dev.matswuuu.simulator.beeswarm.item.treat.config.BssTreatConfig;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.battlepass.config.BattlePassConfig;
 import dev.matswuuu.simulator.game.GameObject;
@@ -373,6 +376,48 @@ public final class BssTestConfigs {
      */
     public static ConfigSupplier<BssEggConfig> eggConfig() {
         return supplier(BssEggConfig.class, "simulator.beeswarm.item.base.egg");
+    }
+
+    /**
+     * The treat catalogue, on {@code simulator.beeswarm.item.base.treat} — the twelfth recipe.
+     *
+     * <p>A supplier rather than a service for {@link #specialItemConfig()}'s reason: a test that only
+     * wants the nine definitions has no use for a factory.
+     * {@link dev.matswuuu.simulator.beeswarm.item.treat.BssTreatWiringTest} composes the two itself,
+     * through the real {@link dev.matswuuu.simulator.game.GameObjectService}, because that is what the
+     * composition root registers and a hand-built list of nine treats would prove nothing about it.
+     */
+    public static ConfigSupplier<BssTreatConfig> treatConfig() {
+        return supplier(BssTreatConfig.class, "simulator.beeswarm.item.base.treat");
+    }
+
+    /**
+     * The jelly catalogue, on {@code simulator.beeswarm.item.base.jelly} — the thirteenth recipe, and
+     * the sibling of {@link #treatConfig()} on the other {@code item.base} prefix.
+     *
+     * <p>It exists here rather than in the jelly package for the reason the booster, shop, badge,
+     * perk, battle-pass and special-item recipes do: one binding recipe per prefix, all built the same
+     * way, so a thirteenth copy written inside {@code item.jelly} would be a second thing to keep in
+     * step with this one.
+     */
+    public static ConfigSupplier<BssJellyConfig> jellyConfig() {
+        return supplier(BssJellyConfig.class, "simulator.beeswarm.item.base.jelly");
+    }
+
+    /**
+     * The bee-feeding numbers, on {@code simulator.beeswarm.bee.feed} — the fourteenth recipe, and the
+     * only one bound at a <b>child</b> of another game's prefix.
+     *
+     * <p>Worth its own recipe for one reason: this is the binding that proves the nesting works, in
+     * the same {@code ConfigurationService} shape production uses. {@code BssBeeTypeConfig} binds at
+     * {@code simulator.beeswarm.bee} and does not declare a {@code feed} property, so if Jackson 3
+     * ever stopped ignoring unknown properties this recipe would fail — and so would
+     * {@link ConfigResourcesTest}, which walks every prefix
+     * {@link dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule} registers. That is the guard
+     * for a two-line assumption, and it is worth having rather than a comment.
+     */
+    public static ConfigSupplier<BssBeeFeedConfig> beeFeedConfig() {
+        return supplier(BssBeeFeedConfig.class, "simulator.beeswarm.bee.feed");
     }
 
     private static <T> ConfigSupplier<T> supplier(Class<T> configClass, String prefix) {

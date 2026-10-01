@@ -141,7 +141,22 @@ class BssShopTest {
         /** {@code itemPrice} is an item map, which {@code ShopProductDefinition.price} cannot hold. */
         ITEM_PRICE,
         /** {@code honeyPrice: 0}, and the price map's values are {@code @Positive}. */
-        FREE
+        FREE,
+        /**
+         * Declared as a {@code GameObject}, and unreachable anyway because nothing can use it.
+         *
+         * <p>The reason the eggs' six names and the treat/jelly names share, and it is a <b>different
+         * kind</b> of gap from {@link #NOT_REGISTERED} rather than a smaller one: the item exists, it
+         * can be built, it can be put in an inventory and it survives a save — and using it needs a
+         * client payload this project does not send. In the monolith an item was used by putting it
+         * in a hive slot, which fired {@code UserUseSlotItemEvent} on {@code bss:slot_item_use}; the
+         * {@code mod} module is a twelve-line stub and sends nothing either way, so the server half is
+         * complete and the trigger is Wave 3.
+         *
+         * <p>Selling one of these would therefore take a player's honey for an item that does nothing
+         * when they press it, which is worse than not selling it at all.
+         */
+        NO_USE_PATH
 
     }
 
@@ -176,7 +191,7 @@ class BssShopTest {
             new MonolithProduct("noob-shop", "orange-modifier-common-lootbox", 1000L, Omitted.NOT_REGISTERED),
             new MonolithProduct("noob-shop", "orange-modifier-uncommon-lootbox", 25000L, Omitted.NOT_REGISTERED),
             new MonolithProduct("noob-shop", "gold-egg", null, Omitted.NOT_REGISTERED),
-            new MonolithProduct("noob-shop", "star-treat", null, Omitted.NOT_REGISTERED),
+            new MonolithProduct("noob-shop", "star-treat", null, Omitted.NO_USE_PATH),
             new MonolithProduct("noob-shop", "certain-egg-photon", null, Omitted.NOT_REGISTERED),
             new MonolithProduct("noob-shop", "certain-egg-flower", null, Omitted.NOT_REGISTERED),
             // --- largeShop.yml: pro-shop
@@ -231,10 +246,10 @@ class BssShopTest {
             new MonolithProduct("gummy-shop", "gummy-boots", 100000000000L, Omitted.ITEM_PRICE),
             // --- smallShop.yml: the vending machines
             new MonolithProduct("basic-egg-shop", "basic-egg", null, Omitted.NOT_REGISTERED),
-            new MonolithProduct("treat-shop", "treat", 10000L, Omitted.NOT_REGISTERED),
+            new MonolithProduct("treat-shop", "treat", 10000L, Omitted.NO_USE_PATH),
             new MonolithProduct("gumdrop-shop", "gumdrops", null, Omitted.ITEM_PRICE),
             new MonolithProduct("viciousegg-shop", "certain-egg-vicious", null, Omitted.NOT_REGISTERED),
-            new MonolithProduct("jelly-shop", "royal-jelly", 100000L, Omitted.NOT_REGISTERED),
+            new MonolithProduct("jelly-shop", "royal-jelly", 100000L, Omitted.NO_USE_PATH),
             new MonolithProduct("ant-pass-shop", "ant-pass", null, Omitted.NOT_REGISTERED),
             new MonolithProduct("stinger-shop", "stinger", null, Omitted.NOT_REGISTERED),
             new MonolithProduct("magicbeanshop", "magic-bean", null, Omitted.ITEM_PRICE),
@@ -338,7 +353,7 @@ class BssShopTest {
     /**
      * The other direction, and the one that makes the test above a migration claim rather than a
      * restatement of the shipped file: every monolith product is either shipped at its own price or
-     * absent for one of three stated reasons. A product quietly dropped, a price quietly changed, or
+     * absent for a stated reason. A product quietly dropped, a price quietly changed, or
      * a shipped product the fixture has never heard of all fail here.
      */
     @Test
@@ -365,7 +380,9 @@ class BssShopTest {
 
     /**
      * The {@link Omitted#NOT_REGISTERED} rule, checked mechanically, because it is the one omission
-     * that is a <b>boot</b> failure rather than a content gap.
+     * that is a <b>boot</b> failure rather than a content gap. The fourth reason,
+     * {@link Omitted#NO_USE_PATH}, is checked separately and does not belong in this loop: a name it
+     * names IS registered, which is the opposite of what the loop requires.
      *
      * <p>Every such name in the fixture is looked up in a fully wired {@link GameObjectService} and
      * must be absent; and the failure it would be is executed on one of them, so the claim does not
@@ -401,6 +418,30 @@ class BssShopTest {
             assertEquals(Omitted.ITEM_PRICE, monolithByName().get(nowBuildable).omitted(),
                     nowBuildable + " changed omission reason and the fixture must say which");
         }
+
+        // And the same for the treat slice, where the reason is different again. `treat`,
+        // `star-treat` and `royal-jelly` are all DECLARED now - BssTreatConfig and BssJellyConfig
+        // register nine treats and two jellies - so NOT_REGISTERED is false of each, and the reason
+        // they cannot be shop products is that nothing can USE them: `BssTreatFeedService` and
+        // `BssJellyTransformService` both have no production caller because the monolith used an
+        // item by putting it in a hive slot, a client payload on `bss:slot_item_use`, and this
+        // project builds no UI. The same shape as the eggs, whose six names are NOT_REGISTERED in
+        // this fixture for the same reason and are called out in configs/shop.yml's header.
+        //
+        // The check is the same one, run against a service that actually registers the two new
+        // prefixes rather than against the fixture's own composition - so "declared" here means the
+        // real registration, not a list entry.
+        for (String nowBuildable : List.of("treat", "star-treat", "royal-jelly")) {
+            assertEquals(Omitted.NO_USE_PATH, monolithByName().get(nowBuildable).omitted(),
+                    nowBuildable + " is declared by configs/treat.yml or configs/jelly.yml now, so "
+                            + "NOT_REGISTERED is false of it and the fixture must say which reason "
+                            + "applies. See Omitted.NO_USE_PATH");
+        }
+        assertTrue(objects.getDefinition("treat").isEmpty(),
+                "and the fixture's own wiredObjects() deliberately does NOT register the treat "
+                        + "catalogue, so everyNotRegisteredProductReallyIsUnbuildable still holds "
+                        + "for the names it knows about. That is a choice about this test's scope, "
+                        + "not a claim that treats are unbuildable");
 
         IllegalStateException thrown = assertThrows(IllegalStateException.class,
                 () -> objects.create("yellow-modifier-common-lootbox"),

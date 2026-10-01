@@ -28,6 +28,10 @@ import dev.matswuuu.simulator.beeswarm.item.egg.BssEggHatchService;
 import dev.matswuuu.simulator.beeswarm.item.egg.config.BssCertainEggConfig;
 import dev.matswuuu.simulator.beeswarm.item.egg.config.DerivedConfigSupplier;
 import dev.matswuuu.simulator.beeswarm.item.egg.persistent.BssEggDocument;
+import dev.matswuuu.simulator.beeswarm.item.jelly.BssJelly;
+import dev.matswuuu.simulator.beeswarm.item.jelly.BssJellyTransformService;
+import dev.matswuuu.simulator.beeswarm.item.jelly.JellyItemFactory;
+import dev.matswuuu.simulator.beeswarm.item.jelly.persistent.BssJellyDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssAmuletDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssArmorDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument;
@@ -35,6 +39,10 @@ import dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItem;
 import dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItemFactory;
 import dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItemHandler;
 import dev.matswuuu.simulator.beeswarm.item.special.persistent.BssSpecialItemDocument;
+import dev.matswuuu.simulator.beeswarm.item.treat.BssTreat;
+import dev.matswuuu.simulator.beeswarm.item.treat.BssTreatFeedService;
+import dev.matswuuu.simulator.beeswarm.item.treat.TreatItemFactory;
+import dev.matswuuu.simulator.beeswarm.item.treat.persistent.BssTreatDocument;
 import dev.matswuuu.simulator.beeswarm.perk.BssPerkDonateProcessor;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
@@ -210,7 +218,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * game out of every test: {@code ru.cristalix.core:bukkit-api} may not be on the
      * {@code :plugin} test classpath.
      *
-     * <h2>The twelve item registrations below are ordered, and every one of them is silent when wrong</h2>
+     * <h2>The item registrations below are ordered, and every one of them is silent when wrong</h2>
      *
      * <p>{@code GameObject.REGISTRY} → {@code GameObjectDocument.REGISTRY} →
      * {@code gameObjectService.registerConfig} → {@code gameObjectService.registerFactory}, in that
@@ -230,16 +238,24 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      *       accident if the order is wrong.</li>
      * </ul>
      *
-     * <p><b>The tool's four registrations are followed by the armour's four and the amulet's four,
-     * in the same order, and the three groups are not interleaved.</b> The order is not observable
-     * from a unit test — the twelve write to independent structures, and no ordering of them changes
-     * an outcome, which is itself why the order is a review-time invariant rather than a runtime
-     * one. {@code BssItemWiringTest}, {@code BssArmorWiringTest} and {@code BssAmuletWiringTest}
-     * therefore pin presence and order from this file's source, which is the only thing that can see a
+     * <p><b>Each family contributes its four steps as a block, and the blocks are not interleaved.</b>
+     * The order is not observable from a unit test — the registrations write to independent
+     * structures, and no ordering of them changes an outcome, which is itself why the order is a
+     * review-time invariant rather than a runtime one. {@code BssItemWiringTest},
+     * {@code BssArmorWiringTest}, {@code BssAmuletWiringTest}, {@code BssSpecialItemWiringTest},
+     * {@code BssEggWiringTest}, {@code BssTreatWiringTest} and {@code BssJellyWiringTest} therefore
+     * pin presence and order from this file's source, which is the only thing that can see a
      * composition root needing a live server, and pin each registration's <em>effect</em> by removing
-     * it and asserting the specific failure it causes. Interleaving the three families would still
-     * work; grouping them is what makes "the amulet is registered the same four steps, next to the
-     * tool's and the mask's" a thing a reader can check with their eyes.
+     * it and asserting the specific failure it causes. Interleaving the families would still work;
+     * grouping them is what makes "the jelly is registered the same four steps, next to the treat's"
+     * a thing a reader can check with their eyes.
+     *
+     * <p><b>Two families break the "four steps and nothing else" pattern and say so at their
+     * blocks.</b> The eggs take five, because the monolith generated thirty-seven certain eggs at
+     * config time and those arrive through a second {@code registerConfig}; and the jelly's block sits
+     * <em>after</em> the hatch service's construction rather than beside the treat's, because the jelly
+     * transform takes that service as a constructor argument — the monolith's {@code JellyManager}
+     * called {@code EggManager.transform}, and the placement rule has to exist once.
      */
     @Override
     protected void registerBeans() {
@@ -378,11 +394,26 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 new BssCertainEggConfig(configModule.getBeeTypeConfig())));
         gameObjectService.registerFactory(new BssEggFactory());
 
+        // The treats and the jellies, and the two families in FIVE registrations each rather than
+        // four - the same shape the eggs took, for a different reason: a jelly's transform delegates
+        // its placement to the hatch service below, so the jelly block has to come AFTER it, and the
+        // treat block has nothing to say on the subject and is grouped with the egg family instead.
+        //
+        // `BssTreat` and `BssJelly` are CountableItem where the tool, the armour, the amulet and the
+        // egg are not, and that is the one structural difference: UseItemHandler.takeItem subtracts
+        // from a stack when the object is countable and removes the whole entry when it is not, so a
+        // treat or a jelly that were not countable would be spent entirely by a single use of one
+        // unit. See BssTreat and BssJelly for the bytecode.
+        GameObject.REGISTRY.registerSubtype(BssTreat.TYPE, BssTreat.class);
+        GameObjectDocument.REGISTRY.registerSubtype(BssTreat.TYPE, BssTreatDocument.class);
+        gameObjectService.registerConfig(configModule.getTreatConfig());
+        gameObjectService.registerFactory(new TreatItemFactory());
+
         // The hatch service, and NOT a GameServices component: nothing reaches it through the player
         // initializer. Its reader in the monolith was `UserUseSlotItemEvent`, a client payload on
-        // `bss:slot_item_use`, and this slice builds no UI - the mod module is a twelve-line stub and
-        // sends nothing either way. So it is a statement with no assignment, which is the same shape
-        // `AbilityService` above takes and the same reason: a component nothing reads is the lie
+        // `bss:slot_item_use`, and this project builds no UI - the mod module is a twelve-line stub
+        // and sends nothing either way. So it is a statement with no assignment, which is the same
+        // shape `AbilityService` above takes and the same reason: a component nothing reads is the lie
         // GameServices exists to prevent. It is built HERE rather than in
         // `registerMessageListeners()` because it needs `gameObjectService`, which is a `protected`
         // SimulatorModule field assigned in preInit() - the hook that owns the payload listener does
@@ -392,12 +423,45 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // `BeeSwarmPlayer.BeeEntry`, so without it the roster is always empty, the tick has nothing to
         // move and `BeeProductionSource` is never asked about anything. BssEggWiringTest drives it
         // directly, which is how the chain is exercised while the trigger is still missing.
-        new BssEggHatchService(
+        //
+        // It is a LOCAL from this slice rather than a bare `new`, and that is the whole reason: the
+        // jelly transform service below takes it, because the monolith's JellyManager called
+        // EggManager.transform and the placement rule - replace in place, carry the bond, hand back a
+        // certain egg for an overwritten EVENT or SECRET - must exist once and not twice. A local
+        // rather than a GameServices component, because nothing reads it through the initializer.
+        BssEggHatchService hatchService = new BssEggHatchService(
                 configModule.getBeeTypeConfig(),
                 gameObjectService,
                 Objects.requireNonNull(beeswarmPlayerService,
                         "getPlayerService() runs inside preInit(), before registerBeans()"),
                 new Random());
+
+        GameObject.REGISTRY.registerSubtype(BssJelly.TYPE, BssJelly.class);
+        GameObjectDocument.REGISTRY.registerSubtype(BssJelly.TYPE, BssJellyDocument.class);
+        gameObjectService.registerConfig(configModule.getJellyConfig());
+        gameObjectService.registerFactory(new JellyItemFactory());
+
+        // The treat feeder, and the functional point of this slice: `BeeEntry.bond` has been READ and
+        // never WRITTEN since Task 8, so every bee on this platform has been level 1 - and level is
+        // what BeeUtil.getSpeed turns into a step size, so the arrival rate and the whole
+        // `rate x t x step` economy have been constant. This is the writer.
+        //
+        // NOT a GameServices component, for the same reason the hatch service is not: nothing reaches
+        // it through the player initializer. Its reader in the monolith was `UserUseSlotItemEvent` on
+        // `bss:slot_item_use`, a client payload, and no payload listener is built here - adding one
+        // needs a payload class and a `bss:slot_item_use` registration, which is Wave 3 and would be
+        // UI. The service is constructed so it is reachable and typed, and BssTreatWiringTest drives
+        // it directly.
+        //
+        // `configModule.getBeeFeedConfig()` is a SUPPLIER, for BeeTypeAmounts's reason: a captured
+        // bean would freeze the favourite-treat multiplier at boot and a `/sim reload` that changed it
+        // would not take effect until the next restart.
+        new BssTreatFeedService(configModule.getBeeTypeConfig(), configModule.getBeeFeedConfig());
+
+        // The jelly transform, and NOT a GameServices component for the same reason. It takes the
+        // hatch service as a LOCAL declared three statements above, which is why the eggs'
+        // registration block is above the jellies' and not beside them.
+        new BssJellyTransformService(configModule.getBeeTypeConfig(), hatchService, new Random());
 
         // The use handler, and NOT a GameServices component: its reader is the platform's
         // MessageService, which holds every registered PayloadListener in a set it dispatches from,

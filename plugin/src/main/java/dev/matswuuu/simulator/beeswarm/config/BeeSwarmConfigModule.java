@@ -26,12 +26,15 @@ import dev.matswuuu.simulator.beeswarm.ability.vicious.ImpaleConfig;
 import dev.matswuuu.simulator.beeswarm.ability.vicious.ShootingSpikeConfig;
 import dev.matswuuu.simulator.beeswarm.ability.water.WaterAbilityConfig;
 import dev.matswuuu.simulator.beeswarm.badge.BssBadgeConfig;
+import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeFeedConfig;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig;
 import dev.matswuuu.simulator.beeswarm.field.FieldConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssItemConfig;
 import dev.matswuuu.simulator.beeswarm.item.egg.config.BssEggConfig;
+import dev.matswuuu.simulator.beeswarm.item.jelly.config.BssJellyConfig;
+import dev.matswuuu.simulator.beeswarm.item.treat.config.BssTreatConfig;
 import dev.matswuuu.simulator.beeswarm.item.special.config.BssSpecialItemConfig;
 import dev.matswuuu.simulator.config.ConfigModule;
 import lombok.Getter;
@@ -204,6 +207,54 @@ public class BeeSwarmConfigModule extends ConfigModule {
     private ConfigSupplier<BssEggConfig> eggConfig;
 
     /**
+     * The treat catalogue, on {@code simulator.beeswarm.item.base.treat} — the eighth {@code item}
+     * prefix after the tool, the armour, the amulet, the special items and the egg, and the second
+     * one at {@code ...item.base.}.
+     *
+     * <p>The prefix is the one {@code tools/migrate-configs} had already reserved for the monolith's
+     * {@code item.base.treat}, used verbatim, for {@link BssEggConfig}'s reason: the monolith's key
+     * path was {@code item.base.treat}, so the target derives from the key rather than the folder.
+     *
+     * <p>It was {@code deferred | later} until this slice because the subsystem it configures did not
+     * exist. All nine treats are here now, and the thing that reads them is
+     * {@link dev.matswuuu.simulator.beeswarm.item.treat.BssTreatFeedService} — the writer of
+     * {@link dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer.BeeEntry#getBond()}, which nothing
+     * in {@code plugin/src/main} had written since Task 8. Every bee on this platform had been level 1
+     * because of that.
+     *
+     * <p><b>A second {@code ...item.base.} prefix rather than one bean holding both
+     * {@code item.base} families</b>, for the reason the egg family is two: one class per prefix.
+     */
+    private ConfigSupplier<BssTreatConfig> treatConfig;
+
+    /**
+     * The jelly catalogue, on {@code simulator.beeswarm.item.base.jelly} — the ninth {@code item}
+     * prefix and the sibling of {@link #treatConfig}.
+     *
+     * <p>Reserved for the monolith's {@code item.base.jelly} and used verbatim. Both shipped jellies
+     * are here; what they <em>do</em> is {@link dev.matswuuu.simulator.beeswarm.item.jelly.BssJellyTransformService}'s,
+     * and its exclusions are named in that class's javadoc.
+     */
+    private ConfigSupplier<BssJellyConfig> jellyConfig;
+
+    /**
+     * The bee-feeding numbers, on {@code simulator.beeswarm.bee.feed} — the one game prefix that is a
+     * <b>child</b> of another, and the tenth prefix in this module.
+     *
+     * <p>{@code beeswarm/bee/bee.yml} and {@code beeswarm/bee/beeType.yml} both collapse onto
+     * {@code beeswarm.bee}, {@link BssBeeTypeConfig} already binds there, and
+     * {@code ConfigurationService.registerConfig} binds one class at one prefix — so the favourite-treat
+     * multiplier needed a prefix of its own. Nesting rather than a sibling so the file stays
+     * {@code configs/bee.yml}; Jackson 3 ignores the unknown {@code feed} key when
+     * {@code BssBeeTypeConfig} binds, in production and in the test mirror alike.
+     *
+     * <p>The other four keys of that monolith file are <b>not</b> here and
+     * {@link BssBeeFeedConfig} says which and why. This is why {@code bee.yml} is {@code partial}
+     * rather than {@code migrated} in the migration tool's table.
+     */
+    private ConfigSupplier<BssBeeFeedConfig> beeFeedConfig;
+
+    /**
      * The prefix of each ability config, in the same order as {@link #abilityConfigs}.
      *
      * <p>Two parallel lists rather than a {@code Map<ConfigSupplier<?>, String>}: {@code
@@ -239,9 +290,10 @@ public class BeeSwarmConfigModule extends ConfigModule {
         // The platform's 27 prefixes are registered by ConfigModule; Task 9's field prefix is
         // the first of Wave 1's, Task 17's tool prefix the first of Wave 2's, Task 18's armour
         // and Task 19's amulet prefixes the second and third, Task 24's badge prefix the
-        // fourth, Task 27's special-item prefix the fifth, and this slice's bee-type and egg
-        // prefixes the sixth and seventh. Seven beans rather than one with six lists, because
-        // the platform binds one class per prefix - see BssArmorConfig and BssSpecialItemConfig.
+        // fourth, Task 27's special-item prefix the fifth, the bee-type and egg prefixes the
+        // sixth and seventh, and this slice's treat, jelly and bee-feed prefixes the eighth,
+        // ninth and tenth. Ten beans rather than one with nine lists, because the platform
+        // binds one class per prefix - see BssArmorConfig and BssSpecialItemConfig.
         this.fieldConfig = service.registerConfig(FieldConfig.class, "simulator.beeswarm.field");
         this.itemConfig = service.registerConfig(BssItemConfig.class, "simulator.beeswarm.item.shopItem.tool");
         this.armorConfig = service.registerConfig(BssArmorConfig.class, "simulator.beeswarm.item.shopItem.armor");
@@ -250,6 +302,11 @@ public class BeeSwarmConfigModule extends ConfigModule {
         this.badgeConfig = service.registerConfig(BssBadgeConfig.class, "simulator.beeswarm.badge");
         this.beeTypeConfig = service.registerConfig(BssBeeTypeConfig.class, "simulator.beeswarm.bee");
         this.eggConfig = service.registerConfig(BssEggConfig.class, "simulator.beeswarm.item.base.egg");
+        this.treatConfig = service.registerConfig(BssTreatConfig.class, "simulator.beeswarm.item.base.treat");
+        this.jellyConfig = service.registerConfig(BssJellyConfig.class, "simulator.beeswarm.item.base.jelly");
+        // The child prefix of simulator.beeswarm.bee, and the only one this module has. Safe in both
+        // directions because Jackson 3 ignores an unknown property by default; see BssBeeFeedConfig.
+        this.beeFeedConfig = service.registerConfig(BssBeeFeedConfig.class, "simulator.beeswarm.bee.feed");
 
         // The eighteen bee-ability prefixes. One bean per kind, because the eighteen kinds have
         // eighteen different shapes and ConfigurationService.registerConfig binds one class at one

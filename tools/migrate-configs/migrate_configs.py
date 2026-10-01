@@ -1121,6 +1121,100 @@ RULES: tuple[Rule, ...] = (
     # indistinguishable from a literal zero - a typo in this 37-entry file would silently halve a
     # bee's income. This is what retired UnportedBeeProduction and UnportedBeeGatherAmount, the two
     # seams that THREW on every hive payout and every completed flight.
+    # Wave 2's treat slice. `deferred | later` -> `migrated | 2`, and the reason it moved is the
+    # single most functional change any item slice has made: `BeeEntry.bond` has been READ and never
+    # WRITTEN since Task 8, so every bee on this platform has been level 1 - and level is what
+    # BeeUtil.getSpeed turns into a step size, so the arrival rate and the whole `rate x t x step`
+    # economy have been a constant. `BssTreatFeedService` is the writer and this file is its numbers.
+    #
+    # All 9 entries, verbatim in name and bond: five at 25, `moon-charm` at 25, `neon-berry` at 500,
+    # `star-treat` at 1000 and the plain `treat` at 1. `type: treat` is dropped because the prefix
+    # already says it and BssTreatDefinition is concrete - this is what replaces the monolith's
+    # 56-line ItemMixin, and there is nothing to replace it with.
+    #
+    # No texture and no description: the monolith's ItemConfiguration set `type`, `name` and `bond`
+    # and drew the picture from the item-name convention, with the display name through I18NPattern,
+    # which this project has no equivalent of. `moon-charm` has no entry in
+    # `resources/textures/item/treat/` either and none is invented for it.
+    #
+    # The prefix grants NO stat - `Treat` extended InventoryItem and declared no `buffs` - so it must
+    # stay out of ConfigResourcesTest's STAT_REFERENCING_PREFIXES, which fails any listed prefix
+    # yielding zero references.
+    Rule("treat", _path_is("beeswarm/item/treat.yml"),
+         "simulator.beeswarm.item.base.treat", "migrated", "2",
+         "all 9 treats, verbatim in name and bond; `type: treat` is dropped because the prefix "
+         "already says it and the definition is concrete. This is the file that makes bond WRITABLE - "
+         "BeeEntry.bond had been read since Task 8 and written by nothing, so every bee was level 1 "
+         "and the arrival rate and the whole `rate x t x step` economy were constant. No texture and "
+         "no description: the monolith drew the picture from the item-name convention and the display "
+         "name through I18NPattern, and `moon-charm` has no texture file either and none is invented"),
+    # Wave 2's jelly slice, the same commit. `deferred | later` -> `migrated | 2`, and it is the
+    # smaller half of the slice: the jelly's rarity ladder and its transform are portable and its
+    # gifting, discovery and quest progress are not.
+    #
+    # `item.base.jelly.list` -> `...jelly.jellies`, on the prefix the tool had already reserved, for
+    # `BssEggConfig`'s reason: the monolith's key path was STRUCTURAL (its ItemConfiguration walked
+    # to the first `list` array), so `list` is replaced by a name that says what the array holds.
+    #
+    # All three of the monolith's payload keys are carried verbatim - `giftedChance`, `chances` and
+    # `availableRarities` - and `giftedChance` is read by NOTHING, which is stated rather than
+    # dropped: `star-jelly`'s is 1.0, it would gift every bee it touched, and no bee on this platform
+    # can be gifted because BeeEntry has no `gifted` field and ServerBee.isGifted() is a constant
+    # false. Carrying it is what lets the gifting wave find the number.
+    #
+    # The transform's exclusions, all four, are BssJellyTransformService's javadoc in full: the
+    # gifted roll (twice per use, in the monolith), `JellyUsageSettings.requireGifted`,
+    # `getDiscoveredBees`/`addDiscoveredBee`, both quest calls, and the two i18n messages.
+    # `JellyUsageSettings.requiredRarity` IS ported, as a method argument, because it is decidable.
+    Rule("jelly", _path_is("beeswarm/item/jelly.yml"),
+         "simulator.beeswarm.item.base.jelly", "migrated", "2",
+         "both jellies, verbatim in name, giftedChance and every chance; `type: jelly` is dropped "
+         "because the prefix already says it. `chances` is a rarity LADDER the transform walks rather "
+         "than samples, re-keyed by chance value exactly as the monolith's "
+         "`new TreeMap<>(Comparator.comparingDouble(chances::get))` did - so RARE at chance 1.0 is the "
+         "CHEAPEST rung at one jelly and MYTHIC the dearest at fifty million, which is the reverse "
+         "of both the file's order and the rarity enum and is the single most mis-portable fact about "
+         "a jelly. `giftedChance` is carried and read by NOTHING: no bee here can be gifted, because "
+         "BeeEntry has no `gifted` field. `availableRarities` is a gate on the BEE's rarity, not a "
+         "roll range, and it is the whole of why a jelly refuses an EVENT or SECRET bee. A tie in "
+         "`chances` is a config defect that would silently drop a rung in the monolith and is a boot "
+         "failure here"),
+    # Wave 2's treat slice, and the only prefix in the tree that is a CHILD of another game's prefix.
+    # `beeswarm/bee/bee.yml` and `beeswarm/bee/beeType.yml` BOTH collapse onto `beeswarm.bee` (the
+    # tool's `document_keys` walks the deepest single-child chain), BssBeeTypeConfig already binds
+    # there, and ConfigurationService binds one class at one prefix - so the one key of bee.yml this
+    # platform can read needed a prefix of its own, `simulator.beeswarm.bee.feed`.
+    #
+    # `deferred | later` -> `partial | 2`, and 1 of the file's 5 keys. The other four are each named:
+    #
+    #   favourite-treat-multiplier: 2   ->  CARRIED, and read. A favourite treat is worth twice its
+    #                                        bond, and without this number a bee colour means nothing.
+    #   egg-returnable: EVENT, SECRET   ->  NOT carried, and ALREADY ported: it is
+    #                                        BssEggHatchService.RETURNABLE_RARITIES, a Java constant,
+    #                                        because a config copy would be a second place for the
+    #                                        same two strings.
+    #   favourite-food                  ->  NOT carried, and DEAD IN THE MONOLITH. Grepping the
+    #                                        monolith for `avourite` returns three hits: this key, the
+    #                                        BeeConfiguration field that would read it and does not,
+    #                                        and the getFavouriteTreatMultiplier call. The authority is
+    #                                        BssBeeColor.favoriteTreats(), the monolith's Bee.Color
+    #                                        constant, and the treat wiring test asserts every name in
+    #                                        it is a treat the treat prefix declares.
+    #   treat-giftable (RARE, EPIC,     ->  NOT carried, and unreachable. Both are read only by the
+    #     LEGENDARY) and treat-gift-       gifting path, and no bee can be gifted for the reason
+    #     amount: 8000                      above, so the gate would pass and the effect would be
+    #                                        invisible. The gifting wave brings them.
+    Rule("bee-feed", _path_is("beeswarm/bee/bee.yml"),
+         "simulator.beeswarm.bee.feed", "partial", "2",
+         "1 of the file's 5 keys - `favourite-treat-multiplier: 2`, carried because a favourite treat "
+         "is worth twice its bond and without it a bee colour means nothing. It needs a prefix of its "
+         "own because `bee.yml` and `beeType.yml` both collapse onto `beeswarm.bee`, "
+         "BssBeeTypeConfig already binds there, and ConfigurationService binds one class at one "
+         "prefix - so this is the only CHILD prefix in the tree. The other 4 are named: "
+         "`egg-returnable` is already `BssEggHatchService.RETURNABLE_RARITIES`; `favourite-food` is "
+         "DEAD in the monolith (nothing read it - the authority is the `Bee.Color` enum constant, "
+         "which `BssBeeColor.favoriteTreats` carries); and `treat-giftable` plus `treat-gift-amount` "
+         "gate a gifting path that cannot fire while `BeeEntry` has no `gifted` field"),
     Rule("bee-type", _path_is("beeswarm/bee/beeType.yml"),
          "simulator.beeswarm.bee", "migrated", "2",
          "all 37 bee types, every name, colour, rarity and all three numbers verbatim; passives: "

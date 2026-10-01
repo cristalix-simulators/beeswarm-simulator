@@ -666,6 +666,17 @@ public class ConfigResourcesTest {
                         dev.matswuuu.config.wada.addons.donate.mixin.DonateCategoryDataMixin.class)
                 .addMixIn(DonateSettings.class,
                         dev.matswuuu.config.wada.addons.donate.mixin.DonateSettingsMixin.class)
+                // RewardMixin, and the reason it is here is the mirror's whole purpose rather than
+                // this slice's. simulator-core moved the reward family's polymorphic type info off
+                // `Reward` and onto a mixin (dev.matswuuu.simulator.reward.RewardMixin) at
+                // 1.0.0-SNAPSHOT build 978; its ObjectMapperModule registers it, and this mirror
+                // builds its own mapper. Without the line, every prefix carrying a
+                // {"type":"stat","stat":{...}} reward - simulator.quest, simulator.battlePass and
+                // simulator.rebirth - throws ConfigBindingException here while binding perfectly on
+                // the server, which is exactly the mirror drifting from what it claims to mirror.
+                // Read out of the resolved jar with javap -c, which is where the whole list came from.
+                .addMixIn(dev.matswuuu.simulator.reward.config.Reward.class,
+                        dev.matswuuu.simulator.reward.RewardMixin.class)
                 .registerSubtypes(new NamedType(BukkitItemDisplay.class, BukkitItemDisplay.TYPE))
                 .registerSubtypes(new NamedType(PlaceholderEventProperties.class, PlaceholderEventProperties.TYPE))
                 .registerSubtypes(new NamedType(

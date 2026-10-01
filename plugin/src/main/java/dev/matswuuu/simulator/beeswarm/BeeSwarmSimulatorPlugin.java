@@ -12,7 +12,11 @@ import dev.matswuuu.simulator.beeswarm.item.egg.BssEgg;
 import dev.matswuuu.simulator.beeswarm.item.egg.persistent.BssEggDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument;
 import dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItem;
+import dev.matswuuu.simulator.beeswarm.item.jelly.BssJelly;
+import dev.matswuuu.simulator.beeswarm.item.jelly.persistent.BssJellyDocument;
 import dev.matswuuu.simulator.beeswarm.item.special.persistent.BssSpecialItemDocument;
+import dev.matswuuu.simulator.beeswarm.item.treat.BssTreat;
+import dev.matswuuu.simulator.beeswarm.item.treat.persistent.BssTreatDocument;
 import dev.matswuuu.simulator.beeswarm.stat.StatRegistry;
 import dev.matswuuu.simulator.database.MongoModule;
 import dev.matswuuu.simulator.jackson.ObjectMapperModule;
@@ -22,7 +26,7 @@ import tools.jackson.databind.jsontype.NamedType;
 public class BeeSwarmSimulatorPlugin extends SimulatorPlugin {
 
     /**
-     * The order of the seven registrations below is load-bearing: {@link #registerModule} calls
+     * The order of the nine registrations below is load-bearing: {@link #registerModule} calls
      * {@code init()} eagerly, so each module must be fully initialised before the next one reads
      * it. The object mapper first (the config module binds through it), the config module second
      * ({@code MongoModule} needs its resolved {@code MongoConfig}), wada third, and the
@@ -62,7 +66,12 @@ public class BeeSwarmSimulatorPlugin extends SimulatorPlugin {
                         // `certain-egg`, and SimulatorPlayerInventory.getSection answers `other` for
                         // both anyway - so splitting them would have bought two document classes, two
                         // sections and two limits for a distinction nothing reads.
-                        new NamedType(BssEggDocument.class, BssEgg.TYPE)
+                        new NamedType(BssEggDocument.class, BssEgg.TYPE),
+                        // The treats and the jellies, one id each - and both are CountableItem, so
+                        // these two documents carry a BigNumberDocument alongside the name for the
+                        // same reason BssSpecialItemDocument does. See BssTreat and BssJelly.
+                        new NamedType(BssTreatDocument.class, BssTreat.TYPE),
+                        new NamedType(BssJellyDocument.class, BssJelly.TYPE)
                 ));
         var objectMapper = mapperModule.buildMapper();
 

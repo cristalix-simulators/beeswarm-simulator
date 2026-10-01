@@ -23,9 +23,17 @@ import java.util.Map;
  * {@code treat-giftable}, {@code favourite-food}, {@code treat-gift-amount} and
  * {@code favourite-treat-multiplier} — because the tool's {@code document_keys} walks the deepest
  * single-child chain of a document's top-level key and <em>both</em> files collapse onto
- * {@code beeswarm.bee}. {@code configs/bee.yml} therefore carries only the half this wave needs, and
- * the other file's five keys are a feeding-and-gifting wave's problem; see
- * {@link BssBeeTypeConfig}'s {@code favourite-food} note in {@code configs/bee.yml}'s header.
+ * {@code beeswarm.bee}.
+ *
+ * <p><b>One of the other file's five keys has since been carried, at a prefix of its own.</b>
+ * {@code favourite-treat-multiplier} is read by
+ * {@link dev.matswuuu.simulator.beeswarm.item.treat.BssTreatFeedService} and lives in
+ * {@code configs/bee.yml}'s {@code feed:} block, bound by
+ * {@link dev.matswuuu.simulator.beeswarm.bee.config.BssBeeFeedConfig} at
+ * {@code simulator.beeswarm.bee.feed} — because this bean already binds here and
+ * {@code ConfigurationService} binds one class at one prefix. The other four are a feeding-and-gifting
+ * wave's problem and each has a stated reason; see {@code configs/bee.yml}'s header, which
+ * documents all five and names {@code favourite-food}'s as DEAD in the monolith.
  *
  * <h2>Why it is not a {@code GameObjectConfig}</h2>
  *

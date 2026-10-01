@@ -14,7 +14,12 @@ import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.requirement.RequirementService;
 import dev.matswuuu.simulator.requirement.config.BuyShopProductRequirement;
 import dev.matswuuu.simulator.requirement.config.Requirement;
-import dev.matswuuu.simulator.requirement.config.RebirthRequirement;
+// simulator-core moved RebirthRequirement from dev.matswuuu.simulator.requirement.config into
+// a per-family subpackage (dev.matswuuu.simulator.requirement.config.rebirth) between
+// 1.0.0-SNAPSHOT builds 975 and 978. The class is the same one and the assertion is unchanged -
+// only the package it lives in moved, so this is an import update rather than a change to what
+// is being claimed.
+import dev.matswuuu.simulator.requirement.config.rebirth.RebirthRequirement;
 import dev.matswuuu.simulator.requirement.config.ResourceRequirement;
 import dev.matswuuu.simulator.requirement.handler.BuyShopProductRequirementHandler;
 import dev.matswuuu.simulator.requirement.handler.ResourceRequirementHandler;

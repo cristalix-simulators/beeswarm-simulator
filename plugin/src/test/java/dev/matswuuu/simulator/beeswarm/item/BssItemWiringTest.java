@@ -501,26 +501,29 @@ public class BssItemWiringTest {
      * there is a <b>failure</b>: the alternative is a skip, and a skip on the one test that can
      * see the composition root is the same vacuity the rest of this class is written against.
      *
-     * <p>The roots are the package and the three subpackages the composition-root files live in
-     * ({@code beeswarm/}, {@code beeswarm/config/}, {@code beeswarm/player/}); the config module was
-     * added for {@code BssArmorWiringTest.theConfigModuleRegistersTheArmourPrefix}, which is the
-     * only assertion in the item family that needs a file outside the root package, and
-     * {@code player/} for Task 24's {@code BeeSwarmPlayerInitializer.initializeData}.
+     * <p><b>Searched for by walking the package, not by an enumerated list of roots.</b> It used to
+     * enumerate {@code beeswarm/}, {@code beeswarm/config/} and {@code beeswarm/player/}, which meant
+     * every new subpackage had to be added here or the assertion that named it threw — and Task 14's
+     * jelly wiring test hit exactly that, because {@code item/jelly/} was not on the list. A test
+     * that fails for having found a file in a directory nobody remembered is a test about the
+     * directory list. The walk finds any file under {@code beeswarm/} by name and still fails loudly
+     * when the tree itself cannot be read or the file is genuinely gone.
      */
     public static String readSource(String fileName) {
         for (String root : List.of("src/main/java/dev/matswuuu/simulator/beeswarm/",
-                "src/main/java/dev/matswuuu/simulator/beeswarm/config/",
-                "src/main/java/dev/matswuuu/simulator/beeswarm/player/",
-                "plugin/src/main/java/dev/matswuuu/simulator/beeswarm/",
-                "plugin/src/main/java/dev/matswuuu/simulator/beeswarm/config/",
-                "plugin/src/main/java/dev/matswuuu/simulator/beeswarm/player/")) {
-            Path path = Path.of(root, fileName);
-            if (Files.isRegularFile(path)) {
-                try {
-                    return Files.readString(path);
-                } catch (IOException e) {
-                    throw new IllegalStateException("Cannot read " + path, e);
+                "plugin/src/main/java/dev/matswuuu/simulator/beeswarm/")) {
+            Path base = Path.of(root);
+            if (!Files.isDirectory(base)) {
+                continue;
+            }
+            try (var files = Files.walk(base)) {
+                Path found = files.filter(path -> path.getFileName().toString().equals(fileName))
+                        .findFirst().orElse(null);
+                if (found != null) {
+                    return Files.readString(found);
                 }
+            } catch (IOException e) {
+                throw new IllegalStateException("Cannot search " + base + " for " + fileName, e);
             }
         }
         throw new IllegalStateException("Cannot find " + fileName + " under "

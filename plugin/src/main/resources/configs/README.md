@@ -1015,14 +1015,30 @@ has no row for all fail it.
    > and the four `certain-egg-*` are registered `GameObject`s — `BssEgg.TYPE` → `BssEgg`,
    > `BssEggDocument`, `BssEggConfig` at `simulator.beeswarm.item.base.egg`, and the **thirty-seven**
    > certain eggs generated from `simulator.beeswarm.bee` (the monolith generated them too, from
-   > `CertainEggConfiguration`). They stay omitted from `configs/shop.yml` because **nothing in this
-   > tree can USE an egg yet** — the monolith used one by placing it in a hive slot, a client payload
-   > on `bss:slot_item_use`, and this slice builds no UI — so a shop entry would sell an item that
-   > does nothing. `BssEggHatchService` is the hatch and has no production caller; see its class
-   > comment. `silver-egg` and `diamond-egg` were never in the monolith's shop either. The other
-   > twenty-four are unchanged and still unresolved, and the count above is left at 30 because
-   > `BssShopTest.theOmittedProductsAreAllStillOmittedForOneOfTheThreeStatedReasons` walks
-   > `configs/shop.yml`, which this slice did not touch.
+   > `CertainEggConfiguration`). `silver-egg` and `diamond-egg` were never in the monolith's shop
+   > either.
+   >
+   > **Amended again by Wave 2's treat slice: three more.** `treat`, `star-treat` and `royal-jelly`
+   > are registered `GameObject`s — `BssTreat.TYPE` → `BssTreat` (nine treats, all of the monolith's
+   > own bonds) at `simulator.beeswarm.item.base.treat`, and `BssJelly.TYPE` → `BssJelly` (both
+   > jellies, chances and all) at `simulator.beeswarm.item.base.jelly`.
+   >
+   > **Both amendments stay omitted from `configs/shop.yml` for the same reason, and it is a
+   > different reason from the other two.** Nothing in this tree can USE an egg, a treat or a jelly
+   > yet: the monolith used an item by putting it in a hive slot, which fired a client payload on
+   > `bss:slot_item_use`, and the `mod` module is a twelve-line stub that sends nothing either way.
+   > `BssEggHatchService`, `BssTreatFeedService` and `BssJellyTransformService` are all reachable and
+   > complete server-side and none has a production caller; see each class comment. Selling one of
+   > them would take a player's honey for an item that does nothing when they press it, which is
+   > worse than not selling it.
+   >
+   > `BssShopTest` models that as `Omitted.NO_USE_PATH`, a **fourth** reason alongside
+   > `NOT_REGISTERED`, `ITEM_PRICE` and `FREE`, and `treat`/`star-treat`/`royal-jelly` carry it while
+   > `basic-egg`/`gold-egg`/the `certain-egg-*` still carry `NOT_REGISTERED` — the six egg names are
+   > declared too, and their rows were left as they were rather than moved, so the count above is
+   > still 30. `everyNotRegisteredProductReallyIsUnbuildable` walks `configs/shop.yml`, which none of
+   > these slices touched, and a new assertion checks that the three moved names really are declared
+   > and really are still omitted.
 2. **Priced in items, or in both (23).** `itemPrice: {pineapple: 5, moon-charm: 1}` has no
    representation in a resource map. Carrying the honey half alone would make each item strictly
    cheaper than the monolith made it — invented balance — and dropping the honey half would make it
@@ -1374,11 +1390,12 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | deferred | 2 | 11 |
 | deferred | 3 | 2 |
 | deferred | 4 | 20 |
-| deferred | later | 50 |
+| deferred | later | 47 |
 | dropped | 1 | 8 |
 | migrated | 1 | 1 |
-| migrated | 2 | 40 |
+| migrated | 2 | 42 |
 | partial | 1 | 2 |
+| partial | 2 | 1 |
 | reconciled | 1 | 2 |
 
 `migrated` and `reconciled` rows are values in this project's tree today. `partial` rows are values with a known gap. `deferred` rows are structure only: the key and the owning wave, with the values left for that wave, because a prefix with no subsystem behind it would be config for fiction. `dropped` rows are the prefixes the platform genuinely supersedes.
@@ -1411,7 +1428,7 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/bee/ability/triangulation.yml` | `hive.bee.abilities.triangulation` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
 | `beeswarm/bee/ability/vicious.yml` | `hive.bee.abilities` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
 | `beeswarm/bee/ability/water.yml` | `hive.bee.abilities.water` | `simulator.beeswarm.ability.<kind>` | migrated | 2 | all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), exact only at the stat's declared default |
-| `beeswarm/bee/bee.yml` | `beeswarm.bee` | `simulator.beeswarm.bee` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
+| `beeswarm/bee/bee.yml` | `beeswarm.bee` | `simulator.beeswarm.bee.feed` | partial | 2 | 1 of the file's 5 keys - `favourite-treat-multiplier: 2`, carried because a favourite treat is worth twice its bond and without it a bee colour means nothing. It needs a prefix of its own because `bee.yml` and `beeType.yml` both collapse onto `beeswarm.bee`, BssBeeTypeConfig already binds there, and ConfigurationService binds one class at one prefix - so this is the only CHILD prefix in the tree. The other 4 are named: `egg-returnable` is already `BssEggHatchService.RETURNABLE_RARITIES`; `favourite-food` is DEAD in the monolith (nothing read it - the authority is the `Bee.Color` enum constant, which `BssBeeColor.favoriteTreats` carries); and `treat-giftable` plus `treat-gift-amount` gate a gifting path that cannot fire while `BeeEntry` has no `gifted` field |
 | `beeswarm/bee/beeType.yml` | `beeswarm.bee` | `simulator.beeswarm.bee` | migrated | 2 | all 37 bee types, every name, colour, rarity and all three numbers verbatim; passives: (empty in the class and in every entry), abilities: (a per-bee probability roll whose consumer is the unported ServerBeeAbilityHandler) and giftedBonus: (~30 Stats only a gifted bee could read, and no bee on this platform can be gifted) are dropped, each for a stated reason. The three numbers are boxed Integer + @NotNull + @PositiveOrZero because baby carries a real `damage: 0` and a primitive cannot tell an absent key from a zero. This is what retired UnportedBeeProduction and UnportedBeeGatherAmount, the two seams that threw on every hive payout and every completed flight |
 | `beeswarm/beeswarm.yml` | `beeswarm` | `simulator.beeswarm` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/bubble.yml` | `beeswarm.bubble` | `simulator.beeswarm.bubble` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
@@ -1431,7 +1448,7 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/item/equipable/tool/tool.yml` | `item.shopItem.tool` | `simulator.beeswarm.item.shopItem.tool` | migrated | 2 | all 20 tools; buffs re-keyed to stats, and the 12 percentage *_POLLEN buffs are flat here because simulator.stat declares them flat |
 | `beeswarm/item/inventory.yml` | `item.base.other` | `simulator.beeswarm.item.base.other` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/item/item.yml` | `beeswarm.item.limit` | `simulator.beeswarm.item.limit` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/item/jelly.yml` | `item.base.jelly` | `simulator.beeswarm.item.base.jelly` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
+| `beeswarm/item/jelly.yml` | `item.base.jelly` | `simulator.beeswarm.item.base.jelly` | migrated | 2 | both jellies, verbatim in name, giftedChance and every chance; `type: jelly` is dropped because the prefix already says it. `chances` is a rarity LADDER the transform walks rather than samples, re-keyed by chance value exactly as the monolith's `new TreeMap<>(Comparator.comparingDouble(chances::get))` did - so RARE at chance 1.0 is the CHEAPEST rung at one jelly and MYTHIC the dearest at fifty million, which is the reverse of both the file's order and the rarity enum and is the single most mis-portable fact about a jelly. `giftedChance` is carried and read by NOTHING: no bee here can be gifted, because BeeEntry has no `gifted` field. `availableRarities` is a gate on the BEE's rarity, not a roll range, and it is the whole of why a jelly refuses an EVENT or SECRET bee. A tie in `chances` is a config defect that would silently drop a rung in the monolith and is a boot failure here |
 | `beeswarm/item/lootbox/modifier-lootbox.yml` | `beeswarm.item.lootbox.modifier` | `simulator.lootBox` | deferred | 2 | — |
 | `beeswarm/item/modifier/stat-modifier.yml` | `beeswarm.item.modifier` | `simulator.beeswarm.item.modifier` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/item/special/gumdrops.yml` | `item.special.gumdrops` | `simulator.beeswarm.item.special` | migrated | 2 | all 5 items across 5 files that did NOT collide but still collapse to ONE prefix, because this platform binds one ConfigSupplier per family and five prefixes would mean five beans and five factories for five items that differ only in what a use handler does with them; item.special.<x>.list becomes ...special.items, type: becomes the BssSpecialKind enum rather than the monolith's AbstractItem.TYPE_MAP string, the five names are the monolith's verbatim (including `jellybeans`, unhyphenated), and beansAmount 6 is the only number in the family - jellyBeans.yml's seven beans and its sharingBonusBean are NOT carried because they are commented out in the monolith, as is that item's entire activation body |
@@ -1440,7 +1457,7 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/item/special/microConverter.yml` | `item.special.microConverter` | `simulator.beeswarm.item.special` | migrated | 2 | all 5 items across 5 files that did NOT collide but still collapse to ONE prefix, because this platform binds one ConfigSupplier per family and five prefixes would mean five beans and five factories for five items that differ only in what a use handler does with them; item.special.<x>.list becomes ...special.items, type: becomes the BssSpecialKind enum rather than the monolith's AbstractItem.TYPE_MAP string, the five names are the monolith's verbatim (including `jellybeans`, unhyphenated), and beansAmount 6 is the only number in the family - jellyBeans.yml's seven beans and its sharingBonusBean are NOT carried because they are commented out in the monolith, as is that item's entire activation body |
 | `beeswarm/item/special/nightBell.yml` | `item.special.nightBell` | `simulator.beeswarm.item.special` | migrated | 2 | all 5 items across 5 files that did NOT collide but still collapse to ONE prefix, because this platform binds one ConfigSupplier per family and five prefixes would mean five beans and five factories for five items that differ only in what a use handler does with them; item.special.<x>.list becomes ...special.items, type: becomes the BssSpecialKind enum rather than the monolith's AbstractItem.TYPE_MAP string, the five names are the monolith's verbatim (including `jellybeans`, unhyphenated), and beansAmount 6 is the only number in the family - jellyBeans.yml's seven beans and its sharingBonusBean are NOT carried because they are commented out in the monolith, as is that item's entire activation body |
 | `beeswarm/item/stardust.yml` | `item.base.other` | `simulator.beeswarm.item.base.other` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/item/treat.yml` | `item.base.treat` | `simulator.beeswarm.item.base.treat` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
+| `beeswarm/item/treat.yml` | `item.base.treat` | `simulator.beeswarm.item.base.treat` | migrated | 2 | all 9 treats, verbatim in name and bond; `type: treat` is dropped because the prefix already says it and the definition is concrete. This is the file that makes bond WRITABLE - BeeEntry.bond had been read since Task 8 and written by nothing, so every bee was level 1 and the arrival rate and the whole `rate x t x step` economy were constant. No texture and no description: the monolith drew the picture from the item-name convention and the display name through I18NPattern, and `moon-charm` has no texture file either and none is invented |
 | `beeswarm/item/usable/boostItem.yml` | `item.craftable.usable.boost` | `simulator.beeswarm.item.craftable.usable.boost` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/item/usable/diceItem.yml` | `item.craftable.usable.dice` | `simulator.beeswarm.item.craftable.usable.dice` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/item/usable/glitter.yml` | `item.craftable.usable.glitter` | `simulator.beeswarm.item.craftable.usable.glitter` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |

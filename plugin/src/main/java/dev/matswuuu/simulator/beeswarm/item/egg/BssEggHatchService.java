@@ -6,6 +6,7 @@ import dev.matswuuu.simulator.beeswarm.bee.BssBeeType;
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.beeswarm.util.BeeUtil;
 import dev.matswuuu.simulator.game.GameObjectService;
 import dev.matswuuu.simulator.player.SimulatorPlayerService;
 import lombok.extern.slf4j.Slf4j;
@@ -13,6 +14,7 @@ import lombok.extern.slf4j.Slf4j;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.OptionalLong;
 import java.util.Random;
 
 /**
@@ -147,7 +149,7 @@ public class BssEggHatchService {
         if (chosen == null) {
             return Optional.empty();
         }
-        return Optional.of(place(chosen, player, slotIndex));
+        return Optional.of(place(chosen, player, slotIndex, 0L));
     }
 
     /**
@@ -198,22 +200,94 @@ public class BssEggHatchService {
     }
 
     /**
+     * Replaces the bee at {@code slotIndex} with a random bee of {@code rarity}, <b>keeping the bond
+     * the old one had</b>.
+     *
+     * <p>This is the monolith's {@code EggManager.transform(Rarity rarity, User user, Bee bee, boolean
+     * gifted)}, which is the method {@code JellyManager.transformBee} called — so a jelly's species
+     * reroll was, in the monolith, a method on the <b>egg</b> manager, not a second implementation of
+     * the roster placement. That is why this lives here rather than in
+     * {@link dev.matswuuu.simulator.beeswarm.item.jelly.BssJellyTransformService}: the placement rule
+     * that matters is <em>"replace in place, and hand back a certain egg if the one destroyed was
+     * EVENT or SECRET"</em>, and there must be exactly one of it.
+     *
+     * <p><b>What is NOT carried, and it is the whole of the monolith's fourth line.</b>
+     * {@code EggManager.transform} did four things: pick a type, create it at the bee's index,
+     * {@code beeService.increaseBond(newBee, bee.getBond())} — which is the line this method exists for
+     * — and {@code beeService.giftBee(user, bee, newBee, gifted)}. The fourth merges the bee type's
+     * {@code giftedBonus} stat map in or out and sets a {@code boolean} on the bee, and neither half
+     * is reachable: {@link BeeSwarmPlayer.BeeEntry} is a frozen document element with no
+     * {@code gifted} field and {@code ServerBee.isGifted()} is a constant {@code false}.
+     *
+     * @return the entry that now occupies the slot, or empty if {@code rarity} matches no bee type —
+     *         in which case nothing was written and the caller must not consume the jelly
+     */
+    public Optional<BeeSwarmPlayer.BeeEntry> transform(BssBeeRarity rarity, BeeSwarmPlayer player,
+                                                       int slotIndex) {
+        return place(rarity, player, slotIndex, OptionalLong.empty());
+    }
+
+    /**
+     * {@link #transform(BssBeeRarity, BeeSwarmPlayer, int)} with the index bounds checked before the
+     * catalogue is asked.
+     *
+     * <p>The bounds check moved up out of {@link #place} for the one caller that needs it: a jelly
+     * reads the bee's own bond at {@code slotIndex} <em>before</em> the roster is overwritten, and it
+     * must refuse a stale index rather than carrying a bond off whatever entry happens to be there.
+     */
+    public Optional<BeeSwarmPlayer.BeeEntry> transform(BssBeeRarity rarity, BeeSwarmPlayer player,
+                                                       int slotIndex, long bond) {
+        if (slotIndex < 0 || slotIndex >= player.getBees().size()) {
+            log.warn("Refused to transform bee {} of {} into a {}: their roster holds {}.",
+                    slotIndex, player.getId(), rarity, player.getBees().size());
+            return Optional.empty();
+        }
+        // Read BEFORE place() overwrites the slot, or the bond would be read off the new bee.
+        return place(rarity, player, slotIndex, OptionalLong.of(Math.max(bond, 0L)));
+    }
+
+    /**
+     * The one {@link #place}, and the bond it starts from.
+     *
+     * <p>{@link OptionalLong#empty()} is "a fresh bee", which is the hatch's meaning of bond zero and
+     * the only way to say it without a fourth overload — a jelly always has the old bee's bond to
+     * offer and a hatch never does.
+     */
+    private Optional<BeeSwarmPlayer.BeeEntry> place(BssBeeRarity rarity, BeeSwarmPlayer player,
+                                                    int slotIndex, OptionalLong bond) {
+        List<BssBeeType> candidates = this.beeTypes.get().getBeeTypesByRarity(rarity);
+        if (candidates.isEmpty()) {
+            log.warn("Refused to transform bee {} of {} into a {}: simulator.beeswarm.bee declares no "
+                    + "bee type of that rarity. A jelly rolled one it cannot pay for.", slotIndex,
+                    player.getId(), rarity);
+            return Optional.empty();
+        }
+        BssBeeType chosen = candidates.get(this.random.nextInt(candidates.size()));
+        long carried = bond.orElse(0L);
+        return Optional.of(place(chosen, player, slotIndex, carried));
+    }
+
+    /**
      * The monolith's {@code BeeService.createBee(user, beeType, index)} placement, and the give-back
      * that came with it.
      *
-     * <p><b>A new bee starts at bond {@code 0}, which is level 1.</b> {@link BeeSwarmPlayer.BeeEntry}
-     * takes a stored {@code level} as well as a {@code bond}, and both are written: the bond is
-     * authoritative and the level is a snapshot for the player's benefit, so a curve change does not
-     * silently re-level everybody. The monolith's {@code Bee} had only a bond and derived its level,
-     * so {@code 0} is the one value that is not a choice.
+     * <p><b>A new bee starts at bond {@code 0}, which is level 1, unless {@code bond} says
+     * otherwise</b> — and the level is derived from whichever it is.
+     * {@link BeeSwarmPlayer.BeeEntry} takes a stored {@code level} as well as a {@code bond}, and both
+     * are written: the bond is authoritative and the level is a snapshot for the player's benefit, so a
+     * curve change does not silently re-level everybody. The monolith's {@code Bee} had only a bond and
+     * derived its level, so {@code 0} is the one value that is not a choice — and a jelly transform,
+     * which carries the old bond across, is the one caller that asks for anything else.
      *
      * @return the entry that now occupies the slot, which is the appended one when the index was past
      *         the end — the caller's return value rather than a re-read of the roster, so it cannot be
      *         wrong about which entry it placed
      */
-    private BeeSwarmPlayer.BeeEntry place(BssBeeType chosen, BeeSwarmPlayer player, int slotIndex) {
+    private BeeSwarmPlayer.BeeEntry place(BssBeeType chosen, BeeSwarmPlayer player, int slotIndex,
+                                          long bond) {
         List<BeeSwarmPlayer.BeeEntry> roster = player.getBees();
-        BeeSwarmPlayer.BeeEntry hatched = new BeeSwarmPlayer.BeeEntry(chosen.getName(), 1, 0L);
+        BeeSwarmPlayer.BeeEntry hatched = new BeeSwarmPlayer.BeeEntry(
+                chosen.getName(), BeeUtil.getBeeLevel(bond), bond);
 
         // `index >= size` rather than `index == size`, so an out-of-range index appends instead of
         // throwing. The monolith's `if (userBees.size() - 1 < index) userBees.add(bee)` is the same
