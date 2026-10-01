@@ -2,16 +2,22 @@ package dev.matswuuu.simulator.beeswarm.player;
 
 import dev.matswuuu.simulator.beeswarm.item.BssItem;
 import dev.matswuuu.simulator.beeswarm.item.EquipmentSlot;
+import dev.matswuuu.simulator.beeswarm.item.modifier.AttachedItemModifiers;
+import dev.matswuuu.simulator.beeswarm.item.modifier.BssStatItemModifier;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.player.SimulatorPlayerInventory;
 import dev.matswuuu.simulator.stat.Stat;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
+import java.util.UUID;
 
 /**
  * Beeswarm's inventory. It exists because {@code SimulatorPlayerInventory} is abstract and
@@ -54,6 +60,25 @@ public class BeeSwarmPlayerInventory extends SimulatorPlayerInventory {
     private Map<EquipmentSlot, String> equipment = new EnumMap<>(EquipmentSlot.class);
 
     /**
+     * Which modifiers are socketed into which equipped item, by modifier slot index.
+     * Persisted by {@code BeeSwarmPlayerDocument}, beside {@link #equipment} and for the same reason:
+     * {@code PlayerInventoryDocument} persists the item multimap and nothing else.
+     *
+     * <p>The monolith's {@code EquipableItem.modifiers} was a field on the item; this is the same
+     * information in the only place this platform can hold it, because a tool's and a mask's
+     * documents store a name alone and a {@code BssTool} has no runtime state to add one to. The
+     * key is the <b>slot</b> and the value carries the <b>item name</b> the modifiers belong to — see
+     * {@link AttachedItemModifiers} for why that second half is load-bearing rather than redundant.
+     *
+     * <p>Declared {@code Map}, filled {@link EnumMap}, for {@link #equipment}'s reason: Jackson builds
+     * the setter's argument from the declared type and would otherwise be asked to construct an
+     * {@code EnumMap} reflectively for keys it has not seen. The nested {@code Map<Integer, UUID>}
+     * inside each value is a {@code LinkedHashMap} from {@link AttachedItemModifiers}' own field
+     * initialiser, which the same setter hands over.
+     */
+    private Map<EquipmentSlot, AttachedItemModifiers> itemModifiers = new EnumMap<>(EquipmentSlot.class);
+
+    /**
      * The item in {@code slot}, resolved against the live inventory — so it is the same instance
      * the rest of the inventory sees, already normalised by
      * {@code SimulatorPlayerInitializer.initializeData} or by
@@ -94,18 +119,63 @@ public class BeeSwarmPlayerInventory extends SimulatorPlayerInventory {
      * <p>It also does not know what kind of item each slot holds, which is why armour needed no
      * second provider: a net's {@code TOOL_SPEED} and a hat's {@code DEFENSE} are two more terms
      * in the same sum, and {@code SimulatorPlayer.getStatValue} merges them independently because
-     * {@code Stat.canMerge} compares the stat's own name.
+     * {@code Stat.canMerge} compares the stat's own name. The same argument is why modifiers needed
+     * no second provider either — see {@link #getEquippedModifierStats()}.
      *
      * <p>The returned {@link Stat}s are the live ones on the items, not copies, and
      * {@code SimulatorPlayer.getStatValue} only reads them — the same contract its own aura and pet
      * providers rely on.
      */
     public Collection<Stat> getEquippedStats() {
-        return equipment.keySet().stream()
-                .map(this::getEquipped)
-                .flatMap(Optional::stream)
-                .flatMap(item -> item.getStats().stream())
-                .toList();
+        List<Stat> stats = new ArrayList<>();
+        for (EquipmentSlot slot : equipment.keySet()) {
+            getEquipped(slot).ifPresent(item -> stats.addAll(item.getStats()));
+        }
+        // The modifiers of the item in each slot, and not of the slot: a modifier's whole behaviour is
+        // that it grants only while its host is worn, which is what the monolith's
+        // EquipableItem.getStats() did by merging modifiers.values() into the item's own buffs. On
+        // this platform the modifiers are not on the item, so the link has to be made here — and it is
+        // made here rather than in a second StatProvider because SimulatorPlayer has no
+        // unregisterStatProvider and a provider per attach would accumulate for the life of the
+        // player. See BeeSwarmPlayer's constructor for the whole argument.
+        stats.addAll(getEquippedModifierStats());
+        return stats;
+    }
+
+    /**
+     * The modifiers socketed into the item currently in each slot, and their stats.
+     *
+     * <p>The second term of {@link #getEquippedStats()}'s sum, and the monolith's
+     * {@code EquipableItem.getStats()} modifier half written out: for every modifier slot of every
+     * equipped item, that modifier's effective (level-scaled) stats.
+     *
+     * <p><b>An entry contributes only while its {@link AttachedItemModifiers#getItemName()} is the
+     * name in that slot.</b> That is the guard {@link AttachedItemModifiers} exists for: the map is
+     * keyed by slot and a slot can change items, so without it a hat swapped for a net would bring
+     * the hat's modifiers with it.
+     *
+     * <p>A modifier the player no longer holds — consumed, traded, or removed by an admin — resolves
+     * to nothing and contributes nothing, because {@link #getItem(UUID)} is the only lookup here and
+     * it answers empty for an absent id. Degrading to "grants less" rather than to a thrown exception
+     * on a stat read is the same choice {@link #getEquipped(EquipmentSlot)} made for a name that no
+     * longer resolves.
+     */
+    public Collection<Stat> getEquippedModifierStats() {
+        List<Stat> stats = new ArrayList<>();
+        for (Map.Entry<EquipmentSlot, AttachedItemModifiers> entry : itemModifiers.entrySet()) {
+            AttachedItemModifiers attached = entry.getValue();
+            if (attached == null || !Objects.equals(attached.getItemName(),
+                    equipment.get(entry.getKey()))) {
+                continue;
+            }
+            for (UUID modifierId : attached.getSlots().values()) {
+                getItem(modifierId)
+                        .filter(BssStatItemModifier.class::isInstance)
+                        .map(BssStatItemModifier.class::cast)
+                        .ifPresent(modifier -> stats.addAll(modifier.getStats()));
+            }
+        }
+        return stats;
     }
 
 }

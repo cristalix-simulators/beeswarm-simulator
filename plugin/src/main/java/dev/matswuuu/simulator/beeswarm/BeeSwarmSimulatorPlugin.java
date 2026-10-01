@@ -14,6 +14,10 @@ import dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument;
 import dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItem;
 import dev.matswuuu.simulator.beeswarm.item.jelly.BssJelly;
 import dev.matswuuu.simulator.beeswarm.item.jelly.persistent.BssJellyDocument;
+import dev.matswuuu.simulator.beeswarm.item.lootbox.BssModifierLootbox;
+import dev.matswuuu.simulator.beeswarm.item.lootbox.persistent.BssModifierLootboxDocument;
+import dev.matswuuu.simulator.beeswarm.item.modifier.BssStatItemModifier;
+import dev.matswuuu.simulator.beeswarm.item.modifier.persistent.BssStatItemModifierDocument;
 import dev.matswuuu.simulator.beeswarm.item.special.persistent.BssSpecialItemDocument;
 import dev.matswuuu.simulator.beeswarm.item.treat.BssTreat;
 import dev.matswuuu.simulator.beeswarm.item.treat.persistent.BssTreatDocument;
@@ -51,10 +55,10 @@ public class BeeSwarmSimulatorPlugin extends SimulatorPlugin {
         // GameObjectDocument.REGISTRY - the manual map GameObjectDocument.from() reads - is a
         // *different* registry and is populated in BeeSwarmSimulatorModule.registerBeans(); it
         // covers the write direction, this covers the read direction, and neither implies the
-        // other. The type string must be BssTool.TYPE / BssArmor.TYPE / BssAmulet.TYPE /
-        // BssSpecialItem.TYPE so both agree on what "tool", "armor", "amulet" and "special" mean,
-        // and there is one NamedType per document class because the documents are siblings rather
-        // than subtypes - see BssArmorDocument.
+        // other. The type string must be each document's own TYPE so both agree on what "tool",
+        // "armor", "amulet", "special", "stat-modifier" and "lootbox-modifier" mean, and there is
+        // one NamedType per document class because the documents are siblings rather than subtypes -
+        // see BssArmorDocument.
         var mapperModule = registerModule(new ObjectMapperModule())
                 .configure(builder -> builder.registerSubtypes(
                         new NamedType(PlaceholderEventProperties.class, PlaceholderEventProperties.TYPE),
@@ -71,7 +75,16 @@ public class BeeSwarmSimulatorPlugin extends SimulatorPlugin {
                         // these two documents carry a BigNumberDocument alongside the name for the
                         // same reason BssSpecialItemDocument does. See BssTreat and BssJelly.
                         new NamedType(BssTreatDocument.class, BssTreat.TYPE),
-                        new NamedType(BssJellyDocument.class, BssJelly.TYPE)
+                        new NamedType(BssJellyDocument.class, BssJelly.TYPE),
+                        // The modifiers and the modifier crates, one id each, and the two documents
+                        // that need a BigNumberDocument for different reasons: the crate stacks, so
+                        // BssModifierLootboxDocument stores its quantity like BssTreatDocument's, and
+                        // the modifier stores its rolled stats as a List<StatDocument<?>> like
+                        // BssAmuletDocument's. Both documents also extend the platform's
+                        // IdentifiableGameObjectDocument, which contributes the UUID - see
+                        // BssStatItemModifier for why a modifier's is load-bearing.
+                        new NamedType(BssStatItemModifierDocument.class, BssStatItemModifier.TYPE),
+                        new NamedType(BssModifierLootboxDocument.class, BssModifierLootbox.TYPE)
                 ));
         var objectMapper = mapperModule.buildMapper();
 

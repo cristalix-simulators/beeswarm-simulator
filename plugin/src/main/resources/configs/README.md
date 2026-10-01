@@ -84,7 +84,9 @@ list as a value.
 | `simulator.booster` | `booster.yml` | Wave 2 (Task 20) | real — all 12 of the monolith's purchased boosters, values re-keyed four ways. See below. |
 | `simulator.guide` | `guide.yml` | Wave 2 | placeholder |
 | `simulator.leaderboard` | `leaderboard.yml` | Wave 2 | placeholder |
-| `simulator.lootBox` | `lootbox.yml` | Wave 2 | placeholder |
+| `simulator.lootBox` | `lootbox.yml` | Wave 2 (Task 31) | still a placeholder, and it has to stay one — the platform's crate is a **world block** and this repo cannot declare a map point. See below. |
+| `simulator.beeswarm.item.modifier` | `modifier.yml` | Wave 2 (Task 31) | real — 48 stat ranges, 5 upgrade tables and 1 declared modifier verbatim, **and 320 generated definitions** (8 colours × 8 gems × 5 rarities), because the monolith generated them too. See below. |
+| `simulator.beeswarm.item.lootbox` | `lootboxModifier.yml` | Wave 2 (Task 31) | real — `reward-probability` and all five `probability` tables verbatim, **and 40 generated crates** (8 colours × 5 tiers). See below. |
 | `simulator.perk` | `perk.yml` | Wave 2 (Task 25) | real — all 7 of the monolith's perks, and **9** entries: the platform needs a definition *named* `vip-perk` and one named `cargo-module`, and grants no stat at all. See below. |
 | `simulator.pet` | `pet.yml` | Wave 2 | placeholder |
 | `simulator.quest` | `quest.yml` | Wave 2 | placeholder |
@@ -1379,6 +1381,125 @@ makes three claims that were not checkable before: the document declares no `hon
 balance and the counter hold the same number after a collection, and **spending the balance leaves the
 counter alone**.
 
+## Task 31 — item modifiers and modifier crates
+
+Two prefixes, and the interesting fact about both is that **neither one is a list of entries in a
+file**. Each ships its data and its generator's inputs, and the definitions are computed.
+
+### `modifier.yml` — 321 definitions, 320 of them generated
+
+The monolith generated these too. `ItemModifierConfiguration` held `colors` (8), `gems` (8) and
+`ModifierRarity.values()` (5), and its `@PostConstruct` walked the cross product —
+`log.info("Created {} modifiers properties", colors.size() * gems.size() * rarities.length)` — with a
+`rarity-multiplier` of `1 + rarityMultiplier * ordinal` scaling each colour's stat ranges. The YAML
+carried 48 stat ranges, five upgrade tables and a passive table; it did not carry 320 entries.
+`BssModifierConfig.getDefinitions()` is that `@PostConstruct`, and `GameObjectService.cacheConfig`
+calls it on every register **and on every `/sim reload`**, so a changed range reaches every
+modifier without a restart.
+
+**The names are the monolith's `ItemModifier.id`, not its `ItemModifier.name`.** The monolith built
+five definitions per (colour, gem) pair that all *shared* a `name` of `<colour>-<gem>` and were
+told apart by a separate `id` of `<colour>-<gem>-<rarity>` — which is exactly what
+`createBaseModifier` stamped onto the instance. That is not portable: `GameObjectService.cacheConfig`
+keys every definition by `getName()` across all configs and throws on a duplicate, so 64 shared names
+is a boot failure. Every definition here is named with the id, which is also what
+`ItemModifierConfiguration.getDefinition(id)` resolved, so no other lookup changes.
+
+**`amount` + `stats` became one `StatRangeSet`, and that is not a consolidation.** The monolith's
+`createModifier` drew `amount.getRandom()`, copied `stats` into a list, `Collections.shuffle`d it
+and walked it taking `amount` entries; and `StatRangeSet.random()` — read out of the **resolved
+jar** with `javap -c`, because simulator-core's source tree has diverged from what it publishes (its
+`StatRange` still has `displayName` and `textureDisplay` fields the published one does not) — is
+`count.random()`, then `new ArrayList<>(stats)`, then `Collections.shuffle`, then
+`subList(0, count).map(StatRange::random)`. Same operations, same order, same distribution. So the
+roll *is* `statRangeSet.random()` and no slice before this one ever needed to write one.
+
+**21 more stat names had to be retyped, and this is the same silent trap as slices 1, 2, 4, 8 and
+11.** The monolith declared all 46 of its ranges `type: percentage` except the two `countable` ones.
+`simulator.stat` declares nineteen of them `flat` because they are amounts — `RED_POLLEN`,
+`FLAME_POLLEN`, `BEE_RED_ATTACK`, `RED_FIELD_CAPACITY`, `BOND_TREATS`, `BLUE_POLLEN`,
+`BUBBLE_POLLEN`, `BEE_BLUE_ATTACK`, `BLUE_FIELD_CAPACITY`, `TOOL_POLLEN`, `POLLEN`, `BOMB_POLLEN`,
+`HONEY_PER_POLLEN`, `BEE_POLLEN`, `BEE_ATTACK`, `WHITE_POLLEN`, `GOO`, `BEE_COLORLESS_ATTACK` and
+`WHITE_FIELD_CAPACITY` — plus `PATCHES_COLLECT` and `CAPACITY`, which were `countable` and became
+`flat`. Carried as the monolith had them they would have bound, validated and **granted nothing**:
+`Stat.canMerge` compares `getClass()` and `PercentStatRange.supports()` insists on
+`PercentStat.class`, so a mismatch is dropped with no exception and no log. The prefix is in
+`ConfigResourcesTest.STAT_REFERENCING_PREFIXES`, and that prefix is the one the guard most needed to
+see — a generated table is exactly the shape that can go invisible without any error, because nothing
+about it is written in the YAML a reader would check.
+
+Two smaller re-keyings: `stats` per colour became `statRanges`, because
+`StatItemModifierDefinition` has a `statRangeSet.stats` of its own; and `passives` is a
+`Set<PassiveAbility>` in the monolith and a **list of opaque ids** here, because that enum belongs to
+a passive subsystem this project has not ported and `EquipableItem.PASSIVE_COUNT` has nothing to
+read. `targetType` is dropped outright — it was commented out at all three ends in the monolith.
+
+**The upgrade tables are carried and not charged, and that is a refusal rather than a gap.**
+`upgradeItems` names `strawberry`, `gumdrops`, `royal-jelly`, `stinger`, `magic-bean`, `glitter` —
+`GameObject`s. `SimulatorPlayerService.hasEnoughItems(SimulatorPlayer, Map<String, ? extends Number>)`
+calls `requireResource(key)`, so that overload is a **currency** API and would throw
+`IllegalStateException` for an undeclared resource name; `SimulatorPlayerInventory.addItem` and
+`removeItem` are package-private; and `takeItem(GameObject)` removes a whole object. So there is no
+way to spend three of a stack, and `BssModifierService.upgrade` **refuses every shipped rarity with
+one `error` naming the rarity, its items and the missing API** rather than charging the honey half
+alone — which would have made a level cost a twentieth of what the balance says. `exchange` is not
+written at all: every `change-reward` entry is `stardust`, which is neither a ported `GameObject` nor
+a `simulator.resource`, so the payout has nowhere to go. Both tables stay in the file because they
+are balance data and the wave that adds an amount-based item API (and the stardust wave) is where
+they become spendable — exactly as `amulet.yml` treats `stardustAmount`.
+
+### `lootboxModifier.yml` — 40 crates, and why it is not `simulator.lootBox`
+
+**The platform owns the lootbox subsystem, and none of it is reimplemented.**
+`dev.matswuuu.simulator.lootbox.LootBoxService` is 289 lines of resolved bytecode.
+`ModifierLootboxHandler` picks its winner with `dev.matswuuu.simulator.util.WeightedRandomPicker` —
+**the same class `LootBoxService.roll` constructs** — and grants through `gameObjectService.create`,
+which is what `roll` does with its winner. What is deliberately not borrowed is `roll`'s currency
+charge and `OpenLootBoxRequirement`: a crate is paid for by holding it.
+
+**But the platform's crate is a WORLD BLOCK, and this game's is an inventory item.**
+`initializeLootBox` calls `worldService.requireLocation(location)`, which resolves a `WorldPoint`
+baked into a world map, then sets the block to `BARRIER`, spawns an invisible `ArmorStand` and
+requires a Wada `WorldText` by key — throwing `IllegalStateException("No world text found for key:
+%s")` without one. Neither the point nor the text is declarable from this repository:
+`configs/world.yml` has no `locations` tree and `WorldConfig` carries only `startingWorldId`,
+`worlds` and `entityGroups`. Forty missing map points is forty throws inside
+`SimulatorModule.preInit()`. The monolith's crate had exactly one entry point,
+`PlayerUseLootboxEventListener`, a listener on `UserActivateUsableItemEvent<LootboxItem>` — which
+the platform replaced with `UseItemHandler`, and which this project registers a subclass of on the
+platform's own hard-coded `sim:use-item` channel. So `simulator.lootBox` keeps its one placeholder
+crate, which needs a map point whoever builds the apiary map has to add, and the crates live here.
+
+**The monolith's two nested draws are flattened into one, and it is exact rather than a
+compromise.** It picked a gem and then picked a rarity, weighted independently, so
+`P(gem, rarity) = P(gem) × P(rarity | crate)`. Here each crate holds one row per (gem, rarity) pair
+at `gemWeight × rarityWeight`, and `WeightedRandomPicker` normalises by the total — the same joint
+distribution sampled in one draw instead of two. A `common` crate is therefore 8 gems × 2 rarities =
+16 rows, and it can hand out an **uncommon** modifier half the time, because the monolith's table
+says `{COMMON: 0.8, UNCOMMON: 0.8}`. That is why `ModifierLootboxRarity` and `ModifierRarity` are
+separate enums despite the overlapping names.
+
+One bind consequence worth recording: the file's **outer** keys are lower case (`common:`) and its
+**inner** ones are upper (`COMMON:`), and Jackson 3 resolves an enum map key by exact name — so
+`Cannot deserialize Map key of type 'ModifierLootboxRarity' from String "common"` until one of the
+two changes. Upper-casing the YAML was the smaller edit and the wrong one: these keys are data
+copied from the monolith's file and the rest of it is verbatim for exactly that reason. So the outer
+map is a `Map<String, …>` and `getDefinitions()` resolves each tier by name — which turns a typo
+into a boot failure naming the missing tier rather than a crate that grants nothing.
+
+### What this family still does not do
+
+The upgrade cost is refused (above). The **menu** is not built: the monolith's `ItemModifierMenu`,
+`ItemModificationMenu` and `ModifierChangeMenu` are `beeswarm-mod-ui` screens, and this project's
+`mod` module is a twelve-line entrypoint that sends nothing. A crate therefore *is* reachable — a
+client pressing "use" on one hits the platform's own channel and this server's listener — while
+socketing and upgrading a modifier are reachable only from a service, because the payloads that
+drove them were `bss:` client messages with no counterpart. `AttachedItemModifiers` carries seven
+slots because the monolith's menu drew seven (`getModifierSlot(0)` … `getModifierSlot(6)`, index 6
+the donate-gated extra), and nothing enforces the gate: `modifier-slot` is a Wave 3 donate product
+this repo does not define, and a gate on a capability nothing can purchase is a gate that is always
+closed.
+
 <!-- BEGIN GENERATED by tools/migrate-configs/migrate_configs.py -->
 
 ## Monolith parity checklist (136 files, from `e08774ee`)
@@ -1387,13 +1508,13 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 
 | Status | Wave | Files |
 |---|---|---|
-| deferred | 2 | 11 |
+| deferred | 2 | 10 |
 | deferred | 3 | 2 |
 | deferred | 4 | 20 |
-| deferred | later | 47 |
+| deferred | later | 46 |
 | dropped | 1 | 8 |
 | migrated | 1 | 1 |
-| migrated | 2 | 42 |
+| migrated | 2 | 44 |
 | partial | 1 | 2 |
 | partial | 2 | 1 |
 | reconciled | 1 | 2 |
@@ -1449,8 +1570,8 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/item/inventory.yml` | `item.base.other` | `simulator.beeswarm.item.base.other` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/item/item.yml` | `beeswarm.item.limit` | `simulator.beeswarm.item.limit` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/item/jelly.yml` | `item.base.jelly` | `simulator.beeswarm.item.base.jelly` | migrated | 2 | both jellies, verbatim in name, giftedChance and every chance; `type: jelly` is dropped because the prefix already says it. `chances` is a rarity LADDER the transform walks rather than samples, re-keyed by chance value exactly as the monolith's `new TreeMap<>(Comparator.comparingDouble(chances::get))` did - so RARE at chance 1.0 is the CHEAPEST rung at one jelly and MYTHIC the dearest at fifty million, which is the reverse of both the file's order and the rarity enum and is the single most mis-portable fact about a jelly. `giftedChance` is carried and read by NOTHING: no bee here can be gifted, because BeeEntry has no `gifted` field. `availableRarities` is a gate on the BEE's rarity, not a roll range, and it is the whole of why a jelly refuses an EVENT or SECRET bee. A tie in `chances` is a config defect that would silently drop a rung in the monolith and is a boot failure here |
-| `beeswarm/item/lootbox/modifier-lootbox.yml` | `beeswarm.item.lootbox.modifier` | `simulator.lootBox` | deferred | 2 | — |
-| `beeswarm/item/modifier/stat-modifier.yml` | `beeswarm.item.modifier` | `simulator.beeswarm.item.modifier` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
+| `beeswarm/item/lootbox/modifier-lootbox.yml` | `beeswarm.item.lootbox.modifier` | `simulator.beeswarm.item.lootbox` | migrated | 2 | moved OFF the platform's simulator.lootBox, which is WORLD-shaped - initializeLootBox resolves a WorldPoint baked into a map, sets the block to BARRIER, spawns an invisible ArmorStand and requires a Wada WorldText, none of which is declarable from this repo and one missing point takes the plugin down in preInit(). The monolith's crate was an inventory item. reward-probability 0.2 and all five probability tables verbatim, the outer keys still lower case (so the bean's outer map is Map<String,...>; Jackson 3 resolves an enum key by exact name), and 40 crates generated from the 8 colours x 5 tiers with the monolith's two nested draws flattened to one row per (gem, rarity) pair at gemWeight x rarityWeight - the same joint distribution in one WeightedRandomPicker draw instead of two. simulator.lootBox keeps its one placeholder crate |
+| `beeswarm/item/modifier/stat-modifier.yml` | `beeswarm.item.modifier` | `simulator.beeswarm.item.modifier` | migrated | 2 | all 48 stat ranges, five upgrade tables, eight colours, eight gems and the one declared modifier verbatim; the 320 definitions are GENERATED (8 colours x 8 gems x 5 rarities) because the monolith generated them, and each is named with the monolith's ItemModifier.id rather than its ItemModifier.name - the five rarities of one colour-gem pair shared a name and were told apart by a separate id, and GameObjectService throws on a duplicate name; `amount` + `stats` collapse into ONE StatRangeSet because StatRangeSet.random() IS StatItemModifierDefinition.createModifier; `rarity-multiplier` and `amount-multiplier` are carried and 1 + rarityMultiplier * ordinal makes ModifierRarity's DECLARATION ORDER a balance number; 21 stat names are retyped against simulator.stat or the buff is dropped silently; `passives` is a Set<PassiveAbility> there and a list of opaque ids here because that subsystem is not ported; `targetType` is dropped because it was commented out at all three ends in the monolith; the upgrade tables are bound but not charged |
 | `beeswarm/item/special/gumdrops.yml` | `item.special.gumdrops` | `simulator.beeswarm.item.special` | migrated | 2 | all 5 items across 5 files that did NOT collide but still collapse to ONE prefix, because this platform binds one ConfigSupplier per family and five prefixes would mean five beans and five factories for five items that differ only in what a use handler does with them; item.special.<x>.list becomes ...special.items, type: becomes the BssSpecialKind enum rather than the monolith's AbstractItem.TYPE_MAP string, the five names are the monolith's verbatim (including `jellybeans`, unhyphenated), and beansAmount 6 is the only number in the family - jellyBeans.yml's seven beans and its sharingBonusBean are NOT carried because they are commented out in the monolith, as is that item's entire activation body |
 | `beeswarm/item/special/jellyBeans.yml` | `item.special.jellyBeans` | `simulator.beeswarm.item.special` | migrated | 2 | all 5 items across 5 files that did NOT collide but still collapse to ONE prefix, because this platform binds one ConfigSupplier per family and five prefixes would mean five beans and five factories for five items that differ only in what a use handler does with them; item.special.<x>.list becomes ...special.items, type: becomes the BssSpecialKind enum rather than the monolith's AbstractItem.TYPE_MAP string, the five names are the monolith's verbatim (including `jellybeans`, unhyphenated), and beansAmount 6 is the only number in the family - jellyBeans.yml's seven beans and its sharingBonusBean are NOT carried because they are commented out in the monolith, as is that item's entire activation body |
 | `beeswarm/item/special/magicBean.yml` | `item.special.magicBean` | `simulator.beeswarm.item.special` | migrated | 2 | all 5 items across 5 files that did NOT collide but still collapse to ONE prefix, because this platform binds one ConfigSupplier per family and five prefixes would mean five beans and five factories for five items that differ only in what a use handler does with them; item.special.<x>.list becomes ...special.items, type: becomes the BssSpecialKind enum rather than the monolith's AbstractItem.TYPE_MAP string, the five names are the monolith's verbatim (including `jellybeans`, unhyphenated), and beansAmount 6 is the only number in the family - jellyBeans.yml's seven beans and its sharingBonusBean are NOT carried because they are commented out in the monolith, as is that item's entire activation body |

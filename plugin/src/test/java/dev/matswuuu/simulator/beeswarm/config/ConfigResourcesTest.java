@@ -291,7 +291,27 @@ public class ConfigResourcesTest {
             // those classes are in dev.matswuuu.simulator.beeswarm.badge, so the
             // startsWith("dev.matswuuu.simulator.") descent opens them. The per-prefix assertion
             // below is what would notice if it stopped.
-            "simulator.beeswarm.badge"
+            "simulator.beeswarm.badge",
+
+            // Task 31, the modifiers. The largest table in the project by a wide margin - 320
+            // generated definitions, each with a four-to-six-entry stat range set - and TWENTY-ONE
+            // more stat names that the monolith declared `percentage` while simulator.stat declares
+            // them `flat`: RED_POLLEN, FLAME_POLLEN, BEE_RED_ATTACK, RED_FIELD_CAPACITY,
+            // BOND_TREATS, BLUE_POLLEN, BUBBLE_POLLEN, BEE_BLUE_ATTACK, BLUE_FIELD_CAPACITY,
+            // TOOL_POLLEN, POLLEN, BOMB_POLLEN, HONEY_PER_POLLEN, BEE_POLLEN, BEE_ATTACK,
+            // WHITE_POLLEN, GOO, BEE_COLORLESS_ATTACK and WHITE_FIELD_CAPACITY, plus
+            // PATCHES_COLLECT and CAPACITY which were `countable` and became `flat`.
+            //
+            // THE REASON THIS PREFIX IS THE ONE THAT MOST NEEDED LISTING. The definitions are
+            // GENERATED - `BssModifierConfig.getDefinitions()` walks 8 colours x 8 gems x 5 rarities
+            // - and the collector reaches them through two of this project's own beans and then the
+            // platform's: BssModifierConfig -> (generated StatItemModifierDefinition) ->
+            // StatRangeSet -> Set<StatRange<?>> -> the leaf. Every hop is a `dev.matswuuu.simulator.`
+            // class, so the collector's descent opens all of them, and it stops at a StatRange exactly
+            // as it stops at a Stat. The per-prefix assertion below is what notices if that stops
+            // being true: a generated table is exactly the shape that can go invisible without any
+            // error, because nothing about it is written in the YAML a reader would check.
+            "simulator.beeswarm.item.modifier"
     );
 
     /**
@@ -703,6 +723,21 @@ public class ConfigResourcesTest {
                 .registerSubtypes(new NamedType(
                         dev.matswuuu.simulator.beeswarm.item.egg.persistent.BssEggDocument.class,
                         dev.matswuuu.simulator.beeswarm.item.egg.BssEgg.TYPE))
+                // Task 31, the modifiers and the modifier crates, for the same reason as the six
+                // above. BssStatItemModifierWiringTest round-trips a stored modifier through this
+                // mirror and BssModifierLootboxWiringTest a stored crate, so without these the stored
+                // {"type":"stat-modifier"} and {"type":"lootbox-modifier"} both throw
+                // InvalidTypeIdException on a player's next login rather than at boot. Mirrored here
+                // because the mirror is the only mapper these test classes bind through - see "A
+                // game-specific subtype has to be mirrored here".
+                .registerSubtypes(new NamedType(
+                        dev.matswuuu.simulator.beeswarm.item.modifier.persistent
+                                .BssStatItemModifierDocument.class,
+                        dev.matswuuu.simulator.beeswarm.item.modifier.BssStatItemModifier.TYPE))
+                .registerSubtypes(new NamedType(
+                        dev.matswuuu.simulator.beeswarm.item.lootbox.persistent
+                                .BssModifierLootboxDocument.class,
+                        dev.matswuuu.simulator.beeswarm.item.lootbox.BssModifierLootbox.TYPE))
                 // The platform's own stat-document ids, mirrored because
                 // BssAmuletDocument.originalStats is a List<StatDocument<?>> and StatDocument has its
                 // own @JsonTypeInfo. The plugin's mapper gets these from simulator-core's

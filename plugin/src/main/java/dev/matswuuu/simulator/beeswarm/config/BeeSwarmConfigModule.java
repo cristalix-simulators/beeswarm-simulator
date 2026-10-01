@@ -34,6 +34,8 @@ import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssItemConfig;
 import dev.matswuuu.simulator.beeswarm.item.egg.config.BssEggConfig;
 import dev.matswuuu.simulator.beeswarm.item.jelly.config.BssJellyConfig;
+import dev.matswuuu.simulator.beeswarm.item.lootbox.config.BssModifierLootboxConfig;
+import dev.matswuuu.simulator.beeswarm.item.modifier.config.BssModifierConfig;
 import dev.matswuuu.simulator.beeswarm.item.treat.config.BssTreatConfig;
 import dev.matswuuu.simulator.beeswarm.item.special.config.BssSpecialItemConfig;
 import dev.matswuuu.simulator.config.ConfigModule;
@@ -255,6 +257,47 @@ public class BeeSwarmConfigModule extends ConfigModule {
     private ConfigSupplier<BssBeeFeedConfig> beeFeedConfig;
 
     /**
+     * The modifier catalogue and its upgrade economy, on {@code simulator.beeswarm.item.modifier} —
+     * the tenth {@code item} prefix and the one whose content is <b>computed</b>.
+     *
+     * <p>The prefix derives from the monolith's key path {@code beeswarm.item.modifier}, which is
+     * what {@code tools/migrate-configs} would have derived from
+     * {@code beeswarm/item/modifier/stat-modifier.yml} had it a rule for it; its
+     * {@code beeswarm.item.modifier.upgrade-items}, {@code .upgrade-honey} and {@code .change-reward}
+     * blocks and its {@code stat-modifiers:} map all sit on that one key, so one prefix names the
+     * 320 generated definitions, the one declared one and the whole upgrade and trade economy. Five
+     * prefixes would have moved the colour and gem lists into the file layout, which no Java code can
+     * see.
+     *
+     * <p>Its bean is a {@code GameObjectConfig} whose {@code getDefinitions()} is the monolith's
+     * {@code ItemModifierConfiguration.init()} — 8 colours × 8 gems × 5 rarities. See
+     * {@link BssModifierConfig}.
+     */
+    private ConfigSupplier<BssModifierConfig> modifierConfig;
+
+    /**
+     * The forty modifier crates, on {@code simulator.beeswarm.item.lootbox} — the eleventh
+     * {@code item} prefix, and the one whose relationship to the platform's own
+     * {@code simulator.lootBox} needed a decision.
+     *
+     * <p><b>It is a new prefix because the platform's is world-shaped and this game's crate is
+     * not.</b> {@code ConfigModule} binds the platform's {@code LootBoxConfig} at
+     * {@code simulator.lootBox} and {@code LootBoxService} reads it, but
+     * {@code initializeLootBox} resolves a {@code WorldPoint} baked into a world map, sets the block
+     * to {@code BARRIER}, spawns an invisible {@code ArmorStand} and requires a Wada
+     * {@code WorldText}. None of those three is declarable from this repository, so the modifier
+     * crates could not go there even if they should: forty missing map points is forty
+     * {@code requireLocation} throws inside {@code SimulatorModule.preInit()}.
+     *
+     * <p><b>The platform's machinery is still used</b>, which is the reason this is a slice and not a
+     * paragraph: {@link dev.matswuuu.simulator.beeswarm.item.lootbox.ModifierLootboxHandler} picks
+     * with {@code WeightedRandomPicker} — the class {@code LootBoxService.roll} itself constructs —
+     * and grants through {@code gameObjectService.create}. {@code configs/lootboxModifier.yml} has
+     * the long form.
+     */
+    private ConfigSupplier<BssModifierLootboxConfig> modifierLootboxConfig;
+
+    /**
      * The prefix of each ability config, in the same order as {@link #abilityConfigs}.
      *
      * <p>Two parallel lists rather than a {@code Map<ConfigSupplier<?>, String>}: {@code
@@ -304,6 +347,8 @@ public class BeeSwarmConfigModule extends ConfigModule {
         this.eggConfig = service.registerConfig(BssEggConfig.class, "simulator.beeswarm.item.base.egg");
         this.treatConfig = service.registerConfig(BssTreatConfig.class, "simulator.beeswarm.item.base.treat");
         this.jellyConfig = service.registerConfig(BssJellyConfig.class, "simulator.beeswarm.item.base.jelly");
+        this.modifierConfig = service.registerConfig(BssModifierConfig.class, "simulator.beeswarm.item.modifier");
+        this.modifierLootboxConfig = service.registerConfig(BssModifierLootboxConfig.class, "simulator.beeswarm.item.lootbox");
         // The child prefix of simulator.beeswarm.bee, and the only one this module has. Safe in both
         // directions because Jackson 3 ignores an unknown property by default; see BssBeeFeedConfig.
         this.beeFeedConfig = service.registerConfig(BssBeeFeedConfig.class, "simulator.beeswarm.bee.feed");

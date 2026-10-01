@@ -32,6 +32,14 @@ import dev.matswuuu.simulator.beeswarm.item.jelly.BssJelly;
 import dev.matswuuu.simulator.beeswarm.item.jelly.BssJellyTransformService;
 import dev.matswuuu.simulator.beeswarm.item.jelly.JellyItemFactory;
 import dev.matswuuu.simulator.beeswarm.item.jelly.persistent.BssJellyDocument;
+import dev.matswuuu.simulator.beeswarm.item.lootbox.BssModifierLootbox;
+import dev.matswuuu.simulator.beeswarm.item.lootbox.ModifierLootboxFactory;
+import dev.matswuuu.simulator.beeswarm.item.lootbox.ModifierLootboxHandler;
+import dev.matswuuu.simulator.beeswarm.item.lootbox.persistent.BssModifierLootboxDocument;
+import dev.matswuuu.simulator.beeswarm.item.modifier.BssModifierService;
+import dev.matswuuu.simulator.beeswarm.item.modifier.BssStatItemModifier;
+import dev.matswuuu.simulator.beeswarm.item.modifier.StatItemModifierFactory;
+import dev.matswuuu.simulator.beeswarm.item.modifier.persistent.BssStatItemModifierDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssAmuletDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssArmorDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument;
@@ -141,6 +149,33 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      */
     BssSpecialItemHandler specialItemItemHandler() {
         return this.specialItemHandler;
+    }
+
+    /**
+     * The modifier-crate use handler, built in {@link #registerBeans()} and <b>registered</b> in
+     * {@link #registerMessageListeners()} beside {@link #specialItemHandler}.
+     *
+     * <p>Not a {@link GameServices} component, for {@code GameServices}' rule: its reader is the
+     * platform's {@code MessageService}, which dispatches from a set of its own. And not a bare
+     * {@code new}, for {@link #specialItemHandler}'s: it is read once — by the registration in a
+     * later hook — and a local of {@code registerBeans()} is not visible there.
+     *
+     * <p>{@code null} between the two hooks, which is never observable for
+     * {@link #specialItemHandler}'s reason: a payload can only arrive once the message service is
+     * listening, and that is {@code registerMessageListeners()}.
+     */
+    private ModifierLootboxHandler modifierLootboxHandler;
+
+    /**
+     * The modifier-crate use handler, for the wiring test that asserts it was registered after the
+     * platform's own listener and after the special item's — the third {@code UseItemHandler} on one
+     * channel, and the order between the three is a review-time invariant no test can see.
+     *
+     * <p>Package-visible for {@code BssModifierLootboxWiringTest}, which cannot call
+     * {@code registerBeans()} for {@link BssSpecialItemHandler}'s reason.
+     */
+    ModifierLootboxHandler modifierLootboxItemHandler() {
+        return this.modifierLootboxHandler;
     }
 
     public BeeSwarmSimulatorModule(Plugin plugin,
@@ -463,6 +498,55 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // registration block is above the jellies' and not beside them.
         new BssJellyTransformService(configModule.getBeeTypeConfig(), hatchService, new Random());
 
+        // The modifiers and the modifier crates, and the last two Wave 2 item families. Each takes
+        // the same four registrations as the tool, the armour and the amulet above, in the same
+        // order, and both blocks sit after the jellies' rather than beside the tool's - grouping is
+        // what makes "the modifier is registered the same four ways" checkable with one's eyes.
+        //
+        // `BssStatItemModifier` is deliberately NOT CountableItem where every treat, jelly, special
+        // item and crate in this file is: a modifier is a singleton per modifier slot, and
+        // addItem's merge would collapse two rolls of one definition into one stack - destroying the
+        // second roll's stats and its level. That is the same trap slice 11 recorded for eggs, and
+        // `BssStatItemModifier`'s class comment is where the argument lives.
+        GameObject.REGISTRY.registerSubtype(BssStatItemModifier.TYPE, BssStatItemModifier.class);
+        GameObjectDocument.REGISTRY.registerSubtype(BssStatItemModifier.TYPE, BssStatItemModifierDocument.class);
+        gameObjectService.registerConfig(configModule.getModifierConfig());
+        gameObjectService.registerFactory(new StatItemModifierFactory(statService));
+
+        GameObject.REGISTRY.registerSubtype(BssModifierLootbox.TYPE, BssModifierLootbox.class);
+        GameObjectDocument.REGISTRY.registerSubtype(BssModifierLootbox.TYPE, BssModifierLootboxDocument.class);
+        gameObjectService.registerConfig(configModule.getModifierLootboxConfig());
+        gameObjectService.registerFactory(new ModifierLootboxFactory());
+
+        // The modifier service, and NOT a GameServices component. Its readers in the monolith were
+        // five payload listeners on bss: channels this project has no client for, so the crate is the
+        // one path that can reach it - and the crate reaches it from a UseItemHandler registered two
+        // methods below, not through the player initializer. A field here would be a component whose
+        // reader is a message service.
+        //
+        // It is a LOCAL rather than a bare `new` because the crate handler below takes it, and the
+        // same placement rule the jelly transform has: built here, where `gameObjectService` and
+        // `beeswarmPlayerService` both exist, consumed below.
+        //
+        // `configModule.getModifierConfig()` is a SUPPLIER, for BeeTypeAmounts's reason: a captured
+        // bean would freeze every upgrade cost at boot and a /sim reload changing them would not take
+        // effect until the next restart.
+        BssModifierService modifierService = new BssModifierService(
+                gameObjectService,
+                Objects.requireNonNull(beeswarmPlayerService,
+                        "getPlayerService() runs inside preInit(), before registerBeans()"),
+                configModule.getModifierConfig());
+
+        // The crate handler, and NOT a GameServices component: its reader is the platform's
+        // MessageService, like the special item handler's, and its REGISTRATION is what exists for -
+        // see registerMessageListeners(). Built here because it needs the modifier service three
+        // statements above, and `messageService` is a protected field assigned in preInit().
+        this.modifierLootboxHandler = new ModifierLootboxHandler(
+                Objects.requireNonNull(beeswarmPlayerService,
+                        "getPlayerService() runs inside preInit(), before registerBeans()"),
+                messageService,
+                modifierService);
+
         // The use handler, and NOT a GameServices component: its reader is the platform's
         // MessageService, which holds every registered PayloadListener in a set it dispatches from,
         // and it is reached from registerMessageListeners() below rather than from the player
@@ -660,6 +744,14 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
     protected void registerMessageListeners() {
         super.registerMessageListeners();
         messageService.registerListener(Objects.requireNonNull(specialItemHandler,
+                "registerBeans() must run before registerMessageListeners()"));
+        // The crate handler, on the SAME channel as the special item handler and the platform's own
+        // booster handler - `UseItemHandler.getChannel()` is the hard-coded "sim:use-item", so all
+        // three are listeners on one channel and none of them added one. Order matters only in that
+        // MessageService dispatches from a set, and the three dispatch on disjoint item types
+        // (`matchByGenericSuperClass`), so the order between them is a review-time invariant;
+        // `BssModifierLootboxWiringTest` asserts it from source because nothing at runtime can.
+        messageService.registerListener(Objects.requireNonNull(modifierLootboxHandler,
                 "registerBeans() must run before registerMessageListeners()"));
     }
 

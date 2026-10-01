@@ -1,0 +1,96 @@
+# The forty modifier crates, generated from eight colours and five crate tiers out of
+# one five-entry table. From the monolith's
+# `beeswarm/item/lootbox/modifier-lootbox.yml` at e08774ee - `reward-probability`
+# and all five `probability` tables verbatim, nothing added.
+#
+#   8 colours x 5 crate tiers = 40 crates.
+#
+# WHY THIS IS A NEW PREFIX AND NOT `simulator.lootBox`
+#
+# Both prefixes exist and they are different things. `ConfigModule` registers the
+# platform's own `LootBoxConfig` on `simulator.lootBox` and `LootBoxService` - 289
+# lines of resolved bytecode - reads it. That subsystem is WORLD-shaped:
+# `initializeLootBox` calls `worldService.requireLocation(location)`, which resolves a
+# `WorldPoint` baked into a world map, then sets the block to BARRIER, spawns an
+# invisible ArmorStand and attaches a Wada WorldText by key. Neither the point nor
+# the text is declarable from this repository: `configs/world.yml` has no `locations`
+# tree at all - `WorldConfig` carries only `startingWorldId`, `worlds` and
+# `entityGroups`.
+#
+# So the modifier crates could not be written into `simulator.lootBox` even if they
+# should be: forty world points and forty world texts do not exist, cannot be
+# authored here, and one missing point takes the plugin down inside
+# `SimulatorModule.preInit()`. `lootbox.yml` therefore keeps its one placeholder crate,
+# which needs a map point whoever builds the apiary map has to add, and this file is
+# what the crate half actually needs.
+#
+# THE PLATFORM'S HALF IS STILL USED, AND THAT IS THE POINT
+#
+# `ModifierLootboxHandler` picks its winner with
+# `dev.matswuuu.simulator.util.WeightedRandomPicker` - the same class
+# `LootBoxService.roll` constructs - and grants through `gameObjectService.create`,
+# which is what `roll` does with its winner. Neither the pick nor the grant is
+# reimplemented. What is deliberately NOT borrowed is `roll`'s price charge and
+# `OpenLootBoxRequirement`: a crate is paid for by holding it and had no requirement in
+# the monolith, so reproducing either would be a new charge for an item the player
+# already bought.
+#
+# THE TWO NESTED DRAWS, FLATTENED
+#
+# The monolith picked a gem and then picked a rarity, weighted independently, so
+# P(gem, rarity) = P(gem) x P(rarity). Here each crate holds one entry per (gem,
+# rarity) pair at `gemWeight x rarityWeight`, and `WeightedRandomPicker` normalises by
+# the total - which makes that the same joint distribution sampled in one draw instead
+# of two. A `common` crate is eight gems x two rarities = sixteen entries.
+#
+# `rewardProbability` IS NOT "THE CHANCE OF A GEM". The monolith gave the FIRST gem in
+# `gems` a weight of 1 and every other one `rewardProbability`, and the whole table is
+# normalised, so for the shipped eight gems and 0.2 the real chances are 1/2.2 = 45%
+# for starshard and 0.2/2.2 = 9% for each of the other seven. That is the monolith's
+# distribution and its numbers are the monolith's; they are not corrected here.
+#
+# A COMMON CRATE CAN HAND OUT AN UNCOMMON MODIFIER, and that is the table's point:
+# `common: {COMMON: 0.8, UNCOMMON: 0.8}` is a 50/50 split. This is why
+# `ModifierLootboxRarity` and `ModifierRarity` are separate enums despite the
+# overlapping names - see `ModifierLootboxRarity`.
+simulator:
+  beeswarm:
+    item:
+      lootbox:
+        rewardProbability: 0.2
+
+        probability:
+          common:
+            COMMON: 0.8
+            UNCOMMON: 0.8
+          uncommon:
+            UNCOMMON: 0.85
+            RARE: 0.15
+          rare:
+            RARE: 0.9
+            EPIC: 0.1
+          epic:
+            EPIC: 0.95
+            LEGENDARY: 0.05
+          legendary:
+            LEGENDARY: 1
+
+        colors:
+          - red
+          - green
+          - blue
+          - yellow
+          - cyan
+          - orange
+          - brown
+          - white
+
+        gems:
+          - starshard
+          - moonveil
+          - voidstone
+          - dawnspire
+          - frostfang
+          - blazeglass
+          - stormcore
+          - shadowgem

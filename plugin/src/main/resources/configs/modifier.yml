@@ -1,0 +1,413 @@
+# The 321 stat modifiers, generated from eight colours and eight gems, plus the one
+# modifier the monolith declares outright. From the monolith's
+# `beeswarm/item/modifier/stat-modifier.yml` at e08774ee - every colour, every gem,
+# every stat range, every passive and all five upgrade tables verbatim. Nothing
+# added, nothing rounded.
+#
+# WHY 321 DEFINITIONS AND NOT 321 LINES
+#
+# The monolith generated them too. `ItemModifierConfiguration` held `colors` (8),
+# `gems` (8) and `ModifierRarity.values()` (5) and a @PostConstruct walked the cross
+# product, logging "Created 320 modifiers properties". The YAML carried 48 stat
+# ranges, five upgrade tables and a passive table - it did not carry 320 entries.
+# `BssModifierConfig.getDefinitions` is that @PostConstruct, and it is called by
+# `GameObjectService.cacheConfig` on every register AND on every `/sim reload`, so a
+# changed range reaches every modifier on the next reload without a restart.
+#
+# `8 colours x 8 gems x 5 rarities = 320`, plus `start-modifier-common`, which the
+# monolith declared in `stat-modifiers:` because it is a granted starter item rather
+# than a generated one.
+#
+# THE NAMES ARE THE MONOLITH'S `ItemModifier.id`, NOT ITS `ItemModifier.name`
+#
+# The monolith built five definitions per (colour, gem) pair that all SHARED one
+# `name` of `<colour>-<gem>`, keyed apart by a separate `id` of
+# `<colour>-<gem>-<rarity>` - which is also exactly what `createBaseModifier` stamped
+# onto the instance. That is not portable: `GameObjectService.cacheConfig` keys every
+# definition by `getName()` across every config and throws on a duplicate, so 64
+# shared names would be a boot failure. Every definition here is named with the
+# monolith's `id`, which is what `ItemModifierConfiguration.getDefinition(id)`
+# resolved, so no other lookup changes.
+#
+# THE NINE `*_POLLEN` AND EIGHTEEN OTHER BUFFS ARE `flat` HERE, NOT `percent`
+#
+# The same trap slices 1, 2, 4, 8 and 11 found, in nineteen more names. The monolith
+# declared all 46 of its ranges `type: percentage` except the two `countable` ones;
+# `simulator.stat` declares these nineteen `flat` because they are AMOUNTS:
+#
+#   RED_POLLEN          FLAME_POLLEN        BEE_RED_ATTACK       RED_FIELD_CAPACITY
+#   BOND_TREATS         BLUE_POLLEN         BUBBLE_POLLEN        BEE_BLUE_ATTACK
+#   BLUE_FIELD_CAPACITY TOOL_POLLEN         POLLEN               BOMB_POLLEN
+#   HONEY_PER_POLLEN    BEE_POLLEN          BEE_ATTACK           WHITE_POLLEN
+#   GOO                 BEE_COLORLESS_ATTACK  WHITE_FIELD_CAPACITY
+#
+# plus PATCHES_COLLECT and CAPACITY, which were `countable` and become `flat`.
+#
+# `Stat.canMerge` compares `getClass()` and `PercentStatRange.supports()` insists on
+# `PercentStat.class`, so a wrong type binds, validates, and is then DROPPED - no
+# exception, no log, a modifier that grants nothing. Carried over as the monolith had
+# them, all twenty-one would have done exactly that.
+#
+# The numbers are unchanged and they mean the same number. The monolith stored a
+# PercentageStat with a multiplier and read `value * multiplier`, so 0.8 percentage
+# meant "+80% of 1.0" = 1.8. The platform sums provider stats rather than compounding
+# them (`SimulatorPlayer.getStatValue` adds every canMerge match), so +0.8 on a base
+# of 1.0 lands on 1.8 by the only operation the platform has.
+#
+# `ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes` lists this prefix, so a
+# future edit that reintroduces a mismatched type fails the build rather than shipping
+# a dead buff. The per-prefix assertion in that test is what notices if the collector
+# ever stops reaching these ranges - it stops at a `StatRange` leaf, which is why every
+# range here is a `StatRange` and not two bare doubles.
+#
+# WHY `statRanges` AND NOT `stats`
+#
+# `StatItemModifierDefinition` has a `statRangeSet.stats` of its own, and two sibling
+# fields called `stats` in one file is the kind of thing that reads correctly in YAML
+# and wrongly in code.
+#
+# `rarityMultiplier` AND `amountMultiplier` ARE THE MONOLITH'S AND ARE NOT INVENTED
+#
+# `1 + rarityMultiplier * ordinal` over `ModifierRarity.values()`, so with the shipped
+# 1 a legendary red modifier rolls four times the numbers a common one does. That
+# makes `ModifierRarity`'s DECLARATION ORDER a balance number, which is why that enum
+# documents it. `amountMultiplier` is `(int) (ranges.size() * 0.7)` to
+# `ranges.size()`, so a colour with six ranges rolls four, five or six of them; the
+# `(int)` floor is the monolith's, and a floor that produced 0 would roll nothing.
+#
+# THE UPGRADE TABLES ARE CARRIED AND NOT YET CHARGED BY ANYTHING HERE
+#
+# `upgradeItems`, `upgradeHoney` and `changeReward` are the monolith's
+# `upgrade-items`, `upgrade-honey` and `change-reward` verbatim, keyed by rarity name.
+# `BssModifierService.upgrade` and `BssModifierService.exchange` are their only
+# readers and both are reachable; see that class for why they are not `GameServices`
+# components.
+simulator:
+  beeswarm:
+    item:
+      modifier:
+        colors:
+          - red
+          - green
+          - blue
+          - yellow
+          - cyan
+          - orange
+          - brown
+          - white
+
+        gems:
+          - starshard
+          - moonveil
+          - voidstone
+          - dawnspire
+          - frostfang
+          - blazeglass
+          - stormcore
+          - shadowgem
+
+        rarityMultiplier: 1
+        amountMultiplier: 0.7
+
+        # Five colours carry a passive, and only the EPIC and LEGENDARY modifiers of
+        # them - the monolith's `if (i >= ModifierRarity.EPIC.ordinal())`. The values
+        # are opaque ids: `PassiveAbility` is an enum in a subsystem this project has
+        # not ported, so `EquipableItem.PASSIVE_COUNT` and `getPassiveAbilities()` have
+        # nothing to read and an enum of constants nothing can grant would be a lie the
+        # compiler cannot catch. `BssStatItemModifier` documents it.
+        passives:
+          red:
+            - GATHERING_FLAME
+          blue:
+            - GATHERING_BUBBLE
+          cyan:
+            - FROST_WALK
+          brown:
+            - GATHERING_WALK
+          white:
+            - GOO_FOOTSTEP
+
+        statRanges:
+          red:
+            - type: flat
+              name: RED_POLLEN
+              value:
+                min: 0.05
+                max: 0.1
+            - type: percent
+              name: INSTANT_RED_CONVERSION
+              value:
+                min: 0.01
+                max: 0.02
+            - type: flat
+              name: FLAME_POLLEN
+              value:
+                min: 0.05
+                max: 0.2
+            - type: percent
+              name: INSTANT_FLAME_CONVERSION
+              value:
+                min: 0.02
+                max: 0.05
+            - type: flat
+              name: BEE_RED_ATTACK
+              value:
+                min: 0.1
+                max: 0.25
+            - type: flat
+              name: RED_FIELD_CAPACITY
+              value:
+                min: 0.05
+                max: 0.15
+          green:
+            - type: percent
+              name: LOOT_LUCK
+              value:
+                min: 0.05
+                max: 0.2
+            - type: flat
+              name: BOND_TREATS
+              value:
+                min: 0.01
+                max: 0.05
+            - type: percent
+              name: MOVE_SPEED
+              value:
+                min: 0.01
+                max: 0.05
+          blue:
+            - type: flat
+              name: BLUE_POLLEN
+              value:
+                min: 0.05
+                max: 0.1
+            - type: percent
+              name: INSTANT_BLUE_CONVERSION
+              value:
+                min: 0.01
+                max: 0.02
+            - type: flat
+              name: BUBBLE_POLLEN
+              value:
+                min: 0.05
+                max: 0.2
+            - type: percent
+              name: INSTANT_BUBBLE_CONVERSION
+              value:
+                min: 0.02
+                max: 0.05
+            - type: flat
+              name: BEE_BLUE_ATTACK
+              value:
+                min: 0.1
+                max: 0.25
+            - type: flat
+              name: BLUE_FIELD_CAPACITY
+              value:
+                min: 0.05
+                max: 0.15
+          yellow:
+            - type: flat
+              name: TOOL_POLLEN
+              value:
+                min: 0.05
+                max: 0.1
+            - type: percent
+              name: INSTANT_CONVERSION
+              value:
+                min: 0.01
+                max: 0.02
+            - type: flat
+              name: PATCHES_COLLECT
+              value:
+                min: 1.0
+                max: 4.0
+            - type: percent
+              name: SUPER_CRITICAL_CHANCE
+              value:
+                min: 0.01
+                max: 0.02
+          cyan:
+            - type: percent
+              name: MOVE_SPEED
+              value:
+                min: 0.01
+                max: 0.02
+            - type: flat
+              name: POLLEN
+              value:
+                min: 0.01
+                max: 0.03
+            - type: flat
+              name: BOMB_POLLEN
+              value:
+                min: 0.02
+                max: 0.04
+            - type: percent
+              name: INSTANT_BOMB_CONVERSION
+              value:
+                min: 0.02
+                max: 0.03
+            - type: percent
+              name: SUPER_CRITICAL_POWER
+              value:
+                min: 0.1
+                max: 0.25
+          orange:
+            - type: flat
+              name: HONEY_PER_POLLEN
+              value:
+                min: 0.01
+                max: 0.01
+            - type: flat
+              name: BEE_POLLEN
+              value:
+                min: 0.01
+                max: 0.03
+            - type: percent
+              name: CAPACITY_MULTIPLIER
+              value:
+                min: 0.02
+                max: 0.05
+            - type: flat
+              name: CAPACITY
+              value:
+                min: 1000.0
+                max: 100000.0
+          brown:
+            - type: percent
+              name: DEFENSE
+              value:
+                min: 0.01
+                max: 0.02
+            - type: flat
+              name: BEE_ATTACK
+              value:
+                min: 0.01
+                max: 0.05
+            - type: percent
+              name: CRITICAL_CHANCE
+              value:
+                min: 0.02
+                max: 0.05
+            - type: percent
+              name: CRITICAL_POWER
+              value:
+                min: 0.1
+                max: 0.2
+          white:
+            - type: flat
+              name: WHITE_POLLEN
+              value:
+                min: 0.05
+                max: 0.1
+            - type: percent
+              name: INSTANT_WHITE_CONVERSION
+              value:
+                min: 0.01
+                max: 0.02
+            - type: flat
+              name: GOO
+              value:
+                min: 0.01
+                max: 0.01
+            - type: flat
+              name: BEE_COLORLESS_ATTACK
+              value:
+                min: 0.1
+                max: 0.25
+            - type: flat
+              name: WHITE_FIELD_CAPACITY
+              value:
+                min: 0.05
+                max: 0.15
+
+        # The one modifier the monolith declared instead of generating: the granted
+        # starter item. `count` is the monolith's `amount`, `stats` its `stats`, and
+        # `type:` on each range is the retype the guard above checks.
+        #
+        # `GATHERING_WALK` is an opaque passive id like the colour table's; the
+        # monolith's `targetType: [ALL]` is NOT carried, because it was commented out
+        # at all three ends in the monolith and `ModifierType` has no port. See
+        # `StatItemModifierDefinition`.
+        modifiers:
+          start-modifier-common:
+            name: start-modifier-common
+            displayName: §aСтартовый модификатор
+            rarity: COMMON
+            passives:
+              - GATHERING_WALK
+            statRangeSet:
+              count:
+                min: 1
+                max: 2
+              stats:
+                - type: flat
+                  name: TOOL_POLLEN
+                  value:
+                    min: 0.2
+                    max: 0.3
+                - type: flat
+                  name: RED_POLLEN
+                  value:
+                    min: 0.2
+                    max: 0.3
+
+        # The monolith's `upgrade-items`, keyed by rarity name. What one level of one
+        # modifier costs in items, and read by `BssModifierService.upgrade` after it
+        # has checked the cap and the honey.
+        upgradeItems:
+          COMMON:
+            strawberry: 3
+            blueberry: 3
+            sunflower-seed: 3
+            pineapple: 3
+          UNCOMMON:
+            strawberry: 7
+            blueberry: 7
+            sunflower-seed: 7
+            pineapple: 7
+            royal-jelly: 2
+          RARE:
+            strawberry: 15
+            blueberry: 15
+            sunflower-seed: 15
+            pineapple: 15
+            royal-jelly: 5
+          EPIC:
+            gumdrops: 20
+            royal-jelly: 15
+            stinger: 3
+            magic-bean: 1
+          LEGENDARY:
+            gumdrops: 40
+            royal-jelly: 20
+            stinger: 6
+            glitter: 3
+
+        # The monolith's `upgrade-honey`. Honey is the `honey` GameResource, so
+        # `BssModifierService.upgrade` pays it through `BeeSwarmPlayer.setHoney`
+        # rather than through an item map.
+        upgradeHoney:
+          COMMON: 1000
+          UNCOMMON: 10000
+          RARE: 100000
+          EPIC: 1000000
+          LEGENDARY: 10000000
+
+        # The monolith's `change-reward`: what one modifier of each rarity is worth
+        # when traded in. `BssModifierService.exchange` pays it per modifier, grouped
+        # by rarity, and deliberately does NOT consume the modifiers - the monolith's
+        # caller removed them from the inventory as part of the same payload. See that
+        # method.
+        changeReward:
+          COMMON:
+            stardust: 1
+          UNCOMMON:
+            stardust: 2
+          RARE:
+            stardust: 3
+          EPIC:
+            stardust: 4
+          LEGENDARY:
+            stardust: 5

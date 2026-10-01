@@ -2,6 +2,7 @@ package dev.matswuuu.simulator.beeswarm.player.persistence;
 
 import dev.matswuuu.simulator.beeswarm.badge.BssBadgeData;
 import dev.matswuuu.simulator.beeswarm.item.EquipmentSlot;
+import dev.matswuuu.simulator.beeswarm.item.modifier.AttachedItemModifiers;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.player.persistence.SimulatorPlayerDocument;
 import dev.matswuuu.simulator.settings.persistence.PlayerSettingsDocument;
@@ -17,8 +18,8 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
- * What Beeswarm adds to the platform's player document: the pollen, the bees, the equipment and the
- * badges.
+ * What Beeswarm adds to the platform's player document: the pollen, the bees, the equipment, the
+ * socketed item modifiers and the badges.
  *
  * <p>The base {@code SimulatorPlayerDocument} owns the id, inventory, settings, donate, statistics,
  * quest/shop/battle-pass stores and the aura/pet selection; {@link #write} and {@link #read} delegate
@@ -71,6 +72,11 @@ import java.util.stream.Collectors;
  * save is still reading observe an {@code equip} that happened in between, so {@code write} hands
  * over a fresh {@link EnumMap} and {@code read} installs one.
  *
+ * <p><b>{@code itemModifiers} is copied twice over, on both sides.</b> Its values are mutable
+ * {@link AttachedItemModifiers} whose inner {@code Map<Integer, UUID>} {@code BssModifierService.attach}
+ * writes in place, so aliasing them would put the live object in a save - and would install, on
+ * read, a map the running player already holds entries in.
+ *
  * <p><b>{@code badges} is copied for that same reason and one more.</b> It is the live map
  * {@code BssBadgeService.record} mutates in place on every promotion, and it is read on every
  * {@code getStatValue} cache miss through {@code BssBadgeStatProvider} — so a document aliasing it
@@ -87,6 +93,25 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
     private double pollen;
     private List<BeeSwarmPlayer.BeeEntry> bees = new ArrayList<>();
     private Map<EquipmentSlot, String> equipment = new EnumMap<>(EquipmentSlot.class);
+
+    /**
+     * The modifiers socketed into each equipped item, by modifier slot index.
+     *
+     * <p>Added by the modifier slice, and it is a plain addition rather than a migration: a document
+     * written before this field existed has no such key, {@link #read()} installs an empty
+     * {@link EnumMap}, and the player's modifiers simply come back un-attached rather than
+     * throwing. That is the good failure — it costs a player their socketed modifiers until they
+     * re-attach them, and it costs nothing at all for the save format.
+     *
+     * <p>Copied for {@link #equipment}'s reason and one more: the {@link AttachedItemModifiers}
+     * values are <em>mutable</em> — {@code BssModifierService.attach} puts a slot into the live
+     * instance's map — so a document that aliased them would be holding objects a running player is
+     * writing to, and {@code read} would install maps the player already had entries in. So
+     * {@link #write} hands over fresh {@link AttachedItemModifiers} with fresh inner maps and
+     * {@link #read} installs a fresh {@link EnumMap}.
+     */
+    private Map<EquipmentSlot, AttachedItemModifiers> itemModifiers = new EnumMap<>(EquipmentSlot.class);
+
     private Map<String, BssBadgeData> badges = new LinkedHashMap<>();
 
     @Override
@@ -112,6 +137,19 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
                 .map(BeeSwarmPlayer.BeeEntry::copy)
                 .collect(Collectors.toCollection(ArrayList::new));
         this.equipment = new EnumMap<>(simulatorPlayer.getInventory().getEquipment());
+        // Two levels, both copied: the outer EnumMap because the player's is live, and each
+        // AttachedItemModifiers because BssModifierService.attach mutates the inner Map<Integer, UUID>
+        // in place. Copying only the outer map would alias every inner one.
+        this.itemModifiers = new EnumMap<>(EquipmentSlot.class);
+        simulatorPlayer.getInventory().getItemModifiers().forEach((slot, attached) -> {
+            if (attached == null) {
+                return;
+            }
+            AttachedItemModifiers copy = new AttachedItemModifiers();
+            copy.setItemName(attached.getItemName());
+            copy.setSlots(new LinkedHashMap<>(attached.getSlots()));
+            this.itemModifiers.put(slot, copy);
+        });
         Map<String, BssBadgeData> snapshot = new LinkedHashMap<>();
         simulatorPlayer.getBadges().forEach((name, badge) -> snapshot.put(name, badge.copy()));
         this.badges = snapshot;
@@ -145,6 +183,23 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
         player.getInventory().setEquipment(this.equipment == null
                 ? new EnumMap<>(EquipmentSlot.class)
                 : new EnumMap<>(this.equipment));
+        // Deep-copied rather than handed over, for #write's reason: the values are mutable and
+        // attach mutates them, so an alias would let a save observe an attach that happened in
+        // between - and would install maps this document already holds.
+        EnumMap<EquipmentSlot, AttachedItemModifiers> restored =
+                new EnumMap<>(EquipmentSlot.class);
+        if (this.itemModifiers != null) {
+            this.itemModifiers.forEach((slot, attached) -> {
+                if (attached == null) {
+                    return;
+                }
+                AttachedItemModifiers copy = new AttachedItemModifiers();
+                copy.setItemName(attached.getItemName());
+                copy.setSlots(new LinkedHashMap<>(attached.getSlots()));
+                restored.put(slot, copy);
+            });
+        }
+        player.getInventory().setItemModifiers(restored);
         player.getBadges().clear();
         if (this.badges != null) {
             this.badges.forEach((name, badge) -> player.getBadges().put(name, badge.copy()));

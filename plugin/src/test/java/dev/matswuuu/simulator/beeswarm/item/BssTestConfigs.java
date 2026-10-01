@@ -13,6 +13,8 @@ import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssItemConfig;
 import dev.matswuuu.simulator.beeswarm.item.egg.config.BssEggConfig;
 import dev.matswuuu.simulator.beeswarm.item.jelly.config.BssJellyConfig;
+import dev.matswuuu.simulator.beeswarm.item.lootbox.config.BssModifierLootboxConfig;
+import dev.matswuuu.simulator.beeswarm.item.modifier.config.BssModifierConfig;
 import dev.matswuuu.simulator.beeswarm.item.special.config.BssSpecialItemConfig;
 import dev.matswuuu.simulator.beeswarm.item.treat.config.BssTreatConfig;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
@@ -402,6 +404,38 @@ public final class BssTestConfigs {
      */
     public static ConfigSupplier<BssJellyConfig> jellyConfig() {
         return supplier(BssJellyConfig.class, "simulator.beeswarm.item.base.jelly");
+    }
+
+    /**
+     * The modifier catalogue and its upgrade economy, on
+     * {@code simulator.beeswarm.item.modifier} — the fifteenth recipe, and the first one whose bean
+     * <b>computes</b> its definitions rather than reading a list.
+     *
+     * <p>A supplier rather than a service for {@link #specialItemConfig()}'s reason: a test that wants
+     * one definition has no use for a factory. A test that wants the whole catalogue composes the two
+     * itself through the real {@link dev.matswuuu.simulator.game.GameObjectService}, because that is
+     * what the composition root registers — {@code BssStatItemModifierWiringTest} does exactly that,
+     * and a hand-built list of 320 definitions would prove nothing about
+     * {@code BssModifierConfig.getDefinitions()}.
+     *
+     * <p>It is passed as a <b>supplier</b> to {@code BssModifierService} rather than as a bound bean,
+     * and that is the production shape too: a {@code /sim reload} rebinds the prefix into a fresh
+     * instance, so a captured bean would freeze every upgrade cost at boot.
+     */
+    public static ConfigSupplier<BssModifierConfig> modifierConfig() {
+        return supplier(BssModifierConfig.class, "simulator.beeswarm.item.modifier");
+    }
+
+    /**
+     * The forty modifier crates, on {@code simulator.beeswarm.item.lootbox} — the sixteenth recipe.
+     *
+     * <p><b>Not {@code simulator.lootBox}.</b> That prefix is the platform's own
+     * {@code LootBoxConfig}, and {@code ConfigModule} registers it; this game's crate is
+     * inventory-shaped rather than world-shaped, so it needs its own bean and its own prefix, and
+     * {@code configs/lootboxModifier.yml} says the long form.
+     */
+    public static ConfigSupplier<BssModifierLootboxConfig> modifierLootboxConfig() {
+        return supplier(BssModifierLootboxConfig.class, "simulator.beeswarm.item.lootbox");
     }
 
     /**

@@ -300,7 +300,28 @@ class ClassificationTest(unittest.TestCase):
         # are named in the `bee-feed` rule: `egg-returnable` is already a Java constant,
         # `favourite-food` was DEAD in the monolith, and `treat-giftable` plus `treat-gift-amount`
         # gate a gifting path that cannot fire.
-        self.assertEqual(statuses["migrated"], 43)
+        #
+        # Task 31, the modifier slice, moved TWO more out of `deferred`, and it is the first slice
+        # to move a file whose TARGET PREFIX also changed:
+        #
+        #   beeswarm/item/modifier/stat-modifier.yml        deferred -> migrated   +1 migrated
+        #   beeswarm/item/lootbox/modifier-lootbox.yml      deferred -> migrated   +1 migrated
+        #
+        # 43 + 2 = 45 migrated. Both are the same shape of move, and both are the first time a file
+        # has been GENERATED rather than transcribed: each ships its data plus its generator's inputs
+        # and the definitions are computed, because the monolith computed them too
+        # (ItemModifierConfiguration's @PostConstruct for 320, modifierItemProvider for 40). The
+        # second also MOVED PREFIX, off the platform's world-shaped `simulator.lootBox` and onto
+        # `simulator.beeswarm.item.lootbox`, which is a stronger claim than a status: it says the
+        # platform's crate could not hold this game's crate at all.
+        #
+        # The totals are the same five assertions this test always made, and this block is STRONGER
+        # than the one it replaces rather than merely different, because
+        # test_the_modifier_files_are_generated_and_the_crate_left_the_platforms_lootbox below
+        # checks those two files BY NAME and the prefix each now targets. A bare `45` would have
+        # accepted any two rules moving at all, which is exactly the drift these breakdown paragraphs
+        # exist to prevent.
+        self.assertEqual(statuses["migrated"], 45)
         self.assertEqual(statuses["partial"], 3)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 8)
@@ -310,7 +331,35 @@ class ClassificationTest(unittest.TestCase):
         # numbers and a reader who had to work out which one was the real story. Pinning the
         # DECIDED set and deriving the rest means exactly one number can drift, and it is the one
         # the breakdown above is written to explain.
-        self.assertEqual(statuses["deferred"], 136 - 43 - 3 - 2 - 8)
+        self.assertEqual(statuses["deferred"], 136 - 45 - 3 - 2 - 8)
+
+    def test_the_modifier_files_are_generated_and_the_crate_left_the_platforms_lootbox(self):
+        # The two rules Task 31 added, checked for the two facts that are easy to lose and
+        # expensive to lose quietly: that each file is GENERATED rather than transcribed, and
+        # that the crate moved OFF the platform's own lootbox prefix.
+        #
+        # The prefix assertion is the strong one. Moving the crate back onto `simulator.lootBox`
+        # would look harmless in the generated table - the platform binds it and it is the
+        # obvious home - and it is a boot failure: LootBoxService.initializeLootBox resolves a
+        # WorldPoint baked into a world map and requires a Wada WorldText, neither of which this
+        # repository can declare, and one missing point throws inside SimulatorModule.preInit().
+        # The monolith's crate was an inventory item.
+        by_source = {record.source: record for record in records()}
+        self.assertIn("beeswarm/item/modifier/stat-modifier.yml", by_source)
+        modifier = by_source["beeswarm/item/modifier/stat-modifier.yml"]
+        self.assertEqual("migrated", modifier.status)
+        self.assertEqual("simulator.beeswarm.item.modifier", modifier.target)
+
+        self.assertIn("beeswarm/item/lootbox/modifier-lootbox.yml", by_source)
+        crate = by_source["beeswarm/item/lootbox/modifier-lootbox.yml"]
+        self.assertEqual("migrated", crate.status)
+        self.assertEqual("simulator.beeswarm.item.lootbox", crate.target)
+
+        # And both notes have to SAY the two things a reader would otherwise have to derive from a
+        # diff: that the definitions are generated rather than transcribed, and - for the crate -
+        # that simulator.lootBox keeps its placeholder rather than being replaced.
+        self.assertIn("GENERATED", modifier.note.upper())
+        self.assertIn("simulator.lootBox", crate.note)
 
     def test_the_four_armour_files_share_one_prefix_and_it_is_not_bag(self):
         # The collision, pinned. All four of the monolith's armour files declared the SAME key path
