@@ -1,13 +1,448 @@
-# Donate catalogue. Wave 3 replaces this with the real products and prices.
+# The donate catalogue: every product a player can pay real money for, at the monolith's own
+# prices, from `e08774ee:beeswarm-plugin/src/main/resources/configs/sprukkit/core/donate.yml`.
+#
+# WHY THIS FILE IS MOST OF THE SLICE AND NOT ALL OF IT
+#
+# `simulator.donate` is a bound prefix the PLATFORM owns - `ConfigModule` line 105 registers
+# `DonateConfig.class` on it, `SimulatorModule` builds the `DonateService` over the supplier, and
+# the invoice, the balance, the menu, the NPC, the two commands and the three payload listeners are
+# all simulator-core's. Nothing in the purchase pipeline needed porting and nothing needed
+# registering. What the platform does not own is the CATALOGUE and the processors that hand a
+# product over: `DonateService.getDonateProcessor` throws
+# `IllegalStateException("No donate processor found for %s")` for a product nothing claims, and it
+# throws BEFORE `invoiceService.bill` - so an unclaimed product fails loudly and costs the player
+# nothing, rather than charging them and dropping the goods. Three processors are this project's,
+# and they are the three that the monolith's own listeners made necessary.
+#
+# `globalDiscount: 0` is the monolith's `sprukkit.core.donate.globalDiscount: 0`.
+# `DonateService.getDiscount` feeds `DonateService.getPrice`, so a non-zero value would be a live
+# price cut rather than a display-only number.
+#
+# WHAT IS NOT HERE, AND WHY - every exclusion is a name a reader can check
+#
+#   modifier-slot       A declared perk in perk.yml and inert: nothing on this platform reads it.
+#                       `AttachedItemModifiers` carries seven modifier slots (index 6 was the
+#                       donate-gated one) and its class comment says the gate needs the modifier
+#                       menu, which is `beeswarm-mod-ui` screens this repository has no client for.
+#                       Selling it would take money for a flag nothing reads.
+#   amulet-storage      A declared perk and INERT. The bonus is granted by
+#   modifier-storage    `SimulatorPlayerService.initializeInventory`, which tests
+#                       `hasPerk("cargo-module")` - the platform's collapsed form of these two - and
+#                       merges `simulator.player.cargoModuleLimits`. Buying either monolith name
+#                       grants the perk and no slots. Those two limits ARE now in simulator.yml
+#                       (50 and 300, the monolith's own ItemService.getLimit numbers), so
+#                       `cargo-module` is functional; it simply has no product, because the
+#                       monolith sold TWO storage products and this platform has ONE perk, and a
+#                       price for the collapsed form is a commercial decision rather than a port.
+#   booster-global-pack A `DonateBoosterPackItem` holding a LIST of booster names.
+#   booster-local-pack  `BoosterDonateProcessor` grants one definition by id and has no list form;
+#                       `DonateConfig.bundles` is the platform's list-shaped product and is the
+#                       natural home, but a bundle's contents are ids of OTHER products and these
+#                       two would expand to twelve purchases, which is a design question.
+#   royal-jelly         No GameObject of that name exists in this repository. The monolith's is a
+#   ticket              `Currency`/item the ported families do not include.
+#   stardust            The exchange currency. `configs/` carries the exchange table and no
+#                       `simulator.resource` entry for it, so a GAME_CURRENCY product would credit
+#                       `honey` and pay the wrong balance. The stardust wave owns the resource.
+#   loaded-dice         A `beeswarm/item/usable/boostItem.yml` stat-booster; the eleven craftable
+#   super-smoothie      consumables are not ported (they are stat buffs with an `unusable` set, and
+#                       need new persistent state on the player). See booster.yml's "not here yet".
+#   amulet-restoration  A service in the monolith - restoring an amulet - not an item.
+#   donate-battle-pass  `BattlePassService.giftBattlePass(UUID)` sends `TryGiftBattlePassPayload`
+#   gift-donate-…       over the TOWER socket and is keyed by a UUID; it is not a DonateProcessor
+#   skip-battle-pass-…  and this platform has no entry point for the other two. Battle pass premium
+#                       rides the socket pipeline, and the battle pass wave owns it.
+#   apiary-upgrade      The invented Wave 2 placeholder this file replaces.
+#
+# THE DISPLAY PATHS ARE NOT INVENTED
+#
+# Every `display.path` below is a path some OTHER shipped config already uses for the same thing:
+# the perks' and vip's from perk.yml, the boosters' from booster.yml, the crates' from the crate
+# config's own `crateTexture`, honey's from resource.yml. The three special items and the three
+# certain eggs have NO display, because neither specialItem.yml nor egg.yml carries a texture for
+# them - egg.yml says so explicitly. `display` is optional on `DonateProductProperties` (no
+# @NotNull), so omitting it binds and draws nothing rather than binding something invented.
+# `BssDonateWiringTest.everyDisplayPathIsOneAnotherConfigAlreadyUses` is the guard.
+#
+# THE PRICES ARE THE MONOLITH'S, KEY BY KEY
+#
+# `price` is `Map<count, price>` in both, so `{1: 25, 10: 189, 100: 1669}` means one for 25, ten
+# for 189. Two of them are not prices of a THING but of a UNIT: `honey` is sold in amounts
+# (10000 / 50000 / 250000 / 500000 honey), which is the monolith's
+# `PlayerSucceedDonateHoneyEventListener` doing `addHoney(gamePlayer, event.getAmount())` - the
+# purchase count IS the honey. And the two `count: 3` and `count: 5` crate tiers are the monolith's.
+# Every value is <= 20000 because `DonateProductProperties.price`'s value type argument is
+# `@Max(20000)`; the largest price the monolith shipped is 4795.
+#
+# NO `limit` ON ANY PRODUCT
+#
+# `DonateService.isLimitReached` is `limit > 0 && purchasedCount >= limit`, and `limit` defaults to
+# 0, which means unlimited. The monolith's donate.yml carried no per-product purchase limit, so
+# none is declared here - inventing one is inventing balance.
 simulator:
   donate:
+    globalDiscount: 0
     products:
-      # placeholder until Wave 3
-      - id: apiary-upgrade
+      # --- the five perks that do something on this platform -------------------------
+      # BssPerkDonateProcessor, the monolith's PlayerSucceedDonatePerkEventListener. All five
+      # are read: double_pollen and honey_speed by the gather and conversion multipliers,
+      # and the other three are the ones perk.yml declares and the movement/quest/mob waves read.
+      - id: honey_speed
+        category: GAME_ITEM
+        humanDescription: §7Ускорение переработки меда
+        price:
+          '1': 489
         display:
           type: texture
-          path: simulator:textures/donate/apiary-upgrade.png
-        price:
-          '1': 499
+          path: simulator:textures/perk/honey_speed.png
+      - id: double_pollen
         category: GAME_ITEM
-        humanDescription: §7Улучшение пасеки
+        humanDescription: §7Двойная пыльца с пчел
+        price:
+          '1': 699
+        display:
+          type: texture
+          path: simulator:textures/perk/double_pollen.png
+      - id: fast-mob-respawn-perk
+        category: GAME_ITEM
+        humanDescription: §7Ускоренное возрождение мобов
+        price:
+          '1': 359
+        display:
+          type: texture
+          path: simulator:textures/perk/fast-mob-respawn-perk.png
+      - id: speed-walk
+        category: GAME_ITEM
+        humanDescription: §7Быстрая ходьба
+        price:
+          '1': 129
+        display:
+          type: texture
+          path: simulator:textures/perk/speed-walk.png
+      - id: auto-quest
+        category: GAME_ITEM
+        humanDescription: §7Авто-сдача/принятие заданий
+        price:
+          '1': 269
+        display:
+          type: texture
+          path: simulator:textures/perk/auto-quest.png
+
+      # --- three special items -----------------------------------------------------
+      # BssItemDonateProcessor, the monolith's PlayerSucceedDonateItemEventListener. These are
+      # the only three of the monolith's GAME_ITEM products that exist here as a GameObject:
+      # specialItem.yml declares gumdrops, jellybeans, magic-bean, micro-converter and
+      # night-bell, and royal-jelly / ticket / stardust / loaded-dice / super-smoothie are not in
+      # it. All three are CountableItem, so a `count` of 10 becomes one stack of ten.
+      - id: magic-bean
+        category: GAME_ITEM
+        humanDescription: §7Магический росток
+        price:
+          '1': 25
+          '10': 189
+          '100': 1669
+      - id: night-bell
+        category: GAME_ITEM
+        humanDescription: §7Ночной колокол
+        price:
+          '1': 59
+          '3': 159
+          '5': 249
+      - id: micro-converter
+        category: GAME_ITEM
+        humanDescription: §7Микро-конвертер
+        price:
+          '1': 13
+          '10': 119
+          '100': 999
+          '500': 4795
+
+      # --- the eight legendary modifier crates ---------------------------------------
+      # The monolith's `red-modifier-legendary-lootbox.yml` through
+      # `white-modifier-legendary-lootbox.yml`, and its `crateName(color, tier)` is
+      # `color + "-modifier-" + tier + "-lootbox"`, so these eight ids are the crate definitions'
+      # own names and resolve through the same GameObjectService. They are CountableItem, and all
+      # eight share one texture because the crate config's crateTexture() is keyed by TIER.
+      - id: red-modifier-legendary-lootbox
+        category: GAME_ITEM
+        humanDescription: §7Красный легендарный мешок с модификаторами
+        price:
+          '1': 199
+          '3': 469
+          '5': 699
+        display:
+          type: texture
+          path: simulator:textures/item/lootbox/legendary-lootbox.png
+      - id: green-modifier-legendary-lootbox
+        category: GAME_ITEM
+        humanDescription: §7Зеленый легендарный мешок с модификаторами
+        price:
+          '1': 199
+          '3': 469
+          '5': 699
+        display:
+          type: texture
+          path: simulator:textures/item/lootbox/legendary-lootbox.png
+      - id: blue-modifier-legendary-lootbox
+        category: GAME_ITEM
+        humanDescription: §7Синий легендарный мешок с модификаторами
+        price:
+          '1': 199
+          '3': 469
+          '5': 699
+        display:
+          type: texture
+          path: simulator:textures/item/lootbox/legendary-lootbox.png
+      - id: yellow-modifier-legendary-lootbox
+        category: GAME_ITEM
+        humanDescription: §7Желтый легендарный мешок с модификаторами
+        price:
+          '1': 199
+          '3': 469
+          '5': 699
+        display:
+          type: texture
+          path: simulator:textures/item/lootbox/legendary-lootbox.png
+      - id: cyan-modifier-legendary-lootbox
+        category: GAME_ITEM
+        humanDescription: §7Цановый легендарный мешок с модификаторами
+        price:
+          '1': 199
+          '3': 469
+          '5': 699
+        display:
+          type: texture
+          path: simulator:textures/item/lootbox/legendary-lootbox.png
+      - id: orange-modifier-legendary-lootbox
+        category: GAME_ITEM
+        humanDescription: §7Оранжевый легендарный мешок с модификаторами
+        price:
+          '1': 199
+          '3': 469
+          '5': 699
+        display:
+          type: texture
+          path: simulator:textures/item/lootbox/legendary-lootbox.png
+      - id: brown-modifier-legendary-lootbox
+        category: GAME_ITEM
+        humanDescription: §7Коричневый легендарный мешок с модификаторами
+        price:
+          '1': 199
+          '3': 469
+          '5': 699
+        display:
+          type: texture
+          path: simulator:textures/item/lootbox/legendary-lootbox.png
+      - id: white-modifier-legendary-lootbox
+        category: GAME_ITEM
+        humanDescription: §7Белый легендарный мешок с модификаторами
+        price:
+          '1': 199
+          '3': 469
+          '5': 699
+        display:
+          type: texture
+          path: simulator:textures/item/lootbox/legendary-lootbox.png
+
+      # --- the three certain eggs ---------------------------------------------------
+      # BssCertainEggDonateProcessor, the monolith's PlayerSucceedDonateBeeEventListener.
+      # BssEggDefinition.certainEggName is the monolith's CERTAIN_EGG_NAME_PATTERN verbatim -
+      # `certain-egg-%s` - and bear, love and easter are three of the thirty-seven bee types in
+      # bee.yml, so these ids ARE the generated certain eggs' own names.
+      #
+      # The monolith's two extra lines are GONE and named rather than dropped:
+      # `raiseCompletedQuestAmount("cupid")` and `("easter-bunny")` bumped a quest-completion
+      # counter that certain quests read, and there is no quest subsystem in this repository to
+      # bump - quest/ holds the collection bridge and nothing else. The quest wave owns it.
+      - id: certain-egg-bear
+        category: PET
+        humanDescription: §7Яйцо медвежьей пчелы
+        price:
+          '1': 999
+      - id: certain-egg-love
+        category: PET
+        humanDescription: §7Яйцо любовной пчелы
+        price:
+          '1': 333
+      - id: certain-egg-easter
+        category: PET
+        humanDescription: §7Яйцо пасхальной пчелы
+        price:
+          '1': 333
+
+      # --- the three VIP periods -----------------------------------------------------
+      # VipDonateProcessor, the platform's own. `supports` is
+      # `vipConfig.get().getPeriods().containsKey(id)`, so the KEYS here and in vip.yml are one
+      # contract: an id present in only one of the two files is a product nothing claims, and
+      # getDonateProcessor throws for it before the bill. vip.yml is where the durations live.
+      - id: vip-p1d
+        category: SUBSCRIPTION
+        humanDescription: §7VIP подписка на 1 день
+        price:
+          '1': 39
+        display:
+          type: texture
+          path: simulator:textures/perk/vip.png
+      - id: vip-p7d
+        category: SUBSCRIPTION
+        humanDescription: §7VIP подписка на 1 неделю
+        price:
+          '1': 99
+        display:
+          type: texture
+          path: simulator:textures/perk/vip.png
+      - id: vip-p30d
+        category: SUBSCRIPTION
+        humanDescription: §7VIP подписка на 1 месяц
+        price:
+          '1': 249
+        display:
+          type: texture
+          path: simulator:textures/perk/vip.png
+
+      # --- honey, sold by the AMOUNT -----------------------------------------------
+      # BssHoneyDonateProcessor, the monolith's PlayerSucceedDonateHoneyEventListener, whose
+      # whole body was `playerService.addHoney(gamePlayer, event.getAmount())`. So the count is
+      # honey, not units: 10000 honey for 169. The monolith's `addHoney` also fired
+      # `UserCompleteTaskEvent(MAKE_HONEY, honey)` and wrote the total-honey leaderboard, which is
+      # why this processor calls `CollectionProgressBridge.recordHoney` as well as crediting the
+      # balance - a bought pack is honey the player earned as far as a quest and a leaderboard are
+      # concerned.
+      - id: honey
+        category: GAME_CURRENCY
+        humanDescription: §7Мед
+        price:
+          '10000': 169
+          '50000': 299
+          '250000': 999
+          '500000': 1789
+        display:
+          type: texture
+          path: simulator:textures/resource/honey.png
+
+      # --- the twelve boosters ------------------------------------------------------
+      # BoosterDonateProcessor, the platform's own, and the only processor here that resolves by
+      # definition lookup on a type: `getDefinition(id).filter(d -> d instanceof
+      # BoosterItemDefinition).isPresent()`. Each of these twelve ids is a booster.yml entry name,
+      # so no wiring is owed - the booster slice's README said so and this file is the proof.
+      # The two `booster-*-pack` ids are NOT here: see the header.
+      - id: white-global-booster
+        category: BOOSTER
+        humanDescription: §7Глобальный бустер белой пыльцы
+        price:
+          '1': 99
+          '3': 267
+          '5': 419
+        display:
+          type: texture
+          path: simulator:textures/booster/white-global-booster.png
+      - id: red-global-booster
+        category: BOOSTER
+        humanDescription: §7Глобальный бустер красной пыльцы
+        price:
+          '1': 99
+          '3': 267
+          '5': 419
+        display:
+          type: texture
+          path: simulator:textures/booster/red-global-booster.png
+      - id: blue-global-booster
+        category: BOOSTER
+        humanDescription: §7Глобальный бустер синей пыльцы
+        price:
+          '1': 99
+          '3': 267
+          '5': 419
+        display:
+          type: texture
+          path: simulator:textures/booster/blue-global-booster.png
+      - id: luck-global-booster
+        category: BOOSTER
+        humanDescription: §7Глобальный бустер удачи
+        price:
+          '1': 99
+          '3': 267
+          '5': 419
+        display:
+          type: texture
+          path: simulator:textures/booster/luck-global-booster.png
+      - id: instant-conversion-global-booster
+        category: BOOSTER
+        humanDescription: §7Глобальный бустер конвертации
+        price:
+          '1': 99
+          '3': 267
+          '5': 419
+        display:
+          type: texture
+          path: simulator:textures/booster/instant-conversion-global-booster.png
+      - id: quest-progress-global-booster
+        category: BOOSTER
+        humanDescription: §7Глобальный бустер заданий
+        price:
+          '1': 99
+          '3': 267
+          '5': 419
+        display:
+          type: texture
+          path: simulator:textures/booster/quest-progress-global-booster.png
+      - id: white-local-booster
+        category: BOOSTER
+        humanDescription: §7Локальный бустер белой пыльцы
+        price:
+          '1': 79
+          '3': 219
+          '5': 339
+        display:
+          type: texture
+          path: simulator:textures/booster/white-local-booster.png
+      - id: red-local-booster
+        category: BOOSTER
+        humanDescription: §7Локальный бустер красной пыльцы
+        price:
+          '1': 79
+          '3': 219
+          '5': 339
+        display:
+          type: texture
+          path: simulator:textures/booster/red-local-booster.png
+      - id: blue-local-booster
+        category: BOOSTER
+        humanDescription: §7Локальный бустер синей пыльцы
+        price:
+          '1': 79
+          '3': 219
+          '5': 339
+        display:
+          type: texture
+          path: simulator:textures/booster/blue-local-booster.png
+      - id: luck-local-booster
+        category: BOOSTER
+        humanDescription: §7Локальный бустер удачи
+        price:
+          '1': 79
+          '3': 219
+          '5': 339
+        display:
+          type: texture
+          path: simulator:textures/booster/luck-local-booster.png
+      - id: instant-conversion-local-booster
+        category: BOOSTER
+        humanDescription: §7Локальный бустер конвертации
+        price:
+          '1': 79
+          '3': 219
+          '5': 339
+        display:
+          type: texture
+          path: simulator:textures/booster/instant-conversion-local-booster.png
+      - id: quest-progress-local-booster
+        category: BOOSTER
+        humanDescription: §7Локальный бустер заданий
+        price:
+          '1': 79
+          '3': 219
+          '5': 339
+        display:
+          type: texture
+          path: simulator:textures/booster/quest-progress-local-booster.png

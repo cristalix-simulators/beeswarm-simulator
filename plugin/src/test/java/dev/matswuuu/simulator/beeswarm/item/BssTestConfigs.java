@@ -8,6 +8,7 @@ import dev.matswuuu.simulator.beeswarm.badge.BssBadgeConfig;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeFeedConfig;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig;
 import dev.matswuuu.simulator.beeswarm.config.ConfigResourcesTest;
+import dev.matswuuu.simulator.beeswarm.donate.DonateCatalogue;
 import dev.matswuuu.simulator.beeswarm.entity.mob.enemy.EnemyMobConfiguration;
 import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
@@ -33,6 +34,8 @@ import dev.matswuuu.simulator.player.config.PlayerConfig;
 import dev.matswuuu.simulator.shop.config.ShopConfig;
 import dev.matswuuu.simulator.stat.StatService;
 import dev.matswuuu.simulator.stat.config.StatConfig;
+import dev.matswuuu.simulator.visual.donate.DonateButtonConfig;
+import dev.matswuuu.simulator.vip.config.VipConfig;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
@@ -468,6 +471,61 @@ public final class BssTestConfigs {
      */
     public static ConfigSupplier<EnemyMobConfiguration> enemyMobConfig() {
         return supplier(EnemyMobConfiguration.class, "simulator.beeswarm.mob");
+    }
+
+    /**
+     * The VIP subscription periods, on the platform's own {@code simulator.donate.vip} — the recipe
+     * after the enemy mobs, and the first whose file this repository authored rather than inherited.
+     *
+     * <p>It binds on the test classpath with no relaxation, unlike {@link #donateCatalogue()} beside
+     * it: {@code VipConfig} names no {@code ru.cristalix.core} type. That asymmetry is the point of
+     * having both — {@code simulator.donate.vip} is a prefix {@code ConfigModule} line 111 registers
+     * and this repository shipped no file for, and a prefix nobody binds is a prefix nobody checks.
+     *
+     * <p>Used by {@code dev.matswuuu.simulator.beeswarm.donate.BssDonateWiringTest}, which asserts
+     * the {@code periods} keys are exactly the three VIP products {@code donate.yml} sells. See that
+     * file's javadoc for why the two files being the same contract is worth a test rather than a
+     * comment.
+     */
+    public static ConfigSupplier<VipConfig> vipConfig() {
+        return supplier(VipConfig.class, "simulator.donate.vip");
+    }
+
+    /**
+     * The donate catalogue, on {@code simulator.donate} — the recipe after the VIP periods, and the
+     * only one in this class that binds a <b>mirror</b> rather than the platform's own bean.
+     *
+     * <p>{@code DonateProductProperties.category} is a
+     * {@code ru.cristalix.core.invoice.TransactionCategory}, and {@code bukkit-api} is a provided
+     * dependency that must not be on this classpath, so {@code DonateConfig} cannot be loaded here.
+     * {@link dev.matswuuu.simulator.beeswarm.donate.DonateCatalogue} declares the same eight fields
+     * with {@code category} relaxed to a {@code String}, and it is checked field-for-field against
+     * {@code DonateProductProperties} by
+     * {@code dev.matswuuu.simulator.beeswarm.donate.BssDonateWiringTest}, so it cannot drift from
+     * the bean without a failure here.
+     *
+     * <p>What this recipe therefore proves is that {@code donate.yml} binds; what it does not prove
+     * is that the {@code category} strings name members of the enum. {@code BssDonateWiringTest} says
+     * which seven it may use, so an invented eighth cannot hide behind the relaxation.
+     */
+    public static ConfigSupplier<DonateCatalogue> donateCatalogue() {
+        return supplier(DonateCatalogue.class, "simulator.donate");
+    }
+
+    /**
+     * The world-space donate button, on {@code simulator.visual.donateButton} — the recipe after the
+     * donate catalogue, and the only one here for a prefix that is neither a game prefix nor a
+     * prefix this slice authored values for.
+     *
+     * <p>It exists for one assertion:
+     * {@code dev.matswuuu.simulator.beeswarm.donate.BssDonateWiringTest.theDonateButtonNamesAProductThatExists}
+     * checks that the placeholder button's {@code donateItemKey} names a shipped product. It used to
+     * name {@code apiary-upgrade}, the invented Wave 2 placeholder the donate slice deleted, and
+     * {@code DonateButtonManager} does not validate the key — so the stale reference bound silently
+     * and a client pressing the button would have bought nothing.
+     */
+    public static ConfigSupplier<DonateButtonConfig> donateButtonConfig() {
+        return supplier(DonateButtonConfig.class, "simulator.visual.donateButton");
     }
 
     private static <T> ConfigSupplier<T> supplier(Class<T> configClass, String prefix) {

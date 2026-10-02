@@ -1,11 +1,11 @@
 package dev.matswuuu.simulator.beeswarm.perk;
 
+import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.donate.DonateProcessor;
 import dev.matswuuu.simulator.donate.PurchaseData;
 import dev.matswuuu.simulator.game.GameObjectService;
 import dev.matswuuu.simulator.game.perk.PerkService;
 import dev.matswuuu.simulator.game.perk.config.PerkDefinition;
-import dev.matswuuu.simulator.player.SimulatorPlayer;
 
 import java.util.Objects;
 
@@ -78,8 +78,19 @@ import java.util.Objects;
  * <p>No i18n layer here and no notification: the platform's {@code DonateService} already
  * sends "§aПокупка прошла успешна!" to every processor's {@code process}, so the monolith's
  * listener had no message of its own to port either.
+ *
+ * <h2>Why the type parameter is {@link BeeSwarmPlayer} and not {@code SimulatorPlayer}</h2>
+ *
+ * <p>Changed by the donate slice, which needed all four of this project's processors in one list to
+ * assert that every shipped product is claimed by exactly one of them — and {@code
+ * DonateProcessor<SimulatorPlayer, Void>} and {@code DonateProcessor<BeeSwarmPlayer, Void>} have no
+ * common supertype that can still be invoked with a player. This processor does not use the
+ * narrower type; the three item/currency/egg processors beside it cannot compile without it, because
+ * {@code BeeSwarmPlayerService.addItem} takes a {@code BeeSwarmPlayer}. It is a declaration, not a
+ * cast, and the platform erases it anyway: {@code DonateService.getDonateProcessor} returns a raw
+ * {@code DonateProcessor} and calls {@code process} through it.
  */
-public class BssPerkDonateProcessor implements DonateProcessor<SimulatorPlayer, Void> {
+public class BssPerkDonateProcessor implements DonateProcessor<BeeSwarmPlayer, Void> {
 
     private final GameObjectService gameObjectService;
     private final PerkService perkService;
@@ -96,7 +107,7 @@ public class BssPerkDonateProcessor implements DonateProcessor<SimulatorPlayer, 
      * it before billing, and again in {@code processPurchase} after.
      */
     @Override
-    public boolean supports(SimulatorPlayer simulatorPlayer, PurchaseData<Void> purchaseData) {
+    public boolean supports(BeeSwarmPlayer player, PurchaseData<Void> purchaseData) {
         return gameObjectService.getDefinition(purchaseData.id())
                 .filter(definition -> definition.getClass() == PerkDefinition.class)
                 .isPresent();
@@ -117,8 +128,8 @@ public class BssPerkDonateProcessor implements DonateProcessor<SimulatorPlayer, 
      * {@code purchasedDonate} counts purchases rather than owning them.
      */
     @Override
-    public void process(SimulatorPlayer simulatorPlayer, PurchaseData<Void> purchaseData) {
-        perkService.initializePerks(simulatorPlayer);
+    public void process(BeeSwarmPlayer player, PurchaseData<Void> purchaseData) {
+        perkService.initializePerks(player);
     }
 
 }

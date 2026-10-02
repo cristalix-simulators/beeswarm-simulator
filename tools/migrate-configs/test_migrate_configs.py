@@ -343,7 +343,18 @@ class ClassificationTest(unittest.TestCase):
         # test_the_mob_rule_moves_nine_files_and_not_the_two_that_share_their_directory below does
         # the same for these nine. A bare `45` would have accepted any two rules moving at all, which
         # is exactly the drift these breakdown paragraphs exist to prevent.
-        self.assertEqual(statuses["migrated"], 45)
+        # Task 34, the donate slice, moved ONE out of `deferred` and into `migrated`, and left the
+        # other alone:
+        #
+        #   sprukkit/core/donate.yml            deferred -> migrated   +1 migrated
+        #   sprukkit/wada/menu/donate-menu.yml  deferred -> deferred    (re-worded, wave 3)
+        #
+        # 45 + 1 = 46 migrated, and `deferred` fell by one on its own because it is derived. The
+        # menu file staying `deferred` is a decision and not an omission: the platform binds the
+        # whole menu, so no wave will port it, and marking it `dropped` would trip the value-leak
+        # guard on exactly the product ids and prices the catalogue rule is supposed to carry - the
+        # menu reaches them through Spring placeholders. See the `donate-menu` rule.
+        self.assertEqual(statuses["migrated"], 46)
         self.assertEqual(statuses["partial"], 12)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 8)
@@ -353,7 +364,7 @@ class ClassificationTest(unittest.TestCase):
         # numbers and a reader who had to work out which one was the real story. Pinning the
         # DECIDED set and deriving the rest means exactly one number can drift, and it is the one
         # the breakdown above is written to explain.
-        self.assertEqual(statuses["deferred"], 136 - 45 - 12 - 2 - 8)
+        self.assertEqual(statuses["deferred"], 136 - 46 - 12 - 2 - 8)
 
     def test_the_mob_rule_moves_nine_files_and_not_the_two_that_share_their_directory(self):
         # The `mob` rule is a list of NINE explicit paths, and that is a claim worth checking rather

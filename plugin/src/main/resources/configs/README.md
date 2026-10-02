@@ -37,7 +37,7 @@ them; each breaks `reload()`:
 | `simulator.player` | `simulator.yml` | `PlayerConfig.defaultItemLimit` is `@Min(1)` and defaults to 0, which violates it | real — seeded by Task 2 |
 
 The remaining 29 platform prefixes need no entries at all: the 23 `wada.*` ones, plus
-`simulator.permission`, `simulator.whitelist`, `simulator.donate.vip`, `simulator.inventory`,
+`simulator.permission`, `simulator.whitelist`, `simulator.inventory`,
 `simulator.chat` and `simulator.visual.worldDisplay` — every field on those classes is optional or
 has a default. They are not tracked here. 4 + 21 + 29 = 54 platform prefixes, plus the five game
 prefixes below.
@@ -99,7 +99,7 @@ list as a value.
 | `simulator.visual.object` | `visual.yml` | Wave 4 | placeholder |
 | `simulator.visual.text` | `visual.yml` | Wave 4 | placeholder |
 | `simulator.visual.tutorialButton` | `visual.yml` | Wave 4 | placeholder |
-| `simulator.donate` | `donate.yml` | Wave 3 | placeholder |
+| `simulator.donate` | `donate.yml` | Wave 3 (Task 34) | real — 35 of the monolith's 62 products at its own prices key by key; 16 excluded, each with a reason in the file's own header. See below. |
 | `simulator.awakening` | `awakening.yml` | not planned | placeholder |
 | `simulator.rebirth` | `rebirth.yml` | not planned | placeholder |
 | `simulator.event` | `event.yml` | Wave 3 | placeholder — one entry, and it is a placeholder. See below. |
@@ -1504,6 +1504,168 @@ the donate-gated extra), and nothing enforces the gate: `modifier-slot` is a Wav
 this repo does not define, and a gate on a capability nothing can purchase is a gate that is always
 closed.
 
+## Task 34 — donate, and it was NOT config only
+
+`simulator.donate`, 35 products at the monolith's own prices, and — unlike booster, shop and perk —
+three processors of Java, because the platform ships eleven `DonateProcessor`s and **none of them
+claimed 26 of the 37 products the monolith's own donate menu offered**.
+
+### What the platform already owns, which is most of the subsystem
+
+Forty-two files under `donate/` in the resolved `plugin-1.0.0-SNAPSHOT.jar` (sha1 `4212c715…`): the
+`DonateService`, the `DonateProcessor` SPI, `PurchaseData`/`PurchaseStatus`, `DonateConfig` /
+`DonateProductProperties` / `DonateBundle`, `SimulatorBalanceProvider`, five payload listeners, three
+commands, and eleven processors. `ConfigModule` line 105 registers the prefix, `SimulatorModule`
+builds the service and registers all eleven, and the menu, the invoice, the balance, the coupons and
+the purchase pipeline are all simulator-core's. **Nothing in the pipeline needed porting and nothing
+needed registering.** What the platform does not own is the catalogue and the three processors that
+hand a product over.
+
+### The hole was loud and free, which corrects the perk slice
+
+`DonateService.getDonateProcessor` throws `IllegalStateException("No donate processor found for %s")`
+when nothing claims a product, and in the **current** build it resolves the processor *before*
+`invoiceService.bill`. `javap -c` off the resolved jar: `proceedPurchase(player, PurchaseData)` calls
+`getDonateProcessor` at offset 3 and `invoiceService.bill` at 150, and `processPurchase` resolves it
+at 19 and merges into `purchasedDonate` at 62 — the merge is *inside* the `try`, so it never
+happens on the throwing path. So an unclaimed product threw out of
+`BuyDonateProductPayloadListener.onMessage` with **nothing charged, nothing recorded, and no response
+packet sent to the client**.
+
+The perk slice recorded this as "billed, recorded, and then thrown away". That described the
+`596a1ccc` build this project was on when it wrote that down; the pipeline was tightened since. The
+defect was real and the fix was still owed — the products were unbuyable either way — but the cost
+was a stack trace, not a charge. The comment in `BeeSwarmSimulatorModule.registerBeans()` says so.
+
+### Three processors, and the dispatch rule that makes them safe
+
+`DonateService.getDonateProcessor` is `donateProcessors.stream().filter(supports).findFirst()
+.orElseThrow(...)` over a **`Set`** — a `HashSet`, so the order is not the registration order. Two
+claimants make dispatch a coin flip, which is why `BssItemDonateProcessor.supports` excludes the
+four definition families another processor already owns, each by that processor's own filter:
+
+| Product | Category | Claimed by | Whose |
+|---|---|---|---|
+| `honey_speed`, `double_pollen`, `fast-mob-respawn-perk`, `speed-walk`, `auto-quest` | `GAME_ITEM` | `BssPerkDonateProcessor` | this repo, Task 25 |
+| `magic-bean`, `night-bell`, `micro-converter` | `GAME_ITEM` | `BssItemDonateProcessor` | **this slice** |
+| the eight `*-modifier-legendary-lootbox` | `GAME_ITEM` | `BssItemDonateProcessor` | **this slice** |
+| `certain-egg-bear`, `-love`, `-easter` | `PET` | `BssCertainEggDonateProcessor` | **this slice** |
+| `vip-p1d`, `vip-p7d`, `vip-p30d` | `SUBSCRIPTION` | `VipDonateProcessor` | the platform, keyed on `vip.yml` |
+| the twelve `*-global-booster` / `*-local-booster` | `BOOSTER` | `BoosterDonateProcessor` | the platform |
+| `honey` | `GAME_CURRENCY` | `BssHoneyDonateProcessor` | **this slice** |
+
+`BssDonateWiringTest.everyProductIsClaimedByExactlyOneProcessor()` walks all 35 products against all
+ten constructible processors and asserts exactly one claim each. The four that cannot be built on the
+test classpath — `VipDonateProcessor` (its `VipService` needs `ru.cristalix.core.tab.ITabService`),
+`BundleDonateProcessor` (`simulator.donate` declares no bundles), `LootBoxDonateProcessor` and
+`EventDonateProcessor` (both key on prefixes this repository does not author) — are covered
+structurally, each with the reason inline.
+
+### Why the processors do not test `category`, although the monolith's did
+
+Every monolith listener opened with `if (itemProperties.getCategory() != TransactionCategory.X)
+return;`, and `DonateProductProperties.category` **is** a `ru.cristalix.core.invoice.TransactionCategory`
+— the same enum the monolith used. So the rule is available… and unusable here: `bukkit-api` is a
+**provided**-scope dependency, on this project's `compileClasspath` and absent from both
+`runtimeClasspath` and the test classpath, where a standing constraint keeps it. A class naming it
+cannot be loaded by a test, and an untested rule in an unordered set is exactly the hazard this
+subsystem exists to remove. The three processors say the same thing by definition class instead, and
+`BssHoneyDonateProcessor` narrows further to the one product — which is *narrower in the right
+direction*: `stardust` was the monolith's other currency product, and a category-keyed rule would have
+credited **honey** for a stardust purchase.
+
+### `simulator.donate` cannot be bound in a test, and that shaped the whole test class
+
+`ConfigResourcesTest.UNRESOLVABLE_ON_TEST_CLASSPATH` lists `simulator.donate` for the same reason,
+so there is no `supplier(DonateConfig.class, …)` recipe. `DonateCatalogue` is the substitute: the
+same fields with `category` relaxed to a `String`, bound through the platform's own
+`ClasspathConfigProvider` and `platformConfigMapper()`. That is strictly more than a snakeyaml read —
+it proves the file is under `configs/`, parses, is a shape the config layer accepts, and has field
+names a real config bean declares.
+
+**The one thing it cannot prove is that the category strings name members of the enum.** It is
+checked by hand against `javap` on the resolved `bukkit-api` jar (twelve constants; the seven this
+catalogue uses are all the monolith's own) and constrained by
+`BssDonateWiringTest.everyCategoryIsAMonolithCategory()`, which permits exactly five and asserts all
+five are used. And the constraint itself is asserted rather than commented:
+`theProductBeanStillCannotBeLoadedHereAndThatIsWhatTheMirrorIsFor` fails if
+`DonateProductProperties.class.getDeclaredFields()` ever stops throwing, and says exactly what to do
+when it does.
+
+### A global-state bug the suite caught, worth recording
+
+`BssTestConfigs.withBalance` seeds only `honey`. A fixture that needs the honey processor also needs
+`honey-earned`, because `CollectionProgressBridge.creditResource` logs-and-returns on an absent
+resource. The first version of the seeding helper wrote `BigNumber.ZERO` — a **shared mutable
+singleton** — into it, and `GameResource.setValue` keeps the reference, so the processor's own credit
+mutated the constant in place and **21 tests across six classes** then read `10000` where they
+expected `0`. `StatNormalizerClampTest.thePlatformsZeroConstantIsStillZero` is that test suite's own
+canary for exactly this, and it is the only reason the bug was found in one run. Fixed with `new
+BigNumber(0)`; recorded here because the trap is a live global in a `public static final`.
+
+### The `cargo-module` gap is HALF closed, and the half is not this slice's
+
+`simulator.player.cargoModuleLimits` now holds `{amulet: 50, stat-modifier: 300}` — the monolith's
+`ItemService.getLimit` `donateAmount`, verbatim. And the arithmetic is the monolith's, because
+`SimulatorPlayerService.initializeInventory` does
+`limits.merge(key, cargoValue, Integer::sum)`.
+
+**But `Map.merge` only ADDS where the base already declares the type, and
+`inventoryBaseLimits` is still empty.** So a `cargo-module` holder's modifier limit rises from 50 to
+300, while their amulet limit stays at 50 — arithmetically inert, because the bonus *equals* the
+fallback. The base numbers are the monolith's own `item/item.yml`:
+`limit: {stat-modifier: 150, amulet: 10}`, which would give 60 and 450.
+`BssDonateWiringTest.theMergeAddsTheBonusToABaseLimitRatherThanReplacingIt` proves that with a
+fixture-only config, so the item wave knows the fill is worth it.
+
+It is **not** filled here, and the reason is a balance change rather than a port: the base table
+governs the limit for *every* player including non-buyers, so setting it moves 50 amulets down to 10
+for everyone. That is the monolith's balance, but it is the item family's call. The perk is
+functional the moment the table has those two numbers, and it has no product — see below.
+
+### Every exclusion, with its reason
+
+Sixteen of the monolith's 62 products are not in `donate.yml`, and each is a name a reader can check
+(`BssDonateWiringTest.everyExcludedProductIsAbsentAndThePlaceholderIsGone` asserts every absence):
+
+| Excluded | Why |
+|---|---|
+| `apiary-upgrade` | the invented Wave 2 placeholder this file replaces |
+| `modifier-slot` | a declared perk and **inert**: nothing reads it. `AttachedItemModifiers` carries seven modifier slots (index 6 was the donate-gated one) and its class comment says the gate needs the modifier menu, which is `beeswarm-mod-ui` screens this repository has no client for |
+| `amulet-storage`, `modifier-storage` | declared perks and **inert**: the bonus is `cargo-module`'s, and `initializeInventory` reads `hasPerk("cargo-module")`. Both are functional now — `cargo-module` raises the modifier limit to 300 — but neither of the monolith's two names is what this platform tests |
+| `cargo-module` | functional and **unpriced**. The monolith sold TWO storage products; this platform has ONE perk, and a price for the collapsed form is a commercial decision, not a port |
+| `booster-global-pack`, `booster-local-pack` | a `DonateBoosterPackItem` holding a *list* of booster names. `BoosterDonateProcessor` grants one definition by id and has no list form; `DonateConfig.bundles` is the platform's list-shaped product, but a bundle expands to twelve purchases, which is a design question |
+| `royal-jelly`, `ticket`, `loaded-dice`, `super-smoothie` | no `GameObject` of that name in this repository. The last two are `boostItem.yml` stat-boosters among the eleven unported craftable consumables |
+| `stardust` | the exchange currency. `configs/` carries the exchange table and `simulator.resource` declares no such resource, so a `GAME_CURRENCY` product would credit the wrong balance. The stardust wave owns the resource |
+| `amulet-restoration` | a service in the monolith — restoring an amulet — not an item |
+| `donate-battle-pass`, `gift-donate-battle-pass`, `skip-battle-pass-level` | `BattlePassService.giftBattlePass(UUID)` sends `TryGiftBattlePassPayload` over the **tower socket**, keyed by a UUID, and is not a `DonateProcessor`; there is no entry point at all for the other two |
+
+And the two files the tool classifies differently, because they answer different questions:
+`sprukkit/core/donate.yml` is **`migrated`** and `sprukkit/wada/menu/donate-menu.yml` stays
+**`deferred` with nothing carried** — the platform binds the whole menu
+(`RequestDonateProductPayload`, `BuyDonateProductPayload`, `GetDonatePurchaseStatePayload`,
+`DonateButton` are simulator-core's) and the price tiers it reads are the `price` map that migrated.
+Marking the menu `dropped` would trip the tool's own value-leak guard on exactly the product ids and
+prices the catalogue rule is supposed to carry, because the menu reaches them through Spring
+placeholders (`${sprukkit.core.donate.items.honey_speed.price.1}`).
+
+### One purchase proved end to end, and the one link that is not this repository's
+
+`aBoughtPerkAndABoughtBoosterAreBothReal()` runs the platform's `BoosterDonateProcessor`, checks the
+item lands in a real inventory as one merged stack of three — `setQuantity(count)`, which is exactly
+why `BssItemDonateProcessor` refuses `BoosterItemDefinition` — and then feeds **that purchased
+object's** stat to the platform's own `LocalStatBoosterHandler`, reaching `WHITE_POLLEN` 1.5 through
+`BoosterStatProvider`.
+
+The missing link is named rather than hidden: turning the item into a *running* booster is
+`UseBoosterItemHandler` on `sim:use-item`, a client payload, and this repository's `mod` is a
+twelve-line entrypoint that sends nothing. So a purchased booster sits in the inventory until a
+client presses "use". That is the booster slice's recorded gap, unchanged. Every other family in the
+catalogue is proved through its own path: `magic-bean` → a merged stack of ten,
+`green-modifier-legendary-lootbox` → three, `certain-egg-love` → an egg object (and three, on the
+non-`CountableItem` loop `BssEgg` needs), `honey` 10000 → the balance, the `honey-earned` counter and
+the `TOTAL_HONEY` leaderboard, `double_pollen` → `hasPerk`.
+
 ## Task 32 — enemy mobs, and the finding that there is no source of them
 
 `simulator.beeswarm.mob`, all nine of the monolith's `mob.enemy` entries from nine files, verbatim
@@ -1643,12 +1805,13 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | Status | Wave | Files |
 |---|---|---|
 | deferred | 2 | 10 |
-| deferred | 3 | 2 |
+| deferred | 3 | 1 |
 | deferred | 4 | 20 |
 | deferred | later | 37 |
 | dropped | 1 | 8 |
 | migrated | 1 | 1 |
 | migrated | 2 | 44 |
+| migrated | 3 | 1 |
 | partial | 1 | 2 |
 | partial | 2 | 1 |
 | partial | 3 | 9 |
@@ -1766,7 +1929,7 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/world.yml` | `beeswarm.world` | `simulator.world` | partial | 1 | 1 of 7 worlds; the monolith's gates need maps this platform does not paste yet |
 | `beeswarm/world/field.yml` | `field` | `simulator.beeswarm.field` | partial | 1 | 4 of 16 fields; mid/radius/height are placeholders, the monolith read them from the world registry |
 | `mongo.yml` | `spring.data.mongodb + mongodb.hardware` | `simulator.database.mongo` | dropped | 1 | platform supersedes: seeded with MONGO_* env overrides |
-| `sprukkit/core/donate.yml` | `sprukkit.core.donate` | `simulator.donate` | deferred | 3 | the monolith's prices are per-transaction-category and unbindable here |
+| `sprukkit/core/donate.yml` | `sprukkit.core.donate` | `simulator.donate` | migrated | 3 | 35 of the monolith's 62 products, at its own prices key by key: 5 perks, 3 special items, 8 legendary modifier crates, 3 certain eggs, 3 VIP periods, 12 boosters and honey (whose price KEYS are amounts of honey, because the monolith's listener did `addHoney(gamePlayer, event.getAmount())`). The other 16 are excluded with a reason each in configs/donate.yml's header - modifier-slot and the two storage perks grant nothing, the two booster packs are a list shape no processor has, six have no GameObject here, stardust has no simulator.resource, and the three battle-pass products ride the tower socket rather than a DonateProcessor. `globalDiscount: 0` is the monolith's own |
 | `sprukkit/core/permission.yml` | `sprukkit.core.permission` | `simulator.permission` | dropped | 1 | platform supersedes: PermissionConfig is the contract, and the 5 groupMembers are personal UUIDs |
 | `sprukkit/core/realm.yml` | `spring.config.activate + sprukkit.core.realm` | `core.realm` | reconciled | 1 | readableName/maxPlayers/groupName differ from the monolith's; see configs/README.md |
 | `sprukkit/core/spectate.yml` | `sprukkit.core.spectate` | `wada.*` | deferred | 4 | a wada.* platform prefix; deferred, with the content the platform binds |
@@ -1779,7 +1942,7 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `sprukkit/wada/board.yml` | `sprukkit` | `simulator.leaderboard` | deferred | 4 | roots at both sprukkit.board and sprukkit.wada |
 | `sprukkit/wada/chat.yml` | `sprukkit.wada.multi-chat` | `simulator.chat` | dropped | 1 | platform supersedes: the monolith's chat id is a per-realm UUID |
 | `sprukkit/wada/menu/battle-pass-menu.yml` | `sprukkit.wada.menu.battle-pass` | `wada.*` | deferred | 4 | a wada.* platform prefix; deferred, with the content the platform binds |
-| `sprukkit/wada/menu/donate-menu.yml` | `sprukkit.wada.menu.donate` | `simulator.donate` | deferred | 3 | the monolith's prices are per-transaction-category and unbindable here |
+| `sprukkit/wada/menu/donate-menu.yml` | `sprukkit.wada.menu.donate` | `simulator.donate` | deferred | 3 | the monolith's donate MENU: five categories, a `type: dropDown` tier picker per product, a per-item image path and an i18n key. Deferred with nothing carried, because the platform binds the whole thing - `RequestDonateProductPayload`, `BuyDonateProductPayload`, `GetDonatePurchaseStatePayload` and `DonateButton` are simulator-core's - and the price tiers it reads are the `price` map the catalogue rule migrated. No wave will port this file; it is `deferred` because that is the status the tool has for platform-bound content |
 | `sprukkit/wada/menu/tutorial-menu.yml` | `sprukkit.wada.menu.tutorial` | `wada.*` | deferred | 4 | a wada.* platform prefix; deferred, with the content the platform binds |
 | `sprukkit/wada/nametag.yml` | `sprukkit.wada.nametag` | `wada.*` | deferred | 4 | a wada.* platform prefix; deferred, with the content the platform binds |
 | `sprukkit/wada/npc/amulet-master.yml` | `sprukkit.wada.npc` | `wada.*` | deferred | 4 | a wada.* platform prefix; deferred, with the content the platform binds |

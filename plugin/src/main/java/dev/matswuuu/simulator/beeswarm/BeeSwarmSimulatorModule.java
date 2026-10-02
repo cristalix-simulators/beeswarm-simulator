@@ -11,6 +11,9 @@ import dev.matswuuu.simulator.beeswarm.bee.WorldHiveSlots;
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.ServerBeeHiveHandler;
 import dev.matswuuu.simulator.beeswarm.bee.handler.ServerBeeGatherHandler;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
+import dev.matswuuu.simulator.beeswarm.donate.BssCertainEggDonateProcessor;
+import dev.matswuuu.simulator.beeswarm.donate.BssHoneyDonateProcessor;
+import dev.matswuuu.simulator.beeswarm.donate.BssItemDonateProcessor;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveManager;
 import dev.matswuuu.simulator.beeswarm.hive.HiveZone;
@@ -612,6 +615,64 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // here for the reason this method is where the wiring lives. NOT a GameServices component:
         // DonateService is the reader, and it holds the processor in its own set.
         donateService.registerProcessor(new BssPerkDonateProcessor(gameObjectService, perkService));
+
+        // The item and certain-egg donate processors, and the second and third of the four
+        // DonateProcessors this project owns. SimulatorModule's eleven claim nothing that is a
+        // special item, a modifier crate or a certain egg: only two of them resolve by definition
+        // lookup and both claim one narrow product type each (the platform's booster and its
+        // awakening catalyst), so `magic-bean`, `red-modifier-legendary-lootbox` and
+        // `certain-egg-bear` had no claimant.
+        //
+        // The comment above deliberately does not name those two classes, and this is why:
+        // BssBoosterWiringTest.theCompositionRootRegistersNoBoosterBecauseThePlatformDoes reads
+        // THIS FILE'S RAW SOURCE - comments included - and fails on the substring of either booster
+        // class's name. Its guard is right and this prose has to live with it; see that test.
+        //
+        // That is loud and free rather than a charge with no goods, which is worth being exact
+        // about: DonateService.proceedPurchase calls getDonateProcessor BEFORE invoiceService.bill,
+        // so an unclaimed product throws out of BuyDonateProductPayloadListener.onMessage with
+        // nothing billed and nothing recorded. (The perk slice recorded this hole as "billed,
+        // recorded, then thrown away"; against the resolved 4212c715 jar that is no longer what
+        // happens, and this comment is the correction.)
+        //
+        // The two are separate REGISTRATIONS and not one processor with two branches, because
+        // getDonateProcessor is findFirst() over a HashSet: BssItemDonateProcessor excludes
+        // BssEggKind.CERTAIN explicitly so the two never both claim a certain egg and dispatch
+        // becomes dispatch order. `getDonateProcessor` and `processPurchase` bytecode, resolved jar.
+        //
+        // `beeswarmPlayerService` rather than the base class's wildcard `playerService`, for
+        // BssShopHandler's reason: addItem is the only public way into an inventory and its
+        // parameter is the service's own type parameter, so a `SimulatorPlayerService<?>` would not
+        // compile at the call site. The narrowing happens once, in getPlayerService().
+        //
+        // NOT GameServices components: DonateService is the reader, and it holds registered
+        // processors in its own Set.
+        donateService.registerProcessor(new BssItemDonateProcessor(
+                gameObjectService,
+                Objects.requireNonNull(beeswarmPlayerService,
+                        "getPlayerService() runs inside preInit(), before registerBeans()")));
+        donateService.registerProcessor(new BssCertainEggDonateProcessor(
+                gameObjectService,
+                Objects.requireNonNull(beeswarmPlayerService,
+                        "getPlayerService() runs inside preInit(), before registerBeans()")));
+
+        // The honey donate processor, and the fourth. The monolith's
+        // PlayerSucceedDonateHoneyEventListener was one line, `addHoney(gamePlayer, amount)`, and
+        // its `addHoney` did THREE things: banked the balance, fired
+        // `UserCompleteTaskEvent(MAKE_HONEY, honey)` and wrote the total-honey leaderboard. The
+        // balance is the `honey` GameResource; the other two are `collectionProgress.recordHoney`,
+        // the same local declared at the top of this method and the bridge the funnel and the hive
+        // already pay through. Crediting only the balance would be real money no quest and no
+        // leaderboard ever sees.
+        //
+        // It takes the bridge rather than building a new one because CollectionProgressBridge has no
+        // constructor a second one could be built from that would not be a second thing to keep in
+        // step - it wraps the platform's IPlayerStatisticService and AbstractModule's executor,
+        // which only preInit() and this method respectively have.
+        donateService.registerProcessor(new BssHoneyDonateProcessor(
+                Objects.requireNonNull(beeswarmPlayerService,
+                        "getPlayerService() runs inside preInit(), before registerBeans()"),
+                collectionProgress));
 
         // The one line the shop needs, and the whole of what this project owns of it.
         // SimulatorModule built ShopService, ShopMenu, the BuyShopProduct/OpenShopMenu payload

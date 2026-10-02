@@ -16,10 +16,14 @@ simulator:
           scale: 2.5
     donateButton:
       buttons:
-        # placeholder until Wave 4
+        # placeholder until Wave 4. `donateItemKey` names a real donate.yml product - it used to be
+        # `apiary-upgrade`, the invented Wave 2 placeholder this slice deleted, which would have left
+        # this button pointing at nothing. `DonateButtonManager` does not validate the key, so a
+        # stale one binds silently and buys nothing when a client presses it;
+        # BssDonateWiringTest.theDonateButtonNamesAProductThatExists is the guard.
         - location: placeholder-donate-button-0
           price: 499
-          donateItemKey: apiary-upgrade
+          donateItemKey: double_pollen
     tutorialButton:
       buttons:
         # placeholder until Wave 4

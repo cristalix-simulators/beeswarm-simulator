@@ -1370,9 +1370,44 @@ RULES: tuple[Rule, ...] = (
          "NOTHING yet - spawnArea resolves to nothing on this platform at all, which is why no "
          "mob can spawn and no ServerBeeAttackHandler is registered"),
     # ---- Wave 3 / 4: platform prefixes owned by later waves ----------------------------
-    Rule("donate", _path_is("sprukkit/core/donate.yml", "sprukkit/wada/menu/donate-menu.yml"),
+    # Task 34, the donate slice. TWO rules, because the two files answer different questions and the
+    # previous single rule was wrong in a way worth recording: it said "the monolith's prices are
+    # per-transaction-category and unbindable here", and they are not. `price` is `Map<count, price>`
+    # in BOTH files - `{1: 25, 10: 189, 100: 1669}` means ten for 189 - and `category` is a
+    # `ru.cristalix.core.invoice.TransactionCategory` in BOTH, the same enum class, so every value
+    # binds. Read off the resolved plugin jar: `DonateProductProperties.price` is
+    # `Map<Integer,Integer>` with @NotEmpty and @Min(1)/@Max(20000) on the type arguments.
+    #
+    # What is genuinely NOT portable is named rather than summarised: the price-tier UI, the
+    # per-product image paths, the i18n keys and the category grouping were all part of the monolith's
+    # own menu and are the platform's here.
+    Rule("donate-catalogue", _path_is("sprukkit/core/donate.yml"),
+         "simulator.donate", "migrated", "3",
+         "35 of the monolith's 62 products, at its own prices key by key: 5 perks, 3 special items, "
+         "8 legendary modifier crates, 3 certain eggs, 3 VIP periods, 12 boosters and honey (whose "
+         "price KEYS are amounts of honey, because the monolith's listener did "
+         "`addHoney(gamePlayer, event.getAmount())`). The other 16 are excluded with a reason each in "
+         "configs/donate.yml's header - modifier-slot and the two storage perks grant nothing, the "
+         "two booster packs are a list shape no processor has, six have no GameObject here, stardust "
+         "has no simulator.resource, and the three battle-pass products ride the tower socket rather "
+         "than a DonateProcessor. `globalDiscount: 0` is the monolith's own"),
+    # `deferred`, not `dropped`, and the difference matters. `dropped` means the platform supersedes
+    # a PREFIX and this project's content must not leak into the tree under it - the guard is
+    # test_dropped_only_names_platform_superseded_prefixes plus a value-leak check. The menu file is
+    # neither: it is presentation with no prefix of its own, and its product ids and prices are
+    # SUPPOSED to match the shipped tree, because it reaches them through Spring placeholders
+    # (`${sprukkit.core.donate.items.honey_speed.price.1}`). Marking it `dropped` would make the leak
+    # guard fire on exactly the values the migration is supposed to carry. So it keeps the tool's
+    # existing idiom for "the platform binds this and we carry none of it" - the same wording the
+    # `wada` rule below uses - with the wave set to 3 because this is the slice that decided it.
+    Rule("donate-menu", _path_is("sprukkit/wada/menu/donate-menu.yml"),
          "simulator.donate", "deferred", "3",
-         "the monolith's prices are per-transaction-category and unbindable here"),
+         "the monolith's donate MENU: five categories, a `type: dropDown` tier picker per product, a "
+         "per-item image path and an i18n key. Deferred with nothing carried, because the platform "
+         "binds the whole thing - `RequestDonateProductPayload`, `BuyDonateProductPayload`, "
+         "`GetDonatePurchaseStatePayload` and `DonateButton` are simulator-core's - and the price "
+         "tiers it reads are the `price` map the catalogue rule migrated. No wave will port this "
+         "file; it is `deferred` because that is the status the tool has for platform-bound content"),
     Rule("leaderboard", _path_is("sprukkit/wada/board.yml"), "simulator.leaderboard", "deferred", "4",
          "roots at both sprukkit.board and sprukkit.wada"),
     Rule("wada", _path_under("sprukkit/wada/menu/", "sprukkit/wada/npc/", "sprukkit/wada/nametag.yml",
