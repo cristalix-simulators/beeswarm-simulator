@@ -5,6 +5,11 @@ import dev.matswuuu.simulator.beeswarm.ability.AbilityService;
 import dev.matswuuu.simulator.beeswarm.badge.BssBadgeService;
 import dev.matswuuu.simulator.beeswarm.battlepass.BssBattlePassProgression;
 import dev.matswuuu.simulator.beeswarm.battlepass.BssBattlePassShopProgressListener;
+import dev.matswuuu.simulator.beeswarm.structure.StructureNpcPlacer;
+import dev.matswuuu.simulator.beeswarm.structure.StructureType;
+import dev.matswuuu.simulator.beeswarm.structure.StructurePlacements;
+import dev.matswuuu.simulator.beeswarm.structure.StructureService;
+import dev.matswuuu.simulator.beeswarm.structure.booster.BoosterStructureService;
 import dev.matswuuu.simulator.beeswarm.bee.BeeTypeAmounts;
 import dev.matswuuu.simulator.beeswarm.bee.ServerBeeEntityController;
 import dev.matswuuu.simulator.beeswarm.bee.WorldHiveSlots;
@@ -78,6 +83,7 @@ import dev.matswuuu.simulator.player.SimulatorPlayer;
 import dev.matswuuu.simulator.player.SimulatorPlayerFactory;
 import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
 import dev.matswuuu.simulator.player.SimulatorPlayerService;
+import dev.matswuuu.simulator.world.SimulatorWorld;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -88,6 +94,7 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.util.Collection;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Random;
 import java.util.UUID;
 
@@ -241,6 +248,34 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
     SprinklerService sprinklerService() {
         return this.sprinklerService;
     }
+
+    /**
+     * The structure registry and its cooldown rule, built in {@link #registerBeans()} and used by
+     * {@link #postInit()} to place the NPCs.
+     *
+     * <p>A field for {@link #sprinklerService}'s reason and with a different reader: the placer in
+     * {@code postInit()} is the only thing that reaches it, and it is a boot path rather than a
+     * repeating task. Not a {@link GameServices} component — the NPC's right-click callback is the
+     * reader, it is reached from inside Wada, and there is exactly one of them per structure.
+     *
+     * @see dev.matswuuu.simulator.beeswarm.structure.StructureService
+     */
+    private StructureService structureService;
+
+    /** The structure registry, for the wiring test. {@link #sprinklerService()}'s reason. */
+    StructureService structureService() {
+        return this.structureService;
+    }
+
+    /**
+     * The NPC placer, for the same reason {@link #structureService()} exists — so a wiring test can
+     * assert the composition root built one and handed it the two lookups it needs.
+     */
+    StructureNpcPlacer structureNpcPlacer() {
+        return this.structureNpcPlacer;
+    }
+
+    private StructureNpcPlacer structureNpcPlacer;
 
     public BeeSwarmSimulatorModule(Plugin plugin,
                                    ObjectMapper objectMapper,
@@ -463,6 +498,90 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 new PollenManager(fieldService, new Random(), collectionProgress),
                 new BeeTypeAmounts(configModule.getBeeTypeConfig()),
                 this::findPlayer);
+
+        // The ten structures and the one press rule that is ported, and the NPC placer that makes
+        // them reachable. See the four statements below for what each is and why none of them is a
+        // GameServices component.
+        this.structureService = new StructureService(
+                configModule.getStructureConfig().get().getStructuresById(),
+                System::currentTimeMillis);
+
+        // The booster rule, and the FIRST production caller of BssFieldEffectService in this
+        // repository. That service's own javadoc names its monolith callers and says nothing reads
+        // it here; the third of them was PlayerPressBoosterListener, and it is this line.
+        //
+        // Registered through StructureService.register rather than reached from a listener: the
+        // monolith published a cancellable UserPressStructureEvent<Structure> that six listeners
+        // typed on, and there is no application event bus on this platform - EventService is a
+        // registry of timed WORLD events, not pub/sub, and adding one would be a container, which
+        // AGENTS.md forbids. The five kinds with no rule are refused by name rather than silently
+        // doing nothing; StructureService.missingRule(type) says what each one is waiting on.
+        //
+        // NOT a GameServices component: StructureService holds the rule in its own map, which is
+        // exactly the shape the battle-pass and perk registrations below are described as.
+        this.structureService.register(StructureType.BOOSTER, new BoosterStructureService(
+                fieldService,
+                // fieldEffectService is built above from effectService, which is assigned there from
+                // statService. Nothing new is needed for it - the booster needed a PRODUCER, not
+                // another service.
+                new dev.matswuuu.simulator.beeswarm.effect.BssFieldEffectService(effectService)));
+
+        // Where the NPCs stand. Resolved here, in registerBeans(), because it reads the maps and the
+        // worlds are platform state that exists from preInit() onward.
+        //
+        // The PointLookup is the one seam into dev.matswuuu.world.BaseWorld, which cannot be mocked
+        // on this module's test classpath: BaseWorld's signature needs ru.cristalix.core:bukkit-api
+        // and a Mockito mock of it fails with NoClassDefFoundError:
+        // ru/cristalix/core/build/BuildWorldState. So the walk behind the seam - first world in id
+        // order wins, an absent point is absent rather than a throw - is StructurePlacements'
+        // and is tested there; these four lines are the part that cannot be. Same split, same
+        // reason, as WorldHiveSlots and HiveZone.
+        //
+        // Deliberately NOT the platform's SimulatorWorldService.requireLocation(String): that is the
+        // direct descendant of the monolith's GameWorldService.getUniquePointLocation and it THROWS
+        // IllegalStateException when no world declares the name. This line runs inside
+        // registerBeans(), before postInit() has started the bee tick, so a map missing one of ten
+        // NPC points would take the plugin down over a map annotation. StructurePlacements.resolve
+        // warns once and leaves that NPC unplaced instead.
+        StructurePlacements placements = StructurePlacements.resolve(
+                this.structureService.getStructures(),
+                StructurePlacements.sorted(worldService.getWorlds()),
+                (worldId, point) -> {
+                    // getWorld(String) is Optional, deliberately: this is the platform's own answer
+                    // for "is there such a world", and an empty one is not a throw.
+                    Optional<SimulatorWorld> world = worldService.getWorld(worldId);
+                    if (world.isEmpty()) {
+                        return null;
+                    }
+                    Optional<dev.matswuuu.world.WorldPoint> found = world.get().getMap().getPoint(point);
+                    if (found.isEmpty()) {
+                        return null;
+                    }
+                    // getLocation(), not getAdjustedLocation(): the platform's requireLocation
+                    // applies the point's tag as up to five whitespace-separated offsets and throws
+                    // MalformedTagException on a non-numeric one. A map annotation must not be able to
+                    // take boot down, and WorldHiveSlots reads getLocation() for this same reason
+                    // and says so.
+                    // The three coordinate reads live in StructurePlacements.ofLocation so they can
+                    // be asserted; WorldPoint cannot be mocked here but a Bukkit Location can.
+                    return StructurePlacements.ofLocation(worldId, found.get().getLocation());
+                });
+
+        // The placer, and the fourth and fifth of this file's function-reference seams after
+        // this::findPosition, this::findPlayer and this::findPlayer(UUID). findWorld is the new
+        // shape of the same problem: SimulatorWorldService has no Bukkit-world accessor, so the
+        // composition root is the only place that knows how a world id becomes a World.
+        //
+        // It is built here and USED in postInit(), not called here, because placeAll() does Bukkit
+        // entity work and Wada's own module is registered before this one - which is enough for
+        // registerBeans(), and postInit() is the hook this file already schedules its tasks from.
+        this.structureNpcPlacer = new StructureNpcPlacer(
+                this.structureService,
+                placements,
+                this::findPlayer,
+                worldId -> worldService.getWorld(worldId).map(SimulatorWorld::getMap)
+                        .map(dev.matswuuu.world.BaseWorld::getWorld)
+                        .orElse(null));
 
         GameObject.REGISTRY.registerSubtype(BssTool.TYPE, BssTool.class);
         GameObjectDocument.REGISTRY.registerSubtype(BssTool.TYPE, BssItemDocument.class);
@@ -1050,6 +1169,21 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 SprinklerService.TASK_NAME,
                 SprinklerService.PERIOD_TICKS,
                 SprinklerService.PERIOD_TICKS);
+
+        // The ten structure NPCs, and the sixth thing this file does in postInit(). Not a
+        // SafeScheduler task: it is a one-shot boot step, not a sweep, so there is nothing for the
+        // guard to protect and nothing to reschedule if it dies.
+        //
+        // HERE and not in registerBeans() for the same ordering reason as the two sweeps above -
+        // gameServices and the controller's world hooks are assigned in registerBeans() - plus one
+        // of its own: placeAll() reaches Wada's NPC manager, and Wada's module is registered before
+        // this one in BeeSwarmSimulatorPlugin.init(), so it is available either way. What postInit()
+        // buys is that a structure point which resolves to nothing has already been warned about by
+        // StructurePlacements.resolve before any entity is spawned.
+        //
+        // Main thread, and it is: this is a Bukkit entity operation on the enable path.
+        Objects.requireNonNull(structureNpcPlacer,
+                "registerBeans() must run before postInit()").placeAll();
     }
 
     /**

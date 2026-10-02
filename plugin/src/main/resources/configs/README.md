@@ -81,6 +81,7 @@ list as a value.
 | `simulator.beeswarm.item.shopItem.armor` | `armor.yml` | Wave 2 (Task 18) | real — all 34 of the monolith's armour pieces, values verbatim; re-keyed five ways, and it resolves the four-file prefix collision the tool slice left open. See below. |
 | `simulator.beeswarm.item.shopItem.tool` | `item.yml` | Wave 2 (Task 17) | real — all 20 of the monolith's tools, values verbatim; re-keyed in four ways. See below. |
 | `simulator.beeswarm.item.shopItem.sprinkler` | `sprinkler.yml` | Wave 3 (Task 36) | real — all 5 of the monolith's sprinklers and all 15 of its numbers, verbatim; re-keyed three ways and **not one stat retyped**, which is the finding. It is also the first `shopItem` prefix whose subsystem has a reader that runs every second. See below. |
+| `simulator.beeswarm.structure` | `structure.yml` | Wave 3 (Task 37) | real — all 10 of the monolith's structures across 6 files that all declared the bare key `structure`, re-keyed four ways; `location:` becomes `point:` because it was always a map point *name*, and `name:` and `answer:` are dropped. **One of the six kinds has a ported press rule and five refuse by name.** It is deliberately **absent** from `ConfigResourcesTest.STAT_REFERENCING_PREFIXES` below, because no entry carries a stat: the booster's one buff is built in Java, and the guard fails a listed prefix that yields nothing. See below. |
 | `simulator.stat` | `stat.yml` + `stat-monolith.yml` | Wave 1 (Task 6, Task 13) | real — all 48 of the monolith's `StatName`s, plus the 8 this platform composes. `stat.yml` is hand-written; `stat-monolith.yml` is generated. See below. |
 | `simulator.world` | `world.yml` | Wave 1 | real — the starting apiary; later worlds are Wave 1's job |
 | `simulator.resource` | `resource.yml` | Wave 2 (Task 22) | real — the game's currency, and **two** entries rather than one: the `honey` balance and the `honey-earned` counter. See below. |
@@ -1178,6 +1179,105 @@ Python mirror of the list was bumped from 47 to 50 alongside.
   `migrate-configs`' `bounding-boxes` rule, `deferred`, wave 4 — it is not this prefix and saying so
   is why it is not in the migrated row above.
 
+## `simulator.beeswarm.structure` — 10 structures, a six-file collision, and one world identity that does not exist
+
+Every structure the monolith declared: `ant-accessor`, `blender`, `booster-red` / `-blue` /
+`-white`, `ant-pass-dispenser`, `instant-converter-1..3` and `sprout-summoner`. **Ten entries across
+six files that all declared the bare key `structure`**, which is the same live key collision as the
+armour's four and the amulet's five: the monolith's own `StructureConfiguration` walked one
+`structure` array and built `Map<String, Structure>` keyed by id, so of the last file merged only
+its three converters survived. One target, all ten, in the monolith's file order.
+
+### `location:` was never a location
+
+Every entry wrote `location: "booster-red"` — a bare **map point name** — and a Jackson
+`LocationDeserializer` turned it into a Bukkit `Location` through
+`GameWorldService.getUniquePointLocation(name)`. Renaming it `point:` keeps the config Bukkit-free and
+records the fact that the monolith had hidden.
+
+The ids and the points are **not** the same strings: `ant-pass-dispenser` stands on
+`ant-pass-disp`, and the three converters are `instant-converter-1..3` on `converter-1..3`. Both sets
+are carried verbatim — the points live in the map files and the ids in the resource-pack texture
+names (`resources/textures/npc/structure/<id>-npc.png`, ten of them, one per structure) — and neither
+is this repository's to rename. A test asserting `id == point` would be asserting the bug.
+
+**This is why the family needs no world identity at all.** `Structure.getLocation()` had exactly one
+reader in the whole monolith, the NPC's placement, and nothing ever compared a structure's world to
+anything. Slice 35 recorded that `BssToken.worldId` is `SimulatorWorld::getId` while
+`FieldPosition.world` is `World.getName()`; the structure family takes a side on neither, because it
+has no comparison to be wrong in. `StructurePlacements` carries the declaring world's id **for
+diagnostics only** and `StructureNpcPlacer` hands the coordinates to Wada as a `Location`, after
+which the world is a reference and not a value.
+
+### `name:` and `answer:` are gone
+
+`name:` was **already dead** in the monolith: all ten entries declared it, not one of the six
+constructors took one, the family key was hardcoded in each `super(...)` call, and the monolith's
+object mapper swallowed the unknown property. It is `StructureType.getName()` now, so a config entry
+cannot disagree with its own kind.
+
+`answer:` was a **localization key**, not text — `beeswarm.structure.answer.start` / `.use` /
+`.open` / `.use-for`, all Russian, all displayed only inside a Wada `Dialog`. This project has no i18n
+layer and builds no client, so there is no reader. `StructureType`'s javadoc has all four keys.
+
+### The dispenser is the one kind with no default cooldown
+
+Five kinds had a Java literal (`TimeUnit.MINUTES.toMillis(1)` and friends). The dispenser's only
+cooldown came from its own `cooldown: "pt2h"`, so `StructureType.DISPENSER.defaultCooldownSeconds()`
+is `null` and an entry that leaves `cooldownSeconds` out is a **named startup failure** rather than a
+silent zero. `cooldownSeconds` is stated on every entry anyway so the file reads on its own.
+
+### One kind has a press rule and five refuse by name
+
+`StructureService` is the cooldown plus a dispatch. There is no application event bus on this
+platform, so the monolith's cancellable `UserPressStructureEvent<Structure>` and its six typed
+listeners become a `StructureRule` per kind held in a map.
+
+| Kind | Rule | The missing link |
+|---|---|---|
+| `BOOSTER` | **ported** | — |
+| `ANT_ACCESSOR` | `RULE_NOT_PORTED` | `challenge/ant/`: the enemy ants, the rounds, the lawnmower, the per-player score. Also an `ANT_PASS` item that does not exist here. |
+| `DISPENSER` | `RULE_NOT_PORTED` | `RewardService`. Its one reward is `ant-pass: 1`. |
+| `INSTANT_CONVERTER` | `RULE_NOT_PORTED` | A shared home for the instant conversion. It exists and is correct — `BssSpecialItemHandler.instantConvert`, for the micro-converter item — but it is private and `hive/` is frozen, and a second copy of a money-paying path is the one thing this slice refused to write. |
+| `BLENDER` | `RULE_NOT_PORTED` | Nothing server-side. Its whole press path was five client payloads on `bss:blender-*`. |
+| `SPROUT_SUMMONER` | `RULE_NOT_PORTED` | `SproutService`, which does not exist here at all. `FieldService.getRandomField(ANY, bees)` is now available and is the half that could be done. |
+
+`RULE_NOT_PORTED` is a **value**, not a `null` return, so a caller can log it and a test can assert
+it. `StructureService.missingRule(type)` says which link each kind is waiting on and
+`StructureServiceTest` asserts those strings.
+
+### The one retyped buff, and it is not in this file
+
+The booster's buff was the monolith's `new PercentageStat(StatName.POLLEN, 1)` against a
+`simulator.stat` that declares `POLLEN` **flat**. That is the usual mismatch, and it is built in
+**Java** — `BoosterStructure.toFieldEffect()` — so there is nothing here for a
+`STAT_TYPE_OVERRIDES` row to fix and `required_stat_names()` is still 50.
+
+The value is **not** adjusted, and that is the trap. `configs/booster.yml`'s twelve rows carry
+`monolith value - 1.0`, because there the monolith multiplied (`Stat.addMultiplier`) and this
+platform's `getStatValue` only ever adds. Here the `+1` is explicit at the **read** site in both
+worlds — `BssEffectMap.fieldBoost` sums `stat.getValue()` raw and `PollenManager` multiplies by
+`1 + fieldBoost` — so the buff stays the monolith's `1.0` and the booster still pays double pollen.
+Subtracting 1.0 here would halve it from 2× to 1×.
+
+A literal port would not have been *dropped* (a field effect's `buffs` map is empty by construction,
+so `canMerge` never runs), which is why this is the quiet version of the trap: it would have
+round-tripped out of Mongo as a `PercentStat` and displayed `+100%` for fifteen minutes on a stat
+the catalogue calls an amount.
+
+### The NPC skin host is the monolith's
+
+`StructureNpcPlacer.SKIN_URL_FORMAT` reproduces `Utils.getPngStorageUrl` byte for byte, so the ten
+skins are fetched from `storage.c7x.dev/matswuuu/beeswarm/v2.0.2/textures/npc/structure/<id>-npc.png`
+— **the monolith's resource-pack host. This project owns none of those textures.** It is the only
+reason the URL is carried rather than dropped: a nameless, skinless NPC is not the NPC anyone
+recognises.
+
+The nameplate is not carried, and it is a finding rather than a choice: the monolith formatted it with
+`I18NPattern.STRUCTURE_NPC_NAME_PATTERN` = `"beeswarm.npc.%s-npc.localized-name"`, and **no entry in
+either of its two structure localization files matches that key** — they hold
+`beeswarm.structure.<name>.npc-name`. The nameplate was already blank upstream.
+
 ## `simulator.perk` — 9 entries for 7 perks, because the platform needs two names of its own
 
 Every perk the monolith sold, and the whole of the perk data model. A platform `PerkDefinition` is a
@@ -1924,11 +2024,11 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | deferred | 2 | 10 |
 | deferred | 3 | 1 |
 | deferred | 4 | 20 |
-| deferred | later | 36 |
+| deferred | later | 30 |
 | dropped | 1 | 8 |
 | migrated | 1 | 1 |
 | migrated | 2 | 44 |
-| migrated | 3 | 2 |
+| migrated | 3 | 8 |
 | partial | 1 | 2 |
 | partial | 2 | 1 |
 | partial | 3 | 9 |
@@ -2036,12 +2136,12 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/sprout/sprout-structure.yml` | `game.world` | `simulator.beeswarm.world.boxes` | deferred | 4 | 17 bounding-box ids, and the boxes themselves came from the Wada registry -- this is the evidence that field geometry was never in config |
 | `beeswarm/sprout/sprout.yml` | `sprout` | `simulator.beeswarm.sprout` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/stats.yml` | `beeswarm.stat` | `simulator.stat` | migrated | 1 | the monolith's 48 StatNames, folded into the platform's stat catalogue |
-| `beeswarm/structure/antAccessor.yml` | `structure` | `simulator.beeswarm.structure` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/structure/blender.yml` | `structure` | `simulator.beeswarm.structure` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/structure/booster.yml` | `structure` | `simulator.beeswarm.structure` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/structure/dispenser.yml` | `structure` | `simulator.beeswarm.structure` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/structure/instantConverter.yml` | `structure` | `simulator.beeswarm.structure` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/structure/sprout-summoner.yml` | `structure` | `simulator.beeswarm.structure` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
+| `beeswarm/structure/antAccessor.yml` | `structure` | `simulator.beeswarm.structure` | migrated | 3 | all ten structures across 6 files that ALL declared the bare key `structure` - a monolith key collision, since only the last file merged survived StructureConfiguration's own walk; class: becomes an enum type:, name: and answer: are dropped (the first was already dead and the second has no reader without a dialog), location: becomes point: because it was always a map point name, and the dispenser's items and the blender's recipes are dropped with their unported subsystems. The dispenser is the one kind with no default cooldown, because the monolith read its only one from its own entry. One of the six kinds has a ported press rule and five answer RULE_NOT_PORTED with the missing link named. The one retyped buff - the booster's POLLEN, a FlatStat built in Java and NOT adjusted by booster.yml's minus 1.0 - is not in this file at all, so no STAT_TYPE_OVERRIDES row was added and required_stat_names is still 50. structure.yml is the deferred bounding-boxes rule, not this one |
+| `beeswarm/structure/blender.yml` | `structure` | `simulator.beeswarm.structure` | migrated | 3 | all ten structures across 6 files that ALL declared the bare key `structure` - a monolith key collision, since only the last file merged survived StructureConfiguration's own walk; class: becomes an enum type:, name: and answer: are dropped (the first was already dead and the second has no reader without a dialog), location: becomes point: because it was always a map point name, and the dispenser's items and the blender's recipes are dropped with their unported subsystems. The dispenser is the one kind with no default cooldown, because the monolith read its only one from its own entry. One of the six kinds has a ported press rule and five answer RULE_NOT_PORTED with the missing link named. The one retyped buff - the booster's POLLEN, a FlatStat built in Java and NOT adjusted by booster.yml's minus 1.0 - is not in this file at all, so no STAT_TYPE_OVERRIDES row was added and required_stat_names is still 50. structure.yml is the deferred bounding-boxes rule, not this one |
+| `beeswarm/structure/booster.yml` | `structure` | `simulator.beeswarm.structure` | migrated | 3 | all ten structures across 6 files that ALL declared the bare key `structure` - a monolith key collision, since only the last file merged survived StructureConfiguration's own walk; class: becomes an enum type:, name: and answer: are dropped (the first was already dead and the second has no reader without a dialog), location: becomes point: because it was always a map point name, and the dispenser's items and the blender's recipes are dropped with their unported subsystems. The dispenser is the one kind with no default cooldown, because the monolith read its only one from its own entry. One of the six kinds has a ported press rule and five answer RULE_NOT_PORTED with the missing link named. The one retyped buff - the booster's POLLEN, a FlatStat built in Java and NOT adjusted by booster.yml's minus 1.0 - is not in this file at all, so no STAT_TYPE_OVERRIDES row was added and required_stat_names is still 50. structure.yml is the deferred bounding-boxes rule, not this one |
+| `beeswarm/structure/dispenser.yml` | `structure` | `simulator.beeswarm.structure` | migrated | 3 | all ten structures across 6 files that ALL declared the bare key `structure` - a monolith key collision, since only the last file merged survived StructureConfiguration's own walk; class: becomes an enum type:, name: and answer: are dropped (the first was already dead and the second has no reader without a dialog), location: becomes point: because it was always a map point name, and the dispenser's items and the blender's recipes are dropped with their unported subsystems. The dispenser is the one kind with no default cooldown, because the monolith read its only one from its own entry. One of the six kinds has a ported press rule and five answer RULE_NOT_PORTED with the missing link named. The one retyped buff - the booster's POLLEN, a FlatStat built in Java and NOT adjusted by booster.yml's minus 1.0 - is not in this file at all, so no STAT_TYPE_OVERRIDES row was added and required_stat_names is still 50. structure.yml is the deferred bounding-boxes rule, not this one |
+| `beeswarm/structure/instantConverter.yml` | `structure` | `simulator.beeswarm.structure` | migrated | 3 | all ten structures across 6 files that ALL declared the bare key `structure` - a monolith key collision, since only the last file merged survived StructureConfiguration's own walk; class: becomes an enum type:, name: and answer: are dropped (the first was already dead and the second has no reader without a dialog), location: becomes point: because it was always a map point name, and the dispenser's items and the blender's recipes are dropped with their unported subsystems. The dispenser is the one kind with no default cooldown, because the monolith read its only one from its own entry. One of the six kinds has a ported press rule and five answer RULE_NOT_PORTED with the missing link named. The one retyped buff - the booster's POLLEN, a FlatStat built in Java and NOT adjusted by booster.yml's minus 1.0 - is not in this file at all, so no STAT_TYPE_OVERRIDES row was added and required_stat_names is still 50. structure.yml is the deferred bounding-boxes rule, not this one |
+| `beeswarm/structure/sprout-summoner.yml` | `structure` | `simulator.beeswarm.structure` | migrated | 3 | all ten structures across 6 files that ALL declared the bare key `structure` - a monolith key collision, since only the last file merged survived StructureConfiguration's own walk; class: becomes an enum type:, name: and answer: are dropped (the first was already dead and the second has no reader without a dialog), location: becomes point: because it was always a map point name, and the dispenser's items and the blender's recipes are dropped with their unported subsystems. The dispenser is the one kind with no default cooldown, because the monolith read its only one from its own entry. One of the six kinds has a ported press rule and five answer RULE_NOT_PORTED with the missing link named. The one retyped buff - the booster's POLLEN, a FlatStat built in Java and NOT adjusted by booster.yml's minus 1.0 - is not in this file at all, so no STAT_TYPE_OVERRIDES row was added and required_stat_names is still 50. structure.yml is the deferred bounding-boxes rule, not this one |
 | `beeswarm/structure/structure.yml` | `game.world` | `simulator.beeswarm.world.boxes` | deferred | 4 | 17 bounding-box ids, and the boxes themselves came from the Wada registry -- this is the evidence that field geometry was never in config |
 | `beeswarm/world.yml` | `beeswarm.world` | `simulator.world` | partial | 1 | 1 of 7 worlds; the monolith's gates need maps this platform does not paste yet |
 | `beeswarm/world/field.yml` | `field` | `simulator.beeswarm.field` | partial | 1 | 4 of 16 fields; mid/radius/height are placeholders, the monolith read them from the world registry |

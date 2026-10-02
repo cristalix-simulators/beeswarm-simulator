@@ -1,0 +1,115 @@
+# The ten structures, from the monolith's seven structure files at e08774ee: antAccessor.yml (1),
+# blender.yml (1), booster.yml (3), dispenser.yml (1), instantConverter.yml (3) and
+# sprout-summoner.yml (1). Ten entries, every one carried, in the order the monolith's files listed
+# them. The monolith's seventh file, structure.yml, declared only `game.world.uniqueBoundingBoxes`
+# and is the deferred bounding-boxes rule rather than a structure entry - see
+# tools/migrate-configs/README.md.
+#
+# FOUR KEYS ARE GONE, and three of them were dead in the monolith too:
+#
+#   class: -> type:
+#     The monolith's StructureConfiguration did Class.forName(the `class:` string) and cast the
+#     result. `type:` is an enum member, so a typo is a binding failure naming the six valid values
+#     instead of a ClassNotFoundException at boot. StructureType has the argument for why the six
+#     subclasses existed at all: only to be reflectively instantiated.
+#
+#   name: -> gone entirely
+#     All nine entries declared it and NONE of the six monolith constructors took one - the family
+#     name was hardcoded in each super(...) call. It is StructureType.getName() now, which means a
+#     config entry cannot disagree with its own kind. The values were `ant-accessor`, `blender`,
+#     `booster` (x3), `dispenser`, `instant-converter` (x3) and `sprout-summoner`.
+#
+#   answer: -> gone, with the dialog that displayed it
+#     The monolith's answers were Russian localization KEYS (beeswarm.structure.answer.start / .use
+#     / .open / .use-for), rendered only inside a Wada Dialog. This project has no i18n layer and
+#     builds no client, so there is no reader. StructureType's javadoc lists all four keys.
+#
+#   items: (dispenser) and the blender's recipe list -> gone
+#     Each had exactly one reader: RewardService.reward(...) and BlenderService.craft. Neither
+#     subsystem is ported. The entries keep their id, point and cooldown; the payload data comes back
+#     with the slice that can use it.
+#
+# `location:` -> `point:`, because it was always a map point NAME and not a location. Every monolith
+# entry wrote `location: "booster-red"` and LocationDeserializer resolved it through
+# GameWorldService.getUniquePointLocation. The ids and the points are NOT the same strings -
+# `ant-pass-dispenser` stands on `ant-pass-disp`, and the three converters are
+# `instant-converter-1..3` on `converter-1..3` - and neither set is ours to rename: the points live
+# in the map files and the ids in the resource-pack texture names.
+#
+# `cooldownSeconds:` is stated on every entry even though five kinds have a default, so the file is
+# readable on its own. The dispenser is the one kind whose only cooldown the monolith ever had came
+# from its own config (`cooldown: "pt2h"`), so StructureType.DISPENSER has NO default and leaving it
+# out is a named startup failure.
+#
+# WHAT THESE NPCs DO WHEN PRESSED. One of six kinds has a server-side rule here, and the other five
+# answer StructureService.Outcome.RULE_NOT_PORTED - a value, logged and asserted, rather than a null
+# return that would read as success. StructureService.missingRule(type) names each kind's missing
+# link; configs/README.md and the slice report carry the long form.
+#
+#   booster        PORTED. getRandomField(colour, bees) -> BssFieldEffectService.execute, one field,
+#                  one 15-minute container of POLLEN +1, replacing any running boost of that colour.
+#                  Read BoosterStructure's javadoc for why its buff is a FlatStat and why the value
+#                  is NOT the booster.yml `minus 1.0`.
+#   ant-accessor   blocked on challenge/ant/ - the enemy ants, the rounds, the lawnmower, the
+#                  per-player score - and on an ANT_PASS item that does not exist here.
+#   dispenser      blocked on RewardService. Its one reward is `ant-pass: 1`.
+#   instant-       blocked on a shared home for the instant conversion. It exists, correctly
+#     converter      transcribed, as BssSpecialItemHandler.instantConvert for the micro-converter
+#                  item - but it is private and hive/ is frozen, and a second copy of a money-paying
+#                  path is the one thing this slice refused to write.
+#   blender        has no server-side rule at all. Its press path was two client payloads on
+#                  bss:blender-open-choice-screen and bss:blender-open-crafting-menu, reached from
+#                  three more. BssChannel is frozen and this project builds no UI.
+#   sprout-        blocked on SproutService, which does not exist on this platform at all. The
+#     summoner       getRandomField(ANY, bees) half is now available and is what that slice needs.
+#
+# The NPCs themselves are real and are placed at boot by StructureNpcPlacer, one Wada FlexibleNPC
+# per entry, on the block its point names. The eleven skins come from the monolith's own CDN (see
+# StructureNpcPlacer.SKIN_URL_FORMAT) and are not owned by this project.
+simulator:
+  beeswarm:
+    structure:
+      structures:
+        - type: ANT_ACCESSOR
+          id: ant-accessor
+          point: ant-accessor
+          cooldownSeconds: 60
+        - type: BLENDER
+          id: blender
+          point: blender
+          cooldownSeconds: 3
+        - type: BOOSTER
+          id: booster-red
+          point: booster-red
+          cooldownSeconds: 3600
+          color: RED
+        - type: BOOSTER
+          id: booster-blue
+          point: booster-blue
+          cooldownSeconds: 3600
+          color: BLUE
+        - type: BOOSTER
+          id: booster-white
+          point: booster-white
+          cooldownSeconds: 3600
+          color: WHITE
+        - type: DISPENSER
+          id: ant-pass-dispenser
+          point: ant-pass-disp
+          cooldownSeconds: 7200
+        - type: INSTANT_CONVERTER
+          id: instant-converter-1
+          point: converter-1
+          cooldownSeconds: 900
+        - type: INSTANT_CONVERTER
+          id: instant-converter-2
+          point: converter-2
+          cooldownSeconds: 900
+        - type: INSTANT_CONVERTER
+          id: instant-converter-3
+          point: converter-3
+          cooldownSeconds: 900
+        - type: SPROUT_SUMMONER
+          id: sprout-summoner
+          point: sprout-summoner
+          cooldownSeconds: 14400

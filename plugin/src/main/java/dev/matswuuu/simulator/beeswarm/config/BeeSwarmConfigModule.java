@@ -30,6 +30,7 @@ import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeFeedConfig;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig;
 import dev.matswuuu.simulator.beeswarm.entity.mob.enemy.EnemyMobConfiguration;
 import dev.matswuuu.simulator.beeswarm.field.FieldConfig;
+import dev.matswuuu.simulator.beeswarm.structure.config.StructureConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssItemConfig;
@@ -360,6 +361,20 @@ public class BeeSwarmConfigModule extends ConfigModule {
      */
     private ConfigSupplier<EnemyMobConfiguration> enemyMobConfig;
 
+    /**
+     * The ten structures, on {@code simulator.beeswarm.structure}.
+     *
+     * <p>The monolith's <b>seven</b> structure files all declared the bare key {@code structure}, so
+     * one list on one prefix is the only shape that can hold them. See {@code configs/README.md} for
+     * why the file a value lives in is a convention rather than a binding rule, and
+     * {@code configs/structure.yml} for the four keys that are gone and why three of them were dead
+     * in the monolith too.
+     *
+     * <p>{@code @NotEmpty}, so a structure catalogue that parses but declares nothing is a startup
+     * failure rather than a server with no NPCs and no diagnostic.
+     */
+    private ConfigSupplier<StructureConfig> structureConfig;
+
     public BeeSwarmConfigModule(ObjectMapper objectMapper) {
         super(objectMapper);
     }
@@ -412,6 +427,13 @@ public class BeeSwarmConfigModule extends ConfigModule {
         // subject, not a reason to leave the catalogue out of the tree.
         this.enemyMobConfig = service.registerConfig(EnemyMobConfiguration.class,
                 "simulator.beeswarm.mob");
+
+        // The ten structures, on the one prefix that replaces the monolith's seven files. The
+        // eleventh Wave 3 prefix, and the first whose entries are a discriminated union rather than
+        // a GameObject catalogue: nothing here is a purchasable or grantable thing, so there is no
+        // GameObjectConfig and no registry - the structures are read by name off StructureService.
+        this.structureConfig = service.registerConfig(StructureConfig.class,
+                "simulator.beeswarm.structure");
 
         // The eighteen bee-ability prefixes. One bean per kind, because the eighteen kinds have
         // eighteen different shapes and ConfigurationService.registerConfig binds one class at one

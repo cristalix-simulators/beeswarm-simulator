@@ -177,6 +177,28 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
      */
     private final BssEffectMap effects = new BssEffectMap();
 
+    /**
+     * When each structure may next be pressed, as an absolute epoch millisecond deadline, keyed by
+     * structure id. The monolith's {@code User.cooldownMap}, verbatim in shape and in key.
+     *
+     * <p>On the player and beside {@link #effects} for {@link #effects}' reason: it is per-player
+     * state the document has to refill, so there is one owner.
+     *
+     * <p><b>It is persisted, and that is the load-bearing part.</b> The monolith's
+     * {@code cooldownMap} was a field on the Mongo {@code @Document User}, so a one-hour booster
+     * cooldown survived a reconnect. An in-session map would not: the cheapest exploit in this game
+     * would be to press {@code booster-red}, log out, log in, press it again. So it rides
+     * {@link dev.matswuuu.simulator.beeswarm.player.persistence.BeeSwarmPlayerDocument} beside the
+     * pollen, and the wall-clock deadline is stored rather than a remaining duration so a save taken
+     * four hours ago comes back as a cooldown that has already lapsed.
+     *
+     * <p>Absolute deadlines also mean the map never needs pruning: an entry whose deadline has
+     * passed reads as {@code next - now <= 0} and is not a cooldown. See
+     * {@link dev.matswuuu.simulator.beeswarm.structure.StructureService} for the one-second grace
+     * the monolith's check had and what it was for.
+     */
+    private final Map<String, Long> structureCooldowns = new LinkedHashMap<>();
+
     public BeeSwarmPlayer(UUID id) {
         super(id);
         // The base class has already registered its aura and active-pet providers, and assigned

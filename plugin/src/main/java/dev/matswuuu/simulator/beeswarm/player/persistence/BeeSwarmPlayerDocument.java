@@ -140,6 +140,23 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
      */
     private List<BssEffectContainerDocument> effects = new ArrayList<>();
 
+    /**
+     * When each structure may next be pressed, keyed by structure id — the monolith's
+     * {@code User.cooldownMap}, and the fourth thing this document carries that the monolith stored
+     * on the same Mongo {@code User}.
+     *
+     * <p>A plain addition rather than a migration, so a document written before the structure slice
+     * has no such key and {@link #read()} installs nothing: the player may press any structure
+     * immediately, which is the good failure. The wall-clock deadline is stored rather than a
+     * remaining duration, so a save taken before a deadline comes back as a cooldown that has
+     * already lapsed instead of a fresh one — the same reasoning {@link #effects} records.
+     *
+     * <p>Not persisted per-structure-type, so a structure id that no longer exists keeps its row.
+     * That is deliberate: pruning on read would need the structure catalogue this document has no
+     * business knowing about, and a stale key is one unreachable entry.
+     */
+    private Map<String, Long> structureCooldowns = new LinkedHashMap<>();
+
     @Override
     protected BeeSwarmPlayer createPlayer(UUID playerId) {
         return new BeeSwarmPlayer(playerId);
@@ -184,6 +201,12 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
         // so a save can never alias the live container's Stat instances - the same reason the bees,
         // the equipment map and the badges are all copied here.
         this.effects = BssEffectContainerDocument.fromAll(simulatorPlayer.getEffects().persisted());
+        // Copied rather than handed over: the player's map is live and the document's is not, so an
+        // alias would let a save observe a press that happened after it was taken. The values are
+        // immutable Longs, so a shallow copy of the entries is a deep copy. No null guard, because
+        // the player's field is final and initialised - the guards in #read are for the other
+        // direction, where Jackson can hand this document a null.
+        this.structureCooldowns = new LinkedHashMap<>(simulatorPlayer.getStructureCooldowns());
     }
 
     /**
@@ -246,6 +269,17 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
         // long version). The cache invalidation inside restore() is belt and braces on a fresh
         // player, but it is the documented protocol and this is the documented caller.
         BssEffectService.restore(player, System.currentTimeMillis());
+        // THEN the cooldown map, and after restore() so the two do not have to know about each
+        // other: an effect that has just been pruned has nothing to do with a structure deadline.
+        // Refilled in place for `effects`' reason - the player's map is final and is the live one.
+        player.getStructureCooldowns().clear();
+        if (this.structureCooldowns != null) {
+            this.structureCooldowns.forEach((id, deadline) -> {
+                if (id != null && deadline != null) {
+                    player.getStructureCooldowns().put(id, deadline);
+                }
+            });
+        }
         return player;
     }
 

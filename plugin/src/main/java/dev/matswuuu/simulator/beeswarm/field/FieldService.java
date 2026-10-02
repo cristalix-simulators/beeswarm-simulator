@@ -5,11 +5,15 @@ import dev.matswuuu.simulator.beeswarm.stat.PollenColor;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Random;
 
 /**
  * Owns the fields and every flower block in them, and answers "which flower is at this position".
@@ -21,6 +25,14 @@ import java.util.Map;
  * root and handed to whoever needs it. Making expansion an explicit second step would leave an
  * object that answers "no flower here" for every position until someone remembered to call it, and
  * nothing in the compiler would say so. A constructed service is a populated one.
+ *
+ * <p>The random pick for a colour arrives with the structure booster, and it needed a door this
+ * class did not have. The monolith drew through a {@code RandomUtil} static holding a private
+ * {@code Random}, so which field came back could not be asserted — only that one of the candidates
+ * did. The {@link Random} here is constructor-injected, which is the convention
+ * {@link dev.matswuuu.simulator.beeswarm.user.PollenManager} and
+ * {@link dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItemHandler} already follow, so a
+ * seeded pick is a test rather than a hope.
  *
  * <h2>Placement</h2>
  *
@@ -52,6 +64,7 @@ public class FieldService {
 
     private final Map<String, Field> fields = new LinkedHashMap<>();
     private final Map<FieldPosition, FlowerBlock> flowerBlocks = new HashMap<>();
+    private final Random random;
 
     public FieldService(ConfigSupplier<FieldConfig> fieldConfig) {
         this(fieldConfig.get().getFieldsByName().values().stream()
@@ -65,6 +78,17 @@ public class FieldService {
      * disagree about what a repeated field name does.
      */
     public FieldService(Collection<Field> fields) {
+        this(fields, new Random());
+    }
+
+    /**
+     * The seeded form of the same thing, and the reason {@link #getRandomField} is assertable.
+     *
+     * <p>Production uses the two-argument-free path and gets an unseeded {@link Random}, which is
+     * the monolith's {@code RandomUtil} behaviour exactly.
+     */
+    public FieldService(Collection<Field> fields, Random random) {
+        this.random = Objects.requireNonNull(random, "random");
         for (Field field : fields) {
             if (this.fields.put(field.getName(), field) != null) {
                 throw new IllegalStateException("Two fields are named '" + field.getName() + "'");
@@ -177,6 +201,60 @@ public class FieldService {
         return this.fields.values().stream()
                 .filter(field -> field.getBeesRequired() <= beesAmount)
                 .toList();
+    }
+
+    /**
+     * One field drawn from those the given bee count opens, of the given colour.
+     *
+     * <p>The monolith's {@code getRandomField}, filter for filter and in the same order:
+     *
+     * <ol>
+     *   <li>an explicitly excluded field is skipped — {@code except} is a varargs the monolith used
+     *       for nothing but is carried because dropping it would be a silent narrowing;</li>
+     *   <li>an {@link FieldColor#INFINITIVE} field is skipped unconditionally, so a booster can
+     *       never land on the ant field even though it is in the catalogue;</li>
+     *   <li>a field gated above {@code beesRequired} is skipped — this is the gate, not a
+     *       preference;</li>
+     *   <li>the colour must match, unless the caller asked for {@link FieldColor#ANY}.</li>
+     * </ol>
+     *
+     * <p><b>{@code null} means no candidate, and it is the monolith's
+     * {@code IndexOutOfBoundsException} instead.</b> {@code RandomUtil.getRandomElement} was
+     * {@code list.get(RANDOM.nextInt(list.size()))}, and on an empty list {@code nextInt(0)} returns
+     * {@code 0} and {@code get(0)} throws. This is reachable with the shipped {@code field.yml}:
+     * it has no {@code fieldColor: BLUE} field at all, so pressing {@code booster-blue} threw out of
+     * a Bukkit right-click handler, and {@code strawberry} is gated at five bees, so a RED booster
+     * threw for any player under five too. The callers here treat {@code null} as a refusal and
+     * still charge the cooldown; see
+     * {@link dev.matswuuu.simulator.beeswarm.structure.booster.BoosterStructureService}.
+     *
+     * @param color the wanted colour, or {@link FieldColor#ANY} for any of them
+     * @param beesRequired the bee count whose gate applies
+     * @param except fields to skip; the monolith's varargs, unused there and unused here
+     * @return a candidate field, or {@code null} when the filter leaves none
+     */
+    public Field getRandomField(FieldColor color, int beesRequired, Field... except) {
+        List<Field> candidates = new ArrayList<>();
+        List<Field> excluded = List.of(except);
+        for (Field field : this.fields.values()) {
+            if (excluded.contains(field)) {
+                continue;
+            }
+            if (field.getFieldColor() == FieldColor.INFINITIVE) {
+                continue;
+            }
+            if (field.getBeesRequired() > beesRequired) {
+                continue;
+            }
+            if (color != FieldColor.ANY && field.getFieldColor() != color) {
+                continue;
+            }
+            candidates.add(field);
+        }
+        if (candidates.isEmpty()) {
+            return null;
+        }
+        return candidates.get(this.random.nextInt(candidates.size()));
     }
 
     /** Whether a world block is a flower, by the world rather than by this service's maps. */

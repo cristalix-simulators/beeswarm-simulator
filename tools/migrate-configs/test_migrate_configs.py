@@ -369,7 +369,24 @@ class ClassificationTest(unittest.TestCase):
         # not. The retyping finding is in the rule note: all three stats are `countable` in the
         # monolith and `flat` in simulator.stat, so NO STAT_TYPE_OVERRIDES row was needed - the only
         # family in the port of which that is true.
-        self.assertEqual(statuses["migrated"], 47)
+        # Task 37, the structure slice, moved SIX more, and it is the fourth one-key-many-files
+        # move after the armour's four, the amulet's five and this one:
+        #
+        #   beeswarm/structure/antAccessor.yml      deferred -> migrated
+        #   beeswarm/structure/blender.yml          deferred -> migrated
+        #   beeswarm/structure/booster.yml          deferred -> migrated
+        #   beeswarm/structure/dispenser.yml        deferred -> migrated
+        #   beeswarm/structure/instantConverter.yml deferred -> migrated
+        #   beeswarm/structure/sprout-summoner.yml  deferred -> migrated
+        #
+        # 47 + 6 = 53 migrated, and `deferred` fell by six on its own because it is derived. All six
+        # declared the bare key `structure`, so this is a live key collision and not a tidy-up:
+        # the monolith's own StructureConfiguration walked one `structure` array and built
+        # Map<String, Structure> keyed by id, which means of the last file merged only its three
+        # instant converters survived. The seventh file, `structure.yml`, did NOT move and stays on
+        # the deferred `bounding-boxes` rule - it declares `game.world.uniqueBoundingBoxes`, not a
+        # structure entry, and it is the evidence that field geometry was never in config.
+        self.assertEqual(statuses["migrated"], 53)
         self.assertEqual(statuses["partial"], 12)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 8)
@@ -379,7 +396,70 @@ class ClassificationTest(unittest.TestCase):
         # numbers and a reader who had to work out which one was the real story. Pinning the
         # DECIDED set and deriving the rest means exactly one number can drift, and it is the one
         # the breakdown above is written to explain.
-        self.assertEqual(statuses["deferred"], 136 - 47 - 12 - 2 - 8)
+        self.assertEqual(statuses["deferred"], 136 - 53 - 12 - 2 - 8)
+
+    def test_the_structure_rule_moves_six_files_and_not_the_seventh(self):
+        # The same shape as the mob rule's, and the same reason: `beeswarm/structure/` holds SEVEN
+        # files, and the seventh is not a structure entry at all. `structure.yml` declares
+        # `game.world.uniqueBoundingBoxes` - five ids whose geometry came from the Wada registry -
+        # so a `_path_under("beeswarm/structure/")` would have taken it and moved 17 bounding-box
+        # ids onto a prefix that binds a List<StructureDefinition>, which fails reload() with a
+        # validation error naming the wrong file.
+        moved = {source: record for source, record in by_source().items()
+                 if record.rule == "structure"}
+        self.assertEqual(6, len(moved), "the structure rule is a list of six explicit paths")
+        for source in ("beeswarm/structure/antAccessor.yml", "beeswarm/structure/blender.yml",
+                       "beeswarm/structure/booster.yml", "beeswarm/structure/dispenser.yml",
+                       "beeswarm/structure/instantConverter.yml",
+                       "beeswarm/structure/sprout-summoner.yml"):
+            record = moved.get(source)
+            self.assertIsNotNone(record, source + " did not move")
+            self.assertEqual("migrated", record.status, source)
+            self.assertEqual("simulator.beeswarm.structure", record.target, source)
+            self.assertEqual("structure", record.monolith_key,
+                             source + " declared the bare `structure` key, and all six did - which "
+                                       "is the collision the rule note claims")
+
+        seventh = by_source()["beeswarm/structure/structure.yml"]
+        self.assertEqual("bounding-boxes", seventh.rule,
+                         "the bounding-box file stays on the deferred rule for wave 4")
+        self.assertEqual("deferred", seventh.status)
+        self.assertEqual("simulator.beeswarm.world.boxes", seventh.target)
+
+    def test_the_structure_rule_note_names_every_dropped_key(self):
+        # The re-keying is the substance of the rule and it lives only in the note, so a rule that
+        # still says "migrated" while the note stops naming what was dropped would let a future
+        # reader believe `name:` was carried. Each of these is a claim the shipped
+        # configs/structure.yml has to agree with.
+        note = next(rule for rule in m.RULES if rule.rule_id == "structure").note
+        for needle, why in (
+                ("class: becomes an enum type:",
+                 "Class.forName became an enum, so a typo is a binding failure not a boot throw"),
+                ("name: and answer: are dropped",
+                 "name: was already dead in the monolith and answer: had no reader without a "
+                 "dialog; both are gone from structure.yml"),
+                ("location: becomes point:",
+                 "the value was always a map point NAME, and the rename is what keeps the config "
+                 "free of Bukkit"),
+                ("no default cooldown",
+                 "the dispenser is the one kind whose only cooldown came from its own config entry"),
+                ("FlatStat",
+                 "the booster's buff is built in Java against a flat POLLEN"),
+                ("NOT adjusted",
+                 "the value keeps the monolith's 1.0 and is NOT booster.yml's minus 1.0, because "
+                 "the +1 is at the read site in fieldBoost's consumer"),
+                ("RULE_NOT_PORTED",
+                 "five of the six kinds refuse by name rather than silently doing nothing")):
+            self.assertIn(needle, note, "the structure rule note must still say: " + why)
+
+    def test_the_structure_rule_notes_the_one_retyped_buff_and_adds_no_override_row(self):
+        # The booster's buff is the one `percentage`-against-`flat` mismatch in the family, and it
+        # is NOT in this file - it is built in Java by BoosterStructure.toFieldEffect. So no
+        # STAT_TYPE_OVERRIDES row exists for POLLEN, and POLLEN was already required before this
+        # slice (which is why the required-names count is still 50 and not 51).
+        self.assertNotIn("POLLEN", m.STAT_TYPE_OVERRIDES)
+        self.assertIn("POLLEN", m.required_stat_names())
+        self.assertEqual(50, len(m.required_stat_names()))
 
     def test_the_mob_rule_moves_nine_files_and_not_the_two_that_share_their_directory(self):
         # The `mob` rule is a list of NINE explicit paths, and that is a claim worth checking rather

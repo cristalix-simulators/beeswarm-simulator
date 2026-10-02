@@ -46,15 +46,29 @@ import java.util.Objects;
  * half below is complete without them; a client that arrives wanting the visual needs a listener
  * here, and the two lines to write are the two above.
  *
+ * <h2>Its first production caller arrived with the structure booster</h2>
+ *
+ * <p>This paragraph used to say nothing read it in this repository. <b>The third of the monolith's
+ * three callers is {@code PlayerPressBoosterListener}</b>, and it is now
+ * {@link dev.matswuuu.simulator.beeswarm.structure.booster.BoosterStructureService}, registered on
+ * {@link dev.matswuuu.simulator.beeswarm.structure.StructureService} by the composition root. The
+ * other two - {@code PlayerUseDiceItemListener} and {@code PlayerUseGlitterListener}, item use
+ * handlers for two item families this project has not ported (see {@link BssFieldEffect}'s note on
+ * {@code item/}) - are still absent, and they are the dice and the glitter.
+ *
+ * <p>That makes this the one field effect with a producer at all. It also makes the {@code Booster}
+ * structure's own existence load-bearing in a new way: the monolith's {@code Booster implements
+ * FieldEffect} so the structure could be handed straight to {@code execute}, and
+ * {@link dev.matswuuu.simulator.beeswarm.structure.booster.BoosterStructure#toFieldEffect()} is that
+ * same shape with the one retyped buff spelled out.
+ *
  * <h2>Not a {@code GameServices} component</h2>
  *
- * <p>Nothing reads it in this repository: the three callers in the monolith were
- * {@code PlayerUseDiceItemListener} and {@code PlayerUseGlitterListener} (item use handlers for two
- * item families this project has not ported — see {@link BssFieldEffect}'s note on
- * {@code item/}) and nothing else. So it is constructed as a statement with no assignment, which is
- * the same shape {@code AbilityService}, {@code BssEggHatchService} and
- * {@link dev.matswuuu.simulator.beeswarm.item.treat.BssTreatFeedService} take, and
- * {@link BssFieldEffectServiceTest} drives it directly.
+ * <p>Its one reader is {@link dev.matswuuu.simulator.beeswarm.structure.StructureService}, which
+ * holds the booster rule in its own map - so it is a statement with no assignment in the composition
+ * root, the same shape {@code AbilityService}, {@code BssEggHatchService} and
+ * {@link dev.matswuuu.simulator.beeswarm.item.treat.BssTreatFeedService} take.
+ * {@link BssFieldEffectServiceTest} drives it directly as well.
  *
  * <p>What it <em>does</em> need is a {@link BssEffectService}, so the composition root builds that
  * one first and hands it here.

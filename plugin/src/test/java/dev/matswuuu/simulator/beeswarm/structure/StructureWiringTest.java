@@ -1,0 +1,239 @@
+package dev.matswuuu.simulator.beeswarm.structure;
+
+import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/**
+ * The composition root's structure wiring, asserted from source because nothing can call
+ * {@code registerBeans()} or {@code postInit()} without a live server — the same reason
+ * {@code BssEffectWiringTest} and {@code BssItemWiringTest} do it.
+ *
+ * <h2>Three things have to be true and none of them is visible from a unit test</h2>
+ *
+ * <ol>
+ *   <li><b>The service is built in {@code registerBeans()} and placed in {@code postInit()}.</b>
+ *       {@code AbstractModule.init()} runs {@code preInit() → registerBeans() → postInit()}, so a
+ *       placer called from {@code registerBeans()} would be running before the world hooks and before
+ *       the bee tick exist.</li>
+ *   <li><b>Exactly one rule is registered.</b> Six kinds ship; a second registration would mean a
+ *       subsystem that does not exist has been invented.</li>
+ *   <li><b>{@link dev.matswuuu.simulator.beeswarm.GameServices} gained nothing.</b> The NPC's
+ *       right-click callback is the reader, {@link StructureService} holds the rule in its own map,
+ *       and a component here would be the lie {@code GameServices}' own javadoc exists to prevent.</li>
+ * </ol>
+ */
+class StructureWiringTest {
+
+    @Test
+    void theCompositionRootBuildsTheServiceInRegisterBeansAndPlacesItInPostInit() {
+        String module = sourceOf("", "BeeSwarmSimulatorModule.java");
+
+        int build = module.indexOf("this.structureService = new StructureService(");
+        assertTrue(build >= 0, "registerBeans() must build it, or postInit() finds null");
+        assertTrue(module.contains("System::currentTimeMillis,"),
+                "production's clock is the system one; the injected LongSupplier is the test seam and "
+                        + "nothing else may pass it");
+        assertTrue(module.contains("configModule.getStructureConfig().get().getStructuresById()"),
+                "and the registry is built from the shipped config, or the server would place no NPCs");
+
+        int place = module.indexOf("structureNpcPlacer,");
+        assertTrue(place > 0, "postInit() must call placeAll() through the built placer");
+        assertTrue(module.contains(".placeAll();"),
+                "the placer's whole job is placeAll() and nothing else calls it");
+    }
+
+    @Test
+    void exactlyOneStructureKindIsRegisteredAndItIsTheBooster() {
+        String module = sourceOf("", "BeeSwarmSimulatorModule.java");
+
+        assertEquals(1, count(module, "this.structureService.register(StructureType."),
+                "six kinds ship and one has a rule; a second registration would mean inventing a "
+                        + "subsystem that does not exist");
+        assertTrue(module.contains("this.structureService.register(StructureType.BOOSTER,"),
+                "and the one that is ported is the booster");
+    }
+
+    @Test
+    void theBoosterRuleGetsTheFieldServiceAndTheFieldEffectServiceItNeeds() {
+        String module = sourceOf("", "BeeSwarmSimulatorModule.java");
+
+        int register = module.indexOf("this.structureService.register(StructureType.BOOSTER,");
+        assertTrue(register >= 0);
+        String tail = module.substring(register, Math.min(module.length(), register + 600));
+        assertTrue(tail.contains("fieldService"),
+                "getRandomField is the booster's first step and there is one FieldService local");
+        assertTrue(tail.contains("new dev.matswuuu.simulator.beeswarm.effect.BssFieldEffectService("),
+                "the booster is BssFieldEffectService's first production caller; wiring it with "
+                        + "anything else means the effect is never started");
+    }
+
+    @Test
+    void theResolutionDoesNotUseThePlatformsThrowingRequireLocation() {
+        // Comments stripped, and that is the whole point of doing it here: the prose on both sides of
+        // this decision NAMES requireLocation several times, so a raw-source check would be asserting
+        // that the module still explains itself. This asks whether it CALLS it.
+        String module = stripComments(sourceOf("", "BeeSwarmSimulatorModule.java"));
+
+        assertFalse(module.contains("requireLocation("),
+                "SimulatorWorldService.requireLocation(String) throws IllegalStateException when no "
+                        + "world declares a point, and this line runs inside registerBeans() - before "
+                        + "postInit() has started the bee tick - so a map missing one of ten NPC "
+                        + "points would take the plugin down over a map annotation");
+        assertTrue(module.contains("StructurePlacements.resolve("),
+                "the walk that warns once and leaves that NPC unplaced is StructurePlacements'");
+        assertTrue(module.contains("StructurePlacements.sorted(worldService.getWorlds())"),
+                "and it must be sorted by world id, so the answer does not depend on the platform's "
+                        + "iteration order");
+    }
+
+    @Test
+    void thePlacerIsGivenTheCompositionRootsTwoLookups() {
+        String module = sourceOf("", "BeeSwarmSimulatorModule.java");
+
+        assertTrue(module.contains("new StructureNpcPlacer("));
+        String tail = module.substring(module.indexOf("new StructureNpcPlacer("),
+                Math.min(module.length(),
+                        module.indexOf("new StructureNpcPlacer(") + 400));
+        assertTrue(tail.contains("this::findPlayer"),
+                "a right-click names a Bukkit UUID and only the composition root knows how that "
+                        + "becomes a BeeSwarmPlayer");
+        assertTrue(tail.contains("worldId ->"),
+                "and the placer needs a world id turned into a Bukkit World for the same reason");
+    }
+
+    @Test
+    void gameServicesDidNotGainAStructureComponent() {
+        String services = sourceOf("", "GameServices.java");
+        assertFalse(services.contains("StructureService"),
+                "the only reader is StructureNpcPlacer's NPC callback, reached from inside Wada - not "
+                        + "the player initializer, which is what GameServices exists for");
+        assertFalse(services.contains("StructureNpcPlacer"));
+    }
+
+    @Test
+    void noStructureCodeRegistersAStatProviderOrSchedulesATask() {
+        // Two project-wide rules this slice could have broken silently.
+        assertEquals(0, countPackage("structure", "registerStatProvider"),
+                "the StatProvider is registered ONCE, in BeeSwarmPlayer's constructor, and "
+                        + "SimulatorPlayer has no unregisterStatProvider - a second registration "
+                        + "would accumulate for the life of the player");
+        assertEquals(0, countPackage("structure", "SafeScheduler"),
+                "the placer is a one-shot boot step, not a sweep: there is nothing for the guard to "
+                        + "protect and nothing to reschedule");
+    }
+
+    @Test
+    void theConfigModuleRegistersThePrefixExactlyOnce() {
+        String configModule = sourceOf("config", "BeeSwarmConfigModule.java");
+
+        assertEquals(1, count(configModule, "service.registerConfig(StructureConfig.class,"),
+                "a duplicate registration would bind the prefix twice and the second would overwrite "
+                        + "the first");
+        assertTrue(configModule.contains("\"simulator.beeswarm.structure\""),
+                "and the prefix is the one configs/structure.yml declares");
+    }
+
+    // ------------------------------------------------------------------ source reading
+
+    /**
+     * Block and line comments removed, so an assertion about what the module <em>calls</em> cannot be
+     * satisfied by prose that mentions it.
+     *
+     * <p>Deliberately not a Java parser: it drops {@code /* ... *}{@code /} spans and everything
+     * after a {@code //} on each line, which is enough to make the checks here about code, and a
+     * {@code String} literal containing either sequence would only over-strip - never turn a real
+     * call into a comment.
+     */
+    private static String stripComments(String source) {
+        StringBuilder out = new StringBuilder(source.length());
+        boolean inBlock = false;
+        for (int i = 0; i < source.length(); i++) {
+            if (inBlock) {
+                if (source.startsWith("*/", i)) {
+                    inBlock = false;
+                    i++;
+                }
+                continue;
+            }
+            if (source.startsWith("/*", i)) {
+                inBlock = true;
+                i++;
+                continue;
+            }
+            if (source.startsWith("//", i)) {
+                while (i < source.length() && source.charAt(i) != '\n') {
+                    i++;
+                }
+                out.append('\n');
+                continue;
+            }
+            out.append(source.charAt(i));
+        }
+        return out.toString();
+    }
+
+    private static int countPackage(String subpackage, String needle) {
+        Path root = packageRoot().resolve(subpackage);
+        if (!Files.isDirectory(root)) {
+            root = packageRoot();
+        }
+        int uses = 0;
+        try (var files = Files.walk(root)) {
+            for (Path file : files.filter(path -> path.toString().endsWith(".java")).toList()) {
+                uses += count(Files.readString(file), needle);
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("Cannot sweep " + root + " for '" + needle
+                    + "'. This test would silently find none and pass.", e);
+        }
+        return uses;
+    }
+
+    private static int count(String text, String needle) {
+        int uses = 0;
+        int at = text.indexOf(needle);
+        while (at >= 0) {
+            uses++;
+            at = text.indexOf(needle, at + needle.length());
+        }
+        return uses;
+    }
+
+    private static String sourceOf(String subpackage, String fileName) {
+        Path base = packageRoot().resolve(subpackage);
+        if (!Files.isDirectory(base)) {
+            base = packageRoot();
+        }
+        try (var files = Files.walk(base)) {
+            Path found = files.filter(path -> path.getFileName().toString().equals(fileName))
+                    .findFirst().orElse(null);
+            if (found != null) {
+                return Files.readString(found);
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("Cannot search " + base + " for " + fileName, e);
+        }
+        throw new IllegalStateException("Cannot find " + fileName + " under "
+                + Path.of("").toAbsolutePath()
+                + " - this test reads the composition root from source because nothing can invoke "
+                + "registerBeans() or postInit() without a live server. If the module moved, fix the "
+                + "path here rather than skipping the assertion.");
+    }
+
+    private static Path packageRoot() {
+        Path root = Path.of("plugin/src/main/java/dev/matswuuu/simulator/beeswarm");
+        if (!Files.isDirectory(root)) {
+            root = Path.of("src/main/java/dev/matswuuu/simulator/beeswarm");
+        }
+        assertTrue(Files.isDirectory(root), "cannot find the game's own source root from "
+                + Path.of("").toAbsolutePath());
+        return root;
+    }
+}

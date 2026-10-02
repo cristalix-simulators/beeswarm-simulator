@@ -1458,6 +1458,68 @@ RULES: tuple[Rule, ...] = (
                              "sprukkit/sound.yml", "sprukkit/core/spectate.yml"),
          "wada.*", "deferred", "4",
          "a wada.* platform prefix; deferred, with the content the platform binds"),
+    # Task 37, the structure slice. SIX files for TEN structures, and every one of them declared the
+    # bare key `structure`, so one list on one prefix is the only shape that can hold them - and the
+    # monolith's own StructureConfiguration proves the collision was live: it walked one `structure`
+    # array and built Map<String, Structure> keyed by id, so of the last file merged only its three
+    # converters survived. Same collision shape as the armour's four files on
+    # item.shopItem.armor.bag.list and the amulet's five on beeswarm.amulet.amulets, and the same
+    # fix: one target, all ten entries.
+    #
+    # What the slice re-keyed, all of it load-bearing:
+    #   class: -> type:
+    #     The monolith did Class.forName(jsonObject.get("class").getAsString()) and cast the result.
+    #     A typo there threw ClassNotFoundException at boot; `type:` is an enum member, so a typo is
+    #     a binding failure naming the six valid values.
+    #   name: DROPPED - and it was ALREADY DEAD. All ten entries declared it and not one of the six
+    #     monolith constructors took a name; the family key was hardcoded in each super(...) call and
+    #     the monolith's mapper swallowed the unknown property. It is StructureType.getName() now.
+    #   location: -> point:
+    #     `location: "booster-red"` was always a map POINT NAME and never a location - the monolith's
+    #     LocationDeserializer turned it into a Bukkit Location via
+    #     GameWorldService.getUniquePointLocation(name), which hid the fact. Calling it `point` is
+    #     what keeps the config free of Bukkit, and it is why the structure family needs no world
+    #     identity at all.
+    #   answer: DROPPED - the answers were Russian localization KEYS
+    #     (beeswarm.structure.answer.start / .use / .open / .use-for) rendered only inside a Wada
+    #     Dialog. This project has no i18n layer and builds no client, so there is no reader.
+    #   items: (dispenser) and the blender's fifteen recipes DROPPED - one reader each
+    #     (RewardService.reward and BlenderService.craft), and neither subsystem is ported. Carrying
+    #     the data would be a field nothing reads, which is the lie GameServices exists to prevent.
+    #
+    # `cooldownSeconds:` is stated on every entry, where five of the six kinds had a Java literal and
+    # the sixth - the dispenser, whose only cooldown the monolith read from its own `cooldown: "pt2h"`
+    # - has no default at all and a named startup failure if the key is left out.
+    #
+    # The retyping question this family was asked to check comes out clean and for an unusual reason.
+    # The booster's one buff is the monolith's `new PercentageStat(StatName.POLLEN, 1)` against a
+    # simulator.stat that declares POLLEN `flat` - the usual mismatch - but it is built in JAVA, not in
+    # this file, so there is nothing here for a STAT_TYPE_OVERRIDES row to fix. It became a FlatStat
+    # in BoosterStructure, and - unlike booster.yml, whose twelve rows carry `monolith value - 1.0`
+    # - the value is NOT adjusted: BssEffectMap.fieldBoost sums getValue() raw and PollenManager
+    # multiplies by `1 + fieldBoost`, so the `+1` is at the read site in both worlds. Subtracting 1.0
+    # here would halve the booster from 2x to 1x, and that is the most likely way to get it wrong.
+    #
+    # The monolith's SEVENTH structure file, structure.yml, is NOT this rule: it declares only
+    # `game.world.uniqueBoundingBoxes` and its boxes came from the Wada registry. That is the
+    # `bounding-boxes` rule below and it stays deferred to wave 4.
+    Rule("structure", _path_is("beeswarm/structure/antAccessor.yml", "beeswarm/structure/blender.yml",
+                               "beeswarm/structure/booster.yml", "beeswarm/structure/dispenser.yml",
+                               "beeswarm/structure/instantConverter.yml",
+                               "beeswarm/structure/sprout-summoner.yml"),
+         "simulator.beeswarm.structure", "migrated", "3",
+         "all ten structures across 6 files that ALL declared the bare key `structure` - a monolith "
+         "key collision, since only the last file merged survived StructureConfiguration's own walk; "
+         "class: becomes an enum type:, name: and answer: are dropped (the first was already dead "
+         "and the second has no reader without a dialog), location: becomes point: because it was "
+         "always a map point name, and the dispenser's items and the blender's recipes are dropped "
+         "with their unported subsystems. The dispenser is the one kind with no default cooldown, "
+         "because the monolith read its only one from its own entry. One of the six kinds has a "
+         "ported press rule and five answer RULE_NOT_PORTED with the missing link named. The one "
+         "retyped buff - the booster's POLLEN, a FlatStat built in Java and NOT adjusted by "
+         "booster.yml's minus 1.0 - is not in this file at all, so no STAT_TYPE_OVERRIDES row was "
+         "added and required_stat_names is still 50. structure.yml is the deferred bounding-boxes "
+         "rule, not this one"),
     # ---- Later: no prefix at all, because the subsystem does not exist ------------------
     Rule("bounding-boxes", _path_is("beeswarm/structure/structure.yml", "beeswarm/sprout/sprout-structure.yml",
                                      "beeswarm/item/equipable/sprinkler/sprinkler-structure.yml"),
