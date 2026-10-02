@@ -41,7 +41,20 @@ build:
     # :mod:stripBundleDebugInfo is the task that rewrites the bundle jar in place. Omitting it
     # ships an unstripped mod from CI while every local build ships a stripped one — an
     # obfuscation asymmetry that only shows up on a test server.
-    - ./gradlew :plugin:shadowJar :mod:bundle :mod:stripBundleDebugInfo --no-daemon --parallel
+    #
+    # :commons:javadoc is the Javadoc gate, and it is scoped to :commons on purpose. Measured on
+    # this branch: :commons:javadoc is 0 errors / 1 warning (V3.length() has no @return),
+    # :mod:javadoc is 0/0, and :plugin:javadoc FAILS with >=100 errors (87 "reference not found",
+    # 13 HTML/syntax) plus 100 warnings. Gating :plugin would therefore be red from the first
+    # commit and would strand every push, so it is deliberately absent until those Javadoc
+    # comments are repaired. :plugin is also where nearly all the Javadoc lives, so this gate
+    # is a floor, not coverage — see the report in task-42-build-docs-hygiene-report.md.
+    #
+    # No -Werror / withWarnings(): the one :commons warning is pre-existing, and turning
+    # warnings into failures would fail the build on a defect that predates the gate. javadoc's
+    # own doclint already reports syntax, HTML and unresolved-{@link} problems as *errors*, so
+    # the gate still fails on the failures that actually matter — the missing @return does not.
+    - ./gradlew :plugin:shadowJar :mod:bundle :mod:stripBundleDebugInfo :commons:javadoc --no-daemon --parallel
   # The push jobs only assemble a runtime image, so the deployable jars travel as
   # artifacts. The *-thin.jar is an intermediate consumed by the shadow jar, and
   # mod also emits a *-raw-*.jar input for the bundler; neither is deployable.

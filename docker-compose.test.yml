@@ -34,7 +34,7 @@ services:
       MONGO_PLAYER_COLLECTION: beeswarm-players-test
       MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-test
       PROFILE: test
-      SIMULATOR_NAMESPAC4E: mtsw-simulator-test
+      SIMULATOR_NAMESPACE: mtsw-simulator-test
       DISABLE_AUTO_HELPER: true
       JVM_OPTS: >
         -Xms1024M

@@ -1317,9 +1317,27 @@ The rest of the class does **not** belong here and must wait for a task that own
 
 **Why the level and speed half is not optional.** With neither implemented, a bee's speed is
 whatever its holder returns, and a holder that falls back to `DEFAULT_SPEED` gets a step of `0.54`
-forever. At `MAX_LEVEL = 44` the real value is `0.58889` non-gifted (**+9.1%**) and `0.60286`
-gifted (**+11.6%**). Since every cadence-sensitive behaviour is `rate × t × step`, that is a
-permanent **8-11% income loss per bee**, with no compile error and no failing test anywhere.
+forever.
+
+> **`0.58889` is a STEP. The SPEED is `0.08889`. Never confuse the two.** `getSpeed` returns the
+> bare `DEFAULT_SPEED + level / (gifted ? 700 : 900)`; the **step** is
+> `speed + SPEED_MULTIPLIER`, and that `0.5` lives in `BeeEntityController.getPosition`, not in
+> `BeeUtil`. At `MAX_LEVEL = 44`:
+
+| | speed (`getSpeed` returns this) | step (`speed + 0.5`, this is what travels) |
+|---|---|---|
+| not gifted, `0.04 + 44/900` | speed `0.08889` | step `0.58889` — **+9.1%** over the `0.54` step |
+| gifted, `0.04 + 44/700` | speed `0.10286` | step `0.60286` — **+11.6%** |
+
+The percentages are step-against-step, which is why they are small: the step is dominated by the
+`0.5`. Putting the step `0.58889` into `getSpeed` does not merely double anything — `getPosition`
+would scale the delta by `0.58889 + 0.5 = 1.08889` where it should scale it by the step
+`0.58889`, i.e. **1.85× the travel per step**, and a bee that flies 1.85× faster arrives sooner
+than every calibrated rate expects.
+
+Since every cadence-sensitive behaviour is `rate × t × step`, shipping the fallback `0.54` step
+forever is a permanent **8-11% income loss per bee**, with no compile error and no failing test
+anywhere.
 
 **`V3.length()` returns `sqrt(x²+y²+z²) + 1`. The `+ 1` is load-bearing** — it makes `normalize()` on a zero vector a no-op instead of `NaN`, and it softens every step so bees never overshoot their target. Do not "fix" it.
 
@@ -2251,7 +2269,19 @@ Expected: compilation failure.
 Port `BeeHandler`, `BeeEntityController`, `BeeGatherHandler`, `BeeHiveHandler`. Two monolith quirks to preserve:
 
 - **Handlers self-register in their constructor.** `BeeEntityController` never wires handlers itself, so the `protected BeeXHandler(BeeEntityController controller) { this.controller = controller; controller.registerHandler(this); }` idiom is load-bearing.
-- **`POLLEN_ID = Arrays.asList(38, 3154)`** is a hardcoded Minecraft 1.12.2 block-id list (red rose and lilac). On DiamondPaper, replace the id check with a block-material predicate and keep the constant as the legacy reference.
+- **`POLLEN_ID = List.of(38, 3154)`** is a hardcoded Minecraft 1.12.2 block-id list, and **both
+  entries survive the port** — this plan previously called them "red rose and lilac", and that is
+  wrong. **38** is `Material.RED_ROSE`, the 1.12.2 name (1.13 renamed it `POPPY`, which does not exist
+  on DiamondPaper). **3154 is *not* a lilac**: it is the Cristalix custom block **torchflower** —
+  `javap -c` on `gg.cristalix.core.addon.DBlocks` gives `sipush 3154 / ldc "torchflower" /
+  new PlantBlock` — and `Material.getMaterial(3154)` is `null`.
+  **Do not replace the id check with a block-material predicate; this plan previously said to, and
+  that instruction is withdrawn.** `CraftBlock.getType()` is `Material.getMaterial(getTypeId())`, so a
+  `block.getType().name()` predicate throws `NullPointerException` on 3154 and can only ever match
+  `RED_ROSE`. Keep the numeric id, via `isPollenBlock(int)` against `block.getTypeId()` — and reach
+  it through `PollenBlocks.isPollen(Block)` for Bukkit callers, because that guard has to come first:
+  `CraftBlock.getTypeId()` dereferences a null chunk on this platform rather than answering the
+  monolith's `-1`, so an unguarded read NPEs on an unloaded chunk instead of answering "not pollen".
 
 - [ ] **Step 7: Run the tests to verify they pass**
 

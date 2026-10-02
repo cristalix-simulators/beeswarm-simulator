@@ -41,6 +41,12 @@ bin/
 /beeswarm-resourcepack-bundler/cache
 /storage-link-helper/out.json
 gradle.properties
+# ...but gradle.properties IS tracked, and it must stay that way: SSH_HOST / SSH_DEST and
+# the deployment aliases live there, so the values travel with the repository (AGENTS.md).
+# A bare ignore rule plus a `git rm --cached` makes git re-ignore the recreated file, and
+# the values then vanish with no error anywhere. The negation below is last, so it wins,
+# and it is the same idiom line 3 already uses for the tracked gradle-wrapper.jar.
+!gradle.properties
 
 ### Log files ###
 logs/
