@@ -10,14 +10,19 @@ import lombok.EqualsAndHashCode;
  *
  * <p>{@code baseAmount} and {@code perLevel} are read by the monolith's
  * {@code GamePlayerCollectBeamStormTokenListener}, which paid {@code baseAmount + perLevel ×
- * beeLevel} pollen to every player who was inside a beam when the token was collected. That
- * listener is one of the eighteen token listeners and needs {@code BeamStormManager} on the client
- * plus {@code TokenService} on this side, so neither the reading nor the paying is here.
+ * beeLevel} pollen to every player who was inside a beam when the token was collected. That listener
+ * is one of the sixteen ability collect listeners and is <b>not</b> ported: it needs
+ * {@code BeamStormManager} on the client, {@code Field.getRandomFlowerBlock()} to pick where to pay
+ * (absent, and {@code field/} is frozen), and a five-argument
+ * {@code PollenManager.collectPollen(player, Collection<FlowerBlock>, Calculation, bee, token)}
+ * overload that does not exist here ({@code user/} is frozen). So neither the reading nor the paying
+ * is here, although {@link #pollen(int)} keeps the arithmetic the listener would have inlined.
  *
  * <p>What makes the class worth porting anyway is that those two numbers are the ability, and a
- * balance pass that could not see them would have to re-derive them from the monolith. It also has
- * no buffs, no mobs and no client state, so it is the one ability whose <em>data</em> will be
- * complete when Wave 3 arrives — only the arithmetic that consumes it is missing.
+ * balance pass that could not see them would have to re-derive them from the monolith. The data is
+ * complete; only the consumer is missing, and the consumer is reachable the moment a token exists —
+ * {@link dev.matswuuu.simulator.beeswarm.token.TokenService} produces and collects one today, and
+ * {@code ServerBeeAbilityHandler} is what will produce the first.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

@@ -19,8 +19,15 @@ import lombok.EqualsAndHashCode;
  * <p>What reads it is {@code TriangulationData}: the monolith's
  * {@code GamePlayerCollectLinkTokenListener} paired two collected tokens and
  * {@code TriangulationManagerImpl} then paid {@code TriangulationAbility}'s pollen for every token
- * inside the triangle. That is three classes, two payloads ({@code bss:triangulate},
- * {@code bss:triangulate-c}) and a {@code TokensRemovePayload}, none of which exists here.
+ * inside the triangle. That is three classes and two payloads ({@code bss:triangulate},
+ * {@code bss:triangulate-c}), none of which exists here — but the token half it depended on now does.
+ * {@link dev.matswuuu.simulator.beeswarm.token.TokenService} registers a link as a
+ * {@link dev.matswuuu.simulator.beeswarm.token.BssToken#link}, collects it <em>without</em> reporting
+ * one ({@code collect}'s {@code if (token instanceof TokenLink) continue;}), and offers
+ * {@link dev.matswuuu.simulator.beeswarm.token.TokenService#collectAll} for the handler to re-enter
+ * with; {@link dev.matswuuu.simulator.beeswarm.token.TokenService#removeClientTokens} sends the
+ * already-frozen {@code bss:tokens-remove}. See {@code TokenServiceTest} for the three re-entry
+ * invariants that pins.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

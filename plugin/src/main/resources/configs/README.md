@@ -143,8 +143,10 @@ recorded for a "make ten honey" quest and why it declared `honey-earned` beside 
 **So no counter resource is added, and none is needed.** `makehoney`'s counter already exists — it is
 `CollectionProgressBridge.HONEY_EARNED_RESOURCE`, the same number, credited by the same call. The
 other eight requirements have no producer on this platform at all (`DEFEAT_BOSS` and
-`ADD_BATTLEPOINT` are Wave 3's mobs and ant challenge, `COLLECT_ABILITY` needs
-`AbilityService.createToken`, `DESTROY_SPROUT` is deferred, `PLAYTIME` has no scheduler,
+`ADD_BATTLEPOINT` are Wave 3's mobs and ant challenge, `COLLECT_ABILITY` needs a collection to be
+observable — the token system that produces one is ported but nothing produces the first token yet,
+and the counter it would feed has no producer until `ServerBeeAbilityHandler` is registered,
+`DESTROY_SPROUT` is deferred, `PLAYTIME` has no scheduler,
 `COMPLETE_QUEST` has no quest store that reports progress), and `COLLECT_ANY_POLLEN_FROM_FIELD` needs
 a **field** identity that `recordPollen` does not have — it is handed a `PollenColor`, and only four
 of the sixteen fields are in `field.yml` at all. Declaring 23 monotonic resources would be a second
@@ -1182,25 +1184,46 @@ The whole of the monolith's ability lifecycle was a token. `ServerBeeAbilityHand
 an `AbstractToken` per flight, the bee flew to it, `spawnToken` handed it to `TokenService`, and
 `TokenService.tick` resolved it to a player by intersecting `net.minecraft.server.v1_12_R1
 .AxisAlignedBB`s and fired `UserCollectTokenEvent` to one of **eighteen** listeners, each of which
-did `instanceof <SomeAbility>` and applied the effect. Every one of those steps is outside Wave 2:
+did `instanceof <SomeAbility>` and applied the effect.
+
+**The token half of that is ported** — `dev.matswuuu.simulator.beeswarm.token.BssToken`,
+`TokenService`, `CollectedToken` and `TokensRemovePayload` — and three of the five blockers below
+are gone with it:
 
 - `AbstractToken.getBoundingBox()` and the `PlayerUtil.getEntity(player).boundingBox` intersection
-  are the monolith's own NMS wrappers, `sprukkit`'s, over a 1.12.2 server. This platform is
-  DiamondPaper 1.4.16 (1.17) and has no equivalent.
-- `TokenService` needs `GamePlayerService`, `MessageService` and `SchedulerService` — Spring beans
-  of a container this project does not have — and `UserCollectTokenEvent` is a Spring event with no
-  analogue here. (`EventService` is a scheduled arena lifecycle, not a bus.)
+  are the monolith's own NMS wrappers, `sprukkit`'s, over a 1.12.2 server. `BssToken.intersects(V3)`
+  writes the same two boxes out in `double`s: the monolith's `side = 0.5` token box, and Bukkit's
+  0.6 × 1.8 standing-player box. The tick's world filter moved from a Bukkit `World` identity to a
+  `SimulatorWorld` id, which is the identity `EnemyMobService` and `HiveZone` already use.
+- `TokenService` no longer needs `GamePlayerService`, `MessageService` or `SchedulerService`. It takes
+  two player-resolution functions and a clock parameter, and **`UserCollectTokenEvent` is not
+  reproduced**: `collect`, `collectAll` and `tick` *return* what they collected and `CollectedToken`
+  is the record the sixteen ability listeners will be handed. (`EventService` is a scheduled arena
+  lifecycle, not a bus, and reintroducing one inside `token/` would add a second, invisible way for
+  income to be lost.)
+- `bss:tokens-remove` was already on `BssChannel` and needed no addition; `TokenService`
+  `.removeClientTokens` sends it for the one caller that had to be told — triangulation — because a
+  proximity collection is already known to the client, which ran the same intersection itself.
+
+**What still blocks a producer**, and none of it is the token: three steps of `getToken`, and one
+thing a collect listener would need that is not one of the eight above:
+
 - `User.getTargetMobs()`, which `getAbilityType` reads to choose `ATTACK` over `POLLEN`, is the mob
-  system (Wave 3), and "which field is the player standing in" is not a notion this port has.
+  system, and "which field is the player standing in" is not a notion this port has.
 - The passability ray-trace behind the `ATTACK` area scan needs the NMS `World`.
+- `Field.getRandomFlowerBlock()`, which the beam-storm listener needs to pick where to pay, is not
+  ported and `field/` is frozen.
 - `beeType.yml` — which is where a bee's ability slots (`AbilitySlot`: `probability`, `gifted`)
   come from — is `simulator.beeswarm.bee`, still `deferred`.
 
-So `ServerBeeAbilityHandler` is **not** registered. `BeeAbilityHandler` — the chain contract, its
+So `ServerBeeAbilityHandler` is **not** registered, and `TokenService` is a statement with no
+assignment in `registerBeans()` and no scheduled sweep — a 1.25 Hz walk over an always-empty registry
+is a Bukkit task that can never do anything. `BeeAbilityHandler` — the chain contract, its
 `Integer.MAX_VALUE - 2` priority and its `handle` shape — is ported and nothing constructs it,
 because a bee that left the swarm for a point in the field and arrived at a token nothing collects
 would cost a player their formation and their pollen trip once every 10–45 seconds and pay nothing
-for it. `BssAbilityWiringTest.theCompositionRootRegistersNoAbilityHandler` pins that.
+for it. `BssAbilityWiringTest.theCompositionRootRegistersNoAbilityHandler` and
+`BssTokenWiringTest.noAbilityHandlerIsRegisteredBecauseNothingProducesTheFirstToken` pin that.
 
 What the file buys today is that 35 abilities, 37 buffs and six derived arithmetic methods **bind,
 validate and are type-checked against `simulator.stat` at boot**, where before this wave the prefix
@@ -1330,7 +1353,14 @@ Everything in "Nothing on this platform can produce an ability" above, plus:
 
 - **`AbilityService.createToken`.** It built a `Location`, added the player to
   `ability.getAvailablePlayers()` and pushed `HIVE_BEE_TOKEN_SPAWN`. The channel **is** on
-  `BssChannel` already and stays frozen; the token is not.
+  `BssChannel` already and stays frozen, and so does the token — **until this slice, which is where
+  it landed.** `BssToken.ability(name, worldId, position, playerId, spawnTime)` builds the state
+  `createToken` used to mutate onto the definition, and `TokenService.spawn` puts it in the world.
+  What is deliberately **not** ported is the mutation itself and the push: one shared definition per
+  catalogue entry is this platform's shape, so a position on an ability would let one player's bee
+  move every other player's token, and the push's only caller is the un-registered
+  `ServerBeeAbilityHandler`. When that handler is written it builds the token, and the client is
+  told about it there.
 - **The per-bee ability map.** The monolith copied `probability` and `gifted` onto a fresh ability
   instance per bee (`AbilityService.createAbility` overwrote them after deserialising). Here one
   definition is shared and the bee-side pair is `AbilitySlot`, so a `Stat` is not shared between two

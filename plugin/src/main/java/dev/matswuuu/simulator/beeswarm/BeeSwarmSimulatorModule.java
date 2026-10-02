@@ -64,6 +64,7 @@ import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
 import dev.matswuuu.simulator.beeswarm.quest.CollectionProgressBridge;
 import dev.matswuuu.simulator.beeswarm.quest.StatisticLeaderboardWriter;
 import dev.matswuuu.simulator.beeswarm.shop.BssShopHandler;
+import dev.matswuuu.simulator.beeswarm.token.TokenService;
 import dev.matswuuu.simulator.beeswarm.user.PollenManager;
 import dev.matswuuu.simulator.beeswarm.util.SafeScheduler;
 import dev.matswuuu.simulator.beeswarm.util.V3;
@@ -393,19 +394,39 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 new HiveZone(worldService),
                 this::findPosition));
 
-        // The ability catalogue's index, and the only statement here with no assignment. It is
+        // The ability catalogue's index, and a statement here with no assignment. It is
         // built for what its constructor does: AbilityService reads all eighteen ability suppliers
         // and throws if two kinds declare the same ability name, so a duplicated name in
         // ability.yml is a failure here - at boot, in the composition root - rather than an
-        // ability no bee can ever reach, discovered in Wave 3.
+        // ability no bee can ever reach, discovered later.
         //
         // It is NOT a GameServices component, and that is the rule GameServices states: a
-        // component nothing reads is a lie the compiler cannot catch. Nothing reads it today -
-        // ServerBeeAbilityHandler is not ported (it needs Wave 3's TokenService, and
-        // BeeAbilityHandler's javadoc explains why registering a subclass now would cost players
-        // their swarm formation and pay nothing). The wave that registers that handler gives this
-        // a reader and adds the component in the same commit.
+        // component nothing reads is a lie the compiler cannot catch. Nothing reads it today, and
+        // TokenService below is NOT what unblocks it: four of the seven steps of
+        // ServerBeeAbilityHandler.getToken still have no input on this platform - the AbilityType
+        // derivation needs User.getTargetMobs() and "which field is the player standing in", the
+        // passability scan needs the NMS World, and the ability slots come from beeType.yml. The
+        // wave that ports those registers the handler, gives this a reader, and adds the component
+        // in the same commit; BssAbilityHandler's javadoc says what registering it early would cost.
         new AbilityService(configModule.getAbilityKinds());
+
+        // The token registry, and the second statement here with no assignment, for the same reason.
+        // It owns the whole lifecycle of a BssToken - spawn, the proximity sweep that collects one,
+        // expiry, the triangulation-style bulk collection, and the bss:tokens-remove the client needs
+        // when a token was consumed by something other than standing in it - and nothing on this
+        // platform produces the first token. See TokenService's class comment for the four missing
+        // inputs and for why the 1.25Hz sweep is NOT scheduled here: a sweep over an always-empty
+        // registry is a Bukkit task that can never do anything, and SafeScheduler exists because a
+        // task that dies silently is this project's signature failure.
+        //
+        // `messageService` is a protected SimulatorModule field assigned in preInit(), which has run.
+        // `Bukkit::getPlayer` and `this::findPlayer` are the third and fourth seams of this shape in
+        // this file, after this::findPosition and this::findPlayer itself, and for the same reason:
+        // the platform's SimulatorPlayerService has no online-player accessor and SimulatorPlayer.get
+        // is a static that goes through Bukkit, so the composition root is the only place that knows
+        // how a player is resolved. Main thread only when they are used - both are read from inside a
+        // collection path.
+        new TokenService(messageService, Bukkit::getPlayer, this::findPlayer);
 
         FieldService fieldService = new FieldService(configModule.getFieldConfig());
         new ServerBeeGatherHandler(

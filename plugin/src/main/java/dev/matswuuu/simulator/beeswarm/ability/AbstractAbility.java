@@ -20,24 +20,38 @@ import java.util.Map;
  * {@code TokenService.spawnToken}, and {@code TokenService.tick} later resolved it to a player by
  * intersecting {@code AxisAlignedBB}s and fired {@code UserCollectTokenEvent}.
  *
- * <p>That machinery is Wave 3 and is not reachable from here:
+ * <p>That machinery is Wave 3. <b>It is now here and an ability still does not extend it</b>, and the
+ * reason is the thing the ability slice got right for the wrong-sounding reason. Wave 3 ported the
+ * token system — {@link dev.matswuuu.simulator.beeswarm.token.BssToken} and
+ * {@link dev.matswuuu.simulator.beeswarm.token.TokenService} — and neither of the monolith's two
+ * reasons for not porting it survived:
  *
  * <ul>
- *   <li>{@code AbstractToken.getBoundingBox()} returns {@code net.minecraft.server.v1_12_R1
- *       .AxisAlignedBB} and {@code TokenService} intersects it with {@code PlayerUtil.getEntity
- *       (player).boundingBox} — the monolith's own NMS wrappers, {@code sprukkit}'s, over a 1.12.2
- *       server. This platform is DiamondPaper 1.4.16 (1.17) and has no equivalent.</li>
- *   <li>{@code TokenService} needs {@code GamePlayerService}, {@code MessageService} and
- *       {@code SchedulerService} — three Spring beans of a container this project does not have —
- *       and fires a Spring event, {@code UserCollectTokenEvent}, that eighteen listeners subscribe
- *       to. There is no event bus here; the port has {@code EventService}, which is a scheduled
- *       arena lifecycle and not a bus.</li>
+ *   <li>{@code AbstractToken.getBoundingBox()}'s {@code net.minecraft.server.v1_12_R1.AxisAlignedBB}
+ *       and {@code PlayerUtil.getEntity(player).boundingBox} are gone, replaced by
+ *       {@code BssToken.intersects(V3)} — the same two boxes written out in {@code double}s, because
+ *       this platform is DiamondPaper 1.4.16 (1.17) and has no equivalent of either NMS type.</li>
+ *   <li>{@code TokenService}'s three Spring beans are gone too, and so is the Spring event: the
+ *       service takes two player-resolution functions and returns what it collected. There is no event
+ *       bus here — the port has {@code EventService}, which is a scheduled arena lifecycle and not a
+ *       bus — so the sixteen ability listeners are not ported either, and
+ *       {@code CollectedToken} is the record they will be handed.</li>
  * </ul>
+ *
+ * <p><b>What still holds this class apart from {@code BssToken} is that one of them is shared.</b> In
+ * the monolith every bee owned its own ability instance, so {@code AbilityService.createToken} could
+ * mutate one into a token — set its location, add the player to {@code availablePlayers} — and the
+ * definition went with it. Here there is one definition per catalogue entry, read by every player,
+ * so a position on it would let one player's bee move every other player's token. {@code BssToken}
+ * therefore <em>names</em> an ability and owns the per-flight state; {@link #getName()} is the only
+ * field the two share.
  *
  * <p>So what is left is what an ability <em>is</em> rather than how it is delivered: a name, the
  * type it is eligible for, a sound key and a duration. Everything below this class that carries
- * numbers is a plain data holder, and nothing in Wave 2 flies a bee to one — see
- * {@link BeeAbilityHandlerNotPorted} for the handler half.
+ * numbers is a plain data holder, and nothing yet flies a bee to one — see
+ * {@link dev.matswuuu.simulator.beeswarm.bee.handler.BeeAbilityHandler} for the chain contract and
+ * {@code TokenService}'s class comment for the four missing inputs that keep the server half of the
+ * handler unwritten.
  *
  * <h2>What was <em>not</em> removed</h2>
  *

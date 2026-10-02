@@ -1,6 +1,5 @@
 package dev.matswuuu.simulator.beeswarm.bee.handler;
 
-import dev.matswuuu.simulator.beeswarm.ability.AbstractAbility;
 import dev.matswuuu.simulator.beeswarm.bee.controller.BeeEntityController;
 import dev.matswuuu.simulator.beeswarm.bee.controller.BeeHandler;
 import dev.matswuuu.simulator.beeswarm.bee.controller.EntityBee;
@@ -52,8 +51,13 @@ import java.util.UUID;
  * {@link #spawnToken} is called on arrival. In the monolith the thing those two name is a
  * {@code dev.matswuuu.beeswarm.entity.token.AbstractToken}, and the arrival path runs
  * {@code TokenService.tick} → an {@code AxisAlignedBB} intersection against every online player →
- * {@code UserCollectTokenEvent} → one of eighteen listeners that apply the effect. None of that is
- * ported; {@link AbstractAbility}'s class comment says why in full.
+ * {@code UserCollectTokenEvent} → one of eighteen listeners that apply the effect.
+ *
+ * <p><b>That arrival path is now ported</b> — see
+ * {@link dev.matswuuu.simulator.beeswarm.token.TokenService}, which owns a token's whole lifecycle
+ * and collects one by intersection — and the handler is still not written. The blocker is not the
+ * token any more; it is the four of {@link #getToken}'s seven steps that have no input here. Its
+ * own javadoc enumerates them.
  *
  * <p>So the honest position is that <b>this class is the chain contract and not a behaviour</b>.
  * Nothing flies a bee to an ability token today, which is also why registering a subclass would be
