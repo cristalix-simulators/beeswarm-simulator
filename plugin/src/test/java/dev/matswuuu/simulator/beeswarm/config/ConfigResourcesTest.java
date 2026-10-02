@@ -233,6 +233,24 @@ public class ConfigResourcesTest {
             // failure rather than a silence.
             "simulator.beeswarm.item.shopItem.amulet",
 
+            // The sprinkler slice. The fourth shopItem prefix, and the SMALLEST of the four - five
+            // entries, three stats each, fifteen references - which is exactly why listing it
+            // matters: a table this short is the one a reader is most likely to assume is covered,
+            // and the per-prefix "0 references" assertion below would have caught its absence only
+            // if it had been listed.
+            //
+            // Nothing here was RETYPED, and that is the finding rather than a non-event. All three
+            // names are `countable` in the monolith, `countable -> flat` is the tool's mechanical
+            // mapping, and simulator.stat declares all three `flat` - so `percentage` would have
+            // been the only wrong choice and it is not one the mechanical rule produces. Had a
+            // literal port used `percentage`, all fifteen buffs would have bound, validated and
+            // been dropped at runtime by Stat.canMerge (which compares getClass() before the name,
+            // verified with javap -c against the resolved commons jar), and the sprinkler would
+            // have watered nothing with no error anywhere. The three names are also in
+            // BeeStatNames.allRequired(), so their absence from simulator.stat is a named boot
+            // failure rather than an IllegalStateException from inside the sweep.
+            "simulator.beeswarm.item.shopItem.sprinkler",
+
             // Task 23, the bee abilities. FIVE prefixes rather than one, because the abilities are
             // bound one bean per kind (dev.matswuuu.simulator.beeswarm.ability.AbilityConfig) and a
             // prefix in this list is a prefix the walk is told about - so the five that grant a stat
@@ -738,6 +756,16 @@ public class ConfigResourcesTest {
                         dev.matswuuu.simulator.beeswarm.item.lootbox.persistent
                                 .BssModifierLootboxDocument.class,
                         dev.matswuuu.simulator.beeswarm.item.lootbox.BssModifierLootbox.TYPE))
+                // The sprinkler document, the ninth game item document and the fifth `shopItem`
+                // family, for the same reason as the eight above and the same family shape:
+                // GameObjectDocument's own @JsonTypeInfo cannot resolve a stored
+                // {"type":"sprinkler"} without it, so a player holding a sprinkler would fail to
+                // load with InvalidTypeIdException on their next login rather than at boot.
+                // BssSprinklerWiringTest round-trips a stored sprinkler through this mirror.
+                .registerSubtypes(new NamedType(
+                        dev.matswuuu.simulator.beeswarm.item.sprinkler.persistent
+                                .BssSprinklerDocument.class,
+                        dev.matswuuu.simulator.beeswarm.item.sprinkler.BssSprinkler.TYPE))
                 // The platform's own stat-document ids, mirrored because
                 // BssAmuletDocument.originalStats is a List<StatDocument<?>> and StatDocument has its
                 // own @JsonTypeInfo. The plugin's mapper gets these from simulator-core's

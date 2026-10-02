@@ -33,6 +33,7 @@ import dev.matswuuu.simulator.beeswarm.field.FieldConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssItemConfig;
+import dev.matswuuu.simulator.beeswarm.item.sprinkler.config.BssSprinklerConfig;
 import dev.matswuuu.simulator.beeswarm.item.egg.config.BssEggConfig;
 import dev.matswuuu.simulator.beeswarm.item.jelly.config.BssJellyConfig;
 import dev.matswuuu.simulator.beeswarm.item.lootbox.config.BssModifierLootboxConfig;
@@ -125,6 +126,29 @@ public class BeeSwarmConfigModule extends ConfigModule {
      * the long form.
      */
     private ConfigSupplier<BssAmuletConfig> amuletConfig;
+
+    /**
+     * The sprinkler catalogue, on {@code simulator.beeswarm.item.shopItem.sprinkler} — the fifth
+     * {@code shopItem} sibling, beside the tool, the armour, the amulet and (one prefix over)
+     * the special items.
+     *
+     * <p><b>Nothing collided here and nothing was re-keyed for a reason.</b> The monolith's
+     * {@code beeswarm/item/equipable/sprinkler/sprinkler.yml} declared the bare key
+     * {@code item.shopItem.sprinkler}, so a name-derived prefix would have been
+     * {@code simulator.beeswarm.item.shopItem.sprinkler} anyway — the same string. Unlike the armour
+     * (four files on {@code ...armor.bag.list}) and the amulet (five on
+     * {@code beeswarm.amulet.amulets}) there is no key collision to fix, and unlike the tools the
+     * per-entry {@code type: sprinkler} could be dropped because the prefix already says it.
+     *
+     * <p><b>The sprinkler is also the first {@code shopItem} prefix that has a consumer beyond the
+     * item itself.</b> {@code SPRINKLER_COUNT}, {@code SPRINKLER_RADIUS} and
+     * {@code SPRINKLER_RATE} are read every tick by
+     * {@link dev.matswuuu.simulator.beeswarm.field.sprinkler.SprinklerService}, so a typo in one of
+     * those names would not be a dead tooltip line — it would be a sprinkler that never fires. The
+     * three names are in {@link dev.matswuuu.simulator.beeswarm.stat.BeeStatNames#allRequired()},
+     * which turns their removal from {@code simulator.stat} into a named boot failure.
+     */
+    private ConfigSupplier<BssSprinklerConfig> sprinklerConfig;
 
     /**
      * The special-item catalogue, on {@code simulator.beeswarm.item.special} — the fourth
@@ -364,6 +388,10 @@ public class BeeSwarmConfigModule extends ConfigModule {
         this.itemConfig = service.registerConfig(BssItemConfig.class, "simulator.beeswarm.item.shopItem.tool");
         this.armorConfig = service.registerConfig(BssArmorConfig.class, "simulator.beeswarm.item.shopItem.armor");
         this.amuletConfig = service.registerConfig(BssAmuletConfig.class, "simulator.beeswarm.item.shopItem.amulet");
+        // The sprinkler catalogue, the fourth shopItem prefix and the fifth item family to bind
+        // one. See the field's javadoc: nothing collided, the type key was droppable, and unlike
+        // its four siblings its three stats have a reader that runs every second.
+        this.sprinklerConfig = service.registerConfig(BssSprinklerConfig.class, "simulator.beeswarm.item.shopItem.sprinkler");
         this.specialItemConfig = service.registerConfig(BssSpecialItemConfig.class, "simulator.beeswarm.item.special");
         this.badgeConfig = service.registerConfig(BssBadgeConfig.class, "simulator.beeswarm.badge");
         this.beeTypeConfig = service.registerConfig(BssBeeTypeConfig.class, "simulator.beeswarm.bee");

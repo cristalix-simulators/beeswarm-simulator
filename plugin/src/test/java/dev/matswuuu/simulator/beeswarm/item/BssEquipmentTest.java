@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.item;
 
+import dev.matswuuu.simulator.beeswarm.item.sprinkler.BssSprinkler;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
@@ -426,6 +427,10 @@ class BssEquipmentTest {
                 "and an amulet's is a property of its type too - the monolith's six amulet "
                         + "EquipmentKeys became one constant and the kind became AmuletKind, so there "
                         + "is no such thing as an amulet equipped in the hat slot");
+        assertEquals(EquipmentSlot.SPRINKLER, new BssSprinkler().getSlot(),
+                "and a sprinkler's likewise - the monolith's Sprinkler constructor set "
+                        + "part = EquipmentKey.SPRINKLER and BssSprinkler reproduces that as a "
+                        + "final constant rather than a per-entry slot field");
 
         // Both halves of the armour question, stated as the two SETS rather than as a per-element
         // loop. The previous form was `slot != EquipmentSlot.TOOL`, which Task 19 genuinely
@@ -442,13 +447,22 @@ class BssEquipmentTest {
                 "the armour slots are exactly the four BssArmor can declare, so BssArmorConfig's "
                         + "rejection of a TOOL or an AMULET slot is a rejection of the only two "
                         + "constants that are not armour slots");
-        assertEquals(Set.of(EquipmentSlot.TOOL, EquipmentSlot.AMULET),
+        // The sprinkler joined the non-armour set with the sprinkler slice, so this is now a claim
+        // about THREE constants rather than two, and it is stronger for it: an earlier revision of
+        // this assertion could not fail for any edit that did not touch the armour, and the version
+        // before THAT was the `slot != EquipmentSlot.TOOL` negation Task 19 genuinely invalidated.
+        // The set has to be restated by name whenever a slot arrives, which is the point - a new
+        // constant that nobody put in one of the two sets fails here rather than being classified
+        // by an expression that answers "false" for it and so never makes anyone look.
+        assertEquals(Set.of(EquipmentSlot.TOOL, EquipmentSlot.AMULET, EquipmentSlot.SPRINKLER),
                 Arrays.stream(EquipmentSlot.values())
                         .filter(slot -> !slot.isArmor())
                         .collect(Collectors.toSet()),
-                "and the non-armour slots are exactly TOOL and AMULET - the tool and the amulet, "
-                        + "which the equipment map treats identically: one name per slot, replaced "
-                        + "on equip");
+                "and the non-armour slots are exactly TOOL, AMULET and SPRINKLER - the three item "
+                        + "types that are not armour, which the equipment map treats identically: "
+                        + "one name per slot, replaced on equip. A sprinkler is here rather than "
+                        + "absent because it is a real BssItem with a fixed slot; an enum constant "
+                        + "with no item behind it is the lie EquipmentSlot's own header warns about");
     }
 
     @Test

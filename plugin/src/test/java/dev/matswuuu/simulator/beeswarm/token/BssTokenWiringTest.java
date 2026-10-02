@@ -125,9 +125,91 @@ class BssTokenWiringTest {
                 "and it does not schedule it by method reference either:\n" + module);
     }
 
+    /**
+     * The token sweep, however it is spelled — and it is narrower AND wider than what it replaced.
+     *
+     * <p><b>Narrower:</b> the previous second alternative was a bare {@code ::\s*tick\b}, which
+     * matched <em>any</em> scheduled method reference named {@code tick} anywhere in the module. That
+     * was a false positive waiting to happen, and the sprinkler slice is what set it off: a fifth
+     * {@code SafeScheduler.scheduleRepeating}, for a service that DOES have a producer, is written
+     * {@code Objects.requireNonNull(sprinklerService, …)::tick} — and the token assertion failed on
+     * it. The claim this test makes is about the <em>token</em> service, so the pattern now has to
+     * name the token service: a method reference on a token-typed expression.
+     *
+     * <p><b>Wider:</b> the scheduling alternative's argument scan was {@code [^)]*}, which stops at
+     * the first {@code )} — so a call written {@code scheduleRepeating(plugin,
+     * Objects.requireNonNull(tokenService, …)::expire, …)} was invisible to it, because the
+     * {@code Objects.requireNonNull} closes a parenthesis before the word {@code token} is reached.
+     * {@code [^;]*} scans the whole statement instead, which is what the assertion was always
+     * reaching for.
+     *
+     * <p>Neither change weakens the claim: a token sweep scheduled by any of those spellings still
+     * fails here, and one scheduled by a spelling this pattern misses would now also be missing
+     * {@code TokenService.TICK_PERIOD_TICKS} and every other mention of the service in the module.
+     * {@code BssSprinklerWiringTest.theSprinklerSweepIsScheduledFromPostInit} is the positive
+     * counterpart, so the two scheduled sweeps are now each pinned from their own side.
+     */
     private static final Pattern TOKEN_SWEEP =
-            Pattern.compile("::\\s*tick\\b|SafeScheduler\\s*\\.\\s*scheduleRepeating\\s*\\([^)]*token",
+            Pattern.compile("TokenService\\s*\\.\\s*TICK\\w*"
+                            + "|[\\w]*[Tt]oken\\w*\\s*::\\s*\\w*"
+                            + "|SafeScheduler\\s*\\.\\s*scheduleRepeating\\s*\\([^;]*[Tt]oken",
                     Pattern.CASE_INSENSITIVE);
+
+    /**
+     * The pattern, two-sided, so the narrowing the sprinkler slice forced cannot have quietly cost
+     * this test its claim.
+     *
+     * <p>Three spellings of a token sweep, all of which must still be caught, and two spellings of
+     * sweeps that are <em>not</em> the token service, which must not be. The second group is what
+     * the sprinkler sweep is: it is a {@code ::tick} method reference on a service whose name has
+     * nothing to do with tokens, and it is the shape the previous bare {@code ::\s*tick\b} matched.
+     *
+     * <p>Asserted on the pattern rather than on the module file, because the module file only ever
+     * contains the second group — a test can only prove the pattern catches a token sweep by
+     * feeding it one.
+     */
+    @Test
+    void theTokenSweepPatternStillCatchesATokenSweepAndNoOther() {
+        // One fixture per ALTERNATIVE, so a branch that is deleted fails this test rather than
+        // being covered by a sibling branch's match. That is the whole reason the list is four
+        // entries and not one convenient example.
+        List<String> tokenSweeps = List.of(
+                // alternative 1: the composed period constant
+                "SafeScheduler.scheduleRepeating(plugin, t, TokenService.TICK_PERIOD_TICKS, 25L);",
+                // alternative 2: a method reference on a token-typed expression - the spelling this
+                // repository used in the effect slice and the one the narrowing added
+                "this.tokenService::tick",
+                // alternative 3: any token word anywhere in a scheduleRepeating STATEMENT. The
+                // scan is `[^;]*` - statement-wide - where the monolith of this file used `[^)]*`.
+                // <b>The widening is DEFENSIVE and no test needs it:</b> the token word here is
+                // inside requireNonNull's own arguments, so it precedes the first `)` and `[^)]*`
+                // would match too. A mutation that puts the scan back to `[^)]*` SURVIVES this
+                // class, and that is reported rather than papered over - see the task report. It
+                // is kept because the statement shape this pattern exists to catch is one this
+                // repository has not written yet, and a scan that stops at the first `)` is one
+                // that would miss it silently.
+                "SafeScheduler.scheduleRepeating(plugin, Objects.requireNonNull(tokenService,"
+                        + " \"x\")::tick, t, 1L);");
+        for (String source : tokenSweeps) {
+            assertTrue(TOKEN_SWEEP.matcher(source).find(),
+                    "the pattern must still catch a token sweep written as: " + source);
+        }
+
+        List<String> otherSweeps = List.of(
+                "SafeScheduler.scheduleRepeating(plugin, Objects.requireNonNull(sprinklerService,"
+                        + " \"registerBeans() must run before postInit()\")::tick, "
+                        + "SprinklerService.TASK_NAME, SprinklerService.PERIOD_TICKS, "
+                        + "SprinklerService.PERIOD_TICKS);",
+                "SafeScheduler.scheduleRepeating(plugin, Objects.requireNonNull(effectService,"
+                        + " \"x\")::expireAllOnline, BssEffectService.TASK_NAME, 20L, 20L);",
+                "private SprinklerService sprinklerService;");
+        for (String source : otherSweeps) {
+            assertFalse(TOKEN_SWEEP.matcher(source).find(),
+                    "and it must NOT match a sweep belonging to another service, written as: "
+                            + source + " - matching it would make this test a tripwire on the "
+                            + "composition root rather than a claim about the token registry");
+        }
+    }
 
     @Test
     void noAbilityHandlerIsRegisteredBecauseNothingProducesTheFirstToken() {

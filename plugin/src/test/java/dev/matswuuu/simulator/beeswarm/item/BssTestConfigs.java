@@ -18,6 +18,7 @@ import dev.matswuuu.simulator.beeswarm.item.jelly.config.BssJellyConfig;
 import dev.matswuuu.simulator.beeswarm.item.lootbox.config.BssModifierLootboxConfig;
 import dev.matswuuu.simulator.beeswarm.item.modifier.config.BssModifierConfig;
 import dev.matswuuu.simulator.beeswarm.item.special.config.BssSpecialItemConfig;
+import dev.matswuuu.simulator.beeswarm.item.sprinkler.config.BssSprinklerConfig;
 import dev.matswuuu.simulator.beeswarm.item.treat.config.BssTreatConfig;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.battlepass.config.BattlePassConfig;
@@ -151,6 +152,29 @@ public final class BssTestConfigs {
         configuration.reload();
         assertNotNull(supplier.get(), "simulator.beeswarm.item.shopItem.amulet did not bind");
         return supplier;
+    }
+
+    /**
+     * The sprinkler catalogue, on {@code simulator.beeswarm.item.shopItem.sprinkler} - the fourth
+     * {@code shopItem} recipe, beside {@link #itemConfig()}, {@link #armorConfig()} and
+     * {@link #amuletConfig()}. Same recipe again: a second {@code ConfigurationService} rather than a
+     * shared one, because two prefixes cannot coexist in a single service without a second
+     * {@code reload()} whose failure would be attributed to whichever prefix sorted first.
+     *
+     * <p>Unlike its three siblings this one has a reader that is <b>not</b> an item: {@code
+     * SprinklerService.tick} reads {@code SPRINKLER_COUNT}, {@code SPRINKLER_RADIUS} and
+     * {@code SPRINKLER_RATE} off the created sprinkler every second through
+     * {@code getStatValue}, so the factory's enrichment is load-bearing for behaviour and not only
+     * for a tooltip.
+     *
+     * <p>Used by {@code dev.matswuuu.simulator.beeswarm.item.sprinkler.BssSprinklerDefinitionTest},
+     * {@code ...BssSprinklerWiringTest} and {@code ...shop.BssShopTest}, all for the reason the
+     * booster, shop, badge, perk, battle-pass, special-item, treat and jelly recipes are here: one
+     * binding recipe per prefix, so a fourth copy written inside the sprinkler package would be a
+     * second thing to keep in step with this one.
+     */
+    public static ConfigSupplier<BssSprinklerConfig> sprinklerConfig() {
+        return supplier(BssSprinklerConfig.class, "simulator.beeswarm.item.shopItem.sprinkler");
     }
 
     /**

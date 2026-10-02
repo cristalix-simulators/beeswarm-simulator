@@ -120,9 +120,30 @@ public class FieldService {
      *
      * <p>A null location, or one with no world, is "no flower" rather than a throw — the callers
      * are event handlers that ask about whatever block a player happened to interact with.
+     *
+     * <p>Delegates to {@link #getFlowerBlock(FieldPosition)} rather than doing the lookup itself, so
+     * there is one place that knows how a flower is keyed.
      */
     public FlowerBlock getFlowerBlock(Location location) {
-        return this.flowerBlocks.get(FieldPosition.of(location));
+        return getFlowerBlock(FieldPosition.of(location));
+    }
+
+    /**
+     * The flower at a block position, or {@code null}.
+     *
+     * <p><b>This is the overload that exists so the sprinkler never needs a {@code Location}.</b>
+     * The map is keyed by {@link FieldPosition}, which already carries a Bukkit world
+     * <em>name</em>, so anything that starts from a block position can end there without
+     * {@link #getFlowerBlock(Location)} ever converting one. See
+     * {@link dev.matswuuu.simulator.beeswarm.field.sprinkler.SprinklerConstruction} for what that
+     * buys and why the alternative — resolving a {@code Location} back out of a construction —
+     * would have reintroduced the world-identity mismatch slice 35 recorded.
+     *
+     * <p>A null position is "no flower", for the same reason the {@code Location} overload treats a
+     * null location as one.
+     */
+    public FlowerBlock getFlowerBlock(FieldPosition position) {
+        return position == null ? null : this.flowerBlocks.get(position);
     }
 
     public FlowerBlock getFlowerBlock(Block block) {

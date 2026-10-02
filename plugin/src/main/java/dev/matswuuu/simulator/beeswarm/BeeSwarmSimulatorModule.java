@@ -15,6 +15,7 @@ import dev.matswuuu.simulator.beeswarm.donate.BssCertainEggDonateProcessor;
 import dev.matswuuu.simulator.beeswarm.donate.BssHoneyDonateProcessor;
 import dev.matswuuu.simulator.beeswarm.donate.BssItemDonateProcessor;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
+import dev.matswuuu.simulator.beeswarm.field.sprinkler.SprinklerService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveManager;
 import dev.matswuuu.simulator.beeswarm.hive.HiveZone;
 import dev.matswuuu.simulator.beeswarm.hive.PollenConversionService;
@@ -46,6 +47,9 @@ import dev.matswuuu.simulator.beeswarm.item.modifier.persistent.BssStatItemModif
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssAmuletDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssArmorDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument;
+import dev.matswuuu.simulator.beeswarm.item.sprinkler.BssSprinkler;
+import dev.matswuuu.simulator.beeswarm.item.sprinkler.SprinklerItemFactory;
+import dev.matswuuu.simulator.beeswarm.item.sprinkler.persistent.BssSprinklerDocument;
 import dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItem;
 import dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItemFactory;
 import dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItemHandler;
@@ -212,6 +216,30 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      */
     BssEffectService effectService() {
         return this.effectService;
+    }
+
+    /**
+     * The sprinkler service, built in {@link #registerBeans()} and <b>scheduled</b> in
+     * {@link #postInit()}, beside the effect expiry sweep.
+     *
+     * <p>A field for {@link #effectService}'s reason and with the same reader shape: the sweep is a
+     * Bukkit repeating task that walks the online players the scheduler hands it, so it needs no
+     * per-player hook and is not a {@link GameServices} component.
+     *
+     * <p>{@code null} between the two hooks, which is never observable — a repeating task cannot
+     * fire before the plugin is enabled.
+     *
+     * @see dev.matswuuu.simulator.beeswarm.field.sprinkler.SprinklerService
+     */
+    private SprinklerService sprinklerService;
+
+    /**
+     * The sprinkler service, for the wiring test that asserts {@code postInit()} scheduled its
+     * sweep through {@link dev.matswuuu.simulator.beeswarm.util.SafeScheduler}. Package-visible for
+     * {@link #effectService()}'s reason.
+     */
+    SprinklerService sprinklerService() {
+        return this.sprinklerService;
     }
 
     public BeeSwarmSimulatorModule(Plugin plugin,
@@ -450,6 +478,32 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         GameObjectDocument.REGISTRY.registerSubtype(BssAmulet.TYPE, BssAmuletDocument.class);
         gameObjectService.registerConfig(configModule.getAmuletConfig());
         gameObjectService.registerFactory(new AmuletItemFactory(statService));
+
+        // The sprinklers, and the fifth family registered with the same four steps in the same
+        // order as the three above. It is NOT CountableItem and the `other` section is right for
+        // it - a sprinkler is a singleton per player that never stacks, so addItem's merge branch
+        // has nothing to do with one - and it is the only one of the five whose document exists to
+        // make something transient (BssSprinkler.getConstructions()) unreachable across a reload.
+        // See BssSprinklerDocument for why that is the monolith's behaviour reached structurally
+        // rather than by the monolith's quit listener.
+        GameObject.REGISTRY.registerSubtype(BssSprinkler.TYPE, BssSprinkler.class);
+        GameObjectDocument.REGISTRY.registerSubtype(BssSprinkler.TYPE, BssSprinklerDocument.class);
+        gameObjectService.registerConfig(configModule.getSprinklerConfig());
+        gameObjectService.registerFactory(new SprinklerItemFactory(statService));
+
+        // The sprinkler service and its sweep, and NOT a GameServices component for the reason
+        // GameServices states: the only reader is the Bukkit task registered at the bottom of
+        // postInit() below, and a field nothing reads is the lie the record exists to prevent. It
+        // is a LOCAL rather than a bare `new` because postInit needs it - and the shape is the same
+        // one the effect slice uses, a `protected` field assigned here and read there.
+        //
+        // `fieldService` is the local declared a dozen statements above this one, so the sweep
+        // waters the very same FieldService the bees gather from. `this::onlineBeeswarmPlayers` is
+        // the module's existing enumeration seam - the SAME method BssEffectService already takes -
+        // which is why it becomes a second reader of it rather than a second copy of it.
+        // `System::currentTimeMillis` is the clock the WET state's deadline is written from.
+        this.sprinklerService = new SprinklerService(fieldService, this::onlineBeeswarmPlayers,
+                System::currentTimeMillis);
 
         // The special items, and the four registrations in the same order as the three families
         // above. `BssSpecialItem` is CountableItem where the other three are not, and that is the
@@ -974,10 +1028,39 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 BssEffectService.TASK_NAME,
                 BssEffectService.EXPIRY_PERIOD_TICKS,
                 BssEffectService.EXPIRY_PERIOD_TICKS);
+
+        // The sprinkler sweep, and the FIFTH task this file schedules. It goes through SafeScheduler
+        // for the reason every task here does: Bukkit PERMANENTLY cancels a repeating task the first
+        // time it throws, with no warning, so an unguarded sweep would leave every placed sprinkler
+        // frozen forever with nothing saying so. SprinklerService.tick is the one scheduled method
+        // in this repository that divides by a value read from a stat - `tick % SPRINKLER_RATE` -
+        // which is precisely the shape of bug that takes the task down with it, and precisely why
+        // the divisor is a double (NaN, no exception) rather than an int. See the class comment.
+        //
+        // Scheduled from the main thread here and never from the injected `executor`, which is a
+        // virtual-thread pool for I/O and database writes: the sweep writes FlowerBlock.value and
+        // lastIncrease, which the collection side also writes from here.
+        //
+        // PERIOD_TICKS is 20 - one second - which is the monolith's
+        // `@Scheduled(fixedRate = 1, TimeUnit.SECONDS)` on SprinklerScheduled, unchanged. A player's
+        // SPRINKLER_RATE then divides that period, so a rate of 5 fires every five sweeps.
+        SafeScheduler.scheduleRepeating(plugin,
+                Objects.requireNonNull(sprinklerService,
+                        "registerBeans() must run before postInit()")::tick,
+                SprinklerService.TASK_NAME,
+                SprinklerService.PERIOD_TICKS,
+                SprinklerService.PERIOD_TICKS);
     }
 
     /**
      * Every online player, narrowed to Beeswarm's.
+     *
+     * <p><b>Package-private since the sprinkler slice, and it now has two readers.</b> It was
+     * {@code private} while {@code BssEffectService} was its only consumer; {@code SprinklerService}
+     * takes the same method reference rather than a second copy of the {@code Bukkit.getOnlinePlayers
+     * () … filter … map} chain, because a second copy is a second thing to keep in step with a
+     * filter that silently decides who a scheduled task skips. A reader count is not a reason to
+     * widen a seam — this is, because the alternative was duplication rather than a call.
      *
      * <p>The third seam of this shape in this file — see {@link #findPlayer(UUID)} and
      * {@link #findPosition(SimulatorPlayer)} for the first two — and the reason is that
@@ -994,7 +1077,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * <p>Main thread only, and it is: {@link Bukkit#getOnlinePlayers()} is Bukkit API and the sole
      * caller is a Bukkit repeating task.
      */
-    private Collection<BeeSwarmPlayer> onlineBeeswarmPlayers() {
+    Collection<BeeSwarmPlayer> onlineBeeswarmPlayers() {
         return Bukkit.getOnlinePlayers().stream()
                 .map(player -> player.getBungeePlayer())
                 .filter(BeeSwarmPlayer.class::isInstance)

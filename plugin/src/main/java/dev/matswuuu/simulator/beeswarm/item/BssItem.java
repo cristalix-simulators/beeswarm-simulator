@@ -14,7 +14,9 @@ import java.util.List;
 /**
  * The base of every Beeswarm item, and the platform's {@link GameObject} + {@link HasStats} pair
  * put together. {@link BssTool}, {@link BssArmor} and {@link BssAmulet} are the three subtypes this
- * project ships; the monolith's sprinkler family becomes a sibling of them.
+ * project shipped through Wave 2, and {@link dev.matswuuu.simulator.beeswarm.item.sprinkler.BssSprinkler}
+ * is the fourth — the monolith's sprinkler family, which was a sibling of those three and is now one
+ * here.
  *
  * <p>There is no ported item registry here, and that is a decision rather than an omission. The
  * monolith had {@code ItemService} (99 LOC) + {@code ItemConfiguration} (81) + {@code ItemMixin}

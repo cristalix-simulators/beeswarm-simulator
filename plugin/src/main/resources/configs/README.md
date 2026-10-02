@@ -80,6 +80,7 @@ list as a value.
 | `simulator.beeswarm.item.shopItem.amulet` | `amulet.yml` | Wave 2 (Task 19) | partial — all 17 of the monolith's amulets and all 123 of its buff **ranges**, verbatim; re-keyed, and it resolves a five-file prefix collision. The ranges are not rolled yet: the roll needs a `Random` and the player's equipped amulet, so it is the stardust wave's. See below. |
 | `simulator.beeswarm.item.shopItem.armor` | `armor.yml` | Wave 2 (Task 18) | real — all 34 of the monolith's armour pieces, values verbatim; re-keyed five ways, and it resolves the four-file prefix collision the tool slice left open. See below. |
 | `simulator.beeswarm.item.shopItem.tool` | `item.yml` | Wave 2 (Task 17) | real — all 20 of the monolith's tools, values verbatim; re-keyed in four ways. See below. |
+| `simulator.beeswarm.item.shopItem.sprinkler` | `sprinkler.yml` | Wave 3 (Task 36) | real — all 5 of the monolith's sprinklers and all 15 of its numbers, verbatim; re-keyed three ways and **not one stat retyped**, which is the finding. It is also the first `shopItem` prefix whose subsystem has a reader that runs every second. See below. |
 | `simulator.stat` | `stat.yml` + `stat-monolith.yml` | Wave 1 (Task 6, Task 13) | real — all 48 of the monolith's `StatName`s, plus the 8 this platform composes. `stat.yml` is hand-written; `stat-monolith.yml` is generated. See below. |
 | `simulator.world` | `world.yml` | Wave 1 | real — the starting apiary; later worlds are Wave 1's job |
 | `simulator.resource` | `resource.yml` | Wave 2 (Task 22) | real — the game's currency, and **two** entries rather than one: the `honey` balance and the `honey-earned` counter. See below. |
@@ -957,10 +958,12 @@ the only mitigation available from config; the title format is simulator-core's.
   `BssChannel.USE_ITEMS` = `bss:use-items` has no server-side listener, and the mod module is a
   twelve-line entrypoint, so nothing in this repository sends either. No channel was added.
 
-## `simulator.shop` — 27 products at the monolith's prices, and 55 that cannot be
+## `simulator.shop` — 32 products at the monolith's prices, and 50 that cannot be
 
-Ten shops and twenty-seven products, every honey price the monolith's own honey-priced shops carried,
-verbatim. One line of Beeswarm Java, and it is the one the platform does not own.
+Eleven shops and thirty-two products, every honey price the monolith's own honey-priced shops carried,
+verbatim. One line of Beeswarm Java, and it is the one the platform does not own. The eleventh shop
+and the last five products are Task 36's: `sprinkler-shop` was honey-priced in the monolith and
+absent only because nothing declared a `GameObject` for a sprinkler.
 
 ### What simulator-core already had, so nothing of it was written here
 
@@ -1015,9 +1018,9 @@ has no row for all fail it.
 
 1. **Not a registered `GameObject` (30).** The ten modifier lootboxes, `gold-egg`, `star-treat`, the
    four `certain-egg-*`, `basic-egg`, `treat`, `royal-jelly`, `gumdrops`, `ant-pass`, `stinger`,
-   `magic-bean`, `glitter`, `hive-slot`, `ticket`, and the five sprinklers (sprinklers are deferred:
-   `simulator.beeswarm.item.shopItem.sprinkler` has no registered prefix). A name nothing registers
-   throws inside `ShopService.init`, at boot.
+   `magic-bean`, `glitter`, `hive-slot`, `ticket`, and the five sprinklers (sprinklers were deferred
+   until Task 36 registered `simulator.beeswarm.item.shopItem.sprinkler`, and are **now shipped** —
+   see the amendment below). A name nothing registers throws inside `ShopService.init`, at boot.
 
    > **Amended by Wave 2's egg slice: six of these thirty now resolve.** `basic-egg`, `gold-egg`
    > and the four `certain-egg-*` are registered `GameObject`s — `BssEgg.TYPE` → `BssEgg`,
@@ -1047,6 +1050,22 @@ has no row for all fail it.
    > still 30. `everyNotRegisteredProductReallyIsUnbuildable` walks `configs/shop.yml`, which none of
    > these slices touched, and a new assertion checks that the three moved names really are declared
    > and really are still omitted.
+   >
+   > **Amended a third time by Task 36, the sprinkler slice — and these five LEFT the list rather
+   > than changing reason.** `simulator.beeswarm.item.shopItem.sprinkler` now exists
+   > (`configs/sprinkler.yml`, five sprinklers), so `basic-sprinkler`, `silver-sprinkler`,
+   > `golden-sprinkler`, `diamond-sprinkler` and `emerald-sprinkler` are buildable, and
+   > `configs/shop.yml` now declares an eleventh shop, `sprinkler-shop`, with all five at the
+   > monolith's own honey prices (1111111 → 35555555555, which is the only thing they were priced
+   > in). Their five `BssShopTest` fixture rows moved from `Omitted.NOT_REGISTERED` to shipped, and
+   > the count above is **25**.
+   >
+   > They are the one omission that left rather than changed its reason, because they were never
+   > honey-exempt — see item 2 — and it is the reason `everyNotRegisteredProductReallyIsUnbuildable`
+   > matters: that assertion looks each `NOT_REGISTERED` name up in a fully wired
+   > `GameObjectService` and requires it to be absent. Leaving the sprinklers' rows as they were
+   > would have made it pass on a claim about production that had stopped being true, and would have
+   > failed the moment the test's own `wiredObjects()` registered the prefix.
 2. **Priced in items, or in both (23).** `itemPrice: {pineapple: 5, moon-charm: 1}` has no
    representation in a resource map. Carrying the honey half alone would make each item strictly
    cheaper than the monolith made it — invented balance — and dropping the honey half would make it
@@ -1054,9 +1073,11 @@ has no row for all fail it.
    `basic-boots`, `ocelot-hat`, `belt-bag`, `hiking-boots`, `beekeepers-mask`, `mondo-belt-bag`,
    `beekeepers-boots`, `void-vacuum`, `bubble-mask`, `diamond-mask`, `plasma-scythe`, `fire-mask`,
    `demon-mask`, `honey-mask`, `quantum-collector`, `honey-combelt`, `cosmic-clipper`, `gummy-mask`,
-   `gummy-boots`, `moon-amulet`. **Three whole shops vanish for this reason alone** — `badge-shop`,
-   `gummy-shop` and `sprinkler-shop` — and `products` is `@NotEmpty`, so a shop with nothing in it
-   could not be declared at all.
+   `gummy-boots`, `moon-amulet`. **Two whole shops vanish for this reason alone** — `badge-shop` and
+   `gummy-shop` — and `products` is `@NotEmpty`, so a shop with nothing in it could not be declared
+   at all. `sprinkler-shop` was the third of the three and is now **shipped**: its five products were
+   honey-priced in the monolith and were absent only because nothing declared a `GameObject` for
+   them, so they left item 1 rather than this one.
 3. **Free (2).** `ShopProductDefinition.price` is `Map<@NotBlank String, @Positive Long>`, so
    `honeyPrice: 0` is a **validation failure**, and a product with no price at all violates
    `@NotEmpty`. `scooper` and `pouch` are the monolith's starter items; this platform has no starter
@@ -1090,6 +1111,72 @@ are typed by its own catalogue — `item.yml` and `armor.yml`, both already cove
 `ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes`. So `simulator.shop` is not a
 stat-referencing prefix, and `BssShopTest.theShopGrantsNoStatAndSoIsNotAStatReferencingPrefix` says
 so from the other direction.
+
+## `simulator.beeswarm.item.shopItem.sprinkler` — 5 sprinklers, and the one family nothing had to be retyped
+
+All five of the monolith's `beeswarm/item/equipable/sprinkler/sprinkler.yml` entries, verbatim in name
+and in all fifteen of their stat values. Re-keyed three ways, and every one of them is a re-keying the
+tool catalogue already established: the bare `item.shopItem.sprinkler.list` key becomes
+`simulator.beeswarm.item.shopItem.sprinkler.sprinklers`, the per-entry `type: sprinkler` is dropped
+because the prefix already says it, and `buffs: {NAME: {...}}` becomes `stats: [{...}]` because the
+map key duplicated the stat's own `name` in all five entries, in all fifteen of them.
+
+**The target prefix is the one the mechanical derivation already produced, and that is the first
+time in this migration that has happened.** The monolith's key was the bare `item.shopItem.sprinkler`,
+so `simulator.` + that path is the same string the rule declares — there is no key collision to
+repair, unlike the armour's four files on `item.shopItem.armor.bag.list` and the amulet's five on
+`beeswarm.amulet.amulets`.
+
+### The retyping finding: nothing needed retyping, and that is the risk
+
+Every other item family here has at least one stat whose monolith type could not be carried across
+mechanically — the tool's twelve `*_POLLEN` buffs, the armour's `DEFENSE` (a `progressive`), the
+amulet's four `progressive` buffs, the modifiers' twenty-one. **The sprinkler's three names need
+none, and no `STAT_TYPE_OVERRIDES` row was added for them.**
+
+The reason is that all three are `countable` in the monolith, `countable -> flat` is
+`MONOLITH_TYPE_TO_PLATFORM`'s mechanical rule, and all three are declared `type: flat` in the
+generated `stat-monolith.yml` (`defaultValue: 0.0`, `minValue: 0.0`, `maxValue: 1000.0`) — which is
+what `Stat.canMerge` compares against, class first (verified with `javap -c` against the resolved
+`commons` jar: `getClass()` is compared by reference and only then is the name compared, ignoring
+case).
+
+So the buffs are `flat` here, and that is worth a paragraph rather than a shrug: the one way a
+literal port of this file could be wrong is `percentage`, the monolith's most common type and the
+one every sibling family was fighting. Fifteen buffs of the wrong class would have **bound,
+validated, and been dropped at runtime** with no exception, no log and no entry in any test report,
+and the sprinkler would have watered exactly one block per placement and reported success.
+`ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes` now lists this prefix, and its
+per-prefix "0 references" assertion is what makes the listing coverage rather than a claim:
+`BssSprinklerDefinitionTest.everyBuffIsAFlatStatAndNotAPercentOne` and
+`…aPercentageBuffForOneOfTheThreeNamesIsDroppedRatherThanMerged` cover it from the Java side.
+
+### Why these three names had to become *required*
+
+They were all declared in `simulator.stat` long before this slice, and being declared and being
+required are different states — only the second is guarded, by `BeeStatNames.allRequired()` →
+`StatRegistry.validate` at boot. Without the addition, deleting a line from the *generated*
+`stat-monolith.yml` would have left a green build and a server that throws
+`IllegalStateException: Stat 'SPRINKLER_RATE' is not registered` from `getStatValue` **inside the
+once-per-second watering sweep**, where `SafeScheduler.guard` catches it: every placed sprinkler in
+the game would stop watering and the log would show one line about one task. That is the worst
+failure mode available to this project, so the three names are required and `tools/migrate-configs`'s
+Python mirror of the list was bumped from 47 to 50 alongside.
+
+### What is not here, and each exclusion has a reason
+
+- **No `EquipmentSlot`-carrying id.** The monolith's `EquipmentKey.SPRINKLER` carried the inventory
+  slot id `337`, the same value all six amulet keys carried; this project's `EquipmentSlot` carries no
+  id at all, so the collision is unreachable rather than merely avoided.
+- **No placement *construction* in the equipment map.** A placement is a `FieldPosition` on the
+  sprinkler item, and the item's document stores the name alone — so a placement cannot survive a
+  reload. That is the monolith's behaviour reached structurally rather than by its
+  `GamePlayerQuitSprinklerListener`, and `BssSprinklerWiringTest.aPlacementCannotSurviveTheDocumentRoundTrip`
+  is the assertion.
+- **No bounding boxes.** The monolith's second sprinkler file, `sprinkler-structure.yml`, declared
+  five `uniqueBoundingBoxes` ids and the boxes themselves came from the Wada registry. That is
+  `migrate-configs`' `bounding-boxes` rule, `deferred`, wave 4 — it is not this prefix and saying so
+  is why it is not in the migrated row above.
 
 ## `simulator.perk` — 9 entries for 7 perks, because the platform needs two names of its own
 
@@ -1837,11 +1924,11 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | deferred | 2 | 10 |
 | deferred | 3 | 1 |
 | deferred | 4 | 20 |
-| deferred | later | 37 |
+| deferred | later | 36 |
 | dropped | 1 | 8 |
 | migrated | 1 | 1 |
 | migrated | 2 | 44 |
-| migrated | 3 | 1 |
+| migrated | 3 | 2 |
 | partial | 1 | 2 |
 | partial | 2 | 1 |
 | partial | 3 | 9 |
@@ -1893,7 +1980,7 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/item/equipable/armor/boots.yml` | `item.shopItem.armor.bag` | `simulator.beeswarm.item.shopItem.armor` | migrated | 2 | all 34 pieces across 4 files that ALL declared item.shopItem.armor.bag.list - a monolith key collision, since the last file merged won; part: is a per-entry slot: bound to EquipmentSlot, and 14 of the 25 granted stat names are flat where the monolith said percentage because simulator.stat declares them flat |
 | `beeswarm/item/equipable/armor/hat.yml` | `item.shopItem.armor.bag` | `simulator.beeswarm.item.shopItem.armor` | migrated | 2 | all 34 pieces across 4 files that ALL declared item.shopItem.armor.bag.list - a monolith key collision, since the last file merged won; part: is a per-entry slot: bound to EquipmentSlot, and 14 of the 25 granted stat names are flat where the monolith said percentage because simulator.stat declares them flat |
 | `beeswarm/item/equipable/sprinkler/sprinkler-structure.yml` | `game.world` | `simulator.beeswarm.world.boxes` | deferred | 4 | 17 bounding-box ids, and the boxes themselves came from the Wada registry -- this is the evidence that field geometry was never in config |
-| `beeswarm/item/equipable/sprinkler/sprinkler.yml` | `item.shopItem.sprinkler` | `simulator.beeswarm.item.shopItem.sprinkler` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
+| `beeswarm/item/equipable/sprinkler/sprinkler.yml` | `item.shopItem.sprinkler` | `simulator.beeswarm.item.shopItem.sprinkler` | migrated | 3 | all five sprinklers; the target is the prefix the mechanical derivation already produced because the monolith's key was the bare `item.shopItem.sprinkler`, type: is dropped and buffs becomes a stats list, and NONE of the three stat names needed retyping - all three are `countable` in the monolith and `flat` in simulator.stat, so a literal port's only way to be wrong was to write `percentage` and have Stat.canMerge drop all fifteen buffs silently. The sprinkler-structure.yml sibling is the deferred bounding-boxes rule, not this one |
 | `beeswarm/item/equipable/tool/tool.yml` | `item.shopItem.tool` | `simulator.beeswarm.item.shopItem.tool` | migrated | 2 | all 20 tools; buffs re-keyed to stats, and the 12 percentage *_POLLEN buffs are flat here because simulator.stat declares them flat |
 | `beeswarm/item/inventory.yml` | `item.base.other` | `simulator.beeswarm.item.base.other` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/item/item.yml` | `beeswarm.item.limit` | `simulator.beeswarm.item.limit` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |

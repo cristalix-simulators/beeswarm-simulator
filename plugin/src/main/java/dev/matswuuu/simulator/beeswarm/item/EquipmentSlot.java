@@ -1,11 +1,14 @@
 package dev.matswuuu.simulator.beeswarm.item;
 
 /**
- * The slots a Beeswarm item can be equipped in. Six constants: the tool, the amulet and the four
- * armour slots, which is every slot a ported item occupies. {@code SPRINKLER} is still absent,
- * and an enum constant with no item behind it is a lie the compiler cannot catch — the same rule
- * {@code GameServices} states for its own components. Add a constant in the slice that ports its
- * item.
+ * The slots a Beeswarm item can be equipped in. Seven constants: the tool, the amulet, the
+ * sprinkler and the four armour slots, which is every slot a ported item occupies.
+ *
+ * <p>The eighth constant the monolith's {@code EquipmentKey} had — well, the seventh — is gone:
+ * {@code SPRINKLER} was one of the twelve, and it arrived with this enum's seventh constant in the
+ * sprinkler slice. An enum constant with no item behind it is a lie the compiler cannot catch — the
+ * same rule {@code GameServices} states for its own components — which is why this header used to
+ * say {@code SPRINKLER} was still absent and pointed at the slice that would add it.
  *
  * <p>Replaces the monolith's {@code EquipmentKey}, which had twelve constants —
  * {@code HAT BAG BELT BOOTS TOOL SPRINKLER} plus six amulets — and is <b>deliberately not
@@ -23,7 +26,9 @@ package dev.matswuuu.simulator.beeswarm.item;
  *       two entries of the equipment map, whatever the client chooses to draw them in. The id is
  *       a client inventory-slot index in a 1.12 protocol, it is not a slot <em>kind</em>, and it
  *       belongs with the inventory payload the wave that needs it builds. <b>Do not add an id
- *       here.</b></li>
+ *       here.</b> That collision is now unreachable rather than merely avoided: {@code AMULET} and
+ *       {@code SPRINKLER} are both constants, so a player wearing one and placing the other gets
+ *       two entries in the equipment map.</li>
  *   <li>{@code HAT(302) BAG(303) BELT(304) BOOTS(305)} were the only four that were both
  *       distinct and correct, and they are the four a {@code BssArmor} can name. {@code TOOL(269)}
  *       joins them; the other seven do not.</li>
@@ -96,29 +101,47 @@ public enum EquipmentSlot {
     /**
      * Foot armour. The monolith's {@code EquipmentKey.BOOTS(305)}; 6 pieces.
      */
-    BOOTS;
+    BOOTS,
+
+    /**
+     * The sprinkler. The monolith's {@code EquipmentKey.SPRINKLER}, whose inventory slot id
+     * {@code 337} was the same value all six amulet keys carried — see the class javadoc for why
+     * that collision cannot exist here, since this enum carries no id at all.
+     *
+     * <p><b>Appended rather than grouped</b> with {@link #TOOL} and {@link #AMULET}, and that is
+     * the whole of its placement. Jackson resolves a numeric enum by <em>ordinal</em>, so
+     * inserting a constant in the middle would silently renumber every slot after it. The
+     * persisted form is the name — {@code BeeSwarmPlayerDocument.equipment} is a
+     * {@code Map<EquipmentSlot, String>} keyed by constant name, and {@code armor.yml}'s
+     * {@code slot:} resolves by name too — so the only way a number reaches this enum is a
+     * hand-edited {@code armor.yml}, which is a config typo rather than a migration. Grouping the
+     * three non-armour slots would have bought readability at the cost of turning that typo into a
+     * different one.
+     */
+    SPRINKLER;
 
     /**
      * Whether an item of this slot is <b>armour</b>, which is the same question as whether the
      * slot may be claimed by {@link BssArmor}.
      *
-     * <p>An exhaustive {@code switch} rather than {@code this != TOOL}, on purpose. The
+* <p>An exhaustive {@code switch} rather than {@code this != TOOL}, on purpose. The
      * {@code !=} version was true through the tool slice and quietly wrong the day
      * {@code AMULET} arrived, so it is stated as the switch it always should have been: adding a
      * constant to this enum now fails to compile until someone has said whether the new slot is
-     * an armour slot. Both non-armour cases are named rather than folded, because the two are not
-     * interchangeable — {@code AMULET} can never be declared by an {@link ArmorDefinition} and
-     * {@code BssArmorConfig} rejects it for the same reason it rejects {@link #TOOL}, while the
+     * an armour slot. All three non-armour cases are named rather than folded, because the two are
+     * not interchangeable — {@code AMULET} can never be declared by an {@link ArmorDefinition} and
+     * {@link BssArmorConfig} rejects it for the same reason it rejects {@link #TOOL}, while the
      * equipment map treats both identically.
      *
-     * <p>Consumed by {@code BssArmorConfig.getDefinitions()}, which rejects an armour declaring a
-     * non-armour slot by name at registration, so a config that does it is a boot failure rather
-     * than a hat competing with a net for one slot.
+     * <p>{@code SPRINKLER} joined the {@code false} side by the same argument: a sprinkler is
+     * declared by a {@link dev.matswuuu.simulator.beeswarm.item.sprinkler.SprinklerDefinition},
+     * which is not an {@link ArmorDefinition}, and {@link BssArmorConfig} rejects a non-armour
+     * slot by name at registration.
      */
     public boolean isArmor() {
         return switch (this) {
             case HAT, BAG, BELT, BOOTS -> true;
-            case TOOL, AMULET -> false;
+            case TOOL, AMULET, SPRINKLER -> false;
         };
     }
 

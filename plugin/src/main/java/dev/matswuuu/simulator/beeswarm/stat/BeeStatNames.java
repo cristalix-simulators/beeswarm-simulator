@@ -192,6 +192,38 @@ public class BeeStatNames {
      */
     public final String MOB_RESPAWN_TIME = "MOB_RESPAWN_TIME";
 
+    /**
+     * The three stats a sprinkler grants, added for the sprinkler slice — and the first three in
+     * this class that <b>every one of their fifteen values is a whole number of blocks, places or
+     * seconds</b>.
+     *
+     * <p>{@code SPRINKLER_COUNT} is how many sprinklers run at once, {@code SPRINKLER_RADIUS} how
+     * many blocks each reaches and {@code SPRINKLER_RATE} how many sweeps separate two firings. The
+     * monolith called all three {@code countable}, which is the third of its three stat types and
+     * maps to {@code flat} — see the migration tool's {@code MONOLITH_TYPE_TO_PLATFORM}.
+     *
+     * <p><b>Read them bare.</b> The platform's rule for a {@code percent} stat is that the caller
+     * applies {@code 1 + value} itself, and none of these three is a {@code percent}: they are
+     * declared {@code type: flat} in the generated {@code stat-monolith.yml} at
+     * {@code defaultValue: 0.0} — the same state {@link #MOB_RESPAWN_TIME} was in before Task 32
+     * retyped it, and the same reason it is the odd one out. {@link
+     * dev.matswuuu.simulator.beeswarm.field.sprinkler.SprinklerService} casts {@code RADIUS} to an
+     * {@code int} and takes the {@code double} result of the modulo in {@code RATE} as written,
+     * neither of which survives a {@code 1 + value}.
+     *
+     * <p><b>Why they had to be added at all</b>, given all three were already declared: being
+     * declared and being <em>required</em> are different states, and only the second is guarded.
+     * {@code stat-monolith.yml} is generated, so a regeneration that dropped one of them would have
+     * left a green build and a server that throws {@code IllegalStateException: Stat
+     * 'SPRINKLER_RATE' is not registered} from {@link #getStatValue} — inside the sweep, where
+     * {@code SafeScheduler} catches it and <b>every sprinkler in the game stops watering</b> and
+     * nothing says so. That is the single worst failure mode available to this project, and
+     * {@link StatRegistry#validate} at boot is the guard that turns it into a named list.
+     */
+    public final String SPRINKLER_COUNT = "SPRINKLER_COUNT";
+    public final String SPRINKLER_RADIUS = "SPRINKLER_RADIUS";
+    public final String SPRINKLER_RATE = "SPRINKLER_RATE";
+
     public String pollen(PollenColor color) {
         return color.name() + "_POLLEN";
     }
@@ -231,7 +263,8 @@ public class BeeStatNames {
                 CAPACITY, CAPACITY_MULTIPLIER, MOVE_SPEED, BEE_ATTACK, BEES_AMOUNT,
                 TOOL_SPEED, PATCHES_COLLECT, POLLEN_COLLECT,
                 DEFENSE, BEE_ABILITY_RATE, LOOT_LUCK,
-                BOND_TREATS, MOB_RESPAWN_TIME));
+                BOND_TREATS, MOB_RESPAWN_TIME,
+                SPRINKLER_COUNT, SPRINKLER_RADIUS, SPRINKLER_RATE));
         for (PollenColor color : PollenColor.values()) {
             names.add(pollen(color));
             names.add(instantConversion(color));

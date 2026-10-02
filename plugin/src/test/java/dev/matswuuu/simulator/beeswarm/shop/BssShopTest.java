@@ -12,6 +12,8 @@ import dev.matswuuu.simulator.beeswarm.item.BssArmor;
 import dev.matswuuu.simulator.beeswarm.item.BssEquipment;
 import dev.matswuuu.simulator.beeswarm.item.BssTestConfigs;
 import dev.matswuuu.simulator.beeswarm.item.BssTool;
+import dev.matswuuu.simulator.beeswarm.item.sprinkler.BssSprinkler;
+import dev.matswuuu.simulator.beeswarm.item.sprinkler.SprinklerItemFactory;
 import dev.matswuuu.simulator.beeswarm.item.EquipmentSlot;
 import dev.matswuuu.simulator.beeswarm.item.ToolItemFactory;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
@@ -231,15 +233,23 @@ class BssShopTest {
             new MonolithProduct("red-shop", "fire-mask", 100000000L, Omitted.ITEM_PRICE),
             new MonolithProduct("red-shop", "demon-mask", 5000000000L, Omitted.ITEM_PRICE),
             new MonolithProduct("red-shop", "red-port-o-hive", 12500000L, null),
-            // --- largeShop.yml: badge-shop, sprinkler-shop and gummy-shop
+            // --- largeShop.yml: badge-shop, sprinkler-shop and gummy-shop. The five sprinklers
+            // carry a null omission reason since the sprinkler wave: they were NOT_REGISTERED here
+            // only because no GameObjectConfig declared those names, configs/sprinkler.yml now does,
+            // and configs/shop.yml ships sprinkler-shop at the monolith's own honey prices. Leaving
+            // the NOT_REGISTERED rows would have made everyNotRegisteredProductReallyIsUnbuildable
+            // assert a falsehood about production - it looks each name up in a wired
+            // GameObjectService - and it would have failed the moment this test's own
+            // wiredObjects() registered the prefix. That is the state the assertion exists to
+            // catch, so the fixture moved rather than the assertion.
             new MonolithProduct("badge-shop", "honey-mask", 100000000L, Omitted.ITEM_PRICE),
             new MonolithProduct("badge-shop", "quantum-collector", 25000000000L, Omitted.ITEM_PRICE),
             new MonolithProduct("badge-shop", "honey-combelt", 75000000L, Omitted.ITEM_PRICE),
-            new MonolithProduct("sprinkler-shop", "basic-sprinkler", 1111111L, Omitted.NOT_REGISTERED),
-            new MonolithProduct("sprinkler-shop", "silver-sprinkler", 22222222L, Omitted.NOT_REGISTERED),
-            new MonolithProduct("sprinkler-shop", "golden-sprinkler", 333333333L, Omitted.NOT_REGISTERED),
-            new MonolithProduct("sprinkler-shop", "diamond-sprinkler", 2444444444L, Omitted.NOT_REGISTERED),
-            new MonolithProduct("sprinkler-shop", "emerald-sprinkler", 35555555555L, Omitted.NOT_REGISTERED),
+            new MonolithProduct("sprinkler-shop", "basic-sprinkler", 1111111L, null),
+            new MonolithProduct("sprinkler-shop", "silver-sprinkler", 22222222L, null),
+            new MonolithProduct("sprinkler-shop", "golden-sprinkler", 333333333L, null),
+            new MonolithProduct("sprinkler-shop", "diamond-sprinkler", 2444444444L, null),
+            new MonolithProduct("sprinkler-shop", "emerald-sprinkler", 35555555555L, null),
             new MonolithProduct("gummy-shop", "cosmic-clipper", 750000000L, Omitted.ITEM_PRICE),
             new MonolithProduct("gummy-shop", "gummy-mask", 5000000000L, Omitted.ITEM_PRICE),
             new MonolithProduct("gummy-shop", "certain-egg-gummy", null, Omitted.NOT_REGISTERED),
@@ -341,13 +351,79 @@ class BssShopTest {
                         .orElseThrow(() -> new AssertionError(name + " is not priced in " + BALANCE
                                 + " but in " + priceNames(product)))
                         .getValue();
-                if (price.toDouble() != expected.honey().doubleValue()) {
-                    problems.add(name + " costs " + price.toDouble() + " honey and the monolith's "
-                            + "honeyPrice was " + expected.honey());
+                // Compared with BigNumber.equals(BigNumber) rather than through toDouble(), and that
+                // is a STRENGTHENING: `ShopService.init` builds every price as
+                // `new BigNumber((double) price.longValue())` and `BigNumber` is mantissa x
+                // 10^exponent, so `toDouble()` reconstructs a double and loses digits on a large
+                // price. `diamond-sprinkler` is the first value in this file big enough to show it -
+                // its monolith price of 2444444444 reads back as 2.4444444439999995E9 - so the
+                // previous `toDouble()` comparison would have failed on a config that is correct.
+                // `equals` is the platform's own exact decimal comparison, and it is the right
+                // assertion for "the YAML carried the monolith's number": it compares the bound
+                // value against the value the platform derives from that same Long.
+                //
+                // The precision loss itself is NOT swallowed by this: it is the subject of
+                // theDiamondSprinklerPriceIsTheOneValueBigNumberCannotRoundTrip, which states it.
+                BigNumber want = new BigNumber(expected.honey().doubleValue());
+                if (!price.equals(want)) {
+                    problems.add(name + " costs " + BigNumber.format(price) + " honey ("
+                            + price.toDouble() + " as a double) and the monolith's honeyPrice was "
+                            + expected.honey());
                 }
             }
         }
         assertEquals(List.of(), problems, String.join("\n", problems));
+    }
+
+    /**
+     * The one price in this file the platform's own number type cannot hold exactly, named rather
+     * than absorbed into a tolerance.
+     *
+     * <p>{@code diamond-sprinkler}'s monolith {@code honeyPrice} is {@code 2444444444}, and it
+     * arrives here as {@code ShopService.init}'s {@code new BigNumber((double) 2444444444L)}.
+     * {@code BigNumber} is a normalised {@code mantissa x 10^exponent} pair and that normalisation
+     * does not preserve the digits: {@code toDouble()} answers {@code 2.4444444439999995E9} and
+     * {@code toLong()} answers {@code 2444444443}.
+     *
+     * <p><b>It is not a config defect and nothing in this repository can fix it.</b> Every other
+     * price here - including {@code emerald-sprinkler}'s 35 555 555 555, which is larger and still
+     * exact - round-trips. The config carries the monolith's number verbatim and this test asserts
+     * that it does.
+     *
+     * <p><b>And it does not affect what the player pays,</b> which is the part worth stating: the
+     * purchase path compares with {@code compareTo}/{@code greaterThan}, both of which work on the
+     * mantissa and the exponent and are self-consistent - the assertion below is {@code 0}, on
+     * values that {@code toLong()} rounds to different integers. So the balance a buyer is checked
+     * against is the one the config declares; only a read through {@code toDouble()} disagrees,
+     * which is why {@link #everyShippedProductIsAMonolithProductAtTheMonolithsHoneyPrice()} no longer
+     * reads the price that way.
+     */
+    @Test
+    void theDiamondSprinklerPriceIsTheOneValueBigNumberCannotRoundTrip() {
+        ShopProduct product = productsOf(shops().get("sprinkler-shop")).stream()
+                .filter(candidate -> candidate.getGameObject().getName().equals("diamond-sprinkler"))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError(
+                        "configs/shop.yml no longer sells diamond-sprinkler, so the one price in the "
+                                + "file that BigNumber cannot hold exactly is no longer in the file"));
+        BigNumber price = product.getResourcePrice().stream()
+                .filter(currency -> currency.getName().equals(BALANCE))
+                .findFirst()
+                .orElseThrow()
+                .getValue();
+
+        assertEquals(2444444444L, monolithByName().get("diamond-sprinkler").honey(),
+                "the monolith's own number, so this test is about the platform's arithmetic rather "
+                        + "than about a price someone chose");
+        assertEquals(2.4444444439999995E9, price.toDouble(), 0.0,
+                "and BigNumber's normalisation loses the last two digits on the way out. This is a "
+                        + "documented platform property, asserted so a future simulator-core that "
+                        + "fixes it fails here and the two implementations can be compared");
+        assertEquals(2444444443L, price.toLong(),
+                "toLong() truncates rather than rounds, so it is one short");
+        assertEquals(0, price.compareTo(new BigNumber(2444444444.0)),
+                "and compareTo - which is what the purchase path uses - sees no difference at all, "
+                        + "so this is a read-path artefact and not a mispricing");
     }
 
     /**
@@ -493,7 +569,7 @@ class BssShopTest {
      * boot, and this is the same claim one level earlier.
      */
     @Test
-    void everyProductIsAToolAPieceOfArmourOrAnAmuletInAShopThatTakesTheBalance() {
+    void everyProductIsAToolAPieceOfArmourAnAmuletOrASprinklerInAShopThatTakesTheBalance() {
         Set<String> names = new LinkedHashSet<>();
         for (ShopDefinition definition : BssTestConfigs.shopConfig().get().getShops()) {
             assertTrue(definition.getPaymentResources().contains(BALANCE),
@@ -508,15 +584,19 @@ class BssShopTest {
                 }
             }
         }
-        assertEquals(27, names.size(), "the monolith's twenty-seven expressible products");
+        assertEquals(32, names.size(), "the monolith's thirty-two expressible products: twenty-seven "
+                + "through the shop wave, plus the five sprinklers the sprinkler wave made "
+                + "buildable. Every one of them is honey-priced in the monolith, which is the only "
+                + "reason any of them is a shop product at all here");
 
         GameObjectService objects = wiredObjects();
         for (String name : names) {
             GameObject object = objects.create(name);
             assertTrue(object instanceof BssTool || object instanceof BssArmor
-                            || object instanceof BssAmulet,
+                            || object instanceof BssAmulet || object instanceof BssSprinkler,
                     name + " is a " + object.getClass().getSimpleName() + ", and the monolith's "
-                            + "honey-priced shops sold tools, armour and star amulets and nothing else");
+                            + "honey-priced shops sold tools, armour, star amulets and sprinklers and "
+                            + "nothing else");
         }
     }
 
@@ -1123,12 +1203,17 @@ class BssShopTest {
         objects.registerConfig(BssTestConfigs.itemConfig());
         objects.registerConfig(BssTestConfigs.armorConfig());
         objects.registerConfig(BssTestConfigs.amuletConfig());
+        // The sprinkler catalogue, the fourth shopItem prefix. Registered here and not left out on
+        // purpose: without it `everyNotRegisteredProductReallyIsUnbuildable` would keep passing on
+        // five names production can now build, which is the one thing that assertion must never do.
+        objects.registerConfig(BssTestConfigs.sprinklerConfig());
         objects.registerConfig(BssTestConfigs.resourceConfig());
         objects.registerConfig(BssTestConfigs.specialItemConfig());
         objects.registerFactory(new ToolItemFactory(statService));
         objects.registerFactory(new BssSpecialItemFactory());
         objects.registerFactory(new ArmorItemFactory(statService));
         objects.registerFactory(new AmuletItemFactory(statService));
+        objects.registerFactory(new SprinklerItemFactory(statService));
         objects.registerFactory(new GameResourceFactory());
         return objects;
     }

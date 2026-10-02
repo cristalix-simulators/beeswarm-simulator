@@ -11,6 +11,8 @@ import dev.matswuuu.simulator.beeswarm.item.persistent.BssArmorDocument;
 import dev.matswuuu.simulator.beeswarm.item.egg.BssEgg;
 import dev.matswuuu.simulator.beeswarm.item.egg.persistent.BssEggDocument;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument;
+import dev.matswuuu.simulator.beeswarm.item.sprinkler.BssSprinkler;
+import dev.matswuuu.simulator.beeswarm.item.sprinkler.persistent.BssSprinklerDocument;
 import dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItem;
 import dev.matswuuu.simulator.beeswarm.item.jelly.BssJelly;
 import dev.matswuuu.simulator.beeswarm.item.jelly.persistent.BssJellyDocument;
@@ -65,6 +67,12 @@ public class BeeSwarmSimulatorPlugin extends SimulatorPlugin {
                         new NamedType(BssItemDocument.class, BssTool.TYPE),
                         new NamedType(BssArmorDocument.class, BssArmor.TYPE),
                         new NamedType(BssAmuletDocument.class, BssAmulet.TYPE),
+                        // The sprinkler document, one id, and the fourth shopItem family. It stores
+                        // the name and nothing else - like the tool's and the armour's - and the
+                        // transient half (BssSprinkler.getConstructions()) is unreachable across a
+                        // login for exactly that reason. Without this NamedType a stored sprinkler
+                        // throws InvalidTypeIdException on the next login, not at boot.
+                        new NamedType(BssSprinklerDocument.class, BssSprinkler.TYPE),
                         new NamedType(BssSpecialItemDocument.class, BssSpecialItem.TYPE),
                         // One id for all forty-one eggs. The monolith had two TYPE_MAP keys, `egg` and
                         // `certain-egg`, and SimulatorPlayerInventory.getSection answers `other` for

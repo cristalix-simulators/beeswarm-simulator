@@ -59,8 +59,10 @@ import java.util.Map;
  *       there is no {@code Material} to set a block to. Wave 3's visual layer owns this.</li>
  *   <li>{@code getFlowerData()}, {@code addUnderBlockState}, {@code removeUnderBlockState}: the
  *       same block-state stack, and only meaningful alongside the above.</li>
- *   <li>The WET and ICE period adjustments in {@code getNextIncrease()}, and with them the
- *       {@code -1} "never regrows" sentinel. Both come from the sprinkler and freeze abilities.</li>
+*   <li>The <b>ICE</b> period adjustment in {@code getNextIncrease()}. The <b>WET</b> half is
+ *       here — {@link FlowerWaterStateData#INCREASE_BOOST}, written by the sprinkler slice, and
+ *       {@link FlowerBlock#getNextIncrease()} applies it. The {@code -1} "never regrows"
+ *       sentinel survives too, for the reason {@link #getNextIncrease()} gives.</li>
  * </ul>
  */
 @Getter
@@ -241,9 +243,29 @@ public class FlowerBlock {
      * past and grows on the first sweep. That is the monolith's behaviour unchanged — its
      * {@code lastIncrease} defaulted the same way and its scheduler grew every block once on its
      * first tick.
+     *
+     * <h2>A wet flower regrows sooner, and this is the only place that is true</h2>
+     *
+     * <p>The monolith's {@code getNextIncrease()} started from {@link #INCREASE_PERIOD} and
+     * subtracted {@link FlowerWaterStateData#INCREASE_BOOST} when the flower carried a
+     * {@link FlowerStateKey#WET} state. 10 000 ms becomes 7 000 ms, which is the second half of
+     * what a sprinkler does — the first is the {@link #increase()} it calls on the same visit.
+     *
+     * <p><b>The state is never removed here.</b> The monolith had a removal sweep; this does not,
+     * and the consequence is stated rather than hidden: a flower that has <em>ever</em> been
+     * watered keeps the shorter period until it is unloaded, because the WET state's
+     * {@code removeTime} is not consulted by anything yet. In the monolith the same two lines read
+     * a state whose {@code removeState} restored the under-block, and the expiry sweep that removed
+     * it was part of the block-update task. The `-1` sentinel below is the same shape of hole,
+     * kept because it costs one comparison and because the ICE term that can trigger it is the
+     * freeze ability's.
      */
     public long getNextIncrease() {
-        return lastIncrease + INCREASE_PERIOD;
+        long period = INCREASE_PERIOD;
+        if (getState(FlowerStateKey.WET) != null) {
+            period -= FlowerWaterStateData.INCREASE_BOOST;
+        }
+        return period < 0 ? -1 : lastIncrease + period;
     }
 
     public boolean containsState(FlowerStateKey state) {

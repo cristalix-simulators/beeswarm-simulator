@@ -1,0 +1,114 @@
+# The five sprinklers, from the monolith's beeswarm/item/equipable/sprinkler/sprinkler.yml at
+# e08774ee. All five entries, verbatim in name and in every one of the fifteen stat values.
+# Re-keyed three ways, all of them the re-keying the tool catalogue already established - see
+# configs/item.yml for the long form and BssSprinklerDefinitionTest for what binds.
+#
+#   item.shopItem.sprinkler.list -> simulator.beeswarm.item.shopItem.sprinkler.sprinklers
+#     The monolith's ItemConfiguration walked the merged tree until it hit the first `list`
+#     array, so the key was structural rather than a name. The platform binds a bean at a
+#     prefix instead, and a field called `list` would be a name that says nothing. The three
+#     sibling shopItem prefixes bind a field called `tools`, `armors` and `amulets` for the
+#     same reason.
+#   `type: sprinkler` per entry -> dropped
+#     Every entry said it and the prefix already says it. SprinklerDefinition is concrete, so
+#     there is no type discriminator to resolve - the same thing that replaced the monolith's
+#     ItemMixin for the tools.
+#   buffs: {NAME: {...}}       -> stats: [{...}]
+#     A list, because the map key duplicated the stat's own `name` in all five entries, in all
+#     fifteen of them. Stat.canMerge compares the class and the name, so one copy of the
+#     string is enough.
+#
+# `type: countable` -> `type: flat`, and THIS FAMILY NEEDED NO RETYPING.
+#
+# That last line is the check the brief asked for and the answer is that the mechanical mapping
+# was already right for all three names. The monolith declared SPRINKLER_COUNT, SPRINKLER_RADIUS
+# and SPRINKLER_RATE `countable`, and migrate-configs' MONOLITH_TYPE_TO_PLATFORM maps
+# `countable -> flat` and `percentage -> percent`, so the buffs are `flat` here. And
+# `simulator.stat` declares all three `flat` in the generated stat-monolith.yml (defaultValue
+# 0.0, minValue 0.0, maxValue 1000.0), which is what `Stat.canMerge` compares against.
+#
+# A literal port here would have used `percentage` - the monolith's most common type - and every
+# one of the fifteen buffs would have bound, validated and then been dropped silently at
+# runtime, because `PercentStat.canMerge(FlatStat)` is false. There is no exception, no log and
+# no exception thrown from `getStatValue`; the sprinkler would simply never water anything.
+# None of the three names needed a STAT_TYPE_OVERRIDES row for that reason, and this file is
+# what the absence of one looks like.
+#
+# ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes covers this prefix and enforces the
+# matching half, so a future edit that reintroduces a mismatched type fails the build rather than
+# shipping a dead sprinkler. The three names are also in BeeStatNames.allRequired(), so deleting
+# them from stat-monolith.yml fails the boot with a named list rather than an IllegalStateException
+# from the tick loop.
+#
+# WHAT THIS FILE DOES NOT YET DO. A sprinkler that is not equipped never places anything, and the
+# only way to equip one on this platform is the `bss:change-equipment` client payload, which Wave 3
+# owns. They are in the shop (see configs/shop.yml's `sprinkler-shop`) so they are obtainable; the
+# place key binding the monolith bound to KEY_4 has no server-side trigger here at all. What IS
+# server-side and ported is the placement rule, the count cap, the rate gate and the watering
+# sweep - see BssSprinkler, SprinklerService and SprinklerServiceTest.
+#
+# The monolith's second sprinkler file, sprinkler-structure.yml, is NOT here. It declared five
+# unique bounding-box ids (basic-spr, silver-spr, golden-spr, diamond-spr, emerald-spr) and the
+# boxes themselves came from the Wada registry, not from YAML. That is migrate-configs'
+# `bounding-boxes` rule, deferred to Wave 4 with the structure and sprout boxes.
+simulator:
+  beeswarm:
+    item:
+      shopItem:
+        sprinkler:
+          sprinklers:
+            - name: basic-sprinkler
+              stats:
+                - name: SPRINKLER_COUNT
+                  type: flat
+                  value: 1
+                - name: SPRINKLER_RADIUS
+                  type: flat
+                  value: 4
+                - name: SPRINKLER_RATE
+                  type: flat
+                  value: 5
+            - name: silver-sprinkler
+              stats:
+                - name: SPRINKLER_COUNT
+                  type: flat
+                  value: 2
+                - name: SPRINKLER_RADIUS
+                  type: flat
+                  value: 6
+                - name: SPRINKLER_RATE
+                  type: flat
+                  value: 4
+            - name: golden-sprinkler
+              stats:
+                - name: SPRINKLER_COUNT
+                  type: flat
+                  value: 3
+                - name: SPRINKLER_RADIUS
+                  type: flat
+                  value: 8
+                - name: SPRINKLER_RATE
+                  type: flat
+                  value: 4
+            - name: diamond-sprinkler
+              stats:
+                - name: SPRINKLER_COUNT
+                  type: flat
+                  value: 4
+                - name: SPRINKLER_RADIUS
+                  type: flat
+                  value: 10
+                - name: SPRINKLER_RATE
+                  type: flat
+                  value: 3
+            - name: emerald-sprinkler
+              stats:
+                - name: SPRINKLER_COUNT
+                  type: flat
+                  value: 1
+                - name: SPRINKLER_RADIUS
+                  type: flat
+                  value: 14
+                - name: SPRINKLER_RATE
+                  type: flat
+                  value: 1

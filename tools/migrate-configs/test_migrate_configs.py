@@ -354,7 +354,22 @@ class ClassificationTest(unittest.TestCase):
         # whole menu, so no wave will port it, and marking it `dropped` would trip the value-leak
         # guard on exactly the product ids and prices the catalogue rule is supposed to carry - the
         # menu reaches them through Spring placeholders. See the `donate-menu` rule.
-        self.assertEqual(statuses["migrated"], 46)
+        #
+        # Task 36, the sprinkler slice, moved ONE more, and it is the first `item/equipable/*` move
+        # whose target prefix did NOT change:
+        #
+        #   beeswarm/item/equipable/sprinkler/sprinkler.yml   deferred -> migrated   +1 migrated
+        #
+        # 46 + 1 = 47 migrated. The target is the string the mechanical derivation already produced,
+        # because the monolith's key was the bare `item.shopItem.sprinkler` - so unlike the modifier
+        # and lootbox crates this move asserts nothing about the platform being unable to hold the
+        # content, only that the content is now here. Its sibling `sprinkler-structure.yml` did NOT
+        # move and stays on the deferred `bounding-boxes` rule for wave 4, which is the shape the
+        # armour's four-files-one-key and the amulet's five-files-one-key moves had and this does
+        # not. The retyping finding is in the rule note: all three stats are `countable` in the
+        # monolith and `flat` in simulator.stat, so NO STAT_TYPE_OVERRIDES row was needed - the only
+        # family in the port of which that is true.
+        self.assertEqual(statuses["migrated"], 47)
         self.assertEqual(statuses["partial"], 12)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 8)
@@ -364,7 +379,7 @@ class ClassificationTest(unittest.TestCase):
         # numbers and a reader who had to work out which one was the real story. Pinning the
         # DECIDED set and deriving the rest means exactly one number can drift, and it is the one
         # the breakdown above is written to explain.
-        self.assertEqual(statuses["deferred"], 136 - 46 - 12 - 2 - 8)
+        self.assertEqual(statuses["deferred"], 136 - 47 - 12 - 2 - 8)
 
     def test_the_mob_rule_moves_nine_files_and_not_the_two_that_share_their_directory(self):
         # The `mob` rule is a list of NINE explicit paths, and that is a claim worth checking rather
@@ -611,13 +626,20 @@ class StatMigrationTest(unittest.TestCase):
         # A re-derivation of BeeStatNames.allRequired(). The JVM enforces the real one
         # (ConfigResourcesTest.everyRequiredStatNameIsDeclaredInSimulatorStat); this is the
         # copy that lets --check report a missing name without starting a JVM.
-        # 24 constants + 24 composed = 48, less the one collision (BEE_POLLEN is both a constant
-        # and pollen(PollenColor.BEE)) = 47. Task 17 added the three tool stats, Task 18 the three
-        # armour-only ones, Task 19 the one amulet-only one and Task 32 MOB_RESPAWN_TIME, so this
-        # was 39 before any of the four and the two sides have to move together.
+        # 27 constants + 24 composed = 51, less the one collision (BEE_POLLEN is both a constant
+        # and pollen(PollenColor.BEE)) = 50. Task 17 added the three tool stats, Task 18 the three
+        # armour-only ones, Task 19 the one amulet-only one, Task 32 MOB_RESPAWN_TIME and Task 36 the
+        # three sprinkler stats, so this was 39 before any of the five and the two sides have to move
+        # together.
+        #
+        # The sprinkler three are the WORST of the five to lose, and the reason is in their rule-note
+        # entry: SPRINKLER_RATE is the divisor of `tick % rate` in the once-per-second sweep, so a
+        # regeneration that dropped it would leave a green build and a server where getStatValue
+        # throws from inside the task SafeScheduler guards - which means every placed sprinkler in
+        # the game stops watering and the log shows one line about one task.
         names = m.required_stat_names()
-        self.assertEqual(len(names), 47)
-        self.assertEqual(len(set(names)), 47, "BEE_POLLEN is both a constant and a composed name")
+        self.assertEqual(len(names), 50)
+        self.assertEqual(len(set(names)), 50, "BEE_POLLEN is both a constant and a composed name")
         # Task 32's one, named rather than only counted, for the reason BOND_TREATS is: it is read
         # by EnemyMobService.respawnCooldown from inside the bee tick, so losing it is a server that
         # throws where SafeScheduler.guard swallows it. It was declared in simulator.stat before the
