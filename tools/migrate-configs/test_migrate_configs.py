@@ -403,8 +403,27 @@ class ClassificationTest(unittest.TestCase):
         #                                                    grants nothing at all)
         #   beeswarm/bubble.yml  deferred -> migrated   (6 keys, none of them a stat)
         #
-        # 53 + 2 = 55.
-        self.assertEqual(statuses["migrated"], 55)
+        # 53 + 2 = 55, and Wave 3 slice 8's phenomenon system is +4 on top of that:
+        #
+        #   beeswarm/phenomenon/phenomenon.yml  deferred -> migrated  (the picker: four relative
+        #                                                          weights and period 15m, none of
+        #                                                          them a stat, and TWO of the four
+        #                                                          ids have no handler so the
+        #                                                          service filters them)
+        #   beeswarm/phenomenon/draught.yml     deferred -> migrated  (3 keys; the number that
+        #                                                          finally writes FlameService's
+        #                                                          lifetime multiplier)
+        #   beeswarm/phenomenon/rain.yml        deferred -> migrated  (3 keys; three ported effects
+        #                                                          and three missing ones)
+        #   beeswarm/phenomenon/snow.yml        deferred -> migrated  (2 keys, registered with NO
+        #                                                          consumer - see the rule's note)
+        #
+        # `goo-slime.yml` stays `deferred` and is the reason the four moved together rather than all
+        # five: its numbers are spawn parameters for a subsystem that does not exist, so there is no
+        # bean to register and nothing for one to be read by.
+        #
+        # 55 + 4 = 59.
+        self.assertEqual(statuses["migrated"], 59)
         self.assertEqual(statuses["partial"], 12)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 8)
@@ -414,7 +433,7 @@ class ClassificationTest(unittest.TestCase):
         # numbers and a reader who had to work out which one was the real story. Pinning the
         # DECIDED set and deriving the rest means exactly one number can drift, and it is the one
         # the breakdown above is written to explain.
-        self.assertEqual(statuses["deferred"], 136 - 55 - 12 - 2 - 8)
+        self.assertEqual(statuses["deferred"], 136 - 59 - 12 - 2 - 8)
 
     def test_the_structure_rule_moves_six_files_and_not_the_seventh(self):
         # The same shape as the mob rule's, and the same reason: `beeswarm/structure/` holds SEVEN

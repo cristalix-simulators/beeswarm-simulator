@@ -1588,6 +1588,67 @@ RULES: tuple[Rule, ...] = (
          "carried on BubbleService at 1. lifetime 4s is the only key not verbatim: it becomes PT4S, "
          "because Spring's relaxed Duration shorthand does not parse here and configs/event.yml's "
          "PT1H already shows the spelling that does"),
+    # ---- Wave 3, slice 8: the phenomenon system ----------------------------------------------------------------
+    # FOUR prefixes in ONE file, for the reason configs/ability.yml holds eighteen: the monolith's own
+    # key paths were `beeswarm.phenomenon` for the picker and `beeswarm.phenomenon.<id>` for each
+    # declaration, and `ConfigurationService.registerConfig` binds one class at one prefix. They share
+    # configs/phenomenon.yml, exactly as the eighteen abilities share configs/ability.yml.
+    #
+    # `goo-slime` is deliberately NOT here and stays `deferred`: all four of its numbers are spawn
+    # parameters for a subsystem that does not exist (NMS slime entities painting goo through a
+    # GooService, kept alive across chunk unload by two Bukkit chunk listeners), so there is no bean
+    # to bind and nothing for a bound bean to be read by. Its id and its 0.3 weight stay in
+    # `phenomenon.yml`'s probability map, and PhenomenonService filters it out of the picker with a
+    # warning rather than deleting a number.
+    Rule("phenomenon", _path_is("beeswarm/phenomenon/phenomenon.yml"),
+         "simulator.beeswarm.phenomenon", "migrated", "3",
+         "both keys verbatim: the four relative weights (rain 0.5, draught 0.5, goo-slime 0.3, "
+         "snow 0.25, summing to 1.55 because ProbabilityMap normalises and a weight is a ratio and "
+         "not a percentage) and period 15m, which becomes PT15M because Spring's relaxed Duration "
+         "shorthand does not parse here. TWO OF THE FOUR IDS HAVE NO HANDLER in this build - snow "
+         "needs a FlowerIceStateData in the frozen field/ package, goo-slime needs NMS slimes - so "
+         "the service filters them out of its picker and warns once naming them; that is a deliberate "
+         "divergence from the monolith, where every configured phenomenon had a handler and a "
+         "literal port of its conflict loop made STARTING A DRAUGHT THROW, because draught's "
+         "conflictingPhenomenons names snow. Grants NO stat: the monolith's per-phenomenon effect: "
+         "blocks are not carried, because there is no global-effect registry on this platform and "
+         "effect/ is frozen, so this prefix is deliberately absent from "
+         "ConfigResourcesTest's STAT_REFERENCING_PREFIXES"),
+    Rule("draught", _path_is("beeswarm/phenomenon/draught.yml"),
+         "simulator.beeswarm.phenomenon.draught", "migrated", "3",
+         "all three keys, one re-keying: `conflicting-phenomenons` and `flame-lifetime-multiplier` "
+         "become camelCase, and duration 10m becomes PT10M. flameLifetimeMultiplier 2 is the number "
+         "that finally writes FlameService.setLifetimeMultiplier - the writer slice 38 left missing - "
+         "and it is applied at SPAWN, so a flame born during a draught is serviced by eight sweeps "
+         "of FlameService.tick instead of four. NOT carried: the effect: block's four buffs (no "
+         "global-effect registry), waterStateService/iceStateService.setEnabled(false) (no such flag "
+         "exists), and BiomeUtil.changeBiome over +-250 blocks, which is an NMS v1_12_R1 biome-array "
+         "write whose stop half overwrote the region with PLAINS and would permanently destroy the "
+         "map's own biome"),
+    Rule("rain", _path_is("beeswarm/phenomenon/rain.yml"),
+         "simulator.beeswarm.phenomenon.rain", "migrated", "3",
+         "all three keys, the draught's two re-keyings again. bubbleSpawnProbabilityMultiplier 1.8 "
+         "is the number that writes BubbleService.setSpawnProbabilityMultiplier, the other writer "
+         "slice 38 left missing. Rain is the only phenomenon with THREE ported effects: the bubble "
+         "chance, `world.setStorm(true)` over every game world (the only client-visible part needing "
+         "no mod), and FlowerWaterStateData on EVERY flower for the duration, which shortens each "
+         "flower's regrowth period from 10_000 to 7_000 ms through FlowerBlock.getNextIncrease(). "
+         "READ THIS: that WET state is never removed, because the state-removal sweep was not "
+         "ported and FlowerBlock has no removeState, so the first rain leaves every flower in the "
+         "game regrowing 43% more often permanently - and a phenomenon starts on the first sweep, "
+         "five seconds after boot. NOT carried: the effect: block's three buffs"),
+    Rule("snow", _path_is("beeswarm/phenomenon/snow.yml"),
+         "simulator.beeswarm.phenomenon.snow", "migrated", "3",
+         "both keys, `conflicting-phenomenons` re-keyed to camel and 5m to PT5M. Registered with NO "
+         "CONSUMER, which is the fourth case of a convention this module already follows three "
+         "times (simulator.beeswarm.mob, simulator.beeswarm.structure, simulator.beeswarm.bee.feed): "
+         "a config that binds and validates at boot is a file whose typo is a startup failure. What "
+         "is missing is the HANDLER, and its two effects are each refused: the BiomeUtil biome "
+         "rewrite for the reason the draught's is, and iceStateService.freeze, which needs a "
+         "FlowerIceStateData in the frozen field/ package. What would be left is world.setStorm, and "
+         "vanilla renders RAIN for a storm on a temperate biome - a phenomenon announced as snow that "
+         "rains is worse than one that does not happen. Its 0.25 weight stays in phenomenon.yml and "
+         "is filtered out of the picker. NOT carried: the effect: block's two buffs"),
     # ---- Later: no prefix at all, because the subsystem does not exist ------------------
     Rule("bounding-boxes", _path_is("beeswarm/structure/structure.yml", "beeswarm/sprout/sprout-structure.yml",
                                      "beeswarm/item/equipable/sprinkler/sprinkler-structure.yml"),

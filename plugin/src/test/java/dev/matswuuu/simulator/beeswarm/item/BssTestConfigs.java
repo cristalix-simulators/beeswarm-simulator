@@ -22,6 +22,10 @@ import dev.matswuuu.simulator.beeswarm.item.modifier.config.BssModifierConfig;
 import dev.matswuuu.simulator.beeswarm.item.special.config.BssSpecialItemConfig;
 import dev.matswuuu.simulator.beeswarm.item.sprinkler.config.BssSprinklerConfig;
 import dev.matswuuu.simulator.beeswarm.item.treat.config.BssTreatConfig;
+import dev.matswuuu.simulator.beeswarm.phenomenon.configuration.DraughtPhenomenon;
+import dev.matswuuu.simulator.beeswarm.phenomenon.configuration.PhenomenonConfiguration;
+import dev.matswuuu.simulator.beeswarm.phenomenon.configuration.RainPhenomenon;
+import dev.matswuuu.simulator.beeswarm.phenomenon.configuration.SnowPhenomenon;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.battlepass.config.BattlePassConfig;
 import dev.matswuuu.simulator.game.GameObject;
@@ -577,6 +581,61 @@ public final class BssTestConfigs {
      */
     public static ConfigSupplier<BubbleConfiguration> bubbleConfig() {
         return supplier(BubbleConfiguration.class, "simulator.beeswarm.bubble");
+    }
+
+    /**
+     * The phenomenon picker and period, on {@code simulator.beeswarm.phenomenon} — the recipe after
+     * the bubble, and the first one whose bean is about <em>which phenomena exist</em> rather than
+     * about one.
+     *
+     * <p>Same recipe and same reason as every sibling: one binding recipe per prefix, so a copy
+     * written inside {@code dev.matswuuu.simulator.beeswarm.phenomenon} would be a second thing to
+     * keep in step with this one. {@code PhenomenonService} reads this supplier directly rather than
+     * a bound bean, because {@code reload()} rebinds a prefix into a fresh instance and a captured
+     * bean would freeze the weights at boot.
+     *
+     * <p>It grants no stat — the monolith's per-phenomenon {@code effect:} blocks need a
+     * global-effect registry that does not exist on this platform — so this prefix is absent from
+     * {@code ConfigResourcesTest}'s {@code STAT_REFERENCING_PREFIXES}, which fails a listed prefix
+     * yielding zero references.
+     */
+    public static ConfigSupplier<PhenomenonConfiguration> phenomenonConfig() {
+        return supplier(PhenomenonConfiguration.class, "simulator.beeswarm.phenomenon");
+    }
+
+    /**
+     * The draught's declaration, on {@code simulator.beeswarm.phenomenon.draught} —
+     * {@link #phenomenonConfig()}'s first child.
+     *
+     * <p>A plain supplier because the value is two numbers and a duration read by one handler, not an
+     * item catalogue: {@link #specialItemConfig()}'s reason. The one assertion that matters here is
+     * {@code flameLifetimeMultiplier == 2}, because it is the value that finally writes
+     * {@code FlameService}'s lifetime multiplier — the writer slice 38 named and refused to invent.
+     */
+    public static ConfigSupplier<DraughtPhenomenon> draughtPhenomenonConfig() {
+        return supplier(DraughtPhenomenon.class, "simulator.beeswarm.phenomenon.draught");
+    }
+
+    /**
+     * The rain's declaration, on {@code simulator.beeswarm.phenomenon.rain} —
+     * {@link #draughtPhenomenonConfig()}'s sibling, and the prefix whose numbers reach three
+     * subsystems at once.
+     */
+    public static ConfigSupplier<RainPhenomenon> rainPhenomenonConfig() {
+        return supplier(RainPhenomenon.class, "simulator.beeswarm.phenomenon.rain");
+    }
+
+    /**
+     * The snow's declaration, on {@code simulator.beeswarm.phenomenon.snow} — the recipe for the one
+     * registered prefix in this project that has <b>no consumer</b>.
+     *
+     * <p>It exists so that {@code snow.yml} binds and validates at boot, which is the module's
+     * convention for a config whose subsystem is not here yet ({@code simulator.beeswarm.mob} and
+     * {@code simulator.beeswarm.bee.feed} are the other two). What is missing is the handler, and
+     * {@code BssPhenomenonWiringTest} names it.
+     */
+    public static ConfigSupplier<SnowPhenomenon> snowPhenomenonConfig() {
+        return supplier(SnowPhenomenon.class, "simulator.beeswarm.phenomenon.snow");
     }
 
     private static <T> ConfigSupplier<T> supplier(Class<T> configClass, String prefix) {

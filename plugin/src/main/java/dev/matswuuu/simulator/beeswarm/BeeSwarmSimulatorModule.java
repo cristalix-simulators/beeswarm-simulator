@@ -26,6 +26,10 @@ import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.field.PollenBlocks;
 import dev.matswuuu.simulator.beeswarm.flame.FlameGatherListener;
 import dev.matswuuu.simulator.beeswarm.flame.FlameService;
+import dev.matswuuu.simulator.beeswarm.phenomenon.PhenomenonService;
+import dev.matswuuu.simulator.beeswarm.phenomenon.WorldWeather;
+import dev.matswuuu.simulator.beeswarm.phenomenon.natural.DraughtPhenomenonHandler;
+import dev.matswuuu.simulator.beeswarm.phenomenon.natural.RainPhenomenonHandler;
 import dev.matswuuu.simulator.beeswarm.field.sprinkler.SprinklerService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveManager;
 import dev.matswuuu.simulator.beeswarm.hive.HiveZone;
@@ -102,6 +106,7 @@ import ru.cristalix.core.statistic.IPlayerStatisticService;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Random;
@@ -289,6 +294,26 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
     /** {@link #sprinklerService()}'s reason, for the wiring test. */
     BubbleService bubbleService() {
         return this.bubbleService;
+    }
+
+    /**
+     * The phenomenon service, built in {@link #registerBeans()} and <b>scheduled</b> in
+     * {@link #postInit()}, beside the bubble sweep.
+     *
+     * <p>A field for {@link #bubbleService}'s reason and with the same reader shape: the sweep is a
+     * Bukkit repeating task over this service's own registry, so it needs no per-player hook and is
+     * not a {@link GameServices} component. It is the <b>ninth</b> and last task this file schedules.
+     *
+     * <p>{@code null} between the two hooks, which is never observable — a repeating task cannot
+     * fire before the plugin is enabled.
+     *
+     * @see dev.matswuuu.simulator.beeswarm.phenomenon.PhenomenonService
+     */
+    private PhenomenonService phenomenonService;
+
+    /** {@link #bubbleService()}'s reason, for the wiring test. */
+    PhenomenonService phenomenonService() {
+        return this.phenomenonService;
     }
 
     /**
@@ -1024,6 +1049,50 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 this::findBukkitPosition,
                 System::currentTimeMillis);
 
+        // The phenomenon system, and the FIRST producers of the two multiplier fields the flame and
+        // bubble slices carried at their defaults and named as missing. `DraughtPhenomenonHandler`
+        // writes FlameService.setLifetimeMultiplier and `RainPhenomenonHandler` writes
+        // BubbleService.setSpawnProbabilityMultiplier - the two lines each of those classes' javadoc
+        // pointed at and refused to invent.
+        //
+        // ORDER IS LOAD-BEARING for the same reason the bee chain's is: both handlers take
+        // `this.flameService` and `this.bubbleService`, which are assigned six statements above, and
+        // the phenomenon service must exist before postInit() schedules its sweep. A phenomenon would
+        // otherwise start with a null multiplier to write into.
+        //
+        // `System::currentTimeMillis` is handed to the service AND to both handlers, and it must be
+        // the same one: the service compares deadlines the handlers wrote against its own clock, so
+        // two clocks disagreeing by a millisecond would expire a phenomenon a millisecond early or
+        // late. That is the reason each handler takes a LongSupplier rather than reading the wall
+        // clock itself.
+        //
+        // The TWO-HANDLER list is deliberate and PhenomenonService's javadoc is the argument: two of
+        // the monolith's four phenomena have no handler here at all - `snow` needs a flower-freeze
+        // data class in the frozen `field/` package, and `goo-slime` needs NMS slimes and a
+        // GooService - and registering an empty handler for either would announce a phenomenon that
+        // cannot happen. PhenomenonService filters the ids it has no handler for out of its picker
+        // and warns once naming them; `configs/phenomenon.yml` says so beside the numbers.
+        //
+        // `this::stormEverywhere` is the seventh seam of this file's function-reference seams and
+        // the first one that takes NO argument but a boolean: the monolith's three handlers all
+        // looped over `gameWorldService.getGameWorlds().values()`, so "every world" is the shape of
+        // the operation rather than a decision a phenomenon makes.
+        this.phenomenonService = new PhenomenonService(
+                configModule.getPhenomenonConfig(),
+                List.of(
+                        new DraughtPhenomenonHandler(
+                                configModule.getDraughtPhenomenonConfig().get(),
+                                this.flameService,
+                                System::currentTimeMillis),
+                        new RainPhenomenonHandler(
+                                configModule.getRainPhenomenonConfig().get(),
+                                this.bubbleService,
+                                fieldService,
+                                this::stormEverywhere,
+                                System::currentTimeMillis)),
+                System::currentTimeMillis,
+                this::announcePhenomenon);
+
         // The two gathering passives, composed into the ONE Consumer the gather handler takes.
         //
         // The monolith's ServerBeeGatherHandler fired a Bukkit event and these were two of its
@@ -1250,6 +1319,76 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 location.getX(), location.getY(), location.getZ());
     }
 
+    /**
+     * Turns the storm on, or off, across every game world this server has loaded.
+     *
+     * <p>{@link WorldWeather}'s only production implementation, and the seventh seam of this file's
+     * function-reference seams — see the field for why it takes no world argument.
+     *
+     * <p><b>Why the resolution is here and not in the handler.</b> {@code SimulatorWorldService}
+     * exposes {@code Collection<SimulatorWorld>}, a {@code SimulatorWorld} names its id, and turning
+     * that into the Bukkit {@code World} {@code setStorm} lives on means
+     * {@code SimulatorWorld.getMap().getWorld()} — whose return type is {@code dev.matswuuu.world.BaseWorld},
+     * a class that cannot be mocked on this module's test classpath (its signature needs
+     * {@code ru.cristalix.core:bukkit-api}, and a Mockito mock fails with
+     * {@code NoClassDefFoundError}). {@code StructureNpcPlacer} already takes the same resolution as
+     * a {@code Function<String, World>} and its own javadoc records the same split.
+     *
+     * <p><b>A world that resolves to no Bukkit world is skipped, not fatal.</b> {@code getWorlds()}
+     * is loaded state and {@code getMap()} is its pasted map; a world whose map has not finished
+     * pasting answers {@code null}, and one un-pasted map is not a reason to take every phenomenon
+     * down. The monolith's loop had no such case because {@code getGameWorlds()} returned worlds that
+     * were already Bukkit {@code World} objects.
+     *
+     * <p>Main thread only, and it is: the sole caller is the phenomenon sweep, a Bukkit repeating
+     * task. Never from the injected {@code executor}.
+     */
+    private void stormEverywhere(boolean storm) {
+        for (SimulatorWorld world : worldService.getWorlds()) {
+            dev.matswuuu.world.BaseWorld map = world.getMap();
+            if (map == null) {
+                continue;
+            }
+            World bukkitWorld = map.getWorld();
+            if (bukkitWorld != null) {
+                bukkitWorld.setStorm(storm);
+            }
+        }
+    }
+
+    /**
+     * Delivers one phenomenon announcement to every online Beeswarm player, in vanilla chat.
+     *
+     * <p>{@link dev.matswuuu.simulator.beeswarm.phenomenon.PhenomenonService}'s {@code broadcast}
+     * seam, and the eighth of this file's function-reference seams for
+     * {@link #onlineBeeswarmPlayers()}'s reason: the platform's {@code SimulatorPlayerService} has no
+     * online-player accessor and {@code SimulatorPlayer.getPlayer()} goes through Bukkit, so the
+     * composition root is the only place that knows how a player is enumerated and how a chat line
+     * reaches one.
+     *
+     * <p><b>Vanilla chat and not a Wada notification or a payload</b>, which is a deliberate
+     * simplification with a reason. The monolith's announcement was
+     * {@code MessageUtil.sendAll(Palette.GREEN_LIGHT, true, I18N.BEESWARM_PHENOMENON_STARTED, name)}
+     * — a Wada palette, which is not on a test classpath, and an i18n key this project does not have
+     * ({@code AGENTS.md}: user-facing strings are hardcoded literals). The line itself is already
+     * formatted by the service. {@code Player#sendMessage(String)} is the narrowest thing that puts a
+     * sentence in front of a player with no mod, no channel and no new string, and it is what makes
+     * "a phenomenon starts, is announced, and stops" observable in this build at all.
+     *
+     * <p>A bungee player Bukkit cannot name is skipped, which is the same logged-out race
+     * {@link #findPlayer(UUID)} records and which neither branch treats as an error.
+     *
+     * <p>Main thread only, and it is: the sole caller is the phenomenon sweep.
+     */
+    private void announcePhenomenon(String message) {
+        for (BeeSwarmPlayer player : onlineBeeswarmPlayers()) {
+            Player bukkit = player.getPlayer();
+            if (bukkit != null) {
+                bukkit.sendMessage(message);
+            }
+        }
+    }
+
     private V3 findPosition(SimulatorPlayer player) {
         Player bukkit = player.getPlayer();
         if (bukkit == null) {
@@ -1349,6 +1488,29 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 BubbleService.TASK_NAME,
                 BubbleService.PERIOD_TICKS,
                 BubbleService.PERIOD_TICKS);
+
+        // The phenomenon sweep, and the NINTH and last task this file schedules. SafeScheduler for
+        // the reason every task here does, and with more reason than any of the other eight: this one
+        // calls out into two OTHER services' state (FlameService's lifetime multiplier,
+        // BubbleService's spawn multiplier), walks every flower in the game, turns the weather on,
+        // and sends a chat line to every online player. A phenomenon loop that died silently would
+        // leave whichever phenomenon was running stuck at its multipliers forever - flames living
+        // twice as long, or bubbles appearing twice as often, with nothing in the server output saying
+        // so - and the expiry half is the only thing that would ever have cleared them.
+        //
+        // Scheduled from the main thread here and never from the injected `executor`: the sweep
+        // writes FlowerBlock states and the two multipliers other subsystems read.
+        //
+        // PERIOD_TICKS is 100 - five seconds - which is the monolith's
+        // `@Scheduled(fixedRate = 5, TimeUnit.SECONDS)` on PhenomenonService.update, unchanged. It is
+        // both the resolution of "is a phenomenon due" and the resolution of "has this one expired",
+        // so a phenomenon can run up to five seconds past its declared end.
+        SafeScheduler.scheduleRepeating(plugin,
+                Objects.requireNonNull(phenomenonService,
+                        "registerBeans() must run before postInit()")::update,
+                PhenomenonService.TASK_NAME,
+                PhenomenonService.PERIOD_TICKS,
+                PhenomenonService.PERIOD_TICKS);
 
         // The ten structure NPCs, and the sixth thing this file does in postInit(). Not a
         // SafeScheduler task: it is a one-shot boot step, not a sweep, so there is nothing for the

@@ -96,11 +96,45 @@ class BssFlameWiringTest {
                         && module.contains("BubbleService.PERIOD_TICKS"),
                 "and the same for the bubble, whose period is the monolith's 500 MILLISECONDS.\n"
                         + module);
-        assertEquals(4, count(module, "SafeScheduler.scheduleRepeating("),
-                "four sweeps: the effect expiry and the sprinkler from earlier slices, plus the "
-                        + "flame and the bubble this slice adds. A fifth would be a sweep this test "
-                        + "has never heard of; one of these scheduled twice would pay every flame "
-                        + "twice, because Bukkit runs two independent timers.\n" + module);
+        // STRONGER since the phenomenon slice, and the change is not only the number. It used to
+        // assert a bare count of 4 with a comment naming them; a count can only be satisfied by
+        // adding a fifth, and it cannot say WHICH five. Naming the five task-name constants turns it
+        // into a claim about the set - so a sixth sweep would fail on the count AND a renamed or
+        // deleted one would fail on the name, instead of the two being able to trade places.
+        //
+        // It is not weakened: "one of these scheduled twice" is still covered, and more sharply,
+        // because each name is now required to appear rather than merely counted.
+        assertEquals(5, count(module, "SafeScheduler.scheduleRepeating("),
+                "five sweeps: the effect expiry and the sprinkler from earlier slices, the flame "
+                        + "and the bubble from this slice, and the phenomenon sweep from the "
+                        + "phenomenon slice. A sixth would be a sweep this test has never heard "
+                        + "of; one of these scheduled twice would pay every flame twice, because "
+                        + "Bukkit runs two independent timers.\n" + module);
+        //
+        // The identifiers, as source text, rather than the constants' VALUES: `BssEffectService
+        // .TASK_NAME` is the string "beeswarm-effect-expiry", and that string appears nowhere in the
+        // composition root - the task name reaches `scheduleRepeating` as the value of a constant read
+        // from the class. So this asserts on what the file actually writes. The literals are here
+        // because a source-text assertion cannot take a class reference.
+        List<String> taskNameIdentifiers = List.of(
+                "BssEffectService.TASK_NAME",
+                "SprinklerService.TASK_NAME",
+                "FlameService.TASK_NAME",
+                "BubbleService.TASK_NAME",
+                "PhenomenonService.TASK_NAME");
+        int named = 0;
+        for (String identifier : taskNameIdentifiers) {
+            int occurrences = count(module, identifier);
+            assertEquals(1, occurrences,
+                    identifier + " must appear exactly once in the composition root: a second would "
+                            + "be the same sweep scheduled on two independent Bukkit timers, and a "
+                            + "missing one is a task nobody named.\n" + module);
+            named += occurrences;
+        }
+        assertEquals(count(module, "SafeScheduler.scheduleRepeating("), named,
+                "every scheduled sweep must pass a TASK_NAME constant, and no two of them may share "
+                        + "one - otherwise SafeScheduler's log lines could not tell two dead tasks "
+                        + "apart and this count would be satisfiable by renaming.\n" + module);
     }
 
     /**
