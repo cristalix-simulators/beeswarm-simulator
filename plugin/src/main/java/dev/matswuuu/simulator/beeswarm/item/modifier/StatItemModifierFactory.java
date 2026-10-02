@@ -4,6 +4,7 @@ import dev.matswuuu.simulator.game.GameObjectFactory;
 import dev.matswuuu.simulator.stat.Stat;
 import dev.matswuuu.simulator.stat.StatService;
 
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -139,7 +140,11 @@ public class StatItemModifierFactory implements GameObjectFactory<StatItemModifi
         modifier.setTextureDisplay(definition.getTextureDisplay());
         modifier.setItemDisplay(definition.getItemDisplay());
         modifier.setRarity(definition.getRarity());
-        modifier.setPassives(List.copyOf(definition.getPassives()));
+ // Into the instance's Set, from the definition's List - see
+        // StatItemModifierDefinition.getPassives() for why the two are different types. This is the
+        // line that turns a definition's block sequence into a deduplicated set, and it is the only
+        // writer of the field outside Jackson.
+        modifier.setPassives(new LinkedHashSet<>(definition.getPassives()));
 
         // Enrich the ROLLED values in place, then rebuild the effective list from them. Not the
         // definition's ranges: those have no value until something rolls them, and rolling here

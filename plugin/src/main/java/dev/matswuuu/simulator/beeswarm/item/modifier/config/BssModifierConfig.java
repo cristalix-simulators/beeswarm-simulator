@@ -1,6 +1,7 @@
 package dev.matswuuu.simulator.beeswarm.item.modifier.config;
 
 import dev.matswuuu.simulator.beeswarm.item.modifier.ModifierRarity;
+import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
 import dev.matswuuu.simulator.beeswarm.item.modifier.StatItemModifierDefinition;
 import dev.matswuuu.simulator.game.GameObjectConfig;
 import dev.matswuuu.simulator.game.GameObjectDefinition;
@@ -145,14 +146,20 @@ public class BssModifierConfig implements GameObjectConfig {
     private Map<String, Set<@Valid @NotNull StatRange<?>>> statRanges = Map.of();
 
     /**
-     * Which passive ids each colour's EPIC and LEGENDARY modifiers carry: the monolith's
-     * {@code passives} map, {@code Set<PassiveAbility>} values retyped to opaque ids for
-     * {@link dev.matswuuu.simulator.beeswarm.item.modifier.BssStatItemModifier#getPassives()}'s reason.
+     * Which passive abilities each colour's EPIC and LEGENDARY modifiers carry: the monolith's
+     * {@code passives} map, {@code Set<PassiveAbility>} values.
      *
      * <p>Only EPIC and LEGENDARY get them — {@link ModifierRarity#carriesColourPassives()} — so four
      * of the eight colours' maps are consulted by exactly two of the five rarities.
+     *
+     * <p>The values were {@code List<String>} for
+     * {@link dev.matswuuu.simulator.beeswarm.item.modifier.BssStatItemModifier#getPassives()}'s
+     * stated reason, which no longer holds: the enum exists, and an id here that matches no constant
+     * is now a {@code reload()} failure naming the prefix rather than a modifier that displays a
+     * passive in its tooltip and grants nothing. A {@link List} and not a {@link Set} because the
+     * colour table is a YAML sequence and the per-modifier deduplication happens one level up.
      */
-    private Map<String, List<String>> passives = Map.of();
+    private Map<String, List<PassiveAbility>> passives = Map.of();
 
     /**
      * The modifiers the file declares outright rather than generates: the monolith's
@@ -246,7 +253,7 @@ public class BssModifierConfig implements GameObjectConfig {
                         + "modifier of that colour would roll an empty StatRangeSet and grant "
                         + "nothing.");
             }
-            List<String> colorPassives = passives.getOrDefault(color, List.of());
+            List<PassiveAbility> colorPassives = passives.getOrDefault(color, List.of());
 
             for (String gem : gems) {
                 for (ModifierRarity rarity : ModifierRarity.values()) {

@@ -4,6 +4,7 @@ import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.simulator.beeswarm.bee.BssBeeType;
 import dev.matswuuu.simulator.beeswarm.bee.GatheredBee;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig;
+import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import lombok.extern.slf4j.Slf4j;
 
@@ -45,9 +46,10 @@ import java.util.function.Consumer;
  * there is no gate to evaluate, no producer, and {@link BubbleService} would be a service with no
  * caller.
  *
- * <p>The id is an opaque string for {@link FlameGatherListener}'s reason:
- * {@link dev.matswuuu.simulator.beeswarm.item.modifier.BssStatItemModifier} already carries the
- * modifier-side ids the same way, and {@code PassiveAbility} itself is not ported.
+ * <p>The gate is the enum constant rather than a copy of its name, for {@link FlameGatherListener}'s
+ * reason: {@link BssBeeType#getPassives()} is a {@code List<PassiveAbility>} and a
+ * {@code contains(String)} against it is not a question the list can answer. A type retype and
+ * nothing else — the config still writes {@code GATHERING_BUBBLE}.
  *
  * <h2>Threading</h2>
  *
@@ -57,10 +59,11 @@ import java.util.function.Consumer;
 public class BubbleGatherListener implements Consumer<GatheredBee> {
 
     /**
-     * {@code "GATHERING_BUBBLE"} — the monolith's {@code PassiveAbility.GATHERING_BUBBLE}, as the
-     * opaque id {@code configs/bee.yml} declares it on {@code bubble} and {@code diamond}.
+     * The monolith's {@code PassiveAbility.GATHERING_BUBBLE}, which {@code configs/bee.yml} declares
+     * on {@code bubble} and {@code diamond}. {@link FlameGatherListener#GATHERING_FLAME}'s reason for
+     * being an alias rather than the constant itself.
      */
-    public static final String GATHERING_BUBBLE = "GATHERING_BUBBLE";
+    public static final PassiveAbility GATHERING_BUBBLE = PassiveAbility.GATHERING_BUBBLE;
 
     private final BubbleService bubbleService;
     private final ConfigSupplier<BssBeeTypeConfig> beeTypes;

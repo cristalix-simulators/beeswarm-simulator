@@ -4,6 +4,7 @@ import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.simulator.beeswarm.bee.BssBeeType;
 import dev.matswuuu.simulator.beeswarm.bee.GatheredBee;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig;
+import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import lombok.extern.slf4j.Slf4j;
 
@@ -43,15 +44,16 @@ import java.util.function.Consumer;
  * the correction are in {@code configs/bee.yml} and on
  * {@link dev.matswuuu.simulator.beeswarm.bee.BssBeeType#getPassives()}.
  *
- * <h2>The ids are opaque strings, and that is deliberate</h2>
+ * <h2>The gate is the enum constant, not a copy of its name</h2>
  *
- * <p>{@code PassiveAbility} is not ported: it is an enum whose only other members are read by
- * {@code PassiveAbilityService} and three move-listeners, none of which exist here, and
- * {@link dev.matswuuu.simulator.beeswarm.item.modifier.BssStatItemModifier} already carries the
- * modifier-side ids as plain strings for exactly this reason. So {@link #GATHERING_FLAME} is the
- * monolith's {@code PassiveAbility.GATHERING_FLAME} <em>name</em>, matched against the config the
- * same way {@link dev.matswuuu.simulator.beeswarm.perk.BssPerk} matches perk names: by string, so
- * a rename is a visible edit in two files rather than a silently inert purchase.
+ * <p>{@link #GATHERING_FLAME} was a {@code String} — {@code "GATHERING_FLAME"} — for as long as
+ * {@link PassiveAbility} was not ported, matched against {@link BssBeeType#getPassives()} the way
+ * {@link dev.matswuuu.simulator.beeswarm.perk.BssPerk} matches perk names: by string. It is now the
+ * constant itself, because {@link BssBeeType#getPassives()} is a {@code List<PassiveAbility>} and
+ * {@code List<String>.contains(String)} and {@code List<PassiveAbility>.contains(PassiveAbility)} are
+ * different questions. <b>This is a type retype and nothing else</b>: the config still writes
+ * {@code GATHERING_FLAME} and Jackson still resolves it, and a spelling that matches no constant is
+ * now a {@code reload()} failure rather than a species whose flame never spawns.
  *
  * <h2>The roll is here, not in the service</h2>
  *
@@ -70,12 +72,17 @@ import java.util.function.Consumer;
 public class FlameGatherListener implements Consumer<GatheredBee> {
 
     /**
-     * {@code "GATHERING_FLAME"} — the monolith's {@code PassiveAbility.GATHERING_FLAME}, as the
-     * opaque id {@code configs/bee.yml} declares it on {@code fire} and {@code demon}.
+     * The monolith's {@code PassiveAbility.GATHERING_FLAME}, which {@code configs/bee.yml} declares
+     * on {@code fire} and {@code demon}.
+     *
+     * <p><b>An alias rather than the enum constant itself</b>, because every reader of it is a test
+     * or a javadoc and naming the package the subsystem lives in from the flame package buys nothing:
+     * the constant is the thing, and this is the one place in this repository where the two names are
+     * written side by side so a reader can see they are one.
      *
      * @see dev.matswuuu.simulator.beeswarm.bee.BssBeeType#getPassives()
      */
-    public static final String GATHERING_FLAME = "GATHERING_FLAME";
+    public static final PassiveAbility GATHERING_FLAME = PassiveAbility.GATHERING_FLAME;
 
     private final FlameService flameService;
     private final ConfigSupplier<BssBeeTypeConfig> beeTypes;

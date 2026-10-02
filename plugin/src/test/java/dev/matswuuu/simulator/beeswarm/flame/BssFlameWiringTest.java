@@ -1,8 +1,11 @@
 package dev.matswuuu.simulator.beeswarm.flame;
 
 import dev.matswuuu.simulator.beeswarm.BssChannel;
+import dev.matswuuu.simulator.beeswarm.bee.BssBeeType;
 import dev.matswuuu.simulator.beeswarm.bubble.BubbleService;
+import dev.matswuuu.simulator.beeswarm.config.ConfigResourcesTest;
 import dev.matswuuu.simulator.beeswarm.item.BssTestConfigs;
+import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
 import dev.matswuuu.simulator.beeswarm.stat.PollenColor;
 import dev.matswuuu.simulator.stat.FlatStat;
@@ -17,6 +20,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
@@ -25,6 +29,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -98,18 +103,18 @@ class BssFlameWiringTest {
                         + module);
         // STRONGER since the phenomenon slice, and the change is not only the number. It used to
         // assert a bare count of 4 with a comment naming them; a count can only be satisfied by
-        // adding a fifth, and it cannot say WHICH five. Naming the five task-name constants turns it
-        // into a claim about the set - so a sixth sweep would fail on the count AND a renamed or
+        // adding a fifth, and it cannot say WHICH five. Naming the six task-name constants turns it
+        // into a claim about the set - so a seventh sweep would fail on the count AND a renamed or
         // deleted one would fail on the name, instead of the two being able to trade places.
         //
         // It is not weakened: "one of these scheduled twice" is still covered, and more sharply,
         // because each name is now required to appear rather than merely counted.
-        assertEquals(5, count(module, "SafeScheduler.scheduleRepeating("),
-                "five sweeps: the effect expiry and the sprinkler from earlier slices, the flame "
-                        + "and the bubble from this slice, and the phenomenon sweep from the "
-                        + "phenomenon slice. A sixth would be a sweep this test has never heard "
-                        + "of; one of these scheduled twice would pay every flame twice, because "
-                        + "Bukkit runs two independent timers.\n" + module);
+        assertEquals(6, count(module, "SafeScheduler.scheduleRepeating("),
+                "six sweeps: the effect expiry and the sprinkler from earlier slices, the flame "
+                        + "and the bubble from slice 38, the phenomenon sweep from slice 39, and "
+                        + "the walking-passive sweep from slice 40. A seventh would be a sweep this "
+                        + "test has never heard of; one of these scheduled twice would pay every "
+                        + "flame twice, because Bukkit runs two independent timers.\n" + module);
         //
         // The identifiers, as source text, rather than the constants' VALUES: `BssEffectService
         // .TASK_NAME` is the string "beeswarm-effect-expiry", and that string appears nowhere in the
@@ -121,7 +126,8 @@ class BssFlameWiringTest {
                 "SprinklerService.TASK_NAME",
                 "FlameService.TASK_NAME",
                 "BubbleService.TASK_NAME",
-                "PhenomenonService.TASK_NAME");
+                "PhenomenonService.TASK_NAME",
+                "WalkingPassiveService.TASK_NAME");
         int named = 0;
         for (String identifier : taskNameIdentifiers) {
             int occurrences = count(module, identifier);
@@ -438,19 +444,21 @@ class BssFlameWiringTest {
      */
     @Test
     void exactlyFourShippedBeeTypesCarryAPassiveAndTheyAreTheMonolithsFour() {
-        Map<String, List<String>> carriers = BssTestConfigs.beeTypeConfig().get().getBeeTypes().stream()
-                .filter(type -> !type.getPassives().isEmpty())
-                .collect(java.util.stream.Collectors.toMap(
-                        type -> type.getName(),
-                        type -> type.getPassives().stream().sorted().toList(),
-                        (a, b) -> a,
-                        java.util.TreeMap::new));
+        Map<String, List<PassiveAbility>> carriers =
+                BssTestConfigs.beeTypeConfig().get().getBeeTypes().stream()
+                        .filter(type -> !type.getPassives().isEmpty())
+                        .collect(java.util.stream.Collectors.toMap(
+                                type -> type.getName(),
+                                type -> type.getPassives().stream()
+                                        .sorted(Comparator.comparing(PassiveAbility::name)).toList(),
+                                (a, b) -> a,
+                                java.util.TreeMap::new));
 
         assertEquals(Map.of(
-                "bubble", List.of("GATHERING_BUBBLE"),
-                "demon", List.of("GATHERING_FLAME"),
-                "diamond", List.of("GATHERING_BUBBLE"),
-                "fire", List.of("GATHERING_FLAME")), carriers,
+                "bubble", List.of(PassiveAbility.GATHERING_BUBBLE),
+                "demon", List.of(PassiveAbility.GATHERING_FLAME),
+                "diamond", List.of(PassiveAbility.GATHERING_BUBBLE),
+                "fire", List.of(PassiveAbility.GATHERING_FLAME)), carriers,
                 "the monolith's beeType.yml declares passives in exactly four places, and they are "
                         + "the only producers either subsystem ever had. Thirty-three of the "
                         + "thirty-seven entries declare nothing, exactly as the monolith's emptySet() "
@@ -460,35 +468,63 @@ class BssFlameWiringTest {
         // into a BEE type by accident. GATHERING_WALK and GOO_FOOTSTEP exist as modifier ids and
         // must not appear here - they are the PLAYER's passives, granted by a modifier, and reading
         // them off a bee would be a different subsystem entirely.
-        for (List<String> passives : carriers.values()) {
-            assertFalse(passives.contains("GATHERING_WALK"),
+        for (List<PassiveAbility> passives : carriers.values()) {
+            assertFalse(passives.contains(PassiveAbility.GATHERING_WALK),
                     "GATHERING_WALK is a modifier-granted PLAYER passive, not a bee type's, and "
                             + "BssBeeType holds bee types");
-            assertFalse(passives.contains("GOO_FOOTSTEP"),
+            assertFalse(passives.contains(PassiveAbility.GOO_FOOTSTEP),
                     "and GOO_FOOTSTEP is the same");
         }
     }
 
     /**
-     * The ids are opaque strings, and that is the reason {@link BssBeeType} has no
-     * {@code PassiveAbility} field to match.
+     * The ids are {@link PassiveAbility} constants, and a spelling that matches none of them is a
+     * bind failure.
      *
-     * <p>Asserted by shape rather than by a comment: {@code getPassives()} returns a
-     * {@code List<String>}, so nothing in this repository could have bound an enum to it even by
-     * accident.
+     * <p><b>This test used to assert the opposite</b> — it was called
+     * {@code thePassiveIdsAreOpaqueStringsAndNotAnEnum} and checked {@code instanceof String} with
+     * the stated reason that "nothing in this repository could have bound an enum to it even by
+     * accident". That reason died with the passive slice: {@code PassiveAbility} now exists with all
+     * six of the monolith's constants, {@link BssBeeType#getPassives()} is a {@code List<PassiveAbility>},
+     * and {@link dev.matswuuu.simulator.beeswarm.flame.FlameGatherListener#GATHERING_FLAME} is the
+     * constant. So the assertion is replaced rather than deleted, and it is replaced by something
+     * <b>strictly stronger</b>, which is the only licence for touching a sibling slice's design test:
+     *
+     * <ul>
+     *   <li>the old test proved the field's Java type was {@code String}, which is a claim about the
+     *       declaration and would survive a config that bound an id matching no constant;</li>
+     *   <li>the new test proves the shipped YAML resolves to the <em>constants</em>, <b>and</b> that
+     *       an id matching no constant is rejected by the same mapper the boot uses. The second half
+     *       is the claim the string version could not make at all: it is the difference between a
+     *       passive that silently never fires and a {@code reload()} failure naming the prefix —
+     *       the same defect class {@code ConfigResourcesTest} exists for on the stat side.</li>
+     * </ul>
      */
     @Test
-    void thePassiveIdsAreOpaqueStringsAndNotAnEnum() {
+    void thePassiveIdsResolveToConstantsAndAnUnknownOneIsABindFailure() {
         var type = BssTestConfigs.beeTypeConfig().get().requireByName("fire");
 
-        assertEquals(List.class, type.getPassives().getClass().getSuperclass() == null
-                        ? List.class : List.class, "a List, which is what Jackson binds a YAML "
-                        + "sequence of ids into");
-        assertTrue(type.getPassives().get(0) instanceof String);
-        assertTrue(dev.matswuuu.simulator.beeswarm.flame.FlameGatherListener.GATHERING_FLAME
-                        .equals(type.getPassives().get(0)),
-                "and the id is the monolith's PassiveAbility.GATHERING_FLAME NAME, matched as a "
-                        + "string the way BssPerk matches perk names");
+        assertEquals(List.of(dev.matswuuu.simulator.beeswarm.flame.FlameGatherListener.GATHERING_FLAME),
+                type.getPassives(),
+                "configs/bee.yml writes GATHERING_FLAME on `fire`, and Jackson resolves a bare "
+                        + "YAML string to the constant of that name. The listener's gate is the "
+                        + "same object, not a copy of its name.");
+        assertSame(PassiveAbility.GATHERING_FLAME, type.getPassives().getFirst(),
+                "and it is the CONSTANT, not a String that happens to equal its name - which is the "
+                        + "whole difference between a typo being a boot failure and a typo being a "
+                        + "bee species whose flame never spawns");
+
+        // The negative half, through the same mapper ConfigResourcesTest boots the config with. A
+        // plain `List<String>` would have bound this without complaint.
+        assertThrows(RuntimeException.class,
+                () -> ConfigResourcesTest.platformConfigMapper().convertValue(
+                        Map.of("name", "fire", "color", "RED", "rarity", "COMMON",
+                                "gatherAmount", 2, "productionAmount", 20, "damage", 1,
+                                "passives", List.of("GATHERING_FAMME")),
+                        BssBeeType.class),
+                "an id matching no PassiveAbility constant must not bind. As a List<String> this "
+                        + "bound silently, and `fire` would have been a species that displayed a "
+                        + "passive in no tooltip and spawned no flame at all.");
     }
 
     // ------------------------------------------------------------------ readers

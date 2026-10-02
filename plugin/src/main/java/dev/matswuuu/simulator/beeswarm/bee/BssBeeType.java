@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.bee;
 
+import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
@@ -117,7 +118,8 @@ public class BssBeeType {
     private Integer damage;
 
     /**
-     * What this species does by itself, as opaque ids. The monolith's {@code Set<PassiveAbility>}.
+     * What this species does by itself. The monolith's {@code Set<PassiveAbility>}, retyped to the
+     * enum this slice ported.
      *
      * <h2>This field was dropped on a claim that was false, and the flame/bubble slice restored it</h2>
      *
@@ -139,25 +141,36 @@ public class BssBeeType {
      * {@code bee.getBeeType().getPassives()}, and without the field there is no gate to evaluate and
      * no way to spawn a flame or a bubble at all.
      *
-     * <h2>{@code List<String>}, not a {@code Set} of an enum</h2>
+     * <h2>{@code List<PassiveAbility>} rather than {@code List<String>}, and the enum exists now</h2>
      *
-     * <p>{@code PassiveAbility} is not ported: its other five constants are read only by
-     * {@code PassiveAbilityService} and three move-listeners, none of which exist here, and
-     * {@link dev.matswuuu.simulator.beeswarm.item.modifier.BssStatItemModifier} already carries the
-     * <em>modifier</em>-side passive ids as plain strings for exactly this reason. A string is also
-     * what binds from YAML here — Jackson would resolve {@code GATHERING_FLAME} to the enum constant
-     * if the enum existed, but it does not, and inventing a one-constant enum would make the other
-     * five ids unspellable in the same file.
+     * <p>It was {@code List<@NotBlank String>} because {@link PassiveAbility} was not ported, and this
+     * javadoc said so: <i>"Jackson would resolve {@code GATHERING_FLAME} to the enum constant if the
+     * enum existed, but it does not, and inventing a one-constant enum would make the other five ids
+     * unspellable in the same file."</i> The enum now exists with all six constants, and that sentence
+     * is the reason this field is not a string any more. The difference is not cosmetic: a YAML id
+     * that matches no constant is now a <b>{@code reload()} failure naming the prefix</b> rather than a
+     * bee species whose passive silently never fires — which is the defect class this port has been
+     * bitten by twenty-one times, in the {@code Stat.canMerge} shape. Verified against the platform's
+     * own config mapper rather than assumed.
      *
-     * <p>A {@code List} rather than a {@code Set} because the platform has no deserialiser for
-     * {@code Set<String>} on a config bean and the monolith's set had exactly one element per entry
-     * anyway. Duplicates in the YAML are inert: nothing iterates this list except a
-     * {@code contains}.
+     * <p><b>A {@link List} and not a {@link java.util.Set}, for a reason that is about the file and not
+     * about the platform.</b> An earlier version of this comment justified the {@code List} by
+     * claiming "the platform has no deserialiser for {@code Set<String>} on a config bean". <b>That is
+     * false</b> — a {@code Set<String>} binds through
+     * {@link dev.matswuuu.simulator.config.ConfigResourcesTest#platformConfigMapper()} with no
+     * trouble, and so does a {@code Set<PassiveAbility>}, which is what
+     * {@link dev.matswuuu.simulator.beeswarm.item.modifier.BssStatItemModifier#getPassives()} now
+     * holds. The list is kept because {@code configs/bee.yml} writes a block sequence of one element
+     * and the monolith's set had exactly one element per entry anyway, so a set would change nothing
+     * a reader can see; the corrected reason is recorded here so the false one is not inherited.
+     *
+     * <p>Duplicates in the YAML are inert: nothing iterates this list except a
+     * {@link dev.matswuuu.simulator.beeswarm.flame.FlameGatherListener}'s {@code contains}.
      *
      * <p>Empty by default, exactly as the monolith's {@code Collections.emptySet()} was, so the
      * thirty-three types that declare nothing still declare nothing.
      */
     @NotNull
-    private List<@NotBlank String> passives = List.of();
+    private List<PassiveAbility> passives = List.of();
 
 }

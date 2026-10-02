@@ -100,11 +100,17 @@ class BssPhenomenonWiringTest {
                         + "period nobody could find.\n" + module);
         assertEquals(100L, PhenomenonService.PERIOD_TICKS,
                 "five seconds, the monolith's @Scheduled(fixedRate = 5, TimeUnit.SECONDS)");
-        assertEquals(5, count(module, "SafeScheduler.scheduleRepeating("),
-                "five sweeps: the effect expiry and the sprinkler from earlier slices, the flame and "
-                        + "the bubble from slice 38, plus the phenomenon sweep this slice adds. A "
-                        + "sixth would be a sweep this test has never heard of, and one of these "
-                        + "scheduled twice would run every phenomenon twice per period.\n" + module);
+        // The count grew from four to six while this class did not: slice 38 added the flame and the
+        // bubble sweeps and slice 40 added the walking-passive one. BssFlameWiringTest owns the
+        // STRONGER form of this claim - it names all six TASK_NAME constants and requires each to
+        // appear exactly once, where this one only counts the schedule calls - so this is the cheap
+        // half and it is not the one to strengthen.
+        assertEquals(6, count(module, "SafeScheduler.scheduleRepeating("),
+                "six sweeps: the effect expiry and the sprinkler from earlier slices, the flame and "
+                        + "the bubble from slice 38, the phenomenon sweep from slice 39, and the "
+                        + "walking-passive sweep from slice 40. A seventh would be a sweep this "
+                        + "test has never heard of, and one of these scheduled twice would run every "
+                        + "phenomenon twice per period.\n" + module);
     }
 
     /**

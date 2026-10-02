@@ -85,4 +85,30 @@ public record PlayerPosition(String world, double x, double y, double z) {
     public double distanceSquaredTo(FieldPosition position) {
         return distanceSquaredTo(position.x(), position.y(), position.z());
     }
+
+    /**
+     * The block this position sits in: the {@link FieldPosition} a flower lookup is keyed by, and
+     * the monolith's {@code Location.toBlockKey()} reduced to a record.
+     *
+     * <p><b>An explicit method rather than a change to what this record holds.</b> The class comment
+     * says this record deliberately keeps the player's <em>exact</em> coordinates and refuses to
+     * floor, because the flame and bubble sweeps measure against them and at {@code (0.9, 64, 0)}
+     * the distance squared is {@code 0.81} rather than {@code 1} — flooring would move that
+     * boundary. Those two questions are different questions, so both are answers here and neither
+     * changes the other: this one floors, {@link #distanceSquaredTo(double, double, double)} does
+     * not.
+     *
+     * <p>{@link Math#floor} and not {@code (int)} truncation, so a player at {@code -0.5} is in block
+     * {@code -1} and not {@code 0}. That is {@link dev.matswuuu.simulator.beeswarm.field.FieldPosition}'s
+     * own {@code blockCoordinate} — a private static this cannot call, because adding a factory to a
+     * frozen package is a bigger change than adding a method to this record, and because both are
+     * one {@code Math.floor}.
+     *
+     * <p><b>The world carries over verbatim</b>, which is the point of the whole type: the field map
+     * is keyed by Bukkit world name and a conversion that lost or renamed it would turn every lookup
+     * into "no flower here". See the class comment's world-identity paragraph.
+     */
+    public FieldPosition toBlockPosition() {
+        return new FieldPosition(world, (int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z));
+    }
 }

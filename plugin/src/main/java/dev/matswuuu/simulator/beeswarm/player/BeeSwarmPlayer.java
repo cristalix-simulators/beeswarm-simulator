@@ -4,6 +4,9 @@ import dev.matswuuu.simulator.beeswarm.badge.BssBadgeData;
 import dev.matswuuu.simulator.beeswarm.effect.BssEffectMap;
 import dev.matswuuu.simulator.beeswarm.effect.BssEffectService;
 import dev.matswuuu.simulator.beeswarm.effect.BssEffectStatProvider;
+import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
+import dev.matswuuu.simulator.beeswarm.passive.PassiveAbilityData;
+import dev.matswuuu.simulator.beeswarm.passive.PassiveAbilityGrants;
 import dev.matswuuu.simulator.beeswarm.player.persistence.BeeSwarmPlayerDocument;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
 import dev.matswuuu.simulator.number.BigNumber;
@@ -19,6 +22,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -272,6 +276,56 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
             return;
         }
         resource.get().setValue(new BigNumber(honey));
+    }
+
+    /**
+     * Whether this player has a passive ability switched on.
+     *
+     * <p>The monolith's {@code User.hasPassiveAbility}, same name and same meaning, and the only one
+     * of its four passive methods that survives: {@code addPassiveAbility} and
+     * {@code removePassiveAbility} mutated a {@code @Transient Map} that is not kept here, so there
+     * is nothing to mutate. See {@link PassiveAbilityGrants} for why nothing is kept.
+     *
+     * <p>A delegate rather than the rule, so the call sites read the way the monolith's did
+     * ({@code gamePlayer.hasPassiveAbility(PassiveAbility.FROST_WALK)}) and the rule has exactly one
+     * home — {@link dev.matswuuu.simulator.beeswarm.passive.WalkingPassiveService} and
+     * {@link PassiveAbilityService} both call this rather than the static, so there is one name at the
+     * call sites and one implementation.
+     *
+     * <p><b>Answers {@code false} for every player on a live server today</b>, and the reason is not
+     * this method: a passive needs six of seven modifier slots on one equipped item to name it, and
+     * the only producer of an attached modifier is
+     * {@link dev.matswuuu.simulator.beeswarm.item.modifier.BssModifierService#attach}, whose callers
+     * were client payloads. That is the same state the modifier <em>stats</em> are in.
+     */
+    public boolean hasPassiveAbility(PassiveAbility ability) {
+        return PassiveAbilityGrants.hasPassiveAbility(this, ability);
+    }
+
+    /**
+     * Every passive this player has, in the enum's declaration order. The monolith's
+     * {@code User.getPassiveAbilities()}, which was Lombok's accessor over its
+     * {@code passiveAbilities} map's key set.
+     *
+     * <p>Derived on every call; see {@link #hasPassiveAbility(PassiveAbility)} for why nothing is
+     * cached.
+     */
+    public Set<PassiveAbility> getPassiveAbilities() {
+        return PassiveAbilityGrants.active(this);
+    }
+
+    /**
+     * One passive's data, or {@code null} when the player does not have it. The monolith's
+     * {@code User.getPassiveAbility}, whose {@code null} answer
+     * {@code dev.matswuuu.beeswarm.passive.soul.FlowerSoulService#addSoul} was written against
+     * ({@code if (soulAbility == null) return;}).
+     *
+     * <p><b>A fresh object per call rather than a stored one</b>, because nothing stores one — see
+     * {@link PassiveAbilityData} for the grep establishing that nothing in the monolith wrote one
+     * either, except the soul service.
+     */
+    public PassiveAbilityData getPassiveAbility(PassiveAbility ability) {
+        return PassiveAbilityGrants.data(this, ability);
     }
 
     /**

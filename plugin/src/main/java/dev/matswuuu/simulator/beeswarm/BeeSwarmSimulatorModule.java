@@ -73,6 +73,8 @@ import dev.matswuuu.simulator.beeswarm.item.treat.BssTreat;
 import dev.matswuuu.simulator.beeswarm.item.treat.BssTreatFeedService;
 import dev.matswuuu.simulator.beeswarm.item.treat.TreatItemFactory;
 import dev.matswuuu.simulator.beeswarm.item.treat.persistent.BssTreatDocument;
+import dev.matswuuu.simulator.beeswarm.passive.PassiveAbilityService;
+import dev.matswuuu.simulator.beeswarm.passive.WalkingPassiveService;
 import dev.matswuuu.simulator.beeswarm.perk.BssPerkDonateProcessor;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
@@ -294,6 +296,30 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
     /** {@link #sprinklerService()}'s reason, for the wiring test. */
     BubbleService bubbleService() {
         return this.bubbleService;
+    }
+
+    /**
+     * The three walking passives, built in {@link #registerBeans()} and <b>scheduled</b> in
+     * {@link #postInit()}, beside the phenomenon sweep.
+     *
+     * <p>A field for {@link #bubbleService()}'s reason and with the same reader shape: the sweep is a
+     * Bukkit repeating task over the online players, so it needs no per-player hook and is not a
+     * {@link GameServices} component. It is the <b>TENTH</b> and last task this file schedules.
+     *
+     * <p>{@code null} between the two hooks, which is never observable — a repeating task cannot fire
+     * before the plugin is enabled.
+     *
+     * @see dev.matswuuu.simulator.beeswarm.passive.WalkingPassiveService
+     */
+    private WalkingPassiveService walkingPassiveService;
+
+    /**
+     * The walking-passive sweep, for the wiring test that asserts {@code postInit()} scheduled it
+     * through {@link dev.matswuuu.simulator.beeswarm.util.SafeScheduler} and at the monolith's own
+     * 100&nbsp;ms period. Package-visible for {@link #effectService()}'s reason.
+     */
+    WalkingPassiveService walkingPassiveService() {
+        return this.walkingPassiveService;
     }
 
     /**
@@ -1125,6 +1151,40 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 this::findPlayer,
                 onGathered);
 
+        // The three WALKING passives, the player-side sibling of the two gathering ones above, and
+        // the other consumer of `pollenManager` in this file besides the bees.
+        //
+        // NOT a GameServices component, for GameServices' reason: its reader is the Bukkit task
+        // registered in postInit() below, and a field nothing reads is the lie the record exists to
+        // prevent. It is a `protected` FIELD rather than a local for the reason effectService and
+        // sprinklerService are: postInit() needs it.
+        //
+        // `this::onlineBeeswarmPlayers` is the FOURTH reader of the module's enumeration seam - the
+        // same method reference BssEffectService and SprinklerService already take - rather than a
+        // second copy of the Bukkit.getOnlinePlayers() walk, and `this::findBukkitPosition` is the
+        // same seam the flame and bubble sweeps take for the same player position. Neither is a new
+        // seam in this file; both are the reason this is four lines rather than eight.
+        //
+        // ORDER IS LOAD-BEARING for the reason the statements above record: the sweep takes the
+        // `fieldService` and `pollenManager` LOCALS declared a dozen statements earlier, so it has
+        // to be built after them, and it waters and freezes the very same blocks the bees gather
+        // from. Built here rather than in postInit() because postInit() may only schedule.
+        this.walkingPassiveService = new WalkingPassiveService(
+                fieldService,
+                pollenManager,
+                this::onlineBeeswarmPlayers,
+                this::findBukkitPosition);
+
+        // The passive subsystem's client half, and a statement here with no assignment, the shape
+        // AbilityService and TokenService above take and for their reason. Its two methods send
+        // `bss:psv-update`, the frozen BssChannel constant that has been in commons
+        // since before this file's first line was written, and its only two callers in the monolith
+        // were client listeners - the equip-shop payload listener and the mod-loaded listener -
+        // neither of which exists without a client. See PassiveAbilityService for why that is the
+        // TokenService shape rather than the GameServices one, and what has to become reachable
+        // before it has a caller.
+        new PassiveAbilityService(messageService, Bukkit::getPlayer);
+
         // The badge catalogue, and the one GameServices component whose reader is this module's own
         // initializer. It is built here rather than left as a statement like AbilityService above
         // because the badge BONUSES reach getStatValue through a per-player StatProvider, and the
@@ -1511,6 +1571,26 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 PhenomenonService.TASK_NAME,
                 PhenomenonService.PERIOD_TICKS,
                 PhenomenonService.PERIOD_TICKS);
+
+        // The walking-passive sweep, and the TENTH and last task this file schedules. SafeScheduler
+        // for the reason every task here does, and with more reason than any of the other nine: this
+        // one is the fastest (two ticks - the monolith's own 100ms - so ten passes a second over
+        // EVERY online player) and the only one that reaches all three of a flower's mutable parts in
+        // a single pass: its state map (frost and goo), its value (the gathering walk's decrease)
+        // and the owner's pollen.
+        //
+        // It is also the only task whose body is NOT a single delegated method: WalkingPassiveService
+        // guards each player internally, because SafeScheduler's guard would otherwise cost one bad
+        // player the pass for every other player too. See its class comment.
+        //
+        // Scheduled from the main thread here and never from the injected `executor`: the sweep
+        // writes FlowerBlock states and values and the owner's pollen.
+        SafeScheduler.scheduleRepeating(plugin,
+                Objects.requireNonNull(walkingPassiveService,
+                        "registerBeans() must run before postInit()")::tick,
+                WalkingPassiveService.TASK_NAME,
+                WalkingPassiveService.PERIOD_TICKS,
+                WalkingPassiveService.PERIOD_TICKS);
 
         // The ten structure NPCs, and the sixth thing this file does in postInit(). Not a
         // SafeScheduler task: it is a one-shot boot step, not a sweep, so there is nothing for the

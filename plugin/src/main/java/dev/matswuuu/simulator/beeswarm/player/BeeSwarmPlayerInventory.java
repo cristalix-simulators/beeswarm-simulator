@@ -4,6 +4,7 @@ import dev.matswuuu.simulator.beeswarm.item.BssItem;
 import dev.matswuuu.simulator.beeswarm.item.EquipmentSlot;
 import dev.matswuuu.simulator.beeswarm.item.modifier.AttachedItemModifiers;
 import dev.matswuuu.simulator.beeswarm.item.modifier.BssStatItemModifier;
+import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.player.SimulatorPlayerInventory;
 import dev.matswuuu.simulator.stat.Stat;
@@ -176,6 +177,60 @@ public class BeeSwarmPlayerInventory extends SimulatorPlayerInventory {
             }
         }
         return stats;
+    }
+
+    /**
+     * How many of the modifiers on the item in {@code slot} name each passive ability: the monolith's
+     * {@code EquipableItem.getAllPassiveAbilities()}, one equipped item at a time.
+     *
+     * <p><b>This is the reader {@link BssStatItemModifier#getPassives()} had never had.</b> Until this
+     * method the modifier's passive list was read by exactly one thing —
+     * {@link BssStatItemModifier#getExtraDescription()}, which renders it into a tooltip string — so a
+     * modifier granting {@code FROST_WALK} displayed the word and granted nothing. It is the non-stat
+     * twin of {@link #getEquippedModifierStats()}: same walk, same
+     * {@link AttachedItemModifiers#getItemName()} guard, same degradation for a modifier the player no
+     * longer holds, and a different question answered.
+     *
+     * <h2>Per slot, and not per player</h2>
+     *
+     * <p>The monolith counted across <em>one item's</em> modifiers and then thresholded that count,
+     * so six modifiers naming the same passive had to be on the same hat. This method is per slot for
+     * that reason and the threshold lives in
+     * {@link dev.matswuuu.simulator.beeswarm.passive.PassiveAbilityGrants#PASSIVE_COUNT}, which walks
+     * the slots. Aggregating first would grant passives the monolith never did, and a weaker rule that
+     * reads as stronger is the shape of defect this port keeps being bitten by.
+     *
+     * <h2>Why an {@link EnumMap} and not whatever the modifiers happen to say</h2>
+     *
+     * <p>Keyed by {@link PassiveAbility}, so a count is only ever made for a constant that exists.
+     * {@link BssStatItemModifier#getPassives()} is a {@code Set} of constants rather than the
+     * {@code List<String>} it was while no enum existed, so a modifier whose document predates this
+     * field and therefore carries an unrecognised name fails to bind at
+     * {@link dev.matswuuu.simulator.beeswarm.item.modifier.persistent.BssStatItemModifierDocument}
+     * rather than silently granting nothing — which is the whole point of the retype and the reason
+     * {@code BssStatItemModifier}'s own javadoc assigned it to the passive wave.
+     *
+     * <p>Empty for a slot holding no item, for a slot no longer holding the modifiers' host, and for a
+     * slot with no modifiers attached — all three of which mean "this item grants no passives", which
+     * is the same answer {@link #getEquippedModifierStats()} gives for all three.
+     */
+    public Map<PassiveAbility, Integer> getEquippedModifierPassiveCounts(EquipmentSlot slot) {
+        Map<PassiveAbility, Integer> counts = new EnumMap<>(PassiveAbility.class);
+        AttachedItemModifiers attached = itemModifiers.get(slot);
+        if (attached == null || !Objects.equals(attached.getItemName(), equipment.get(slot))) {
+            return counts;
+        }
+        for (UUID modifierId : attached.getSlots().values()) {
+            getItem(modifierId)
+                    .filter(BssStatItemModifier.class::isInstance)
+                    .map(BssStatItemModifier.class::cast)
+                    .ifPresent(modifier -> {
+                        for (PassiveAbility ability : modifier.getPassives()) {
+                            counts.merge(ability, 1, Integer::sum);
+                        }
+                    });
+        }
+        return counts;
     }
 
 }

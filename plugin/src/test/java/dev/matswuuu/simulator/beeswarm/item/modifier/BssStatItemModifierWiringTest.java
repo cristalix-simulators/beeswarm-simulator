@@ -3,6 +3,7 @@ package dev.matswuuu.simulator.beeswarm.item.modifier;
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
 import dev.matswuuu.config.ConfigSupplier;
+import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
 import dev.matswuuu.simulator.beeswarm.config.ConfigResourcesTest;
 import dev.matswuuu.simulator.beeswarm.item.AmuletItemFactory;
 import dev.matswuuu.simulator.beeswarm.item.AmuletDefinition;
@@ -295,7 +296,7 @@ class BssStatItemModifierWiringTest {
             StatItemModifierDefinition definition = service.requireDefinition(
                     BssModifierConfig.definitionName("red", "starshard", rarity));
             assertEquals(rarity.carriesColourPassives(),
-                    definition.getPassives().contains("GATHERING_FLAME"),
+                    definition.getPassives().contains(PassiveAbility.GATHERING_FLAME),
                     rarity + " should" + (rarity.carriesColourPassives() ? "" : " not")
                             + " carry red's GATHERING_FLAME");
         }

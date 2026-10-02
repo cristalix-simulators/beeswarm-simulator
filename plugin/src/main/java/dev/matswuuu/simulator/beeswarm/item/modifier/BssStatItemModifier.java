@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.item.modifier;
 
+import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
 import dev.matswuuu.simulator.game.CountableItem;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.game.IdentifiableGameObject;
@@ -13,8 +14,11 @@ import lombok.EqualsAndHashCode;
 import lombok.ToString;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 /**
  * A stat modifier: the monolith's {@code dev.matswuuu.beeswarm.data.item.modifier.StatItemModifier},
@@ -162,19 +166,44 @@ public class BssStatItemModifier implements GameObject, HasStats, IdentifiableGa
     private ModifierRarity rarity;
 
     /**
-     * The passive abilities this modifier contributes, by id.
+     * The passive abilities this modifier contributes. The monolith's {@code Set<PassiveAbility>},
+     * verbatim in type.
      *
-     * <p><b>A {@code List<String>}, and this is the one place the monolith's types were not
-     * carried.</b> The monolith's {@code Set<PassiveAbility>} named an enum from a passive subsystem
-     * this project has not ported: {@code EquipableItem.PASSIVE_COUNT = 6} and
-     * {@code getPassiveAbilities()} filtered {@code getAllPassiveAbilities()} on a count threshold,
-     * both of which need {@code PassiveAbility} to exist. So the ids are carried verbatim as opaque
-     * strings, which is the same treatment {@link dev.matswuuu.simulator.beeswarm.item.BssTool}'s
-     * {@code pattern} gets and for the same reason: the vocabulary belongs to a client and a passive
-     * subsystem that are not here, and an enum of constants nothing could grant or read would be a
-     * lie the compiler cannot catch. The wave that ports passives turns this into the set.
+     * <h2>The set this javadoc promised, and why a string was not good enough meanwhile</h2>
+     *
+     * <p>It was a {@code List<String>}, and the javadoc above it ended: <i>"The wave that ports
+     * passives turns this into the set."</i> That wave is this one. {@link PassiveAbility} exists with
+     * all six of the monolith's constants, so the vocabulary is no longer "a client and a passive
+     * subsystem that are not here" — and the cost of leaving it as strings was concrete:
+     * {@link #getExtraDescription()} rendered the ids into a tooltip while
+     * {@link dev.matswuuu.simulator.beeswarm.passive.PassiveAbilityGrants} had no way to match them,
+     * so a modifier displaying {@code GATHERING_FLAME} granted nothing, and a typo in
+     * {@code configs/modifier.yml} bound without complaint and granted nothing. An id that matches no
+     * constant is now a <b>{@code reload()} failure naming the prefix</b>.
+     *
+     * <p>Its only reader is
+     * {@link dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInventory#getEquippedModifierPassiveCounts},
+     * which counts them per equipped item and thresholds the count at
+     * {@link dev.matswuuu.simulator.beeswarm.passive.PassiveAbilityGrants#PASSIVE_COUNT} — the
+     * monolith's {@code EquipableItem.PASSIVE_COUNT}, which was the other half of what needed the enum.
+     *
+     * <p><b>{@code Set} rather than {@code List}, which is a real difference and not only cosmetic:
+     * a single modifier cannot name the same passive twice.</b> It could before, by writing the id
+     * twice in {@code modifier.yml}, and that counted twice toward the six. The monolith deduplicated
+     * with {@code Set<PassiveAbility>} on the definition; this is the same line of defence one level
+     * up, because {@link StatItemModifierFactory#normalize} copies the definition's ids in rather
+     * than re-deriving them.
+     *
+     * <p><b>Persisted</b>, and retyped with the class: {@link
+     * dev.matswuuu.simulator.beeswarm.item.modifier.persistent.BssStatItemModifierDocument} writes
+     * the value into every stored player's document, so a document written by a build with this field
+     * as a list of strings still deserialises — the YAML ids and the constant names are the same
+     * strings on the wire — while one holding an id that is not a constant fails to load, loudly,
+     * for the player holding it rather than at boot. There is no such document in the wild: the field
+     * is only ever written by {@code normalize}, and the only ids {@code modifier.yml} declares are
+     * five of the six constants.
      */
-    private List<String> passives = new ArrayList<>();
+    private Set<PassiveAbility> passives = new LinkedHashSet<>();
 
     /**
      * The upgrade level. {@code 1} is the monolith's initial value
@@ -253,7 +282,13 @@ public class BssStatItemModifier implements GameObject, HasStats, IdentifiableGa
                 + (rarity == null ? "?" : rarity.name()));
         characteristics.addAll(getDisplayStats());
         if (!passives.isEmpty()) {
-            characteristics.add("§7Пассивные: §f" + String.join(", ", passives));
+            // name() and not toString(), so a constant added without a toString override renders the
+            // same here as it does in configs/modifier.yml. The monolith passed the enum straight to
+            // String.join, which called toString() - and PassiveAbility had none, so it printed
+            // "SOUL_ASCENDER" by accident of the default Object.toString format.
+            characteristics.add("§7Пассивные: §f" + passives.stream()
+                    .map(PassiveAbility::name)
+                    .collect(Collectors.joining(", ")));
         }
         return characteristics;
     }

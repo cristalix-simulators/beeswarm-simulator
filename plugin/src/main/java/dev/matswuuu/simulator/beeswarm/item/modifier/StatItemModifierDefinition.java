@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.item.modifier;
 
+import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.game.GameObjectDefinition;
 import dev.matswuuu.simulator.stat.range.StatRangeSet;
@@ -110,10 +111,21 @@ public class StatItemModifierDefinition implements GameObjectDefinition<BssStatI
     private ModifierRarity rarity;
 
     /**
-     * The passive ids this modifier contributes. Opaque strings rather than the monolith's
-     * {@code Set<PassiveAbility>}, for {@link BssStatItemModifier#getPassives()}'s reason.
+     * The passive abilities this modifier contributes. The monolith's {@code Set<PassiveAbility>},
+     * as a {@link List} on this platform.
+     *
+     * <p><b>The list here and the set on the instance are deliberate and they are the monolith's
+     * asymmetry.</b> The definition's YAML key is a block sequence, so a list is what binds;
+     * {@link BssStatItemModifier#getPassives()} is a {@code Set} so that a hand-written definition
+     * listing one id twice cannot count twice toward
+     * {@link dev.matswuuu.simulator.beeswarm.passive.PassiveAbilityGrants#PASSIVE_COUNT}. The
+     * monolith made the same split the same way — {@code ItemModifier.passives} was a
+     * {@code Set} while the definition's declaration site was a sequence.
+     *
+     * <p>Was {@code List<String>}, for {@link BssStatItemModifier#getPassives()}'s stated reason —
+     * which was "the wave that ports passives turns this into the set", and that wave is this one.
      */
-    private List<String> passives = List.of();
+    private List<PassiveAbility> passives = List.of();
 
     /**
      * The roll: how many of {@link StatRangeSet#getStats()} to take, and what each is worth.
