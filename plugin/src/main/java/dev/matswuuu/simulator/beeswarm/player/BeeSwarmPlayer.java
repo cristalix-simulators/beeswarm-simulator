@@ -126,7 +126,7 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
      * of contract as {@link dev.matswuuu.simulator.beeswarm.quest.CollectionProgressBridge#HONEY_EARNED_RESOURCE}
      * — the counter beside it — and the two are deliberately two constants in two packages rather
      * than one in a third: a {@code player} class depending on {@code quest} to name a currency would
-     * be the wrong direction, and {@code GameServices} exists to keep such a bundle out of a
+     * be the wrong direction, and the composition root exists to keep such a bundle out of a
      * 27-argument constructor rather than to become one. So
      * {@code BssShopTest.thePlayerAndTheBridgeNameTheSameTwoResources} pins that the two names the
      * two resources a currency needs and that {@code resource.yml} declares both.
@@ -144,7 +144,7 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
     private final List<BeeEntry> bees = new ArrayList<>();
 
     /**
-     * Badge progress, keyed by badge name, and the third {@code GameServices} component's state.
+     * Badge progress, keyed by badge name, and the badge service's per-player state.
      *
      * <p>The monolith's {@code User.badges} — a {@code Map<String, BadgeData>} on the player, and
      * the only place a badge's rank and progress lived there too. Persisted by
@@ -213,8 +213,8 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
         // badge catalogue, which is a registered config prefix, and a player's constructor is
         // reached from BeeSwarmPlayerDocument.createPlayer with nothing but a UUID. It is
         // registered by BssBadgeService.register from SimulatorPlayerInitializer.initializeData
-        // instead, which is the platform's own per-player hook and the one GameServices exists to
-        // reach.
+        // instead, which is the platform's own per-player hook and the one the composition root
+        // exists to reach.
         registerStatProvider(() -> getInventory().getEquippedStats());
 
         // The EFFECT provider, the fourth and final one. Here rather than from

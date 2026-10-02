@@ -2,6 +2,7 @@ package dev.matswuuu.simulator.beeswarm.passive;
 
 import dev.matswuuu.simulator.beeswarm.BssChannel;
 import dev.matswuuu.simulator.beeswarm.field.FlowerStateKey;
+import dev.matswuuu.simulator.beeswarm.item.BssItemWiringTest;
 import dev.matswuuu.simulator.beeswarm.item.EquipmentSlot;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.user.PollenFixtures;
@@ -19,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * The passive subsystem's wiring: what the composition root builds, what it schedules, and what it
- * deliberately does not put in {@link dev.matswuuu.simulator.beeswarm.GameServices}.
+ * deliberately does not put among the services the composition root hands out.
  *
  * <p>Almost everything here is read from {@code BeeSwarmSimulatorModule}'s <b>source text</b>, and
  * that is the point rather than a limitation. The composition root needs a live
@@ -65,22 +66,29 @@ class BssPassiveWiringTest {
     }
 
     @Test
-    void neitherIsAGameServicesComponentBecauseTheirReadersAreATaskAndNothing() {
-        // The statement is extracted rather than the file pattern-matched, because `new
-        // GameServices(beeController, new BssEquipment(gameObjectService), badgeService)` contains a
-        // `)` before its last argument, so a `[^)]*` pattern can only ever see the first argument.
-        String statement = gameServicesStatement();
+    void neitherIsAFieldTheCompositionRootHandsOutBecauseTheirReadersAreATaskAndNothing() {
+        // The module's own declared FIELD TYPES, read from source, so the assertion cannot match a
+        // mention in the comment that explains this rule and cannot miss an argument of a `new`
+        // statement - which is how the version it replaces worked, against a record whose `[^)]*`
+        // pattern could only ever see the first argument.
+        List<String> types = BssItemWiringTest.declaredFieldTypes();
 
-        assertFalse(statement.contains("Passive"),
-                "BeeSwarmSimulatorModule hands a passive component to GameServices. Its readers are "
-                        + "the Bukkit task scheduled in postInit() and nothing else — no path reaches "
-                        + "it through the player initializer — so a component here is the lie "
-                        + "GameServices exists to prevent. If this fails because GameServices' "
-                        + "signature is now something ELSE, the assertion is what should be "
-                        + "reconsidered and its javadoc rewritten — not deleted.\n" + moduleSource());
-        assertFalse(statement.contains("WalkingPassive"),
-                "and the same for the sweep, which GameServices' own class comment names as the "
-                        + "shape it declines.\n" + moduleSource());
+        assertFalse(types.contains("PassiveAbilityService"),
+                "BeeSwarmSimulatorModule declares a field of type PassiveAbilityService. Its reader "
+                        + "would be the Bukkit task scheduled in postInit() and nothing else — no "
+                        + "path reaches it through the player initializer — so a field the bundle "
+                        + "hands out is the lie it exists to prevent. "
+                        + "thePassiveServiceIsABareNewAndNotAField asserts the statement shape; if this "
+                        + "fails, the composition root grew a field for it and both assertions move "
+                        + "together.\n" + moduleSource());
+        // The sweep is the OTHER shape, and the one this file has to distinguish it from: it IS a
+        // field, because postInit() schedules it, and the claim is that the player initializer does
+        // not read it.
+        assertEquals(0, BssItemWiringTest.initializerReadsOf("walkingPassiveService"),
+                "the player initializer reads the walkingPassiveService field. Its reader is the "
+                        + "Bukkit task scheduled in postInit() and nothing else, so a reader there "
+                        + "would be the lie the composition root exists to prevent:\n"
+                        + moduleSource());
     }
 
     @Test
@@ -92,7 +100,8 @@ class BssPassiveWiringTest {
                         + "and both are handed by name so a reader can see it depends on nothing "
                         + "else.\n" + module);
         assertFalse(module.contains("PassiveAbilityService passiveAbilityService"),
-                "and it is NOT a field. A field with no reader is the GameServices lie in a smaller "
+                "and it is NOT a field. A field with no reader is the composition root's lie in a "
+                        + "smaller "
                         + "package — the shape AbilityService and TokenService take, and the reason "
                         + "the statement has no assignment in front of it. If a caller appears, the "
                         + "statement becomes `this.passiveAbilityService = new ...` and this "
@@ -261,16 +270,6 @@ class BssPassiveWiringTest {
 
     private static String moduleSource() {
         return read("src/main/java/dev/matswuuu/simulator/beeswarm", "BeeSwarmSimulatorModule.java");
-    }
-
-    /** The text of the one {@code new GameServices(...)} statement, up to its semicolon. */
-    private String gameServicesStatement() {
-        String module = moduleSource();
-        int from = module.indexOf("new GameServices(");
-        assertTrue(from >= 0, "BeeSwarmSimulatorModule still builds a GameServices:\n" + module);
-        int to = module.indexOf(';', from);
-        assertTrue(to > from, "and the statement still ends in a semicolon:\n" + module);
-        return module.substring(from, to);
     }
 
     /**

@@ -26,7 +26,7 @@ import java.util.Objects;
  * {@link dev.matswuuu.simulator.beeswarm.item.egg.BssEggFactory} makes rather than
  * {@link ToolItemFactory}'s: there is no stat in this family to {@code enrich}, because a treat
  * grants nothing while it is held. Keeping the dependency would be a constructor argument nothing
- * reads, which is the {@code GameServices} rule one class over.
+ * reads, which is the composition root's rule one class over.
  */
 public class TreatItemFactory implements GameObjectFactory<TreatDefinition, BssTreat> {
 

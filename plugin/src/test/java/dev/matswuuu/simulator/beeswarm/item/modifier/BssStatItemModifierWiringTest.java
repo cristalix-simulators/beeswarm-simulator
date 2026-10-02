@@ -1036,7 +1036,8 @@ class BssStatItemModifierWiringTest {
                         + "makes 'the modifier is registered the same four ways, next to the others' "
                         + "checkable with one's eyes:\n" + registerBeans);
 
-        // The modifier service is a LOCAL, not a GameServices component, and the crate handler is a
+        // The modifier service is a LOCAL, not one of the services the composition root hands out, and
+        // the crate handler is a
         // field registered in registerMessageListeners. Both are asserted because both are
         // silent-when-missing: a service nothing reaches, and a use handler nobody registered.
         assertTrue(registerBeans.contains("BssModifierService modifierService = new BssModifierService("),

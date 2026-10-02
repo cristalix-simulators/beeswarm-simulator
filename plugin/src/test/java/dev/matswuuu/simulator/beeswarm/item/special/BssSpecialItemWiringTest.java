@@ -2,7 +2,6 @@ package dev.matswuuu.simulator.beeswarm.item.special;
 
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
-import dev.matswuuu.simulator.beeswarm.GameServices;
 import dev.matswuuu.simulator.beeswarm.config.ConfigResourcesTest;
 import dev.matswuuu.simulator.beeswarm.field.Field;
 import dev.matswuuu.simulator.beeswarm.field.FieldArea;
@@ -11,6 +10,7 @@ import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.field.FlowerBlock;
 import dev.matswuuu.simulator.beeswarm.field.FlowerStateKey;
 import dev.matswuuu.simulator.beeswarm.hive.PollenConversionService;
+import dev.matswuuu.simulator.beeswarm.item.BssItemWiringTest;
 import dev.matswuuu.simulator.beeswarm.item.BssTestConfigs;
 import dev.matswuuu.simulator.beeswarm.item.special.config.BssSpecialItemConfig;
 import dev.matswuuu.simulator.beeswarm.item.special.persistent.BssSpecialItemDocument;
@@ -42,7 +42,6 @@ import org.bukkit.entity.Player;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-import java.lang.reflect.RecordComponent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
@@ -1034,55 +1033,41 @@ class BssSpecialItemWiringTest {
     }
 
     @Test
-    void gameServicesGainsNoComponentForTheHandler() {
-        // The GameServices rule: a component nothing reads is a lie the compiler cannot catch. The
-        // handler's reader is MessageService, which holds every registered PayloadListener in a set
-        // it dispatches from, so it does not belong in the bundle the player initializer reads.
-        assertEquals(List.of("beeController", "equipment", "badges"),
-                List.of(GameServices.class.getRecordComponents())
-                        .stream().map(RecordComponent::getName).toList(),
-                "three components, unchanged. The special-item handler is registered on "
-                        + "MessageService rather than carried here, exactly as AbilityService is "
+    void theCompositionRootHandsOutNoServiceForTheHandler() {
+        // The composition root's rule: a service nothing reads is a lie the compiler cannot catch.
+        // The handler's reader is MessageService, which holds every registered PayloadListener in a
+        // set it dispatches from, so it does not belong among the services the player initializer
+        // can reach. Note the direction: this is NOT a claim that the handler is unread - it is
+        // registered, in registerMessageListeners() - it is a claim that the bundle is for the
+        // initializer, and a handler the platform dispatches is not what the bundle is for.
+        //
+        // Asserted against what the player initializer actually READS, not against the field's
+        // existence: the handler IS a field of the module, because registerMessageListeners() needs
+        // it, exactly as effectService and sprinklerService are fields for postInit().
+        assertEquals(0, BssItemWiringTest.initializerReadsOf("specialItemHandler"),
+                "the player initializer reads the BssSpecialItemHandler field. Its reader is "
+                        + "MessageService, which holds every registered PayloadListener in a set it "
+                        + "dispatches from, so the player initializer must not be able to reach it - "
+                        + "see BeeSwarmSimulatorModule#specialItemHandler");
+
+        // And the inventory half: three services handed out, unchanged, and only the documented
+        // exception unread. Delegates to the same sweep BssItemWiringTest uses rather than keeping a
+        // second copy of it here, which is how two copies of a rule drift apart.
+        assertEquals(List.of("beeController", "equipmentService", "badgeService"),
+                BssItemWiringTest.handedOutServices(),
+                "three services, unchanged. The special-item handler is registered on "
+                        + "MessageService rather than handed out here, exactly as AbilityService is "
                         + "not - see BeeSwarmSimulatorModule#specialItemHandler");
 
-        // And the mechanical half: nothing outside the record's own file reads a fourth accessor,
-        // so the claim cannot rot into a vacuous one.
         Set<String> unread = new LinkedHashSet<>();
-        for (RecordComponent component : GameServices.class.getRecordComponents()) {
-            if (countAccessorUses(component.getName()) == 0) {
-                unread.add(component.getName());
+        for (String field : BssItemWiringTest.declaredFields()) {
+            if (BssItemWiringTest.productionReadsOf(field) == 0) {
+                unread.add(field);
             }
         }
-        assertEquals(Set.of("equipment"), unread,
-                "the only unread component is the documented equipment exception. A fourth "
-                        + "component arriving here would mean it has no reader in this repository");
-    }
-
-    private static int countAccessorUses(String componentName) {
-        String needle = "." + componentName + "()";
-        int uses = 0;
-        java.nio.file.Path root = java.nio.file.Path.of(
-                "src/main/java/dev/matswuuu/simulator/beeswarm");
-        if (!java.nio.file.Files.isDirectory(root)) {
-            root = java.nio.file.Path.of("plugin/src/main/java/dev/matswuuu/simulator/beeswarm");
-        }
-        try (var files = java.nio.file.Files.walk(root)) {
-            for (java.nio.file.Path file : files
-                    .filter(path -> path.toString().endsWith(".java")).toList()) {
-                if (file.getFileName().toString().equals("GameServices.java")) {
-                    continue;
-                }
-                String text = java.nio.file.Files.readString(file);
-                int at = text.indexOf(needle);
-                while (at >= 0) {
-                    uses++;
-                    at = text.indexOf(needle, at + needle.length());
-                }
-            }
-        } catch (java.io.IOException e) {
-            throw new IllegalStateException("Cannot sweep " + root, e);
-        }
-        return uses;
+        assertEquals(Set.of("equipmentService"), unread,
+                "the only unread field is the documented equipment exception. A fourth unread field "
+                        + "arriving here would mean a service with no reader in this repository");
     }
 
     @Test

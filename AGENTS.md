@@ -44,9 +44,16 @@ use `sourcePath` for the local artifact and `outputPath` for the remote destinat
   `getPlayer*` methods supply the player service (from `preInit()`), and the
   player factory and initializer (from `postInit()`). That asymmetry is
   load-bearing: `getPlayerService()` runs before `registerBeans()`, so it may
-  only use fields the base class already assigned, and `GameServices` is built
-  in `registerBeans()` for the initializer alone. `alien-simulator` solves the
-  same problem worse, appending eight game services to a 27-argument call.)*
+  only use fields the base class already assigned, which is why the initializer
+  is handed the module itself — every game service is a field of it, and none of
+  those fields exists yet at `getPlayerService()` time. `alien-simulator` solves
+  the same problem worse, appending eight game services to a 27-argument call.)*
+- **The composition root is the service bundle.** `BeeSwarmSimulatorModule` holds
+  what the game builds; there is no separate registry, container or record. A
+  service is only *reachable* if something reads it — so a service with no reader
+  is a bare `new` (or a local), never a field, and the one named exception
+  (`equipment`) is written down in the module's class comment. Do not add a field
+  to reach a service whose reader is already a platform registry.
 - **Jackson 3.** Import `tools.jackson.databind.*`, never `com.fasterxml.*`.
 - **No i18n layer.** User-facing strings are hardcoded literals.
 - **Configs** live in `plugin/src/main/resources/configs/` and are loaded by

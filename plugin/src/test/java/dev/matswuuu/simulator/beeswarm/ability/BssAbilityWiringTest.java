@@ -3,6 +3,7 @@ package dev.matswuuu.simulator.beeswarm.ability;
 import dev.matswuuu.simulator.beeswarm.bee.controller.BeeEntityController;
 import dev.matswuuu.simulator.beeswarm.bee.controller.TestBees;
 import dev.matswuuu.simulator.beeswarm.bee.handler.BeeAbilityHandler;
+import dev.matswuuu.simulator.beeswarm.item.BssItemWiringTest;
 import dev.matswuuu.simulator.beeswarm.util.V3;
 import org.junit.jupiter.api.Test;
 
@@ -70,32 +71,34 @@ class BssAbilityWiringTest {
                         + "same configs, and a duplicate-name failure would then be reported twice "
                         + "and fixed in one of them.");
 
-        // It is NOT a GameServices component, and this is the assertion for the rule GameServices
-        // states: a component nothing reads is a lie the compiler cannot catch. The day a Wave 3
-        // handler reads it, this fails and the component is added in the same commit.
+        // It is NOT one of the services the composition root hands out, and this is the assertion
+        // for the rule that class states: a service nothing reads is a lie the compiler cannot
+        // catch. The day a Wave 3 handler reads it, this fails and the field is added in the same
+        // commit.
         //
-        // The check was `module.contains("new GameServices(beeController, new BssEquipment(...))")`,
-        // which pinned the record's ARITY and not the rule: Task 24 added a third component,
-        // `badges`, and the assertion failed while the rule still held - the badge service has a
-        // reader, and AbilityService still does not. So it now asks the question directly: is
-        // `AbilityService` named as a GameServices component anywhere? That fails only when an
-        // AbilityService is put in the bundle, and keeps passing when an unrelated component with
-        // a real reader joins it, which is the change the old assertion could not distinguish.
-        assertFalse(module.contains("new GameServices(beeController, new BssEquipment(gameObjectService), ability"),
-                "BeeSwarmSimulatorModule hands an AbilityService to GameServices. Nothing reads one "
+        // Three revisions of this check, and each one is stronger than the last because the OLDEST
+        // one was not an assertion about the rule at all. It was
+        // `module.contains("new GameServices(beeController, new BssEquipment(...))")`, which pinned
+        // the record's ARITY: Task 24 added `badges`, the assertion failed, and the rule still held
+        // - the badge service has a reader and AbilityService still did not. Rewritten to ask
+        // whether `AbilityService` was named as a component anywhere, which failed only when one
+        // was. This asks instead whether the module declares a FIELD of that type, which is what the
+        // rule is about now that the bundle is the module: an inventory of field names and types,
+        // so it cannot be satisfied by a mention in a comment, by a differently-shaped `new`
+        // statement, or by a field named something nobody here would guess.
+        List<String> types = BssItemWiringTest.declaredFieldTypes();
+        assertFalse(types.contains("AbilityService"),
+                "BeeSwarmSimulatorModule declares a field of type AbilityService. Nothing reads one "
                         + "yet: ServerBeeAbilityHandler arrives with Wave 3 and needs TokenService, "
-                        + "and until then the component would be a field nothing reads. If this "
-                        + "fails because the third argument is now something ELSE, the assertion is "
-                        + "what should be reconsidered and its javadoc rewritten - not deleted:\n"
-                        + module);
-        assertFalse(module.matches("(?s).*new GameServices\\([^)]*AbilityService[^)]*\\).*"),
-                "and no form of it either. The class name appears in this file only in comments "
-                        + "explaining why nothing constructs one, so the pattern is anchored on the "
-                        + "construction rather than the mention:\n" + module);
+                        + "and until then the field would be a service nothing reads. If this fails, "
+                        + "the composition root grew a field for it and this assertion - not this "
+                        + "file's javadoc - is what should be reconsidered. The module's declared "
+                        + "field types are: " + types + "\n" + module);
         assertTrue(module.contains("new AbilityService(configModule.getAbilityKinds())"),
                 "the index is built from the config module's kinds, so the two lists that could "
                         + "drift (the prefixes and the KIND constants) are the same list");
     }
+
 
     @Test
     void theConfigModuleRegistersEighteenAbilityPrefixesAndNoNineteenth() {

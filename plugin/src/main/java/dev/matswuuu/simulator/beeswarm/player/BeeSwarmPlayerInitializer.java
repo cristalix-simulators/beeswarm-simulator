@@ -1,7 +1,7 @@
 package dev.matswuuu.simulator.beeswarm.player;
 
 import dev.matswuuu.config.ConfigSupplier;
-import dev.matswuuu.simulator.beeswarm.GameServices;
+import dev.matswuuu.simulator.beeswarm.BeeSwarmSimulatorModule;
 import dev.matswuuu.simulator.battlepass.BattlePassService;
 import dev.matswuuu.simulator.booster.BoosterService;
 import dev.matswuuu.simulator.chat.ChatService;
@@ -25,20 +25,25 @@ import dev.matswuuu.simulator.visual.VisualObjectService;
 import dev.matswuuu.simulator.world.SimulatorWorldService;
 
 /**
- * Beeswarm's player initializer: the platform's 19 services plus one {@link GameServices} bundle.
+ * Beeswarm's player initializer: the platform's 19 services plus the composition root itself.
  *
  * <p>The base class has exactly one constructor - the bind category and 19 services, 20 arguments
  * in a fixed order - so this class only reorders <em>where</em> the game-specific argument sits.
- * {@link GameServices} goes first, separated by a blank line from the platform block, because it is
- * the only argument that will change as the waves land: a later wave adds its swarm service to the
- * record and this constructor gains no parameter. {@code alien-simulator} appends eight game
- * services to the end of a 27-argument call instead, which is why twelve of its call sites re-cast
- * {@code playerService} to get at them.
+ * {@link BeeSwarmSimulatorModule} goes first, separated by a blank line from the platform block,
+ * because it is the only argument that will change as the waves land: a later wave that needs a game
+ * service here reads it off the module and this constructor gains no parameter.
+ * {@code alien-simulator} appends eight game services to the end of a 27-argument call instead,
+ * which is why twelve of its call sites re-cast {@code playerService} to get at them.
  *
- * <p><b>Do not pass the module in.</b> {@code SimulatorModule}'s service fields are
- * {@code protected} - readable from a subclass, invisible to an unrelated class - so a
- * {@code module.worldService} here would not compile, and the workaround (a getter per service)
- * trades one coupling for twenty.
+ * <p><b>Pass the module for the game's own service; keep passing the platform's twenty.</b>
+ * {@code SimulatorModule}'s service fields are {@code protected} - readable from a subclass, invisible
+ * to an unrelated class - so a {@code module.worldService} here would not compile, and the
+ * workaround for that would be a getter per platform service, which trades one coupling for twenty.
+ * That objection is why the twenty platform arguments are still constructor parameters and it is
+ * unchanged. What the module replaces is the bundle the game used to hand over as its own record,
+ * and the whole cost of that is the one public accessor {@link
+ * BeeSwarmSimulatorModule#badgeService()} - because exactly one service is read from outside the
+ * composition root today, and {@code BssItemWiringTest} asserts which one.
  *
  * <p>Wave 1 overrode no hooks. Task 24 overrides one, and the choice is forced: a badge's bonus
  * reaches {@code getStatValue} through a per-player {@code StatProvider}, and
@@ -73,17 +78,26 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
     public static final String BIND_CATEGORY = "Beeswarm Simulator";
 
     /**
-     * The game's own services.
+     * The composition root, and the reason this constructor has a game-specific argument at all.
      *
-     * <p>DOC DRIFT (this file is frozen; fix when the freeze lifts): this used to say
-     * {@code GameServices} was an empty record in Wave 1. Task 12 gave it one component, the
-     * {@code ServerBeeEntityController}, which this class does not yet read, and Task 24 gave it a
-     * third, the {@code BssBadgeService}, which it does — see {@link #initializeData}.
+     * <p>It was a {@code GameServices} record, and the "DOC DRIFT" note that used to sit here — the
+     * one claiming the record was empty in Wave 1 — is now corrected rather than deferred. Wave 1
+     * shipped {@code public record GameServices() {}}; Task 12 gave it the
+     * {@code ServerBeeEntityController}, which this class never read; Task 24 gave it the
+     * {@code BssBadgeService}, which it does; and this slice deleted the record and moved its
+     * components onto the module. So there is exactly one reader here and it is the badge service —
+     * see {@link #initializeData}.
+     *
+     * <p>Not defensively copied and not re-read at construction: the badge service is read on every
+     * login, long after this constructor ran, so whatever this class held would be whatever the
+     * field held <em>then</em>. Reading it when it is needed is also what makes the wiring test's
+     * claim honest — a copy taken here would still be the same object, and would hide an ordering
+     * mistake behind a construction-time snapshot.
      */
-    private final GameServices gameServices;
+    private final BeeSwarmSimulatorModule module;
 
     public BeeSwarmPlayerInitializer(
-            GameServices gameServices,
+            BeeSwarmSimulatorModule module,
             SimulatorWorldService worldService,
             SimulatorPlayerService<?> playerService,
             ResourcePackService resourcePackService,
@@ -109,7 +123,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
                 eventService, settingsService, notificationService, visualObjectService,
                 resourceConfig, guideService, battlePassService, boosterService,
                 rebirthService, vipService, chatService, leaderboardService);
-        this.gameServices = gameServices;
+        this.module = module;
     }
 
     /**
@@ -130,7 +144,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
     @Override
     public void initializeData(BeeSwarmPlayer simulatorPlayer) {
         super.initializeData(simulatorPlayer);
-        gameServices.badges().register(simulatorPlayer);
+        module.badgeService().register(simulatorPlayer);
     }
 
 }

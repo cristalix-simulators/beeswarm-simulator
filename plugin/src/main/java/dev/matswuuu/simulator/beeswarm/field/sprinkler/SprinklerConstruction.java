@@ -53,7 +53,7 @@ import java.util.Objects;
  * {@link SprinklerService#place} to exactly one
  * {@link dev.matswuuu.simulator.beeswarm.item.sprinkler.BssSprinkler} and removed from exactly that
  * same one, so the owner is the receiver and a UUID field would be a second source for something the
- * caller already knows. A field nothing reads is the lie {@code GameServices} exists to prevent, in a
+ * caller already knows. A field nothing reads is the lie {@link dev.matswuuu.simulator.beeswarm.BeeSwarmSimulatorModule} exists to prevent, in a
  * smaller package.
  *
  * <h2>{@link #isTooCloseTo} measures from {@code (x - 0.5, y, z - 0.5)}, and that is not an

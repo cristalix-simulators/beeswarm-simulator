@@ -7,7 +7,7 @@ package dev.matswuuu.simulator.beeswarm.item;
  * <p>The eighth constant the monolith's {@code EquipmentKey} had — well, the seventh — is gone:
  * {@code SPRINKLER} was one of the twelve, and it arrived with this enum's seventh constant in the
  * sprinkler slice. An enum constant with no item behind it is a lie the compiler cannot catch — the
- * same rule {@code GameServices} states for its own components — which is why this header used to
+ * same rule the composition root states for its own services — which is why this header used to
  * say {@code SPRINKLER} was still absent and pointed at the slice that would add it.
  *
  * <p>Replaces the monolith's {@code EquipmentKey}, which had twelve constants —

@@ -62,7 +62,7 @@ import java.util.Objects;
  * {@link dev.matswuuu.simulator.beeswarm.structure.booster.BoosterStructure#toFieldEffect()} is that
  * same shape with the one retyped buff spelled out.
  *
- * <h2>Not a {@code GameServices} component</h2>
+ * <h2>Not one of the composition root's handed-out services</h2>
  *
  * <p>Its one reader is {@link dev.matswuuu.simulator.beeswarm.structure.StructureService}, which
  * holds the booster rule in its own map - so it is a statement with no assignment in the composition

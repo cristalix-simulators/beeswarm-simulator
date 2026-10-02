@@ -1,6 +1,7 @@
 package dev.matswuuu.simulator.beeswarm.token;
 
 import dev.matswuuu.simulator.beeswarm.BssChannel;
+import dev.matswuuu.simulator.beeswarm.item.BssItemWiringTest;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -31,7 +32,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <ul>
  *   <li>the registry is built exactly once, from {@code messageService} and two player seams;</li>
- *   <li><b>it is not a {@code GameServices} component</b> — nothing reads it yet, and the day one
+ *   <li><b>it is not one of the services the composition root hands out</b> — nothing reads it
+ *       yet, and the day one
  *       does this fails and the component is added in the same commit;</li>
  *   <li><b>the sweep is not scheduled</b>, so no {@code SafeScheduler} task was added for a registry
  *       nothing ever puts a token into;</li>
@@ -80,29 +82,22 @@ class BssTokenWiringTest {
     }
 
     @Test
-    void theRegistryIsNotAGameServicesComponentBecauseNothingReadsItYet() {
-        // The statement is extracted rather than the file pattern-matched, because `new
-        // GameServices(beeController, new BssEquipment(gameObjectService), badgeService)` contains a
-        // `)` before its last argument, so a `[^)]*` pattern can only ever see the first argument.
-        // Taking the text from `new GameServices(` to the statement's `;` sees all of them and cannot
-        // match a mention in a comment, because the comment that explains this rule is outside it.
-        String statement = gameServicesStatement();
-        assertFalse(statement.contains("TokenService"),
-                "BeeSwarmSimulatorModule hands a TokenService to GameServices. Nothing reads one yet: "
-                        + "the slice that registers ServerBeeAbilityHandler does, and it adds the "
-                        + "component in the same commit. If this fails because GameServices' "
-                        + "signature is now something ELSE, the assertion is what should be "
-                        + "reconsidered and its javadoc rewritten - not deleted:\n" + moduleSource());
-    }
-
-    /** The text of the one {@code new GameServices(...)} statement, up to its semicolon. */
-    private String gameServicesStatement() {
-        String module = moduleSource();
-        int from = module.indexOf("new GameServices(");
-        assertTrue(from >= 0, "BeeSwarmSimulatorModule still builds a GameServices:\n" + module);
-        int to = module.indexOf(';', from);
-        assertTrue(to > from, "and the statement still ends in a semicolon:\n" + module);
-        return module.substring(from, to);
+    void theRegistryIsNotAFieldOfTheCompositionRootBecauseNothingReadsItYet() {
+        // The module's own declared FIELD TYPES, read from source: it cannot match a mention in the
+        // comment that explains this rule, and it cannot miss an argument of a `new` statement -
+        // which is how the version it replaces worked, against a record whose `[^)]*` pattern could
+        // only ever see the first argument.
+        //
+        // Not asserted against the three services the bundle hands out. That list is filtered to
+        // three types and could never contain TokenService under any edit, so asserting its absence
+        // would pass whatever the composition root did; the declared types cannot.
+        List<String> types = BssItemWiringTest.declaredFieldTypes();
+        assertFalse(types.contains("TokenService"),
+                "BeeSwarmSimulatorModule declares a field of type TokenService. Nothing "
+                        + "reads one yet: the slice that registers ServerBeeAbilityHandler does, and it "
+                        + "adds the field in the same commit. If this fails because the registry moved "
+                        + "into the module as a field, the assertion is what should be reconsidered "
+                        + "and its javadoc rewritten - not deleted:\n" + moduleSource());
     }
 
     @Test

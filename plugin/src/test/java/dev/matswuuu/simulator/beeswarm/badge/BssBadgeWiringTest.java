@@ -880,8 +880,8 @@ class BssBadgeWiringTest {
     }
 
     /**
-     * The one registration this subsystem makes in the composition root, and the one
-     * {@code GameServices} component a reader exists for.
+     * The one registration this subsystem makes in the composition root, and the one service it
+     * hands out for which a reader exists.
      *
      * <p>Read from source, for the reason {@code BssItemWiringTest} gives: {@code registerBeans()}
      * needs a live {@code Plugin} and a completed {@code preInit()}, so no unit test can run it.
@@ -889,18 +889,20 @@ class BssBadgeWiringTest {
      * here is exactly the vacuity this class exists to avoid.
      */
     @Test
-    void theCompositionRootBuildsTheBadgeServiceAndHandsItToGameServices() {
+    void theCompositionRootBuildsTheBadgeServiceAndHoldsItAsAServiceItHandsOut() {
         String source = readSource("BeeSwarmSimulatorModule.java");
 
-        assertStatementPresent(source, "BssBadgeService badgeService = new BssBadgeService(configModule.getBadgeConfig());",
-                "the service is built from the badge config prefix. It cannot be left as a statement "
-                        + "the way AbilityService is, because the badge BONUSES reach getStatValue "
-                        + "through a per-player StatProvider and the platform's only per-player hook "
-                        + "is SimulatorPlayerInitializer.initializeData, which is constructed with "
-                        + "GameServices. Without this reader a badge would be a catalogue nothing "
+        assertStatementPresent(source, "this.badgeService = new BssBadgeService(configModule.getBadgeConfig());",
+                "the service is built from the badge config prefix and ASSIGNED TO A FIELD. It "
+                        + "cannot be left as a statement the way AbilityService is, because the "
+                        + "badge BONUSES reach getStatValue through a per-player StatProvider and "
+                        + "the platform's only per-player hook is "
+                        + "SimulatorPlayerInitializer.initializeData, which is constructed with the "
+                        + "composition root. Without this reader a badge would be a catalogue nothing "
                         + "ever grants:\n" + source);
-        assertStatementPresent(source, "badgeService);",
-                "and it reaches the GameServices record, as the third component");
+        assertStatementPresent(source, "return this.badgeService;",
+                "and it is reachable: the field is handed out through an accessor, because the one "
+                        + "reader is another class and a private field is not reachable from one");
     }
 
     /**
@@ -916,10 +918,12 @@ class BssBadgeWiringTest {
         assertStatementPresent(source, "super.initializeData(simulatorPlayer);",
                 "and super runs first: it is what calls statService.registerStats, and a stat read "
                         + "before that throws IllegalStateException: Stat 'X' is not registered");
-        assertStatementPresent(source, "gameServices.badges().register(simulatorPlayer);",
+        assertStatementPresent(source, "module.badgeService().register(simulatorPlayer);",
                 "which is where BssBadgeService seeds the badge map and registers the StatProvider. "
-                        + "This is the reader that makes GameServices' third component a component "
-                        + "rather than a field nothing reads");
+                        + "This is the reader that makes the badge service a service the "
+                        + "composition root hands out rather than a field nothing reads - and it "
+                        + "is read through the accessor on every login, not copied out of the "
+                        + "module when the initializer was constructed");
     }
 
     /**

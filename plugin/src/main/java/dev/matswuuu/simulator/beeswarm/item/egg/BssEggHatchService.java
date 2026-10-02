@@ -56,9 +56,9 @@ import java.util.Random;
  * putting it in a hive slot, which fired {@code UserUseSlotItemEvent} on
  * {@code bss:slot_item_use} — a client payload, and this slice builds no UI. So this service is
  * constructed in {@code registerBeans()} as a statement with no assignment, exactly like
- * {@code AbilityService}, and its class comment says so. It is <b>not</b> a {@code GameServices}
- * component: nothing reaches it through the player initializer, and a component nothing reads is the
- * lie {@code GameServices} exists to prevent.
+ * {@code AbilityService}, and its class comment says so. It is <b>not</b> one of the composition
+ * root's handed-out services: nothing reaches it through the player initializer, and a service
+ * nothing reads is the lie that class exists to prevent.
  *
  * <h2>It returns {@code Optional}, and that is a contract about the egg not the bee</h2>
  *

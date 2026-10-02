@@ -49,10 +49,10 @@ import java.util.Objects;
  * {@link dev.matswuuu.simulator.beeswarm.hive.PollenConversionService} records for its own two
  * messages.
  *
- * <p><b>Not a {@code GameServices} component</b>, for the rule that governs the record: it is
- * reachable from exactly one place, {@code BeeSwarmSimulatorModule.registerBeans()} handing it to
- * {@link StructureService#register}, and nothing else. A field on {@code GameServices} would be a
- * component with no second reader.
+ * <p><b>Not one of the composition root's handed-out services</b>, for the rule that governs that
+ * class: it is reachable from exactly one place, {@code BeeSwarmSimulatorModule.registerBeans()}
+ * handing it to {@link StructureService#register}, and nothing else. A field there would be a
+ * service with no second reader.
  *
  * <p><b>Threading: main thread.</b> The sole production caller is
  * {@link dev.matswuuu.simulator.beeswarm.structure.StructureNpcPlacer}'s NPC right-click callback.

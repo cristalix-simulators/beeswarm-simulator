@@ -36,7 +36,7 @@ package dev.matswuuu.simulator.beeswarm.phenomenon;
  * <p><b>Why the seam takes no world argument.</b> Every one of the monolith's three call sites was a
  * loop over <em>all</em> game worlds, so the loop is not a decision a phenomenon makes — it is the
  * shape of the operation. Putting the ids in the signature would have moved an unconditional "every
- * world" into three call sites that could disagree with each other, which is the {@code GameServices}
+ * world" into three call sites that could disagree with each other, which is the composition root's
  * lie in a smaller shape.
  *
  * <p><b>Main thread only.</b> It writes world state. Its only production caller is

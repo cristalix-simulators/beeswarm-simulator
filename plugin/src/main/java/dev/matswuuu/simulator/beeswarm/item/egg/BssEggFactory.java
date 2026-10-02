@@ -21,7 +21,7 @@ import java.util.Objects;
  * the way in because {@code HasStats.getDisplayStats()} renders {@code Stat.getWithName()} and an
  * unenriched stat prints the literal string {@code "null +800"}. An egg is not {@code HasStats} and
  * grants nothing while it is held, so there is no stat to enrich and no such failure. Keeping the
- * dependency would be a constructor argument nothing reads, which is the {@code GameServices} rule one
+ * dependency would be a constructor argument nothing reads, which is the composition root's rule one
  * class over.
  *
  * <h2>The two payload fields are copied unconditionally, and their nullability is the hatch's problem</h2>

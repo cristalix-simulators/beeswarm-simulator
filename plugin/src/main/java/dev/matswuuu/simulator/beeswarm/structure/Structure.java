@@ -41,7 +41,7 @@ import java.util.Objects;
  * rule reads. The other five kinds have no per-kind state this slice can use, so they are plain
  * instances of this class with a different {@link #getType()}: the dispenser carried an item map and
  * the blender fifteen recipes, and neither has a reader here (see {@link StructureService}), so
- * carrying them would be the "component nothing reads" lie {@code GameServices} exists to prevent.
+ * carrying them would be the "service nothing reads" lie the composition root exists to prevent.
  * The monolith needed six subclasses only because it instantiated them reflectively.
  */
 public class Structure {

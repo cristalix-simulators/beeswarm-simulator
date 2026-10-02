@@ -64,7 +64,7 @@ import java.util.function.LongSupplier;
  *       <b>Not ported, and it is a refusal rather than an omission.</b> That event is fired from
  *       inside {@link PollenManager#collectPollen}, and {@code user/} is frozen for this wave — see
  *       "What is not here". Porting the multiplier without its gate would put a second,
- *       unreachable way to spawn a flame in the file, which is the {@code GameServices} lie in a
+ *       unreachable way to spawn a flame in the file, which is the composition root's lie in a
  *       smaller package.</li>
  * </ol>
  *

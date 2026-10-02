@@ -94,12 +94,12 @@ import java.util.function.Function;
  * composition root's ordering comment on {@code PollenConversionService} says the same thing one
  * step earlier in the same chain of constructors.
  *
- * <h2>Not a {@code GameServices} component, and why</h2>
+ * <h2>Not one of the composition root's handed-out services, and why</h2>
  *
  * <p>Its only reader is the platform's {@code ZoneIntersectionService}, which holds registered
- * listeners in a private set of its own. Adding a field to
- * {@link dev.matswuuu.simulator.beeswarm.GameServices} for it would be a component nothing in this
- * repository reads — the same lie {@code GameServices} exists to prevent, and the same shape
+ * listeners in a private set of its own. A field on
+ * {@link dev.matswuuu.simulator.beeswarm.BeeSwarmSimulatorModule} for it would be a service nothing in this
+ * repository reads — the same lie that class exists to prevent, and the same shape
  * {@code PollenConversionService} deliberately declines.
  */
 @Slf4j

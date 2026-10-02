@@ -109,7 +109,8 @@ class BssEnemyMobWiringTest {
                         + "on this platform - EnemyMobService's class comment walks the monolith's "
                         + "four-link spawn chain and shows which links exist here - so a bee would "
                         + "find an empty target set forever and claim nothing. Worse than inert: the "
-                        + "handler would be a field with no reader, which is the lie GameServices "
+                        + "handler would be a field with no reader, which is the lie the "
+                        + "composition root "
                         + "exists to prevent. ServerBeeAttackHandler arrives with the mob-entity "
                         + "wave and this assertion is what says so.");
         assertFalse(ANY_SERVER_ATTACK_HANDLER.matcher(module).find(),

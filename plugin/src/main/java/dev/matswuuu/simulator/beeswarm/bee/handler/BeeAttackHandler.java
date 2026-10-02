@@ -49,7 +49,7 @@ import java.util.UUID;
  * before it does anything: {@link #handle} reads {@link #getTargetMobs}, sees it empty and returns
  * {@code null} without touching a player, a position or a stat. Registering it would be inert.
  * What it would also be is a field with no reader, which is the lie
- * {@link dev.matswuuu.simulator.beeswarm.GameServices} exists to prevent — so it is not registered,
+ * {@link dev.matswuuu.simulator.beeswarm.BeeSwarmSimulatorModule} exists to prevent — so it is not registered,
  * and {@code BssEnemyMobWiringTest} pins that as a claim rather than as an omission.
  *
  * <p>The three hooks are {@code protected} and abstract exactly as the monolith had them, so the

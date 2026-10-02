@@ -37,7 +37,7 @@ import lombok.experimental.UtilityClass;
  * <p><b>{@link #SPEED_WALK} has no multiplier here, on purpose.</b> The monolith applied its
  * {@code 1.15} in {@code User.getWalkSpeed()}, a per-tick walk-speed override on its own
  * {@code User} class. This port has no such override and no listener that would want one, so
- * declaring the constant would be a number nothing reads — the same lie {@code GameServices}
+ * declaring the constant would be a number nothing reads — the same lie the composition root
  * states a rule about, in a smaller package. {@code speed-walk} is declared in
  * {@code perk.yml} because the monolith sold it, and inert because nothing applies it; the
  * mob and movement waves are where that changes.

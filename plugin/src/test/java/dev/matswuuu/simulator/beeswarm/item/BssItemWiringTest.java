@@ -2,7 +2,7 @@ package dev.matswuuu.simulator.beeswarm.item;
 
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
-import dev.matswuuu.simulator.beeswarm.GameServices;
+import dev.matswuuu.simulator.beeswarm.badge.BssBadgeService;
 import dev.matswuuu.simulator.beeswarm.config.ConfigResourcesTest;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
@@ -22,9 +22,9 @@ import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
-import java.lang.reflect.RecordComponent;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -32,9 +32,12 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.logging.Logger;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -342,105 +345,190 @@ public class BssItemWiringTest {
 
     // --- what the composition root is required to look like after this slice ---
 
+    // --- what the composition root hands out ---
+    //
+    // These four are the whole of the "a service is only reachable if something reads it" rule, and
+    // they replace the pair that used to sit here. Both were mechanically checked: they reflected
+    // over `GameServices.class.getRecordComponents()` and swept the tree for `componentName()`
+    // calls. Neither the record nor the accessor shape survives, so the claim is re-expressed against
+    // the fields the module now declares - and two claims are added, because the carrier changed and
+    // the old tests could not see what the new carrier is for.
+
+    /**
+     * The three services the composition root hands out, as declared field names.
+     *
+     * <p>The instruction each slice was given: the bundle gains the service its subsystem needs, and
+     * {@code BeeSwarmPlayerInitializer} gains no parameter. So the inventory is a contract, not an
+     * implementation detail - it was two components ({@code beeController}, {@code equipment})
+     * through the ability and shop slices, Task 24 added {@code badges}, and this slice deleted the
+     * record without changing what it held.
+     *
+     * <p><b>Read from the module's source, and that is forced rather than chosen.</b> The record's
+     * components were readable by reflection - a record's canonical constructor is reflection-visible
+     * - and the obvious translation is {@code BeeSwarmSimulatorModule.class.getDeclaredFields()}.
+     * That throws {@code NoClassDefFoundError: ru/cristalix/core/commander/Command} here, because
+     * the platform's module hierarchy reaches a {@code ru.cristalix.core} type that only
+     * {@code ru.cristalix.core:bukkit-api} supplies and {@code AGENTS.md} forbids on this test
+     * classpath. So the file is read, as every other composition-root assertion in this repository
+     * reads it, and the filter is by TYPE rather than by name - which is what the next assertion
+     * leans on.
+     */
     @Test
-    void gameServicesCarriesThreeComponentsAndOnlyOneIsStillUnread() {
-        List<String> components = List.of(GameServices.class.getRecordComponents())
-                .stream()
-                .map(RecordComponent::getName)
-                .toList();
-
-        // The instruction each slice was given: GameServices gains the component its subsystem
-        // needs, and BeeSwarmPlayerInitializer gains no parameter. The record is the bundle that
-        // makes a later service reachable without the alien-simulator shape of eight services
-        // appended to a 27-argument call, so its component list is a contract rather than an
-        // implementation detail.
-        //
-        // It was two components through the ability and shop slices - beeController and equipment -
-        // and this assertion said exactly that. Task 24 added `badges`, so the assertion changed.
-        // It was NOT weakened: the rule GameServices states is not "two components" but "no
-        // component nothing reads", and that is the claim below - one component, `equipment`, is
-        // still unread, and it is named as the exception rather than becoming an open-ended list.
-        assertEquals(List.of("beeController", "equipment", "badges"), components,
-                "three components, in the order the record declares them. If a future wave adds a "
-                        + "fourth, this is where it is named - and the comment on `equipment` below "
-                        + "is the list of what is still unread");
-    }
-
-    @Test
-    void theOnlyUnreadGameServicesComponentIsTheEquipment() {
-        // GameServices' own rule: a component nothing reads is a lie the compiler cannot catch, so
-        // every component must have a reader and the exceptions are named. This decides "has a
-        // reader" MECHANICALLY: a component is read if and only if some file outside the record
-        // itself calls its accessor, `componentName()`.
-        //
-        // That is why the previous revision of this class, which asserted a literal set against a
-        // literal constant in the same file, was worthless: it could not fail for any edit to the
-        // repository. This one fails the day a fourth component arrives unread, and it fails the
-        // day `equipment` gets a caller - which is what GameServices' javadoc asks the reader to do.
-        //
-        // `beeController` and `badges` are read - by BeeSwarmSimulatorModule.postInit and by
-        // BeeSwarmPlayerInitializer.initializeData respectively - and that the second of those is a
-        // real reader rather than an assumed one is what
-        // BssBadgeWiringTest.thePlayerInitializerRegistersTheBadgeProviderOnEveryLoad asserts from
-        // the other side.
-        Set<String> unread = new LinkedHashSet<>();
-        for (RecordComponent component : GameServices.class.getRecordComponents()) {
-            if (countAccessorUses(component.getName()) == 0) {
-                unread.add(component.getName());
-            }
-        }
-
-        assertEquals(Set.of("equipment"), unread,
-                "the components of GameServices that nothing calls. BssEquipment's one production "
-                        + "caller in the monolith was ChangeEquipmentPayloadListener on "
-                        + "bss:change-equipment, a client-payload slice, so it is the documented "
-                        + "exception. Delete it from this set when a caller appears, and check "
-                        + "GameServices' rule still holds");
+    void theModuleIsTheBundleAndHoldsExactlyTheThreeServicesTheRecordHeld() {
+        assertEquals(List.of("beeController", "equipmentService", "badgeService"), handedOutServices(),
+                "the services BeeSwarmSimulatorModule hands out, in declaration order. It replaced "
+                        + "the three-component GameServices record, so the inventory is unchanged - "
+                        + "but `badgeService` is now a field of the module rather than a record "
+                        + "component. If a future wave needs a fourth, this is where it is named, and "
+                        + "the unread set below is the list of what is still unread");
     }
 
     /**
-     * How many files outside {@code GameServices.java} call {@code componentName()}.
+     * Exactly one of the three is read by the player initializer, and it is the badge service.
      *
-     * <p>A source sweep rather than a reflection sweep because a reader is a <em>call</em>, and the
-     * bytecode of a call is a getter invocation on an inlined record instance that reflection cannot
-     * distinguish from any other. Reading the text finds exactly the thing being claimed.
+     * <p>This is the claim the record existed to make, stated in the only terms the new carrier can
+     * make it: the bundle exists so the player initializer can reach a game service, and exactly one
+     * service is reached that way. {@code BssBadgeWiringTest
+     * .thePlayerInitializerRegistersTheBadgeProviderOnEveryLoad} asserts the reader is real from the
+     * other side, so this cannot be satisfied by the accessor existing alone.
      *
-     * <p>Deliberately <b>not</b> counting occurrences inside the record's own file: the record
-     * declares the accessors, so every component would otherwise read as called and the check would
-     * be vacuous in the other direction.
+     * <p><b>The initializer is the scope, and that is the whole point of the bundle.</b> It is the
+     * only class in {@code src/main} that holds a reference to the composition root, and it takes it
+     * precisely so it can reach the game's services - so "which of the three does the initializer
+     * read" is the question the design exists to answer, and it has an exact answer.
+     *
+     * <p>Not the same thing as the unread set below, and deliberately not folded into it:
+     * {@code beeController} is not read by the initializer but is very much read - by
+     * {@code postInit()}, which starts its scheduled task, and by the four constructor arguments
+     * {@code registerBeans()} passes it. Only {@code equipment} is read by nobody.
      */
-    private static int countAccessorUses(String componentName) {
-        String needle = "." + componentName + "()";
-        int uses = 0;
+    @Test
+    void exactlyOneServiceThePlayerInitializerReadsIsTheBadgeService() {
+        Set<String> readByTheInitializer = new LinkedHashSet<>();
+        for (String service : handedOutServices()) {
+            if (initializerReadsOf(service) > 0) {
+                readByTheInitializer.add(service);
+            }
+        }
+
+        assertEquals(Set.of("badgeService"), readByTheInitializer,
+                "the services BeeSwarmPlayerInitializer reaches. Only the badge service has one - "
+                        + "initializeData calls module.badgeService() - and a second would mean a "
+                        + "service reachable through a hook this class does not name, which is the "
+                        + "alien-simulator shape the bundle exists to avoid");
+    }
+
+    /**
+     * The only field the module declares that nothing reads is the equipment service.
+     *
+     * <p>The composition root's rule: a service nothing reads is a lie the compiler cannot catch, so
+     * every field it declares must have a reader and the exceptions are named. This decides "has a
+     * reader" MECHANICALLY - {@link #productionReadsOf(String)} - and it decides it over
+     * <em>every declared field</em>, not only the three the deleted record held.
+     *
+     * <p><b>That widening is the strengthening, and it was a mutation that found it.</b> The first
+     * version of this test iterated the record's old three component names, so a fourth field of a
+     * type nothing here had heard of - {@code private BssFieldEffectService fieldEffectService;} -
+     * left the unread set untouched and the assertion passed. Filtering the inventory by TYPE is
+     * what makes the first assertion useful for the three; it is what made it useless for anything
+     * else, and enumerating the file's own declarations is what covers both. The list is therefore
+     * read from {@link #declaredFields()}, not from {@link #handedOutServices()}.
+     *
+     * <p>The other half of the same instruction, that a literal set compared against a literal
+     * constant in the same file could not fail for any edit, is why every name here comes out of the
+     * module's own text.
+     *
+     * <p>The thirteen read fields are read for thirteen different reasons and none of them is
+     * interesting on its own: {@code beeController} by {@code postInit()} and the four handler
+     * constructions in {@code registerBeans()}, {@code badgeService} by
+     * {@code BeeSwarmPlayerInitializer.initializeData}, {@code beeswarmPlayerService} by the shop
+     * and donate registrations, the eight sweeps and the placer by the hooks they are scheduled
+     * from. The claim is only that every one of them has at least one.
+     */
+    @Test
+    void theOnlyServiceTheModuleHoldsWithNoReaderIsTheEquipment() {
+        Set<String> unread = new LinkedHashSet<>();
+        for (String service : declaredFields()) {
+            if (productionReadsOf(service) == 0) {
+                unread.add(service);
+            }
+        }
+
+        assertEquals(Set.of("equipmentService"), unread,
+                "the fields of the module that nothing reads. BssEquipment's one production "
+                        + "caller in the monolith was ChangeEquipmentPayloadListener on "
+                        + "bss:change-equipment, a client-payload slice, so it is the documented "
+                        + "exception. Delete it from this set when a caller appears, and check the "
+                        + "composition root's rule still holds");
+    }
+
+    /**
+     * The initializer takes the module, and still takes exactly one game-specific argument.
+     *
+     * <p>The other half of the same instruction. 21 parameters is the module plus the platform's 20,
+     * and it has not moved since Wave 1 - if a future wave adds a platform parameter here, this
+     * fails. The type is asserted too, because the arity alone would still pass if the game-specific
+     * argument had quietly become a second copy of one of the services, which is the shape the
+     * bundle was supposed to end.
+     */
+    @Test
+    void thePlayerInitializerTakesTheModuleAndOneGameSpecificArgument() {
+        Class<?>[] parameters = BeeSwarmPlayerInitializer.class.getConstructors()[0].getParameterTypes();
+        assertEquals(21, parameters.length,
+                "the module plus the platform's 20, unchanged since Wave 1");
+        // By NAME, not by Class identity: BeeSwarmSimulatorModule cannot be class-loaded on this
+        // module's test classpath at all - Class.forName on it throws
+        // NoClassDefFoundError: ru/cristalix/core/commander/Command, because the platform's module
+        // hierarchy reaches a ru.cristalix.core type that ru.cristalix.core:bukkit-api would supply
+        // and AGENTS.md forbids here. That is why every composition-root assertion in this
+        // repository reads the file's source rather than its reflection.
+        assertEquals("dev.matswuuu.simulator.beeswarm.BeeSwarmSimulatorModule",
+                parameters[0].getName(),
+                "and the game-specific argument is still FIRST and is still the whole bundle rather "
+                        + "than a single service copied out of it. A copy would be a second "
+                        + "construction-time snapshot of something the module owns, and the reader "
+                        + "would stop being a reader");
+    }
+
+    /**
+     * The record is gone, and nothing in code names it any more.
+     *
+     * <p>Both halves, because either alone is half a test. A file that still existed would be a dead
+     * class with a javadoc stating the rule the module now states; a comment may still say the word,
+     * because prose explaining a removal is exactly what should survive it.
+     *
+     * <p>Comments and string literals are stripped before the sweep, which is what makes this
+     * stronger than a {@code contains}: twenty-odd files here used to mention the record by name to
+     * argue from its rule, and those mentions are legitimate - only a reference the compiler could
+     * resolve is a failure.
+     */
+    @Test
+    void thereIsNoGameServicesRecordLeftAndNoCodeNamesIt() {
         Path root = Path.of("src/main/java/dev/matswuuu/simulator/beeswarm");
         if (!Files.isDirectory(root)) {
             root = Path.of("plugin/src/main/java/dev/matswuuu/simulator/beeswarm");
         }
+        Path deleted = root.resolve("GameServices.java");
+        assertFalse(Files.exists(deleted),
+                "GameServices.java is back. The composition root holds its three services as fields "
+                        + "and states the rule itself; a second carrier for the same three would be "
+                        + "the lie the rule exists to prevent: " + deleted);
+
+        List<String> offenders = new ArrayList<>();
         try (var files = Files.walk(root)) {
             for (Path file : files.filter(path -> path.toString().endsWith(".java")).toList()) {
-                if (file.getFileName().toString().equals("GameServices.java")) {
-                    continue;
-                }
-                String text = Files.readString(file);
-                int at = text.indexOf(needle);
-                while (at >= 0) {
-                    uses++;
-                    at = text.indexOf(needle, at + needle.length());
+                String code = stripCommentsAndStrings(Files.readString(file));
+                if (code.contains("GameServices")) {
+                    offenders.add(root.relativize(file).toString());
                 }
             }
         } catch (IOException e) {
-            throw new IllegalStateException("Cannot sweep " + root + " for GameServices accessor "
-                    + "uses. This test would silently find none and pass.", e);
+            throw new IllegalStateException("Cannot sweep " + root + " for a surviving reference to "
+                    + "the deleted record. This test would silently find none and pass.", e);
         }
-        return uses;
-    }
-
-    @Test
-    void thePlayerInitializerStillTakesOneGameSpecificArgument() {
-        // The other half of the same instruction. 21 parameters is gameServices plus the
-        // platform's 20, and it has not moved since Wave 1 - if a future wave adds a service to
-        // GameServices and also a parameter here, this fails.
-        assertEquals(21, BeeSwarmPlayerInitializer.class.getConstructors()[0].getParameterCount());
+        assertEquals(List.of(), offenders,
+                "files whose CODE still names GameServices. A javadoc mention is fine and expected; "
+                        + "an import, a type, a field or a call is not, because the class is gone");
     }
 
     @Test
@@ -531,6 +619,341 @@ public class BssItemWiringTest {
                 + " - this test reads the composition root from source because nothing can invoke "
                 + "registerBeans() without a live server. If the module was moved, fix the path "
                 + "here rather than skipping the assertion.");
+    }
+
+    /**
+     * The names of the game services the composition root declares fields of, in declaration order.
+     *
+     * <p>Scoped to the three it actually hands out rather than to every field it declares, because
+     * the module also holds eight services whose reader is its own {@code postInit()} -
+     * {@code effectService}, {@code sprinklerService} and the rest - and those are ordinary private
+     * state, not part of any bundle.
+     *
+     * <p>From source, not reflection: see
+     * {@link #theModuleIsTheBundleAndHoldsExactlyTheThreeServicesTheRecordHeld()} for why
+     * {@code getDeclaredFields()} is not available on the module class here. The match is on the
+     * declared TYPE, so a service renamed to something unrecognisable is still found and the
+     * inventory assertion names it.
+     */
+    public static List<String> handedOutServices() {
+        List<String> names = new ArrayList<>();
+        for (String line : readSource(MODULE_FILE).split("\n")) {
+            String trimmed = line.strip();
+            for (String type : HANDED_OUT_TYPES) {
+                Matcher field = DECLARED_FIELD.matcher(trimmed);
+                if (field.matches() && simpleName(field.group(1)).equals(type)) {
+                    names.add(field.group(2));
+                }
+            }
+        }
+        return names;
+    }
+
+    /** The composition root's own file name, which several source sweeps read by name. */
+    public static final String MODULE_FILE = "BeeSwarmSimulatorModule.java";
+
+    /**
+     * The player initializer - the one class the bundle exists for, and the one class in
+     * {@code src/main} that holds a reference to the module at all.
+     */
+    public static final String INITIALIZER_FILE = "BeeSwarmPlayerInitializer.java";
+
+    /**
+     * A declared field: modifiers, then a simple type name, then the field's own name.
+     *
+     * <p>Two groups rather than one regex per type, so a field is matched once and its type and name
+     * compared in Java - which keeps the pattern readable and lets the inventory assertion report a
+     * name that is <em>wrong</em> rather than a name that is missing.
+     */
+    // The type group accepts dots so that a field declared with a fully-qualified type is still
+    // found. It was not, and a mutation declaring `private
+    // dev.matswuuu.simulator.beeswarm.effect.BssFieldEffectService fieldEffectService;` therefore
+    // slipped past the unread sweep entirely - the same invisible field, reached by writing the type
+    // out instead of importing it.
+    private static final Pattern DECLARED_FIELD =
+            Pattern.compile("^(?:(?:public|protected|private|static|final|transient|volatile)\\s+)*"
+                    + "([\\w.]+)\\s+(\\w+)\\s*;");
+
+    /**
+     * Every field the composition root declares, by name, in declaration order.
+     *
+     * <p>The module's whole private state, which today is fourteen services and nothing else. Read
+     * from source by the same pattern the three handed-out services are read with - a declared field
+     * is modifiers, a simple type name, then the field's own name - so this does not silently skip a
+     * field whose type it was never told about.
+     *
+     * <p>A multi-line field declaration would be missed, and that is the one shape this cannot see.
+     * {@link #theModuleIsTheBundleAndHoldsExactlyTheThreeServicesTheRecordHeld()} would then report
+     * a shorter inventory and fail, so a miss is loud rather than silent.
+     */
+    public static List<String> declaredFields() {
+        List<String> names = new ArrayList<>();
+        for (String line : readSource(MODULE_FILE).split("\n")) {
+            Matcher field = DECLARED_FIELD.matcher(line.strip());
+            if (field.matches()) {
+                names.add(field.group(2));
+            }
+        }
+        if (names.isEmpty()) {
+            throw new IllegalStateException("No field declarations found in " + MODULE_FILE
+                    + ". This would make every read assertion in this class vacuously pass.");
+        }
+        return names;
+    }
+
+    /**
+     * The service types the composition root hands out - the record's old three components.
+     *
+     * <p>Simple names because they are matched against the file's text. That is also a tripwire: a
+     * field declared with an import of a same-named class from somewhere else would be read as one of
+     * these, and no accidental edit in this repository can arrange that.
+     */
+    private static final List<String> HANDED_OUT_TYPES = List.of(
+            BssBadgeService.class.getSimpleName(),
+            BssEquipment.class.getSimpleName(),
+            "ServerBeeEntityController");
+
+    /**
+     * How many places in {@code src/main} READ the named field, as opposed to declaring or assigning
+     * it.
+     *
+     * <p>A source sweep rather than a reflection sweep because a reader is a <em>read</em>, and
+     * reflection cannot tell {@code this.badgeService} from the declaration that made it exist.
+     * Reading the text finds exactly the thing being claimed.
+     *
+     * <p><b>Comments and string literals are stripped first</b>, and that is the strengthening over
+     * the sweep this replaced: that one counted the raw substring {@code .name()} and so was
+     * satisfied by a commented-out reader - {@code BssBadgeWiringTest} records exactly that
+     * mutation having passed. {@code // module.badgeService().register(player);} is not a reader
+     * today and is not one here.
+     *
+     * <p>A line that is the field's declaration, a statement that assigns it, or the body of its
+     * accessor does not count as a read. All three are one-liners in this file by convention, which
+     * is why a line-based filter is enough: {@code private BssEffectService effectService;},
+     * {@code this.effectService = new BssEffectService(...)} and {@code return this.effectService;}
+     * are each one line, and a future edit that wrapped an assignment across two lines would be
+     * caught by the inventory assertion rather than silently counted as a read.
+     *
+     * <p><b>Two of the four exclusions were found by mutations, not by reading</b>, and both are
+     * recorded here so the next person does not have to rediscover them:
+     *
+     * <ul>
+     *   <li><em>The accessor body.</em> With only the declaration and the assignment excluded,
+     *       commenting out {@code module.badgeService().register(simulatorPlayer);} left
+     *       {@code return this.badgeService;} as the only mention left in the tree, so the badge
+     *       service still read as read and
+     *       {@link #theOnlyServiceTheModuleHoldsWithNoReaderIsTheEquipment()} passed — a service
+     *       whose only "reader" was its own getter. An accessor exists to be called; its own body is
+     *       not a call.</li>
+     *   <li><em>The bare identifier.</em> With a dotted needle ({@code .equipmentService}), adding
+     *       {@code System.out.println(equipmentService)} to {@code postInit()} left the dotted form
+     *       absent from the tree and the same assertion passed. A bare read is what most readers
+     *       inside the owning class look like, so a needle that demands a receiver can only ever see
+     *       the reads from other classes — which is the narrower question, not the one being
+     *       asked.</li>
+     * </ul>
+     *
+     * <p><b>And one hazard this cannot remove, which a mutation found.</b> A bare identifier is not
+     * qualified by its declaring class, so a field of the <em>same name</em> in an unrelated class
+     * counts as a reader. Declaring {@code private BssFieldEffectService fieldEffectService;} in the
+     * composition root — unread, exactly the lie the rule exists to catch — leaves this assertion
+     * passing, because {@code BoosterStructureService} has had a field of that name all along and
+     * its three reads are counted. This is reported rather than papered over: "some class
+     * somewhere mentions this identifier" is not "the module's field is read", and no source sweep
+     * can tell the two apart.
+     *
+     * <p>The one mitigation available is the one already applied once: {@code equipmentService} was
+     * named for exactly this reason — the record's {@code equipment} collided with
+     * {@code BeeSwarmPlayerDocument.equipment}, an unrelated {@code EnumMap}, and the collision made
+     * the equipment service read as read. <b>Give a module field a name nothing else in
+     * {@code src/main} uses.</b>
+     *
+     * <p>The narrower, collision-proof half of the rule is
+     * {@link #exactlyOneServiceThePlayerInitializerReadsIsTheBadgeService()}, which
+     * uses a dotted needle and excludes the module's own file — a qualified call on the module, which
+     * no unrelated class can fake.
+     */
+    public static int productionReadsOf(String fieldName) {
+        return countReads(fieldName);
+    }
+
+    /**
+     * How many places {@code BeeSwarmPlayerInitializer}'s CODE mentions the named module field.
+     *
+     * <p><b>The initializer, and not "every file but the module's",</b> — which is what an earlier
+     * revision of this helper swept. Two mutations found the difference. Naming the receiver class
+     * makes the needle unqualified, because the initializer declares no fields of its own and
+     * therefore every occurrence in its code IS a reference to a module service. Sweeping "every file
+     * but the module's" instead counted three reads of {@code structureService} in
+     * {@code StructureNpcPlacer} and two of {@code effectService} in {@code BssFieldEffectService} —
+     * unrelated fields that happen to share a name — and asserted a claim it could not see.
+     *
+     * <p>The initializer is also the right scope for the rule as stated: the composition root hands
+     * out three services <em>for the player initializer</em>, which is what the whole bundle is for,
+     * and it is the only class in {@code src/main} holding a reference to the module.
+     */
+    public static int initializerReadsOf(String fieldName) {
+        String code = stripCommentsAndStrings(readSource(INITIALIZER_FILE));
+        Matcher occurrence = Pattern.compile("\\b" + Pattern.quote(fieldName) + "\\b")
+                .matcher(code);
+        int reads = 0;
+        while (occurrence.find()) {
+            reads++;
+        }
+        return reads;
+    }
+
+    private static int countReads(String fieldName) {
+        // The identifier on its own, with word boundaries - NOT a dotted needle. A mutation that gave
+        // the equipment service a reader as `System.out.println(equipmentService)` left the
+        // `.equipmentService` form absent from the whole tree and this assertion passed; a bare read
+        // is the shape most readers take inside the module that owns the field, so a needle that
+        // requires a receiver can only ever see the reads from other classes.
+        Pattern identifier = Pattern.compile("\\b" + Pattern.quote(fieldName) + "\\b");
+        String declaration = " " + fieldName + ";";
+        String assignment = "this." + fieldName + " =";
+        String accessorBody = "return this." + fieldName + ";";
+        // A zero-argument method declaration, as opposed to a call of one. Distinguished by the line
+        // ending in an opening brace and containing no `=`: `module.badgeService();` ends in `);` and
+        // `badgeService() {` is the only shape in this repository that ends in `() {`.
+        Pattern accessorDeclaration = Pattern.compile("^[^=]*\\b" + Pattern.quote(fieldName)
+                + "\\s*\\(\\s*\\)\\s*\\{\\s*$");
+        int reads = 0;
+        for (Path file : mainSources()) {
+            for (String line : codeLines(file)) {
+                String trimmed = line.strip();
+                if (trimmed.endsWith(declaration)
+                        || trimmed.startsWith(assignment)
+                        || trimmed.equals(accessorBody)
+                        || accessorDeclaration.matcher(trimmed).matches()) {
+                    continue;
+                }
+                Matcher occurrence = identifier.matcher(trimmed);
+                while (occurrence.find()) {
+                    reads++;
+                }
+            }
+        }
+        return reads;
+    }
+
+    /**
+     * One file's lines with comments and string literals blanked out.
+     *
+     * <p>A read that cannot be found is a failure here, not an empty result: a sweep that quietly
+     * read nothing would turn every assertion above into a vacuous pass, which is the one failure
+     * mode this whole class is written against.
+     */
+    private static List<String> codeLines(Path file) {
+        try {
+            return List.of(stripCommentsAndStrings(Files.readString(file)).split("\\n", -1));
+        } catch (IOException e) {
+            throw new IllegalStateException("Cannot read " + file, e);
+        }
+    }
+
+    /**
+     * Every {@code .java} file under {@code src/main/java/…/beeswarm}, or nothing — an empty
+     * result would turn every assertion above into a vacuous pass.
+     */
+    /**
+     * Every field type the composition root declares, by simple name, in declaration order.
+     *
+     * <p>The other half of {@link #declaredFields()}, and the only mechanism that can answer "does
+     * the module hold a field <em>of this type</em>" for a type nothing here has seen before. It
+     * exists because four subsystem wiring tests ask precisely that, and answering it by field NAME
+     * would be vacuous for each of them: {@code declaredFields()} cannot contain
+     * {@code phenomenonService} by accident, so asserting its absence proves nothing.
+     */
+    public static List<String> declaredFieldTypes() {
+        List<String> types = new ArrayList<>();
+        for (String line : readSource(MODULE_FILE).split("\\n")) {
+            Matcher field = DECLARED_FIELD.matcher(line.strip());
+            if (field.matches()) {
+                types.add(simpleName(field.group(1)));
+            }
+        }
+        if (types.isEmpty()) {
+            throw new IllegalStateException("No field declarations found in " + MODULE_FILE
+                    + ". This would make every read assertion in this class vacuously pass.");
+        }
+        return types;
+    }
+
+    /** The declared type without its package, so an import and a fully-qualified name both match. */
+    private static String simpleName(String declaredType) {
+        int lastDot = declaredType.lastIndexOf('.');
+        return lastDot < 0 ? declaredType : declaredType.substring(lastDot + 1);
+    }
+
+    public static List<Path> mainSources() {
+        Path root = Path.of("src/main/java/dev/matswuuu/simulator/beeswarm");
+        if (!Files.isDirectory(root)) {
+            root = Path.of("plugin/src/main/java/dev/matswuuu/simulator/beeswarm");
+        }
+        try (var files = Files.walk(root)) {
+            List<Path> found = files.filter(path -> path.toString().endsWith(".java")).toList();
+            if (found.isEmpty()) {
+                throw new IllegalStateException("No .java files under " + root + ". These assertions "
+                        + "sweep the tree because nothing can invoke registerBeans() without a live "
+                        + "server; an empty sweep would pass everything.");
+            }
+            return found;
+        } catch (IOException e) {
+            throw new IllegalStateException("Cannot walk " + root, e);
+        }
+    }
+
+    /**
+     * Replaces every comment and every string/character literal with spaces, preserving offsets so
+     * line-based filters still work.
+     *
+     * <p>A regex cannot do this correctly on its own — {@code "/*"} inside a string, {@code //}
+     * inside a char literal — so it is a hand-written scan with a small state machine. A test that
+     * decides what counts as code by guessing is a test whose answer depends on the guess.
+     */
+    public static String stripCommentsAndStrings(String source) {
+        StringBuilder out = new StringBuilder(source.length());
+        int i = 0;
+        int n = source.length();
+        while (i < n) {
+            char c = source.charAt(i);
+            char next = i + 1 < n ? source.charAt(i + 1) : '\0';
+            if (c == '/' && next == '/') {
+                while (i < n && source.charAt(i) != '\n') {
+                    out.append(' ');
+                    i++;
+                }
+            } else if (c == '/' && next == '*') {
+                while (i < n && !(source.charAt(i) == '*' && i + 1 < n && source.charAt(i + 1) == '/')) {
+                    out.append(source.charAt(i) == '\n' ? '\n' : ' ');
+                    i++;
+                }
+                out.append("  ");
+                i = Math.min(n, i + 2);
+            } else if (c == '"' || c == '\'') {
+                char quote = c;
+                out.append(' ');
+                i++;
+                while (i < n && source.charAt(i) != quote) {
+                    if (source.charAt(i) == '\\') {
+                        out.append("  ");
+                        i += 2;
+                        continue;
+                    }
+                    out.append(source.charAt(i) == '\n' ? '\n' : ' ');
+                    i++;
+                }
+                if (i < n) {
+                    out.append(' ');
+                    i++;
+                }
+            } else {
+                out.append(c);
+                i++;
+            }
+        }
+        return out.toString();
     }
 
     private static ObjectMapper mapper() {

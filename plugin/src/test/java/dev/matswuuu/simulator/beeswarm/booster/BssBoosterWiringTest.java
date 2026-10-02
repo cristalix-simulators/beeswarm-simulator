@@ -81,7 +81,7 @@ import static org.mockito.Mockito.when;
  *       {@code registerBoosterProviders} and {@code destroy} calls {@code invalidateProvider}.</li>
  * </ul>
  *
- * <p>So there was no wiring to add, {@code GameServices} gained nothing (a component nothing reads
+ * <p>So there was no wiring to add, the composition root gained nothing (a service nothing reads
  * is the same lie in a smaller package), and nothing here registers a booster. What was missing
  * was a catalogue and any evidence that one works. This class is that evidence.
  *

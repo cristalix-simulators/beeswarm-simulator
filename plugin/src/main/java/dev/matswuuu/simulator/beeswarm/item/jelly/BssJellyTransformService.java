@@ -82,9 +82,9 @@ import java.util.Random;
  * {@link BssEggHatchService} had none: in the monolith an item was used by putting it in a hive slot,
  * which fired a client payload on {@code bss:slot_item_use}. This slice builds no UI and adds no
  * channel, so the service is constructed in {@code registerBeans()} as a statement with no assignment
- * and its behaviour is driven from tests. It is <b>not</b> a {@code GameServices} component: nothing
- * reaches it through the player initializer, and a component nothing reads is the lie
- * {@code GameServices} exists to prevent.
+ * and its behaviour is driven from tests. It is <b>not</b> one of the composition root's handed-out
+ * services: nothing reaches it through the player initializer, and a service nothing reads is the
+ * lie that class exists to prevent.
  *
  * <h2>The return value is the number of jellies to charge, and {@code 0} is the refusal</h2>
  *

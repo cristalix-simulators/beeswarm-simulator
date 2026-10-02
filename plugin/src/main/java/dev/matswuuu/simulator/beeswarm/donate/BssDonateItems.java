@@ -44,7 +44,7 @@ import java.util.Objects;
  * <p>Because {@link BeeSwarmPlayerService} extends {@code SimulatorPlayerService<BeeSwarmPlayer>},
  * so {@code addItem} takes a {@link BeeSwarmPlayer} and the {@code SimulatorPlayer} the SPI hands
  * {@code process} will not compile against it. The alternative was a cast, which is the
- * {@code alien-simulator} shape {@code GameServices} exists to avoid, and this is
+ * {@code alien-simulator} shape the composition root exists to avoid, and this is
  * {@code BssShopHandler}'s precedent exactly: {@code ShopHandler<BeeSwarmPlayer>}.
  *
  * <p>Narrowing the type parameter is sound here because every {@code SimulatorPlayer} on this server

@@ -162,14 +162,36 @@ class BssEffectWiringTest {
                         + "ended container still contributes");
     }
 
-    /** {@link GameServices} must not have gained a component: the initializer never reads one. */
+    /**
+     * The effect service is a field of the composition root and the initializer never reads it.
+     *
+     * <p>Stated in two halves, because the negative is the half that matters and it moved. The old
+     * assertion was "the record does not hold a {@code BssEffectService} component", which was true
+     * of a carrier that has been deleted; it is now "the module holds it as a field
+     * {@code effectService} AND nothing outside the module reads it" — which is the same rule in the
+     * only terms the new carrier can be held to, and is the claim
+     * {@link dev.matswuuu.simulator.beeswarm.item.BssItemWiringTest#exactlyOneServiceThePlayerInitializerReadsIsTheBadgeService()}
+     * enforces mechanically over the whole inventory.
+     *
+     * <p>The field itself is not the lie: {@code postInit()} schedules {@code expireAllOnline} off
+     * it and {@code BoosterStructureService} reads {@code BssFieldEffectService}, which is built
+     * over it. The lie would be a reader by the player initializer, and there is none - which is
+     * what the second half of this test asserts.
+     */
     @Test
-    void gameServicesDidNotGainAnEffectComponent() {
-        String services = sourceOf("", "GameServices.java");
-        assertFalse(services.contains("BssEffectService"),
-                "nothing reaches the effect service through the player initializer - the expiry sweep "
-                        + "walks the online players itself - so a component here would be the lie "
-                        + "GameServices' own javadoc exists to prevent");
+    void theEffectServiceIsAPrivateFieldTheInitializerNeverReads() {
+        String module = sourceOf("", "BeeSwarmSimulatorModule.java");
+        assertTrue(module.contains("private BssEffectService effectService;"),
+                "the expiry sweep is scheduled from postInit(), so the service is a field of the "
+                        + "composition root. If it is gone, postInit() cannot schedule the sweep:\n"
+                        + module);
+
+        assertEquals(0, dev.matswuuu.simulator.beeswarm.item.BssItemWiringTest
+                        .initializerReadsOf("effectService"),
+                "the player initializer reads the effectService field. Nothing reaches the effect "
+                        + "service through it - the expiry sweep walks the online players itself - "
+                        + "so a reader there would be a service the bundle exists for and the player "
+                        + "does not need");
     }
 
     /** {@link BssFieldEffectService} is constructed and not kept, for the same reason. */

@@ -679,7 +679,8 @@ class CollectionProgressBridgeTest {
                         + "only handle this project has on it, since LeaderboardService holds one "
                         + "privately and is read-only:\n" + registerBeans);
 
-        int conversion = registerBeans.indexOf("new PollenConversionService(beeController, collectionProgress)");
+        int conversion = registerBeans.indexOf(
+                "new PollenConversionService(this.beeController, collectionProgress)");
         int funnel = registerBeans.indexOf("new PollenManager(fieldService, new Random(), collectionProgress)");
         assertTrue(conversion > bridge,
                 "PollenConversionService takes the bridge. Without it the hive's honey is invisible "

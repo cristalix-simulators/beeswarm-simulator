@@ -1,6 +1,7 @@
 package dev.matswuuu.simulator.beeswarm.phenomenon;
 
 import dev.matswuuu.simulator.beeswarm.BssChannel;
+import dev.matswuuu.simulator.beeswarm.item.BssItemWiringTest;
 import dev.matswuuu.simulator.beeswarm.item.BssTestConfigs;
 import dev.matswuuu.simulator.beeswarm.phenomenon.configuration.DraughtPhenomenon;
 import dev.matswuuu.simulator.beeswarm.phenomenon.configuration.PhenomenonConfiguration;
@@ -39,7 +40,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <ol>
  *   <li>the service is built exactly once, scheduled through {@code SafeScheduler} at the monolith's
- *       five-second period, and is not a {@code GameServices} component;</li>
+ *       five-second period, and is not handed out by the composition root;</li>
  *   <li><b>the service and its two handlers share one clock</b> — the one thing that makes an
  *       injected deadline comparable at all;</li>
  *   <li>the two handlers really do take the flame and the bubble, which is the point of the slice;</li>
@@ -73,20 +74,23 @@ class BssPhenomenonWiringTest {
     }
 
     @Test
-    void theServiceIsNotAGameServicesComponentBecauseItsOnlyReaderIsTheSweep() {
-        // The statement is extracted rather than the file pattern-matched, because `new
-        // GameServices(beeController, new BssEquipment(gameObjectService), badgeService)` contains a
-        // `)` before its last argument, so a `[^)]*` pattern can only ever see the first argument.
-        String statement = gameServicesStatement();
-
-        assertFalse(statement.contains("Phenomenon"),
-                "BeeSwarmSimulatorModule hands a phenomenon component to GameServices. Its readers "
-                        + "are the sweep scheduled in postInit() and the gather-time consumers of the "
-                        + "two multipliers it writes, neither of which goes through the player "
-                        + "initializer - so a component here is the lie GameServices exists to "
-                        + "prevent. If this fails because GameServices' signature is now something "
-                        + "ELSE, the assertion is what should be reconsidered and its javadoc "
-                        + "rewritten - not deleted.\n" + moduleSource());
+    void theServiceIsNotAFieldOfTheCompositionRootBecauseItsOnlyReaderIsTheSweep() {
+        // A LIST OF FIELD DECLARATIONS read from the module's own source, not a substring of a `new`
+        // statement, so it sees a phenomenon service under any field name or type rather than only
+        // the one this file happens to spell.
+        //
+        // The phenomenon service IS a field of the module - postInit() schedules its sweep off it -
+        // so neither "no field of this name" nor "no field among the three the bundle hands out" is
+        // the claim, and the second would be vacuous anyway because `handedOutServices()` is filtered
+        // to three types and could never contain this one under any edit. The claim that is neither
+        // is the one this file can make: the player initializer, the only class holding a
+        // reference to the module, does not read the field.
+        assertEquals(0, BssItemWiringTest.initializerReadsOf("phenomenonService"),
+                "the player initializer reads the phenomenonService field. Its readers are "
+                        + "the sweep scheduled in postInit() and the gather-time consumers of the two "
+                        + "multipliers it writes, neither of which goes through the player "
+                        + "initializer - so a reader there would be the lie the bundle exists to "
+                        + "prevent:\n" + moduleSource());
     }
 
     @Test
@@ -466,16 +470,6 @@ class BssPhenomenonWiringTest {
 
     private static String moduleSource() {
         return read("src/main/java/dev/matswuuu/simulator/beeswarm", "BeeSwarmSimulatorModule.java");
-    }
-
-    /** The text of the one {@code new GameServices(...)} statement, up to its semicolon. */
-    private String gameServicesStatement() {
-        String module = moduleSource();
-        int from = module.indexOf("new GameServices(");
-        assertTrue(from >= 0, "BeeSwarmSimulatorModule still builds a GameServices:\n" + module);
-        int to = module.indexOf(';', from);
-        assertTrue(to > from, "and the statement still ends in a semicolon:\n" + module);
-        return module.substring(from, to);
     }
 
     private static String read(String relativeDirectory, String fileName) {

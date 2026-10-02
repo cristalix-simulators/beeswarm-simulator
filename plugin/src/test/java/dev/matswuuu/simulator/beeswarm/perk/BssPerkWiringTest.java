@@ -183,7 +183,7 @@ class BssPerkWiringTest {
      * <p>The monolith applied its {@code 1.15} in {@code User.getWalkSpeed()}, a per-tick walk-speed
      * override on its own {@code User}. This port has no such override and no listener that would
      * want one. The alternative — declaring {@code SPEED_WALK_MULTIPLIER = 1.15} in
-     * {@link BssPerk} — is a number nothing reads, which is the same lie {@code GameServices}
+     * {@link BssPerk} — is a number nothing reads, which is the same lie the composition root
      * states a rule about in a smaller package. Asserted so a later wave that DOES wire a walk-speed
      * override knows this constant is the one to add, and so nobody adds it twice.
      */

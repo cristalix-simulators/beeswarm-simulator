@@ -24,9 +24,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *       the bee tick exist.</li>
  *   <li><b>Exactly one rule is registered.</b> Six kinds ship; a second registration would mean a
  *       subsystem that does not exist has been invented.</li>
- *   <li><b>{@link dev.matswuuu.simulator.beeswarm.GameServices} gained nothing.</b> The NPC's
- *       right-click callback is the reader, {@link StructureService} holds the rule in its own map,
- *       and a component here would be the lie {@code GameServices}' own javadoc exists to prevent.</li>
+ *   <li><b>The structure service is a field of the composition root and nothing outside it reads
+ *       it.</b> The NPC's right-click callback is the reader, {@link StructureService} holds the
+ *       rule in its own map, and a field the player initializer reaches would be the lie that
+ *       class's own javadoc exists to prevent.</li>
  * </ol>
  */
 class StructureWiringTest {
@@ -108,13 +109,39 @@ class StructureWiringTest {
                 "and the placer needs a world id turned into a Bukkit World for the same reason");
     }
 
+    /**
+     * Both structure services are fields of the composition root and neither is read from outside it.
+     *
+     * <p>Stated in two halves, because the negative is the half that matters and it moved. The old
+     * assertion was "the record does not hold a {@code StructureService} component", which was true
+     * of a carrier that has been deleted. It is now "the module holds them, and the player
+     * initializer reads neither" - the same rule in the only terms the new carrier can be held to.
+     *
+     * <p>The module's own fields are not the claim. {@code postInit()} places the NPCs through
+     * {@code structureNpcPlacer}, and {@code StructureNpcPlacer} is constructed over
+     * {@code structureService} - both inside the composition root, which is what makes each a field
+     * rather than a statement with no assignment. A reader by the player initializer would be the
+     * lie.
+     */
     @Test
-    void gameServicesDidNotGainAStructureComponent() {
-        String services = sourceOf("", "GameServices.java");
-        assertFalse(services.contains("StructureService"),
-                "the only reader is StructureNpcPlacer's NPC callback, reached from inside Wada - not "
-                        + "the player initializer, which is what GameServices exists for");
-        assertFalse(services.contains("StructureNpcPlacer"));
+    void neitherStructureServiceIsReadFromOutsideTheCompositionRoot() {
+        String module = sourceOf("", "BeeSwarmSimulatorModule.java");
+        assertTrue(module.contains("private StructureService structureService;"),
+                "the NPC placer is constructed over it in registerBeans(), so it is a field of the "
+                        + "composition root:\n" + module);
+        assertTrue(module.contains("private StructureNpcPlacer structureNpcPlacer;"),
+                "and the placer is a field because postInit() calls placeAll() on it:\n" + module);
+
+        assertEquals(0, dev.matswuuu.simulator.beeswarm.item.BssItemWiringTest
+                        .initializerReadsOf("structureService"),
+                "the player initializer reads the structureService field. Its only other reader is "
+                        + "StructureNpcPlacer's NPC callback, reached from inside Wada - inside the "
+                        + "composition root. The bundle exists for the initializer and it needs no "
+                        + "structure service");
+        assertEquals(0, dev.matswuuu.simulator.beeswarm.item.BssItemWiringTest
+                        .initializerReadsOf("structureNpcPlacer"),
+                "and the placer's only reader is postInit()'s placeAll() call, also inside the "
+                        + "composition root");
     }
 
     @Test

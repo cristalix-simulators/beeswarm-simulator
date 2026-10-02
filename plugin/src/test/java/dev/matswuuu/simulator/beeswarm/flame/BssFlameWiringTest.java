@@ -4,6 +4,7 @@ import dev.matswuuu.simulator.beeswarm.BssChannel;
 import dev.matswuuu.simulator.beeswarm.bee.BssBeeType;
 import dev.matswuuu.simulator.beeswarm.bubble.BubbleService;
 import dev.matswuuu.simulator.beeswarm.config.ConfigResourcesTest;
+import dev.matswuuu.simulator.beeswarm.item.BssItemWiringTest;
 import dev.matswuuu.simulator.beeswarm.item.BssTestConfigs;
 import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
@@ -42,7 +43,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * {@code BssSprinklerWiringTest} and {@code BssStructureWiringTest}. Nine claims:
  *
  * <ol>
- *   <li>both services are built once, and neither is a {@code GameServices} component;</li>
+ *   <li>both services are built once, and neither is handed out by the composition root;</li>
  *   <li>both sweeps ARE scheduled, through {@code SafeScheduler}, at the monolith's periods;</li>
  *   <li>the gather handler really does call its listener, on the monolith's condition;</li>
  *   <li><b>no channel was added</b> — {@code BssChannel} is frozen and already carried both;</li>
@@ -72,21 +73,26 @@ class BssFlameWiringTest {
     }
 
     @Test
-    void neitherServiceIsAGameServicesComponentBecauseTheirReadersAreTheTwoSweeps() {
-        // The statement is extracted rather than the file pattern-matched, because `new
-        // GameServices(beeController, new BssEquipment(gameObjectService), badgeService)` contains a
-        // `)` before its last argument, so a `[^)]*` pattern can only ever see the first argument.
-        String statement = gameServicesStatement();
-
-        assertFalse(statement.contains("FlameService"),
-                "BeeSwarmSimulatorModule hands a FlameService to GameServices. Its readers are the "
+    void neitherServiceIsAFieldOfTheCompositionRootBecauseTheirReadersAreTheTwoSweeps() {
+        // A LIST OF FIELD DECLARATIONS, not a substring of a `new` statement. That is the whole
+        // mechanism change and it is stronger in both directions: it sees every argument of the old
+        // three-component record (the statement it replaced had to be extracted to a semicolon
+        // because a `[^)]*` pattern could only ever see the first argument), and it sees a field
+        // under any name or type rather than only the one this file happens to spell.
+        //
+        // Both services ARE fields of the module - postInit() schedules their sweeps off them - so
+        // neither "no field of this name" nor "no field among the three the bundle hands out" is the
+        // claim, and the second would be vacuous anyway because `handedOutServices()` is filtered to
+        // three types and could never contain these two under any edit. The claim that is neither is
+        // the one this file can make: the player initializer, which is the only class holding a
+        // reference to the module, reads neither field.
+        assertEquals(0, BssItemWiringTest.initializerReadsOf("flameService"),
+                "the player initializer reads the flameService field. Its readers are the "
                         + "sweep scheduled in postInit() and the gather listener composed below, "
-                        + "neither of which goes through the player initializer - so a component here "
-                        + "is the lie GameServices exists to prevent. If this fails because "
-                        + "GameServices' signature is now something ELSE, the assertion is what should "
-                        + "be reconsidered and its javadoc rewritten - not deleted.\n" + moduleSource());
-        assertFalse(statement.contains("BubbleService"),
-                "and the same for the bubble.\n" + moduleSource());
+                        + "neither of which goes through the player initializer - so a reader there "
+                        + "would be the lie the bundle exists to prevent:\n" + moduleSource());
+        assertEquals(0, BssItemWiringTest.initializerReadsOf("bubbleService"),
+                "and the same for the bubble:\n" + moduleSource());
     }
 
     @Test
@@ -531,16 +537,6 @@ class BssFlameWiringTest {
 
     private static String moduleSource() {
         return read("src/main/java/dev/matswuuu/simulator/beeswarm", "BeeSwarmSimulatorModule.java");
-    }
-
-    /** The text of the one {@code new GameServices(...)} statement, up to its semicolon. */
-    private String gameServicesStatement() {
-        String module = moduleSource();
-        int from = module.indexOf("new GameServices(");
-        assertTrue(from >= 0, "BeeSwarmSimulatorModule still builds a GameServices:\n" + module);
-        int to = module.indexOf(';', from);
-        assertTrue(to > from, "and the statement still ends in a semicolon:\n" + module);
-        return module.substring(from, to);
     }
 
     private static String read(String relativeDirectory, String fileName) {

@@ -883,7 +883,7 @@ class BssShopTest {
      * {@code CollectionProgressBridge.HONEY_EARNED_RESOURCE} is the counter a {@code MAKE_HONEY}
      * quest reads. Two constants, in two packages, deliberately not one in a third: a {@code player}
      * class depending on {@code quest} to name a currency would be the wrong direction, and
-     * {@code GameServices} exists to keep such a bundle out of a 27-argument constructor rather than
+     * the composition root exists to keep such a bundle out of a 27-argument constructor rather than
      * to become one. So the equality is asserted instead of shared.
      */
     @Test
@@ -918,7 +918,7 @@ class BssShopTest {
                         CollectionProgressBridge.HONEY_EARNED_RESOURCE), declared,
                 "configs/resource.yml declares the two resources the shop spends and the quest "
                         + "counts. A third would be a currency nothing reads, which is the same lie "
-                        + "GameServices' own rule is about");
+                        + "the composition root's own rule is about");
         assertTrue(config.getInitialResources().containsKey(BeeSwarmPlayer.HONEY_RESOURCE),
                 "and initialResources seeds the balance: " + config.getInitialResources());
         assertTrue(config.getInitialResources()

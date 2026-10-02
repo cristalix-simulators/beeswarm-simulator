@@ -3,6 +3,8 @@ package dev.matswuuu.simulator.beeswarm.hive;
 import dev.matswuuu.simulator.beeswarm.item.BssItemWiringTest;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -129,35 +131,46 @@ class HiveManagerWiringTest {
     }
 
     /**
-     * The trigger is <b>not</b> a {@code GameServices} component.
+     * The trigger is <b>not</b> one of the services the composition root hands out.
      *
-     * <p>Asserted from source because the component list is a record's canonical constructor, which
-     * is readable at runtime — but the <em>claim</em> is a negative, and a negative is only
-     * meaningful if it is checked where the positive would have gone.
+     * <p>Asserted from source because the <em>claim</em> is a negative, and a negative is only
+     * meaningful if it is checked where the positive would have gone. The positive for this rule is
+     * {@code BssItemWiringTest.theModuleIsTheBundleAndHoldsExactlyTheThreeServicesTheRecordHeld},
+     * which enumerates the inventory this test checks {@link HiveManager} is absent from.
      *
-     * <p>{@code GameServices} exists so that a service with no reader is visible, and
+     * <p>The composition root exists so that a service with no reader is visible, and
      * {@link HiveManager}'s only reader is the platform's {@code ZoneIntersectionService}, which
-     * holds registered listeners in a private set of its own. Adding a field would be the third
-     * component nothing in this repository reads, after {@code BssEquipment} (documented) and
-     * {@code BssEggHatchService} (recorded in the composition root). The same rule is why
+     * holds registered listeners in a private set of its own. A field there would be a service
+     * nothing outside the root reads — the third such, after {@code BssEquipment} (documented) and
+     * {@code BssEggHatchService} (recorded in the composition root as a local). The same rule is why
      * {@code PollenConversionService} is reachable only through
-     * {@code beeController.getHandler} and is not a component either.
+     * {@code beeController.getHandler} and is a local rather than a field either.
+     *
+     * <p>Two checks, and the second is the one that would catch a real mistake: a substring test on
+     * the {@code registerBeans()} body passes when the constructor is spelled
+     * {@code new HiveManager(}, while an inventory check fails for the field whatever it is called.
      */
     @Test
-    void theTriggerIsNotAGameServicesComponent() {
-        String registerBeans = BssItemWiringTest.registerBeansBody();
+    void theTriggerIsNotAFieldOfTheCompositionRoot() {
+        // Asserted against the module's declared FIELD TYPES rather than against the three services
+        // it hands out: that list is filtered to three types and could never contain HiveManager
+        // under any edit, so asserting its absence there would pass whatever the composition root
+        // did. This is the one mechanism that can see a field of a type nothing here has seen.
+        List<String> types = BssItemWiringTest.declaredFieldTypes();
+        assertFalse(types.contains("HiveManager"),
+                "HiveManager must not be a field of the composition root. Its only reader is the "
+                        + "platform's ZoneIntersectionService, which holds registered listeners in a "
+                        + "set of its own, so a field would be a service with no reader - the lie the "
+                        + "composition root exists to prevent. The module's declared field types are: "
+                        + types);
+        assertFalse(registerBeansBody().contains("hiveManager"),
+                "and nothing assigns it either - it is handed straight to ZoneIntersectionService, "
+                        + "which is the shape the token, ability and passive registries all take:\n"
+                        + registerBeansBody());
+    }
 
-        assertFalse(registerBeans.contains("new GameServices(beeController, new BssEquipment(")
-                        && registerBeans.substring(
-                        registerBeans.indexOf("new GameServices(")).contains("hiveManager"),
-                "HiveManager must not be a GameServices component. Its only reader is the platform's "
-                        + "ZoneIntersectionService, which holds registered listeners in a set of its "
-                        + "own, so a field would be a component with no reader - the lie GameServices "
-                        + "exists to prevent:\n" + registerBeans);
-        assertFalse(registerBeans.contains("GameServices(ServerBeeEntityController beeController,\n")
-                        || registerBeans.contains(", HiveManager"),
-                "and the record's component list must not grow one. The existing members are the bee "
-                        + "controller, the equipment and the badges:\n" + registerBeans);
+    private static String registerBeansBody() {
+        return BssItemWiringTest.registerBeansBody();
     }
 
 }

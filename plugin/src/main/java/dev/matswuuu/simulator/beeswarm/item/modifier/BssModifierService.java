@@ -17,14 +17,14 @@ import java.util.UUID;
  * {@code dev.matswuuu.beeswarm.item.modifier.ItemModifierService}, minus the parts that were a
  * client menu.
  *
- * <p><b>Not a {@code GameServices} component.</b> Its readers in the monolith were five payload
+ * <p><b>Not one of the composition root's handed-out services.</b> Its readers in the monolith were five payload
  * listeners on {@code bss:set-item-modifier}, {@code bss:upgrade-item-modifier},
  * {@code bss:open-item-modification-menu}, {@code bss:change-modifiers} and
  * {@code PlayerFlexibleNpcInteractBlacksmithEventListener}, and this project builds no UI — the
  * {@code mod} module is a twelve-line entrypoint and sends nothing. So it is a statement with no
  * assignment in {@code BeeSwarmSimulatorModule.registerBeans()}, which is the same shape
- * {@code AbilityService} and {@code BssTreatFeedService} take and for the same reason: a
- * {@code GameServices} component nothing reads is the lie {@code GameServices} exists to prevent.
+ * {@code AbilityService} and {@code BssTreatFeedService} take and for the same reason: a service
+ * nothing reads is the lie the composition root exists to prevent.
  * The crate that <em>can</em> reach it from a payload does so through
  * {@link dev.matswuuu.simulator.beeswarm.item.lootbox.ModifierLootboxHandler}, which is a
  * {@link dev.matswuuu.simulator.game.UseItemHandler} on the platform's own channel and therefore

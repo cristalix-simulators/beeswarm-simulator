@@ -122,15 +122,140 @@ import java.util.function.Consumer;
  * <p>{@link SimulatorModule} does the platform-generic half of the wiring in
  * {@link #preInit()}, {@link #registerBeans()}, {@link #postInit()} and the three
  * {@code register*} hooks; this subclass supplies only what is beeswarm's.
+ *
+ * <h2>This class is the bundle. A service is only reachable if something reads it.</h2>
+ *
+ * <p>This used to be a separate three-component record, {@code GameServices}, whose class comment
+ * stated the rule that twenty-odd files in this repository argue from: <b>a component nothing reads
+ * is a lie the compiler cannot catch.</b> The record is gone and this class holds the three services
+ * instead, so the rule has to live here — and it does, because nothing else in the tree is in a
+ * position to enforce it.
+ *
+ * <p>It is enforced in four assertions, all in {@code BssItemWiringTest}, and three of them are
+ * mechanical rather than textual:
+ * <ul>
+ *   <li>{@code theModuleIsTheBundleAndHoldsExactlyTheThreeServicesTheRecordHeld} — the block at the
+ *       top of this class is the complete inventory of what the game hands out, and a fourth service
+ *       has to be named in the test that says so;</li>
+ *   <li>{@code exactlyOneServiceThePlayerInitializerReadsIsTheBadgeService} — the initializer is the
+ *       only class in {@code src/main} holding a reference to this module, so "which services can
+ *       the player reach" has an exact answer rather than a hopeful one;</li>
+ *   <li>{@code theOnlyServiceTheModuleHoldsWithNoReaderIsTheEquipment} — every field this class
+ *       declares is swept for a read, and one unread field is the named exception below;</li>
+ *   <li>{@code thereIsNoGameServicesRecordLeftAndNoCodeNamesIt} — the carrier is gone, and a comment
+ *       explaining that it is gone is not a reference to it.</li>
+ * </ul>
+ *
+ * <p>None of that is available by reflection: {@code Class.forName} on this class throws
+ * {@code NoClassDefFoundError: ru/cristalix/core/commander/Command} on the test classpath, because
+ * the platform's module hierarchy reaches a {@code ru.cristalix.core} type that only
+ * {@code ru.cristalix.core:bukkit-api} supplies and {@code AGENTS.md} forbids here. Every one of
+ * those assertions reads this file's text instead, which is why so many of its statements are written
+ * to be greppable.
+ *
+ * <p><b>A service the game builds but nothing reads is not a field</b>, and the shape it takes
+ * instead is a bare {@code new} — {@link AbilityService}, {@link TokenService},
+ * {@link BssTreatFeedService}, {@link BssJellyTransformService}, {@link PassiveAbilityService},
+ * {@link BssFieldEffectService} and the two bee handlers that register themselves in the controller
+ * chain — or a local consumed a few statements later, which is {@link BssEggHatchService}'s and
+ * {@link BssModifierService}'s shape. A statement with no assignment is checkable; a field is
+ * something a reader has to go looking for.
+ *
+ * <p>And a service whose reader is a platform registry is not a field either, for the same reason in
+ * a different direction. {@link HiveManager} is held by {@code ZoneIntersectionService} and the
+ * booster rule by {@code StructureService}, both of which keep their own maps: each is passed to the
+ * thing that dispatches it, so a field here would be a second reference to something already
+ * reachable and nothing else. The four donate processors are the same shape, held by
+ * {@code DonateService}, and so are the two use handlers held by {@code MessageService}.
+ *
+ * <p><b>What is still not reachable is {@link #equipmentService}, and it is one named exception
+ * rather than an open-ended list.</b> {@link BssEquipment}'s one production caller in the monolith was
+ * {@code ChangeEquipmentPayloadListener} on {@code bss:change-equipment}, a client-payload slice this
+ * wave does not reach, and inventing a second caller — a starter kit, a shop grant, a command — would
+ * be inventing gameplay. <b>Delete it from that sentence when a caller appears.</b> A service that has
+ * been reachable for two waves and still is not is a different failure from one that never was.
+ *
+ * <p>The {@link PollenConversionService} built beside the bee controller is deliberately <em>not</em> a
+ * field for the third reason above: it is reachable through {@code beeController.getHandler}, so a
+ * field here would be a second reference to something the chain already owns.
  */
 public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModule> {
 
+    // ------------------------------------------------------------------------------------------
+    // What this module hands OUT. Every other field in this class is built here and read here; these
+    // three are the ones something else needs, so they are the ones with a reader outside this file.
+    //
+    // This block used to be one field, `private GameServices gameServices`, holding a record whose
+    // own class comment stated the rule the rest of this repository argues from: a service is only
+    // reachable if something reads it, because a field nothing reads is a lie the compiler cannot
+    // catch. The record is gone and the rule is the class comment above, but the rule did not
+    // change, so the three components it declared are three fields here instead. Keeping them in one
+    // block, in the record's old declaration order, is what makes "the bee controller, the
+    // equipment and the badge service, and nothing else" checkable with a person's eyes — which is
+    // the property BssItemWiringTest asserts mechanically.
+    //
+    // All three are assigned in registerBeans() and none is set in the constructor, because nothing
+    // may be built before registerBeans() — see the three overrides below for which hook runs when.
+    // ------------------------------------------------------------------------------------------
+
     /**
-     * Assigned in {@link #registerBeans()} and read by {@link #getPlayerInitializer()}. Not final
-     * and not set in the constructor because nothing may be built before {@code registerBeans()} —
-     * see the three overrides below for which hook runs when.
+     * The bee entity controller: the chain of bee handlers, and the one service whose lifetime is
+     * not this module's own — it owns a scheduled Bukkit task, which {@link #postInit()} starts.
+     *
+     * <p>Built first in {@link #registerBeans()}, because {@link ServerBeeHiveHandler} and
+     * {@link dev.matswuuu.simulator.beeswarm.bee.handler.ServerBeeGatherHandler} both register
+     * themselves in the chain as a side effect of their own constructors and
+     * {@link PollenConversionService} reads the chain back through
+     * {@code getHandler(BeeHiveHandler.class)}. See the method comment for why that order is
+     * load-bearing.
      */
-    private GameServices gameServices;
+    private ServerBeeEntityController beeController;
+
+    /**
+     * The equipment service, and the <b>only</b> thing in this class nothing reads. See the class
+     * comment's "what is still not reachable" paragraph — the exception is named there and it is
+     * not open-ended.
+     *
+     * <p>Named {@code equipmentService} rather than the record's {@code equipment} so it matches this
+     * file's {@code xService()} convention and — because the reachability sweep is a source sweep —
+     * so it cannot collide with {@code BeeSwarmPlayerDocument.equipment}, an unrelated field that is
+     * an {@code EnumMap} of equipped slot names. A collision there would have made the sweep report
+     * this service as read, which is the one answer that assertion cannot survive.
+     *
+     * @see BssEquipment
+     */
+    private BssEquipment equipmentService;
+
+    /**
+     * The badge catalogue, and the one service the player initializer reads.
+     *
+     * <p>It could have been built in the composition root and left there, the way
+     * {@link AbilityService} is — a statement with no assignment. It could not: the badge
+     * <em>bonuses</em> reach {@code getStatValue} through a per-player {@code StatProvider}, and the
+     * platform's only per-player hook is {@code SimulatorPlayerInitializer.initializeData}, which
+     * takes this module. So the service is reachable from exactly one place, exactly once, and this
+     * field plus {@link #badgeService()} is how.
+     *
+     * @see #badgeService()
+     * @see BssBadgeService
+     */
+    private BssBadgeService badgeService;
+
+    /**
+     * The badge catalogue, for the one caller outside this file.
+     *
+     * <p>{@link BeeSwarmPlayerInitializer} lives in the {@code player} package and calls this on
+     * every login, which is what makes {@link #badgeService} a service rather than a field nothing
+     * reads. {@code BssBadgeService.register} is called on every login, so a promotion on a player's
+     * second session reaches their stat value.
+     *
+     * <p>Public because that caller is in another package, and a getter rather than a public field so
+     * the field's mutability stays inside this class — the same split {@link #effectService()} makes,
+     * one package down.
+     */
+    public BssBadgeService badgeService() {
+        return this.badgeService;
+    }
 
     /**
      * {@link #getPlayerService()}'s return value, kept under its concrete type.
@@ -140,7 +265,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * way to put an item in a player's inventory, {@code SimulatorPlayerInventory.addItem} being
      * package-private. So the game needs the type the base class erased, and the two ways to get it
      * are both bad: an unchecked cast at the call site, which is the {@code alien-simulator} shape
-     * {@link GameServices} exists to avoid, or a field of the base class's type that this one
+     * this bundle exists to avoid, or a field of the base class's type that this one
      * shadows, which leaves two fields of the same name meaning different things to two classes.
      *
      * <p>So the narrowing happens once, in the one method that constructs the service, and
@@ -162,8 +287,8 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * the registration it exists for belongs on the hook the platform already registers its own
      * booster use handler on.
      *
-     * <p>Not a {@link GameServices} component, and that is the {@code GameServices} rule rather than
-     * an oversight: nothing reaches this handler through the player initializer. Its reader is
+     * <p>Not one of this class's handed-out services, and that is the rule its class comment states
+     * rather than an oversight: nothing reaches this handler through the player initializer. Its reader is
      * {@code MessageService}, which holds every registered {@code PayloadListener} in a set it
      * dispatches from, so adding it to the bundle would be a component with no reader in this
      * repository — the same shape {@code AbilityService} declines and documents.
@@ -191,7 +316,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * The modifier-crate use handler, built in {@link #registerBeans()} and <b>registered</b> in
      * {@link #registerMessageListeners()} beside {@link #specialItemHandler}.
      *
-     * <p>Not a {@link GameServices} component, for {@code GameServices}' rule: its reader is the
+     * <p>Not one of this class's handed-out services, for this class's rule: its reader is the
      * platform's {@code MessageService}, which dispatches from a set of its own. And not a bare
      * {@code new}, for {@link #specialItemHandler}'s: it is read once — by the registration in a
      * later hook — and a local of {@code registerBeans()} is not visible there.
@@ -223,10 +348,10 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * later hook. {@code null} between the two, which is never observable — a repeating task cannot
      * fire before the plugin is enabled.
      *
-     * <p><b>Not a {@link GameServices} component</b>, and that is the {@code GameServices} rule
-     * rather than an oversight: {@code initializeData} does not need it. The expiry sweep needs no
-     * per-player hook at all — it walks the online players the scheduler hands it — and a component
-     * the initializer never reads is the lie {@code GameServices} exists to prevent.
+     * <p><b>Not one of this class's handed-out services</b>, and that is the rule its class comment
+     * states rather than an oversight: {@code initializeData} does not need it. The expiry sweep needs
+     * no per-player hook at all — it walks the online players the scheduler hands it — and a service
+     * the initializer never reads is the lie this class exists to prevent.
      *
      * @see dev.matswuuu.simulator.beeswarm.effect.BssEffectService
      */
@@ -248,7 +373,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      *
      * <p>A field for {@link #effectService}'s reason and with the same reader shape: the sweep is a
      * Bukkit repeating task that walks the online players the scheduler hands it, so it needs no
-     * per-player hook and is not a {@link GameServices} component.
+     * per-player hook and is not one of this class's handed-out services.
      *
      * <p>{@code null} between the two hooks, which is never observable — a repeating task cannot
      * fire before the plugin is enabled.
@@ -272,7 +397,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      *
      * <p>A field for {@link #sprinklerService}'s reason and with the same reader shape: the sweep is
      * a Bukkit repeating task over this service's own registry, so it needs no per-player hook and
-     * is not a {@link GameServices} component. The <em>spawn</em> path reaches it the other way,
+     * is not one of this class's handed-out services. The <em>spawn</em> path reaches it the other way,
      * through the composed `Consumer<GatheredBee>` rather than through the initializer.
      *
      * <p>{@code null} between the two hooks, which is never observable.
@@ -303,8 +428,8 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * {@link #postInit()}, beside the phenomenon sweep.
      *
      * <p>A field for {@link #bubbleService()}'s reason and with the same reader shape: the sweep is a
-     * Bukkit repeating task over the online players, so it needs no per-player hook and is not a
-     * {@link GameServices} component. It is the <b>TENTH</b> and last task this file schedules.
+     * Bukkit repeating task over the online players, so it needs no per-player hook and is not one of
+     * this class's handed-out services. It is the <b>TENTH</b> and last task this file schedules.
      *
      * <p>{@code null} between the two hooks, which is never observable — a repeating task cannot fire
      * before the plugin is enabled.
@@ -327,8 +452,8 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * {@link #postInit()}, beside the bubble sweep.
      *
      * <p>A field for {@link #bubbleService}'s reason and with the same reader shape: the sweep is a
-     * Bukkit repeating task over this service's own registry, so it needs no per-player hook and is
-     * not a {@link GameServices} component. It is the <b>ninth</b> and last task this file schedules.
+     * Bukkit repeating task over this service's own registry, so it needs no per-player hook and is not
+     * one of this class's handed-out services. It is the <b>ninth</b> and last task this file schedules.
      *
      * <p>{@code null} between the two hooks, which is never observable — a repeating task cannot
      * fire before the plugin is enabled.
@@ -348,7 +473,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      *
      * <p>A field for {@link #sprinklerService}'s reason and with a different reader: the placer in
      * {@code postInit()} is the only thing that reaches it, and it is a boot path rather than a
-     * repeating task. Not a {@link GameServices} component — the NPC's right-click callback is the
+     * repeating task. Not one of this class's handed-out services — the NPC's right-click callback is the
      * reader, it is reached from inside Wada, and there is exactly one of them per structure.
      *
      * @see dev.matswuuu.simulator.beeswarm.structure.StructureService
@@ -500,15 +625,19 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                         CoreApi.get().getService(IPlayerStatisticService.class)),
                 this.executor);
 
-        ServerBeeEntityController beeController = new ServerBeeEntityController();
+        // Assigned to a FIELD rather than left a local, because it is the one service in this file
+        // whose lifetime is not this class's: postInit() starts its scheduled task. It is also the
+        // first of the three fields in the block at the top of this file, and the same three that
+        // made up the GameServices record this replaced.
+        this.beeController = new ServerBeeEntityController();
         PollenConversionService conversionService =
-                new PollenConversionService(beeController, collectionProgress);
+                new PollenConversionService(this.beeController, collectionProgress);
 
         // The two per-bee-type amounts, one class answering both seams, and the SUPPLIER rather than
         // a bound bean: a /sim reload rebinds `simulator.beeswarm.bee` into a fresh instance, so a
         // captured bean would freeze every production amount at boot.
         new ServerBeeHiveHandler(
-                beeController,
+                this.beeController,
                 new WorldHiveSlots(worldService),
                 conversionService,
                 new BeeTypeAmounts(configModule.getBeeTypeConfig()),
@@ -536,11 +665,11 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // resolved from a Bukkit entity. Main thread only, and it is - ZoneIntersectionService's
         // updateStates is a Bukkit repeating task.
         //
-        // NOT a GameServices component: its only reader is the platform's ZoneIntersectionService,
-        // which holds registered listeners in a set of its own, exactly as PollenConversionService
-        // above is reachable only through beeController.getHandler.
+        // NOT one of this class's handed-out services: its only reader is the platform's
+        // ZoneIntersectionService, which holds registered listeners in a set of its own, exactly as
+        // PollenConversionService above is reachable only through beeController.getHandler.
         zoneIntersectionService.addListener(new HiveManager(
-                beeController,
+                this.beeController,
                 // The zone resolves from an Optional, not requireLocation("hiveconvert"). The
                 // platform's requireLocation throws IllegalStateException on a missing point, and
                 // this line runs inside registerBeans() - so a map that does not declare the point
@@ -556,8 +685,9 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // ability.yml is a failure here - at boot, in the composition root - rather than an
         // ability no bee can ever reach, discovered later.
         //
-        // It is NOT a GameServices component, and that is the rule GameServices states: a
-        // component nothing reads is a lie the compiler cannot catch. Nothing reads it today, and
+        // It is NOT one of this class's handed-out services, and that is the rule its class comment
+        // states: a service nothing reads is a lie the compiler cannot catch. Nothing reads it today,
+        // and
         // TokenService below is NOT what unblocks it: four of the seven steps of
         // ServerBeeAbilityHandler.getToken still have no input on this platform - the AbilityType
         // derivation needs User.getTargetMobs() and "which field is the player standing in", the
@@ -588,8 +718,8 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         PollenManager pollenManager = new PollenManager(fieldService, new Random(), collectionProgress);
 
         // The ten structures and the one press rule that is ported, and the NPC placer that makes
-        // them reachable. See the four statements below for what each is and why none of them is a
-        // GameServices component.
+        // them reachable. See the four statements below for what each is and why none of them is one
+        // of this class's handed-out services.
         this.structureService = new StructureService(
                 configModule.getStructureConfig().get().getStructuresById(),
                 System::currentTimeMillis);
@@ -605,8 +735,8 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // AGENTS.md forbids. The five kinds with no rule are refused by name rather than silently
         // doing nothing; StructureService.missingRule(type) says what each one is waiting on.
         //
-        // NOT a GameServices component: StructureService holds the rule in its own map, which is
-        // exactly the shape the battle-pass and perk registrations below are described as.
+        // NOT one of this class's handed-out services: StructureService holds the rule in its own map,
+        // which is exactly the shape the battle-pass and perk registrations below are described as.
         this.structureService.register(StructureType.BOOSTER, new BoosterStructureService(
                 fieldService,
                 // fieldEffectService is built above from effectService, which is assigned there from
@@ -698,11 +828,12 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         gameObjectService.registerConfig(configModule.getSprinklerConfig());
         gameObjectService.registerFactory(new SprinklerItemFactory(statService));
 
-        // The sprinkler service and its sweep, and NOT a GameServices component for the reason
-        // GameServices states: the only reader is the Bukkit task registered at the bottom of
-        // postInit() below, and a field nothing reads is the lie the record exists to prevent. It
-        // is a LOCAL rather than a bare `new` because postInit needs it - and the shape is the same
-        // one the effect slice uses, a `protected` field assigned here and read there.
+        // The sprinkler service and its sweep, and NOT one of this class's handed-out services for
+        // the reason its class comment states: the only reader is the Bukkit task registered at the
+        // bottom of postInit() below, and a field nothing outside this class reads is the lie the
+        // bundle exists to prevent. It is a LOCAL rather than a bare `new` because postInit needs it -
+        // and the shape is the same one the effect slice uses, a `protected` field assigned here and
+        // read there.
         //
         // `fieldService` is the local declared a dozen statements above this one, so the sweep
         // waters the very same FieldService the bees gather from. `this::onlineBeeswarmPlayers` is
@@ -761,12 +892,13 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         gameObjectService.registerConfig(configModule.getTreatConfig());
         gameObjectService.registerFactory(new TreatItemFactory());
 
-        // The hatch service, and NOT a GameServices component: nothing reaches it through the player
+        // The hatch service, and NOT one of this class's handed-out services: nothing reaches it
+        // through the player
         // initializer. Its reader in the monolith was `UserUseSlotItemEvent`, a client payload on
         // `bss:slot_item_use`, and this project builds no UI - the mod module is a twelve-line stub
         // and sends nothing either way. So it is a statement with no assignment, which is the same
         // shape `AbilityService` above takes and the same reason: a component nothing reads is the lie
-        // GameServices exists to prevent. It is built HERE rather than in
+        // this bundle exists to prevent. It is built HERE rather than in
         // `registerMessageListeners()` because it needs `gameObjectService`, which is a `protected`
         // SimulatorModule field assigned in preInit() - the hook that owns the payload listener does
         // not run until after registerBeans().
@@ -780,7 +912,8 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // jelly transform service below takes it, because the monolith's JellyManager called
         // EggManager.transform and the placement rule - replace in place, carry the bond, hand back a
         // certain egg for an overwritten EVENT or SECRET - must exist once and not twice. A local
-        // rather than a GameServices component, because nothing reads it through the initializer.
+        // rather than one of this class's handed-out services, because nothing outside this class
+        // reads it.
         BssEggHatchService hatchService = new BssEggHatchService(
                 configModule.getBeeTypeConfig(),
                 gameObjectService,
@@ -798,7 +931,8 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // what BeeUtil.getSpeed turns into a step size, so the arrival rate and the whole
         // `rate x t x step` economy have been constant. This is the writer.
         //
-        // NOT a GameServices component, for the same reason the hatch service is not: nothing reaches
+        // NOT one of this class's handed-out services, for the same reason the hatch service is not:
+        // nothing reaches
         // it through the player initializer. Its reader in the monolith was `UserUseSlotItemEvent` on
         // `bss:slot_item_use`, a client payload, and no payload listener is built here - adding one
         // needs a payload class and a `bss:slot_item_use` registration, which is Wave 3 and would be
@@ -810,7 +944,8 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // would not take effect until the next restart.
         new BssTreatFeedService(configModule.getBeeTypeConfig(), configModule.getBeeFeedConfig());
 
-        // The jelly transform, and NOT a GameServices component for the same reason. It takes the
+        // The jelly transform, and NOT one of this class's handed-out services for the same reason.
+        // It takes the
         // hatch service as a LOCAL declared three statements above, which is why the eggs'
         // registration block is above the jellies' and not beside them.
         new BssJellyTransformService(configModule.getBeeTypeConfig(), hatchService, new Random());
@@ -835,11 +970,12 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         gameObjectService.registerConfig(configModule.getModifierLootboxConfig());
         gameObjectService.registerFactory(new ModifierLootboxFactory());
 
-        // The modifier service, and NOT a GameServices component. Its readers in the monolith were
+        // The modifier service, and NOT one of this class's handed-out services. Its readers in the
+        // monolith were
         // five payload listeners on bss: channels this project has no client for, so the crate is the
         // one path that can reach it - and the crate reaches it from a UseItemHandler registered two
-        // methods below, not through the player initializer. A field here would be a component whose
-        // reader is a message service.
+        // methods below, not through the player initializer. A field here would be a service whose
+        // only reader is a message service.
         //
         // It is a LOCAL rather than a bare `new` because the crate handler below takes it, and the
         // same placement rule the jelly transform has: built here, where `gameObjectService` and
@@ -854,7 +990,8 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                         "getPlayerService() runs inside preInit(), before registerBeans()"),
                 configModule.getModifierConfig());
 
-        // The crate handler, and NOT a GameServices component: its reader is the platform's
+        // The crate handler, and NOT one of this class's handed-out services: its reader is the
+        // platform's
         // MessageService, like the special item handler's, and its REGISTRATION is what exists for -
         // see registerMessageListeners(). Built here because it needs the modifier service three
         // statements above, and `messageService` is a protected field assigned in preInit().
@@ -864,7 +1001,8 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 messageService,
                 modifierService);
 
-        // The use handler, and NOT a GameServices component: its reader is the platform's
+        // The use handler, and NOT one of this class's handed-out services: its reader is the
+        // platform's
         // MessageService, which holds every registered PayloadListener in a set it dispatches from,
         // and it is reached from registerMessageListeners() below rather than from the player
         // initializer. The platform owns this registration and does it for its own
@@ -894,8 +1032,8 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         //
         // `gameObjectService` is the same field the three item registrations above use, and
         // `perkService` is a `protected` SimulatorModule field assigned in preInit() - readable
-        // here for the reason this method is where the wiring lives. NOT a GameServices component:
-        // DonateService is the reader, and it holds the processor in its own set.
+        // here for the reason this method is where the wiring lives. NOT one of this class's handed-out
+        // services: DonateService is the reader, and it holds the processor in its own set.
         donateService.registerProcessor(new BssPerkDonateProcessor(gameObjectService, perkService));
 
         // The item and certain-egg donate processors, and the second and third of the four
@@ -927,8 +1065,8 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // parameter is the service's own type parameter, so a `SimulatorPlayerService<?>` would not
         // compile at the call site. The narrowing happens once, in getPlayerService().
         //
-        // NOT GameServices components: DonateService is the reader, and it holds registered
-        // processors in its own Set.
+        // NOT one of this class's handed-out services: DonateService is the reader, and it holds
+        // registered processors in its own Set.
         donateService.registerProcessor(new BssItemDonateProcessor(
                 gameObjectService,
                 Objects.requireNonNull(beeswarmPlayerService,
@@ -978,14 +1116,13 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 Objects.requireNonNull(beeswarmPlayerService,
                         "getPlayerService() runs inside preInit(), before registerBeans()")));
 
-        // The battle pass progression, and the ONLY registration the battle pass needs. Not a
-        // GameServices component: the platform owns every other half (BattlePassService,
+        // The battle pass progression, and the ONLY registration the battle pass needs. Not one of
+        // this class's handed-out services: the platform owns every other half (BattlePassService,
         // BattlePassMenu, BattlePassCommand, the four listeners, the 1200-tick reset, and the
         // `simulator.battlePass` prefix that configModule.getBattlePassConfig() hands back), and
         // this is reached from RequirementService, which SimulatorModule already hands the
-        // platform's own listeners. Adding a field to GameServices for it would be a component
-        // whose reader is a service rather than this project's initializer - the lie GameServices
-        // exists to avoid.
+        // platform's own listeners. A field here would be a service whose reader is another service
+        // rather than something outside this class - the lie this bundle exists to avoid.
         //
         // What is missing is the one thing the platform does not have: a code path from a
         // completed quest to a tier. `PlayerBattlePassStore.setXp` has no caller in the resolved
@@ -1037,8 +1174,9 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // assigned in preInit() - the flame's heat container is the only game caller of
         // BssEffectService.start outside the ability and booster waves.
         //
-        // Neither is a GameServices component: the readers are the two sweeps this file schedules in
-        // postInit() below, and a field nothing reads is the lie the record exists to prevent. They
+        // Neither is one of this class's handed-out services: the readers are the two sweeps this
+        // file schedules in postInit() below, and a field nothing outside this class reads is the lie
+        // the bundle exists to prevent. They
         // are `protected` FIELDS rather than locals because postInit() needs both, and that is the
         // same shape the effect and sprinkler slices use.
         //
@@ -1144,7 +1282,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         };
 
         new ServerBeeGatherHandler(
-                beeController,
+                this.beeController,
                 fieldService,
                 pollenManager,
                 new BeeTypeAmounts(configModule.getBeeTypeConfig()),
@@ -1154,10 +1292,10 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // The three WALKING passives, the player-side sibling of the two gathering ones above, and
         // the other consumer of `pollenManager` in this file besides the bees.
         //
-        // NOT a GameServices component, for GameServices' reason: its reader is the Bukkit task
-        // registered in postInit() below, and a field nothing reads is the lie the record exists to
-        // prevent. It is a `protected` FIELD rather than a local for the reason effectService and
-        // sprinklerService are: postInit() needs it.
+        // NOT one of this class's handed-out services, for this class's reason: its reader is the
+        // Bukkit task registered in postInit() below, and a field nothing outside this class reads
+        // is the lie the bundle exists to prevent. It is a FIELD rather than a local for the reason
+        // effectService and sprinklerService are: postInit() needs it.
         //
         // `this::onlineBeeswarmPlayers` is the FOURTH reader of the module's enumeration seam - the
         // same method reference BssEffectService and SprinklerService already take - rather than a
@@ -1181,32 +1319,39 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // since before this file's first line was written, and its only two callers in the monolith
         // were client listeners - the equip-shop payload listener and the mod-loaded listener -
         // neither of which exists without a client. See PassiveAbilityService for why that is the
-        // TokenService shape rather than the GameServices one, and what has to become reachable
+        // TokenService shape rather than the bundled one, and what has to become reachable
         // before it has a caller.
         new PassiveAbilityService(messageService, Bukkit::getPlayer);
 
-        // The badge catalogue, and the one GameServices component whose reader is this module's own
-        // initializer. It is built here rather than left as a statement like AbilityService above
-        // because the badge BONUSES reach getStatValue through a per-player StatProvider, and the
-        // platform's only per-player hook is SimulatorPlayerInitializer.initializeData - which is
-        // constructed with GameServices. So a reader exists and the record is how it is reached.
+        // The badge catalogue, and the ONE service in this file whose reader is another class:
+        // BeeSwarmPlayerInitializer.initializeData. It is assigned to a field here rather than left as
+        // a statement like AbilityService above because the badge BONUSES reach getStatValue through
+        // a per-player StatProvider, and the platform's only per-player hook is that initializer -
+        // which is constructed with THIS module. So a reader exists and the field is how it is
+        // reached. See the class comment for what makes this one a component and the other eight
+        // statements in this method not one.
         //
         // BssBadgeService's constructor is where configs/badge.yml's structural invariants are
         // checked: the two per-rank lists are indexed off by one against each other and a wrong
         // size binds, validates, and grants a NEIGHBOURING rank's bonus forever. A boot failure
         // naming the badge is the difference between a config defect and a balance bug.
-        BssBadgeService badgeService = new BssBadgeService(configModule.getBadgeConfig());
+        this.badgeService = new BssBadgeService(configModule.getBadgeConfig());
 
-        // The field-effect executor, FieldEffectManager, and a statement with no assignment for
-        // GameServices' reason: its three callers in the monolith were the dice and glitter use
-        // handlers, and neither item family is ported (`item/` is frozen for this wave and
+        // The field-effect executor, FieldEffectManager, and a statement with no assignment for this
+        // class's reason: its three callers in the monolith were the dice and glitter use handlers,
+        // and neither item family is ported (`item/` is frozen for this wave and
         // `item/usable/{boostItem,diceItem,glitter}.yml` have no prefix here). See
         // BssFieldEffectService's class comment for the whole argument, and for the two client
         // payloads it deliberately does not send.
         new BssFieldEffectService(this.effectService);
 
-        this.gameServices = new GameServices(beeController, new BssEquipment(gameObjectService),
-                badgeService);
+        // The equipment service, and the third and last field in the block at the top of this class.
+        // It has NO reader, which is the class comment's one named exception and not an oversight:
+        // its one production caller in the monolith was ChangeEquipmentPayloadListener on
+        // bss:change-equipment, a client payload this wave does not build, and inventing a second
+        // caller would be inventing gameplay. Assigned LAST so it is the last thing this method does,
+        // which is the same position it held inside the GameServices record it replaces.
+        this.equipmentService = new BssEquipment(gameObjectService);
     }
 
     @Override
@@ -1215,22 +1360,33 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
     }
 
     /**
-     * Runs from {@code postInit()}, after {@link #registerBeans()}, so {@link #gameServices} is set.
+     * Runs from {@code postInit()}, after {@link #registerBeans()}, so this class's own service
+     * fields are set.
      *
      * <p>The nineteen platform services are read by bare name: they are {@code protected} fields of
      * {@code SimulatorModule} and this class is its subclass. Passing them one by one is what the
-     * base constructor takes; the only game-specific argument is {@code gameServices}, kept first
-     * so later waves do not disturb the platform block.
+     * base constructor takes; the only game-specific argument is {@code this}, kept first so later
+     * waves do not disturb the platform block.
      *
-     * <p>The {@code requireNonNull} is the whole point of the ordering. {@code gameServices} is a
-     * handoff between two methods, so a future edit that moves the assignment out of
-     * {@code registerBeans()} — or overrides the hook and forgets to call {@code super} — would
-     * otherwise surface as an initializer carrying a null bundle, discovered by the first player
-     * who logs in rather than at boot.
-     */    @Override
+     * <p>That first argument <b>is</b> the bundle: the initializer used to take a {@code GameServices}
+     * record, and the record used to be this class's job, so the initializer now takes the module
+     * itself and reads the one service it needs off {@link #badgeService()}. Nothing else about the
+     * call changed — the arity is the same twenty-one, the game-specific argument is still first,
+     * and the platform block is untouched.
+     *
+     * <p><b>No {@code requireNonNull} here any more, and that is the one deliberate loss.</b> The
+     * bundle used to be a handoff between two methods and {@code Objects.requireNonNull} on it turned
+     * "someone moved the assignment out of {@code registerBeans()}" into a failure at boot. Passing
+     * {@code this} cannot be null — the hook is an instance method — so the initializer receives a
+     * module whose fields may be unset and calls {@code badgeService()} during a login instead. The
+     * ordering is not weakened: {@code postInit()} still refuses to schedule against a null
+     * {@link #effectService}, and {@link BssBadgeWiringTest} asserts the initializer reads the field
+     * rather than a copy it was handed at construction.
+     */
+    @Override
     protected SimulatorPlayerInitializer<?> getPlayerInitializer() {
         return new BeeSwarmPlayerInitializer(
-                Objects.requireNonNull(gameServices, "registerBeans() must run before postInit()"),
+                this,
                 worldService, playerService, resourcePackService,
                 statService, gameObjectService, auraService, petService, perkService,
                 eventService, settingsService, notificationService, visualObjectService,
@@ -1244,8 +1400,10 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * {@link #registerBeans()}. So this method may only touch what the base class has already
      * assigned: {@code donateService} and {@code configModule} are both set by then, while
      * {@code statService}, {@code gameObjectService} and {@code guideService} are not — which is
-     * why {@link #gameServices} cannot be an argument here, and why {@link BeeSwarmPlayerService}
-     * takes only the two the base constructor needs.
+     * why no field of this class can be read here, and why {@link BeeSwarmPlayerService} takes only
+     * the two the base constructor needs. It is also why {@link #getPlayerInitializer()} hands this
+     * module over whole instead of a service it built: nothing in this class exists yet at this point
+     * in the boot, so the only thing the initializer could be given is the object that will own them.
      *
      * <p>The result is also stored under its concrete type, because the base class erases it to
      * {@code SimulatorPlayerService<?>} and the shop handler needs {@code addItem}. See
@@ -1464,11 +1622,10 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // Scheduled here rather than in registerBeans, and the reason is ordering, not
         // availability: SimulatorModule.preInit() already schedules eight Bukkit tasks, so this is
         // NOT the first hook to run inside a live server and should not be described as one. What
-        // makes postInit the right place is that gameServices is assigned in registerBeans(), and
+        // makes postInit the right place is that the controller is assigned in registerBeans(), and
         // registerBeans is also where the controller's world hooks become resolvable. Starting any
         // earlier would find a null controller.
-        Objects.requireNonNull(gameServices, "registerBeans() must run before postInit()")
-                .beeController()
+        Objects.requireNonNull(beeController, "registerBeans() must run before postInit()")
                 .start(plugin);
 
         // The effect expiry sweep, and the fourth task this file schedules. It goes through
@@ -1597,7 +1754,8 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // guard to protect and nothing to reschedule if it dies.
         //
         // HERE and not in registerBeans() for the same ordering reason as the two sweeps above -
-        // gameServices and the controller's world hooks are assigned in registerBeans() - plus one
+        // this file's service fields and the controller's world hooks are assigned in
+        // registerBeans() - plus one
         // of its own: placeAll() reaches Wada's NPC manager, and Wada's module is registered before
         // this one in BeeSwarmSimulatorPlugin.init(), so it is available either way. What postInit()
         // buys is that a structure point which resolves to nothing has already been warned about by

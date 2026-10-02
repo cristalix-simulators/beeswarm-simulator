@@ -19,7 +19,7 @@ import dev.matswuuu.simulator.game.GameObjectFactory;
  *       {@code HasStats.getDisplayStats()} renders {@code Stat.getWithName()} and an unenriched stat
  *       prints the literal string {@code "null +800"}; a special item has no stats and therefore no
  *       such failure. Keeping the dependency would be a constructor argument nothing reads, which is
- *       the {@code GameServices} rule one class over.</li>
+ *       the composition root's rule one class over.</li>
  *   <li><b>The quantity is preserved, not overwritten.</b> The other three factories copy every
  *       field from the definition. Copying the quantity here would reset a player's stack of forty
  *       gumdrops to one on every login and on every {@code /sim reload}, and it is the one field of

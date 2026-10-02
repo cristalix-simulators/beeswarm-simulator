@@ -850,7 +850,7 @@ booster already resolves. `configModule.getBoosterItemConfig()` is `ConfigModule
 
 So `BeeSwarmSimulatorModule.registerBeans()` registers **no** booster, and
 `BssBoosterWiringTest.theCompositionRootRegistersNoBoosterBecauseThePlatformDoes` asserts that
-absence. `GameServices` gained no component. What the slice added is the catalogue and the evidence
+absence. The composition root gained no field for it. What the slice added is the catalogue and the evidence
 that it works.
 
 ### The values are the monolith's minus 1.0, and that is the whole re-keying
@@ -1931,8 +1931,8 @@ because the two cases are *not* symmetric. A registered ability handler would ha
 bee every 10–45 seconds and delivered nothing: a measurable cost to a player's swarm formation and
 pollen income. A registered attack handler would **decline** before touching a player, a position or
 a stat, because `handle` reads the empty target map and returns `null`. Registering it would be inert —
-which is still the wrong answer, because an inert component with no reader is the lie `GameServices`
-exists to prevent. And it is not free of work: a `ServerBeeAttackHandler` needs a `CooldownService`
+which is still the wrong answer, because an inert service with no reader is the lie the composition
+root exists to prevent. And it is not free of work: a `ServerBeeAttackHandler` needs a `CooldownService`
 (the monolith's came from `sprukkit`, which is not a dependency here), the per-colour `BEE_*_ATTACK`
 stats, a crit roll and an entity head rotation, none of which exists.
 

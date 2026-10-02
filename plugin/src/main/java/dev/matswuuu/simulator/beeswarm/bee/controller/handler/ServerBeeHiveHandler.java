@@ -28,18 +28,32 @@ import java.util.function.Function;
  * <p>{@link BeeHiveHandler}'s constructor calls {@code registerHandler(this)}, so this handler is in
  * the chain as a side effect of constructing it. Anything that later calls
  * {@code beeEntityController.getHandler(BeeHiveHandler.class)} — {@link PollenConversionService}
- * when a hive runs dry, and the not-yet-ported {@code HiveManager} when a player enters the
- * {@code hiveconvert} zone — reads that registry and gets {@code null} if this was never built.
+ * when a hive runs dry, and {@link dev.matswuuu.simulator.beeswarm.hive.HiveManager} when a player
+ * enters the {@code hiveconvert} zone — reads that registry and gets {@code null} if this was never
+ * built.
  * The conversion service therefore has to be constructed <em>before</em> this one, and whatever
  * registers the zone has to be constructed after it.
  *
- * <h2>DOC DRIFT (this file is frozen; fix when the freeze lifts)</h2>
+ * <h2>DOC DRIFT, corrected</h2>
  *
- * <p>Task 12 now constructs this, at {@code BeeSwarmSimulatorModule.registerBeans()}, with real
- * seams: {@code WorldHiveSlots} for {@link HiveSlotSource} and {@code UnportedBeeProduction} for
- * {@link BeeProductionSource}. The second throws rather than paying a placeholder, so the "harder to
- * notice and easier to ship wrong" risk this section warned about is still prevented — but the claim
- * that nothing constructs it is no longer true.
+ * <p>This paragraph used to sit here marked {@code DOC DRIFT (this file is frozen; fix when the
+ * freeze lifts)}, because two claims in this class comment had gone stale. Both are corrected now:
+ *
+ * <ul>
+ *   <li><b>"nothing constructs it"</b> stopped being true at Task 12. It was true of the shape as
+ *       first written and is now simply false: {@code BeeSwarmSimulatorModule.registerBeans()}
+ *       constructs this with real seams, {@code WorldHiveSlots} for {@link HiveSlotSource} and
+ *       {@link dev.matswuuu.simulator.beeswarm.bee.BeeTypeAmounts} for
+ *       {@link BeeProductionSource}. The seam that used to throw rather than pay a placeholder —
+ *       {@code UnportedBeeProduction}, before {@code configs/bee.yml} carried all thirty-seven of
+ *       the monolith's bee types — was itself replaced by the bee-type slice, so the "harder to
+ *       notice and easier to ship wrong" risk this section warned about is now covered by real
+ *       amounts rather than by a refusal.</li>
+ *   <li><b>{@code HiveManager}</b> was described here as "the not-yet-ported {@code HiveManager}".
+ *       The hive slice ported it, and it is built by the statement immediately after this one in the
+ *       same {@code registerBeans()} — handed to the platform's {@code ZoneIntersectionService},
+ *       which is the second half of the order this section is about.</li>
+ * </ul>
  */
 public class ServerBeeHiveHandler extends BeeHiveHandler {
 

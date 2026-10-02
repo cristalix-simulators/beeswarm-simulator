@@ -40,7 +40,7 @@ import java.util.function.Consumer;
  * {@code GATHERING_BUBBLE}, {@code fire} and {@code demon} carry {@code GATHERING_FLAME} — and they
  * are the <em>only</em> way either of these two subsystems ever fired a spawn. Without them there
  * is no gate to evaluate and no producer, and the whole of {@link FlameService} would be a service
- * with no caller, which is the {@code GameServices} lie in a smaller package. The four entries and
+ * with no caller, which is the composition root's lie in a smaller package. The four entries and
  * the correction are in {@code configs/bee.yml} and on
  * {@link dev.matswuuu.simulator.beeswarm.bee.BssBeeType#getPassives()}.
  *

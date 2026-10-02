@@ -24,14 +24,13 @@ import java.util.function.Function;
  * {@code BeeSwarmModLoadedPassiveAbilityEventListener}, which existed only to answer "the client just
  * loaded". <b>Both are client listeners and there is no client in this port</b> — the mod module is a
  * twelve-line entrypoint that sends nothing either way. So this service has no production caller, it
- * is a bare {@code new} in the composition root rather than a {@link
- * dev.matswuuu.simulator.beeswarm.GameServices} component, and its two methods are exercised
- * directly by a test.
+ * is a bare {@code new} in the composition root rather than one of the {@link dev.matswuuu.simulator.beeswarm.BeeSwarmSimulatorModule}'s
+ * handed-out services, and its two methods are exercised directly by a test.
  *
  * <p>That is the same shape {@link dev.matswuuu.simulator.beeswarm.token.TokenService#removeClientTokens}
  * has shipped since the token slice: a message the server owes a client, with the client half out of
- * scope. It is <b>not</b> the {@code GameServices} lie, because {@code GameServices} exists for
- * components the player initializer needs to reach, and nothing does. The wave that builds a
+ * scope. It is <b>not</b> the composition root's lie, because that class exists for services the
+ * player initializer needs to reach, and nothing does. The wave that builds a
  * modifier-attaching payload listener — the first thing that can fill six of seven modifier slots —
  * calls {@link #updatePassives} from it, which is what makes a modifier worth six of a player's seven
  * slots visible on their HUD at the moment they socket the sixth one in.

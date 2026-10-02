@@ -195,17 +195,21 @@ class BssTreatWiringTest {
     }
 
     @Test
-    void gameServicesGainsNoComponentForTheFeeder() {
-        // The GameServices rule: a component nothing reads is a lie the compiler cannot catch. The
-        // feeder's reader in the monolith was UserUseSlotItemEvent on bss:slot_item_use - a client
-        // payload - and no payload listener is built here, so there is no reader through the player
-        // initializer either.
-        assertEquals(List.of("beeController", "equipment", "badges"),
-                List.of(dev.matswuuu.simulator.beeswarm.GameServices.class.getRecordComponents())
-                        .stream()
-                        .map(java.lang.reflect.RecordComponent::getName).toList(),
-                "three components, unchanged. BssTreatFeedService is constructed as a statement with "
-                        + "no assignment in registerBeans(), exactly as AbilityService is");
+    void theCompositionRootHoldsNoFieldForTheFeeder() {
+        // The composition root's rule: a service nothing reads is a lie the compiler cannot catch.
+        // The feeder's reader in the monolith was UserUseSlotItemEvent on bss:slot_item_use - a
+        // client payload - and no payload listener is built here, so there is no reader through the
+        // player initializer either.
+        //
+        // Asserted against the module's declared FIELD TYPES rather than against the three services
+        // it hands out: that list is filtered to three types and could never contain
+        // BssTreatFeedService under any edit, so asserting its absence there would pass whatever the
+        // composition root did. The declared types cannot.
+        assertFalse(BssItemWiringTest.declaredFieldTypes().contains("BssTreatFeedService"),
+                "BeeSwarmSimulatorModule declares a field of type BssTreatFeedService. It should be "
+                        + "a statement with no assignment in registerBeans(), exactly as "
+                        + "AbilityService is - a field for it is the lie the composition root exists "
+                        + "to prevent");
     }
 
     // ------------------------------------------------------------------ the catalogue
