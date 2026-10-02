@@ -5,11 +5,13 @@ import dev.matswuuu.config.ConfigurationService;
 import dev.matswuuu.config.format.ConfigFormatRegistry;
 import dev.matswuuu.config.provider.ClasspathConfigProvider;
 import dev.matswuuu.simulator.beeswarm.badge.BssBadgeConfig;
+import dev.matswuuu.simulator.beeswarm.bubble.BubbleConfiguration;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeFeedConfig;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig;
 import dev.matswuuu.simulator.beeswarm.config.ConfigResourcesTest;
 import dev.matswuuu.simulator.beeswarm.donate.DonateCatalogue;
 import dev.matswuuu.simulator.beeswarm.entity.mob.enemy.EnemyMobConfiguration;
+import dev.matswuuu.simulator.beeswarm.flame.FlameConfiguration;
 import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssItemConfig;
@@ -550,6 +552,31 @@ public final class BssTestConfigs {
      */
     public static ConfigSupplier<DonateButtonConfig> donateButtonConfig() {
         return supplier(DonateButtonConfig.class, "simulator.visual.donateButton");
+    }
+
+    /**
+     * The flame, on {@code simulator.beeswarm.flame} — the recipe after the donate button, and the
+     * first one whose bean carries a {@code Stat}.
+     *
+     * <p>That is why this recipe is not merely a binding: {@code ConfigResourcesTest} already proves
+     * that {@code flame.yml} binds <em>and</em> that its two buffs match {@code simulator.stat}'s
+     * declared types, so what this hands over is a bean whose {@code flameHeat.buffs} are
+     * {@code FlatStat}s that {@code Stat.canMerge} will actually merge. The flame tests assert that
+     * a heat container's buffs reach a player's {@code getStatValue} — the assertion that a literal
+     * {@code PercentageStat} port would have failed silently.
+     */
+    public static ConfigSupplier<FlameConfiguration> flameConfig() {
+        return supplier(FlameConfiguration.class, "simulator.beeswarm.flame");
+    }
+
+    /**
+     * The bubble, on {@code simulator.beeswarm.bubble} — {@link #flameConfig()}'s sibling, and its
+     * mirror image on every number. Same recipe, same reason: one binding recipe per prefix, so a
+     * copy written inside {@code dev.matswuuu.simulator.beeswarm.bubble} would be a second thing to
+     * keep in step with this one.
+     */
+    public static ConfigSupplier<BubbleConfiguration> bubbleConfig() {
+        return supplier(BubbleConfiguration.class, "simulator.beeswarm.bubble");
     }
 
     private static <T> ConfigSupplier<T> supplier(Class<T> configClass, String prefix) {

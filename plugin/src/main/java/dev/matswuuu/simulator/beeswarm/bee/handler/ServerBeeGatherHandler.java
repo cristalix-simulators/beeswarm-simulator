@@ -1,6 +1,7 @@
 package dev.matswuuu.simulator.beeswarm.bee.handler;
 
 import dev.matswuuu.simulator.beeswarm.bee.BeeGatherAmountSource;
+import dev.matswuuu.simulator.beeswarm.bee.GatheredBee;
 import dev.matswuuu.simulator.beeswarm.bee.controller.BeeEntityController;
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
@@ -8,6 +9,7 @@ import dev.matswuuu.simulator.beeswarm.field.FlowerBlock;
 import dev.matswuuu.simulator.beeswarm.perk.BssPerk;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
+import dev.matswuuu.simulator.beeswarm.user.CollectedPollenData;
 import dev.matswuuu.simulator.beeswarm.user.PollenManager;
 import dev.matswuuu.simulator.beeswarm.user.PollenSource;
 import dev.matswuuu.simulator.beeswarm.util.V3;
@@ -20,6 +22,7 @@ import org.bukkit.entity.Player;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.function.Consumer;
 import java.util.function.Function;
 
 /**
@@ -90,12 +93,11 @@ import java.util.function.Function;
  * <h2>What is not here</h2>
  *
  * <ul>
- *   <li><b>{@code BeeGatherEvent}.</b> The monolith fired it whenever the collection returned a
- *       source, and no such class is ported. None is invented here: the omission is a recorded one
- *       from the Wave 0/1 final review, and inventing an event here would invent a contract for
- *       whoever later adds the real one. The trigger condition is preserved instead — a delivery
- *       with {@code PollenSource#BEE} that was accepted — so the fire is one line when the event
- *       arrives.</li>
+ *   <li><b>{@code BeeGatherEvent} as an event.</b> There is no application event bus on this
+ *       platform, and this repository's standing answer is to flatten an event into a direct call
+ *       with a typed payload rather than to reintroduce a smaller one in its place. The reserved
+ *       line fired on the monolith's exact condition; the flame and bubble slice of Wave 3 supplied
+ *       the listeners, so it is now that line — see {@link #onGathered}.</li>
  *   <li><b>{@code PlayerCollectPollenEvent} and the quest and leaderboard writes.</b> Neither the
  *       event nor any listener exists, and {@link PollenManager} already records the same omission
  *       for its own callers — see its class comment, "What is not here". Nothing is duplicated
@@ -141,16 +143,34 @@ public class ServerBeeGatherHandler extends BeeGatherHandler {
      */
     private final Function<UUID, BeeSwarmPlayer> playerLookup;
 
+    /**
+     * The monolith's {@code new BeeGatherEvent(user, bee, flowerBlock).callEvent()}, flattened.
+     *
+     * <p>A {@link Consumer} and not a listener registry, deliberately. Every other event this
+     * repository has flattened — {@code UserCollectTokenEvent}, {@code
+     * GamePlayerPlaceSprinklerEvent}, {@code UserPressStructureEvent} — became a direct call, and
+     * the composition root composes the two listeners into one lambda rather than handing the
+     * handler a {@code List}. A registry here would be the second invisible place behaviour could
+     * appear from, which is what {@link GatheredBee}'s class comment argues against.
+     *
+     * <p>{@link GatheredBee} carries the <em>index</em> and not the resolved bee: the monolith read
+     * {@code user.getBees().get(beeIndex)} inside the tick, and a roster can shrink between the tick
+     * that chose a bee and the tick that delivered it.
+     */
+    private final Consumer<GatheredBee> onGathered;
+
     public ServerBeeGatherHandler(BeeEntityController beeEntityController,
                                   FieldService fieldService,
                                   PollenManager pollenManager,
                                   BeeGatherAmountSource gatherAmount,
-                                  Function<UUID, BeeSwarmPlayer> playerLookup) {
+                                  Function<UUID, BeeSwarmPlayer> playerLookup,
+                                  Consumer<GatheredBee> onGathered) {
         super(beeEntityController);
         this.fieldService = Objects.requireNonNull(fieldService, "fieldService");
         this.pollenManager = Objects.requireNonNull(pollenManager, "pollenManager");
         this.gatherAmount = Objects.requireNonNull(gatherAmount, "gatherAmount");
         this.playerLookup = Objects.requireNonNull(playerLookup, "playerLookup");
+        this.onGathered = Objects.requireNonNull(onGathered, "onGathered");
     }
 
     /**
@@ -204,8 +224,17 @@ public class ServerBeeGatherHandler extends BeeGatherHandler {
         // PollenSource.BEE on purpose: PollenManager exempts the bee from the barren-block refusal,
         // so "this trip came back with nothing" is an outcome and not a reason to abandon the
         // animation. See PollenManager's class comment.
-        this.pollenManager.collectPollen(owner, flowerBlock, PollenSource.BEE,
-                tripValue(owner, beeIndex));
+        CollectedPollenData collected = this.pollenManager.collectPollen(owner, flowerBlock,
+                PollenSource.BEE, tripValue(owner, beeIndex));
+
+        // The trigger condition the monolith's fire used, preserved and now a real line. It read
+        // `if (pollenData.source() != null)`, and CollectedPollenData carries a null source for
+        // EVERY rejection — so a refused collection fires nothing. That is the monolith's rule
+        // and not an obvious one: a player at capacity, or on a field their bee count does not
+        // open, does not fill it with flames.
+        if (collected.source() != null) {
+            this.onGathered.accept(new GatheredBee(owner, beeIndex, flowerBlock));
+        }
     }
 
     /**

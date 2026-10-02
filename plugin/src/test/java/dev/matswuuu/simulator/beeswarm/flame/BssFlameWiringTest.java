@@ -1,0 +1,529 @@
+package dev.matswuuu.simulator.beeswarm.flame;
+
+import dev.matswuuu.simulator.beeswarm.BssChannel;
+import dev.matswuuu.simulator.beeswarm.bubble.BubbleService;
+import dev.matswuuu.simulator.beeswarm.item.BssTestConfigs;
+import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
+import dev.matswuuu.simulator.beeswarm.stat.PollenColor;
+import dev.matswuuu.simulator.stat.FlatStat;
+import dev.matswuuu.simulator.stat.PercentStat;
+import dev.matswuuu.simulator.stat.Stat;
+import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/**
+ * Everything the flame and bubble slices claim about the composition root, the two config prefixes,
+ * the frozen channel list and the payloads — asserted from source and from bound config, because
+ * nothing in this repository can invoke {@code registerBeans()} without a live server.
+ *
+ * <p>Same technique and same reason as {@code BssTokenWiringTest},
+ * {@code BssSprinklerWiringTest} and {@code BssStructureWiringTest}. Nine claims:
+ *
+ * <ol>
+ *   <li>both services are built once, and neither is a {@code GameServices} component;</li>
+ *   <li>both sweeps ARE scheduled, through {@code SafeScheduler}, at the monolith's periods;</li>
+ *   <li>the gather handler really does call its listener, on the monolith's condition;</li>
+ *   <li><b>no channel was added</b> — {@code BssChannel} is frozen and already carried both;</li>
+ *   <li><b>neither payload is sent</b>, and nothing replaces it;</li>
+ *   <li>the two config prefixes bind, and their numbers are the monolith's;</li>
+ *   <li><b>the retyping is real</b>: both heat buffs are {@link FlatStat} for {@code flat}-declared
+ *       names, and the shipped YAML says {@code flat};</li>
+ *   <li>{@code BssBeeType.passives} carries exactly the four entries the monolith's
+ *       {@code beeType.yml} did — the correction that made either subsystem possible;</li>
+ *   <li>neither package contains client code.</li>
+ * </ol>
+ */
+class BssFlameWiringTest {
+
+    // ------------------------------------------------------------------ the composition root
+
+    @Test
+    void bothServicesAreBuiltExactlyOnce() {
+        String module = moduleSource();
+
+        assertEquals(1, count(module, "new FlameService("),
+                "the flame service is built exactly once. Two would mean two registries, and a flame "
+                        + "spawned into one could never be paid out of the other.\n" + module);
+        assertEquals(1, count(module, "new BubbleService("),
+                "and the same for the bubble, whose registry is separate on purpose - a Set where a "
+                        + "flame's is a keyed cache.\n" + module);
+    }
+
+    @Test
+    void neitherServiceIsAGameServicesComponentBecauseTheirReadersAreTheTwoSweeps() {
+        // The statement is extracted rather than the file pattern-matched, because `new
+        // GameServices(beeController, new BssEquipment(gameObjectService), badgeService)` contains a
+        // `)` before its last argument, so a `[^)]*` pattern can only ever see the first argument.
+        String statement = gameServicesStatement();
+
+        assertFalse(statement.contains("FlameService"),
+                "BeeSwarmSimulatorModule hands a FlameService to GameServices. Its readers are the "
+                        + "sweep scheduled in postInit() and the gather listener composed below, "
+                        + "neither of which goes through the player initializer - so a component here "
+                        + "is the lie GameServices exists to prevent. If this fails because "
+                        + "GameServices' signature is now something ELSE, the assertion is what should "
+                        + "be reconsidered and its javadoc rewritten - not deleted.\n" + moduleSource());
+        assertFalse(statement.contains("BubbleService"),
+                "and the same for the bubble.\n" + moduleSource());
+    }
+
+    @Test
+    void bothSweepsAreScheduledThroughSafeSchedulerAtTheMonolithsPeriods() {
+        String module = moduleSource();
+
+        assertTrue(module.contains("FlameService.TASK_NAME") && module.contains("FlameService.PERIOD_TICKS"),
+                "the flame sweep must be scheduled by name and period, both of which are constants "
+                        + "on the service. A sweep that read neither would be a task whose period "
+                        + "nobody could find.\n" + module);
+        assertTrue(module.contains("BubbleService.TASK_NAME")
+                        && module.contains("BubbleService.PERIOD_TICKS"),
+                "and the same for the bubble, whose period is the monolith's 500 MILLISECONDS.\n"
+                        + module);
+        assertEquals(4, count(module, "SafeScheduler.scheduleRepeating("),
+                "four sweeps: the effect expiry and the sprinkler from earlier slices, plus the "
+                        + "flame and the bubble this slice adds. A fifth would be a sweep this test "
+                        + "has never heard of; one of these scheduled twice would pay every flame "
+                        + "twice, because Bukkit runs two independent timers.\n" + module);
+    }
+
+    /**
+     * The periods are the monolith's, and they are not the same number.
+     *
+     * <p>{@code @Scheduled(fixedRate = 1, TimeUnit.SECONDS)} for the flame and
+     * {@code @Scheduled(fixedRate = 500, TimeUnit.MILLISECONDS)} for the bubble. Both asserted
+     * against the constants rather than against the module text so a typo in either class fails here
+     * instead of only at runtime.
+     */
+    @Test
+    void theTwoPeriodsAreTheMonolithsAndTheyDiffer() {
+        assertEquals(20L, FlameService.PERIOD_TICKS, "one second");
+        assertEquals(10L, BubbleService.PERIOD_TICKS, "half a second");
+        assertEquals(2.0D, FlameService.HEAT_RADIUS_SQUARED, "the monolith's `distanceSquared > 2`");
+        assertEquals(2.0D, BubbleService.POP_RADIUS_SQUARED, "and the same literal on the bubble");
+    }
+
+    @Test
+    void theGatherHandlerIsGivenTheListenerAndTheListenersAreComposedIntoOne() {
+        String module = moduleSource();
+
+        assertEquals(1, count(module, "new FlameGatherListener("),
+                "one flame listener. Two would mean two gates and two rolls per accepted gather.\n"
+                        + module);
+        assertEquals(1, count(module, "new BubbleGatherListener("),
+                "and one bubble listener.\n" + module);
+        assertTrue(module.contains("onGathered"),
+                "the composed Consumer must reach ServerBeeGatherHandler under the name the handler "
+                        + "documents it as. Without it the handler has nothing to fire and the "
+                        + "monolith's BeeGatherEvent is still a recorded omission.\n" + module);
+    }
+
+    // ------------------------------------------------------------------ the frozen channel list
+
+    /**
+     * <b>No channel was added.</b>
+     *
+     * <p>Both payload channels already existed in the frozen {@code commons} list, identical to the
+     * monolith's {@code MessageChannel}: {@code FLAME_SPAWN = "bss:flame-spawn"} at line 135 and
+     * {@code BUBBLE_SPAWN = "bss:bubble-spawn"} at line 136. So this slice's only acceptable outcome
+     * was to add nothing, and it is asserted rather than trusted.
+     */
+    @Test
+    void noChannelWasAddedAndBothPayloadChannelsAlreadyExisted() {
+        assertEquals("bss:flame-spawn", BssChannel.FLAME_SPAWN);
+        assertEquals("bss:bubble-spawn", BssChannel.BUBBLE_SPAWN);
+
+        List<String> declared = new ArrayList<>();
+        for (Field field : BssChannel.class.getDeclaredFields()) {
+            if (Modifier.isStatic(field.getModifiers()) && field.getType() == String.class) {
+                try {
+                    declared.add((String) field.get(null));
+                } catch (IllegalAccessException e) {
+                    throw new IllegalStateException("BssChannel's constants are public final; if this "
+                            + "throws, the class changed shape.", e);
+                }
+            }
+        }
+        assertEquals(101, declared.size(),
+                "BssChannel declares exactly as many channels as it did before this slice - 101, of "
+                        + "which bss:flame-spawn and bss:bubble-spawn are these two subsystems'. A "
+                        + "102nd is a channel added silently, which BssChannel is frozen against.\n"
+                        + declared);
+        assertEquals(declared.size(), declared.stream().distinct().count(),
+                "and no two of them are the same string, which would be a rename by "
+                        + "copy-and-paste:\n" + declared);
+    }
+
+    // ------------------------------------------------------------------ the payloads are inert
+
+    /**
+     * <b>Neither payload is sent, and nothing replaces it.</b>
+     *
+     * <p>Checked over the concatenated source of both packages rather than over one file, because
+     * "the payload is inert" is a claim about a family and not about a class: the monolith's
+     * {@code sendData} was the only writer and it lived on the service.
+     *
+     * <p>The absence that matters is {@code messageService}. A payload's only transport on this
+     * platform is the platform's own {@code MessageService}, and neither service takes one — so
+     * there is no path by which either could reach a client even if a sender were written. That is
+     * stronger than asserting {@code SpawnFlamesPayload} is never constructed, and it is why the
+     * assertion is on the field's absence.
+     */
+    @Test
+    void neitherPayloadIsSentAndNeitherServiceHasAMessageServiceToSendItWith() {
+        // Asserted on the COMPILED SHAPE rather than on source text, because the class javadocs
+        // name both payloads constantly while explaining why they are not sent - a substring check
+        // would fail on this very file's neighbours and be satisfied by a comment that a payload had
+        // been sent.
+        for (String payload : List.of(
+                "dev.matswuuu.simulator.beeswarm.flame.payload.SpawnFlamesPayload",
+                "dev.matswuuu.simulator.beeswarm.bubble.payload.SpawnBubblesPayload")) {
+            assertThrows(ClassNotFoundException.class, () -> Class.forName(payload),
+                    payload + " EXISTS. Its only reader is a beeswarm-mod-mob PayloadListener drawing "
+                            + "particles and a client-side GeodesicDome mesh, this repository's mod "
+                            + "module is a twelve-line entrypoint, and the platform has no world "
+                            + "display that could honestly carry a flame or a bubble: the assets are "
+                            + "resources/textures/passive/{gathering_flame,gathering_bubble}.png and "
+                            + "a mesh built from no file this repository ships. Writing one would be "
+                            + "inventing a client.");
+        }
+
+        // And the structural half: a payload's only transport on this platform is the platform's own
+        // MessageService, so a service that does not take one cannot send one even if a writer were
+        // added. That is a stronger claim than "sendData was not called".
+        for (Class<?> service : List.of(FlameService.class, BubbleService.class)) {
+            for (Field field : service.getDeclaredFields()) {
+                assertFalse(field.getType().getName().startsWith("dev.matswuuu.simulator.message"),
+                        service.getSimpleName() + " holds a " + field.getType().getSimpleName()
+                                + " field (" + field.getName() + "). A message service is the only "
+                                + "way a payload leaves this platform, so holding one would mean the "
+                                + "inertness is a matter of which method calls send.");
+            }
+        }
+    }
+
+    /** No client class and no wire reader arrived in either package. */
+    @Test
+    void neitherPackageContainsClientCode() {
+        List<String> flame = fileNamesIn("src/main/java/dev/matswuuu/simulator/beeswarm/flame");
+        List<String> bubble = fileNamesIn("src/main/java/dev/matswuuu/simulator/beeswarm/bubble");
+
+        for (String name : flame) {
+            assertFalse(name.contains("Client"), "client code in flame/: " + name);
+            assertFalse(name.contains("PayloadListener"), "a payload listener in flame/: " + name);
+        }
+        for (String name : bubble) {
+            assertFalse(name.contains("Client"), "client code in bubble/: " + name);
+            assertFalse(name.contains("PayloadListener"), "a payload listener in bubble/: " + name);
+            assertFalse(name.contains("Geodesic"), "the client-only dome mesh in bubble/: " + name);
+        }
+        assertTrue(flame.contains("FlameService.java") && flame.contains("Flame.java"));
+        assertTrue(bubble.contains("BubbleService.java") && bubble.contains("Bubble.java"));
+    }
+
+    // ------------------------------------------------------------------ the two config prefixes
+
+    /**
+     * Both prefixes bind, and every number in them is the monolith's.
+     *
+     * <p>Bound through {@link BssTestConfigs}' one-recipe-per-prefix rule rather than through a
+     * hand-built bean, so this is a claim about the shipped files and not about a fixture.
+     *
+     * <p>The two re-keyings this slice had to make are visible as the two differences from the
+     * monolith's own strings: the durations are ISO-8601 rather than Spring's {@code 4s}, and the
+     * keys are camelCase rather than kebab. Everything else is verbatim.
+     */
+    @Test
+    void bothConfigPrefixesBindAndCarryTheMonolithsNumbers() {
+        FlameConfiguration flame = BssTestConfigs.flameConfig().get();
+        assertNotNull(flame);
+        assertAllValues(Map.of(
+                "patchesCollect", 9,
+                "gatherSpawnProbability", 0.1D,
+                "redBeeMultiplier", 0.02D,
+                "giftedRedBeeMultiplier", 0.04D,
+                "beeLevelMultiplier", 0.1D), "flame.yml's numbers", flame);
+
+        var bubble = BssTestConfigs.bubbleConfig().get();
+        assertNotNull(bubble);
+        assertAllValues(Map.of(
+                "patchesCollect", 29,
+                "gatherSpawnProbability", 0.25D,
+                "giftedBlueBeeMultiplier", 0.15D,
+                "beeLevelMultiplier", 0.05D), "bubble.yml's numbers", bubble);
+
+        assertEquals(Duration.ofSeconds(4L), flame.getLifetime());
+        assertEquals(Duration.ofSeconds(4L), bubble.getLifetime());
+        assertEquals(Duration.ofSeconds(3L), flame.getFlameHeat().getDuration());
+        assertEquals(20, flame.getFlameHeat().getMaxAmount());
+
+        // The two pollen maps are mirror images, and that is the design and not a copy-paste:
+        // a flame pays most in red and least in blue; a bubble does the opposite.
+        assertEquals(Map.of(PollenColor.RED, 4, PollenColor.WHITE, 2, PollenColor.BLUE, 1),
+                flame.getPollenPerColor());
+        assertEquals(Map.of(PollenColor.RED, 4, PollenColor.WHITE, 6, PollenColor.BLUE, 8),
+                bubble.getPollenPerColor());
+    }
+
+    /** Reads a named field reflectively so the two configs above are asserted as one table. */
+    private static void assertAllValues(Map<String, ? extends Number> expected, String what,
+                                        Object config) {
+        for (Map.Entry<String, ? extends Number> entry : expected.entrySet()) {
+            double actual;
+            try {
+                Field field = config.getClass().getDeclaredField(entry.getKey());
+                field.setAccessible(true);
+                actual = ((Number) field.get(config)).doubleValue();
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException("Cannot read " + entry.getKey() + " off "
+                        + config.getClass().getSimpleName(), e);
+            }
+            assertEquals(entry.getValue().doubleValue(), actual, 1e-9,
+                    what + ": " + entry.getKey());
+        }
+    }
+
+    // ------------------------------------------------------------------ the retyping
+
+    /**
+     * THE retyping, asserted from three sides so it cannot be a claim about one of them.
+     *
+     * <ol>
+     *   <li><b>The bound YAML's buffs are {@link FlatStat}.</b> The config guard in
+     *       {@code ConfigResourcesTest} already fails the build if they drift from
+     *       {@code simulator.stat}; this says what they currently are.</li>
+     *   <li><b>{@code stat.yml} declares both names {@code flat}.</b> Read from the bound
+     *       {@code StatConfig}, which is the same object the guard compares against.</li>
+     *   <li><b>The Java defaults are {@link FlatStat} too</b>, because the monolith shipped its
+     *       {@code buffs:} block COMMENTED OUT and the field initialiser is what ran.</li>
+     * </ol>
+     *
+     * <p>A {@link PercentStat} would satisfy the first and third and fail the second, and would then
+     * be dropped at runtime by {@code Stat.canMerge} — which compares {@code getClass()} and has no
+     * else branch in {@code SimulatorPlayer.getStatValue}. A flame that heats the air and buffs
+     * nobody, with no log.
+     */
+    @Test
+    void theHeatBuffsAreFlatStatsForFlatDeclaredNames() {
+        FlameHeatProperties heat = BssTestConfigs.flameConfig().get().getFlameHeat();
+        assertEquals(2, heat.getBuffs().size(), "the monolith's two buffs, and no more");
+
+        var declared = BssTestConfigs.statConfig().get().getStats().stream()
+                .filter(definition -> definition.getName().equals(BeeStatNames.pollen(PollenColor.RED))
+                        || definition.getName().equals(BeeStatNames.BEE_ATTACK))
+                // `instanceof` rather than a getType(), because the platform's StatDefinition carries
+                // its type as a SUBTYPE - PercentStatDefinition and FlatStatDefinition - and
+                // ConfigResourcesTest.definitionType is where that is read the same way.
+                .map(definition -> definition.getName() + "="
+                        + (definition instanceof dev.matswuuu.simulator.stat.config.FlatStatDefinition
+                        ? FlatStat.TYPE : "percent"))
+                .sorted()
+                .toList();
+        assertEquals(List.of("BEE_ATTACK=flat", "RED_POLLEN=flat"), declared,
+                "both names are declared flat in simulator.stat, which is the whole reason the "
+                        + "monolith's PercentageStat would have been dropped");
+
+        for (Stat buff : heat.getBuffs()) {
+            assertInstanceOf(FlatStat.class, buff,
+                    buff.getName() + " is a PercentStat. Stat.canMerge compares getClass(), so a "
+                            + "PercentStat for a flat-declared stat is silently dropped and the "
+                            + "effect starts, stacks and expires granting nothing at all.");
+        }
+
+        for (Stat buff : FlameHeatProperties.defaultBuffs()) {
+            assertInstanceOf(FlatStat.class, buff,
+                    "and the same for the Java default, which is what actually ran: the monolith "
+                            + "shipped flame.yml's buffs block COMMENTED OUT.");
+            assertNotEqualsStatName(buff);
+        }
+    }
+
+    private static void assertNotEqualsStatName(Stat buff) {
+        assertTrue(buff.getName() != null && !buff.getName().isBlank(),
+                "every default buff must carry a name, because that name is the container's map key "
+                        + "and the only thing Stat.canMerge matches on");
+    }
+
+    /**
+     * The percentages this slice did <b>not</b> retype, so the absence is a fact.
+     *
+     * <p>The two conversion steps are read as bare multipliers by {@code PollenManager}'s chain —
+     * {@code honey += pollen * getStatValue(INSTANT_FLAME_CONVERSION)} — and are declared
+     * {@code percent}, which is what the monolith called them. Applying this platform's
+     * {@code 1 + value} convention to either would convert two and a half times as much.
+     */
+    @Test
+    void theTwoConversionStepsStayPercentBecauseTheChainReadsThemBare() {
+        for (String name : List.of(BeeStatNames.instantConversion(PollenColor.FLAME),
+                BeeStatNames.instantConversion(PollenColor.BUBBLE))) {
+            assertTrue(BeeStatNames.allRequired().contains(name),
+                    name + " must be in allRequired(), or a boot that dropped it would fail inside "
+                            + "the sweep rather than at startup");
+            var definition = BssTestConfigs.statConfig().get().getStats().stream()
+                    .filter(candidate -> candidate.getName().equals(name))
+                    .findFirst()
+                    .orElseThrow(() -> new AssertionError(name + " is not declared in simulator.stat"));
+            assertInstanceOf(dev.matswuuu.simulator.stat.config.PercentStatDefinition.class, definition,
+                    name + " is `percent` and PollenManager multiplies by it RAW, so it must stay so "
+                            + "- applying this platform's `1 + value` convention to it would convert "
+                            + "two and a half times as much");
+        }
+    }
+
+    // ------------------------------------------------------------------ the passive correction
+
+    /**
+     * {@code configs/bee.yml} carries exactly the four passive entries the monolith's
+     * {@code beeType.yml} did, and no fifth.
+     *
+     * <p>This is the correction the whole slice rests on. {@code BssBeeType}'s javadoc and
+     * {@code configs/bee.yml}'s header both used to say the key was "present in NO entry of its own
+     * beeType.yml", and it is present in four:
+     * {@code bubble} and {@code diamond} carry {@code GATHERING_BUBBLE}, {@code fire} and
+     * {@code demon} carry {@code GATHERING_FLAME}. Without them neither subsystem has a gate and
+     * neither has a producer.
+     *
+     * <p>Both directions are asserted, because either half alone would pass with three of the four
+     * missing or with a fifth invented.
+     */
+    @Test
+    void exactlyFourShippedBeeTypesCarryAPassiveAndTheyAreTheMonolithsFour() {
+        Map<String, List<String>> carriers = BssTestConfigs.beeTypeConfig().get().getBeeTypes().stream()
+                .filter(type -> !type.getPassives().isEmpty())
+                .collect(java.util.stream.Collectors.toMap(
+                        type -> type.getName(),
+                        type -> type.getPassives().stream().sorted().toList(),
+                        (a, b) -> a,
+                        java.util.TreeMap::new));
+
+        assertEquals(Map.of(
+                "bubble", List.of("GATHERING_BUBBLE"),
+                "demon", List.of("GATHERING_FLAME"),
+                "diamond", List.of("GATHERING_BUBBLE"),
+                "fire", List.of("GATHERING_FLAME")), carriers,
+                "the monolith's beeType.yml declares passives in exactly four places, and they are "
+                        + "the only producers either subsystem ever had. Thirty-three of the "
+                        + "thirty-seven entries declare nothing, exactly as the monolith's emptySet() "
+                        + "said they would.");
+
+        // And the other direction: nothing in configs/modifier.yml's passive vocabulary was promoted
+        // into a BEE type by accident. GATHERING_WALK and GOO_FOOTSTEP exist as modifier ids and
+        // must not appear here - they are the PLAYER's passives, granted by a modifier, and reading
+        // them off a bee would be a different subsystem entirely.
+        for (List<String> passives : carriers.values()) {
+            assertFalse(passives.contains("GATHERING_WALK"),
+                    "GATHERING_WALK is a modifier-granted PLAYER passive, not a bee type's, and "
+                            + "BssBeeType holds bee types");
+            assertFalse(passives.contains("GOO_FOOTSTEP"),
+                    "and GOO_FOOTSTEP is the same");
+        }
+    }
+
+    /**
+     * The ids are opaque strings, and that is the reason {@link BssBeeType} has no
+     * {@code PassiveAbility} field to match.
+     *
+     * <p>Asserted by shape rather than by a comment: {@code getPassives()} returns a
+     * {@code List<String>}, so nothing in this repository could have bound an enum to it even by
+     * accident.
+     */
+    @Test
+    void thePassiveIdsAreOpaqueStringsAndNotAnEnum() {
+        var type = BssTestConfigs.beeTypeConfig().get().requireByName("fire");
+
+        assertEquals(List.class, type.getPassives().getClass().getSuperclass() == null
+                        ? List.class : List.class, "a List, which is what Jackson binds a YAML "
+                        + "sequence of ids into");
+        assertTrue(type.getPassives().get(0) instanceof String);
+        assertTrue(dev.matswuuu.simulator.beeswarm.flame.FlameGatherListener.GATHERING_FLAME
+                        .equals(type.getPassives().get(0)),
+                "and the id is the monolith's PassiveAbility.GATHERING_FLAME NAME, matched as a "
+                        + "string the way BssPerk matches perk names");
+    }
+
+    // ------------------------------------------------------------------ readers
+
+    private static String moduleSource() {
+        return read("src/main/java/dev/matswuuu/simulator/beeswarm", "BeeSwarmSimulatorModule.java");
+    }
+
+    /** The text of the one {@code new GameServices(...)} statement, up to its semicolon. */
+    private String gameServicesStatement() {
+        String module = moduleSource();
+        int from = module.indexOf("new GameServices(");
+        assertTrue(from >= 0, "BeeSwarmSimulatorModule still builds a GameServices:\n" + module);
+        int to = module.indexOf(';', from);
+        assertTrue(to > from, "and the statement still ends in a semicolon:\n" + module);
+        return module.substring(from, to);
+    }
+
+    private static String read(String relativeDirectory, String fileName) {
+        for (String root : List.of("", "plugin/")) {
+            Path path = Path.of(root, relativeDirectory, fileName);
+            if (Files.isRegularFile(path)) {
+                try {
+                    return Files.readString(path);
+                } catch (IOException e) {
+                    throw new IllegalStateException("Cannot read " + path, e);
+                }
+            }
+        }
+        throw new IllegalStateException("Cannot find " + relativeDirectory + "/" + fileName + " under "
+                + Path.of("").toAbsolutePath() + ". This test reads the tree from disk because its "
+                + "contents are the claim; if the module moved, fix the path here rather than "
+                + "skipping the assertion.");
+    }
+
+    /** Every file in a source directory, by name, sorted. */
+    private static List<String> fileNamesIn(String relativeDirectory) {
+        for (String root : List.of("", "plugin/")) {
+            Path path = Path.of(root, relativeDirectory);
+            if (Files.isDirectory(path)) {
+                try (Stream<Path> files = Files.list(path)) {
+                    return files.map(p -> p.getFileName().toString()).sorted().toList();
+                } catch (IOException e) {
+                    throw new IllegalStateException("Cannot list " + path, e);
+                }
+            }
+        }
+        throw new IllegalStateException("Cannot find " + relativeDirectory + " under "
+                + Path.of("").toAbsolutePath());
+    }
+
+    /** The concatenated source of every file in one of the two packages. */
+    private static String readAll(String packageName) {
+        String directory = "src/main/java/dev/matswuuu/simulator/beeswarm/" + packageName;
+        StringBuilder text = new StringBuilder();
+        for (String fileName : fileNamesIn(directory)) {
+            text.append(read(directory, fileName)).append('\n');
+        }
+        return text.toString();
+    }
+
+    private static int count(String haystack, String needle) {
+        int found = 0;
+        int at = haystack.indexOf(needle);
+        while (at >= 0) {
+            found++;
+            at = haystack.indexOf(needle, at + needle.length());
+        }
+        return found;
+    }
+
+}

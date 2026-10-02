@@ -26,10 +26,12 @@ import dev.matswuuu.simulator.beeswarm.ability.vicious.ImpaleConfig;
 import dev.matswuuu.simulator.beeswarm.ability.vicious.ShootingSpikeConfig;
 import dev.matswuuu.simulator.beeswarm.ability.water.WaterAbilityConfig;
 import dev.matswuuu.simulator.beeswarm.badge.BssBadgeConfig;
+import dev.matswuuu.simulator.beeswarm.bubble.BubbleConfiguration;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeFeedConfig;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig;
 import dev.matswuuu.simulator.beeswarm.entity.mob.enemy.EnemyMobConfiguration;
 import dev.matswuuu.simulator.beeswarm.field.FieldConfig;
+import dev.matswuuu.simulator.beeswarm.flame.FlameConfiguration;
 import dev.matswuuu.simulator.beeswarm.structure.config.StructureConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
@@ -375,6 +377,44 @@ public class BeeSwarmConfigModule extends ConfigModule {
      */
     private ConfigSupplier<StructureConfig> structureConfig;
 
+    /**
+     * The flame, on {@code simulator.beeswarm.flame} — the prefix
+     * {@code tools/migrate-configs} had already reserved for the monolith's {@code beeswarm/flame.yml},
+     * whose key path is the bare {@code beeswarm.flame}, so {@code GAME_ROOTS}' catch-all derives the
+     * same string and no rule override was needed.
+     *
+     * <p>It was {@code deferred | later} until this slice because the subsystem it configures did not
+     * exist. What reads it now is {@link dev.matswuuu.simulator.beeswarm.flame.FlameService} (both
+     * spawn multipliers, the lifetime, the disc size and the whole heat container),
+     * {@link dev.matswuuu.simulator.beeswarm.flame.FlameGatherListener} (the spawn probability) and
+     * nothing else.
+     *
+     * <p><b>The only game prefix in this module that grants a stat</b> — {@code flame-heat}'s two
+     * buffs, which is why {@code simulator.beeswarm.flame} is in
+     * {@code ConfigResourcesTest}'s {@code STAT_REFERENCING_PREFIXES}. Both are declared
+     * {@code type: flat} in {@code configs/stat.yml} and are written out here as {@code flat} for
+     * that reason; see {@link dev.matswuuu.simulator.beeswarm.flame.FlameHeatProperties} for the
+     * {@code Stat.canMerge} argument that makes it load-bearing rather than cosmetic.
+     */
+    private ConfigSupplier<FlameConfiguration> flameConfig;
+
+    /**
+     * The bubble, on {@code simulator.beeswarm.bubble} — the prefix the migration tool had already
+     * reserved for {@code beeswarm/bubble.yml}, for {@link #flameConfig}'s reason.
+     *
+     * <p>Also {@code deferred | later} until this slice, and read by
+     * {@link dev.matswuuu.simulator.beeswarm.bubble.BubbleService} and
+     * {@link dev.matswuuu.simulator.beeswarm.bubble.BubbleGatherListener}. Its own class comment is
+     * where the four ways a bubble differs from a flame are written down, because they are four ways
+     * a <em>behaviour</em> differs and this is only where the numbers come from.
+     *
+     * <p><b>It grants no stat</b>, and that is a claim the suite enforces: neither
+     * {@code ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes} nor the per-prefix
+     * "zero references" assertion lists this prefix, because listing a prefix that yields none is a
+     * build failure rather than coverage.
+     */
+    private ConfigSupplier<BubbleConfiguration> bubbleConfig;
+
     public BeeSwarmConfigModule(ObjectMapper objectMapper) {
         super(objectMapper);
     }
@@ -434,6 +474,20 @@ public class BeeSwarmConfigModule extends ConfigModule {
         // GameObjectConfig and no registry - the structures are read by name off StructureService.
         this.structureConfig = service.registerConfig(StructureConfig.class,
                 "simulator.beeswarm.structure");
+
+        // The flame and the bubble, the twelfth and thirteenth Wave 3 prefixes and the last two the
+        // migration tool had reserved and left `deferred | later`. Neither is a GameObjectConfig:
+        // a flame is a position, a lifetime and a multiplier, and a bubble is those three without
+        // the flower set - nothing grants one, nothing buys one, and there is no factory to build
+        // one because there is no instance of it to build. `BssBeeTypeConfig` is the sibling shape.
+        //
+        // They are two prefixes rather than one bean holding two lists because they are two
+        // subsystems with two registries and two sweeps; `ConfigurationService` binds one class at
+        // one prefix in any case.
+        this.flameConfig = service.registerConfig(FlameConfiguration.class,
+                "simulator.beeswarm.flame");
+        this.bubbleConfig = service.registerConfig(BubbleConfiguration.class,
+                "simulator.beeswarm.bubble");
 
         // The eighteen bee-ability prefixes. One bean per kind, because the eighteen kinds have
         // eighteen different shapes and ConfigurationService.registerConfig binds one class at one

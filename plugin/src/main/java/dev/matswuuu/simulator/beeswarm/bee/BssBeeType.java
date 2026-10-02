@@ -5,6 +5,8 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
 import lombok.Data;
 
+import java.util.List;
+
 /**
  * One entry of the monolith's {@code beeswarm/bee/beeType.yml}: a bee species, and the three
  * numbers every bee of that species earns.
@@ -22,17 +24,13 @@ import lombok.Data;
  * that is not registered with {@code gameObjectService} — and {@code BssAmuletConfig} is the
  * contrast.
  *
- * <h2>Six of the monolith's eight fields are here, and the two that are not are named</h2>
+ * <h2>Seven of the monolith's nine fields are here, and the two that are not are named</h2>
  *
- * <p>{@code BeeType} declared eight: {@code name}, {@code color}, {@code rarity}, {@code gatherAmount},
+ * <p>{@code BeeType} declared nine: {@code name}, {@code color}, {@code rarity}, {@code gatherAmount},
  * {@code productionAmount}, {@code damage}, {@code passives}, {@code abilities} and {@code
- * giftedBonus} — nine, of which six are here.
+ * giftedBonus} — of which seven are here.
  *
  * <ul>
- *   <li><b>{@code passives}</b> — the monolith's {@code Set<PassiveAbility>}, defaulted to
- *       {@code Collections.emptySet()} in the class and <b>present in no entry of its own
- *       {@code beeType.yml}</b>. There is nothing to migrate, and a field defaulted to empty that
- *       nothing writes would be a constant that reads as a feature.</li>
  *   <li><b>{@code abilities}</b> — a {@code Map<String, BeeAbilityProperties>} of ability name to a
  *       probability and, for {@code inspire}, a {@code gifted} flag. Read only by
  *       {@code BeeService.createBee}, which rolls one {@code AbstractAbility} per entry onto the bee,
@@ -56,6 +54,7 @@ import lombok.Data;
  * <p>So this prefix grants <b>no stat</b>, which is a claim the test suite enforces the same way
  * {@code configs/specialItem.yml}'s does — see {@code configs/bee.yml}'s own header and
  * {@code BssBeeTypeWiringTest.theCatalogueGrantsNoStatAndSoThisIsNotAStatReferencingPrefix}.
+ * {@link #passives()} is a list of ids and not a {@code Stat}, so it does not change that claim.
  *
  * <h2>Why the three numbers are boxed and validated rather than {@code int}</h2>
  *
@@ -116,5 +115,49 @@ public class BssBeeType {
     @NotNull
     @PositiveOrZero
     private Integer damage;
+
+    /**
+     * What this species does by itself, as opaque ids. The monolith's {@code Set<PassiveAbility>}.
+     *
+     * <h2>This field was dropped on a claim that was false, and the flame/bubble slice restored it</h2>
+     *
+     * <p>An earlier version of this class documented the field as "defaulted to
+     * {@code Collections.emptySet()} in the class and <b>present in no entry of its own
+     * {@code beeType.yml}</b>", and {@code configs/bee.yml} shipped without it. That is wrong.
+     * {@code beeswarm/bee/beeType.yml} at {@code e08774ee} declares {@code passives:} in exactly
+     * <b>four</b> entries:
+     *
+     * <pre>{@code
+     *   name: bubble   -> passives: [ GATHERING_BUBBLE ]
+     *   name: diamond  -> passives: [ GATHERING_BUBBLE ]
+     *   name: fire     -> passives: [ GATHERING_FLAME  ]
+     *   name: demon    -> passives: [ GATHERING_FLAME  ]
+     * }</pre>
+     *
+     * <p>Those four are the <b>only</b> producers either subsystem ever had:
+     * {@code BeeGatherFlameEventListener} and {@code BeeGatherBubbleEventListener} both gate on
+     * {@code bee.getBeeType().getPassives()}, and without the field there is no gate to evaluate and
+     * no way to spawn a flame or a bubble at all.
+     *
+     * <h2>{@code List<String>}, not a {@code Set} of an enum</h2>
+     *
+     * <p>{@code PassiveAbility} is not ported: its other five constants are read only by
+     * {@code PassiveAbilityService} and three move-listeners, none of which exist here, and
+     * {@link dev.matswuuu.simulator.beeswarm.item.modifier.BssStatItemModifier} already carries the
+     * <em>modifier</em>-side passive ids as plain strings for exactly this reason. A string is also
+     * what binds from YAML here — Jackson would resolve {@code GATHERING_FLAME} to the enum constant
+     * if the enum existed, but it does not, and inventing a one-constant enum would make the other
+     * five ids unspellable in the same file.
+     *
+     * <p>A {@code List} rather than a {@code Set} because the platform has no deserialiser for
+     * {@code Set<String>} on a config bean and the monolith's set had exactly one element per entry
+     * anyway. Duplicates in the YAML are inert: nothing iterates this list except a
+     * {@code contains}.
+     *
+     * <p>Empty by default, exactly as the monolith's {@code Collections.emptySet()} was, so the
+     * thirty-three types that declare nothing still declare nothing.
+     */
+    @NotNull
+    private List<@NotBlank String> passives = List.of();
 
 }

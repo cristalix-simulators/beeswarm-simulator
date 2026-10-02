@@ -9,10 +9,26 @@
 #     two rows with that monolith key and that same reserved prefix — which is why this file holds
 #     only the half this wave needs. See "THE OTHER beeswarm/bee/bee.yml" below.
 #
-#   `passives:`             ->  dropped
-#     `Set<PassiveAbility>`, defaulted to `Collections.emptySet()` in the monolith's `BeeType` and
-#     present in NO entry of its own beeType.yml. There is nothing to migrate; a field defaulted to
-#     empty that nothing writes would be a constant that reads as a feature.
+#   `passives:`             ->  CARRIED, by the flame/bubble slice, after a correction
+#     `Set<PassiveAbility>`, defaulted to `Collections.emptySet()` in the monolith's `BeeType`.
+#     THIS FILE PREVIOUSLY DROPPED IT, ON THE CLAIM THAT IT WAS "present in NO entry of its own
+#     beeType.yml". THAT CLAIM WAS WRONG, and the flame/bubble slice is what proved it: the two
+#     BeeGather{Flame,Bubble}EventListeners gate on `bee.getBeeType().getPassives().contains(...)`,
+#     so with no `passives` there was no gate to evaluate and no producer for either subsystem.
+#
+#     FOUR ENTRIES of the monolith's beeType.yml declare it, and they are the only producers either
+#     subsystem ever had:
+#
+#         name: bubble   ->  passives: [ GATHERING_BUBBLE ]
+#         name: diamond  ->  passives: [ GATHERING_BUBBLE ]
+#         name: fire     ->  passives: [ GATHERING_FLAME  ]
+#         name: demon    ->  passives: [ GATHERING_FLAME  ]
+#
+#     All four are below, as `List<String>` rather than as a `Set<PassiveAbility>`: that enum is not
+#     ported (its other five constants are read only by PassiveAbilityService and three
+#     move-listeners that do not exist here), and modifier.yml already carries the MODIFIER-side
+#     passive ids as plain strings for the same reason. Thirty-three entries still declare nothing,
+#     exactly as the monolith's emptySet() said they would. See BssBeeType.getPassives().
 #
 #   `abilities:`            ->  dropped
 #     `Map<String, BeeAbilityProperties>` — an ability name to a probability, plus a `gifted:` flag on
@@ -187,6 +203,11 @@ simulator:
           gatherAmount: 2
           productionAmount: 40
           damage: 3
+          # The monolith's `passives: [GATHERING_BUBBLE]`. This is what makes a `bubble` bee spawn a
+          # bubble when it finishes a gathering trip — BubbleGatherListener's gate, and the only
+          # reason a bee can spawn one at all on this platform.
+          passives:
+            - GATHERING_BUBBLE
         - name: bucko
           color: BLUE
           rarity: EPIC
@@ -217,6 +238,9 @@ simulator:
           gatherAmount: 2
           productionAmount: 20
           damage: 4
+          # The monolith's `passives: [GATHERING_FLAME]`. FlameGatherListener's gate.
+          passives:
+            - GATHERING_FLAME
         - name: frosty
           color: BLUE
           rarity: EPIC
@@ -265,12 +289,18 @@ simulator:
           gatherAmount: 9
           productionAmount: 15
           damage: 8
+          # The monolith's `passives: [GATHERING_FLAME]`. FlameGatherListener's gate.
+          passives:
+            - GATHERING_FLAME
         - name: diamond
           color: BLUE
           rarity: LEGENDARY
           gatherAmount: 2
           productionAmount: 250
           damage: 1
+          # The monolith's `passives: [GATHERING_BUBBLE]`. BubbleGatherListener's gate.
+          passives:
+            - GATHERING_BUBBLE
         - name: lion
           color: COLORLESS
           rarity: LEGENDARY

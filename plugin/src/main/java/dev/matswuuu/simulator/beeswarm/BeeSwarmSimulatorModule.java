@@ -3,6 +3,8 @@ package dev.matswuuu.simulator.beeswarm;
 import dev.matswuuu.simulator.SimulatorModule;
 import dev.matswuuu.simulator.beeswarm.ability.AbilityService;
 import dev.matswuuu.simulator.beeswarm.badge.BssBadgeService;
+import dev.matswuuu.simulator.beeswarm.bubble.BubbleGatherListener;
+import dev.matswuuu.simulator.beeswarm.bubble.BubbleService;
 import dev.matswuuu.simulator.beeswarm.battlepass.BssBattlePassProgression;
 import dev.matswuuu.simulator.beeswarm.battlepass.BssBattlePassShopProgressListener;
 import dev.matswuuu.simulator.beeswarm.structure.StructureNpcPlacer;
@@ -11,6 +13,7 @@ import dev.matswuuu.simulator.beeswarm.structure.StructurePlacements;
 import dev.matswuuu.simulator.beeswarm.structure.StructureService;
 import dev.matswuuu.simulator.beeswarm.structure.booster.BoosterStructureService;
 import dev.matswuuu.simulator.beeswarm.bee.BeeTypeAmounts;
+import dev.matswuuu.simulator.beeswarm.bee.GatheredBee;
 import dev.matswuuu.simulator.beeswarm.bee.ServerBeeEntityController;
 import dev.matswuuu.simulator.beeswarm.bee.WorldHiveSlots;
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.ServerBeeHiveHandler;
@@ -20,6 +23,9 @@ import dev.matswuuu.simulator.beeswarm.donate.BssCertainEggDonateProcessor;
 import dev.matswuuu.simulator.beeswarm.donate.BssHoneyDonateProcessor;
 import dev.matswuuu.simulator.beeswarm.donate.BssItemDonateProcessor;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
+import dev.matswuuu.simulator.beeswarm.field.PollenBlocks;
+import dev.matswuuu.simulator.beeswarm.flame.FlameGatherListener;
+import dev.matswuuu.simulator.beeswarm.flame.FlameService;
 import dev.matswuuu.simulator.beeswarm.field.sprinkler.SprinklerService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveManager;
 import dev.matswuuu.simulator.beeswarm.hive.HiveZone;
@@ -75,6 +81,8 @@ import dev.matswuuu.simulator.beeswarm.quest.StatisticLeaderboardWriter;
 import dev.matswuuu.simulator.beeswarm.shop.BssShopHandler;
 import dev.matswuuu.simulator.beeswarm.token.TokenService;
 import dev.matswuuu.simulator.beeswarm.user.PollenManager;
+import dev.matswuuu.simulator.beeswarm.util.PlayerPosition;
+import dev.matswuuu.simulator.beeswarm.util.PlayerPositions;
 import dev.matswuuu.simulator.beeswarm.util.SafeScheduler;
 import dev.matswuuu.simulator.beeswarm.util.V3;
 import dev.matswuuu.simulator.game.GameObject;
@@ -86,6 +94,7 @@ import dev.matswuuu.simulator.player.SimulatorPlayerService;
 import dev.matswuuu.simulator.world.SimulatorWorld;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import ru.cristalix.core.CoreApi;
@@ -97,6 +106,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Random;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 /**
  * The composition root. Everything the game owns is wired here and in
@@ -247,6 +257,38 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      */
     SprinklerService sprinklerService() {
         return this.sprinklerService;
+    }
+
+    /**
+     * The flame service, built in {@link #registerBeans()} and <b>scheduled</b> in
+     * {@link #postInit()}, beside the sprinkler sweep.
+     *
+     * <p>A field for {@link #sprinklerService}'s reason and with the same reader shape: the sweep is
+     * a Bukkit repeating task over this service's own registry, so it needs no per-player hook and
+     * is not a {@link GameServices} component. The <em>spawn</em> path reaches it the other way,
+     * through the composed `Consumer<GatheredBee>` rather than through the initializer.
+     *
+     * <p>{@code null} between the two hooks, which is never observable.
+     *
+     * @see dev.matswuuu.simulator.beeswarm.flame.FlameService
+     */
+    private FlameService flameService;
+
+    /** {@link #sprinklerService()}'s reason, for the wiring test. */
+    FlameService flameService() {
+        return this.flameService;
+    }
+
+    /**
+     * The bubble service, for {@link #flameService()}'s reason.
+     *
+     * @see dev.matswuuu.simulator.beeswarm.bubble.BubbleService
+     */
+    private BubbleService bubbleService;
+
+    /** {@link #sprinklerService()}'s reason, for the wiring test. */
+    BubbleService bubbleService() {
+        return this.bubbleService;
     }
 
     /**
@@ -492,12 +534,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         new TokenService(messageService, Bukkit::getPlayer, this::findPlayer);
 
         FieldService fieldService = new FieldService(configModule.getFieldConfig());
-        new ServerBeeGatherHandler(
-                beeController,
-                fieldService,
-                new PollenManager(fieldService, new Random(), collectionProgress),
-                new BeeTypeAmounts(configModule.getBeeTypeConfig()),
-                this::findPlayer);
+        PollenManager pollenManager = new PollenManager(fieldService, new Random(), collectionProgress);
 
         // The ten structures and the one press rule that is ported, and the NPC placer that makes
         // them reachable. See the four statements below for what each is and why none of them is a
@@ -923,18 +960,6 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 requirementService,
                 new BssBattlePassProgression(configModule.getBattlePassConfig())));
 
-        // The badge catalogue, and the one GameServices component whose reader is this module's own
-        // initializer. It is built here rather than left as a statement like AbilityService above
-        // because the badge BONUSES reach getStatValue through a per-player StatProvider, and the
-        // platform's only per-player hook is SimulatorPlayerInitializer.initializeData - which is
-        // constructed with GameServices. So a reader exists and the record is how it is reached.
-        //
-        // BssBadgeService's constructor is where configs/badge.yml's structural invariants are
-        // checked: the two per-rank lists are indexed off by one against each other and a wrong
-        // size binds, validates, and grants a NEIGHBOURING rank's bonus forever. A boot failure
-        // naming the badge is the difference between a config defect and a balance bug.
-        BssBadgeService badgeService = new BssBadgeService(configModule.getBadgeConfig());
-
         // The effect system, and the fourth hand whose stat provider BeeSwarmPlayer's constructor
         // registers. `statService` is needed because an effect's buffs are enriched when they start
         // - `StatService.enrich` writes displayName and textureDisplay, and an un-enriched stat
@@ -953,6 +978,95 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 statService,
                 System::currentTimeMillis,
                 this::onlineBeeswarmPlayers);
+
+        // The flame and the bubble, and the FOURTH and FIFTH consumers of `pollenManager`. Both are
+        // spawned by a bee that finishes a gathering trip, they both pay back through
+        // PollenManager, and both are read from a config prefix that was `deferred | later` until
+        // this slice. `effectService` is read here because it is a `protected SimulatorModule` field
+        // assigned in preInit() - the flame's heat container is the only game caller of
+        // BssEffectService.start outside the ability and booster waves.
+        //
+        // Neither is a GameServices component: the readers are the two sweeps this file schedules in
+        // postInit() below, and a field nothing reads is the lie the record exists to prevent. They
+        // are `protected` FIELDS rather than locals because postInit() needs both, and that is the
+        // same shape the effect and sprinkler slices use.
+        //
+        // `this::findPlayer` is the seam ServerBeeGatherHandler already documents and `this::findBukkitPosition`
+        // is a fifth of this file's function-reference seams, for the same reason: SimulatorPlayer.get
+        // is a static that goes through Bukkit and SimulatorPlayerService has no online-player
+        // accessor, so the composition root is the only place that knows how a player is resolved or
+        // where they are. Both are main-thread-only reads and both are only reached from a Bukkit
+        // repeating task or from the bee tick.
+        this.flameService = new FlameService(
+                fieldService,
+                pollenManager,
+                this.effectService,
+                configModule.getFlameConfig(),
+                this::findPlayer,
+                this::findBukkitPosition,
+                System::currentTimeMillis);
+
+        // `worldFlowers` is the sixth seam and the only one that takes a world name rather than a
+        // player: BubbleService asks the WORLD whether a block is still a flower, which is a
+        // Block#getTypeId() read, and resolving a FieldPosition's Bukkit world name back into a
+        // World is Bukkit. `Bukkit.getWorld` answers null for an unloaded world, which is the
+        // right answer here: a bubble in an unloaded world pays nothing and stays until it expires,
+        // where the monolith would have paid out of a block the world no longer held.
+        this.bubbleService = new BubbleService(
+                fieldService,
+                pollenManager,
+                configModule.getBubbleConfig(),
+                (world, x, y, z) -> {
+                    World bukkitWorld = Bukkit.getWorld(world);
+                    return bukkitWorld != null && PollenBlocks.isPollen(bukkitWorld.getBlockAt(x, y, z));
+                },
+                this::findPlayer,
+                this::findBukkitPosition,
+                System::currentTimeMillis);
+
+        // The two gathering passives, composed into the ONE Consumer the gather handler takes.
+        //
+        // The monolith's ServerBeeGatherHandler fired a Bukkit event and these were two of its
+        // listeners; this platform has no event bus and this repository flattens an event into a
+        // direct call - CollectedToken, SprinklerService.place, StructureService.press and now this.
+        // So the composition happens HERE, in one lambda, rather than as a listener list the
+        // handler would have to iterate: a registry would be the second invisible place behaviour
+        // could appear from, and this file already has enough wiring to read.
+        //
+        // Each listener is handed the SAME `new Random()` pattern rather than its own. That is not
+        // a shared-dice decision: `Random` is not thread-safe, every caller here is the bee tick on
+        // the main thread, and one instance means one stream of rolls rather than two correlated
+        // ones. The Crit rolls inside PollenManager are on a separate Random for the same reason
+        // PollenFixtures.FixedRoll exists: a test that has to fix a roll needs to fix it in one
+        // place.
+        FlameGatherListener flameGather =
+                new FlameGatherListener(this.flameService, configModule.getBeeTypeConfig(), new Random());
+        BubbleGatherListener bubbleGather =
+                new BubbleGatherListener(this.bubbleService, configModule.getBeeTypeConfig(), new Random());
+        Consumer<GatheredBee> onGathered = gathered -> {
+            flameGather.accept(gathered);
+            bubbleGather.accept(gathered);
+        };
+
+        new ServerBeeGatherHandler(
+                beeController,
+                fieldService,
+                pollenManager,
+                new BeeTypeAmounts(configModule.getBeeTypeConfig()),
+                this::findPlayer,
+                onGathered);
+
+        // The badge catalogue, and the one GameServices component whose reader is this module's own
+        // initializer. It is built here rather than left as a statement like AbilityService above
+        // because the badge BONUSES reach getStatValue through a per-player StatProvider, and the
+        // platform's only per-player hook is SimulatorPlayerInitializer.initializeData - which is
+        // constructed with GameServices. So a reader exists and the record is how it is reached.
+        //
+        // BssBadgeService's constructor is where configs/badge.yml's structural invariants are
+        // checked: the two per-rank lists are indexed off by one against each other and a wrong
+        // size binds, validates, and grants a NEIGHBOURING rank's bonus forever. A boot failure
+        // naming the badge is the difference between a config defect and a balance bug.
+        BssBadgeService badgeService = new BssBadgeService(configModule.getBadgeConfig());
 
         // The field-effect executor, FieldEffectManager, and a statement with no assignment for
         // GameServices' reason: its three callers in the monolith were the dice and glitter use
@@ -1106,6 +1220,36 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * <p>Main thread only, and it is: the sole caller is {@code HiveManager.isIntersecting}, from
      * inside {@code ZoneIntersectionService.updateStates}, which is a Bukkit repeating task.
      */
+    /**
+     * Where a player is, for the flame and the bubble sweeps.
+     *
+     * <p>The <b>fifth</b> seam of this shape in this file, after {@link #findPlayer(UUID)},
+     * {@link #findPosition(SimulatorPlayer)}, {@link #onlineBeeswarmPlayers()} and
+     * {@link #findWorld(String)}, and for the same reason: {@code SimulatorPlayer.getPlayer()} is a
+     * Bukkit read a test cannot make and the platform's {@code SimulatorPlayerService} has no
+     * accessor at all, so the composition root is the only place that knows how a player id becomes
+     * a position.
+     *
+     * <p><b>Returns {@code null} for a player Bukkit cannot name</b>, and {@code null} is a real
+     * answer rather than a failure: a quit can land between a spawn and the sweep that services it,
+     * which is the same logged-out race {@link #findPlayer(UUID)} documents and the same one
+     * {@code GamePlayerUtil.getGamePlayer} returning nothing covered in the monolith. Both sweeps
+     * treat it as "drop it and pay nothing".
+     *
+     * <p>Main thread only, and it is: the two callers are the flame and bubble sweeps, which are
+     * Bukkit repeating tasks.
+     */
+    private PlayerPosition findBukkitPosition(UUID playerId) {
+        Player bukkit = Bukkit.getPlayer(playerId);
+        if (bukkit == null) {
+            return null;
+        }
+        Location location = bukkit.getLocation();
+        return new PlayerPosition(
+                location.getWorld() == null ? "" : location.getWorld().getName(),
+                location.getX(), location.getY(), location.getZ());
+    }
+
     private V3 findPosition(SimulatorPlayer player) {
         Player bukkit = player.getPlayer();
         if (bukkit == null) {
@@ -1169,6 +1313,42 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 SprinklerService.TASK_NAME,
                 SprinklerService.PERIOD_TICKS,
                 SprinklerService.PERIOD_TICKS);
+
+        // The flame sweep, and the SEVENTH task this file schedules. SafeScheduler for the reason
+        // every task here does: Bukkit PERMANENTLY cancels a repeating task the first time it
+        // throws, with no warning, and FlameService.tick is the one scheduled method in this
+        // repository that reads a Map of live objects and reaches PollenManager, BssEffectService
+        // and a Bukkit player position in the same pass. An unguarded flame loop that died would
+        // leave every flame in the game frozen at whatever it was collecting when it stopped.
+        //
+        // Scheduled from the main thread here and never from the injected `executor`: the sweep
+        // writes FlowerBlock.value, the owner's pollen and the owner's effect map.
+        //
+        // PERIOD_TICKS is 20 - one second - which is the monolith's
+        // `@Scheduled(fixedRate = 1, TimeUnit.SECONDS)` on FlameService.tick, unchanged. Four seconds
+        // of lifetime is four of these and then a fifth that pays once more and retires the flame.
+        SafeScheduler.scheduleRepeating(plugin,
+                Objects.requireNonNull(flameService,
+                        "registerBeans() must run before postInit()")::tick,
+                FlameService.TASK_NAME,
+                FlameService.PERIOD_TICKS,
+                FlameService.PERIOD_TICKS);
+
+        // The bubble sweep, and the EIGHTH. SafeScheduler for the same reason, and with more reason
+        // than the flame's: BubbleService.tick is the fastest task in this file - ten ticks, so five
+        // times a second - and it also reaches the WORLD through the WorldFlowers seam, where a
+        // block read on an unloaded chunk is exactly the failure PollenBlocks' guard exists to
+        // absorb. The guard absorbs it; an unguarded loop would not have survived the second one.
+        //
+        // PERIOD_TICKS is 10 - half a second - which is the monolith's
+        // `@Scheduled(fixedRate = 500, TimeUnit.MILLISECONDS)`, unchanged. A bubble is popped by its
+        // owner walking onto it, so this is the resolution at which "did they get there" is asked.
+        SafeScheduler.scheduleRepeating(plugin,
+                Objects.requireNonNull(bubbleService,
+                        "registerBeans() must run before postInit()")::tick,
+                BubbleService.TASK_NAME,
+                BubbleService.PERIOD_TICKS,
+                BubbleService.PERIOD_TICKS);
 
         // The ten structure NPCs, and the sixth thing this file does in postInit(). Not a
         // SafeScheduler task: it is a one-shot boot step, not a sweep, so there is nothing for the

@@ -4,6 +4,7 @@ import dev.matswuuu.simulator.beeswarm.bee.BeeGatherAmountSource;
 import dev.matswuuu.simulator.beeswarm.bee.ServerBee;
 import dev.matswuuu.simulator.beeswarm.bee.ServerBeeEntityController;
 import dev.matswuuu.simulator.beeswarm.bee.BeeTypeAmounts;
+import dev.matswuuu.simulator.beeswarm.bee.GatheredBee;
 import dev.matswuuu.simulator.beeswarm.bee.controller.BeeEntityController;
 import dev.matswuuu.simulator.beeswarm.bee.controller.TestBees;
 import dev.matswuuu.simulator.beeswarm.bee.controller.handler.BeeGatherHandler;
@@ -856,6 +857,18 @@ class CoreLoopIntegrationTest {
         private final BeeSwarmPlayer player;
         private final ServerBee bee;
         private final SlotCounter slots = new SlotCounter();
+        /**
+         * The gather handler's listener seam, collecting rather than discarding.
+         *
+         * <p>A bare {@code gathered -> { }} would compile and prove nothing, so this records: the
+         * flame/bubble slice of Wave 3 is the first thing in this repository to hand the handler a
+         * real listener, and the count is what says whether the {@code collected.source() != null}
+         * gate fired at all. Nothing in this integration test asserts on it - it lives in
+         * {@code ServerBeeGatherHandlerTest} and in the flame/bubble tests - and it is here so a
+         * future reader can see what the composition root passes in production rather than a no-op
+         * that reads like one.
+         */
+        private final List<GatheredBee> gathered = new ArrayList<>();
         private int ticks;
 
         /**
@@ -884,7 +897,7 @@ class CoreLoopIntegrationTest {
             // BEE_POLLEN pricing and the delivery are all production code.
             Controller wired = this.controller;
             new ServerBeeGatherHandler(this.controller, loopFields, this.delivered,
-                    this.gatherAmount, lookup) {
+                    this.gatherAmount, lookup, this.gathered::add) {
                 @Override
                 protected Player player(UUID playerId) {
                     return wired.bukkitPlayer();

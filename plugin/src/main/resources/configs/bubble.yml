@@ -1,0 +1,97 @@
+# The bubble subsystem, from the monolith's beeswarm/bubble.yml at e08774ee. Every value carried
+# verbatim; the prefix is the one tools/migrate-configs had already reserved for this file, which
+# declares the key path `beeswarm.bubble`.
+#
+#   beeswarm.bubble  ->  simulator.beeswarm.bubble
+#
+# BubbleConfiguration binds all six keys. Read by BubbleService and BubbleGatherListener, and by
+# nothing else on this platform.
+#
+# THREE KEYS ARE CAMEL CASE AND THAT IS A RE-KEYING: `pollen-per-color`, `patches-collect`,
+# `gather-spawn-probability` and `gifted-blue-bee-multiplier` were kebab case in the monolith
+# because Spring binds both, and this platform binds beans through Jackson whose naming here is
+# camelCase - as every other game config in configs/ is. `lifetime` and `bee-level-multiplier`'s
+# sibling `beeLevelMultiplier` were re-keyed for the same reason.
+#
+# WHAT A BUBBLE DOES, so the numbers have something to be numbers about. A bubble sits on one
+# flower for `lifetime` and is popped by its OWNER walking onto it: BubbleService runs twice a
+# second (BubbleService.PERIOD_TICKS, which is the monolith's @Scheduled(fixedRate = 500,
+# MILLISECONDS)), and on the sweep where the owner is within two blocks squared of the bubble's
+# block the bubble pays out over its disc and leaves the world.
+#
+# A FLAME PAYS AND STAYS; A BUBBLE PAYS ONCE AND GOES. That is the whole difference between the two
+# subsystems and it shows in three places:
+#
+#   * the registry — a flame is keyed by owner-and-block so a second flame REPLACES the first; a
+#     bubble is in a Set<Bubble>, so a second one with a different multiplier STACKS beside it;
+#   * the sweep order — a flame collects and gives heat and only then is retired, so the pass that
+#     kills a flame is the pass that pays it; a bubble tests expiry BEFORE the pop, so a bubble
+#     that outlived its window pays NOTHING;
+#   * the shape of the record — a flame captured its flowers at spawn and paid from them four
+#     times; a bubble resolves its disc once, at the pop, and has nothing to hold in between.
+#
+# `patches-collect` IS A COUNT, NOT A RADIUS, and that is the monolith's arithmetic
+# (PatchUtil.getSurroundingPatches):
+#
+#   diameter = sqrt(patches); radius = ((int) diameter - 1) / 2
+#   blocks   = a flat disc of that radius at this block's own y
+#   if diameter is not a whole number, add the four axis neighbours at +/- (radius + 1)
+#
+# 29 is not a square: sqrt(29) = 5.38, so the radius is 2 — thirteen blocks — and then four more at
+# distance 3, on the four axes. Seventeen blocks, against a flame's five. A bubble is the wide,
+# one-shot, high-value gather; a flame the narrow, four-seconds-long one. That is the design and it
+# is not a typo to be corrected.
+#
+# `spawn-probability-multiplier` is NOT HERE and neither is the rain that would set it. The
+# monolith's BubbleService.spawnProbabilityMultiplier defaulted to 1 and was written by
+# RainPhenomenonHandler from `beeswarm.phenomenon.rain.bubble-spawn-probability-multiplier`;
+# phenomenon/ is a later wave, so BubbleService carries the field at 1 and names the line that
+# would write it. It multiplies `gather-spawn-probability`, so a rain raises a probability rather
+# than a lifetime — the mirror of the flame's draught multiplier, which raises a lifetime.
+#
+# There is no `red-bee-multiplier` here. The monolith's bubble bean declared six numbers and those
+# were: pollenPerColor, lifetime, patchesCollect, gatherSpawnProbability, giftedBlueBeeMultiplier
+# and beeLevelMultiplier. The red-bee pair is the FLAME's, and the only structural difference
+# between the two configs is that a bubble has a GIFT term and a flame does not.
+
+simulator:
+  beeswarm:
+    bubble:
+      # The mirror image of flame.yml's: a bubble pays most in blue pollen and least in red.
+      #
+      # Only WHITE, RED and BLUE are declared because only those three are grown — configs/field.yml
+      # grows no other colour. A colour this map did not declare would be SKIPPED by BubbleService,
+      # not paid as zero: the monolith's Map.get returned null into a double, which threw out of a
+      # @Scheduled method.
+      pollenPerColor:
+        RED: 4
+        WHITE: 6
+        BLUE: 8
+
+      # How long one bubble survives before it is swept away unpaid. Four seconds at ten ticks is
+      # eight passes of "is the owner standing in it" and then a ninth that drops it silently.
+      # ISO-8601, NOT the monolith's `4s`. Spring's relaxed Duration binding read `4s`; this
+      # platform's Jackson reads java.time.Duration, which parses `PT4S` — the same spelling
+      # configs/event.yml's `PT1H` uses. Same four seconds.
+      lifetime: PT4S
+
+      # See the header: a count, not a radius. Twenty-nine is a radius-2 disc of thirteen blocks
+      # plus four more at distance three.
+      patchesCollect: 29
+
+      # Read bare and multiplied by BubbleService's rain multiplier (currently 1), then compared
+      # with a uniform roll by BubbleGatherListener. 0.25 is one gather in four, and only for a bee
+      # whose TYPE declares GATHERING_BUBBLE — which is `bubble` and `diamond`, and nothing else.
+      # See configs/bee.yml.
+      gatherSpawnProbability: 0.25
+
+      # What a GIFTED blue bee adds on top of its level term. Carried and read, and never applied
+      # today: ServerBee.isGifted() is a constant false because BeeEntry — the frozen document
+      # element holding type, level and bond — has no gifted field, and nothing on this platform can
+      # gift a bee. The arithmetic is complete so the gifting wave changes nothing here. This is the
+      # one config difference between a bubble and a flame beyond the numbers.
+      giftedBlueBeeMultiplier: 0.15
+
+      # What one level of the gathering bee is worth. Half the flame's — and it multiplies the same
+      # six-to-eight times the config pays, so a bubble's floor is already above a flame's ceiling.
+      beeLevelMultiplier: 0.05

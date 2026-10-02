@@ -386,7 +386,25 @@ class ClassificationTest(unittest.TestCase):
         # instant converters survived. The seventh file, `structure.yml`, did NOT move and stays on
         # the deferred `bounding-boxes` rule - it declares `game.world.uniqueBoundingBoxes`, not a
         # structure entry, and it is the evidence that field geometry was never in config.
-        self.assertEqual(statuses["migrated"], 53)
+        #
+        # Task 38, the flame and the bubble, moved TWO more, and neither was a key collision: the
+        # two files declare the bare `beeswarm.flame` and `beeswarm.bubble` paths, so the `game`
+        # catch-all had already reserved the prefix each rule now claims and the only thing that
+        # changed is the verdict.
+        #
+        #   beeswarm/flame.yml   deferred -> migrated   (9 keys; the one game prefix that grants a
+        #                                                    stat, `flame-heat`'s two buffs, which
+        #                                                    the monolith shipped COMMENTED OUT and
+        #                                                    which came from a Java initialiser
+        #                                                    typed `percentage` against a
+        #                                                    simulator.stat that declares both
+        #                                                    names `flat` - so they are written as
+        #                                                    `flat` here, unchanged, or the effect
+        #                                                    grants nothing at all)
+        #   beeswarm/bubble.yml  deferred -> migrated   (6 keys, none of them a stat)
+        #
+        # 53 + 2 = 55.
+        self.assertEqual(statuses["migrated"], 55)
         self.assertEqual(statuses["partial"], 12)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 8)
@@ -396,7 +414,7 @@ class ClassificationTest(unittest.TestCase):
         # numbers and a reader who had to work out which one was the real story. Pinning the
         # DECIDED set and deriving the rest means exactly one number can drift, and it is the one
         # the breakdown above is written to explain.
-        self.assertEqual(statuses["deferred"], 136 - 53 - 12 - 2 - 8)
+        self.assertEqual(statuses["deferred"], 136 - 55 - 12 - 2 - 8)
 
     def test_the_structure_rule_moves_six_files_and_not_the_seventh(self):
         # The same shape as the mob rule's, and the same reason: `beeswarm/structure/` holds SEVEN

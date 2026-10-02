@@ -1520,6 +1520,74 @@ RULES: tuple[Rule, ...] = (
          "booster.yml's minus 1.0 - is not in this file at all, so no STAT_TYPE_OVERRIDES row was "
          "added and required_stat_names is still 50. structure.yml is the deferred bounding-boxes "
          "rule, not this one"),
+    # Task 38, the flame and the bubble. `deferred | later` -> `migrated | 3` for both, and the
+    # prefix is the one the `game` catch-all would have derived anyway - the monolith's two files
+    # declare the bare `beeswarm.flame` and `beeswarm.bubble` key paths, so GAME_ROOTS maps them to
+    # the same two strings. So these two rules exist to move the verdict and nothing else, exactly
+    # as the badge rule above does.
+    #
+    # Everything in both files is carried verbatim, and the two are NOT interchangeable: their
+    # `pollen-per-color` maps are mirror images (a flame pays RED 4 / WHITE 2 / BLUE 1, a bubble
+    # RED 4 / WHITE 6 / BLUE 8), their `patches-collect` values reach different distances through
+    # the same `PatchUtil.getSurroundingPatches` arithmetic (9 is a perfect square and is a radius-1
+    # disc of five blocks; 29 is not and is thirteen plus four at distance three), and only a
+    # bubble has a GIFT term (`gifted-blue-bee-multiplier`), which the flame's bean has no key for
+    # while having two of its own instead (`red-bee-multiplier`, `gifted-red-bee-multiplier`).
+    #
+    # The retyping this family was asked to check is real and is the ONE stat in either file.
+    # `flame.yml`'s `flame-heat.buffs` was COMMENTED OUT in the monolith, so the two buffs came from
+    # a Java field initialiser as `new PercentageStat(RED_POLLEN, 0.1F)` and
+    # `new PercentageStat(BEE_ATTACK, 0.02F)` - and simulator.stat declares BOTH names `flat`, so a
+    # literal port would have granted nothing at all: Stat.canMerge compares getClass() and
+    # SimulatorPlayer.getStatValue has no else branch. They are written out here as `type: flat`
+    # (which the monolith's own commented block got wrong in the other direction - it wrote
+    # `value: 0.1` under a `percentage` type), the numbers are unchanged because FlatStat and
+    # PercentStat both hold a bare double, and simulator.beeswarm.flame is now in
+    # ConfigResourcesTest's STAT_REFERENCING_PREFIXES so a drift fails the build.
+    #
+    # Two keys are carried and read by NOTHING, deliberately: the flame's red-bee pair belongs to a
+    # second spawn path whose producer was PlayerCollectPollenGatheringFlameEventListener on
+    # PlayerCollectPollenEvent, and that event is fired from inside the frozen PollenManager.
+    #
+    # TWO re-keyings, and between them they touch every key in both files:
+    #
+    #   kebab -> camel. `pollen-per-color`, `patches-collect`, `gather-spawn-probability`,
+    #     `red-bee-multiplier`, `gifted-red-bee-multiplier`, `bee-level-multiplier`, `flame-heat`
+    #     and `gifted-blue-bee-multiplier` all become camelCase. Spring bound both spellings;
+    #     this platform binds beans through Jackson, whose naming here is camelCase, and every
+    #     other game config in configs/ already is - `maxAmount` was the monolith's own camel case
+    #     even between kebab siblings, which is why it is the one key here that is not a re-keying.
+    #   Duration shorthand -> ISO-8601. `lifetime: 4s` becomes `PT4S` and `duration: 3s` becomes
+    #     `PT3S`. Spring's relaxed Duration binding read `4s`; Jackson reads java.time.Duration,
+    #     which parses ISO-8601 and nothing else - the same spelling configs/event.yml's `PT1H`
+    #     already uses. Same four seconds, same three seconds.
+    Rule("flame", _path_is("beeswarm/flame.yml"),
+         "simulator.beeswarm.flame", "migrated", "3",
+         "all nine keys, unchanged. This is the only GAME prefix that grants a stat - flame-heat's "
+         "two buffs, which the monolith shipped COMMENTED OUT and which therefore came from a Java "
+         "field initialiser typed `percentage` against a simulator.stat that declares RED_POLLEN "
+         "and BEE_ATTACK `flat`; written out as `type: flat` here, unchanged in value, because "
+         "Stat.canMerge compares getClass() and a mismatched class is dropped with no log and no "
+         "throw. The flame's red-bee-multiplier and gifted-red-bee-multiplier are carried and read "
+         "by nothing: their spawn path's producer needs PlayerCollectPollenEvent, which the frozen "
+         "PollenManager never fires. Two more re-keyings and neither changes a number: `lifetime: 4s` "
+         "and `duration: 3s` become PT4S and PT3S, because Spring's relaxed Duration shorthand does "
+         "not parse here and configs/event.yml's PT1H already shows the spelling that does; and "
+         "`buffs`, which the monolith wrote as a MAP keyed by stat name whose values repeated that "
+         "name, becomes the LIST of {type, name, value} every other stat-granting config in configs/ "
+         "is, so there is exactly one place a buff's name comes from"),
+    Rule("bubble", _path_is("beeswarm/bubble.yml"),
+         "simulator.beeswarm.bubble", "migrated", "3",
+         "all six keys, unchanged, and none of them a stat - so this prefix is deliberately NOT in "
+         "ConfigResourcesTest's STAT_REFERENCING_PREFIXES, since that test fails a listed prefix "
+         "yielding zero references. The mirror image of flame.yml's pollen-per-color and a much "
+         "wider patches-collect (29 is not a square, so it is a radius-2 disc of thirteen plus four "
+         "axis blocks at distance three, against a flame's five). gifted-blue-bee-multiplier is "
+         "carried and never applied because ServerBee.isGifted() is a constant false; no "
+         "spawn-probability-multiplier key is here either, because that is a phenomenon-side field "
+         "carried on BubbleService at 1. lifetime 4s is the only key not verbatim: it becomes PT4S, "
+         "because Spring's relaxed Duration shorthand does not parse here and configs/event.yml's "
+         "PT1H already shows the spelling that does"),
     # ---- Later: no prefix at all, because the subsystem does not exist ------------------
     Rule("bounding-boxes", _path_is("beeswarm/structure/structure.yml", "beeswarm/sprout/sprout-structure.yml",
                                      "beeswarm/item/equipable/sprinkler/sprinkler-structure.yml"),

@@ -289,6 +289,31 @@ public class ConfigResourcesTest {
             "simulator.beeswarm.ability.easter-bunny",
             "simulator.beeswarm.ability.pollen-mark",
 
+            // Task 38, the flame and the bubble. TWO buffs - the SMALLEST stat-granting prefix in the
+            // whole list by an order of magnitude, which is exactly why listing it matters: a table
+            // this short is the one a reader is most likely to assume is covered, and the
+            // per-prefix "0 references" assertion below would have caught its absence only if it had
+            // been listed.
+            //
+            // And it is the case where the monolith's SHIPPED FILE was not the source of the wrong
+            // type, which makes it a different failure from every other row here. `flame.yml` carried
+            // its `buffs:` block COMMENTED OUT, so the two buffs came from a Java field initialiser
+            // in `FlameHeatProperties` as
+            //   new PercentageStat(RED_POLLEN, 0.1F), new PercentageStat(BEE_ATTACK, 0.02F)
+            // and BOTH names are declared `flat` in simulator.stat (RED_POLLEN at line 245,
+            // BEE_ATTACK at line 195). A literal port would have started an effect that heats the
+            // air and buffs nobody - `Stat.canMerge` compares `getClass()` and
+            // `SimulatorPlayer.getStatValue` has no else branch, so the drop is silent. They are
+            // written out as `type: flat` in configs/flame.yml, unchanged in value because
+            // FlatStat and PercentStat both hold a bare double, and this listing is what makes a
+            // future edit to either line a build failure rather than an invisible no-op.
+            //
+            // `simulator.beeswarm.bubble` is deliberately ABSENT and this is the reason the per-prefix
+            // assertion exists: a bubble grants no stat at all, so listing it would fail the build
+            // rather than add coverage. Its six keys are all numbers and `configs/bubble.yml` says
+            // so where a reader of the values will find it.
+            "simulator.beeswarm.flame",
+
             // Task 24, the badges. 23 badges x 7 ranks = 161 references, and they are references
             // only because the buff is a `List<Stat>`: the monolith declared a stat NAME plus seven
             // numbers and no type at all, so a config in that shape cannot express a wrong type and

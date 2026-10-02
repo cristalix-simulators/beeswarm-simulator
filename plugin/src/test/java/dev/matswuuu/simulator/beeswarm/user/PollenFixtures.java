@@ -36,6 +36,21 @@ import java.util.UUID;
  * {@code FieldServiceTest} does it. The only Bukkit type that appears is {@code Location}, over a
  * mocked {@code World}, and only in the one test that exercises the location overload.
  *
+ * <h2>Public since the flame/bubble slice, and for the reason {@code TestBees} is</h2>
+ *
+ * <p>It was package-private, which was correct while every user was in
+ * {@code dev.matswuuu.simulator.beeswarm.user}. The flame and the bubble tests live in
+ * {@code dev.matswuuu.simulator.beeswarm.flame} and {@code ...bubble} and need the same three
+ * things this file builds — a {@link PollenManager} over a real {@link FieldService}, a
+ * {@link FieldService} over an in-code field, and a {@link BeeSwarmPlayer} with the collection path's
+ * stats registered — because a flame and a bubble both pay through
+ * {@link PollenManager#collectPollen} and asserting their payout against a stubbed funnel would
+ * assert nothing about the funnel. A copy of these three recipes inside the flame package would be
+ * the same class of duplication this repository has refused eight times.
+ *
+ * <p>So the class and its fixtures are public and the members are public with them. There is no
+ * state and no mutable static in it, so widening costs nothing that a second copy would not.
+ *
  * <h2>The field is capped at stage 0 so every flower has the same value</h2>
  *
  * <p>A field whose {@code value} is {@code 0} draws only stage 0, and
@@ -44,11 +59,11 @@ import java.util.UUID;
  * thirds or a whole flower at random and every absolute assertion in both test classes would be a
  * coin flip.
  */
-final class PollenFixtures {
+public final class PollenFixtures {
 
-    static final String WORLD = "pollen-test-world";
-    static final String FIELD = "sunflower";
-    static final UUID PLAYER_ID = new UUID(11, 12);
+    public static final String WORLD = "pollen-test-world";
+    public static final String FIELD = "sunflower";
+    public static final UUID PLAYER_ID = new UUID(11, 12);
 
     /**
      * The capacity a player gets unless a test asks for another one.
@@ -59,7 +74,7 @@ final class PollenFixtures {
      * chain assertion could be about the chain. The clamps are the subject of
      * {@code PollenManagerTest}, which asks for the capacity it needs.
      */
-    static final double DEFAULT_CAPACITY = 1e9;
+    public static final double DEFAULT_CAPACITY = 1e9;
 
     /**
      * What the two base multipliers default to, which is the value that means "no bonus".
@@ -69,7 +84,7 @@ final class PollenFixtures {
      * classes would be about a collection that cannot pay. The shipped {@code stat.yml} gives both
      * a {@code defaultValue: 1.0}, so this is the config's own reading, pinned rather than assumed.
      */
-    static final double DEFAULT_MULTIPLIER = 1.0;
+    public static final double DEFAULT_MULTIPLIER = 1.0;
 
     /**
      * The colour a test field is grown entirely in.
@@ -103,6 +118,20 @@ final class PollenFixtures {
             BeeStatNames.POLLEN,
             BeeStatNames.pollen(PollenColor.WHITE),
             BeeStatNames.pollen(PollenColor.RED),
+            // Added by the flame/bubble slice. `FLAME_POLLEN` and `BUBBLE_POLLEN` are `flat` here -
+            // stat.yml lines 395 and 425 - and both subsystems multiply by them through
+            // `StatHolder.calculate`, exactly as they multiply POLLEN and the colour's own stat.
+            // They belong in this list rather than being registered by each flame/bubble test
+            // because a name registered as the wrong class is the trap this fixture exists to
+            // avoid: `Stat.canMerge` compares getClass(), so a PercentStat here would make every
+            // flame payout read the default instead of the granted value, silently.
+            BeeStatNames.pollen(PollenColor.FLAME),
+            BeeStatNames.pollen(PollenColor.BUBBLE),
+            // BEE_ATTACK, because it is the SECOND stat the flame-heat effect grants (RED_POLLEN
+            // being the first, and it was already here). Its effect assertion reads
+            // `getStatValue(BEE_ATTACK)`, and an unregistered name throws out of the effect
+            // machinery rather than reading zero.
+            BeeStatNames.BEE_ATTACK,
             BeeStatNames.GOO,
             BeeStatNames.CAPACITY,
             BeeStatNames.HONEY_PER_POLLEN,
@@ -119,6 +148,12 @@ final class PollenFixtures {
             BeeStatNames.GOO_CONVERSION,
             BeeStatNames.instantConversion(PollenColor.WHITE),
             BeeStatNames.instantConversion(PollenColor.RED),
+            // And the two per-call instant stats a flame and a bubble pass through
+            // `PollenCalculation.withInstantStats`. `PollenManager`'s own class comment already
+            // named INSTANT_FLAME_CONVERSION and INSTANT_BUBBLE_CONVERSION as the two its future
+            // callers would use, and both are `percent` in stat.yml (lines 405 and 435).
+            BeeStatNames.instantConversion(PollenColor.FLAME),
+            BeeStatNames.instantConversion(PollenColor.BUBBLE),
             BeeStatNames.CAPACITY_MULTIPLIER,
             BeeStatNames.MOVE_SPEED,
             BeeStatNames.CRITICAL_CHANCE,
@@ -139,7 +174,7 @@ final class PollenFixtures {
      * crit sets the chance to {@code 1.0} and gets one on every collection, which is what makes
      * {@code PollenManagerTest.theCritsAreRolledOnThePollenBeforeTheChain} possible at all.
      */
-    static final class FixedRoll extends Random {
+    public static final class FixedRoll extends Random {
 
         @Override
         public double nextDouble() {
@@ -153,7 +188,7 @@ final class PollenFixtures {
      * reads it, but the effect that writes it is a later wave's item — exactly as in
      * {@code FlowerBlockStateTest}.
      */
-    static final class GooState extends FlowerStateData {
+    public static final class GooState extends FlowerStateData {
 
         GooState(long removeTime) {
             super(removeTime);
@@ -167,25 +202,25 @@ final class PollenFixtures {
     }
 
     /** A manager over this field whose crit rolls are fixed rather than random. See {@link FixedRoll}. */
-    static PollenManager managerOver(FieldService service) {
+    public static PollenManager managerOver(FieldService service) {
         return new PollenManager(service, new FixedRoll(), TestBridges.recording());
     }
 
-    static PollenManager managerOver(int beesRequired, FieldColor fieldColor) {
+    public static PollenManager managerOver(int beesRequired, FieldColor fieldColor) {
         return managerOver(fieldService(beesRequired, fieldColor));
     }
 
-    static FieldService fieldService(int beesRequired, FieldColor fieldColor) {
+    public static FieldService fieldService(int beesRequired, FieldColor fieldColor) {
         return fieldService(beesRequired, fieldColor, PollenColor.WHITE);
     }
 
-    static FieldService fieldService(int beesRequired,
+    public static FieldService fieldService(int beesRequired,
                                      FieldColor fieldColor,
                                      PollenColor pollenColor) {
         return new FieldService(List.of(field(beesRequired, fieldColor, pollenColor)));
     }
 
-    static Field field(int beesRequired, FieldColor fieldColor, PollenColor pollenColor) {
+    public static Field field(int beesRequired, FieldColor fieldColor, PollenColor pollenColor) {
         return new Field(FIELD, beesRequired, 0, fieldColor, Map.of(pollenColor, 100.0),
                 new FieldArea(WORLD, new V3(0, 64, 0), 1, 0));
     }
@@ -201,16 +236,16 @@ final class PollenFixtures {
      * {@link #fieldService(int, FieldColor, PollenColor)} — so a test that is about the colour step
      * of the chain says which colour it wants when it builds the field.
      */
-    static FlowerBlock flower(FieldService service) {
+    public static FlowerBlock flower(FieldService service) {
         return service.getField(FIELD).getFlowers().get(0);
     }
 
     /** The same flower carrying the goo state, which is what the two GOO steps of the chain need. */
-    static FlowerBlock gooFlower(FieldService service) {
+    public static FlowerBlock gooFlower(FieldService service) {
         return gooFlower(flower(service));
     }
 
-    static FlowerBlock gooFlower(FlowerBlock flower) {
+    public static FlowerBlock gooFlower(FlowerBlock flower) {
         flower.setState(new GooState(0L));
         return flower;
     }
@@ -242,7 +277,7 @@ final class PollenFixtures {
      * a test asks for a crit. Every other test is unaffected, because none of them sets either
      * name and the default is still zero.
      */
-    static BeeSwarmPlayer player(Map<String, Double> stats) {
+    public static BeeSwarmPlayer player(Map<String, Double> stats) {
         // withBalance(0.0), and it is load-bearing: honey is a GameResource since the shop landed,
         // so a bare player holds none, getHoney() reads 0.0 and setHoney writes nothing. Every
         // honey assertion in PollenManagerTest, PollenConversionServiceTest and
@@ -254,6 +289,10 @@ final class PollenFixtures {
         values.putIfAbsent(BeeStatNames.POLLEN, DEFAULT_MULTIPLIER);
         values.putIfAbsent(BeeStatNames.pollen(PollenColor.WHITE), DEFAULT_MULTIPLIER);
         values.putIfAbsent(BeeStatNames.pollen(PollenColor.RED), DEFAULT_MULTIPLIER);
+        // Same reasoning as WHITE/RED: a zero here would make every flame and bubble trip worth
+        // nothing, which is the shipped stat.yml's own default of 1.0.
+        values.putIfAbsent(BeeStatNames.pollen(PollenColor.FLAME), DEFAULT_MULTIPLIER);
+        values.putIfAbsent(BeeStatNames.pollen(PollenColor.BUBBLE), DEFAULT_MULTIPLIER);
         values.putIfAbsent(BeeStatNames.HONEY_PER_POLLEN, DEFAULT_MULTIPLIER);
         values.putIfAbsent(BeeStatNames.CRITICAL_CHANCE, 0.0);
         values.putIfAbsent(BeeStatNames.SUPER_CRITICAL_CHANCE, 0.0);
@@ -274,12 +313,12 @@ final class PollenFixtures {
     }
 
     /** A player with nothing configured: every rate 0, so every collection pays in pollen only. */
-    static BeeSwarmPlayer player() {
+    public static BeeSwarmPlayer player() {
         return player(Map.of());
     }
 
     /** A player holding {@code held} pollen with {@code capacity} capacity and nothing else set. */
-    static BeeSwarmPlayer playerHolding(double held, double capacity) {
+    public static BeeSwarmPlayer playerHolding(double held, double capacity) {
         return playerHolding(held, capacity, Map.of());
     }
 
@@ -288,7 +327,7 @@ final class PollenFixtures {
      * {@code stats}. A capacity clamp is only reachable on a player whose capacity is a real
      * number, so the two cannot be built independently in the tests that need both.
      */
-    static BeeSwarmPlayer playerHolding(double held,
+    public static BeeSwarmPlayer playerHolding(double held,
                                         double capacity,
                                         Map<String, Double> stats) {
         Map<String, Double> values = new HashMap<>(stats);
@@ -298,14 +337,14 @@ final class PollenFixtures {
         return player;
     }
 
-    static FlatStat flat(String name, double value) {
+    public static FlatStat flat(String name, double value) {
         FlatStat stat = new FlatStat();
         stat.setName(name);
         stat.setValue(value);
         return stat;
     }
 
-    static PercentStat percent(String name, double value) {
+    public static PercentStat percent(String name, double value) {
         PercentStat stat = new PercentStat();
         stat.setName(name);
         stat.setValue(value);

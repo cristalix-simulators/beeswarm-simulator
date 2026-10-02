@@ -300,7 +300,7 @@ class ServerBeeGatherHandlerTest {
 
         ServerBeeGatherHandler noBukkit = new ServerBeeGatherHandler(
                 this.controller, this.fields, this.funnel, new FixedGatherAmount(TRIP),
-                this::resolve) {
+                this::resolve, gathered -> { }) {
             @Override
             protected Player player(UUID playerId) {
                 return null;
@@ -326,7 +326,8 @@ class ServerBeeGatherHandlerTest {
     void theHandlerRegistersItselfIntoTheChain() {
         TestBees.StubController fresh = new TestBees.StubController();
         ServerBeeGatherHandler gather = new ServerBeeGatherHandler(
-                fresh, this.fields, this.funnel, new FixedGatherAmount(TRIP), this::resolve);
+                fresh, this.fields, this.funnel, new FixedGatherAmount(TRIP), this::resolve,
+                gathered -> { });
 
         assertSame(gather, fresh.getHandler(BeeGatherHandler.class),
                 "BeeEntityController.move walks this chain, so an unregistered handler is a bee "
@@ -456,7 +457,8 @@ class ServerBeeGatherHandlerTest {
      * {@link FieldService} lookup, the pricing and the delivery — is production code.
      */
     private ServerBeeGatherHandler handler(BeeGatherAmountSource amount, Function<UUID, BeeSwarmPlayer> lookup) {
-        return new ServerBeeGatherHandler(this.controller, this.fields, this.funnel, amount, lookup) {
+        return new ServerBeeGatherHandler(this.controller, this.fields, this.funnel, amount, lookup,
+                gathered -> { }) {
             @Override
             protected Player player(UUID playerId) {
                 return bukkitPlayer;
