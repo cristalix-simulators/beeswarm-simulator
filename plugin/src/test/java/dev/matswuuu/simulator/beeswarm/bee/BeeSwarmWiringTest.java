@@ -156,9 +156,19 @@ class BeeSwarmWiringTest {
 
     @Test
     void slotsAreSortedByHeightNotByMapOrder() {
-        // Sorted by height, because the bee index IS the slot index. The monolith sorted the list
-        // and then indexed it; nothing re-derives the mapping, so a player whose bees are
-        // persisted against slot indices would find them in different slots after an unsorted build.
+        // Sorted by height, because the bee index IS the slot index: the bee index is the index into
+        // the PERSISTED roster (BeeSwarmPlayerDocument.bees), and the coordinates are re-derived from
+        // the map at every boot. So this assertion is what makes the index-to-coordinate mapping
+        // reproducible across restarts.
+        //
+        // It is NOT a claim about income, which is what an earlier version of this comment asserted
+        // when it called the order "load-bearing" and said a player "would find their bees in
+        // different slots". They would find them in different slots - and would pay exactly the same,
+        // because the spin's state, makeHoney and isTargetReached are all keyed on the index and a V3
+        // carries no world. The LENGTH is not a loss of income either, which is less obvious and is
+        // pinned by BeeHiveHandlerTest.aBeeWhoseSlotLookupThrowsStillPaysAtTheSameCadence.
+        // WorldHiveSlots' class comment now states the whole split: a reproducible order, and a length
+        // whose failure mode is a bee in the wrong place plus a log flood.
         WorldHiveSlots slots = new WorldHiveSlots(List.of(
                 new V3(0, 70, 0), new V3(0, 64, 0), new V3(0, 66, 0)));
 
@@ -170,10 +180,10 @@ class BeeSwarmWiringTest {
 
     @Test
     void slotsAtTheSameHeightKeepTheInputOrder() {
-        // The tie-break half of "the order is load-bearing". A plain sort on y leaves ties in
-        // whatever order the platform enumerated the worlds, and that would make slot 1 mean
-        // different coordinates on two servers. Fixing the input order (worlds by id, points by
-        // declaration) before the stable y-sort is what makes the result total.
+        // The tie-break half of the same claim: without it, two slots at one height could swap
+        // between boots, so the assertion above would hold and the mapping still would not be
+        // reproducible. Fixing the input order (worlds by id, points by declaration order) before the
+        // stable y-sort is what makes the result total.
         WorldHiveSlots slots = new WorldHiveSlots(List.of(
                 new V3(0, 64, 3), new V3(0, 64, 1), new V3(0, 64, 2)));
 

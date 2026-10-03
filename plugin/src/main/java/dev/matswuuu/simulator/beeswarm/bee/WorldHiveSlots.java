@@ -34,18 +34,62 @@ import java.util.List;
  * <h2>Sorted by height, because the bee index IS the slot index</h2>
  *
  * <p>The monolith sorted the list and then indexed it, so bee {@code i} occupies the {@code i}-th
- * slot from the bottom. Nothing else re-derives the mapping, so the order is load-bearing rather
- * than cosmetic: a player whose bees are persisted against slot indices would find them in
- * different slots after an unsorted build. Ties keep the map's own order, which
- * {@code getPoints} copies out of a {@code LinkedHashMap}-backed list.
+ * slot from the bottom. Ties keep the map's own order, which {@code getPoints} copies out of a
+ * {@code LinkedHashMap}-backed list.
+ *
+ * <h2>What the order decides, exactly — an earlier draft called it "load-bearing"</h2>
+ *
+ * <p>This comment used to say the order was "load-bearing rather than cosmetic", and
+ * {@code BeeSwarmWiringTest} repeated the word in the assertion that pins the sort. A claim
+ * repeated in two files and never checked is exactly what makes it suspect, so here is what is
+ * actually true — and the answer turns out to be smaller than either version claimed.
+ *
+ * <p><b>The index is persisted; the coordinates are not.</b> {@code beeIndex} is the index into
+ * {@code BeeSwarmPlayer.getBees()}, which {@code BeeSwarmPlayerDocument} writes and reads as an
+ * ordered list, and {@code ServerBeeEntityController.tick} hands that same index to every handler.
+ * So a given bee keeps its index across sessions, while its coordinates are re-derived here at
+ * every boot from map data nobody in this repository controls. <b>The sort is what makes that
+ * derivation reproducible</b> — without it, slot {@code i} is whatever order {@code getPoints()}
+ * happened to return, and nothing in this repository or the platform's contract says that is the
+ * same order on the next boot.
+ *
+ * <p><b>And that is all it decides: where a bee sits, never what it pays.</b> The spin's per-bee
+ * state is keyed on {@code beeIndex}
+ * ({@code convertingBeeMap.get(playerId).computeIfAbsent(beeIndex, ...)}), {@code makeHoney} takes
+ * the same index, and {@code BeeEntityController.isTargetReached} is a squared distance between two
+ * {@link V3}s — and a {@link V3} has no world in it, so the bee converges on whatever coordinates
+ * it was handed. Permute this list and every converting bee moves to a different physical slot at
+ * the next boot; the player's honey is unchanged.
+ *
+ * <p><b>The length does not change the income either, which is the half that is not obvious.</b>
+ * {@link #position(int)} throws {@link IndexOutOfBoundsException} for an index past the end — pinned
+ * for the empty case by
+ * {@code BeeSwarmWiringTest.aMapWithNoHiveslotPointIsEmptyRatherThanFatal} — and the throw escapes
+ * {@code BeeHiveHandler.handle} and {@code BeeEntityController.move} into the per-bee
+ * {@code catch (RuntimeException)} in {@code ServerBeeEntityController.tick}. The natural reading is
+ * that the bee stops earning. It does not: because the failed call never reaches the
+ * {@code bee.setTarget} in {@code move}, the bee's target is still the player's own position, its
+ * position is still there too, {@code isTargetReached} stays true and the spin advances on schedule.
+ * {@code BeeHiveHandlerTest.aBeeWhoseSlotLookupThrowsStillPaysAtTheSameCadence} runs it and gets the
+ * same 53rd call the happy path gets. So a roster larger than the map's {@code hiveslot} count costs
+ * a bee that spins in place at the player instead of at the hive, and one error line per bee per
+ * tick — not a player earning less.
+ *
+ * <p>So: a reproducible order, and a length whose failure mode is a log flood and a bee in the wrong
+ * place. Anyone reading "load-bearing" here and concluding that changing the sort would change
+ * somebody's income has read more into it than the code supports.
  *
  * <h2>All worlds, not the start world — a deliberate divergence</h2>
  *
  * <p>The monolith read <b>one</b> world. This reads every world the service reports, which is a
  * real difference and is stated here rather than left implicit, because of the ordering above: a
- * second world declaring {@code hiveslot} would silently renumber every bee's slot. That is
- * harmless today — the Wave 1 world config ships a single world, {@code apiary} — and the
- * alternative, hard-coding a start world, would be a different guess.
+ * second world declaring {@code hiveslot} would put its slots into the same index space, so bee
+ * {@code i} would orbit coordinates that are meaningful in a world it is not in. Nothing detects
+ * that, because {@link HiveSlotSource} returns a bare {@link V3} and cannot say which world a slot
+ * belongs to — the exact hazard {@link dev.matswuuu.simulator.beeswarm.hive.HiveZone} carries a
+ * {@code worldId} for. It costs no honey (see above), but it parks bees at coordinates nobody chose
+ * and says nothing about it. The Wave 1 world config ships a single world, {@code apiary}, so the
+ * case does not arise; the alternative, hard-coding a start world, would be a different guess.
  *
  * <p>To keep the order total rather than platform-dependent, worlds are visited in id order and
  * each map's points in declaration order before the y-sort, so the sequence is reproducible on any
@@ -127,6 +171,9 @@ public class WorldHiveSlots implements HiveSlotSource {
      * <p>A stable sort on y alone, over a deterministically-ordered input — worlds by id, points by
      * declaration order. That makes the result a total order, so two slots at the same height keep a
      * defined position instead of whatever the platform happened to return.
+     *
+     * <p>The class comment says precisely what this ordering is and is not worth; the short version
+     * is that it buys a reproducible index-to-coordinate mapping and no income change at all.
      */
     private static List<V3> sorted(List<V3> points) {
         List<V3> slots = new ArrayList<>(points);
