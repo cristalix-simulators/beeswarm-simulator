@@ -18,6 +18,7 @@ import org.bukkit.Location;
 import java.util.Collection;
 import java.util.Objects;
 import java.util.Random;
+import java.util.function.Consumer;
 
 /**
  * The single funnel every path to pollen goes through. Ported from the monolith's
@@ -211,16 +212,21 @@ import java.util.Random;
  *       as a {@code StatProvider}, which is not the same thing — so there is no boost to read and
  *       the multiplier list is gone rather than faked at {@code 1}.
  *       {@link CalculationUtil#applyMultipliers} is the seam it comes back through.</li>
- *   <li><b>{@code PlayerCollectPollenEvent}.</b> The monolith fired a cancellable Bukkit event
- *       between the second capacity clamp and the pollen payout, and <b>seven</b> listeners hooked
- *       it. Six are abilities and field mechanics: the soul ability, the ant challenge, the
- *       random-item field, the sprout, and the bubble and flame gathering passives. The seventh,
- *       {@code listener.pollen.GamePlayerCollectPollenEventListener}, was the quest and leaderboard
- *       subsystem and is now {@link CollectionProgressBridge} — its four {@code UserCompleteTaskEvent}s
- *       collapse into one resource credit, and its per-colour leaderboard write into two criteria,
- *       because {@code ResourceRequirement} is the platform's only quest mechanism that can be
- *       driven from here. <b>The cancellation hook is still gone: nothing on this platform can
- *       cancel a collection.</b> The four ability listeners arrive with their abilities.</li>
+ *   <li><b>{@code PlayerCollectPollenEvent} — halved, and now fired.</b> The monolith fired a
+ *       <em>cancellable</em> Bukkit event between the second capacity clamp and the pollen payout,
+ *       and <b>seven</b> listeners hooked it. <b>The notification is here</b>, at that exact line, and
+ *       <b>the cancellation hook is not</b>: {@link #notifyCollectionListeners} returns nothing, this
+ *       method never consults a listener, and nothing on this platform can cancel a collection. The
+ *       two gathering-passive listeners —
+ *       {@link dev.matswuuu.simulator.beeswarm.flame.FlameCollectPollenListener} and
+ *       {@link dev.matswuuu.simulator.beeswarm.bubble.BubbleCollectPollenListener} — are ported and
+ *       wired through it, which is why {@link dev.matswuuu.simulator.beeswarm.flame.FlameConfiguration}'s
+ *       {@code redBeeMultiplier} and
+ *       {@code giftedRedBeeMultiplier} finally have a reader. Six are not: four abilities (the soul
+ *       ability, the ant challenge, the random-item field, the sprout) arrive with their abilities,
+ *       and the quest and leaderboard half is {@link CollectionProgressBridge}, whose four
+ *       {@code UserCompleteTaskEvent}s collapse into one resource credit and whose per-colour
+ *       leaderboard write becomes two criteria.</li>
  *   <li><b>The {@code addHoney} task event.</b> The monolith's
  *       {@code playerService.addHoney(user, honey)} was not just a setter: it also fired
  *       {@code UserCompleteTaskEvent(MAKE_HONEY, honey)} and wrote
@@ -259,9 +265,38 @@ import java.util.Random;
 @Slf4j
 public class PollenManager {
 
+    /**
+     * The listeners a collection notifies, before {@link #setCollectionListeners(Consumer)} has
+     * been called: one named constant, so "is anything wired?" is a comparison rather than a
+     * {@code null} check at the fire site.
+     *
+     * <p>{@link #hasCollectionListeners()} exists because the alternative is a
+     * {@code collectionListeners == null} test somewhere in a test, and a default that silently
+     * swallows every notification is the "green build, green suite, no income" defect this class's
+     * own {@link #collectionProgress} parameter was made non-nullable to rule out. Nothing here can
+     * be observed from the outside until the composition root wires it, so the constant is the
+     * honest place for the question.
+     */
+    public static final Consumer<PollenCollection> NO_COLLECTION_LISTENERS = collected -> {
+    };
+
     private final FieldService fieldService;
     private final Random random;
     private final CollectionProgressBridge collectionProgress;
+
+    /**
+     * The monolith's {@code PlayerCollectPollenEvent} listener set, flattened into one
+     * {@link Consumer}. {@link #NO_COLLECTION_LISTENERS} until wired, never {@code null}.
+     *
+     * <p>Not a constructor parameter, and the reason is a genuine cycle rather than a preference:
+     * both listeners reach {@link dev.matswuuu.simulator.beeswarm.flame.FlameService} and
+     * {@link dev.matswuuu.simulator.beeswarm.bubble.BubbleService}, and both of those take a
+     * {@code PollenManager} because a flame and a bubble pay back through this class. The composition
+     * root therefore cannot build this at the point it builds the funnel, and the setter is the
+     * answer — the same one {@link dev.matswuuu.simulator.beeswarm.flame.FlameService#setLifetimeMultiplier(double)}
+     * already is for a collaborator wired further down the same method.
+     */
+    private Consumer<PollenCollection> collectionListeners = NO_COLLECTION_LISTENERS;
 
     /**
      * {@code collectionProgress} is <b>required</b>, and deliberately so.
@@ -278,6 +313,70 @@ public class PollenManager {
         this.fieldService = Objects.requireNonNull(fieldService, "fieldService");
         this.random = Objects.requireNonNull(random, "random");
         this.collectionProgress = Objects.requireNonNull(collectionProgress, "collectionProgress");
+    }
+
+    /**
+     * Installs the listeners an accepted collection notifies — the monolith's
+     * {@code event.callEvent()}, with the listener list instead of the bus.
+     *
+     * <p>Called once, by {@link dev.matswuuu.simulator.beeswarm.BeeSwarmSimulatorModule}, after the
+     * flame and bubble services exist. Replacing rather than adding is deliberate: there is one
+     * consumer shape in this repository — a composed lambda — and a method that accumulated
+     * listeners would be the registry this project has refused nine times.
+     *
+     * @throws NullPointerException on {@code null}, because a null here would be a collection that
+     *                              pays out and notifies nobody, which is the failure this seam
+     *                              exists to be visible about
+     */
+    public void setCollectionListeners(Consumer<PollenCollection> collectionListeners) {
+        this.collectionListeners = Objects.requireNonNull(collectionListeners, "collectionListeners");
+    }
+
+    /**
+     * Whether anything has been wired into {@link #setCollectionListeners(Consumer)}.
+     *
+     * <p>Identity against {@link #NO_COLLECTION_LISTENERS} rather than a {@code != null} test,
+     * because the field is never null — so a reader asking "is the passive chain wired?" gets an
+     * answer about the <em>wiring</em> and not about a field's initial value.
+     */
+    public boolean hasCollectionListeners() {
+        return this.collectionListeners != NO_COLLECTION_LISTENERS;
+    }
+
+    /**
+     * Notifies the listeners, and <b>swallows anything one of them throws</b>.
+     *
+     * <p>Bukkit's {@code callEvent} logs a throwing listener and carries on to the next one, and
+     * swallowing is the part of that which is reproduced rather than a courtesy: the call sits
+     * between the second capacity clamp and the pollen payout, so a listener that propagated would
+     * decide whether a player was paid at all. That is precisely the "the money path depends on a
+     * plugin" shape this repository refuses.
+     *
+     * <p><b>One difference from {@code callEvent}, stated rather than hidden.</b> Bukkit could carry
+     * on to the <em>next listener</em>; a single composed {@link Consumer} is one unit, so a throw
+     * costs the rest of <em>this</em> one. Preserving Bukkit's granularity exactly would mean a
+     * {@code List<Consumer<PollenCollection>>} iterated here, and a registry is the invisible second
+     * place behaviour could appear from that this repository has refused nine times. Two listeners,
+     * neither of which writes any state the other reads, is the whole of what is lost.
+     *
+     * <h2>The contract, and what replaces the monolith's {@code Cancellable}</h2>
+     *
+     * <p><b>A collection listener must not change the player's pollen, their honey or the flower's
+     * value.</b> Everything {@link #collectPollen(BeeSwarmPlayer, FlowerBlock, PollenSource, PollenCalculation)}
+     * does after this line is {@code player.setPollen(player.getPollen() + remaining)} plus
+     * {@link CollectionProgressBridge#recordPollen}, so a listener that wrote to the player would
+     * change what the player is paid. The monolith's answer to that was {@code Cancellable}, which
+     * gave seven listeners a veto over a payout; there is no veto here, so the obligation is a rule
+     * and {@code PollenManagerNotificationTest} pins the payout from both sides — with a listener
+     * attached and without one — rather than taking any listener's word for it.
+     */
+    private void notifyCollectionListeners(BeeSwarmPlayer player, FlowerBlock flowerBlock) {
+        try {
+            this.collectionListeners.accept(new PollenCollection(player, flowerBlock));
+        } catch (RuntimeException e) {
+            log.error("A pollen-collection listener threw for player {} on the flower at {}; the "
+                    + "collection itself is unaffected", player.getId(), flowerBlock.getPosition(), e);
+        }
     }
 
     /**
@@ -414,6 +513,25 @@ public class PollenManager {
             player.setPollen(Math.max(userPollen, userCapacity));
             return new CollectedPollenData();
         }
+
+        // The monolith's three lines here, reduced to one:
+        //
+        //     var event = new PlayerCollectPollenEvent(gamePlayer, flowerBlock, field,
+        //             notConvertedPollen);
+        //     event.callEvent();
+        //     if (event.isCancelled()) return new CollectedPollenData();
+        //
+        // BETWEEN THE SECOND CLAMP AND THE PAYOUT, which is where they were and which is the only
+        // placement that is not a different event: a notification above clamp two would tell a
+        // listener about a collection the player is about to be refused, and one below the payout
+        // would tell it about a collection already banked. Neither reaches the pollen or honey the
+        // player is about to be paid either way - see notifyCollectionListeners for the contract -
+        // but the LINE is the monolith's and a listener reading the flower will find it drained
+        // exactly once, not twice.
+        //
+        // The cancellation half is gone and that is the deliberate half: nothing here reads a
+        // verdict, so a collection cannot be vetoed.
+        notifyCollectionListeners(player, flowerBlock);
 
         if (remaining >= 1 && !infinitive) {
             player.setPollen(player.getPollen() + remaining);

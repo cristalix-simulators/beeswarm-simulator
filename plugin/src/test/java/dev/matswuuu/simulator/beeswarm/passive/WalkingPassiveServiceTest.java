@@ -364,8 +364,10 @@ class WalkingPassiveServiceTest {
 
             assertEquals(0, sweep(player).tick(), ability + " is granted and nothing fires: "
                     + "the two gathering ones are read off a BEE type by FlameGatherListener and "
-                    + "BubbleGatherListener, and the soul one is a chain whose only writer is a "
-                    + "PlayerCollectPollenEvent listener this port does not have");
+                    + "BubbleGatherListener, or off the PLAYER by FlameCollectPollenListener and "
+                    + "BubbleCollectPollenListener - neither of which is this sweep - and the soul "
+                    + "one is a chain whose only writer is a fourth PlayerCollectPollenEvent "
+                    + "listener that is still not ported");
             assertEquals(0.0D, player.getPollen(), EPSILON);
             assertFalse(this.flower.containsState(FlowerStateKey.GOO));
             assertFalse(this.flower.containsState(FlowerStateKey.ICE));

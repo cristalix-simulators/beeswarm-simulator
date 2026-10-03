@@ -16,6 +16,7 @@ import dev.matswuuu.simulator.guide.GuideService;
 import dev.matswuuu.simulator.notification.NotificationService;
 import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
 import dev.matswuuu.simulator.player.SimulatorPlayerService;
+import dev.matswuuu.simulator.quest.QuestService;
 import dev.matswuuu.simulator.rebirth.RebirthService;
 import dev.matswuuu.simulator.resourcepack.ResourcePackService;
 import dev.matswuuu.simulator.settings.PlayerSettingsService;
@@ -113,6 +114,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
             ConfigSupplier<GameResourceConfig> resourceConfig,
             GuideService guideService,
             BattlePassService battlePassService,
+            QuestService questService,
             BoosterService boosterService,
             RebirthService rebirthService,
             VipService vipService,
@@ -121,7 +123,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
         super(BIND_CATEGORY, worldService, playerService, resourcePackService,
                 statService, gameObjectService, auraService, petService, perkService,
                 eventService, settingsService, notificationService, visualObjectService,
-                resourceConfig, guideService, battlePassService, boosterService,
+                resourceConfig, guideService, battlePassService, questService, boosterService,
                 rebirthService, vipService, chatService, leaderboardService);
         this.module = module;
     }

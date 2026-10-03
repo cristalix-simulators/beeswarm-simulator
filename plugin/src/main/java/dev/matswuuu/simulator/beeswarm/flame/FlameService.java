@@ -1,6 +1,9 @@
 package dev.matswuuu.simulator.beeswarm.flame;
 
 import dev.matswuuu.config.ConfigSupplier;
+import dev.matswuuu.simulator.beeswarm.bee.BssBeeColor;
+import dev.matswuuu.simulator.beeswarm.bee.BssBeeType;
+import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig;
 import dev.matswuuu.simulator.beeswarm.effect.BssEffectService;
 import dev.matswuuu.simulator.beeswarm.effect.BssStackableEffectContainer;
 import dev.matswuuu.simulator.beeswarm.field.FieldPosition;
@@ -49,24 +52,33 @@ import java.util.function.LongSupplier;
  * needs a client</b>, which is what separates this slice from the token slice: there, the state was
  * a position and a flight and nothing could act on it without the rendering.
  *
- * <h2>The two spawn paths, and why only one of them is ported</h2>
+ * <h2>The two spawn paths, and the multiplier that tells them apart</h2>
  *
  * <ol>
  *   <li><b>By a bee gathering</b> — {@link #spawnFlame(BeeSwarmPlayer, int, FieldPosition)} — the
  *       monolith's {@code spawnFlame(User, Bee, Location)}. Its gate is the gathering bee's type
  *       carrying {@code GATHERING_FLAME}, its multiplier is {@code beeLevel ×
  *       beeLevelMultiplier}, and its producer is
- *       {@link dev.matswuuu.simulator.beeswarm.bee.GatheredBee}. <b>Ported and wired.</b></li>
- *   <li><b>By the player collecting pollen</b> — the monolith's {@code spawnFlame(User, Location)} —
- *       whose multiplier sums {@code redBeeMultiplier} over every RED bee the player owns. Its gate
- *       is the <em>player</em> holding the {@code GATHERING_FLAME} passive, and its producer was
- *       {@code PlayerCollectPollenGatheringFlameEventListener} on {@code PlayerCollectPollenEvent}.
- *       <b>Not ported, and it is a refusal rather than an omission.</b> That event is fired from
- *       inside {@link PollenManager#collectPollen}, and {@code user/} is frozen for this wave — see
- *       "What is not here". Porting the multiplier without its gate would put a second,
- *       unreachable way to spawn a flame in the file, which is the composition root's lie in a
- *       smaller package.</li>
+ *       {@link dev.matswuuu.simulator.beeswarm.bee.GatheredBee}.</li>
+ *   <li><b>By the player collecting pollen</b> — {@link #spawnFlame(BeeSwarmPlayer, FieldPosition)} —
+ *       the monolith's {@code spawnFlame(User, Location)}, whose multiplier sums
+ *       {@link FlameConfiguration#getRedBeeMultiplier()} over <b>every RED bee the player owns</b>
+ *       rather than over the one bee that gathered. Its gate is the <em>player</em> holding the
+ *       {@code GATHERING_FLAME} passive, and its producer is
+ *       {@link FlameCollectPollenListener} on {@link dev.matswuuu.simulator.beeswarm.user.PollenCollection}.</li>
  * </ol>
+ *
+ * <p>Both are ported and both are wired. The second one was refused by three consecutive slices —
+ * its only producer was a {@code PlayerCollectPollenEvent} listener, and that event was fired from
+ * inside {@link PollenManager#collectPollen}, in the frozen {@code user/} package, on the
+ * pollen-and-money path. {@link PollenManager} now fires the notification as a flattened
+ * {@link java.util.function.Consumer} at the monolith's exact line, which is what unblocked it; see
+ * that class and {@link dev.matswuuu.simulator.beeswarm.user.PollenCollection}.
+ *
+ * <p><b>The LRU key is one flame per owner per block, so the two paths replace one another</b>
+ * rather than stacking. That was the monolith's {@code Cache.put} and it is the reason a player who
+ * both has the passive and owns a {@code fire} bee gets one flame per block and not two.
+ *
  *
  * <h2>The registry is a 1000-entry LRU, not a Guava cache</h2>
  *
@@ -112,10 +124,11 @@ import java.util.function.LongSupplier;
  *       eleven listeners could react; there is no event bus here and {@code BssEffectService.start}
  *       is the direct call. See that class's own list of the eleven.</li>
  *   <li><b>{@code localizedName}.</b> No i18n layer; see {@link FlameHeatProperties}.</li>
- *   <li><b>The player path's {@code redBeeMultiplier} and {@code giftedRedBeeMultiplier}.</b>
- *       Carried on {@link FlameConfiguration} because the monolith's config file declared them and
- *       dropping the keys would make a {@code /sim reload} of a correct file a bind failure. Read by
- *       nothing today, which is stated rather than hidden.</li>
+ *   <li><b>The player path's {@code redBeeMultiplier} and {@code giftedRedBeeMultiplier} are now
+ *       read</b>, by {@link #spawnFlame(BeeSwarmPlayer, FieldPosition)} — which is what
+ *       {@link FlameCollectPollenListener} calls. They were carried for three slices with no reader,
+ *       and the reader is the listener this slice wires. The gifted term is still inert: see
+ *       {@link dev.matswuuu.simulator.beeswarm.bee.ServerBee#isGifted()}.</li>
  * </ul>
  *
  * <h2>Threading: main thread</h2>
@@ -164,9 +177,36 @@ public class FlameService {
     private final PollenManager pollenManager;
     private final BssEffectService effectService;
     private final ConfigSupplier<FlameConfiguration> configuration;
+    private final ConfigSupplier<BssBeeTypeConfig> beeTypes;
     private final Function<UUID, BeeSwarmPlayer> playerLookup;
     private final PlayerPositions positions;
     private final LongSupplier clock;
+
+    /**
+     * @param configuration read per call, so a {@code /sim reload} reaches the next spawn
+     * @param beeTypes      the catalogue {@link #spawnFlame(BeeSwarmPlayer, FieldPosition)} resolves a
+     *                      RED bee through, and a supplier rather than a bound bean for
+     *                      {@link dev.matswuuu.simulator.beeswarm.bee.BeeTypeAmounts}'s reason. It is
+     *                      the <b>eighth</b> argument, which is one more than this file wanted, and
+     *                      it is recorded here rather than left for the next reader to count
+     */
+    public FlameService(FieldService fieldService,
+                        PollenManager pollenManager,
+                        BssEffectService effectService,
+                        ConfigSupplier<FlameConfiguration> configuration,
+                        ConfigSupplier<BssBeeTypeConfig> beeTypes,
+                        Function<UUID, BeeSwarmPlayer> playerLookup,
+                        PlayerPositions positions,
+                        LongSupplier clock) {
+        this.fieldService = Objects.requireNonNull(fieldService, "fieldService");
+        this.pollenManager = Objects.requireNonNull(pollenManager, "pollenManager");
+        this.effectService = Objects.requireNonNull(effectService, "effectService");
+        this.configuration = Objects.requireNonNull(configuration, "configuration");
+        this.beeTypes = Objects.requireNonNull(beeTypes, "beeTypes");
+        this.playerLookup = Objects.requireNonNull(playerLookup, "playerLookup");
+        this.positions = Objects.requireNonNull(positions, "positions");
+        this.clock = Objects.requireNonNull(clock, "clock");
+    }
 
     /**
      * The monolith's {@code getKey}: one flame per owner per block.
@@ -202,22 +242,6 @@ public class FlameService {
      * drops — the monolith's behaviour for the same input.
      */
     private double lifetimeMultiplier = 1.0D;
-
-    public FlameService(FieldService fieldService,
-                        PollenManager pollenManager,
-                        BssEffectService effectService,
-                        ConfigSupplier<FlameConfiguration> configuration,
-                        Function<UUID, BeeSwarmPlayer> playerLookup,
-                        PlayerPositions positions,
-                        LongSupplier clock) {
-        this.fieldService = Objects.requireNonNull(fieldService, "fieldService");
-        this.pollenManager = Objects.requireNonNull(pollenManager, "pollenManager");
-        this.effectService = Objects.requireNonNull(effectService, "effectService");
-        this.configuration = Objects.requireNonNull(configuration, "configuration");
-        this.playerLookup = Objects.requireNonNull(playerLookup, "playerLookup");
-        this.positions = Objects.requireNonNull(positions, "positions");
-        this.clock = Objects.requireNonNull(clock, "clock");
-    }
 
     /**
      * The monolith's {@code setLifetimeMultiplier}, and the line a phenomenon handler writes.
@@ -274,6 +298,98 @@ public class FlameService {
         double multiplier = new dev.matswuuu.simulator.beeswarm.bee.ServerBee(bee).getLevel()
                 * config.getBeeLevelMultiplier();
         return put(owner, position, multiplier, config);
+    }
+
+    /**
+     * Spawns a flame at {@code position} for {@code owner}, worth
+     * {@code redBeeMultiplier per RED bee the player owns}.
+     *
+     * <p>The monolith's {@code spawnFlame(User gamePlayer, Location location)}, body for body:
+     *
+     * <pre>{@code
+     *   var multiplier = 0D;
+     *   for (var bee : gamePlayer.getBees().getNotNullBees()) {
+     *       if (bee.getBeeType().getColor() != Bee.Color.RED) continue;
+     *       multiplier += bee.isGifted()
+     *           ? flameConfiguration.getGiftedRedBeeMultiplier()
+     *           : flameConfiguration.getRedBeeMultiplier();
+     *   }
+     * }</pre>
+     *
+     * <p><b>This is a different flame from {@link #spawnFlame(BeeSwarmPlayer, int, FieldPosition)}
+     * and the difference is the multiplier's source, not its size.</b> The bee path prices a flame
+     * off the one bee that gathered; this one prices it off <em>every</em> RED bee the player owns,
+     * so a player with six of them collects a flame worth six times as much from a single flower.
+     * That is the monolith's split and it is asserted from both ends — see
+     * {@code FlameCollectPollenListenerTest}.
+     *
+     * <h2>Why this needs the bee catalogue, and why that is one more constructor argument</h2>
+     *
+     * <p>{@code bee.getBeeType().getColor()} is a lookup by the {@code type} string a
+     * {@link dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer.BeeEntry} holds, so answering it
+     * needs {@link dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig}. The rule is
+     * <b>kept in the service</b> rather than pushed into the listener, because that is where the
+     * monolith had it and because moving it out would make the caller responsible for a number the
+     * config owns. The cost is an eighth argument, which is more than this file wanted; see the
+     * class comment's note about {@code playerLookup} and {@link PlayerPositions} being the same
+     * question asked twice, and treat this as a third such seam rather than a new kind of one.
+     *
+     * <p>Read through {@link #beeTypes()} per call, not from a captured bean, for
+     * {@link dev.matswuuu.simulator.beeswarm.bee.BeeTypeAmounts}'s reason: a
+     * {@code /sim reload} rebinds the prefix into a fresh instance and a field would keep pointing at
+     * the pre-reload catalogue.
+     *
+     * <h2>The gift term is read and never applied</h2>
+     *
+     * <p>{@code giftedRedBeeMultiplier} is the monolith's and it is in the shipped
+     * {@code configs/flame.yml}. {@link dev.matswuuu.simulator.beeswarm.bee.ServerBee#isGifted()} is
+     * a constant {@code false} — {@code BeeEntry} has no {@code gifted} field — so every RED bee
+     * contributes {@link FlameConfiguration#getRedBeeMultiplier()}. The arithmetic is complete so
+     * that the gifting wave changes one line here and nothing else. This is the same inert term
+     * {@link #spawnFlame(BeeSwarmPlayer, int, FieldPosition)}'s bubble sibling already carries.
+     *
+     * <h2>A bee naming a species the catalogue has lost throws, and that is the monolith's too</h2>
+     *
+     * <p>{@code requireByName} raises rather than answering "not red", exactly as
+     * {@link dev.matswuuu.simulator.beeswarm.flame.FlameGatherListener} documents: a saved bee naming
+     * a species the catalogue has lost is a defect worth naming. It is reached from the passive
+     * sweep's per-player guard and from {@link #tick()}'s own scheduler guard, so the cost is the
+     * tick rather than the task.
+     *
+     * @return the flame now in the registry. Never {@code null} on this path — there is no index to
+     *         fail — and a zero-multiplier flame is still spawned, because the monolith spawned one
+     *         and a player with no RED bee and the passive would otherwise collect nothing at all
+     *         for holding it
+     */
+    public Flame spawnFlame(BeeSwarmPlayer owner, FieldPosition position) {
+        FlameConfiguration config = config();
+        double multiplier = 0D;
+        for (dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer.BeeEntry bee : owner.getBees()) {
+            if (bee == null) {
+                // `getNotNullBees()` in the monolith. Nothing here can produce a null entry - the
+                // document's read loop dereferences every entry before it adds one - and this is
+                // carried anyway because the cost is one comparison and the alternative is a rule
+                // about an invariant held three packages away.
+                continue;
+            }
+            if (beeType(bee).getColor() != BssBeeColor.RED) {
+                continue;
+            }
+            multiplier += new dev.matswuuu.simulator.beeswarm.bee.ServerBee(bee).isGifted()
+                    ? config.getGiftedRedBeeMultiplier()
+                    : config.getRedBeeMultiplier();
+        }
+        return put(owner, position, multiplier, config);
+    }
+
+    /** The catalogue as it is <em>now</em>, for {@link #spawnFlame(BeeSwarmPlayer, FieldPosition)}'s reason. */
+    private BssBeeTypeConfig beeTypes() {
+        return this.beeTypes.get();
+    }
+
+    /** The species this bee is, or a loud failure. {@link #spawnFlame}'s contract says why. */
+    private BssBeeType beeType(BeeSwarmPlayer.BeeEntry bee) {
+        return beeTypes().requireByName(bee.getType());
     }
 
     private Flame put(BeeSwarmPlayer owner, FieldPosition position, double multiplier,

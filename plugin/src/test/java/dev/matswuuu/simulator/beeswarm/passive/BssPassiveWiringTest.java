@@ -14,6 +14,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -264,6 +265,110 @@ class BssPassiveWiringTest {
                         + "FROST_WALK writes a state with no consumer. This assertion is written to "
                         + "FAIL when the gap closes, not to pass either way: it is the thing that "
                         + "turns the unfreeze into a test rather than a note.");
+    }
+
+    // ------------------------------------------------------------------ the two pollen listeners
+
+    /**
+     * The three slices that refused {@code PlayerCollectPollenGathering{Flame,Bubble}EventListener}
+     * all failed at the same place — the call site — so the call site is what is asserted.
+     *
+     * <p>Three things and each is a different failure:
+     *
+     * <ul>
+     *   <li><b>the setter is called exactly once</b>, so the composed consumer is one consumer and a
+     *       second statement would mean a second composition root for the same funnel;</li>
+     *   <li><b>both listeners are built</b>, so a slice that wires the flame and forgets the bubble
+     *       fails here rather than in a player's hands;</li>
+     *   <li><b>the setter comes after the two services</b>, which is the ordering constraint the
+     *       whole seam exists for: {@code FlameService} and {@code BubbleService} take the
+     *       {@code PollenManager} this statement hands its listeners to, so building them first is not
+     *       a style preference but the only order that compiles.</li>
+     * </ul>
+     */
+    @Test
+    void theTwoPollenPassiveListenersAreComposedIntoTheFunnelExactlyOnce() {
+        String module = moduleSource();
+
+        assertAll(
+                () -> assertEquals(1, count(module, "new FlameCollectPollenListener("),
+                        "the flame's pollen listener is built once. Zero means the player's "
+                                + "GATHERING_FLAME passive does nothing; two would roll twice per "
+                                + "collection.\n" + module),
+                () -> assertEquals(1, count(module, "new BubbleCollectPollenListener("),
+                        "and the bubble's exactly once, for the same two reasons.\n" + module),
+                () -> assertEquals(1, count(module, "pollenManager.setCollectionListeners("),
+                        "and the composed consumer is installed once. This is the line the three "
+                                + "refusals were about.\n" + module),
+                () -> assertTrue(
+                        module.indexOf("this.flameService = new FlameService(")
+                                < module.indexOf("pollenManager.setCollectionListeners("),
+                        "ORDER: the flame service is built before the setter runs, because it takes "
+                                + "the very PollenManager being handed a consumer. The reverse order "
+                                + "does not compile, which is why this assertion can be about source "
+                                + "text rather than about behaviour.\n" + module),
+                () -> assertTrue(
+                        module.indexOf("this.bubbleService = new BubbleService(")
+                                < module.indexOf("pollenManager.setCollectionListeners("),
+                        "and the same for the bubble service.\n" + module));
+    }
+
+    /**
+     * The composed consumer calls both, in one lambda — the {@code onGathered} shape, asserted a
+     * second time rather than reused.
+     *
+     * <p>A {@code List<Consumer<PollenCollection>>} inside {@code PollenManager} would satisfy every
+     * assertion above and would be the registry this repository has refused nine times, so the shape
+     * of the composition is itself part of the claim.
+     */
+    @Test
+    void theCompositionIsOneLambdaAndNotAListenerList() {
+        // `between` rather than `constructionOf`: the statement is a LAMBDA, so its body closes
+        // with `});` and a search for the first `);` would stop inside the first accept().
+        String statement = between(moduleSource(), "pollenManager.setCollectionListeners(", "});");
+
+        assertAll(
+                () -> assertTrue(statement.contains("flameOnCollect.accept(collected)"),
+                        "the flame half, named: " + statement),
+                () -> assertTrue(statement.contains("bubbleOnCollect.accept(collected)"),
+                        "the bubble half, named: " + statement),
+                () -> assertFalse(statement.contains("add("),
+                        "and nothing appends to it. A List<Consumer<PollenCollection>> inside "
+                                + "PollenManager would pass every other assertion here and would be "
+                                + "the second invisible place behaviour could appear from.\n" + statement));
+    }
+
+    /**
+     * {@link PollenManager}'s own half of the claim, read from its source because the property is
+     * about the <em>position</em> of one line among three writes and no unit test can see an
+     * ordering inside a method it is calling.
+     *
+     * <p>Three indices, and the assertion is on their order rather than on any of them being present:
+     * the flower is drained above the notification, the honey is banked above it, the second capacity
+     * clamp is above it, and the pollen payout is below it.
+     * {@code PollenManagerNotificationTest.theNotificationIsAfterTheHoneyBankAndBeforeThePollenPayout}
+     * is the behavioural half — a listener reading the player — and this is the textual one.
+     */
+    @Test
+    void theNotificationSitsBetweenTheSecondClampAndThePayout() {
+        String funnel = read("src/main/java/dev/matswuuu/simulator/beeswarm/user", "PollenManager.java");
+
+        int notify = funnel.indexOf("notifyCollectionListeners(player, flowerBlock);");
+        int clampTwo = funnel.indexOf("userPollen + remaining > userCapacity");
+        int honey = funnel.indexOf("this.collectionProgress.recordHoney(player, honey);");
+        int payout = funnel.indexOf("player.setPollen(player.getPollen() + remaining);");
+
+        assertAll(
+                () -> assertTrue(notify > 0, "the fire is still there: " + funnel),
+                () -> assertTrue(clampTwo > 0 && notify > clampTwo,
+                        "BELOW the second capacity clamp - a notification above it would tell a "
+                                + "listener about a collection the player is about to be refused"),
+                () -> assertTrue(honey > 0 && notify > honey,
+                        "BELOW the honey bank, which the monolith had seven lines above the event"),
+                () -> assertTrue(payout > 0 && notify < payout,
+                        "ABOVE the pollen payout, which the monolith had seven lines below it. That "
+                                + "pair of inequalities IS the monolith's line, and reading them out "
+                                + "of the source is the only place the ordering is visible at all."));
     }
 
     // ------------------------------------------------------------------ helpers

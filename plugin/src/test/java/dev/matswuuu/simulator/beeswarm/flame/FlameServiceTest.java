@@ -194,6 +194,7 @@ class FlameServiceTest {
     private FlameService service() {
         return new FlameService(fieldService, pollenManager, effectService,
                 BssTestConfigs.flameConfig(),
+                BssTestConfigs.beeTypeConfig(),
                 id -> id.equals(owner.getId()) ? owner : null,
                 id -> id.equals(owner.getId()) ? standingAt : null,
                 clock::get);
@@ -417,7 +418,8 @@ class FlameServiceTest {
             double honeyBefore = owner.getHoney();
 
             FlameService abandoned = new FlameService(fieldService, pollenManager, effectService,
-                    BssTestConfigs.flameConfig(), id -> null, id -> null, clock::get);
+                    BssTestConfigs.flameConfig(), BssTestConfigs.beeTypeConfig(),
+                    id -> null, id -> null, clock::get);
 
             assertEquals(0, abandoned.tick(), "a logged-out owner collects nothing");
             assertEquals(0, abandoned.activeCount(), "and the flame is gone rather than leaked");

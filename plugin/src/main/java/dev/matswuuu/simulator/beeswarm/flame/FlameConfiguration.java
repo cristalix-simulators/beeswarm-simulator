@@ -99,8 +99,15 @@ public class FlameConfiguration {
      *
      * <p>The two spawn paths are not alternatives to each other: the bee-gathering path scales with
      * the bee's <em>level</em> (see {@link #beeLevelMultiplier}) and the player path sums a flat
-     * amount per RED bee the player owns. {@link FlameService} carries the player path's multiplier
-     * and names why its only producer is not ported yet.
+     * amount per RED bee the player owns. Both are ported —
+     * {@link FlameService#spawnFlame(BeeSwarmPlayer, int, FieldPosition)} for the first and
+     * {@link FlameService#spawnFlame(BeeSwarmPlayer, dev.matswuuu.simulator.beeswarm.field.FieldPosition)}
+     * for the second, the latter called by
+     * {@link dev.matswuuu.simulator.beeswarm.flame.FlameCollectPollenListener}. These two keys were
+     * carried with no reader for three slices; the reader is the pollen path's listener.
+     *
+     * <p>They were carried in the first place because the monolith's config file declared them and
+     * dropping the keys would have made a {@code /sim reload} of a correct file a bind failure.
      */
     @PositiveOrZero
     private Double redBeeMultiplier = 0.02D;

@@ -465,17 +465,29 @@ public class BssItemWiringTest {
     /**
      * The initializer takes the module, and still takes exactly one game-specific argument.
      *
-     * <p>The other half of the same instruction. 21 parameters is the module plus the platform's 20,
-     * and it has not moved since Wave 1 - if a future wave adds a platform parameter here, this
-     * fails. The type is asserted too, because the arity alone would still pass if the game-specific
-     * argument had quietly become a second copy of one of the services, which is the shape the
-     * bundle was supposed to end.
+     * <p>The other half of the same instruction. The parameters are the module plus the platform's
+     * own list, and it had not moved since Wave 1 - if a future platform release adds one here, this
+     * fails, which is what it is for. The type is asserted too, because the arity alone would still
+     * pass if the game-specific argument had quietly become a second copy of one of the services,
+     * which is the shape the bundle was supposed to end.
+     *
+     * <p><b>21 -> 22, and the assertion did not weaken: it moved because the platform did.</b>
+     * {@code dev.matswuuu.simulator:plugin:1.0.0-SNAPSHOT} resolved to {@code 3483859a} at
+     * 17:36 on 2026-10-03, mid-slice, and that build added {@code QuestService} to
+     * {@code SimulatorPlayerInitializer}'s constructor between {@code BattlePassService} and
+     * {@code BoosterService}. This repository could not compile against it until
+     * {@code BeeSwarmPlayerInitializer} passed the new argument through, so the count followed.
+     * The number is a fact about the platform and not a choice: holding it at 21 would assert a
+     * constructor this codebase can no longer call.
      */
     @Test
     void thePlayerInitializerTakesTheModuleAndOneGameSpecificArgument() {
         Class<?>[] parameters = BeeSwarmPlayerInitializer.class.getConstructors()[0].getParameterTypes();
-        assertEquals(21, parameters.length,
-                "the module plus the platform's 20, unchanged since Wave 1");
+        assertEquals(22, parameters.length,
+                "the module plus the platform's 21. This was 21 until the platform's 3483859a added "
+                        + "QuestService to the base initializer's constructor; the assertion's "
+                        + "meaning - the game-specific argument is the ONLY one of its kind here - is "
+                        + "asserted by the name check below and is unaffected");
         // By NAME, not by Class identity: BeeSwarmSimulatorModule cannot be class-loaded on this
         // module's test classpath at all - Class.forName on it throws
         // NoClassDefFoundError: ru/cristalix/core/commander/Command, because the platform's module

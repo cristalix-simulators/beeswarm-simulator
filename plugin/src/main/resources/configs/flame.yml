@@ -75,12 +75,15 @@ simulator:
 
       # `red-bee-multiplier` and `gifted-red-bee-multiplier` belong to the monolith's SECOND flame
       # spawn path — the one a player with the GATHERING_FLAME passive got when they collected pollen
-      # themselves, which summed this per RED bee they owned. That path is NOT ported: its producer
-      # was PlayerCollectPollenGatheringFlameEventListener on PlayerCollectPollenEvent, and that
-      # event is fired from inside the frozen PollenManager.collectPollen. The keys are carried
-      # because the monolith's file declared them and dropping them would make a correct
-      # /sim reload a bind failure; they are read by nothing today, and this is said rather than
-      # hidden. See FlameService's "What is not here".
+      # themselves, which summed this per RED bee they owned.
+      #
+      # That path was NOT ported for three slices: its producer was
+      # PlayerCollectPollenGatheringFlameEventListener on PlayerCollectPollenEvent, and that event is
+      # fired from inside PollenManager.collectPollen, on the pollen-and-money path. It IS ported
+      # now — PollenManager fires the notification as a flattened consumer on that exact line, and
+      # FlameCollectPollenListener is composed into it by the composition root — so these two keys
+      # have a reader for the first time. `giftedRedBeeMultiplier` is read and never applied, because
+      # ServerBee.isGifted() is a constant false; see FlameService.spawnFlame(User, FieldPosition).
       redBeeMultiplier: 0.02
       giftedRedBeeMultiplier: 0.04
 

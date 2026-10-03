@@ -3,6 +3,7 @@ package dev.matswuuu.simulator.beeswarm;
 import dev.matswuuu.simulator.SimulatorModule;
 import dev.matswuuu.simulator.beeswarm.ability.AbilityService;
 import dev.matswuuu.simulator.beeswarm.badge.BssBadgeService;
+import dev.matswuuu.simulator.beeswarm.bubble.BubbleCollectPollenListener;
 import dev.matswuuu.simulator.beeswarm.bubble.BubbleGatherListener;
 import dev.matswuuu.simulator.beeswarm.bubble.BubbleService;
 import dev.matswuuu.simulator.beeswarm.structure.StructureNpcPlacer;
@@ -22,6 +23,7 @@ import dev.matswuuu.simulator.beeswarm.donate.BssHoneyDonateProcessor;
 import dev.matswuuu.simulator.beeswarm.donate.BssItemDonateProcessor;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.field.PollenBlocks;
+import dev.matswuuu.simulator.beeswarm.flame.FlameCollectPollenListener;
 import dev.matswuuu.simulator.beeswarm.flame.FlameGatherListener;
 import dev.matswuuu.simulator.beeswarm.flame.FlameService;
 import dev.matswuuu.simulator.beeswarm.phenomenon.PhenomenonService;
@@ -84,6 +86,7 @@ import dev.matswuuu.simulator.beeswarm.quest.CollectionProgressBridge;
 import dev.matswuuu.simulator.beeswarm.quest.StatisticLeaderboardWriter;
 import dev.matswuuu.simulator.beeswarm.shop.BssShopHandler;
 import dev.matswuuu.simulator.beeswarm.token.TokenService;
+import dev.matswuuu.simulator.beeswarm.user.PollenCollection;
 import dev.matswuuu.simulator.beeswarm.user.PollenManager;
 import dev.matswuuu.simulator.beeswarm.util.PlayerPosition;
 import dev.matswuuu.simulator.beeswarm.util.PlayerPositions;
@@ -1223,6 +1226,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 pollenManager,
                 this.effectService,
                 configModule.getFlameConfig(),
+                configModule.getBeeTypeConfig(),
                 this::findPlayer,
                 this::findBukkitPosition,
                 System::currentTimeMillis);
@@ -1348,6 +1352,45 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 this::onlineBeeswarmPlayers,
                 this::findBukkitPosition);
 
+        // The two pollen-collection passives, and the second consumer of `pollenManager` in this
+        // file besides the walking sweep above.
+        //
+        // These are the two monolith listeners that three consecutive slices refused and this slice
+        // ports: PlayerCollectPollenGathering{Flame,Bubble}EventListener. Both hung off
+        // PlayerCollectPollenEvent, which the monolith's PollenManager fired from INSIDE
+        // collectPollen - between the second capacity clamp and the pollen payout, on the
+        // pollen-and-money path, in the frozen `user/` package. That is why they were refused and why
+        // the refusal was correct: writing a second copy of a money-paying path to get round a freeze
+        // is duplication, and PollenManager's own javadoc recorded the omission as this wave's
+        // business.
+        //
+        // PollenManager now fires the notification as a flattened Consumer<PollenCollection> on that
+        // exact line - the same answer GatheredBee gave BeeGatherEvent - and no payout arithmetic,
+        // no clamp and no ordering moved. The cancellation hook is still gone: the composed consumer
+        // has no verdict to read, so a collection cannot be vetoed, and a listener that throws is
+        // logged rather than propagated (Bukkit's callEvent semantics), which is what makes the
+        // notification incapable of changing whether a player is paid.
+        //
+        // The composition is HERE, in one lambda, for the same reason `onGathered` above is: a
+        // listener list inside PollenManager would be the second invisible place behaviour could
+        // appear from, and this file already has enough wiring to read. It is a SETTER and not a
+        // fourth constructor argument for the reason PollenManager's own field comment gives - the
+        // two services both take `pollenManager`, so the funnel cannot be handed a consumer built
+        // from them at its own construction point. Same shape as FlameService.setLifetimeMultiplier
+        // for a collaborator wired further down this same method.
+        //
+        // `new Random()` per listener, for `onGathered`'s reason: main thread only, and a test that
+        // has to fix a roll fixes it in one place (PollenFixtures.FixedRoll / the listener tests'
+        // AlwaysLowest).
+        FlameCollectPollenListener flameOnCollect =
+                new FlameCollectPollenListener(this.flameService, new Random());
+        BubbleCollectPollenListener bubbleOnCollect =
+                new BubbleCollectPollenListener(this.bubbleService, new Random());
+        pollenManager.setCollectionListeners(collected -> {
+            flameOnCollect.accept(collected);
+            bubbleOnCollect.accept(collected);
+        });
+
         // The passive subsystem's client half, and a statement here with no assignment, the shape
         // AbilityService and TokenService above take and for their reason. Its two methods send
         // `bss:psv-update`, the frozen BssChannel constant that has been in commons
@@ -1426,7 +1469,8 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 statService, gameObjectService, auraService, petService, perkService,
                 eventService, settingsService, notificationService, visualObjectService,
                 configModule.getGameResourceConfig(), guideService, battlePassService,
-                boosterService, rebirthService, vipService, chatService, leaderboardService);
+                questService, boosterService, rebirthService, vipService, chatService,
+                leaderboardService);
     }
 
     /**

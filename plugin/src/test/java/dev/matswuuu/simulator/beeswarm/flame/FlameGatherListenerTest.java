@@ -84,6 +84,7 @@ class FlameGatherListenerTest {
                 new dev.matswuuu.simulator.beeswarm.effect.BssEffectService(
                         BssTestConfigs.statService(), () -> 0L, List::of),
                 BssTestConfigs.flameConfig(),
+                BssTestConfigs.beeTypeConfig(),
                 id -> id.equals(player.getId()) ? player : null,
                 id -> null,
                 () -> 0L);

@@ -176,6 +176,7 @@ class PhenomenonServiceTest {
                 pollenManager,
                 effectService,
                 BssTestConfigs.flameConfig(),
+                BssTestConfigs.beeTypeConfig(),
                 id -> id.equals(owner.getId()) ? owner : null,
                 id -> id.equals(owner.getId()) ? standingAt : null,
                 clock::get);

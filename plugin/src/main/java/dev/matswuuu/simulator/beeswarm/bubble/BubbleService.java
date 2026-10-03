@@ -82,13 +82,16 @@ import java.util.function.LongSupplier;
  *       {@code ModelDisplay} at, no client listening on {@code sim:add-vis-objects}, and this
  *       repository's {@code mod} is a twelve-line entrypoint. <b>The payload is inert and nothing
  *       replaces it.</b> {@code BssChannel.BUBBLE_SPAWN} already exists and is not sent.</li>
- *   <li><b>{@code PlayerCollectPollenGatheringBubbleEventListener}.</b> The player's
- *       {@code GATHERING_BUBBLE} passive is granted by a modifier
- *       ({@code configs/modifier.yml} carries the id as an opaque string nothing reads), and the
- *       producer would be {@code PlayerCollectPollenEvent}, fired from inside the frozen
- *       {@link PollenManager#collectPollen}. Refused and escalated, not stubbed — see the report.
- *       Its one distinctive act, picking a <b>random</b> bee of the player's to spawn from, has no
- *       caller here either.</li>
+ *   <li><b>{@code PlayerCollectPollenGatheringBubbleEventListener} is ported.</b> The player's
+ *       {@code GATHERING_BUBBLE} passive needs six of seven modifier slots on one equipped item,
+ *       and its producer was {@code PlayerCollectPollenEvent} — fired from inside the then-frozen
+ *       {@link PollenManager#collectPollen}. That class now fires the notification as a flattened
+ *       consumer at the monolith's exact line, and
+ *       {@link dev.matswuuu.simulator.beeswarm.bubble.BubbleCollectPollenListener} is composed into
+ *       it by the composition root. <b>No new service method came with it</b>: the monolith's
+ *       pollen path picked a random bee and called the same {@code spawnBubble(User, Bee, Location)}
+ *       the bee path calls, so it is an index and not a new overload. What the refusal cost and what
+ *       it now has back is named in the report for that slice.</li>
  *   <li><b>{@code ToolDigBubbleEventListener}.</b> The bubble-wand's dig pattern — a radius-3 disc
  *       carved out of a field by the player. Its event is {@code ToolDigEvent} from {@code item/},
  *       which is frozen and has no ported class, and the {@code bubble-wand} item it reads the

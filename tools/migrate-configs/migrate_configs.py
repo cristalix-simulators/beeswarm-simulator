@@ -1594,9 +1594,15 @@ RULES: tuple[Rule, ...] = (
     # PercentStat both hold a bare double, and simulator.beeswarm.flame is now in
     # ConfigResourcesTest's STAT_REFERENCING_PREFIXES so a drift fails the build.
     #
-    # Two keys are carried and read by NOTHING, deliberately: the flame's red-bee pair belongs to a
-    # second spawn path whose producer was PlayerCollectPollenGatheringFlameEventListener on
-    # PlayerCollectPollenEvent, and that event is fired from inside the frozen PollenManager.
+    # The flame's red-bee pair belongs to a second spawn path whose producer was
+    # PlayerCollectPollenGatheringFlameEventListener on PlayerCollectPollenEvent, and that event is
+    # fired from INSIDE PollenManager.collectPollen - the pollen-and-money path - which is why three
+    # slices carried these two keys with no reader and refused to invent one. They are READ now:
+    # PollenManager fires the notification as a flattened Consumer<PollenCollection> on that exact
+    # line, FlameCollectPollenListener is composed into it by the composition root, and
+    # FlameService.spawnFlame(User, FieldPosition) sums red-bee-multiplier over every RED bee the
+    # player owns. gifted-red-bee-multiplier is read and never applied, because
+    # ServerBee.isGifted() is a constant false.
     #
     # TWO re-keyings, and between them they touch every key in both files:
     #
@@ -1617,9 +1623,12 @@ RULES: tuple[Rule, ...] = (
          "field initialiser typed `percentage` against a simulator.stat that declares RED_POLLEN "
          "and BEE_ATTACK `flat`; written out as `type: flat` here, unchanged in value, because "
          "Stat.canMerge compares getClass() and a mismatched class is dropped with no log and no "
-         "throw. The flame's red-bee-multiplier and gifted-red-bee-multiplier are carried and read "
-         "by nothing: their spawn path's producer needs PlayerCollectPollenEvent, which the frozen "
-         "PollenManager never fires. Two more re-keyings and neither changes a number: `lifetime: 4s` "
+         "throw. The flame's red-bee-multiplier and gifted-red-bee-multiplier were carried and read by "
+         "nothing for three slices - their spawn path's producer needs PlayerCollectPollenEvent, which "
+         "the then-frozen PollenManager never fired - and both now have a reader, because PollenManager "
+         "fires that notification as a flattened Consumer<PollenCollection> on its own exact line; "
+         "gifted-red-bee-multiplier is still never applied, because ServerBee.isGifted() is a constant "
+         "false. Two more re-keyings and neither changes a number: `lifetime: 4s` "
          "and `duration: 3s` become PT4S and PT3S, because Spring's relaxed Duration shorthand does "
          "not parse here and configs/event.yml's PT1H already shows the spelling that does; and "
          "`buffs`, which the monolith wrote as a MAP keyed by stat name whose values repeated that "
