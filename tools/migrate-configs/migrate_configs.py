@@ -1405,13 +1405,35 @@ RULES: tuple[Rule, ...] = (
          "baby carries a real `damage: 0` and a primitive cannot tell an absent key from a zero. "
          "This is what retired UnportedBeeProduction and UnportedBeeGatherAmount, the two seams that "
          "threw on every hive payout and every completed flight"),
+    # Task 23. `<kind>` is a PLACEHOLDER, not a prefix, and it is the only target in this table
+    # that is one. It cannot be a literal name, for three reasons that are each visible in the
+    # tree:
+    #
+    #   * No monolith ability file declares one. All seventeen `class:` values are FQCNs
+    #     (`...ability.vicious.Impale`), so nothing in the source is spelled `<kind>`.
+    #   * The file -> kind map is not derivable from the path. `mark.yml` lands on
+    #     `pollen-mark`, not `mark`; `celebration/easter-bunny.yml` lands on `easter-bunny`.
+    #   * One file carries TWO kinds. `vicious.yml` holds two classes, and became `impale` and
+    #     `shooting-spike`. `Rule.target` is one string, so seventeen files and eighteen
+    #     prefixes cannot be expressed by this rule at all -- the expansion lives in
+    #     configs/ability.yml, whose group comments name the file each prefix came from, and
+    #     test_the_kind_placeholder_is_expanded_by_the_shipped_prefixes_and_is_not_one is what
+    #     holds the placeholder to it.
+    #
+    # Which is why this rule has to sit ABOVE the catch-all `game`: four of the seventeen files
+    # declare the BARE `hive.bee.abilities` key, and `game_target` collapses all four onto
+    # `simulator.beeswarm.ability` -- a prefix no shipped file has. It is the broadest
+    # `_path_under` in the table and the only rule whose target needs reading twice.
     Rule("ability", _path_under("beeswarm/bee/ability/"),
          "simulator.beeswarm.ability.<kind>", "migrated", "2",
-         "all 35 abilities across 16 files; class: becomes the prefix (one bean per kind, since "
-         "Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids it), 4 of the 16 "
-         "files shared the bare hive.bee.abilities key and are split four ways, and bearMorph.yml - "
-         "the only file that used `multiplier` rather than `value` - became defaultValue * (m - 1), "
-         "exact only at the stat's declared default"),
+         "all 35 abilities across 17 files, in 18 prefixes - so <kind> below is a placeholder and "
+         "not a name: it is one prefix per kind, configs/ability.yml is where they are written, and "
+         "mark.yml lands on `pollen-mark` and vicious.yml on two kinds at once, which is why the "
+         "table cannot name one target for seventeen files. class: becomes the prefix (one bean "
+         "per kind, since Jackson 3's @JsonTypeInfo lives in com.fasterxml and AGENTS.md forbids "
+         "it), 4 of the 17 files shared the bare hive.bee.abilities key and are split four ways, "
+         "and bearMorph.yml - the only file that used `multiplier` rather than `value` - became "
+         "defaultValue * (m - 1), exact only at the stat's declared default"),
     # Task 32, the mob slice, and the first `mob`-rooted file off `later`. All NINE enemy
     # definitions - the whole of `mob.enemy` - collapse onto one prefix, which is what the
     # catch-all's game_target() already derived from them; this rule exists to move the verdict and

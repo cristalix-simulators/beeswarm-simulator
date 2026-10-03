@@ -230,10 +230,85 @@ class ClassificationTest(unittest.TestCase):
     def test_a_new_game_file_is_classified_rather_than_rejected(self):
         # The catch-all's whole job: a monolith file added later still gets a target, and
         # still lands in the checklist as deferred.
-        record = m.classify("beeswarm/bee/ability/telekinesis.yml",
+        #
+        # The PATH, not the content, is what this test got wrong for ten slices. It read
+        # `beeswarm/bee/ability/telekinesis.yml`, which no rule claimed when this was
+        # written (d2a97599), so it reached the catch-all and its two assertions were the
+        # catch-all's own output: `game_target("hive.bee.abilities.telekinesis")` and
+        # `deferred`. Task 23 added `Rule("ability", _path_under("beeswarm/bee/ability/"), ...)`
+        # (dbb4fbed), which matches that path and precedes the catch-all, so the test silently
+        # stopped testing the catch-all and began asserting the catch-all's verdict against the
+        # ability rule's - which is why it sat red, byte-identical, through every slice since.
+        #
+        # `beeswarm/bee/` and not `beeswarm/bee/ability/` is therefore load-bearing, and the
+        # content is untouched so the assertion still covers the part worth covering: the `hive`
+        # root remapping onto `simulator.beeswarm.ability` with the `bee.abilities.` strip.
+        # The pairing is `test_a_new_ability_file_is_claimed_by_the_ability_rule` below, which
+        # pins the other half -- and `record.rule` is asserted in both, because a verdict asserted
+        # without the rule that produced it is how this test lost its subject in the first place.
+        record = m.classify("beeswarm/bee/futureAbility.yml",
                             "hive:\n  bee:\n    abilities:\n      telekinesis:\n        type: POLLEN\n")
+        self.assertEqual(record.rule, "game")
         self.assertEqual(record.target, "simulator.beeswarm.ability.telekinesis")
         self.assertEqual(record.status, "deferred")
+
+    def test_a_new_ability_file_is_claimed_by_the_ability_rule(self):
+        # The other half of the pair above, and the ordering that was unpinned for ten slices.
+        # `ability` has to precede the catch-all, because the catch-all cannot express what
+        # happens here: four of the seventeen monolith ability files declare the BARE
+        # `hive.bee.abilities` key, and `game_target` collapses all four onto
+        # `simulator.beeswarm.ability` (pinned by the game-roots test below) - a prefix no
+        # shipped file has, because those four were split four ways. So a new ability file is
+        # `migrated` by the ability rule, not `deferred` by the catch-all, and its target is
+        # the placeholder rather than a name.
+        record = m.classify("beeswarm/bee/ability/telekinesis.yml",
+                            "hive:\n  bee:\n    abilities:\n      telekinesis:\n        type: POLLEN\n")
+        self.assertEqual(record.rule, "ability")
+        self.assertEqual(record.target, "simulator.beeswarm.ability.<kind>")
+        self.assertEqual(record.status, "migrated")
+
+    def test_the_kind_placeholder_is_expanded_by_the_shipped_prefixes_and_is_not_one(self):
+        # What `<kind>` means, held to the tree it describes. It is a placeholder in angle
+        # brackets and cannot be a literal name:
+        #
+        #   * no monolith ability file declares one - all seventeen `class:` values are FQCNs
+        #     (`...ability.vicious.Impale`), so nothing in the source is spelled `<kind>`;
+        #   * the file -> kind map is not derivable from the path. mark.yml lands on
+        #     `pollen-mark`, not `mark`, and vicious.yml carries TWO kinds (`impale` and
+        #     `shooting-spike`) off its two classes, neither of them its file name.
+        #
+        # Seventeen files, eighteen prefixes, so one rule cannot carry one target per file even
+        # in principle: `Rule.target` is a single string. The expansion is recorded in
+        # configs/ability.yml, whose group comments name the file each prefix came from, and
+        # this is the assertion that keeps the placeholder honest.
+        record = by_source()["beeswarm/bee/ability/beamStorm.yml"]
+        stem, dot, placeholder = record.target.rpartition(".")
+        self.assertEqual(placeholder, "<kind>")
+        self.assertEqual(dot, ".")
+        self.assertEqual(stem, "simulator.beeswarm.ability")
+
+        shipped = m.parse_yaml(configs("ability.yml"), "ability.yml")
+        abilities = shipped["simulator"]["beeswarm"]["ability"]
+        self.assertEqual(len(abilities), 18)
+        self.assertEqual(sum(len(entry["abilities"]) for entry in abilities.values()), 35)
+        paths = {f"{stem}.{prefix}" for prefix in abilities}
+        for path in sorted(paths):
+            with self.subTest(path=path):
+                self.assertTrue(path.startswith(stem + "."))
+        # And the placeholder is not itself a shipped prefix, which is the claim that it is a
+        # placeholder: a rule whose target string were literal would name one that does not exist.
+        self.assertNotIn(record.target, paths)
+
+        # Every ability file the rule claims, so the expansion covers all seventeen. A rule that
+        # stopped matching one would drop it to the catch-all, which cannot name its target.
+        index = by_source()
+        ability_files = [source for source in monolith()
+                         if source.startswith("beeswarm/bee/ability/")]
+        self.assertEqual(len(ability_files), 17)
+        for source in sorted(ability_files):
+            with self.subTest(source=source):
+                self.assertEqual(index[source].rule, "ability")
+                self.assertEqual(index[source].target, record.target)
 
     def test_a_new_game_file_under_a_new_root_is_rejected(self):
         # GAME_ROOTS is the allow-list for roots. A new one needs a decision, not a guess.
