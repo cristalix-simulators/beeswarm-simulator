@@ -109,6 +109,7 @@ import dev.matswuuu.simulator.beeswarm.util.PlayerPositions;
 import dev.matswuuu.simulator.beeswarm.util.SafeScheduler;
 import dev.matswuuu.simulator.beeswarm.util.TimeUtil;
 import dev.matswuuu.simulator.beeswarm.util.V3;
+import dev.matswuuu.simulator.beeswarm.world.WorldChangeNotifier;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.game.persistent.GameObjectDocument;
 import dev.matswuuu.simulator.player.SimulatorPlayer;
@@ -1879,6 +1880,49 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         this.beeswarmPlayerService =
                 new BeeSwarmPlayerService(donateService, configModule.getPlayerConfig());
         return this.beeswarmPlayerService;
+    }
+
+    /**
+     * Registers {@link WorldChangeNotifier}, and the one line this family owns of the platform's
+     * Bukkit-listener hook.
+     *
+     * <p>{@code SimulatorModule.registerEventListeners()} registers <b>28</b> listeners of its own —
+     * verified in the resolved {@code dev.matswuuu.simulator:plugin:1.0.0-SNAPSHOT} jar, where the
+     * method is 28 {@code registerEvents} calls against
+     * {@code plugin.getServer().getPluginManager()}. Two of them matter to this repository directly:
+     * {@code ZoneIntersectionService}, which holds {@link HiveManager}, and
+     * {@code PlayerJoinEventListener}, which runs the player initializer that teleports to the
+     * starting world. A {@code WorldListener} is in there too, and it is the reason this family is
+     * one class rather than three — see {@link WorldChangeNotifier}.
+     *
+     * <p><b>{@code super.registerEventListeners()} first, always</b>, for
+     * {@link #registerMessageListeners()}'s reason one hook over: dropping it would unregister the
+     * zone service, so {@code HiveManager} would never be polled and no player could ever start a
+     * conversion — a silently dead hive rather than an error. {@code BssWorldWiringTest} asserts the
+     * ordering from source, because nothing at runtime can.
+     *
+     * <p><b>A bare {@code new}, not a field</b>, and for this class's own rule: the reader is
+     * {@code PluginManager.registerEvents}, a registry that keeps its own list, so a field here would
+     * be a second reference to something already reachable. The same shape as
+     * {@link AbilityService} and {@link TokenService}, and for the same reason.
+     *
+     * <p><b>The two lambdas are this file's tenth and eleventh seams</b>, and the reasons are
+     * {@link #findWorld(String)}'s and {@link #findPosition(SimulatorPlayer)}'s:
+     * {@link WorldChangeNotifier} must not name a {@code World}, and the only place that can translate
+     * a Bukkit world into a {@link SimulatorWorld} id is here, where {@code worldService} is
+     * reachable. Written out rather than delegated to the existing {@link #findWorld(String)} local
+     * because that one resolves id&rarr;Bukkit and this one resolves Bukkit&rarr;id — the two
+     * directions of the same translation, and {@link #findBukkitPosition(UUID)} already shows the
+     * second direction spelled the same way.
+     */
+    @Override
+    protected void registerEventListeners() {
+        super.registerEventListeners();
+        plugin.getServer().getPluginManager().registerEvents(
+                new WorldChangeNotifier(
+                        () -> worldService.getStartingWorld().getId(),
+                        world -> worldService.getWorld(world).map(SimulatorWorld::getId).orElse(null)),
+                plugin);
     }
 
     /**
