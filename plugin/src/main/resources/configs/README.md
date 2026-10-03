@@ -476,12 +476,19 @@ The gap that deferral created is now closed, and it was a live one:
   `FieldColor.BLUE` was carried in the enum all along and exercised by no config.
 
 A zero colour weight — which means "never draws", and which the monolith used to exclude a colour
-from a field that is thematically about another one — *is* exercised **five** times, verbatim:
-`mushroom` and `strawberry` ship `BLUE: 0`, `spider` and `pinetree` ship `RED: 0`, and `mountain`
-ships `WHITE: 0`. The monolith had nine such weights across eight of its sixteen fields; four of
-the nine shipped with Task 9's four fields and the rest came with these twelve. `mountain` is the
-only `WHITE: 0` in the monolith, and it is also the only field whose three weights do not all
-describe a flower colour the field is about.
+from a field that is thematically about another one — *is* exercised **nine times across eight of the
+sixteen fields**, verbatim: `mushroom`, `strawberry` and `rose` ship `BLUE: 0`; `blueflower`,
+`bamboo` and `pinetree` ship `RED: 0`; `spider` ships **both** `RED: 0` and `BLUE: 0`, which is why
+the count of weights is nine and the count of fields is eight; and `mountain` ships `WHITE: 0`.
+`mountain` is the only `WHITE: 0` in the monolith, and it is also the only field whose three weights
+do not all describe a flower colour the field is about. `FieldConfigTest` pins all nine as a list of
+`field:COLOUR` pairs, so the count and the field count are two separate claims rather than one.
+
+Only `WHITE`, `RED` and `BLUE` may key this map. The monolith typed it
+`Map<Field.FlowerColor, Double>` with a three-value enum, and this platform's key type is the wider
+`PollenColor` — which also has `BOMB`, `BEE`, `TOOL`, `FLAME` and `BUBBLE`, pollen *stat* families
+rather than flower colours. `FieldService` refuses a field that uses one, by name, at construction.
+Nothing shipped uses a fourth colour, so this binds unchanged.
 
 The weights are **raw weights, not percentages**, and are not renormalised: `dandelion` sums to 91
 and `ant` to 82.

@@ -58,8 +58,20 @@ public class FieldDefinition {
 
     /**
      * How likely each pollen colour is, as raw weights — the monolith's {@code colors} map,
-     * verbatim. {@code 0} means "never" and the map tolerates it: {@link ProbabilityMap} skips
-     * non-positive weights rather than dividing by a zero total.
+     * verbatim. {@code 0} means "never".
+     *
+     * <p><b>Only {@link FieldService#FLOWER_COLOURS} may appear as a key</b>, and the monolith's
+     * {@code Field.FlowerColor} is where that set comes from: {@code RED}, {@code BLUE},
+     * {@code WHITE}, plus the {@code ANY} wildcard no {@code field.yml} entry uses. Keyed on
+     * {@link PollenColor} — this platform's composition of the monolith's {@code StatName} prefix
+     * list — the type also admits {@code BOMB}, {@code BEE}, {@code TOOL}, {@code FLAME} and
+     * {@code BUBBLE}. Those are pollen <em>stat families</em>, not flower colours, so one of them
+     * binding here would plant a flower no block or texture in this game can show.
+     *
+     * <p>The type is not narrowed, because that would change {@link Field#getColors()}'s public type
+     * for every reader of the whole catalogue; the set is enforced instead, as a boot failure naming
+     * the field, by {@link FieldService}. Nothing in the sixteen shipped fields uses a fourth
+     * colour, so the shipped file binds unchanged.
      */
     @NotEmpty
     private Map<PollenColor, @DecimalMin("0.0") Double> colors = Collections.emptyMap();

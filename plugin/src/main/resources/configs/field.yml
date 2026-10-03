@@ -34,9 +34,12 @@
 #     There is no field-loot table on this platform yet, so these weights are carried nowhere. The
 #     `neon-berry` entry is the one with a real range rather than 1..1.
 #
-# A zero colour weight IS exercised, five times, verbatim from the monolith: mushroom and
-# strawberry ship `BLUE: 0`, spider and pinetree ship `RED: 0`, and mountain ships `WHITE: 0`.
-# `ProbabilityMap` skips non-positive weights rather than dividing by a zero total.
+# A zero colour weight IS exercised NINE times, across EIGHT of the sixteen fields, verbatim from
+# the monolith - and the count is of weights, not of fields, because spider has two. The full list:
+# mushroom BLUE: 0, blueflower RED: 0, strawberry BLUE: 0, spider RED: 0, spider BLUE: 0,
+# bamboo RED: 0, pinetree RED: 0, rose BLUE: 0, mountain WHITE: 0. A picker that skipped only a
+# literal 0.0 at draw time would draw spider's other colour wrongly if it renormalised; the
+# non-positive weight is dropped when the picker is built, in FieldService.drawableColors.
 #
 # The colour weights are RAW weights, not percentages - they do not sum to 100 (dandelion sums to
 # 91, ant to 82) and are not renormalised.

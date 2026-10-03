@@ -1,19 +1,24 @@
 package dev.matswuuu.simulator.beeswarm.field;
 
 import dev.matswuuu.config.ConfigSupplier;
+import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.stat.PollenColor;
+import dev.matswuuu.simulator.util.WeightedRandomPicker;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
+import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Random;
+import java.util.Set;
 
 /**
  * Owns the fields and every flower block in them, and answers "which flower is at this position".
@@ -40,19 +45,50 @@ import java.util.Random;
  * from the field's weights and a starting value drawn from its stage weights. Both draws are the
  * monolith's: the colour map is {@code field.yml}'s {@code colors} verbatim, and the stage map is
  * still {@code i -> i + 1.45}, so the later stages are more likely than the first exactly as they
- * were.
+ * were. The drawer is simulator-core's {@link WeightedRandomPicker}; see {@link #expand(Field)} for
+ * why the two filter rules it applies are not the monolith's defaults.
  *
  * <p>An {@link FieldColor#INFINITIVE} field gets {@link InfinitiveFlowerBlock}s, which is the only
  * thing that field colour decides in Wave 1.
  *
+ * <h2>The flower set is mutable again</h2>
+ *
+ * <p>It was immutable after construction, which was a consequence rather than a decision: the
+ * monolith's {@code addFlowerBlock}/{@code removeFlowerBlock} pair was among the methods the Wave 1
+ * port left out, and nothing else writes either map. Both are back —
+ * {@link #addFlowerBlock(FlowerBlock)} and {@link #removeFlowerBlock(FlowerBlock)} — with the
+ * monolith's two-sided bookkeeping (position map <em>and</em> the owning field's flower list), and
+ * {@link #getFlowerBlocks(Collection)} is the batch lookup the triangulation ability needs. The
+ * methods that are <b>still</b> out, and why each is out, are named under "What is not here".
+ *
  * <h2>What is not here</h2>
  *
- * <p>The regrowth <em>schedule</em>. {@link #regrow(long)} is the sweep and it is tested; driving
- * it needs a {@code SafeScheduler} call, and a task that touches the world has to be scheduled from
- * the main thread at a point the composition root decides. The monolith's
- * {@code FieldBlockUpdateScheduled} was a Spring {@code @Scheduled(fixedRate = 1, SECONDS)}. Until
- * the task that wires this service into the module adds that, flowers regrow only when
- * {@link #regrow} is called.
+ * <p>The regrowth <em>schedule</em>. {@link #regrow(long)} is the sweep and it is tested;
+ * {@link #removeExpiredStates(long)} is now scheduled beside the other nine tasks and {@code regrow}
+ * is not, which is a pre-existing gap this slice did not close — see {@code FieldService.regrow}.
+ * The monolith scheduled both, each at {@code @Scheduled(fixedRate = 1, SECONDS)}: this one as its
+ * own {@code FieldBlockUpdateScheduled}, the state sweep as its own
+ * {@code FlowerStateUpdateScheduled}, which is the one ported.
+ *
+ * <p>Three of the monolith's dropped methods are <b>not</b> coming back, and each is named rather
+ * than left as a gap for the next reader to rediscover:
+ *
+ * <ul>
+ *   <li>{@code getFlowerBlocks0(Collection<Location>)} — live in the monolith, read by its
+ *       {@code FlameService}. Superseded here rather than missing: {@code FlameService} walks its own
+ *       disc and resolves each position through {@link #getFlowerBlock(FieldPosition)}, because
+ *       {@code PatchUtil.getSurroundingPatches} is {@code sprukkit} and absent. Porting the wrapper
+ *       would add a second way to say the same thing.</li>
+ *   <li>{@code verifyOnField(User)} — live in the monolith, four callers. Superseded here: it was
+ *       "is the player standing on a field, and tell them if not", and every one of those four now
+ *       asks its own question and logs its own refusal — {@code BssSpecialItemHandler.useGumdrops}
+ *       on an empty candidate set, for instance.</li>
+ *   <li>{@code getField(Block)} and {@code isFlower(Location)} — <b>dead in the monolith</b>, with
+ *       zero callers outside their own file. {@code getField(Block)}'s two internal callers are
+ *       {@code getField(Location)} and {@code getField(Player)}, both of which are here; the
+ *       {@code isFlower} callers that exist ({@code BubbleService}, {@code ToolManager}) both pass a
+ *       {@code Block}, so the {@code Location} overload was never reached.</li>
+ * </ul>
  */
 public class FieldService {
 
@@ -61,6 +97,27 @@ public class FieldService {
      * stage 2 picks 2 half the time and 0 about a twentieth. Verbatim, including the odd constant.
      */
     private static final double STAGE_WEIGHT_BASE = 1.45;
+
+    /**
+     * The only pollen colours a flower may be planted in: the monolith's
+     * {@code Field.FlowerColor}, minus the {@code ANY} wildcard no {@code field.yml} entry uses.
+     *
+     * <p><b>The monolith declared a second, narrower enum for exactly this map.</b> Its
+     * {@code Field} held {@code Map<FlowerColor, Double> colors}, and {@code FlowerColor} was
+     * {@code RED(0,1,2), BLUE(3,4,5), WHITE(6,7,8), ANY} — three real colours and one
+     * no-config filter constant. {@link PollenColor} is this platform's composition of the monolith's
+     * {@code StatName} prefix list, so it has five more: {@code BOMB}, {@code BEE}, {@code TOOL},
+     * {@code FLAME} and {@code BUBBLE}. Those are <b>pollen stat families</b>, not flower colours —
+     * the monolith never grew a bomb-coloured flower, and nothing here can render one.
+     *
+     * <p>So a {@code BOMB: 1} weight binds, validates and is drawn, and the flower it produces has a
+     * colour no block, texture or stat-driven readout in this game knows. The monolith made that a
+     * compile error by typing the map; the same thing is enforced as a boot failure by
+     * {@link #drawableColors(Field)}, because narrowing {@link FieldDefinition}'s key type would
+     * change {@link Field#getColors()}'s public type for every reader of the whole catalogue.
+     */
+    public static final Set<PollenColor> FLOWER_COLOURS =
+            Set.of(PollenColor.WHITE, PollenColor.RED, PollenColor.BLUE);
 
     private final Map<String, Field> fields = new LinkedHashMap<>();
     private final Map<FieldPosition, FlowerBlock> flowerBlocks = new HashMap<>();
@@ -108,35 +165,82 @@ public class FieldService {
     }
 
     private void expand(Field field) {
-        ProbabilityMap<Integer> stages = stagePicker(field.getValue());
-        ProbabilityMap<PollenColor> colors = new ProbabilityMap<>(field.getColors());
-        if (colors.size() == 0) {
-            // @NotEmpty on FieldDefinition.colors admits an all-zero map, and a draw from an empty
-            // picker throws IllegalArgumentException from nextDouble(0, 0) — with no field in the
-            // message. Naming it here turns a boot-time crash with a stack trace into a boot-time
-            // crash that says which field is wrong.
-            throw new IllegalStateException("Field '" + field.getName() + "' gives every pollen "
-                    + "colour a weight of zero, so no flower in it could be given a colour");
-        }
+        WeightedRandomPicker<Integer> stages =
+                new WeightedRandomPicker<>(stageWeights(field.getValue()));
+        WeightedRandomPicker<PollenColor> colors =
+                new WeightedRandomPicker<>(drawableColors(field));
         boolean infinitive = field.getFieldColor() == FieldColor.INFINITIVE;
 
         for (FieldPosition position : field.getArea().positions()) {
-            double value = FlowerBlock.valueForStage(stages.get());
+            double value = FlowerBlock.valueForStage(stages.pick());
             FlowerBlock flower = infinitive
-                    ? new InfinitiveFlowerBlock(field.getName(), position, colors.get(), value)
-                    : new FlowerBlock(field.getName(), position, colors.get(), value);
+                    ? new InfinitiveFlowerBlock(field.getName(), position, colors.pick(), value)
+                    : new FlowerBlock(field.getName(), position, colors.pick(), value);
             this.flowerBlocks.put(position, flower);
             field.addFlower(flower);
         }
     }
 
-    /** The weighted stage picker, verbatim: stage {@code i} weighs {@code i + 1.45}. */
-    private static ProbabilityMap<Integer> stagePicker(int maxStage) {
-        ProbabilityMap.Builder<Integer> builder = new ProbabilityMap.Builder<>();
-        for (int stage = 0; stage <= maxStage; stage++) {
-            builder.put(stage + STAGE_WEIGHT_BASE, stage);
+    /**
+     * A field's colour weights, narrowed to the two things a draw can be handed.
+     *
+     * <p>Both checks are boot failures naming the field, and both used to be either absent or a
+     * stack trace. They are here rather than inside the picker for the same reason
+     * {@link dev.matswuuu.simulator.beeswarm.ability.AbilityService#select} filters before
+     * constructing one: {@link WeightedRandomPicker} is <b>stricter</b> than the monolith's picker in
+     * the two ways that matter here. It <b>rejects a negative weight from its constructor</b>, where
+     * the monolith's dropped every non-positive weight at build time, and it <b>throws on an empty
+     * map</b>, where the monolith deferred the failure to the draw — and "this field has nothing
+     * drawable" is a state a {@code field.yml} edit produces, not an exception a boot should
+     * discover as a bare {@code nextDouble(0, 0)}.
+     *
+     * <p>The colour-set check runs first and is new: see {@link #FLOWER_COLOURS} for why a
+     * {@link PollenColor} that is not one of the monolith's three is a defect even when its weight is
+     * positive.
+     *
+     * @throws IllegalStateException naming the field and the offending colour or weight
+     */
+    private static Map<PollenColor, Double> drawableColors(Field field) {
+        Map<PollenColor, Double> drawable = new LinkedHashMap<>();
+        for (Map.Entry<PollenColor, Double> weight : field.getColors().entrySet()) {
+            if (!FLOWER_COLOURS.contains(weight.getKey())) {
+                throw new IllegalStateException("Field '" + field.getName() + "' gives the pollen "
+                        + "colour " + weight.getKey() + " a weight of " + weight.getValue() + ", and "
+                        + "the monolith's fields only ever grew " + FLOWER_COLOURS + " - a "
+                        + weight.getKey() + " flower has no block, texture or readout in this game");
+            }
+            // WeightedRandomPicker skips a literal 0.0 at DRAW time, so a zero needs no filter for
+            // the behaviour to be right; it is dropped here so an all-zero map is caught below with
+            // the field's name on it rather than by the picker's constructor.
+            if (weight.getValue() != null && weight.getValue() > 0) {
+                drawable.put(weight.getKey(), weight.getValue());
+            }
         }
-        return builder.build();
+        if (drawable.isEmpty()) {
+            // @NotEmpty on FieldDefinition.colors admits an all-zero map, and a draw from an empty
+            // picker is an IllegalArgumentException from WeightedRandomPicker's constructor - with
+            // no field in the message. Naming it here turns a boot-time crash with a stack trace into
+            // a boot-time crash that says which field is wrong.
+            throw new IllegalStateException("Field '" + field.getName() + "' gives every pollen "
+                    + "colour a weight of zero, so no flower in it could be given a colour");
+        }
+        return drawable;
+    }
+
+    /**
+     * The weighted stage weights, verbatim: stage {@code i} weighs {@code i + 1.45}.
+     *
+     * <p>A map rather than a picker, so {@link #expand} builds the drawer. The monolith built one
+     * {@code ProbabilityMap} per field from the same literal; every weight here is positive by
+     * construction — the lowest is {@code STAGE_WEIGHT_BASE} itself — so this map needs neither of
+     * the two filters {@link #drawableColors(Field)} applies.
+     */
+    private static Map<Integer, Double> stageWeights(int maxStage) {
+        Map<Integer, Double> weights = new LinkedHashMap<>();
+        for (int stage = 0; stage <= maxStage; stage++) {
+            weights.put(stage, stage + STAGE_WEIGHT_BASE);
+        }
+        return weights;
     }
 
     /**
@@ -174,6 +278,76 @@ public class FieldService {
         return block == null ? null : getFlowerBlock(block.getLocation());
     }
 
+    /**
+     * Registers a flower at its position and in its own field's list — the monolith's
+     * {@code addFlowerBlock}, verbatim in both halves.
+     *
+     * <p><b>This is what makes the flower set mutable.</b> The monolith's pair existed for one
+     * caller, {@code GamePlayerCollectTsunamiTokenEventListener}: the flower-tornado ability lifts a
+     * flower's {@code value} for a duration by replacing the block at its position with a
+     * {@code TsunamiFlowerBlock}, then putting the original back. It called
+     * {@code removeFlowerBlock(flowerBlock)} then {@code addFlowerBlock(tsunamiBlock)} at the start
+     * and the same pair in reverse when the timer ran out, so a swap is two removals and two
+     * additions rather than a mutation.
+     *
+     * <p>That ability's listener is not ported — {@link
+     * dev.matswuuu.simulator.beeswarm.ability.flowertsunami.FlowerTsunamiAbility} is config and
+     * arithmetic only — so nothing calls this yet. It is here because its reader is named and its
+     * absence is a hole in the port, not a design.
+     *
+     * <p><b>An unknown field name is refused rather than dereferenced.</b> The monolith did
+     * {@code getField(flowerBlock).getArea().add(flowerBlock)}, which throws a bare
+     * {@code NullPointerException} on a flower whose field is not in the catalogue — a real
+     * possibility for the tsunami case, since {@code fromInstance} copies the field name off whatever
+     * it was handed.
+     *
+     * @throws IllegalArgumentException if {@code flower} is null, or names a field this service does
+     *                                  not hold — the flower would then be in the position map with
+     *                                  no field holding it, which is the half-updated state the
+     *                                  monolith could produce
+     */
+    public void addFlowerBlock(FlowerBlock flower) {
+        Field field = requireFieldOf(flower, "add");
+        this.flowerBlocks.put(flower.getPosition(), flower);
+        field.addFlower(flower);
+    }
+
+    /**
+     * Unregisters a flower from its position and from its own field's list — the monolith's
+     * {@code removeFlowerBlock}, verbatim in both halves.
+     *
+     * <p><b>Both halves or neither.</b> Removing from the position map alone would leave the flower
+     * in {@link Field#getFlowers()}, where anything that collects from a <em>field</em> rather than
+     * from a position would still find it; removing from the list alone would leave it occupying a
+     * block in the world. The monolith kept them together for the same reason.
+     *
+     * <p>Removal is by identity, not equality: {@link FlowerBlock} has no {@code equals}, so a
+     * position can only ever be vacated by the very instance that held it.
+     *
+     * @throws IllegalArgumentException if {@code flower} is null or names an unknown field, for
+     *                                  {@link #addFlowerBlock(FlowerBlock)}'s reason
+     */
+    public void removeFlowerBlock(FlowerBlock flower) {
+        Field field = requireFieldOf(flower, "remove");
+        this.flowerBlocks.remove(flower.getPosition(), flower);
+        field.removeFlower(flower);
+    }
+
+    private Field requireFieldOf(FlowerBlock flower, String operation) {
+        if (flower == null) {
+            throw new IllegalArgumentException("Cannot " + operation + " a null flower block");
+        }
+        Field field = getField(flower);
+        if (field == null) {
+            throw new IllegalArgumentException("Cannot " + operation + " a flower of field '"
+                    + flower.getField() + "': this service holds no such field, so the flower would "
+                    + "be in the position map with no field holding it");
+        }
+        return field;
+    }
+
+    // ---------------------------------------------------------------- lookup
+
     /** The field a flower belongs to, or {@code null} for a null block or one not in a field. */
     public Field getField(FlowerBlock flowerBlock) {
         return flowerBlock == null ? null : this.fields.get(flowerBlock.getField());
@@ -182,6 +356,36 @@ public class FieldService {
     /** The field covering a location, or {@code null}. */
     public Field getField(Location location) {
         return getField(getFlowerBlock(location));
+    }
+
+    /**
+     * The field a Bukkit player is standing in, or {@code null}. The monolith's
+     * {@code getField(Player)}, and the delegate its {@code getField(GamePlayer)} was built on.
+     *
+     * <p><b>Null-guarded, unlike the monolith.</b> It did {@code getField(player.getLocation())} and
+     * would throw on a null player or one with no world; every other {@code getField} overload here
+     * answers null for a null argument, and one that threw would be the odd one out in a family of
+     * six. An offline player is "not on a field" here, which is the answer its four callers want.
+     */
+    public Field getField(Player player) {
+        return player == null ? null : getField(player.getLocation());
+    }
+
+    /**
+     * The field a game player is standing in, or {@code null}. The monolith's
+     * {@code getField(GamePlayer)} — which was {@code getField(gamePlayer.getPlayer())}, because its
+     * {@code User extends GamePlayer} and {@code getPlayer()} unwrapped to the Bukkit player.
+     *
+     * <p><b>Live in the monolith: four callers</b>, and they are what makes this worth porting rather
+     * than naming. {@code GamePlayerCollectBeamStormTokenListener} (beamstorm — it refuses a token
+     * whose player is off-field), {@code ServerBeeAbilityHandler.getAbilityType} (POLLEN versus
+     * ATTACK is decided by whether the player is on a field), {@code JellyBeansManager} and
+     * {@code GamePlayerPlaceSprinklerFieldEventListener}. None of those listeners is ported; the
+     * beamstorm ability is config and arithmetic here, as
+     * {@link dev.matswuuu.simulator.beeswarm.ability.beamstorm.BeamStorm} says.
+     */
+    public Field getField(BeeSwarmPlayer gamePlayer) {
+        return gamePlayer == null ? null : getField(gamePlayer.getPlayer());
     }
 
     public Field getField(String fieldName) {
@@ -196,11 +400,67 @@ public class FieldService {
         return Collections.unmodifiableCollection(this.flowerBlocks.values());
     }
 
+    /**
+     * Every flower in the given blocks, and the monolith's {@code getFlowerBlocks(Collection<Block>)}.
+     *
+     * <p>A block in no field contributes nothing: the monolith's {@code .filter(Objects::nonNull)} over
+     * a map that answers null, kept as a filter rather than a skip so a null <em>block</em> in the
+     * collection is also absorbed rather than throwing.
+     *
+     * <p><b>Live in the monolith: one caller</b>, {@code TriangulationManagerImpl}, which hands the
+     * result straight to {@code PollenManager.collectPollen} as the flower set of the triangle a
+     * triangulation ability fires over. That ability is config and arithmetic here too
+     * ({@link dev.matswuuu.simulator.beeswarm.ability.triangulate.TriangulationAbility}), so nothing
+     * calls this yet.
+     *
+     * @return the resolved flowers, de-duplicated, in the order the blocks were given. A
+     *         {@link Collection} rather than the monolith's {@code Set<FlowerBlock>} because this
+     *         implementation's de-duplication is what the {@code Collectors.toSet()} was for —
+     *         {@link FlowerBlock} has no {@code equals}, so the set de-duplicates by identity and
+     *         cannot collapse two different flowers — and returning the interface leaves that an
+     *         implementation detail
+     */
+    public Collection<FlowerBlock> getFlowerBlocks(Collection<Block> blocks) {
+        if (blocks == null) {
+            return List.of();
+        }
+        Set<FlowerBlock> flowers = new LinkedHashSet<>();
+        for (Block block : blocks) {
+            FlowerBlock flower = getFlowerBlock(block);
+            if (flower != null) {
+                flowers.add(flower);
+            }
+        }
+        return flowers;
+    }
+
     /** Every field whose gate the player clears, for the given bee count. */
     public Collection<Field> getOpenFields(int beesAmount) {
         return this.fields.values().stream()
                 .filter(field -> field.getBeesRequired() <= beesAmount)
                 .toList();
+    }
+
+    /**
+     * Every field this player's bee count opens — the monolith's {@code getOpenFields(User)}, which
+     * read {@code gamePlayer.getBees().getAmount()} off its argument.
+     *
+     * <p><b>Live in the monolith: two callers</b>, {@code FieldPollenQuestRequirementProvider} and
+     * {@code GooQuestRequirementProvider}, both of which count the fields a player may collect in and
+     * scale a requirement by that number. Neither quest requirement is ported.
+     *
+     * <p>The count is {@code player.getBees().size()}, and that is the monolith's own number:
+     * {@code getAmount()} was {@code getNotNullBees().size()}. It is the same expression
+     * {@link dev.matswuuu.simulator.beeswarm.user.PollenManager} applies the gate with, which is the
+     * claim worth making — the quest provider and the collection funnel must agree on what "enough
+     * bees" is or a requirement scales against a different number than the one it is checked with.
+     * It is deliberately <b>not</b> {@code BEES_AMOUNT}, which is "how many fly out at once".
+     */
+    public Collection<Field> getOpenFields(BeeSwarmPlayer player) {
+        if (player == null) {
+            return List.of();
+        }
+        return getOpenFields(player.getBees().size());
     }
 
     /**
@@ -264,7 +524,15 @@ public class FieldService {
         return candidates.get(this.random.nextInt(candidates.size()));
     }
 
-    /** Whether a world block is a flower, by the world rather than by this service's maps. */
+    /**
+     * Whether a world block is a flower, by the world rather than by this service's maps.
+     *
+     * <p><b>The monolith had a second overload, {@code isFlower(Location)}, and it was dead</b> — the
+     * two callers that exist ({@code BubbleService}, {@code ToolManager}) both pass a {@code Block},
+     * so the {@code Location} overload was never reached from anywhere in the tree. It is named here
+     * rather than ported, because a wrapper that only {@code BlockUtils.getBlock} could implement
+     * would be a second way to ask the same question with a {@code sprukkit} dependency underneath.
+     */
     public boolean isFlower(Block block) {
         return PollenBlocks.isPollen(block);
     }
@@ -274,9 +542,24 @@ public class FieldService {
      *
      * <p>The body of the monolith's {@code FieldBlockUpdateScheduled.update()}, without the Spring
      * annotation: it iterated every flower and grew the ones whose {@code nextIncrease} had passed.
-     * Its {@code fixedRate = 1, SECONDS} becomes a
-     * {@link dev.matswuuu.simulator.beeswarm.util.SafeScheduler#scheduleRepeating} call, scheduled
-     * from the main thread.
+     *
+     * <p><b>One clock, not two.</b> It used to compare {@code now} against
+     * {@code flower.getNextIncrease()} and then call {@code flower.increase()}, which re-read a wall
+     * clock of its own to stamp {@code lastIncrease}. Those were two independent clocks: the sweep
+     * could decide at {@code T} and the flower would record a time from {@code T'} with no relation
+     * to it, and pinning the pair in a test meant pinning a {@code public static} in the frozen
+     * {@code commons} module — {@code TimeUtil.currentTimeMillis} — for one of the two and nothing at
+     * all for the other. The stamp now comes from this method's own argument, via
+     * {@link FlowerBlock#increaseAt(long)}, so a regrowth cycle is decided and recorded by one value
+     * and a test drives the whole cycle through it.
+     *
+     * <p><b>Not scheduled, and that is pre-existing.</b> The monolith ran this at
+     * {@code @Scheduled(fixedRate = 1, SECONDS)}; nothing in this repository schedules it, so on a
+     * live server flowers regrow only when something calls this directly. {@link #removeExpiredStates(long)}
+     * <em>is</em> scheduled, beside the other nine tasks, because a state's deadline is honoured by
+     * nothing else — see that method for the defect that left it that way. Closing this one is a
+     * balance act (it starts pollen appearing on a live server where there is none today), so it is
+     * left named rather than done.
      *
      * <p><b>Main thread only.</b> The {@code long} parameter is so a sweep can be tested, not so it
      * can be relocated: this method touches no Bukkit type, so it looks safe on the injected
@@ -294,11 +577,59 @@ public class FieldService {
         int grown = 0;
         for (FlowerBlock flower : this.flowerBlocks.values()) {
             if (now >= flower.getNextIncrease()) {
-                flower.increase();
+                flower.increaseAt(now);
                 grown++;
             }
         }
         return grown;
     }
+
+    /**
+     * One state-removal sweep, at wall-clock time {@code now}. Returns how many states were dropped.
+     *
+     * <p>The monolith's {@code FlowerStateUpdateScheduled.update()}, flattened onto the service that
+     * owns the flowers: it took {@code fieldService.getFlowerBlocks()} and walked every flower's
+     * state map, dropping the entries whose {@code isExpired()} was true. Same pass, same order, same
+     * one-second period — see {@link #STATE_SWEEP_PERIOD_TICKS}.
+     *
+     * <p><b>What this closes is a live defect, not a missing feature.</b> Nothing consulted
+     * {@link FlowerStateData#getRemoveTime()} at all, so a flower that had ever been watered kept
+     * {@link FlowerWaterStateData#INCREASE_BOOST}'s 3 000 ms off its regrowth period for the rest of
+     * the flower's life — 10 000 ms became 7 000 ms and stayed there. Because
+     * {@link dev.matswuuu.simulator.beeswarm.phenomenon.PhenomenonService}'s {@code next} starts at
+     * zero (the monolith's own value), the first phenomenon is due five seconds after boot, and
+     * {@link dev.matswuuu.simulator.beeswarm.phenomenon.natural.RainPhenomenonHandler} waters
+     * <em>every flower in the game</em> for its whole duration. So the first rain made every flower
+     * regrow about 43% more often, permanently — invisible to any test that does not run two cycles.
+     *
+     * <p><b>No duration is known here.</b> Each state is judged on the deadline its own producer
+     * wrote, which is what keeps {@link FlowerStateKey#WET}'s two seconds and
+     * {@link FlowerStateKey#GOO}'s four from being confused: see
+     * {@link FlowerBlock#removeExpiredStates(long)}.
+     *
+     * <p><b>Main thread only, for the same reason as {@link #regrow(long)}</b> and with more force:
+     * this one mutates a {@link java.util.EnumMap} per flower, and a concurrent
+     * {@code put}/{@code remove} on an {@code EnumMap} loses entries rather than going stale.
+     */
+    public int removeExpiredStates(long now) {
+        int removed = 0;
+        for (FlowerBlock flower : this.flowerBlocks.values()) {
+            removed += flower.removeExpiredStates(now);
+        }
+        return removed;
+    }
+
+    /**
+     * The sweep's period in ticks: 20, which is one second.
+     *
+     * <p>The monolith's {@code @Scheduled(fixedRate = 1, TimeUnit.SECONDS)} on
+     * {@code FlowerStateUpdateScheduled}, and the resolution at which a state's deadline is honoured.
+     * A state is therefore spent on the first sweep at or after its deadline — at worst one second
+     * late, exactly as the monolith's was.
+     */
+    public static final long STATE_SWEEP_PERIOD_TICKS = 20L;
+
+    /** {@link dev.matswuuu.simulator.beeswarm.util.SafeScheduler}'s task name for this sweep. */
+    public static final String STATE_SWEEP_TASK_NAME = "beeswarm:flower-state-expiry";
 
 }

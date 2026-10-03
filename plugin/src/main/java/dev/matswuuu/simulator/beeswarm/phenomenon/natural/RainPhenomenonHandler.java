@@ -35,20 +35,29 @@ import java.util.function.LongSupplier;
  *       {@code fieldService.getFlowerBlocks()}, which is the whole field set.</li>
  * </ol>
  *
- * <h2>The watering is PERMANENT on this platform, and that is the most important line in this class</h2>
+ * <h2>The watering was PERMANENT, and the state-removal sweep is what stopped it</h2>
  *
- * <p>{@link FlowerWaterStateData} states that a wet flower's {@code removeTime} "is not consulted by
- * anything yet": the state-removal sweep the monolith ran as part of its block-update task was not
- * ported. {@link FieldService#regrow(long)} therefore keeps growing flowers and never drops the WET
- * state, and {@link #stop()} cannot put it back — {@link FlowerBlock} has no {@code removeState}, and
- * adding one to the frozen {@code field/} package to undo a side effect this class caused would be
- * unfreezing to reach a producer, which is the thing slices 37 and 38 both refused.
+ * <p>When this class landed, {@link FlowerWaterStateData}'s deadline "was not consulted by anything":
+ * the state-removal sweep the monolith ran as part of its {@code FlowerStateUpdateScheduled} was not
+ * ported, and {@link FieldService} kept growing flowers and never dropped the WET state. So
+ * <b>the first rain left every flower in the game regrowing 43% more often, for good</b> — a
+ * shipped-behaviour defect, invisible to every test that did not run two full cycles.
  *
- * <p>So: <b>the first rain leaves every flower in the game regrowing 43% more often, for good.</b> The
- * sprinkler already has the same hole over the flowers it visits, but a sprinkler visits a radius a
- * player chose and a rain visits the entire map within five seconds of the server enabling — see
- * {@link dev.matswuuu.simulator.beeswarm.phenomenon.PhenomenonService}'s note on {@code next}. This
- * is reported as the single most consequential consequence of the slice.
+ * <p>It is fixed, and the fix is not in this class: {@link FlowerBlock#removeExpiredStates(long)} drops
+ * each state at its own deadline, and {@link FieldService#removeExpiredStates(long)} runs it as a
+ * scheduled sweep at the monolith's one-second period. So a wet flower is wet for the phenomenon's
+ * declared duration and then is not, which is what the monolith's
+ * {@code waterStateService.water(block, duration)} meant.
+ *
+ * <p><b>What {@link #stop()} still does not do is undo the water.</b> It restores the bubble
+ * multiplier and the storm and nothing else, so between a phenomenon's declared end and the next
+ * sweep a flower can stay wet for up to one second — the monolith had exactly the same window,
+ * because its expiry sweep ran on its own one-second schedule too. What has changed is that the
+ * window is bounded rather than infinite.
+ *
+ * <p>Also unchanged, and still true: {@link dev.matswuuu.simulator.beeswarm.phenomenon.PhenomenonService}'s
+ * {@code next} starts at zero, which is the monolith's own value, so the first phenomenon is still
+ * due five seconds after boot. That is a separate defect and this class does not own it.
  *
  * <h2>What the monolith also did here</h2>
  *
@@ -131,8 +140,8 @@ public class RainPhenomenonHandler extends BasePhenomenonHandler<RainPhenomenon>
     }
 
     /**
-     * The multiplier and the storm. <b>Not the water</b>, and that is the honest limit of this port
-     * rather than an oversight — see the class comment.
+     * The multiplier and the storm. <b>Not the water</b> — and that is now a bounded gap rather than
+     * a permanent one. See the class comment.
      */
     @Override
     public void stop() {

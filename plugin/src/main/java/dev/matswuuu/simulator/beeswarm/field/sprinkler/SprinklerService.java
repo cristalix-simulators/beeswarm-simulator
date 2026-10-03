@@ -136,8 +136,12 @@ public class SprinklerService {
 
     /**
      * How long a flower stays wet, verbatim from the monolith's
-     * {@code waterStateService.water(flowerBlock, 2_000)}. It is written into the state's deadline
-     * and nothing reads the deadline yet — see {@link FlowerWaterStateData}.
+     * {@code waterStateService.water(flowerBlock, 2_000)}. It is written into the state's deadline,
+     * and {@link dev.matswuuu.simulator.beeswarm.field.FieldService#removeExpiredStates(long)} is
+     * what reads it — so a watered flower is wet for two seconds and then is not. That sweep judges
+     * every state on its own deadline rather than on a per-key duration, which is why these two
+     * thousand and {@link dev.matswuuu.simulator.beeswarm.item.special.BssGooService}'s four
+     * thousand cannot be confused for one another.
      */
     public static final long WATER_DURATION_MILLIS = 2_000L;
 

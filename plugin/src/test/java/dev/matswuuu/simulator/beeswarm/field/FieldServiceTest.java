@@ -10,8 +10,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Modifier;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -279,6 +282,218 @@ class FieldServiceTest {
         IllegalStateException thrown = assertThrows(IllegalStateException.class,
                 () -> new FieldService(List.of(broken)));
         assertTrue(thrown.getMessage().contains("'ghost'"), thrown.getMessage());
+    }
+
+    // ---------------------------------------------------------------- the colour restriction
+
+    /**
+     * Only the monolith's three colours may key a field's weight map.
+     *
+     * <p>The monolith typed the map {@code Map<Field.FlowerColor, Double>} over a three-value enum.
+     * This platform's key type is the wider {@link PollenColor}, which also has {@code BOMB},
+     * {@code BEE}, {@code TOOL}, {@code FLAME} and {@code BUBBLE} — pollen <em>stat</em> families,
+     * not flower colours. So a weight on one of those used to bind, validate, be drawn, and produce a
+     * flower whose colour no block, texture or stat-driven readout in this game knows.
+     */
+    @Test
+    void onlyTheMonolithsThreeColoursMayKeyAField() {
+        assertEquals(Set.of(PollenColor.WHITE, PollenColor.RED, PollenColor.BLUE),
+                FieldService.FLOWER_COLOURS,
+                "the monolith's Field.FlowerColor, minus the ANY wildcard no field.yml entry uses. "
+                        + "INFINITIVE is a FIELD colour, not a pollen colour - it selects "
+                        + "InfinitiveFlowerBlock - so it is not one of these");
+    }
+
+    @Test
+    void aColourTheMonolithNeverGrewIsRejectedByName() {
+        for (PollenColor impossible : List.of(PollenColor.BOMB, PollenColor.BEE, PollenColor.TOOL,
+                PollenColor.FLAME, PollenColor.BUBBLE)) {
+            Field broken = new Field("unrenderable", 0, 0, FieldColor.WHITE,
+                    Map.of(PollenColor.WHITE, 50.0, impossible, 50.0),
+                    new FieldArea(WORLD, new V3(0, 64, 0), 2, 0));
+
+            IllegalStateException thrown = assertThrows(IllegalStateException.class,
+                    () -> new FieldService(List.of(broken)),
+                    impossible + " is a pollen stat family, not a flower colour, and a flower of it "
+                            + "cannot be rendered");
+            assertTrue(thrown.getMessage().contains("'unrenderable'"),
+                    "the message names the field: " + thrown.getMessage());
+            assertTrue(thrown.getMessage().contains(impossible.name()),
+                    "and the colour: " + thrown.getMessage());
+        }
+    }
+
+    @Test
+    void theColourCheckRunsBeforeTheAllZeroOne() {
+        // Order matters: a field keyed only on BOMB is all-drawable and all-impossible at once, and
+        // "this field gave every colour a weight of zero" would be the wrong thing to say about it.
+        Field broken = new Field("bombfield", 0, 0, FieldColor.WHITE,
+                Map.of(PollenColor.BOMB, 100.0),
+                new FieldArea(WORLD, new V3(0, 64, 0), 2, 0));
+
+        IllegalStateException thrown = assertThrows(IllegalStateException.class,
+                () -> new FieldService(List.of(broken)));
+        assertTrue(thrown.getMessage().contains("BOMB"), thrown.getMessage());
+        assertFalse(thrown.getMessage().contains("weight of zero"), thrown.getMessage());
+    }
+
+    @Test
+    void aZeroWeightOnAnImpossibleColourIsStillRejected() {
+        // A zero weight means "never drawn", so a BOMB: 0 would have been harmless - and the
+        // monolith's map would not have admitted it at all. Rejecting it keeps the guard a property
+        // of the KEY rather than of the weight, which is the monolith's rule.
+        Field broken = new Field("harmless-looking", 0, 0, FieldColor.WHITE,
+                Map.of(PollenColor.WHITE, 100.0, PollenColor.FLAME, 0.0),
+                new FieldArea(WORLD, new V3(0, 64, 0), 2, 0));
+
+        IllegalStateException thrown = assertThrows(IllegalStateException.class,
+                () -> new FieldService(List.of(broken)));
+        assertTrue(thrown.getMessage().contains("FLAME"), thrown.getMessage());
+    }
+
+    @Test
+    void everyShippedShapeOfWeightMapStillExpands() {
+        // The restriction must not have cost a single field. FIVE discs at radius 2, each at its own
+        // x so they cannot collide - two fields sharing a mid is F11, a separate pre-existing defect
+        // - is 65 flowers, and every one of them is WHITE, RED or BLUE.
+        FieldService service = new FieldService(List.of(
+                weighted("white-only", 0, Map.of(PollenColor.WHITE, 100.0)),
+                weighted("red-only", 400, Map.of(PollenColor.RED, 100.0)),
+                weighted("blue-only", 800, Map.of(PollenColor.BLUE, 100.0)),
+                weighted("all-three", 1200, Map.of(PollenColor.WHITE, 68.0, PollenColor.RED, 17.0,
+                        PollenColor.BLUE, 15.0)),
+                weighted("one-zeroed", 1600, Map.of(PollenColor.WHITE, 100.0,
+                        PollenColor.BLUE, 0.0))));
+
+        assertEquals(5 * 13, service.getFlowerBlocks().size());
+        for (FlowerBlock flower : service.getFlowerBlocks()) {
+            assertTrue(FieldService.FLOWER_COLOURS.contains(flower.getColor()),
+                    flower.getField() + " planted a " + flower.getColor() + " flower");
+        }
+    }
+
+    private static Field weighted(String name, double x, Map<PollenColor, Double> weights) {
+        return new Field(name, 0, 0, FieldColor.WHITE, weights,
+                new FieldArea(WORLD, new V3(x, 64, 0), 2, 0));
+    }
+
+    // ---------------------------------------------------------------- one clock
+
+    /**
+     * A regrowth cycle is decided and stamped by <b>one</b> number — the sweep's argument.
+     *
+     * <p>The defect this pins: {@code regrow(long now)} compared {@code now} against
+     * {@code getNextIncrease()} and then called {@code flower.increase()}, which read a wall clock
+     * of its own for {@code lastIncrease}. Two clocks, so a sweep could decide at {@code T} and
+     * record {@code T'} with no relation to it — and the only way to pin the pair in a test was to
+     * set {@code TimeUtil.currentTimeMillis}, a {@code public static} in the frozen {@code commons}
+     * module, for one of the two and not the other.
+     *
+     * <p>{@link TimeUtil#currentTimeMillis} is deliberately poisoned to a value no argument below
+     * uses. If the stamp came from the wall clock the assertions would read the poison, so this
+     * cannot pass by coincidence — which is exactly the shape the old test could not have.
+     */
+    @Test
+    void aRegrowthSweepStampsItsOwnClockAndIgnoresTheWallClock() {
+        TimeUtil.currentTimeMillis = 777_000_000L;
+        FieldService service = new FieldService(List.of(field("sunflower", 0, FieldColor.WHITE)));
+        FlowerBlock flower = service.getFlowerBlock(location(0, 64, 0));
+
+        assertEquals(13, service.regrow(1_000_000L), "every block in the field grew");
+        assertEquals(1_000_000L, flower.getLastIncrease(),
+                "the stamp is the sweep's own argument, not TimeUtil.millis() - which is pinned at "
+                        + "777000000 by this test and would be visible here if it were read");
+
+        assertEquals(0, service.regrow(1_000_000L + FlowerBlock.INCREASE_PERIOD - 1),
+                "and the next deadline is measured from that stamp, not from the wall clock");
+        assertEquals(13, service.regrow(1_000_000L + FlowerBlock.INCREASE_PERIOD));
+        assertEquals(1_000_000L + FlowerBlock.INCREASE_PERIOD, flower.getLastIncrease());
+    }
+
+    /**
+     * The no-argument {@code increase()} is the one reader of {@link TimeUtil#millis()} left in this
+     * package, and it exists for the sprinkler's sake rather than the sweep's.
+     *
+     * <p>Pinned reflectively because there is no behavioural way to see it: a reader cannot tell from
+     * the outside which of the two overloads a caller chose, and a test that did not know would pass
+     * either way. What this protects is the next reader — the one who greps for {@code TimeUtil} in
+     * {@code field/} to find out where the wall clock still enters, and finds exactly one line.
+     */
+    @Test
+    void theWallClockIsReadInExactlyOnePlaceInThisPackage() throws Exception {
+        long readers = 0;
+        for (java.lang.reflect.Method method : FlowerBlock.class.getDeclaredMethods()) {
+            if (method.getReturnType() == void.class && method.getParameterCount() == 0
+                    && method.getName().equals("increase")) {
+                readers++;
+            }
+        }
+        assertEquals(1, readers, "FlowerBlock.increase() (no argument) is the one form that still "
+                + "reads TimeUtil, for the sprinkler and any other caller with no sweep clock");
+
+        // And the sweep's form takes its clock, so it cannot.
+        long withClock = 0;
+        for (java.lang.reflect.Method method : FlowerBlock.class.getDeclaredMethods()) {
+            if (method.getReturnType() == void.class && method.getName().equals("increaseAt")
+                    && method.getParameterCount() == 1
+                    && method.getParameterTypes()[0] == long.class) {
+                withClock++;
+            }
+        }
+        assertEquals(1, withClock, "and FlowerBlock.increaseAt(long) is the sweep's, which takes the "
+                + "clock it is given - the overload is deliberately NOT named increase(long), which "
+                + "would have sat beside increase(double) and silently rebound increase(5)");
+    }
+
+    // ---------------------------------------------------------------- the picker migration
+
+    /**
+     * {@link FieldService} draws through simulator-core's {@link
+     * dev.matswuuu.simulator.util.WeightedRandomPicker}, and through nothing else.
+     *
+     * <p>Source-text rather than reflective, because the claim is about the <em>type</em> a file
+     * mentions and {@code getDeclaredFields()} cannot see a local variable's type. The check is
+     * exact-needle on the file rather than {@code contains("ProbabilityMap")}, because this file's
+     * javadoc legitimately names the class it replaced and a bare substring would fail on the
+     * explanation rather than on the usage.
+     */
+    @Test
+    void theFieldServiceDrawsThroughTheWeightedPickerAndNotTheOldMap() throws Exception {
+        String source = readFieldServiceSource();
+
+        for (String line : source.split("\n")) {
+            String trimmed = line.trim();
+            if (trimmed.startsWith("*") || trimmed.startsWith("//") || trimmed.startsWith("/*")) {
+                continue;
+            }
+            assertFalse(trimmed.contains("ProbabilityMap"),
+                    "no line of executable code in FieldService may name ProbabilityMap any more: "
+                            + trimmed);
+        }
+        assertTrue(source.contains("WeightedRandomPicker"),
+                "and the picker's own type is named, so the two cannot trade places unnoticed");
+    }
+
+    /**
+     * The file itself, from whichever of the two roots the test JVM was started in — the same
+     * {@code List.of("", "plugin/")} probe every wiring test in this repository uses, because Gradle
+     * sets the working directory to the module while an IDE may not.
+     */
+    private static String readFieldServiceSource() {
+        for (String root : List.of("", "plugin/")) {
+            Path path = Path.of(root, "src/main/java/dev/matswuuu/simulator/beeswarm/field/"
+                    + "FieldService.java");
+            if (Files.isRegularFile(path)) {
+                try {
+                    return Files.readString(path);
+                } catch (java.io.IOException e) {
+                    throw new IllegalStateException("Cannot read " + path, e);
+                }
+            }
+        }
+        throw new IllegalStateException("Cannot find FieldService.java under the module or the "
+                + "repository root. This test reads the tree from disk because the file's TEXT is the "
+                + "claim; if the class moved, fix the path here rather than skipping the assertion.");
     }
 
     @Test

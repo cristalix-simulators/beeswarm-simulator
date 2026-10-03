@@ -8,7 +8,9 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 
+import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -57,13 +59,23 @@ import java.util.Map;
  *       ({@code 3154}) has no {@code org.bukkit.Material} at all — see
  *       {@link dev.matswuuu.simulator.beeswarm.bee.controller.BeeEntityController#POLLEN_ID} — so
  *       there is no {@code Material} to set a block to. Wave 3's visual layer owns this.</li>
- *   <li>{@code getFlowerData()}, {@code addUnderBlockState}, {@code removeUnderBlockState}: the
- *       same block-state stack, and only meaningful alongside the above.</li>
-*   <li>The <b>ICE</b> period adjustment in {@code getNextIncrease()}. The <b>WET</b> half is
+*   <li>{@code getFlowerData()}, {@code addUnderBlockState}, {@code removeUnderBlockState}: the
+ *       same block-state stack, and only meaningful alongside the above. Their absence is also why
+ *       {@link #removeExpiredStates(long)} is the whole of a removal — the monolith's sweep called a
+ *       {@code FlowerStateHandler} after dropping the state, and every handler restored the block
+ *       underneath.</li>
+ *   <li>The <b>ICE</b> period adjustment in {@code getNextIncrease()}. The <b>WET</b> half is
  *       here — {@link FlowerWaterStateData#INCREASE_BOOST}, written by the sprinkler slice, and
  *       {@link FlowerBlock#getNextIncrease()} applies it. The {@code -1} "never regrows"
  *       sentinel survives too, for the reason {@link #getNextIncrease()} gives.</li>
  * </ul>
+ *
+ * <h2>The two writes that are safe from anywhere, and the one that is not</h2>
+ *
+ * <p>{@link #value} and {@link #lastIncrease} are {@code volatile}, so a wrong-thread write is stale
+ * rather than torn; the state map is not, because a {@code HashMap} mutated from two threads loses
+ * entries rather than showing stale ones. {@link #removeExpiredStates(long)} therefore belongs to
+ * {@link FieldService}'s main-thread sweep like {@code value} does, and its javadoc says so.
  */
 @Getter
 public class FlowerBlock {
@@ -214,10 +226,32 @@ public class FlowerBlock {
      *
      * <p>This is the monolith's {@code increase()}, which advanced the block one data value every
      * {@link #INCREASE_PERIOD} milliseconds.
+     *
+     * <p><b>It reads {@code TimeUtil.millis()} and is now the only method here that does.</b> The
+     * sweep's form is {@link #increaseAt(long)}, and {@link FieldService#regrow(long)} uses it, so a
+     * regrowth cycle is decided and stamped by one clock and a test controls the whole cycle through
+     * the argument alone. See {@code FieldService.regrow} for why that had to change.
      */
     public void increase() {
+        this.increaseAt(TimeUtil.millis());
+    }
+
+    /**
+     * One regrowth step, stamped as having happened at {@code now}. The sweep's form of
+     * {@link #increase()}.
+     *
+     * <p><b>Not an overload of {@code increase(double)}</b>, and deliberately named rather than
+     * overloaded: {@code increase(long)} would sit next to {@code increase(double)} on the same
+     * overload set, so a caller's {@code increase(5)} would silently rebind from "add five pollen"
+     * to "add one step and claim it happened at t=5". {@code increaseAt} cannot be reached by
+     * accident.
+     *
+     * @param now the stamp to record as {@link #getLastIncrease()}; the sweep passes the same
+     *             {@code now} it compared against {@link #getNextIncrease()}
+     */
+    public void increaseAt(long now) {
         this.increase(increaseStep());
-        this.lastIncrease = TimeUtil.millis();
+        this.lastIncrease = now;
     }
 
     /**
@@ -251,14 +285,22 @@ public class FlowerBlock {
      * {@link FlowerStateKey#WET} state. 10 000 ms becomes 7 000 ms, which is the second half of
      * what a sprinkler does — the first is the {@link #increase()} it calls on the same visit.
      *
-     * <p><b>The state is never removed here.</b> The monolith had a removal sweep; this does not,
-     * and the consequence is stated rather than hidden: a flower that has <em>ever</em> been
-     * watered keeps the shorter period until it is unloaded, because the WET state's
-     * {@code removeTime} is not consulted by anything yet. In the monolith the same two lines read
-     * a state whose {@code removeState} restored the under-block, and the expiry sweep that removed
-     * it was part of the block-update task. The `-1` sentinel below is the same shape of hole,
-     * kept because it costs one comparison and because the ICE term that can trigger it is the
-     * freeze ability's.
+* <p><b>The state IS removed, by {@link #removeExpiredStates(long)}.</b> The monolith ran these
+     * same two lines against a state whose expiry sweep — its separate
+     * {@code FlowerStateUpdateScheduled} — had already removed it, and that sweep is ported as
+     * {@link FieldService#removeExpiredStates(long)}. The monolith's sweep then called a per-state
+     * {@code FlowerStateHandler} to restore the block under the flower; there is nothing to restore
+     * here, because {@link FlowerBlock} writes no blocks at all (see "What is not here"), so
+     * dropping the state is the whole of the removal.
+     *
+     * <p><b>What that fixes, and it was a live defect rather than a missing feature.</b> With
+     * nothing consulting a state's {@code removeTime}, a flower that had <b>ever</b> been watered
+     * kept the 7 000 ms period until it was unloaded — so the first rain left every flower in the
+     * game regrowing about 43% more often, permanently. See
+     * {@link dev.matswuuu.simulator.beeswarm.phenomenon.natural.RainPhenomenonHandler}.
+     *
+     * <p>The {@code -1} sentinel below is the same shape of hole, kept because it costs one
+     * comparison and because the ICE term that can trigger it is the freeze ability's.
      */
     public long getNextIncrease() {
         long period = INCREASE_PERIOD;
@@ -274,6 +316,57 @@ public class FlowerBlock {
 
     public void setState(FlowerStateData state) {
         states.put(state.getStateKey(), state);
+    }
+
+    /**
+     * Drops the state under {@code key}, and reports whether there was one.
+     *
+     * <p>The monolith removed a state by taking an {@code Iterator} over its map and calling
+     * {@code iterator.remove()} from inside {@code FlowerStateUpdateScheduled}. There is no map to
+     * hand out here — {@code getStates()} leaks the live {@link EnumMap} and must not be iterated
+     * while it is mutated — so the sweep calls this instead and a removal is one named operation
+     * rather than an iterator every caller has to remember to remove through.
+     *
+     * <p>Returns whether something was removed, so a caller can count without re-reading the map.
+     */
+    public boolean removeState(FlowerStateKey key) {
+        return key != null && this.states.remove(key) != null;
+    }
+
+    /**
+     * Drops every state whose deadline has passed, at wall-clock time {@code now}, and returns how
+     * many were dropped.
+     *
+     * <p>This flower's half of the monolith's {@code FlowerStateUpdateScheduled.update()}, verbatim in
+     * both halves: {@code if (!stateData.isExpired()) continue;} and then the removal. The monolith
+     * walked the map's {@code values()} and removed through its iterator; a copy of the key set is
+     * walked here instead, for the reason {@link #removeState(FlowerStateKey)} gives.
+     *
+     * <p><b>Each state is judged on its own {@code removeTime}, and nothing here knows a
+     * duration.</b> That is what keeps {@link FlowerStateKey#WET}'s two seconds — the sprinkler's
+     * {@code SprinklerService.WATER_DURATION_MILLIS}, which is the monolith's
+     * {@code water(block, 2_000)} — from being inherited by {@link FlowerStateKey#GOO}, whose producer
+     * ({@link dev.matswuuu.simulator.beeswarm.item.special.BssGooService}) stamps four seconds. A
+     * sweep carrying a per-key duration table would have to be handed both numbers and could quietly
+     * give one branch the other's; a sweep that reads each deadline is told once, by the producer
+     * that owns it. That is also why the pass is a plain {@code >=} per state rather than one
+     * comparison against a single duration.
+     */
+    public int removeExpiredStates(long now) {
+        if (this.states.isEmpty()) {
+            return 0;
+        }
+        // EnumMap iterates in key-ordinal order, so this copy is deterministic rather than a shuffle.
+        // It exists only so the loop below can remove while it walks.
+        List<FlowerStateKey> candidates = new ArrayList<>(this.states.keySet());
+        int removed = 0;
+        for (FlowerStateKey key : candidates) {
+            FlowerStateData state = this.states.get(key);
+            if (state != null && state.isExpired(now) && this.states.remove(key) != null) {
+                removed++;
+            }
+        }
+        return removed;
     }
 
     @SuppressWarnings("unchecked")

@@ -282,9 +282,18 @@ public class WalkingPassiveService {
      * {@code if (block != null && !block.containsState(FlowerStateKey.GOO)) gooService.setGoo(2_500, block);}.
      *
      * <p>The guard is {@link BssGooService#isGoo(FlowerBlock)}, which is the same
-     * {@code containsState(GOO)} predicate under a name, and it matters: without it the sweep would
-     * rewrite the deadline ten times a second and a flower could never stop being goo even once the
-     * removal sweep lands.
+     * {@code containsState(GOO)} predicate under a name, and it matters now that
+     * {@link dev.matswuuu.simulator.beeswarm.field.FieldService#removeExpiredStates(long)} exists:
+     * without it the sweep would rewrite the deadline ten times a second and a flower a player stood
+     * on would never stop being goo at all.
+     *
+     * <p><b>The duration is not the monolith's.</b> It did
+     * {@code gooService.setGoo(2_500, block)}; this lays
+     * {@link BssGooService#GOO_DURATION_MILLIS}, which is four seconds, because
+     * {@code BssGooService}'s state constructor is private and the only way to make a goo state is
+     * its own {@code setGoo}. That is a real divergence from the monolith's 2 500 ms and it is named
+     * here rather than left to be discovered; it was inert while nothing honoured the deadline, and
+     * it is live now that the sweep does.
      *
      * @return {@code 1} when goo was laid and {@code 0} when the flower already had it, so a player
      * who is merely standing on goo does not read as a passive that fired

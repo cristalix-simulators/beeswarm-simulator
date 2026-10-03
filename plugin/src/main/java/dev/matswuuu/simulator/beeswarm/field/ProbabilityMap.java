@@ -23,13 +23,23 @@ import java.util.TreeMap;
  * them all call {@code get()}. They are left out rather than copied, and whichever later wave
  * needs a weighted pick should re-derive it.
  *
- * <h2>Lives in {@code field} for now</h2>
+ * <h2>This class has no production reader, and is kept anyway</h2>
  *
- * <p>The monolith's copy sat in {@code beeswarm-constants} and had eight callers outside the field:
- * jelly beans, the amulet, the sprout configuration, bee abilities, phenomena, the item modifier
- * reward handler and the sprout summoner. They are all later waves, and the first one to need this
- * from outside this package should move it to {@code commons}, the Bukkit-free module it belongs
- * in. Do not add a second copy.
+ * <p>It had eight callers outside the field in the monolith — jelly beans, the amulet, the sprout
+ * configuration, bee abilities, phenomena, the item modifier reward handler and the sprout summoner —
+ * and every one of them now draws through simulator-core's
+ * {@link dev.matswuuu.simulator.util.WeightedRandomPicker} instead.
+ * {@code FieldService} was the last production reader and it went when {@code field/} was unfrozen,
+ * so <b>nothing in {@code src/main} calls this any more.</b>
+ *
+ * <p>It is <b>not deleted</b>, and the reason is worth stating rather than discovering later:
+ * {@code WeightedPickerMigrationTest} uses this class as the <em>reference oracle</em> for the
+ * migration, reading its cumulative axis to prove that the new picker assigns an exact boundary
+ * point to the same entry it did, and {@code ProbabilityMapTest} is its own unit test. Deleting the
+ * class means deleting both, which loses the only executable statement of what the boundary
+ * behaviour was before — the comparison the migration was justified by. Keeping it costs a dead
+ * class; removing it costs the comparison. If it is ever removed, move it to {@code src/test/java}
+ * first so the oracle survives the production reader.
  *
  * <h3>Moving it to {@code commons} is not a file move</h3>
  *

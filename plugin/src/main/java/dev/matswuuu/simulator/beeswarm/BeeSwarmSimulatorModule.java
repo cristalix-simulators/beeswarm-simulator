@@ -90,6 +90,7 @@ import dev.matswuuu.simulator.beeswarm.user.PollenManager;
 import dev.matswuuu.simulator.beeswarm.util.PlayerPosition;
 import dev.matswuuu.simulator.beeswarm.util.PlayerPositions;
 import dev.matswuuu.simulator.beeswarm.util.SafeScheduler;
+import dev.matswuuu.simulator.beeswarm.util.TimeUtil;
 import dev.matswuuu.simulator.beeswarm.util.V3;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.game.persistent.GameObjectDocument;
@@ -448,6 +449,26 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
     }
 
     /**
+     * The field service, built in {@code registerBeans()} and <b>scheduled</b> in
+     * {@code postInit()}, beside the walking-passive sweep.
+     *
+     * <p>A field for {@link #walkingPassiveService}'s reason and with the same reader shape: the
+     * expiry sweep walks every flower in the game and needs no per-player hook, so it is not one of
+     * this class's handed-out services. The initializer reaches flowers through
+     * {@link dev.matswuuu.simulator.beeswarm.user.PollenManager}, not through this.
+     *
+     * <p>{@code null} between the two hooks, which is never observable.
+     *
+     * @see dev.matswuuu.simulator.beeswarm.field.FieldService
+     */
+    private FieldService fieldService;
+
+    /** {@link #walkingPassiveService()}'s reason, for the wiring test. */
+    FieldService fieldService() {
+        return this.fieldService;
+    }
+
+    /**
      * The phenomenon service, built in {@link #registerBeans()} and <b>scheduled</b> in
      * {@link #postInit()}, beside the bubble sweep.
      *
@@ -716,6 +737,17 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
 
         FieldService fieldService = new FieldService(configModule.getFieldConfig());
         PollenManager pollenManager = new PollenManager(fieldService, new Random(), collectionProgress);
+
+        // The field service is a FIELD, and for `sprinklerService`'s reason and with the same reader
+        // shape: the state-expiry sweep postInit() schedules walks every flower in the game, and a
+        // scheduled task is not something registerBeans() can hand to postInit() as an argument. The
+        // seven statements below pass the LOCAL `fieldService` to their own constructors, so there
+        // is exactly one instance and the sweep waters the very same field set the bees gather from.
+        //
+        // It is still not one of this class's handed-out services: no per-player hook needs it, the
+        // initializer reaches the flowers through PollenManager. `null` between the two hooks, which
+        // is never observable - a repeating task cannot fire before the plugin is enabled.
+        this.fieldService = fieldService;
 
         // The ten structures and the one press rule that is ported, and the NPC placer that makes
         // them reachable. See the four statements below for what each is and why none of them is one
@@ -1748,6 +1780,34 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 WalkingPassiveService.TASK_NAME,
                 WalkingPassiveService.PERIOD_TICKS,
                 WalkingPassiveService.PERIOD_TICKS);
+
+        // The flower-state expiry sweep, and the ELEVENTH and last task this file schedules. It is the
+        // monolith's FlowerStateUpdateScheduled, which was its own @Scheduled(fixedRate = 1, SECONDS)
+        // component and is here folded onto the service that owns the flowers - there is no handler
+        // registry to fill, because the only thing the monolith's handler did was restore the block
+        // under the flower and nothing on this platform writes a block.
+        //
+        // SafeScheduler for the reason every task here does, and this is the one where a silent death
+        // is hardest to notice: the sweep only DROPS things, so a task that died leaves every wet
+        // flower in the game regrowing 43% more often forever and logs nothing about regrowth at all.
+        // Before this task existed there was no sweep at all, which is the defect it closes - see
+        // FieldService.removeExpiredStates.
+        //
+        // Scheduled from the main thread here and never from the injected `executor`: the sweep
+        // mutates a per-flower EnumMap, and a concurrent put/remove on an EnumMap loses entries
+        // rather than going stale.
+        //
+        // STATE_SWEEP_PERIOD_TICKS is 20 - one second - which is the monolith's own period, so a
+        // state is spent on the first sweep at or after its deadline and at worst one second late.
+        // The clock is TimeUtil::millis rather than a field on the service, because the sweep's own
+        // signature takes `now` - see FieldService.regrow for why that is the whole clock story.
+        SafeScheduler.scheduleRepeating(plugin,
+                () -> Objects.requireNonNull(fieldService,
+                        "registerBeans() must run before postInit()")
+                        .removeExpiredStates(TimeUtil.millis()),
+                FieldService.STATE_SWEEP_TASK_NAME,
+                FieldService.STATE_SWEEP_PERIOD_TICKS,
+                FieldService.STATE_SWEEP_PERIOD_TICKS);
 
         // The ten structure NPCs, and the sixth thing this file does in postInit(). Not a
         // SafeScheduler task: it is a one-shot boot step, not a sweep, so there is nothing for the

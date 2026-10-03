@@ -123,6 +123,19 @@ public class Field {
         this.flowers.add(flower);
     }
 
+    /**
+     * Drops a flower from this field's own list, and reports whether it was here.
+     *
+     * <p>The other half of {@link FieldService#addFlowerBlock(FlowerBlock)}'s pair, and it exists
+     * because the monolith's {@code removeFlowerBlock} did the same thing to the same list:
+     * {@code getField(flowerBlock).getArea().remove(flowerBlock)}. A flower removed from the position
+     * map but left in the field's list would still be reported by {@link #getFlowers()} and would
+     * still be iterated by anything that collects from a field rather than from a position.
+     */
+    boolean removeFlower(FlowerBlock flower) {
+        return this.flowers.remove(flower);
+    }
+
     @Override
     public String toString() {
         return "Field[" + name + ", beesRequired=" + beesRequired + ", flowers=" + flowers.size() + "]";

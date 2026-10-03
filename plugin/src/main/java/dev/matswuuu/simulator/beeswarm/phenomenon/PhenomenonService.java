@@ -90,14 +90,14 @@ import java.util.function.LongSupplier;
  *       {@link dev.matswuuu.simulator.beeswarm.field.FlowerBlock#getNextIncrease()}.</li>
  * </ul>
  *
- * <p><b>The rain's watering is permanent on this platform, and that is inherited rather than
- * introduced.</b> {@link dev.matswuuu.simulator.beeswarm.field.FlowerWaterStateData} records that a
- * wet flower's {@code removeTime} "is not consulted by anything yet" — the state-removal sweep the
- * monolith's block-update task owned has not been ported. The sprinkler already has the same hole;
- * rain makes it fire at boot, because a phenomenon starts on the first sweep. Clearing the state
- * would need a {@code removeState} on the frozen {@link dev.matswuuu.simulator.beeswarm.field.FlowerBlock},
- * so it is reported rather than reached around. This is the single most consequential thing in this
- * slice and it is called out in the report for that reason.
+ * <p><b>The rain's watering was permanent on this platform, and that has since been fixed.</b> When
+ * this slice landed, a wet flower's {@code removeTime} "was not consulted by anything yet" — the
+ * state-removal sweep the monolith's block-update task owned had not been ported, and rain made it
+ * fire at boot because a phenomenon starts on the first sweep (see {@code next} above). So the first
+ * rain left every flower in the game regrowing 43% more often, permanently.
+ * {@link dev.matswuuu.simulator.beeswarm.field.FieldService#removeExpiredStates(long)} is that sweep,
+ * scheduled at the monolith's one-second period, and each state's own deadline is now honoured. The
+ * sprinkler and the goo footstep are covered by the same pass.
  *
  * <h2>The two announcements are hardcoded literals</h2>
  *

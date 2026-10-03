@@ -15,6 +15,15 @@ package dev.matswuuu.simulator.beeswarm.field;
  * entire observable effect a sprinkler has on a flower beyond the {@code increase()} it also
  * calls. 10 000 ms becomes 7 000 ms, and a flower the sprinkler has visited regrows 43% sooner.
  *
+ * <p><b>And then it stops.</b> The state carries a deadline, {@link FlowerStateData#isExpired(long)}
+ * judges it, and {@link FieldService#removeExpiredStates(long)} acts on that — the monolith's
+ * {@code FlowerStateUpdateScheduled}, which this port had been missing. Without it a flower that had
+ * <em>ever</em> been watered kept the shorter period for the rest of its life, which made the boost
+ * permanent rather than a two-second effect. Two producers write this state with two different
+ * deadlines — {@link dev.matswuuu.simulator.beeswarm.field.sprinkler.SprinklerService}'s two
+ * seconds and a rain phenomenon's whole declared duration — and the sweep reads each state's own
+ * deadline rather than a shared duration, so neither can shorten the other.
+ *
  * <h2>What is not here</h2>
  *
  * <ul>
@@ -26,10 +35,11 @@ package dev.matswuuu.simulator.beeswarm.field;
  *       same answer for the flower itself, and which names the reason: the torchflower
  *       ({@code 3154}) has no {@code org.bukkit.Material} on this platform. The visual layer
  *       owns it.</li>
- *   <li>{@code isExpired()}. {@link FlowerStateData}'s comment says why it was left off the base:
- *       it reads {@code System.currentTimeMillis()}, so every caller gets a different answer. The
- *       deadline is on {@link FlowerStateData#getRemoveTime()} and the sweep that honours it is
- *       the state-removal task, which is not this slice's.</li>
+ *   <li>{@code isExpired()}. {@link FlowerStateData#getRemoveTime()} carries the deadline and
+ *       {@link FlowerStateData#isExpired(long)} judges it — with the clock as a parameter, where the
+ *       monolith read the wall clock — and
+ *       {@link FieldService#removeExpiredStates(long)} is the sweep that acts on the answer, at the
+ *       monolith's one-second period.</li>
  * </ul>
  *
  * @see FlowerStateKey#WET

@@ -43,15 +43,20 @@ import java.util.Objects;
  * {@code 1.4}. The helper is a named method rather than an inline read so the bare read is visible
  * at the one place it is decided.
  *
- * <h2>The expiry is carried and nothing reads it, and that is deliberate</h2>
+ * <h2>The expiry is honoured now, by the state-removal sweep</h2>
  *
  * <p>{@link FlowerStateData} keeps {@code removeTime} and this class fills it with the monolith's
- * {@code 4_000} ms. Nothing sweeps it: {@link FlowerStateData}'s own javadoc records that
- * {@code isExpired()} was left out because it reads wall-clock time and "the effect that expires a
- * state owns its own deadline, and the sweep that removes it is a later wave". So a goo flower is
- * goo <b>permanently</b> on this platform until that sweep lands, and this class says so rather
- * than pretending otherwise. The alternative — refusing to create the state — would leave the badge
- * unreachable and the {@code GOO} branch dead, which is the state this slice was asked to leave.
+ * {@code 4_000} ms. It sat unread for as long as the port had no removal sweep, so a goo flower was
+ * goo permanently; {@link dev.matswuuu.simulator.beeswarm.field.FieldService#removeExpiredStates(long)}
+ * is that sweep, and it judges every state on its own deadline. So a goo flower stops being goo after
+ * four seconds — and because the sweep reads the deadline rather than a per-key duration, those four
+ * seconds are <b>not</b> the sprinkler's {@link
+ * dev.matswuuu.simulator.beeswarm.field.sprinkler.SprinklerService#WATER_DURATION_MILLIS} two, which
+ * is the mistake a shared duration table would have made here.
+ *
+ * <p>The private constructor is what makes that guarantee possible: it is the only way to make a
+ * {@link BssGooState}, so every goo state in the tree carries {@link #GOO_DURATION_MILLIS} and the
+ * sweep has nothing to guess.
  *
  * <h2>Threading: main thread</h2>
  *
@@ -65,9 +70,10 @@ public final class BssGooService {
      * The monolith's {@code GooService.gumdrop(..., 4_000, ...)}: how long a goo flower stays goo,
      * in milliseconds.
      *
-     * <p>Carried and <b>not enforced</b> — see the class comment. It is a constant rather than a
-     * config value because the monolith's {@code GooService} passed it as a literal at three call
-     * sites and its file holds no number at all.
+     * <p>Enforced since the state-removal sweep landed — the state is written with this deadline and
+     * {@link dev.matswuuu.simulator.beeswarm.field.FieldService#removeExpiredStates(long)} honours it.
+     * It is a constant rather than a config value because the monolith's {@code GooService} passed it
+     * as a literal at three call sites and its file holds no number at all.
      */
     public static final long GOO_DURATION_MILLIS = 4_000L;
 
