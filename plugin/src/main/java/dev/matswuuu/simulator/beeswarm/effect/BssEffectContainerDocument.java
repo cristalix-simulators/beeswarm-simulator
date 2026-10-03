@@ -44,11 +44,13 @@ import java.util.UUID;
  * a stat's own shape would have been a fourth place for {@code Stat} to be described.
  *
  * <p><b>Which means a stat this platform can hold but {@code StatDocument} cannot is a hard
- * error.</b> {@link dev.matswuuu.simulator.beeswarm.stat.ProgressiveStat} is the one: it is a
- * {@link Stat} with no entry in {@code Stat.REGISTRY}, so {@code StatDocument.from} throws. No
- * ported effect grants one — every ability buff is a {@code FlatStat} or a {@code PercentStat},
- * asserted by {@code AbilityCatalogueTest} — but a future effect that did would fail loudly on the
- * first save rather than quietly storing nothing.
+ * error.</b> A {@link Stat} subclass with no entry in {@code Stat.REGISTRY} and no
+ * {@code StatDocument} beside it is one: {@code StatDocument.from} throws. No ported effect grants
+ * such a stat — every ability buff is a {@code FlatStat} or a {@code PercentStat}, asserted by
+ * {@code AbilityCatalogueTest} — but a future effect that did would fail loudly on the first save
+ * rather than quietly storing nothing. That pairing is the rule: a {@code Stat} and its
+ * {@code StatDocument} land together or neither lands, and {@code StatRegistrationTest} enforces
+ * the half of it that can be enforced from here.
  *
  * <h2>Why a flat {@code List} of documents and not the monolith's nested map</h2>
  *

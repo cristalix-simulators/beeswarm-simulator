@@ -54,10 +54,10 @@
 # because the platform concatenates arrays across files. That file is generated
 # by tools/migrate-configs/migrate_configs.py; see tools/migrate-configs/README.md.
 #
-# `type: progressive` is not usable here yet: StatDefinitionMixin carries a
-# hardcoded @JsonSubTypes list and does not consult Stat.REGISTRY, so the
-# ProgressiveStat this module ships cannot be bound from YAML until the platform
-# registers it. See ProgressiveStatDefinition.
+# There is no `progressive` type here, and there is no way to add one from this module:
+# StatDefinitionMixin carries a hardcoded @JsonSubTypes list and does not consult
+# Stat.REGISTRY, so a subclass alone binds nothing. `percent` and `flat` are the whole
+# type vocabulary this platform exposes to YAML.
 simulator:
   stat:
     stats:

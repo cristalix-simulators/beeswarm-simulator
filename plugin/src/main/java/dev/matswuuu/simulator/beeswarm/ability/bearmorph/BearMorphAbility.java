@@ -60,11 +60,10 @@ import lombok.EqualsAndHashCode;
  * will find it.
  *
  * <p>{@code DEFENSE} deserves its own line: the monolith typed it {@code progressive}, a type
- * whose {@code sum} saturates towards 1 and which
- * {@link dev.matswuuu.simulator.beeswarm.stat.ProgressiveStatDefinition} documents as <b>not
- * bindable from YAML at all</b> — {@code StatDefinitionMixin} hardcodes its own
- * {@code @JsonSubTypes} list and never consults the registry. It could not have been carried over
- * under any type, and it is {@code percent} here because that is what
+ * whose {@code sum} saturates towards 1 and which is <b>not bindable from YAML at all</b> on this
+ * platform — {@code StatDefinitionMixin} hardcodes its own {@code @JsonSubTypes} list and never
+ * consults the registry, so there is no type name that reaches the curve. It could not have been
+ * carried over under any type, and it is {@code percent} here because that is what
  * {@code simulator.stat} declares for it.
  */
 @Data

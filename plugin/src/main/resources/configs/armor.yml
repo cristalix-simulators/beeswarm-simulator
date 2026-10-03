@@ -111,11 +111,11 @@
 #
 # `progressive` is not an option in this file either: StatDefinitionMixin hardcodes
 # @JsonSubTypes with only flat and percent, so a `progressive` buff does not bind from YAML
-# at all, and ProgressiveStat is documented as unreachable from configuration until the
-# platform can resolve the type. So DEFENSE is `percent` here because that is what
-# simulator.stat declares, and the flat-sum reading is a deliberate, visible divergence
-# from the monolith's curve. It is a balance call for whoever tunes defence, not a config
-# edit to make here: the alternative is a buff that binds and grants nothing.
+# at all, and this platform exposes no registry that a subclass could register into and be
+# found by. So DEFENSE is `percent` here because that is what simulator.stat declares, and the
+# flat-sum reading is a deliberate, visible divergence from the monolith's curve. It is a
+# balance call for whoever tunes defence, not a config edit to make here: the alternative is a
+# buff that binds and grants nothing.
 #
 # EVERY BUFF IS A CONSTANT, SO NONE OF THEM IS A StatRangeSet. A StatRangeSet is a roll -
 # random() shuffles its ranges and takes count.random() of them - which is what the

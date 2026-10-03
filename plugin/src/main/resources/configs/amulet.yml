@@ -100,8 +100,8 @@
 #   `progressive` DOES NOT BIND FROM YAML AT ALL - StatDefinitionMixin hardcodes its
 #   @JsonSubTypes - so these four could not have been carried over under any type. They
 #   became the `percent` that simulator.stat declares. This is a VISIBLE divergence from
-#   the monolith, not a cosmetic one: ProgressiveStat sums with a diminishing-returns
-#   curve, value = sum / (1 + 1.3 * sum), while this platform has no curve in
+#   the monolith, not a cosmetic one: the monolith's ProgressiveStat.sum is a
+#   diminishing-returns curve, value = sum / (1 + 1.3 * sum), while this platform has no curve in
 #   getStatValue - it adds. Two rolled 0.05 CRITICAL_CHANCE buffs are 0.0962 on the
 #   monolith and 0.10 here. The armour slice documented the same divergence for DEFENSE;
 #   this is the other three. Armor.yml has the long form for its own names.

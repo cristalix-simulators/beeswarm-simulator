@@ -49,12 +49,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The battle pass season, and the two halves of it the platform does not supply.
+ * The battle pass season, and the absence of the progression this repository used to supply.
  *
  * <h2>What the platform owns, established rather than assumed</h2>
  *
@@ -76,25 +77,30 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *       {@code BattlePassService.resetPlayerQuests} on a period boundary.</li>
  * </ul>
  *
- * <h2>What is missing, and it is three things rather than config</h2>
+ * <h2>What was deleted, and why this file is smaller than it was</h2>
  *
- * <ol>
- *   <li><b>The {@code questsCache} boot blocker is fixed, and this is the check that would have
- *       caught it.</b> {@link #thePlatformsQuestsCacheIsInitialisedSoACategoryCannotNpe()} builds
- *       the platform's {@code BattlePassConfig} through its own no-arg constructor, feeds it a
- *       category and reads the quest back. Before simulator-core's fix that threw
- *       {@link NullPointerException}; the shipped file binds either way, so the shipped file is
- *       NOT what would have caught it.</li>
- *   <li><b>A {@code resource} criterion cannot be used in a battle pass quest at all.</b>
- *       {@link #aResourceBackedQuestCannotBeReadAtAll()} executes the failure. The previous
- *       revision of {@code configs/battlePass.yml} shipped exactly that, so the battle pass menu
- *       threw on open.</li>
- *   <li><b>Nothing on the platform turns a completed quest into a tier.</b>
- *       {@code PlayerBattlePassStore.setXp} has no caller outside its persistence document and
- *       {@code setLevel} is only reached by a premium purchase, so
- *       {@link #aTierAdvancesWhenItsCounterAdvances()} is a claim about this repository's two
- *       classes and about nothing else.</li>
- * </ol>
+ * <p>{@code BssBattlePassProgression} (the tier roll) and
+ * {@code BssBattlePassShopProgressListener} (the write that triggered it) are gone, along with the
+ * single {@code registerBeans()} statement that registered the listener. The arithmetic on the count:
+ * six tests removed because they existed only to exercise those two classes, one more
+ * ({@code theCompositionRootRegistersTheProgressionAsAnUnconditionalStatement}) inverted from
+ * asserting the registration's presence to asserting its absence, one re-scoped
+ * ({@code noChannelIsAddedAndNoFrozenFileIsEdited}, which had looped over the two deleted files),
+ * and three added — two absence proofs and one characterisation.
+ *
+ * <p><b>The reason those six could not be kept is the point.</b> They were the only evidence that a
+ * completed quest moved a tier, and that evidence described code this repository had added because
+ * the platform has none: {@code PlayerBattlePassStore.setXp} has exactly one caller in the whole
+ * platform jar — {@code PlayerBattlePassStoreDocument}, which reads a stored value — and
+ * {@code BattlePassService} has no xp-award method at all. So the tests were real but they were
+ * testing a local addition, and keeping them would have re-asserted the deletion's own absence.
+ * {@link #aPurchaseDoesNotAdvanceTheTierOnThePlatformsOwnWiring()} is their replacement: it runs the
+ * same fire the shop runs and asserts the store does <em>not</em> move.
+ *
+ * <p>What survives unchanged is everything about the platform and the shipped season, including the
+ * two findings that were the reason the previous revision of {@code configs/battlePass.yml} was
+ * rewritten: the {@code questsCache} boot blocker, and the fact that a {@code resource} criterion
+ * reads a balance and reopens.
  */
 class BssBattlePassWiringTest {
 
@@ -277,222 +283,92 @@ class BssBattlePassWiringTest {
                         + String.join("\n", offenders));
     }
 
-    // ------------------------------------------------------ the counting question
+    // -------------------------------------------------- the counting question, answered
 
     /**
-     * The positive half: a tier advances when its underlying counter advances, and the advancement
-     * is the platform's own store plus {@link BssBattlePassProgression}.
+     * A purchase does <b>not</b> advance the tier, and that is now this repository's shape rather
+     * than a gap in it.
      *
-     * <p>The whole path runs, not a simulation of it: the delegate's {@code addProgress} writes the
-     * row the platform reads, the threshold is read through {@code RequirementService.getRequired},
-     * and the tier is moved by the roll. The seasonal criterion is the one used here because
-     * {@code xpReward: 2500} against a {@code requiredXp: 1000} ladder leaves two whole rungs in one
-     * crossing, so the tier movement is unmistakable.
+     * <p>This is the replacement for the six tests removed with
+     * {@code BssBattlePassShopProgressListener} and {@code BssBattlePassProgression}, and it runs
+     * the identical fire: {@code requirementService.callListeners(new GuideRequirementContext(player),
+     * BuyShopProductRequirement.class, context)}, which is the shape {@code ShopService.buy} uses.
+     * The only difference is that no listener of this repository's is registered to receive it —
+     * which is the deletion.
      *
-     * <p>Nothing below is a magic number: the threshold, the xp and the rungs are all read from the
-     * bound {@code simulator.battlePass}.
+     * <p>So this is a characterisation, not a proof of absence: it would still pass if the deleted
+     * listener were re-registered in {@code registerBeans()}, because no unit test can invoke that
+     * method. {@link #theCompositionRootRegistersNoBattlePassProgression()} and
+     * {@link #theBattlePassProgressionSourcesAreGone()} are the absence proofs; this is what the
+     * absence <em>means</em> at runtime, and it is worth stating because the two together are the
+     * whole of the change.
      *
-     * <p>And on the platform as shipped the last three assertions are unreachable:
-     * {@code PlayerBattlePassStore.setXp} has no caller outside its persistence document and
-     * {@code setLevel} moves only on a premium PURCHASE, so nothing would have credited the xp this
-     * quest pays.
+     * <p>What a player has, after the deletion: the platform's menu, its {@code /battlepass}
+     * command, its purchase and gift listeners, its reward claim, and
+     * {@code BattlePassPurchaseEventListener}'s {@code setLevel} — a tier still moves when money is
+     * spent. What they do not have is a code path from a completed quest to a tier, because the
+     * platform has none: {@code PlayerBattlePassStore.setXp} has one caller in the whole jar and it
+     * is the persistence document, and {@code BattlePassService} has no xp-award method. Every
+     * quest in {@code configs/battlePass.yml} therefore reads 0 of its requirement through
+     * {@code BattlePassMenu.getQuest}, and the three quest categories are decoration.
+     *
+     * <p>The counter is asserted as a {@code double}, for the reason
+     * {@link #anAccumulatedProgressTruncatesWhenReadAsAnInt()} gives: a hundred additions of one
+     * land on {@code 98.99999999999983}.
      */
     @Test
-    void aTierAdvancesWhenItsCounterAdvances() {
+    void aPurchaseDoesNotAdvanceTheTierOnThePlatformsOwnWiring() {
         BattlePassQuest quest = questNamed("seasonal", "bp-seasonal-canister");
         int required = requiredOf(quest);
         BeeSwarmPlayer player = newPlayer();
         PlayerBattlePassStore store = player.getBattlePassStore();
-        assertEquals(1, store.getLevel(), "PlayerBattlePassStore's constructor seeds tier 1");
-        assertEquals(0, store.getXp());
 
-        // One purchase short of the threshold: the counter is real and nothing has moved.
-        for (int i = 0; i < required - 1; i++) {
-            buyOnce(player, "noob-shop", "canister");
-        }
-        assertEquals(required - 1.0,
-                store.getProgress("seasonal", "bp-seasonal-canister").toDouble(), 1e-6,
-                "the platform's own row, which is what BattlePassRequirementContext.HANDLER reads. "
-                        + "Compared as a double: see anAccumulatedProgressTruncatesWhenReadAsAnInt "
-                        + "for why toInt() would be asserting the platform's truncation instead.");
-        assertEquals(1, store.getLevel(), "still tier 1 below the threshold");
-        assertEquals(0, store.getXp(), "and nothing banked, because the award is on the crossing");
-
-        int spent = crossTheThreshold(player, "noob-shop", "canister", 2 * required);
-        assertTrue(spent > 0,
-                "the threshold is reachable at all. " + required + " purchases were budgeted for a "
-                        + required + "-unit threshold and " + spent + " did not do it.");
-        assertEquals(1 + quest.getXpReward() / rungXp(), store.getLevel(),
-                quest.getXpReward() + " xp against a " + rungXp() + " xp ladder, so that many whole "
-                        + "rungs are consumed in one crossing");
-        assertEquals(quest.getXpReward() % rungXp(), store.getXp(),
-                "and the remainder is banked in the bar rather than discarded - xp is progress "
-                        + "WITHIN a tier, which is what BattlePassMenu renders as experience/"
-                        + "maxExperience");
-    }
-
-    /**
-     * The negative half, and the specific trap this slice inherits.
-     *
-     * <p>A {@code resource} criterion reads a <em>balance</em>, so a "make ten honey" quest reopens
-     * when the player spends honey - which is what
-     * {@link #aResourceBackedCriterionReadsTheBalanceAndReopensOnASpend()} executes. The battle pass
-     * prediction was that the same would happen here. It does not, and the reason is which handler
-     * answers: {@code BuyShopProductRequirementHandler} extends {@code AbstractRequirementHandler}
-     * and {@code SimulatorModule} registers it <em>with</em> a
-     * {@code BattlePassRequirementContext.HANDLER} delegate, so the read resolves to
-     * {@code store.getProgress(categoryId, requirementId)} - a table only {@code addProgress}
-     * writes and only a period boundary clears. Nothing on that path reads a {@code GameResource}.
-     *
-     * <p>So this completes a quest, spends the player's entire honey balance, and asserts the
-     * counter, the tier and the platform's own completion read are all untouched. Without it, a
-     * future change that retyped the criterion to {@code resource} would look correct in a config
-     * review and reopen a completed tier on the next purchase.
-     */
-    @Test
-    void aTierDoesNotReopenWhenABalanceIsSpent() {
-        BattlePassQuest quest = questNamed("seasonal", "bp-seasonal-canister");
-        BeeSwarmPlayer player = BssTestConfigs.withBalance(newPlayer(), 5000);
-        assertEquals(5000.0, player.getResource(BeeSwarmPlayer.HONEY_RESOURCE)
-                .orElseThrow().getValue().toDouble(), EPSILON, "the balance the shop spends");
-
-        assertTrue(crossTheThreshold(player, "noob-shop", "canister", 2 * requiredOf(quest)) > 0,
-                "the quest is complete, which is the precondition of the whole test");
-        PlayerBattlePassStore store = player.getBattlePassStore();
-        int level = store.getLevel();
-        int xp = store.getXp();
-        double progress = store.getProgress("seasonal", "bp-seasonal-canister").toDouble();
-        assertTrue(level > 1, "and it left the first tier, which is what makes the reopen visible");
-
-        // The shop's own spend. SimulatorPlayerService.takeItems sets the value on the GameResource
-        // rather than going through addResource(String, BigNumber) - which is what
-        // BssTestConfigs.withBalance itself does when a player already holds one.
-        player.getResource(BeeSwarmPlayer.HONEY_RESOURCE).orElseThrow()
-                .setValue(new BigNumber(0));
-        assertEquals(0.0, player.getResource(BeeSwarmPlayer.HONEY_RESOURCE)
-                .orElseThrow().getValue().toDouble(), EPSILON, "the balance is gone");
-
-        assertEquals(progress,
-                store.getProgress("seasonal", "bp-seasonal-canister").toDouble(), 1e-9,
-                "the counter is untouched by a spend: it is a running total, not a balance");
-        assertEquals(level, store.getLevel(), "and so is the tier - a spent balance cannot reopen it");
-        assertEquals(xp, store.getXp(), "including whatever was banked in the bar");
-
-        // And the criterion still reads complete through the platform's own service, which is the
-        // question BattlePassMenu.getQuest asks every time the menu is opened.
+        // The platform's own read side, so the assertion is not merely "our listener is not
+        // registered": it is that the number the menu would draw does not move either.
         RequirementService service = shopRequirementService();
-        BattlePassRequirementContext context = new BattlePassRequirementContext(player,
-                categoryOf("seasonal"), quest);
-        assertTrue(service.isRequirementCompleted(context, quest.getRequirement()),
-                "the menu would still draw this quest as complete after the spend");
-    }
 
-    /**
-     * The award is on the crossing: a repeatable quest pays again, and an already-completed one pays
-     * nothing more.
-     *
-     * <p>Without the edge, xp would be a function of "the quest is complete" rather than of "the
-     * quest just became complete", and a player could farm a tier by buying one product forever -
-     * the same defect as the balance re-reading, approached from the other side. The purchases past
-     * the crossing are the whole point of this test and the reason
-     * {@link #aTierAdvancesWhenItsCounterAdvances()} alone is not enough: without them a roll that
-     * awarded on every single purchase would look identical.
-     */
-    @Test
-    void xpIsAwardedOnTheCrossingOnly() {
-        BattlePassQuest quest = questNamed("seasonal", "bp-seasonal-canister");
-        int required = requiredOf(quest);
-        BeeSwarmPlayer player = newPlayer();
-        PlayerBattlePassStore store = player.getBattlePassStore();
-        assertTrue(crossTheThreshold(player, "noob-shop", "canister", 2 * required) > 0,
-                "the quest is complete");
-        int level = store.getLevel();
-        int xp = store.getXp();
-
-        // Five more thresholds' worth of purchases, which must buy nothing: the criterion is
-        // complete and stays complete, so no edge is ever crossed again.
-        for (int i = 0; i < 5 * required; i++) {
-            buyOnce(player, "noob-shop", "canister");
+        for (int i = 0; i < 3 * required; i++) {
+            fireBuy(player, "noob-shop", "canister");
         }
-        assertEquals(level, store.getLevel(), "five thresholds' worth of further purchases and not "
-                + "one tier more. A tier could be farmed to the top by buying a single product, "
-                + "which is the mirror image of the balance defect and would pass a test that only "
-                + "checked that the counter grew.");
-        assertEquals(xp, store.getXp(), "and not one xp more");
-        assertTrue(store.getProgress("seasonal", "bp-seasonal-canister").toDouble() > required,
-                "while the counter itself kept every purchase - so the assertions above are about "
-                        + "the xp award and not about the progress having stopped");
+
+        assertEquals(0.0, store.getProgress("seasonal", "bp-seasonal-canister").toDouble(), 1e-9,
+                "three thresholds' worth of purchases and PlayerBattlePassStore.questProgress is "
+                        + "still empty. addProgress has no caller in this build: the platform's own "
+                        + "BattlePassRequirementDelegateListener is registered on six "
+                        + "AbstractRequirementListeners, and every RequirementService.callListeners "
+                        + "site in simulator-core passes a GuideRequirementContext, which its "
+                        + "Delegate<BattlePassRequirementContext> does not match. The listener that "
+                        + "closed that gap is deleted.");
+        assertEquals(0, store.getXp(), "so nothing banked");
+        assertEquals(1, store.getLevel(),
+                "and the tier is where PlayerBattlePassStore's constructor seeded it. This is the "
+                        + "behaviour a player has now: a tier moves on a premium PURCHASE, which is "
+                        + "BattlePassPurchaseEventListener, and on nothing else.");
+        assertFalse(service.isRequirementCompleted(
+                        new BattlePassRequirementContext(player, categoryOf("seasonal"), quest),
+                        quest.getRequirement()),
+                "and the menu draws this quest as incomplete forever. Its threshold is "
+                        + required + " units against a counter that is structurally always 0.");
     }
 
     /**
-     * Buys until the store first moves, and returns how many purchases that took.
+     * {@code ShopService.buy}'s own pay-site fire, verbatim.
      *
-     * <p>A loop rather than a fixed count, and the reason is a platform defect this class has to
-     * account for: {@code BigNumber.add} plus {@code normalize()} loses about 1.7e-14 per hundred
-     * additions, so a counter asked for exactly N units reads {@code N - 1.7e-14} and
-     * {@code compareTo} correctly says it has NOT reached N. The crossing therefore lands one
-     * purchase late. See {@link #anAccumulatedProgressTruncatesWhenReadAsAnInt()}.
-     *
-     * <p>It returns a negative number if the store never moved within {@code budget}, which every
-     * caller asserts on - so a roll that stopped working fails the test that asked for the movement
-     * rather than hanging.
+     * <p>{@code ShopService.buy} is the platform's, so what is reproduced here is exactly the part
+     * of it the battle pass depended on: {@code requirementService.callListeners(new
+     * GuideRequirementContext(player), BuyShopProductRequirement.class, new Context(Map.of(
+     * SHOP_NAME, ..., PRODUCT_ID, ..., QUANTITY, ...)))}. The quantity is the product's own, which
+     * is 1 for every shipped product — {@code ShopProductDefinition.quantity} defaults to
+     * {@code BigNumber(1)} and {@code BssShopHandler} documents that no shipped product has any
+     * other.
      */
-    private static int crossTheThreshold(BeeSwarmPlayer player, String shop, String product,
-                                         int budget) {
-        PlayerBattlePassStore store = player.getBattlePassStore();
-        int level = store.getLevel();
-        int xp = store.getXp();
-        for (int i = 1; i <= budget; i++) {
-            buyOnce(player, shop, product);
-            if (store.getLevel() != level || store.getXp() != xp) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    /**
-     * A purchase of a different product advances nothing.
-     *
-     * <p>{@code GuideShopRequirementListener.supports} is what narrows a fired requirement to the
-     * configured ones, and this listener <b>inherits</b> that method rather than reimplementing it
-     * - which is why this test can state the property. A subclass that overrode {@code supports}
-     * with a looser predicate would pay out for every shop purchase, and that is exactly the
-     * silent widening the inheritance is there to prevent.
-     */
-    @Test
-    void aPurchaseOfAnotherProductAdvancesNothing() {
-        BeeSwarmPlayer player = newPlayer();
-        PlayerBattlePassStore store = player.getBattlePassStore();
-
-        for (int i = 0; i < 200; i++) {
-            buyOnce(player, "pro-shop", "super-scooper");
-        }
-        assertEquals(0, store.getXp(), "no shipped criterion names pro-shop/super-scooper");
-        assertEquals(1, store.getLevel());
-    }
-
-    /**
-     * A stored player whose document never held a level.
-     *
-     * <p>{@code PlayerBattlePassStore}'s constructor seeds {@code level = 1}, but
-     * {@code PlayerBattlePassStoreDocument}'s {@code level} is a bare {@code int} with no
-     * initialiser and {@code to(document)} calls {@code setLevel} with it - so a player with a
-     * document and no stored level arrives at 0. {@code BattlePassService.getLevel} is
-     * {@code getLevels().get(level - 1)}, which is {@code get(-1)}. Unclamped, that is an
-     * {@link IndexOutOfBoundsException} from a scheduled task, which {@code SafeScheduler.guard}
-     * logs and swallows once a tick forever.
-     */
-    @Test
-    void aStoredPlayerWithNoLevelDoesNotThrow() {
-        BeeSwarmPlayer player = newPlayer();
-        player.getBattlePassStore().setLevel(0);
-
-        assertDoesNotThrow(() -> progression().awardXp(player, 10),
-                "level 0 is reachable from PlayerBattlePassStoreDocument and getLevel(0) is "
-                        + "getLevels().get(-1)");
-        assertEquals(1, player.getBattlePassStore().getLevel(),
-                "clamped to the first level rather than left at 0");
+    private static void fireBuy(BeeSwarmPlayer player, String shop, String product) {
+        shopRequirementService().callListeners(new GuideRequirementContext(player),
+                BuyShopProductRequirement.class,
+                new RequirementListener.Context(Map.of(
+                        BuyShopProductRequirement.SHOP_NAME, shop,
+                        BuyShopProductRequirement.PRODUCT_ID, product,
+                        BuyShopProductRequirement.QUANTITY, new BigNumber(1))));
     }
 
     // ------------------------------------------------------------ the shipped season
@@ -680,39 +556,76 @@ class BssBattlePassWiringTest {
     // --------------------------------------------- what this repo does and does not own
 
     /**
-     * The composition root's registration, as a <b>statement</b> rather than as a mention.
+     * The composition root's registration <b>is gone</b>, and this is the absence proof.
      *
-     * <p>{@code BeeSwarmSimulatorModule.registerBeans()} needs a live {@code Plugin} and a
-     * completed {@code preInit()}, so no unit test can run it; reading its source is the only thing
-     * a test in this repository can say about it. That is the same arrangement
-     * {@code BssItemWiringTest} and {@code BssBoosterWiringTest} use, and for the same reason.
+     * <p>This assertion used to run the other way. It existed because a mutation run wrapped the
+     * registration in {@code if (false)} and every test in this class still passed — the battle pass
+     * was completely inert with a green build and a booted plugin. That is why it was written against
+     * the exact statement text rather than against a mention.
      *
-     * <p><b>And it is written as a statement, because a mention was not enough.</b> A mutation run
-     * wrapped the registration in {@code if (false)} and every test in this class still passed — the
-     * battle pass would have been completely inert, with a green build and a booted plugin. That is
-     * the ninth recurrence of the shape this project keeps meeting, so the assertion here is the
-     * line itself, anchored at the method's base indentation: {@code if (false) <this>},
-     * {@code someFlag && <this>}, {@code (<this>)} and a commented-out {@code // <this>} all move
-     * the text and all fail.
+     * <p>The same fragility now points the other way, and that is deliberate. Read with comments
+     * stripped, {@code registerBeans()} must not name {@code BssBattlePassProgression} or
+     * {@code BssBattlePassShopProgressListener} at all: not as a statement, not inside an
+     * {@code if}, not in a dead branch. A mention is enough to fail here, which is the opposite of
+     * what the positive version needed and exactly what this one needs — the code is meant to be
+     * unreachable, so any appearance of it in the composition root is the regression.
+     *
+     * <p>{@code requirementService.registerListener(} is checked too, because a re-registration
+     * could name a different listener and still restore a second writer to the same
+     * {@code questProgress} row. It is the one call this module makes nowhere else.
      */
     @Test
-    void theCompositionRootRegistersTheProgressionAsAnUnconditionalStatement() {
+    void theCompositionRootRegistersNoBattlePassProgression() {
         String registerBeans = codeOf("BeeSwarmSimulatorModule.java");
-        String statement = "        requirementService.registerListener("
-                + "new BssBattlePassShopProgressListener(";
 
-        assertTrue(registerBeans.contains("\n" + statement),
-                "the battle pass write and its tier roll must be registered as an UNCONDITIONAL "
-                        + "statement at registerBeans()'s base indentation, exactly:\n\n" + statement
-                        + "\n\nNot found. An `if (false)` in front of it, or a `&&`, or a comment, "
-                        + "or one indentation level in, and the battle pass becomes completely "
-                        + "inert with a green build - which is what a mutation run caught here.\n\n"
-                        + registerBeans);
-        assertTrue(registerBeans.contains("new BssBattlePassProgression(configModule"
-                        + ".getBattlePassConfig())"),
-                "and the progression is built there, from the platform's own supplier. "
-                        + "requirementService and battlePassService are protected SimulatorModule "
-                        + "fields assigned in preInit(), so both are readable in this method.");
+        for (String forbidden : List.of(
+                "BssBattlePassProgression", "BssBattlePassShopProgressListener",
+                "requirementService.registerListener(")) {
+            assertFalse(registerBeans.contains(forbidden),
+                    "BeeSwarmSimulatorModule.registerBeans() mentions " + forbidden + ". The custom "
+                            + "battle pass progression and its shop-progress listener were deleted, "
+                            + "and nothing in this module may reintroduce a writer to "
+                            + "PlayerBattlePassStore.questProgress or a roll of the tier: the "
+                            + "platform ships neither - PlayerBattlePassStore.setXp has one caller "
+                            + "in the whole jar and it is the persistence document. What a player "
+                            + "loses by this is tier advancement from quest progress, and that is "
+                            + "deliberate. If it is being restored, it is a feature decision and "
+                            + "this assertion is what must be deleted with it - not worked around.\n"
+                            + registerBeans);
+        }
+    }
+
+    /**
+     * The two deleted source files are gone, under either module's source root.
+     *
+     * <p>The other half of the absence, and the half a code-reading assertion cannot give: this
+     * fails on the <em>files</em>, so restoring either one — even commented out, even unreferenced,
+     * even in a state that would not compile — fails the build. Without it, a re-added class that
+     * nothing registers would sit in the tree passing
+     * {@link #theCompositionRootRegistersNoBattlePassProgression()}, which is the exact
+     * half-restored state this project keeps meeting.
+     */
+    @Test
+    void theBattlePassProgressionSourcesAreGone() {
+        for (String fileName : List.of("BssBattlePassProgression.java",
+                "BssBattlePassShopProgressListener.java")) {
+            Path found = null;
+            for (String root : List.of(
+                    "plugin/src/main/java/dev/matswuuu/simulator/beeswarm/battlepass/",
+                    "src/main/java/dev/matswuuu/simulator/beeswarm/battlepass/")) {
+                Path candidate = Path.of(root, fileName);
+                if (Files.exists(candidate)) {
+                    found = candidate;
+                    break;
+                }
+            }
+            assertNull(found, fileName + " is back. It was deleted because the platform provides no "
+                    + "xp-award path for it to delegate to — PlayerBattlePassStore.setXp has exactly "
+                    + "one caller in dev.matswuuu.simulator:plugin (PlayerBattlePassStoreDocument, "
+                    + "which reads a stored value) and BattlePassService has no award method at "
+                    + "all. A restored copy must come with the platform fix that makes it "
+                    + "unnecessary, and this assertion is what has to be deleted alongside it.");
+        }
     }
 
     /**
@@ -735,8 +648,9 @@ class BssBattlePassWiringTest {
                     "BeeSwarmSimulatorModule.registerBeans() now mentions " + forbidden + ". Every "
                             + "one of those belongs to SimulatorModule or ConfigModule, which run "
                             + "before this method; re-doing one here is at best a duplicate. The "
-                            + "battle pass needs exactly one statement and this is what should be "
-                            + "reconsidered if that ever stops being true - not deleted:\n"
+                            + "battle pass is the platform's alone now - the custom progression that "
+                            + "used to be this module's one statement was deleted, so this list is "
+                            + "the whole of what the module must never add back:\n"
                             + registerBeans);
         }
     }
@@ -744,36 +658,32 @@ class BssBattlePassWiringTest {
     /**
      * No new channel, and no frozen file touched.
      *
-     * <p>Two claims, both checkable and both about this slice rather than about the platform.
-     * {@code BssChannel} is frozen and a battle pass that needed a payload of its own would have
-     * tempted one; the design deliberately reuses {@code ShopService}'s existing
-     * {@code BuyShopProductRequirement} fire, so there is nothing to add. And the pay site is
-     * {@code BssShopHandler}, which is in the frozen {@code shop} package - so the listener is
-     * registered against {@code RequirementService} instead and the shop handler is not modified.
+     * <p><b>Re-scoped by the deletion, and this is the one test in the class whose scope
+     * legitimately changed.</b> It used to loop over the two deleted sources to assert they declared
+     * no {@code BssChannel} and no {@code org.bukkit.entity.Player}, which was a claim about code
+     * this repository had written. That claim is now vacuous — the files it read no longer exist,
+     * and {@link #theBattlePassProgressionSourcesAreGone()} asserts that instead.
+     *
+     * <p>What is left is the half that was never about the deleted code and still holds: the two
+     * frozen files this feature could have reached through and did not. {@code BssChannel} is a
+     * frozen enum, and the shop handler and the honey bridge are in frozen packages. The deletion
+     * makes them further from being touched, not closer.
      */
     @Test
     void noChannelIsAddedAndNoFrozenFileIsEdited() {
-        String listener = codeOf("battlepass/BssBattlePassShopProgressListener.java");
-        String progression = codeOf("battlepass/BssBattlePassProgression.java");
+        String registerBeans = codeOf("BeeSwarmSimulatorModule.java");
+        assertFalse(registerBeans.contains("BssChannel"),
+                "a battle pass that needed a payload of its own would have been tempted to add an "
+                        + "entry to BssChannel, which is frozen. Nothing did: the design reused "
+                        + "ShopService's existing BuyShopProductRequirement fire, and the custom "
+                        + "half of it has now been deleted outright.");
 
-        for (String source : List.of(listener, progression)) {
-            assertFalse(source.contains("BssChannel"),
-                    "a battle pass listener that declared a channel would be adding to a frozen "
-                            + "enum. The criterion reuses the platform's own BuyShopProductRequirement "
-                            + "fire, so there is nothing to add.");
-            assertFalse(source.contains("org.bukkit.entity.Player"),
-                    "no Bukkit Player is touched: the write happens on the shop's main-thread "
-                            + "purchase path and needs only the SimulatorPlayer the platform's own "
-                            + "GuideRequirementContext already carries");
-        }
-        // The shop handler and the collection bridge are the two frozen files this slice's design
-        // would have had to touch if the criterion had not reused an existing pay site. Asserted by
-        // their content rather than by a diff, because a test cannot run git.
         String shopHandler = codeOf("shop/BssShopHandler.java");
         assertFalse(shopHandler.contains("BattlePass"),
-                "BssShopHandler is in the frozen shop package and this slice must not edit it. The "
-                        + "battle pass write is a RequirementService listener instead, so a purchase "
-                        + "reaches it without the shop handler knowing.");
+                "BssShopHandler is in the frozen shop package and must not have been edited for the "
+                        + "battle pass. The write was a RequirementService listener instead, so a "
+                        + "purchase reached it without the shop handler knowing - and now nothing in "
+                        + "this module writes to questProgress at all.");
         String bridge = codeOf("quest/CollectionProgressBridge.java");
         assertFalse(bridge.contains("BattlePass"),
                 "and the honey bridge, which is the other frozen file the collection funnel would "
@@ -790,20 +700,21 @@ class BssBattlePassWiringTest {
      * hundred round trips through that pair. {@code toInt()} is {@code (int) toDouble()}, which
      * <b>truncates</b> rather than rounds, so the drift of 1.7e-14 becomes a whole unit.
      *
-     * <p>Three things follow, and none of them is worked around here:
+     * <p>Two things follow, and neither is worked around here:
      *
      * <ul>
-     *   <li>Nothing in {@code BssBattlePassProgression} is affected. Its threshold test is
-     *       {@code BigNumber.compareTo}, which compares by value, and its own arithmetic is on
-     *       {@code int}.</li>
      *   <li>{@code BattlePassMenu.getQuest} <b>is</b> affected: it is
      *       {@code completed.toInt()} for the menu's {@code currentProgress}, so a player who has
-     *       bought 99 of something is shown 98. Cosmetic, and the platform's to fix.</li>
-     *   <li>This is why the assertions above compare {@code toDouble()} with a tolerance. Asserting
-     *       {@code toInt() == 99} would have been asserting the platform's truncation, and asserting
-     *       98 would have been asserting its drift - neither is a property of this repository's
-     *       code. {@code dev.matswuuu.simulator:commons} is frozen, so the finding is recorded
-     *       rather than repaired.</li>
+     *       bought 99 of something is shown 98. Cosmetic, and the platform's to fix. (As of the
+     *       deletion of the custom progression nothing in this module writes that counter, so the
+     *       menu draws 0 regardless — the defect stands for the day the platform grows a
+     *       writer.)</li>
+     *   <li>This is why {@link #aPurchaseDoesNotAdvanceTheTierOnThePlatformsOwnWiring()} compares
+     *       {@code toDouble()} with a tolerance. Asserting {@code toInt() == 99} would have been
+     *       asserting the platform's truncation, and asserting 98 would have been asserting its
+     *       drift - neither is a property of this repository's code.
+     *       {@code dev.matswuuu.simulator:commons} is frozen, so the finding is recorded rather
+     *       than repaired.</li>
      * </ul>
      */
     @Test
@@ -818,7 +729,7 @@ class BssBattlePassWiringTest {
                         + "ninety-eight additions, and (int) toDouble() turns that into a whole "
                         + "unit. BattlePassMenu.getQuest reads currentProgress through toInt(), so "
                         + "the menu is one short. commons is frozen, so this is recorded, not "
-                        + "repaired - and it is why the tier assertions compare toDouble().");
+                        + "repaired - and it is why the counter assertion compares toDouble().");
 
         // The same drift, and this is the half that is not cosmetic. A threshold of exactly 99 is
         // NOT reached by 99 additions, because compareTo is right and the value is 98.99999999999983.
@@ -835,63 +746,14 @@ class BssBattlePassWiringTest {
         oneMore.add(new BigNumber(1));
         assertTrue(oneMore.compareTo(threshold) >= 0,
                 "and the hundredth crosses it, so the delay is exactly one event rather than an "
-                        + "unbounded one - which is why crossTheThreshold budgets two thresholds");
-    }
-
-    /**
-     * The progression reads the same numbers the platform's own accessor would.
-     *
-     * <p>{@code BattlePassService.getMaxLevel()} is {@code getLevels().size()} and
-     * {@code getLevel(int)} is {@code getLevels().get(level - 1)} - one line each, verified in the
-     * resolved jar's bytecode. {@code BssBattlePassProgression} computes both from the same list
-     * rather than holding the service, because the service cannot be constructed or even subclassed
-     * without {@code ru.cristalix.core}, which may not go on this test classpath. If the platform's
-     * accessor ever stops being those two lines, this is the assertion that notices.
-     */
-    @Test
-    void theProgressionReadsTheSameLadderThePlatformsAccessorWould() {
-        BssBattlePassProgression progression = progression();
-        List<BattlePassLevel> levels = config().getLevels();
-        assertEquals(levels.size(), progression.maxLevel(),
-                "BattlePassService.getMaxLevel() is getLevels().size() - verified in the resolved "
-                        + "jar, not read from the source tree");
-        assertTrue(levels.size() >= 2, "and there is a ladder to be on");
-        // getLevel(level) is getLevels().get(level - 1), and that is the expression the roll's
-        // loop uses; the roll tests above are what observe it, because a loop that indexed
-        // `level` instead would throw IndexOutOfBounds on its first iteration.
-        assertTrue(levels.get(0).getRequiredXp() > 0, "BattlePassLevel.requiredXp is @Positive");
+                        + "unbounded one - which is why the historical tier assertions had to buy "
+                        + "until the store moved rather than buy a fixed number of times.");
     }
 
     // ------------------------------------------------------------------ helpers
 
-    /**
-     * The one purchase, end to end.
-     *
-     * <p>{@code ShopService.buy} is the pay site and it is the platform's, so what is reproduced
-     * here is exactly the part of it the battle pass depends on:
-     * {@code requirementService.callListeners(new GuideRequirementContext(player),
-     * BuyShopProductRequirement.class, new Context(Map.of(SHOP_NAME, ..., PRODUCT_ID, ...,
-     * QUANTITY, ...)))}. The quantity is the product's own, which is 1 for every shipped product -
-     * {@code ShopProductDefinition.quantity} defaults to {@code BigNumber(1)} and
-     * {@code BssShopHandler} documents that no shipped product has any other.
-     */
-    private static void buyOnce(BeeSwarmPlayer player, String shop, String product) {
-        RequirementService service = shopRequirementService();
-        service.registerListener(new BssBattlePassShopProgressListener(
-                supplier, service, progression()));
-        service.callListeners(new GuideRequirementContext(player), BuyShopProductRequirement.class,
-                new RequirementListener.Context(Map.of(
-                        BuyShopProductRequirement.SHOP_NAME, shop,
-                        BuyShopProductRequirement.PRODUCT_ID, product,
-                        BuyShopProductRequirement.QUANTITY, new BigNumber(1))));
-    }
-
     private static BeeSwarmPlayer newPlayer() {
         return new BeeSwarmPlayer(PLAYER_ID);
-    }
-
-    private static BssBattlePassProgression progression() {
-        return new BssBattlePassProgression(supplier);
     }
 
     /**
