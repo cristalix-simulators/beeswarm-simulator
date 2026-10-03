@@ -42,6 +42,11 @@ import dev.matswuuu.simulator.beeswarm.field.sprinkler.SprinklerService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveManager;
 import dev.matswuuu.simulator.beeswarm.hive.HiveZone;
 import dev.matswuuu.simulator.beeswarm.hive.PollenConversionService;
+import dev.matswuuu.simulator.beeswarm.hive.slot.BeeFeedModalRequestListener;
+import dev.matswuuu.simulator.beeswarm.hive.slot.HiveSlotItemUseListener;
+import dev.matswuuu.simulator.beeswarm.hive.slot.HiveSlotMenu;
+import dev.matswuuu.simulator.beeswarm.hive.slot.JellyModalRequestListener;
+import dev.matswuuu.simulator.beeswarm.hive.slot.UseJellyListener;
 import dev.matswuuu.simulator.beeswarm.item.ArmorItemFactory;
 import dev.matswuuu.simulator.beeswarm.item.AmuletItemFactory;
 import dev.matswuuu.simulator.beeswarm.item.BssAmulet;
@@ -351,6 +356,48 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
     ModifierLootboxHandler modifierLootboxItemHandler() {
         return this.modifierLootboxHandler;
     }
+
+    /**
+     * The four hive slot payload listeners, built in {@link #registerBeans()} and <b>registered</b> in
+     * {@link #registerMessageListeners()} beside the two use handlers.
+     *
+     * <p>Four fields rather than one for {@link #specialItemHandler}'s reason: a field is read once, by
+     * the registration in a later hook, and a local of {@code registerBeans()} is not visible there.
+     * They are <b>not</b> one collection field, because a {@code List<PayloadListener<?>>} would be a
+     * field whose reads cannot be attributed — and this repository's rule is that a service is
+     * reachable because something reads <em>it</em>, so four named fields keep
+     * {@code BssItemWiringTest}'s unread sweep able to answer per listener.
+     *
+     * <p><b>No accessors, and that is a change from the six handlers above.</b> Those have one because
+     * a wiring test reads the field — the module cannot be class-loaded on this module's test
+     * classpath, so {@code BssSpecialItemWiringTest} reaches {@link #specialItemHandler} through
+     * {@code specialItemItemHandler()} on a live instance. {@code HiveSlotWiringTest} asserts this
+     * block from the source text instead, because a test cannot reach the field at all, so an
+     * accessor here would have no reader — the same lie {@link #equipmentService} is, one level down.
+     * An accessor exists to be called.
+     *
+     * <p>Not one of this class's handed-out services: the reader of each is the platform's
+     * {@code MessageService}, which holds every registered {@code PayloadListener} in a set it
+     * dispatches from.
+     *
+     * <p>{@code null} between the two hooks, which is never observable: a payload can only arrive once
+     * the message service is listening, and that is {@link #registerMessageListeners()}.
+     *
+     * @see HiveSlotItemUseListener
+     * @see UseJellyListener
+     * @see BeeFeedModalRequestListener
+     * @see JellyModalRequestListener
+     */
+    private HiveSlotItemUseListener hiveSlotItemUseListener;
+
+    /** The jelly use on {@code bss:use-jelly}, and the only slot path that charges the player. */
+    private UseJellyListener useJellyListener;
+
+    /** The feed preview on {@code bss:feed-bee-modal-r}. */
+    private BeeFeedModalRequestListener beeFeedModalRequestListener;
+
+    /** The jelly preview on {@code bss:jelly-modal-r}. */
+    private JellyModalRequestListener jellyModalRequestListener;
 
     /**
      * The effect service, built in {@link #registerBeans()} and <b>scheduled</b> in
@@ -1173,29 +1220,61 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         gameObjectService.registerConfig(configModule.getOtherItemConfig());
         gameObjectService.registerFactory(new BssOtherItemFactory());
 
-        // The treat feeder, and the functional point of this slice: `BeeEntry.bond` has been READ and
-        // never WRITTEN since Task 8, so every bee on this platform has been level 1 - and level is
-        // what BeeUtil.getSpeed turns into a step size, so the arrival rate and the whole
-        // `rate x t x step` economy have been constant. This is the writer.
+        // The treat feeder, and the functional point of the slice that wrote it: `BeeEntry.bond` had
+        // been READ and never WRITTEN since Task 8, so every bee on this platform was level 1 - and
+        // level is what BeeUtil.getSpeed turns into a step size, so the arrival rate and the whole
+        // `rate x t x step` economy were constant. This is the writer.
         //
-        // NOT one of this class's handed-out services, for the same reason the hatch service is not:
-        // nothing reaches
-        // it through the player initializer. Its reader in the monolith was `UserUseSlotItemEvent` on
-        // `bss:slot_item_use`, a client payload, and no payload listener is built here - adding one
-        // needs a payload class and a `bss:slot_item_use` registration, which is Wave 3 and would be
-        // UI. The service is constructed so it is reachable and typed, and BssTreatWiringTest drives
-        // it directly.
+        // It is a LOCAL now rather than a bare `new`, and the hive slot item-use listener below takes
+        // it: its reader in the monolith was `UserUseSlotItemEvent` on `bss:slot_item_use`, and that
+        // listener is what this slice adds. A local, because nothing outside this file reads it - the
+        // same reason the hatch service above is one.
         //
         // `configModule.getBeeFeedConfig()` is a SUPPLIER, for BeeTypeAmounts's reason: a captured
         // bean would freeze the favourite-treat multiplier at boot and a `/sim reload` that changed it
         // would not take effect until the next restart.
-        new BssTreatFeedService(configModule.getBeeTypeConfig(), configModule.getBeeFeedConfig());
+        BssTreatFeedService treatFeedService =
+                new BssTreatFeedService(configModule.getBeeTypeConfig(), configModule.getBeeFeedConfig());
 
-        // The jelly transform, and NOT one of this class's handed-out services for the same reason.
-        // It takes the
-        // hatch service as a LOCAL declared three statements above, which is why the eggs'
-        // registration block is above the jellies' and not beside them.
-        new BssJellyTransformService(configModule.getBeeTypeConfig(), hatchService, new Random());
+        // The jelly transform, and a LOCAL for the hatch service's reason: the item-use listener takes
+        // this one too, on `bss:use-jelly`. It takes the hatch service as a LOCAL declared above,
+        // which is why the eggs' registration block is above the jellies' and not beside them.
+        BssJellyTransformService jellyTransformService =
+                new BssJellyTransformService(configModule.getBeeTypeConfig(), hatchService, new Random());
+
+        // The hive slot's view, and a LOCAL for the same reason: it is the refresh step at the end of
+        // all three listeners below. `configModule.getBeeTypeConfig()` is read once here and handed
+        // over as a bound config rather than a supplier - see HiveSlotMenu's constructor comment for
+        // why that one is the exception to this file's supplier rule.
+        HiveSlotMenu hiveSlotMenu = new HiveSlotMenu(messageService, configModule.getBeeTypeConfig());
+
+        // THE HIVE SLOT PAYLOAD LISTENERS, and the fourth and last piece of the core loop's input side.
+        //
+        // All three services above were constructed with no production caller, and each said so in its
+        // own class comment for the same reason: in the monolith an item was used by putting it in a
+        // hive slot, which fired a client payload on `bss:slot_item_use`, and no payload listener
+        // existed. That sentence is now false, and these four lines are what made it false.
+        //
+        // Before them, `BeeSwarmPlayer.getBees()` had exactly one way to become non-empty - a test
+        // seeding it by hand - so no player's bee chain could spin and the hive could never pay a
+        // real player. CoreLoopIntegrationTest proves the loop from a seeded roster; the roster itself
+        // had no producer.
+        //
+        // FIELDS rather than locals, for `specialItemHandler`'s reason: they are read once, by the
+        // registration in a later hook, and a local of registerBeans() is not visible there. And NOT
+        // one of this class's handed-out services - the readers are the platform's MessageService,
+        // which dispatches from a set of its own, exactly as PollenConversionService is reachable
+        // only through beeController.getHandler.
+        //
+        // `null` between the two hooks, which is never observable: a payload can only arrive once the
+        // message service is listening, and that is registerMessageListeners().
+        this.hiveSlotItemUseListener = new HiveSlotItemUseListener(
+                hatchService, treatFeedService, hiveSlotMenu);
+        this.useJellyListener = new UseJellyListener(
+                jellyTransformService, beeswarmPlayerService, hiveSlotMenu);
+        this.beeFeedModalRequestListener = new BeeFeedModalRequestListener(
+                messageService, treatFeedService, configModule.getBeeTypeConfig());
+        this.jellyModalRequestListener = new JellyModalRequestListener(messageService);
 
         // The modifiers and the modifier crates, and the last two Wave 2 item families. Each takes
         // the same four registrations as the tool, the armour and the amulet above, in the same
@@ -1850,6 +1929,25 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // (`matchByGenericSuperClass`), so the order between them is a review-time invariant;
         // `BssModifierLootboxWiringTest` asserts it from source because nothing at runtime can.
         messageService.registerListener(Objects.requireNonNull(modifierLootboxHandler,
+                "registerBeans() must run before registerMessageListeners()"));
+
+        // The four hive slot listeners, on four frozen channels of their own - so unlike the two use
+        // handlers above, none of them shares a channel with the platform or with each other, and
+        // there is no dispatch-order invariant between them to record. `bss:slot_item_use` and
+        // `bss:use-jelly` mutate a roster and are the only two that do; the two modal requests only
+        // read and answer.
+        //
+        // `HiveSlotItemUseListener` is FIRST of the four because it is the only one that can produce a
+        // bee, and a client that has just hatched one redraws the slot through it. That is a
+        // readability ordering rather than a behavioural one: each of the four dispatches on its own
+        // channel and MessageService never delivers two of them for one packet.
+        messageService.registerListener(Objects.requireNonNull(hiveSlotItemUseListener,
+                "registerBeans() must run before registerMessageListeners()"));
+        messageService.registerListener(Objects.requireNonNull(useJellyListener,
+                "registerBeans() must run before registerMessageListeners()"));
+        messageService.registerListener(Objects.requireNonNull(beeFeedModalRequestListener,
+                "registerBeans() must run before registerMessageListeners()"));
+        messageService.registerListener(Objects.requireNonNull(jellyModalRequestListener,
                 "registerBeans() must run before registerMessageListeners()"));
     }
 

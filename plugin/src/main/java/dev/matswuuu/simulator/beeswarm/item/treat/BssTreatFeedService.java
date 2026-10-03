@@ -117,13 +117,37 @@ import java.util.Optional;
  *
  * <h2>What it does not do: it consumes nothing</h2>
  *
- * <p>{@code feed} returns the bee it fed, and the <b>caller</b> subtracts the treats from the stack —
- * which is exactly how the monolith split it: {@code GamePlayerUseTreatEventListener} called
+ * <p>DOC DRIFT, corrected by the hive-slot slice. This paragraph used to say: <em>"{@code feed}
+ * returns the bee it fed, and the <b>caller</b> subtracts the treats from the stack — which is
+ * exactly how the monolith split it: {@code GamePlayerUseTreatEventListener} called
  * {@code beeService.feed(...)} and the {@code UserUseSlotItemEvent} loop around it did the inventory
- * arithmetic. Nothing is lost by keeping that split here: {@link BssTreat} is a
- * {@link dev.matswuuu.simulator.game.CountableItem}, so
- * {@code SimulatorPlayerService.takeItem} + the platform's own subtraction handles a stack, and this
- * class never has to know a stack exists.
+ * arithmetic."</em>
+ *
+ * <p><b>The second half of that was never true.</b> The monolith's
+ * {@code GamePlayerHiveSlotItemUseMessageListener} fired
+ * {@code new UserUseSlotItemEvent<>(user, item, -amount, index, byteBuf)} and then called
+ * {@code hiveSlotMenu.open(...)}. {@code ItemAmountChangeEvent.amount} is a non-final {@code long}
+ * with a setter, so the protocol was plainly "a listener writes the change back" — and none of the
+ * event's three listeners ever did. They read {@code getAmount()} (this one for
+ * {@code Math.abs(...)}) and none assigned it. {@code BeeService.feed} does not consume the treat
+ * either: it logs, rolls the gift, and adds bond. So a treat fed through a hive slot was used and
+ * not spent.
+ *
+ * <p>The first half stands and is why this paragraph still exists: {@code feed} returns the bee and
+ * the caller owns the stack. What changed is that there is now a caller — see
+ * {@link dev.matswuuu.simulator.beeswarm.hive.slot.HiveSlotItemUseListener}, which is the three
+ * monolith listeners collapsed onto a platform payload listener — and it consumes nothing, because
+ * the monolith consumed nothing.
+ *
+ * <p><b>The mechanism the old paragraph described does exist, on the platform, and it is not what it
+ * said.</b> {@link dev.matswuuu.simulator.game.CountableItem} arithmetic is real: a partial spend
+ * subtracts from {@code getQuantity()}. But {@code SimulatorPlayerService.takeItem} is
+ * <em>not</em> the thing that subtracts — it removes the whole stack, because the inventory's own
+ * {@code removeItem} is a {@code Multimap.remove} that never looks at a quantity. The subtraction
+ * lives one layer up, in the protected {@code UseItemHandler.takeItem}, which this project does not
+ * extend; {@link dev.matswuuu.simulator.beeswarm.hive.slot.HiveSlotItemUseListener#charge} is that
+ * method transcribed, and its comment says which direction its comparison goes. Calling
+ * {@code takeItem} to spend three of a player's forty treats would destroy all forty.
  *
  * <h2>Threading: main thread</h2>
  *
@@ -223,11 +247,15 @@ public class BssTreatFeedService {
      * as {@code GOO}, {@code CONVERT_RATE} and {@code CAPACITY_MULTIPLIER}; see
      * {@link BeeStatNames}.
      *
-     * <p>Package-visible rather than private for the same reason
-     * {@link dev.matswuuu.simulator.beeswarm.bee.BeeTypeAmounts#amount} is: it is the one piece of
-     * arithmetic in this slice with no other caller, and asserting the curve against numbers that do
+     * <p><b>Public since the hive-slot slice, and for one caller.</b> It was package-visible for the
+     * same reason {@link dev.matswuuu.simulator.beeswarm.bee.BeeTypeAmounts#amount} was: the one piece
+     * of arithmetic in this class with no other caller, and asserting the curve against numbers that do
      * not have to travel through a whole feed is how the multiplier and the bare stat read get pinned
-     * independently of the roster.
+     * independently of the roster. It now has a second caller —
+     * {@link dev.matswuuu.simulator.beeswarm.hive.slot.BeeFeedModalRequestListener}, in another
+     * package, showing a player what one treat is worth before they spend it — which is exactly the
+     * preview {@code BeeService.getFeedXp(gamePlayer, bee, treat)} existed for in the monolith. The
+     * name is unchanged so the existing tests still address it.
      *
      * @throws IllegalStateException if {@code BOND_TREATS} is not registered. It is in
      *                               {@link BeeStatNames#allRequired()}, so
@@ -237,7 +265,7 @@ public class BssTreatFeedService {
      *                               from inside a loop. This is not a loop, and the name cannot be
      *                               missing at runtime
      */
-    long bondPerTreat(BssTreat treat, BssBeeType beeType, BeeSwarmPlayer player) {
+    public long bondPerTreat(BssTreat treat, BssBeeType beeType, BeeSwarmPlayer player) {
         long bond = treat.getBond() == null ? 0L : treat.getBond();
         if (beeType.getColor().isFavoriteTreat(treat.getName())) {
             bond = saturatingMultiply(bond, this.feed.get().getFavouriteTreatMultiplier());

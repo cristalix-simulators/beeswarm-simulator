@@ -78,13 +78,21 @@ import java.util.Random;
  *   <li><b>{@code MessageUtil.sendMessage}</b>, twice. No i18n layer.</li>
  * </ol>
  *
- * <p><b>And this class has no caller in production</b>, for the same reason
+ * <p><b>And this class had no caller in production until the hive-slot slice</b>, for the same reason
  * {@link BssEggHatchService} had none: in the monolith an item was used by putting it in a hive slot,
- * which fired a client payload on {@code bss:slot_item_use}. This slice builds no UI and adds no
- * channel, so the service is constructed in {@code registerBeans()} as a statement with no assignment
- * and its behaviour is driven from tests. It is <b>not</b> one of the composition root's handed-out
- * services: nothing reaches it through the player initializer, and a service nothing reads is the
- * lie that class exists to prevent.
+ * which fired a client payload. The slice that wrote this comment added no channel, so the service was
+ * constructed in {@code registerBeans()} as a statement with no assignment and its behaviour was
+ * driven from tests.
+ *
+ * <p><b>That is no longer true, and the difference from the egg is worth stating.</b> The egg's caller
+ * arrived on {@code bss:slot_item_use}, the monolith's general "put an item in a slot" channel — where
+ * a jelly did nothing, because that event had three listeners and none was for {@code Jelly}. This
+ * service's caller arrived on {@link dev.matswuuu.simulator.beeswarm.hive.slot.UseJellyListener} and
+ * {@code bss:use-jelly}, the jelly modal's own channel, which is where the monolith really did reroll:
+ * {@code UseJellyPayloadListener} ended with {@code playerService.addItem(gamePlayer, item,
+ * -usedAmount)}, so this is the one slot path that spends. It is still <b>not</b> one of the composition
+ * root's handed-out services: its reader is {@code UseJellyListener}, built in the same file, so a field
+ * would be a second reference to something a caller already holds.
  *
  * <h2>The return value is the number of jellies to charge, and {@code 0} is the refusal</h2>
  *

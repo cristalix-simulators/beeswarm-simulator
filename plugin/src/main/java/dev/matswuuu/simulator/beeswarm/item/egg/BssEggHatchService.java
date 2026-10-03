@@ -52,13 +52,21 @@ import java.util.Random;
  *       store is a guide-wave change.</li>
  * </ul>
  *
- * <p>And the hatch itself has <b>no caller in production</b>. In the monolith an egg was used by
+ * <p>And the hatch itself had <b>no caller in production</b> until the hive-slot slice. In the monolith
+ * an egg was used by
  * putting it in a hive slot, which fired {@code UserUseSlotItemEvent} on
- * {@code bss:slot_item_use} — a client payload, and this slice builds no UI. So this service is
- * constructed in {@code registerBeans()} as a statement with no assignment, exactly like
- * {@code AbilityService}, and its class comment says so. It is <b>not</b> one of the composition
- * root's handed-out services: nothing reaches it through the player initializer, and a service
- * nothing reads is the lie that class exists to prevent.
+ * {@code bss:slot_item_use} — a client payload, and the slice that wrote this comment built no UI. So
+ * this service was constructed in {@code registerBeans()} as a statement with no assignment, exactly
+ * like {@code AbilityService}.
+ *
+ * <p><b>That is no longer true, and the sentence above is left in the past tense on purpose.</b>
+ * {@link dev.matswuuu.simulator.beeswarm.hive.slot.HiveSlotItemUseListener} is now that payload
+ * listener and takes this service as a constructor argument, so the hatch has its production caller
+ * and {@link HiveSwarmPlayer#getBees()} has a producer the game can reach — before it, the only way
+ * to put a bee in a roster was a test seeding it by hand. The service is still <b>not</b> one of the
+ * composition root's handed-out services and is still built as a local rather than a field: its reader
+ * is {@code HiveSlotItemUseListener}, which the composition root builds, so a field here would be a
+ * second reference to something a caller in the same file already holds.
  *
  * <h2>It returns {@code Optional}, and that is a contract about the egg not the bee</h2>
  *
