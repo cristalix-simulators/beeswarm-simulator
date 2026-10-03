@@ -353,7 +353,8 @@ class BssPassiveWiringTest {
     void theNotificationSitsBetweenTheSecondClampAndThePayout() {
         String funnel = read("src/main/java/dev/matswuuu/simulator/beeswarm/user", "PollenManager.java");
 
-        int notify = funnel.indexOf("notifyCollectionListeners(player, flowerBlock);");
+        int notify = funnel.indexOf("notifyCollectionListeners(player, flowerBlock, "
+                + "pollen.toDouble());");
         int clampTwo = funnel.indexOf("userPollen + remaining > userCapacity");
         int honey = funnel.indexOf("this.collectionProgress.recordHoney(player, honey);");
         int payout = funnel.indexOf("player.setPollen(player.getPollen() + remaining);");

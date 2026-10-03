@@ -4,6 +4,9 @@ import dev.matswuuu.simulator.beeswarm.field.FieldColor;
 import dev.matswuuu.simulator.beeswarm.field.FieldPosition;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.field.FlowerBlock;
+import dev.matswuuu.simulator.beeswarm.field.sprout.SproutCollectPollenListener;
+import dev.matswuuu.simulator.beeswarm.field.sprout.SproutService;
+import dev.matswuuu.simulator.beeswarm.field.sprout.SproutFixtures;
 import dev.matswuuu.simulator.beeswarm.passive.PassiveFixtures;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.stat.BeeStatNames;
@@ -12,7 +15,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.RecordComponent;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -237,24 +242,48 @@ class PollenManagerNotificationTest {
                     () -> assertEquals(POLLEN, result.pollen(), EPSILON));
         }
 
-        /** The record carries the two things both listeners read and the three nothing does. */
+        /**
+         * The record carries the three things a reader needs and nothing else.
+         *
+         * <p><b>This test was rewritten rather than adjusted, and it is stronger than what it
+         * replaced.</b> It used to assert {@code getRecordComponents().length == 2} with the message
+         * "field, pollen and cancelled were dropped … a fourth component means one of them came
+         * back unread". The sprout slice made that sentence false — {@code pollen} came back,
+         * because {@code SproutCollectPollenListener} is the reader it said had not arrived — so the
+         * count went to three. A count alone cannot say <em>which</em> three, and this repository has
+         * been bitten four times by a member that exists and is never read. So the names and types
+         * are asserted outright and the value {@code pollen} carries is pinned as well, which is the
+         * half that matters: a sprout grows by the trip's worth, and that has to be the
+         * <b>pre-conversion</b> number rather than the post-conversion remainder, or every sprout
+         * with a converting player behind it fills at half rate.
+         */
         @Test
-        void theRecordCarriesThePlayerAndTheFlowerAndNothingElse() {
+        void theRecordCarriesThePlayerTheFlowerAndThePreConversionTripAndNothingElse() {
             manager.setCollectionListeners(recorder());
             BeeSwarmPlayer player = payingPlayer();
 
             collect(player);
 
             assertEquals(1, seen.size());
-            assertSame(player, seen.get(0).player(),
-                    "the monolith's GamePlayerEvent<User> already carried the resolved game player, "
-                            + "and so does this");
-            assertSame(flower, seen.get(0).flowerBlock(),
-                    "the monolith's event.getFlowerBlock(), which is the only other thing either of "
-                            + "the two ported listeners reads");
-            assertEquals(2, PollenCollection.class.getRecordComponents().length,
-                    "field, pollen and cancelled were dropped and each reason is in PollenCollection's "
-                            + "own javadoc; a fourth component means one of them came back unread");
+            assertAll(
+                    () -> assertEquals(List.of("player", "flowerBlock", "pollen"),
+                            Arrays.stream(PollenCollection.class.getRecordComponents())
+                                    .map(RecordComponent::getName).toList(),
+                            "field and cancelled stay dropped and each reason is in "
+                                    + "PollenCollection's own javadoc; a fourth component would be "
+                                    + "a member with no reader, which is the shape AGENTS.md refuses"),
+                    () -> assertSame(player, seen.get(0).player(),
+                            "the monolith's GamePlayerEvent<User> already carried the resolved game "
+                                    + "player, and so does this"),
+                    () -> assertSame(flower, seen.get(0).flowerBlock(),
+                            "the monolith's event.getFlowerBlock(), which is the only other thing "
+                                    + "either of the two ported listeners reads"),
+                    () -> assertEquals(TRIP, seen.get(0).pollen(), 0.0D,
+                            "and the trip is carried PRE-conversion. With INSTANT_CONVERSION at a "
+                                    + "half the player banks " + POLLEN + " of it as pollen, and a "
+                                    + "listener reading the post-conversion remainder would grow a "
+                                    + "sprout at half the monolith's rate for every player who "
+                                    + "converts anything"));
         }
     }
 
@@ -403,6 +432,87 @@ class PollenManagerNotificationTest {
                                     + "caught it before it left callEvent"),
                     () -> assertEquals(HONEY, player.getHoney(), EPSILON),
                     () -> assertEquals(PollenSource.PASSIVE_ABILITY, result.source()));
+        }
+
+        /**
+         * THE money-path proof for the sprout slice, and it is
+         * {@link #thePayoutIsIdenticalWithAndWithoutAListener} with the real listener chain on one
+         * side of it.
+         *
+         * <p>The other test in this class attaches a {@code seen::add} recorder, which proves the
+         * seam cannot change a payout but says nothing about whether <em>this repository's</em>
+         * listener does. The sprout slice made {@link PollenCollection} a three-component record,
+         * moved {@code PollenManager}'s fire line to pass {@code pollen.toDouble()}, and added a
+         * third listener that writes a sprout's contribution map — so the chain that production
+         * installs is three composed consumers, and it is that chain this compares against nothing.
+         *
+         * <p>Six absolute comparisons again, and both over raw bits: the returned record's honey and
+         * pollen, the player's own pollen and honey banks, and the flower's value. The flower is the
+         * third thing that moved — the sprout listener reads it, through {@code FieldService}, without
+         * writing it — and a flower drained twice instead of once would be the most expensive way
+         * this change could be wrong.
+         */
+        @Test
+        void theRealThreeListenerChainPaysExactlyWhatNoListenerPays() {
+            // TWO field services, so TWO flowers: PassiveFixtures.flower(service) hands back the
+            // one block of that service's field, and sharing a service would mean the second run
+            // drained the first run's block again - which would make the "drained exactly once"
+            // assertion below pass for a listener that decreased the flower and fail for one that
+            // did not.
+            FieldService chainedFields = PollenFixtures.fieldService(1, FieldColor.RED);
+            FieldService silentFields = PollenFixtures.fieldService(1, FieldColor.RED);
+            FlowerBlock withChainFlower = PassiveFixtures.flower(chainedFields);
+            withChainFlower.setValue(FlowerBlock.MAX_VALUE);
+            FlowerBlock withoutChainFlower = PassiveFixtures.flower(silentFields);
+            withoutChainFlower.setValue(FlowerBlock.MAX_VALUE);
+
+            // The production composition, minus the flame and bubble services it cannot build here:
+            // the sprout listener alone is enough, because it is the one that reads the flower and
+            // writes the only state the other two also write.
+            SproutService sprouts = SproutFixtures.serviceOver(chainedFields);
+            PollenManager chained = PollenFixtures.managerOver(chainedFields);
+            chained.setCollectionListeners(
+                    new SproutCollectPollenListener(chainedFields, sprouts)::accept);
+
+            BeeSwarmPlayer heard = payingPlayer();
+            CollectedPollenData withChain = chained.collectPollen(heard, withChainFlower,
+                    PollenSource.PASSIVE_ABILITY, TRIP);
+
+            PollenManager bare = PollenFixtures.managerOver(silentFields);
+            BeeSwarmPlayer silent = payingPlayer();
+            // Same overload, same argument order as the run above, on its own full-value flower.
+            CollectedPollenData withoutChain = bare.collectPollen(silent, withoutChainFlower,
+                    PollenSource.PASSIVE_ABILITY, TRIP);
+
+            assertAll(
+                    () -> assertEquals(withoutChain.honey(), withChain.honey(), 0.0D,
+                            "bit-identical honey: 10 x 0.5"),
+                    () -> assertEquals(withoutChain.pollen(), withChain.pollen(), 0.0D,
+                            "bit-identical pollen: the post-conversion remainder"),
+                    () -> assertEquals(bits(silent.getHoney()), bits(heard.getHoney()),
+                            "and the player's own honey bank, over its raw bits. setHoney writes a "
+                                    + "GameResource, whose shape a double comparison would not see"),
+                    () -> assertEquals(bits(silent.getPollen()), bits(heard.getPollen()),
+                            "the pollen bank over its raw bits"),
+                    () -> assertEquals(bits(withoutChainFlower.getValue()),
+                            bits(withChainFlower.getValue()),
+                            "and the flower ended on the SAME BITS with the chain as without it. That "
+                                    + "is the assertion the sprout listener needs: it reads the "
+                                    + "flower to resolve its field, so a second decrease would have "
+                                    + "been the most expensive way this change could be wrong - and "
+                                    + "a per-listener-drain would show up here as a whole extra "
+                                    + "DEFAULT_FLOWER_DECREASE"),
+                    () -> assertEquals(FlowerBlock.MAX_VALUE
+                                    - PollenCalculation.DEFAULT_FLOWER_DECREASE,
+                            withChainFlower.getValue(), EPSILON,
+                            "and once, in absolute terms. EPSILON rather than bits because "
+                                    + "FlowerBlock.setValue clamps through Math.min/Math.max on the "
+                                    + "way in, which is a round trip the subtraction in this "
+                                    + "expression does not make - the run-against-run comparison "
+                                    + "above is the bit-exact one"),
+                    () -> assertTrue(withChain.source() != null,
+                            "and the collection really happened: comparing two rejections would pass "
+                                    + "every equality above"));
         }
 
         /**

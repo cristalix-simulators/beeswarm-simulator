@@ -27,7 +27,7 @@ import java.util.function.LongSupplier;
  * {@code AGENTS.md} forbids. So {@link #press} is the publish, {@link StructureRule} is the listener
  * interface, and the per-kind rules are the {@link #register}ed values in a map.
  *
- * <p><b>Two kinds are registered, and the other four are refused by name.</b> A press on a kind with
+ * <p><b>Three kinds are registered, and the other three are refused by name.</b> A press on a kind with
  * no registered rule returns {@link Outcome#RULE_NOT_PORTED} rather than doing nothing, which is
  * the difference the sprinkler slice's {@code Outcome} already makes: a refusal is a value a caller
  * can log and a test can assert, where a {@code null} return is indistinguishable from success. See
@@ -35,8 +35,10 @@ import java.util.function.LongSupplier;
  *
  * <p>The dispenser's rule is registered and its shipped table still pays nothing — see
  * {@link Outcome#NO_REWARD} and
- * {@link dev.matswuuu.simulator.beeswarm.structure.dispenser.DispenserStructureService}. A registered
- * rule that refuses is a different statement from an unregistered one, and it is the reason
+ * {@link dev.matswuuu.simulator.beeswarm.structure.dispenser.DispenserStructureService}. The sprout
+ * summoner's rule is registered and its press summons a real sprout — see
+ * {@link dev.matswuuu.simulator.beeswarm.structure.sproutsummoner.SproutSummonerStructureService}. A
+ * registered rule that refuses is a different statement from an unregistered one, and it is the reason
  * {@link #missingRule(StructureType)} for a ported kind reads as a <em>wiring bug</em> rather than a
  * missing subsystem.
  *
@@ -209,10 +211,16 @@ public class StructureService {
                     + "crafting-menu, reached from bss:blender-craft / -stop / -speed. BssChannel is "
                     + "frozen, the mod module is a twelve-line entrypoint, and this project builds no "
                     + "UI, so there is no trigger and no recipe catalogue with a reader.";
-            case SPROUT_SUMMONER -> "sprouts. The monolith called SproutService.spawnSprout with a "
-                    + "weighted draw over five sprout names, and there is no SproutService on this "
-                    + "platform at all - not a stub, not a definition bean. FieldService.getRandomField"
-                    + "(ANY, bees) is now available and is the half this slice could do.";
+            case SPROUT_SUMMONER -> "nothing server-side. Seeing this string means the composition "
+                    + "root stopped registering SproutSummonerStructureService - a wiring bug, not a "
+                    + "missing subsystem. Task 37 refused this kind because SproutService did not "
+                    + "exist on this platform; both of that refusal's causes are now gone. field/ was "
+                    + "unfrozen, SproutService exists with its config, its once-a-second sweep and its "
+                    + "payout, and the reward system is the platform's own RewardService, which "
+                    + "SimulatorModule builds in preInit() with its own GameObjectRewardHandler. The "
+                    + "rule draws one of five non-common kinds over FieldService.getRandomField(ANY, "
+                    + "bees) and spawns it; what a sprout does not have here is its block construction "
+                    + "and the Wada world-object bounding boxes it was copied from.";
         };
     }
 
@@ -221,9 +229,10 @@ public class StructureService {
      *
      * <p>Five values, and the split is the point: {@link #ACTIVATED} is the only one a rule produced
      * that handed something over, the two refusals are the two conditions the shared cooldown check
-     * can hit, {@link #NO_FIELD} is the booster's colour gate, {@link #NO_REWARD} is a rule that ran
-     * and had nothing to give, and {@link #RULE_NOT_PORTED} is the slice's honesty about the four
-     * kinds whose subsystem is not here.
+     * can hit, {@link #NO_FIELD} is the booster's colour gate or the sprout summoner's empty
+     * candidate list, {@link #NO_REWARD} is a rule that ran and had nothing to give, and
+     * {@link #RULE_NOT_PORTED} is the slice's honesty about the three kinds whose subsystem is not
+     * here.
      */
     public enum Outcome {
 

@@ -18,7 +18,9 @@ package dev.matswuuu.simulator.beeswarm.structure;
  * {@link dev.matswuuu.simulator.beeswarm.field.FieldColor} and the dispenser its
  * {@code items} table, each in a {@link dev.matswuuu.simulator.beeswarm.structure.Structure}
  * subclass with a rule that reads it; the ant accessor, blender, instant converter and sprout
- * summoner are plain instances with a different {@link #getName()}.
+ * summoner are plain instances with a different {@link #getName()}. A <b>rule</b> and
+ * <b>state</b> are independent of one another: the sprout summoner is a plain structure whose rule
+ * reads no subclass field, and it has a rule.
  *
  * <h2>The default cooldowns are the monolith's Java literals, and one is not a literal at all</h2>
  *
@@ -98,8 +100,18 @@ public enum StructureType {
 
     /**
      * The monolith's {@code SproutSummonerStructure}: four hours,
-     * {@code beeswarm.structure.answer.use}. Its press rule spawned a sprout, and there is no
-     * {@code SproutService} on this platform at all.
+     * {@code beeswarm.structure.answer.use}.
+     *
+     * <p><b>Its press rule is ported.</b> Task 37 refused it by name because
+     * {@code SproutService} did not exist on this platform; both of that refusal's causes are gone —
+     * {@code field/} was unfrozen and the reward system landed — and
+     * {@link dev.matswuuu.simulator.beeswarm.structure.sproutsummoner.SproutSummonerStructureService}
+     * draws one of five non-common kinds over {@code FieldService.getRandomField} and spawns it.
+     *
+     * <p>What a sprout still has no geometry for is its block construction: the monolith copied it
+     * from a Wada {@code uniqueBoundingBoxes} registry that this platform does not have, which is
+     * the same absent geometry {@code configs/field.yml}'s header records for the sixteen fields.
+     * That costs the client the blocks to draw, and nothing the server does.
      */
     SPROUT_SUMMONER("sprout-summoner", 14400L);
 

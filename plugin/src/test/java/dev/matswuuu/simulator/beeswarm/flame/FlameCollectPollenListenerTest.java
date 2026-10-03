@@ -17,6 +17,8 @@ import dev.matswuuu.simulator.beeswarm.user.PollenSource;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.RecordComponent;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
@@ -315,10 +317,18 @@ class FlameCollectPollenListenerTest {
         assertAll(
                 () -> assertEquals(PassiveAbility.GATHERING_FLAME, FlameGatherListener.GATHERING_FLAME),
                 () -> assertEquals(PassiveAbility.GATHERING_FLAME, FlameCollectPollenListener.GATHERING_FLAME),
-                () -> assertEquals(2, PollenCollection.class.getRecordComponents().length,
+                () -> assertEquals(List.of("player", "flowerBlock", "pollen"),
+                        Arrays.stream(PollenCollection.class.getRecordComponents())
+                                .map(RecordComponent::getName).toList(),
                         "the payload this one takes is the pollen one and not the gather one; if "
                                 + "they had been merged, the bee-type gate and the player's gate "
-                                + "would have been collapsed into one"));
+                                + "would have been collapsed into one"),
+                () -> assertEquals(double.class, PollenCollection.class.getRecordComponents()[2].getType(),
+                        "and the third component is named rather than merely counted, because the "
+                                + "sprout slice added it and a count alone could not tell a fourth "
+                                + "unread field from the one a reader needs. It is the "
+                                + "PRE-conversion trip: a sprout grows by what the trip was worth, "
+                                + "not by what the conversion chain left in the bank"));
     }
 
 }

@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.field;
 
+import dev.matswuuu.simulator.beeswarm.field.sprout.Sprout;
 import dev.matswuuu.simulator.beeswarm.stat.PollenColor;
 
 import java.util.ArrayList;
@@ -43,8 +44,24 @@ import java.util.Map;
  *   <li>{@code getRandomFlowerBlock()} — its five callers are the beam-storm and mark abilities,
  *       jelly beans, the slime phenomenon and the rogue bee, all later waves. It needs a random
  *       picker over the flower list, which nothing in Wave 1 does.</li>
- *   <li>{@code sprout} — Wave 3, with the construction and world-text machinery it needs.</li>
  * </ul>
+ *
+ * <h2>{@code sprout} is here, and what came with it</h2>
+ *
+ * <p>{@link #getSprout()} and {@link #setSprout(Sprout)} are the monolith's pair, whole: at most one
+ * sprout per field, set by {@code SproutService.spawnSprout} and cleared by
+ * {@code SproutService.removeSprout}. They arrived with the sprout slice, and the
+ * {@code sprout} bullet that used to sit here — "Wave 3, with the construction and world-text
+ * machinery it needs" — is gone because two thirds of that sentence turned out to be unnecessary
+ * and the third does not exist here.
+ *
+ * <p>Specifically: a sprout <b>does</b> need to be reachable from a pollen collection, which it is
+ * through {@link dev.matswuuu.simulator.beeswarm.field.sprout.SproutCollectPollenListener} resolving
+ * the field off the flower; a sprout does <b>not</b> need a world text (a Wada hologram only the
+ * client draws) and it does <b>not</b> need a construction (the block offsets came from a Wada
+ * {@code uniqueBoundingBoxes} registry that this platform does not have — the same absent geometry
+ * this class's own {@link #getArea()} stands in for). So the two fields were not "later work", they
+ * were a second copy of a geometry problem that is recorded once, in {@code configs/field.yml}.
  */
 public class Field {
 
@@ -55,6 +72,19 @@ public class Field {
     private final Map<PollenColor, Double> colors;
     private final FieldArea area;
     private final List<FlowerBlock> flowers = new ArrayList<>();
+
+    /**
+     * The sprout growing on this field, or {@code null}. At most one, and the field's own single
+     * mutable slot rather than a collection: the monolith's {@code Field.sprout}, and its
+     * {@code if (field.getSprout() != null) removeSprout(field)} at the top of every spawn is what
+     * makes "one" true.
+     *
+     * <p>Written only by {@code SproutService}, which is the only class that spawns or removes one,
+     * and read by {@code SproutService}'s own sweep and by
+     * {@link dev.matswuuu.simulator.beeswarm.field.sprout.SproutCollectPollenListener} — which
+     * reaches it through {@link #getField(FlowerBlock)}, so it never holds a {@code Field} to ask.
+     */
+    private Sprout sprout;
 
     /**
      * @param value the highest growth stage {@link FieldService} may place here, verbatim from
@@ -134,6 +164,28 @@ public class Field {
      */
     boolean removeFlower(FlowerBlock flower) {
         return this.flowers.remove(flower);
+    }
+
+    /**
+     * The sprout growing here, or {@code null}. See {@link #sprout}.
+     *
+     * <p>Every field answers {@code null} rather than a stub, and that is the load-bearing half of
+     * the pollen listener's two-line guard: a collection on a field with no sprout has to be
+     * distinguishable from a collection that should have grown one.
+     */
+    public Sprout getSprout() {
+        return sprout;
+    }
+
+    /**
+     * Puts a sprout on this field, or clears it with {@code null}. See {@link #sprout}.
+     *
+     * <p>Not package-private and not private: {@code SproutService} lives one package down and is
+     * the only writer, and a setter narrowed below {@code public} would have to be widened for it
+     * anyway.
+     */
+    public void setSprout(Sprout sprout) {
+        this.sprout = sprout;
     }
 
     @Override

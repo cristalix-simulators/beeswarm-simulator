@@ -129,9 +129,9 @@ public class ConfigResourcesTest {
      * and before the composition root. Add to it only for a cause that genuinely cannot be fixed
      * from this repo, and say what it is.
      *
-     * <p>What is proven is the <b>binding</b>, not a boot. {@code reload()} succeeding for all 54
+     * <p>What is proven is the <b>binding</b>, not a boot. {@code reload()} succeeding for all 55
      * prefixes is now the strongest claim this test supports, and it is a real one: before Task 15
-     * that call was false. A boot is still UNPROVEN, because no boot reaches config binding from
+     * that call was false. The fifty-fifth is the sprout catalogue. A boot is still UNPROVEN, because no boot reaches config binding from
      * this host at all - the composition root's three getPlayer* methods throw from
      * {@code SimulatorModule.preInit()} and {@code postInit()}, and CoreAPI blocks indefinitely in
      * {@code ISocketClient.waitForHandshake()} on a host that cannot reach the tower.

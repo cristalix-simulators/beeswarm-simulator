@@ -22,9 +22,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *       {@code AbstractModule.init()} runs {@code preInit() → registerBeans() → postInit()}, so a
  *       placer called from {@code registerBeans()} would be running before the world hooks and before
  *       the bee tick exist.</li>
- *   <li><b>Exactly two rules are registered.</b> Six kinds ship; a third would mean a subsystem that
- *       does not exist has been invented. Task 37 asserted one (the booster); Task 53 asserts two
- *       (the booster and the dispenser) and adds the reward-service wiring those two share.</li>
+ *   <li><b>Exactly three rules are registered.</b> Six kinds ship; a fourth would mean a subsystem
+ *       that does not exist has been invented. Task 37 asserted one (the booster); Task 53 asserted
+ *       two (the booster and the dispenser) and added the reward-service wiring those two share;
+ *       the sprout slice asserts three.</li>
  *   <li><b>The structure service is a field of the composition root and nothing outside it reads
  *       it.</b> The NPC's right-click callback is the reader, {@link StructureService} holds the
  *       rule in its own map, and a field the player initializer reaches would be the lie that
@@ -52,22 +53,55 @@ class StructureWiringTest {
     }
 
     @Test
-    void exactlyTwoStructureKindsAreRegisteredAndTheyAreTheBoosterAndTheDispenser() {
+    void exactlyThreeStructureKindsAreRegisteredAndTheyAreTheBoosterTheDispenserAndTheSummoner() {
         // Was `exactlyOneStructureKindIsRegisteredAndItIsTheBooster`, which asserted 1 and read
         // "six kinds ship and one has a rule". Task 53 registered the second rule and the count moved
-        // to 2 with the message naming why a THIRD would be a problem. The assertion got stronger
-        // rather than weaker: it now names both registered kinds, not one, and it says which two
-        // subsystems the remaining four still wait on.
+        // to 2; the sprout slice registered the third. The assertion has got stronger each time: it
+        // now names all three registered kinds and says which three subsystems the remaining three
+        // still wait on. The count is the cheap half and it exists so that a FOURTH rule has to be a
+        // deliberate edit to this test rather than an accident.
         String module = sourceOf("", "BeeSwarmSimulatorModule.java");
 
-        assertEquals(2, count(module, "this.structureService.register(StructureType."),
-                "six kinds ship and two have rules; a third would mean inventing a subsystem that "
-                        + "does not exist");
+        assertEquals(3, count(module, "this.structureService.register(StructureType."),
+                "six kinds ship and three have rules; a fourth would mean inventing a subsystem "
+                        + "that does not exist");
         assertTrue(module.contains("this.structureService.register(StructureType.BOOSTER,"),
                 "the booster is ported and registered");
         assertTrue(module.contains("this.structureService.register(StructureType.DISPENSER,"),
-                "and the dispenser is ported: its reward system is the platform's own "
+                "the dispenser is ported: its reward system is the platform's own "
                         + "RewardService, which SimulatorModule builds in preInit()");
+        assertTrue(module.contains("this.structureService.register(StructureType.SPROUT_SUMMONER,"),
+                "and the sprout summoner is ported. Task 37 refused it by name - 'there is no "
+                        + "SproutService on this platform at all' - and both of that refusal's causes "
+                        + "are gone: field/ was unfrozen and the reward system landed. A rule that "
+                        + "draws a kind and calls getRandomField(ANY, bees) needs neither");
+    }
+
+    /**
+     * The sprout rule's two collaborators, asserted the way the dispenser's are.
+     *
+     * <p>Same shape and same reason: the wiring is the whole content of the rule, and nothing
+     * visible from a unit test can see it because a test cannot call {@code registerBeans()}. Two
+     * facts have to hold together — the rule needs the {@link dev.matswuuu.simulator.beeswarm.field.FieldService}
+     * to pick a field at all, and it needs the {@link dev.matswuuu.simulator.beeswarm.field.sprout.SproutService}
+     * whose absence Task 37 named.
+     */
+    @Test
+    void theSproutSummonerRuleIsWiredToTheFieldServiceAndToTheSproutService() {
+        String module = sourceOf("", "BeeSwarmSimulatorModule.java");
+
+        int register = module.indexOf("this.structureService.register(StructureType.SPROUT_SUMMONER,");
+        assertTrue(register >= 0, "registerBeans() must register the sprout rule");
+        String tail = module.substring(register, Math.min(module.length(), register + 300));
+
+        assertTrue(tail.contains("new SproutSummonerStructureService("),
+                "and it is the rule class, whose javadoc holds the monolith's five weights");
+        assertTrue(tail.contains("fieldService"),
+                "getRandomField(ANY, bees) is the rule's second step and there is one FieldService "
+                        + "local, so the rule asks the very catalogue the bees gather from");
+        assertTrue(tail.contains("this.sproutService"),
+                "and the sprout service, which is a FIELD rather than a local for the reason "
+                        + "sprinklerService is one: postInit() schedules its sweep");
     }
 
     @Test

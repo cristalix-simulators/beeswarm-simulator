@@ -525,7 +525,16 @@ class ClassificationTest(unittest.TestCase):
         # than about how many entries shipped.
         #
         # 59 + 2 = 61.
-        self.assertEqual(statuses["migrated"], 61)
+        #
+        # Task 54 moved EIGHT files off `deferred` and onto `migrated`, and they are the whole of
+        # `beeswarm/sprout/`: sprout.yml (the weights and the two durations) and the seven kind files,
+        # which ALL declared the bare key `sprout` and so collapse onto one prefix. The eighth file in
+        # that directory, sprout-structure.yml, declares `game.world.uniqueBoundingBoxes` and stays on
+        # the deferred `bounding-boxes` rule - which is why the new rule's matcher names eight files
+        # and the directory holds nine.
+        #
+        # 61 + 8 = 69.
+        self.assertEqual(statuses["migrated"], 69)
         self.assertEqual(statuses["partial"], 12)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 6)
@@ -535,7 +544,7 @@ class ClassificationTest(unittest.TestCase):
         # numbers and a reader who had to work out which one was the real story. Pinning the
         # DECIDED set and deriving the rest means exactly one number can drift, and it is the one
         # the breakdown above is written to explain.
-        self.assertEqual(statuses["deferred"], 136 - 61 - 12 - 2 - 6)
+        self.assertEqual(statuses["deferred"], 136 - 69 - 12 - 2 - 6)
 
     def test_the_structure_rule_moves_six_files_and_not_the_seventh(self):
         # The same shape as the mob rule's, and the same reason: `beeswarm/structure/` holds SEVEN

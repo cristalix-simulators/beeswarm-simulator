@@ -1591,6 +1591,43 @@ RULES: tuple[Rule, ...] = (
          "booster.yml's minus 1.0 - is not in this file at all, so no STAT_TYPE_OVERRIDES row was "
          "added and required_stat_names is still 50. structure.yml is the deferred bounding-boxes "
          "rule, not this one"),
+    # Task 54, the sprout system. `deferred | later` -> `migrated | 54` for all EIGHT files, and
+    # they are ONE prefix: the monolith declared the bare key `sprout` on sprout.yml AND on each of
+    # the seven kind files, so this is the same one-key-many-files shape as the ten structures and
+    # the seventeen amulets above. One ConfigSupplier<SproutConfig> holds both halves, the weights
+    # and the two durations on one side and `sprout.type.<kind>` on the other, which is why `type:`
+    # becomes `types:` - `type` is the discriminator key on the platform's reward config and this
+    # map's values are not rewards.
+    #
+    # The eight monolith files are verbatim for every min, max and probability: 7 kinds, 15 fields
+    # each, 297 drop rows, 26 distinct item names. Two re-keyings and nothing else: `pt8m`/`pt15m`
+    # become PT8M/PT15M (Jackson reads java.time.Duration as ISO-8601 where Spring read the
+    # shorthand), and each row's `type: "ITEM"` is dropped - all 297 said it, and a sprout drop is
+    # a game object by construction. Each kind's redundant `name:` goes too.
+    #
+    # The `parent:` chain, the per-field `itemDrop` merge and the min > max row are all CARRIED and
+    # all three are load-bearing; SproutTables' class comment is the argument for each.
+    #
+    # sprout-structure.yml is NOT this rule. It declares `game.world.uniqueBoundingBoxes` and its
+    # boxes came from the Wada registry, so it stays on the deferred `bounding-boxes` rule below -
+    # which is why this rule's matcher names eight files and not nine.
+    Rule("sprout", _path_is("beeswarm/sprout/sprout.yml", "beeswarm/sprout/common-sprout.yml",
+                            "beeswarm/sprout/rare-sprout.yml", "beeswarm/sprout/epic-sprout.yml",
+                            "beeswarm/sprout/legendary-sprout.yml",
+                            "beeswarm/sprout/emerald-sprout.yml", "beeswarm/sprout/gummy-sprout.yml",
+                            "beeswarm/sprout/moon-sprout.yml"),
+         "simulator.beeswarm.sprout", "migrated", "54",
+         "all 8 files onto one prefix, because all 8 declared the bare key `sprout`; every min, max "
+         "and probability verbatim across 7 kinds, 15 fields and 297 drop rows. `type` becomes "
+         "`types` (it is the platform's reward discriminator and these values are not rewards), "
+         "`pt8m`/`pt15m` become PT8M/PT15M for Jackson, every row's `type: ITEM` is dropped and so is "
+         "each kind's redundant `name`. The parent chain, the per-field itemDrop merge and the one "
+         "min > max row are all carried - SproutTables has the argument for each, including the "
+         "quirk that a kind with no descendants never sees its own top-level rows. TWELVE of the 26 "
+         "item names are not GameObjects in this build and only 10 of the 105 kind/field pairs pay "
+         "anything as a result; the tables are carried unchanged and the rule is that one unknown "
+         "name refuses a whole table. sprout-structure.yml stays on the deferred bounding-boxes "
+         "rule - it is the Wada registry, not this one"),
     # Task 38, the flame and the bubble. `deferred | later` -> `migrated | 3` for both, and the
     # prefix is the one the `game` catch-all would have derived anyway - the monolith's two files
     # declare the bare `beeswarm.flame` and `beeswarm.bubble` key paths, so GAME_ROOTS maps them to

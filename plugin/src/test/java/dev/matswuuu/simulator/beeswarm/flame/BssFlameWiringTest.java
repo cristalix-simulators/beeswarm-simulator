@@ -109,20 +109,23 @@ class BssFlameWiringTest {
                         + module);
         // STRONGER since the phenomenon slice, and the change is not only the number. It used to
         // assert a bare count of 4 with a comment naming them; a count can only be satisfied by
-        // adding a fifth, and it cannot say WHICH five. Naming the seven task-name constants turns it
-        // into a claim about the set - so an eighth sweep would fail on the count AND a renamed or
+        // adding a fifth, and it cannot say WHICH five. Naming the task-name constants turns it
+        // into a claim about the set - so a ninth sweep would fail on the count AND a renamed or
         // deleted one would fail on the name, instead of the two being able to trade places.
         //
         // It is not weakened: "one of these scheduled twice" is still covered, and more sharply,
         // because each name is now required to appear rather than merely counted. The seventh is the
         // flower-state expiry sweep, added when `field/` was unfrozen: the monolith scheduled it as
         // its own `FlowerStateUpdateScheduled`, and without it a wet flower kept its boosted
-        // regrowth period for life.
-        assertEquals(7, count(module, "SafeScheduler.scheduleRepeating("),
-                "seven sweeps: the effect expiry and the sprinkler from earlier slices, the flame "
+        // regrowth period for life. The eighth is the sprout sweep, and it is the one this test most
+        // wants named: it is the only sweep in the file that PAYS anything, so a version of it that
+        // died silently would freeze every sprout in the game and the log would say nothing.
+        assertEquals(8, count(module, "SafeScheduler.scheduleRepeating("),
+                "eight sweeps: the effect expiry and the sprinkler from earlier slices, the flame "
                         + "and the bubble from slice 38, the phenomenon sweep from slice 39, the "
-                        + "walking-passive sweep from slice 40, and the flower-state expiry sweep "
-                        + "from the field unfreeze. An eighth would be a sweep this test has never "
+                        + "walking-passive sweep from slice 40, the flower-state expiry sweep "
+                        + "from the field unfreeze, and the sprout sweep from the sprout slice. "
+                        + "A ninth would be a sweep this test has never "
                         + "heard of; one of these scheduled twice would pay every flame twice, "
                         + "because Bukkit runs two independent timers.\n" + module);
         //
@@ -138,7 +141,8 @@ class BssFlameWiringTest {
                 "BubbleService.TASK_NAME",
                 "PhenomenonService.TASK_NAME",
                 "WalkingPassiveService.TASK_NAME",
-                "FieldService.STATE_SWEEP_TASK_NAME");
+                "FieldService.STATE_SWEEP_TASK_NAME",
+                "SproutService.TASK_NAME");
         int named = 0;
         for (String identifier : taskNameIdentifiers) {
             int occurrences = count(module, identifier);

@@ -10,6 +10,7 @@ import dev.matswuuu.simulator.beeswarm.structure.StructureNpcPlacer;
 import dev.matswuuu.simulator.beeswarm.structure.StructureType;
 import dev.matswuuu.simulator.beeswarm.structure.StructurePlacements;
 import dev.matswuuu.simulator.beeswarm.structure.StructureService;
+import dev.matswuuu.simulator.beeswarm.structure.sproutsummoner.SproutSummonerStructureService;
 import dev.matswuuu.simulator.beeswarm.structure.booster.BoosterStructureService;
 import dev.matswuuu.simulator.beeswarm.structure.dispenser.DispenserStructureService;
 import dev.matswuuu.simulator.beeswarm.bee.BeeTypeAmounts;
@@ -22,6 +23,8 @@ import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
 import dev.matswuuu.simulator.beeswarm.donate.BssCertainEggDonateProcessor;
 import dev.matswuuu.simulator.beeswarm.donate.BssHoneyDonateProcessor;
 import dev.matswuuu.simulator.beeswarm.donate.BssItemDonateProcessor;
+import dev.matswuuu.simulator.beeswarm.field.sprout.SproutCollectPollenListener;
+import dev.matswuuu.simulator.beeswarm.field.sprout.SproutService;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.field.PollenBlocks;
 import dev.matswuuu.simulator.beeswarm.flame.FlameCollectPollenListener;
@@ -491,6 +494,29 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
     }
 
     /**
+     * The sprout service, built in {@link #registerBeans()} and <b>scheduled</b> in
+     * {@link #postInit()}, beside the phenomenon sweep.
+     *
+     * <p>A field for {@link #phenomenonService()}'s reason and with the same reader shape: the sweep
+     * is a Bukkit repeating task that walks every field, so it needs no per-player hook and is not
+     * one of this class's handed-out services. It is also read by the two other readers below — the
+     * {@code SPROUT_SUMMONER} structure rule (held by {@code StructureService} in its own map) and
+     * the composed {@code Consumer<PollenCollection>} — neither of which reaches it through this
+     * field, because both are constructed here from the local below.
+     *
+     * <p>{@code null} between the two hooks, which is never observable — a repeating task cannot fire
+     * before the plugin is enabled.
+     *
+     * @see dev.matswuuu.simulator.beeswarm.field.sprout.SproutService
+     */
+    private SproutService sproutService;
+
+    /** {@link #phenomenonService()}'s reason, for the wiring test. */
+    SproutService sproutService() {
+        return this.sproutService;
+    }
+
+    /**
      * The structure registry and its cooldown rule, built in {@link #registerBeans()} and used by
      * {@link #postInit()} to place the NPCs.
      *
@@ -836,6 +862,80 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         this.structureService.register(StructureType.DISPENSER, new DispenserStructureService(
                 rewardService,
                 gameObjectService));
+
+        // The sprout service, and the FOURTH and last of this file's readers of the platform's
+        // reward service (after the booster's field effect, the dispenser's table and the hive's
+        // honey). `rewardService` is a protected SimulatorModule field assigned in preInit(), so it
+        // is readable here by bare name, and it is NOT this repository's class: a sprout's pop hands
+        // the platform's RewardService a list of GameObjectRewards and its own GameObjectRewardHandler
+        // creates and adds each one.
+        //
+        // Task 37 refused the SPROUT_SUMMONER press by name - "there is no SproutService on this
+        // platform at all" - and five slices inherited that sentence. Both of its causes are gone:
+        // `field/` was unfrozen and the reward system landed. The rule below is registered and a
+        // press summons a real sprout.
+        //
+        // `gameObjectService` is the second argument for ONE reason and not for the payout: every
+        // row of a sprout's drop table is validated through getDefinition before anything is handed
+        // over, because GameObjectRewardHandler calls create(name) and create(String) THROWS for an
+        // unknown name - and a pop runs from inside a Bukkit repeating task, where an uncaught throw
+        // takes the whole sweep with it and, because Bukkit permanently cancels a repeating task the
+        // first time it throws, takes every later sweep too. Twelve of the twenty-six item names in
+        // the shipped tables are not GameObjects in this build, so this is not hypothetical.
+        //
+        // `configModule.getSproutConfig()` is a SUPPLIER and the service reads `get()` per draw and
+        // per pop, for BeeTypeAmounts's reason: a captured bean would freeze the weights, the two
+        // durations and all seven drop tables at boot, and a `/sim reload` that rebalanced one would
+        // not take effect until the next restart.
+        //
+        // `fieldService.getFields()` rather than the service itself: the sweep walks the fields, the
+        // spawn path is handed a Field by its two callers, and nothing here needs to resolve a
+        // flower. The list is copied by the constructor.
+        //
+        // `() -> Bukkit.getWorlds().getFirst().getTime()` is the monolith's own clock for its moon
+        // rule, unchanged, and a seam because it is a Bukkit read a unit test cannot make. It is NOT
+        // a world-identity comparison and is not the hazard four slices spent time on: nothing here
+        // compares world names.
+        //
+        // `Bukkit::getPlayer` is the third of this file's player seams and for the same reason as
+        // `this::findBukkitPosition`: SimulatorPlayer.getPlayer() goes through Bukkit, so the
+        // service takes the resolution rather than making it. It is what lets BssSproutSystemTest
+        // drive a whole spawn-grow-pop cycle and read the payloads the sweep sent.
+        //
+        // ORDER IS LOAD-BEARING for the reason the bee chain's is: this line comes before the
+        // SPROUT_SUMMONER registration three statements below, which constructs a rule over it, and
+        // long before the composed Consumer<PollenCollection> that takes a listener over it.
+        //
+        // NOT one of this class's handed-out services: StructureService holds the rule in its own
+        // map, PollenManager holds the composed consumer, and postInit() holds the sweep.
+        //
+        // This is a FIELD rather than the bare `new` the ability, token, treat, jelly, passive and
+        // field-effect services take, for `sprinklerService`'s reason: postInit() schedules its
+        // sweep from here and a local of registerBeans() is not visible in postInit().
+        this.sproutService = new SproutService(
+                configModule.getSproutConfig(),
+                fieldService.getFields(),
+                new Random(),
+                System::currentTimeMillis,
+                () -> Bukkit.getWorlds().getFirst().getTime(),
+                rewardService,
+                gameObjectService,
+                messageService,
+                this::onlineBeeswarmPlayers,
+                Bukkit::getPlayer,
+                this::announceSprout,
+                this::notifySproutPlayer);
+
+        // The sprout summoner rule, and the THIRD registered structure kind. Its weights are the
+        // monolith's five, none of them the common sprout - pressing this NPC is the way to get a
+        // good sprout on purpose, where the fifteen-minute random spawn draws the common one 62% of
+        // the time. See SproutSummonerStructureService for the table and for why the draw is never
+        // the moon substitution.
+        //
+        // `fieldService` is the LOCAL declared a dozen statements above this one, so the rule asks the
+        // very same catalogue the bees gather from and the sweep walks.
+        this.structureService.register(StructureType.SPROUT_SUMMONER,
+                new SproutSummonerStructureService(fieldService, this.sproutService));
 
         // Where the NPCs stand. Resolved here, in registerBeans(), because it reads the maps and the
         // worlds are platform state that exists from preInit() onward.
@@ -1379,7 +1479,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // The two pollen-collection passives, and the second consumer of `pollenManager` in this
         // file besides the walking sweep above.
         //
-        // These are the two monolith listeners that three consecutive slices refused and this slice
+        // These are two of the monolith listeners that three consecutive slices refused and this one
         // ports: PlayerCollectPollenGathering{Flame,Bubble}EventListener. Both hung off
         // PlayerCollectPollenEvent, which the monolith's PollenManager fired from INSIDE
         // collectPollen - between the second capacity clamp and the pollen payout, on the
@@ -1399,20 +1499,32 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // listener list inside PollenManager would be the second invisible place behaviour could
         // appear from, and this file already has enough wiring to read. It is a SETTER and not a
         // fourth constructor argument for the reason PollenManager's own field comment gives - the
-        // two services both take `pollenManager`, so the funnel cannot be handed a consumer built
-        // from them at its own construction point. Same shape as FlameService.setLifetimeMultiplier
-        // for a collaborator wired further down this same method.
+        // flame and bubble services both take `pollenManager`, so the funnel cannot be handed a
+        // consumer built from them at its own construction point. Same shape as
+        // FlameService.setLifetimeMultiplier for a collaborator wired further down this same method.
         //
         // `new Random()` per listener, for `onGathered`'s reason: main thread only, and a test that
         // has to fix a roll fixes it in one place (PollenFixtures.FixedRoll / the listener tests'
         // AlwaysLowest).
+        //
+        // THE THIRD LISTENER IS THE SPROUT, and it is why PollenCollection grew a third component.
+        // PlayerCollectPollenSproutListener was refused by name for the same reason these two were -
+        // it hangs off the same event on the same money path - and SproutCollectPollenListener is
+        // the same four statements as a Consumer<PollenCollection>. It reads PollenCollection#pollen(),
+        // which the record deliberately did not carry until a reader needed it, and it writes nothing
+        // but the field's Sprout, so PollenManagerNotificationTest's payout proof covers it unchanged:
+        // the sprout service is built here and handed to it, and the payout comparison runs with this
+        // composed consumer attached.
         FlameCollectPollenListener flameOnCollect =
                 new FlameCollectPollenListener(this.flameService, new Random());
         BubbleCollectPollenListener bubbleOnCollect =
                 new BubbleCollectPollenListener(this.bubbleService, new Random());
+        SproutCollectPollenListener sproutOnCollect =
+                new SproutCollectPollenListener(fieldService, sproutService);
         pollenManager.setCollectionListeners(collected -> {
             flameOnCollect.accept(collected);
             bubbleOnCollect.accept(collected);
+            sproutOnCollect.accept(collected);
         });
 
         // The passive subsystem's client half, and a statement here with no assignment, the shape
@@ -1719,6 +1831,66 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         }
     }
 
+    /**
+     * Delivers one sprout announcement to every online Beeswarm player, in vanilla chat.
+     *
+     * <p>{@link dev.matswuuu.simulator.beeswarm.field.sprout.SproutService}'s {@code announce} seam,
+     * and the ninth of this file's function-reference seams for
+     * {@link #onlineBeeswarmPlayers()}'s reason.
+     *
+     * <p><b>This is the monolith's {@code SproutSpawnMessageListener}, which the slice brief
+     * described as "client-side". It is not — it is a chat line.</b> The monolith's body was
+     * {@code MessageUtil.sendAll(Palette.GREEN_LIGHT, I18N.BEESWARM_SPROUT_SPAWNED, sproutName,
+     * fieldName)}, a Wada palette colour and a Russian localization key with two arguments, and
+     * {@code AGENTS.md} says user-facing strings are hardcoded literals. So the two branches survive
+     * as literals — a wild spawn and a summoned one are announced differently, which was the whole
+     * of the {@code ..._SPAWNED} versus {@code ..._PLAYERSPAWNED} split — and the Wada palette has no
+     * reader here.
+     *
+     * <p>{@link #announcePhenomenon(String)} is the identical decision made six months of commits
+     * earlier for the weather, and this is the second reader of it in spirit and the second
+     * <em>literal</em> in the file.
+     *
+     * <p>A bungee player Bukkit cannot name is skipped, which is the logged-out race
+     * {@link #findPlayer(UUID)} records.
+     *
+     * <p>Main thread only, and it is: the sole callers are {@code SproutService.spawnSprout}, from a
+     * structure NPC's right-click callback and from the once-a-second sweep.
+     */
+    private void announceSprout(String message) {
+        for (BeeSwarmPlayer player : onlineBeeswarmPlayers()) {
+            Player bukkit = player.getPlayer();
+            if (bukkit != null) {
+                bukkit.sendMessage(message);
+            }
+        }
+    }
+
+    /**
+     * Delivers one line to one player, for a sprout's pop.
+     *
+     * <p>{@link dev.matswuuu.simulator.beeswarm.field.sprout.SproutService}'s {@code message} seam:
+     * the monolith's {@code SproutPopListener} sent three lines per contributor through
+     * {@code MessageUtil.sendMessage(gamePlayer, <palette>, <i18n key>, …)} — how much damage they
+     * did, that they were not paid, and the summoner bonus. All three become hardcoded literals here,
+     * and a player Bukkit cannot name is dropped rather than throwing out of a Bukkit repeating
+     * task — which is the one place this seam is reached from, since a pop only happens on the sweep.
+     *
+     * <p><b>It is a second method rather than a third reader of {@link #announcePhenomenon(String)}</b>
+     * because a sprout's pop lines are per contributor: there are up to {@code n} of them and they
+     * are addressed to one player each. Broadening the phenomenon method into "send to one" would
+     * have made its name a lie for its four existing callers.
+     *
+     * <p>Main thread only, and it is: the sole caller is {@code SproutService.pop}, from inside the
+     * sweep.
+     */
+    private void notifySproutPlayer(BeeSwarmPlayer player, String message) {
+        Player bukkit = player == null ? null : player.getPlayer();
+        if (bukkit != null) {
+            bukkit.sendMessage(message);
+        }
+    }
+
     private V3 findPosition(SimulatorPlayer player) {
         Player bukkit = player.getPlayer();
         if (bukkit == null) {
@@ -1888,6 +2060,36 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 FieldService.STATE_SWEEP_TASK_NAME,
                 FieldService.STATE_SWEEP_PERIOD_TICKS,
                 FieldService.STATE_SWEEP_PERIOD_TICKS);
+
+        // The sprout sweep, and the TWELFTH and last task this file schedules. It is the monolith's
+        // SproutUpdaterTask, folded onto the service that owns the sprouts for the same reason
+        // FieldService.removeExpiredStates was folded onto FieldService: there is no handler
+        // registry to fill because the only thing the monolith's listeners did was tell a client and
+        // pay a pop, and both are now methods on the service.
+        //
+        // SafeScheduler for the reason every task here does, and with the most to lose: this is the
+        // task that grows nothing and pays everything. It walks every field, sends a payload per
+        // online player per sprout, and on a pop it rolls the whole drop table and hands it to the
+        // platform's reward service. Bukkit permanently cancels a repeating task the first time it
+        // throws, so an unguarded sweep that died on one unknown item name would leave every sprout
+        // in the game frozen at whatever it had grown, with nothing in the server output saying so.
+        // The service guards each field internally as well, because the guard's granularity is the
+        // whole task - see SproutService#tick.
+        //
+        // Scheduled from the main thread here and never from the injected `executor`: the sweep
+        // writes Field.sprout, Sprout's contribution map, the players' inventories through the reward
+        // service and every online player's connection.
+        //
+        // PERIOD_TICKS is 20 - one second - which is the monolith's
+        // `@Scheduled(fixedRate = 1, TimeUnit.SECONDS)` on SproutUpdaterTask, unchanged. It is also
+        // the resolution at which a sprout's removeTime is honoured and at which its information
+        // update reaches a client.
+        SafeScheduler.scheduleRepeating(plugin,
+                Objects.requireNonNull(sproutService,
+                        "registerBeans() must run before postInit()")::tick,
+                SproutService.TASK_NAME,
+                SproutService.PERIOD_TICKS,
+                SproutService.PERIOD_TICKS);
 
         // The ten structure NPCs, and the sixth thing this file does in postInit(). Not a
         // SafeScheduler task: it is a one-shot boot step, not a sweep, so there is nothing for the

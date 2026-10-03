@@ -301,7 +301,7 @@ class BubbleCollectPollenListenerTest {
         BubbleCollectPollenListener listener =
                 new BubbleCollectPollenListener(service, new AlwaysLowest(0.0D, 0));
 
-        assertDoesNotThrow(() -> listener.accept(new PollenCollection(player, flower)),
+        assertDoesNotThrow(() -> listener.accept(new PollenCollection(player, flower, TRIP)),
                 "the monolith's `if (bees.isEmpty()) return;`. Without it this is `nextInt(0)` and an "
                         + "ArithmeticException, which the funnel would swallow - so only a direct "
                         + "call can see it");

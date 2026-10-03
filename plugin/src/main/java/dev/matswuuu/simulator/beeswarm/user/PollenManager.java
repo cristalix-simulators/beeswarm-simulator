@@ -222,11 +222,15 @@ import java.util.function.Consumer;
  *       {@link dev.matswuuu.simulator.beeswarm.bubble.BubbleCollectPollenListener} — are ported and
  *       wired through it, which is why {@link dev.matswuuu.simulator.beeswarm.flame.FlameConfiguration}'s
  *       {@code redBeeMultiplier} and
- *       {@code giftedRedBeeMultiplier} finally have a reader. Six are not: four abilities (the soul
- *       ability, the ant challenge, the random-item field, the sprout) arrive with their abilities,
- *       and the quest and leaderboard half is {@link CollectionProgressBridge}, whose four
- *       {@code UserCompleteTaskEvent}s collapse into one resource credit and whose per-colour
- *       leaderboard write becomes two criteria.</li>
+     *       {@code giftedRedBeeMultiplier} finally have a reader. Three are not: four abilities (the
+     *       soul ability, the ant challenge, the random-item field, and the flower tornado's token
+     *       harvest) arrive with their abilities. The <b>sprout</b> used to be on that list and is
+     *       no longer: {@link dev.matswuuu.simulator.beeswarm.field.sprout.SproutCollectPollenListener}
+     *       is the fifth listener here, and it is what brought
+     *       {@link PollenCollection#pollen()} back. The quest and leaderboard half is
+     *       {@link CollectionProgressBridge}, whose four {@code UserCompleteTaskEvent}s collapse
+     *       into one resource credit and whose per-colour leaderboard write becomes two
+     *       criteria.</li>
  *   <li><b>The {@code addHoney} task event.</b> The monolith's
  *       {@code playerService.addHoney(user, honey)} was not just a setter: it also fired
  *       {@code UserCompleteTaskEvent(MAKE_HONEY, honey)} and wrote
@@ -357,7 +361,9 @@ public class PollenManager {
      * costs the rest of <em>this</em> one. Preserving Bukkit's granularity exactly would mean a
      * {@code List<Consumer<PollenCollection>>} iterated here, and a registry is the invisible second
      * place behaviour could appear from that this repository has refused nine times. Two listeners,
-     * neither of which writes any state the other reads, is the whole of what is lost.
+     * neither of which writes any state the other reads, is the whole of what is lost — and the
+     * sprout listener that made this record wider is a third, which reads the field's sprout and
+     * writes nothing the other two touch.
      *
      * <h2>The contract, and what replaces the monolith's {@code Cancellable}</h2>
      *
@@ -369,10 +375,18 @@ public class PollenManager {
      * gave seven listeners a veto over a payout; there is no veto here, so the obligation is a rule
      * and {@code PollenManagerNotificationTest} pins the payout from both sides — with a listener
      * attached and without one — rather than taking any listener's word for it.
+     *
+     * @param pollen the trip's worth <b>before</b> the conversion chain, which is the monolith's
+     *               {@code notConvertedPollen}. Read through {@link BigNumber#toDouble()}, a pure
+     *               read of a value nothing later mutates, and it is what
+     *               {@link PollenCollection#pollen()} carries so a sprout can grow by it. It is
+     *               <b>not</b> what reached the player: that is the post-conversion remainder this
+     *               method returns.
      */
-    private void notifyCollectionListeners(BeeSwarmPlayer player, FlowerBlock flowerBlock) {
+    private void notifyCollectionListeners(BeeSwarmPlayer player, FlowerBlock flowerBlock,
+                                          double pollen) {
         try {
-            this.collectionListeners.accept(new PollenCollection(player, flowerBlock));
+            this.collectionListeners.accept(new PollenCollection(player, flowerBlock, pollen));
         } catch (RuntimeException e) {
             log.error("A pollen-collection listener threw for player {} on the flower at {}; the "
                     + "collection itself is unaffected", player.getId(), flowerBlock.getPosition(), e);
@@ -531,7 +545,14 @@ public class PollenManager {
         //
         // The cancellation half is gone and that is the deliberate half: nothing here reads a
         // verdict, so a collection cannot be vetoed.
-        notifyCollectionListeners(player, flowerBlock);
+        //
+        // `pollen.toDouble()` is the monolith's `notConvertedPollen` - the trip's worth before the
+        // chain above traded any of it away, and NOT the `remaining` that reached the player. It is
+        // a pure read: nothing between the assignment on line 453 and here mutates `pollen`, and
+        // `toDouble()` does not mutate its receiver. PollenManagerNotificationTest pins the payout
+        // over raw double bits with the sprout listener attached, so "pure read" is asserted rather
+        // than promised.
+        notifyCollectionListeners(player, flowerBlock, pollen.toDouble());
 
         if (remaining >= 1 && !infinitive) {
             player.setPollen(player.getPollen() + remaining);

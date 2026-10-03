@@ -31,6 +31,7 @@ import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeFeedConfig;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig;
 import dev.matswuuu.simulator.beeswarm.entity.mob.enemy.EnemyMobConfiguration;
 import dev.matswuuu.simulator.beeswarm.field.FieldConfig;
+import dev.matswuuu.simulator.beeswarm.field.sprout.config.SproutConfig;
 import dev.matswuuu.simulator.beeswarm.flame.FlameConfiguration;
 import dev.matswuuu.simulator.beeswarm.phenomenon.configuration.DraughtPhenomenon;
 import dev.matswuuu.simulator.beeswarm.phenomenon.configuration.PhenomenonConfiguration;
@@ -382,6 +383,29 @@ public class BeeSwarmConfigModule extends ConfigModule {
     private ConfigSupplier<StructureConfig> structureConfig;
 
     /**
+     * The sprout catalogue, on {@code simulator.beeswarm.sprout} — one prefix for the monolith's
+     * <b>eight</b> files.
+     *
+     * <p>All eight declared the bare key {@code sprout}: {@code sprout.yml} for the weights, the two
+     * durations and {@code sproutChances}, and one {@code <kind>-sprout.yml} per kind declaring
+     * {@code sprout.type.<kind>}. Eight files on one key path is the same situation the structure
+     * prefix resolved, and for the same reason: {@link ConfigurationService} binds one class at one
+     * prefix, so {@code type} has to be a member of one bean rather than a second binding.
+     *
+     * <p>It is a <b>supplier and not a bean</b> everywhere it is read, for the reason every other
+     * non-item catalogue here is: {@code reload()} rebinds the prefix into a fresh instance, so a
+     * captured bean would freeze the weights, the durations and the seven drop tables until the next
+     * restart. {@link dev.matswuuu.simulator.beeswarm.field.sprout.SproutService} reads
+     * {@code get()} per draw and per pop, which is also what makes a {@code /sim reload} that
+     * rebalances a table take effect on the next sprout rather than at the next restart.
+     *
+     * <p>Not in {@code ConfigResourcesTest}'s {@code STAT_REFERENCING_PREFIXES}: nothing here grants
+     * a stat, and listing a prefix that yields zero references is a build failure rather than
+     * coverage.
+     */
+    private ConfigSupplier<SproutConfig> sproutConfig;
+
+    /**
      * The flame, on {@code simulator.beeswarm.flame} — the prefix
      * {@code tools/migrate-configs} had already reserved for the monolith's {@code beeswarm/flame.yml},
      * whose key path is the bare {@code beeswarm.flame}, so {@code GAME_ROOTS}' catch-all derives the
@@ -543,6 +567,17 @@ public class BeeSwarmConfigModule extends ConfigModule {
         // GameObjectConfig and no registry - the structures are read by name off StructureService.
         this.structureConfig = service.registerConfig(StructureConfig.class,
                 "simulator.beeswarm.structure");
+
+        // The sprout catalogue, the fourteenth game prefix and the twelfth since the migration tool
+        // ran out of reserved strings. Eight monolith files on one bare `sprout` key path, so one
+        // prefix - the same shape the ten structures above took, and the same reason
+        // ConfigurationService binds one class at one prefix.
+        //
+        // It is `configModule.getSproutConfig()` at the use site rather than `.get()`: the service
+        // reads per draw and per pop so a /sim reload that rebalances a drop table lands on the next
+        // sprout. Nothing else in this method reads a supplier's value at registration time.
+        this.sproutConfig = service.registerConfig(SproutConfig.class,
+                "simulator.beeswarm.sprout");
 
         // The flame and the bubble, the twelfth and thirteenth Wave 3 prefixes and the last two the
         // migration tool had reserved and left `deferred | later`. Neither is a GameObjectConfig:

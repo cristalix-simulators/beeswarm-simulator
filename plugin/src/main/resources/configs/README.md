@@ -1295,11 +1295,28 @@ listeners become a `StructureRule` per kind held in a map.
 | `ANT_ACCESSOR` | `RULE_NOT_PORTED` | `challenge/ant/`: the enemy ants, the rounds, the lawnmower, the per-player score. Also an `ANT_PASS` item that does not exist here. |
 | `INSTANT_CONVERTER` | `RULE_NOT_PORTED` | A shared home for the instant conversion. It exists and is correct — `BssSpecialItemHandler.instantConvert`, for the micro-converter item — but it is private and `hive/` is frozen, and a second copy of a money-paying path is the one thing this slice refused to write. |
 | `BLENDER` | `RULE_NOT_PORTED` | Nothing server-side. Its whole press path was five client payloads on `bss:blender-*`. |
-| `SPROUT_SUMMONER` | `RULE_NOT_PORTED` | `SproutService`, which does not exist here at all. `FieldService.getRandomField(ANY, bees)` is now available and is the half that could be done. |
+| `SPROUT_SUMMONER` | **ported** | — |
 
 `RULE_NOT_PORTED` is a **value**, not a `null` return, so a caller can log it and a test can assert
 it. `StructureService.missingRule(type)` says which link each kind is waiting on and
 `StructureServiceTest` asserts those strings.
+
+### The sprout summoner arrived with the sprout catalogue
+
+The third rule was registered by the sprout slice, and the sentence above used to say it could not
+be. Task 37 refused `SPROUT_SUMMONER` with the words *"there is no `SproutService` on this platform at
+all - not a stub, not a definition bean"*, and five slices inherited it. **Both of that refusal's
+causes are gone:** `field/` was unfrozen and `RewardService` is the platform's own, built by
+`SimulatorModule.preInit()` with its own `GameObjectRewardHandler`. The rule now draws one of five
+**non-common** kinds — rare 0.5, epic 0.3, legendary 0.2, emerald 0.1, gummy 0.25, summing to 1.35
+and so 37%/22%/15%/7%/19% — over `FieldService.getRandomField(ANY, bees)`, and spawns it. Pressing
+this NPC is the way to get a good sprout on purpose, where the fifteen-minute random spawn draws the
+common one 62% of the time.
+
+What a sprout still has no geometry for is its **block construction**: the monolith copied it out of
+a Wada `uniqueBoundingBoxes` registry, which is the same absent geometry `configs/field.yml`'s
+header records for the sixteen fields' own midpoints. That costs a client the blocks to draw and
+costs the server nothing — see `Sprout`'s class comment and `configs/sprout.yml`'s header.
 
 ### `items:` came back, and what it now feeds
 
@@ -1412,6 +1429,84 @@ The nameplate is not carried, and it is a finding rather than a choice: the mono
 `I18NPattern.STRUCTURE_NPC_NAME_PATTERN` = `"beeswarm.npc.%s-npc.localized-name"`, and **no entry in
 either of its two structure localization files matches that key** — they hold
 `beeswarm.structure.<name>.npc-name`. The nameplate was already blank upstream.
+
+## `simulator.beeswarm.sprout` — 7 kinds, 297 rows, verbatim; and 10 of the 105 pairs that pay
+
+Eight monolith files, **one prefix**: `sprout.yml` declared the bare key `sprout` for the weights and
+the two durations, and each of the seven `<kind>-sprout.yml` files declared `sprout.type.<kind>`.
+That is the same one-key-many-files shape as the ten structures and the seventeen amulets, and it is
+why one `SproutConfig` holds both halves.
+
+**Everything is verbatim.** 7 kinds, 15 fields each, **297 drop rows**, 26 distinct item names; every
+`min`, `max` and `probability` is the monolith's own. Two re-keyings and nothing else: `type` →
+`types` (it is the platform's reward discriminator key and these values are not rewards), and
+`pt8m`/`pt15m` → `PT8M`/`PT15M` for Jackson. Each row's `type: "ITEM"` is dropped — all 297 said it,
+and a sprout drop is a game object by construction — and so is each kind's redundant `name:`.
+
+### The parent chain, and the merge order, which is the algorithm
+
+```
+commonsprout → raresprout → epicsprout → legendarysprout → emeraldsprout
+gummysprout                                                          (a root)
+moonsprout                                                           (a root)
+```
+
+A child's table is its parent's, enriched: the parent's rows append to each field the child
+redeclares, fields the child does not mention are inherited whole, and the child's own top-level
+`itemDrop` folds into each of its fields. **`SproutTables` sorts by depth ascending** — a parent must
+resolve before its child — and that order is what makes the chain accumulate in one pass. With the
+depths sorted the other way the deepest kind resolves first, finds its parent unresolved, and the
+whole config throws; that is what the first run of `SproutConfigTest` found.
+
+### `probability: 0` means ONE, and `min` may exceed `max`
+
+Both are the monolith's, and both are carried. `AbstractReward.getProbability()` was
+`probability == 0 ? 1 : probability` — `0` was a sentinel for "undeclared". And `min: 30, max: 20`
+appears twice in the moon sprout's (dead) top level, which the monolith's
+`min + (max - min) * random()` draws from `(20, 30]`. No shipped row uses `0`, so the sentinel is
+unreachable from this file; both are kept because `/sim reload` typing a `0` or a reversed pair is an
+obvious thing to do.
+
+### A kind with no descendants never sees its own top-level rows
+
+Three kinds declare top-level rows, and the monolith applied them at the moment a kind's **first
+child** merged — its `withDefaultDrop` helper had no other caller. So `commonsprout`'s
+`treat`/`royal-jelly`/`ticket` reach its own fields *and* all four descendants, while
+`gummysprout`'s and `moonsprout`'s reach **nothing at all**. That is why the one row with `min > max`
+has never once been seen to pay. Both halves of the mechanism are reproduced: the enrichment mutates
+the parent's own lists, and the parent's stored table *is* those lists.
+
+### Twelve of the twenty-six names are not `GameObject`s, and only 10 of 105 pairs pay
+
+Fourteen resolve — `treat`, `sunflower-seed`, `strawberry`, `pineapple`, `blueberry`, `moon-charm`,
+`star-treat` (treat.yml), `royal-jelly`, `star-jelly` (jelly.yml), `silver-egg`, `gold-egg`,
+`diamond-egg` (egg.yml), `gumdrops`, `night-bell` (specialItem.yml). Twelve do not: `ticket`,
+`stinger`, `oil`, `red-extract`, `blue-extract`, `enzyme`, `field-dice`, `super-smoothie`,
+`smooth-dice`, `loaded-dice`, `glue`, `star-essence`.
+
+Because a child's table is its parent's plus its own, almost every pair inherits at least one
+unresolvable name. **`theShippedTablesPayInFullOnTenOfTheAHundredAndFivePairs` counts them: only
+`gummysprout` and `moonsprout` — the two childless roots, and therefore the two whose top-level rows
+are dead — pay, and only on the five fields their own rows name.** A commonsprout pays nothing
+anywhere, because its top level contributes `ticket`.
+
+The sprout system is nonetheless working end to end, and a gummy or moon sprout pays real items into
+a real inventory — `BssSproutSystemTest.aSproutIsSpawnedGrowsOnCollectionAndIsRemoved` does exactly
+that through the platform's own `GameObjectRewardHandler`. What the other 95 pairs do is pop, remove
+and pay nothing. The tables are carried unchanged; closing the gap is an item-family question.
+
+### `ant` has no row in any table
+
+All seven tables name fifteen of the sixteen fields, and `ant` — the one `INFINITIVE` field — is the
+missing one, which is consistent: neither producer can reach it (`getRandomField` skips `INFINITIVE`
+unconditionally and the random spawn filters it too). The monolith would have thrown a
+`NullPointerException` on `/sprout spawn … ant`; `SproutTables.tableFor` answers an empty list.
+
+### `sprout-structure.yml` is not this file
+
+It declares `game.world.uniqueBoundingBoxes` and its boxes came from the Wada registry, so it stays
+on the deferred `bounding-boxes` rule. `configs/sprout.yml` grants a sprout no world text either —
+a Wada hologram only a client draws — and no construction, for the geometry reason above.
 
 ## `simulator.perk` — 9 entries for 7 perks, because the platform needs two names of its own
 
@@ -2161,11 +2256,12 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | deferred | 2 | 10 |
 | deferred | 3 | 1 |
 | deferred | 4 | 20 |
-| deferred | later | 24 |
+| deferred | later | 16 |
 | dropped | 1 | 6 |
 | migrated | 1 | 3 |
 | migrated | 2 | 44 |
 | migrated | 3 | 14 |
+| migrated | 54 | 8 |
 | partial | 1 | 2 |
 | partial | 2 | 1 |
 | partial | 3 | 9 |
@@ -2265,15 +2361,15 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/realm-menu.yml` | `beeswarm.realm.selection-menu` | `simulator.beeswarm.realm.selection-menu` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/shop/largeShop.yml` | `shop` | `simulator.shop` | migrated | 2 | 10 shops and 27 products at the monolith's honey prices; the monolith's two files both landed on shop.list, shop.list becomes simulator.shop.shops, the flat items list becomes categories named after the monolith's own '# tools'/'# bags' comment headers, and 55 of the 82 entries are omitted for a stated reason - priced in items, not a registered GameObject, or free (honeyPrice 0 fails @Positive) |
 | `beeswarm/shop/smallShop.yml` | `shop` | `simulator.shop` | migrated | 2 | 10 shops and 27 products at the monolith's honey prices; the monolith's two files both landed on shop.list, shop.list becomes simulator.shop.shops, the flat items list becomes categories named after the monolith's own '# tools'/'# bags' comment headers, and 55 of the 82 entries are omitted for a stated reason - priced in items, not a registered GameObject, or free (honeyPrice 0 fails @Positive) |
-| `beeswarm/sprout/common-sprout.yml` | `sprout.type.commonsprout` | `simulator.beeswarm.sprout.type.commonsprout` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/sprout/emerald-sprout.yml` | `sprout.type.emeraldsprout` | `simulator.beeswarm.sprout.type.emeraldsprout` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/sprout/epic-sprout.yml` | `sprout.type.epicsprout` | `simulator.beeswarm.sprout.type.epicsprout` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/sprout/gummy-sprout.yml` | `sprout.type.gummysprout` | `simulator.beeswarm.sprout.type.gummysprout` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/sprout/legendary-sprout.yml` | `sprout.type.legendarysprout` | `simulator.beeswarm.sprout.type.legendarysprout` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/sprout/moon-sprout.yml` | `sprout.type.moonsprout` | `simulator.beeswarm.sprout.type.moonsprout` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
-| `beeswarm/sprout/rare-sprout.yml` | `sprout.type.raresprout` | `simulator.beeswarm.sprout.type.raresprout` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
+| `beeswarm/sprout/common-sprout.yml` | `sprout.type.commonsprout` | `simulator.beeswarm.sprout` | migrated | 54 | all 8 files onto one prefix, because all 8 declared the bare key `sprout`; every min, max and probability verbatim across 7 kinds, 15 fields and 297 drop rows. `type` becomes `types` (it is the platform's reward discriminator and these values are not rewards), `pt8m`/`pt15m` become PT8M/PT15M for Jackson, every row's `type: ITEM` is dropped and so is each kind's redundant `name`. The parent chain, the per-field itemDrop merge and the one min > max row are all carried - SproutTables has the argument for each, including the quirk that a kind with no descendants never sees its own top-level rows. TWELVE of the 26 item names are not GameObjects in this build and only 10 of the 105 kind/field pairs pay anything as a result; the tables are carried unchanged and the rule is that one unknown name refuses a whole table. sprout-structure.yml stays on the deferred bounding-boxes rule - it is the Wada registry, not this one |
+| `beeswarm/sprout/emerald-sprout.yml` | `sprout.type.emeraldsprout` | `simulator.beeswarm.sprout` | migrated | 54 | all 8 files onto one prefix, because all 8 declared the bare key `sprout`; every min, max and probability verbatim across 7 kinds, 15 fields and 297 drop rows. `type` becomes `types` (it is the platform's reward discriminator and these values are not rewards), `pt8m`/`pt15m` become PT8M/PT15M for Jackson, every row's `type: ITEM` is dropped and so is each kind's redundant `name`. The parent chain, the per-field itemDrop merge and the one min > max row are all carried - SproutTables has the argument for each, including the quirk that a kind with no descendants never sees its own top-level rows. TWELVE of the 26 item names are not GameObjects in this build and only 10 of the 105 kind/field pairs pay anything as a result; the tables are carried unchanged and the rule is that one unknown name refuses a whole table. sprout-structure.yml stays on the deferred bounding-boxes rule - it is the Wada registry, not this one |
+| `beeswarm/sprout/epic-sprout.yml` | `sprout.type.epicsprout` | `simulator.beeswarm.sprout` | migrated | 54 | all 8 files onto one prefix, because all 8 declared the bare key `sprout`; every min, max and probability verbatim across 7 kinds, 15 fields and 297 drop rows. `type` becomes `types` (it is the platform's reward discriminator and these values are not rewards), `pt8m`/`pt15m` become PT8M/PT15M for Jackson, every row's `type: ITEM` is dropped and so is each kind's redundant `name`. The parent chain, the per-field itemDrop merge and the one min > max row are all carried - SproutTables has the argument for each, including the quirk that a kind with no descendants never sees its own top-level rows. TWELVE of the 26 item names are not GameObjects in this build and only 10 of the 105 kind/field pairs pay anything as a result; the tables are carried unchanged and the rule is that one unknown name refuses a whole table. sprout-structure.yml stays on the deferred bounding-boxes rule - it is the Wada registry, not this one |
+| `beeswarm/sprout/gummy-sprout.yml` | `sprout.type.gummysprout` | `simulator.beeswarm.sprout` | migrated | 54 | all 8 files onto one prefix, because all 8 declared the bare key `sprout`; every min, max and probability verbatim across 7 kinds, 15 fields and 297 drop rows. `type` becomes `types` (it is the platform's reward discriminator and these values are not rewards), `pt8m`/`pt15m` become PT8M/PT15M for Jackson, every row's `type: ITEM` is dropped and so is each kind's redundant `name`. The parent chain, the per-field itemDrop merge and the one min > max row are all carried - SproutTables has the argument for each, including the quirk that a kind with no descendants never sees its own top-level rows. TWELVE of the 26 item names are not GameObjects in this build and only 10 of the 105 kind/field pairs pay anything as a result; the tables are carried unchanged and the rule is that one unknown name refuses a whole table. sprout-structure.yml stays on the deferred bounding-boxes rule - it is the Wada registry, not this one |
+| `beeswarm/sprout/legendary-sprout.yml` | `sprout.type.legendarysprout` | `simulator.beeswarm.sprout` | migrated | 54 | all 8 files onto one prefix, because all 8 declared the bare key `sprout`; every min, max and probability verbatim across 7 kinds, 15 fields and 297 drop rows. `type` becomes `types` (it is the platform's reward discriminator and these values are not rewards), `pt8m`/`pt15m` become PT8M/PT15M for Jackson, every row's `type: ITEM` is dropped and so is each kind's redundant `name`. The parent chain, the per-field itemDrop merge and the one min > max row are all carried - SproutTables has the argument for each, including the quirk that a kind with no descendants never sees its own top-level rows. TWELVE of the 26 item names are not GameObjects in this build and only 10 of the 105 kind/field pairs pay anything as a result; the tables are carried unchanged and the rule is that one unknown name refuses a whole table. sprout-structure.yml stays on the deferred bounding-boxes rule - it is the Wada registry, not this one |
+| `beeswarm/sprout/moon-sprout.yml` | `sprout.type.moonsprout` | `simulator.beeswarm.sprout` | migrated | 54 | all 8 files onto one prefix, because all 8 declared the bare key `sprout`; every min, max and probability verbatim across 7 kinds, 15 fields and 297 drop rows. `type` becomes `types` (it is the platform's reward discriminator and these values are not rewards), `pt8m`/`pt15m` become PT8M/PT15M for Jackson, every row's `type: ITEM` is dropped and so is each kind's redundant `name`. The parent chain, the per-field itemDrop merge and the one min > max row are all carried - SproutTables has the argument for each, including the quirk that a kind with no descendants never sees its own top-level rows. TWELVE of the 26 item names are not GameObjects in this build and only 10 of the 105 kind/field pairs pay anything as a result; the tables are carried unchanged and the rule is that one unknown name refuses a whole table. sprout-structure.yml stays on the deferred bounding-boxes rule - it is the Wada registry, not this one |
+| `beeswarm/sprout/rare-sprout.yml` | `sprout.type.raresprout` | `simulator.beeswarm.sprout` | migrated | 54 | all 8 files onto one prefix, because all 8 declared the bare key `sprout`; every min, max and probability verbatim across 7 kinds, 15 fields and 297 drop rows. `type` becomes `types` (it is the platform's reward discriminator and these values are not rewards), `pt8m`/`pt15m` become PT8M/PT15M for Jackson, every row's `type: ITEM` is dropped and so is each kind's redundant `name`. The parent chain, the per-field itemDrop merge and the one min > max row are all carried - SproutTables has the argument for each, including the quirk that a kind with no descendants never sees its own top-level rows. TWELVE of the 26 item names are not GameObjects in this build and only 10 of the 105 kind/field pairs pay anything as a result; the tables are carried unchanged and the rule is that one unknown name refuses a whole table. sprout-structure.yml stays on the deferred bounding-boxes rule - it is the Wada registry, not this one |
 | `beeswarm/sprout/sprout-structure.yml` | `game.world` | `simulator.beeswarm.world.boxes` | deferred | 4 | 17 bounding-box ids, and the boxes themselves came from the Wada registry -- this is the evidence that field geometry was never in config |
-| `beeswarm/sprout/sprout.yml` | `sprout` | `simulator.beeswarm.sprout` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
+| `beeswarm/sprout/sprout.yml` | `sprout` | `simulator.beeswarm.sprout` | migrated | 54 | all 8 files onto one prefix, because all 8 declared the bare key `sprout`; every min, max and probability verbatim across 7 kinds, 15 fields and 297 drop rows. `type` becomes `types` (it is the platform's reward discriminator and these values are not rewards), `pt8m`/`pt15m` become PT8M/PT15M for Jackson, every row's `type: ITEM` is dropped and so is each kind's redundant `name`. The parent chain, the per-field itemDrop merge and the one min > max row are all carried - SproutTables has the argument for each, including the quirk that a kind with no descendants never sees its own top-level rows. TWELVE of the 26 item names are not GameObjects in this build and only 10 of the 105 kind/field pairs pay anything as a result; the tables are carried unchanged and the rule is that one unknown name refuses a whole table. sprout-structure.yml stays on the deferred bounding-boxes rule - it is the Wada registry, not this one |
 | `beeswarm/stats.yml` | `beeswarm.stat` | `simulator.stat` | migrated | 1 | the monolith's 48 StatNames, folded into the platform's stat catalogue |
 | `beeswarm/structure/antAccessor.yml` | `structure` | `simulator.beeswarm.structure` | migrated | 3 | all ten structures across 6 files that ALL declared the bare key `structure` - a monolith key collision, since only the last file merged survived StructureConfiguration's own walk; class: becomes an enum type:, name: and answer: are dropped (the first was already dead and the second has no reader without a dialog), location: becomes point: because it was always a map point name, and the dispenser's items and the blender's recipes are dropped with their unported subsystems. The dispenser is the one kind with no default cooldown, because the monolith read its only one from its own entry. One of the six kinds has a ported press rule and five answer RULE_NOT_PORTED with the missing link named. The one retyped buff - the booster's POLLEN, a FlatStat built in Java and NOT adjusted by booster.yml's minus 1.0 - is not in this file at all, so no STAT_TYPE_OVERRIDES row was added and required_stat_names is still 50. structure.yml is the deferred bounding-boxes rule, not this one |
 | `beeswarm/structure/blender.yml` | `structure` | `simulator.beeswarm.structure` | migrated | 3 | all ten structures across 6 files that ALL declared the bare key `structure` - a monolith key collision, since only the last file merged survived StructureConfiguration's own walk; class: becomes an enum type:, name: and answer: are dropped (the first was already dead and the second has no reader without a dialog), location: becomes point: because it was always a map point name, and the dispenser's items and the blender's recipes are dropped with their unported subsystems. The dispenser is the one kind with no default cooldown, because the monolith read its only one from its own entry. One of the six kinds has a ported press rule and five answer RULE_NOT_PORTED with the missing link named. The one retyped buff - the booster's POLLEN, a FlatStat built in Java and NOT adjusted by booster.yml's minus 1.0 - is not in this file at all, so no STAT_TYPE_OVERRIDES row was added and required_stat_names is still 50. structure.yml is the deferred bounding-boxes rule, not this one |

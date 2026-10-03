@@ -51,7 +51,7 @@
 # from its own config (`cooldown: "pt2h"`), so StructureType.DISPENSER has NO default and leaving it
 # out is a named startup failure.
 #
-# WHAT THESE NPCs DO WHEN PRESSED. Two of six kinds have a server-side rule here, and the other four
+# WHAT THESE NPCs DO WHEN PRESSED. Three of six kinds have a server-side rule here, and the other three
 # answer StructureService.Outcome.RULE_NOT_PORTED - a value, logged and asserted, rather than a null
 # return that would read as success. StructureService.missingRule(type) names each kind's missing
 # link; configs/README.md and the slice report carry the long form.
@@ -73,8 +73,13 @@
 #                  bss:blender-open-choice-screen and bss:blender-open-crafting-menu, reached from
 #                  bss:blender-craft / -stop / -speed. BssChannel is frozen and this project builds no
 #                  UI.
-#   sprout-        blocked on SproutService, which does not exist on this platform at all. The
-#     summoner       getRandomField(ANY, bees) half is now available and is what that slice needs.
+#   sprout-        PORTED. A weighted draw over five non-common kinds (rare 0.5, epic 0.3, legendary
+#     summoner       0.2, emerald 0.1, gummy 0.25 - summing to 1.35, not 1), then
+#                  FieldService.getRandomField(ANY, bees) and SproutService.spawnSprout. The sprout
+#                  grows on pollen collection, is swept once a second, pays its top 40% of
+#                  contributors a roll of the field's drop table through the platform's
+#                  RewardService, and the summoner gets a 0.1 bonus on top of their share. Read
+#                  SproutSummonerStructureService for the table and SproutService for the sweep.
 #
 # The NPCs themselves are real and are placed at boot by StructureNpcPlacer, one Wada FlexibleNPC
 # per entry, on the block its point names. The eleven skins come from the monolith's own CDN (see

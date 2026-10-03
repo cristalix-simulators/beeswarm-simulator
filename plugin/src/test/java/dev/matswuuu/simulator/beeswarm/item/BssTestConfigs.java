@@ -12,6 +12,7 @@ import dev.matswuuu.simulator.beeswarm.config.ConfigResourcesTest;
 import dev.matswuuu.simulator.beeswarm.donate.DonateCatalogue;
 import dev.matswuuu.simulator.beeswarm.entity.mob.enemy.EnemyMobConfiguration;
 import dev.matswuuu.simulator.beeswarm.field.FieldConfig;
+import dev.matswuuu.simulator.beeswarm.field.sprout.config.SproutConfig;
 import dev.matswuuu.simulator.beeswarm.flame.FlameConfiguration;
 import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
@@ -661,6 +662,19 @@ public final class BssTestConfigs {
      */
     public static ConfigSupplier<FieldConfig> fieldConfig() {
         return supplier(FieldConfig.class, "simulator.beeswarm.field");
+    }
+
+    /**
+     * The shipped sprout catalogue: seven kinds, their inherited drop tables, the weights and the
+     * two durations.
+     *
+     * <p>Added for the sprout slice and bound through the same recipe as every other prefix here, so
+     * a table a test asserts against is the table the server binds. {@code SproutService} takes a
+     * <b>supplier</b> rather than a bean, so a test can also rebind it — that is what makes the
+     * {@code /sim reload} contract assertable.
+     */
+    public static ConfigSupplier<SproutConfig> sproutConfig() {
+        return supplier(SproutConfig.class, "simulator.beeswarm.sprout");
     }
 
     private static <T> ConfigSupplier<T> supplier(Class<T> configClass, String prefix) {
