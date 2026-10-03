@@ -1,9 +1,9 @@
 package dev.matswuuu.simulator.beeswarm.phenomenon;
 
 import dev.matswuuu.config.ConfigSupplier;
-import dev.matswuuu.simulator.beeswarm.field.ProbabilityMap;
 import dev.matswuuu.simulator.beeswarm.phenomenon.configuration.PhenomenonConfiguration;
 import dev.matswuuu.simulator.beeswarm.util.SafeScheduler;
+import dev.matswuuu.simulator.util.WeightedRandomPicker;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.Collection;
@@ -66,7 +66,7 @@ import java.util.function.LongSupplier;
  * <b>it is better to not draw a phenomenon that cannot happen than to draw one, announce it and have
  * it do nothing.</b> The alternative — an empty-but-registered handler — would put "snow" in the
  * chat and rain on the map. The weights are relative
- * ({@link PhenomenonConfiguration#getProbabilityMap()} sums to 1.55), so dropping the two undrawable
+ * ({@link PhenomenonConfiguration#getProbability()} sums to 1.55), so dropping the two undrawable
  * weights renormalises the survivors rather than making one of them more likely in absolute terms:
  * rain and draught are 50/50 either way, because they were the two equal halves to begin with.
  *
@@ -187,8 +187,8 @@ public class PhenomenonService {
     private final Map<String, PhenomenonData> activePhenomenons = new LinkedHashMap<>();
 
     /**
-     * The config as a <b>supplier</b>, for {@link PhenomenonConfiguration#getProbabilityMap()}'s
-     * reason: {@code reload()} rebinds a prefix into a fresh instance, so a captured bean would freeze
+     * The config as a <b>supplier</b>, for {@link #drawable()}'s reason:
+     * {@code reload()} rebinds a prefix into a fresh instance, so a captured bean would freeze
      * the weights and the period at boot and a {@code /sim reload} changing either would not take
      * effect until the next restart.
      */
@@ -311,14 +311,15 @@ public class PhenomenonService {
 
         if (!running && current >= this.next) {
             this.next = current + config().getPeriod().toMillis();
-            ProbabilityMap<String> picker = drawable();
-            if (picker.size() == 0) {
+            Map<String, Double> weights = drawable();
+            if (weights.isEmpty()) {
                 // Nothing can be drawn. The constructor already warned naming the ids; warning again
                 // here would put the same line in the log five times a minute for the life of the
-                // server.
+                // server. Checked here and not left to the picker, because WeightedRandomPicker
+                // throws IllegalArgumentException on an empty map rather than returning nothing.
                 return expired;
             }
-            start(picker.get());
+            start(new WeightedRandomPicker<>(weights).pick());
         }
         return expired;
     }
@@ -480,22 +481,37 @@ public class PhenomenonService {
     }
 
     /**
-     * The picker {@link #update()} draws from: the configured weights minus the undrawable ids.
+     * The weights {@link #update()} draws from: the configured weights minus the undrawable ids,
+     * and minus every entry whose weight is not positive.
      *
-     * <p>Public so a test can assert the <em>numbers</em> rather than a sampled outcome —
-     * {@link ProbabilityMap#get()} draws from a shared {@link java.util.Random}, so the only honest
-     * assertion about which phenomenon a sweep picks is the cumulative axis it draws over.
+     * <p>Public, and public as <b>weights</b> rather than as a picker, so a test can assert the
+     * <em>numbers</em> rather than a sampled outcome — the draw runs on
+     * {@link dev.matswuuu.simulator.util.WeightedRandomPicker}'s {@code ThreadLocalRandom}, so a
+     * sampled outcome would be a statement about this JVM's dice.
+     *
+     * <p>The non-positive filter is this method's job, not the picker's, and it is what makes
+     * {@link #update()}'s {@code isEmpty()} check mean "nothing can be drawn".
+     * {@code WeightedRandomPicker} throws {@link IllegalArgumentException} on an empty map and on a
+     * map whose weights sum to zero, so the empty case has to be caught before it is handed one; and
+     * it <b>rejects a negative weight</b> in its constructor, where {@code ProbabilityMap} dropped it.
+     * {@code @PositiveOrZero} forbids a negative in a valid config, but a filter that both of them
+     * agree on is the honest place for it.
+     *
+     * <p>A {@link LinkedHashMap}, so the entries stay in the config's own order — {@code rain} before
+     * {@code draught}, which is the order {@code phenomenon.yml} declares and not alphabetical. The
+     * picker's order does not change any share (every entry is drawn with probability
+     * {@code weight / total} however the entries are permuted); it is here so the numbers are
+     * readable.
      */
-    public ProbabilityMap<String> drawable() {
-        Set<String> undrawable = undrawablePhenomenonIds();
-        if (undrawable.isEmpty()) {
-            return config().getProbabilityMap();
+    public Map<String, Double> drawable() {
+        Map<String, Double> weights = new LinkedHashMap<>();
+        for (Map.Entry<String, Double> entry : config().getProbability().entrySet()) {
+            double weight = entry.getValue();
+            if (weight > 0 && this.handlers.containsKey(entry.getKey())) {
+                weights.put(entry.getKey(), weight);
+            }
         }
-        Map<String, Double> weights = new LinkedHashMap<>(config().getProbability());
-        for (String id : undrawable) {
-            weights.remove(id);
-        }
-        return new ProbabilityMap<>(weights);
+        return weights;
     }
 
     /** The handler for {@code phenomenonId}, or the monolith's failure. */

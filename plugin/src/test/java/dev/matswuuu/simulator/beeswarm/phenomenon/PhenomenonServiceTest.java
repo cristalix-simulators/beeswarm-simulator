@@ -26,6 +26,7 @@ import dev.matswuuu.simulator.beeswarm.user.PollenFixtures;
 import dev.matswuuu.simulator.beeswarm.user.PollenManager;
 import dev.matswuuu.simulator.beeswarm.util.PlayerPosition;
 import dev.matswuuu.simulator.beeswarm.util.V3;
+import dev.matswuuu.simulator.util.WeightedRandomPicker;
 import org.bukkit.Bukkit;
 import org.bukkit.Server;
 import org.junit.jupiter.api.BeforeAll;
@@ -48,6 +49,7 @@ import java.util.logging.Logger;
 import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -332,8 +334,8 @@ class PhenomenonServiceTest {
          */
         @Test
         void theVeryFirstSweepDrawsAndStartsBecauseNextBeginsAtZero() {
-            // A single drawable id, because ProbabilityMap.get() draws from a shared Random and a
-            // two-way draw would make this assertion about the dice rather than about `next`.
+            // A single drawable id, because the draw is WeightedRandomPicker's and a two-way draw
+            // would make this assertion about the dice rather than about `next`.
             PhenomenonService draughtOnly = service(configOf(Map.of(DraughtPhenomenon.ID, 1.0D)),
                     List.of(new DraughtPhenomenonHandler(BssTestConfigs.draughtPhenomenonConfig().get(),
                             flameService, clock::get)));
@@ -635,23 +637,29 @@ class PhenomenonServiceTest {
         }
 
         /**
-         * The drawable weights are the shipped two, on the cumulative axis, and they sum to the two
-         * halves rather than to the configured {@code 1.55}.
+         * The drawable weights are the shipped two, and they sum to the two halves rather than to the
+         * configured {@code 1.55}.
          *
          * <p>This is the assertion about the numbers, and it is the only honest one about a picker:
-         * {@link dev.matswuuu.simulator.beeswarm.field.ProbabilityMap#get()} draws from a shared
-         * {@link java.util.Random}, so a sampled outcome would be a statement about this JVM's dice.
+         * {@link dev.matswuuu.simulator.util.WeightedRandomPicker} draws from
+         * {@link java.util.concurrent.ThreadLocalRandom}, so a sampled outcome would be a statement
+         * about this JVM's dice. It used to assert the cumulative axis the weights were laid out on,
+         * because that was the only thing a picker exposed; {@code drawable()} now returns the weights
+         * themselves, which is a strictly smaller thing to have to take on trust — the total, the
+         * count and the order are all the same three facts, read directly off the map that is handed
+         * to the picker, with no prefix-sum to reconstruct.
          */
         @Test
-        void theDrawableWeightsAreTheShippedHalvesOnTheCumulativeAxis() {
-            var picker = service.drawable();
+        void theDrawableWeightsAreTheShippedHalves() {
+            Map<String, Double> drawable = service.drawable();
             assertAll(
-                    () -> assertEquals(2, picker.size()),
-                    () -> assertEquals(1.0D, picker.getSum(), EPSILON,
-                            "0.5 + 0.5: the two undrawable weights were dropped, so the map "
-                                    + "renormalises to the halves it always was"),
-                    () -> assertEquals(Map.of(0.0D, RainPhenomenon.ID, 0.5D, DraughtPhenomenon.ID),
-                            picker.getObjects(), "rain first, because that is the config's order"));
+                    () -> assertEquals(2, drawable.size()),
+                    () -> assertEquals(1.0D, drawable.values().stream().mapToDouble(Double::doubleValue)
+                                    .sum(), EPSILON,
+                            "0.5 + 0.5: the two undrawable weights were dropped, so the weights "
+                                    + "renormalise to the halves they always were"),
+                    () -> assertEquals(linkedWeights(), drawable,
+                            "rain first, because that is the config's order"));
         }
 
         /**
@@ -661,15 +669,120 @@ class PhenomenonServiceTest {
          */
         @Test
         void noDrawCanEverProduceAnUndrawablePhenomenon() {
-            var picker = service.drawable();
+            // The picker is built here, where the draw is, because drawable() returns the weights.
+            // Building it inside drawable() was not possible: WeightedRandomPicker throws on an empty
+            // map, and "nothing is drawable" is a state this service handles rather than a failure.
+            WeightedRandomPicker<String> picker = new WeightedRandomPicker<>(service.drawable());
             List<String> drawn = IntStream.range(0, 1_000)
-                    .mapToObj(i -> picker.get())
+                    .mapToObj(i -> picker.pick())
                     .distinct()
                     .sorted()
                     .toList();
             assertEquals(List.of(DraughtPhenomenon.ID, RainPhenomenon.ID), drawn,
                     "and both of the drawable ones are actually reachable, so the filter did not "
-                            + "empty the map by accident");
+                            + "empty the weights by accident");
+        }
+
+        /**
+         * The two drawable weights, in the config's order. A {@link LinkedHashMap} and not
+         * {@link Map#of}, whose iteration order is unspecified and salted per JVM run — so the order
+         * assertion above would not be reproducible.
+         */
+        private static Map<String, Double> linkedWeights() {
+            Map<String, Double> weights = new LinkedHashMap<>();
+            weights.put(RainPhenomenon.ID, 0.5D);
+            weights.put(DraughtPhenomenon.ID, 0.5D);
+            return weights;
+        }
+
+        /**
+         * The sweep's draw is <b>weighted</b>, not uniform.
+         *
+         * <p>The shipped config's two drawable weights are equal ({@code rain: 0.5},
+         * {@code draught: 0.5}), and every other sweep test in this class uses a single phenomenon —
+         * so a sweep that ignored the weights and picked an eligible phenomenon evenly would pass
+         * all of them. This is the only assertion at this level that can tell the two apart.
+         *
+         * <p>Rain 1 against draught 99 puts rain's share at 1%. The bound is 5%, and over 600 sweeps
+         * the true count sits ~40x below it (a standard error of 0.0015 on the share), while a uniform
+         * draw would land near 50% — an order of magnitude wide. So it cannot flake, and it cannot
+         * be passed by a picker that ignores the weights.
+         *
+         * <p>The clock is advanced past {@code next} between sweeps, because the service will not draw
+         * while one is running and will not draw again until the period has passed.
+         */
+        @Test
+        void theSweepDrawIsWeightedAndNotUniform() {
+            PhenomenonService weighted = service(configOf(Map.of(
+                            RainPhenomenon.ID, 1.0D, DraughtPhenomenon.ID, 99.0D)),
+                    handlersOfTheShippedConfig());
+
+            int sweeps = 600;
+            int rain = 0;
+            for (int i = 0; i < sweeps; i++) {
+                // Past next, and past any running phenomenon's deadline, so each sweep really draws.
+                clock.set(clock.get() + Duration.ofMinutes(16L).toMillis());
+                weighted.update();
+                if (weighted.activePhenomenons().containsKey(RainPhenomenon.ID)) {
+                    rain++;
+                }
+            }
+
+            assertTrue(rain < sweeps * 0.05,
+                    "rain carries weight 1 of 100 and is drawn about 1% of the time, not half of it: "
+                            + rain + " of " + sweeps);
+            assertTrue(rain > 0, "and it is still reachable, so this is not just a constant");
+        }
+
+        /**
+         * A weight of zero means "never", and an all-zero config therefore has nothing to draw — and
+         * it must <b>decline</b>, not throw.
+         *
+         * <p>{@code @PositiveOrZero} allows it, so {@code phenomenon.yml} with every weight at
+         * {@code 0} is a valid config on a server that has decided to have no weather. The two
+         * pickers fail differently on it: {@code ProbabilityMap} dropped the non-positive entries,
+         * so {@code drawable().size() == 0} and the sweep returned early; {@code WeightedRandomPicker}
+         * throws {@code IllegalArgumentException("Total probability must be positive")} from its
+         * <b>constructor</b>, so an unfiltered hand-off would throw out of the five-second sweep
+         * instead of quietly drawing nothing. This is the assertion that says the {@code > 0} filter
+         * in {@link PhenomenonService#drawable()} is load-bearing.
+         */
+        @Test
+        void everyWeightAtZeroIsNothingToDrawAndNotAFailure() {
+            PhenomenonService silent = service(configOf(Map.of(
+                            DraughtPhenomenon.ID, 0.0D, RainPhenomenon.ID, 0.0D,
+                            "goo-slime", 0.0D, "snow", 0.0D)),
+                    handlersOfTheShippedConfig());
+
+            assertEquals(Map.of(), silent.drawable(),
+                    "the zero weights are filtered out, so there is nothing left to draw");
+
+            // The sweep must return normally rather than throwing. Clock is far past next==0, so the
+            // very first sweep is the one that would draw.
+            assertDoesNotThrow(silent::update);
+            assertEquals(0, silent.activePhenomenons().size(),
+                    "and a server with every phenomenon switched off starts nothing");
+        }
+
+        /**
+         * A zero weight does not disturb the entries around it: the survivors renormalise over the
+         * weights that are left, exactly as {@code ProbabilityMap}'s prefix-sum did.
+         */
+        @Test
+        void aZeroWeightIsDroppedAndTheOthersRenormalise() {
+            PhenomenonService mixed = service(configOf(new java.util.LinkedHashMap<>(Map.of(
+                            RainPhenomenon.ID, 0.0D, DraughtPhenomenon.ID, 0.5D))),
+                    handlersOfTheShippedConfig());
+
+            Map<String, Double> drawable = mixed.drawable();
+            assertEquals(1, drawable.size(), "rain is switched off, so only draught is left");
+            assertEquals(0.5D, drawable.get(DraughtPhenomenon.ID), EPSILON);
+
+            // One survivor is one survivor: a hundred draws cannot find anything else.
+            WeightedRandomPicker<String> picker = new WeightedRandomPicker<>(drawable);
+            for (int i = 0; i < 100; i++) {
+                assertEquals(DraughtPhenomenon.ID, picker.pick());
+            }
         }
 
         /**

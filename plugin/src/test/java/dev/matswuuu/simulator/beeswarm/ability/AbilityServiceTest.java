@@ -226,12 +226,48 @@ class AbilityServiceTest {
         }
     }
 
+    /**
+     * The draw is <b>weighted</b>, not uniform.
+     *
+     * <p>Every other selection test here has one positive weight, or one positive weight beside
+     * zeroes — and a picker that ignored the weights and dealt among the eligible abilities evenly
+     * would pass all of them. So this is the only assertion in the class that can tell a weighted
+     * draw from a uniform one, and without it "the weights are honoured" is a claim nothing checks
+     * at this level.
+     *
+     * <p>Weights 1 against 99 put the expected share of the rare ability at 1%. A uniform draw would
+     * give it 50%, and the bound is 5%: over 4000 draws the true share sits ~40x below the bound
+     * (0.01 against a standard error of 0.0015), so this cannot flake, while a uniform draw misses it
+     * by an order of magnitude. Both abilities are {@code POLLEN}, so both are eligible and the
+     * filters are not what is being measured.
+     */
+    @Test
+    void theDrawIsWeightedAndNotUniform() {
+        AbilityService service = withTwoKinds();
+        List<AbilitySlot> slots = List.of(
+                new AbilitySlot("beam-storm", 99.0, false),
+                new AbilitySlot("haste", 1.0, false));
+
+        int draws = 4_000;
+        int haste = 0;
+        for (int i = 0; i < draws; i++) {
+            if ("haste".equals(service.select(slots, AbilityType.POLLEN, false).getName())) {
+                haste++;
+            }
+        }
+
+        assertTrue(haste < draws * 0.05,
+                "a weight-1 ability among a total of 100 is drawn about 1% of the time, not half of "
+                        + "it: " + haste + " of " + draws);
+        assertTrue(haste > 0, "and it is still reachable, so this is not just a constant");
+    }
+
     @Test
     void theSingleCandidateIsAlwaysTheOneChosen() {
-        // ProbabilityMap.get() draws against the cumulative weights and takes the last key at or
-        // below it. With one entry there is nothing to get wrong, and this is the assertion that
-        // the pair (ability, weight) actually survived the unchecked cast in ProbabilityMap's
-        // collection constructor - a wrong element type there would fail here rather than in game.
+        // The picker draws against the weights and takes the entry whose running total the draw fell
+        // under. With one entry there is nothing to get wrong, and this is the assertion that the
+        // pair (ability, weight) actually made it into the map that is handed to the picker - a wrong
+        // element type there would fail here rather than in game.
         AbilityService service = withTwoKinds();
         AbstractAbility chosen = service.select(
                 List.of(new AbilitySlot("beam-storm", 0.01, false)), AbilityType.POLLEN, false);
