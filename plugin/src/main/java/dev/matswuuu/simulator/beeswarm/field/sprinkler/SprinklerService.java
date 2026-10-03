@@ -268,7 +268,15 @@ public class SprinklerService {
         }
         // The monolith's own expression, measuring from the PLAYER rather than from the flower the
         // sprinkler would stand on. See the class javadoc; this is deliberate and it is wrong.
-        String world = flowerAt.getWorld() == null ? null : flowerAt.getWorld().getName();
+        //
+        // The world asked about is `flower.getWorld()` — a `SimulatorWorld` id, the identity a
+        // FieldPosition carries — and NOT `flowerAt.getWorld().getName()`, which is what this read
+        // and which asked the Bukkit side for a name to compare against an id. It is the same value
+        // either way, provably: the flower was found by looking up the very position this line's
+        // world names, so the key it came from carries that world. Asking the flower instead of the
+        // location also drops a Bukkit read from the placement path and removes the null case —
+        // a `flowerAt` with no world cannot have produced a flower, so NO_FLOWER returned above.
+        String world = flower.getWorld();
         for (SprinklerConstruction existing : sprinkler.getConstructions()) {
             if (existing.isTooCloseTo(world, playerLocation.getX(), playerLocation.getY(),
                     playerLocation.getZ())) {

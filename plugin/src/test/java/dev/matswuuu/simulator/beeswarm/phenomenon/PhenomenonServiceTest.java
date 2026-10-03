@@ -1,6 +1,7 @@
 package dev.matswuuu.simulator.beeswarm.phenomenon;
 
 import dev.matswuuu.config.ConfigSupplier;
+import dev.matswuuu.simulator.beeswarm.field.TestWorldIds;
 import dev.matswuuu.simulator.beeswarm.bubble.BubbleService;
 import dev.matswuuu.simulator.beeswarm.effect.BssEffectService;
 import dev.matswuuu.simulator.beeswarm.field.Field;
@@ -153,7 +154,7 @@ class PhenomenonServiceTest {
 
     @BeforeEach
     void wire() {
-        fieldService = new FieldService(List.of(
+        fieldService = new FieldService(TestWorldIds.NAMED, List.of(
                 new Field("sunflower", 1, 0, FieldColor.RED, Map.of(PollenColor.RED, 100.0),
                         new FieldArea(WORLD, MID, FIELD_RADIUS, 0))));
         fieldService.getFlowerBlocks().forEach(flower -> flower.setValue(FlowerBlock.MAX_VALUE));

@@ -20,6 +20,11 @@ import java.util.List;
  * <p>It is Bukkit-free so {@link #positions()} is plain arithmetic and can be tested. The monolith
  * built its blocks with {@code Block.getRelative}, which needs a live server and a loaded chunk.
  *
+ * <p><b>{@code world} is a {@link dev.matswuuu.simulator.world.SimulatorWorld} id</b>, which is what
+ * {@code configs/field.yml} declares ({@code world: 'apiary'}) and therefore what every
+ * {@link FieldPosition} this record produces is keyed by. It is not a Bukkit world name; see
+ * {@link FieldPosition} for the one convention and {@link WorldIds} for the translation.
+ *
  * <h2>The distance test is three-dimensional, and that is the monolith's</h2>
  *
  * <p>{@code CylinderBB.getBlocks} kept a block when

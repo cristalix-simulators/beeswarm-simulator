@@ -89,6 +89,39 @@ class BssFieldWiringTest {
                         + "rather than a task that dies on its first tick");
     }
 
+    /**
+     * The composition root translates a Bukkit world into the id a {@link FieldPosition} carries,
+     * and it does so for <b>both</b> consumers.
+     *
+     * <p>This is asserted from source because there is no other way to reach it: the two methods
+     * that do the translating are private on the composition root and need a live Bukkit
+     * {@code Player}, and the seam tests hand their services a {@code PlayerPosition} directly. That
+     * gap is not hypothetical — mutating {@code findBukkitPosition} back to
+     * {@code location.getWorld().getName()} leaves all 1446 tests green, because the whole
+     * translation is invisible to a unit test. So it is pinned here, which is the shape every other
+     * wiring claim in this file takes and the reason those claims exist at all.
+     *
+     * <p>Both needles matter and they fail differently. Dropping the {@code FieldService} one turns
+     * every configured field into an unreachable disc; dropping the {@code PlayerPosition} one turns
+     * the flame and bubble world guards into refusals that can never match. Both are silent.
+     */
+    @Test
+    void theCompositionRootTranslatesBukkitWorldsIntoTheIdPositionsCarry() {
+        String module = moduleSource();
+
+        assertTrue(module.contains("worldService.getWorld(world).map(SimulatorWorld::getId)"),
+                "FieldService is handed the Bukkit-world-to-id resolution, so a field declared as "
+                        + "`world: 'apiary'` is found by a lookup whose Bukkit world is named "
+                        + "something else entirely. Reading getName() here instead is what made "
+                        + "getFlowerBlock(Location) answer null for every block of every field.\n"
+                        + module);
+        assertTrue(module.contains("worldService.getWorld(location.getWorld()).map(SimulatorWorld::getId)"),
+                "and findBukkitPosition translates the same way, so a PlayerPosition's world is "
+                        + "comparable with the FieldPosition the flame and bubble guards compare it "
+                        + "against. Both are Strings and neither throws, so a mismatch here is a "
+                        + "guard that silently refuses forever rather than an error.\n" + module);
+    }
+
     // ------------------------------------------------------------------ the port's surface
 
     /**

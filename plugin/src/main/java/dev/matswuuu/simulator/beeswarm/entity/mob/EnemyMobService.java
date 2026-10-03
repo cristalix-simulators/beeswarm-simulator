@@ -89,7 +89,7 @@ import java.util.Set;
  *
  * <p>The monolith's other method pushed {@code MOB_INFO_UPDATE} — the frozen
  * {@link dev.matswuuu.simulator.beeswarm.BssChannel#MOB_INFO_UPDATE}, which this repository already
- * declares — with the mob id, the world name, the respawn deadline and the spawn point's vector. It
+ * declares — with the mob id, the world id, the respawn deadline and the spawn point's vector. It
  * needs a <em>spawned</em> mob and a Bukkit player, and its only caller in the monolith was the
  * mob-defeat listener, which fires on a kill this platform cannot produce. So it is not ported:
  * a transport with no sender is the shape {@code ServerBeeGatherHandler}'s javadoc already declines

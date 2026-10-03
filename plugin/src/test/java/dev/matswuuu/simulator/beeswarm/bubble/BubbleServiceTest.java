@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.bubble;
 
+import dev.matswuuu.simulator.beeswarm.field.TestWorldIds;
 import dev.matswuuu.simulator.beeswarm.bee.ServerBee;
 import dev.matswuuu.simulator.beeswarm.field.Field;
 import dev.matswuuu.simulator.beeswarm.field.FieldArea;
@@ -99,7 +100,7 @@ class BubbleServiceTest {
 
     @BeforeEach
     void wire() {
-        fieldService = new FieldService(List.of(
+        fieldService = new FieldService(TestWorldIds.NAMED, List.of(
                 new Field("sunflower", 1, 0, FieldColor.RED, Map.of(PollenColor.RED, 100.0),
                         new FieldArea(WORLD, MID, FIELD_RADIUS, 0))));
         // A bubble's own version of the flame fixture's fill: the shared field is capped at stage 0

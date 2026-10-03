@@ -286,9 +286,10 @@ public class BubbleService {
             // DROPs and the one KEEP into a boolean is exactly the mistake that turns a DROP into a
             // WAIT, and BubbleServiceTest holds the difference down from both sides.
             //
-            // The world comparison is by NAME. See
-            // dev.matswuuu.simulator.beeswarm.util.PlayerPosition for why that is the only
-            // comparison available and what it costs.
+            // The world comparison is by SimulatorWorld id, the same identity the
+            // FieldPosition on the other side carries. It used to be a Bukkit world name against
+            // an id, which meant this guard could only ever refuse; see
+            // dev.matswuuu.simulator.beeswarm.util.PlayerPosition.
             PlayerPosition at = this.positions.positionOf(bubble.playerId());
             if (at == null || !at.sameWorldAs(bubble.position().world())) {
                 this.bubbles.remove(bubble);

@@ -33,10 +33,33 @@ import static org.mockito.Mockito.when;
  * <p>No {@code dev.matswuuu.config} and no live server: the fields are assembled in code and the one
  * Bukkit type that appears, {@link Location}, is constructed over a mocked {@link World}. The shipped
  * {@code configs/field.yml} is a separate concern and {@code FieldConfigTest} covers it.
+ *
+ * <h2>Which world a flower is keyed by</h2>
+ *
+ * <p>A {@link FieldPosition}'s world is a {@link dev.matswuuu.simulator.world.SimulatorWorld} id,
+ * and a Bukkit {@link World} is turned into one by the {@link WorldIds} table this class supplies —
+ * {@link TestWorldIds#NAMED} for the tests that do not care, and an explicit
+ * {@link TestWorldIds#builder()} table for {@link #aBukkitWorldNameIsTranslatedRatherThanUsed}.
+ *
+ * <p>That second one exists because {@link #WORLD} is used for <em>both</em> sides in most of this
+ * file — the {@link FieldArea} and the mocked {@link World#getName()} — which made the two
+ * conventions equal by construction and so let every assertion below pass without saying anything
+ * about which one the lookup reads. A real server never has them equal: {@code field.yml} declares
+ * the platform id {@code apiary} and Bukkit names the loaded directory something else. So the
+ * convention is pinned once, deliberately, with two different strings.
  */
 class FieldServiceTest {
 
     private static final String WORLD = "test-world";
+
+    /**
+     * The platform world id the fields are configured in — the value a
+     * {@link dev.matswuuu.simulator.world.SimulatorWorld} would carry.
+     *
+     * <p>On purpose <b>not</b> equal to {@link #WORLD}, so {@link #aBukkitWorldNameIsTranslatedRatherThanUsed}
+     * can prove the lookup does not simply compare two strings that happen to coincide.
+     */
+    private static final String PLATFORM_WORLD = "apiary";
 
     private long pinnedClock;
 
@@ -73,16 +96,27 @@ class FieldServiceTest {
     }
 
     private static Location locationIn(String worldName, double x, double y, double z) {
+        return new Location(world(worldName), x, y, z);
+    }
+
+    /**
+     * A mocked Bukkit {@link World} that answers {@link World#getName()} with {@code bukkitName}.
+     *
+     * <p><b>A Bukkit world NAME, which is not what a {@link FieldPosition} stores.</b> The two are
+     * kept distinct on purpose now — see {@link #aBukkitWorldNameIsTranslatedRatherThanUsed}, which
+     * is the test that fails if anything here starts reading {@code getName()} again.
+     */
+    private static World world(String bukkitName) {
         World world = mock(World.class);
-        when(world.getName()).thenReturn(worldName);
-        return new Location(world, x, y, z);
+        when(world.getName()).thenReturn(bukkitName);
+        return world;
     }
 
     // ---------------------------------------------------------------- expansion
 
     @Test
     void everyBlockOfTheAreaBecomesAFlower() {
-        FieldService service = new FieldService(List.of(field("sunflower", 0, FieldColor.WHITE)));
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of(field("sunflower", 0, FieldColor.WHITE)));
 
         assertEquals(13, service.getField("sunflower").getFlowers().size(),
                 "a radius-2 disc at height 0 is 13 blocks, not a 5x5 square");
@@ -91,7 +125,7 @@ class FieldServiceTest {
 
     @Test
     void theAreaIsCentredOnTheBlocksMid() {
-        FieldService service = new FieldService(List.of(field("sunflower", 0, FieldColor.WHITE)));
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of(field("sunflower", 0, FieldColor.WHITE)));
 
         assertNotNull(service.getFlowerBlock(location(0, 64, 0)), "the centre block");
         assertNotNull(service.getFlowerBlock(location(-2, 64, 0)), "a block exactly on the radius");
@@ -102,7 +136,7 @@ class FieldServiceTest {
 
     @Test
     void aLocationFloorsToItsBlock() {
-        FieldService service = new FieldService(List.of(field("sunflower", 0, FieldColor.WHITE)));
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of(field("sunflower", 0, FieldColor.WHITE)));
 
         // The monolith's Location.toBlockKey() floored too, so a click at the top of a flower block
         // found that block and a click at -0.2 found the block at -1.
@@ -112,7 +146,7 @@ class FieldServiceTest {
 
     @Test
     void aBlockInNoFieldIsNull() {
-        FieldService service = new FieldService(List.of(field("sunflower", 0, FieldColor.WHITE)));
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of(field("sunflower", 0, FieldColor.WHITE)));
 
         assertNull(service.getFlowerBlock(location(500, 64, 500)));
         assertNull(service.getFlowerBlock((Location) null));
@@ -121,16 +155,66 @@ class FieldServiceTest {
 
     @Test
     void theSameCoordinatesInAnotherWorldAreNotTheSameFlower() {
-        FieldService service = new FieldService(List.of(field("sunflower", 0, FieldColor.WHITE)));
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of(field("sunflower", 0, FieldColor.WHITE)));
 
         assertNotNull(service.getFlowerBlock(location(0, 64, 0)));
         assertNull(service.getFlowerBlock(elsewhere(0, 64, 0)),
                 "the world is part of the key, exactly as the monolith's LocationKey(worldHash, ...) was");
     }
 
+    /**
+     * THE test for the world convention, and the one that could not be written before.
+     *
+     * <p>Every other test in this file builds its {@link FieldArea} from the same literal its mocked
+     * {@link World#getName()} returns, so the two conventions were equal by construction and the
+     * assertions proved nothing about which one the lookup used. That is not the situation on a real
+     * server: {@code configs/field.yml} declares {@code world: 'apiary'}, which is the platform's
+     * world id, while Bukkit calls the loaded world directory whatever it likes.
+     *
+     * <p>So here the two are <b>deliberately different strings</b> — the field is in the platform
+     * world {@code apiary} and the location's Bukkit world is named {@code world_apiary} — and the
+     * lookup still has to find the flower, because it goes through {@link WorldIds} and gets
+     * {@code apiary}. Reading {@code location.getWorld().getName()} instead would key the lookup on
+     * {@code world_apiary} and answer {@code null}, which is precisely the production defect this
+     * convention change fixes.
+     */
+    @Test
+    void aBukkitWorldNameIsTranslatedRatherThanUsed() {
+        World bukkitWorld = world("world_apiary");
+        Field sunflower = field("sunflower", 0, FieldColor.WHITE, 0,
+                new FieldArea(PLATFORM_WORLD, new V3(0, 64, 0), 2, 0));
+        FieldService service = new FieldService(
+                TestWorldIds.builder().id(bukkitWorld, PLATFORM_WORLD).build(),
+                List.of(sunflower));
+
+        // The premise, so a reader can see the two strings really are unequal.
+        assertEquals("world_apiary", bukkitWorld.getName(),
+                "the Bukkit name this test is built on");
+        assertEquals(PLATFORM_WORLD, sunflower.getArea().world(),
+                "and the platform id the field is configured in");
+
+        assertNotNull(service.getFlowerBlock(new Location(bukkitWorld, 0, 64, 0)),
+                "a flower at the centre block of the field. The lookup keys on the platform id "
+                        + PLATFORM_WORLD + ", so reading the Bukkit name would answer null here");
+
+        assertNull(service.getFlowerBlock(new Location(world("some-unmanaged-world"), 0, 64, 0)),
+                "and a Bukkit world the table does not know resolves to no id, so it is 'no flower "
+                        + "here' rather than a match on a name that happens to look right");
+    }
+
+    @Test
+    void aLocationWithNoWorldIsNoFlower() {
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of(field("sunflower", 0, FieldColor.WHITE)));
+
+        // A Location constructed with a null world is the "never resolved" case WorldIds answers
+        // null for, and it must not reach the map with a null key.
+        assertNull(service.getFlowerBlock(new Location(null, 0, 64, 0)),
+                "a location with no world is 'no flower', not a NullPointerException");
+    }
+
     @Test
     void anInfinitiveFieldIsMadeOfInfinitiveFlowers() {
-        FieldService service = new FieldService(List.of(field("ant", 20, FieldColor.INFINITIVE)));
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of(field("ant", 20, FieldColor.INFINITIVE)));
 
         FlowerBlock flower = service.getFlowerBlock(location(0, 64, 0));
         assertInstanceOf(InfinitiveFlowerBlock.class, flower);
@@ -145,7 +229,7 @@ class FieldServiceTest {
     @Test
     void flowersGetAStartingValueFromTheFieldStage() {
         // A field capped at stage 0 can only ever draw stage 0, so its starting value is exact.
-        FieldService low = new FieldService(List.of(field("a", 0, FieldColor.WHITE, 0,
+        FieldService low = new FieldService(TestWorldIds.NAMED, List.of(field("a", 0, FieldColor.WHITE, 0,
                 new FieldArea(WORLD, new V3(0, 64, 0), 2, 0))));
 
         for (FlowerBlock flower : low.getFlowerBlocks()) {
@@ -160,7 +244,7 @@ class FieldServiceTest {
         // The monolith's weights are i -> i + 1.45, so a field capped at stage 2 draws 2 half the
         // time and 0 about a twentieth. A single flower is therefore one of the three values, and
         // never more than the ceiling.
-        FieldService mixed = new FieldService(List.of(field("b", 0, FieldColor.WHITE,
+        FieldService mixed = new FieldService(TestWorldIds.NAMED, List.of(field("b", 0, FieldColor.WHITE,
                 FlowerBlock.STAGES - 1, new FieldArea(WORLD, new V3(0, 64, 0), 2, 0))));
 
         List<Double> allowed = List.of(
@@ -188,7 +272,7 @@ class FieldServiceTest {
         Field onlyRed = new Field("red", 0, 0, FieldColor.WHITE,
                 Map.of(PollenColor.WHITE, 0.0, PollenColor.RED, 100.0),
                 new FieldArea(WORLD, new V3(0, 64, 0), 2, 0));
-        FieldService service = new FieldService(List.of(onlyRed));
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of(onlyRed));
 
         for (FlowerBlock flower : service.getFlowerBlocks()) {
             assertEquals(PollenColor.RED, flower.getColor(),
@@ -201,7 +285,7 @@ class FieldServiceTest {
     @Test
     void aFlowerResolvesToItsField() {
         Field sunflower = field("sunflower", 0, FieldColor.WHITE);
-        FieldService service = new FieldService(List.of(sunflower));
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of(sunflower));
 
         assertSame(sunflower, service.getField(service.getFlowerBlock(location(0, 64, 0))));
         assertNull(service.getField((FlowerBlock) null), "the monolith's null guard, kept");
@@ -211,7 +295,7 @@ class FieldServiceTest {
 
     @Test
     void theBeeGateIsInclusive() {
-        FieldService service = new FieldService(List.of(
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of(
                 field("free", 0, FieldColor.WHITE),
                 field("gated", 5, FieldColor.RED)));
 
@@ -227,7 +311,7 @@ class FieldServiceTest {
     @Test
     void regrowthStopsAtTheCeilingAcrossAWholeField() {
         // The economy property: a field full of full flowers regrows and does not go over.
-        FieldService service = new FieldService(List.of(field("full", 0, FieldColor.WHITE,
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of(field("full", 0, FieldColor.WHITE,
                 FlowerBlock.STAGES - 1, new FieldArea(WORLD, new V3(0, 64, 0), 2, 0))));
 
         for (int sweep = 0; sweep < 20; sweep++) {
@@ -243,7 +327,7 @@ class FieldServiceTest {
     @Test
     void regrowthHonoursThePeriod() {
         TimeUtil.currentTimeMillis = 1_000_000L;
-        FieldService service = new FieldService(List.of(field("sunflower", 0, FieldColor.WHITE)));
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of(field("sunflower", 0, FieldColor.WHITE)));
         FlowerBlock flower = service.getFlowerBlock(location(0, 64, 0));
         double atPlacement = flower.getValue();
 
@@ -263,7 +347,7 @@ class FieldServiceTest {
     @Test
     void aSweptFieldNeverGrowsPastTheCeiling() {
         TimeUtil.currentTimeMillis = 5_000L;
-        FieldService service = new FieldService(List.of(field("a", 0, FieldColor.WHITE, 0,
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of(field("a", 0, FieldColor.WHITE, 0,
                 new FieldArea(WORLD, new V3(0, 64, 0), 1, 0))));
 
         service.regrow(Long.MAX_VALUE);
@@ -280,7 +364,7 @@ class FieldServiceTest {
                 new FieldArea(WORLD, new V3(0, 64, 0), 2, 0));
 
         IllegalStateException thrown = assertThrows(IllegalStateException.class,
-                () -> new FieldService(List.of(broken)));
+                () -> new FieldService(TestWorldIds.NAMED, List.of(broken)));
         assertTrue(thrown.getMessage().contains("'ghost'"), thrown.getMessage());
     }
 
@@ -313,7 +397,7 @@ class FieldServiceTest {
                     new FieldArea(WORLD, new V3(0, 64, 0), 2, 0));
 
             IllegalStateException thrown = assertThrows(IllegalStateException.class,
-                    () -> new FieldService(List.of(broken)),
+                    () -> new FieldService(TestWorldIds.NAMED, List.of(broken)),
                     impossible + " is a pollen stat family, not a flower colour, and a flower of it "
                             + "cannot be rendered");
             assertTrue(thrown.getMessage().contains("'unrenderable'"),
@@ -332,7 +416,7 @@ class FieldServiceTest {
                 new FieldArea(WORLD, new V3(0, 64, 0), 2, 0));
 
         IllegalStateException thrown = assertThrows(IllegalStateException.class,
-                () -> new FieldService(List.of(broken)));
+                () -> new FieldService(TestWorldIds.NAMED, List.of(broken)));
         assertTrue(thrown.getMessage().contains("BOMB"), thrown.getMessage());
         assertFalse(thrown.getMessage().contains("weight of zero"), thrown.getMessage());
     }
@@ -347,7 +431,7 @@ class FieldServiceTest {
                 new FieldArea(WORLD, new V3(0, 64, 0), 2, 0));
 
         IllegalStateException thrown = assertThrows(IllegalStateException.class,
-                () -> new FieldService(List.of(broken)));
+                () -> new FieldService(TestWorldIds.NAMED, List.of(broken)));
         assertTrue(thrown.getMessage().contains("FLAME"), thrown.getMessage());
     }
 
@@ -356,7 +440,7 @@ class FieldServiceTest {
         // The restriction must not have cost a single field. FIVE discs at radius 2, each at its own
         // x so they cannot collide - two fields sharing a mid is F11, a separate pre-existing defect
         // - is 65 flowers, and every one of them is WHITE, RED or BLUE.
-        FieldService service = new FieldService(List.of(
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of(
                 weighted("white-only", 0, Map.of(PollenColor.WHITE, 100.0)),
                 weighted("red-only", 400, Map.of(PollenColor.RED, 100.0)),
                 weighted("blue-only", 800, Map.of(PollenColor.BLUE, 100.0)),
@@ -396,7 +480,7 @@ class FieldServiceTest {
     @Test
     void aRegrowthSweepStampsItsOwnClockAndIgnoresTheWallClock() {
         TimeUtil.currentTimeMillis = 777_000_000L;
-        FieldService service = new FieldService(List.of(field("sunflower", 0, FieldColor.WHITE)));
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of(field("sunflower", 0, FieldColor.WHITE)));
         FlowerBlock flower = service.getFlowerBlock(location(0, 64, 0));
 
         assertEquals(13, service.regrow(1_000_000L), "every block in the field grew");
@@ -502,7 +586,7 @@ class FieldServiceTest {
         Field two = field("same", 5, FieldColor.RED);
 
         IllegalStateException thrown = assertThrows(IllegalStateException.class,
-                () -> new FieldService(List.of(one, two)));
+                () -> new FieldService(TestWorldIds.NAMED, List.of(one, two)));
         assertTrue(thrown.getMessage().contains("'same'"), thrown.getMessage());
     }
 
@@ -526,7 +610,7 @@ class FieldServiceTest {
     // ---------------------------------------------------------------- emptiness
     @Test
     void aServiceOverNoFieldsIsUsableAndEmpty() {
-        FieldService service = new FieldService(List.of());
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of());
 
         assertTrue(service.getFields().isEmpty());
         assertTrue(service.getFlowerBlocks().isEmpty());
@@ -537,7 +621,7 @@ class FieldServiceTest {
 
     @Test
     void aCollapsedFlowerIsStillFoundButHasNoFlower() {
-        FieldService service = new FieldService(List.of(field("sunflower", 0, FieldColor.WHITE)));
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of(field("sunflower", 0, FieldColor.WHITE)));
         FlowerBlock flower = service.getFlowerBlock(location(0, 64, 0));
 
         flower.setValue(0);

@@ -375,31 +375,45 @@ public class FlowerBlock {
         return state == null ? null : (T) state;
     }
 
-    /** The world name this flower is in, or the empty string for a {@link #forTesting} block. */
+    /**
+     * The {@link dev.matswuuu.simulator.world.SimulatorWorld} id this flower is in, or the empty
+     * string for a {@link #forTesting} block.
+     *
+     * <p>An <b>id</b>, not a Bukkit {@link World#getName() name} — see {@link FieldPosition} for the
+     * one convention this repository names a world by, and {@link WorldIds} for the translation.
+     */
     public String getWorld() {
         return position.world();
     }
 
     /**
-     * The Bukkit location of this flower's block.
+     * The Bukkit location of this flower's block, <b>in {@code world}</b>.
      *
-     * <p>The one method here that reaches into the server, and it does so through
-     * {@link Bukkit#getWorld(String)}. It throws rather than returning {@code null} when the world
-     * is not loaded, because every caller dereferences the result immediately and a null here
-     * would surface as a {@code NullPointerException} several frames away.
+     * <p><b>The world is an argument and is deliberately not resolved here.</b> This used to be
+     * {@code getLocation()} and to call {@link Bukkit#getWorld(String)}, which was correct while a
+     * {@link FieldPosition}'s world was a Bukkit world name and is silently wrong now that it is a
+     * {@code SimulatorWorld} id: {@code Bukkit.getWorld} looks a Bukkit world name up, so handing it
+     * an id would answer {@code null} for every world the platform manages. There is no reader that
+     * a class this size could resolve on its own either — {@link dev.matswuuu.simulator.world.SimulatorWorldService}
+     * cannot be built off a server — so the caller supplies the world it already has, which is the
+     * same shape {@link dev.matswuuu.simulator.beeswarm.structure.StructurePlacements.StructurePlacement#location(World)}
+     * uses and for the same reason.
+     *
+     * <p>Throws rather than returning {@code null} for a block that is in no world, because every
+     * caller dereferences the result immediately and a null here would surface as a
+     * {@code NullPointerException} several frames away.
+     *
+     * @param world the Bukkit world this flower is in — {@code findWorld.apply(getWorld())} at the
+     *              composition root. A null world is the same refusal as a detached block.
      */
-    public Location getLocation() {
-        String world = position.world();
-        if (world.isEmpty()) {
+    public Location getLocation(World world) {
+        String worldId = position.world();
+        if (worldId.isEmpty() || world == null) {
             throw new IllegalStateException(
-                    "This flower block is not in a world (it came from forTesting): " + position);
+                    "This flower block cannot be located: it has no world, or none was supplied "
+                            + "(forTesting block or an unresolved world). Position: " + position);
         }
-        World bukkitWorld = Bukkit.getWorld(world);
-        if (bukkitWorld == null) {
-            throw new IllegalStateException(
-                    "World '" + world + "' is not loaded; cannot locate the flower at " + position);
-        }
-        return new Location(bukkitWorld, position.x(), position.y(), position.z());
+        return new Location(world, position.x(), position.y(), position.z());
     }
 
 }

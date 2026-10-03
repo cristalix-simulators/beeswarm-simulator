@@ -9,16 +9,16 @@ import java.util.Objects;
  * {@code dev.matswuuu.beeswarm.data.world.construction.sprinkler.SprinklerConstruction}, which was a
  * {@code WorldConstruction} carrying a Bukkit {@code Location} and the owner's UUID.
  *
- * <h2>It holds a {@link FieldPosition}, not a {@code Location}, and that is how this slice handles
- * the world-identity mismatch</h2>
+ * <h2>It holds a {@link FieldPosition}, not a {@code Location}</h2>
  *
- * <p>Slice 35 recorded an unreconciled disagreement between two {@code String}s that both mean "the
- * world": {@code BssToken.worldId} is {@code SimulatorWorld::getId}, while
- * {@code FieldPosition.world} is {@code World.getName()}. Nothing throws when they are confused —
- * they are both strings — and a sprinkler is exactly the shape that hits it, because the monolith's
- * constructor took a {@code Location} and its consumers wanted a {@code Location} back.
+ * <p>There was once an unreconciled disagreement between two {@code String}s that both meant "the
+ * world": {@code BssToken.worldId} was {@code SimulatorWorld::getId} while
+ * {@code FieldPosition.world} was {@code World.getName()}. Nothing threw when they were confused —
+ * they were both strings — and a sprinkler was exactly the shape that hit it, because the monolith's
+ * constructor took a {@code Location} and its consumers wanted a {@code Location} back. There is one
+ * convention now; see {@link dev.matswuuu.simulator.beeswarm.field.FieldPosition}.
  *
- * <p><b>This class removes the conversion rather than resolving it.</b> A construction here is
+ * <p><b>This class still removes the conversion rather than performing it.</b> A construction here is
  * <em>only ever</em> a block position, so nothing downstream of
  * {@link SprinklerService#place} needs a world object at all:
  *
@@ -31,19 +31,17 @@ import java.util.Objects;
  *   <li>the count cap and the eviction are list operations.</li>
  * </ul>
  *
- * <p>And the value is <em>derived from Bukkit rather than translated into it</em>: the placement
- * path starts at the player's Bukkit {@code Location}, floors it into a {@code FieldPosition} via
- * {@link dev.matswuuu.simulator.beeswarm.field.FieldPosition#of}, and never reads a
- * {@code SimulatorWorld} at all. So {@code SimulatorWorld::getId} is not converted into a Bukkit
- * world name here, and no convention is chosen between them. <b>That is a narrowing, not a
- * unification</b> — the mismatch is untouched and still latent for the structure boxes and for
- * anything else that must turn a world <em>identity</em> into a {@code Location}. This class's
- * javadoc is not the place that question gets answered.
+ * <p>And the value is <em>derived rather than translated</em>: the placement path starts at the
+ * player's Bukkit {@code Location}, resolves its world through
+ * {@link dev.matswuuu.simulator.beeswarm.field.WorldIds} and floors it into a {@code FieldPosition}
+ * via {@link dev.matswuuu.simulator.beeswarm.field.FieldPosition#inWorld}, so no {@code World}
+ * object is ever held here. {@link SprinklerService} goes further and takes the world off the flower
+ * it just found, which is the same id without a second resolution.
  *
- * <p><b>Every world argument below is a Bukkit world name</b>, i.e. {@code FieldPosition.world()}'s
+ * <p><b>Every world argument below is a {@code SimulatorWorld} id</b>, i.e. {@code FieldPosition.world()}'s
  * own convention, and the parameter is a {@code String} rather than a {@code World} so that this
- * class stays unit-testable without a server. Passing a {@code SimulatorWorld::getId} here would be
- * the mismatch, and it would be invisible: both are strings.
+ * class stays unit-testable without a server. That is the only reason the parameter is a
+ * {@code String}: it is not a second convention, it is this one.
  *
  * <h2>{@code ownerId} is gone, and that is a narrowing with a reason</h2>
  *
@@ -105,8 +103,8 @@ public final class SprinklerConstruction {
      * {@code location.getWorld().equals(world) && distanceSquared(…) < 49}: two worlds'
      * coordinates are not a distance, and treating them as one would produce a number.
      *
-     * @param world a Bukkit world <b>name</b> — {@link FieldPosition#world()}'s convention, not a
-     *              {@code SimulatorWorld} id. A null or mismatched world is "not too close".
+     * @param world a {@link dev.matswuuu.simulator.world.SimulatorWorld} id — {@link FieldPosition#world()}'s
+     *              convention. A null or mismatched world is "not too close".
      */
     public boolean isTooCloseTo(String world, double x, double y, double z) {
         if (world == null || !world.equals(position.world())) {

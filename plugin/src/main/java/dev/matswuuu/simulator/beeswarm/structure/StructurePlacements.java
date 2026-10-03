@@ -18,14 +18,18 @@ import java.util.Objects;
  * Where a structure's NPC stands: a world id and three coordinates, resolved once at boot from the
  * map's own point annotations.
  *
- * <h2>This is the only class in the slice that touches a world identity, and it is a third thing</h2>
+ * <h2>The world id here is the same one everything else uses</h2>
  *
  * <p>Slice 35 recorded that {@code BssToken.worldId} is {@link dev.matswuuu.simulator.world.SimulatorWorld#getId}
- * while {@link dev.matswuuu.simulator.beeswarm.field.FieldPosition}'s {@code world} is
+ * while {@link dev.matswuuu.simulator.beeswarm.field.FieldPosition}'s {@code world} was
  * {@code World.getName()}, both are {@code String}, and nothing throws when they disagree. The
- * sprinkler slice narrowed around it rather than through it.
+ * sprinkler slice narrowed around it rather than through it. <b>That disagreement is gone</b>:
+ * {@code FieldPosition.world} is a {@code SimulatorWorld} id now, so this class was already on the
+ * right convention and needed no change to be correct — only to stop describing itself as a third
+ * thing.
  *
- * <p><b>The structure family does not take a side, because it does not have one.</b> The monolith's
+ * <p><b>What is still true is that the structure family never takes a side, because it has
+ * none.</b> The monolith's
  * structure configs never declared a world: they declared {@code location: "booster-red"}, a map
  * <em>point name</em>, and {@code LocationDeserializer} resolved it with
  * {@code GameWorldService.getUniquePointLocation}, which walks every game world and returns the
@@ -192,8 +196,10 @@ public final class StructurePlacements {
          *
          * <p>The world's <em>identity</em> is deliberately not re-checked against
          * {@link #worldId()}: the caller resolved the point from that world, so the id is a
-         * diagnostic label here and comparing it would be a second convention to keep in step for no
-         * gain. See the class comment.
+         * diagnostic label here. Both are the same {@link
+         * dev.matswuuu.simulator.world.SimulatorWorld} id, so there is no second convention left to
+         * keep in step — the check would just be a second reading of a fact this record already
+         * holds. See the class comment.
          */
         public Location location(World world) {
             if (world == null) {

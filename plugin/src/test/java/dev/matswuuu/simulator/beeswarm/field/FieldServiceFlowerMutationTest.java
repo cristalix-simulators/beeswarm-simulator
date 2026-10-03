@@ -84,7 +84,7 @@ class FieldServiceFlowerMutationTest {
     }
 
     private static FieldService serviceOver(Field... fields) {
-        return new FieldService(List.of(fields));
+        return new FieldService(TestWorldIds.NAMED, List.of(fields));
     }
 
     private static Location location(double x, double y, double z) {

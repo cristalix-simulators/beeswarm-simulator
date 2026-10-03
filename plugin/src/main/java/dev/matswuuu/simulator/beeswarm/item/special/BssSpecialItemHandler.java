@@ -152,7 +152,7 @@ import java.util.function.Function;
  *
  * <p>{@link #flowersAround} draws candidate offsets by <b>arithmetic on the player's block
  * position</b> and resolves each through {@link FieldService#getFlowerBlock}, which is a map
- * lookup on {@code (world name, x, y, z)} and reads no block. That is the same argument
+ * lookup on {@code (world id, x, y, z)} and reads no block. That is the same argument
  * {@code ServerBeeGatherHandler} makes for the identical call, and it is why this class needs a
  * Bukkit {@code Location} and nothing else from the server.
  *
@@ -383,7 +383,7 @@ public class BssSpecialItemHandler extends UseItemHandler<BeeSwarmPlayer, BssSpe
      * <p>A position with no flower is dropped rather than creating one, which is the monolith's own
      * filter — {@code setGoo(Block...)} mapped through {@code fieldService.getFlowerBlock} and
      * {@code filter(Objects::nonNull)}. Here the resolution is a map lookup on
-     * {@code (world name, x, y, z)} and reads no block, so no loaded chunk is needed.
+     * {@code (world id, x, y, z)} and reads no block, so no loaded chunk is needed.
      */
     private Collection<FlowerBlock> flowersAround(BeeSwarmPlayer player, int radius, int amount) {
         Location origin = locationOf(player);

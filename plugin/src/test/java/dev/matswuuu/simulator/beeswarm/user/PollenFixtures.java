@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.user;
 
+import dev.matswuuu.simulator.beeswarm.field.TestWorldIds;
 import dev.matswuuu.simulator.beeswarm.field.Field;
 import dev.matswuuu.simulator.beeswarm.field.FieldArea;
 import dev.matswuuu.simulator.beeswarm.field.FieldColor;
@@ -217,7 +218,7 @@ public final class PollenFixtures {
     public static FieldService fieldService(int beesRequired,
                                      FieldColor fieldColor,
                                      PollenColor pollenColor) {
-        return new FieldService(List.of(field(beesRequired, fieldColor, pollenColor)));
+        return new FieldService(TestWorldIds.NAMED, List.of(field(beesRequired, fieldColor, pollenColor)));
     }
 
     public static Field field(int beesRequired, FieldColor fieldColor, PollenColor pollenColor) {

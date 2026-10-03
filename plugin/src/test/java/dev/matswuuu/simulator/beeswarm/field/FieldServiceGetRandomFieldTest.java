@@ -56,7 +56,7 @@ class FieldServiceGetRandomFieldTest {
     }
 
     private static FieldService service(Random random) {
-        return new FieldService(List.of(
+        return new FieldService(TestWorldIds.NAMED, List.of(
                 field("sunflower", FieldColor.WHITE, 0),
                 field("dandelion", FieldColor.WHITE, 0),
                 field("strawberry", FieldColor.RED, 5),
@@ -112,7 +112,7 @@ class FieldServiceGetRandomFieldTest {
 
     @Test
     void aColourWithNoFieldIsNullAndNotAnIndexOutOfBounds() {
-        FieldService service = new FieldService(List.of(
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of(
                 field("sunflower", FieldColor.WHITE, 0),
                 field("strawberry", FieldColor.RED, 5)), new Random(4));
 
@@ -123,7 +123,7 @@ class FieldServiceGetRandomFieldTest {
 
     @Test
     void noCandidateAtAllIsNullRatherThanAThrow() {
-        FieldService service = new FieldService(List.of(
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of(
                 field("strawberry", FieldColor.RED, 5)), new Random(5));
 
         assertNull(service.getRandomField(FieldColor.RED, 0));
@@ -205,14 +205,14 @@ class FieldServiceGetRandomFieldTest {
     void anUnseededConstructorStillWorksAndTheExistingSeamsAreUntouched() {
         // The two pre-existing constructors must keep compiling and behaving, because a dozen tests
         // use them; this is the assertion that they were not narrowed by the addition.
-        FieldService fromCollection = new FieldService(List.of(field("a", FieldColor.RED, 0)));
+        FieldService fromCollection = new FieldService(TestWorldIds.NAMED, List.of(field("a", FieldColor.RED, 0)));
         assertEquals(1, fromCollection.getFields().size());
         assertNotNull(fromCollection.getRandomField(FieldColor.RED, 0));
 
         // Two fields with one name must still be rejected by the constructor the existing tests use,
         // so the addition of the Random overload cannot have narrowed or reordered that guard.
         IllegalStateException thrown = assertThrows(IllegalStateException.class,
-                () -> new FieldService(List.of(
+                () -> new FieldService(TestWorldIds.NAMED, List.of(
                         field("dup", FieldColor.RED, 0), field("dup", FieldColor.BLUE, 0))));
         assertTrue(thrown.getMessage().contains("Two fields are named 'dup'"),
                 "the duplicate-name guard is unchanged: " + thrown.getMessage());

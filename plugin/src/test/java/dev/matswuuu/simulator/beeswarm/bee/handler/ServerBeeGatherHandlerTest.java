@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.bee.handler;
 
+import dev.matswuuu.simulator.beeswarm.field.TestWorldIds;
 import dev.matswuuu.simulator.beeswarm.bee.BeeGatherAmountSource;
 import dev.matswuuu.simulator.beeswarm.bee.BeeTypeAmounts;
 import dev.matswuuu.simulator.beeswarm.bee.controller.TestBees;
@@ -134,7 +135,7 @@ class ServerBeeGatherHandlerTest {
         this.controller.playerPosition = new V3(0, 64, 0);
         this.controller.pollen = true;
 
-        this.fields = new FieldService(List.of(new Field(
+        this.fields = new FieldService(TestWorldIds.NAMED, List.of(new Field(
                 FIELD, 1, 0, FieldColor.WHITE, Map.of(PollenColor.WHITE, 100.0),
                 new FieldArea(WORLD, FIELD_MID, 1, 0))));
         this.funnel = new PollenManager(this.fields, new FixedRoll(), TestBridges.recording());

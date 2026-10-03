@@ -20,12 +20,13 @@ package dev.matswuuu.simulator.beeswarm.bubble;
  *
  * <h2>Why it is a seam and not a direct call</h2>
  *
- * <p>{@link #isFlower(String, int, int, int)} takes a <b>world name</b> and three block
- * coordinates, because {@link Bubble} holds a
- * {@link dev.matswuuu.simulator.beeswarm.field.FieldPosition} and converting that back into a
- * Bukkit {@code Location} is the world-identity translation slice 35 flagged and slice 36 avoided.
- * Resolving a world name to a Bukkit {@code World} is Bukkit, and a unit test cannot do it —
- * {@code Bukkit.getWorld} has no answer off a server.
+ * <p>{@link #isFlower(String, int, int, int)} takes a <b>{@link
+ * dev.matswuuu.simulator.world.SimulatorWorld} id</b> and three block coordinates, because
+ * {@link Bubble} holds a {@link dev.matswuuu.simulator.beeswarm.field.FieldPosition} — which
+ * carries that id — and converting that back into a Bukkit {@code Location} needs a resolved world.
+ * Turning an id into a Bukkit {@code World} is the composition root's job, and a unit test cannot do
+ * it: {@code Bukkit.getWorld} has no answer off a server, and it would be the wrong call anyway,
+ * since it looks a Bukkit world <em>name</em> up rather than a platform id.
  *
  * <p>So the composition root supplies the resolution and the test supplies a table. This is the
  * fourth seam of this shape in this repository, after {@code ServerBeeGatherHandler.player(UUID)},
@@ -40,7 +41,7 @@ package dev.matswuuu.simulator.beeswarm.bubble;
 public interface WorldFlowers {
 
     /**
-     * @param world a Bukkit world name — the same convention
+     * @param world a {@link dev.matswuuu.simulator.world.SimulatorWorld} id — the same convention
      *              {@link dev.matswuuu.simulator.beeswarm.field.FieldPosition#world()} carries
      * @return whether the block at those coordinates is a pollen block in that world.
      *         {@code false} for a world that is not loaded and for an unloaded chunk, which is

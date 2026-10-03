@@ -4,6 +4,7 @@ import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.config.ConfigurationService;
 import dev.matswuuu.config.format.ConfigFormatRegistry;
 import dev.matswuuu.config.provider.ClasspathConfigProvider;
+import dev.matswuuu.simulator.beeswarm.field.TestWorldIds;
 import dev.matswuuu.simulator.beeswarm.bee.controller.TestBees;
 import dev.matswuuu.simulator.beeswarm.config.ConfigResourcesTest;
 import dev.matswuuu.simulator.beeswarm.field.Field;
@@ -840,7 +841,7 @@ class CollectionProgressBridgeTest {
     private Funnel funnel(FieldColor fieldColor, PollenColor pollenColor) {
         Field field = new Field(FIELD, 0, 0, fieldColor, Map.of(pollenColor, 100.0),
                 new FieldArea(WORLD, new V3(0, 64, 0), 1, 0));
-        FieldService fields = new FieldService(List.of(field));
+        FieldService fields = new FieldService(TestWorldIds.NAMED, List.of(field));
         return new Funnel(new PollenManager(fields, new FixedRoll(), this.bridge),
                 fields.getField(FIELD).getFlowers().get(0));
     }

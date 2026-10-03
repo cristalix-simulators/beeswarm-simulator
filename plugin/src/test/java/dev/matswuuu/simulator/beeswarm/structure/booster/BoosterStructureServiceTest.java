@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.structure.booster;
 
+import dev.matswuuu.simulator.beeswarm.field.TestWorldIds;
 import dev.matswuuu.simulator.beeswarm.effect.BssEffectService;
 import dev.matswuuu.simulator.beeswarm.effect.BssFieldEffect;
 import dev.matswuuu.simulator.beeswarm.effect.BssFieldEffectContainer;
@@ -88,7 +89,7 @@ class BoosterStructureServiceTest {
 
     @BeforeEach
     void wire() {
-        fieldService = new FieldService(List.of(
+        fieldService = new FieldService(TestWorldIds.NAMED, List.of(
                 field("sunflower", FieldColor.WHITE, 0),
                 field("dandelion", FieldColor.WHITE, 0),
                 field("strawberry", FieldColor.RED, 5),
@@ -147,7 +148,7 @@ class BoosterStructureServiceTest {
      */
     @Test
     void boosterBlueActivatesOnARealBlueFieldFromTheShippedCatalogue() {
-        FieldService shipped = new FieldService(BssTestConfigs.fieldConfig());
+        FieldService shipped = new FieldService(TestWorldIds.NAMED, BssTestConfigs.fieldConfig());
         BoosterStructureService shippedService =
                 new BoosterStructureService(shipped, new BssFieldEffectService(effectService));
 
@@ -180,7 +181,7 @@ class BoosterStructureServiceTest {
      */
     @Test
     void everyShippedBlueFieldIsAboosterBlueCandidate() {
-        FieldService shipped = new FieldService(BssTestConfigs.fieldConfig());
+        FieldService shipped = new FieldService(TestWorldIds.NAMED, BssTestConfigs.fieldConfig());
         giveBees(50);
 
         Set<String> drawn = new LinkedHashSet<>();

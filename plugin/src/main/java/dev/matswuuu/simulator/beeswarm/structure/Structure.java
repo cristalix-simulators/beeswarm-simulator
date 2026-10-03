@@ -22,9 +22,11 @@ import java.util.Objects;
  * the name the config actually declared and nothing resolves it, which means:
  *
  * <ul>
- *   <li><b>this class holds no world at all</b>, so it cannot take a side in the
- *       {@code FieldPosition.world} versus {@code SimulatorWorld::getId} question that slices 35,
- *       36 and this one have each met;</li>
+ *   <li><b>this class holds no world at all</b>, so it never had to answer the world-identity
+ *       question the other four slices each met. That question is settled now —
+ *       {@code FieldPosition.world} is a {@link dev.matswuuu.simulator.world.SimulatorWorld} id,
+ *       and {@link StructurePlacements.StructurePlacement#worldId()} already carried one — but a
+ *       class that compares nothing still needs no world;</li>
  *   <li>a structure with a point no world declares is still a registered structure with a working
  *       cooldown, rather than a {@code null} {@code Location} that would throw at boot — see
  *       {@link StructurePlacements};</li>

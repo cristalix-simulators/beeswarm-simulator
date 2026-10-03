@@ -20,15 +20,19 @@ import java.util.Objects;
  *
  * <p>{@link V3} is deliberately not a value type — it has no {@code equals}/{@code hashCode}, see
  * its own class comment — and it carries no world at all, so it cannot answer the first question.
- * {@link dev.matswuuu.simulator.beeswarm.field.FieldPosition} carries a world name but floors to
+ * {@link dev.matswuuu.simulator.beeswarm.field.FieldPosition} carries a world but floors to
  * block coordinates, and the monolith measured against the player's <em>exact</em> position: at
  * {@code (0.9, 64, 0)} a player is inside a flower's block and distance squared is {@code 0.81}
  * rather than {@code 1}. Flooring would have moved that boundary.
  *
- * <p><b>The world is a Bukkit world name, not a {@code SimulatorWorld} id.</b> That is the same
- * convention {@link FieldPosition} documents and the same mismatch slice 35 recorded: a flame's
- * {@code FieldPosition.world} is {@code World#getName()}, so comparing against anything else would
- * compare two strings that are only sometimes equal. See {@link FieldPosition}.
+ * <p><b>The world is a {@code SimulatorWorld} id — the same identity a {@code FieldPosition}
+ * carries.</b> This record used to hold a Bukkit world name, which made it a second convention
+ * against the tokens' ids, and the flame and bubble guards compared the two with
+ * {@link String#equals}: a mismatch was refused and a match was collected, so the two conventions
+ * differing meant <em>every</em> guard always refused. The composition root translates the player's
+ * Bukkit world into an id where it builds one of these, and {@link FieldPosition} documents the one
+ * convention. See {@link FieldPosition} and
+ * {@link dev.matswuuu.simulator.beeswarm.field.WorldIds}.
  *
  * <p>It is a record, so it has {@code equals} — a seam of this shape is asserted in tests and
  * identity equality would make those assertions vacuous.
@@ -39,10 +43,14 @@ public record PlayerPosition(String world, double x, double y, double z) {
 
     /**
      * A position in no known world. <b>Never equal to a position in a real world</b>, because
-     * {@link #sameWorldAs(String)} compares with {@link String#equals}, and this project has been
-     * bitten by the two-conventions hazard slice 35 recorded: a future slice that makes a
-     * {@code SimulatorWorld} id and a Bukkit world name the same string would turn this into a
-     * silent match.
+     * {@link #sameWorldAs(String)} compares with {@link String#equals} and a {@link
+     * dev.matswuuu.simulator.world.SimulatorWorld} id is never the empty string.
+     *
+     * <p>This held for two different reasons and the stronger one is now the only one. It first held
+     * because the two world conventions could not be made equal — that was the hazard four slices
+     * recorded and narrowed around, and it is resolved. It holds now because the empty string is not
+     * a world id at all, which is a property of the sentinel rather than of the accident that a
+     * second convention existed.
      */
     public static PlayerPosition detached(double x, double y, double z) {
         return new PlayerPosition("", x, y, z);
@@ -53,7 +61,8 @@ public record PlayerPosition(String world, double x, double y, double z) {
     }
 
     /**
-     * Whether this position is in the world named {@code other}.
+     * Whether this position is in the world whose {@link
+     * dev.matswuuu.simulator.world.SimulatorWorld} id is {@code other}.
      *
      * <p>A {@code null} argument is {@code false} rather than a throw: the monolith's guard was
      * {@code !playerLocation.getWorld().equals(flameLocation.getWorld())}, and
@@ -105,8 +114,8 @@ public record PlayerPosition(String world, double x, double y, double z) {
      * one {@code Math.floor}.
      *
      * <p><b>The world carries over verbatim</b>, which is the point of the whole type: the field map
-     * is keyed by Bukkit world name and a conversion that lost or renamed it would turn every lookup
-     * into "no flower here". See the class comment's world-identity paragraph.
+     * is keyed by {@link FieldPosition}, so a conversion that lost or renamed the world would turn
+     * every lookup into "no flower here". See the class comment's world paragraph.
      */
     public FieldPosition toBlockPosition() {
         return new FieldPosition(world, (int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z));

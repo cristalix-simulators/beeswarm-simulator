@@ -354,7 +354,7 @@ class FieldConfigTest {
     @Test
     void noShippedFieldEverDrawsAColourItsWeightsZeroOut() {
         Map<String, FieldDefinition> byName = shippedConfig().getFieldsByName();
-        FieldService service = new FieldService(shippedSupplier());
+        FieldService service = new FieldService(TestWorldIds.NAMED, shippedSupplier());
         int checked = 0;
 
         for (Field field : service.getFields()) {
@@ -382,7 +382,7 @@ class FieldConfigTest {
         // The narrow, hand-wired form of noShippedFieldEverDrawsAColourItsWeightsZeroOut, kept
         // because it pins strawberry's own expansion count and its geometry inline: a weight of 0
         // must exclude the colour, not divide by a total that happens to be 0.
-        FieldService service = new FieldService(List.of(new Field("strawberry", 5, 1, FieldColor.RED,
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of(new Field("strawberry", 5, 1, FieldColor.RED,
                 shippedConfig().getFieldsByName().get("strawberry").getColors(),
                 new FieldArea("apiary", new V3(-20, 64, 0), 8, 0))));
 
@@ -523,7 +523,7 @@ class FieldConfigTest {
     @Test
     void theShippedConfigExpandsIntoAUsableFieldService() {
         // The real wiring: a FieldService built from the real ConfigSupplier.
-        FieldService service = new FieldService(shippedSupplier());
+        FieldService service = new FieldService(TestWorldIds.NAMED, shippedSupplier());
 
         // A count of four here would survive a field being renamed, reordered or dropped, so the
         // claim is the same sixteen names the config declares, in the order the service holds them.
@@ -571,7 +571,7 @@ class FieldConfigTest {
     void everyConstructorArgumentSurvivesTheConfigRoundTripForAllSixteenFields() {
         Map<String, FieldDefinition> byName = shippedConfig().getFieldsByName();
 
-        for (Field field : new FieldService(shippedSupplier()).getFields()) {
+        for (Field field : new FieldService(TestWorldIds.NAMED, shippedSupplier()).getFields()) {
             FieldDefinition definition = byName.get(field.getName());
             assertNotNull(definition, field.getName() + " is not a name in the shipped config");
 
@@ -609,7 +609,7 @@ class FieldConfigTest {
         // hop is where a copy-paste of the constructor arguments would go wrong. The round-trip
         // above covers that hop for every field; this one pins the monolith's ladder at the end of
         // it, where a booster actually reads it.
-        Map<String, Integer> gates = new FieldService(shippedSupplier()).getFields().stream()
+        Map<String, Integer> gates = new FieldService(TestWorldIds.NAMED, shippedSupplier()).getFields().stream()
                 .collect(Collectors.toMap(Field::getName, Field::getBeesRequired));
 
         assertEquals(MONOLITH_GATES, gates,
@@ -667,7 +667,7 @@ class FieldConfigTest {
         FieldDefinition definition = named("gated");
         definition.setBeesRequired(7);
 
-        Field field = new FieldService(List.of(new Field(definition.getName(),
+        Field field = new FieldService(TestWorldIds.NAMED, List.of(new Field(definition.getName(),
                 definition.getBeesRequired(), definition.getValue(), definition.getFieldColor(),
                 definition.getColors(), definition.toArea())))
                 .getField("gated");

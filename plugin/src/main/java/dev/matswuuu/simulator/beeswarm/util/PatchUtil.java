@@ -46,7 +46,7 @@ import java.util.List;
  * <h2>No {@code Block}, no {@code Location}, no Bukkit</h2>
  *
  * <p>The monolith took a {@code Block} and called {@code mid.getRelative(...).getLocation()}. Here
- * the centre is a {@link FieldPosition} — world name and block coordinates — and the caller turns
+ * the centre is a {@link FieldPosition} — world id and block coordinates — and the caller turns
  * the positions it gets back into flowers through
  * {@link dev.matswuuu.simulator.beeswarm.field.FieldService#getFlowerBlock(FieldPosition)}, which
  * needs no Bukkit type at all. That is the same narrowing slice 36 made for a sprinkler placement:

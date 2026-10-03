@@ -105,8 +105,15 @@ class StructureWiringTest {
         assertTrue(tail.contains("this::findPlayer"),
                 "a right-click names a Bukkit UUID and only the composition root knows how that "
                         + "becomes a BeeSwarmPlayer");
-        assertTrue(tail.contains("worldId ->"),
-                "and the placer needs a world id turned into a Bukkit World for the same reason");
+        assertTrue(tail.contains("findWorld"),
+                "and the placer needs a world id turned into a Bukkit World for the same reason. "
+                        + "The needle is the NAME rather than an inline `worldId ->` lambda on "
+                        + "purpose: that resolution was hoisted into a `findWorld` local because "
+                        + "two consumers need it - the placer here and the bubble sweep's "
+                        + "WorldFlowers lambda - and a world identity resolved two ways is the "
+                        + "hazard this repository spent four slices narrowing around. One named "
+                        + "resolution, handed to both, is the stronger claim, and this assertion "
+                        + "is what would notice it being inlined a second time.");
     }
 
     /**

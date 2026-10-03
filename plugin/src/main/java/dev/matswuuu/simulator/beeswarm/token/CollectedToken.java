@@ -50,15 +50,17 @@ import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
  *       {@code FieldPosition.of(Location)} answers {@code null} unless
  *       {@code location.getWorld() != null} — it keys flowers on {@code World.getName()}.</li>
  *   <li>A {@link BssToken} has no {@code Location}: it has a {@link dev.matswuuu.simulator.world.SimulatorWorld}
- *       id, which is the identity {@code EnemyMobService} and {@code HiveZone} use and is not
- *       established to be the same string as a Bukkit world name.</li>
+ *       id. That is now the <em>same</em> identity a {@link dev.matswuuu.simulator.beeswarm.field.FieldPosition}
+ *       carries, so the two are comparable — but they are still not a {@code Location}, and this
+ *       field stays absent.</li>
  *   <li>{@code SimulatorWorld} exposes no Bukkit {@code World} at all — only {@code getMap()}, a
  *       {@code dev.matswuuu.world.BaseWorld}, which needs {@code ru.cristalix.core:bukkit-api} and may
  *       not be on this module's test classpath.</li>
  * </ul>
  *
- * <p>So the only way to fill the field would be a {@code Function} this slice invents, wired from a
- * world id this repository cannot yet turn into a world. The {@code token-link} listener, when it is
+ * <p>So the only way to fill the field would be a {@code Function} this slice invents: resolving the
+ * id back to a Bukkit {@code World} needs the composition root, exactly as
+ * {@link dev.matswuuu.simulator.beeswarm.structure.StructurePlacements.StructurePlacement} does it. The {@code token-link} listener, when it is
  * written, takes a {@code FieldService} and resolves the flower itself from the token it is handed —
  * and by then it will also have the collecting player's Bukkit {@code Player}, whose world is the
  * token's world because {@link TokenService#tick} only offers a token to a candidate in the same

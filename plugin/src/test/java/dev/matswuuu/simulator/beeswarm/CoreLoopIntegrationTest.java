@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm;
 
+import dev.matswuuu.simulator.beeswarm.field.TestWorldIds;
 import dev.matswuuu.simulator.beeswarm.bee.BeeGatherAmountSource;
 import dev.matswuuu.simulator.beeswarm.bee.ServerBee;
 import dev.matswuuu.simulator.beeswarm.bee.ServerBeeEntityController;
@@ -246,7 +247,7 @@ class CoreLoopIntegrationTest {
         // boundary mid-test would re-pick a cell that holds no flower.
         TestBees.pinClock();
 
-        this.fields = new FieldService(List.of(
+        this.fields = new FieldService(TestWorldIds.NAMED, List.of(
                 new Field(FIELD,
                         1,                                  // beesRequired
                         0,                                  // capped at stage 0, so one value per flower

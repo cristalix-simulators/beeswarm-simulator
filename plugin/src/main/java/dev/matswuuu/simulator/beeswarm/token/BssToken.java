@@ -67,7 +67,7 @@ import java.util.UUID;
  * is ported; a token that used to be collectable only from head height is collectable from the
  * ground up, which is one block more forgiving and never less.
  *
- * <h2>{@code worldId} is the platform's world identity, not a Bukkit world name</h2>
+ * <h2>{@code worldId} is the platform's world identity — the only one there is</h2>
  *
  * <p>The monolith filtered candidate players with {@code player.getWorld().equals(tokenWorld)} on a
  * Bukkit {@code World}. Here the token carries a {@link dev.matswuuu.simulator.world.SimulatorWorld}
@@ -76,11 +76,16 @@ import java.util.UUID;
  * exists on both sides, and it is what lets the whole tick be unit-tested: {@code Bukkit.getWorld}
  * cannot be called from a test.
  *
- * <p><b>It is deliberately not {@code Location.getWorld().getName()}.</b> {@code
- * FieldPosition.of(Location)} keys flowers on the <em>Bukkit</em> world name, and this repository has
- * never had to reconcile the two identities — nothing carried both. A future slice that needs a
- * {@code Location} from a token is the place to settle it, and it is
- * {@link CollectedToken}'s class comment that says what breaks.
+ * <p><b>It is not, and no longer is anywhere else either, {@code Location.getWorld().getName()}.</b>
+ * A {@link dev.matswuuu.simulator.beeswarm.field.FieldPosition} used to key flowers on the Bukkit
+ * world name, which made this id a second convention rather than the only one, and four slices
+ * narrowed around the disagreement instead of settling it. There is one convention now: {@code
+ * FieldPosition}, {@link dev.matswuuu.simulator.beeswarm.util.PlayerPosition}, {@code HiveZone},
+ * {@code EnemyMobService} and this field all carry a {@code SimulatorWorld} id, and
+ * {@link dev.matswuuu.simulator.beeswarm.field.WorldIds} is the single place a Bukkit world becomes
+ * one. A slice that needs a {@code Location} from a token resolves it the way
+ * {@link dev.matswuuu.simulator.beeswarm.structure.StructurePlacements.StructurePlacement#location(org.bukkit.World)}
+ * does — by taking the resolved world as an argument.
  *
  * <h2>Immutable, and the position is copied in and out</h2>
  *

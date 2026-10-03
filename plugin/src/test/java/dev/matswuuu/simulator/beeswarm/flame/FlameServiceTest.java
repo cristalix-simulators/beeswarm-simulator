@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.flame;
 
+import dev.matswuuu.simulator.beeswarm.field.TestWorldIds;
 import dev.matswuuu.simulator.beeswarm.effect.BssEffectService;
 import dev.matswuuu.simulator.beeswarm.effect.BssStackableEffectContainer;
 import dev.matswuuu.simulator.beeswarm.field.Field;
@@ -132,7 +133,7 @@ class FlameServiceTest {
 
     @BeforeEach
     void wire() {
-        fieldService = new FieldService(List.of(
+        fieldService = new FieldService(TestWorldIds.NAMED, List.of(
                 new Field("sunflower", 1, 0, FieldColor.RED, Map.of(PollenColor.RED, 100.0),
                         new FieldArea(WORLD, MID, FIELD_RADIUS, 0))));
         // Every flower starts FULL. The shared fixture's field is capped at growth stage 0 so that

@@ -5,6 +5,7 @@ import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.stat.PollenColor;
 import dev.matswuuu.simulator.util.WeightedRandomPicker;
 import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 
@@ -122,9 +123,17 @@ public class FieldService {
     private final Map<String, Field> fields = new LinkedHashMap<>();
     private final Map<FieldPosition, FlowerBlock> flowerBlocks = new HashMap<>();
     private final Random random;
+    private final WorldIds worldIds;
 
-    public FieldService(ConfigSupplier<FieldConfig> fieldConfig) {
-        this(fieldConfig.get().getFieldsByName().values().stream()
+    /**
+     * The production constructor, and the only one that reads a shipped config.
+     *
+     * <p>{@code worldIds} is first because it is a collaborator and the argument after it is data —
+     * {@link WorldIds} says why the composition root supplies it rather than this class reaching for
+     * {@link dev.matswuuu.simulator.world.SimulatorWorldService}.
+     */
+    public FieldService(WorldIds worldIds, ConfigSupplier<FieldConfig> fieldConfig) {
+        this(worldIds, fieldConfig.get().getFieldsByName().values().stream()
                 .map(FieldService::toField)
                 .toList());
     }
@@ -133,18 +142,24 @@ public class FieldService {
      * Test seam: build a service over fields that were assembled in code. Duplicates are rejected
      * exactly as {@link FieldConfig#getFieldsByName()} rejects them, so the two paths cannot
      * disagree about what a repeated field name does.
+     *
+     * <p><b>The seam is required here too.</b> A test that asks a {@link Location} question has to
+     * say what its Bukkit world is called, which is the whole point: the fields say
+     * {@code FieldArea.world} and the location says something else, and it is the service's job to
+     * reconcile them rather than the test's job to make them equal by using one literal for both.
      */
-    public FieldService(Collection<Field> fields) {
-        this(fields, new Random());
+    public FieldService(WorldIds worldIds, Collection<Field> fields) {
+        this(worldIds, fields, new Random());
     }
 
     /**
      * The seeded form of the same thing, and the reason {@link #getRandomField} is assertable.
      *
-     * <p>Production uses the two-argument-free path and gets an unseeded {@link Random}, which is
-     * the monolith's {@code RandomUtil} behaviour exactly.
+     * <p>Production uses the unseeded path and gets an unseeded {@link Random}, which is the
+     * monolith's {@code RandomUtil} behaviour exactly.
      */
-    public FieldService(Collection<Field> fields, Random random) {
+    public FieldService(WorldIds worldIds, Collection<Field> fields, Random random) {
+        this.worldIds = Objects.requireNonNull(worldIds, "worldIds");
         this.random = Objects.requireNonNull(random, "random");
         for (Field field : fields) {
             if (this.fields.put(field.getName(), field) != null) {
@@ -246,26 +261,42 @@ public class FieldService {
     /**
      * The flower at a Bukkit location, or {@code null} if none of the fields covers it.
      *
-     * <p>A null location, or one with no world, is "no flower" rather than a throw — the callers
-     * are event handlers that ask about whatever block a player happened to interact with.
+     * <p>A null location, one with no world, or one in a world this platform does not manage, is
+     * "no flower" rather than a throw — the callers are event handlers that ask about whatever block
+     * a player happened to interact with.
      *
      * <p>Delegates to {@link #getFlowerBlock(FieldPosition)} rather than doing the lookup itself, so
-     * there is one place that knows how a flower is keyed.
+     * there is one place that knows how a flower is keyed, and reaches the id through
+     * {@link #worldIds} so there is one place that knows how a Bukkit world is named. See
+     * {@link WorldIds} for why that is a seam and not a {@code World#getName()} read.
      */
     public FlowerBlock getFlowerBlock(Location location) {
-        return getFlowerBlock(FieldPosition.of(location));
+        return getFlowerBlock(
+                FieldPosition.inWorld(worldId(location == null ? null : location.getWorld()),
+                        location));
+    }
+
+    /**
+     * The id of the world {@code world} is, or {@code null} when there is no such world.
+     *
+     * <p>Null-safe on the seam so the three {@code Location}/{@code Block}/{@code Player} overloads
+     * that funnel through here do not each have to ask.
+     */
+    private String worldId(World world) {
+        return world == null ? null : this.worldIds.idOf(world);
     }
 
     /**
      * The flower at a block position, or {@code null}.
      *
      * <p><b>This is the overload that exists so the sprinkler never needs a {@code Location}.</b>
-     * The map is keyed by {@link FieldPosition}, which already carries a Bukkit world
-     * <em>name</em>, so anything that starts from a block position can end there without
+     * The map is keyed by {@link FieldPosition}, which already carries a {@code SimulatorWorld}
+     * <em>id</em>, so anything that starts from a block position can end there without
      * {@link #getFlowerBlock(Location)} ever converting one. See
      * {@link dev.matswuuu.simulator.beeswarm.field.sprinkler.SprinklerConstruction} for what that
      * buys and why the alternative — resolving a {@code Location} back out of a construction —
-     * would have reintroduced the world-identity mismatch slice 35 recorded.
+     * would need a translation in the wrong direction, from an id this service cannot resolve on its
+     * own.
      *
      * <p>A null position is "no flower", for the same reason the {@code Location} overload treats a
      * null location as one.

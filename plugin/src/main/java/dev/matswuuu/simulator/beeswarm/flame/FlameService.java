@@ -437,9 +437,10 @@ public class FlameService {
      * unstarted, and does so before putting it in the map. Calling {@code begin} here as well would
      * be harmless today and wrong the moment the service grew a second path.
      *
-     * <p>The world guard is a <b>name</b> comparison here, against
-     * {@link FieldPosition#world()}. See {@link PlayerPosition} for why that is the only comparison
-     * available and what it costs.
+     * <p>The world guard compares {@link PlayerPosition#world()} against
+     * {@link FieldPosition#world()}, and both are the same {@link
+     * dev.matswuuu.simulator.world.SimulatorWorld} id. It used to be a Bukkit world name against
+     * an id, so the guard could only ever refuse. See {@link PlayerPosition}.
      */
     private void giveHeat(BeeSwarmPlayer owner, Flame flame) {
         PlayerPosition at = this.positions.positionOf(owner.getId());

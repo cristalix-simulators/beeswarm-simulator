@@ -2,6 +2,7 @@ package dev.matswuuu.simulator.beeswarm.field.sprinkler;
 
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
+import dev.matswuuu.simulator.beeswarm.field.TestWorldIds;
 import dev.matswuuu.simulator.beeswarm.field.Field;
 import dev.matswuuu.simulator.beeswarm.field.FieldArea;
 import dev.matswuuu.simulator.beeswarm.field.FieldColor;
@@ -79,14 +80,20 @@ import static org.mockito.Mockito.when;
  * frozen and {@code Field}'s constructor takes its seven values directly. The service, the item
  * factory, the {@code GameObjectService}, the config and the stats are all production classes.
  *
- * <h2>The world is a Bukkit world name throughout</h2>
+ * <h2>The world is one identifier throughout</h2>
  *
- * <p>{@code FieldPosition.world} is {@code World.getName()} and {@link SprinklerConstruction}'s
- * {@code isTooCloseTo} takes the same convention as a {@code String}. Every world below is one
- * literal, and the assertion that would notice a {@code SimulatorWorld::getId} leaking in is
- * {@link #aConstructionInAnotherWorldIsNeverTooClose()} — which is false only because the two
- * conventions produce different strings, and which would silently start refusing every placement if
- * they ever became the same.
+ * <p>{@code FieldPosition.world} is a {@link dev.matswuuu.simulator.world.SimulatorWorld} id and
+ * {@link SprinklerConstruction}'s {@code isTooCloseTo} takes the same convention as a {@code
+ * String}, so the guard compares like with like. Every world below is one literal.
+ *
+ * <p>This section used to be titled "the world is a Bukkit world name throughout" and to explain
+ * that {@link #aConstructionInAnotherWorldIsNeverTooClose()} was false only because two conventions
+ * produced different strings. That is gone: the two conventions <em>are</em> one now, so the
+ * assertion is false because the worlds genuinely differ, and it can no longer invert silently by
+ * the conventions becoming equal — there is only one of them. The two-sided guard it pins is the
+ * monolith's, and it is asserted on its own terms now rather than as a tripwire for a hazard that
+ * has been resolved. The convention itself is pinned where the translation is, in
+ * {@code FieldServiceTest.aBukkitWorldNameIsTranslatedRatherThanUsed}.
  */
 class SprinklerServiceTest {
 
@@ -130,7 +137,7 @@ class SprinklerServiceTest {
 
     /** A {@code FieldService} over one field of the given colour, a radius-6 cylinder at {@link #MID}. */
     private static FieldService fieldService(FieldColor colour) {
-        return new FieldService(List.of(
+        return new FieldService(TestWorldIds.NAMED, List.of(
                 new Field("sunflower", 5, 1, colour, Map.of(PollenColor.RED, 100.0),
                         new FieldArea(WORLD, MID, FIELD_RADIUS, 0))));
     }
@@ -671,9 +678,9 @@ class SprinklerServiceTest {
         assertFalse(here.isTooCloseTo("another-world", 0, 64, 0),
                 "the monolith's `location.getWorld().equals(world) && …` guard comes first, so two "
                         + "worlds' coordinates are not a distance. This is also the assertion that "
-                        + "would notice a SimulatorWorld::getId being compared against a Bukkit "
-                        + "world name: both are Strings, nothing throws, and the result would be "
-                        + "every placement silently refused - see the task report");
+                        + "would notice the world being identified by something other than a "
+                        + "SimulatorWorld id: both are Strings, nothing throws, and the result "
+                        + "would be every placement silently refused");
         assertFalse(here.isTooCloseTo(null, 0, 64, 0),
                 "and a null world is not too close rather than a NullPointerException");
         assertTrue(here.isTooCloseTo(WORLD, 0, 64, 0), "while the same coordinates are");

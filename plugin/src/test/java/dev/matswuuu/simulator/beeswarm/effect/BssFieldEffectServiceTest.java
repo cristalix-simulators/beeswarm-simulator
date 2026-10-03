@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.effect;
 
+import dev.matswuuu.simulator.beeswarm.field.TestWorldIds;
 import dev.matswuuu.simulator.beeswarm.field.Field;
 import dev.matswuuu.simulator.beeswarm.field.FieldArea;
 import dev.matswuuu.simulator.beeswarm.field.FieldColor;
@@ -81,7 +82,7 @@ class BssFieldEffectServiceTest {
 
     @BeforeEach
     void wire() {
-        fieldService = new FieldService(List.of(
+        fieldService = new FieldService(TestWorldIds.NAMED, List.of(
                 field("sunflower"),
                 field("clover"),
                 field("dandelion")));

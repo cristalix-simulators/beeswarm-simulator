@@ -65,7 +65,7 @@ import java.util.function.Function;
  * <h2>No chunk is touched here, and that is not an oversight</h2>
  *
  * <p>{@link FieldService#getFlowerBlock(Location)} is a map lookup on
- * {@code (world name, block x, block y, block z)} — it reads no block and needs no loaded chunk. The
+ * {@code (world id, block x, block y, block z)} — it reads no block and needs no loaded chunk. The
  * one call on this path that does touch the world is {@code BeeEntityController.isPollen}, during
  * the search, and that is where {@link dev.matswuuu.simulator.beeswarm.field.PollenBlocks}'s
  * unloaded-chunk guard lives. A {@code V3} cannot be looked up directly, hence the {@code Location},

@@ -2,6 +2,7 @@ package dev.matswuuu.simulator.beeswarm.item.special;
 
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
+import dev.matswuuu.simulator.beeswarm.field.TestWorldIds;
 import dev.matswuuu.simulator.beeswarm.config.ConfigResourcesTest;
 import dev.matswuuu.simulator.beeswarm.field.Field;
 import dev.matswuuu.simulator.beeswarm.field.FieldArea;
@@ -751,7 +752,7 @@ class BssSpecialItemWiringTest {
         // The monolith's gumdrop() returned false when verifyOnField failed and the caller set
         // amount to 0. "No flower in range" is the same answer for the same reason: nothing
         // happened, so nothing may be consumed.
-        FieldService emptyField = new FieldService(List.of(
+        FieldService emptyField = new FieldService(TestWorldIds.NAMED, List.of(
                 new Field("elsewhere", 0, 0, FieldColor.ANY,
                         Map.of(dev.matswuuu.simulator.beeswarm.stat.PollenColor.WHITE, 100.0),
                         new FieldArea("some-other-world", new V3(0, 64, 0), 1, 0))));
@@ -872,7 +873,7 @@ class BssSpecialItemWiringTest {
                         + "fieldService.verifyOnField(user) == null branch");
 
         // Guard three: an INFINITIVE field. A separate service so the first two guards pass.
-        FieldService infinitive = new FieldService(List.of(
+        FieldService infinitive = new FieldService(TestWorldIds.NAMED, List.of(
                 new Field(FIELD, 0, 0, FieldColor.INFINITIVE, Map.of(
                         dev.matswuuu.simulator.beeswarm.stat.PollenColor.WHITE, 100.0), area())));
         BeeSwarmPlayer onInfinitive = playerHolding(0.0, 1e9, Map.of());
@@ -1099,7 +1100,7 @@ class BssSpecialItemWiringTest {
     }
 
     private static FieldService fieldService() {
-        return new FieldService(List.of(
+        return new FieldService(TestWorldIds.NAMED, List.of(
                 new Field(FIELD, 0, 0, FieldColor.ANY, Map.of(
                         dev.matswuuu.simulator.beeswarm.stat.PollenColor.WHITE, 100.0), area())));
     }

@@ -109,7 +109,7 @@ class FlowerStateExpiryTest {
      */
     @Test
     void theBoostAndItsRemovalCoverEveryFlowerInTheField() {
-        FieldService service = new FieldService(List.of(
+        FieldService service = new FieldService(TestWorldIds.NAMED, List.of(
                 new Field("sunflower", 0, 0, FieldColor.WHITE, Map.of(PollenColor.WHITE, 100.0),
                         new FieldArea("apiary", new V3(0, 64, 0), 2, 0))));
         assertEquals(13, service.getFlowerBlocks().size(), "a radius-2 disc at height 0");

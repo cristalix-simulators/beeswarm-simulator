@@ -735,7 +735,43 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // collection path.
         new TokenService(messageService, Bukkit::getPlayer, this::findPlayer);
 
-        FieldService fieldService = new FieldService(configModule.getFieldConfig());
+        // findWorld is the id -> Bukkit World direction of the one world translation, and it is a NAMED
+        // local rather than a second inline lambda because two consumers need it and a world
+        // identity resolved two ways is the hazard this whole change exists to remove: the NPC
+        // placer (below) and the bubble sweep's WorldFlowers lambda. SimulatorWorldService has no
+        // Bukkit-world accessor, so this file is the only place that knows how an id becomes a World.
+        //
+        // `.orElse(null)` for a world that resolves to nothing is the same answer the placer already
+        // gave: getWorlds() is loaded state and getMap() is its pasted map, so a world whose map has
+        // not finished pasting answers null, and neither consumer wants a throw for it.
+        java.util.function.Function<String, World> findWorld =
+                worldId -> worldService.getWorld(worldId).map(SimulatorWorld::getMap)
+                        .map(dev.matswuuu.world.BaseWorld::getWorld)
+                        .orElse(null);
+
+        // FieldService, and `worldIds` is the seventh seam of this file's function-reference seams —
+        // after this::findPosition, this::findPlayer, this::findPlayer(UUID), this::findBukkitPosition,
+        // the WorldFlowers lambda below and the StructureNpcPlacer lookup at
+        // `worldId -> worldService.getWorld(worldId)…`. It is the mirror of that last one: the placer
+        // turns an id INTO a Bukkit World, this turns a Bukkit World INTO an id, and both are this
+        // file because SimulatorWorldService exposes the two calls and nothing else in the
+        // repository can reach them.
+        //
+        // WHY THE LOOKUP IS NOT `world.getName()`, and why this line is the fix rather than a
+        // rename: `configs/field.yml` declares every field as `world: 'apiary'`, which is this
+        // platform's world id, while FieldService used to key its flower map on whatever Bukkit
+        // called the loaded world. Both are Strings, nothing threw, and getFlowerBlock(Location)
+        // answered null for every block of every field. The platform's own
+        // getWorld(org.bukkit.World) compares through SimulatorWorld.getMap().getWorld() — Bukkit
+        // identity, not a name — so it is the right resolution and there is nothing to reimplement.
+        //
+        // `orElse(null)` is a real answer, not a failure: a Bukkit world the world config does not
+        // declare cannot name a field, so a lookup in one finds nothing, which is what the Location
+        // overload reports for a block that is not in a field anyway. Main thread only, and it is —
+        // every caller is an event handler or a Bukkit repeating task.
+        FieldService fieldService = new FieldService(
+                world -> worldService.getWorld(world).map(SimulatorWorld::getId).orElse(null),
+                configModule.getFieldConfig());
         PollenManager pollenManager = new PollenManager(fieldService, new Random(), collectionProgress);
 
         // The field service is a FIELD, and for `sprinklerService`'s reason and with the same reader
@@ -829,9 +865,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 this.structureService,
                 placements,
                 this::findPlayer,
-                worldId -> worldService.getWorld(worldId).map(SimulatorWorld::getMap)
-                        .map(dev.matswuuu.world.BaseWorld::getWorld)
-                        .orElse(null));
+                findWorld);
 
         GameObject.REGISTRY.registerSubtype(BssTool.TYPE, BssTool.class);
         GameObjectDocument.REGISTRY.registerSubtype(BssTool.TYPE, BssItemDocument.class);
@@ -1227,18 +1261,21 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 this::findBukkitPosition,
                 System::currentTimeMillis);
 
-        // `worldFlowers` is the sixth seam and the only one that takes a world name rather than a
+        // `worldFlowers` is the sixth seam and the only one that takes a world rather than a
         // player: BubbleService asks the WORLD whether a block is still a flower, which is a
-        // Block#getTypeId() read, and resolving a FieldPosition's Bukkit world name back into a
-        // World is Bukkit. `Bukkit.getWorld` answers null for an unloaded world, which is the
-        // right answer here: a bubble in an unloaded world pays nothing and stays until it expires,
-        // where the monolith would have paid out of a block the world no longer held.
+        // Block#getTypeId() read. Its argument is a `SimulatorWorld` id — the same identity a
+        // FieldPosition carries — so it is resolved with `findWorld` below, which is the id ->
+        // Bukkit World direction, and NOT with `Bukkit.getWorld(id)`, which would look a Bukkit
+        // world name up under a platform id and answer null for every world the platform manages.
+        // That resolution is null for an unloaded world, which is the right answer here: a bubble in
+        // an unloaded world pays nothing and stays until it expires, where the monolith would have
+        // paid out of a block the world no longer held.
         this.bubbleService = new BubbleService(
                 fieldService,
                 pollenManager,
                 configModule.getBubbleConfig(),
                 (world, x, y, z) -> {
-                    World bukkitWorld = Bukkit.getWorld(world);
+                    World bukkitWorld = findWorld.apply(world);
                     return bukkitWorld != null && PollenBlocks.isPollen(bukkitWorld.getBlockAt(x, y, z));
                 },
                 this::findPlayer,
@@ -1564,8 +1601,17 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
             return null;
         }
         Location location = bukkit.getLocation();
+        // The world is this platform's id, NOT `location.getWorld().getName()`, and it is
+        // translated here rather than in PlayerPosition because this file is where
+        // SimulatorWorldService is reachable. It has to be the SAME identity a FieldPosition
+        // carries: the flame and bubble sweeps compare the two with String#equals and nothing
+        // throws when they disagree, which is exactly how a guard silently turns into a match. The
+        // empty string is PlayerPosition.detached's own sentinel and keeps "a world this platform
+        // does not manage" unequal to every real world rather than a match for one of them.
         return new PlayerPosition(
-                location.getWorld() == null ? "" : location.getWorld().getName(),
+                location.getWorld() == null ? ""
+                        : worldService.getWorld(location.getWorld()).map(SimulatorWorld::getId)
+                                .orElse(""),
                 location.getX(), location.getY(), location.getZ());
     }
 

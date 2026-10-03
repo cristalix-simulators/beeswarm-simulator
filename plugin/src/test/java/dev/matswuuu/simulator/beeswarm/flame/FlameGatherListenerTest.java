@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.flame;
 
+import dev.matswuuu.simulator.beeswarm.field.TestWorldIds;
 import dev.matswuuu.simulator.beeswarm.bee.BssBeeType;
 import dev.matswuuu.simulator.beeswarm.bee.GatheredBee;
 import dev.matswuuu.simulator.beeswarm.field.Field;
@@ -74,7 +75,7 @@ class FlameGatherListenerTest {
 
     @BeforeEach
     void wire() {
-        fieldService = new FieldService(List.of(
+        fieldService = new FieldService(TestWorldIds.NAMED, List.of(
                 new Field("sunflower", 1, 0, FieldColor.RED, Map.of(PollenColor.RED, 100.0),
                         new FieldArea(WORLD, MID, 1.0, 0))));
         BeeSwarmPlayer fresh = new BeeSwarmPlayer(PollenFixtures.PLAYER_ID);

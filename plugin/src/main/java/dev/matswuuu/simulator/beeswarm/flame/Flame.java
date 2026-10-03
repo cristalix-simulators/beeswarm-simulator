@@ -19,11 +19,11 @@ import java.util.UUID;
  *       be mutated by whoever holds it while a sweep is walking the registry. It is also the type
  *       that made the monolith's own {@code FieldService.getFlowerBlocks0} the only route to the
  *       surrounding flowers. {@link dev.matswuuu.simulator.beeswarm.field.FieldPosition} is the
- *       repo's block position — world <em>name</em> plus integer coordinates — and
+ *       repo's block position — world <em>id</em> plus integer coordinates — and
  *       {@link dev.matswuuu.simulator.beeswarm.field.FieldService#getFlowerBlock(FieldPosition)}
- *       takes it directly, so nothing here needs a Bukkit type at all. The narrowing and its
- *       residual world-identity hazard are recorded on {@link FieldPosition} and in slice 35's
- *       report.</li>
+ *       takes it directly, so nothing here needs a Bukkit type at all. That id is the same
+ *       {@link dev.matswuuu.simulator.world.SimulatorWorld} id the flame's own world guard
+ *       compares against; see {@link FieldPosition} for the one convention.</li>
  *   <li><b>{@link Collection} rather than a bare {@code Set}.</b> {@code FlowerBlock} is a Lombok
  *       {@code @Getter} class with no {@code equals}, so a {@code Set} of them is an
  *       <em>identity</em> set: the monolith's {@code Collectors.toSet()} was collecting distinct
