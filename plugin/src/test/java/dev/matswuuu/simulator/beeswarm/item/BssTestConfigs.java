@@ -11,6 +11,7 @@ import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig;
 import dev.matswuuu.simulator.beeswarm.config.ConfigResourcesTest;
 import dev.matswuuu.simulator.beeswarm.donate.DonateCatalogue;
 import dev.matswuuu.simulator.beeswarm.entity.mob.enemy.EnemyMobConfiguration;
+import dev.matswuuu.simulator.beeswarm.challenge.ant.config.AntChallengeConfig;
 import dev.matswuuu.simulator.beeswarm.field.FieldConfig;
 import dev.matswuuu.simulator.beeswarm.field.sprout.config.SproutConfig;
 import dev.matswuuu.simulator.beeswarm.flame.FlameConfiguration;
@@ -675,6 +676,18 @@ public final class BssTestConfigs {
      */
     public static ConfigSupplier<SproutConfig> sproutConfig() {
         return supplier(SproutConfig.class, "simulator.beeswarm.sprout");
+    }
+
+    /**
+     * The shipped {@code challenge.yml}, on the prefix the migration tool had already reserved for
+     * the monolith's {@code beeswarm/challenge/ant.yml} — {@code simulator.beeswarm.challenge.ant}.
+     *
+     * <p>The ant-challenge slice's one recipe, and it is here rather than in the challenge package for
+     * {@link #sproutConfig()}'s reason: one recipe per prefix, all built the same way, so the README's
+     * own rule points here.
+     */
+    public static ConfigSupplier<AntChallengeConfig> challengeConfig() {
+        return supplier(AntChallengeConfig.class, "simulator.beeswarm.challenge.ant");
     }
 
     private static <T> ConfigSupplier<T> supplier(Class<T> configClass, String prefix) {

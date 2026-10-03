@@ -120,12 +120,20 @@ class BssFlameWiringTest {
         // regrowth period for life. The eighth is the sprout sweep, and it is the one this test most
         // wants named: it is the only sweep in the file that PAYS anything, so a version of it that
         // died silently would freeze every sprout in the game and the log would say nothing.
-        assertEquals(8, count(module, "SafeScheduler.scheduleRepeating("),
-                "eight sweeps: the effect expiry and the sprinkler from earlier slices, the flame "
+        //
+        // The NINTH is the ant challenge sweep, added by the ant-challenge slice, and this is the
+        // SECOND time the count and the list have had to move together - which is the point of the
+        // list. The ninth is the ant challenge's AntChallengeInfoUpdateScheduled, and it is the
+        // second sweep that pays (a finished challenge's reward band), so the same silent death
+        // would leave every expired challenge in its PlayerAntChallengeData state forever with no
+        // reward, no teleport back to spawn and no end packet. Renamed to NINE and extended below.
+        assertEquals(9, count(module, "SafeScheduler.scheduleRepeating("),
+                "nine sweeps: the effect expiry and the sprinkler from earlier slices, the flame "
                         + "and the bubble from slice 38, the phenomenon sweep from slice 39, the "
                         + "walking-passive sweep from slice 40, the flower-state expiry sweep "
-                        + "from the field unfreeze, and the sprout sweep from the sprout slice. "
-                        + "A ninth would be a sweep this test has never "
+                        + "from the field unfreeze, the sprout sweep from the sprout slice, and "
+                        + "the ant challenge sweep from the ant-challenge slice. "
+                        + "A tenth would be a sweep this test has never "
                         + "heard of; one of these scheduled twice would pay every flame twice, "
                         + "because Bukkit runs two independent timers.\n" + module);
         //
@@ -142,7 +150,8 @@ class BssFlameWiringTest {
                 "PhenomenonService.TASK_NAME",
                 "WalkingPassiveService.TASK_NAME",
                 "FieldService.STATE_SWEEP_TASK_NAME",
-                "SproutService.TASK_NAME");
+                "SproutService.TASK_NAME",
+                "AntChallengeService.TASK_NAME");
         int named = 0;
         for (String identifier : taskNameIdentifiers) {
             int occurrences = count(module, identifier);

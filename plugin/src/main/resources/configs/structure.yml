@@ -63,8 +63,18 @@
 #   dispenser      PORTED. Its `items:` becomes GameObjectRewards handed to the platform's
 #                  RewardService, which grants them through its own GameObjectRewardHandler. The one
 #                  entry names ant-pass, which is not a GameObject here, so a press is NO_REWARD.
-#   ant-accessor   blocked on challenge/ant/ - the enemy ants, the rounds, the lawnmower, the
-#                  per-player score - and on an ANT_PASS item that does not exist here.
+#   ant-accessor   still RULE_NOT_PORTED, and the reason is now ONE item. The challenge/ant/
+#                  subsystem IS here: AntChallengeService runs the rounds, the once-a-second
+#                  sweep, the pollen progress (AntChallengePollenListener is the fourth listener
+#                  on PollenManager's composed consumer) and the reward band. What the rule spent
+#                  is an ant-pass, and `ant-pass` is a monolith item.base.other inventory entry
+#                  rather than a GameObject in this build - which is why the dispenser's own
+#                  shipped table above already refuses for the same reason. Two caveats on what a
+#                  ported rule would buy: a round would open with no ants in it, because the ant
+#                  entity family (RegularAnt, FireAnt, FlyingAnt, ArmyAnt, GiantAnt,
+#                  CollidableAnt, Lawnmower) is not ported and nothing spawns them; and a
+#                  challenge would score zero, so it would pay the 0 band. Read
+#                  StructureService.missingRule(ANT_ACCESSOR) for the long form.
 #   instant-       blocked on a shared home for the instant conversion. It exists, correctly
 #     converter      transcribed, as BssSpecialItemHandler.instantConvert for the micro-converter
 #                  item - but it is private and hive/ is frozen, and a second copy of a money-paying

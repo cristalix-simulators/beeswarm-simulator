@@ -1766,6 +1766,60 @@ RULES: tuple[Rule, ...] = (
          "vanilla renders RAIN for a storm on a temperate biome - a phenomenon announced as snow that "
          "rains is worse than one that does not happen. Its 0.25 weight stays in phenomenon.yml and "
          "is filtered out of the picker. NOT carried: the effect: block's two buffs"),
+    # Task 56, the ant challenge. `deferred | later` -> `migrated | 56`, on the ONE file the monolith
+    # put under the bare `challenge.ant` key. The reserved target already had the `.ant`, because
+    # `document_keys` walks the key path and this file declared `challenge.ant` - so
+    # `simulator.beeswarm.challenge.ant` is a CHILD prefix with no parent, the same shape as
+    # `simulator.beeswarm.phenomenon.draught`.
+    #
+    # Everything in the file is carried verbatim: `duration 5m` -> `PT5M` (Jackson reads
+    # java.time.Duration as ISO-8601 and Spring's relaxed shorthand does not parse), `lawnmowerRound 6`,
+    # `requirementPerRound 2000`, all FIVE wave keys with their thirteen ant counts, and all five
+    # reward bands with their eighteen rows. `type:` is dropped from every row - the eighteen rows said
+    # `ITEM` or `AMULET` and both are a GameObject on this platform, so there is nothing left to select
+    # between, exactly as `configs/sprout.yml` dropped its own 297.
+    #
+    # The amulet rows are the interesting ones: they stated NO min, NO max and NO probability, which is
+    # the monolith's `Reward.min = 1` default plus its `getProbability()` zero-means-one sentinel. So
+    # `AntChallengeConfig` fills min 1, max 1 and probability 1.0 for them, and the file writes all
+    # three out rather than relying on the defaults, because a row whose meaning depends on a sentinel is
+    # worth writing down.
+    #
+    # NOT carried: the `antsJson` map, which a `@Autowired` setter filled with
+    # `Class.forName(...).getAsString()` over the ant entity classes and stored as raw GSON JsonObjects.
+    # Those classes (RegularAnt, FireAnt, FlyingAnt, AimingAnt, ArmyAnt, GiantAnt, CollidableAnt,
+    # Lawnmower and their NBT-carrying entities) are not ported, and the NAMES they were keyed by are
+    # the six ant kinds in `waves:` - which are carried.
+    #
+    # `antField` and `lawnmowerArea` are not config on this platform at all: the monolith computed them
+    # in a setter from `fieldService.getField("ant")`, and `AntChallengeService` reads the same
+    # `configs/field.yml` entry instead.
+    #
+    # `waves` and `lawnmowerRound` are carried with NO reader, which is the finding rather than an
+    # oversight: `AntChallengeStartRoundMobEventListener` and `LawnmowerMovementScheduled` are the two
+    # that read them and neither is ported, because nothing spawns the ant mobs and no `spawnArea`
+    # resolves. They are carried because they are the two numbers the mob-entity wave needs verbatim.
+    #
+    # Grants NO stat: every reward row is an ITEM or an AMULET, never a Stat leaf, so
+    # `simulator.beeswarm.challenge.ant` must stay OUT of
+    # `ConfigResourcesTest.STAT_REFERENCING_PREFIXES` - a listed prefix that yields zero references is
+    # a build failure rather than coverage.
+    Rule("challenge", _path_is("beeswarm/challenge/ant.yml"),
+         "simulator.beeswarm.challenge.ant", "migrated", "56",
+         "the one monolith file under the bare `challenge.ant` key, on the CHILD prefix the tool had "
+         "already reserved; 5m -> PT5M and `type:` dropped from all 18 reward rows because both ITEM "
+         "and AMULET are a GameObject here. Every number verbatim: lawnmowerRound 6, "
+         "requirementPerRound 2000, five wave keys with their 13 counts, five reward bands with 18 "
+         "rows. The 5 amulet rows state no range and no probability, which is the monolith's min=1 "
+         "default and its getProbability() zero-means-one sentinel, so min/max/probability are written "
+         "out as 1/1/1.0. NOT carried: `antsJson`, which a setter filled with Class.forName over ant "
+         "entity classes that do not exist and held as raw GSON JsonObjects - the NAMES it keyed are the "
+         "six ant kinds in `waves`, and those are carried; and antField/lawnmowerArea, which the "
+         "monolith derived from fieldService.getField('ant') and AntChallengeService reads from "
+         "configs/field.yml instead. `waves` and `lawnmowerRound` are carried with NO reader: their only "
+         "readers are the mob spawn listener and the lawnmower task, neither ported because nothing "
+         "spawns ants. Grants NO stat, so the prefix stays out of "
+         "ConfigResourcesTest.STAT_REFERENCING_PREFIXES"),
     # ---- Later: no prefix at all, because the subsystem does not exist ------------------
     Rule("bounding-boxes", _path_is("beeswarm/structure/structure.yml", "beeswarm/sprout/sprout-structure.yml",
                                      "beeswarm/item/equipable/sprinkler/sprinkler-structure.yml"),

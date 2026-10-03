@@ -6,6 +6,8 @@ import dev.matswuuu.simulator.beeswarm.badge.BssBadgeService;
 import dev.matswuuu.simulator.beeswarm.bubble.BubbleCollectPollenListener;
 import dev.matswuuu.simulator.beeswarm.bubble.BubbleGatherListener;
 import dev.matswuuu.simulator.beeswarm.bubble.BubbleService;
+import dev.matswuuu.simulator.beeswarm.challenge.ant.AntChallengePollenListener;
+import dev.matswuuu.simulator.beeswarm.challenge.ant.AntChallengeService;
 import dev.matswuuu.simulator.beeswarm.structure.StructureNpcPlacer;
 import dev.matswuuu.simulator.beeswarm.structure.StructureType;
 import dev.matswuuu.simulator.beeswarm.structure.StructurePlacements;
@@ -25,6 +27,7 @@ import dev.matswuuu.simulator.beeswarm.donate.BssHoneyDonateProcessor;
 import dev.matswuuu.simulator.beeswarm.donate.BssItemDonateProcessor;
 import dev.matswuuu.simulator.beeswarm.field.sprout.SproutCollectPollenListener;
 import dev.matswuuu.simulator.beeswarm.field.sprout.SproutService;
+import dev.matswuuu.simulator.beeswarm.field.Field;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.field.PollenBlocks;
 import dev.matswuuu.simulator.beeswarm.flame.FlameCollectPollenListener;
@@ -435,7 +438,8 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      *
      * <p>A field for {@link #bubbleService()}'s reason and with the same reader shape: the sweep is a
      * Bukkit repeating task over the online players, so it needs no per-player hook and is not one of
-     * this class's handed-out services. It is the <b>TENTH</b> and last task this file schedules.
+     * this class's handed-out services. It is the <b>tenth</b> of the thirteen tasks this file
+     * schedules.
      *
      * <p>{@code null} between the two hooks, which is never observable — a repeating task cannot fire
      * before the plugin is enabled.
@@ -479,7 +483,8 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      *
      * <p>A field for {@link #bubbleService}'s reason and with the same reader shape: the sweep is a
      * Bukkit repeating task over this service's own registry, so it needs no per-player hook and is not
-     * one of this class's handed-out services. It is the <b>ninth</b> and last task this file schedules.
+     * one of this class's handed-out services. It is the <b>ninth</b> of the thirteen tasks this
+     * file schedules.
      *
      * <p>{@code null} between the two hooks, which is never observable — a repeating task cannot
      * fire before the plugin is enabled.
@@ -514,6 +519,28 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
     /** {@link #phenomenonService()}'s reason, for the wiring test. */
     SproutService sproutService() {
         return this.sproutService;
+    }
+
+    /**
+     * The ant challenge, built in {@code registerBeans()} and <b>scheduled</b> in
+     * {@code postInit()}, beside the sprout sweep.
+     *
+     * <p>A field for {@link #sproutService}'s reason and with the same reader shape: the sweep is a
+     * Bukkit repeating task over this service's own registry, so it needs no per-player hook and is not
+     * one of this class's handed-out services. It is also read by the two readers below — the composed
+     * {@code Consumer<PollenCollection>} and, through it, the round arithmetic — neither of which reaches
+     * it through this field, because both are constructed here from the local below.
+     *
+     * <p>{@code null} between the two hooks, which is never observable — a repeating task cannot fire
+     * before the plugin is enabled.
+     *
+     * @see dev.matswuuu.simulator.beeswarm.challenge.ant.AntChallengeService
+     */
+    private AntChallengeService antChallengeService;
+
+    /** {@link #sproutService()}'s reason, for the wiring test. */
+    AntChallengeService antChallengeService() {
+        return this.antChallengeService;
     }
 
     /**
@@ -1515,16 +1542,91 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // but the field's Sprout, so PollenManagerNotificationTest's payout proof covers it unchanged:
         // the sprout service is built here and handed to it, and the payout comparison runs with this
         // composed consumer attached.
+
+        // THE FOURTH LISTENER IS THE ANT CHALLENGE, and it is the one whose cancelled half is already
+        // here. PlayerCollectPollenAntChallengeEventListener is the third of the seven monolith
+        // listeners this seam refused by name, and it is now four statements as a
+        // Consumer<PollenCollection>: resolve the field off the flower, and if it is `ant`, bank the
+        // trip toward the round requirement.
+        //
+        // Its `event.setCancelled(true)` does NOT come across, and does not need to: `ant` is the one
+        // INFINITIVE field in configs/field.yml, its flowers are InfinitiveFlowerBlocks, and
+        // PollenManager's `remaining >= 1 && !infinitive` guard already means pollen taken on the
+        // arena is never the player's - challenge or no challenge. That has been true since slice 9.
+        // What the cancellation also did, and what did not survive, was make collectPollen return the
+        // empty CollectedPollenData, whose `source()` is null, and ServerBeeGatherHandler fires
+        // `onGathered` only when source is non-null - so a bee gathering on the arena no longer
+        // declines to spawn a flame or a bubble. AntChallengeService's class comment names that
+        // divergence, and closing it would mean giving a collection listener a veto over the funnel,
+        // which PollenManager's own contract forbids.
+        //
+        // The service is a FIELD, not the bare `new` the ability, token, treat, jelly, passive and
+        // field-effect services take, for sproutService's reason: postInit() schedules its sweep from
+        // here, and a local of registerBeans() is not visible in postInit(). Its sweep is the
+        // monolith's AntChallengeInfoUpdateScheduled, folded onto the service that owns the registry
+        // for the reason FieldService.removeExpiredStates was folded onto FieldService - there is no
+        // handler registry to fill, because the whole of that task is "for each active challenge, is it
+        // still running and still in the arena, and if so tell the client".
+        //
+        // `this::findBukkitPosition` is the SAME seam the flame and bubble sweeps and the walking
+        // passive take, not a tenth copy of the Bukkit.getOnlinePlayers walk - the arena test needs the
+        // world as this platform's id and the player's exact position, which is exactly what
+        // PlayerPosition carries and what a Bukkit Location would answer wrongly for.
+        //
+        // The two teleports are seams because AntChallengeService holds no org.bukkit.World: the
+        // monolith's `player.teleport(fieldBB.getMid().add(0,1,0))` and its
+        // `gameWorldService.teleportToSpawn(player, challengeWorld)`. The spawn one is the platform's
+        // OWN `SimulatorWorldService.teleport(player, world)`, whose bytecode resolves a map point named
+        // `spawn` and calls setCurrentWorld - so it is the descendant of the monolith's call rather
+        // than a reimplementation. `getWorld(id)` is an Optional and NOT `requireWorld(id)`, which
+        // throws: this line is inside registerBeans() and the platform's requireLocation throws on a
+        // missing point, which would take boot down over a map annotation. Same contract HiveZone and
+        // StructurePlacements have.
+        //
+        // NOT one of this class's handed-out services: postInit() holds the sweep and the composed
+        // consumer holds the pollen half.
+        this.antChallengeService = new AntChallengeService(
+                fieldService,
+                configModule.getAntChallengeConfig(),
+                System::currentTimeMillis,
+                Bukkit::getPlayer,
+                this::findBukkitPosition,
+                this::findPlayer,
+                rewardService,
+                gameObjectService,
+                new Random(),
+                messageService,
+                (player, mid) -> {
+                    Player bukkit = player == null ? null : player.getPlayer();
+                    Field arenaField = fieldService.getField(AntChallengeService.ARENA_FIELD_NAME);
+                    World arenaWorld = arenaField == null ? null
+                            : findWorld.apply(arenaField.getArea().world());
+                    if (bukkit != null && arenaWorld != null) {
+                        bukkit.teleport(new Location(arenaWorld, mid.getX(), mid.getY(), mid.getZ()));
+                    }
+                },
+                player -> {
+                    Field arenaField = fieldService.getField(AntChallengeService.ARENA_FIELD_NAME);
+                    if (player == null || arenaField == null) {
+                        return;
+                    }
+                    worldService.getWorld(arenaField.getArea().world())
+                            .ifPresent(arenaWorld -> worldService.teleport(player, arenaWorld));
+                });
+
         FlameCollectPollenListener flameOnCollect =
                 new FlameCollectPollenListener(this.flameService, new Random());
         BubbleCollectPollenListener bubbleOnCollect =
                 new BubbleCollectPollenListener(this.bubbleService, new Random());
         SproutCollectPollenListener sproutOnCollect =
                 new SproutCollectPollenListener(fieldService, sproutService);
+        AntChallengePollenListener antOnCollect =
+                new AntChallengePollenListener(fieldService, antChallengeService);
         pollenManager.setCollectionListeners(collected -> {
             flameOnCollect.accept(collected);
             bubbleOnCollect.accept(collected);
             sproutOnCollect.accept(collected);
+            antOnCollect.accept(collected);
         });
 
         // The passive subsystem's client half, and a statement here with no assignment, the shape
@@ -1990,7 +2092,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 BubbleService.PERIOD_TICKS,
                 BubbleService.PERIOD_TICKS);
 
-        // The phenomenon sweep, and the NINTH and last task this file schedules. SafeScheduler for
+        // The phenomenon sweep, and the ninth of the thirteen this file schedules. SafeScheduler for
         // the reason every task here does, and with more reason than any of the other eight: this one
         // calls out into two OTHER services' state (FlameService's lifetime multiplier,
         // BubbleService's spawn multiplier), walks every flower in the game, turns the weather on,
@@ -2013,7 +2115,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 PhenomenonService.PERIOD_TICKS,
                 PhenomenonService.PERIOD_TICKS);
 
-        // The walking-passive sweep, and the TENTH and last task this file schedules. SafeScheduler
+        // The walking-passive sweep, and the tenth of the thirteen this file schedules. SafeScheduler
         // for the reason every task here does, and with more reason than any of the other nine: this
         // one is the fastest (two ticks - the monolith's own 100ms - so ten passes a second over
         // EVERY online player) and the only one that reaches all three of a flower's mutable parts in
@@ -2033,7 +2135,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 WalkingPassiveService.PERIOD_TICKS,
                 WalkingPassiveService.PERIOD_TICKS);
 
-        // The flower-state expiry sweep, and the ELEVENTH and last task this file schedules. It is the
+        // The flower-state expiry sweep, and the eleventh of the thirteen this file schedules. It is the
         // monolith's FlowerStateUpdateScheduled, which was its own @Scheduled(fixedRate = 1, SECONDS)
         // component and is here folded onto the service that owns the flowers - there is no handler
         // registry to fill, because the only thing the monolith's handler did was restore the block
@@ -2061,7 +2163,7 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 FieldService.STATE_SWEEP_PERIOD_TICKS,
                 FieldService.STATE_SWEEP_PERIOD_TICKS);
 
-        // The sprout sweep, and the TWELFTH and last task this file schedules. It is the monolith's
+        // The sprout sweep, and the twelfth of the thirteen this file schedules. It is the monolith's
         // SproutUpdaterTask, folded onto the service that owns the sprouts for the same reason
         // FieldService.removeExpiredStates was folded onto FieldService: there is no handler
         // registry to fill because the only thing the monolith's listeners did was tell a client and
@@ -2090,6 +2192,34 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 SproutService.TASK_NAME,
                 SproutService.PERIOD_TICKS,
                 SproutService.PERIOD_TICKS);
+
+        // The ant challenge sweep, and the THIRTEENTH and last of the thirteen this file schedules.
+        // It is the monolith's AntChallengeInfoUpdateScheduled, folded onto the service that owns the
+        // challenge registry - twenty ticks, which is its own @Scheduled(fixedRate = 1,
+        // TimeUnit.SECONDS), unchanged, and both the resolution at which a challenge's deadline is
+        // honoured and the one at which a player who walked out of the arena is noticed.
+        //
+        // SafeScheduler for the reason every task here does, and with the most awkward consequence:
+        // Bukkit permanently cancels a repeating task the first time it throws, and this task only
+        // DROPS things, so a task that died silently would leave every expired challenge in its
+        // PlayerAntChallengeData state forever - no reward, no teleport back to spawn, no end packet,
+        // and nothing at all in the server output saying the challenge is stuck. The guard also cannot
+        // be per-player for the reason WalkingPassiveService guards its own pass: the granularity is
+        // the whole task.
+        //
+        // It also reaches the platform's RewardService through AntChallengeService.pay, which validates
+        // every band name before handing anything over precisely because an uncaught throw here is
+        // permanent. Three of the five shipped bands name `stinger`, which is not a GameObject in this
+        // build, so that validation is not hypothetical.
+        //
+        // Scheduled from the main thread here and never from the injected `executor`: the sweep writes
+        // the challenge registry, resolves a Bukkit player and their position, and sends packets.
+        SafeScheduler.scheduleRepeating(plugin,
+                Objects.requireNonNull(antChallengeService,
+                        "registerBeans() must run before postInit()")::tick,
+                AntChallengeService.TASK_NAME,
+                AntChallengeService.PERIOD_TICKS,
+                AntChallengeService.PERIOD_TICKS);
 
         // The ten structure NPCs, and the sixth thing this file does in postInit(). Not a
         // SafeScheduler task: it is a one-shot boot step, not a sweep, so there is nothing for the

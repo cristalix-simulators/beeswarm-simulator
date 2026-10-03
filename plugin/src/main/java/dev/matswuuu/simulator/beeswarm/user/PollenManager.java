@@ -222,15 +222,31 @@ import java.util.function.Consumer;
  *       {@link dev.matswuuu.simulator.beeswarm.bubble.BubbleCollectPollenListener} — are ported and
  *       wired through it, which is why {@link dev.matswuuu.simulator.beeswarm.flame.FlameConfiguration}'s
  *       {@code redBeeMultiplier} and
-     *       {@code giftedRedBeeMultiplier} finally have a reader. Three are not: four abilities (the
-     *       soul ability, the ant challenge, the random-item field, and the flower tornado's token
-     *       harvest) arrive with their abilities. The <b>sprout</b> used to be on that list and is
-     *       no longer: {@link dev.matswuuu.simulator.beeswarm.field.sprout.SproutCollectPollenListener}
-     *       is the fifth listener here, and it is what brought
-     *       {@link PollenCollection#pollen()} back. The quest and leaderboard half is
-     *       {@link CollectionProgressBridge}, whose four {@code UserCompleteTaskEvent}s collapse
-     *       into one resource credit and whose per-colour leaderboard write becomes two
-     *       criteria.</li>
+     *       {@code giftedRedBeeMultiplier} finally have a reader.
+     *
+     *       <b>Four of the seven are now ported and three are not.</b> The <b>sprout</b> ({@link
+     *       dev.matswuuu.simulator.beeswarm.field.sprout.SproutCollectPollenListener}) arrived with its
+     *       slice and is what brought {@link PollenCollection#pollen()} back; the <b>ant challenge</b>
+     *       ({@link dev.matswuuu.simulator.beeswarm.challenge.ant.AntChallengePollenListener}) arrived
+     *       with this one's, and <b>its cancellation turned out to be redundant on the pollen side</b>
+     *       rather than load-bearing: {@code ant} is the one {@link
+     *       dev.matswuuu.simulator.beeswarm.field.FieldColor#INFINITIVE} field, so the {@code
+     *       !infinitive} guard on the payout line below already stops arena pollen reaching a player,
+     *       and {@link dev.matswuuu.simulator.beeswarm.field.InfinitiveFlowerBlock#decrease} already
+     *       stops it draining the block.
+     *
+     *       <p>What the cancellation also did, and what did <b>not</b> survive, is one line of effect: a
+     *       cancelled collection returned the empty {@link CollectedPollenData}, whose {@code source()}
+     *       is {@code null}, so {@code ServerBeeGatherHandler}'s {@code collected.source() != null} test
+     *       declined and a bee gathering on the arena spawned no flame and no bubble. It does now,
+     *       because an arena collection is an accepted one. {@link
+     *       dev.matswuuu.simulator.beeswarm.challenge.ant.AntChallengeService}'s class comment is the
+     *       long form.
+     *
+     *       <p>The three still absent arrive with their abilities: the soul ability, the random-item
+     *       field, and the flower tornado's token harvest. The quest and leaderboard half is {@link
+     *       CollectionProgressBridge}, whose four {@code UserCompleteTaskEvent}s collapse into one
+     *       resource credit and whose per-colour leaderboard write becomes two criteria.</li>
  *   <li><b>The {@code addHoney} task event.</b> The monolith's
  *       {@code playerService.addHoney(user, honey)} was not just a setter: it also fired
  *       {@code UserCompleteTaskEvent(MAKE_HONEY, honey)} and wrote

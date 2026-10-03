@@ -189,9 +189,18 @@ public class StructureService {
                     + "subsystem: BoosterStructureService is the one ported rule, and "
                     + "BeeSwarmSimulatorModule.registerBeans() registers it. If this string appears, "
                     + "the composition root stopped registering it.";
-            case ANT_ACCESSOR -> "the ant challenge is the monolith's challenge/ant/ subsystem - the "
-                    + "enemy ants, the rounds, the lawnmower and the per-player score - and none of it "
-                    + "is on this platform. It also spends an ANT_PASS, and there is no ant-pass item.";
+            case ANT_ACCESSOR -> "the ITEM, and only the item. The challenge/ant/ subsystem IS on this "
+                    + "platform: AntChallengeService runs the rounds, the once-a-second sweep, the "
+                    + "pollen progress and the reward band, and AntChallengePollenListener is the "
+                    + "fourth listener on PollenManager's composed consumer. What is still missing is "
+                    + "the ANT_PASS the rule spent - a monolith item.base.other inventory entry and not "
+                    + "a GameObject here, which is why the dispenser's shipped table already refuses "
+                    + "for the same reason and why BssShopTest lists it NOT_REGISTERED. What is ALSO "
+                    + "missing is this rule itself, and it is the only remaining half: the ant entity "
+                    + "family (RegularAnt, FireAnt, FlyingAnt, ArmyAnt, GiantAnt, CollidableAnt, "
+                    + "Lawnmower) does not exist, so a round opens with no ants in it and a challenge "
+                    + "scores nothing. One line of wiring starts a challenge once the item lands; the "
+                    + "mob-entity wave is what makes a round worth playing.";
             case DISPENSER -> "nothing server-side is missing any more, and seeing this string means "
                     + "the composition root stopped registering DispenserStructureService - a wiring "
                     + "bug, not a missing subsystem. The rule hands its table to the PLATFORM's "

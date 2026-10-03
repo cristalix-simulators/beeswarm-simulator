@@ -1,9 +1,13 @@
 package dev.matswuuu.simulator.beeswarm.user;
 
 import dev.matswuuu.simulator.beeswarm.field.FieldColor;
+import dev.matswuuu.simulator.beeswarm.field.InfinitiveFlowerBlock;
 import dev.matswuuu.simulator.beeswarm.field.FieldPosition;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.field.FlowerBlock;
+import dev.matswuuu.simulator.beeswarm.challenge.ant.AntChallengeFixtures;
+import dev.matswuuu.simulator.beeswarm.challenge.ant.AntChallengePollenListener;
+import dev.matswuuu.simulator.beeswarm.challenge.ant.AntChallengeService;
 import dev.matswuuu.simulator.beeswarm.field.sprout.SproutCollectPollenListener;
 import dev.matswuuu.simulator.beeswarm.field.sprout.SproutService;
 import dev.matswuuu.simulator.beeswarm.field.sprout.SproutFixtures;
@@ -373,6 +377,11 @@ class PollenManagerNotificationTest {
     @Nested
     class ThePayout {
 
+        // NOTE: the two ant-challenge tests below sit at CLASS level rather than inside ThePayout,
+        // because they are the same subject - the money path with the production chain attached - and
+        // the nested class was closed by the sprout slice's own method. They use the same EPSILON,
+        // TRIP, HONEY, bits() and payingPlayer() this class already declares.
+
         /**
          * THE assertion: the same collection, twice, once with a listener attached and once without,
          * pays the same.
@@ -546,4 +555,138 @@ class PollenManagerNotificationTest {
         }
     }
 
+        /**
+         * THE money-path proof for the ant-challenge slice: the same four-listener chain production
+         * installs, compared against nothing.
+         *
+         * <p>{@link #theRealThreeListenerChainPaysExactlyWhatNoListenerPays} is the sprout slice's
+         * version of this, and it names a <em>three</em>-listener chain. Production now composes
+         * <b>four</b>: the flame, the bubble, the sprout and the ant challenge. The fourth is the one
+         * that matters most here, because its monolith original called {@code event.setCancelled(true)}
+         * — a veto over the payout that this platform does not have and that {@link PollenManager}'s
+         * contract forbids.
+         *
+         * <p>So this is the answer to "does giving up the veto cost anything": seven absolute assertions
+         * again, three of them over raw {@code double} bits, and the listener is asserted to have
+         * <em>run and been refused the arena</em> first — the fixture field is named {@code sunflower},
+         * which is not the arena, so the ant listener returned without doing anything. That is the
+         * ordinary case and the one that has to be bit-identical.
+         */
+        @Test
+        void theRealFourListenerChainPaysExactlyWhatNoListenerPays() {
+            FieldService chainedFields = PollenFixtures.fieldService(1, FieldColor.RED);
+            FieldService silentFields = PollenFixtures.fieldService(1, FieldColor.RED);
+            FlowerBlock withChainFlower = PassiveFixtures.flower(chainedFields);
+            withChainFlower.setValue(FlowerBlock.MAX_VALUE);
+            FlowerBlock withoutChainFlower = PassiveFixtures.flower(silentFields);
+            withoutChainFlower.setValue(FlowerBlock.MAX_VALUE);
+
+            // The production composition, minus the flame and bubble services it cannot build here: the
+            // sprout listener reads the flower and writes the only state the ant listener also reaches,
+            // so the two together are the pair that could double-count.
+            SproutService sprouts = SproutFixtures.serviceOver(chainedFields);
+            AntChallengeFixtures.Harness harness = AntChallengeFixtures.Harness.over(chainedFields);
+            AntChallengeService challenges = harness.service();
+            PollenManager chained = PollenFixtures.managerOver(chainedFields);
+            chained.setCollectionListeners(collected -> {
+                new SproutCollectPollenListener(chainedFields, sprouts).accept(collected);
+                new AntChallengePollenListener(chainedFields, challenges).accept(collected);
+            });
+
+            BeeSwarmPlayer heard = payingPlayer();
+            CollectedPollenData withChain = chained.collectPollen(heard, withChainFlower,
+                    PollenSource.PASSIVE_ABILITY, TRIP);
+
+            PollenManager bare = PollenFixtures.managerOver(silentFields);
+            BeeSwarmPlayer silent = payingPlayer();
+            CollectedPollenData withoutChain = bare.collectPollen(silent, withoutChainFlower,
+                    PollenSource.PASSIVE_ABILITY, TRIP);
+
+            assertAll(
+                    () -> assertNull(challenges.getData(heard.getId()),
+                            "and the player is in NO challenge, so the ant listener ran and returned. "
+                                    + "The fixture field is named 'sunflower', which is not the arena"),
+                    () -> assertEquals(withoutChain.honey(), withChain.honey(), 0.0D,
+                            "bit-identical honey: 10 x 0.5"),
+                    () -> assertEquals(withoutChain.pollen(), withChain.pollen(), 0.0D,
+                            "bit-identical pollen: the post-conversion remainder"),
+                    () -> assertEquals(bits(silent.getHoney()), bits(heard.getHoney()),
+                            "and the honey bank, over its raw bits"),
+                    () -> assertEquals(bits(silent.getPollen()), bits(heard.getPollen()),
+                            "and the pollen bank, over its raw bits"),
+                    () -> assertEquals(bits(withoutChainFlower.getValue()),
+                            bits(withChainFlower.getValue()),
+                            "and the flower ended on the SAME BITS with the chain as without it, so "
+                                    + "neither listener drained it twice"),
+                    () -> assertTrue(withChain.source() != null,
+                            "and the collection really happened: comparing two rejections would pass "
+                                    + "every equality above"));
+        }
+
+        /**
+         * The same comparison on the <b>arena itself</b>, where the ant listener is reached.
+         *
+         * <p>This is the assertion the monolith's {@code setCancelled(true)} used to make impossible to
+         * port and is now the claim instead: on the {@code ant} field the player is banked <b>no
+         * pollen</b>, with or without a challenge running, because {@code PollenManager}'s
+         * {@code !infinitive} guard refuses the payout and {@link InfinitiveFlowerBlock#decrease}
+         * refuses the drain. That is what made the cancelled event redundant on the pollen side in the
+         * first place — see {@code PollenManager}'s class comment and {@link
+         * AntChallengePollenListener}'s.
+         *
+         * <p>Two field services and two flowers, for the reason the test above gives: sharing one would
+         * mean the second run drained the first run's block.
+         */
+        @Test
+        void theArenaPaysNoPollenEvenWithAChallengeRunning() {
+            FieldService chainedFields = PollenFixtures.fieldService(1, FieldColor.INFINITIVE);
+            FieldService silentFields = PollenFixtures.fieldService(1, FieldColor.INFINITIVE);
+            FlowerBlock arenaFlower = PassiveFixtures.flower(chainedFields);
+            arenaFlower.setValue(FlowerBlock.MAX_VALUE);
+            FlowerBlock bareArenaFlower = PassiveFixtures.flower(silentFields);
+            bareArenaFlower.setValue(FlowerBlock.MAX_VALUE);
+
+            AntChallengeFixtures.Harness harness = AntChallengeFixtures.Harness.over(chainedFields);
+            AntChallengeService challenges = harness.service();
+            BeeSwarmPlayer player = payingPlayer();
+            challenges.startChallenge(player);
+
+            PollenManager chained = PollenFixtures.managerOver(chainedFields);
+            chained.setCollectionListeners(
+                    new AntChallengePollenListener(chainedFields, challenges)::accept);
+            CollectedPollenData onArena = chained.collectPollen(player, arenaFlower,
+                    PollenSource.PASSIVE_ABILITY, TRIP);
+
+            PollenManager bare = PollenFixtures.managerOver(silentFields);
+            BeeSwarmPlayer silent = payingPlayer();
+            CollectedPollenData offTheChain = bare.collectPollen(silent, bareArenaFlower,
+                    PollenSource.PASSIVE_ABILITY, TRIP);
+
+            assertAll(
+                    () -> assertEquals(0.0D, player.getPollen(), EPSILON,
+                            "the player is banked NO pollen on an INFINITIVE field, with a challenge "
+                                    + "running or not. That is PollenManager's own `!infinitive` "
+                                    + "guard, and it is why the monolith's setCancelled(true) was "
+                                    + "redundant on the pollen side"),
+                    () -> assertEquals(POLLEN, onArena.pollen(), EPSILON,
+                            "and the RETURNED remainder is still the full 5.0, because the "
+                                    + "`!infinitive` guard is on the addPollen line and not on the "
+                                    + "return - the monolith's own shape, where an infinitive "
+                                    + "collection reports what it was worth and banks none of it. "
+                                    + "This is the one place a listener reading PollenCollection "
+                                    + "and a caller reading CollectedPollenData see different numbers, "
+                                    + "and it is why AntChallengePollenListener reads the former"),
+                    () -> assertEquals(HONEY, player.getHoney(), EPSILON,
+                            "honey is still paid: the arena is a honey source and nothing about the "
+                                    + "challenge changes that"),
+                    () -> assertEquals(offTheChain.pollen(), onArena.pollen(), 0.0D,
+                            "bit-identical to the same trip with no listener at all"),
+                    () -> assertEquals(bits(silent.getPollen()), bits(player.getPollen()),
+                            "and over raw bits, because a claim about a zero is worth nothing at "
+                                    + "epsilon"),
+                    () -> assertEquals(bits(FlowerBlock.MAX_VALUE), bits(arenaFlower.getValue()),
+                            "the arena flower is not drained at all - InfinitiveFlowerBlock.decrease "
+                                    + "takes nothing - so a second collection cannot find the block "
+                                    + "empty"));
+        }
 }

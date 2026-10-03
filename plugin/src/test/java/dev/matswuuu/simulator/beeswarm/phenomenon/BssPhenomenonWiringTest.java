@@ -106,16 +106,18 @@ class BssPhenomenonWiringTest {
                 "five seconds, the monolith's @Scheduled(fixedRate = 5, TimeUnit.SECONDS)");
         // The count grew from four to six while this class did not: slice 38 added the flame and the
         // bubble sweeps and slice 40 added the walking-passive one, the field unfreeze added the
-        // flower-state expiry sweep, and the sprout slice added the sprout sweep. BssFlameWiringTest
-        // owns the STRONGER form of this claim - it names all eight TASK_NAME constants and requires
+        // flower-state expiry sweep, the sprout slice added the sprout sweep, and the ant-challenge
+        // slice added the ninth - its own AntChallengeInfoUpdateScheduled. BssFlameWiringTest
+        // owns the STRONGER form of this claim - it names all nine TASK_NAME constants and requires
         // each to appear exactly once, where this one only counts the schedule calls - so this is the
         // cheap half and it is not the one to strengthen.
-        assertEquals(8, count(module, "SafeScheduler.scheduleRepeating("),
-                "eight sweeps: the effect expiry and the sprinkler from earlier slices, the flame "
+        assertEquals(9, count(module, "SafeScheduler.scheduleRepeating("),
+                "nine sweeps: the effect expiry and the sprinkler from earlier slices, the flame "
                         + "the bubble from slice 38, the phenomenon sweep from slice 39, the "
                         + "walking-passive sweep from slice 40, the flower-state expiry sweep "
-                        + "from the field unfreeze, and the sprout sweep from the sprout slice. "
-                        + "A ninth would be a sweep this test has never "
+                        + "from the field unfreeze, the sprout sweep from the sprout slice, and the "
+                        + "ant challenge sweep from the ant-challenge slice. "
+                        + "A tenth would be a sweep this test has never "
                         + "heard of, and one of these scheduled twice would run every phenomenon "
                         + "twice per period.\n" + module);
     }

@@ -35,10 +35,12 @@ import dev.matswuuu.simulator.number.BigNumber;
  * {@link java.util.function.Consumer} of one of these and calls it on the monolith's exact line;
  * the composition root builds that consumer out of
  * {@link dev.matswuuu.simulator.beeswarm.flame.FlameCollectPollenListener},
- * {@link dev.matswuuu.simulator.beeswarm.bubble.BubbleCollectPollenListener} and
- * {@link dev.matswuuu.simulator.beeswarm.field.sprout.SproutCollectPollenListener} — the two
- * listeners that were refused by three consecutive slices and the sprout one, which are ported by
- * this one and the next.
+ * {@link dev.matswuuu.simulator.beeswarm.bubble.BubbleCollectPollenListener},
+ * {@link dev.matswuuu.simulator.beeswarm.field.sprout.SproutCollectPollenListener} and
+ * {@link dev.matswuuu.simulator.beeswarm.challenge.ant.AntChallengePollenListener} — the two
+ * listeners that were refused by three consecutive slices, the sprout one, and the ant challenge,
+ * which is the first of the seven whose monolith original called {@code setCancelled(true)} and whose
+ * cancellation this record's next section explains was redundant anyway.
  *
  * <h2>Three of the monolith's five members are not here, and why each went</h2>
  *
@@ -58,6 +60,31 @@ import dev.matswuuu.simulator.number.BigNumber;
  *       return value from its listeners at all — see its own javadoc for the contract that replaces
  *       it, which is enforced rather than trusted.</li>
  * </ul>
+ *
+ * <h2>The ant challenge's cancellation was the one that had nothing left to do</h2>
+ *
+ * <p>Six of the seven monolith listeners wanted to be <em>notified</em>. The seventh — {@link
+ * dev.matswuuu.simulator.beeswarm.challenge.ant.AntChallengePollenListener}'s original — wanted to
+ * <em>refuse</em>: {@code event.setCancelled(true)} on the arena, before it even looked up whether the
+ * player had a challenge running.
+ *
+ * <p>That veto was <b>already implemented on this platform by a different mechanism</b>, which is why
+ * the listener ported without one. {@code ant} is the one
+ * {@link dev.matswuuu.simulator.beeswarm.field.FieldColor#INFINITIVE} field in
+ * {@code configs/field.yml}, so its flowers are
+ * {@link dev.matswuuu.simulator.beeswarm.field.InfinitiveFlowerBlock}s, and
+ * {@link PollenManager}'s payout line already carries {@code remaining >= 1 && !infinitive}: pollen taken
+ * on the arena is <b>never</b> the player's, challenge or no challenge. That has been true since slice 9.
+ * The listener therefore only has to add progress, which is what it does.
+ *
+ * <p><b>One thing did not survive, and it is named rather than engineered around.</b> The cancellation
+ * also made {@code collectPollen} return the empty {@link CollectedPollenData}, whose
+ * {@code source()} is {@code null}, and {@code ServerBeeGatherHandler.gather} fires
+ * {@code onGathered} only when {@code collected.source() != null}. A bee gathering on the arena
+ * therefore spawned no flame and no bubble in the monolith and does here. Restoring that would mean
+ * giving a collection listener a veto over the funnel — the one thing
+ * {@link PollenManager#notifyCollectionListeners} exists to prevent, and what
+ * {@code PollenManagerNotificationTest} asserts over raw {@code double} bits.
  *
  * <h2>{@link #pollen()} came back in the sprout slice, and it is the pre-conversion amount</h2>
  *

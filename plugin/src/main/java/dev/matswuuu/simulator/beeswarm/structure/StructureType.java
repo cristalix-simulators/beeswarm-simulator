@@ -54,9 +54,24 @@ public enum StructureType {
 
     /**
      * The monolith's {@code AntAccessor}: one minute, {@code beeswarm.structure.answer.start}.
-     * Its press rule starts the ant challenge, which is the {@code challenge/ant/} subsystem and is
-     * not ported — {@link dev.matswuuu.simulator.beeswarm.structure.StructureService} refuses it by
-     * name rather than pretending.
+     *
+     * <p><b>Its subsystem is here and its rule is not, and the difference is one item.</b>
+     * {@link dev.matswuuu.simulator.beeswarm.challenge.ant.AntChallengeService} runs the challenge —
+     * the rounds, the once-a-second sweep, the pollen progress and the reward band — and
+     * {@link dev.matswuuu.simulator.beeswarm.challenge.ant.AntChallengePollenListener} is the fourth
+     * listener on {@code PollenManager}'s composed consumer. That is what closed Task 37's refusal of
+     * this kind, which said {@code challenge/ant/} "does not exist here".
+     *
+     * <p>What is still missing is the {@code ant-pass} the rule spent, and the rule with it: an
+     * {@code ant-pass} is a monolith {@code item.base.other} inventory entry rather than a
+     * {@code GameObject} in this build, so the {@code DISPENSER} rule's shipped table already refuses
+     * for the same reason. {@link dev.matswuuu.simulator.beeswarm.structure.StructureService} refuses
+     * this kind by name with that named, rather than pretending.
+     *
+     * <p>What a ported rule would <em>not</em> fix is the round itself: a round opens with no ants in
+     * it until the ant entity family lands, so a challenge started today would score zero. Both halves
+     * are stated in {@link #missingRuleNote()} by way of
+     * {@code StructureService.missingRule(ANT_ACCESSOR)}.
      */
     ANT_ACCESSOR("ant-accessor", 60L),
 

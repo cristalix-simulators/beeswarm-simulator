@@ -29,6 +29,7 @@ import dev.matswuuu.simulator.beeswarm.badge.BssBadgeConfig;
 import dev.matswuuu.simulator.beeswarm.bubble.BubbleConfiguration;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeFeedConfig;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig;
+import dev.matswuuu.simulator.beeswarm.challenge.ant.config.AntChallengeConfig;
 import dev.matswuuu.simulator.beeswarm.entity.mob.enemy.EnemyMobConfiguration;
 import dev.matswuuu.simulator.beeswarm.field.FieldConfig;
 import dev.matswuuu.simulator.beeswarm.field.sprout.config.SproutConfig;
@@ -508,6 +509,31 @@ public class BeeSwarmConfigModule extends ConfigModule {
      */
     private ConfigSupplier<SnowPhenomenon> snowPhenomenonConfig;
 
+    /**
+     * The ant challenge, on {@code simulator.beeswarm.challenge.ant} — the twenty-second game prefix,
+     * and the first one whose file is a single monolith document at a bare {@code challenge.ant} key.
+     *
+     * <p>The prefix is the one {@code tools/migrate-configs} had already reserved for the monolith's
+     * {@code beeswarm/challenge/ant.yml}, verbatim: the tool derives a target from a file's key path and
+     * that one declared {@code challenge.ant}, so the reserved string already had the {@code .ant}. That
+     * makes this a <b>child</b> prefix with no parent, the same shape as
+     * {@link #draughtPhenomenonConfig} — the monolith's own tree has {@code challenge} at the top with
+     * {@code ant} under it, and there is nothing else under either.
+     *
+     * <p><b>Not in {@code ConfigResourcesTest}'s {@code STAT_REFERENCING_PREFIXES}: it grants no stat.</b>
+     * The monolith's challenge config held a duration, a round ladder, a wave table and a reward table,
+     * and the reward rows are all {@code ITEM} or {@code AMULET} — not a {@code Stat} or {@code StatRange}
+     * leaf — so a {@code statReferencesMatchTheDeclaredStatTypes} walk would find zero references and
+     * listing it would be a build failure rather than coverage. Same claim as {@link #snowPhenomenonConfig}
+     * and {@link #enemyMobConfig}, and {@code BssAntChallengeWiringTest} asserts it from both sides.
+     *
+     * <p>Read as a <b>supplier</b> by
+     * {@link dev.matswuuu.simulator.beeswarm.challenge.ant.AntChallengeService}, for
+     * {@link #sproutConfig}'s reason: the reward bands are rolled per challenge, so a captured bean would
+     * freeze all eighteen rows until the next restart.
+     */
+    private ConfigSupplier<AntChallengeConfig> antChallengeConfig;
+
     public BeeSwarmConfigModule(ObjectMapper objectMapper) {
         super(objectMapper);
     }
@@ -614,6 +640,19 @@ public class BeeSwarmConfigModule extends ConfigModule {
                 "simulator.beeswarm.phenomenon.rain");
         this.snowPhenomenonConfig = service.registerConfig(SnowPhenomenon.class,
                 "simulator.beeswarm.phenomenon.snow");
+
+        // The ant challenge. `simulator.beeswarm.challenge.ant` is the prefix
+        // tools/migrate-configs had already reserved - the monolith's file declared the bare key
+        // `challenge.ant`, so the tool's own target already had the `.ant`. A CHILD prefix with no
+        // parent, the same shape as the three phenomenon declarations above, and the file is the
+        // monolith's one document copied verbatim.
+        //
+        // Not in ConfigResourcesTest's STAT_REFERENCING_PREFIXES: its eighteen reward rows are all
+        // ITEM or AMULET, never a Stat leaf, so a walk would find zero references and listing it
+        // would be a build failure rather than coverage. BssAntChallengeWiringTest asserts that from
+        // both sides.
+        this.antChallengeConfig = service.registerConfig(AntChallengeConfig.class,
+                "simulator.beeswarm.challenge.ant");
 
         // The eighteen bee-ability prefixes. One bean per kind, because the eighteen kinds have
         // eighteen different shapes and ConfigurationService.registerConfig binds one class at one

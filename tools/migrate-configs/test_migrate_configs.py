@@ -534,7 +534,16 @@ class ClassificationTest(unittest.TestCase):
         # and the directory holds nine.
         #
         # 61 + 8 = 69.
-        self.assertEqual(statuses["migrated"], 69)
+        #
+        # Task 56 moved ONE file, `beeswarm/challenge/ant.yml`, off `deferred` and onto `migrated` -
+        # the thirteenth and last of the eleven `deferred | later` files to land, and the first whose
+        # reserved prefix was a CHILD (`simulator.beeswarm.challenge.ant`, because the monolith's own
+        # key was `challenge.ant`). It is the last big gameplay file left unclaimed; what remains in
+        # `deferred | later` after this slice is celebration, discord, beeswarm.yml, kit and the
+        # fifteen item/inventory documents, none of which has a subsystem on this platform.
+        #
+        # 69 + 1 = 70.
+        self.assertEqual(statuses["migrated"], 70)
         self.assertEqual(statuses["partial"], 12)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 6)
@@ -544,7 +553,7 @@ class ClassificationTest(unittest.TestCase):
         # numbers and a reader who had to work out which one was the real story. Pinning the
         # DECIDED set and deriving the rest means exactly one number can drift, and it is the one
         # the breakdown above is written to explain.
-        self.assertEqual(statuses["deferred"], 136 - 69 - 12 - 2 - 6)
+        self.assertEqual(statuses["deferred"], 136 - 70 - 12 - 2 - 6)
 
     def test_the_structure_rule_moves_six_files_and_not_the_seventh(self):
         # The same shape as the mob rule's, and the same reason: `beeswarm/structure/` holds SEVEN
