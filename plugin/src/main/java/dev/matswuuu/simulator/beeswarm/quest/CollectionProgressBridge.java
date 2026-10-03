@@ -55,21 +55,35 @@ import java.util.concurrent.Executor;
  *       {@code Delegate} that writes into the context's store.</li>
  * </ul>
  *
- * <p><b>The second mechanism is a dead end for quests, and that is the finding that shaped this
- * class.</b> {@code SimulatorModule.registerBeans()} registers
- * {@code GuideRequirementDelegateListener} and {@code BattlePassRequirementDelegateListener}, and
- * registers {@code QuestRequirementContext.HANDLER} into a dozen handlers — so a quest's progress
- * is <em>readable</em> — but there is no {@code QuestRequirementDelegateListener}, and nothing
- * anywhere writes {@code QuestData.requirementsProgress}. The only three implementors of
- * {@code AbstractRequirementListener.Delegate.addProgress} in the whole platform are the guide
- * state and the two battle pass stores. A quest with an {@code open-loot-box} requirement is a
- * requirement that can only ever report zero, and no amount of calling {@code callListeners} from
- * a game would change that, because the listener that would store the number has no quest delegate
- * to store it into.
+ * <p><b>The second mechanism used to be a dead end for quests, and stopped being one during the
+ * quest slice.</b> This paragraph said, and said at length, that
+ * {@code SimulatorModule} registers {@code GuideRequirementDelegateListener} and
+ * {@code BattlePassRequirementDelegateListener} but <em>not</em> a
+ * {@code QuestRequirementDelegateListener}, so nothing anywhere wrote
+ * {@code QuestData.requirementsProgress} and a quest with an {@code open-loot-box} requirement could
+ * only ever report zero. That was true of every platform build up to and including the one this
+ * repository resolved before the quest slice, and it is <b>no longer true</b>:
+ * {@code SimulatorModule.preInit()} now builds {@code new QuestRequirementDelegateListener()} and
+ * hands it to six listeners — {@code GuideShop}, {@code OpenLootBox}, {@code GuideAwake},
+ * {@code TeleportToWorld}, {@code JoinEvent} and {@code Reborn} — so {@code callListeners} from any
+ * of those pay sites credits a quest. {@code BssQuestSystemTest.aProgressIncrementedRequirementNowMovesAQuest}
+ * drives the whole chain and fails if it stops.
  *
- * <p>So {@link #recordHoney} credits a resource, and the resource is what a {@code resource}
- * requirement reads. That is the whole wiring, and it is why this class is smaller than the
- * monolith's listener.
+ * <p><b>What did not change is why this class is still smaller than the monolith's listener.</b>
+ * Both mechanisms need a pay site, and there is still only one place here that can call either: the
+ * collection funnel and the hive, neither of which is a loot box, a shop purchase, a world teleport, an
+ * event join or a rebirth. The eleven progress-incremented requirement types have a <em>writer</em>
+ * now and no <em>caller</em> from this game, because the monolith's producers for them were
+ * {@code UserCompleteTaskEvent} sites in subsystems that are Wave 3 or unported — and one of them,
+ * {@code BUY_ITEM}, is the platform's own {@code ShopService}, not {@code BssShopHandler}, so calling
+ * it here would count purchases this game never made. So {@link #recordHoney} credits a resource, and
+ * the resource is what a {@code resource} requirement reads. The wiring is unchanged; the reason it is
+ * the only wiring has gained a second half.
+ *
+ * <p>One requirement type remains unsatisfiable no matter who calls: {@code COMPLETE_QUEST} has a
+ * registered handler and no registered listener, so its progress store is never written. That is a
+ * live trap and it is named, executable, in
+ * {@code BssQuestSystemTest.aCompleteQuestRequirementStillHasNoProducer}.
  *
  * <h2>Honey is banked on the player; the counter is credited here</h2>
  *

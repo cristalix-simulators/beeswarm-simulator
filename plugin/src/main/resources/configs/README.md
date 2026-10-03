@@ -122,7 +122,7 @@ list as a value.
 | `simulator.beeswarm.item.lootbox` | `lootboxModifier.yml` | Wave 2 (Task 31) | real — `reward-probability` and all five `probability` tables verbatim, **and 40 generated crates** (8 colours × 5 tiers). See below. |
 | `simulator.perk` | `perk.yml` | Wave 2 (Task 25) | real — all 7 of the monolith's perks, and **9** entries: the platform needs a definition *named* `vip-perk` and one named `cargo-module`, and grants no stat at all. See below. |
 | `simulator.pet` | `pet.yml` | Wave 2 | placeholder |
-| `simulator.quest` | `quest.yml` | Wave 2 | placeholder |
+| `simulator.quest` | `quest.yml` | Wave 2, quest slice (Task 55) | two nodes, and the prefix is **bound and driven end to end** — claimed, progress read from `honey`, completed. The monolith's 61-node tree stays deferred: five of its requirement kinds are inexpressible. Neither shipped reward pays. See below. |
 | `simulator.shop` | `shop.yml` | Wave 2 (Task 22) | real — 10 shops and 27 products, every honey price the monolith's own honey-priced shops carried, verbatim; re-keyed in four ways, and 55 of the monolith's 82 entries are omitted for a stated reason. See below. |
 | `simulator.visual.donateButton` | `visual.yml` | Wave 4 | placeholder |
 | `simulator.visual.object` | `visual.yml` | Wave 4 | placeholder |
@@ -176,7 +176,8 @@ other eight requirements have no producer on this platform at all (`DEFEAT_BOSS`
 observable — the token system that produces one is ported but nothing produces the first token yet,
 and the counter it would feed has no producer until `ServerBeeAbilityHandler` is registered,
 `DESTROY_SPROUT` is deferred, `PLAYTIME` has no scheduler,
-`COMPLETE_QUEST` has no quest store that reports progress), and `COLLECT_ANY_POLLEN_FROM_FIELD` needs
+`COMPLETE_QUEST` has a registered handler and no registered listener, so its progress store is never
+written), and `COLLECT_ANY_POLLEN_FROM_FIELD` needs
 a **field** identity that `recordPollen` does not have — it is handed a `PollenColor`, and it is
 handed no field name at all. Declaring 23 monotonic resources would be a second number for the
 first and a field identity none of the twenty-two pollen requirements can supply.
@@ -1831,6 +1832,89 @@ because a claim that two stores agree becomes a tautology once they are one stor
 makes three claims that were not checkable before: the document declares no `honey` field, the
 balance and the counter hold the same number after a collection, and **spending the balance leaves the
 counter alone**.
+
+## `simulator.quest` — two nodes, three working links and two that do not
+
+The quest prefix is not a placeholder any more, and not a port of the monolith's tree either. It is
+the smallest tree that exercises the platform's whole quest engine, and it is two nodes wide for a
+reason worth stating precisely.
+
+### What the platform owns, and it is nearly everything
+
+Thirty-five of the monolith's thirty-eight quest classes are `dev.matswuuu.simulator.quest` itself:
+`QuestService`, `QuestMenu`, `QuestData`, `PlayerQuestStore`, `QuestHudProvider`, `QuestCommand`,
+`ClaimQuestPayloadListener`, `PlayerFlexibleNpcInteractQuestEventListener`,
+`QuestRequirementContext`, `QuestRequirementDelegateListener`, the persistent pair, and the whole of
+`quest.config`. `SimulatorModule` builds them, registers the command and the NPC listener, and runs
+`hudService.updateHud()` every twenty ticks — which is the monolith's `QuestUpdateProgressScheduled`,
+already scheduled. `BssQuestSystemTest.theWholeFamilyStaysAbsentFromThisRepository` pins all
+thirty-eight paths absent so a later slice cannot reintroduce one by judgement.
+
+Three links work, and `BssQuestSystemTest` drives all three against the **shipped** file through the
+platform's own `QuestService`: a quest is **offered** (`QuestService.claim`, which the platform's
+`ClaimQuestPayloadListener` calls on `sim:quest-claim`), its **progress advances** (the `honey`
+resource, read by `ResourceRequirementHandler` through a `QuestRequirementContext`), and it
+**completes** (`QuestService.isCompleted`). The `parents` edge is exercised too, which is what the
+second node was added for, and a below-threshold/above-threshold pair makes "completed" a claim about
+the boundary rather than about honey arriving at all.
+
+### Two links that do not work, and neither is a config mistake
+
+**Nothing turns a completed quest in, so nothing is ever paid.** No class in the resolved jar that
+references `RewardService` calls `reward(` on behalf of a quest — there are exactly four callers and
+they are `GuideService`, `RebirthService`, `TalentService` and `BattlePassRewardEventListener`. And
+`QuestService` has no `complete`, `finish` or `turnIn`; its whole public surface is ten methods, listed
+in the test. `QuestData` has no state field, so there is nowhere for a completed-but-unclaimed flag to
+live. The monolith's counterpart was `QuestService.finishQuest` and the two files that depend on it —
+`CompleteQuestCommand` and `UserEndQuestEvent` — are the two of the thirty-eight that are neither
+ported nor superseded, because porting either would be porting a call to nothing.
+
+**The trigger was deliberately not invented here.** The monolith paid on a click of a quest-giver NPC,
+and `PlayerFlexibleNpcInteractQuestEventListener` already owns that event (it reads NPC metadata
+`questMenu` and `questBranch` — note the keys differ from the monolith's `quest-giver`) and opens the
+menu for it, so a second listener would answer every NPC click. A scheduled sweep would be a different
+product: the monolith paid on a timer only for a player holding the `AUTO_QUEST` perk. And the
+platform is actively building this subsystem — it added `QuestService` to the initializer's
+constructor during the quest slice's own session — so a game-side finisher racing an upstream one is
+how a reward gets paid twice. **Escalated as a design decision.**
+
+**Both rewards pay nothing anyway**, which is the reward slice's finding landing here: two of the six
+`type: stat` rows with a `0: return` handler are the two on this tree. A `type: game-object` row with
+a real item name is the fix, and
+`BssQuestSystemTest.theShippedTreeGrantsNothingBecauseBothOfItsRewardsAreStatRewards` fails on
+exactly that edit.
+
+### The monolith's 61-node tree stays deferred, and one platform gap closed
+
+The nine `configs/beeswarm/quest/*.yml` files hold 61 quest nodes using exactly five requirement kinds
+— `COLLECT_ABILITY`, `COLLECT_ANY_POLLEN_FROM_FIELD`, `FEED_TREAT_TO_BEE`, `KILL_MOB`,
+`RAISE_BEE_LEVEL`. **None of the five is expressible.** Of the monolith's 26 `QuestRequirement`
+values, two have any platform form at all (`MAKE_HONEY` as `type: resource` naming
+`CollectionProgressBridge.HONEY_EARNED_RESOURCE`, and `COMPLETE_QUEST`), because the platform declares
+thirteen `Requirement` subtypes and every one is named for a platform subsystem rather than for a bee.
+The other twenty-four are named in the test class's javadoc. Porting the tree would have produced 61
+permanently incomplete nodes, so the prefix stays `deferred | 2`.
+
+`COMPLETE_QUEST` is the one of the two that looks wired and is not: it has a registered handler and
+**no registered listener**, and the handler does not read the quest store — it inherits `getCompleted`
+from `AbstractRequirementHandler`, which reads whichever store the *context* names. So a quest asking
+for a completed quest reports zero forever.
+`BssQuestSystemTest.aCompleteQuestRequirementStillHasNoProducer` asserts that, as a canary that fails
+the day a producer is registered.
+
+**What did close is the one the previous revision of this file got wrong.** Three places — this
+README's badge section, `CollectionProgressBridge`'s class comment and `configs/quest.yml`'s header —
+said that the platform ships no `QuestRequirementDelegateListener` and that nothing anywhere writes
+`QuestData.requirementsProgress`. That was true of every build resolved before the quest slice and is
+**false now**: `SimulatorModule.preInit()` builds one and hands it to the `GuideShop`, `OpenLootBox`,
+`GuideAwake`, `TeleportToWorld`, `JoinEvent` and `Reborn` listeners, and registers
+`QuestRequirementContext.HANDLER` as the delegate of the six matching handlers. So the eleven
+progress-incremented requirement types do move a quest now, and
+`BssQuestSystemTest.aProgressIncrementedRequirementNowMovesAQuest` drives the whole chain — listener,
+delegate, progress store, `isCompleted` — and fails if it stops.
+
+What did **not** change is why this tree is still two nodes wide: a progress-incremented requirement
+needs a pay site that calls `callListeners`, and none of those six is a place a bee collects pollen.
 
 ## Task 31 — item modifiers and modifier crates
 

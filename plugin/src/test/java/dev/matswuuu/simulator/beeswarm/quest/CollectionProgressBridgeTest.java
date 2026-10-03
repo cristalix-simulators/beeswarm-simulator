@@ -72,14 +72,22 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <h2>The requirement is read through a quest context, and that is the point</h2>
  *
- * <p>{@link QuestRequirementContext}, not a bare {@code PlayerRequirementContext}. The platform
- * registers no quest delegate — {@code SimulatorModule} has
- * {@code GuideRequirementDelegateListener} and {@code BattlePassRequirementDelegateListener} and
- * nothing for quests, and no code anywhere writes {@code QuestData.requirementsProgress} — so a
- * quest's progress can only move through a <em>state-derived</em> requirement. Asking through the
- * quest context and watching the number climb is what separates "the resource moved" from "the
- * quest system sees the resource move". A test against a bare player context would pass on a
- * platform where quests are still unreachable.
+ * <p>{@link QuestRequirementContext}, not a bare {@code PlayerRequirementContext}. Asking through the
+ * quest context and watching the number climb is what separates "the resource moved" from "the quest
+ * system sees the resource move". A test against a bare player context would pass on a platform where
+ * quests are still unreachable.
+ *
+ * <p><b>This paragraph used to say the quest context was the <em>only</em> way a quest's progress
+ * could move,</b> because {@code SimulatorModule} had no
+ * {@code QuestRequirementDelegateListener} and no code anywhere wrote
+ * {@code QuestData.requirementsProgress}. That was true until the quest slice, and it is now false:
+ * the platform builds that delegate and hands it to six listeners, so a
+ * <em>progress-incremented</em> requirement moves a quest too. The distinction that survives is the
+ * one the tests below actually rest on — a state-derived requirement reads the player's own resource
+ * and needs no listener at all, and this is the only kind a collection can move — so the
+ * {@link QuestRequirementContext} is kept and the reason is narrowed. Nothing in this file is changed:
+ * {@link dev.matswuuu.simulator.beeswarm.quest.BssQuestSystemTest#aProgressIncrementedRequirementNowMovesAQuest}
+ * covers the mechanism that replaced the one this file used to rule out.
  *
  * <h2>The resource is the shipped one, bound from {@code configs/resource.yml}</h2>
  *
