@@ -65,6 +65,17 @@ def by_source() -> dict[str, m.Record]:
     return {record.source: record for record in records()}
 
 
+def dropped_permission_record() -> list[m.Record]:
+    """``sprukkit/core/permission.yml`` stated as `dropped`, whatever the rules table says.
+
+    Task 43 moved that rule to `migrated` on owner order, and the guard's tests must keep testing
+    the guard: `check_superseded` scopes on `status == "dropped"`, so a test that reads the status
+    off the live table stops proving anything the moment the status is the thing under discussion.
+    """
+    record = by_source()["sprukkit/core/permission.yml"]
+    return [m.Record(**{**record.__dict__, "status": "dropped"})]
+
+
 class YamlSubsetTest(unittest.TestCase):
     """The reader. It must understand the subset the two trees use and refuse the rest."""
 
@@ -423,17 +434,33 @@ class ClassificationTest(unittest.TestCase):
         # bean to register and nothing for one to be read by.
         #
         # 55 + 4 = 59.
-        self.assertEqual(statuses["migrated"], 59)
+        #
+        # Task 43 then moved TWO rules off `dropped` and onto `migrated`, and this is the only
+        # place the count says so:
+        #
+        #   sprukkit/core/permission.yml  dropped -> migrated  (the 5 personal player UUIDs are
+        #                                                        restored, verbatim, BY OWNER ORDER
+        #                                                        against this tool's own advice)
+        #   sprukkit/wada/chat.yml        dropped -> migrated  (the per-realm chat id likewise)
+        #
+        # `check_superseded` scans on `status == "dropped"`, which is why the STATUS moved and not
+        # the target: with the rules still `dropped`, `--check` fails with 26 findings and exit 1.
+        # `partial` did not move even though Task 43 shipped all sixteen fields, because the
+        # `field` rule's `partial` is about the geometry (still a Wada-registry placeholder) rather
+        # than about how many entries shipped.
+        #
+        # 59 + 2 = 61.
+        self.assertEqual(statuses["migrated"], 61)
         self.assertEqual(statuses["partial"], 12)
         self.assertEqual(statuses["reconciled"], 2)
-        self.assertEqual(statuses["dropped"], 8)
+        self.assertEqual(statuses["dropped"], 6)
         # DERIVED, and this is the part Task 25 made stronger rather than merely different. `migrated`
         # and `deferred` move in opposite directions by the same amount on every slice that lands
         # one, so pinning both as literals made a single migration fail twice with two unrelated
         # numbers and a reader who had to work out which one was the real story. Pinning the
         # DECIDED set and deriving the rest means exactly one number can drift, and it is the one
         # the breakdown above is written to explain.
-        self.assertEqual(statuses["deferred"], 136 - 59 - 12 - 2 - 8)
+        self.assertEqual(statuses["deferred"], 136 - 61 - 12 - 2 - 6)
 
     def test_the_structure_rule_moves_six_files_and_not_the_seventh(self):
         # The same shape as the mob rule's, and the same reason: `beeswarm/structure/` holds SEVEN
@@ -1029,9 +1056,14 @@ class FindingsTest(unittest.TestCase):
                 self.assertIn(uuid, m.identifying_values(node))
 
     def test_no_superseded_prefix_carries_a_monolith_value(self):
+        # The whole shipped tree, not one file. `configs/simulator.yml` alone used to be the only
+        # thing this looked at, which is a narrower claim than the test's name makes and narrower
+        # than `--check` itself, which scans every file in `configs/` plus the generated README.
+        shipped = {path.name: m.parse_yaml(path.read_text(encoding="utf-8"), path.name)
+                   for path in sorted((m.repo_root() / m.CONFIGS_DIR).glob("*.yml"))}
+        self.assertGreater(len(shipped), 30, "the shipped tree is smaller than expected")
         findings = m.Findings()
-        m.check_superseded(records(), monolith(),
-                           m.parse_yaml(configs("simulator.yml"), "simulator.yml"), findings)
+        m.check_superseded(records(), monolith(), shipped, findings)
         self.assertEqual(findings.failures, [])
 
     def test_a_leaked_player_uuid_is_caught(self):
@@ -1039,13 +1071,20 @@ class FindingsTest(unittest.TestCase):
 
         `permission.yml`'s five UUIDs are keys. This is the case the previous test suite
         missed: it proved the guard on a `url` value and then claimed a personal UUID was
-        covered. `simulator.permission` ships empty, so the leak this describes is the only
-        thing there would be to find.
+        covered.
+
+        The `dropped` record is built here rather than taken from `records()`. Task 43 restored
+        those five UUIDs to the shipped tree by owner order, which meant moving the `permission`
+        rule from `dropped` to `migrated` -- and a rule that is `migrated` is outside the guard's
+        scope by construction. Reading the status off the live table would have quietly turned
+        this test into a no-op the day that happened, which is exactly what it did. The subject
+        under test is `check_superseded`, not the rules table, so the record is stated here and the
+        two can move independently.
         """
         permission = m.parse_yaml(monolith()["sprukkit/core/permission.yml"], "p")
         group_members = permission["sprukkit"]["core"]["permission"]["groupMembers"]
         findings = m.Findings()
-        m.check_superseded(records(), monolith(),
+        m.check_superseded(dropped_permission_record(), monolith(),
                            {"simulator": {"permission": {"groups": group_members}}}, findings)
         reported = " ".join(findings.failures)
         for uuid in group_members:
@@ -1058,13 +1097,78 @@ class FindingsTest(unittest.TestCase):
 
     def test_a_leaked_uuid_as_a_key_is_caught_even_without_its_value(self):
         # Only the UUID migrates; the group name is dropped. A scan that saw values alone
-        # would find nothing here, which is the blind spot in its purest form.
+        # would find nothing here, which is the blind spot in its purest form. The record is
+        # explicit for the reason given in `test_a_leaked_player_uuid_is_caught`.
         findings = m.Findings()
-        m.check_superseded(records(), monolith(),
+        m.check_superseded(dropped_permission_record(), monolith(),
                            {"simulator": {"permission": {"owners": [
                                "b05e4b16-2b9c-11ee-8a22-a620890c036c"]}}}, findings)
         self.assertEqual(len(findings.failures), 1, findings.failures)
         self.assertIn("b05e4b16-2b9c-11ee-8a22-a620890c036c", findings.failures[0])
+
+    def test_the_restored_uuids_are_out_of_the_guard_because_their_rule_is_migrated(self):
+        """The scope change Task 43 made, stated as a test rather than left to be inferred.
+
+        `check_superseded` scans on `status == "dropped"`. The owner ordered the monolith's five
+        player UUIDs restored to a tracked file, which could only be spelled as `dropped ->
+        migrated` (with the rules still `dropped`, `--check` produced 26 findings and exit 1). So
+        the shipped tree now holds five real player identities that the guard no longer polices.
+
+        This pins that consequence in both directions at once: the restored tree is clean *because*
+        the rule is `migrated`, and flipping the one word back to `dropped` turns the same file
+        into 23 findings (26 across the whole tree, `chat.yml` supplying the other three). Anyone
+        narrowing the guard further has to delete this test rather than be stopped by it by
+        accident.
+        """
+        restored = m.parse_yaml(configs("permission.yml"), "permission.yml")
+
+        shipped_and_clean = m.Findings()
+        m.check_superseded(records(), monolith(), restored, shipped_and_clean)
+        self.assertEqual(shipped_and_clean.failures, [],
+                         "a `migrated` rule is outside the guard's scope")
+
+        re_dropped = by_source()["sprukkit/core/permission.yml"]
+        self.assertEqual(re_dropped.status, "migrated",
+                         "the rules table no longer drops permission.yml, which is the whole "
+                         "reason the guard is not policing the five UUIDs above")
+        findings = m.Findings()
+        m.check_superseded([m.Record(**{**re_dropped.__dict__, "status": "dropped"})],
+                           monolith(), restored, findings)
+        # 23, not 26: `--check` scans the whole shipped tree and finds these 23 from permission.yml
+        # plus 3 more from chat.yml (the chat id and its two localisation keys). This call scans
+        # permission.yml alone, and the chat rule is `migrated` on both sides of the flip above.
+        self.assertEqual(len(findings.failures), 23, findings.failures)
+        self.assertEqual(
+            sum(1 for failure in findings.failures
+                if failure.startswith("'") and "is the monolith's, from sprukkit/core/permission.yml"
+                in failure),
+            23,
+            "every finding names permission.yml as its source")
+
+    def test_a_uuid_restored_into_the_shipped_tree_is_the_real_thing(self):
+        """The restored file is the monolith's, not a paraphrase of it.
+
+        Both halves matter and neither implies the other: the guard above needs the *values* to be
+        the monolith's, and this needs the identifiers to be real ones rather than placeholders that
+        happen to look like UUIDs.
+        """
+        shipped = m.parse_yaml(configs("permission.yml"), "permission.yml")
+        members = shipped["simulator"]["permission"]["groupMembers"]
+        monolith_members = (m.parse_yaml(monolith()["sprukkit/core/permission.yml"], "p")
+                            ["sprukkit"]["core"]["permission"]["groupMembers"])
+        self.assertEqual(monolith_members, members)
+        self.assertEqual(5, len(members))
+        for uuid in members:
+            with self.subTest(uuid=uuid):
+                self.assertIsNotNone(m.UUID_PATTERN.fullmatch(uuid))
+                self.assertIn(uuid, m.identifying_values(shipped),
+                              "the guard would not see this one if identifying_values missed it")
+
+        chat = m.parse_yaml(configs("chat.yml"), "chat.yml")
+        self.assertEqual(
+            "d5813b28-4d3b-11ed-843e-9abfc2f17b80",
+            chat["simulator"]["chat"]["multi-chat"]["global"][0]["chatId"],
+            "the monolith's per-realm chat id, verbatim")
 
     def test_a_leaked_monolith_value_is_caught(self):
         findings = m.Findings()

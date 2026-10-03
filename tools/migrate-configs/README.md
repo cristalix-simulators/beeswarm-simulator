@@ -66,12 +66,32 @@ catch-all rule that derives the target from the file's key path, so a monolith f
 added later is classified rather than rejected; anything outside `beeswarm/` needs a
 rule of its own.
 
-`PLATFORM_SUPERSEDED` is the drop-list, and it is short on purpose:
-`simulator.database.mongo`, `simulator.permission`, `simulator.whitelist`,
-`simulator.resourcePack` and `simulator.chat`. **`simulator.stat` and
-`simulator.world` are not on it** — they are this project's own content, and dropping
-them would leave the seed as the final state and lose every stat name the monolith
-declared.
+`PLATFORM_SUPERSEDED` is the set of prefixes the platform owns outright, and it is
+short on purpose: `simulator.database.mongo`, `simulator.permission`,
+`simulator.whitelist`, `simulator.resourcePack` and `simulator.chat`. **`simulator.stat`
+and `simulator.world` are not on it** — they are this project's own content, and
+dropping them would leave the seed as the final state and lose every stat name the
+monolith declared.
+
+**It is not the drop-list, and the difference is load-bearing.** The guard scans on
+`status == "dropped"`, not on membership of this tuple. Keying off the tuple meant that
+re-targeting a rule — pointing `resource-pack` somewhere else, say — silently switched
+its guard off, which is exactly the shape of edit a reviewer would make and not re-test
+the guard for. `status` is the decision, so status is what is enforced; the tuple is
+then only a documentation aid. `test_the_guard_follows_the_status_not_the_target` pins
+it.
+
+**Task 43 moved two rules off `dropped` and onto `migrated`, so this tuple and the
+drop-list no longer agree.** `sprukkit/core/permission.yml` and `sprukkit/wada/chat.yml`
+were restored verbatim by owner order, and a restored value under a still-`dropped` rule
+is a `--check` failure — 26 of them, exit 1, which is what the run before the status
+change produced. Both prefixes are still listed here because the platform still owns
+them; both files are `migrated` because the owner asked for the values back. **The
+consequence is that five real player identities and one per-realm id are in the shipped
+tree outside the guard's scope.** They are inert — see the two rules in
+`migrate_configs.py` for why — and
+`test_the_restored_uuids_are_out_of_the_guard_because_their_rule_is_migrated` pins the
+scope boundary in both directions so it stays a decision rather than a drift.
 
 `deferred` means structure only: the key, the owning wave, and the reason. The values
 wait for the wave that has a subsystem to read them, because a prefix with nothing

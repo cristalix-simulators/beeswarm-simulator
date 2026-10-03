@@ -42,6 +42,33 @@ The remaining 29 platform prefixes need no entries at all: the 23 `wada.*` ones,
 has a default. They are not tracked here. 4 + 21 + 29 = 54 platform prefixes, plus the five game
 prefixes below.
 
+### Two of those 29 now hold content, and it is deliberately inert
+
+`configs/permission.yml` and `configs/chat.yml` were added by Task 43. They are the monolith's
+`sprukkit/core/permission.yml` and `sprukkit/wada/chat.yml`, verbatim, and they carry **five real
+player UUIDs** — as mapping keys under `groupMembers`, which is the one shape an otherwise-sound
+value-only leak scan cannot see — plus the permission-group names those keys map to, a pinned
+minecraftcapes gallery URL on `GAME_DEVELOPER`'s cape, and one per-realm chat id. These are real
+identifiers returning to a tracked file, in every clone, fork and resource-bearing build artefact.
+
+They are inert, and that was verified rather than assumed:
+
+- `PermissionConfig` declares exactly one property, `permissions: Map<UUID, Set<String>>`. The
+  monolith's `groups` and `groupMembers` are therefore unknown properties the mapper ignores.
+  Proven both ways: writing `permissions: 5` fails
+  `ConfigResourcesTest.everyRegisteredConfigPrefixValidates`, while an unknown key with the same
+  wrong type beside it passes. Nothing in the game reads a permission group or a cape URL.
+- `simulator.chat` is not a registered prefix at all — nothing in `ConfigModule` or
+  `BaseConfigModule` binds it — so `configs/chat.yml` is an inert slice of the merged tree.
+
+So the restored files are a faithful record of the monolith, not live configuration.
+
+The migration tool's own `check_superseded` guard was re-pointed at these files by changing their
+rules from `dropped` to `migrated`, and the change is deliberate and visible: the guard scans on
+`status == "dropped"`, so a `migrated` rule is out of its scope. See the two rules in
+`tools/migrate-configs/migrate_configs.py` for why the status and not the target is the lever, and
+for the 26 findings the guard produced on the run where the values were still `dropped`.
+
 A stat name used under `simulator.booster`, `simulator.aura`, `simulator.pet`, `simulator.rebirth`,
 `simulator.quest`, `simulator.battlePass`, `simulator.beeswarm.badge`,
 `simulator.beeswarm.item.shopItem.tool`, `simulator.beeswarm.item.shopItem.armor` or
@@ -76,7 +103,7 @@ list as a value.
 | Prefix | File | Owning wave | Status |
 |---|---|---|---|
 | `simulator.beeswarm.badge` | `badge.yml` | Wave 2 (Task 24) | real — all 23 of the monolith's badges, and all 322 of its numbers, verbatim; it re-keys five ways and it is the first prefix whose subsystem had **no** platform support at all. See below. |
-| `simulator.beeswarm.field` | `field.yml` | Wave 1 (Task 9) | **partial — 4 of the monolith's 16 fields, verbatim; the other 12 are deferred with the geometry. See below.** |
+| `simulator.beeswarm.field` | `field.yml` | Wave 1 (Task 9, Task 43) | **partial — all 16 of the monolith's fields, every `beesRequired`/`value`/`fieldColor`/colour weight verbatim; only the geometry is invented. See below.** |
 | `simulator.beeswarm.item.shopItem.amulet` | `amulet.yml` | Wave 2 (Task 19) | partial — all 17 of the monolith's amulets and all 123 of its buff **ranges**, verbatim; re-keyed, and it resolves a five-file prefix collision. The ranges are not rolled yet: the roll needs a `Random` and the player's equipped amulet, so it is the stardust wave's. See below. |
 | `simulator.beeswarm.item.shopItem.armor` | `armor.yml` | Wave 2 (Task 18) | real — all 34 of the monolith's armour pieces, values verbatim; re-keyed five ways, and it resolves the four-file prefix collision the tool slice left open. See below. |
 | `simulator.beeswarm.item.shopItem.tool` | `item.yml` | Wave 2 (Task 17) | real — all 20 of the monolith's tools, values verbatim; re-keyed in four ways. See below. |
@@ -150,9 +177,9 @@ observable — the token system that produces one is ported but nothing produces
 and the counter it would feed has no producer until `ServerBeeAbilityHandler` is registered,
 `DESTROY_SPROUT` is deferred, `PLAYTIME` has no scheduler,
 `COMPLETE_QUEST` has no quest store that reports progress), and `COLLECT_ANY_POLLEN_FROM_FIELD` needs
-a **field** identity that `recordPollen` does not have — it is handed a `PollenColor`, and only four
-of the sixteen fields are in `field.yml` at all. Declaring 23 monotonic resources would be a second
-number for the first and 22 fields nothing credits for the rest.
+a **field** identity that `recordPollen` does not have — it is handed a `PollenColor`, and it is
+handed no field name at all. Declaring 23 monotonic resources would be a second number for the
+first and a field identity none of the twenty-two pollen requirements can supply.
 
 **The badge map is the counter.** `BeeSwarmPlayer.badges` is the monolith's `User.badges` — a
 `Map<String, BadgeData>` on the player, persisted by `BeeSwarmPlayerDocument` beside the pollen and
@@ -269,8 +296,8 @@ Three numbers in this file are not what the shape suggests, and all three are th
 - **23 entries.** The monolith's `I18N` names twenty-five localised badges — `coconut` and `pepper`
   are the two that have no entry in its own `badge.yml`. Two i18n strings and no configuration is the
   monolith's own inconsistency, and it is why the count is a test.
-- **15 field badges over a 16-field world.** `ant` is one of the four fields `field.yml` ships and
-  **no badge keys on it**. Left as it is; closing it would be inventing an entry.
+- **15 field badges over a 16-field world.** `ant` is one of the sixteen fields `field.yml` ships
+  and **no badge keys on it**. Left as it is; closing it would be inventing an entry.
 - **`mountain` starts an order of magnitude higher** — 2 500 000 against every other field badge's
   250 000, and 5 × 10¹² against their 5 × 10¹¹ at the top.
 
@@ -424,44 +451,65 @@ that died earlier.
 Do not upgrade the wording above to "the server boots" until a boot has actually got past both
 blockers.
 
-## `simulator.beeswarm.field` — 4 of 16 fields, verbatim; the shape is invented
+## `simulator.beeswarm.field` — all 16 fields, verbatim; the shape is invented
 
 `field.yml` is the only config file Task 9 added, and it is the first game prefix in the table.
 
-**The monolith's `beeswarm/world/field.yml` declares 16 fields. Four shipped: `sunflower`,
-`dandelion`, `strawberry` and `ant`.** Those four are copied exactly — names, `beesRequired`
-gates, stage caps, and the raw colour weights (`WHITE: 68, RED: 17, BLUE: 15` and so on, a zero
-meaning "never draws"). **The other 12 are deferred, not ported.** The deferred set is
-`mushroom`, `blueflower`, `clover`, `spider`, `bamboo`, `pineapple`, `stump`, `cactus`,
-`pumpkin`, `pinetree`, `rose` and `mountain`; adding one is a config edit, not a port.
+**The monolith's `beeswarm/world/field.yml` declares 16 fields. All 16 shipped**, in the
+monolith's own declaration order — `sunflower`, `dandelion`, `mushroom`, `blueflower`, `clover`,
+`strawberry`, `spider`, `bamboo`, `pineapple`, `stump`, `cactus`, `pumpkin`, `pinetree`, `rose`,
+`ant`, `mountain`. Every `beesRequired` gate, every stage cap, every `fieldColor` and every raw
+colour weight is copied exactly (`WHITE: 68, RED: 17, BLUE: 15` and so on, a zero meaning "never
+draws"). `migrate_configs.py --check`'s `check_fields` asserts that equality for all sixteen **by
+name**, so a divergence is a build failure rather than a silent rebalance.
 
-One gap in the shipped four is worth naming, because a reader counting `field.yml` will not see
-it:
+Task 9 shipped four of them and deferred the other twelve. The deferral was never a port problem —
+the values were in the monolith the whole time — and Task 43 closed it.
 
-- **No shipped field has `fieldColor: BLUE`.** The monolith had four — `blueflower`, `bamboo`,
-  `stump`, `pinetree` — and all four are deferred. `FieldColor.BLUE` is therefore carried in the
-  enum and exercised by no config. It has no production effect in Wave 1 either: of the five
-  values only `INFINITIVE` decides anything, by selecting `InfinitiveFlowerBlock`.
+The gap that deferral created is now closed, and it was a live one:
+
+- **Four fields have `fieldColor: BLUE`** — `blueflower` (gate 0), `bamboo` (5), `stump` (10),
+  `pinetree` (15) — the monolith's four, verbatim. While none of them shipped,
+  `BoosterStructureService` asked `FieldService.getRandomField(FieldColor.BLUE, …)` and got
+  `null`: `StructureService.Outcome.NO_FIELD`, no container started, and a player pressing
+  `booster-blue` was told nothing. It now has candidates at every bee count from 0 up.
+  `FieldColor.BLUE` was carried in the enum all along and exercised by no config.
 
 A zero colour weight — which means "never draws", and which the monolith used to exclude a colour
-from a field that is thematically about another one — *is* exercised: `strawberry` ships
-`BLUE: 0`, verbatim. The monolith had nine such weights across eight of its sixteen fields
-(`mountain` had the only `WHITE: 0`; the other eight are `BLUE: 0` or `RED: 0`). Of the four
-shipped fields, `strawberry` is the only one carrying a zero weight.
+from a field that is thematically about another one — *is* exercised **five** times, verbatim:
+`mushroom` and `strawberry` ship `BLUE: 0`, `spider` and `pinetree` ship `RED: 0`, and `mountain`
+ships `WHITE: 0`. The monolith had nine such weights across eight of its sixteen fields; four of
+the nine shipped with Task 9's four fields and the rest came with these twelve. `mountain` is the
+only `WHITE: 0` in the monolith, and it is also the only field whose three weights do not all
+describe a flower colour the field is about.
 
-**`mid`, `radius` and `height` are placeholders and are not the monolith's values.** The monolith
-read each field's shape out of the Wada world-objects registry —
+The weights are **raw weights, not percentages**, and are not renormalised: `dandelion` sums to 91
+and `ant` to 82.
+
+**`mid`, `radius`, `height` and `world` are placeholders and are not the monolith's values.** The
+monolith read each field's shape out of the Wada world-objects registry —
 `gameWorldService.getUniqueBoundingBox(field.getName())` — and neither that nor the `sprukkit`
-`CylinderBB` it returned exists on this platform. The numbers in `field.yml` were chosen so a
-field is one flower layer of `radius 8` rather than a whole map, and they have to be replaced with
-the real apiary layout before a player can walk onto a field. `FieldArea` reproduces the
-monolith's expansion arithmetic, including its three-dimensional radius test, so only the three
-numbers are wrong; changing them changes nothing else.
+`CylinderBB` it returned exists on this platform. Every entry uses `world: apiary`, `mid.y: 64`,
+`radius 8` and `height 0`, so a field is one flower layer rather than a whole map, and they have
+to be replaced with the real apiary layout before a player can walk onto a field. `FieldArea`
+reproduces the monolith's expansion arithmetic, including its three-dimensional radius test, so
+only the numbers are wrong; changing them changes nothing else.
+
+The four coordinates Task 9 chose are unchanged — `(0, 0)`, `(20, 0)`, `(-20, 0)` and `(0, 40)`
+for `sunflower`, `dandelion`, `strawberry` and `ant` — and the twelve added take the next free cell
+of a 20-step grid walked in row-major order from `(-40, -40)`, skipping those four. A radius-8
+cylinder is 16 across, so a 20-step grid leaves no two fields sharing a block. That walk is the
+only invented ordering in the file, and it is written out in `field.yml`'s own header so it can be
+replaced wholesale.
 
 Two *per-entry* keys were dropped rather than migrated, both because the systems behind them are
-later waves: `itemDrop` (the reward and item system) and `localizedName` (this project has no
-i18n layer — user-facing strings are hardcoded literals). Note that those are keys, not fields —
-the distinction matters, because the paragraph above is about which *entries* shipped.
+later waves: `itemDrop` (the reward and item system — the monolith's per-field drop table over
+treat, sunflower-seed, pineapple, blueberry, strawberry, slime, ticket, neon-berry and ant-pass,
+including `neon-berry`'s `min 1 / max 5` range, the only entry that is not 1..1) and
+`localizedName` (this project has no i18n layer — user-facing strings are hardcoded literals).
+Note that those are keys, not fields — the distinction matters, because the paragraphs above are
+about which *entries* shipped. `FieldDefinition` declares no field for either, so restoring them
+is a Java change rather than a config one.
 
 ## `simulator.beeswarm.item.shopItem.tool` — all 20 tools, values verbatim; the shape is not
 
@@ -1902,11 +1950,13 @@ The monolith's chain is four links. This repository has the data for two of them
    `mob.getSpawnArea()`. **The area resolves to nothing here.** The monolith's
    `BoundingBoxDeserializer` answered a name with a `FieldService` field if one existed and otherwise
    with a Wada world-object box, then grew it five blocks taller — and `configs/field.yml`'s own
-   header says that the second of those "does not exist on this platform" and that **twelve of the
-   sixteen fields are deferred**. Six of the nine mobs name a field that is not ported (`spider`,
-   `mushroom`, `pineapple`, `blueflower`, `rose`, `cactus`) and the other three (`cavebear`,
-   `kingbeetle`, `stumpsnail`) name boxes that nothing reads. So the column below is carried data,
-   not a resolved one.
+   header says that the second of those "does not exist on this platform". **Since Task 43 all
+   sixteen fields are ported, so all six of the nine mobs that name one now resolve against a real
+   `FieldService` field** (`spider`, `mushroom`, `pineapple`, `blueflower`, `rose`, `cactus`); the
+   other three (`cavebear`, `kingbeetle`, `stumpsnail`) still name boxes that nothing reads. The
+   geometry those six resolve to is the placeholder cylinder, not the monolith's — see the
+   `simulator.beeswarm.field` section above — so the column below is carried data against real
+   fields rather than a resolved one.
 3. **`EnemyMobService.getSpawnLocation`** read the map point `enemy-mob/<name>`. **Ported**, with the
    same "an absent point is a warning, not a boot failure" rule `hiveconvert` and `hiveslot` use. The
    platform has **no group-scoped point lookup**: verified in the resolved
@@ -2025,8 +2075,8 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | deferred | 3 | 1 |
 | deferred | 4 | 20 |
 | deferred | later | 24 |
-| dropped | 1 | 8 |
-| migrated | 1 | 1 |
+| dropped | 1 | 6 |
+| migrated | 1 | 3 |
 | migrated | 2 | 44 |
 | migrated | 3 | 14 |
 | partial | 1 | 2 |
@@ -2035,6 +2085,8 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | reconciled | 1 | 2 |
 
 `migrated` and `reconciled` rows are values in this project's tree today. `partial` rows are values with a known gap. `deferred` rows are structure only: the key and the owning wave, with the values left for that wave, because a prefix with no subsystem behind it would be config for fiction. `dropped` rows are the prefixes the platform genuinely supersedes.
+
+**Two of the `migrated` rows are not a subsystem port.** `sprukkit/core/permission.yml` and `sprukkit/wada/chat.yml` were restored verbatim by owner order against this tool's own recommendation, and they are inert: the platform's `PermissionConfig` binds only `permissions: Map<UUID, Set<String>>`, so the monolith's `groups` and `groupMembers` are ignored unknown properties, and `simulator.chat` is not a registered prefix at all. They are a faithful record of the monolith carrying five real player UUIDs, and they sit outside `check_superseded`'s scope because that guard scans on `status == "dropped"`. The section near the top of this file has the full accounting.
 
 | Monolith file | Monolith key | Target prefix | Status | Wave | Note |
 |---|---|---|---|---|---|
@@ -2144,10 +2196,10 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/structure/sprout-summoner.yml` | `structure` | `simulator.beeswarm.structure` | migrated | 3 | all ten structures across 6 files that ALL declared the bare key `structure` - a monolith key collision, since only the last file merged survived StructureConfiguration's own walk; class: becomes an enum type:, name: and answer: are dropped (the first was already dead and the second has no reader without a dialog), location: becomes point: because it was always a map point name, and the dispenser's items and the blender's recipes are dropped with their unported subsystems. The dispenser is the one kind with no default cooldown, because the monolith read its only one from its own entry. One of the six kinds has a ported press rule and five answer RULE_NOT_PORTED with the missing link named. The one retyped buff - the booster's POLLEN, a FlatStat built in Java and NOT adjusted by booster.yml's minus 1.0 - is not in this file at all, so no STAT_TYPE_OVERRIDES row was added and required_stat_names is still 50. structure.yml is the deferred bounding-boxes rule, not this one |
 | `beeswarm/structure/structure.yml` | `game.world` | `simulator.beeswarm.world.boxes` | deferred | 4 | 17 bounding-box ids, and the boxes themselves came from the Wada registry -- this is the evidence that field geometry was never in config |
 | `beeswarm/world.yml` | `beeswarm.world` | `simulator.world` | partial | 1 | 1 of 7 worlds; the monolith's gates need maps this platform does not paste yet |
-| `beeswarm/world/field.yml` | `field` | `simulator.beeswarm.field` | partial | 1 | 4 of 16 fields; mid/radius/height are placeholders, the monolith read them from the world registry |
+| `beeswarm/world/field.yml` | `field` | `simulator.beeswarm.field` | partial | 1 | all 16 fields, every beesRequired/value/fieldColor/colour weight verbatim; mid/radius/height/world are placeholders because the monolith read them from the world registry, and localizedName/itemDrop are dropped because FieldDefinition declares neither |
 | `mongo.yml` | `spring.data.mongodb + mongodb.hardware` | `simulator.database.mongo` | dropped | 1 | platform supersedes: seeded with MONGO_* env overrides |
 | `sprukkit/core/donate.yml` | `sprukkit.core.donate` | `simulator.donate` | migrated | 3 | 35 of the monolith's 62 products, at its own prices key by key: 5 perks, 3 special items, 8 legendary modifier crates, 3 certain eggs, 3 VIP periods, 12 boosters and honey (whose price KEYS are amounts of honey, because the monolith's listener did `addHoney(gamePlayer, event.getAmount())`). The other 16 are excluded with a reason each in configs/donate.yml's header - modifier-slot and the two storage perks grant nothing, the two booster packs are a list shape no processor has, six have no GameObject here, stardust has no simulator.resource, and the three battle-pass products ride the tower socket rather than a DonateProcessor. `globalDiscount: 0` is the monolith's own |
-| `sprukkit/core/permission.yml` | `sprukkit.core.permission` | `simulator.permission` | dropped | 1 | platform supersedes: PermissionConfig is the contract, and the 5 groupMembers are personal UUIDs |
+| `sprukkit/core/permission.yml` | `sprukkit.core.permission` | `simulator.permission` | migrated | 1 | restored verbatim BY OWNER ORDER against this tool's own recommendation: the 4 groups, their permissions, and the 5 personal player UUIDs under groupMembers are all in the tree again. Inert -- PermissionConfig binds only `permissions: Map<UUID, Set<String>>`, so groups/groupMembers are ignored unknown properties and nothing reads them |
 | `sprukkit/core/realm.yml` | `spring.config.activate + sprukkit.core.realm` | `core.realm` | reconciled | 1 | readableName/maxPlayers/groupName differ from the monolith's; see configs/README.md |
 | `sprukkit/core/spectate.yml` | `sprukkit.core.spectate` | `wada.*` | deferred | 4 | a wada.* platform prefix; deferred, with the content the platform binds |
 | `sprukkit/guide.yml` | `sprukkit.guide` | `simulator.guide` | deferred | 2 | — |
@@ -2157,7 +2209,7 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `sprukkit/sprukkit-prod.yml` | `spring.config.activate + sprukkit` | `simulator.whitelist` | dropped | 1 | platform supersedes: the whitelist is per-realm now, and the queue realmType is the tower's |
 | `sprukkit/sprukkit-test.yml` | `spring.config.activate + sprukkit` | `simulator.whitelist` | dropped | 1 | platform supersedes: the whitelist is per-realm now, and the queue realmType is the tower's |
 | `sprukkit/wada/board.yml` | `sprukkit` | `simulator.leaderboard` | deferred | 4 | roots at both sprukkit.board and sprukkit.wada |
-| `sprukkit/wada/chat.yml` | `sprukkit.wada.multi-chat` | `simulator.chat` | dropped | 1 | platform supersedes: the monolith's chat id is a per-realm UUID |
+| `sprukkit/wada/chat.yml` | `sprukkit.wada.multi-chat` | `simulator.chat` | migrated | 1 | restored verbatim BY OWNER ORDER: the per-realm chat id is back in the tree. Inert -- simulator.chat is not a registered prefix on this platform, so nothing binds it |
 | `sprukkit/wada/menu/battle-pass-menu.yml` | `sprukkit.wada.menu.battle-pass` | `wada.*` | deferred | 4 | a wada.* platform prefix; deferred, with the content the platform binds |
 | `sprukkit/wada/menu/donate-menu.yml` | `sprukkit.wada.menu.donate` | `simulator.donate` | deferred | 3 | the monolith's donate MENU: five categories, a `type: dropDown` tier picker per product, a per-item image path and an i18n key. Deferred with nothing carried, because the platform binds the whole thing - `RequestDonateProductPayload`, `BuyDonateProductPayload`, `GetDonatePurchaseStatePayload` and `DonateButton` are simulator-core's - and the price tiers it reads are the `price` map the catalogue rule migrated. No wave will port this file; it is `deferred` because that is the status the tool has for platform-bound content |
 | `sprukkit/wada/menu/tutorial-menu.yml` | `sprukkit.wada.menu.tutorial` | `wada.*` | deferred | 4 | a wada.* platform prefix; deferred, with the content the platform binds |

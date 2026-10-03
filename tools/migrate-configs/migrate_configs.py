@@ -759,8 +759,18 @@ RULES: tuple[Rule, ...] = (
     # ---- Wave 1: migrated, because Wave 1 reads it ------------------------------------
     Rule("stat", _path_is("beeswarm/stats.yml"), "simulator.stat", "migrated", "1",
          "the monolith's {stat_count} StatNames, folded into the platform's stat catalogue"),
+    # Still `partial`, and the reason is now only the geometry. All sixteen fields ship, in the
+    # monolith's declaration order, with every beesRequired / value / fieldColor / colour weight
+    # verbatim -- `check_fields` asserts that equality by name, so a divergence is a `--check`
+    # failure rather than a silent rebalance. What is still not the monolith's is `mid`/`radius`/
+    # `height`/`world`: the monolith read each cylinder out of the Wada world-objects registry,
+    # which does not exist here, so the twelve added take the next free cell of a 20-step grid and
+    # configs/field.yml says so. `localizedName` and `itemDrop` are dropped outright -- FieldDefinition
+    # declares no field for either, and this project has no i18n layer to resolve the first.
     Rule("field", _path_is("beeswarm/world/field.yml"), "simulator.beeswarm.field", "partial", "1",
-         "4 of 16 fields; mid/radius/height are placeholders, the monolith read them from the world registry"),
+         "all 16 fields, every beesRequired/value/fieldColor/colour weight verbatim; mid/radius/"
+         "height/world are placeholders because the monolith read them from the world registry, and "
+         "localizedName/itemDrop are dropped because FieldDefinition declares neither"),
     Rule("world", _path_is("beeswarm/world.yml"), "simulator.world", "partial", "1",
          "1 of 7 worlds; the monolith's gates need maps this platform does not paste yet"),
     Rule("realm", _path_is("sprukkit/core/realm.yml"), "core.realm", "reconciled", "1",
@@ -768,12 +778,12 @@ RULES: tuple[Rule, ...] = (
     Rule("map-groups", _path_is("sprukkit/world.yml"), "simulator.world", "reconciled", "1",
          "the monolith's map group 'beeswarm' becomes this project's map group"),
     # ---- Wave 1: dropped, because the platform owns these prefixes ---------------------
-    Rule("permission", _path_is("sprukkit/core/permission.yml"), "simulator.permission", "dropped", "1",
-         "platform supersedes: PermissionConfig is the contract, and the 5 groupMembers are personal UUIDs"),
+    #
+    # `permission` and `chat` sat in this block and have been moved out of it by owner order; see
+    # the "restored by owner order" block further down, which carries the full accounting. The five
+    # personal UUIDs and the per-realm chat id they were dropped to suppress are back in the tree.
     Rule("resource-pack", _path_is("sprukkit/resource-pack.yml"), "simulator.resourcePack", "dropped", "1",
          "platform supersedes: seeded with an env-overridable URL instead of a pinned one"),
-    Rule("chat", _path_is("sprukkit/wada/chat.yml"), "simulator.chat", "dropped", "1",
-         "platform supersedes: the monolith's chat id is a per-realm UUID"),
     Rule("mongo", _path_is("mongo.yml"), "simulator.database.mongo", "dropped", "1",
          "platform supersedes: seeded with MONGO_* env overrides"),
     Rule("spring-profiles", _path_is("sprukkit/sprukkit-dev.yml", "sprukkit/sprukkit-test.yml",
@@ -782,6 +792,45 @@ RULES: tuple[Rule, ...] = (
          "platform supersedes: the whitelist is per-realm now, and the queue realmType is the tower's"),
     Rule("application", _path_is("application.yml"), None, "dropped", "1",
          "Spring Boot's own server.port and actuator endpoints; no analogue on this platform"),
+    # ---- Wave 1: restored by owner order, against the tool's own recommendation ---------
+    #
+    # These two were `dropped` and are now `migrated`. The owner was told what that costs and
+    # chose it, so this is a decision and not a slip -- but the cost belongs in the rules table
+    # rather than only in a task report, because the next reader of this file will otherwise find
+    # five real player identities in the tree and assume a regression.
+    #
+    # WHAT IS BACK: `sprukkit/core/permission.yml` and `sprukkit/wada/chat.yml`, verbatim. That is
+    # five real player UUIDs as mapping KEYS under `groupMembers` -- five people with the owner's
+    # own name on four of them -- the permission-group names those keys map to, the pinned
+    # minecraftcapes gallery URL on GAME_DEVELOPER's cape, and one per-realm chat id. All of it is
+    # in tracked files now and will be in every clone, every fork and every build artefact that
+    # embeds the resources.
+    #
+    # WHY THE STATUS HAD TO MOVE RATHER THAN THE TARGET: `check_superseded` scopes its scan on
+    # `status == "dropped"`. That is deliberate -- `ce474ae3` re-scoped it off `PLATFORM_SUPERSEDED`
+    # precisely so that re-targeting a rule cannot silently switch its guard off, and
+    # `test_the_guard_follows_the_status_not_the_target` pins it. So a leaked value under a
+    # still-`dropped` rule is a loud `--check` failure (26 of them, exit 1), and there is no way to
+    # ship these values while the decision still reads `dropped`. Changing `dropped` -> `migrated`
+    # is therefore the only honest spelling, and it is a status change a reviewer can see here and
+    # in the counts pinned by `test_status_totals_add_up`.
+    #
+    # WHAT THE PLATFORM ACTUALLY DOES WITH THEM: nothing. `PermissionConfig` declares exactly one
+    # property, `permissions: Map<UUID, Set<String>>`, so the monolith's `groups` and `groupMembers`
+    # are unknown properties the mapper ignores -- verified both ways, `permissions: 5` fails
+    # `ConfigResourcesTest.everyRegisteredConfigPrefixValidates` while `probeAUnknownKey: 5` beside
+    # it passes. `simulator.chat` is not a registered prefix at all: nothing in `ConfigModule` or
+    # `BaseConfigModule` binds it, so configs/chat.yml is an inert slice of the merged tree. These
+    # two files are a faithful record of the monolith, not live configuration, and nothing in the
+    # game reads a permission group, a chat id or a cape URL out of them.
+    Rule("permission", _path_is("sprukkit/core/permission.yml"), "simulator.permission", "migrated", "1",
+         "restored verbatim BY OWNER ORDER against this tool's own recommendation: the 4 groups, "
+         "their permissions, and the 5 personal player UUIDs under groupMembers are all in the tree "
+         "again. Inert -- PermissionConfig binds only `permissions: Map<UUID, Set<String>>`, so "
+         "groups/groupMembers are ignored unknown properties and nothing reads them"),
+    Rule("chat", _path_is("sprukkit/wada/chat.yml"), "simulator.chat", "migrated", "1",
+         "restored verbatim BY OWNER ORDER: the per-realm chat id is back in the tree. Inert -- "
+         "simulator.chat is not a registered prefix on this platform, so nothing binds it"),
     # ---- Wave 2: a prefix exists, the subsystem does not --------------------------------
     Rule("quest", _path_under("beeswarm/quest/"), "simulator.quest", "deferred", "2",
          "9 bear/bunny quests"),
@@ -2285,6 +2334,25 @@ def render_checklist(records: list[Record], findings: Findings, stats: dict[str,
         f"owning wave, with the values left for that wave, because a prefix with no subsystem "
         "behind it would be config for fiction. `dropped` rows are the prefixes the platform "
         "genuinely supersedes."
+    )
+    lines.append("")
+    # Generated rather than hand-written, because it sits inside the region this function owns:
+    # an added paragraph in configs/README.md itself is overwritten by the next regeneration, which
+    # is how a note like this one silently disappears. It lives here so `--check` fails when the
+    # tool and the file disagree about it.
+    #
+    # The wording names no value from either prefix -- `migrate_configs.py` and this region's
+    # README are both inside `leak_scanned_tree`, so a UUID or a pinned URL quoted here would fail
+    # `--check` and would have been committed on the way.
+    lines.append(
+        "**Two of the `migrated` rows are not a subsystem port.** `sprukkit/core/permission.yml` "
+        "and `sprukkit/wada/chat.yml` were restored verbatim by owner order against this tool's "
+        "own recommendation, and they are inert: the platform's `PermissionConfig` binds only "
+        "`permissions: Map<UUID, Set<String>>`, so the monolith's `groups` and `groupMembers` are "
+        "ignored unknown properties, and `simulator.chat` is not a registered prefix at all. They "
+        "are a faithful record of the monolith carrying five real player UUIDs, and they sit "
+        "outside `check_superseded`'s scope because that guard scans on `status == \"dropped\"`. "
+        "The section near the top of this file has the full accounting."
     )
     lines.append("")
     lines.append("| Monolith file | Monolith key | Target prefix | Status | Wave | Note |")
