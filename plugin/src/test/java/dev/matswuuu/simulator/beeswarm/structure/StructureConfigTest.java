@@ -5,8 +5,10 @@ import dev.matswuuu.config.ConfigurationService;
 import dev.matswuuu.config.format.ConfigFormatRegistry;
 import dev.matswuuu.config.provider.ClasspathConfigProvider;
 import dev.matswuuu.simulator.beeswarm.field.FieldColor;
+import dev.matswuuu.simulator.beeswarm.structure.booster.BoosterStructure;
 import dev.matswuuu.simulator.beeswarm.structure.config.StructureConfig;
 import dev.matswuuu.simulator.beeswarm.structure.config.StructureDefinition;
+import dev.matswuuu.simulator.beeswarm.structure.dispenser.DispenserStructure;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -15,7 +17,6 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -137,23 +138,76 @@ class StructureConfigTest {
     }
 
     @Test
-    void everyBoosterBindsItsOwnColourAndNothingElseDoes() {
+    void everyBoosterBindsItsOwnColourTheDispenserBindsItsTableAndTheOtherSixArePlain() {
         Map<String, Structure> structures = shippedConfig().getStructuresById();
 
         assertEquals(FieldColor.RED, colourOf(structures.get("booster-red")));
         assertEquals(FieldColor.BLUE, colourOf(structures.get("booster-blue")));
         assertEquals(FieldColor.WHITE, colourOf(structures.get("booster-white")));
 
-        // The other seven are plain Structures, not BoosterStructures. This is the assertion that
-        // fails if someone makes StructureDefinition build a BoosterStructure for every kind, and
+        // The dispenser carries state too, and this is the assertion that failed when it started to:
+        // it was `expected: <Structure> but was: <DispenserStructure>` on `ant-pass-dispenser`. That
+        // was the correct new behaviour - the dispenser has an item table and its rule reads it, the
+        // same reason BoosterStructure exists for a colour - so the assertion moved rather than the
+        // code. The replacement is STRONGER than the one it replaces: it names the exact table
+        // instead of only the absence of a BoosterStructure.
+        Structure dispenser = structures.get("ant-pass-dispenser");
+        assertInstanceOf(DispenserStructure.class, dispenser);
+        assertEquals(Map.of("ant-pass", 1L), ((DispenserStructure) dispenser).getItems(),
+                "the dispenser's table is the monolith's dispenser.yml verbatim");
+
+        // The other four are plain Structures. This is the assertion that fails if someone makes
+        // StructureDefinition build a BoosterStructure or a DispenserStructure for every kind, and
         // it is worth having because `StructureType.BOOSTER` is a one-word mistake away.
-        for (String id : List.of("ant-accessor", "blender", "ant-pass-dispenser",
+        for (String id : List.of("ant-accessor", "blender",
                 "instant-converter-1", "instant-converter-2", "instant-converter-3",
                 "sprout-summoner")) {
             Structure structure = structures.get(id);
             assertEquals(Structure.class, structure.getClass(),
-                    "'" + id + "' is not a booster and must bind as a plain Structure");
+                    "'" + id + "' is neither a booster nor a dispenser and must bind as a plain "
+                            + "Structure");
         }
+    }
+
+    @Test
+    void aDispenserWithNoItemsIsRefusedAndItemsOnAnythingElseIsRefusedToo() {
+        // The two halves of one check, and both were unreachable before Task 53 because `items` was
+        // not a field. The asymmetry with `color:` is deliberate: a colour is required for exactly
+        // one kind and forbidden for five, an item table is required for exactly one kind and
+        // forbidden for the other nine, and both are decided in toStructure() rather than by a bean
+        // constraint because @NotEmpty would fail the nine on null.
+        StructureDefinition dispenser = new StructureDefinition();
+        dispenser.setType(StructureType.DISPENSER);
+        dispenser.setId("ant-pass-dispenser");
+        dispenser.setPoint("ant-pass-disp");
+        dispenser.setCooldownSeconds(7200L);
+        IllegalStateException noItems = assertThrows(IllegalStateException.class,
+                dispenser::toStructure);
+        assertTrue(noItems.getMessage().contains("ant-pass-dispenser"),
+                "the failure must name the entry: " + noItems.getMessage());
+        assertTrue(noItems.getMessage().contains("declares no items"),
+                "the failure must say what is missing: " + noItems.getMessage());
+
+        StructureDefinition empty = new StructureDefinition();
+        empty.setType(StructureType.DISPENSER);
+        empty.setId("ant-pass-dispenser");
+        empty.setPoint("ant-pass-disp");
+        empty.setCooldownSeconds(7200L);
+        empty.setItems(Map.of());
+        assertTrue(assertThrows(IllegalStateException.class, empty::toStructure).getMessage()
+                        .contains("declares no items"),
+                "an empty map and an absent key mean the same thing - this NPC pays nothing - so "
+                        + "both are the same named failure");
+
+        StructureDefinition sprout = new StructureDefinition();
+        sprout.setType(StructureType.SPROUT_SUMMONER);
+        sprout.setId("sprout-summoner");
+        sprout.setPoint("sprout-summoner");
+        sprout.setItems(Map.of("royal-jelly", 2L));
+        assertTrue(assertThrows(IllegalStateException.class, sprout::toStructure).getMessage()
+                        .contains("only a dispenser hands out"),
+                "and a stray items: on any other kind is refused, because carrying a table nothing "
+                        + "reads is the lie the composition root exists to prevent");
     }
 
     @Test
@@ -248,16 +302,27 @@ class StructureConfigTest {
     }
 
     @Test
-    void aBoosterStructureIsTheOnlyKindThatCarriesState() {
-        Structure booster = shippedConfig().getStructuresById().get("booster-red");
-        assertInstanceOf(dev.matswuuu.simulator.beeswarm.structure.booster.BoosterStructure.class,
-                booster);
-        assertEquals(FieldColor.RED,
-                ((dev.matswuuu.simulator.beeswarm.structure.booster.BoosterStructure) booster)
-                        .getColor());
-        assertFalse(shippedConfig().getStructuresById().get("sprout-summoner")
-                        instanceof dev.matswuuu.simulator.beeswarm.structure.booster.BoosterStructure,
-                "a sprout summoner must not be a BoosterStructure");
+    void exactlyTwoStructureKindsCarryStateAndTheOtherFourCarryNone() {
+        // Renamed from `aBoosterStructureIsTheOnlyKindThatCarriesState`, which Task 53 made false.
+        // The replacement asserts the same discriminator for BOTH state-carrying kinds and adds the
+        // four plain ones, where the old test asserted one BoosterStructure and one
+        // not-a-BoosterStructure.
+        Map<String, Structure> byId = shippedConfig().getStructuresById();
+
+        Structure booster = byId.get("booster-red");
+        assertInstanceOf(BoosterStructure.class, booster);
+        assertEquals(FieldColor.RED, ((BoosterStructure) booster).getColor());
+
+        Structure dispenser = byId.get("ant-pass-dispenser");
+        assertInstanceOf(DispenserStructure.class, dispenser);
+        assertEquals(Map.of("ant-pass", 1L), ((DispenserStructure) dispenser).getItems());
+
+        for (String id : List.of("ant-accessor", "blender", "instant-converter-1",
+                "instant-converter-2", "instant-converter-3", "sprout-summoner")) {
+            assertEquals(Structure.class, byId.get(id).getClass(),
+                    "'" + id + "' carries no per-kind state and must bind as a plain Structure, "
+                            + "not a BoosterStructure or a DispenserStructure");
+        }
     }
 
     @Test
@@ -279,8 +344,7 @@ class StructureConfigTest {
     }
 
     private static FieldColor colourOf(Structure structure) {
-        return ((dev.matswuuu.simulator.beeswarm.structure.booster.BoosterStructure) structure)
-                .getColor();
+        return ((BoosterStructure) structure).getColor();
     }
 
     private static StructureDefinition entry(StructureType type, String id, String point,

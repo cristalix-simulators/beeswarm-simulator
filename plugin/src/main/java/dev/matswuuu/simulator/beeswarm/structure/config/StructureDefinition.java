@@ -4,10 +4,13 @@ import dev.matswuuu.simulator.beeswarm.field.FieldColor;
 import dev.matswuuu.simulator.beeswarm.structure.Structure;
 import dev.matswuuu.simulator.beeswarm.structure.StructureType;
 import dev.matswuuu.simulator.beeswarm.structure.booster.BoosterStructure;
+import dev.matswuuu.simulator.beeswarm.structure.dispenser.DispenserStructure;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
+
+import java.util.Map;
 
 /**
  * One structure as {@code configs/structure.yml} declares it — the monolith's seven structure files
@@ -15,7 +18,7 @@ import lombok.Data;
  * {@code instantConverter.yml}, {@code sprout-summoner.yml} and the bounding-box-only
  * {@code structure.yml}), merged into one list on one prefix.
  *
- * <h2>Four keys are gone, and three of them were dead in the monolith</h2>
+ * <h2>Three keys are gone, and two of them were dead in the monolith</h2>
  *
  * <ul>
  *   <li><b>{@code class:} — gone.</b> The monolith's {@code StructureConfiguration} did
@@ -27,11 +30,15 @@ import lombok.Data;
  *   <li><b>{@code name:} — gone, and it was dead already.</b> All nine of the monolith's entries
  *       declared it and <em>none</em> of the six constructors took it; the family name was
  *       hardcoded in each {@code super(...)} call. It is now {@link StructureType#getName()}.</li>
- *   <li><b>{@code items:} (dispenser) and the blender's recipe list — gone.</b> The dispenser's map
- *       had exactly one reader, {@code RewardService.reward(...)}; the blender's fifteen recipes had
- *       exactly one, {@code BlenderService.craft}. Neither subsystem is ported, so carrying the data
- *       would be a field nothing reads. {@link #type} is the discriminator, so the entries keep
- *       their id, point and cooldown and the payload is re-added by the slice that needs it.</li>
+ *   <li><b>{@code items:} (dispenser) — RESTORED by Task 53, and the blender's recipe list stays gone.</b>
+ *       The dispenser's map had exactly one reader, {@code RewardService.reward(...)}, and that
+ *       reader now exists: it is the platform's own
+ *       {@link dev.matswuuu.simulator.reward.RewardService}, built by
+ *       {@code SimulatorModule.preInit()} and already holding the platform's
+ *       {@code GameObjectRewardHandler}. Task 37 dropped this key because the subsystem was absent;
+ *       the subsystem was never absent, only differently named, and the key is back with its
+ *       monolith value ({@code ant-pass: 1}). The blender's fifteen recipes had exactly one reader,
+ *       {@code BlenderService.craft}, and {@code blender.yml} is not in this tree at all.</li>
  *   <li><b>{@code answer:} — gone.</b> The monolith's answers were Russian localization
  *       <em>keys</em>, displayed only inside a Wada {@code Dialog}. {@link StructureType}'s class
  *       comment has all four keys.</li>
@@ -87,10 +94,33 @@ public class StructureDefinition {
     private FieldColor color;
 
     /**
+     * What a {@link StructureType#DISPENSER} hands out, keyed by game-object definition name.
+     *
+     * <p>The monolith's {@code Dispenser.items}, verbatim from
+     * {@code configs/beeswarm/structure/dispenser.yml} at {@code e08774ee}: one entry,
+     * {@code ant-pass: 1}. {@link #toStructure()} builds a
+     * {@link dev.matswuuu.simulator.beeswarm.structure.dispenser.DispenserStructure} from it and a
+     * plain {@link Structure} for every other kind, the same discriminator
+     * {@code color:} already uses.
+     *
+     * <p><b>No {@code @NotEmpty}, and deliberately so.</b> A bean-level constraint cannot say
+     * "required for a dispenser and forbidden everywhere else" — {@code @NotEmpty} fails on
+     * {@code null}, so the nine non-dispenser entries would all fail {@code reload()}. This is
+     * checked the way {@link #color} is, both ways, in {@link #toStructure()}: a dispenser with none
+     * and any other kind with some are each a naming startup failure. The check is structural rather
+     * than semantic on purpose — whether {@code ant-pass} resolves to a game object is a runtime
+     * question with a runtime answer
+     * ({@link dev.matswuuu.simulator.beeswarm.structure.dispenser.DispenserStructureService}),
+     * whereas "this kind has no use for an item table" is decidable at boot.
+     */
+    private Map<String, Long> items;
+
+    /**
      * The runtime structure this entry describes.
      *
      * @throws IllegalStateException naming the entry when its type needs a colour and states none,
-     *         states one it has no use for, or leaves a kind with no default cooldown unstated
+     *         states one it has no use for, leaves a kind with no default cooldown unstated, or is a
+     *         dispenser with no item table
      */
     public Structure toStructure() {
         long millis = resolveCooldownMillis();
@@ -99,11 +129,28 @@ public class StructureDefinition {
                 throw new IllegalStateException("Structure '" + this.id + "' is a booster and declares "
                         + "no colour, so there is no field for it to boost");
             }
+            if (this.items != null) {
+                throw new IllegalStateException("Structure '" + this.id + "' is a booster and declares "
+                        + "items " + this.items.keySet() + ", which only a dispenser hands out");
+            }
             return new BoosterStructure(this.type, this.id, this.point, millis, this.color);
         }
         if (this.color != null) {
             throw new IllegalStateException("Structure '" + this.id + "' is a " + this.type.getName()
                     + " and declares colour '" + this.color + "', which only a booster has");
+        }
+        if (this.type == StructureType.DISPENSER) {
+            if (this.items == null || this.items.isEmpty()) {
+                throw new IllegalStateException("Structure '" + this.id + "' is a dispenser and "
+                        + "declares no items, so pressing it could hand out nothing. The monolith's "
+                        + "dispenser.yml declared `items: {ant-pass: 1}`");
+            }
+            return new DispenserStructure(this.type, this.id, this.point, millis, this.items);
+        }
+        if (this.items != null) {
+            throw new IllegalStateException("Structure '" + this.id + "' is a " + this.type.getName()
+                    + " and declares items " + this.items.keySet()
+                    + ", which only a dispenser hands out");
         }
         return new Structure(this.type, this.id, this.point, millis);
     }

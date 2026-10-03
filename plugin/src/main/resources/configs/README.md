@@ -1282,7 +1282,7 @@ cooldown came from its own `cooldown: "pt2h"`, so `StructureType.DISPENSER.defau
 is `null` and an entry that leaves `cooldownSeconds` out is a **named startup failure** rather than a
 silent zero. `cooldownSeconds` is stated on every entry anyway so the file reads on its own.
 
-### One kind has a press rule and five refuse by name
+### Two kinds have a press rule and four refuse by name
 
 `StructureService` is the cooldown plus a dispatch. There is no application event bus on this
 platform, so the monolith's cancellable `UserPressStructureEvent<Structure>` and its six typed
@@ -1291,8 +1291,8 @@ listeners become a `StructureRule` per kind held in a map.
 | Kind | Rule | The missing link |
 |---|---|---|
 | `BOOSTER` | **ported** | — |
+| `DISPENSER` | **ported**, and the shipped press is `NO_REWARD` | The **item**, not the reward system. `ant-pass` is a monolith `item.base.other` inventory entry and is not a `GameObject` in this build. |
 | `ANT_ACCESSOR` | `RULE_NOT_PORTED` | `challenge/ant/`: the enemy ants, the rounds, the lawnmower, the per-player score. Also an `ANT_PASS` item that does not exist here. |
-| `DISPENSER` | `RULE_NOT_PORTED` | `RewardService`. Its one reward is `ant-pass: 1`. |
 | `INSTANT_CONVERTER` | `RULE_NOT_PORTED` | A shared home for the instant conversion. It exists and is correct — `BssSpecialItemHandler.instantConvert`, for the micro-converter item — but it is private and `hive/` is frozen, and a second copy of a money-paying path is the one thing this slice refused to write. |
 | `BLENDER` | `RULE_NOT_PORTED` | Nothing server-side. Its whole press path was five client payloads on `bss:blender-*`. |
 | `SPROUT_SUMMONER` | `RULE_NOT_PORTED` | `SproutService`, which does not exist here at all. `FieldService.getRandomField(ANY, bees)` is now available and is the half that could be done. |
@@ -1300,6 +1300,86 @@ listeners become a `StructureRule` per kind held in a map.
 `RULE_NOT_PORTED` is a **value**, not a `null` return, so a caller can log it and a test can assert
 it. `StructureService.missingRule(type)` says which link each kind is waiting on and
 `StructureServiceTest` asserts those strings.
+
+### `items:` came back, and what it now feeds
+
+Task 37 dropped the dispenser's `items:` key on the grounds that its one reader,
+`RewardService.reward(...)`, was not ported. **It was.** The platform has a whole reward subsystem
+under `dev.matswuuu.simulator.reward` — `RewardService`, `RewardHandler`, `GameObjectRewardHandler`,
+`StatRewardHandler`, `RewardTarget`, `HasRewards`, `RewardDescription`, `config.Reward` /
+`StatReward` / `GameObjectReward`, and its own Jackson `RewardMixin` — and
+`SimulatorModule.preInit()` builds `new RewardService()` and registers the two handlers on it.
+`SimulatorPlayer implements RewardTarget`. The monolith's seventeen non-binder reward classes are
+either that subsystem or a `GameObjectReward` row handed to it, so **none of them was ported and
+none of them needed to be**; `BssRewardSystemTest.thisRepositoryShipsNoSecondRewardSubsystem`
+asserts they stay absent.
+
+`GameObjectRewardHandler`'s body is `create(name)`, `setQuantity` if `CountableItem`,
+`playerService.addItem` — which is the monolith's `ItemRewardHandler` line for line. So
+`DispenserStructureService` **registers no handler and adds no payout path**: it turns the table into
+`GameObjectReward`s and hands them to the platform's own service, which is what
+`BeeSwarmSimulatorModule.registerBeans()` passes as the protected `rewardService` field.
+
+Two consequences worth stating plainly:
+
+- **The shipped press pays nothing.** `ant-pass` is a monolith
+  `item.base.other` inventory entry — the same reason `BssShopTest` lists it as `NOT_REGISTERED` —
+  and `gameObjectService.create("ant-pass")` throws for a name no definition declares. The rule
+  validates every name with the non-throwing `getDefinition` first and answers `Outcome.NO_REWARD`,
+  a different statement from `RULE_NOT_PORTED`: the rule ran, and there was nothing to give it.
+- **A table with one unknown name pays nothing at all**, rather than paying the resolvable half.
+  A partial payout is invisible — there is no i18n layer, so the player is told nothing either way —
+  and a press that quietly skipped a declared item reads as a press that worked.
+
+`Field`'s `itemDrop` is the monolith's other reward consumer and is **still** absent. Its one reader
+was `GamePlayerCollectPollenRandomItemEventListener`, which needed a per-field drop table (sixteen
+fields' worth, with `min`/`max` ranges), a weighted range pick and a three-minute cooldown service —
+and there is no cooldown service on this platform at all (`unzip -l` over the resolved jar finds no
+class matching `cooldown`). That is a slice, not a paragraph.
+
+### The Spring mixin needed no replacement, because the platform has one
+
+The monolith's `RewardMixin` was a Spring Boot `@JsonMixin` carrying
+`@JsonTypeInfo(use = NAME, property = "clazz")` and three subtypes (`default`, `p13n`,
+`item-modifier`). `dev.matswuuu.simulator.reward.RewardMixin` already exists in the platform, already
+carries `@JsonTypeInfo(use = NAME, property = "type")` with `stat` and `game-object`, and is already
+registered by the platform's own `ObjectMapperModule` — which is why
+`ConfigResourcesTest.platformConfigMapper()` mirrors it and why this repository's `configs/` can
+declare `type: stat` and `type: game-object` rows at all. **This plugin registers no second one**,
+because a second `addMixIn` for the same target replaces the first and would stop every reward in
+`battlePass.yml`, `quest.yml` and `rebirth.yml` from resolving at boot.
+`BssRewardSystemTest.theJacksonMixinIsThePlatformsAndThisRepositoryRegistersNoSecondOne` pins both
+halves.
+
+### What the two `reward/binder/` classes are, and why nothing was done about them
+
+`RewardBindHandler` extends Spring Boot's `AbstractBindHandler` and overrides `onSuccess`, and
+`RewardHandlerAdvisor` implements `ConfigurationPropertiesBindHandlerAdvisor`. Between them their
+whole content is: *wrap every `@ConfigurationProperties` bind so that an `AbstractReward` is re-bound
+as the concrete class its `clazz` names.* That is a hook into Spring Boot's configuration-properties
+binder. This project has no Spring, no `@ConfigurationProperties`, and no binder to advise, so there
+is nothing to port them onto and reimplementing an aspect system to host them would be a container —
+which `AGENTS.md` forbids. **Reported, not reimplemented.** Nothing else needed them: the platform
+resolves a reward's concrete type with a Jackson mixin, which is the same job done in the layer this
+platform actually has.
+
+### One live defect found and NOT worked around
+
+`javap -c` on `dev.matswuuu.simulator.reward.handler.player.StatRewardHandler` shows its `reward`
+body is **`0: return`** — an empty method. The platform registers it, and this repository ships
+**six** `type: stat` rewards: two in `battlePass.yml`, two in `quest.yml` and two in `rebirth.yml`
+(`CRITICAL_CHANCE` ×3, `CONVERT_RATE` ×2, `SUPER_CRITICAL_CHANCE` ×1). Every one of them binds,
+validates, is described correctly by `StatRewardHandler.getDescription` and **grants nothing**. This
+is exactly the failure class this repository has been bitten by four times over.
+
+It is upstream and it is not safe to override here: `RewardService.registerHandler` only adds to a
+`HashSet`, and `RewardHandler.supports` is `GenericUtils.matchByGenericInterface(getClass(), target,
+reward)`, so a second handler with the same type parameters would win **nondeterministically**. The
+`Stat.canMerge` trap is **not** live here: all three stats are declared `type: percent` in
+`configs/stat.yml` and all six rewards are written `percent`, and
+`ConfigResourcesTest.statReferencesMatchTheDeclaredStatTypes` already walks `simulator.battlePass`,
+`simulator.quest` and `simulator.rebirth` and fails any stat whose declared type differs from the
+type used — so this slice neither re-types them nor duplicates that guard. **Escalated to the owner.**
 
 ### The one retyped buff, and it is not in this file
 

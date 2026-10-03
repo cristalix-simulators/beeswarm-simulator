@@ -22,8 +22,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *       {@code AbstractModule.init()} runs {@code preInit() → registerBeans() → postInit()}, so a
  *       placer called from {@code registerBeans()} would be running before the world hooks and before
  *       the bee tick exist.</li>
- *   <li><b>Exactly one rule is registered.</b> Six kinds ship; a second registration would mean a
- *       subsystem that does not exist has been invented.</li>
+ *   <li><b>Exactly two rules are registered.</b> Six kinds ship; a third would mean a subsystem that
+ *       does not exist has been invented. Task 37 asserted one (the booster); Task 53 asserts two
+ *       (the booster and the dispenser) and adds the reward-service wiring those two share.</li>
  *   <li><b>The structure service is a field of the composition root and nothing outside it reads
  *       it.</b> The NPC's right-click callback is the reader, {@link StructureService} holds the
  *       rule in its own map, and a field the player initializer reaches would be the lie that
@@ -51,14 +52,58 @@ class StructureWiringTest {
     }
 
     @Test
-    void exactlyOneStructureKindIsRegisteredAndItIsTheBooster() {
+    void exactlyTwoStructureKindsAreRegisteredAndTheyAreTheBoosterAndTheDispenser() {
+        // Was `exactlyOneStructureKindIsRegisteredAndItIsTheBooster`, which asserted 1 and read
+        // "six kinds ship and one has a rule". Task 53 registered the second rule and the count moved
+        // to 2 with the message naming why a THIRD would be a problem. The assertion got stronger
+        // rather than weaker: it now names both registered kinds, not one, and it says which two
+        // subsystems the remaining four still wait on.
         String module = sourceOf("", "BeeSwarmSimulatorModule.java");
 
-        assertEquals(1, count(module, "this.structureService.register(StructureType."),
-                "six kinds ship and one has a rule; a second registration would mean inventing a "
-                        + "subsystem that does not exist");
+        assertEquals(2, count(module, "this.structureService.register(StructureType."),
+                "six kinds ship and two have rules; a third would mean inventing a subsystem that "
+                        + "does not exist");
         assertTrue(module.contains("this.structureService.register(StructureType.BOOSTER,"),
-                "and the one that is ported is the booster");
+                "the booster is ported and registered");
+        assertTrue(module.contains("this.structureService.register(StructureType.DISPENSER,"),
+                "and the dispenser is ported: its reward system is the platform's own "
+                        + "RewardService, which SimulatorModule builds in preInit()");
+    }
+
+    @Test
+    void theDispenserRuleIsWiredToThePlatformsOwnRewardServiceAndToTheGameObjectCatalogue() {
+        // The wiring is the whole content of this slice, and none of it is visible from a unit test
+        // that cannot call registerBeans(). Two facts have to hold together:
+        //
+        //   1. `rewardService` is the PLATFORM's, read off the protected SimulatorModule field. If
+        //      this line built a RewardService instead, the dispenser would be paying through a
+        //      service with no handlers registered - reward() would then throw
+        //      IllegalStateException("No RewardHandler was found for %s and %s") on the first press,
+        //      inside a Bukkit right-click callback.
+        //   2. `gameObjectService` is handed over for VALIDATION, not for the payout: the platform's
+        //      GameObjectRewardHandler creates and adds. Losing it would let create() throw on an
+        //      unknown name instead of the rule refusing.
+        String module = sourceOf("", "BeeSwarmSimulatorModule.java");
+
+        int register = module.indexOf("this.structureService.register(StructureType.DISPENSER,");
+        assertTrue(register >= 0, "registerBeans() must register the dispenser rule");
+        String tail = module.substring(register, Math.min(module.length(), register + 400));
+
+        assertTrue(tail.contains("rewardService"),
+                "the rule takes the platform's protected rewardService field by bare name - this "
+                        + "module is a SimulatorModule subclass, so the field is readable here");
+        assertTrue(tail.contains("gameObjectService"),
+                "and the GameObjectService, which it uses to validate every items: name before "
+                        + "handing the row over");
+        assertFalse(stripComments(module).contains("new RewardService("),
+                "this repository must not construct a reward service: the platform's already exists "
+                        + "with two handlers on it, and a second one with none would throw on the "
+                        + "first press");
+        assertFalse(stripComments(module).contains("registerHandler("),
+                "and it must not register a reward handler either - GameObjectRewardHandler is the "
+                        + "platform's, it is already registered in preInit(), and a second handler "
+                        + "with the same type parameters would win nondeterministically out of a "
+                        + "HashSet");
     }
 
     @Test

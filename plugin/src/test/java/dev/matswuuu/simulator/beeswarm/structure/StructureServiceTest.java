@@ -185,8 +185,6 @@ class StructureServiceTest {
         // one of these links would otherwise leave a refusal with no stated cause.
         assertTrue(StructureService.missingRule(StructureType.ANT_ACCESSOR).contains("challenge/ant/"),
                 "the ant accessor waits on the ant challenge subsystem");
-        assertTrue(StructureService.missingRule(StructureType.DISPENSER).contains("RewardService"),
-                "the dispenser waits on the reward system");
         assertTrue(StructureService.missingRule(StructureType.INSTANT_CONVERTER)
                 .contains("instantConvert"), "the converter waits on a shared instant conversion");
         assertTrue(StructureService.missingRule(StructureType.BLENDER).contains("payload"),
@@ -195,6 +193,43 @@ class StructureServiceTest {
                 "the sprout summoner waits on a sprout service that does not exist here");
         assertTrue(StructureService.missingRule(StructureType.BOOSTER).contains("wiring bug"),
                 "the booster is ported, so its absence is a bug and not a missing subsystem");
+    }
+
+    /**
+     * The dispenser's refusal was rewritten by Task 53, and this is what pins the rewrite.
+     *
+     * <p>Before it, {@code missingRule(DISPENSER)} said the reward service "does not exist here".
+     * That was a false statement about the platform — {@code SimulatorModule.preInit()} builds
+     * {@code dev.matswuuu.simulator.reward.RewardService} and registers its own
+     * {@code GameObjectRewardHandler} — and a stale comment claiming a service is absent when it is
+     * not is exactly the failure this project keeps paying for. So the string is asserted on both
+     * sides: it must <em>not</em> claim the service is missing, and it must name the thing that
+     * actually is missing.
+     *
+     * <p>It is also the one kind whose rule is registered <em>and</em> whose press still pays
+     * nothing, so the two must be stated differently from a rule that was never written: this one
+     * reads as a wiring bug, and the runtime refusal is {@code Outcome.NO_REWARD}.
+     */
+    @Test
+    void theDispensersRefusalNamesTheMissingItemAndNoLongerClaimsTheRewardServiceIsAbsent() {
+        String dispenser = StructureService.missingRule(StructureType.DISPENSER);
+
+        assertFalse(dispenser.contains("does not exist here"),
+                "the reward service exists: SimulatorModule builds it in preInit() and registers "
+                        + "GameObjectRewardHandler on it. A refusal that says otherwise is stale "
+                        + "and would send the next slice looking for a service it already has: "
+                        + dispenser);
+        assertFalse(dispenser.contains("blocked on RewardService"),
+                "and it must not name the reward system as the missing link either: "
+                        + dispenser);
+        assertTrue(dispenser.contains("ant-pass"),
+                "what IS missing is the item the shipped table names: " + dispenser);
+        assertTrue(dispenser.contains("Outcome.NO_REWARD"),
+                "and the runtime refusal is NO_REWARD, not RULE_NOT_PORTED - the rule ran: "
+                        + dispenser);
+        assertTrue(dispenser.contains("wiring bug"),
+                "seeing this string at all means the composition root stopped registering the rule, "
+                        + "which is a bug and not a missing subsystem: " + dispenser);
     }
 
     @Test

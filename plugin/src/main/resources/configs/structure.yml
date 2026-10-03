@@ -5,7 +5,7 @@
 # and is the deferred bounding-boxes rule rather than a structure entry - see
 # tools/migrate-configs/README.md.
 #
-# FOUR KEYS ARE GONE, and three of them were dead in the monolith too:
+# THREE KEYS ARE GONE, and two of them were dead in the monolith too:
 #
 #   class: -> type:
 #     The monolith's StructureConfiguration did Class.forName(the `class:` string) and cast the
@@ -24,10 +24,20 @@
 #     / .open / .use-for), rendered only inside a Wada Dialog. This project has no i18n layer and
 #     builds no client, so there is no reader. StructureType's javadoc lists all four keys.
 #
-#   items: (dispenser) and the blender's recipe list -> gone
-#     Each had exactly one reader: RewardService.reward(...) and BlenderService.craft. Neither
-#     subsystem is ported. The entries keep their id, point and cooldown; the payload data comes back
-#     with the slice that can use it.
+#   items: -> BACK, and only for the dispenser
+#     Task 37 dropped it because its one reader, RewardService.reward(...), was "not ported". It was:
+#     the platform builds dev.matswuuu.simulator.reward.RewardService in preInit() and hands it its
+#     own GameObjectRewardHandler, whose body is the monolith's ItemRewardHandler line for line. So
+#     the key is restored with its monolith value, `ant-pass: 1`, and DispenserStructureService hands
+#     it over. The blender's fifteen recipes stay gone - their one reader was BlenderService.craft
+#     and there is no blender.yml in this tree.
+#
+#     WHAT THAT PRESS DOES TODAY: it returns Outcome.NO_REWARD. The rule runs, the reward service
+#     would grant the row, and the row names `ant-pass` - a monolith `item.base.other` inventory
+#     entry, and not a GameObject in this build (BssShopTest already asserts the shop lists it as
+#     NOT_REGISTERED for the same reason). Adding that item family is what makes this NPC pay; see
+#     DispenserStructureService for why the rule validates every name before handing anything over
+#     rather than letting GameObjectRewardHandler's create() throw inside a right-click callback.
 #
 # `location:` -> `point:`, because it was always a map point NAME and not a location. Every monolith
 # entry wrote `location: "booster-red"` and LocationDeserializer resolved it through
@@ -41,7 +51,7 @@
 # from its own config (`cooldown: "pt2h"`), so StructureType.DISPENSER has NO default and leaving it
 # out is a named startup failure.
 #
-# WHAT THESE NPCs DO WHEN PRESSED. One of six kinds has a server-side rule here, and the other five
+# WHAT THESE NPCs DO WHEN PRESSED. Two of six kinds have a server-side rule here, and the other four
 # answer StructureService.Outcome.RULE_NOT_PORTED - a value, logged and asserted, rather than a null
 # return that would read as success. StructureService.missingRule(type) names each kind's missing
 # link; configs/README.md and the slice report carry the long form.
@@ -50,16 +60,19 @@
 #                  one 15-minute container of POLLEN +1, replacing any running boost of that colour.
 #                  Read BoosterStructure's javadoc for why its buff is a FlatStat and why the value
 #                  is NOT the booster.yml `minus 1.0`.
+#   dispenser      PORTED. Its `items:` becomes GameObjectRewards handed to the platform's
+#                  RewardService, which grants them through its own GameObjectRewardHandler. The one
+#                  entry names ant-pass, which is not a GameObject here, so a press is NO_REWARD.
 #   ant-accessor   blocked on challenge/ant/ - the enemy ants, the rounds, the lawnmower, the
 #                  per-player score - and on an ANT_PASS item that does not exist here.
-#   dispenser      blocked on RewardService. Its one reward is `ant-pass: 1`.
 #   instant-       blocked on a shared home for the instant conversion. It exists, correctly
 #     converter      transcribed, as BssSpecialItemHandler.instantConvert for the micro-converter
 #                  item - but it is private and hive/ is frozen, and a second copy of a money-paying
 #                  path is the one thing this slice refused to write.
 #   blender        has no server-side rule at all. Its press path was two client payloads on
 #                  bss:blender-open-choice-screen and bss:blender-open-crafting-menu, reached from
-#                  three more. BssChannel is frozen and this project builds no UI.
+#                  bss:blender-craft / -stop / -speed. BssChannel is frozen and this project builds no
+#                  UI.
 #   sprout-        blocked on SproutService, which does not exist on this platform at all. The
 #     summoner       getRandomField(ANY, bees) half is now available and is what that slice needs.
 #
@@ -97,6 +110,10 @@ simulator:
           id: ant-pass-dispenser
           point: ant-pass-disp
           cooldownSeconds: 7200
+          # Verbatim from the monolith's dispenser.yml. The map, not a list: one entry per item,
+          # amount is a whole count, and StructureDefinition refuses this key on every other kind.
+          items:
+            ant-pass: 1
         - type: INSTANT_CONVERTER
           id: instant-converter-1
           point: converter-1

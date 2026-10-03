@@ -40,11 +40,13 @@ import java.util.Objects;
  * <h2>Two subclasses and four of these</h2>
  *
  * <p>{@link BoosterStructure} exists because the booster has a colour, and the colour is what its
- * rule reads. The other five kinds have no per-kind state this slice can use, so they are plain
- * instances of this class with a different {@link #getType()}: the dispenser carried an item map and
- * the blender fifteen recipes, and neither has a reader here (see {@link StructureService}), so
- * carrying them would be the "service nothing reads" lie the composition root exists to prevent.
- * The monolith needed six subclasses only because it instantiated them reflectively.
+ * rule reads; {@link dev.matswuuu.simulator.beeswarm.structure.dispenser.DispenserStructure} exists
+ * because the dispenser has an item table, and the table is what its rule hands to the platform's
+ * reward service. The other four kinds have no per-kind state this slice can use, so they are plain
+ * instances of this class with a different {@link #getType()}: the blender carries fifteen recipes and
+ * none has a reader here (its whole press path was client payloads — see
+ * {@link StructureService}). The monolith needed six subclasses only because it instantiated them
+ * reflectively.
  */
 public class Structure {
 

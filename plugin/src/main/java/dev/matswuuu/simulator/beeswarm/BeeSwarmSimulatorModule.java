@@ -11,6 +11,7 @@ import dev.matswuuu.simulator.beeswarm.structure.StructureType;
 import dev.matswuuu.simulator.beeswarm.structure.StructurePlacements;
 import dev.matswuuu.simulator.beeswarm.structure.StructureService;
 import dev.matswuuu.simulator.beeswarm.structure.booster.BoosterStructureService;
+import dev.matswuuu.simulator.beeswarm.structure.dispenser.DispenserStructureService;
 import dev.matswuuu.simulator.beeswarm.bee.BeeTypeAmounts;
 import dev.matswuuu.simulator.beeswarm.bee.GatheredBee;
 import dev.matswuuu.simulator.beeswarm.bee.ServerBeeEntityController;
@@ -812,6 +813,29 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 // statService. Nothing new is needed for it - the booster needed a PRODUCER, not
                 // another service.
                 new dev.matswuuu.simulator.beeswarm.effect.BssFieldEffectService(effectService)));
+
+        // The dispenser rule, and the SECOND production reader of the platform's reward service.
+        // `rewardService` is a protected SimulatorModule field assigned in preInit(), so it is
+        // readable here by bare name, and it is NOT this repository's class: SimulatorModule builds
+        // it (`new RewardService()`) and hands it its own StatRewardHandler and
+        // GameObjectRewardHandler(gameObjectService, playerService). Task 37's refusal said that
+        // service "does not exist here"; it existed under another name in another package, and this
+        // line is what that refusal cost - five slices of "we cannot hand out ant-pass: 1".
+        //
+        // gameObjectService is the second argument for ONE reason and not for the payout: the rule
+        // validates every `items:` name through getDefinition before handing the row over, because
+        // GameObjectRewardHandler calls create(name) and create(String) THROWS for an unknown name -
+        // inside a Bukkit right-click callback, after the cooldown was charged. Validating by
+        // creating would also spend a modifier roll on the way to finding out the name was unknown.
+        //
+        // The rule hands the platform's own handler a GameObjectReward and adds no payout path of its
+        // own; GameObjectRewardHandler's body is the monolith's ItemRewardHandler line for line.
+        //
+        // NOT one of this class's handed-out services: StructureService holds the rule in its own map,
+        // which is exactly the shape the booster registration above is described as.
+        this.structureService.register(StructureType.DISPENSER, new DispenserStructureService(
+                rewardService,
+                gameObjectService));
 
         // Where the NPCs stand. Resolved here, in registerBeans(), because it reads the maps and the
         // worlds are platform state that exists from preInit() onward.

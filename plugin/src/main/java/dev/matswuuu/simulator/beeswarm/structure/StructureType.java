@@ -14,6 +14,12 @@ package dev.matswuuu.simulator.beeswarm.structure;
  * was not an option here (it needs {@code @JsonTypeInfo}, whose Jackson 3 annotations live in
  * {@code com.fasterxml}, which {@code AGENTS.md} forbids).
  *
+ * <p><b>Two members carry per-kind state and four do not.</b> The booster carries a
+ * {@link dev.matswuuu.simulator.beeswarm.field.FieldColor} and the dispenser its
+ * {@code items} table, each in a {@link dev.matswuuu.simulator.beeswarm.structure.Structure}
+ * subclass with a rule that reads it; the ant accessor, blender, instant converter and sprout
+ * summoner are plain instances with a different {@link #getName()}.
+ *
  * <h2>The default cooldowns are the monolith's Java literals, and one is not a literal at all</h2>
  *
  * <p>{@link #defaultCooldownSeconds()} is where five of the six cooldowns lived — they were
@@ -60,17 +66,25 @@ public enum StructureType {
     BLENDER("blender", 3L),
 
     /**
-     * The monolith's {@code Booster}: one hour, {@code beeswarm.structure.answer.use}. <b>The one
-     * kind whose press rule is fully ported</b>, and the only reader of
-     * {@link dev.matswuuu.simulator.beeswarm.field.FieldColor#RED} / {@code BLUE} / {@code WHITE}
-     * outside the field service's own construction. See
-     * {@link dev.matswuuu.simulator.beeswarm.structure.booster.BoosterStructureService}.
+     * The monolith's {@code Booster}: one hour, {@code beeswarm.structure.answer.use}.
+     *
+     * <p>See {@link dev.matswuuu.simulator.beeswarm.structure.booster.BoosterStructureService}.
      */
     BOOSTER("booster", 3600L),
 
     /**
-     * The monolith's {@code Dispenser}: its cooldown came from config, so there is no default. Its
-     * press rule rewarded {@code ant-pass: 1} through {@code RewardService}, which is not ported.
+     * The monolith's {@code Dispenser}: its cooldown came from config, so there is no default.
+     *
+     * <p><b>Its press rule is ported</b>, and the reward system it was refused for exists: it is the
+     * platform's {@code dev.matswuuu.simulator.reward.RewardService}, built by
+     * {@code SimulatorModule.preInit()} and already holding the platform's
+     * {@code GameObjectRewardHandler}. See
+     * {@link dev.matswuuu.simulator.beeswarm.structure.dispenser.DispenserStructureService}.
+     *
+     * <p>What the rule cannot do is pay the shipped table: it names {@code ant-pass}, a monolith
+     * {@code item.base.other} inventory entry, and this build has no such {@code GameObject}. A press
+     * is therefore {@code Outcome.NO_REWARD} — the rule ran, and there was nothing to give it — which
+     * is a different statement from the {@code RULE_NOT_PORTED} this kind used to answer.
      */
     DISPENSER("dispenser", Long.MIN_VALUE),
 
