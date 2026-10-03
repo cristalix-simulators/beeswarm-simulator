@@ -41,13 +41,22 @@ import java.util.Objects;
  * <h2>A colour with no field is a refusal, and it used to be a crash</h2>
  *
  * <p>{@code getRandomField} returned {@code null} where the monolith's
- * {@code RandomUtil.getRandomElement} threw {@code IndexOutOfBoundsException}, and the shipped
- * {@code field.yml} has no {@code BLUE} field at all. So this returns {@link
- * StructureService.Outcome#NO_FIELD}, the deadline is charged anyway (see
- * {@link StructureService#press}), and a player pressing {@code booster-blue} is told nothing at all —
- * because this project has no message utility and no i18n layer, which is the same omission
- * {@link dev.matswuuu.simulator.beeswarm.hive.PollenConversionService} records for its own two
- * messages.
+ * {@code RandomUtil.getRandomElement} threw {@code IndexOutOfBoundsException}, and while the shipped
+ * {@code field.yml} carried only four fields it carried no {@code BLUE} one at all — so
+ * {@code booster-blue} was {@link StructureService.Outcome#NO_FIELD} for every player at every bee
+ * count, silently. <b>That is closed.</b> All sixteen of the monolith's fields ship, and the four
+ * {@code BLUE} ones are {@code blueflower} (gate 0), {@code bamboo} (5), {@code stump} (10) and
+ * {@code pinetree} (15), so a blue press draws a field and starts its container.
+ * {@code BoosterStructureServiceTest.boosterBlueActivatesOnARealBlueFieldFromTheShippedCatalogue}
+ * asserts it end to end against the config the server loads, because the test's own
+ * hand-wired catalogue omits BLUE on purpose to keep the refusal path reachable.
+ *
+ * <p>The refusal branch below therefore stays for a reason that is no longer the shipped config: a
+ * {@code NO_FIELD} still costs the deadline (see {@link StructureService#press}) and a player is
+ * still told nothing, because this project has no message utility and no i18n layer — the same
+ * omission {@link dev.matswuuu.simulator.beeswarm.hive.PollenConversionService} records for its
+ * own two messages. Raising one gate in {@code field.yml} is enough to reach it again, so the
+ * branch is live code rather than dead code, and it stays covered from a hand-built catalogue.
  *
  * <p><b>Not one of the composition root's handed-out services</b>, for the rule that governs that
  * class: it is reachable from exactly one place, {@code BeeSwarmSimulatorModule.registerBeans()}

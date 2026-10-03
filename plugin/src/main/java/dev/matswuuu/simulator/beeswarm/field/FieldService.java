@@ -221,11 +221,18 @@ public class FieldService {
      * <p><b>{@code null} means no candidate, and it is the monolith's
      * {@code IndexOutOfBoundsException} instead.</b> {@code RandomUtil.getRandomElement} was
      * {@code list.get(RANDOM.nextInt(list.size()))}, and on an empty list {@code nextInt(0)} returns
-     * {@code 0} and {@code get(0)} throws. This is reachable with the shipped {@code field.yml}:
-     * it has no {@code fieldColor: BLUE} field at all, so pressing {@code booster-blue} threw out of
-     * a Bukkit right-click handler, and {@code strawberry} is gated at five bees, so a RED booster
-     * threw for any player under five too. The callers here treat {@code null} as a refusal and
-     * still charge the cooldown; see
+     * {@code 0} and {@code get(0)} throws. That was reachable out of a Bukkit right-click handler
+     * for the whole of the four-field catalogue: it had no {@code fieldColor: BLUE} field, so
+     * {@code booster-blue} always produced an empty candidate list, and {@code strawberry} — the
+     * only RED field — is gated at five bees, so a RED booster threw for any player under five too.
+     *
+     * <p><b>Neither is reachable from the shipped {@code field.yml} any more.</b> All sixteen of the
+     * monolith's fields ship, and each of {@link FieldColor#RED}, {@link FieldColor#BLUE} and
+     * {@link FieldColor#WHITE} has an ungated member — {@code mushroom} at 0, {@code blueflower} at
+     * 0, {@code sunflower} at 0 — so the filter leaves a candidate at every bee count from 0 up. The
+     * {@code null} return stays for three reasons: it is the monolith's contract rather than a
+     * narrow one, one edit to a gate in a config file puts the empty list back, and the callers treat
+     * {@code null} as a refusal and charge the cooldown anyway. See
      * {@link dev.matswuuu.simulator.beeswarm.structure.booster.BoosterStructureService}.
      *
      * @param color the wanted colour, or {@link FieldColor#ANY} for any of them

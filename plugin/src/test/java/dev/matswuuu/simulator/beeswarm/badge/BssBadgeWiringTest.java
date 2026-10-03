@@ -314,9 +314,9 @@ class BssBadgeWiringTest {
                 "and the fifteen that count one field's pollen, each keyed on the field's own name - "
                         + "so the field ladder is fifteen badges long and ant is the field with none");
         assertFalse(keys.contains("ant"),
-                "no badge names `ant`, which is one of the four fields field.yml ships. That is the "
-                        + "monolith's own gap and it is left as it is rather than closed with an "
-                        + "invented entry");
+                "no badge names `ant`, which is one of the sixteen fields field.yml ships. That is "
+                        + "the monolith's own gap - its badge.yml has no entry for the one INFINITIVE "
+                        + "field - and it is left as it is rather than closed with an invented entry");
     }
 
     /**
@@ -722,7 +722,7 @@ class BssBadgeWiringTest {
 
         assertTrue(service.record(player, BssBadgeRequirement.COLLECT_ANY_POLLEN_FROM_FIELD,
                         "ant", 250_000d).isEmpty(),
-                "a field with NO badge - ant is one of the four fields field.yml ships and the "
+                "a field with NO badge - ant is one of the sixteen fields field.yml ships and the "
                         + "monolith's badge.yml has no entry for it - selects nothing rather than "
                         + "everything, which is what a missing progressKey comparison would do");
 

@@ -157,16 +157,20 @@ public class BssEnemyMobDefinition {
     /**
      * The map bounding box, or the field, whose name this mob respawns in.
      *
-     * <p><b>Nothing on this platform resolves it, and that is the honest answer to "where do mobs
+* <p><b>Nothing on this platform resolves it, and that is the honest answer to "where do mobs
      * come from".</b> The monolith's {@code BoundingBoxDeserializer} resolved the name to a
-     * {@code FieldService} field if one existed and otherwise to a Wada world-object box, then grew
-     * it five blocks taller. Six of the nine name a <em>field that is not ported</em> —
+     * {@code FieldService} field if one existed and otherwise to a Wada world-objects box, then grew
+     * it five blocks taller. Six of the nine name a <em>field</em> —
      * {@code spider}, {@code mushroom}, {@code pineapple}, {@code blueflower}, {@code rose},
-     * {@code cactus} — and {@code configs/field.yml} says outright that twelve of the monolith's
-     * sixteen fields are deferred <em>and</em> that the four that shipped carry placeholder
-     * geometry, because the shape came from the Wada world-objects registry that does not exist
-     * here. The remaining three name {@code cavebear}, {@code kingbeetle} and {@code stumpsnail},
-     * which are boxes rather than fields and so resolve through nothing at all.
+     * {@code cactus} — and {@code configs/field.yml} now declares all sixteen of the monolith's
+     * fields, so every one of those six names resolves by name. <b>That still resolves nothing
+     * usable</b>, because the file's header says outright that the geometry is a placeholder: every
+     * field is one radius-8 flower layer at y 64 in {@code apiary}, chosen to keep the sixteen from
+     * sharing a block, because the shape came from the Wada world-objects registry that does not
+     * exist here. So the field lookup would now return the wrong rectangle rather than nothing, and
+     * the mobs are not spawned by this platform either way. The remaining three name
+     * {@code cavebear}, {@code kingbeetle} and {@code stumpsnail}, which are boxes rather than fields
+     * and so resolve through nothing at all.
      */
     private String spawnArea;
 

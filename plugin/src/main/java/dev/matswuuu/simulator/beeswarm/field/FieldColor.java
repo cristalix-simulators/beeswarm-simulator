@@ -11,9 +11,18 @@ package dev.matswuuu.simulator.beeswarm.field;
  * {@link dev.matswuuu.simulator.beeswarm.structure.booster.BoosterStructureService}, which passes
  * the colour off a {@code booster-red} / {@code booster-blue} / {@code booster-white} config entry.
  *
- * <p><b>{@link #BLUE} has no field in the shipped catalogue</b>, so a blue booster's
- * {@code getRandomField} returns {@code null}. See {@link FieldService#getRandomField} for why that
- * is a value and not the monolith's {@code IndexOutOfBoundsException}.
+ * <p><b>All three of those colours have fields in the shipped catalogue, and all three have an
+ * ungated one</b>, so {@code getRandomField} finds a candidate at every bee count from 0 up. That
+ * was not true until the sixteen-field port: while only four fields shipped, none was BLUE and
+ * {@code blueflower}'s gate did not exist, so a blue booster got {@code null} and
+ * {@code BoosterStructureService} answered {@code NO_FIELD}. The four BLUE fields are
+ * {@code blueflower} (gate 0), {@code bamboo} (5), {@code stump} (10) and {@code pinetree} (15),
+ * which is what {@code everyBoosterColourHasACandidateAtZeroBees} asserts as a property rather
+ * than as one field's number.
+ *
+ * <p>{@link #null} is still a value {@link FieldService#getRandomField} can return — see that
+ * method for why that is a refusal and not the monolith's {@code IndexOutOfBoundsException} — but
+ * with the shipped {@code field.yml} no player pressing any booster colour can reach it.
  */
 public enum FieldColor {
 

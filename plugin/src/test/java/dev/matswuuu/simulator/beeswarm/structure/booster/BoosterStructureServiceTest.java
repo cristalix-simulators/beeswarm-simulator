@@ -22,9 +22,11 @@ import dev.matswuuu.simulator.stat.Stat;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -71,6 +73,10 @@ class BoosterStructureServiceTest {
     private static final long T0 = 1_700_000_000_000L;
     private static final String WORLD = "world";
 
+    /** The monolith's four {@code fieldColor: BLUE} fields, which the shipped {@code field.yml} now has. */
+    private static final Set<String> BLUE_SHIPPED_FIELDS =
+            Set.of("blueflower", "bamboo", "stump", "pinetree");
+
     private final AtomicLong clock = new AtomicLong(T0);
 
     private FieldService fieldService;
@@ -86,8 +92,11 @@ class BoosterStructureServiceTest {
                 field("sunflower", FieldColor.WHITE, 0),
                 field("dandelion", FieldColor.WHITE, 0),
                 field("strawberry", FieldColor.RED, 5),
-                // No BLUE field, on purpose: the shipped configs/field.yml has none either, which is
-                // what makes the empty-candidate refusal below reachable rather than theoretical.
+                // No BLUE field, on purpose. The shipped configs/field.yml has four, so this
+                // hand-wired catalogue is what makes the empty-candidate refusal below reachable
+                // rather than theoretical - and what keeps it reachable now that booster-blue works
+                // against the real config, which boosterBlueActivatesOnARealBlueFieldFromTheShippedCatalogue
+                // covers from the other side.
                 field("ant", FieldColor.INFINITIVE, 20)), new Random(7));
         player = BssTestConfigs.withRealStats(new BeeSwarmPlayer(PLAYER_ID));
         effectService = new BssEffectService(BssTestConfigs.statService(), clock::get,
@@ -120,7 +129,73 @@ class BoosterStructureServiceTest {
         return containers.getFirst();
     }
 
-    // ------------------------------------------------------------------ the effect exists
+    // ---------------------------------------------------------------- the shipped catalogue
+
+    /**
+     * {@code booster-blue} against the config the server actually loads, which is the coverage the
+     * hand-wired service above cannot provide.
+     *
+     * <p>That service omits BLUE on purpose, so {@link #aColourWithNoFieldIsARefusalAndNotAnIndexOutOfBounds()}
+     * keeps proving the refusal path — but it means nothing here could say whether
+     * {@code configs/field.yml} carries a blue field at all. Until the sixteen-field port it carried
+     * none, so this press was {@code NO_FIELD} for every player at every bee count and nothing said
+     * so. The monolith had four: {@code blueflower} (gate 0), {@code bamboo} (5), {@code stump} (10)
+     * and {@code pinetree} (15).
+     *
+     * <p>The player below owns <b>no bees at all</b>, which is the sharper half: blueflower's gate
+     * is 0, so the draw has a candidate at every bee count rather than only above five.
+     */
+    @Test
+    void boosterBlueActivatesOnARealBlueFieldFromTheShippedCatalogue() {
+        FieldService shipped = new FieldService(BssTestConfigs.fieldConfig());
+        BoosterStructureService shippedService =
+                new BoosterStructureService(shipped, new BssFieldEffectService(effectService));
+
+        assertEquals(0, player.getBees().size(), "no bees: the gate claim below is about gate 0");
+        assertEquals(StructureService.Outcome.ACTIVATED, shippedService.apply(player, blue),
+                "booster-blue against the shipped field.yml. The monolith's four BLUE fields ship, so "
+                        + "getRandomField(BLUE, 0) has a candidate and this is ACTIVATED with a "
+                        + "container started, not the NO_FIELD the four-field catalogue gave");
+
+        BssFieldEffectContainer container = onlyContainer();
+        assertEquals("structure-booster-BLUE", container.getEffectId(),
+                "the monolith's \"structure-booster-%s\".formatted(color), so a blue boost is its "
+                        + "own effect id and does not replace a running red one");
+        Field boosted = shipped.getField(container.getField());
+        assertEquals(FieldColor.BLUE, boosted.getFieldColor(), "the drawn field is a BLUE field");
+        assertTrue(BLUE_SHIPPED_FIELDS.contains(boosted.getName()),
+                "and it is one of the monolith's four by name, not a field whose colour merely "
+                        + "reads BLUE: " + boosted.getName());
+        assertEquals(boosted.getName() + "_field", container.getTexture(),
+                "the monolith's field + \"_field\"");
+    }
+
+    /**
+     * All four of them are candidates, which is what makes the press above work for <em>every</em>
+     * bee count rather than by luck.
+     *
+     * <p>blueflower's gate is 0, so all four are open at 50 bees; drawing 300 times and collecting
+     * the winners is the property, and it fails if a gate is raised above the player's bee count or
+     * if a colour is dropped. A single press cannot tell those apart from one draw landing well.
+     */
+    @Test
+    void everyShippedBlueFieldIsAboosterBlueCandidate() {
+        FieldService shipped = new FieldService(BssTestConfigs.fieldConfig());
+        giveBees(50);
+
+        Set<String> drawn = new LinkedHashSet<>();
+        for (int press = 0; press < 300; press++) {
+            Field field = shipped.getRandomField(FieldColor.BLUE, player.getBees().size());
+            assertNotNull(field, "at 50 bees all four BLUE fields are open");
+            drawn.add(field.getName());
+        }
+
+        assertEquals(BLUE_SHIPPED_FIELDS, drawn,
+                "the monolith's four BLUE fields and no other field: getRandomField skips INFINITIVE "
+                        + "and then applies the gate, so 'ant' is not among them");
+    }
+
+    // ---------------------------------------------------------------- the effect exists
 
     @Test
     void aPressBoostsOneFieldOfTheStructuresColourForFifteenMinutes() {
@@ -208,7 +283,7 @@ class BoosterStructureServiceTest {
         // onto it. A port that moved the INFINITIVE check below the gate would pass a test with a
         // player under twenty bees and fail this one.
         giveBees(50);
-        java.util.Set<String> drawn = new java.util.LinkedHashSet<>();
+        Set<String> drawn = new LinkedHashSet<>();
         for (int press = 0; press < 500; press++) {
             Field field = fieldService.getRandomField(FieldColor.ANY, player.getBees().size());
             if (field != null) {
@@ -228,7 +303,9 @@ class BoosterStructureServiceTest {
     void aColourWithNoFieldIsARefusalAndNotAnIndexOutOfBounds() {
         // The monolith's RandomUtil.getRandomElement was `list.get(RANDOM.nextInt(list.size()))`,
         // and on an empty list nextInt(0) returns 0 and get(0) throws - out of a Bukkit right-click
-        // handler. The shipped field.yml has no BLUE field at all, so booster-blue always hit it.
+        // handler. This class's hand-wired fieldService has no BLUE field, so booster-blue hits it
+        // here. The shipped field.yml has four, so the path is no longer reachable in production;
+        // it stays covered because one config edit puts it back.
         giveBees(50);
         assertEquals(StructureService.Outcome.NO_FIELD, service.apply(player, blue));
         assertTrue(player.getEffects().isEmpty(), "a refusal starts nothing");

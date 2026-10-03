@@ -11,6 +11,7 @@ import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig;
 import dev.matswuuu.simulator.beeswarm.config.ConfigResourcesTest;
 import dev.matswuuu.simulator.beeswarm.donate.DonateCatalogue;
 import dev.matswuuu.simulator.beeswarm.entity.mob.enemy.EnemyMobConfiguration;
+import dev.matswuuu.simulator.beeswarm.field.FieldConfig;
 import dev.matswuuu.simulator.beeswarm.flame.FlameConfiguration;
 import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
@@ -636,6 +637,30 @@ public final class BssTestConfigs {
      */
     public static ConfigSupplier<SnowPhenomenon> snowPhenomenonConfig() {
         return supplier(SnowPhenomenon.class, "simulator.beeswarm.phenomenon.snow");
+    }
+
+    /**
+     * The field catalogue, on {@code simulator.beeswarm.field} — the recipe after the snow, and the
+     * first one here for a prefix whose bean is not a list of game objects or a single value but a
+     * list of <em>shapes</em>: {@code FieldDefinition} carries a {@code V3} mid, a radius and a
+     * height, so this recipe binds geometry rather than only numbers.
+     *
+     * <p>It exists for {@code dev.matswuuu.simulator.beeswarm.structure.booster.BoosterStructureServiceTest},
+     * which needs a {@code FieldService} over the <b>shipped</b> catalogue to assert that
+     * {@code booster-blue} activates. That test's own hand-wired service deliberately omits every
+     * BLUE field so its refusal path stays reachable, which means nothing in it could have said
+     * whether the config carries a blue field at all — and {@code field.yml} did not, until the
+     * sixteen-field port.
+     *
+     * <p>There is a second recipe for this one prefix, in
+     * {@code dev.matswuuu.simulator.beeswarm.field.FieldConfigTest}, and the two differ on
+     * purpose: that one registers a bare {@code JsonMapper} and its class comment says why, which
+     * is a claim about {@code FieldDefinition} needing no platform mixins. Two recipes rather than
+     * one so each keeps its claim; if this prefix ever grows a type that does need the platform
+     * mapper, that test is what says so.
+     */
+    public static ConfigSupplier<FieldConfig> fieldConfig() {
+        return supplier(FieldConfig.class, "simulator.beeswarm.field");
     }
 
     private static <T> ConfigSupplier<T> supplier(Class<T> configClass, String prefix) {

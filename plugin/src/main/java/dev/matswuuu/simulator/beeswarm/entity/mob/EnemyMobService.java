@@ -35,9 +35,12 @@ import java.util.Set;
  *       {@code BoundingBoxDeserializer} resolved a {@code spawnArea} name to a
  *       {@code FieldService} field if one existed and otherwise to a Wada world-object box.
  *       {@code configs/field.yml}'s own header says the second of those "does not exist on this
- *       platform" and that twelve of the sixteen fields are deferred, so six of the nine mobs
+ *       platform", and it still does: all sixteen of the monolith's fields are declared, but their
+ *       geometry is a placeholder cylinder — one radius-8 flower layer at y 64 — because the shape
+ *       came from that registry. So six of the nine mobs
  *       ({@code spider}, {@code ladybug}, {@code mantis}, {@code rhino_beetle}, {@code scorpion},
- *       {@code werewolf}) name a field that is not ported and three ({@code cavebear},
+ *       {@code werewolf}) name a field whose <em>rectangle is not the right shape</em>, which is no
+ *       more usable than naming a field that was not ported, and three ({@code cavebear},
  *       {@code kingbeetle}, {@code stumpsnail}) name a box that nothing here reads.</li>
  *   <li>{@code EnemyMobService.getSpawnLocation} read the map point {@code enemy-mob/<name>}.
  *       <b>Ported, as {@link #getSpawnLocation}.</b> Whether the map declares those points is a
