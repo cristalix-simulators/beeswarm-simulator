@@ -2,7 +2,6 @@ package dev.matswuuu.simulator.beeswarm.bee;
 
 import dev.matswuuu.simulator.beeswarm.bee.controller.EntityBee;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
-import dev.matswuuu.simulator.beeswarm.util.BeeUtil;
 import dev.matswuuu.simulator.beeswarm.util.V3;
 
 import java.util.Objects;
@@ -22,7 +21,7 @@ import java.util.Objects;
  * player. Splitting them also means the AI's per-tick state cannot reach persistence by accident,
  * which is a class of bug the monolith's shape made possible and this one does not.
  *
- * <h2>{@link #getLevel()} reads bond and ignores the stored level</h2>
+ * <h2>{@link EntityBee#getLevel()} reads bond and ignores the stored level</h2>
  *
  * <p>{@code BeeEntry} persists both a {@code level} and a {@code bond}, and the level is
  * <em>derived</em> from the bond by the curve. The monolith's {@code Bee.getLevel()} was
@@ -30,6 +29,10 @@ import java.util.Objects;
  * this does the same, and for the same reason: the stored level is a snapshot for the player's
  * benefit, and the authoritative value is the one the curve computes. A wave that changes the curve
  * therefore re-levels existing bees on the next tick, which is the same behaviour the monolith had.
+ *
+ * <p>It is inherited rather than declared, and the only thing this class contributes is
+ * {@link #getBond()} — the clamping read below. {@link EntityBee}'s {@code default} asks for
+ * {@code getBond()}, so the clamp reaches the curve and nothing else has to know about it.
  *
  * <h2>{@link #isGifted()} is a constant, and that is a gap rather than a decision</h2>
  *
@@ -41,9 +44,10 @@ import java.util.Objects;
  * <p><b>No income is being lost to this today</b>, which is why it is a constant here rather than
  * a seam: gifting is granted by the {@code inspire} ability and by the bee-type config, and
  * neither is ported, so no bee can be gifted and there is nothing to be faster. Unlike
- * {@link dev.matswuuu.simulator.beeswarm.util.BeeUtil} — whose absence was a silent 8-11% loss on
- * <em>every</em> bee — this costs nothing until the feature that sets the flag exists. The wave that
- * ports gifting adds the field to the document and reads it here.
+ * {@link dev.matswuuu.simulator.beeswarm.util.BeeUtil} — which was absent for long enough to cost
+ * every bee 8-11% of its step and is now ported and live — this costs nothing until the feature
+ * that sets the flag exists. The wave that ports gifting adds the field to the document and reads
+ * it here.
  *
  * <h2>{@link #getBond()} clamps without mutating</h2>
  *
@@ -102,16 +106,6 @@ public class ServerBee implements EntityBee {
     @Override
     public boolean isGifted() {
         return false;
-    }
-
-    @Override
-    public int getLevel() {
-        return BeeUtil.getBeeLevel(getBond());
-    }
-
-    @Override
-    public float getSpeed() {
-        return BeeUtil.getSpeed(getLevel(), isGifted());
     }
 
     @Override

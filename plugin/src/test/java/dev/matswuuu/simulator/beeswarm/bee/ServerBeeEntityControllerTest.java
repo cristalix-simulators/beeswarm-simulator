@@ -52,6 +52,9 @@ class ServerBeeEntityControllerTest {
         World world = mock(World.class);
         Block block = mock(Block.class);
 
+        /** Who {@link #onlinePlayers()} reports. Empty by default, as it was before the per-player guard was tested. */
+        List<Player> online = List.of();
+
         final List<Integer> movedIndices = new ArrayList<>();
         final List<Float> stepsUsed = new ArrayList<>();
         Integer throwOnIndex = null;
@@ -74,7 +77,7 @@ class ServerBeeEntityControllerTest {
 
         @Override
         protected Iterable<? extends Player> onlinePlayers() {
-            return List.of();
+            return this.online;
         }
 
         @Override
@@ -113,6 +116,13 @@ class ServerBeeEntityControllerTest {
             player.getBees().add(new BeeSwarmPlayer.BeeEntry("basic", 1, 0L));
         }
         return player;
+    }
+
+    /** The Bukkit player the platform's online list would carry, bound to a simulator player. */
+    private static Player bukkitPlayerOf(BeeSwarmPlayer simulatorPlayer) {
+        Player bukkit = mock(Player.class);
+        when(bukkit.<BeeSwarmPlayer>getBungeePlayer()).thenReturn(simulatorPlayer);
+        return bukkit;
     }
 
     @Test
@@ -271,12 +281,56 @@ class ServerBeeEntityControllerTest {
     void aThrowWhileSeedingABeeDoesNotStopTheOthers() {
         TestController controller = new TestController();
         controller.throwOnSeedIndex = 1;
+        BeeSwarmPlayer player = playerWithBees(4);
 
-        controller.tick(playerWithBees(4));
+        controller.tick(player);
 
         assertEquals(List.of(0, 2, 3), controller.movedIndices,
                 "a failure to seed bee 1 must not skip bees 2 and 3, which is why the seed is inside "
                         + "the per-bee try rather than before it");
+
+        // The other half of the same invariant, and the reason a swallowed throw is acceptable at
+        // all: the bee that failed to seed keeps no position rather than a fabricated one, and the
+        // next pass tries again. A guard that left it stranded at null would be a second silent
+        // failure wearing the fix's clothes.
+        assertNull(controller.getBees(PLAYER_ID).get(1).getPosition(),
+                "a bee that failed to seed is left unseeded, not moved to (0, 0, 0)");
+        int afterFirstTick = controller.movedIndices.size();
+        controller.throwOnSeedIndex = null;
+
+        controller.tick(player);
+
+        assertEquals(List.of(0, 1, 2, 3),
+                controller.movedIndices.subList(afterFirstTick, controller.movedIndices.size()),
+                "and the next tick seeds it and moves it like any other bee");
+        assertNotNull(controller.getBees(PLAYER_ID).get(1).getPosition());
+    }
+
+    /**
+     * The same contract one level up: a throw from one player's pass must not skip the players
+     * after them.
+     *
+     * <p>The per-bee guard catches a {@link RuntimeException} thrown by {@code move} and by the
+     * seed, so the per-player guard's remaining job is the part of {@code tick(player)} that runs
+     * <em>before</em> that loop — the roster reconciliation. A corrupt roster read is the realistic
+     * throw there, and it is what this drives: the failing player is reported first, so a guard that
+     * did not exist would skip the healthy one entirely.
+     */
+    @Test
+    void aThrowingPlayerDoesNotStopTheOthers() {
+        UUID brokenId = new UUID(9, 9);
+        BeeSwarmPlayer broken = mock(BeeSwarmPlayer.class);
+        when(broken.getId()).thenReturn(brokenId);
+        when(broken.getBees()).thenThrow(new IllegalStateException("the roster is corrupt"));
+        TestController controller = new TestController();
+        controller.online = List.of(bukkitPlayerOf(broken), bukkitPlayerOf(playerWithBees(1)));
+
+        controller.tick();
+
+        assertEquals(List.of(0), controller.movedIndices,
+                "the healthy player's bee moved, after the failing one");
+        assertEquals(List.of(), controller.getBees(brokenId),
+                "and the failing player is left with no flight state rather than a half-built one");
     }
 
     /**

@@ -116,6 +116,27 @@ public abstract class BeeEntityController {
      * {@link #isPollenBlock(int)}. The monolith's answer for an unloaded chunk was {@code -1},
      * which is not in {@link #POLLEN_ID} and so meant "not pollen"; returning {@code false} for
      * an unloaded chunk preserves that exactly.
+     *
+     * <h2>The trap: {@code getTypeId()} throws where the monolith got {@code -1}</h2>
+     *
+     * <p>Returning {@code false} for an unloaded chunk is a <em>requirement</em> here, and on this
+     * platform it cannot be met by catching anything. {@code javap -c} on the resolved
+     * {@code gg.cristalix:diamondpaper:1.4.16}
+     * ({@code org.bukkit.craftbukkit.v1_12_R1.block.CraftBlock}) shows {@code getTypeId()} as
+     * {@code getfield chunk} immediately followed by {@code CraftChunk.getHandle()} with no null
+     * check between them, so a block whose chunk field is null throws {@code NullPointerException}
+     * there. An implementation that reads the id first and guards afterwards has already crashed,
+     * and one that wraps the read in a {@code catch} converts a per-block guard into a thrown
+     * exception on a hot path the gather handler runs dozens of times a tick.
+     *
+     * <p>{@code Block.getChunk()} is the plain field read and answers {@code null} without
+     * throwing, so <b>the chunk check has to come before the id read</b>, not merely be present.
+     * {@link dev.matswuuu.simulator.beeswarm.field.PollenBlocks#isPollen(org.bukkit.block.Block)} is
+     * the shipped implementation and the whole of the answer, and the two assertions in
+     * {@code PollenBlocksTest} that pin it are {@code verify(block, never()).getTypeId()} rather
+     * than an {@code assertFalse} — a {@code false} alone is also what a caught
+     * {@code NullPointerException} would produce, so only the verification distinguishes the guard
+     * from the crash it replaced.
      */
     public abstract boolean isPollen(UUID playerId, int x, int y, int z);
 

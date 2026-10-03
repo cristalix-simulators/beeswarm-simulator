@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.bee.controller;
 
+import dev.matswuuu.simulator.beeswarm.util.BeeUtil;
 import dev.matswuuu.simulator.beeswarm.util.V3;
 
 /**
@@ -27,8 +28,8 @@ public interface EntityBee {
 
     /**
      * The base movement speed, in blocks per step. Every bee starts here and grows from it; see
-     * the monolith's {@code BeeUtil.getSpeed}, which this port does not yet carry because
-     * {@code BeeUtil} is a later-wave port.
+     * {@link dev.matswuuu.simulator.beeswarm.util.BeeUtil#getSpeed(int, boolean)}, which is the
+     * monolith's formula and is what {@link #getSpeed()} reads.
      */
     float DEFAULT_SPEED = 0.04F;
 
@@ -38,18 +39,29 @@ public interface EntityBee {
     boolean isGifted();
 
     /**
-     * The monolith's {@code default} here delegated to {@code BeeUtil.getBeeLevel(getBond())}.
-     * {@code BeeUtil} is not ported yet, so this is abstract: the level curve arrives with it, and
-     * inventing a second, subtly different bond table in the interface would be worse than a gap
-     * the compiler can see.
+     * The bond-to-level curve, as the monolith had it: a {@code default} over
+     * {@link dev.matswuuu.simulator.beeswarm.util.BeeUtil#getBeeLevel(long)} and {@link #getBond()}.
+     *
+     * <p><b>This was abstract while {@code BeeUtil} was unported, and is not any more.</b>
+     * {@code BeeUtil} is ported, in {@code :plugin} beside this interface — it cannot go in
+     * {@code :commons}, which compiles at Java 8 and has no bee domain to name — so the delegation
+     * the monolith put here is available here, and the reason for the gap ("the level curve arrives
+     * with it, and inventing a second bond table would be worse than a gap the compiler can see")
+     * has expired. {@link dev.matswuuu.simulator.beeswarm.bee.ServerBee} therefore no longer
+     * re-declares it; a client-side bee gets it for free, which is the case it was abstracted for.
      */
-    int getLevel();
+    default int getLevel() {
+        return BeeUtil.getBeeLevel(getBond());
+    }
 
     /**
-     * Also a {@code default} in the monolith ({@code BeeUtil.getSpeed(this)}). Abstract here for
-     * the same reason, and because the brief's interface list calls for it explicitly.
+     * {@code DEFAULT_SPEED + level / (gifted ? 700 : 900)}, verbatim — see
+     * {@link dev.matswuuu.simulator.beeswarm.util.BeeUtil#getSpeed(int, boolean)}. Also a
+     * {@code default} in the monolith, for the same reason {@link #getLevel()} is.
      */
-    float getSpeed();
+    default float getSpeed() {
+        return BeeUtil.getSpeed(getLevel(), isGifted());
+    }
 
     /** Where a handler wants this bee to go, or {@code null} if nothing has claimed it. */
     V3 getTarget();
