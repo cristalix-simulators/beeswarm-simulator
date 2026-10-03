@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -22,10 +23,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *       {@code AbstractModule.init()} runs {@code preInit() → registerBeans() → postInit()}, so a
  *       placer called from {@code registerBeans()} would be running before the world hooks and before
  *       the bee tick exist.</li>
- *   <li><b>Exactly three rules are registered.</b> Six kinds ship; a fourth would mean a subsystem
+ *   <li><b>Exactly four rules are registered.</b> Six kinds ship; a fifth would mean a subsystem
  *       that does not exist has been invented. Task 37 asserted one (the booster); Task 53 asserted
  *       two (the booster and the dispenser) and added the reward-service wiring those two share;
- *       the sprout slice asserts three.</li>
+ *       the sprout slice asserted three; this one asserts four.</li>
  *   <li><b>The structure service is a field of the composition root and nothing outside it reads
  *       it.</b> The NPC's right-click callback is the reader, {@link StructureService} holds the
  *       rule in its own map, and a field the player initializer reaches would be the lie that
@@ -53,17 +54,17 @@ class StructureWiringTest {
     }
 
     @Test
-    void exactlyThreeStructureKindsAreRegisteredAndTheyAreTheBoosterTheDispenserAndTheSummoner() {
+    void exactlyFourStructureKindsAreRegisteredAndOnlyBlenderAndTheConverterAreNot() {
         // Was `exactlyOneStructureKindIsRegisteredAndItIsTheBooster`, which asserted 1 and read
         // "six kinds ship and one has a rule". Task 53 registered the second rule and the count moved
-        // to 2; the sprout slice registered the third. The assertion has got stronger each time: it
-        // now names all three registered kinds and says which three subsystems the remaining three
-        // still wait on. The count is the cheap half and it exists so that a FOURTH rule has to be a
-        // deliberate edit to this test rather than an accident.
+        // to 2; the sprout slice registered the third; this one registers the fourth. The assertion has
+        // got stronger each time: it now names every registered kind AND names the two that are left,
+        // which is the form that survives another slice adding one. The count is the cheap half and it
+        // exists so that a FIFTH rule has to be a deliberate edit to this test rather than an accident.
         String module = sourceOf("", "BeeSwarmSimulatorModule.java");
 
-        assertEquals(3, count(module, "this.structureService.register(StructureType."),
-                "six kinds ship and three have rules; a fourth would mean inventing a subsystem "
+        assertEquals(4, count(module, "this.structureService.register(StructureType."),
+                "six kinds ship and four have rules; a fifth would mean inventing a subsystem "
                         + "that does not exist");
         assertTrue(module.contains("this.structureService.register(StructureType.BOOSTER,"),
                 "the booster is ported and registered");
@@ -71,10 +72,75 @@ class StructureWiringTest {
                 "the dispenser is ported: its reward system is the platform's own "
                         + "RewardService, which SimulatorModule builds in preInit()");
         assertTrue(module.contains("this.structureService.register(StructureType.SPROUT_SUMMONER,"),
-                "and the sprout summoner is ported. Task 37 refused it by name - 'there is no "
+                "the sprout summoner is ported. Task 37 refused it by name - 'there is no "
                         + "SproutService on this platform at all' - and both of that refusal's causes "
                         + "are gone: field/ was unfrozen and the reward system landed. A rule that "
                         + "draws a kind and calls getRandomField(ANY, bees) needs neither");
+        assertTrue(module.contains("this.structureService.register(StructureType.ANT_ACCESSOR,"),
+                "and the ant accessor is ported, which is this slice's other half. Task 37 refused it "
+                        + "with 'challenge/ant/ does not exist here'; the challenge landed two waves "
+                        + "ago and the ant-pass item it spends landed with this registration, so the "
+                        + "rule is four statements and it starts a real challenge");
+        for (StructureType absent : List.of(StructureType.BLENDER, StructureType.INSTANT_CONVERTER)) {
+            assertFalse(module.contains("this.structureService.register(" + absent.name() + ","),
+                    absent + " must stay unregistered: " + StructureService.missingRule(absent));
+        }
+    }
+
+    /**
+     * The ant accessor's rule is the ONE production caller {@code startChallenge} has ever had, so the
+     * wiring between the two is the whole claim of this slice's second half.
+     *
+     * <p>Three things have to hold together and none of them is visible from a unit test that cannot
+     * call {@code registerBeans()}: the rule holds the challenge <b>service</b> rather than a lambda
+     * (a lambda would satisfy every other assertion while hiding a service that is not the field), it
+     * is registered <b>after</b> {@code this.antChallengeService} is assigned (a rule built over a
+     * field that has not been assigned starts challenges against null), and it takes the concrete
+     * player service, because {@code takeItem}'s parameter is that service's own type parameter.
+     */
+    @Test
+    void theAntAccessorRuleTakesTheChallengeServiceThePlayerServiceAndTheChatSeam() {
+        String module = sourceOf("", "BeeSwarmSimulatorModule.java");
+
+        int register = module.indexOf("this.structureService.register(StructureType.ANT_ACCESSOR,");
+        assertTrue(register >= 0, "registerBeans() must register the ant accessor's rule");
+        String tail = module.substring(register, Math.min(module.length(), register + 400));
+
+        assertTrue(tail.contains("new AntAccessorStructureService("),
+                "and it is the rule class, whose javadoc holds the monolith's four statements");
+        assertTrue(tail.contains("this.antChallengeService"),
+                "over the SERVICE and not a lambda: `AntChallengeService.startChallenge` had three "
+                        + "readers and no way in, and a lambda would hide that this is the field "
+                        + "postInit() also schedules the sweep from");
+        assertTrue(tail.contains("beeswarmPlayerService"),
+                "and the concrete BeeSwarmPlayerService, not the base class's wildcard "
+                        + "SimulatorPlayerService<?> - takeItem's parameter is the service's own type "
+                        + "parameter, so the wildcard form would not compile at the call site");
+        assertTrue(tail.contains("this::notifySproutPlayer"),
+                "and the existing chat-line seam rather than a second copy of it: it is already "
+                        + "Player#sendMessage(String) with the logged-out race handled");
+
+        // ORDER, because a rule built over an unassigned field is the failure nothing else catches.
+        int service = module.indexOf("this.antChallengeService = new AntChallengeService(");
+        assertTrue(service >= 0, "the composition root must still construct the challenge service");
+        assertTrue(service < register,
+                "the rule registration must come AFTER the assignment, or the rule holds null and "
+                        + "the first press of an ant-accessor NPC throws a NullPointerException out "
+                        + "of a Bukkit right-click callback");
+        // Comments stripped, and that is the point rather than tidiness: the rule's own class javadoc
+        // quotes the monolith's `antChallengeService.startChallenge(user)` inside a <pre>{@code}</pre>
+        // block, so a count over the raw file is two and asserts nothing. Every other count in this
+        // class reads stripped source for the same reason.
+        String rule = stripComments(sourceOf("structure/antaccessor", "AntAccessorStructureService.java"));
+        assertEquals(1, count(rule, "startChallenge("),
+                "and the RULE's CODE calls startChallenge exactly once. Zero would mean the challenge "
+                        + "is a service with no reader again; two would start and overwrite a "
+                        + "challenge for a single press");
+        assertEquals(0, count(stripComments(module), "startChallenge("),
+                "and the composition root calls it ZERO times directly, which is the same position "
+                        + "the challenge was in before this slice and is now correct rather than a "
+                        + "refusal: the door is the rule, and a second direct caller would be a "
+                        + "second place a challenge could start");
     }
 
     /**

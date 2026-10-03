@@ -1073,13 +1073,13 @@ monolith entries and requires each to be either shipped at its own price or cove
 three reasons. A product quietly dropped, a price quietly changed, or a shipped product the fixture
 has no row for all fail it.
 
-1. **Not a registered `GameObject` (30).** The ten modifier lootboxes, `gold-egg`, `star-treat`, the
-   four `certain-egg-*`, `basic-egg`, `treat`, `royal-jelly`, `gumdrops`, `ant-pass`, `stinger`,
-   `magic-bean`, `glitter`, `hive-slot`, `ticket`, and the five sprinklers (sprinklers were deferred
-   until Task 36 registered `simulator.beeswarm.item.shopItem.sprinkler`, and are **now shipped** —
-   see the amendment below). A name nothing registers throws inside `ShopService.init`, at boot.
+1. **Not a registered `GameObject` (20).** The ten modifier lootboxes, `gold-egg`, `star-treat`, the
+   four `certain-egg-*`, `basic-egg`, `gumdrops`, `stinger`, `magic-bean`, `glitter`, `hive-slot`,
+   and `ticket`. The five sprinklers were on this list too, deferred until Task 36 registered
+   `simulator.beeswarm.item.shopItem.sprinkler`, and are **now shipped** — see the amendment below.
+   A name nothing registers throws inside `ShopService.init`, at boot.
 
-   > **Amended by Wave 2's egg slice: six of these thirty now resolve.** `basic-egg`, `gold-egg`
+   > **Amended by Wave 2's egg slice: six of these twenty now resolve.** `basic-egg`, `gold-egg`
    > and the four `certain-egg-*` are registered `GameObject`s — `BssEgg.TYPE` → `BssEgg`,
    > `BssEggDocument`, `BssEggConfig` at `simulator.beeswarm.item.base.egg`, and the **thirty-seven**
    > certain eggs generated from `simulator.beeswarm.bee` (the monolith generated them too, from
@@ -1123,7 +1123,25 @@ has no row for all fail it.
    > `GameObjectService` and requires it to be absent. Leaving the sprinklers' rows as they were
    > would have made it pass on a claim about production that had stopped being true, and would have
    > failed the moment the test's own `wiredObjects()` registered the prefix.
-2. **Priced in items, or in both (23).** `itemPrice: {pineapple: 5, moon-charm: 1}` has no
+   >
+   > **The counts in this section were stale before the `item.base.other` slice touched them, and the
+   > fixture is the authority.** `BssShopTest.MONOLITH` holds 82 rows and its own tally is **20**
+   > `NOT_REGISTERED`, **25** `ITEM_PRICE`, **3** `NO_USE_PATH`, **2** `FREE` and **32** shipped —
+   > and this prose said 30 and 23 for the first two, which matches neither. The two `*_PRICE` numbers
+   > here are the measured ones. A hand-maintained count in a file a test also counts in is a
+   > comment that can outlive its code, and it had; the test is the part that cannot.
+   >
+   > **Amended a fourth time, by the `item.base.other` slice: `ant-pass` LEFT this list for the same
+   > reason the sprinklers did.** `simulator.beeswarm.item.base.other` now exists
+   > (`configs/otherItem.yml`, one entry), so `ant-pass` is a declared `GameObject` — and it did not
+   > become a shop product, because the monolith priced it in `itemPrice: {ticket: 10}` and that has
+   > no representation in a resource map. Its `BssShopTest` row moved from `Omitted.NOT_REGISTERED`
+   > to `Omitted.ITEM_PRICE`, so item 2 above is **25**, and the test asserts both halves: that the
+   > name really is declared, and that the reason it cannot be sold is the price. That is
+   > `gumdrops`'s and `magic-bean`'s case rather than the treats', and the distinction is worth
+   > keeping: those three are omitted because nothing can USE them, this one because the shop cannot
+   > express what it costs.
+2. **Priced in items, or in both (25).** `itemPrice: {pineapple: 5, moon-charm: 1}` has no
    representation in a resource map. Carrying the honey half alone would make each item strictly
    cheaper than the monolith made it — invented balance — and dropping the honey half would make it
    free. The products are absent and come back with the item subsystem: `helmet`, `belt-pocket`,
@@ -1283,7 +1301,7 @@ cooldown came from its own `cooldown: "pt2h"`, so `StructureType.DISPENSER.defau
 is `null` and an entry that leaves `cooldownSeconds` out is a **named startup failure** rather than a
 silent zero. `cooldownSeconds` is stated on every entry anyway so the file reads on its own.
 
-### Two kinds have a press rule and four refuse by name
+### Four kinds have a press rule and two refuse by name
 
 `StructureService` is the cooldown plus a dispatch. There is no application event bus on this
 platform, so the monolith's cancellable `UserPressStructureEvent<Structure>` and its six typed
@@ -1292,8 +1310,8 @@ listeners become a `StructureRule` per kind held in a map.
 | Kind | Rule | The missing link |
 |---|---|---|
 | `BOOSTER` | **ported** | — |
-| `DISPENSER` | **ported**, and the shipped press is `NO_REWARD` | The **item**, not the reward system. `ant-pass` is a monolith `item.base.other` inventory entry and is not a `GameObject` in this build. |
-| `ANT_ACCESSOR` | `RULE_NOT_PORTED` | `challenge/ant/`: the enemy ants, the rounds, the lawnmower, the per-player score. Also an `ANT_PASS` item that does not exist here. |
+| `DISPENSER` | **ported**, and the shipped press **pays** | — |
+| `ANT_ACCESSOR` | **ported**, and a press starts a real challenge | The **ants**: the rounds open with nothing in them, so a challenge scores zero. |
 | `INSTANT_CONVERTER` | `RULE_NOT_PORTED` | A shared home for the instant conversion. It exists and is correct — `BssSpecialItemHandler.instantConvert`, for the micro-converter item — but it is private and `hive/` is frozen, and a second copy of a money-paying path is the one thing this slice refused to write. |
 | `BLENDER` | `RULE_NOT_PORTED` | Nothing server-side. Its whole press path was five client payloads on `bss:blender-*`. |
 | `SPROUT_SUMMONER` | **ported** | — |
@@ -1340,14 +1358,47 @@ asserts they stay absent.
 
 Two consequences worth stating plainly:
 
-- **The shipped press pays nothing.** `ant-pass` is a monolith
-  `item.base.other` inventory entry — the same reason `BssShopTest` lists it as `NOT_REGISTERED` —
-  and `gameObjectService.create("ant-pass")` throws for a name no definition declares. The rule
-  validates every name with the non-throwing `getDefinition` first and answers `Outcome.NO_REWARD`,
-  a different statement from `RULE_NOT_PORTED`: the rule ran, and there was nothing to give it.
-- **A table with one unknown name pays nothing at all**, rather than paying the resolvable half.
+- **The shipped press pays.** It used to answer `Outcome.NO_REWARD`, because `ant-pass` — the name
+  the table names, verbatim from the monolith's `dispenser.yml` — was a monolith `item.base.other`
+  inventory entry and not a `GameObject`. `simulator.beeswarm.item.base.other` declares it now, so
+  the press hands over a real pass, and `BssRewardSystemTest` presses the **shipped** table and reads
+  the player's inventory rather than logging a refusal.
+- **A table with one unknown name still pays nothing at all**, rather than paying the resolvable half.
   A partial payout is invisible — there is no i18n layer, so the player is told nothing either way —
-  and a press that quietly skipped a declared item reads as a press that worked.
+  and a press that quietly skipped a declared item reads as a press that worked. `stinger` is the
+  standing example now: it is an `item.craftable.usable.boost` `StatBoosterItem` on a different
+  prefix, carrying `duration: 30` and a `BEE_ATTACK: percentage 0.5` buff, so it is a different family
+  rather than another row in this one.
+
+### `ant-pass` is a real item, and it closed three refusals at once
+
+The monolith declared it at `item.base.other.list[type: inventory]`, which resolves through
+`AbstractItem.TYPE_MAP.put("inventory", InventoryItem.class)`, and `InventoryItem` declares **no field
+at all** — the stack count is `AbstractItem`'s `long amount`. So it is a discrete counted item and
+**not** a currency, which is the question worth stopping for: a `game-object` reward on a
+currency-shaped thing would `addResource` a second one rather than credit a balance. Here
+`CountableItem` is the right model, and the platform's own `addItem`/`takeItem` pair is the right
+spend.
+
+Its one class in this repository is `item/other/BssOtherItem`, registered on the prefix the migration
+tool derives from the key path (`simulator.beeswarm.item.base.other`, `configs/otherItem.yml`), and it
+is the sixth `item` family to be registered with the same four steps as the five above it. Three
+refusals named it:
+
+1. the dispenser's shipped press (`NO_REWARD` → `ACTIVATED`);
+2. `StructureService`'s `ANT_ACCESSOR` rule (`RULE_NOT_PORTED` → a real
+   `AntAccessorStructureService`), which is the **only production caller `AntChallengeService
+   .startChallenge` has ever had** — it had three readers and a live once-a-second sweep from Task 8
+   and no way in;
+3. `BssShopTest`'s fixture row for `ant-pass-shop`, which moved from `NOT_REGISTERED` to
+   `ITEM_PRICE` — the shop still cannot sell it, because the monolith priced it in
+   `itemPrice: {ticket: 10}` and `ShopProductDefinition.price` is a map of **resource** names.
+
+**What it does not buy:** a round still opens with no ants in it, so a challenge started today scores
+zero and takes the `0` band. And **`stinger` was not in reach** — it is a `StatBoosterItem` on
+`item.craftable.usable.boost`, a different file with a duration, a buff and an `unusable` list, so the
+three upper reward bands stay refused (`AntChallengeConfigTest`
+`.theTwoLowestBandsPayInFullAndTheThreeUpperOnesAreRefused` still reads **2 of 5**).
 
 `Field`'s `itemDrop` is the monolith's other reward consumer and is **still** absent. Its one reader
 was `GamePlayerCollectPollenRandomItemEventListener`, which needed a per-field drop table (sixteen
@@ -2410,7 +2461,7 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | deferred | 2 | 10 |
 | deferred | 3 | 1 |
 | deferred | 4 | 20 |
-| deferred | later | 15 |
+| deferred | later | 14 |
 | dropped | 1 | 6 |
 | migrated | 1 | 3 |
 | migrated | 2 | 44 |
@@ -2420,6 +2471,7 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | partial | 1 | 2 |
 | partial | 2 | 1 |
 | partial | 3 | 9 |
+| partial | 57 | 1 |
 | reconciled | 1 | 2 |
 
 `migrated` and `reconciled` rows are values in this project's tree today. `partial` rows are values with a known gap. `deferred` rows are structure only: the key and the owning wave, with the values left for that wave, because a prefix with no subsystem behind it would be config for fiction. `dropped` rows are the prefixes the platform genuinely supersedes.
@@ -2472,7 +2524,7 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/item/equipable/sprinkler/sprinkler-structure.yml` | `game.world` | `simulator.beeswarm.world.boxes` | deferred | 4 | 17 bounding-box ids, and the boxes themselves came from the Wada registry -- this is the evidence that field geometry was never in config |
 | `beeswarm/item/equipable/sprinkler/sprinkler.yml` | `item.shopItem.sprinkler` | `simulator.beeswarm.item.shopItem.sprinkler` | migrated | 3 | all five sprinklers; the target is the prefix the mechanical derivation already produced because the monolith's key was the bare `item.shopItem.sprinkler`, type: is dropped and buffs becomes a stats list, and NONE of the three stat names needed retyping - all three are `countable` in the monolith and `flat` in simulator.stat, so a literal port's only way to be wrong was to write `percentage` and have Stat.canMerge drop all fifteen buffs silently. The sprinkler-structure.yml sibling is the deferred bounding-boxes rule, not this one |
 | `beeswarm/item/equipable/tool/tool.yml` | `item.shopItem.tool` | `simulator.beeswarm.item.shopItem.tool` | migrated | 2 | all 20 tools; buffs re-keyed to stats, and the 12 percentage *_POLLEN buffs are flat here because simulator.stat declares them flat |
-| `beeswarm/item/inventory.yml` | `item.base.other` | `simulator.beeswarm.item.base.other` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
+| `beeswarm/item/inventory.yml` | `item.base.other` | `simulator.beeswarm.item.base.other` | partial | 57 | 1 of the monolith's 4 entries: `ant-pass`, verbatim. `item.base.other.list` -> ...other.items because the monolith's ItemConfiguration walked to the first `list` array, so `list` was a structural key rather than a name; `type: inventory` is dropped and `BssOtherItem.TYPE` carries the monolith's TYPE_MAP key instead. NOT migrated because the other three (`ticket`, `slime`, `star-essence`) have no reader here - the first is priced in items and ShopProductDefinition.price is a resource map, the second is amulet-upgrade material with no consumer, and the third was not even an ItemName constant in the monolith. No display name, no description and no texture, because the monolith's inventory.yml declared none: its ItemConfiguration set `type` and `name` and drew the picture from the item-name convention and the display name through I18NPattern. Grants NO stat - InventoryItem declared no `buffs` - so the prefix stays out of ConfigResourcesTest.STAT_REFERENCING_PREFIXES |
 | `beeswarm/item/item.yml` | `beeswarm.item.limit` | `simulator.beeswarm.item.limit` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/item/jelly.yml` | `item.base.jelly` | `simulator.beeswarm.item.base.jelly` | migrated | 2 | both jellies, verbatim in name, giftedChance and every chance; `type: jelly` is dropped because the prefix already says it. `chances` is a rarity LADDER the transform walks rather than samples, re-keyed by chance value exactly as the monolith's `new TreeMap<>(Comparator.comparingDouble(chances::get))` did - so RARE at chance 1.0 is the CHEAPEST rung at one jelly and MYTHIC the dearest at fifty million, which is the reverse of both the file's order and the rarity enum and is the single most mis-portable fact about a jelly. `giftedChance` is carried and read by NOTHING: no bee here can be gifted, because BeeEntry has no `gifted` field. `availableRarities` is a gate on the BEE's rarity, not a roll range, and it is the whole of why a jelly refuses an EVENT or SECRET bee. A tie in `chances` is a config defect that would silently drop a rung in the monolith and is a boot failure here |
 | `beeswarm/item/lootbox/modifier-lootbox.yml` | `beeswarm.item.lootbox.modifier` | `simulator.beeswarm.item.lootbox` | migrated | 2 | moved OFF the platform's simulator.lootBox, which is WORLD-shaped - initializeLootBox resolves a WorldPoint baked into a map, sets the block to BARRIER, spawns an invisible ArmorStand and requires a Wada WorldText, none of which is declarable from this repo and one missing point takes the plugin down in preInit(). The monolith's crate was an inventory item. reward-probability 0.2 and all five probability tables verbatim, the outer keys still lower case (so the bean's outer map is Map<String,...>; Jackson 3 resolves an enum key by exact name), and 40 crates generated from the 8 colours x 5 tiers with the monolith's two nested draws flattened to one row per (gem, rarity) pair at gemWeight x rarityWeight - the same joint distribution in one WeightedRandomPicker draw instead of two. simulator.lootBox keeps its one placeholder crate |

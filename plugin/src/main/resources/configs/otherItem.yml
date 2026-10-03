@@ -1,0 +1,108 @@
+# ONE of the monolith's four `item.base.other` entries, from
+# beeswarm/item/inventory.yml at e08774ee. The monolith's own four, in its own order:
+#
+#     - type: inventory   name: ticket
+#     - type: inventory   name: ant-pass
+#     - type: inventory   name: slime
+#     - type: inventory   name: star-essence
+#
+# `ant-pass` and nothing else. All three of the others are named below with the reason, and the
+# composition root's rule is the reason they are not here: a service with no reader is a bare `new`,
+# so a config row with no reader is the same shape. `ant-pass` is the only one of the four with a
+# reader in this repository - `configs/structure.yml`'s `items: {ant-pass: 1}` on the ant-pass
+# dispenser, which Task 53 restored but could not pay, and the `ANT_ACCESSOR` press rule, which
+# Task 56 could not wire. Both are live on this slice.
+#
+# # THE PREFIX, and why it is not `...item.inventory`
+#
+# The migration tool derives a target from a document's DEEPEST SINGLE-CHILD KEY CHAIN, not from its
+# directory, and its own `document_keys` docstring names this file as the example: `item` -> `base` ->
+# `other`. So `simulator.beeswarm.item.base.other`, the same rule the egg (`...item.base.egg`), treat
+# (`...item.base.treat`) and jelly (`...item.base.jelly`) prefixes follow. Four `item.base.` prefixes
+# rather than one bean holding three families, because `ConfigurationService.registerConfig` binds ONE
+# class at ONE prefix.
+#
+# `item.base.other.list -> simulator.beeswarm.item.base.other.items`
+#   The monolith's `ItemConfiguration` walked the merged tree until it hit the first `list` array, so
+#   the key was structural rather than a name. `BssEggConfig` says `eggs` and `BssTreatConfig` says
+#   `treats` for the same reason; `items` is the plural this family actually is.
+#
+# `type: inventory` per entry -> dropped
+#   Every entry said it, and the prefix already says it. `BssOtherItemDefinition` is concrete, so
+#   there is no type discriminator to resolve and nothing to replace the monolith's 56-line ItemMixin
+#   with. `BssOtherItem.TYPE` is the string both registries key on - and it is the monolith's own
+#   TYPE_MAP key, `TYPE_MAP.put("inventory", InventoryItem.class)`, NOT this prefix's tail. See
+#   BssOtherItem.TYPE for why those are two different strings.
+#
+# # THE CLASS WAS EMPTY, AND THAT IS THE WHOLE SPECIFICATION
+#
+# `public class InventoryItem extends AbstractItem implements Inventoriable {}` - not one field. Its
+# only inherited numbers are `AbstractItem`'s `long amount` (the stack count, which is
+# `CountableItem.getQuantity()` here) and its `name` / `texture` / `localizedName` / `description`.
+# So this file carries one key per entry and the four display fields bind to null, which is the same
+# state the monolith's own loader produced for all four of them.
+#
+# # NO TEXTURE AND NO DISPLAY NAME, AND NEITHER IS AN OMISSION
+#
+# The monolith's `ItemConfiguration` set two keys per entry above - `type` and `name` - and nothing
+# else: no texture, no display name, no description. It drew the picture from the item-name
+# convention (`resources/textures/item/inventory/<name>.png`) and the display name through
+# `I18NPattern`, and this project has no i18n layer. So `displayName` falls back to the slug and
+# `description` is the empty string, which is what `BssOtherItemFactory` applies.
+#
+# The localized strings DO exist and are NOT carried: `localization/item/default/en_US.json` at
+# e08774ee holds
+#
+#     "ant-pass": { "localized-name": "Муравьиный пропуск",
+#                   "description": "§7Используется в качестве оплаты за участие в испытании муравьёв" }
+#
+# Writing that here would be inventing a translation surface rather than porting one, and it is the
+# same decision treat.yml, egg.yml and specialItem.yml record. Whether `resources/textures/item/inventory/`
+# holds an `ant-pass.png` is a claim this file cannot check - `moon-charm` is declared, bound and
+# feedable here with no picture, which is the same shape.
+#
+# # THIS FAMILY GRANTS NO STAT, AND THAT IS A CLAIM THE GUARD ENFORCES
+#
+# There is no `buffs` and no `stats` anywhere below, and none in the monolith's inventory.yml, because
+# `InventoryItem` declared none. An `other` item has no effect while it is held; `ant-pass`'s effect
+# happens at the NPC press, not in the inventory. So this prefix must stay OUT of
+# `ConfigResourcesTest.STAT_REFERENCING_PREFIXES` - listing it would be a build failure, not coverage,
+# because that test FAILS any listed prefix yielding zero references. `BssOtherItemWiringTest`
+# asserts the negative from both sides.
+#
+# It also matters WHICH family `stinger` is not: `stinger` is an `item.craftable.usable.boost`
+# `StatBoosterItem` carrying `duration: 30` and a `BEE_ATTACK: percentage 0.5` buff, in
+# beeswarm/item/usable/boostItem.yml. It is the reason three of the five shipped ant-challenge reward
+# bands pay nothing (`AntChallengeConfigTest.theTwoLowestBandsPayInFullAndTheThreeUpperOnesAreRefused`),
+# and porting it is a different family on a different prefix - one that WOULD have to be in
+# `STAT_REFERENCING_PREFIXES` with its types checked against `simulator.stat`, which declares
+# `BEE_ATTACK` `flat`.
+#
+# # THE THREE THAT ARE NOT HERE, each with its reason
+#
+#   ticket        - the item currency of the monolith's vending machines (`itemPrice: {ticket: 10}`
+#                   bought an ant pass). Nothing on this platform prices a shop product in items:
+#                   `ShopProductDefinition.price` is a map of RESOURCE names and `configs/shop.yml`
+#                   says so. `BssShopTest` lists `ticket-sshop` NOT_REGISTERED for this reason and it
+#                   is true until a consumer exists. It is one line here whenever there is one.
+#   slime         - no reader at all. The monolith's `localization/item/default/en_US.json` describes
+#                   it as amulet-upgrade material ("Липкое месиво, при помощи которого можно улучшить
+#                   амулеты"), and the amulet upgrade cost is `AmuletDefinition` / `amulet.yml`, which
+#                   this repository does not read an item name from. Adding it would be a row nothing
+#                   reads.
+#   star-essence  - no reader, AND no constant: `ItemName` at e08774ee declares 101 names and
+#                   `star-essence` is not one of them, so the monolith itself had a configured item
+#                   that no code could name. It is the one entry in that file that was already dead
+#                   upstream, and it is left dead here rather than given a name the monolith did not
+#                   have.
+simulator:
+  beeswarm:
+    item:
+      base:
+        other:
+          items:
+            # The one entry with a reader. `configs/structure.yml` hands it out at
+            # `items: {ant-pass: 1}`, verbatim from the monolith's dispenser.yml, and
+            # `AntAccessorStructureService` spends one per press - `playerService.addItem(user,
+            # ItemName.ANT_PASS, -1)` in the monolith, and the platform's own stack arithmetic here.
+            - name: ant-pass

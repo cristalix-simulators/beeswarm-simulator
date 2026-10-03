@@ -27,20 +27,23 @@ import java.util.function.LongSupplier;
  * {@code AGENTS.md} forbids. So {@link #press} is the publish, {@link StructureRule} is the listener
  * interface, and the per-kind rules are the {@link #register}ed values in a map.
  *
- * <p><b>Three kinds are registered, and the other three are refused by name.</b> A press on a kind with
+ * <p><b>Four kinds are registered, and the other two are refused by name.</b> A press on a kind with
  * no registered rule returns {@link Outcome#RULE_NOT_PORTED} rather than doing nothing, which is
  * the difference the sprinkler slice's {@code Outcome} already makes: a refusal is a value a caller
  * can log and a test can assert, where a {@code null} return is indistinguishable from success. See
  * {@link #missingRule(StructureType)} for each kind's missing link.
  *
- * <p>The dispenser's rule is registered and its shipped table still pays nothing — see
- * {@link Outcome#NO_REWARD} and
- * {@link dev.matswuuu.simulator.beeswarm.structure.dispenser.DispenserStructureService}. The sprout
- * summoner's rule is registered and its press summons a real sprout — see
- * {@link dev.matswuuu.simulator.beeswarm.structure.sproutsummoner.SproutSummonerStructureService}. A
- * registered rule that refuses is a different statement from an unregistered one, and it is the reason
- * {@link #missingRule(StructureType)} for a ported kind reads as a <em>wiring bug</em> rather than a
- * missing subsystem.
+ * <p>All four registered rules are real end to end. The booster activates a field effect, the
+ * dispenser's shipped press hands out its {@code ant-pass}, the sprout summoner spawns a real sprout
+ * (see
+ * {@link dev.matswuuu.simulator.beeswarm.structure.sproutsummoner.SproutSummonerStructureService}) and
+ * the ant accessor spends a pass and starts a challenge (see
+ * {@link dev.matswuuu.simulator.beeswarm.structure.antaccessor.AntAccessorStructureService}). The two
+ * that are not are {@link StructureType#BLENDER} — whose entire press path was five client payloads —
+ * and {@link StructureType#INSTANT_CONVERTER}, whose conversion exists in this repository but is
+ * private. A registered rule that refuses is a different statement from an unregistered one, and it is
+ * the reason {@link #missingRule(StructureType)} for a ported kind reads as a <em>wiring bug</em>
+ * rather than a missing subsystem.
  *
  * <h2>The cooldown is charged even when the rule refuses, and that is the monolith's</h2>
  *
@@ -107,7 +110,7 @@ public class StructureService {
      * Registers the rule for one kind of structure, replacing any earlier registration.
      *
      * <p>Called from the composition root once per ported kind. A kind with no registration is
-     * refused by {@link #press}, which is the honest state for five of the six — see
+     * refused by {@link #press}, which is the honest state for two of the six — see
      * {@link #missingRule(StructureType)}.
      */
     public void register(StructureType type, StructureRule rule) {
@@ -189,26 +192,28 @@ public class StructureService {
                     + "subsystem: BoosterStructureService is the one ported rule, and "
                     + "BeeSwarmSimulatorModule.registerBeans() registers it. If this string appears, "
                     + "the composition root stopped registering it.";
-            case ANT_ACCESSOR -> "the ITEM, and only the item. The challenge/ant/ subsystem IS on this "
-                    + "platform: AntChallengeService runs the rounds, the once-a-second sweep, the "
-                    + "pollen progress and the reward band, and AntChallengePollenListener is the "
-                    + "fourth listener on PollenManager's composed consumer. What is still missing is "
-                    + "the ANT_PASS the rule spent - a monolith item.base.other inventory entry and not "
-                    + "a GameObject here, which is why the dispenser's shipped table already refuses "
-                    + "for the same reason and why BssShopTest lists it NOT_REGISTERED. What is ALSO "
-                    + "missing is this rule itself, and it is the only remaining half: the ant entity "
-                    + "family (RegularAnt, FireAnt, FlyingAnt, ArmyAnt, GiantAnt, CollidableAnt, "
-                    + "Lawnmower) does not exist, so a round opens with no ants in it and a challenge "
-                    + "scores nothing. One line of wiring starts a challenge once the item lands; the "
-                    + "mob-entity wave is what makes a round worth playing.";
+            case ANT_ACCESSOR -> "nothing server-side. Seeing this string means the composition root "
+                    + "stopped registering AntAccessorStructureService - a wiring bug, not a missing "
+                    + "subsystem. Task 37 refused this kind by name with the words \"challenge/ant/ "
+                    + "does not exist here\", and slice 56 recorded two causes for its press rule's "
+                    + "absence: the ANT_PASS the rule spends, and the rule itself. BOTH are closed. "
+                    + "challenge/ant/ IS on this platform - AntChallengeService runs the rounds, the "
+                    + "once-a-second sweep, the pollen progress and the reward band, and "
+                    + "AntChallengePollenListener is the fourth listener on PollenManager's composed "
+                    + "consumer - and `ant-pass` is a real GameObject declared by "
+                    + "simulator.beeswarm.item.base.other, which is what also made the dispenser's "
+                    + "shipped table pay. What is STILL missing is the ant entity family (RegularAnt, "
+                    + "FireAnt, FlyingAnt, AimingAnt, ArmyAnt, GiantAnt, CollidableAnt, Lawnmower), so "
+                    + "a round opens with no ants in it and a challenge scores zero until the "
+                    + "mob-entity wave lands.";
             case DISPENSER -> "nothing server-side is missing any more, and seeing this string means "
                     + "the composition root stopped registering DispenserStructureService - a wiring "
                     + "bug, not a missing subsystem. The rule hands its table to the PLATFORM's "
                     + "dev.matswuuu.simulator.reward.RewardService, which SimulatorModule builds in "
-                    + "preInit() with its own GameObjectRewardHandler. What is still missing is the "
-                    + "ITEM: the shipped table names ant-pass, a monolith item.base.other inventory "
-                    + "entry, and there is no such GameObject in this build. A press therefore "
-                    + "returns Outcome.NO_REWARD, which this method is not consulted for.";
+                    + "preInit() with its own GameObjectRewardHandler, and the shipped table names "
+                    + "ant-pass, which simulator.beeswarm.item.base.other declares as a GameObject. A "
+                    + "press of the shipped dispenser therefore pays. This method is only consulted "
+                    + "when NO rule was found at all, so reaching it for this kind IS the wiring bug.";
             case INSTANT_CONVERTER -> "a shared home for the instant conversion. It exists and it is "
                     + "correct - PollenConversionService.instantConvert is transcribed inside "
                     + "BssSpecialItemHandler.instantConvert for the micro-converter item - but it is "
@@ -236,12 +241,18 @@ public class StructureService {
     /**
      * What a press did.
      *
-     * <p>Five values, and the split is the point: {@link #ACTIVATED} is the only one a rule produced
+     * <p>Six values, and the split is the point: {@link #ACTIVATED} is the only one a rule produced
      * that handed something over, the two refusals are the two conditions the shared cooldown check
      * can hit, {@link #NO_FIELD} is the booster's colour gate or the sprout summoner's empty
-     * candidate list, {@link #NO_REWARD} is a rule that ran and had nothing to give, and
+     * candidate list, {@link #NO_REWARD} is a rule that ran and had nothing to give it,
+     * {@link #NO_ITEM} is a rule that ran and the player had not got what it costs, and
      * {@link #RULE_NOT_PORTED} is the slice's honesty about the three kinds whose subsystem is not
      * here.
+     *
+     * <p><b>Every value but {@link #ACTIVATED} costs the cooldown</b>, and each of the three that can
+     * come out of a rule says a <em>different</em> thing. That is why they are separate members rather
+     * than one {@code REFUSED}: {@code NO_REWARD} and {@code NO_ITEM} point in opposite directions, and
+     * the log line a rule produces is the only record a player has.
      */
     public enum Outcome {
 
@@ -269,15 +280,33 @@ public class StructureService {
          * <p><b>Not an error in the rule, and not {@link #RULE_NOT_PORTED}.</b> The distinction is
          * the whole point of the value: {@code RULE_NOT_PORTED} says <em>nothing here knows how to do
          * this</em> and {@link #missingRule(StructureType)} names the subsystem that is absent, while
-         * {@code NO_REWARD} says <em>the machinery ran and there was nothing to give it</em>. The
-         * shipped dispenser is in the second state — its rule is registered, the platform's
-         * {@code GameObjectRewardHandler} would grant the row, and the row names {@code ant-pass},
-         * which is not a {@code GameObject} here. See
+         * {@code NO_REWARD} says <em>the machinery ran and there was nothing to give it</em>. It is
+         * still reachable and no longer reachable from the shipped table: {@code ant-pass} — the name
+         * {@code configs/structure.yml} ships — is declared by
+         * {@code simulator.beeswarm.item.base.other} since this slice, so the shipped dispenser pays
+         * and a refusal is a table that names something else, or an empty one. See
          * {@link dev.matswuuu.simulator.beeswarm.structure.dispenser.DispenserStructureService}.
          *
          * <p>Like every outcome but {@link #ACTIVATED}, it still costs the cooldown.
          */
         NO_REWARD,
+
+        /**
+         * Refused: the rule ran, and the player has not got the thing it costs — the ant accessor's
+         * missing {@code ant-pass}.
+         *
+         * <p><b>A third refusal rather than a second spelling of {@link #NO_REWARD},</b> and the two
+         * point in opposite directions. {@code NO_REWARD} says the rule ran and had nothing to give
+         * <em>it</em>; this says the rule ran fine and the <em>player</em> came to it unequipped. A
+         * press logged as "no reward" when the player needs to buy a ticket reads as a server fault to
+         * the one person who can do something about it.
+         *
+         * <p>Like every outcome but {@link #ACTIVATED}, it still costs the cooldown — which is the
+         * monolith's too: its MONITOR handler set the deadline <em>after</em> the cancelled listener
+         * had already sent "no pass". See
+         * {@link dev.matswuuu.simulator.beeswarm.structure.antaccessor.AntAccessorStructureService}.
+         */
+        NO_ITEM,
 
         /**
          * Refused: this kind has no registered rule, so nothing happened.

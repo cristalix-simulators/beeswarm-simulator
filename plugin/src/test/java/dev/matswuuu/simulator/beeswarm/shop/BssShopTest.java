@@ -12,6 +12,7 @@ import dev.matswuuu.simulator.beeswarm.item.BssArmor;
 import dev.matswuuu.simulator.beeswarm.item.BssEquipment;
 import dev.matswuuu.simulator.beeswarm.item.BssTestConfigs;
 import dev.matswuuu.simulator.beeswarm.item.BssTool;
+import dev.matswuuu.simulator.beeswarm.item.other.BssOtherItemFactory;
 import dev.matswuuu.simulator.beeswarm.item.sprinkler.BssSprinkler;
 import dev.matswuuu.simulator.beeswarm.item.sprinkler.SprinklerItemFactory;
 import dev.matswuuu.simulator.beeswarm.item.EquipmentSlot;
@@ -260,7 +261,7 @@ class BssShopTest {
             new MonolithProduct("gumdrop-shop", "gumdrops", null, Omitted.ITEM_PRICE),
             new MonolithProduct("viciousegg-shop", "certain-egg-vicious", null, Omitted.NOT_REGISTERED),
             new MonolithProduct("jelly-shop", "royal-jelly", 100000L, Omitted.NO_USE_PATH),
-            new MonolithProduct("ant-pass-shop", "ant-pass", null, Omitted.NOT_REGISTERED),
+            new MonolithProduct("ant-pass-shop", "ant-pass", null, Omitted.ITEM_PRICE),
             new MonolithProduct("stinger-shop", "stinger", null, Omitted.NOT_REGISTERED),
             new MonolithProduct("magicbeanshop", "magic-bean", null, Omitted.ITEM_PRICE),
             new MonolithProduct("glittershop", "glitter", null, Omitted.NOT_REGISTERED),
@@ -518,6 +519,28 @@ class BssShopTest {
                         + "catalogue, so everyNotRegisteredProductReallyIsUnbuildable still holds "
                         + "for the names it knows about. That is a choice about this test's scope, "
                         + "not a claim that treats are unbuildable");
+
+        // And the ant-pass, which is a third of that shape and arrived two waves later. It was
+        // NOT_REGISTERED for the same reason `treat` was - nothing declared the name - and
+        // `configs/otherItem.yml` now declares it as `simulator.beeswarm.item.base.other`. The reason
+        // it STILL cannot be a shop product is the one the monolith itself used: `ant-pass-shop` sold
+        // it for `itemPrice: {ticket: 10}`, and `ShopProductDefinition.price` is a map of RESOURCE
+        // names. So the row moved because the platform's ability changed, not because the monolith's
+        // price did.
+        //
+        // It is checked in this loop - the one whose whole job is to catch exactly this - rather than
+        // left to a comment. That it can be checked at all is the reason `wiredObjects()` registers
+        // the `item.base.other` prefix: a fixture that left it out would keep passing on a name
+        // production can now build, which is the state the row said could not happen.
+        assertTrue(objects.getDefinition("ant-pass").isPresent(),
+                "ant-pass is now declared by configs/otherItem.yml, so the reason it cannot be a "
+                        + "shop product is the itemPrice map and not a missing GameObject. Keeping "
+                        + "the NOT_REGISTERED row would make this rule pass for a name this platform "
+                        + "can now build, which is exactly the state the row said could not happen");
+        assertEquals(Omitted.ITEM_PRICE, monolithByName().get("ant-pass").omitted(),
+                "ant-pass changed omission reason and the fixture must say which. Its monolith row is "
+                        + "`itemPrice: {ticket: 10}` with no honeyPrice at all, so even a currency "
+                        + "price could not carry it");
 
         IllegalStateException thrown = assertThrows(IllegalStateException.class,
                 () -> objects.create("yellow-modifier-common-lootbox"),
@@ -1196,6 +1219,14 @@ class BssShopTest {
      * {@code AmuletItemFactory} is what rolls their stats — a fixture that omitted it would fail
      * {@link #twoBuyersOfAnAmuletGetTwoDistinctAmulets()} with a definition-not-found naming the
      * wrong thing.
+     *
+     * <p><b>Six prefixes and seven factories, and the three of them that hold no product are the
+     * point.</b> {@code resource}, {@code special} and {@code item.base.other} register nothing this
+     * file sells; they are here because {@link #everyNotRegisteredProductReallyIsUnbuildable()} looks
+     * every {@link Omitted#NOT_REGISTERED} name up in a <em>fully wired</em> service and requires it
+     * to be absent. A catalogue left out of this fixture on purpose would let that rule keep passing
+     * on a name production can build — which is what happened for {@code gumdrops}, {@code magic-bean},
+     * {@code treat}, {@code star-treat}, {@code royal-jelly} and, since this slice, {@code ant-pass}.
      */
     private static GameObjectService wiredObjects() {
         GameObjectService objects = new GameObjectService();
@@ -1209,12 +1240,19 @@ class BssShopTest {
         objects.registerConfig(BssTestConfigs.sprinklerConfig());
         objects.registerConfig(BssTestConfigs.resourceConfig());
         objects.registerConfig(BssTestConfigs.specialItemConfig());
+        // The `item.base.other` catalogue, and the reason it is here rather than omitted on purpose.
+        // `ant-pass` is a monolith product this fixture used to call NOT_REGISTERED, so leaving the
+        // prefix out would keep `everyNotRegisteredProductReallyIsUnbuildable` green on a name
+        // production can now build - which is the exact state that assertion exists to catch, and the
+        // state the sprinkler slice hit. The fixture row moved to ITEM_PRICE in the same change.
+        objects.registerConfig(BssTestConfigs.otherItemConfig());
         objects.registerFactory(new ToolItemFactory(statService));
         objects.registerFactory(new BssSpecialItemFactory());
         objects.registerFactory(new ArmorItemFactory(statService));
         objects.registerFactory(new AmuletItemFactory(statService));
         objects.registerFactory(new SprinklerItemFactory(statService));
         objects.registerFactory(new GameResourceFactory());
+        objects.registerFactory(new BssOtherItemFactory());
         return objects;
     }
 

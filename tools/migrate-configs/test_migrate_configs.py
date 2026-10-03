@@ -543,8 +543,25 @@ class ClassificationTest(unittest.TestCase):
         # fifteen item/inventory documents, none of which has a subsystem on this platform.
         #
         # 69 + 1 = 70.
+        #
+        # Task 57 moved ONE file onto `partial` rather than onto `migrated`, and the choice is the
+        # substance rather than a bookkeeping detail. `beeswarm/item/inventory.yml` declares FOUR
+        # `item.base.other` entries and exactly one of them is carried - `ant-pass` - because it is
+        # the only one of the four with a reader in this tree. `ticket` is the vending machines'
+        # currency and `ShopProductDefinition.price` is a map of resource names; `slime` is
+        # amulet-upgrade material with no consumer; `star-essence` was not even an `ItemName` constant
+        # in the monolith. Claiming `migrated` for a file that carries a quarter of itself is the same
+        # lie the composition root's rule is about, applied to config, and `partial` is the status
+        # this tool has for exactly that (it is why `field.yml` and `bee.yml` are partial too).
+        #
+        #   beeswarm/item/inventory.yml   deferred -> partial   +1 partial
+        #
+        # So `migrated` did NOT move on this slice and `partial` went 12 -> 13. The prefix is
+        # `simulator.beeswarm.item.base.other` - which the tool derives from the file's KEY PATH
+        # (`item` -> `base` -> `other`) and not from its name, and its own `document_keys` docstring
+        # quotes this file as the example of that rule.
         self.assertEqual(statuses["migrated"], 70)
-        self.assertEqual(statuses["partial"], 12)
+        self.assertEqual(statuses["partial"], 13)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 6)
         # DERIVED, and this is the part Task 25 made stronger rather than merely different. `migrated`
@@ -553,7 +570,7 @@ class ClassificationTest(unittest.TestCase):
         # numbers and a reader who had to work out which one was the real story. Pinning the
         # DECIDED set and deriving the rest means exactly one number can drift, and it is the one
         # the breakdown above is written to explain.
-        self.assertEqual(statuses["deferred"], 136 - 70 - 12 - 2 - 6)
+        self.assertEqual(statuses["deferred"], 136 - 70 - 13 - 2 - 6)
 
     def test_the_structure_rule_moves_six_files_and_not_the_seventh(self):
         # The same shape as the mob rule's, and the same reason: `beeswarm/structure/` holds SEVEN

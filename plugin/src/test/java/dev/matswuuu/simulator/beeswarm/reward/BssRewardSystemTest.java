@@ -3,6 +3,8 @@ package dev.matswuuu.simulator.beeswarm.reward;
 import dev.matswuuu.simulator.beeswarm.item.BssTestConfigs;
 import dev.matswuuu.simulator.beeswarm.item.jelly.BssJelly;
 import dev.matswuuu.simulator.beeswarm.item.jelly.JellyItemFactory;
+import dev.matswuuu.simulator.beeswarm.item.other.BssOtherItem;
+import dev.matswuuu.simulator.beeswarm.item.other.BssOtherItemFactory;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
 import dev.matswuuu.simulator.beeswarm.structure.Structure;
@@ -63,10 +65,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * presses, and then reads the player's inventory. Nothing is mocked and no stub stands in for the
  * payout: if the platform's handler did not run, the jelly would not be there.
  *
- * <p>{@code royal-jelly} rather than {@code ant-pass} because it is the only one of the monolith's
- * dispenser-adjacent items that is a {@code GameObject} in this build. {@code ant-pass} is a monolith
- * {@code item.base.other} inventory entry; see
- * {@link #theShippedTableNamesAnItemThisBuildDoesNotHaveAndSaysSo()}.
+ * <p>It uses a hand-built table rather than the shipped one, and the reason is the slice that followed
+ * this one. {@link #theShippedTablePaysAnAntPassIntoTheInventory()} presses the SHIPPED table — which
+ * names {@code ant-pass} — and that name has been a {@code GameObject} since
+ * {@code simulator.beeswarm.item.base.other} declared it, so the shipped press pays and this test's
+ * original subject is one entry further out. {@code royal-jelly} stays the resolvable half here
+ * because the refusal tests need a name that DOES resolve next to one that does not, and
+ * {@code stinger} — the name that does not, and which three of the five shipped ant-challenge reward
+ * bands carry — is named in both.
  *
  * <h2>No {@code @BeforeAll} stat fixture, deliberately</h2>
  *
@@ -124,16 +130,25 @@ class BssRewardSystemTest {
     }
 
     /**
-     * The shipped table refuses, and says why, and pays nothing.
+     * <b>The shipped press pays, and this is the test the item slice exists for.</b>
      *
-     * <p>Not a hypothetical: {@code configs/structure.yml} ships {@code ant-pass: 1} and
-     * {@code ant-pass} is not a game object here. This is the state the server is in, so it is
-     * asserted rather than left to a reader of the report.
+     * <p>It was {@code theShippedTableNamesAnItemThisBuildDoesNotHaveAndSaysSo}: the shipped table
+     * names {@code ant-pass}, {@code ant-pass} was not a game object, and a press was
+     * {@code NO_REWARD}. That was the correct refusal then and it is false now, so the row changed
+     * rather than the assertion — and the assertion got <b>stronger</b>, from "the log explains why
+     * nothing was handed out" to "an ant pass is in the player's inventory afterwards".
+     *
+     * <p>Everything else about it is unchanged and deliberate: the real {@link RewardService} with the
+     * platform's own {@code GameObjectRewardHandler}, a real {@link GameObjectService}, a real
+     * {@link StructureService}, the shipped {@link DispenserStructure}, and no mock anywhere. The
+     * quantity is asserted as well as the presence, because the rule's {@code amount → quantity}
+     * translation and the handler's {@code setQuantity} are two different lines and a reward that
+     * arrived with the wrong count would still be "in the inventory".
      */
     @Test
-    void theShippedTableNamesAnItemThisBuildDoesNotHaveAndSaysSo() {
+    void theShippedTablePaysAnAntPassIntoTheInventory() {
         BeeSwarmPlayer player = player();
-        GameObjectService catalogue = jellyCatalogue();
+        GameObjectService catalogue = catalogue();
         StructureService structures = structuresWith(catalogue);
         structures.register(StructureType.DISPENSER,
                 new DispenserStructureService(rewardService(catalogue), catalogue));
@@ -143,11 +158,47 @@ class BssRewardSystemTest {
         assertEquals(Map.of("ant-pass", 1L), ((DispenserStructure) dispenser).getItems(),
                 "the shipped table is the monolith's dispenser.yml verbatim, restored by Task 53 "
                         + "after Task 37 dropped the key along with its reader");
-        assertEquals(StructureService.Outcome.NO_REWARD, structures.press(player, dispenser),
-                "and it pays nothing, because the rule ran and had nothing it could hand over - a "
-                        + "different statement from RULE_NOT_PORTED, which would mean no rule exists");
-        assertTrue(player.getInventory().getItem("ant-pass").isEmpty(),
-                "nothing was added: the refusal happens before RewardService.reward, not after it");
+        assertEquals(StructureService.Outcome.ACTIVATED, structures.press(player, dispenser),
+                "the rule ran and there was something it could hand over: `ant-pass` is a game object "
+                        + "again, declared by simulator.beeswarm.item.base.other");
+        BssOtherItem pass = player.getInventory().<BssOtherItem>getItem("ant-pass")
+                .orElse(null);
+        assertInstanceOf(BssOtherItem.class, pass,
+                "and the ant pass is IN THE INVENTORY - not logged, not created and dropped, held. "
+                        + "GameObjectRewardHandler does create(name) then playerService.addItem, so "
+                        + "this is the platform's own handler having run for real");
+        assertEquals(1.0, pass.getQuantity().toDouble(),
+                "at the table's own quantity of 1. The rule reads `items: {ant-pass: 1}` into a "
+                        + "GameObjectReward and the handler setQuantity'd it, and both halves are "
+                        + "separate lines - a rule that passed the wrong number would still put an "
+                        + "item here");
+    }
+
+    /**
+     * A table naming an item this build does not have still refuses whole — and {@code stinger} is
+     * the standing example, because it is <b>not</b> the ant pass's family.
+     *
+     * <p>{@code stinger} is a monolith {@code item.craftable.usable.boost} {@code StatBoosterItem}
+     * carrying {@code duration: 30} and a {@code BEE_ATTACK: percentage 0.5} buff, in
+     * {@code beeswarm/item/usable/boostItem.yml} — a different file on a prefix this repository does
+     * not have. It is what three of the five shipped ant-challenge reward bands carry, so one refused
+     * band is worth three unpayable ones; {@code BssShopTest} still lists it {@code NOT_REGISTERED},
+     * and that is now a true statement about production rather than a stale row.
+     */
+    @Test
+    void aTableNamingStingerIsRefusedAndSaysSo() {
+        BeeSwarmPlayer player = player();
+        GameObjectService catalogue = catalogue();
+        StructureService structures = structuresWith(catalogue);
+        structures.register(StructureType.DISPENSER,
+                new DispenserStructureService(rewardService(catalogue), catalogue));
+
+        assertEquals(StructureService.Outcome.NO_REWARD,
+                structures.press(player, dispenser(ordered("stinger", 1L, "royal-jelly", 2L))),
+                "the rule ran and had nothing it could hand over - a different statement from "
+                        + "RULE_NOT_PORTED, which would mean no rule exists");
+        assertTrue(player.getInventory().getItem("stinger").isEmpty(),
+                "and nothing was added: the refusal happens before RewardService.reward, not after it");
     }
 
     /**
@@ -160,12 +211,18 @@ class BssRewardSystemTest {
     @Test
     void oneUnknownNameRefusesTheWholeTableRatherThanPayingTheRest() {
         BeeSwarmPlayer player = player();
-        GameObjectService catalogue = jellyCatalogue();
+        GameObjectService catalogue = catalogue();
         StructureService structures = structuresWith(catalogue);
         structures.register(StructureType.DISPENSER,
                 new DispenserStructureService(rewardService(catalogue), catalogue));
 
-        Structure dispenser = dispenser(ordered("royal-jelly", 2L, "ant-pass", 1L));
+        // royal-jelly and ant-pass BOTH resolve here and stinger does not. Before this slice the
+        // second entry WAS ant-pass-as-unknown, which made the test quietly weaker the moment
+        // ant-pass became buildable: it would have kept passing while no longer proving that the
+        // refusal is about the UNKNOWN name rather than about anything else in the table. Pinning the
+        // resolvable pair and moving the unknown to stinger keeps the claim the test was written for,
+        // and asserts the same three lines it asserted before.
+        Structure dispenser = dispenser(ordered("royal-jelly", 2L, "stinger", 1L));
 
         assertEquals(StructureService.Outcome.NO_REWARD, structures.press(player, dispenser));
         assertTrue(player.getInventory().getItems(BssJelly.class).isEmpty(),
@@ -204,11 +261,16 @@ class BssRewardSystemTest {
     @Test
     void aRefusedPressStillCostsTheCooldown() {
         BeeSwarmPlayer player = player();
-        GameObjectService catalogue = jellyCatalogue();
+        GameObjectService catalogue = catalogue();
         StructureService structures = structuresWith(catalogue);
         structures.register(StructureType.DISPENSER,
                 new DispenserStructureService(rewardService(catalogue), catalogue));
-        Structure dispenser = shippedDispenser();
+        // The shipped STRUCTURE - id, point and the two-hour cooldown - with a table this build
+        // cannot pay. Using the shipped table itself stopped being a refusal when ant-pass became a
+        // game object, and quietly dropping the second assertion would have left the "charged
+        // whatever came back" invariant covered only for NO_FIELD and RULE_NOT_PORTED.
+        Structure dispenser = new DispenserStructure(StructureType.DISPENSER, "ant-pass-dispenser",
+                "ant-pass-disp", 7_200_000L, Map.of("stinger", 1L));
 
         assertEquals(StructureService.Outcome.NO_REWARD, structures.press(player, dispenser));
         assertEquals(7_200_000L, player.getStructureCooldowns().get("ant-pass-dispenser"),
@@ -378,6 +440,22 @@ class BssRewardSystemTest {
         rewardService.registerHandler(
                 new GameObjectRewardHandler(catalogue, new BeeSwarmPlayerService(null, null)));
         return rewardService;
+    }
+
+    /**
+     * Both catalogues the shipped table can name, and their factories — a real
+     * {@link GameObjectService}.
+     *
+     * <p>{@code item.base.other} is here because the shipped dispenser's {@code ant-pass} resolves
+     * through it, and {@code BssShopTest}'s {@code everyNotRegisteredProductReallyIsUnbuildable} would
+     * fail for {@code ant-pass} if the service there did not carry it either. {@code jelly.yml} stays
+     * because {@code royal-jelly} is the resolvable half of the whole-table refusal.
+     */
+    private static GameObjectService catalogue() {
+        GameObjectService catalogue = jellyCatalogue();
+        catalogue.registerConfig(BssTestConfigs.otherItemConfig());
+        catalogue.registerFactory(new BssOtherItemFactory());
+        return catalogue;
     }
 
     /** The shipped {@code jelly.yml} catalogue and its factory — a real {@code GameObjectService}. */

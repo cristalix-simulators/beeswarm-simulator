@@ -68,7 +68,12 @@
 #     monolith's `AMULET` reward with no min/max/probability is one amulet, certain — which is what
 #     `probability: 0` means here, the monolith's `getProbability()` returning 1 for a declared zero;
 #   - `sunflower-seed` and `pineapple` are `BssTreat`s (`configs/treat.yml`) and are real;
-#   - `stinger` is a monolith `item.base.other` inventory entry and is NOT a `GameObject` in this build.
+#   - `stinger` is NOT a `GameObject` in this build, and it is worth being precise about why because
+#     it is the one name this file's own family neighbours: it is NOT `item.base.other`. The monolith
+#     declared it in `beeswarm/item/usable/boostItem.yml` as an `item.craftable.usable.boost`
+#     `StatBoosterItem` carrying `duration: 30` and a `BEE_ATTACK: percentage 0.5` buff plus an
+#     `unusable` list - a different file, a different prefix, a stat in it, and a type that
+#     `simulator.stat` declares `flat`. `simulator.beeswarm.item.base.other` arriving does not reach it.
 #
 # So the `0` and `25` bands pay in full and the `50`, `100` and `150` bands name `stinger` and are refused
 # WHOLE. The refusal is a port decision (`AntChallengeService.pay`), shared with the sprout and dispenser

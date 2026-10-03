@@ -95,20 +95,26 @@ import java.util.function.LongSupplier;
  * inventory: the reward grants items and a teleport does not. It is <b>not</b> a claim about the
  * monolith's order.
  *
- * <h2>{@code startChallenge} has no production caller yet, and this is the whole of why</h2>
+ * <h2>{@code startChallenge} has exactly one production caller, and this is the whole of why</h2>
  *
  * <p>The monolith's only caller was {@code UserPressAntAccessorListener}, the {@code ANT_ACCESSOR}
- * structure's press rule, and it refused a player with no ant-pass before touching anything. On this
- * platform {@code ant-pass} is not a {@link dev.matswuuu.simulator.beeswarm.game.GameObject} at all —
- * it is a monolith {@code item.base.other} inventory entry, and the {@code ant-pass} dispenser's
- * shipped table already refuses for exactly that reason. So {@code StructureService} answers
- * {@code RULE_NOT_PORTED} for {@code ANT_ACCESSOR} and this method is reached by nothing.
+ * structure's press rule, and it refused a player with no ant-pass before touching anything. Both of
+ * that rule's dependencies now exist: {@code ant-pass} is a real
+ * {@link dev.matswuuu.simulator.beeswarm.game.GameObject}
+ * ({@link dev.matswuuu.simulator.beeswarm.item.other.BssOtherItem}, declared by
+ * {@code simulator.beeswarm.item.base.other}), and
+ * {@link dev.matswuuu.simulator.beeswarm.structure.antaccessor.AntAccessorStructureService} is the
+ * registered rule — so this method is reached from an NPC press, exactly as it was there.
  *
- * <p>It is <b>not a service with no reader.</b> {@link AntChallengePollenListener} reads
+ * <p>It was <b>not</b> ever a service with no reader. {@link AntChallengePollenListener} reads
  * {@link #getData(UUID)} on every collection, {@link #tick()} reads the registry once a second, and
- * the reward step reads the round's score. What is missing is the <em>door</em>, and it is one line of
- * wiring once the item exists. {@code BssAntChallengeWiringTest.theOnlyMissingLinkIsTheAntPassItem} is
- * the assertion, because a claim of that shape is exactly what this repository has been bitten by.
+ * the reward step reads the round's score. What was missing was the <em>door</em>, and
+ * {@code BssAntChallengeWiringTest.theStartIsNowReachableAndItIsTheAntAccessorsRule} is the
+ * assertion — because a claim of that shape is exactly what this repository has been bitten by.
+ *
+ * <p><b>What a press still does not buy is a round worth playing.</b> See {@link #startRound}'s
+ * sibling note in the class header: nothing spawns the ants, so a challenge started today scores zero
+ * and takes its lowest band until the ant entity family lands.
  *
  * <h2>The pollen half, and why no cancellation came with it</h2>
  *
@@ -340,9 +346,10 @@ public class AntChallengeService {
      * first pollen fills round one's requirement.
      *
      * <p><b>A second start overwrites the first without ending it</b>, because the monolith's
-     * {@code active.put} did too. Nothing can reach this twice today — its only caller charged an
-     * ant-pass first, and the ant accessor NPC has a one-minute cooldown — but the shape is recorded
-     * rather than papered over with a guard.
+     * {@code active.put} did too. Nothing can reach this twice in a second — its only caller
+     * {@link dev.matswuuu.simulator.beeswarm.structure.antaccessor.AntAccessorStructureService}
+     * charges an ant-pass first, and the ant accessor NPC has a one-minute cooldown — but the shape is
+     * recorded rather than papered over with a guard.
      *
      * @param player the challenge's owner, already resolved
      * @return the record now in the registry, so a caller can read its round without a second lookup
@@ -676,10 +683,14 @@ public class AntChallengeService {
      * {@link GameObjectService#getDefinition} first and one unknown name refuses the lot.
      *
      * <p><b>And it is not hypothetical: three of the five shipped bands name {@code stinger}, which is not
-     * a {@code GameObject} in this build.</b> The two lowest bands pay in full — a bronze, silver, gold or
-     * diamond ant amulet, sunflower seeds and a pineapple, all real — and the three upper ones pay
-     * nothing at all. {@code configs/challenge.yml}'s header says so and
-     * {@code AntChallengeRewardTest.theTwoLowestBandsPayInFullAndTheThreeUpperOnesAreRefused} is the
+     * a {@code GameObject} in this build.</b> It is <b>not</b> the ant pass's family and never was: the
+     * monolith declared it in {@code beeswarm/item/usable/boostItem.yml} as an
+     * {@code item.craftable.usable.boost} {@code StatBoosterItem} carrying {@code duration: 30} and a
+     * {@code BEE_ATTACK: percentage 0.5} buff, so porting it is a different prefix with a stat in it
+     * and a type that {@code simulator.stat} declares {@code flat}. The two lowest bands pay in full —
+     * a bronze, silver, gold or diamond ant amulet, sunflower seeds and a pineapple, all real — and
+     * the three upper ones pay nothing at all. {@code configs/challenge.yml}'s header says so and
+     * {@code AntChallengeConfigTest.theTwoLowestBandsPayInFullAndTheThreeUpperOnesAreRefused} is the
      * assertion, so the count cannot drift silently.
      */
     private void pay(BeeSwarmPlayer player, List<GameObjectReward> rewards) {

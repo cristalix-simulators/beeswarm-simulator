@@ -63,7 +63,14 @@
 #      (yellow/orange-modifier-{common,uncommon,rare,epic,legendary}-lootbox - the platform
 #      has no GameObject for a loot box), gold-egg, star-treat, certain-egg-photon,
 #      certain-egg-flower, certain-egg-vicious, certain-egg-gummy, basic-egg, treat,
-#      royal-jelly, ant-pass, stinger, glitter, hive-slot, ticket.
+#      royal-jelly, stinger, glitter, hive-slot, ticket.
+#      `ant-pass` LEFT THIS LIST in the item-base-other wave, and it is the third name to move for
+#      this reason rather than for luck. `ant-pass-shop` sold it for `itemPrice: {ticket: 10}` with
+#      no honeyPrice at all, so the only reason it was here was rule 1: nothing declared a GameObject
+#      called `ant-pass`. `simulator.beeswarm.item.base.other` now does (configs/otherItem.yml), so
+#      the reason it is still absent is rule 2 - the price is an item map - and `BssShopTest` moved
+#      its fixture row from NOT_REGISTERED to ITEM_PRICE rather than leaving a row that asserts a
+#      falsehood about production.
 #      The five sprinklers LEFT THIS LIST in the sprinkler wave, and it is worth saying why that is
 #      a change of reason and not of luck. `sprinkler-shop` is honey-priced in the monolith - 1111111
 #      up to 35555555555 - so the only reason it was here at all was rule 1: nothing registered a

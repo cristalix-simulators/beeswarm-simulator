@@ -20,7 +20,9 @@ package dev.matswuuu.simulator.beeswarm.structure;
  * subclass with a rule that reads it; the ant accessor, blender, instant converter and sprout
  * summoner are plain instances with a different {@link #getName()}. A <b>rule</b> and
  * <b>state</b> are independent of one another: the sprout summoner is a plain structure whose rule
- * reads no subclass field, and it has a rule.
+ * reads no subclass field, and so is the ant accessor — which is why
+ * {@link dev.matswuuu.simulator.beeswarm.structure.antaccessor.AntAccessorStructureService} has no
+ * guarded cast where {@code BoosterStructureService} and {@code DispenserStructureService} do.
  *
  * <h2>The default cooldowns are the monolith's Java literals, and one is not a literal at all</h2>
  *
@@ -55,23 +57,27 @@ public enum StructureType {
     /**
      * The monolith's {@code AntAccessor}: one minute, {@code beeswarm.structure.answer.start}.
      *
-     * <p><b>Its subsystem is here and its rule is not, and the difference is one item.</b>
+     * <p><b>Its press rule is ported and its item exists; what is still missing is the ants.</b>
      * {@link dev.matswuuu.simulator.beeswarm.challenge.ant.AntChallengeService} runs the challenge —
      * the rounds, the once-a-second sweep, the pollen progress and the reward band — and
      * {@link dev.matswuuu.simulator.beeswarm.challenge.ant.AntChallengePollenListener} is the fourth
      * listener on {@code PollenManager}'s composed consumer. That is what closed Task 37's refusal of
      * this kind, which said {@code challenge/ant/} "does not exist here".
      *
-     * <p>What is still missing is the {@code ant-pass} the rule spent, and the rule with it: an
-     * {@code ant-pass} is a monolith {@code item.base.other} inventory entry rather than a
-     * {@code GameObject} in this build, so the {@code DISPENSER} rule's shipped table already refuses
-     * for the same reason. {@link dev.matswuuu.simulator.beeswarm.structure.StructureService} refuses
-     * this kind by name with that named, rather than pretending.
+     * <p>The second half came with this slice. {@code ant-pass} was a monolith {@code item.base.other}
+     * inventory entry rather than a {@code GameObject}, which is what the dispenser's shipped table
+     * had refused for since Task 53 and what kept {@code BssShopTest}'s fixture row
+     * {@code NOT_REGISTERED}; it is now {@link dev.matswuuu.simulator.beeswarm.item.other.BssOtherItem}
+     * on {@code simulator.beeswarm.item.base.other}, and
+     * {@link dev.matswuuu.simulator.beeswarm.structure.antaccessor.AntAccessorStructureService} is
+     * the registered rule that spends one and starts a challenge.
      *
-     * <p>What a ported rule would <em>not</em> fix is the round itself: a round opens with no ants in
-     * it until the ant entity family lands, so a challenge started today would score zero. Both halves
-     * are stated in {@link #missingRuleNote()} by way of
-     * {@code StructureService.missingRule(ANT_ACCESSOR)}.
+     * <p><b>What a ported rule does <em>not</em> fix is the round itself:</b> a round opens with no ants
+     * in it until the ant entity family lands, so a challenge started today scores zero and takes its
+     * lowest reward band. That half is stated in
+     * {@link dev.matswuuu.simulator.beeswarm.structure.StructureService#missingRule(StructureType)},
+     * which for a ported kind now reads as a <em>wiring bug</em> — the string is only ever consulted
+     * when no rule was found at all.
      */
     ANT_ACCESSOR("ant-accessor", 60L),
 
@@ -92,16 +98,18 @@ public enum StructureType {
     /**
      * The monolith's {@code Dispenser}: its cooldown came from config, so there is no default.
      *
-     * <p><b>Its press rule is ported</b>, and the reward system it was refused for exists: it is the
-     * platform's {@code dev.matswuuu.simulator.reward.RewardService}, built by
-     * {@code SimulatorModule.preInit()} and already holding the platform's
-     * {@code GameObjectRewardHandler}. See
+     * <p><b>Its press rule is ported and its shipped table pays.</b> Task 37 refused it by name with the
+     * words *"the reward system … {@code dev.matswuuu.beeswarm.reward.RewardService} does not exist
+     * here"*, which was wrong: the reward system is the platform's
+     * {@link dev.matswuuu.simulator.reward.RewardService}, built by {@code SimulatorModule.preInit()}
+     * with its own {@code GameObjectRewardHandler}. See
      * {@link dev.matswuuu.simulator.beeswarm.structure.dispenser.DispenserStructureService}.
      *
-     * <p>What the rule cannot do is pay the shipped table: it names {@code ant-pass}, a monolith
-     * {@code item.base.other} inventory entry, and this build has no such {@code GameObject}. A press
-     * is therefore {@code Outcome.NO_REWARD} — the rule ran, and there was nothing to give it — which
-     * is a different statement from the {@code RULE_NOT_PORTED} this kind used to answer.
+     * <p>The second half of that refusal — the shipped table's {@code ant-pass} being no
+     * {@code GameObject} — closed with {@code simulator.beeswarm.item.base.other}, so a press of the
+     * shipped {@code ant-pass-dispenser} hands out a pass and answers
+     * {@link dev.matswuuu.simulator.beeswarm.structure.StructureService.Outcome#ACTIVATED}. A table
+     * naming anything else still answers {@code NO_REWARD}; see {@code NO_REWARD}'s own javadoc.
      */
     DISPENSER("dispenser", Long.MIN_VALUE),
 

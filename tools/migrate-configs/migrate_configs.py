@@ -1346,6 +1346,40 @@ RULES: tuple[Rule, ...] = (
     # gifted roll (twice per use, in the monolith), `JellyUsageSettings.requireGifted`,
     # `getDiscoveredBees`/`addDiscoveredBee`, both quest calls, and the two i18n messages.
     # `JellyUsageSettings.requiredRarity` IS ported, as a method argument, because it is decidable.
+    # Task 57, the `item.base.other` family. `deferred | later` -> `partial | 57`, and PARTIAL is the
+    # point: the monolith's file declares FOUR entries and exactly one of them is carried.
+    #
+    # `inventory.yml` is the file the tool's own `document_keys` docstring quotes as its example of a
+    # key path that is NOT the directory - `item` -> `base` -> `other`, so the target is
+    # `simulator.beeswarm.item.base.other` and not `...item.inventory`. `BssOtherItemConfig` binds
+    # there and `configs/otherItem.yml` ships `ant-pass` alone.
+    #
+    # Why ONE and not four, which is a decision and not a shortcut: the composition root's rule is
+    # that a service with no reader is a lie, and the same is true of a config row. `ant-pass` is the
+    # only one of the four with a reader in this tree - `configs/structure.yml`'s `items: {ant-pass: 1}`
+    # on the ant-pass dispenser, and the ANT_ACCESSOR press rule that spends it, both of which were
+    # refusals until Task 57. `ticket` is the vending machines' currency and `ShopProductDefinition
+    # .price` is a map of RESOURCE names, so there is nothing to price it with; `slime` is
+    # amulet-upgrade material and nothing here reads an item name for a cost; `star-essence` has no
+    # reader AND was not an `ItemName` constant in the monolith, so it was already dead upstream.
+    #
+    # `type: inventory` per entry -> dropped, exactly as the egg and treat rules drop theirs. The
+    # monolith's TYPE_MAP key for this class was `inventory` and it is `BssOtherItem.TYPE` verbatim -
+    # which is NOT this prefix's `other` tail, and the distinction is load-bearing in three places
+    # (both registries, and the NamedType the plugin registers for the READ direction).
+    Rule("other-item", _path_is("beeswarm/item/inventory.yml"),
+         "simulator.beeswarm.item.base.other", "partial", "57",
+         "1 of the monolith's 4 entries: `ant-pass`, verbatim. `item.base.other.list` -> "
+         "...other.items because the monolith's ItemConfiguration walked to the first `list` array, so "
+         "`list` was a structural key rather than a name; `type: inventory` is dropped and "
+         "`BssOtherItem.TYPE` carries the monolith's TYPE_MAP key instead. NOT migrated because the "
+         "other three (`ticket`, `slime`, `star-essence`) have no reader here - the first is priced "
+         "in items and ShopProductDefinition.price is a resource map, the second is amulet-upgrade "
+         "material with no consumer, and the third was not even an ItemName constant in the monolith. "
+         "No display name, no description and no texture, because the monolith's inventory.yml declared "
+         "none: its ItemConfiguration set `type` and `name` and drew the picture from the item-name "
+         "convention and the display name through I18NPattern. Grants NO stat - InventoryItem declared "
+         "no `buffs` - so the prefix stays out of ConfigResourcesTest.STAT_REFERENCING_PREFIXES"),
     Rule("jelly", _path_is("beeswarm/item/jelly.yml"),
          "simulator.beeswarm.item.base.jelly", "migrated", "2",
          "both jellies, verbatim in name, giftedChance and every chance; `type: jelly` is dropped "

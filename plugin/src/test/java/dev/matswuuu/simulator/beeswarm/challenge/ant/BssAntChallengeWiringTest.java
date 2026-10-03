@@ -87,6 +87,32 @@ class BssAntChallengeWiringTest {
         return out.toString();
     }
 
+    /**
+     * The rule class's source, and why this assertion reads it rather than the composition root's.
+     *
+     * <p>{@code startChallenge} is called by {@code AntAccessorStructureService}, not by
+     * {@code BeeSwarmSimulatorModule}: the module registers the rule and the rule calls the challenge.
+     * Counting the call in the module would therefore be zero both before this slice and after it, and
+     * an assertion on it can only ever be a tautology or a lie. The claim this class has to make is
+     * "the challenge has exactly one production caller and it is the ant accessor's rule", and that is
+     * two counts over two files rather than one over the wrong one.
+     *
+     * <p>It is stripped by this class's {@link #stripComments(String)} before the count, because the
+     * rule's class javadoc quotes the monolith's own {@code antChallengeService.startChallenge(user)}
+     * inside a {@code <pre>{@code ... }}</pre> block — so a count over the raw file is two and
+     * asserts nothing at all. Every other count in this class reads stripped source for the same
+     * reason, and this one would otherwise be the only that did not.
+     */
+    private static String ruleSource() {
+        Path path = Path.of("src/main/java/dev/matswuuu/simulator/beeswarm/structure/antaccessor/"
+                + "AntAccessorStructureService.java");
+        try {
+            return Files.readString(path, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new IllegalStateException("cannot read " + path.toAbsolutePath(), e);
+        }
+    }
+
     private static int count(String haystack, String needle) {
         int n = 0;
         int at = haystack.indexOf(needle);
@@ -259,44 +285,64 @@ class BssAntChallengeWiringTest {
     // ------------------------------------------------------------------ what is NOT wired
 
     /**
-     * THE claim this slice exists to make honest: the ant accessor's press rule is still refused, and
-     * the reason has two named parts.
+     * THE claim this slice exists to make honest, now asserted in the <em>positive</em> direction:
+     * {@code startChallenge} has a production caller and it is the ant accessor's press rule.
      *
-     * <p>{@code AntChallengeService.startChallenge} has no production caller. That is a fact about the
-     * wiring, not about the class — {@link AntChallengeServiceTest} drives a whole challenge through it —
-     * and it is asserted here so a later slice that ports the item sees exactly what to wire.
+     * <p>This test was {@code theOnlyMissingLinkIsTheAntPassItemAndItNamesBothCauses} and every one of
+     * its assertions was a claim that something was MISSING — no rule registered, no caller, the item
+     * not a {@code GameObject}. All three became false with the ant-pass item and the rule, and a
+     * negative claim cannot be inverted by deletion: keeping the old name and the old assertions would
+     * mean either a permanently-failing test or a row quietly deleted. So it is replaced, and it is
+     * <b>stronger</b> than what it replaces — it now says the caller exists, that it is the rule and
+     * not a listener, that it is built over the service FIELD, and that the refusal string no longer
+     * claims the item is absent.
      *
-     * <p>The two parts: the {@code ant-pass} item is not a {@code GameObject} in this build (the
-     * dispenser's shipped table already refuses for that reason, and {@code BssShopTest} lists it
-     * {@code NOT_REGISTERED}), and no rule is registered for {@code ANT_ACCESSOR}, so
-     * {@code StructureService} answers {@code RULE_NOT_PORTED}.
+     * <p>The one thing it deliberately does <b>not</b> claim is that a challenge is worth playing. The
+     * ant entity family still does not exist, so a round opens with no ants in it; that is a different
+     * slice's gate and {@link #theMobHalfIsAbsentAndThisRepositoryShipsNoneOfIt()} is the assertion for
+     * it. A start test that passed would be proving the door opens, not that the room is furnished.
      */
     @Test
-    void theOnlyMissingLinkIsTheAntPassItemAndItNamesBothCauses() {
+    void theStartIsNowReachableAndItIsTheAntAccessorsRule() {
         String module = moduleCode();
         String refusal = dev.matswuuu.simulator.beeswarm.structure.StructureService
                 .missingRule(dev.matswuuu.simulator.beeswarm.structure.StructureType.ANT_ACCESSOR);
 
         assertAll(
-                () -> assertFalse(module.contains("StructureType.ANT_ACCESSOR,"),
-                        "no rule is registered for the ant accessor, so a press is RULE_NOT_PORTED\n"
-                                + module),
+                () -> assertTrue(module.contains("this.structureService.register(StructureType"
+                        + ".ANT_ACCESSOR,"),
+                        "the ant accessor's press rule is registered, so a press no longer answers "
+                                + "RULE_NOT_PORTED\n" + module),
+                () -> assertEquals(1, count(stripComments(ruleSource()), "startChallenge("),
+                        "and the RULE is what calls it, exactly once. Zero would mean the challenge "
+                                + "is a service with no reader again; two would start and overwrite a "
+                                + "challenge for a single press\n" + ruleSource()),
                 () -> assertEquals(0, count(module, "startChallenge("),
-                        "and nothing in the composition root starts a challenge. The method is public "
-                                + "and tested; it simply has no caller, which is what one line of "
-                                + "wiring fixes once the item exists\n" + module),
-                () -> assertTrue(refusal.contains("ANT_PASS") || refusal.contains("ant-pass"),
-                        "the refusal names the item\n" + refusal),
-                () -> assertTrue(refusal.contains("challenge"),
-                        "and the subsystem\n" + refusal),
-                () -> assertFalse(refusal.contains("none of it is on this platform"),
-                        "and it must no longer claim the subsystem is absent, which is what it used to "
-                                + "say and what this slice made false: the rounds, the sweep, the pollen "
-                                + "half and the reward band all exist now\n" + refusal),
-                () -> assertTrue(refusal.contains("IS on this platform"),
-                        "and it says the opposite instead\n" + refusal),
-                () -> assertFalse(refusal.contains("ANT_ACCESSOR, new "),
-                        "and nothing registers a rule for the kind\n" + module));
+                        "and the composition root calls it ZERO times directly. That is the same "
+                                + "position the challenge was in two slices ago and it is now "
+                                + "correct rather than a refusal: the door is the rule, and a second "
+                                + "direct caller would be a second place a challenge could start\n"
+                                + module),
+                () -> assertTrue(module.contains("new AntAccessorStructureService("),
+                        "through the rule class, which is the monolith's "
+                                + "UserPressAntAccessorListener\n" + module),
+                () -> assertTrue(module.contains("this.antChallengeService"),
+                        "built over the FIELD rather than a lambda, so the thing postInit() schedules "
+                                + "the sweep from is the thing the rule starts challenges on\n"
+                                + module),
+                () -> assertFalse(refusal.contains("the ANT_PASS the rule spent"),
+                        "and the refusal no longer names the item as missing. It is a real GameObject "
+                                + "on simulator.beeswarm.item.base.other now, and a string that still "
+                                + "says otherwise is the same stale-comment defect Task 53 fixed on "
+                                + "the dispenser\n" + refusal),
+                () -> assertFalse(refusal.contains("One line of wiring starts a challenge"),
+                        "nor does it promise a wiring line that now exists\n" + refusal),
+                () -> assertTrue(refusal.contains("ant entity family"),
+                        "it names the one thing still missing, which is the ants rather than anything "
+                                + "about the item or the rule\n" + refusal),
+                () -> assertTrue(refusal.contains("wiring bug"),
+                        "and it reads as a wiring bug for a ported kind, like every other registered "
+                                + "rule\n" + refusal));
     }
 
     /**

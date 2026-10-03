@@ -13,6 +13,7 @@ import dev.matswuuu.simulator.beeswarm.structure.StructureType;
 import dev.matswuuu.simulator.beeswarm.structure.StructurePlacements;
 import dev.matswuuu.simulator.beeswarm.structure.StructureService;
 import dev.matswuuu.simulator.beeswarm.structure.sproutsummoner.SproutSummonerStructureService;
+import dev.matswuuu.simulator.beeswarm.structure.antaccessor.AntAccessorStructureService;
 import dev.matswuuu.simulator.beeswarm.structure.booster.BoosterStructureService;
 import dev.matswuuu.simulator.beeswarm.structure.dispenser.DispenserStructureService;
 import dev.matswuuu.simulator.beeswarm.bee.BeeTypeAmounts;
@@ -58,6 +59,9 @@ import dev.matswuuu.simulator.beeswarm.item.jelly.BssJelly;
 import dev.matswuuu.simulator.beeswarm.item.jelly.BssJellyTransformService;
 import dev.matswuuu.simulator.beeswarm.item.jelly.JellyItemFactory;
 import dev.matswuuu.simulator.beeswarm.item.jelly.persistent.BssJellyDocument;
+import dev.matswuuu.simulator.beeswarm.item.other.BssOtherItem;
+import dev.matswuuu.simulator.beeswarm.item.other.BssOtherItemFactory;
+import dev.matswuuu.simulator.beeswarm.item.other.persistent.BssOtherItemDocument;
 import dev.matswuuu.simulator.beeswarm.item.lootbox.BssModifierLootbox;
 import dev.matswuuu.simulator.beeswarm.item.lootbox.ModifierLootboxFactory;
 import dev.matswuuu.simulator.beeswarm.item.lootbox.ModifierLootboxHandler;
@@ -873,7 +877,9 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // it (`new RewardService()`) and hands it its own StatRewardHandler and
         // GameObjectRewardHandler(gameObjectService, playerService). Task 37's refusal said that
         // service "does not exist here"; it existed under another name in another package, and this
-        // line is what that refusal cost - five slices of "we cannot hand out ant-pass: 1".
+        // line is what that refusal cost. It was FIVE slices of "we cannot hand out ant-pass: 1"
+        // even after this line landed, because the shipped table names an item nothing declared -
+        // `simulator.beeswarm.item.base.other` closes that half too, so the shipped press pays.
         //
         // gameObjectService is the second argument for ONE reason and not for the payout: the rule
         // validates every `items:` name through getDefinition before handing the row over, because
@@ -1143,6 +1149,29 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         GameObjectDocument.REGISTRY.registerSubtype(BssJelly.TYPE, BssJellyDocument.class);
         gameObjectService.registerConfig(configModule.getJellyConfig());
         gameObjectService.registerFactory(new JellyItemFactory());
+
+        // The `item.base.other` family, and the SIXTH item family registered with the same four steps
+        // in the same order as the five above. It exists for ONE name, `ant-pass`, and that name is
+        // the last door on the ant challenge: Task 53 could not make the dispenser's shipped table pay
+        // because it named `ant-pass`, Task 56 could not register the ANT_ACCESSOR rule because the
+        // rule spends `ant-pass`, and BssShopTest listed `ant-pass` NOT_REGISTERED for the same reason.
+        // Three refusals, one missing item, and this is the item.
+        //
+        // `BssOtherItem` is a CountableItem for the same structural reason BssTreat and BssJelly are:
+        // the monolith's `AbstractItem.amount` was a long and the ant accessor spent one with
+        // `addItem(user, ANT_PASS, -1)`, so a pass is a pile. See BssOtherItem and
+        // AntAccessorStructureService for the stack arithmetic, which is the part that cannot be
+        // delegated to the platform.
+        //
+        // Unlike the tool, the armour, the amulet and the sprinkler, NOTHING here takes a
+        // StatService: the monolith's `InventoryItem` declared no `buffs` at all, so there is no stat
+        // in this family to enrich. And the prefix must stay OUT of
+        // ConfigResourcesTest.STAT_REFERENCING_PREFIXES, which fails a listed prefix that yields zero
+        // references.
+        GameObject.REGISTRY.registerSubtype(BssOtherItem.TYPE, BssOtherItem.class);
+        GameObjectDocument.REGISTRY.registerSubtype(BssOtherItem.TYPE, BssOtherItemDocument.class);
+        gameObjectService.registerConfig(configModule.getOtherItemConfig());
+        gameObjectService.registerFactory(new BssOtherItemFactory());
 
         // The treat feeder, and the functional point of this slice: `BeeEntry.bond` has been READ and
         // never WRITTEN since Task 8, so every bee on this platform has been level 1 - and level is
@@ -1613,6 +1642,43 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                     worldService.getWorld(arenaField.getArea().world())
                             .ifPresent(arenaWorld -> worldService.teleport(player, arenaWorld));
                 });
+
+        // The ant accessor rule, and the FOURTH registered structure kind. It is the monolith's
+        // `UserPressAntAccessorListener` whole - four statements - and it is the one production caller
+        // `AntChallengeService.startChallenge` has ever had. Slice 56 named two causes for its having
+        // none: the item it spends, and this rule. The item is the family registered twenty statements
+        // above; the rule is this one.
+        //
+        // ORDER IS LOAD-BEARING and it is why this registration sits HERE rather than beside the other
+        // three: `antChallengeService` is a FIELD assigned by the statement above, and a rule built
+        // over a field that has not been assigned yet would start challenges against null.
+        //
+        // `this.antChallengeService` and not a lambda, for SproutSummonerStructureService's reason: the
+        // wiring test asserts the rule holds the SERVICE, and a lambda would satisfy every other
+        // assertion while hiding that.
+        //
+        // `playerService` is the platform's own, and the rule needs it for exactly one thing - removing
+        // a whole entry when the player was down to their last pass. `takeItem` takes no quantity, and
+        // its entire body is `getInventory().removeItem(item)` (javap on the resolved jar), so a
+        // partial spend is arithmetic on the object itself.
+        //
+        // `this::notifySproutPlayer` is the chat-line seam, reused rather than a tenth copy of it: it is
+        // already `Player#sendMessage(String)` with the logged-out race handled, and it is what makes
+        // the monolith's "no pass" refusal visible to the player at all. The string is a hardcoded
+        // English literal because AGENTS.md says user-facing strings are literals and this project has
+        // no i18n layer - the same decision announceSprout and PhenomenonService made.
+        //
+        // `beeswarmPlayerService` rather than the base class's wildcard `playerService`, for
+        // BssShopHandler's reason: `takeItem`'s parameter is the service's own type parameter, so a
+        // `SimulatorPlayerService<?>` would not compile at the call site. The narrowing happens once,
+        // in `getPlayerService()`, which runs inside preInit() and so assigns it before this.
+        //
+        // NOT one of this class's handed-out services: StructureService holds the rule in its own map.
+        this.structureService.register(StructureType.ANT_ACCESSOR,
+                new AntAccessorStructureService(this.antChallengeService,
+                        Objects.requireNonNull(beeswarmPlayerService,
+                                "getPlayerService() runs inside preInit(), before registerBeans()"),
+                        this::notifySproutPlayer));
 
         FlameCollectPollenListener flameOnCollect =
                 new FlameCollectPollenListener(this.flameService, new Random());

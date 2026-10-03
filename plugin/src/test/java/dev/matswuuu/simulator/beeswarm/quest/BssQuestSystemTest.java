@@ -231,7 +231,16 @@ class BssQuestSystemTest {
         // no unit test performs it: the listener carries the quest's progress writer and the handler
         // carries the quest's reader. See aProgressIncrementedRequirementNowMovesAQuest for what it
         // is worth, and the class comment for why it is worth it only as of this session's build.
-        OpenLootBoxRequirementListener listener = new OpenLootBoxRequirementListener();
+        // `this.requirements` is passed rather than nothing because the platform's
+        // `OpenLootBoxRequirementListener` gained a `RequirementService` constructor parameter in
+        // `dev.matswuuu.simulator:plugin:1.0.0-SNAPSHOT` build 1028 (verified with `javap` against
+        // three cached jars of it: 3483859a and two later ones declare a no-arg constructor and the
+        // newest declares `OpenLootBoxRequirementListener(RequirementService)`). Nothing else in this
+        // repository names the class, so this line is the whole of the adaptation — and it is the
+        // adaptation the platform's own wiring would make, since the listener has to be registered on
+        // the very service it is being given.
+        OpenLootBoxRequirementListener listener =
+                new OpenLootBoxRequirementListener(this.requirements);
         listener.addDelegate(new QuestRequirementDelegateListener());
         this.requirements.registerListener(listener);
         OpenLootBoxRequirementHandler lootBox = new OpenLootBoxRequirementHandler(null);
@@ -461,9 +470,17 @@ class BssQuestSystemTest {
                 .sorted()
                 .toList();
 
-        assertEquals(List.of("claim", "getMenuSettings", "getQuestBranchDefinition",
-                        "getQuestBranches", "getQuestDefinition", "isBranchAvailable", "isCompleted",
-                        "normalizeQuests", "requireQuestBranchDefinition", "requireQuestDefinition"),
+        // `getQuestBranchByQuestId` joined this list in platform build 1028, alongside the
+        // OpenLootBoxRequirementListener constructor change above - verified by javap against the
+        // resolved jar, and the two are the same supersede. It is a READER (a branch lookup by id) and
+        // not a completion entry point, so the claim this test exists for is unchanged: nothing here
+        // finishes a quest, hands out its reward, or writes its progress. Adding the name is a
+        // supersede accommodation, not a relaxation - remove it and this fails again the next time the
+        // platform grows a method, which is the arrangement the test was written for.
+        assertEquals(List.of("claim", "getMenuSettings", "getQuestBranchByQuestId",
+                        "getQuestBranchDefinition", "getQuestBranches", "getQuestDefinition",
+                        "isBranchAvailable", "isCompleted", "normalizeQuests",
+                        "requireQuestBranchDefinition", "requireQuestDefinition"),
                 methods,
                 "QuestService's public surface changed. If a completion entry point appeared, the "
                         + "turn-in this slice reported as missing is no longer missing, and writing "

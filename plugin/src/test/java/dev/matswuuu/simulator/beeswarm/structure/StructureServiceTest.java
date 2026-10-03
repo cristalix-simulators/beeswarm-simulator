@@ -146,7 +146,10 @@ class StructureServiceTest {
 
     @Test
     void theCooldownIsChargedEvenWhenThereIsNoRuleAtAll() {
-        // No rule registered for ANT_ACCESSOR, which is the state five of six kinds ship in.
+        // No rule registered for ANT_ACCESSOR. It was the kind this test used because three of the
+        // six had none; this fixture registers only the booster, so it is STILL unregistered here —
+        // the test drives StructureService directly rather than the composition root, which is what
+        // lets it reach a state production does not have.
         assertEquals(StructureService.Outcome.RULE_NOT_PORTED, service.press(player, antAccessor));
         assertEquals(T0 + 60_000L, player.getStructureCooldowns().get("ant-accessor"),
                 "a kind whose rule is not ported still spends its cooldown, exactly as the "
@@ -155,7 +158,7 @@ class StructureServiceTest {
     }
 
     @Test
-    void fiveOfTheSixKindsHaveNoRuleAndSaySoRatherThanSucceedingQuietly() {
+    void everyKindButTheBoosterHasNoRuleInThisFixtureAndSaysSoRatherThanSucceedingQuietly() {
         Map<String, Structure> all = new LinkedHashMap<>();
         for (StructureType type : StructureType.values()) {
             if (type == StructureType.BOOSTER) {
@@ -183,35 +186,44 @@ class StructureServiceTest {
     void missingRuleNamesTheMonolithSubsystemForEveryKindThatHasNotShipped() {
         // Not a tautology: the strings are the report's content, and a slice that quietly removed
         // one of these links would otherwise leave a refusal with no stated cause.
-        assertTrue(StructureService.missingRule(StructureType.ANT_ACCESSOR).contains("challenge/ant/"),
-                "the ant accessor waits on the ant challenge subsystem");
+        //
+        // The ant accessor and the sprout summoner LEFT this list when their rules landed, and the
+        // two lines that replaced them are the claims that are now load-bearing: a ported kind reads
+        // as a wiring bug. Five kinds ship without a rule; two of them are asserted below by what they
+        // say rather than by what they wait for.
         assertTrue(StructureService.missingRule(StructureType.INSTANT_CONVERTER)
                 .contains("instantConvert"), "the converter waits on a shared instant conversion");
         assertTrue(StructureService.missingRule(StructureType.BLENDER).contains("payload"),
                 "the blender has no server-side rule; its whole path was client payloads");
-        assertTrue(StructureService.missingRule(StructureType.SPROUT_SUMMONER).contains("SproutService"),
-                "the sprout summoner waits on a sprout service that does not exist here");
         assertTrue(StructureService.missingRule(StructureType.BOOSTER).contains("wiring bug"),
                 "the booster is ported, so its absence is a bug and not a missing subsystem");
+        assertTrue(StructureService.missingRule(StructureType.ANT_ACCESSOR).contains("wiring bug"),
+                "and so is the ant accessor, whose challenge subsystem and whose rule both landed");
+        assertTrue(StructureService.missingRule(StructureType.SPROUT_SUMMONER).contains("wiring bug"),
+                "and so is the sprout summoner");
     }
 
     /**
-     * The dispenser's refusal was rewritten by Task 53, and this is what pins the rewrite.
+     * The dispenser's refusal has been rewritten TWICE and this is what pins the second rewrite.
      *
-     * <p>Before it, {@code missingRule(DISPENSER)} said the reward service "does not exist here".
-     * That was a false statement about the platform — {@code SimulatorModule.preInit()} builds
+     * <p>Task 53 rewrote it once: the string had claimed the reward service "does not exist here",
+     * which was false — {@code SimulatorModule.preInit()} builds
      * {@code dev.matswuuu.simulator.reward.RewardService} and registers its own
-     * {@code GameObjectRewardHandler} — and a stale comment claiming a service is absent when it is
-     * not is exactly the failure this project keeps paying for. So the string is asserted on both
-     * sides: it must <em>not</em> claim the service is missing, and it must name the thing that
-     * actually is missing.
+     * {@code GameObjectRewardHandler} — and it replaced that with "what IS missing is the item, and a
+     * press is {@code Outcome.NO_REWARD}".
      *
-     * <p>It is also the one kind whose rule is registered <em>and</em> whose press still pays
-     * nothing, so the two must be stated differently from a rule that was never written: this one
-     * reads as a wiring bug, and the runtime refusal is {@code Outcome.NO_REWARD}.
+     * <p><b>Both of those statements became false with the ant-pass item, and this is the assertion
+     * that says so.</b> A comment outliving its code is this project's most reliable defect class and
+     * this string has now been a live example twice: the first time it asserted a platform service was
+     * absent, and the second time it asserted that an item was absent. So both halves are now pinned
+     * in the direction that fails if either comes back — it must not claim the shipped table is
+     * unpayable, and it must not name {@code NO_REWARD} as the shipped press's outcome.
+     *
+     * <p>What it says <em>instead</em> is the one true thing about a ported kind: seeing this string at
+     * all means the composition root stopped registering the rule.
      */
     @Test
-    void theDispensersRefusalNamesTheMissingItemAndNoLongerClaimsTheRewardServiceIsAbsent() {
+    void theDispensersRefusalIsNowPurelyAWiringBugAndNamesNoMissingItem() {
         String dispenser = StructureService.missingRule(StructureType.DISPENSER);
 
         assertFalse(dispenser.contains("does not exist here"),
@@ -222,14 +234,59 @@ class StructureServiceTest {
         assertFalse(dispenser.contains("blocked on RewardService"),
                 "and it must not name the reward system as the missing link either: "
                         + dispenser);
+        assertFalse(dispenser.contains("Outcome.NO_REWARD"),
+                "the shipped table pays. `ant-pass` is declared by "
+                        + "simulator.beeswarm.item.base.other, so a press of the shipped "
+                        + "ant-pass-dispenser is ACTIVATED - a refusal string that still says the "
+                        + "shipped press gives nothing is exactly the stale comment this repository "
+                        + "keeps paying for: " + dispenser);
+        assertFalse(dispenser.contains("there is no such GameObject in this build"),
+                "and it must not claim the item is missing. It named one on Task 53 and that was true "
+                        + "then; it is false now, and a reader who believed it would go looking for a "
+                        + "family that is already registered four prefixes above: " + dispenser);
         assertTrue(dispenser.contains("ant-pass"),
-                "what IS missing is the item the shipped table names: " + dispenser);
-        assertTrue(dispenser.contains("Outcome.NO_REWARD"),
-                "and the runtime refusal is NO_REWARD, not RULE_NOT_PORTED - the rule ran: "
-                        + dispenser);
+                "it still NAMES the item - because the shipped table's content is what makes this "
+                        + "method worth reading at all, and the claim that it pays is a claim about "
+                        + "that name: " + dispenser);
         assertTrue(dispenser.contains("wiring bug"),
                 "seeing this string at all means the composition root stopped registering the rule, "
                         + "which is a bug and not a missing subsystem: " + dispenser);
+    }
+
+    /**
+     * The ant accessor's refusal, rewritten a second time, and the strongest form of the assertion.
+     *
+     * <p>Task 56 rewrote it once — from "none of it is on this platform" (false: the challenge
+     * existed) to "the ITEM, and only the item … what is ALSO missing is this rule itself". This
+     * slice closed both of those causes, so the string must now say the same thing every other ported
+     * kind says: a wiring bug, plus the one thing genuinely still missing, which is the ant entity
+     * family rather than anything about the item or the rule.
+     *
+     * <p>Three ways it can go stale are pinned separately, because each has happened to one of its
+     * predecessors in this repository.
+     */
+    @Test
+    void theAntAccessorsRefusalIsNowAWiringBugAndNamesTheAntsRatherThanTheItem() {
+        String ant = StructureService.missingRule(StructureType.ANT_ACCESSOR);
+
+        assertFalse(ant.contains("none of it is on this platform"),
+                "the subsystem has been here since the ant-challenge slice and the rule has been here "
+                        + "since this one. A refusal that says otherwise is stale: " + ant);
+        assertFalse(ant.contains("the ANT_PASS the rule spent"),
+                "and it must not name the item as missing either - it is a real GameObject on "
+                        + "simulator.beeswarm.item.base.other, and a refusal that still says "
+                        + "otherwise is the SAME stale-comment defect Task 53 fixed on the dispenser: "
+                        + ant);
+        assertFalse(ant.contains("One line of wiring starts a challenge once the item lands"),
+                "and it must not promise a wiring line that now exists: " + ant);
+        assertTrue(ant.contains("IS on this platform"),
+                "it says the opposite instead, which is what the ant-challenge slice made true: " + ant);
+        assertTrue(ant.contains("ant entity family"),
+                "what is genuinely missing is the ants, and the string names them - the one claim in "
+                        + "it a reader can act on: " + ant);
+        assertTrue(ant.contains("wiring bug"),
+                "and seeing the string at all means the composition root stopped registering the "
+                        + "rule: " + ant);
     }
 
     @Test

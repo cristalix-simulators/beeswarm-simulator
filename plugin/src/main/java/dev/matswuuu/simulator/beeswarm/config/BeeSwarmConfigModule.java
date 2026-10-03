@@ -47,6 +47,7 @@ import dev.matswuuu.simulator.beeswarm.item.egg.config.BssEggConfig;
 import dev.matswuuu.simulator.beeswarm.item.jelly.config.BssJellyConfig;
 import dev.matswuuu.simulator.beeswarm.item.lootbox.config.BssModifierLootboxConfig;
 import dev.matswuuu.simulator.beeswarm.item.modifier.config.BssModifierConfig;
+import dev.matswuuu.simulator.beeswarm.item.other.config.BssOtherItemConfig;
 import dev.matswuuu.simulator.beeswarm.item.treat.config.BssTreatConfig;
 import dev.matswuuu.simulator.beeswarm.item.special.config.BssSpecialItemConfig;
 import dev.matswuuu.simulator.config.ConfigModule;
@@ -272,6 +273,25 @@ public class BeeSwarmConfigModule extends ConfigModule {
      * and its exclusions are named in that class's javadoc.
      */
     private ConfigSupplier<BssJellyConfig> jellyConfig;
+
+    /**
+     * The {@code item.base.other} catalogue, on {@code simulator.beeswarm.item.base.other} — the
+     * fourth {@code item.base.} prefix and the sibling of {@link #jellyConfig}.
+     *
+     * <p>Derived from the monolith's key path rather than from the file's name or folder, and this is
+     * the file {@code tools/migrate-configs}' own {@code document_keys} docstring quotes as its
+     * example: {@code beeswarm/item/inventory.yml} sits at {@code item.base.other}, because
+     * {@code item → base → other} is the deepest single-child chain in it. So the prefix is
+     * {@code ...item.base.other} and <b>not</b> {@code ...item.inventory}.
+     *
+     * <p>It was {@code deferred | later} until this slice, and its one entry is {@code ant-pass} — the
+     * item the ant accessor's rule spends and the one {@code configs/structure.yml}'s
+     * {@code items: {ant-pass: 1}} hands out. Both of those refusals are closed by it. The other three
+     * of the monolith's four entries ({@code ticket}, {@code slime}, {@code star-essence}) are
+     * <b>not</b> here and {@code configs/otherItem.yml}'s header names each with its reason; the tool's
+     * own table records the file as {@code partial} rather than {@code migrated} for that reason.
+     */
+    private ConfigSupplier<BssOtherItemConfig> otherItemConfig;
 
     /**
      * The bee-feeding numbers, on {@code simulator.beeswarm.bee.feed} — the one game prefix that is a
@@ -572,6 +592,10 @@ public class BeeSwarmConfigModule extends ConfigModule {
         this.eggConfig = service.registerConfig(BssEggConfig.class, "simulator.beeswarm.item.base.egg");
         this.treatConfig = service.registerConfig(BssTreatConfig.class, "simulator.beeswarm.item.base.treat");
         this.jellyConfig = service.registerConfig(BssJellyConfig.class, "simulator.beeswarm.item.base.jelly");
+        // The fourth item.base. prefix, on the key path the migration tool derives rather than the
+        // file's name: beeswarm/item/inventory.yml is at item.base.other. See the field's javadoc.
+        this.otherItemConfig = service.registerConfig(BssOtherItemConfig.class,
+                "simulator.beeswarm.item.base.other");
         this.modifierConfig = service.registerConfig(BssModifierConfig.class, "simulator.beeswarm.item.modifier");
         this.modifierLootboxConfig = service.registerConfig(BssModifierLootboxConfig.class, "simulator.beeswarm.item.lootbox");
         // The child prefix of simulator.beeswarm.bee, and the only one this module has. Safe in both

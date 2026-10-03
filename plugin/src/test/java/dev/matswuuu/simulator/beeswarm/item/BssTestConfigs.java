@@ -22,6 +22,7 @@ import dev.matswuuu.simulator.beeswarm.item.egg.config.BssEggConfig;
 import dev.matswuuu.simulator.beeswarm.item.jelly.config.BssJellyConfig;
 import dev.matswuuu.simulator.beeswarm.item.lootbox.config.BssModifierLootboxConfig;
 import dev.matswuuu.simulator.beeswarm.item.modifier.config.BssModifierConfig;
+import dev.matswuuu.simulator.beeswarm.item.other.config.BssOtherItemConfig;
 import dev.matswuuu.simulator.beeswarm.item.special.config.BssSpecialItemConfig;
 import dev.matswuuu.simulator.beeswarm.item.sprinkler.config.BssSprinklerConfig;
 import dev.matswuuu.simulator.beeswarm.item.treat.config.BssTreatConfig;
@@ -473,6 +474,28 @@ public final class BssTestConfigs {
      */
     public static ConfigSupplier<BssModifierLootboxConfig> modifierLootboxConfig() {
         return supplier(BssModifierLootboxConfig.class, "simulator.beeswarm.item.lootbox");
+    }
+
+    /**
+     * The {@code item.base.other} catalogue, on {@code simulator.beeswarm.item.base.other} — the
+     * sibling of {@link #jellyConfig()} on the fourth {@code item.base.} prefix.
+     *
+     * <p>It exists here rather than in the {@code item.other} package for the reason the booster, shop,
+     * badge, perk, battle-pass and special-item recipes do: one binding recipe per prefix, all built the
+     * same way, so a seventeenth copy written inside {@code item.other} would be a second thing to keep
+     * in step with this one.
+     *
+     * <p>Its factory takes no {@link StatService}, unlike the tool, armour, amulet and sprinkler
+     * recipes, and {@code BssOtherItemFactory}'s javadoc says why: the monolith's {@code InventoryItem}
+     * declared no {@code buffs}, so there is no stat in this family to enrich.
+     *
+     * <p>Used by {@code dev.matswuuu.simulator.beeswarm.item.other.BssOtherItemWiringTest} and by
+     * {@code dev.matswuuu.simulator.beeswarm.shop.BssShopTest}, the latter because a
+     * {@code NOT_REGISTERED} fixture row may only be {@code NOT_REGISTERED} while nothing declares the
+     * name — and {@code ant-pass} is declared, so that fixture had to move rather than the assertion.
+     */
+    public static ConfigSupplier<BssOtherItemConfig> otherItemConfig() {
+        return supplier(BssOtherItemConfig.class, "simulator.beeswarm.item.base.other");
     }
 
     /**

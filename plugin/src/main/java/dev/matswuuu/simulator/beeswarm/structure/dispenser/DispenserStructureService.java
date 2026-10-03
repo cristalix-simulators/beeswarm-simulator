@@ -24,7 +24,7 @@ import java.util.Objects;
  *     rewardService.reward(gamePlayer, I18N.BEESWARM_STRUCTURE_DISPENSER_GOT_ITEMS, null, structure.getRewards());
  * }</pre>
  *
- * <h2>The refusal this closes, and the one it does not</h2>
+ * <h2>What is left to refuse, and it is no longer the shipped table</h2>
  *
  * <p>Task 37 refused the {@link StructureType#DISPENSER} rule by name with the words <em>"the reward
  * system … {@code dev.matswuuu.beeswarm.reward.RewardService} does not exist here"</em>. The first
@@ -45,10 +45,14 @@ import java.util.Objects;
  * {@code ItemRewardHandler} line for line, so <b>this rule registers no handler and adds no payout
  * path</b>; it hands the platform's own handler a row.
  *
- * <p>The refusal that survives is narrower and is about the <b>item</b>, not the reward: the shipped
- * table names {@code ant-pass}, which is a {@code dev.matswuuu.beeswarm.data.item.inventory} entry
- * in the monolith and <b>no game object in this build</b>. See
- * {@link #missingItem(DispenserStructure)}.
+ * <p><b>Both of that refusal's causes are now gone.</b> The second was the shipped table's
+ * {@code ant-pass}, a {@code dev.matswuuu.beeswarm.data.item.inventory} entry in the monolith and no
+ * game object in this build — {@link #missingItem(DispenserStructure)} refused the whole table for
+ * exactly that, and it did so correctly. {@code simulator.beeswarm.item.base.other} now declares the
+ * name as {@link dev.matswuuu.simulator.beeswarm.item.other.BssOtherItem}, so a press of the shipped
+ * {@code ant-pass-dispenser} pays. What is still refused is a table naming anything else — and the
+ * monolith's {@code ant-pass} is on {@link dev.matswuuu.simulator.beeswarm.challenge.ant.AntChallengeService}
+ * now, so the pass this NPC hands out is worth something.
  *
  * <h2>Every name is resolved before anything is handed out</h2>
  *
@@ -66,6 +70,13 @@ import java.util.Objects;
  * hardcoded literals and this project has no i18n layer — so a press that quietly skipped a declared
  * item would read as a press that worked. The log names every missing name, and the cooldown is
  * charged regardless, which is {@link StructureService#press}'s rule and the monolith's.
+ *
+ * <p><b>It is not hypothetical and the name is no longer {@code ant-pass}.</b> {@code stinger} — which
+ * three of the five shipped ant-challenge reward bands carry, and which {@code BssShopTest} still lists
+ * {@code NOT_REGISTERED} — is a monolith {@code item.craftable.usable.boost} {@code StatBoosterItem}
+ * with a duration and a {@code BEE_ATTACK} percentage buff, on a different file and a prefix this
+ * repository does not have. It is the standing example of what {@link #missingItem(DispenserStructure)}
+ * exists for.
  *
  * <h2>Not one of the composition root's handed-out services</h2>
  *
@@ -131,9 +142,11 @@ public class DispenserStructureService implements StructureService.StructureRule
         if (!missing.isEmpty()) {
             log.error("Player {} pressed {}, which hands out {}, and {} of those name no game "
                             + "object this build has: {}. Nothing was handed out. Every `items:` name "
-                            + "on a DISPENSER must be a GameObjectService definition name; `ant-pass` "
-                            + "is not one, because the monolith's `item.base.other` inventory family "
-                            + "is not ported. Adding that family is what makes this NPC pay.",
+                            + "on a DISPENSER must be a GameObjectService definition name. The shipped "
+                            + "table's ant-pass is one since simulator.beeswarm.item.base.other "
+                            + "declared it; `stinger` is not, because the monolith's "
+                            + "`item.craftable.usable.boost` StatBoosterItem family is a different "
+                            + "prefix and is not ported.",
                     player.getId(), structure, dispenser.getItems().keySet(), missing.size(),
                     missing);
             return StructureService.Outcome.NO_REWARD;

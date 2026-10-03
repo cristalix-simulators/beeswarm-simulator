@@ -32,12 +32,13 @@
 #     it over. The blender's fifteen recipes stay gone - their one reader was BlenderService.craft
 #     and there is no blender.yml in this tree.
 #
-#     WHAT THAT PRESS DOES TODAY: it returns Outcome.NO_REWARD. The rule runs, the reward service
-#     would grant the row, and the row names `ant-pass` - a monolith `item.base.other` inventory
-#     entry, and not a GameObject in this build (BssShopTest already asserts the shop lists it as
-#     NOT_REGISTERED for the same reason). Adding that item family is what makes this NPC pay; see
-#     DispenserStructureService for why the rule validates every name before handing anything over
-#     rather than letting GameObjectRewardHandler's create() throw inside a right-click callback.
+#     WHAT THAT PRESS DOES: it PAYS. `ant-pass` is a GameObject - simulator.beeswarm.item.base.other
+#     declares it, as BssOtherItem, and the shop's own ant-pass-shop row moved from NOT_REGISTERED
+#     to ITEM_PRICE when it did. The rule still validates every name before handing anything over,
+#     and that guard is still load-bearing: GameObjectRewardHandler's create() throws for a name no
+#     definition declares, inside a right-click callback, after the cooldown was charged. A table
+#     naming `stinger` - the item.craftable.usable.boost family, not ported - still refuses whole.
+#     See DispenserStructureService.
 #
 # `location:` -> `point:`, because it was always a map point NAME and not a location. Every monolith
 # entry wrote `location: "booster-red"` and LocationDeserializer resolved it through
@@ -51,7 +52,7 @@
 # from its own config (`cooldown: "pt2h"`), so StructureType.DISPENSER has NO default and leaving it
 # out is a named startup failure.
 #
-# WHAT THESE NPCs DO WHEN PRESSED. Three of six kinds have a server-side rule here, and the other three
+# WHAT THESE NPCs DO WHEN PRESSED. FOUR of six kinds have a server-side rule here, and the other two
 # answer StructureService.Outcome.RULE_NOT_PORTED - a value, logged and asserted, rather than a null
 # return that would read as success. StructureService.missingRule(type) names each kind's missing
 # link; configs/README.md and the slice report carry the long form.
@@ -60,20 +61,18 @@
 #                  one 15-minute container of POLLEN +1, replacing any running boost of that colour.
 #                  Read BoosterStructure's javadoc for why its buff is a FlatStat and why the value
 #                  is NOT the booster.yml `minus 1.0`.
-#   dispenser      PORTED. Its `items:` becomes GameObjectRewards handed to the platform's
-#                  RewardService, which grants them through its own GameObjectRewardHandler. The one
-#                  entry names ant-pass, which is not a GameObject here, so a press is NO_REWARD.
-#   ant-accessor   still RULE_NOT_PORTED, and the reason is now ONE item. The challenge/ant/
-#                  subsystem IS here: AntChallengeService runs the rounds, the once-a-second
-#                  sweep, the pollen progress (AntChallengePollenListener is the fourth listener
-#                  on PollenManager's composed consumer) and the reward band. What the rule spent
-#                  is an ant-pass, and `ant-pass` is a monolith item.base.other inventory entry
-#                  rather than a GameObject in this build - which is why the dispenser's own
-#                  shipped table above already refuses for the same reason. Two caveats on what a
-#                  ported rule would buy: a round would open with no ants in it, because the ant
-#                  entity family (RegularAnt, FireAnt, FlyingAnt, ArmyAnt, GiantAnt,
-#                  CollidableAnt, Lawnmower) is not ported and nothing spawns them; and a
-#                  challenge would score zero, so it would pay the 0 band. Read
+#   dispenser      PORTED, and the shipped press PAYS. Its `items:` becomes GameObjectRewards handed
+#                  to the platform's RewardService, which grants them through its own
+#                  GameObjectRewardHandler. The one entry names ant-pass, which is a GameObject.
+#   ant-accessor   PORTED, and a press really starts a challenge. The rule is
+#                  AntAccessorStructureService: it refuses a player with no ant-pass (and tells
+#                  them, in one hardcoded line), spends exactly one from the stack, and calls
+#                  AntChallengeService.startChallenge. That method had three readers and no way in
+#                  until this slice; it had no production caller from Task 8 until now.
+#                  ONE CAVEAT, and it is a real one: a round opens with NO ants in it, because the
+#                  ant entity family (RegularAnt, FireAnt, FlyingAnt, AimingAnt, ArmyAnt,
+#                  GiantAnt, CollidableAnt, Lawnmower) is not ported and nothing spawns them. So a
+#                  challenge started today scores zero and takes the 0 reward band. Read
 #                  StructureService.missingRule(ANT_ACCESSOR) for the long form.
 #   instant-       blocked on a shared home for the instant conversion. It exists, correctly
 #     converter      transcribed, as BssSpecialItemHandler.instantConvert for the micro-converter

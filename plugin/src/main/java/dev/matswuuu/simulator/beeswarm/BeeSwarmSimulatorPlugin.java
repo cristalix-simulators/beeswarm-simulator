@@ -16,6 +16,8 @@ import dev.matswuuu.simulator.beeswarm.item.sprinkler.persistent.BssSprinklerDoc
 import dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItem;
 import dev.matswuuu.simulator.beeswarm.item.jelly.BssJelly;
 import dev.matswuuu.simulator.beeswarm.item.jelly.persistent.BssJellyDocument;
+import dev.matswuuu.simulator.beeswarm.item.other.BssOtherItem;
+import dev.matswuuu.simulator.beeswarm.item.other.persistent.BssOtherItemDocument;
 import dev.matswuuu.simulator.beeswarm.item.lootbox.BssModifierLootbox;
 import dev.matswuuu.simulator.beeswarm.item.lootbox.persistent.BssModifierLootboxDocument;
 import dev.matswuuu.simulator.beeswarm.item.modifier.BssStatItemModifier;
@@ -84,6 +86,19 @@ public class BeeSwarmSimulatorPlugin extends SimulatorPlugin {
                         // same reason BssSpecialItemDocument does. See BssTreat and BssJelly.
                         new NamedType(BssTreatDocument.class, BssTreat.TYPE),
                         new NamedType(BssJellyDocument.class, BssJelly.TYPE),
+                        // The `item.base.other` family, one id, and the sixth item document. It
+                        // stores the name AND a BigNumberDocument - the third document here to do so,
+                        // with BssTreatDocument and BssModifierLootboxDocument - because the stack
+                        // count is the only number an ant pass has and nothing else holds it.
+                        //
+                        // The id is `inventory`, the monolith's TYPE_MAP key for InventoryItem, and
+                        // NOT the prefix's `other`: the write direction writes whatever Jackson's
+                        // @JsonTypeInfo resolved here, so the read direction has to agree with it or
+                        // every stored ant pass throws InvalidTypeIdException on the next login - at
+                        // no point during boot, on the first player who logs in holding one. This is
+                        // the third of the three registrations a family needs and the only one that
+                        // is silent when missing; see BssOtherItemDocument.
+                        new NamedType(BssOtherItemDocument.class, BssOtherItem.TYPE),
                         // The modifiers and the modifier crates, one id each, and the two documents
                         // that need a BigNumberDocument for different reasons: the crate stacks, so
                         // BssModifierLootboxDocument stores its quantity like BssTreatDocument's, and
