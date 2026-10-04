@@ -32,7 +32,7 @@ import java.util.function.Consumer;
  *   <li>the passive it tests for — {@link #GATHERING_BUBBLE}, which {@code bubble} and
  *       {@code diamond} carry in {@code configs/bee.yml};</li>
  *   <li>the probability it reads — {@link BubbleService#getGatherSpawnProbability()}, which is the
- *       config's value <em>times</em> the rain phenomenon's multiplier, where the flame reads its
+ *       config's value <em>times</em> the service's spawn multiplier, where the flame reads its
  *       config's value alone.</li>
  * </ul>
  *

@@ -229,22 +229,28 @@ public class FlameService {
      * The monolith's {@code lifetimeMultiplier}, defaulted to {@code 1} and <b>written by nothing
      * here</b>.
      *
-     * <p>Its one writer in the monolith was {@code DraughtPhenomenonHandler}, reading
-     * {@code beeswarm.phenomenon.draught.flame-lifetime-multiplier}. {@code phenomenon/} is a later
-     * wave, so the field is carried at the default and the one line that would change it —
-     * {@code flameService.setLifetimeMultiplier(...)} from the draught handler — is named here
-     * rather than stubbed. The identical pair on the bubble side is
-     * {@code BubbleService.spawnProbabilityMultiplier}, written by {@code RainPhenomenonHandler}.
+     * <p><b>It now has no writer at all, and that is the removal's whole effect here.</b> Its one
+     * writer in the monolith was {@code DraughtPhenomenonHandler}, reading
+     * {@code beeswarm.phenomenon.draught.flame-lifetime-multiplier}, and that handler was the ONLY
+     * thing in this repository that ever wrote it. The phenomenon system has since been removed
+     * outright, so the field is back to being written by nothing outside
+     * {@code FlameServiceTest} — which is exactly the state the flame slice shipped in, and the
+     * state {@link #setLifetimeMultiplier(double)} and its own test still hold. The identical pair
+     * on the bubble side is {@code BubbleService.spawnProbabilityMultiplier}, which lost its writer
+     * the same way.
      *
-     * <p>Non-negative is <b>not</b> asserted, because the monolith did not: a multiplier above one
-     * is the whole point of a phenomenon, and a value above one must be allowed. A value below zero
-     * would stamp a flame already past its removal time, which the sweep then services once and
-     * drops — the monolith's behaviour for the same input.
+     * <p>Non-negative is <b>not</b> asserted, because the monolith did not: the multiplier scales a
+     * flame's lifetime, so a value above one must be allowed. A value below zero would stamp a
+     * flame already past its removal time, which the sweep then services once and drops — the
+     * monolith's behaviour for the same input.
      */
     private double lifetimeMultiplier = 1.0D;
 
     /**
-     * The monolith's {@code setLifetimeMultiplier}, and the line a phenomenon handler writes.
+     * The monolith's {@code setLifetimeMultiplier}. <b>Nothing in {@code src/main} calls it
+     * any more</b> — its only production caller was the draught handler — so a flame's lifetime
+     * multiplier is {@code 1} for the whole life of the server. Kept because it is this service's
+     * own API and {@code FlameServiceTest} still drives it, not because something reaches it.
      *
      * @see #lifetimeMultiplier
      */

@@ -626,12 +626,19 @@ public class FieldService {
      * <p><b>What this closes is a live defect, not a missing feature.</b> Nothing consulted
      * {@link FlowerStateData#getRemoveTime()} at all, so a flower that had ever been watered kept
      * {@link FlowerWaterStateData#INCREASE_BOOST}'s 3 000 ms off its regrowth period for the rest of
-     * the flower's life — 10 000 ms became 7 000 ms and stayed there. Because
-     * {@link dev.matswuuu.simulator.beeswarm.phenomenon.PhenomenonService}'s {@code next} starts at
-     * zero (the monolith's own value), the first phenomenon is due five seconds after boot, and
-     * {@link dev.matswuuu.simulator.beeswarm.phenomenon.natural.RainPhenomenonHandler} waters
-     * <em>every flower in the game</em> for its whole duration. So the first rain made every flower
-     * regrow about 43% more often, permanently — invisible to any test that does not run two cycles.
+     * the flower's life — 10 000 ms became 7 000 ms and stayed there. The rain handler made that
+     * global rather than incidental: it watered <em>every flower in the game</em> for the whole
+     * declared duration, and the phenomenon picker was due five seconds after boot, so the first
+     * rain made every flower regrow about 43% more often, permanently — invisible to any test that
+     * does not run two cycles.
+     *
+     * <p><b>This sweep is what closed that, and it is still what closes it.</b> Removing the
+     * phenomenon system took away the wide producer but changed nothing here: the sweep is generic
+     * over {@link FlowerStateKey}, it is scheduled independently of any producer, and it judges each
+     * state on the deadline its own writer stamped. So {@link FlowerStateKey#WET} is now written by
+     * {@link dev.matswuuu.simulator.beeswarm.field.sprinkler.SprinklerService} alone, on its own
+     * two-second deadline, and a sprinkler-visited flower's boosted period still ends rather than
+     * lasting for the flower's life.
      *
      * <p><b>No duration is known here.</b> Each state is judged on the deadline its own producer
      * wrote, which is what keeps {@link FlowerStateKey#WET}'s two seconds and

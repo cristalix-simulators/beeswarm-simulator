@@ -178,10 +178,10 @@ public class CelebrationService {
     /**
      * Today, as the sweep sees it.
      *
-     * <p>The monolith's {@code LocalDate.now()}, behind a seam, for the reason
-     * {@link dev.matswuuu.simulator.beeswarm.phenomenon.PhenomenonService}'s clock is one: the
-     * shipped window closed in May 2025, so <b>a test could not exercise any branch of this sweep
-     * against the real calendar</b> — every case would be the dormant one. With this seam the
+     * <p>The monolith's {@code LocalDate.now()}, behind a seam, and the reason is the same one the
+     * phenomenon service's clock was a seam for: the shipped window closed in May 2025, so <b>a test
+     * could not exercise any branch of this sweep against the real calendar</b> — every case would
+     * be the dormant one. With this seam the
      * start, the end, the boot-inside-the-window case and the already-ended case are each reachable.
      * Production is {@code LocalDate::now}, i.e. the system default zone, exactly as the monolith was.
      */
@@ -252,8 +252,9 @@ public class CelebrationService {
     /**
      * The names currently running, as an unmodifiable snapshot.
      *
-     * <p>A snapshot rather than the live set for {@code PhenomenonService.activePhenomenons()}'s
-     * reason: a caller could remove a name and leave a celebration the sweep believes is running,
+     * <p>A snapshot rather than the live set, for the reason the (now removed) phenomenon service's
+     * {@code activePhenomenons()} took the same shape: a caller could remove a name and leave a
+     * celebration the sweep believes is running,
      * so it would never end. What the snapshot loses — that the service is the only owner — is worth
      * having.
      *

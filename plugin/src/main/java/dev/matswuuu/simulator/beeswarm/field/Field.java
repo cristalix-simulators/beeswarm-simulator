@@ -42,7 +42,7 @@ import java.util.Map;
  *   <li>{@code localizedName} — there is no i18n layer in this project; user-facing strings are
  *       hardcoded literals.</li>
  *   <li>{@code getRandomFlowerBlock()} — its five callers are the beam-storm and mark abilities,
- *       jelly beans, the slime phenomenon and the rogue bee, all later waves. It needs a random
+ *       jelly beans, the slime-spawning event and the rogue bee, all later waves. It needs a random
  *       picker over the flower list, which nothing in Wave 1 does.</li>
  * </ul>
  *

@@ -79,9 +79,11 @@ public class BubbleConfiguration {
      * The chance an eligible bee gathering spawns a bubble, read bare and compared with a uniform
      * roll. {@code 0.25} in the shipped file.
      *
-     * <p>{@link BubbleService#getGatherSpawnProbability()} multiplies this by the phenomenon's
-     * rain multiplier, which is why this is the only one of the two subsystems whose probability is
-     * not read straight from config.
+     * <p>{@link BubbleService#getGatherSpawnProbability()} multiplies this by the service's own
+     * spawn-probability multiplier, which is why this is the only one of the two subsystems whose
+     * probability is not read straight from config. That multiplier is {@code 1} in practice: the
+     * rain handler that used to write it went with the phenomenon system, so the product is this
+     * value until something writes the other one again.
      */
     @PositiveOrZero
     private Double gatherSpawnProbability = 0.25D;

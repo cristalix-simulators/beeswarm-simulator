@@ -25,7 +25,7 @@ import java.util.TreeMap;
  * {@code challenge.ant} is what {@code e08774ee:beeswarm-plugin/src/main/resources/configs/beeswarm/
  * challenge/ant.yml} declares — so the reserved string is
  * {@code simulator.beeswarm.challenge.ant} and this bean takes it. That makes it a <b>child</b>
- * prefix with no parent, the same shape as {@code simulator.beeswarm.phenomenon.draught}: the
+ * prefix with no parent, the same shape the three phenomenon declarations had: the
  * monolith's own key was {@code challenge.ant} with nothing above it but {@code challenge}, and
  * {@code configs/challenge.yml} declares this prefix and nothing else.
  *
@@ -71,7 +71,7 @@ public class AntChallengeConfig {
      *
      * <p>{@code PT5M}, re-keyed from Spring's {@code "5m"} because Jackson reads {@link Duration} as
      * ISO-8601 — the same spelling change {@code configs/sprout.yml} and
-     * {@code configs/phenomenon.yml} record. Written to the payload in milliseconds, which is what
+     * {@code configs/event.yml} record. Written to the payload in milliseconds, which is what
      * the monolith's mod handler read as a bare {@code long}.
      */
     @NotNull

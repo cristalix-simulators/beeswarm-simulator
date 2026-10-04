@@ -97,7 +97,7 @@ import java.util.function.LongSupplier;
  *       which is frozen and has no ported class, and the {@code bubble-wand} item it reads the
  *       pattern off is registered but has no use handler that digs. See the report.</li>
  *   <li><b>{@code spawnProbabilityMultiplier}'s writer.</b> Carried at {@code 1} and written by
- *       {@code RainPhenomenonHandler}, which is in {@code phenomenon/}. Same argument as
+ *       the rain handler that has since been removed. Same argument as
  *       {@code FlameService.setLifetimeMultiplier}.</li>
  * </ul>
  *
@@ -157,11 +157,15 @@ public class BubbleService {
      * The monolith's {@code spawnProbabilityMultiplier}, defaulted to {@code 1} and <b>written by
      * nothing here</b>.
      *
-     * <p>Its one writer was {@code RainPhenomenonHandler}, reading
-     * {@code beeswarm.phenomenon.rain.bubble-spawn-probability-multiplier}. {@code phenomenon/} is a
-     * later wave, so the field is carried at the default and the one line that would change it is
-     * named here rather than stubbed. The paired field on the flame side is
-     * {@code FlameService.setLifetimeMultiplier}, written by {@code DraughtPhenomenonHandler}.
+     * <p><b>It now has no writer at all, and that is the removal's whole effect here.</b> Its one
+     * writer was {@code RainPhenomenonHandler}, reading
+     * {@code beeswarm.phenomenon.rain.bubble-spawn-probability-multiplier}, and that handler was the
+     * ONLY thing in this repository that ever wrote it. The phenomenon system has since been removed
+     * outright, so the field is back to being written by nothing outside {@code BubbleServiceTest}
+     * — which is exactly the state the bubble slice shipped in, and the state
+     * {@link #setSpawnProbabilityMultiplier(double)} and its own test still hold. The paired field on
+     * the flame side is {@code FlameService.setLifetimeMultiplier}, which lost its writer the same
+     * way.
      */
     private double spawnProbabilityMultiplier = 1.0D;
 
@@ -200,9 +204,10 @@ public class BubbleService {
      * {@code bubbleConfiguration.getGatherSpawnProbability() * spawnProbabilityMultiplier}, verbatim.
      *
      * <p>Multiplied here rather than in the listener, which is where the monolith multiplied it, and
-     * read bare. A rain multiplier above one therefore raises a probability above one and spawns
-     * every eligible gather; that is the monolith's arithmetic and a balance question for the
-     * phenomenon slice, not a bound to invent here.
+     * read bare. The multiplier is {@code 1} for the whole life of the server now that the rain
+     * handler that used to raise it is gone, so this reads as the bare config value — but it is
+     * still the product rather than the value, because the field is this service's API and
+     * {@code BubbleServiceTest} drives both halves of it.
      */
     public double getGatherSpawnProbability() {
         return config().getGatherSpawnProbability() * this.spawnProbabilityMultiplier;

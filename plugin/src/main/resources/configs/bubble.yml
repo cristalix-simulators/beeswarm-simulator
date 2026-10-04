@@ -42,12 +42,14 @@
 # one-shot, high-value gather; a flame the narrow, four-seconds-long one. That is the design and it
 # is not a typo to be corrected.
 #
-# `spawn-probability-multiplier` is NOT HERE and neither is the rain that would set it. The
-# monolith's BubbleService.spawnProbabilityMultiplier defaulted to 1 and was written by
-# RainPhenomenonHandler from `beeswarm.phenomenon.rain.bubble-spawn-probability-multiplier`;
-# phenomenon/ is a later wave, so BubbleService carries the field at 1 and names the line that
-# would write it. It multiplies `gather-spawn-probability`, so a rain raises a probability rather
-# than a lifetime — the mirror of the flame's draught multiplier, which raises a lifetime.
+# `spawn-probability-multiplier` is NOT HERE. The monolith's BubbleService.spawnProbabilityMultiplier
+# defaulted to 1 and was written by RainPhenomenonHandler from
+# `beeswarm.phenomenon.rain.bubble-spawn-probability-multiplier`. That handler belonged to the
+# phenomenon system, which has since been REMOVED from this plugin outright — package, config
+# prefixes, file and scheduled sweep — and it was the only thing that ever wrote the field. So
+# BubbleService still carries the multiplier at 1 and still multiplies `gather-spawn-probability` by
+# it, which means this file's value is what a bubble actually gathers with. Nothing else reads the
+# other factor and nothing in src/main sets it.
 #
 # There is no `red-bee-multiplier` here. The monolith's bubble bean declared six numbers and those
 # were: pollenPerColor, lifetime, patchesCollect, gatherSpawnProbability, giftedBlueBeeMultiplier

@@ -8,12 +8,12 @@
 #
 # `challenge.ant.duration: "5m"` -> `challenge.ant.duration: PT5M`. Spring's relaxed Duration shorthand
 # does not parse here; Jackson reads `java.time.Duration` as ISO-8601. The same spelling change
-# `configs/sprout.yml` and `configs/phenomenon.yml` record.
+# `configs/sprout.yml` records.
 #
 # The PREFIX is `simulator.beeswarm.challenge.ant`, which is the string `tools/migrate-configs` had
 # already reserved for this file: it derives a target from a file's key path, and this one declared the
-# bare `challenge.ant`. It is a CHILD prefix with no parent, the same shape as
-# `simulator.beeswarm.phenomenon.draught`.
+# bare `challenge.ant`. It is a CHILD prefix with no parent — the shape the three phenomenon
+# declarations had before that system was removed.
 #
 # # WHAT THIS FILE DOES NOT CARRY, and each of them is the ant entity family
 #

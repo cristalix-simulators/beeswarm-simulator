@@ -35,10 +35,6 @@ import dev.matswuuu.simulator.beeswarm.entity.mob.enemy.EnemyMobConfiguration;
 import dev.matswuuu.simulator.beeswarm.field.FieldConfig;
 import dev.matswuuu.simulator.beeswarm.field.sprout.config.SproutConfig;
 import dev.matswuuu.simulator.beeswarm.flame.FlameConfiguration;
-import dev.matswuuu.simulator.beeswarm.phenomenon.configuration.DraughtPhenomenon;
-import dev.matswuuu.simulator.beeswarm.phenomenon.configuration.PhenomenonConfiguration;
-import dev.matswuuu.simulator.beeswarm.phenomenon.configuration.RainPhenomenon;
-import dev.matswuuu.simulator.beeswarm.phenomenon.configuration.SnowPhenomenon;
 import dev.matswuuu.simulator.beeswarm.structure.config.StructureConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssAmuletConfig;
 import dev.matswuuu.simulator.beeswarm.item.config.BssArmorConfig;
@@ -466,87 +462,22 @@ public class BeeSwarmConfigModule extends ConfigModule {
     private ConfigSupplier<BubbleConfiguration> bubbleConfig;
 
     /**
-     * The phenomenon picker and period, on {@code simulator.beeswarm.phenomenon} — the prefix the
-     * migration tool had already reserved for {@code beeswarm/phenomenon/phenomenon.yml}, whose key
-     * path is the bare {@code beeswarm.phenomenon}.
-     *
-     * <p>Also {@code deferred | later} until the phenomenon slice, and read by
-     * {@link dev.matswuuu.simulator.beeswarm.phenomenon.PhenomenonService} alone: it draws an id from
-     * {@code probability} and waits {@code period} between draws. Nothing else reads a number here.
-     *
-     * <p><b>It grants no stat</b>, because the monolith's per-phenomenon {@code effect:} blocks are
-     * not carried — there is no global-effect registry on this platform, and {@code effect/} is frozen.
-     * So this prefix is absent from {@code ConfigResourcesTest}'s
-     * {@code STAT_REFERENCING_PREFIXES}, which fails a listed prefix yielding zero references.
-     */
-    private ConfigSupplier<PhenomenonConfiguration> phenomenonConfig;
-
-    /**
-     * The draught's declaration, on {@code simulator.beeswarm.phenomenon.draught} — the migration
-     * tool's own reserved prefix, used verbatim, and a <b>child</b> of {@link #phenomenonConfig} in
-     * the same way {@link #beeFeedConfig} is a child of {@link #beeTypeConfig}.
-     *
-     * <p>Read by {@link dev.matswuuu.simulator.beeswarm.phenomenon.natural.DraughtPhenomenonHandler},
-     * which is also the reader of {@code flameLifetimeMultiplier} — the value that finally writes
-     * {@link dev.matswuuu.simulator.beeswarm.flame.FlameService}'s lifetime multiplier.
-     *
-     * <p>One class per prefix rather than one bean holding four lists, for the reason every other
-     * family in this module does: {@code ConfigurationService.registerConfig} binds one class at one
-     * prefix.
-     */
-    private ConfigSupplier<DraughtPhenomenon> draughtPhenomenonConfig;
-
-    /**
-     * The rain's declaration, on {@code simulator.beeswarm.phenomenon.rain} —
-     * {@link #draughtPhenomenonConfig}'s sibling, and read by
-     * {@link dev.matswuuu.simulator.beeswarm.phenomenon.natural.RainPhenomenonHandler}.
-     *
-     * <p><b>The one prefix in this module whose numbers reach three subsystems at once</b>:
-     * {@code bubbleSpawnProbabilityMultiplier} into
-     * {@link dev.matswuuu.simulator.beeswarm.bubble.BubbleService}, {@code duration} into the
-     * phenomenon deadline <em>and</em> into the wet deadline on every flower, and the storm flag.
-     */
-    private ConfigSupplier<RainPhenomenon> rainPhenomenonConfig;
-
-    /**
-     * The snow's declaration, on {@code simulator.beeswarm.phenomenon.snow} — and the first prefix in
-     * this module that is registered <b>with no consumer</b>.
-     *
-     * <p>It exists anyway, and it is the fourth case of a convention this module already follows
-     * three times ({@link #enemyMobConfig}, {@link #structureConfig}, {@link #beeFeedConfig}): a
-     * config that binds and validates at boot is a file whose typo is a startup failure, whereas the
-     * same file sitting unread is a file nobody has ever looked at.
-     *
-     * <p><b>What is missing is the handler, not the declaration.</b> Snow's two effects are a biome
-     * rewrite that is refused as destructive and a flower freeze that needs a data class in the
-     * frozen {@code field/} package; what would be left is {@code world.setStorm(true)}, and vanilla
-     * renders rain for a storm on a temperate biome — a phenomenon announced as snow that rains is
-     * worse than one that does not happen. See
-     * {@link dev.matswuuu.simulator.beeswarm.phenomenon.configuration.SnowPhenomenon}.
-     *
-     * <p>Its entry and weight stay in {@link #phenomenonConfig}'s probability map, and
-     * {@link dev.matswuuu.simulator.beeswarm.phenomenon.PhenomenonService} filters it out of the
-     * picker with a warning.
-     */
-    private ConfigSupplier<SnowPhenomenon> snowPhenomenonConfig;
-
-    /**
      * The ant challenge, on {@code simulator.beeswarm.challenge.ant} — the twenty-second game prefix,
      * and the first one whose file is a single monolith document at a bare {@code challenge.ant} key.
      *
      * <p>The prefix is the one {@code tools/migrate-configs} had already reserved for the monolith's
      * {@code beeswarm/challenge/ant.yml}, verbatim: the tool derives a target from a file's key path and
      * that one declared {@code challenge.ant}, so the reserved string already had the {@code .ant}. That
-     * makes this a <b>child</b> prefix with no parent, the same shape as
-     * {@link #draughtPhenomenonConfig} — the monolith's own tree has {@code challenge} at the top with
+     * makes this a <b>child</b> prefix with no parent, the shape the three phenomenon declarations
+     * had until they were removed — the monolith's own tree has {@code challenge} at the top with
      * {@code ant} under it, and there is nothing else under either.
      *
      * <p><b>Not in {@code ConfigResourcesTest}'s {@code STAT_REFERENCING_PREFIXES}: it grants no stat.</b>
      * The monolith's challenge config held a duration, a round ladder, a wave table and a reward table,
      * and the reward rows are all {@code ITEM} or {@code AMULET} — not a {@code Stat} or {@code StatRange}
      * leaf — so a {@code statReferencesMatchTheDeclaredStatTypes} walk would find zero references and
-     * listing it would be a build failure rather than coverage. Same claim as {@link #snowPhenomenonConfig}
-     * and {@link #enemyMobConfig}, and {@code BssAntChallengeWiringTest} asserts it from both sides.
+     * listing it would be a build failure rather than coverage. Same claim as
+     * {@link #enemyMobConfig}, and {@code BssAntChallengeWiringTest} asserts it from both sides.
      *
      * <p>Read as a <b>supplier</b> by
      * {@link dev.matswuuu.simulator.beeswarm.challenge.ant.AntChallengeService}, for
@@ -670,33 +601,11 @@ public class BeeSwarmConfigModule extends ConfigModule {
         this.bubbleConfig = service.registerConfig(BubbleConfiguration.class,
                 "simulator.beeswarm.bubble");
 
-        // The phenomenon system: a root prefix holding the picker and the period, and three child
-        // prefixes holding one declaration each. Four prefixes rather than one bean with four lists,
-        // because ConfigurationService.registerConfig binds one class at one prefix - the same rule
-        // every ability kind and every `shopItem` family here obeys, and the same rule the monolith's
-        // own key paths obey (`phenomenon.yml` is `beeswarm.phenomenon`; its three siblings are
-        // `beeswarm.phenomenon.<id>`). They share ONE FILE, `configs/phenomenon.yml`, exactly as the
-        // eighteen abilities share `configs/ability.yml`.
-        //
-        // `snow` is registered with NO consumer and that is the module's existing convention rather
-        // than an oversight - see snowPhenomenonConfig's javadoc. `goo-slime` is NOT registered and
-        // its file is not migrated: every one of its four numbers is a spawn parameter for a
-        // subsystem that does not exist, so there is no bean to bind and nothing for a bound bean to
-        // be read by. Its id stays in the probability map below, which PhenomenonService filters.
-        this.phenomenonConfig = service.registerConfig(PhenomenonConfiguration.class,
-                "simulator.beeswarm.phenomenon");
-        this.draughtPhenomenonConfig = service.registerConfig(DraughtPhenomenon.class,
-                "simulator.beeswarm.phenomenon.draught");
-        this.rainPhenomenonConfig = service.registerConfig(RainPhenomenon.class,
-                "simulator.beeswarm.phenomenon.rain");
-        this.snowPhenomenonConfig = service.registerConfig(SnowPhenomenon.class,
-                "simulator.beeswarm.phenomenon.snow");
-
         // The ant challenge. `simulator.beeswarm.challenge.ant` is the prefix
         // tools/migrate-configs had already reserved - the monolith's file declared the bare key
         // `challenge.ant`, so the tool's own target already had the `.ant`. A CHILD prefix with no
-        // parent, the same shape as the three phenomenon declarations above, and the file is the
-        // monolith's one document copied verbatim.
+        // parent, the shape the three phenomenon declarations had before they were removed, and the
+        // file is the monolith's one document copied verbatim.
         //
         // Not in ConfigResourcesTest's STAT_REFERENCING_PREFIXES: its eighteen reward rows are all
         // ITEM or AMULET, never a Stat leaf, so a walk would find zero references and listing it
@@ -711,8 +620,8 @@ public class BeeSwarmConfigModule extends ConfigModule {
         // this path. So configs/celebration.yml is the monolith's document with the root renamed and
         // nothing else touched.
         //
-        // A CHILD prefix with no parent, the same shape as antChallengeConfig above and as the three
-        // phenomenon declarations: there is no `simulator.beeswarm.celebration` parent because the
+        // A CHILD prefix with no parent, the same shape as antChallengeConfig above: there is no
+        // `simulator.beeswarm.celebration` parent because the
         // monolith's tree has `celebration` at the top with nothing but `easter` under it, so a
         // parent prefix would be a bean invented for this project.
         //

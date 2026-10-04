@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
  * {@code hive.bee.ability.goo.Glob}.
  *
  * <p>The monolith's {@code GamePlayerCollectGlobTokenListener} placed a {@code GooSlime} entity of
- * {@link #radius} blocks and reduced the flower's stage — a {@code Phenomenon} mob, and this
+ * {@link #radius} blocks and reduced the flower's stage — one of the monolith's phenomenon mobs, and this
  * repository has no mobs. {@code radius} is the whole payload and the whole of what Wave 3's
  * listener will need.
  */

@@ -32,13 +32,16 @@
 # so 9 — a perfect square — is a radius-1 disc of FIVE blocks, and nothing more. `BubbleService`'s
 # 29 is not a square and reaches thirteen blocks plus four at distance three.
 #
-# `lifetime-multiplier` is NOT HERE and neither is the phenomenon that would set it. The monolith's
-# FlameService.lifetimeMultiplier defaulted to 1 and was written by DraughtPhenomenonHandler from
-# `beeswarm.phenomenon.draught.flame-lifetime-multiplier`; phenomenon/ is a later wave, so
-# FlameService carries the field at 1 and names the line that would write it.
+# `lifetime-multiplier` is NOT HERE. The monolith's FlameService.lifetimeMultiplier defaulted to 1 and
+# was written by DraughtPhenomenonHandler from
+# `beeswarm.phenomenon.draught.flame-lifetime-multiplier`. That handler belonged to the phenomenon
+# system, which has since been REMOVED from this plugin outright — package, config prefixes, file and
+# scheduled sweep — and it was the only thing that ever wrote the field. So FlameService still
+# carries the multiplier at 1, every flame lives exactly `lifetime` above, and nothing in src/main
+# sets it.
 #
-# `spawn-probability-multiplier` does not exist on the flame side either. It exists on the BUBBLE's,
-# where RainPhenomenonHandler multiplied a spawn probability; a flame has no probability
+# `spawn-probability-multiplier` does not exist on the flame side either, and never did. It exists on
+# the BUBBLE's, where the rain handler multiplied a spawn probability; a flame has no probability
 # multiplier, only a lifetime one.
 
 simulator:

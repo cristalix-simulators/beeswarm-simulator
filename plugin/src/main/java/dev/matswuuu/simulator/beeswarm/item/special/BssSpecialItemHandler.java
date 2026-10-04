@@ -88,7 +88,7 @@ import java.util.function.Function;
  *       {@code @Scheduled} tick, a {@code doDaylightCycle=false} game rule applied to every world
  *       at {@code @PostConstruct}, and a {@code DayTimeChangeEvent} the rogue vicious bee's spawn
  *       and removal listeners subscribe to. Porting "set the time" without those would freeze a
- *       world at noon and break the phenomenon schedule, which is worse than refusing.</li>
+ *       world at noon, which is worse than refusing.</li>
  * </ul>
  *
  * <p>Both return {@link BigNumber#ZERO}, which <b>is</b> the platform's refusal: {@code takeItem}

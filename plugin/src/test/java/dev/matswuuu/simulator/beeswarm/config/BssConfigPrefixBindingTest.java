@@ -92,11 +92,27 @@ class BssConfigPrefixBindingTest {
      * close. {@code configs/celebration.yml} binds and validates under
      * {@code ConfigResourcesTest.everyRegisteredConfigPrefixValidates} for the same reason.
      *
+     * <p><b>98 -&gt; 94, and four names -&gt; none, when the phenomenon system was removed.</b> The
+     * four were the picker plus its three declarations — {@code simulator.beeswarm.phenomenon},
+     * {@code .draught}, {@code .rain} and {@code .snow} — and the count is the weaker half of this
+     * assertion, which is why {@link #thePhenomenonPrefixesAreNoLongerRegistered()} sits beside it:
+     * a count that fell by four is equally well explained by four <em>unrelated</em> prefixes
+     * disappearing, and only the named absence says which four. That test is the replacement for
+     * the number, not a companion to it.
+     *
      * <p>Pinned so the walk below cannot quietly stop covering prefixes. {@link #everyRegisteredPrefixBindsItsTopLevelKeys()}
      * is otherwise satisfied by an empty prefix list, which is the vacuity this project has been
      * bitten by repeatedly.
      */
-    private static final int PREFIX_COUNT = 98;
+    private static final int PREFIX_COUNT = 94;
+
+    /**
+     * The prefix the phenomenon picker was registered at, and the root of the three declaration
+     * prefixes under it. Named because {@link #thePhenomenonPrefixesAreNoLongerRegistered()} asserts
+     * against the whole subtree rather than four literals, and a test cannot take a class reference
+     * to a deleted one.
+     */
+    private static final String PHENOMENON_PREFIX = "simulator.beeswarm.phenomenon";
 
     /**
      * Prefixes whose config class cannot be reflected on at all from this test classpath, because
@@ -177,21 +193,21 @@ class BssConfigPrefixBindingTest {
      * not</b> the parent's to bind, because a separate {@code ConfigKey} binds them at their own
      * prefix.
      *
-     * <p>All four are one design, applied twice. {@code ConfigurationService.registerConfig} binds one
+     * <p>All two are one design, applied twice. {@code ConfigurationService.registerConfig} binds one
      * class at one prefix, so a child key needs a child prefix: {@code simulator.donate.vip} beside
      * {@code simulator.donate}, and {@code simulator.beeswarm.bee.feed} beside
-     * {@code simulator.beeswarm.bee}. The phenomenon family is the same shape three times over
-     * ({@code draught}, {@code rain}, {@code snow}), and
-     * {@code BeeSwarmConfigModule}'s own javadoc documents each.
+     * {@code simulator.beeswarm.bee}. A THIRD case was the phenomenon family
+     * ({@code draught}, {@code rain}, {@code snow}) and it is gone: the system was removed, so
+     * neither the parent prefix nor any of its three children is registered and
+     * {@code configs/phenomenon.yml} is deleted.
      *
      * <p>Asserting the exact set rather than allowing any unbindable key keeps the exemption from
-     * becoming a hole: a fifth child key added without a child prefix, or a child prefix removed
+     * becoming a hole: a third child key added without a child prefix, or a child prefix removed
      * while its key stays, both fail here.
      */
     private static final Map<String, Set<String>> CHILD_PREFIX_KEYS = Map.of(
             "simulator.donate", Set.of("vip"),
-            "simulator.beeswarm.bee", Set.of("feed"),
-            "simulator.beeswarm.phenomenon", Set.of("draught", "rain", "snow")
+            "simulator.beeswarm.bee", Set.of("feed")
     );
 
     /**
@@ -313,6 +329,62 @@ class BssConfigPrefixBindingTest {
                 "The registered prefix count changed (" + registeredPrefixes().size() + " != "
                         + PREFIX_COUNT + "). Everything above is a claim about the registered set, so "
                         + "re-read it rather than adjusting the number.");
+    }
+
+    /**
+     * The phenomenon prefixes are gone, by name — the absence that {@link #PREFIX_COUNT} cannot
+     * express.
+     *
+     * <p><b>Why this is a test and not a line in the report.</b> Four prefixes left the registered
+     * set, so {@link #PREFIX_COUNT} fell from 98 to 94, and a number is satisfied by <em>any</em> four
+     * prefixes leaving. A future slice that dropped a prefix nobody meant to drop would land on 93
+     * and read as "expected, it is going down"; one that dropped three phenomenon prefixes and one
+     * unrelated one would land on exactly 94 and pass. This names all four, so neither can.
+     *
+     * <p><b>And it asserts the parent too, not just the children.</b> Registering
+     * {@code simulator.beeswarm.phenomenon.draught} without its parent would leave the three
+     * declarations binding against a prefix nothing owns — the shape this class's
+     * {@link #CHILD_PREFIX_KEYS} exemption exists to police, and the reason the check is written as
+     * "no prefix at or under {@code simulator.beeswarm.phenomenon}" rather than as four literals.
+     *
+     * <p>The shipped file is checked here too, because a prefix can be unregistered while its YAML
+     * stays: that combination is the one that would leave {@code configs/phenomenon.yml} sitting in
+     * the tree contributing a subtree no bean ever reads — precisely the inert-file state this class
+     * was written to catch, reached from the other direction.
+     */
+    @Test
+    void thePhenomenonPrefixesAreNoLongerRegistered() {
+        Set<String> registered = new TreeSet<>();
+        for (ConfigKey key : registeredPrefixes()) {
+            registered.add(key.prefix());
+        }
+
+        List<String> survivors = registered.stream()
+                .filter(prefix -> prefix.equals(PHENOMENON_PREFIX) || prefix.startsWith(PHENOMENON_PREFIX))
+                .toList();
+        assertEquals(List.of(), survivors,
+                "A phenomenon prefix is registered again. The system was removed - package, config "
+                        + "file, scheduled sweep and all - so a registered prefix here binds a config "
+                        + "class nothing can reach, or reintroduces the family through a back door.\n"
+                        + survivors);
+
+        assertFalse(shippedConfigs().contains("phenomenon.yml"),
+                "configs/phenomenon.yml is shipped again while no prefix reads it. An unregistered "
+                        + "prefix with a file behind it is an INERT config: the merged tree carries "
+                        + "the subtree, no bean binds it, FAIL_ON_UNKNOWN_PROPERTIES is off, and both "
+                        + "this class and ConfigResourcesTest pass over it silently.");
+    }
+
+    /** The file names {@code ClasspathConfigProvider} finds under {@code configs/}, verbatim. */
+    private static Set<String> shippedConfigs() {
+        Set<String> found = new TreeSet<>();
+        for (var resource : new ClasspathConfigProvider("configs", ConfigFormatRegistry.defaultRegistry())
+                .getConfigResources()) {
+            // ConfigResource is a record, so the accessor is source(), not a getter.
+            String source = resource.source();
+            found.add(source.substring(source.lastIndexOf('/') + 1));
+        }
+        return found;
     }
 
     /**

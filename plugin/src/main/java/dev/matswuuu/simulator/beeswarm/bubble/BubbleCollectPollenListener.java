@@ -49,8 +49,8 @@ import java.util.function.Consumer;
  * <p>The monolith hard-coded {@code 0.02} in both of its pollen listeners, while the two
  * bee-gather listeners roll against the config's {@code gatherSpawnProbability}. So this is not
  * {@link BubbleService#getGatherSpawnProbability()} — that is the configured probability
- * <em>times</em> the rain phenomenon's multiplier, and using it here would silently give the player's
- * passive the rain phenomenon's boost, which the monolith never did. Named so a balance pass has one
+ * <em>times</em> the service's spawn-probability multiplier, and using it here would silently give
+ * the player's passive the rain bonus, which the monolith never did. Named so a balance pass has one
  * number to move.
  *
  * <h2>Why a random bee, and why an index</h2>

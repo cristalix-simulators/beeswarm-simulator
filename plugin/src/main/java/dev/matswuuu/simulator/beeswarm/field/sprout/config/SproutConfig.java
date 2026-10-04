@@ -39,7 +39,7 @@ import java.util.Map;
  * gummysprout 5}. So a reader has to divide: a common sprout is drawn 62% of the time, a rare 29%,
  * an epic 3.1%, a legendary 0.16% and an emerald one 0.02%. A weight of zero or less means never,
  * which is why {@link #getSproutChances()} is {@code @PositiveOrZero} and not {@code @Positive} —
- * the same reason {@code configs/phenomenon.yml} states.
+ * the reason {@code configs/event.yml} states for its own durations.
  *
  * <h2>{@code moonsprout} is not in the map, and that is the point of it</h2>
  *
@@ -52,7 +52,7 @@ import java.util.Map;
  * <p>The monolith wrote it into every sprout as {@code removeTime = now + fadeTime} at spawn, and
  * the sweep drops a sprout whose {@code removeTime} has passed. {@code PT8M} in the shipped file,
  * re-keyed from Spring's {@code "pt8m"} because Jackson reads {@link Duration} as ISO-8601 — the
- * same spelling change {@code configs/phenomenon.yml} records for its own {@code period}.
+ * same spelling change {@code configs/event.yml} records for its own durations.
  */
 @Data
 public class SproutConfig {

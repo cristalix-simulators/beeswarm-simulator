@@ -49,12 +49,13 @@ import java.util.Map;
  * <h2>What is not here</h2>
  *
  * <ul>
- *   <li><b>{@code lifetime}'s phenomenon multiplier.</b> The monolith's
+ *   <li><b>{@code lifetime}'s multiplier.</b> The monolith's
  *       {@code FlameService.lifetimeMultiplier} defaulted to {@code 1} and was written by
  *       {@code DraughtPhenomenonHandler} from
- *       {@code beeswarm.phenomenon.draught.flame-lifetime-multiplier}. {@code phenomenon/} is a
- *       later wave, so the field is carried on {@link FlameService} at its {@code 1} default and
- *       the one line that would change it is named there.</li>
+ *       {@code beeswarm.phenomenon.draught.flame-lifetime-multiplier}. The phenomenon system has
+ *       since been removed outright and that handler was the only writer, so the field is carried
+ *       on {@link FlameService} at its {@code 1} default and nothing in {@code src/main} changes
+ *       it.</li>
  *   <li><b>Everything the client payload needed.</b> {@code SpawnFlamesPayload} carried only the
  *       positions and removal times, all of which {@link Flame} holds.</li>
  * </ul>

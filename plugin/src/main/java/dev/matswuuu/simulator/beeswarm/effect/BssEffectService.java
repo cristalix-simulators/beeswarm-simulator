@@ -34,14 +34,16 @@ import java.util.function.Supplier;
  *       {@code removeIf(e -> e.getValue().isEnded())} plus replaying the global effects, and it is
  *       at {@link BssEffectMap#removeEnded(long)} and {@link #restore} instead — see those for
  *       where each half lives on this platform.</li>
- *   <li><b>{@code addGlobalEffect} / {@code removeGlobalEffect}.</b> Their only three callers are
+ *   <li><b>{@code addGlobalEffect} / {@code removeGlobalEffect}.</b> Their only three callers were
  *       {@code DraughtPhenomenonHandler}, {@code RainPhenomenonHandler} and
- *       {@code SnowPhenomenonHandler}, all in {@code phenomenon/} — one of the slices this wave
- *       leaves. Shipping a global registry with no phenomenon to fill it would be a component whose
- *       only readers are three classes that do not exist, so the pair is <b>not</b> ported and the
- *       phenomenon slice adds them alongside its own producers. The same reason
+ *       {@code SnowPhenomenonHandler}, all in {@code phenomenon/}. Shipping a global registry whose
+ *       only readers were three classes that did not exist would be a component nothing could reach,
+ *       so the pair was <b>not</b> ported — and the phenomenon system has since been removed outright,
+ *       so those three readers are now permanently gone rather than pending. The pair stays
+ *       unported: there is no producer left to fill a registry. The same reason
  *       {@code EffectProperties} (the monolith's config-shaped effect, which only the three
- *       phenomenon configurations used) is not ported either.</li>
+ *       phenomenon configurations used) is not ported either, and those configurations are deleted
+ *       with the rest of {@code phenomenon/}.</li>
  * </ul>
  *
  * <h2>The clock is injected, and that is the whole seam</h2>

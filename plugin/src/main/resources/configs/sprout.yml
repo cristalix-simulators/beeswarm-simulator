@@ -20,7 +20,7 @@
 #
 # `pt8m` and `pt15m` become PT8M and PT15M: Spring's relaxed Duration binding read the shorthand and
 # Jackson reads java.time.Duration, which parses ISO-8601 and nothing else. Same eight minutes, same
-# fifteen. This is the change configs/phenomenon.yml records for its own `period`.
+# fifteen. This is the same change configs/event.yml records for its own durations.
 #
 # # THE WEIGHTS ARE RELATIVE, NOT PERCENTAGES
 #

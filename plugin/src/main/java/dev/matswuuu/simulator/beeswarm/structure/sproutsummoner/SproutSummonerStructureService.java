@@ -42,8 +42,8 @@ import java.util.Objects;
  * names the kind outright and never calls the draw.
  *
  * <p>The picker is simulator-core's {@link WeightedRandomPicker}, which is what
- * {@code ProbabilityMap} became in Task 46 — the same class {@code FieldService} and
- * {@code PhenomenonService} draw with. It normalises by the total, which is exactly what
+ * {@code ProbabilityMap} became in Task 46 — the same class {@code FieldService} draws
+ * with. It normalises by the total, which is exactly what
  * {@code ProbabilityMap}'s cumulative axis did, so the distribution is unchanged.
  *
  * <p><b>A new picker per press</b>, for the monolith's reason and one more: the monolith built its

@@ -142,7 +142,7 @@ public class ProbabilityMap<T> {
     }
 
     /**
-     * The monolith's builder, kept for the later reward and phenomenon lists that build their maps
+     * The monolith's builder, kept for the later reward lists that build their maps
      * through it.
      */
     public static final class Builder<T> {

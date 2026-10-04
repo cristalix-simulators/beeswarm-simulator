@@ -86,7 +86,7 @@ import java.util.function.BiConsumer;
  * <p>The monolith cancelled the event and sent {@code beeswarm.challenge.ant.not-enough-passes}
  * ({@code "§cНет пропуска!"}). This project has no i18n layer, so the line is
  * {@link #NO_PASS_MESSAGE} — a hardcoded literal in English — delivered through a
- * {@link BiConsumer} seam, which is {@code SproutService}'s and {@code PhenomenonService}'s shape and
+ * {@link BiConsumer} seam, which is {@code SproutService}'s shape and
  * reuses {@code BeeSwarmSimulatorModule}'s existing {@code notifySproutPlayer}. The English rather
  * than the Russian is the same decision those two services made and for the same reason:
  * {@code AGENTS.md} says user-facing strings are hardcoded literals, and the port's convention has
@@ -138,8 +138,7 @@ public class AntAccessorStructureService implements StructureService.StructureRu
      * {@code localization/challenge/ant/en_US.json} → {@code "§cНет пропуска!"}. This project has no
      * i18n layer, so the key has no resolver and the Russian would be a literal on a server that may
      * not be one. The English is the same decision
-     * {@link dev.matswuuu.simulator.beeswarm.field.sprout.SproutService} and
-     * {@link dev.matswuuu.simulator.beeswarm.phenomenon.PhenomenonService} made, and the {@code §c} is
+     * {@link dev.matswuuu.simulator.beeswarm.field.sprout.SproutService} made, and the {@code §c} is
      * the monolith's own colour prefix carried through verbatim — it is a formatting code rather than
      * prose.
      *
@@ -167,8 +166,8 @@ public class AntAccessorStructureService implements StructureService.StructureRu
      *                            {@link java.util.function.Consumer} so it is
      *                            {@code BeeSwarmSimulatorModule#notifySproutPlayer} unchanged — that
      *                            method is already {@code Player#sendMessage(String)} with the
-     *                            logged-out race handled, and {@code SproutService} and
-     *                            {@code PhenomenonService} take the same two-argument shape
+     *                            logged-out race handled, and {@code SproutService} takes the same
+     *                            two-argument shape
      */
     public AntAccessorStructureService(AntChallengeService antChallengeService,
                                        SimulatorPlayerService<BeeSwarmPlayer> playerService,

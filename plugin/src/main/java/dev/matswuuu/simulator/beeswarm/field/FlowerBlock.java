@@ -293,11 +293,20 @@ public class FlowerBlock {
      * here, because {@link FlowerBlock} writes no blocks at all (see "What is not here"), so
      * dropping the state is the whole of the removal.
      *
-     * <p><b>What that fixes, and it was a live defect rather than a missing feature.</b> With
+     * <p><b>What that fixed, and it was a live defect rather than a missing feature.</b> With
      * nothing consulting a state's {@code removeTime}, a flower that had <b>ever</b> been watered
-     * kept the 7 000 ms period until it was unloaded — so the first rain left every flower in the
-     * game regrowing about 43% more often, permanently. See
-     * {@link dev.matswuuu.simulator.beeswarm.phenomenon.natural.RainPhenomenonHandler}.
+     * kept the 7 000 ms period until it was unloaded. At the time the rain handler was the wide
+     * producer — it watered <em>every flower in the game</em> — so the first rain made all of them
+     * regrow about 43% more often, permanently.
+     *
+     * <p><b>WET has exactly one producer again, and it is the sprinkler.</b> The phenomenon system
+     * that carried the second one has been removed outright, which leaves this method reading a
+     * state that only
+     * {@link dev.matswuuu.simulator.beeswarm.field.sprinkler.SprinklerService} writes — which is
+     * what {@link FlowerStateKey}'s own javadoc has always said WET is. Note the permanence above
+     * was closed by the <em>sweep</em>, not by removing the rain: the sweep judges each state on
+     * its own producer's deadline, so it was already honouring the rain's expiry while both
+     * producers existed.
      *
      * <p>The {@code -1} sentinel below is the same shape of hole, kept because it costs one
      * comparison and because the ICE term that can trigger it is the freeze ability's.

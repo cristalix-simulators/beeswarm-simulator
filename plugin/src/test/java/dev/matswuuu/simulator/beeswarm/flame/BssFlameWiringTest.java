@@ -128,7 +128,7 @@ class BssFlameWiringTest {
         // challenge in its PlayerAntChallengeData state forever with no reward, no teleport back to
         // spawn and no end packet.
         //
-        // The TENTH is the celebration sweep, and it is the THIRD time these two have moved together.
+        // The TENTH was the celebration sweep, and it is the THIRD time these two have moved together.
         // It is the mirror image of the ant challenge's failure mode and the reason it is named
         // rather than counted: the sweep only ADDS and REMOVES, so a version that died silently
         // would leave the easter bunnies standing forever after their window closed, and the end
@@ -136,21 +136,38 @@ class BssFlameWiringTest {
         // nothing in the server output. It is also the THIRD sweep that pays (the certain egg a
         // player who finds every bunny gets).
         //
+        // AND BACK TO NINE, when the phenomenon system was removed. That is the FOURTH time these
+        // two have moved together and the first time one has gone DOWN rather than up. The count is
+        // the weaker half of this assertion and the enumeration below is why deleting a sweep is not
+        // a way to pass it: the phenomenon sweep cannot be satisfied by renaming another one,
+        // because each name must appear exactly once and the final assertion requires every
+        // scheduleRepeating call to pass a TASK_NAME constant no other sweep shares.
+        //
+        // What removing it cost is worth recording, because both of the multiplier fields the
+        // phenomenon handlers were the FIRST producers of are back to having no writer at all:
+        // `FlameService.setLifetimeMultiplier` and `BubbleService.setSpawnProbabilityMultiplier`
+        // are now written by nothing outside their own tests, so both services read their
+        // multipliers at 1.0 for the whole life of the server. That is the state the flame and
+        // bubble slices shipped in, and the state their setters and their own tests still hold.
+        // `noPhenomenonSweepSurvivesAnywhereInTheCompositionRoot` is the absence claim beside this
+        // one; it is deliberately a separate test rather than an eleventh clause here, because
+        // "the file does not mention phenomena" is a different statement from "the file schedules
+        // nine named sweeps" and either can fail without the other.
+        assertEquals(9, count(module, "SafeScheduler.scheduleRepeating("),
+                "nine sweeps: the effect expiry and the sprinkler from earlier slices, the flame "
+                        + "and the bubble from slice 38, the walking-passive sweep from slice 40, "
+                        + "the flower-state expiry sweep from the field unfreeze, the sprout sweep "
+                        + "from the sprout slice, the ant challenge sweep from the ant-challenge "
+                        + "slice, and the celebration sweep from the celebration slice. "
+                        + "A tenth would be a sweep this test has never "
+                        + "heard of; one of these scheduled twice would pay every flame twice, "
+                        + "because Bukkit runs two independent timers.\n" + module);
+        //
         // NOT WEAKENED, and the reason is the list rather than the number. "One of these scheduled
         // twice" is still covered and more sharply, because each name must APPEAR exactly once
         // rather than merely be counted - so the two properties can no longer trade places, and the
         // final assertion below also requires that every sweep passes a TASK_NAME constant, so a
         // tenth could not be satisfied by renaming an existing one.
-        assertEquals(10, count(module, "SafeScheduler.scheduleRepeating("),
-                "ten sweeps: the effect expiry and the sprinkler from earlier slices, the flame "
-                        + "and the bubble from slice 38, the phenomenon sweep from slice 39, the "
-                        + "walking-passive sweep from slice 40, the flower-state expiry sweep "
-                        + "from the field unfreeze, the sprout sweep from the sprout slice, the "
-                        + "ant challenge sweep from the ant-challenge slice, and the celebration "
-                        + "sweep from the celebration slice. "
-                        + "An eleventh would be a sweep this test has never "
-                        + "heard of; one of these scheduled twice would pay every flame twice, "
-                        + "because Bukkit runs two independent timers.\n" + module);
         //
         // The identifiers, as source text, rather than the constants' VALUES: `BssEffectService
         // .TASK_NAME` is the string "beeswarm-effect-expiry", and that string appears nowhere in the
@@ -162,7 +179,6 @@ class BssFlameWiringTest {
                 "SprinklerService.TASK_NAME",
                 "FlameService.TASK_NAME",
                 "BubbleService.TASK_NAME",
-                "PhenomenonService.TASK_NAME",
                 "WalkingPassiveService.TASK_NAME",
                 "FieldService.STATE_SWEEP_TASK_NAME",
                 "SproutService.TASK_NAME",
@@ -181,6 +197,76 @@ class BssFlameWiringTest {
                 "every scheduled sweep must pass a TASK_NAME constant, and no two of them may share "
                         + "one - otherwise SafeScheduler's log lines could not tell two dead tasks "
                         + "apart and this count would be satisfiable by renaming.\n" + module);
+    }
+
+    /**
+     * The phenomenon system is gone from the composition root, and this is the claim that says so.
+     *
+     * <p><b>Deliberately separate from {@link #bothSweepsAreScheduledThroughSafeSchedulerAtTheMonolithsPeriods()}
+     * and stronger than a count going down.</b> That test says the file schedules nine named sweeps
+     * and names them; a tenth re-added under a name it already knows would be caught there, but a
+     * phenomenon sweep rebuilt under a <em>new</em> service name would simply push the count to ten
+     * and fail on the count — which is a build failure, but one whose message says "a sweep this
+     * test has never heard of" rather than "you removed the phenomenon system and it is back".
+     * This one is written to fail on the subsystem, not on the arithmetic.
+     *
+     * <p><b>Case-insensitive over the whole file, not just the identifiers.</b> A leftover import, a
+     * field, an accessor nothing calls, or a paragraph of javadoc still describing a phenomenon sweep
+     * all fail here. That last case is the point: the removal invalidates every comment that named
+     * the system <em>by definition</em>, and a stale javadoc is a lie a compiler cannot see. A
+     * source-text assertion is the only thing in this repository that can catch one.
+     *
+     * <p>The package is asserted gone separately, by {@code BssFlameWiringTest}'s own directory
+     * listing companion {@link #thePhenomenonPackageIsGone()} — a comment can be wrong while the code
+     * is right, and code can be right while the file is still on disk.
+     */
+    @Test
+    void noPhenomenonSweepSurvivesAnywhereInTheCompositionRoot() {
+        String module = moduleSource();
+        String lower = module.toLowerCase(java.util.Locale.ROOT);
+
+        assertEquals(-1, lower.indexOf("phenomenon"),
+                "the composition root still mentions the phenomenon system. It was removed outright -"
+                        + " package, four config prefixes, configs/phenomenon.yml, the sweep and both"
+                        + " handler seams - so a surviving import, field, accessor or javadoc"
+                        + " paragraph is litter that names a class which no longer exists.\n"
+                        + firstOccurrence(module, lower, "phenomenon"));
+        assertEquals(-1, lower.indexOf("stormeverywhere"),
+                "stormEverywhere was WorldWeather's only production implementation and the rain"
+                        + " handler's only caller. With the phenomenon system gone it reads nothing,"
+                        + " so keeping it is a private method nothing calls.\n"
+                        + module);
+    }
+
+    /**
+     * The {@code phenomenon/} package directory does not exist, at either source root.
+     *
+     * <p>The other half of {@link #noPhenomenonSweepSurvivesAnywhereInTheCompositionRoot()}: that one
+     * reads one file, and this one reads a directory listing, so neither can pass while the other
+     * fails. A deleted class that had no wiring left behind — a config bean, a handler interface, an
+     * enum — would compile fine and be caught only here.
+     */
+    @Test
+    void thePhenomenonPackageIsGone() {
+        for (String root : List.of("", "plugin/")) {
+            Path directory = Path.of(root, "src/main/java/dev/matswuuu/simulator/beeswarm/phenomenon");
+            assertFalse(Files.exists(directory),
+                    directory + " exists. The phenomenon system was removed, so this is dead source"
+                            + " on disk: it compiles, nothing registers it, and the next reader finds"
+                            + " twelve files that look live.");
+        }
+    }
+
+    /** The line carrying the first case-insensitive hit, so a failure names where to look. */
+    private static String firstOccurrence(String module, String lower, String needle) {
+        int at = lower.indexOf(needle);
+        if (at < 0) {
+            return "";
+        }
+        int from = module.lastIndexOf('\n', at) + 1;
+        int to = module.indexOf('\n', at);
+        return "first at line " + module.substring(0, at).chars().filter(c -> c == '\n').count() + ": "
+                + module.substring(from, to < 0 ? module.length() : to);
     }
 
     /**

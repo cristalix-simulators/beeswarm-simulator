@@ -73,7 +73,7 @@ import java.util.function.Supplier;
  * {@code @Scheduled(fixedRate = 1, SECONDS)} doing three things per pass. Every sweep in this
  * repository is a method on the service that owns the state it walks — {@code SprinklerService.tick},
  * {@code FlameService.tick}, {@code BubbleService.tick}, {@code WalkingPassiveService.tick},
- * {@code PhenomenonService.update}, and {@code FieldService.removeExpiredStates} for the one that
+ * and {@code FieldService.removeExpiredStates} for the one that
  * was itself a separate {@code @Component} in the monolith and was folded here for exactly this
  * reason. So the class is gone and {@link #tick()} is its body, scheduled by the composition root
  * through {@link dev.matswuuu.simulator.beeswarm.util.SafeScheduler} at
@@ -495,8 +495,8 @@ public class SproutService {
      * The kind a random spawn draws: the monolith's {@code getRandomSproutName}, whole.
      *
      * <p>Draw from {@code sproutChances} through {@link WeightedRandomPicker} — the class
-     * {@code ProbabilityMap} was replaced by in Task 46 and the one {@code FieldService} and
-     * {@code PhenomenonService} already draw with — and substitute
+     * {@code ProbabilityMap} was replaced by in Task 46 and the one {@code FieldService} already
+     * draws with — and substitute
      * {@link SproutName#MOON_SPROUT} for a common sprout drawn at night.
      *
      * <p><b>Day is {@code 12_300 <= time <= 23_850}</b>, the monolith's own arithmetic, so the night
@@ -526,7 +526,7 @@ public class SproutService {
      *
      * <p>{@link WeightedRandomPicker} skips a literal {@code 0.0} at draw time but <b>rejects a
      * negative weight</b> in its constructor, so the filter has to live in the caller — exactly the
-     * split {@code PhenomenonService.drawable()} makes and {@code FieldService.drawableColors}
+     * split {@code FieldService.drawableColors} makes, and
      * documents.
      */
     private Map<String, Double> drawableChances() {

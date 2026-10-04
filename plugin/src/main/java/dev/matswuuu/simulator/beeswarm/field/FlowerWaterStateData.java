@@ -19,10 +19,15 @@ package dev.matswuuu.simulator.beeswarm.field;
  * judges it, and {@link FieldService#removeExpiredStates(long)} acts on that — the monolith's
  * {@code FlowerStateUpdateScheduled}, which this port had been missing. Without it a flower that had
  * <em>ever</em> been watered kept the shorter period for the rest of its life, which made the boost
- * permanent rather than a two-second effect. Two producers write this state with two different
- * deadlines — {@link dev.matswuuu.simulator.beeswarm.field.sprinkler.SprinklerService}'s two
- * seconds and a rain phenomenon's whole declared duration — and the sweep reads each state's own
- * deadline rather than a shared duration, so neither can shorten the other.
+ * permanent rather than a two-second effect.
+ *
+ * <p><b>There was briefly a second producer, with a different deadline, and there is not one
+ * now.</b> The rain phenomenon wrote this state on every flower for its whole declared duration
+ * while it lasted, and the sweep read each state's own deadline rather than a shared one, so the two
+ * could not shorten each other. The phenomenon system has since been removed outright, which leaves
+ * {@link dev.matswuuu.simulator.beeswarm.field.sprinkler.SprinklerService} as the only writer — the
+ * state this class's javadoc and {@link FlowerStateKey}'s have always described. The sweep's
+ * judgement is unchanged by that and is still what makes the boost temporary.
  *
  * <h2>What is not here</h2>
  *

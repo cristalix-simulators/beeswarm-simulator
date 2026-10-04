@@ -34,7 +34,7 @@ import java.time.LocalDate;
  *
  * <p><b>No {@code startDate <= endDate} cross-field check.</b> One would need an {@code @AssertTrue}
  * method, and no validator beyond the Bean Validation annotations already on every config bean in
- * this project is tested anywhere here — {@code Phenomenon}'s javadoc declined to introduce a
+ * this project is tested anywhere here — the phenomenon declarations' javadoc declined to introduce a
  * {@code @DurationMin} for exactly this reason. A reversed range is also <em>harmless</em> rather
  * than crashing: {@link CelebrationService}'s test is
  * {@code startDate.isBefore(today) && endDate.isAfter(today)}, and a range with its ends swapped can
