@@ -24,8 +24,7 @@ import java.util.stream.Collectors;
 
 /**
  * What Beeswarm adds to the platform's player document: the pollen, the bees, the equipment, the
- * socketed item modifiers, the running effects, the structure cooldowns and the found easter
- * bunnies.
+ * socketed item modifiers, the running effects and the structure cooldowns.
  *
  * <p>The base {@code SimulatorPlayerDocument} owns the id, inventory, settings, donate, statistics,
  * quest/shop/battle-pass stores and the aura/pet selection; {@link #write} and {@link #read} delegate
@@ -105,6 +104,31 @@ import java.util.stream.Collectors;
  * progress of zero for the whole life of the system — no production caller of
  * {@code BssBadgeService.record} ever existed, only two lines in a javadoc example — so no player
  * had a rank or a bonus to lose. See {@code task-65-remove-badges-report.md} for the full audit.
+ *
+ * <h2>And the found-bunny set that was here is gone</h2>
+ *
+ * <p>The celebration system was removed, and with it this document's
+ * {@code celebrationBunniesFound} field — the fourth store this class has lost and the third of
+ * them a removal rather than an addition.
+ * {@link BeeSwarmPlayerDocumentTest#thereIsNoCelebrationBunniesFoundFieldOnThisDocumentAnymore()}
+ * is the assertion, and it is deliberately the shape of the two before it: no migration, no data
+ * step, no guard in {@link #read()}.
+ *
+ * <p><b>Documents already written keep their {@code celebrationBunniesFound} array, and that is
+ * the whole decision</b> — the same call {@code badges} and {@code honey} each made, for the same
+ * reason. Jackson is configured by the plugin's own {@code ObjectMapperModule} without
+ * {@code FAIL_ON_UNKNOWN_PROPERTIES}, so a stored {@code {"celebrationBunniesFound": [12, -40]}} is
+ * read as an absent key and ignored. Whether the stale key survives the player's next save depends
+ * on how {@code ru.cristalix.core}'s {@code PlayerDataService} applies a whole-document
+ * serialisation, which is a server-only artifact {@code AGENTS.md} forbids on the test classpath;
+ * it is not a correctness question either way, because the key is unreadable by construction.
+ *
+ * <p><b>What it cost, stated rather than hidden: nothing that was ever reachable.</b> The set only
+ * ever moved in {@code onFound}, which was the celebration's own right-click handler, and the only
+ * way to reach that handler was for a bunny NPC to be standing — which required the celebration
+ * sweep to fire, and {@code configs/celebration.yml}'s window closed in May 2025, so the sweep's
+ * range test could never pass on a server started since. The field was therefore always written as
+ * an empty array. See {@code task-67-remove-celebration-report.md} for the full audit.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -172,29 +196,6 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
      */
     private Map<String, Long> structureCooldowns = new LinkedHashMap<>();
 
-    /**
-     * The blocks of every easter bunny the player has found, as {@code Location.toBlockKey()} longs.
-     * The monolith's {@code User.celebrationDataMap.get("easter").found}, flattened — see
-     * {@link dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer#getCelebrationBunniesFound()}
-     * for why the polymorphic map became one set.
-     *
-     * <p><b>Added by the celebration slice, and it is a plain addition rather than a migration</b>,
-     * for {@link #structureCooldowns}' reason: a document written before this slice has no such key
-     * and {@link #read()} installs an empty set, so the player simply has found no bunnies yet —
-     * which is the good failure, and the safe one. It is the safe one because the reward
-     * {@link dev.matswuuu.simulator.beeswarm.celebration.easter.CelebrationEasterManager} grants on
-     * completing the set is keyed off the set being complete, so an empty one means the player can
-     * still earn it rather than has already earned it.
-     *
-     * <p>Copied for {@link #structureCooldowns}' reason: the player's set is live and the document's
-     * is not, so an alias would let a save observe a click that happened after it was taken. The
-     * values are immutable {@code Long}s, so a shallow copy of the entries is a deep copy. The
-     * {@code null} guard in {@link #read()} is for the other direction, where Jackson can hand this
-     * document a null — {@code @Data} generates a public setter, so a stored
-     * {@code {"celebrationBunniesFound": null}} calls it rather than leaving the key absent.
-     */
-    private Set<Long> celebrationBunniesFound = new LinkedHashSet<>();
-
     @Override
     protected BeeSwarmPlayer createPlayer(UUID playerId) {
         return new BeeSwarmPlayer(playerId);
@@ -242,10 +243,6 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
         // the player's field is final and initialised - the guards in #read are for the other
         // direction, where Jackson can hand this document a null.
         this.structureCooldowns = new LinkedHashMap<>(simulatorPlayer.getStructureCooldowns());
-        // Copied for structureCooldowns' reason: the player's set is live, so an alias would let a
-        // save observe a bunny click that happened after the save was taken. Immutable Long values,
-        // so a shallow copy of the entries is a deep copy.
-        this.celebrationBunniesFound = new LinkedHashSet<>(simulatorPlayer.getCelebrationBunniesFound());
     }
 
     /**
@@ -318,16 +315,6 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
                     player.getStructureCooldowns().put(id, deadline);
                 }
             });
-        }
-        // AND THEN the found-bunny set, for structureCooldowns' reason and with the same in-place
-        // refill: the player's set is final and is the live one. Cleared first so a document that
-        // carries no rows leaves the player with an empty set rather than whatever the constructor
-        // had - the same sequence the cooldowns above run.
-        player.getCelebrationBunniesFound().clear();
-        if (this.celebrationBunniesFound != null) {
-            this.celebrationBunniesFound.stream()
-                    .filter(Objects::nonNull)
-                    .forEach(key -> player.getCelebrationBunniesFound().add(key));
         }
         return player;
     }

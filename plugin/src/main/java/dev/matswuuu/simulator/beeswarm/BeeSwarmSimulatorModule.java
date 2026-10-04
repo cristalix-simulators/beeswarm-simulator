@@ -7,9 +7,6 @@ import dev.matswuuu.simulator.beeswarm.bubble.BubbleGatherListener;
 import dev.matswuuu.simulator.beeswarm.bubble.BubbleService;
 import dev.matswuuu.simulator.beeswarm.challenge.ant.AntChallengePollenListener;
 import dev.matswuuu.simulator.beeswarm.challenge.ant.AntChallengeService;
-import dev.matswuuu.simulator.beeswarm.celebration.CelebrationService;
-import dev.matswuuu.simulator.beeswarm.celebration.easter.CelebrationEasterManager;
-import dev.matswuuu.simulator.beeswarm.celebration.easter.EasterBunnyPort;
 import dev.matswuuu.simulator.beeswarm.structure.StructureNpcPlacer;
 import dev.matswuuu.simulator.beeswarm.structure.StructureType;
 import dev.matswuuu.simulator.beeswarm.structure.StructurePlacements;
@@ -115,24 +112,15 @@ import dev.matswuuu.simulator.player.SimulatorPlayerFactory;
 import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
 import dev.matswuuu.simulator.player.SimulatorPlayerService;
 import dev.matswuuu.simulator.world.SimulatorWorld;
-import gg.cristalix.wada.Wada;
-import gg.cristalix.wada.component.alert.IAlertManager;
-import gg.cristalix.wada.component.alert.data.HotBarMessage;
-import gg.cristalix.wada.component.flexiblenpc.IFlexibleNPCManager;
-import gg.cristalix.wada.component.flexiblenpc.common.FlexibleNPC;
-import lombok.extern.slf4j.Slf4j;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import ru.cristalix.core.CoreApi;
 import ru.cristalix.core.statistic.IPlayerStatisticService;
 import tools.jackson.databind.ObjectMapper;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
@@ -214,63 +202,22 @@ import java.util.function.Consumer;
  * field for the third reason above: it is reachable through {@code beeController.getHandler}, so a
  * field here would be a second reference to something the chain already owns.
  *
- * <p><b>{@code @Slf4j} was added by the celebration slice and this class had no logger at all
- * before it.</b> The reason is narrow and worth stating, because "the composition root should not
- * log" would be the wrong lesson to take: the celebration wiring is the first thing in this file that
- * resolves a MAP annotation at boot, and the two facts an operator needs about it - that no world
- * declares the {@code easter-bunny} point, and that one that does has no Bukkit world behind it -
- * are otherwise unobservable. Every other boot-time warning in this repository lives in the class
- * that can see the failure ({@code StructurePlacements.resolve}, {@code StructureNpcPlacer}), and
- * the two lines here have no such class to move into.
+ * <p><b>This class has no logger, and that is now its shape rather than an accident.</b> The
+ * celebration slice added {@code @Slf4j} for two boot-time warnings about the {@code easter-bunny}
+ * map point, and the celebration system is gone; nothing else in this file ever needed one. Every
+ * boot-time warning in this repository lives in the class that can see the failure
+ * ({@code StructurePlacements.resolve}, {@code StructureNpcPlacer}), and the celebration wiring was
+ * the one exception, so the exception went with it.
  *
- * <p>It is invisible to {@code BssItemWiringTest.theOnlyServiceTheModuleHoldsWithNoReaderIsTheEquipment},
- * which is the reason to check rather than assume: that test's {@code declaredFields()} is a
- * <em>source-text</em> sweep, and a Lombok-generated {@code log} field appears in no source line, so
- * it is neither counted as an unread service nor able to hide one.
+ * <p>That is worth writing down because "the composition root should not log" is the <em>wrong</em>
+ * lesson to draw from it: the reason was never the role, it was that those two lines had no smaller
+ * class to move into. It was also invisible to
+ * {@code BssItemWiringTest.theOnlyServiceTheModuleHoldsWithNoReaderIsTheEquipment}, which is the
+ * reason to check rather than assume: that test's {@code declaredFields()} is a <em>source-text</em>
+ * sweep, and a Lombok-generated {@code log} field appears in no source line, so it was neither
+ * counted as an unread service nor able to hide one.
  */
-@Slf4j
 public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModule> {
-
-    // ------------------------------------------------------------------------------------------
-    // Constants. There were none before the celebration slice; these two are here because the wiring
-    // below is long and both values belong to the subsystem rather than to a statement.
-    // ------------------------------------------------------------------------------------------
-
-    /**
-     * The map point name an easter bunny stands on. The monolith's
-     * {@code gameWorldService.getAllPoints("easter-bunny")} literal, verbatim.
-     *
-     * <p><b>It is a MAP name and not a config key, which is why no config file carries it and why
-     * nothing here can prove a shipped map has one.</b> {@code configs/event.yml} records the same
-     * class of unknown for its {@code event-text} and {@code event-portal} objects: whether a map
-     * declares a point is a property of the map, not of this repository. The wiring below warns
-     * once at boot when no world answers it.
-     */
-    public static final String EASTER_BUNNY_POINT = "easter-bunny";
-
-    /**
-     * A <b>fresh</b> {@code new V3(0.8, 0.8, 0.8)}, for
-     * {@code FlexibleNPC.builder().entityScaleData(...)} — the easter bunny is rendered at 80% scale.
-     *
-     * <p><b>A method and not a constant, and that is not tidiness.</b> {@code gg.cristalix.wada.math.V3}
-     * is <b>mutable</b>: verified with {@code javap} against the resolved {@code 4.18.1} jar, it
-     * carries {@code set(double,double,double)} and {@code add(double,double,double)} alongside the
-     * chaining arithmetic, so it is a builder-style value rather than an immutable point. A shared
-     * {@code static final V3} handed to {@code entityScaleData} once per spawn would let anything
-     * downstream mutate it and silently change the scale of every bunny spawned afterwards. One
-     * instance per bunny is the only safe reading of a mutable value, and it costs one allocation per
-     * easter bunny per celebration.
-     *
-     * <p>Public so the wiring test can assert the monolith's number is carried rather than a rounder
-     * {@code 1.0}, which is the value that would look right and change every bunny's size.
-     *
-     * <p>Fully qualified because this file already single-type-imports the game's own
-     * {@code dev.matswuuu.simulator.beeswarm.util.V3}, and a second bare {@code V3} import would be
-     * an ambiguous-reference error at every use including the pre-existing ones.
-     */
-    public static gg.cristalix.wada.math.V3 easterBunnyScale() {
-        return new gg.cristalix.wada.math.V3(0.8, 0.8, 0.8);
-    }
 
     // ------------------------------------------------------------------------------------------
     // What this module hands OUT. Every other field in this class is built here and read here; these
@@ -607,6 +554,23 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * <p>{@code null} between the two hooks, which is never observable — a repeating task cannot fire
      * before the plugin is enabled.
      *
+     * <p><b>This is the last of the nine {@code SafeScheduler} sweeps {@link #postInit()} schedules,
+     * and {@code postInit()}'s comment says so.</b> It has been last twice — before the celebration
+     * slice added a tenth after it, and again now that the celebration system is gone — and
+     * {@code BssAntChallengeWiringTest.theModuleSweepCountCommentIsNotStale} is what stops that claim
+     * from going stale a third time.
+     *
+     * <p><b>A note on the ordinals in {@code postInit()}'s comments, and a pre-existing error.</b>
+     * The eight older ones say "the ninth of the thirteen", "the twelfth of the thirteen" and so on,
+     * and <b>the thirteen was already wrong before either removal</b>:
+     * {@link SimulatorModule#preInit()} schedules <b>five</b> tasks (counted with {@code javap}
+     * against the resolved platform jar) and this file scheduled nine, so the hierarchy ran fourteen.
+     * They are left alone rather than renumbered on a guess about what they were counting — that is
+     * an audit of eight comments and not this slice's job — and this note is the record of it. What
+     * this repository actually asserts is the {@code scheduleRepeating} count in
+     * {@code BssFlameWiringTest} and the {@code TASK_NAME} enumeration beside it, and that is the
+     * nine this field's sibling comment names.
+     *
      * @see dev.matswuuu.simulator.beeswarm.challenge.ant.AntChallengeService
      */
     private AntChallengeService antChallengeService;
@@ -614,48 +578,6 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
     /** {@link #sproutService()}'s reason, for the wiring test. */
     AntChallengeService antChallengeService() {
         return this.antChallengeService;
-    }
-
-    /**
-     * The celebration sweep and the easter bunny manager behind it, built in {@link #registerBeans()}
-     * and <b>scheduled</b> in {@link #postInit()}, beside the ant challenge sweep.
-     *
-     * <p>A field for {@link #bubbleService()}'s reason and with the same reader shape: a Bukkit
-     * repeating task over this service's own registry of active celebration names, so it needs no
-     * per-player hook and is not one of this class's handed-out services. It is the <b>ninth</b>
-     * {@code SafeScheduler} sweep in {@link #postInit()}, and the count {@code BssFlameWiringTest}
-     * asserts — that test counts {@code scheduleRepeating} calls in this file, which is why it moved
-     * from nine to ten on the celebration slice and back from ten to nine when the weather-event
-     * sweep was removed with the rest of that system.
-     *
-     * <p><b>A note on the ordinals in {@code postInit()}'s comments, and a pre-existing error.</b>
-     * The eight older ones say "the ninth of the thirteen", "the twelfth of the thirteen" and so on,
-     * and <b>the thirteen was already wrong before this slice</b>:
-     * {@link SimulatorModule#preInit()} schedules <b>five</b> tasks (counted with {@code javap}
-     * against the resolved platform jar) and this file scheduled nine, so the hierarchy ran fourteen.
-     * They are left alone rather than renumbered on a guess about what they were counting — that is
-     * an audit of eight comments and not this slice's job — and this note is the record of it. The
-     * one the celebration slice made actively <em>false</em> was the ant challenge's "and last",
-     * which is gone and which {@code BssAntChallengeWiringTest} now guards. What this repository
-     * actually asserts is the {@code scheduleRepeating} count in {@code BssFlameWiringTest} and the
-     * {@code TASK_NAME} enumeration beside it, and that is the nine this field's comment names.
-     *
-     * <p><b>Both halves live in one field because only the service is scheduled.</b> The manager is
-     * reached through the service's two seams ({@code onStart}, {@code onEnd}) and is held by those
-     * lambdas, which the {@link org.bukkit.scheduler.BukkitTask} keeps alive — so it is deliberately
-     * NOT a field of its own. Handing a locally-constructed manager to a constructor and letting the
-     * task reference it is what keeps this file from growing a field whose only reader is a lambda.
-     *
-     * <p>{@code null} between the two hooks, which is never observable — a repeating task cannot
-     * fire before the plugin is enabled.
-     *
-     * @see dev.matswuuu.simulator.beeswarm.celebration.CelebrationService
-     */
-    private CelebrationService celebrationService;
-
-    /** {@link #bubbleService()}'s reason, for the wiring test. */
-    CelebrationService celebrationService() {
-        return this.celebrationService;
     }
 
     /**
@@ -919,35 +841,6 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                         .map(dev.matswuuu.world.BaseWorld::getWorld)
                         .orElse(null);
 
-        // Wada's NPC manager and alert manager, resolved per call rather than once here. Two reasons,
-        // and the first is the load-bearing one: Wada's module is registered before this one in
-        // BeeSwarmSimulatorPlugin.init() and registerModule calls init() eagerly, so `Wada.get()`
-        // succeeds - but resolving once at registerBeans() and caching it would freeze a manager
-        // reference across a Wada reload, and the guard has nowhere to live. Per call is what lets
-        // StructureNpcPlacer's existing "a missing NPC manager is a warning, not a throw" behaviour
-        // be reused instead of reinvented.
-        //
-        // The guards are RuntimeException and LinkageError together, and the pair is not
-        // interchangeable: a Wada whose component is absent throws NoClassDefFoundError, which is an
-        // Error, so catching RuntimeException alone would take the plugin down over a cosmetic
-        // rabbit. This is the same catch pair StructureNpcPlacer uses.
-        java.util.function.Supplier<IFlexibleNPCManager> wadaNpcManager =
-                () -> {
-                    try {
-                        return Wada.get().getFlexibleNPCManager();
-                    } catch (RuntimeException | LinkageError e) {
-                        throw new IllegalStateException("Wada's NPC manager is unavailable: " + e, e);
-                    }
-                };
-        java.util.function.Supplier<IAlertManager> wadaAlerts =
-                () -> {
-                    try {
-                        return Wada.get().getAlertManager();
-                    } catch (RuntimeException | LinkageError e) {
-                        throw new IllegalStateException("Wada's alert manager is unavailable: " + e, e);
-                    }
-                };
-
         // FieldService, and `worldIds` is the seventh seam of this file's function-reference seams —
         // after this::findPosition, this::findPlayer, this::findPlayer(UUID), this::findBukkitPosition,
         // the WorldFlowers lambda below and the StructureNpcPlacer lookup at
@@ -1164,164 +1057,6 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 placements,
                 this::findPlayer,
                 findWorld);
-
-        // The easter celebration. The monolith's Spring graph for it was four beans -
-        // CelebrationService, EasterCelebrationProperties, CelebrationEasterManager and the two
-        // event listeners - and this is the same wiring in the same order, with the listeners
-        // inlined into the service's two seams because this platform has no custom-event surface.
-        //
-        // WHERE THE BUNNIES STAND, resolved here for the same reason the ten structure points are a
-        // dozen statements above: it reads the maps, and the worlds are platform state that exists
-        // from preInit() onward.
-        //
-        // The monolith's `gameWorldService.getAllPoints("easter-bunny")` returned every point of that
-        // name across every game world, so the walk is over `worldService.getWorlds()` and takes a
-        // match from EACH world rather than stopping at the first - a single point per world, which
-        // is the shape getAllPoints had. StructurePlacements.resolve cannot do this: it is
-        // first-match-wins over world id order, because a structure declares ONE point and a
-        // celebration declares a NAME that several worlds may each answer. So this loop is its own
-        // and is not folded into StructurePlacements.
-        //
-        // `getLocation()`, not `getAdjustedLocation()`, for the reason the PointLookup seam above
-        // states: the platform's requireLocation applies the point's tag as up to five
-        // whitespace-separated offsets and throws MalformedTagException on a non-numeric one, and a
-        // map annotation must not be able to take boot down. WorldHiveSlots reads getLocation() for
-        // this same reason.
-        //
-        // The `.add(0.5, 0, 0.5)` centring is the monolith's `UtilV3.toLocation(point.getV3(), world)
-        // .add(0.5, 0, 0.5)` and it belongs HERE rather than in CelebrationEasterManager: the
-        // manager receives block centres as data and its unit test does not need a world to make
-        // one. It is a point's own centring, not a rule the celebration has.
-        // `findWorld.apply(worldId)`, and deliberately the NAMED local rather than a third
-        // world-id-to-Bukkit-World resolution in this file: that local's own comment calls a world
-        // identity resolved two ways the hazard this change exists to remove, and three live bugs
-        // came from the old `World.getName()` mismatch. This block is a fourth consumer of it.
-        List<Location> bunnyLocations = new ArrayList<>();
-        for (String worldId : StructurePlacements.sorted(worldService.getWorlds())) {
-            Optional<SimulatorWorld> world = worldService.getWorld(worldId);
-            if (world.isEmpty() || world.get().getMap() == null) {
-                continue;
-            }
-            Optional<dev.matswuuu.world.WorldPoint> point = world.get().getMap().getPoint(EASTER_BUNNY_POINT);
-            if (point.isEmpty()) {
-                continue;
-            }
-            World bukkitWorld = findWorld.apply(worldId);
-            if (bukkitWorld == null) {
-                log.warn("The '{}' world declares a '{}' point but this server has no Bukkit world "
-                                + "for it, so no easter bunny is placed there.", worldId,
-                        EASTER_BUNNY_POINT);
-                continue;
-            }
-            // The `.clone()` is load-bearing. WorldPoint.getLocation() hands back an object the map
-            // owns, and `setWorld` + `add` on it would mutate the map's own instance - so every
-            // world that declared this point would share one Location and every bunny would stand in
-            // the last world resolved. `add` alone would not alias, but the clone is what makes the
-            // setWorld below safe.
-            Location centre = point.get().getLocation().clone();
-            centre.setWorld(bukkitWorld);
-            bunnyLocations.add(centre.add(0.5, 0, 0.5));
-        }
-        if (bunnyLocations.isEmpty()) {
-            // A warning rather than a failure, and the same call StructureNpcPlacer's missing-NPC-
-            // manager branch makes. `easter-bunny` is a MAP point name with no config key behind it,
-            // so this is the only place the absence can be noticed - and it is exactly the
-            // map-level unknown configs/event.yml records for its `event-text` and `event-portal`
-            // objects. A celebration that starts, announces and stands no bunnies is a dead easter,
-            // not a broken server, so nothing here throws.
-            log.warn("No game world declares a '{}' point, so the easter celebration will start and "
-                    + "stand no bunnies. The name lives in the MAP files, not in any config; see "
-                    + "configs/celebration.yml.", EASTER_BUNNY_POINT);
-        }
-
-        // The Wada seam, and deliberately a LOCAL rather than a field. Its only reader is the
-        // CelebrationEasterManager constructor two statements down, and AGENTS.md's rule is that a
-        // service with no reader is a bare `new` - never a field. The three calls are the monolith's
-        // three Wada calls verbatim; see EasterBunnyPort for the javap evidence and the method table.
-        //
-        // `Wada.get()` is guarded exactly as StructureNpcPlacer guards it, for the same reason:
-        // Wada's module is registered before this one, so its absence is a wiring bug, but it is
-        // some cosmetic rabbits and taking the plugin down over it would cost every other subsystem.
-        // The guards live per call rather than once at construction so a Wada that appears later
-        // (it cannot - registration is by module init order) still finds the calls working.
-        EasterBunnyPort bunnies = new EasterBunnyPort() {
-            @Override
-            public int spawn(Location location, Consumer<Player> onFound) {
-                FlexibleNPC npc = FlexibleNPC.builder()
-                        .entityType(EntityType.RABBIT)
-                        .entityScaleData(easterBunnyScale())
-                        .customName(CelebrationEasterManager.CUSTOM_NAME)
-                        .location(location)
-                        .shouldLookAtPlayer(true)
-                        .onPlayerRightClick((player, _) -> onFound.accept(player))
-                        .build();
-                wadaNpcManager.get().add(npc);
-                return npc.getNpcData().getEntityId();
-            }
-
-            @Override
-            public boolean remove(int npcId) {
-                IFlexibleNPCManager manager = wadaNpcManager.get();
-                FlexibleNPC npc = manager.getNpc(npcId);
-                if (npc == null) {
-                    // The case the monolith crashed on: remove(npcManager.getNpc(id)) with no null
-                    // check. See CelebrationEasterManager.removeBunnies.
-                    return false;
-                }
-                manager.remove(npc);
-                return true;
-            }
-
-            @Override
-            public void hotBarMessage(Player player, String message) {
-                wadaAlerts.get().sendHotBarMessage(
-                        HotBarMessage.builder().message(message).build(), player);
-            }
-        };
-
-        // The manager, and the monolith's CelebrationEasterManager with the Wada field replaced by
-        // the seam above and `MessageUtil.sendMessage(gamePlayer, Palette.GREEN, ...)` replaced by
-        // `this::notifySproutPlayer` - REUSED rather than a new copy, for the reason the structure
-        // wiring reuses it: it is already `Player#sendMessage(String)` with the logged-out race
-        // handled, and it is what makes the monolith's two "notification" lines visible at all.
-        // Palette.GREEN is gone with the Wada palette the rest of this file cannot put on a test
-        // classpath, and the lines carry their own leading section sign anyway.
-        //
-        // this::findPlayer is a Function<UUID, BeeSwarmPlayer> and the manager wants
-        // Function<Player, BeeSwarmPlayer>, so the Bukkit->UUID hop is a lambda here rather than a
-        // seventh function-reference seam: the manager's own javadoc records that findPlayer may
-        // answer null and that the click is then skipped.
-        //
-        // `this::grantEasterReward` rather than handing the manager the two services it needs, and
-        // CelebrationEasterManager.grantReward has the long reason: a Mockito mock of
-        // BeeSwarmPlayerService fails with NoClassDefFoundError on this module's test classpath, so a
-        // manager holding it would have had an untestable reward branch. The reward itself is the
-        // two lines of grantEasterReward below.
-        CelebrationEasterManager easterBunnies = new CelebrationEasterManager(
-                bunnyLocations,
-                bunnies,
-                player -> findPlayer(player.getUniqueId()),
-                this::grantEasterReward,
-                this::notifySproutPlayer);
-
-        // The service, with the monolith's two listeners inlined into its two seams:
-        // `celebration -> easterBunnies.spawnBunnies()` is
-        // CelebrationStartEasterEventListener.onEvent, and `celebration -> easterBunnies.removeBunnies()`
-        // is CelebrationEndEasterEventListener.onEvent. Both were one line each and neither read the
-        // payload, so a direct call is behaviourally identical for the one celebration that exists.
-        // `List.of(...)` plays the role Spring's collection injection into the service's constructor
-        // played; CelebrationService's javadoc names the one semantic that gives up (the listeners
-        // were typed to EasterCelebrationProperties, so they were filtered by celebration kind and a
-        // single Consumer is not).
-        //
-        // `LocalDate::now` is the monolith's `LocalDate.now()` and it is passed as a seam for the
-        // reason the shipped window closed in May 2025: with the real calendar no branch of this
-        // sweep is reachable. CelebrationServiceTest drives every one of them through this.
-        this.celebrationService = new CelebrationService(
-                List.of(configModule.getCelebrationConfig().get()),
-                celebration -> easterBunnies.spawnBunnies(),
-                celebration -> easterBunnies.removeBunnies(),
-                LocalDate::now);
 
         GameObject.REGISTRY.registerSubtype(BssTool.TYPE, BssTool.class);
         GameObjectDocument.REGISTRY.registerSubtype(BssTool.TYPE, BssItemDocument.class);
@@ -2333,39 +2068,6 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         }
     }
 
-    /**
-     * Gives a player the easter reward, {@code certain-egg-easter}. The monolith's
-     * {@code playerService.addItem(gamePlayer, ItemName.CERTAIN_EGG_EASTER, 1)}.
-     *
-     * <p><b>Two lines, and the platform's {@code addItem} is a different signature</b> — verified
-     * against the resolved {@code SimulatorPlayerService}: {@code addItem(T, GameObject)}, so the
-     * monolith's name-and-count pair becomes {@code create(name)} then {@code addItem}. This is
-     * {@code BssDonateItems.grant}'s non-countable branch and the right one: {@code BssEgg}
-     * implements {@code GameObject} and deliberately not {@code CountableItem}, so two rolled certain
-     * eggs of one species must stay two objects and a certain egg can never be a stack of one.
-     *
-     * <p>Not {@code BssDonateItems.grant} itself — that is a package-private class in
-     * {@code beeswarm.donate} whose own class comment calls it "the one place a <em>bought</em> item
-     * becomes an item", and widening a class and a method to serve a reward nobody bought would be
-     * the wrong direction. {@code BssShopHandler.proceedPurchase} is the same loop and is also not
-     * reusable: it wants a {@code ShopProduct} this subsystem has none of.
-     *
-     * <p><b>The throw is deliberately not caught here.</b>
-     * {@code gameObjectService.create} refuses a definition no catalogue declares, and
-     * {@code CelebrationEasterManager.grantReward} catches it, names it and says which config edit
-     * invalidates the reward — so a warning reaches the log rather than a stack trace vanishing into
-     * a Wada packet handler. {@code addItem} returning {@code false} needs no handling for the same
-     * reason {@code BssShopHandler} needs no handling for the shop's own: the platform has already
-     * sent the player "no room in the inventory".
-     */
-    private void grantEasterReward(BeeSwarmPlayer player) {
-        Objects.requireNonNull(beeswarmPlayerService,
-                "getPlayerService() runs inside preInit(), before registerBeans()")
-                .addItem(player, gameObjectService.create(
-                        dev.matswuuu.simulator.beeswarm.celebration.easter.CelebrationEasterManager
-                                .REWARD_ITEM));
-    }
-
     private V3 findPosition(SimulatorPlayer player) {
         Player bukkit = player.getPlayer();
         if (bukkit == null) {
@@ -2543,10 +2245,12 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 SproutService.PERIOD_TICKS,
                 SproutService.PERIOD_TICKS);
 
-        // The ant challenge sweep. (Its comment read "the THIRTEENTH and last of the thirteen this
-        // file schedules" until the celebration slice, which makes "and last" false; the ordinal goes
-        // with it. Both numbers were already wrong before that - the celebrationService field's
-        // comment has the arithmetic and names what the tests actually assert.)
+        // The ant challenge sweep, and the NINTH and last of the nine this file schedules. (Its
+        // comment used to claim the thirteenth and last of thirteen sweeps, which was already wrong
+        // before anything here; the celebration slice then added a tenth BEHIND it, which made "and
+        // last" false, and removing the celebration system put this sweep back in last place. The
+        // ordinal goes with the second half of that. See the ordinal note on the antChallengeService
+        // field for the arithmetic and what the tests actually assert.)
         // It is the monolith's AntChallengeInfoUpdateScheduled, folded onto the service that owns the
         // challenge registry - twenty ticks, which is its own @Scheduled(fixedRate = 1,
         // TimeUnit.SECONDS), unchanged, and both the resolution at which a challenge's deadline is
@@ -2573,41 +2277,6 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
                 AntChallengeService.TASK_NAME,
                 AntChallengeService.PERIOD_TICKS,
                 AntChallengeService.PERIOD_TICKS);
-
-        // The celebration sweep, and the TENTH and last of the ten this file schedules. It is the
-        // monolith's CelebrationService.updateCelebrations, whose @Scheduled(fixedRate = 1,
-        // TimeUnit.MINUTES) is 1200 ticks, unchanged. The ten is the count of scheduleRepeating calls
-        // in THIS file, which is what BssFlameWiringTest asserts - see the ordinal note on the
-        // celebrationService field.
-        //
-        // SafeScheduler for the reason every task here does, and the consequence is the mirror image
-        // of the ant challenge's: this task only ADDS and REMOVES, so a task that died silently would
-        // leave the bunnies standing forever after their window closed - and the removal sweep is
-        // the only thing that would ever take them down. One dead task, permanent NPCs, nothing in the
-        // server output. The guard is not per-celebration for the reason WalkingPassiveService guards
-        // its own pass: the granularity is the whole task.
-        //
-        // It also reaches the item grant through CelebrationEasterManager.onFound, which calls
-        // BeeSwarmPlayerService.addItem - and the reward names certain-egg-easter, a GameObject that
-        // BssCertainEggConfig generates from simulator.beeswarm.bee rather than from any file, so
-        // removing the `easter` bee type from configs/bee.yml would turn the grant into a name no
-        // catalogue declares. That is a config hazard, not a throw this guard has to survive: the
-        // click runs on the packet handler, not here.
-        //
-        // 1200 ticks buys almost nothing, and CelebrationService's javadoc is explicit about why:
-        // every comparison in the sweep is against a LocalDate, so there are two possible
-        // transitions per day and this decides within sixty seconds of local midnight which day it is.
-        // Preserved anyway, because a per-date timer would be a rewrite of the monolith's rule rather
-        // than a port of it.
-        //
-        // Scheduled from the main thread here and never from the injected `executor`: the sweep's
-        // start and end seams spawn and remove Bukkit NPC entities.
-        SafeScheduler.scheduleRepeating(plugin,
-                Objects.requireNonNull(celebrationService,
-                        "registerBeans() must run before postInit()")::updateCelebrations,
-                CelebrationService.TASK_NAME,
-                CelebrationService.PERIOD_TICKS,
-                CelebrationService.PERIOD_TICKS);
 
         // The ten structure NPCs, and the sixth thing this file does in postInit(). Not a
         // SafeScheduler task: it is a one-shot boot step, not a sweep, so there is nothing for the

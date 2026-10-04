@@ -36,9 +36,15 @@ import lombok.EqualsAndHashCode;
  * {@code eventId: placeholder} from the tower would resolve this entry and actually start it, so
  * keep the id one the tower will never send.
  *
- * <p>The monolith's real events are in-game ones — the celebration/easter and challenge/ant trees —
- * and they belong to Wave 3. When one lands, add it here beside this class and delete this one.
- * Keeping it would leave a dummy entry in the event list that a player could be shown.
+ * <p><b>The monolith's real events are both ported, and neither is an {@code EventProperties}, so
+ * this sentence is now history rather than a plan.</b> It read that the {@code celebration/easter}
+ * and {@code challenge/ant} trees "belong to Wave 3 — when one lands, add it here". Both landed:
+ * {@code AntChallengeService} is a self-contained sweep with its own client payloads, and the
+ * celebration system has since been removed outright. Neither was ever an event this class could
+ * have listed — see {@code configs/event.yml}'s header for why each of the four of this entry's
+ * seven required keys has nothing to carry. <b>What still holds is the reason this class exists at
+ * all:</b> keeping it would leave a dummy entry in the event list that a player could be shown, and
+ * nothing has replaced it.
  *
  * @see dev.matswuuu.simulator.beeswarm.BeeSwarmSimulatorPlugin#init()
  */

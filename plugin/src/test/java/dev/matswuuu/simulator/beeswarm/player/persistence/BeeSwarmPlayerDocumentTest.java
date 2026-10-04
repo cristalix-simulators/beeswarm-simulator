@@ -166,6 +166,40 @@ class BeeSwarmPlayerDocumentTest {
     }
 
     /**
+     * The fourth store is gone, and this is the assertion that says so.
+     *
+     * <p><b>The third field ever removed from this document, and it mirrors the two above rather
+     * than inventing a shape.</b> {@link #thereIsNoHoneyFieldOnThisDocumentAnymore()} did it for a
+     * number the platform can see and {@link #thereIsNoBadgesFieldOnThisDocumentAnymore()} for a map
+     * of per-player progress nothing reads; this does it for a per-player <em>set</em> nothing
+     * reads. Reflected rather than swept from source, for the same reason: a declared field is a
+     * Lombok-generated {@code getCelebrationBunniesFound()} the compiler can see, whatever its name.
+     *
+     * <p><b>Documents already written keep their {@code celebrationBunniesFound} array, and that is
+     * the decision.</b> No migration step and none is needed: {@code FAIL_ON_UNKNOWN_PROPERTIES} is
+     * off on the plugin's mapper, so a stored {@code {"celebrationBunniesFound": [12, -40]}} is read
+     * as an absent key and ignored — the identical claim {@code badges} and {@code honey} each
+     * carry. A player whose stored document still names the bunnies they found logs in, finds no
+     * bunny subsystem, and plays the game they had already earned.
+     *
+     * <p>What it cost was nothing that was ever reachable: the set only moved in the celebration's
+     * own NPC right-click handler, and reaching that needed a bunny standing, which needed the
+     * sweep to fire, and {@code configs/celebration.yml}'s window closed in May 2025. So it was
+     * always written as an empty array. The stale key's survival across the next save is not
+     * answerable from this classpath for {@code honey}'s and {@code badges}'s reason.
+     */
+    @Test
+    void thereIsNoCelebrationBunniesFoundFieldOnThisDocumentAnymore() {
+        for (var field : BeeSwarmPlayerDocument.class.getDeclaredFields()) {
+            assertNotEquals("celebrationBunniesFound", field.getName(),
+                    "BeeSwarmPlayerDocument declares a celebrationBunniesFound field again. The "
+                            + "celebration system was removed - package, config prefix, the "
+                            + "composition root's sweep and its Wada seams, and the per-player set "
+                            + "on BeeSwarmPlayer - so a second copy here is a store of progress "
+                            + "nothing can consume");
+        }
+    }
+    /**
      * A later mutation is not visible <em>through the document</em>: {@code write} snapshots each
      * entry rather than aliasing it, so the document keeps what the player had at save time.
      *

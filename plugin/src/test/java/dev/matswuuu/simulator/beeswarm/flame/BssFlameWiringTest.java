@@ -25,6 +25,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
+import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -57,6 +58,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * </ol>
  */
 class BssFlameWiringTest {
+
+    /**
+     * A class that extends Bukkit's {@code Event}. Compiled once because
+     * {@link #noClassInTheModuleIsABukkitEvent()} walks every source file in the module with it, and
+     * the pattern is the assertion rather than an implementation detail of it.
+     */
+    private static final Pattern EXTENDS_BUKKIT_EVENT = Pattern.compile("extends\\s+Event\\b");
 
     // ------------------------------------------------------------------ the composition root
 
@@ -152,14 +160,25 @@ class BssFlameWiringTest {
         // `noPhenomenonSweepSurvivesAnywhereInTheCompositionRoot` is the absence claim beside this
         // one; it is deliberately a separate test rather than an eleventh clause here, because
         // "the file does not mention phenomena" is a different statement from "the file schedules
-        // nine named sweeps" and either can fail without the other.
-        assertEquals(9, count(module, "SafeScheduler.scheduleRepeating("),
-                "nine sweeps: the effect expiry and the sprinkler from earlier slices, the flame "
+        // eight named sweeps" and either can fail without the other.
+        //
+        // AND BACK TO EIGHT, when the celebration system was removed. That is the FIFTH time these
+        // two have moved together. Nothing was weakened by it and the reason is worth being exact
+        // about, because the celebration sweep was the only one of the ten that neither added nor
+        // removed per-player state: it added and removed NPC entities, so a version that died
+        // silently would have left easter bunnies standing forever once their window closed. That
+        // argument is now history rather than a live concern - the shipped window closed in May
+        // 2025, so the sweep's range test could not pass at all - which is precisely why deleting
+        // the sweep is a removal of a dormant subsystem rather than a regression in a live one.
+        // The ant challenge sweep is last again, which `BssAntChallengeWiringTest
+        // .theModuleSweepCountCommentIsNotStale` is what stops from going stale a third time.
+        assertEquals(8, count(module, "SafeScheduler.scheduleRepeating("),
+                "eight sweeps: the effect expiry and the sprinkler from earlier slices, the flame "
                         + "and the bubble from slice 38, the walking-passive sweep from slice 40, "
                         + "the flower-state expiry sweep from the field unfreeze, the sprout sweep "
-                        + "from the sprout slice, the ant challenge sweep from the ant-challenge "
-                        + "slice, and the celebration sweep from the celebration slice. "
-                        + "A tenth would be a sweep this test has never "
+                        + "from the sprout slice, and the ant challenge sweep from the ant-challenge "
+                        + "slice. "
+                        + "A ninth would be a sweep this test has never "
                         + "heard of; one of these scheduled twice would pay every flame twice, "
                         + "because Bukkit runs two independent timers.\n" + module);
         //
@@ -167,7 +186,7 @@ class BssFlameWiringTest {
         // twice" is still covered and more sharply, because each name must APPEAR exactly once
         // rather than merely be counted - so the two properties can no longer trade places, and the
         // final assertion below also requires that every sweep passes a TASK_NAME constant, so a
-        // tenth could not be satisfied by renaming an existing one.
+        // ninth could not be satisfied by renaming an existing one.
         //
         // The identifiers, as source text, rather than the constants' VALUES: `BssEffectService
         // .TASK_NAME` is the string "beeswarm-effect-expiry", and that string appears nowhere in the
@@ -182,8 +201,7 @@ class BssFlameWiringTest {
                 "WalkingPassiveService.TASK_NAME",
                 "FieldService.STATE_SWEEP_TASK_NAME",
                 "SproutService.TASK_NAME",
-                "AntChallengeService.TASK_NAME",
-                "CelebrationService.TASK_NAME");
+                "AntChallengeService.TASK_NAME");
         int named = 0;
         for (String identifier : taskNameIdentifiers) {
             int occurrences = count(module, identifier);
@@ -254,6 +272,183 @@ class BssFlameWiringTest {
                     directory + " exists. The phenomenon system was removed, so this is dead source"
                             + " on disk: it compiles, nothing registers it, and the next reader finds"
                             + " twelve files that look live.");
+        }
+    }
+
+    /**
+     * No celebration code survives in the composition root.
+     *
+     * <p><b>The successor to the deleted {@code BssCelebrationWiringTest}'s
+     * {@code theServiceAndTheManagerAreBuiltExactlyOnce}, and deliberately narrower than the
+     * phenomenon sweep above.</b> That one is case-insensitive over the whole file <em>including
+     * comments</em>, and it can be, because nothing left behind needs the word. Here several
+     * comments deliberately do: {@code BeeSwarmSimulatorModule}'s class comment explains why the
+     * celebration slice added a logger and why that logger is gone again, the
+     * {@code antChallengeService} field records that its sweep has been last twice, and
+     * {@code postInit()}'s ant-challenge comment says the celebration sweep put a tenth behind it.
+     * A sweep that failed on those would be a sweep that forbids documenting a removal, so this one
+     * asserts against the <b>code</b> instead — comments and string literals stripped — and lets
+     * the prose stand.
+     *
+     * <p>What that costs and why it is still enough: a stripped-code needle cannot be satisfied by a
+     * comment, and a dead import, a field, an accessor, a {@code new CelebrationService(} or a
+     * {@code scheduleRepeating} call is code. {@link #bothSweepsAreScheduledThroughSafeSchedulerAtTheMonolithsPeriods()}
+     * is the other half, and it is the one that would notice a re-added <em>sweep</em> — a count of
+     * {@code scheduleRepeating} calls and an enumeration that no longer names
+     * {@code CelebrationService.TASK_NAME}.
+     */
+    @Test
+    void noCelebrationCodeSurvivesInTheCompositionRoot() {
+        String code = stripComments(moduleSource()).toLowerCase(java.util.Locale.ROOT);
+
+        for (String needle : List.of("celebration", "easterbunnyport", "easter_bunny_point",
+                "easterbunnyscale", "grantEasterReward".toLowerCase(java.util.Locale.ROOT))) {
+            assertEquals(-1, code.indexOf(needle),
+                    "the composition root's CODE still contains `" + needle + "`. The celebration "
+                            + "system was removed outright - package, config prefix, "
+                            + "configs/celebration.yml, the sweep, both Wada seam suppliers, the two "
+                            + "public constants and the reward grant - so a surviving import, field, "
+                            + "accessor or statement is litter naming a class which no longer "
+                            + "exists.\n" + firstOccurrence(moduleSource(),
+                            moduleSource().toLowerCase(java.util.Locale.ROOT), needle));
+        }
+        // The logger is the third thing the removal took, and it is the one a reader would not
+        // predict: `log` had exactly two readers and both were the boot-time warnings about the
+        // `easter-bunny` map point, so @Slf4j had no reader either. Asserted through the source
+        // because Lombok's generated field appears in no source line - which is also why
+        // BssItemWiringTest's declaredFields() sweep could neither count it nor hide one.
+        assertFalse(stripComments(moduleSource()).contains("@Slf4j"),
+                "the composition root is annotated @Slf4j again with nothing reading `log`. Every "
+                        + "boot-time warning in this repository lives in the class that can see the "
+                        + "failure (StructurePlacements.resolve, StructureNpcPlacer); the celebration "
+                        + "wiring was the one exception and it is gone.");
+    }
+
+    /**
+     * The {@code celebration/} package directory does not exist, at either source root.
+     *
+     * <p>The other half of {@link #noCelebrationCodeSurvivesInTheCompositionRoot()}: that one reads
+     * one file's code, and this one reads a directory listing, so neither can pass while the other
+     * fails. Five classes with no wiring left behind — {@code Celebration},
+     * {@code CelebrationService}, {@code EasterCelebrationConfiguration},
+     * {@code CelebrationEasterManager}, {@code EasterBunnyPort} — would compile fine against a dead
+     * config class and be caught only here.
+     */
+    @Test
+    void theCelebrationPackageIsGone() {
+        for (String root : List.of("", "plugin/")) {
+            Path directory = Path.of(root, "src/main/java/dev/matswuuu/simulator/beeswarm/celebration");
+            assertFalse(Files.exists(directory),
+                    directory + " exists. The celebration system was removed, so this is dead source"
+                            + " on disk: it compiles, nothing registers it, and the next reader finds"
+                            + " five files that look live.");
+        }
+    }
+
+    /**
+     * No file's <b>code</b> names a celebration class or the celebration package.
+     *
+     * <p>This is the whole-tree version of {@link #noCelebrationCodeSurvivesInTheCompositionRoot()},
+     * and it exists because the composition root is only one file. Four more held real code when
+     * the system was removed — {@code BeeSwarmConfigModule}'s supplier field and its
+     * {@code registerConfig} call, {@code BeeSwarmPlayer}'s per-player set and
+     * {@code BeeSwarmPlayerDocument}'s field, write block and read block — and none of them is in
+     * the composition root, so the sweep above would not have noticed any of them.
+     *
+     * <p><b>Comments are stripped and the needle is {@code beeswarm.celebration}, not the word
+     * {@code celebration}.</b> That is the same trade the sweep above makes and for the same reason.
+     * It is narrower than a bare {@code celebration} in one specific way that is worth stating:
+     * {@code AbilityCatalogueTest}, {@code BssAbilityEffectTest} and
+     * {@code BssAbilityWiringTest} all mention the <em>easter-bunny ability</em>, which is a
+     * surviving feature under {@code ability/easterbunny/} and is none of this slice's business. A
+     * bare-word sweep would have to exclude them by hand; the package needle needs no exclusion,
+     * because no surviving file imports or names the celebration package.
+     */
+    @Test
+    void noCodeInTheTreeNamesTheCelebrationPackage() {
+        Path root = Path.of("src/main/java/dev/matswuuu/simulator/beeswarm");
+        assertTrue(Files.isDirectory(root), "cannot find " + root.toAbsolutePath()
+                + ", so every assertion below would pass vacuously");
+
+        List<String> offenders = new ArrayList<>();
+        try (Stream<Path> files = Files.walk(root)) {
+            for (Path file : files.filter(p -> p.toString().endsWith(".java")).toList()) {
+                String code = stripComments(readSourceQuietly(file));
+                if (code.contains("beeswarm.celebration") || code.contains("CelebrationService")
+                        || code.contains("CelebrationEasterManager")
+                        || code.contains("EasterCelebrationConfiguration")) {
+                    offenders.add(root.relativize(file).toString());
+                }
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("Cannot walk " + root, e);
+        }
+
+        assertEquals(List.of(), offenders,
+                "these files' CODE still names a celebration class or the celebration package. The "
+                        + "system was removed outright, so a surviving import, field or call is "
+                        + "litter naming a class which no longer exists. Comments are stripped and "
+                        + "the needle is the package or a class name rather than the bare word, "
+                        + "because the easter-bunny ABILITY survives under ability/easterbunny/ and "
+                        + "is a different feature.\n" + offenders);
+    }
+
+    /**
+     * No class in the module is a Bukkit {@code Event}.
+     *
+     * <p><b>This is a claim the deleted {@code BssCelebrationWiringTest} made in its javadoc and
+     * never checked.</b> Its {@code thePackageDeclaresNoBukkitEventAndTheModuleDeclaresNoneAtAll}
+     * iterated the celebration package's own sources, so "the whole module contains zero classes
+     * extending {@code org.bukkit.event.Event}" was asserted by a test that could only see five
+     * files. The claim is still true — measured over {@code src/main}, zero files — and it is the
+     * platform fact that decided the port's shape, because it is why the monolith's
+     * {@code CelebrationStartEvent}/{@code CelebrationEndEvent} became two {@code Consumer} seams
+     * instead of an event bus this project does not have. Now that the class documenting it is
+     * gone, the claim is pinned here where it is actually measured.
+     */
+    @Test
+    void noClassInTheModuleIsABukkitEvent() {
+        Path root = Path.of("src/main/java");
+        assertTrue(Files.isDirectory(root), "cannot find " + root.toAbsolutePath()
+                + ", so every assertion below would pass vacuously");
+
+        List<String> offenders = new ArrayList<>();
+        try (Stream<Path> files = Files.walk(root)) {
+            for (Path file : files.filter(p -> p.toString().endsWith(".java")).toList()) {
+                if (EXTENDS_BUKKIT_EVENT.matcher(stripComments(readSourceQuietly(file))).find()) {
+                    offenders.add(root.relativize(file).toString());
+                }
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("Cannot walk " + root, e);
+        }
+
+        assertEquals(List.of(), offenders,
+                "a class in the module extends Bukkit's Event. This platform has no custom-event "
+                        + "surface, so a class doing that could never be dispatched to: every "
+                        + "listener-shaped need in this repository is a Consumer seam or a payload "
+                        + "channel instead.\n" + offenders);
+    }
+
+    /** {@link #moduleSource()} with block and line comments removed, so an assertion about what the
+     *  code DOES cannot be satisfied - or defeated - by prose that documents it. Naive by design and
+     *  adequate here, exactly as {@code BssAntChallengeWiringTest.moduleCode()} is. */    private static String stripComments(String source) {
+        String withoutBlocks = source.replaceAll("(?s)/\\*.*?\\*/", "");
+        StringBuilder stripped = new StringBuilder(withoutBlocks.length());
+        for (String line : withoutBlocks.split("\n", -1)) {
+            int comment = line.indexOf("//");
+            stripped.append(comment >= 0 ? line.substring(0, comment) : line).append('\n');
+        }
+        return stripped.toString();
+    }
+
+    /** {@link #read(String, String)} for a path this class already holds, rather than a name pair. */
+    private static String readSourceQuietly(Path file) {
+        try {
+            return Files.readString(file);
+        } catch (IOException e) {
+            throw new IllegalStateException("Cannot read " + file
+                    + ". This would make the absence assertions above vacuously pass.", e);
         }
     }
 

@@ -82,15 +82,7 @@ class BssConfigPrefixBindingTest {
     /**
      * The number of prefixes {@code BeeSwarmConfigModule} registers: 23 {@code wada.*} (from the
      * Wada config modules {@code BaseConfigModule} constructs), 31 platform
-     * ({@code ConfigModule}'s 27 plus {@code BaseConfigModule}'s 4), and 44 game.
-     *
-     * <p><b>43 -> 44 game, and 97 -> 98 total, on the celebration slice.</b> The one is
-     * {@code simulator.beeswarm.celebration.easter}, the migration tool's own already-reserved
-     * target for the monolith's {@code beeswarm/celebration/easter.yml}. It is on this list
-     * because the failure message below asks for the set to be re-read rather than the number
-     * adjusted, and a prefix this walk never visits is exactly the hole the walk exists to
-     * close. {@code configs/celebration.yml} binds and validates under
-     * {@code ConfigResourcesTest.everyRegisteredConfigPrefixValidates} for the same reason.
+     * ({@code ConfigModule}'s 27 plus {@code BaseConfigModule}'s 4), and 43 game.
      *
      * <p><b>98 -&gt; 94, and four names -&gt; none, when the phenomenon system was removed.</b> The
      * four were the picker plus its three declarations — {@code simulator.beeswarm.phenomenon},
@@ -100,7 +92,7 @@ class BssConfigPrefixBindingTest {
      * disappearing, and only the named absence says which four. That test is the replacement for
      * the number, not a companion to it.
      *
-     * <p><b>94 -> 93, and one name -> none, when the badge system was removed.</b> The one was
+     * <p><b>94 -&gt; 93, and one name -&gt; none, when the badge system was removed.</b> The one was
      * {@code simulator.beeswarm.badge} - the game's own prefix, registered by
      * {@code BeeSwarmConfigModule} and never by simulator-core, which is why unlike
      * {@code simulator.quest} and {@code simulator.shop} it could be unregistered and its YAML
@@ -109,11 +101,21 @@ class BssConfigPrefixBindingTest {
      * equally well explained by one <em>unrelated</em> prefix disappearing, and only the named
      * absence says which one. That test is the replacement for the number, not a companion to it.
      *
+     * <p><b>93 -&gt; 92, and one name -&gt; none, when the celebration system was removed.</b> The
+     * one was {@link #CELEBRATION_PREFIX}, and it went the badge system's way for the same measured
+     * reason: measured against the resolved simulator-core jar, {@code ConfigModule} registers 27
+     * prefixes and <b>none of them is {@code celebration}</b> — {@code grep -ril celebration} over
+     * every extracted entry of that jar returns <b>zero files</b> — and
+     * {@code EasterCelebrationConfiguration} carried only {@code @NotBlank}/{@code @NotNull}, so no
+     * simulator-core change was needed to unregister it and delete {@code configs/celebration.yml}.
+     * Again the count is the weaker half, and {@link #theCelebrationPrefixIsNoLongerRegistered()} is
+     * what says which one.
+     *
      * <p>Pinned so the walk below cannot quietly stop covering prefixes. {@link #everyRegisteredPrefixBindsItsTopLevelKeys()}
      * is otherwise satisfied by an empty prefix list, which is the vacuity this project has been
      * bitten by repeatedly.
      */
-    private static final int PREFIX_COUNT = 93;
+    private static final int PREFIX_COUNT = 92;
 
     /**
      * The prefix the phenomenon picker was registered at, and the root of the three declaration
@@ -130,6 +132,21 @@ class BssConfigPrefixBindingTest {
      * config class.
      */
     private static final String BADGE_PREFIX = "simulator.beeswarm.badge";
+
+    /**
+     * The prefix the easter celebration's window was registered at, and the root of any child a
+     * second celebration would have added — the same shape as {@link #BADGE_PREFIX} and
+     * {@link #PHENOMENON_PREFIX}, and named for the same reason:
+     * {@link #theCelebrationPrefixIsNoLongerRegistered()} asserts against the whole subtree rather
+     * than one literal, and a test cannot take a class reference to a deleted config class.
+     *
+     * <p><b>Note this was a CHILD prefix with no parent</b>, which is the shape
+     * {@link #CHILD_PREFIX_KEYS} exists to police elsewhere: there is no
+     * {@code simulator.beeswarm.celebration}, because the monolith's tree had {@code celebration} at
+     * the top with nothing but {@code easter} under it. So the substring check below is what stops a
+     * future slice re-adding a <em>parent</em> instead.
+     */
+    private static final String CELEBRATION_PREFIX = "simulator.beeswarm.celebration";
 
     /**
      * Prefixes whose config class cannot be reflected on at all from this test classpath, because
@@ -433,6 +450,49 @@ class BssConfigPrefixBindingTest {
                         + "with a file behind it is an INERT config: the merged tree carries the "
                         + "subtree, no bean binds it, FAIL_ON_UNKNOWN_PROPERTIES is off, and both this "
                         + "class and ConfigResourcesTest pass over it silently.");
+    }
+
+    /**
+     * The celebration prefix, and its whole subtree, are gone.
+     *
+     * <p><b>The replacement for {@link #PREFIX_COUNT}'s arithmetic, and for the reason the badge
+     * test above gives.</b> A count that fell by one is equally well explained by one
+     * <em>unrelated</em> prefix disappearing; only a named absence says which one, so this is the
+     * replacement for the number rather than a companion to it.
+     *
+     * <p>Written against the <b>subtree</b>, not the one literal
+     * {@code simulator.beeswarm.celebration.easter}, because the removed prefix was a child with no
+     * parent and that shape recurs: a second celebration would have been a second
+     * {@code .<name>} child under the same {@code CELEBRATION_PREFIX}. Checking the subtree means
+     * this fails for a re-added parent as well as for the exact child, which is the case
+     * {@link #CHILD_PREFIX_KEYS} exists to police on the binding side.
+     */
+    @Test
+    void theCelebrationPrefixIsNoLongerRegistered() {
+        Set<String> registered = new TreeSet<>();
+        for (ConfigKey key : registeredPrefixes()) {
+            registered.add(key.prefix());
+        }
+
+        List<String> survivors = registered.stream()
+                .filter(prefix -> prefix.equals(CELEBRATION_PREFIX)
+                        || prefix.startsWith(CELEBRATION_PREFIX))
+                .toList();
+        assertEquals(List.of(), survivors,
+                "A celebration prefix is registered again. The system was removed - package, config "
+                        + "file, the composition root's sweep and its Wada seams, and the persisted "
+                        + "per-player found-bunny set - so a registered prefix here binds a config "
+                        + "class nothing can reach, or reintroduces the family through a back door.\n"
+                        + survivors);
+
+        assertFalse(shippedConfigs().contains("celebration.yml"),
+                "configs/celebration.yml is shipped again while no prefix reads it. An unregistered "
+                        + "prefix with a file behind it is an INERT config: the merged tree carries "
+                        + "the subtree, no bean binds it, FAIL_ON_UNKNOWN_PROPERTIES is off, and both "
+                        + "this class and ConfigResourcesTest pass over it silently. That is the "
+                        + "same shape as the two inert files asserted elsewhere in this class, and "
+                        + "it is worse here, because the file's whole content is three values "
+                        + "(a name and two dates) of which none can reach a player either way.");
     }
 
     /** The file names {@code ClasspathConfigProvider} finds under {@code configs/}, verbatim. */

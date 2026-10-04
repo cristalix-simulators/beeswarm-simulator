@@ -478,6 +478,53 @@ public class BssItemWiringTest {
     }
 
     /**
+     * No field of the module is named for a bunny, an easter or a celebration.
+     *
+     * <p><b>The successor to the deleted {@code BssCelebrationWiringTest}'s
+     * {@code theManagerIsNotAFieldOfTheCompositionRootBecauseItsOnlyReadersAreTheTwoSeams}, and it
+     * is a stronger claim than the one it replaces.</b> That test asserted a count of zero over
+     * three name fragments with one documented exception carved out — {@code celebrationService} was
+     * a field precisely because {@code postInit()}'s {@code scheduleRepeating} needed it. With the
+     * system gone there is no exception to carve out, so the claim becomes unconditional: the
+     * composition root holds nothing named for any of it, ever, and a field arriving under one of
+     * these names has to be justified in this file rather than assumed.
+     *
+     * <p>Three fragments rather than one, and the reason is that they are not synonyms. A field
+     * named {@code celebrationService} names a <em>service</em>; one named {@code easterBunnies}
+     * names the <em>manager</em>, and {@code bunnyPort} names its port. The deleted subsystem had
+     * all three shapes at once — the service was a field and the other two were deliberately bare
+     * {@code new}s — so a sweep for the word "celebration" alone would have watched only one of the
+     * three failure modes.
+     *
+     * <p>Case-insensitive and over {@link #declaredFields()}, which is a source sweep, so a Lombok
+     * field would not appear — and none of these three could be Lombok's, since all three were
+     * hand-written declarations. The claim is about the module's <em>fields</em> and nothing else;
+     * comments naming the removal are the subject of
+     * {@code BssFlameWiringTest.noCelebrationCodeSurvivesInTheCompositionRoot}'s narrower code-only
+     * sweep, and {@code BssFlameWiringTest.theCelebrationPackageIsGone} is what would catch the
+     * package itself.
+     */
+    @Test
+    void noFieldOfTheModuleIsNamedForABunnyOrACelebration() {
+        List<String> offenders = declaredFields().stream()
+                .filter(name -> {
+                    String lower = name.toLowerCase(java.util.Locale.ROOT);
+                    return lower.contains("easter") || lower.contains("bunny")
+                            || lower.contains("celebration");
+                })
+                .toList();
+
+        assertEquals(List.of(), offenders,
+                "the composition root declares a field named for a bunny or a celebration again. The "
+                        + "celebration system was removed - package, config prefix, "
+                        + "configs/celebration.yml, the sweep, both Wada seam suppliers and the two "
+                        + "public constants - so a field here names a class which no longer exists, "
+                        + "or reintroduces the family through a back door. Note that this watches "
+                        + "the module's fields only: a comment may and does name the removal.\n"
+                        + declaredFields());
+    }
+
+    /**
      * The initializer takes the module, and still takes exactly one game-specific argument.
      *
      * <p>The other half of the same instruction. The parameters are the module plus the platform's

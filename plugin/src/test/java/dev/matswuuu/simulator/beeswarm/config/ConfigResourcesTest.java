@@ -192,14 +192,25 @@ public class ConfigResourcesTest {
 
     /** The prefixes that can grant or roll a stat, and so must agree with {@code simulator.stat}. */
     /**
-     * Public since the celebration slice, which asserts from the other side that its own prefix is
-     * <b>absent</b> — and an absence nobody can check is a claim rather than a decision.
+     * Public because a dozen wiring tests outside this class ask "is this prefix listed" and can
+     * only answer it in the negative — an absence nobody can check is a claim rather than a
+     * decision. The celebration slice made it public; the ant-challenge, treat, jelly, perk, bee,
+     * egg, special-item, other-item, donate, shop, lootbox-modifier, armor, amulet and
+     * battle-pass wiring tests are what keep it necessary.
      *
      * <p>{@link #everyStatReferencingPrefixAgreesWithSimulatorStat()} FAILS a listed prefix that the
      * collector's walk finds no {@code Stat} reference in, so listing one that grants nothing turns
      * coverage into a build failure. That is the correct trade and it means "is this prefix listed"
      * is only ever asked in the negative from outside this class, which needs the list to be
      * readable.
+     *
+     * <p><b>The celebration slice also asserted the POSITIVE half from outside, and that half died
+     * with it.</b> It proved both that its own prefix was correctly absent <em>and</em> that
+     * {@code simulator.beeswarm.ability.easter-bunny} was correctly present, so the assertion could
+     * not be satisfied by a list that had simply gone empty. The ability prefix survives and its
+     * presence is now carried by {@link #everyStatReferencingPrefixAgreesWithSimulatorStat()}
+     * walking it — that walk would fail on a prefix yielding zero references — so no guard was lost,
+     * only one redundant assertion.
      */
     public static final List<String> STAT_REFERENCING_PREFIXES = List.of(
             "simulator.booster",

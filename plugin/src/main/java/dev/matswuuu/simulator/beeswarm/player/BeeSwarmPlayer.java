@@ -19,7 +19,6 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -180,41 +179,6 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
      * the monolith's check had and what it was for.
      */
     private final Map<String, Long> structureCooldowns = new LinkedHashMap<>();
-
-    /**
-     * The blocks of every easter bunny this player has already found, as
-     * {@link org.bukkit.Location#toBlockKey()} longs. The monolith's
-     * {@code User.celebrationDataMap.get("easter").found}, flattened.
-     *
-     * <p>On the player and beside {@link #structureCooldowns} for that field's reason: per-player
-     * state the document has to refill, so there is one owner.
-     *
-     * <p><b>Persisted, and that is the load-bearing part.</b> The monolith held the same set in the
-     * Mongo {@code @Document User}, so a bunny already found stayed found across a reconnect. An
-     * in-session set would not, and the exploit is cheaper than the structure cooldown's: log out,
-     * log in, click the bunnies again, get {@code certain-egg-easter} again. So it rides
-     * {@link dev.matswuuu.simulator.beeswarm.player.persistence.BeeSwarmPlayerDocument}.
-     *
-     * <p><b>Persisting it is also what makes the reward once-ever rather than once-per-run.</b> The
-     * shipped window closed in May 2025, so the next easter is a future config edit; a player whose
-     * saved set already holds every bunny location finds each one "already found" and is not paid
-     * twice.
-     * {@link dev.matswuuu.simulator.beeswarm.celebration.easter.CelebrationEasterManager} has the
-     * full argument.
-     *
-     * <p><b>A bare set, not the monolith's {@code Map<String, CelebrationData>}.</b> That map was
-     * polymorphic over an abstract {@code CelebrationData} so it could hold one data class per
-     * celebration; there is exactly one celebration and the one implementer had no field but this
-     * set, so the two-level lookup became one. The key {@code "easter"} survives as
-     * {@code CelebrationEasterManager.NAME}, where it is the celebration's name rather than a map
-     * key.
-     *
-     * <p>A {@link LinkedHashSet} for {@link #structureCooldowns}' reason: the document refills it in place
-     * rather than replacing it, so the set instance is the live one. The order is block-key order,
-     * which nothing reads — {@code onFound} only asks {@code size()} and {@code contains}.
-     */
-    private final Set<Long> celebrationBunniesFound = new LinkedHashSet<>();
-
     public BeeSwarmPlayer(UUID id) {
         super(id);
         // The base class has already registered its aura and active-pet providers, and assigned
