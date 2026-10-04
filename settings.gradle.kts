@@ -36,3 +36,7 @@ rootProject.name = "beeswarm-simulator"
 listOf("plugin", "mod", "commons")
     .filter { file(it).isDirectory }
     .forEach { include(it) }
+
+include("event-mod")
+include("event-plugin")
+include("event-commons")

@@ -16,7 +16,7 @@ project on the `dev.matswuuu.simulator` platform.
 | Module | Java | Build tool | Entrypoint | Build output |
 |--------|------|------------|------------|--------------|
 | `commons` | 8 | plain library | — | `commons-<version>.jar` |
-| `plugin` | 25 | ShadowJar | `BeeSwarmSimulatorPlugin` | `plugin-<version>.jar` |
+| `plugin` | 25 | ShadowJar | `BeeSwarmPlugin` | `plugin-<version>.jar` |
 | `mod` | 8 | Cristalix Bundler | `BeeSwarmSimulatorMod` | `mod-bundle-<version>.jar` |
 
 The deploy name is separate: each deployable module's `ext.outputPath` in its
@@ -34,10 +34,10 @@ use `sourcePath` for the local artifact and `outputPath` for the remote destinat
 
 ## Architecture
 
-- **No DI framework.** The composition root is `BeeSwarmSimulatorModule`, wired
+- **No DI framework.** The composition root is `BeeSwarmModule`, wired
   by hand with `new` plus constructor arguments — there is no container to ask.
   No `@Inject`, `@Singleton`, `@Component`, `@Service`, `@Autowired` or `@Bean`
-  anywhere. *(`BeeSwarmSimulatorModule` extends simulator-core's
+  anywhere. *(`BeeSwarmModule` extends simulator-core's
   `SimulatorModule<BeeSwarmConfigModule>`, which wires the platform-generic half
   in `preInit()`, and then `AbstractModule.init()` runs `preInit()` →
   `registerBeans()` → `postInit()` in that order. The subclass's three
@@ -48,7 +48,7 @@ use `sourcePath` for the local artifact and `outputPath` for the remote destinat
   is handed the module itself — every game service is a field of it, and none of
   those fields exists yet at `getPlayerService()` time. `alien-simulator` solves
   the same problem worse, appending eight game services to a 27-argument call.)*
-- **The composition root is the service bundle.** `BeeSwarmSimulatorModule` holds
+- **The composition root is the service bundle.** `BeeSwarmModule` holds
   what the game builds; there is no separate registry, container or record. A
   service is only *reachable* if something reads it — so a service with no reader
   is a bare `new` (or a local), never a field, and the one named exception

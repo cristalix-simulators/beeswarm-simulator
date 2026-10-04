@@ -1,21 +1,6 @@
-# INHERITED FROM alien-simulator, NOT USED BY THIS PROJECT:
-# event-server, event-service, booster-service and bot-service are declared in this
-# profile but this project has no event server, and CI (.gitlab-ci.yml) only ever
-# pushes the game-server image, so `event-server:latest` is never published. The
-# blocks are kept verbatim for now; a follow-up decides whether to delete them.
-# REALM_TYPE / REALM_ID / port assignments below are also inherited placeholders
-# and are not tuned for this project. See docs/superpowers/plans/2026-09-29-beeswarm-waves-0-1-plan.md (Task 3 follow-up).
-#
-# See docker-compose.test.yml for why the project name is pinned per profile.
 name: beeswarm-simulator-dev
 
 services:
-  alloy:
-    ports:
-      - "50199:12345"
-    networks:
-      - beeswarm-simulator-dev-network
-
   game-server-1:
     extends:
       file: docker-compose.yml
@@ -23,7 +8,7 @@ services:
     container_name: beeswarm-dev-game-1
     restart: unless-stopped
     ports:
-      - "50100:50100"
+      - "43100:43100"
     networks:
       - beeswarm-simulator-dev-network
     environment:
@@ -31,11 +16,12 @@ services:
       REALM_TYPE: YAS
       REALM_ID: 1
       CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
-      CONFIG_GIT_BRANCH: dev
+      CONFIG_GIT_BRANCH: beeswarm-dev
       MONGO_PLAYER_COLLECTION: beeswarm-players-dev
       MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-dev
       PROFILE: dev
       SIMULATOR_NAMESPACE: mtsw-simulator-dev
+      LOKI_APP: beeswarm-simulator-dev
       DISABLE_AUTO_HELPER: true
       JVM_OPTS: >
         -Xms2048M
@@ -52,46 +38,47 @@ services:
           memory: 2560M
 
 
-  game-server-2:
-    extends:
-      file: docker-compose.yml
-      service: game-server
-    container_name: beeswarm-dev-game-2
-    restart: unless-stopped
-    ports:
-      - "50101:50101"
-    networks:
-      - beeswarm-simulator-dev-network
-    environment:
-      SERVER_PORT: 50101
-      REALM_TYPE: YAS
-      REALM_ID: 2
-      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
-      CONFIG_GIT_BRANCH: dev
-      MONGO_PLAYER_COLLECTION: beeswarm-players-dev
-      MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-dev
-      PROFILE: dev
-      SIMULATOR_NAMESPACE: mtsw-simulator-dev
-      DISABLE_AUTO_HELPER: true
-      JVM_OPTS: >
-        -Xms2048M
-        -Xmx2048M
-    volumes:
-      - ./game-server/plugins:/server/plugins
-      - ./game-server/mods:/server/mods
-      - ./game-server-2/dumps:/server/dumps
-      - ./game-server-2/crash_logs:/server/crash_logs
-      - ./game-server-2/logs:/server/logs
-    deploy:
-      resources:
-        limits:
-          memory: 2560M
+#  game-server-2:
+#    extends:
+#      file: docker-compose.yml
+#      service: game-server
+#    container_name: beeswarm-dev-game-2
+#    restart: unless-stopped
+#    ports:
+#      - "43101:43101"
+#    networks:
+#      - beeswarm-simulator-dev-network
+#    environment:
+#      SERVER_PORT: 50101
+#      REALM_TYPE: YAS
+#      REALM_ID: 2
+#      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
+#      CONFIG_GIT_BRANCH: beeswarm-dev
+#      MONGO_PLAYER_COLLECTION: beeswarm-players-dev
+#      MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-dev
+#      PROFILE: dev
+#      SIMULATOR_NAMESPACE: mtsw-simulator-dev
+#      LOKI_APP: beeswarm-simulator-dev
+#      DISABLE_AUTO_HELPER: true
+#      JVM_OPTS: >
+#        -Xms2048M
+#        -Xmx2048M
+#    volumes:
+#      - ./game-server/plugins:/server/plugins
+#      - ./game-server/mods:/server/mods
+#      - ./game-server-2/dumps:/server/dumps
+#      - ./game-server-2/crash_logs:/server/crash_logs
+#      - ./game-server-2/logs:/server/logs
+#    deploy:
+#      resources:
+#        limits:
+#          memory: 2560M
 
   event-server:
     container_name: beeswarm-dev-event
     restart: unless-stopped
     ports:
-      - "50150:50150"
+      - "43150:43150"
     networks:
       - beeswarm-simulator-dev-network
     environment:
@@ -99,11 +86,12 @@ services:
       REALM_TYPE: YASE
       REALM_ID: 1
       CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
-      CONFIG_GIT_BRANCH: dev
+      CONFIG_GIT_BRANCH: beeswarm-dev
       MONGO_PLAYER_COLLECTION: beeswarm-players-dev
       MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-dev
       PROFILE: dev
       SIMULATOR_NAMESPACE: mtsw-simulator-dev
+      LOKI_APP: beeswarm-simulator-dev
       MULTIARENA_SERVER: true
       DISABLE_AUTO_HELPER: true
       JVM_OPTS: >
@@ -126,11 +114,12 @@ services:
       REALM_TYPE: YASA
       REALM_ID: 1000
       CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
-      CONFIG_GIT_BRANCH: dev
+      CONFIG_GIT_BRANCH: beeswarm-dev
       MONGO_PLAYER_COLLECTION: beeswarm-players-dev
       MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-dev
       PROFILE: dev
       SIMULATOR_NAMESPACE: mtsw-simulator-dev
+      LOKI_APP: beeswarm-simulator-dev
       JVM_OPTS: >
         -Xms128M
         -Xmx128M
@@ -150,11 +139,12 @@ services:
       REALM_TYPE: YASB
       REALM_ID: 1001
       CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
-      CONFIG_GIT_BRANCH: dev
+      CONFIG_GIT_BRANCH: beeswarm-dev
       MONGO_PLAYER_COLLECTION: beeswarm-players-dev
       MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-dev
       PROFILE: dev
       SIMULATOR_NAMESPACE: mtsw-simulator-dev
+      LOKI_APP: beeswarm-simulator-dev
       JVM_OPTS: >
         -Xms128M
         -Xmx128M
@@ -172,16 +162,15 @@ services:
       REALM_TYPE: YASC
       REALM_ID: 1002
       CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
-      CONFIG_GIT_BRANCH: dev
+      CONFIG_GIT_BRANCH: beeswarm-dev
       MONGO_PLAYER_COLLECTION: beeswarm-players-dev
       MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-dev
       PROFILE: dev
       SIMULATOR_NAMESPACE: mtsw-simulator-dev
+      LOKI_APP: beeswarm-simulator-dev
       JVM_OPTS: >
         -Xms128M
         -Xmx128M
-#    volumes:
-#      - ./bot-service/app.jar:/app/app.jar
     deploy:
       resources:
         limits:

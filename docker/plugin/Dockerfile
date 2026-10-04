@@ -59,7 +59,7 @@ COPY ${MODULE}/server-config/ ./
 COPY --from=dependencies-pull /dependencies/libs/diamondpaper-*.jar paper.jar
 COPY --from=dependencies-pull /dependencies/libs/bukkit-api-*.jar ./plugins/CoreAPI.jar
 COPY ${MODULE}/build/libs/ /plugin/dist/
-# build/libs also holds *-thin.jar (the intermediate consumed by shadowJar) and
+# build/libs also holds *-thin.jar (intermediate consumed by event-plugin) and
 # *-sources.jar, neither of which is deployable. Copying build/libs/*.jar directly
 # would match all of them, so select the single real jar and fail loudly otherwise.
 RUN set -eux; \

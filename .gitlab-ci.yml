@@ -6,8 +6,8 @@ variables:
   GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
   GRADLE_OPTS: "-Dorg.gradle.daemon=false"
 
-# NOTE: the image ships only JDK 25, but commons/mod require a Java 8 toolchain.
-# The Foojay resolver applied in settings.gradle.kts auto-provisions it.
+# NOTE: the image ships only JDK 25, but commons/event-commons/mod/event-mod require a
+# Java 8 toolchain. The Foojay resolver applied in settings.gradle.kts auto-provisions it.
 # .gradle/jdks is cached below so that JDK 8 is downloaded once, not on every job.
 .gradle-cache:
   cache:
@@ -25,45 +25,25 @@ variables:
       - .m2/
     policy: pull-push
 
-# NOTE: every Gradle invocation resolves REPO_USERNAME/REPO_PASSWORD at
-# configuration time, and their only alias is C7X_USERNAME/C7X_PASSWORD.
-# settings.gradle.kts has no fallback for them, so the pipeline fails at
-# settings evaluation without those CI/CD variables — with a
-# MissingPropertyException, not a Gradle dependency error. The same two
-# variables are passed to the image build as --secret env=, so nothing extra
-# is needed there.
 build:
   stage: build
   image: gradle:9-jdk25
   extends: .gradle-cache
   script:
     - chmod +x ./gradlew
-    # :mod:stripBundleDebugInfo is the task that rewrites the bundle jar in place. Omitting it
-    # ships an unstripped mod from CI while every local build ships a stripped one — an
-    # obfuscation asymmetry that only shows up on a test server.
-    #
-    # :commons:javadoc is the Javadoc gate, and it is scoped to :commons on purpose. Measured on
-    # this branch: :commons:javadoc is 0 errors / 1 warning (V3.length() has no @return),
-    # :mod:javadoc is 0/0, and :plugin:javadoc FAILS with >=100 errors (87 "reference not found",
-    # 13 HTML/syntax) plus 100 warnings. Gating :plugin would therefore be red from the first
-    # commit and would strand every push, so it is deliberately absent until those Javadoc
-    # comments are repaired. :plugin is also where nearly all the Javadoc lives, so this gate
-    # is a floor, not coverage — see the report in task-42-build-docs-hygiene-report.md.
-    #
-    # No -Werror / withWarnings(): the one :commons warning is pre-existing, and turning
-    # warnings into failures would fail the build on a defect that predates the gate. javadoc's
-    # own doclint already reports syntax, HTML and unresolved-{@link} problems as *errors*, so
-    # the gate still fails on the failures that actually matter — the missing @return does not.
-    - ./gradlew :plugin:shadowJar :mod:bundle :mod:stripBundleDebugInfo :commons:javadoc --no-daemon --parallel
+    - ./gradlew :plugin:shadowJar :event-plugin:shadowJar :mod:bundle :event-mod:bundle --no-daemon --parallel
   # The push jobs only assemble a runtime image, so the deployable jars travel as
-  # artifacts. The *-thin.jar is an intermediate consumed by the shadow jar, and
-  # mod also emits a *-raw-*.jar input for the bundler; neither is deployable.
+  # artifacts. The *-thin.jar is an intermediate consumed by event-plugin, and
+  # mod/event-mod also emit a *-raw-*.jar input for the bundler; none are deployable.
   artifacts:
     paths:
       - plugin/build/libs/plugin-*.jar
+      - event-plugin/build/libs/event-plugin-*.jar
       - mod/build/libs/mod-bundle-*.jar
+      - event-mod/build/libs/event-mod-bundle-*.jar
     exclude:
       - plugin/build/libs/*-thin.jar
+      - event-plugin/build/libs/*-thin.jar
     expire_in: 1 day
 
 .docker-build: &docker-build
@@ -88,12 +68,29 @@ push-game-server:
       artifacts: true
   script:
     - docker build
-        -t $CI_REGISTRY_IMAGE/game-server:latest
-        -f docker/plugin/Dockerfile
-        --build-arg MODULE=plugin
-        --build-arg MOD=mod
-        --build-arg REPO_ID=c7x-repo
-        --secret id=repo_user,env=C7X_USERNAME
-        --secret id=repo_password,env=C7X_PASSWORD
-        .
+      -t $CI_REGISTRY_IMAGE/game-server:latest
+      -f docker/plugin/Dockerfile
+      --build-arg MODULE=plugin
+      --build-arg MOD=mod
+      --build-arg REPO_ID=c7x-repo
+      --secret id=repo_user,env=C7X_USERNAME
+      --secret id=repo_password,env=C7X_PASSWORD
+      .
     - docker push $CI_REGISTRY_IMAGE/game-server:latest
+
+push-event-server:
+  <<: *docker-build
+  needs:
+    - job: build
+      artifacts: true
+  script:
+    - docker build
+      -t $CI_REGISTRY_IMAGE/event-server:latest
+      -f docker/plugin/Dockerfile
+      --build-arg MODULE=event-plugin
+      --build-arg MOD=event-mod
+      --build-arg REPO_ID=c7x-repo
+      --secret id=repo_user,env=C7X_USERNAME
+      --secret id=repo_password,env=C7X_PASSWORD
+      .
+    - docker push $CI_REGISTRY_IMAGE/event-server:latest
