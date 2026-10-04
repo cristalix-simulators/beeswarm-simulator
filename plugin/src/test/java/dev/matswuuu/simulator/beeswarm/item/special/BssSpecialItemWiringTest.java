@@ -70,8 +70,8 @@ import static org.mockito.Mockito.when;
 
 /**
  * The special-item family: the four registrations, the save round trip, the use handler's five
- * kinds, and the one claim this slice was asked to prove — that goo is real and that it is what the
- * {@code goo} badge counts.
+ * kinds, and the one claim this slice was asked to prove — that goo is real and that the
+ * collection funnel's goo branch is therefore reachable.
  *
  * <h2>The pattern is {@code BssItemWiringTest}'s</h2>
  *
@@ -91,15 +91,19 @@ import static org.mockito.Mockito.when;
  * location is asserted rather than skipped — a skip on the only test that can see a composition
  * root is the same vacuity the rest of this class is written against.
  *
- * <h2>The badge question, and the honest answer</h2>
+ * <h2>The badge question, and the answer that outlived it</h2>
  *
- * <p>The brief asked this slice to establish whether goo unblocks a badge producer. It does, and it
- * does not, and the difference is the whole point of
- * {@link #theGooStateIsTheBadgeRequirementsInputAndTheBadgeStillHasNoProducer()}: goo is the
- * <b>input</b> the {@code COLLECT_GOO} badge counts and this class is what makes that input
- * producible for the first time, but the badge's own {@code record} call lives in a frozen
- * package, so the badge still has no producer in this tree. Both halves are asserted rather than
- * one of them being asserted and the other assumed.
+ * <p>This slice was asked whether goo unblocks a badge producer, and the test that answered it was
+ * {@link #theGooStateIsTheBadgeRequirementsInputAndTheBadgeStillHasNoProducer()} — which was two
+ * claims in one body. The first was that goo is producible, and that is
+ * {@link #theGooStateIsProducibleAndReachesTheCollectionFunnelsGoopBranch()} now, unchanged. The
+ * second was that the badge still had no producer, and it is <b>superseded rather than re-asserted</b>:
+ * the badge system was removed, so the badge cannot acquire a producer at all. The absence that
+ * half was reaching for is now pinned by name elsewhere —
+ * {@code BssItemWiringTest.theBadgePackageIsGoneAndNoCodeInTheTreeNamesABadge} and
+ * {@code BssConfigPrefixBindingTest.theBadgePrefixIsNoLongerRegistered} — which is strictly
+ * stronger than "no caller", because a caller is exactly what a recreated package would bring
+ * back.
  */
 class BssSpecialItemWiringTest {
 
@@ -300,7 +304,8 @@ class BssSpecialItemWiringTest {
                 "GOO_CONVERSION is `percent` at defaultValue 0.0 and read BARE, so 0.0 means "
                         + "'convert none'. Applying the platform's 1 + value convention here would "
                         + "convert the entire remainder - the exact inversion the badge and "
-                        + "tool slices recorded for the other percent-typed stats");
+                        + "tool slices recorded for the other percent-typed stats, and the one the "
+                        + "removed badge catalogue was the largest instance of");
     }
 
     private static String declaredType(String name) {
@@ -488,17 +493,21 @@ class BssSpecialItemWiringTest {
     // ------------------------------------------------------------------ the goo claim
 
     @Test
-    void theGooStateIsTheBadgeRequirementsInputAndTheBadgeStillHasNoProducer() {
-        // THE answer to the question this slice was asked, in one test, and both halves of it.
-
-        // Half one: the goo state is producible, and the monolith's badge keys on exactly this
-        // predicate. GamePlayerCollectPollenEventListener fired
+    void theGooStateIsProducibleAndReachesTheCollectionFunnelsGoopBranch() {
+        // Half one of the old `theGooStateIsTheBadgeRequirementsInputAndTheBadgeStillHasNoProducer`,
+        // kept whole. The goo state is producible, and the monolith read exactly this predicate:
+        // GamePlayerCollectPollenEventListener fired
         //   new UserCompleteTaskEvent(gamePlayer, COLLECT_GOO, pollen)
-        // from inside `if (flowerBlock.containsState(FlowerStateKey.GOO))`, so the goo badge counts
+        // from inside `if (flowerBlock.containsState(FlowerStateKey.GOO))`, so what goo counted was
         // POLLEN COLLECTED FROM A GOO FLOWER - a delta, not a count of gumdrops used and not a
         // balance. BssGooService.setGoo is what puts that state on a flower, and before this slice
         // nothing in the tree could: FlowerStateKey's own javadoc says "a key nothing can ever put
         // in the map is a constant that reads as a feature and is not one".
+        //
+        // The badge half of that test is not here because it is not assertable: the badge catalogue
+        // is gone, so "the goo badge has no producer" is now the stronger and separate claim that
+        // no badge exists. See the class comment and
+        // BssItemWiringTest.theBadgePackageIsGoneAndNoCodeInTheTreeNamesABadge.
         FieldService fields = fieldService();
         FlowerBlock flower = flowerIn(fields);
         assertFalse(BssGooService.isGoo(flower),
@@ -510,63 +519,22 @@ class BssSpecialItemWiringTest {
                 "and BssGooService.setGoo puts it there, so PollenManager's `if (goo) honey += "
                         + "pollen * GOO` branch is reachable for the first time");
         assertEquals(FlowerStateKey.GOO, flower.getState(FlowerStateKey.GOO).getStateKey(),
-                "under the key the badge's predicate and PollenManager's branch both name");
+                "under the key PollenManager's branch reads, which is what this whole claim is for");
         assertNotNull(flower.getState(FlowerStateKey.GOO).getRemoveTime(),
                 "and with the monolith's 4 000 ms deadline attached, carried even though nothing "
                         + "sweeps it yet - FlowerStateData's javadoc records that the sweep is a "
                         + "later wave, so a goo flower is goo permanently on this platform today");
 
-        // Half two, and the part that would be easy to overstate: the goo BADGE still has no
-        // producer. BssBadgeRequirement.COLLECT_GOO exists and BssBadgeService.record would move
-        // the badge if anything called it, but the call belongs on
-        // CollectionProgressBridge.recordPollen - a FROZEN package - and nothing in this tree calls
-        // record for COLLECT_GOO at all. What this slice changed is that the badge's input is now
-        // producible, so the one line that would close it has something to fire on.
-        assertEquals(500_000d, firstGooThreshold(),
-                "the goo badge's first threshold, read from the shipped badge.yml so the claim is "
-                        + "about the real catalogue and not a constant");
-        assertTrue(noGooRecordCallSite(),
-                "and no production source file calls BssBadgeService.record with COLLECT_GOO. The "
-                        + "badge's producer is one line in frozen quest/CollectionProgressBridge; "
-                        + "until that is added the badge has no producer and the 15-of-23 count "
-                        + "recorded by the badge slice is unchanged. What this slice did was make "
-                        + "the goo STATE producible, which is the necessary half of that producer");
-    }
-
-    /** The goo badge's first threshold, out of the shipped catalogue. */
-    private static double firstGooThreshold() {
-        return BssTestConfigs.badgeConfig().get().getBadgesByName().get("goo")
-                .getRequirementValues().get(0);
-    }
-
-    /**
-     * Whether any production source file calls {@code record} with {@code COLLECT_GOO}.
-     *
-     * <p>A source sweep because a call is a bytecode construct reflection cannot distinguish, and
-     * because a negative claim about a whole repository is only worth anything if it looks at all
-     * of it. It also fails rather than skips when it cannot read the tree — the alternative is a
-     * test that passes because it found nothing.
-     */
-    private static boolean noGooRecordCallSite() {
-        java.nio.file.Path root = java.nio.file.Path.of(
-                "src/main/java/dev/matswuuu/simulator/beeswarm");
-        if (!java.nio.file.Files.isDirectory(root)) {
-            root = java.nio.file.Path.of(
-                    "plugin/src/main/java/dev/matswuuu/simulator/beeswarm");
-        }
-        try (var files = java.nio.file.Files.walk(root)) {
-            for (java.nio.file.Path file : files
-                    .filter(path -> path.toString().endsWith(".java")).toList()) {
-                String text = java.nio.file.Files.readString(file);
-                if (text.contains("COLLECT_GOO") && text.contains(".record(")) {
-                    return false;
-                }
-            }
-            return true;
-        } catch (java.io.IOException e) {
-            throw new IllegalStateException("Cannot sweep " + root + " for a COLLECT_GOO record "
-                    + "call. This assertion would silently find none and pass.", e);
-        }
+        // And the reading half, which is the surviving payoff: the goo state's whole reason to be
+        // producible is that PollenManager pays on it. Both multiplicands are exercised by the
+        // tests below; this asserts the branch is not merely reachable but selected, by asking the
+        // funnel's own helper what a goo trip is worth against an ungooed one.
+        assertTrue(BssGooService.honey(1.0, 1.0, 1.4, 0.0) > 1.0,
+                "BssGooService.honey with the SHIPPED GOO default of 1.4 pays more than the trip "
+                        + "pollen alone, so a goo flower's collection really does take the "
+                        + "PollenManager branch. Without a writer this arithmetic existed and was "
+                        + "unreachable; see theGooHoneyIsTheMonolithsTwoMultiplicationsReadBare for "
+                        + "the values themselves");
     }
 
     @Test
@@ -645,9 +613,12 @@ class BssSpecialItemWiringTest {
     }
 
     @Test
-    void spendingTheConvertedHoneyLeavesTheCounterAndSoTheBadgeAlone() {
-        // The same claim as BssBadgeWiringTest makes for a hive conversion, applied to the second
-        // producer. It is the assertion that would fail if instantConvert banked the balance.
+    void spendingTheConvertedHoneyLeavesTheEarnedCounterAlone() {
+        // The claim is about the honey-earned COUNTER, not about honey: a balance that moves when
+        // the player spends it cannot be a record of what they earned, and every consumer of
+        // honey-earned - the platform's quest requirement handlers - would reopen at the shop. This
+        // is the micro-converter half; the hive-conversion half is PollenConversionService's own
+        // test. It is the assertion that would fail if instantConvert banked the balance.
         RecordingLeaderboardWriter writer = new RecordingLeaderboardWriter();
         CollectionProgressBridge bridge = TestBridges.recording(writer);
         BeeSwarmPlayer player = playerHolding(500.0, 600.0,
@@ -663,7 +634,7 @@ class BssSpecialItemWiringTest {
         assertEquals(0.0, player.getHoney(), EPSILON, "the balance is spent");
 
         assertEquals(500.0, counterOf(player), EPSILON,
-                "and the counter did not move with it. This is what a badge or a quest line reading "
+                "and the counter did not move with it. This is what a quest line reading "
                         + "honey-earned sees, and why it survives the purchase");
     }
 
@@ -1051,12 +1022,15 @@ class BssSpecialItemWiringTest {
                         + "dispatches from, so the player initializer must not be able to reach it - "
                         + "see BeeSwarmSimulatorModule#specialItemHandler");
 
-        // And the inventory half: three services handed out, unchanged, and only the documented
-        // exception unread. Delegates to the same sweep BssItemWiringTest uses rather than keeping a
-        // second copy of it here, which is how two copies of a rule drift apart.
-        assertEquals(List.of("beeController", "equipmentService", "badgeService"),
+        // And the inventory half: two services handed out, and only the documented exception
+        // unread. Delegates to the same sweep BssItemWiringTest uses rather than keeping a second
+        // copy of it here, which is how two copies of a rule drift apart. It was three until the
+        // badge system was removed - badgeService was the third, and its only reader was the player
+        // initializer, so this class's own claim (the handler is not reachable from there) is
+        // unchanged by the removal.
+        assertEquals(List.of("beeController", "equipmentService"),
                 BssItemWiringTest.handedOutServices(),
-                "three services, unchanged. The special-item handler is registered on "
+                "two services. The special-item handler is registered on "
                         + "MessageService rather than handed out here, exactly as AbilityService is "
                         + "not - see BeeSwarmSimulatorModule#specialItemHandler");
 

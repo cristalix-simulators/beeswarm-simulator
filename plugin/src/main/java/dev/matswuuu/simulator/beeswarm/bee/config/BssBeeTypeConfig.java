@@ -42,7 +42,7 @@ import java.util.Map;
  * not an item. Nothing grants one, nothing buys one, it has no texture, display name or description,
  * and there is no factory to build one because there is no instance of it to build — a bee type is a
  * row of numbers, and the thing it configures is a {@link dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer.BeeEntry}
- * holding a string. {@link dev.matswuuu.simulator.beeswarm.badge.BssBadgeConfig} is the sibling shape.
+ * holding a string. {@code BssSpecialItemConfig} is the sibling shape.
  *
  * <h2>The three lookups, and why they are methods</h2>
  *

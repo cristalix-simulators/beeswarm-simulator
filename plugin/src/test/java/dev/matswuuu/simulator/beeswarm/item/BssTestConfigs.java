@@ -4,7 +4,6 @@ import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.config.ConfigurationService;
 import dev.matswuuu.config.format.ConfigFormatRegistry;
 import dev.matswuuu.config.provider.ClasspathConfigProvider;
-import dev.matswuuu.simulator.beeswarm.badge.BssBadgeConfig;
 import dev.matswuuu.simulator.beeswarm.bubble.BubbleConfiguration;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeFeedConfig;
 import dev.matswuuu.simulator.beeswarm.bee.config.BssBeeTypeConfig;
@@ -176,7 +175,7 @@ public final class BssTestConfigs {
      *
      * <p>Used by {@code dev.matswuuu.simulator.beeswarm.item.sprinkler.BssSprinklerDefinitionTest},
      * {@code ...BssSprinklerWiringTest} and {@code ...shop.BssShopTest}, all for the reason the
-     * booster, shop, badge, perk, battle-pass, special-item, treat and jelly recipes are here: one
+     * booster, shop, perk, battle-pass, special-item, treat and jelly recipes are here: one
      * binding recipe per prefix, so a fourth copy written inside the sprinkler package would be a
      * second thing to keep in step with this one.
      */
@@ -221,20 +220,6 @@ public final class BssTestConfigs {
         configuration.reload();
         assertNotNull(supplier.get(), "simulator.shop did not bind");
         return supplier;
-    }
-
-    /**
-     * The badge catalogue, on {@code simulator.beeswarm.badge} — the seventh recipe, and the first
-     * one whose bean is <b>not</b> a {@code GameObjectConfig}. That is why this is a plain
-     * {@code ConfigSupplier<BssBadgeConfig>} and not a wired {@code GameObjectService}: a badge is
-     * not an item, nothing grants one, and its progress is a per-player number rather than an
-     * instance. {@code dev.matswuuu.simulator.beeswarm.badge.BssBadgeWiringTest} lives in a
-     * different package for the same reason the booster and shop recipes do — a seventh binding
-     * recipe written inside the badge package would be a second thing to keep in step with this
-     * one.
-     */
-    public static ConfigSupplier<BssBadgeConfig> badgeConfig() {
-        return supplier(BssBadgeConfig.class, "simulator.beeswarm.badge");
     }
 
     /**
@@ -343,7 +328,7 @@ public final class BssTestConfigs {
      * line 506. So the port owns perk VALUES only.
      *
      * <p>Used by {@code dev.matswuuu.simulator.beeswarm.perk.BssPerkWiringTest}, which lives in a
-     * different package for the same reason the booster, shop and badge recipes do — an eighth
+     * different package for the same reason the booster and shop recipes do — an eighth
      * binding recipe written inside the perk package would be a second thing to keep in step with
      * this one.
      */
@@ -374,7 +359,7 @@ public final class BssTestConfigs {
      * binding recipe per prefix, all built the same way.
      *
      * <p>Used by {@code dev.matswuuu.simulator.beeswarm.item.special.BssSpecialItemWiringTest},
-     * which lives in a different package for the same reason the booster, shop, badge, perk and
+     * which lives in a different package for the same reason the booster, shop, perk and
      * battle-pass recipes do — a ninth binding recipe written inside the special-item package
      * would be a second thing to keep in step with this one.
      *
@@ -390,7 +375,7 @@ public final class BssTestConfigs {
      * whose bean is not about an item.
      *
      * <p>A plain {@code ConfigSupplier}, not a wired {@code GameObjectService}, for
-     * {@code BssBadgeConfig}'s reason: a bee type is not an item, so there is no factory to compose.
+     * {@code BssSpecialItemConfig}'s reason: a bee type is not an item, so there is no factory to compose.
      * {@link dev.matswuuu.simulator.beeswarm.bee.BeeTypeAmounts} takes this supplier directly rather
      * than a bound bean, which is what makes a {@code /sim reload}'s changed {@code productionAmount}
      * visible on a bee's next spin.
@@ -432,7 +417,7 @@ public final class BssTestConfigs {
      * The jelly catalogue, on {@code simulator.beeswarm.item.base.jelly} — the thirteenth recipe, and
      * the sibling of {@link #treatConfig()} on the other {@code item.base} prefix.
      *
-     * <p>It exists here rather than in the jelly package for the reason the booster, shop, badge,
+     * <p>It exists here rather than in the jelly package for the reason the booster, shop,
      * perk, battle-pass and special-item recipes do: one binding recipe per prefix, all built the same
      * way, so a thirteenth copy written inside {@code item.jelly} would be a second thing to keep in
      * step with this one.
@@ -478,7 +463,7 @@ public final class BssTestConfigs {
      * sibling of {@link #jellyConfig()} on the fourth {@code item.base.} prefix.
      *
      * <p>It exists here rather than in the {@code item.other} package for the reason the booster, shop,
-     * badge, perk, battle-pass and special-item recipes do: one binding recipe per prefix, all built the
+     * perk, battle-pass and special-item recipes do: one binding recipe per prefix, all built the
      * same way, so a seventeenth copy written inside {@code item.other} would be a second thing to keep
      * in step with this one.
      *
@@ -516,7 +501,7 @@ public final class BssTestConfigs {
      * one, and the first whose bean is a plain catalogue rather than a {@code GameObjectConfig}.
      *
      * <p>Public and living in {@code dev.matswuuu.simulator.beeswarm.item} for the same reason the
-     * badge one is: one binding recipe per prefix, and a recipe written inside the
+     * booster one is: one binding recipe per prefix, and a recipe written inside the
      * {@code dev.matswuuu.simulator.beeswarm.entity.mob} package would be a second thing to keep in
      * step with this one. {@link ConfigResourcesTest} already walks every registered prefix, so this
      * recipe's real job is to hand the bound catalogue to the tests that assert the nine

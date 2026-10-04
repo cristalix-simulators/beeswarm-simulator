@@ -2,7 +2,6 @@ package dev.matswuuu.simulator.beeswarm.item;
 
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
-import dev.matswuuu.simulator.beeswarm.badge.BssBadgeService;
 import dev.matswuuu.simulator.beeswarm.config.ConfigResourcesTest;
 import dev.matswuuu.simulator.beeswarm.item.persistent.BssItemDocument;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
@@ -355,13 +354,19 @@ public class BssItemWiringTest {
     // the old tests could not see what the new carrier is for.
 
     /**
-     * The three services the composition root hands out, as declared field names.
+     * The two services the composition root hands out, as declared field names.
      *
      * <p>The instruction each slice was given: the bundle gains the service its subsystem needs, and
      * {@code BeeSwarmPlayerInitializer} gains no parameter. So the inventory is a contract, not an
      * implementation detail - it was two components ({@code beeController}, {@code equipment})
-     * through the ability and shop slices, Task 24 added {@code badges}, and this slice deleted the
-     * record without changing what it held.
+     * through the ability and shop slices, Task 24 added {@code badges}, and the slice that deleted
+     * the record did not change what it held.
+     *
+     * <p><b>Three -> two, and the assertion did not weaken: it moved because the badge system was
+     * removed.</b> {@code badgeService} was the third, and the badge service's only reader was
+     * {@code BeeSwarmPlayerInitializer}, so nothing about the surviving two changed with it. A third
+     * service arriving here has to be named in this test rather than inherited, which is what the
+     * "if a future wave needs a fourth" sentence below means.
      *
      * <p><b>Read from the module's source, and that is forced rather than chosen.</b> The record's
      * components were readable by reflection - a record's canonical constructor is reflection-visible
@@ -374,36 +379,42 @@ public class BssItemWiringTest {
      * leans on.
      */
     @Test
-    void theModuleIsTheBundleAndHoldsExactlyTheThreeServicesTheRecordHeld() {
-        assertEquals(List.of("beeController", "equipmentService", "badgeService"), handedOutServices(),
+    void theModuleIsTheBundleAndHoldsTheTwoServicesThatSurvive() {
+        assertEquals(List.of("beeController", "equipmentService"), handedOutServices(),
                 "the services BeeSwarmSimulatorModule hands out, in declaration order. It replaced "
-                        + "the three-component GameServices record, so the inventory is unchanged - "
-                        + "but `badgeService` is now a field of the module rather than a record "
-                        + "component. If a future wave needs a fourth, this is where it is named, and "
-                        + "the unread set below is the list of what is still unread");
+                        + "the three-component GameServices record, so both survivors are fields of "
+                        + "the module rather than record components. The third, `badgeService`, went "
+                        + "with the badge system and the named absence test below says which one. "
+                        + "If a future wave needs a third, this is where it is named, and the unread "
+                        + "set below is the list of what is still unread");
     }
 
     /**
-     * Exactly one of the three is read by the player initializer, and it is the badge service.
+     * <b>None</b> of the services is read by the player initializer any more, and that is the
+     * absence this assertion exists to pin.
      *
-     * <p>This is the claim the record existed to make, stated in the only terms the new carrier can
-     * make it: the bundle exists so the player initializer can reach a game service, and exactly one
-     * service is reached that way. {@code BssBadgeWiringTest
-     * .thePlayerInitializerRegistersTheBadgeProviderOnEveryLoad} asserts the reader is real from the
-     * other side, so this cannot be satisfied by the accessor existing alone.
+     * <p>This was {@code exactlyOneServiceThePlayerInitializerReadsIsTheBadgeService}, and it is
+     * replaced rather than deleted because the shape it guarded is still the shape this design
+     * rests on: the bundle exists so the player initializer can reach a game service, and a count of
+     * one is a fact about a subsystem rather than about the design. What survives the badge removal
+     * is the claim that a service reachable through this hook cannot <em>arrive</em> without being
+     * named here - which is the alien-simulator shape the bundle exists to avoid, and which a
+     * silently added third reader would reproduce.
      *
      * <p><b>The initializer is the scope, and that is the whole point of the bundle.</b> It is the
      * only class in {@code src/main} that holds a reference to the composition root, and it takes it
-     * precisely so it can reach the game's services - so "which of the three does the initializer
-     * read" is the question the design exists to answer, and it has an exact answer.
+     * precisely so it can reach the game's services - so "which of the services does the initializer
+     * read" has an exact answer, and today that answer is none. The module argument is still passed
+     * as that seam; {@code BeeSwarmPlayerInitializer}'s class comment says so, and
+     * {@code thePlayerInitializerTakesTheModuleAndOneGameSpecificArgument} pins the signature.
      *
      * <p>Not the same thing as the unread set below, and deliberately not folded into it:
-     * {@code beeController} is not read by the initializer but is very much read - by
+     * {@code beeController} is read by nobody <em>here</em> but is very much read - by
      * {@code postInit()}, which starts its scheduled task, and by the four constructor arguments
-     * {@code registerBeans()} passes it. Only {@code equipment} is read by nobody.
+     * {@code registerBeans()} passes it.
      */
     @Test
-    void exactlyOneServiceThePlayerInitializerReadsIsTheBadgeService() {
+    void noServiceThePlayerInitializerReadsAnyLonger() {
         Set<String> readByTheInitializer = new LinkedHashSet<>();
         for (String service : handedOutServices()) {
             if (initializerReadsOf(service) > 0) {
@@ -411,11 +422,13 @@ public class BssItemWiringTest {
             }
         }
 
-        assertEquals(Set.of("badgeService"), readByTheInitializer,
-                "the services BeeSwarmPlayerInitializer reaches. Only the badge service has one - "
-                        + "initializeData calls module.badgeService() - and a second would mean a "
-                        + "service reachable through a hook this class does not name, which is the "
-                        + "alien-simulator shape the bundle exists to avoid");
+        assertEquals(Set.of(), readByTheInitializer,
+                "BeeSwarmPlayerInitializer reaches a module service again. It read exactly one for "
+                        + "the badge system's whole life and reads none since; a service reachable "
+                        + "through this hook has to be named in this test rather than appear by "
+                        + "accident, and the name it is reached by is not one of the handed-out "
+                        + "fields. A reader here is the alien-simulator shape the bundle exists to "
+                        + "avoid - a service copied out of the module instead of read off it");
     }
 
     /**
@@ -438,12 +451,14 @@ public class BssItemWiringTest {
      * constant in the same file could not fail for any edit, is why every name here comes out of the
      * module's own text.
      *
-     * <p>The thirteen read fields are read for thirteen different reasons and none of them is
-     * interesting on its own: {@code beeController} by {@code postInit()} and the four handler
-     * constructions in {@code registerBeans()}, {@code badgeService} by
-     * {@code BeeSwarmPlayerInitializer.initializeData}, {@code beeswarmPlayerService} by the shop
-     * and donate registrations, the eight sweeps and the placer by the hooks they are scheduled
-     * from. The claim is only that every one of them has at least one.
+     * <p>The read fields are read for different reasons and none of them is interesting on its own:
+     * {@code beeController} by {@code postInit()} and the four handler constructions in
+     * {@code registerBeans()}, {@code beeswarmPlayerService} by the shop and donate registrations,
+     * the eight sweeps and the placer by the hooks they are scheduled from. The claim is only that
+     * every one of them has at least one. {@code badgeService} used to be the second line of that
+     * list - read by {@code BeeSwarmPlayerInitializer.initializeData} - and its field left with the
+     * badge system, so the set this test compares against is the one it was before that slice and
+     * not the one it was after.
      */
     @Test
     void theOnlyServiceTheModuleHoldsWithNoReaderIsTheEquipment() {
@@ -541,6 +556,58 @@ public class BssItemWiringTest {
         assertEquals(List.of(), offenders,
                 "files whose CODE still names GameServices. A javadoc mention is fine and expected; "
                         + "an import, a type, a field or a call is not, because the class is gone");
+    }
+
+    /**
+     * The badge package is gone, and nothing in code names it any more.
+     *
+     * <p><b>Both halves, and the directory listing is the half a count cannot do.</b>
+     * {@link #theModuleIsTheBundleAndHoldsTheTwoServicesThatSurvive()} pins the composition root,
+     * which is one place; this pins the package, which is seven classes and a config prefix. A file
+     * that still existed would be a dead class with a javadoc describing a system nobody can reach,
+     * and it would be reachable from a {@code static} import.
+     *
+     * <p>Comments and string literals are stripped before the sweep, for
+     * {@link #thereIsNoGameServicesRecordLeftAndNoCodeNamesIt()}'s reason: the word "badge" appears
+     * in surviving prose legitimately - {@code shop.yml} even ships a {@code badge-shop} - and only a
+     * reference the compiler could resolve is a failure. The needle is the package's own simple
+     * prefix {@code BssBadge}, not the bare word, so a surviving mention of a badge in a comment
+     * cannot fail this and a stray {@code import ...badge.BssBadgeService;} certainly can.
+     *
+     * <p><b>This is the guard that replaced twenty-five deleted tests.</b> Every one of them read
+     * the catalogue, drove a promotion or measured a stat bonus, so there was nothing left to assert
+     * except that the subsystem is not there any more - and this says exactly that, over the whole
+     * tree rather than at one call site.
+     */
+    @Test
+    void theBadgePackageIsGoneAndNoCodeInTheTreeNamesABadge() {
+        Path root = Path.of("src/main/java/dev/matswuuu/simulator/beeswarm");
+        if (!Files.isDirectory(root)) {
+            root = Path.of("plugin/src/main/java/dev/matswuuu/simulator/beeswarm");
+        }
+        Path deleted = root.resolve("badge");
+        assertFalse(Files.exists(deleted),
+                "The badge package is back. The system was removed - seven classes, a config prefix, "
+                        + "the persisted per-player badge map and the StatProvider that granted its "
+                        + "bonuses - so a directory here is either a dead subsystem or a second, "
+                        + "differently-shaped one: " + deleted);
+
+        List<String> offenders = new ArrayList<>();
+        try (var files = Files.walk(root)) {
+            for (Path file : files.filter(path -> path.toString().endsWith(".java")).toList()) {
+                String code = stripCommentsAndStrings(Files.readString(file));
+                if (code.contains("BssBadge") || code.contains("beeswarm.badge")) {
+                    offenders.add(root.relativize(file).toString());
+                }
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("Cannot sweep " + root + " for a surviving reference to "
+                    + "the deleted badge package. This test would silently find none and pass.", e);
+        }
+        assertEquals(List.of(), offenders,
+                "files whose CODE still names a badge class or the badge package. A javadoc mention "
+                        + "is fine and expected - the removal's own comments are - but an import, a "
+                        + "type, a field or a call is not, because the seven classes are gone");
     }
 
     @Test
@@ -714,14 +781,22 @@ public class BssItemWiringTest {
     }
 
     /**
-     * The service types the composition root hands out - the record's old three components.
+     * The service types the composition root hands out - two of the record's old three components.
+     *
+     * <p><b>Not {@code "BssBadgeService"} any more, and that is the replacement for the count.</b> A
+     * list of types is what {@link #handedOutServices()} matches the module's text against, so
+     * leaving the deleted class's simple name here would not fail while the class is gone - it would
+     * simply match nothing, and {@link #theBadgePackageIsGoneAndNoCodeInTheTreeNamesABadge()} is the
+     * test that fails if the package comes back. The type was a class reference before; it is a
+     * string literal now because a test cannot take a class reference to a deleted class, which is
+     * the same reason {@code BssConfigPrefixBindingTest.BADGE_PREFIX} is a constant rather than
+     * {@code BssBadgeConfig.class}.
      *
      * <p>Simple names because they are matched against the file's text. That is also a tripwire: a
      * field declared with an import of a same-named class from somewhere else would be read as one of
      * these, and no accidental edit in this repository can arrange that.
      */
     private static final List<String> HANDED_OUT_TYPES = List.of(
-            BssBadgeService.class.getSimpleName(),
             BssEquipment.class.getSimpleName(),
             "ServerBeeEntityController");
 
@@ -730,14 +805,14 @@ public class BssItemWiringTest {
      * it.
      *
      * <p>A source sweep rather than a reflection sweep because a reader is a <em>read</em>, and
-     * reflection cannot tell {@code this.badgeService} from the declaration that made it exist.
+     * reflection cannot tell {@code this.equipmentService} from the declaration that made it exist.
      * Reading the text finds exactly the thing being claimed.
      *
      * <p><b>Comments and string literals are stripped first</b>, and that is the strengthening over
      * the sweep this replaced: that one counted the raw substring {@code .name()} and so was
-     * satisfied by a commented-out reader - {@code BssBadgeWiringTest} records exactly that
-     * mutation having passed. {@code // module.badgeService().register(player);} is not a reader
-     * today and is not one here.
+     * satisfied by a commented-out reader - the {@code badgeService} registration this class used to
+     * sweep is exactly that mutation having passed. {@code // module.badgeService().register(player);}
+     * is not a reader today and would not be one here.
      *
      * <p>A line that is the field's declaration, a statement that assigns it, or the body of its
      * accessor does not count as a read. All three are one-liners in this file by convention, which
@@ -756,7 +831,8 @@ public class BssItemWiringTest {
      *       service still read as read and
      *       {@link #theOnlyServiceTheModuleHoldsWithNoReaderIsTheEquipment()} passed — a service
      *       whose only "reader" was its own getter. An accessor exists to be called; its own body is
-     *       not a call.</li>
+     *       not a call. The badge field and its accessor are gone, so the exclusion is now carried
+     *       by {@code effectService()} and the others rather than demonstrated by a live case.</li>
      *   <li><em>The bare identifier.</em> With a dotted needle ({@code .equipmentService}), adding
      *       {@code System.out.println(equipmentService)} to {@code postInit()} left the dotted form
      *       absent from the tree and the same assertion passed. A bare read is what most readers
@@ -781,7 +857,7 @@ public class BssItemWiringTest {
      * {@code src/main} uses.</b>
      *
      * <p>The narrower, collision-proof half of the rule is
-     * {@link #exactlyOneServiceThePlayerInitializerReadsIsTheBadgeService()}, which
+     * {@link #noServiceThePlayerInitializerReadsAnyLonger()}, which
      * uses a dotted needle and excludes the module's own file — a qualified call on the module, which
      * no unrelated class can fake.
      */
@@ -826,8 +902,9 @@ public class BssItemWiringTest {
         String assignment = "this." + fieldName + " =";
         String accessorBody = "return this." + fieldName + ";";
         // A zero-argument method declaration, as opposed to a call of one. Distinguished by the line
-        // ending in an opening brace and containing no `=`: `module.badgeService();` ends in `);` and
-        // `badgeService() {` is the only shape in this repository that ends in `() {`.
+        // ending in an opening brace and containing no `=`: `module.badgeService();` ended in `);`
+        // and `badgeService() {` was the only shape in this repository that ends in `() {`. The
+        // accessors this filter is still there for are `effectService()` and its siblings.
         Pattern accessorDeclaration = Pattern.compile("^[^=]*\\b" + Pattern.quote(fieldName)
                 + "\\s*\\(\\s*\\)\\s*\\{\\s*$");
         int reads = 0;

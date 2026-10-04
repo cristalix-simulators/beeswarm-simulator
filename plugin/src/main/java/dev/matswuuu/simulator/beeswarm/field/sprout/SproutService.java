@@ -630,9 +630,9 @@ public class SproutService {
      * {@code DESTROY_SPROUT} has no counterpart on this platform — {@code quest/} is frozen and
      * {@code CollectionProgressBridge} exists precisely because {@code ResourceRequirement} reads a
      * <em>balance</em>, so a one-shot "sprouts destroyed" count has nothing to be recorded in. Adding
-     * a {@code sprouts-destroyed} resource would be inventing a balance number, and
-     * {@code configs/README.md}'s badge section already records {@code DESTROY_SPROUT} as one of the
-     * requirements with no producer.
+     * a {@code sprouts-destroyed} resource would be inventing a balance number. The badge catalogue
+     * used to declare a {@code DESTROY_SPROUT} requirement with exactly that problem and was removed
+     * with the badge system; nothing in this tree counts sprouts destroyed.
      *
      * <p><b>A contributor who has logged out costs this pop its line, not the pop.</b> The monolith
      * skipped them with {@code continue}; this does the same through {@link #playerLookup}, which
@@ -862,10 +862,10 @@ public class SproutService {
      * <p>Sent at spawn only. The monolith's {@code GamePlayerInitializeSproutEventListener} also sent
      * it on every player login, and that listener is <b>not</b> ported: its whole body is one send,
      * the channel has no listener on this side and the {@code mod} module sends nothing, and reaching
-     * it would mean making this service the <em>second</em> thing
-     * {@code BeeSwarmPlayerInitializer} reads — which
-     * {@code BssItemWiringTest.exactlyOneServiceThePlayerInitializerReadsIsTheBadgeService} names as
-     * a one-off, not an open list. A player who joins while a sprout is up is told by the next
+     * it would mean making {@code BeeSwarmPlayerInitializer} read a module service at all — and it
+     * reads none, since the badge registration went with the badge system, so
+     * {@code BssItemWiringTest.noServiceThePlayerInitializerReadsAnyLonger} is the assertion that
+     * names that as a zero rather than an open list. A player who joins while a sprout is up is told by the next
      * {@link #sendInformationUpdate}, which carries everything the spawn payload does except the
      * countdown.
      *

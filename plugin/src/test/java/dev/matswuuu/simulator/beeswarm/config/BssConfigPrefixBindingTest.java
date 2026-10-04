@@ -100,11 +100,20 @@ class BssConfigPrefixBindingTest {
      * disappearing, and only the named absence says which four. That test is the replacement for
      * the number, not a companion to it.
      *
+     * <p><b>94 -> 93, and one name -> none, when the badge system was removed.</b> The one was
+     * {@code simulator.beeswarm.badge} - the game's own prefix, registered by
+     * {@code BeeSwarmConfigModule} and never by simulator-core, which is why unlike
+     * {@code simulator.quest} and {@code simulator.shop} it could be unregistered and its YAML
+     * deleted at all. The count is the weaker half of this assertion, which is why
+     * {@link #theBadgePrefixIsNoLongerRegistered()} sits beside it: a count that fell by one is
+     * equally well explained by one <em>unrelated</em> prefix disappearing, and only the named
+     * absence says which one. That test is the replacement for the number, not a companion to it.
+     *
      * <p>Pinned so the walk below cannot quietly stop covering prefixes. {@link #everyRegisteredPrefixBindsItsTopLevelKeys()}
      * is otherwise satisfied by an empty prefix list, which is the vacuity this project has been
      * bitten by repeatedly.
      */
-    private static final int PREFIX_COUNT = 94;
+    private static final int PREFIX_COUNT = 93;
 
     /**
      * The prefix the phenomenon picker was registered at, and the root of the three declaration
@@ -113,6 +122,14 @@ class BssConfigPrefixBindingTest {
      * to a deleted one.
      */
     private static final String PHENOMENON_PREFIX = "simulator.beeswarm.phenomenon";
+
+    /**
+     * The prefix the badge catalogue was registered at, named for the same reason as
+     * {@link #PHENOMENON_PREFIX}: {@link #theBadgePrefixIsNoLongerRegistered()} asserts against the
+     * whole subtree rather than one literal, and a test cannot take a class reference to a deleted
+     * config class.
+     */
+    private static final String BADGE_PREFIX = "simulator.beeswarm.badge";
 
     /**
      * Prefixes whose config class cannot be reflected on at all from this test classpath, because
@@ -373,6 +390,49 @@ class BssConfigPrefixBindingTest {
                         + "prefix with a file behind it is an INERT config: the merged tree carries "
                         + "the subtree, no bean binds it, FAIL_ON_UNKNOWN_PROPERTIES is off, and both "
                         + "this class and ConfigResourcesTest pass over it silently.");
+    }
+
+    /**
+     * The badge prefix is gone, by name — the absence that {@link #PREFIX_COUNT} cannot express.
+     *
+     * <p><b>Why this is a test and not a line in the report.</b> One prefix left the registered set,
+     * so {@link #PREFIX_COUNT} fell from 94 to 93, and a number is satisfied by <em>any</em> one
+     * prefix leaving. A future slice that dropped a prefix nobody meant to drop would land on 93 and
+     * read as "expected, it is going down". This names it, so that cannot happen.
+     *
+     * <p><b>And it checks the file, which is the half that is easy to leave behind.</b> A prefix can
+     * be unregistered while its YAML stays, and that combination is the inert-file state this class
+     * was written to catch, reached from the other direction: the merged tree would carry the badge
+     * subtree, no bean would bind it, {@code FAIL_ON_UNKNOWN_PROPERTIES} is off, and both this class
+     * and {@code ConfigResourcesTest} would pass over it silently. {@code configs/badge.yml} was
+     * 34 346 bytes and the file is deleted with the prefix.
+     *
+     * <p>Written against the whole subtree rather than one literal, for the reason
+     * {@link #thePhenomenonPrefixesAreNoLongerRegistered()} writes it out: registering a child
+     * prefix without its parent binds a config class nothing can reach, which is the shape
+     * {@link #CHILD_PREFIX_KEYS} exists to police.
+     */
+    @Test
+    void theBadgePrefixIsNoLongerRegistered() {
+        Set<String> registered = new TreeSet<>();
+        for (ConfigKey key : registeredPrefixes()) {
+            registered.add(key.prefix());
+        }
+
+        List<String> survivors = registered.stream()
+                .filter(prefix -> prefix.equals(BADGE_PREFIX) || prefix.startsWith(BADGE_PREFIX))
+                .toList();
+        assertEquals(List.of(), survivors,
+                "A badge prefix is registered again. The system was removed - package, config file, "
+                        + "persisted per-player badge map and StatProvider - so a registered prefix "
+                        + "here binds a config class nothing can reach, or reintroduces the family "
+                        + "through a back door.\n" + survivors);
+
+        assertFalse(shippedConfigs().contains("badge.yml"),
+                "configs/badge.yml is shipped again while no prefix reads it. An unregistered prefix "
+                        + "with a file behind it is an INERT config: the merged tree carries the "
+                        + "subtree, no bean binds it, FAIL_ON_UNKNOWN_PROPERTIES is off, and both this "
+                        + "class and ConfigResourcesTest pass over it silently.");
     }
 
     /** The file names {@code ClasspathConfigProvider} finds under {@code configs/}, verbatim. */

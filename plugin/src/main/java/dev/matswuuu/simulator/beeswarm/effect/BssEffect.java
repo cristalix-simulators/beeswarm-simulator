@@ -44,7 +44,7 @@ import java.util.Map;
  * <p>The consequence worth stating: a container is a <b>snapshot</b>. Changing
  * {@code ability.yml} and reloading retunes the next effect a player starts, not one already
  * running. That is the same policy {@link dev.matswuuu.simulator.beeswarm.player.persistence.
- * BeeSwarmPlayerDocument} applies to badges and modifiers, and for the same reason.
+ * BeeSwarmPlayerDocument} applies to modifiers, and for the same reason.
  *
  * <h2>Four fields of the monolith's {@code Effect} are not here, each for a reason</h2>
  *

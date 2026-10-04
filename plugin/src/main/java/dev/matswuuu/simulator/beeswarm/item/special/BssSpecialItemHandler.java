@@ -116,20 +116,18 @@ import java.util.function.Function;
  *       zero.</li>
  * </ol>
  *
- * <p>So the micro converter is a <b>second producer of the {@code makehoney} badge's requirement</b>
- * and the treatment is the one the badge slice chose: {@code BssBadgeService.record} takes a
- * <b>delta</b> and the badge's own {@code completed} accumulator is the counter, so no resource is
- * added and none is needed. A player who converts 500 000 pollen here has moved {@code makehoney}
- * by 500 000 exactly as a hive conversion would, and the badge survives the shop purchase that spends
- * the honey. A second honey producer that credited the balance instead would reopen a completed
- * quest on the first purchase — the defect Task 4 recorded and the reason {@code honey-earned}
- * exists beside {@code honey}.
+ * <p>So the micro converter is a <b>second producer of the same income</b>, and the treatment is
+ * the one that survives it: the credit is a <b>delta</b> against an accumulator, not a write of the
+ * balance, so no resource is added and none is needed. A player who converts 500 000 pollen here
+ * has moved {@code honey-earned} by 500 000 exactly as a hive conversion would, and the counter
+ * survives the shop purchase that spends the honey. A second honey producer that credited the
+ * balance instead would reopen a completed quest on the first purchase — the defect Task 4 recorded
+ * and the reason {@code honey-earned} exists beside {@code honey}.
  *
- * <p><b>What is not wired is the badge's own {@code record} call.</b> It belongs on
- * {@link CollectionProgressBridge#recordHoney}, a frozen package, so the two lines the badge slice
- * named are still the two lines that would close it — and they are missing for the micro converter
- * for exactly the reason they are missing for the hive. What this class adds is the <b>producer of
- * the income</b>, and it credits the counter that already exists.
+ * <p><b>What is not wired is the bridge's own reader beyond the counter.</b> A notification, a
+ * quest line or a leaderboard criterion reading {@code honey-earned} would find this conversion
+ * exactly as it finds a hive's. The badge catalogue that used to be the third such reader is gone,
+ * so the counter's remaining consumers are the platform's quest requirement handlers.
  *
  * <h2>The gating numbers are the monolith's, in Java</h2>
  *
@@ -243,7 +241,7 @@ public class BssSpecialItemHandler extends UseItemHandler<BeeSwarmPlayer, BssSpe
         super(playerService, messageService);
         this.fieldService = Objects.requireNonNull(fieldService, "fieldService");
         // Required, and deliberately so: a second constructor that left it out would be a pay site
-        // that banked honey the player can see and no counter, leaderboard or badge can — a green
+        // that banked honey the player can see and no counter or leaderboard can — a green
         // build, a green suite and no income. PollenManager and PollenConversionService both require
         // theirs for the same reason.
         this.collectionProgress = Objects.requireNonNull(collectionProgress, "collectionProgress");
@@ -312,21 +310,16 @@ public class BssSpecialItemHandler extends UseItemHandler<BeeSwarmPlayer, BssSpe
      * <i>"a key nothing can ever put in the map is a constant that reads as a feature and is not
      * one."</i>
      *
-     * <p>And that state is what the {@code goo} badge counts. The monolith's
-     * {@code GamePlayerCollectPollenEventListener} fired
-     * {@code UserCompleteTaskEvent(COLLECT_GOO, pollen)} from inside
-     * {@code if (flowerBlock.containsState(FlowerStateKey.GOO))}, so the badge counts
-     * <b>pollen collected from a goo flower</b> — a delta, not a balance and not a count of
-     * gumdrops used. Making the state reachable is the necessary half of that producer, and this
-     * method is the whole of the necessary half.
+     * <p>And that state is what makes the whole goo economy reachable. The monolith's
+     * {@code GamePlayerCollectPollenEventListener} read it from inside
+     * {@code if (flowerBlock.containsState(FlowerStateKey.GOO))} and fired a task event there;
+     * {@link dev.matswuuu.simulator.beeswarm.user.PollenManager} reads it for the honey. So this
+     * method is the write half, and {@code PollenManager}'s {@code GOO} and {@code GOO_CONVERSION}
+     * payoffs are the read half.
      *
-     * <p><b>What it does not do is count it.</b> The {@code record} call belongs on
-     * {@link CollectionProgressBridge#recordPollen}, a frozen package, so the badge still has no
-     * producer in this tree. See {@code task-24-badge-report.md} §2 for the exact line. What changed
-     * is that the badge's <em>input</em> is now producible for the first time, so that line has
-     * something to fire on — and the two abilities that share the state
-     * ({@code Glob}, {@code GumdropBarrage}) get a second producer of it for free once their token
-     * handler lands.
+     * <p>The two abilities that share the state ({@code Glob}, {@code GumdropBarrage}) get a second
+     * producer of it for free once their token handler lands — which is the reason the state was
+     * made producible here rather than by whichever ability arrives first.
      *
      * @return how many units were applied, so the stack falls by exactly that
      */

@@ -324,27 +324,23 @@ public class ConfigResourcesTest {
             // so where a reader of the values will find it.
             "simulator.beeswarm.flame",
 
-            // Task 24, the badges. 23 badges x 7 ranks = 161 references, and they are references
-            // only because the buff is a `List<Stat>`: the monolith declared a stat NAME plus seven
-            // numbers and no type at all, so a config in that shape cannot express a wrong type and
-            // therefore cannot be checked - and a wrong type is dropped silently, by
-            // Stat.canMerge comparing getClass() in getStatValue.
+            // Task 24's badge prefix is GONE and its row is not here any more, which is the point:
+            // the list is a guard on what grants a stat, and a deleted prefix that still appeared
+            // here would make `statReferencesMatchTheDeclaredStatTypes` fail on
+            // `assertNotNull(config, prefix + " did not bind")` - a failure that reads like a
+            // regression in the walk and is actually the guard being right about a removed system.
             //
-            // Nine of the eighteen distinct names are retyped against simulator.stat, and they are
-            // the same nine names the tool, armour, amulet and booster slices each retyped again:
-            // HONEY_PER_POLLEN, WHITE_POLLEN, RED_POLLEN, BLUE_POLLEN, BOMB_POLLEN, TOOL_POLLEN,
-            // BEE_POLLEN, RED_FIELD_CAPACITY and BLUE_FIELD_CAPACITY are all `percentage` in the
-            // monolith's own stats.yml and all `flat` here, because they are AMOUNTS. The monolith's
-            // badge numbers read like rates - a CONVERT_RATE ladder of 0.3 / 0.6 / 0.9 - which is
-            // exactly the bait: a `PercentStat` for a flat name would have bound, validated, and
-            // granted nothing, for the whole 161-reference catalogue.
+            // What replaced it is not a row but a named absence in a class that already sweeps the
+            // registered set: BssConfigPrefixBindingTest.theBadgePrefixIsNoLongerRegistered. That
+            // test is where "this prefix grants nothing because it does not exist" belongs, and it
+            // checks the shipped file at the same time, which this list never could.
             //
-            // This prefix is the one where the collector has to reach a LEAF through two levels of
-            // the game's own beans - BssBadgeConfig -> BssBadgeDefinition -> Stat - and both of
-            // those classes are in dev.matswuuu.simulator.beeswarm.badge, so the
-            // startsWith("dev.matswuuu.simulator.") descent opens them. The per-prefix assertion
-            // below is what would notice if it stopped.
-            "simulator.beeswarm.badge",
+            // The type argument the row used to make is unchanged and still load-bearing for every
+            // remaining entry: nine names are `percentage` in the monolith's own stats.yml and `flat`
+            // here because they are AMOUNTS - HONEY_PER_POLLEN, WHITE_POLLEN, RED_POLLEN,
+            // BLUE_POLLEN, BOMB_POLLEN, TOOL_POLLEN, BEE_POLLEN, RED_FIELD_CAPACITY and
+            // BLUE_FIELD_CAPACITY - and a `PercentStat` for a flat name would have bound, validated,
+            // and been granted nothing, because Stat.canMerge compares getClass() in getStatValue.
 
             // Task 31, the modifiers. The largest table in the project by a wide margin - 320
             // generated definitions, each with a four-to-six-entry stat range set - and TWENTY-ONE

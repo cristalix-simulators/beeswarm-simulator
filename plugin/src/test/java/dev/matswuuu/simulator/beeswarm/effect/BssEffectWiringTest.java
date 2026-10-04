@@ -71,6 +71,15 @@ class BssEffectWiringTest {
      * <p>Mutation direction: delete either {@code registerStatProvider} line from the constructor and
      * the count assertion fails; add one to {@link BssEffectService} and the sweep fails. Both are
      * changes that would otherwise compile, bind and pass.
+     *
+     * <p><b>Three -> two, and both halves of the sweep moved.</b> The third registration in the whole
+     * game package was the badge one, and it was the only one outside {@code BeeSwarmPlayer}'s
+     * constructor - it had to be, because a {@code StatProvider} built from a config prefix cannot be
+     * built in a constructor reached with nothing but a UUID. It went with the badge system, so the
+     * total falls to two, the per-package line for the badge package is <em>gone</em> rather than
+     * zeroed (see why below), and the whole-package count is what remains: it is the half a deleted
+     * package cannot quietly take with it, because a new package registering a provider moves it
+     * from two to three.
      */
     @Test
     void theEffectStatProviderIsRegisteredExactlyOnceAndOnlyInThePlayersConstructor() {
@@ -87,19 +96,33 @@ class BssEffectWiringTest {
                         + "the provider set; a provider per effect would accumulate for the life of "
                         + "the player.");
 
-        // The one registration outside the constructor, named rather than tolerated: the badge
-        // slice put it there because it needs a config catalogue the constructor cannot reach.
-        assertEquals(1, countPackage("badge", "registerStatProvider("),
-                "BssBadgeService.register is the third Beeswarm stat source and the only "
-                        + "registration outside BeeSwarmPlayer's constructor");
-        assertEquals(3, countPackage("", "registerStatProvider("),
-                "three in the whole game package: equipment, effect, badge. A fourth is a leak.");
+        assertEquals(2, countPackage("", "registerStatProvider("),
+                "two in the whole game package: equipment and effect, both in the player's "
+                        + "constructor. A third is a leak, and the one that used to be here - the "
+                        + "badge provider, registered per login from the player initializer because "
+                        + "it needed the badge catalogue - is gone with that system.");
+
+        // There is deliberately NO `countPackage("badge", ...)` line, and its absence is the point.
+        // `countPackage` falls back to the package root when the subdirectory is absent - so the
+        // moment the badge directory was deleted this needle would have silently re-scoped itself
+        // from seven files to the whole game package, and asserting 0 on it would have failed for a
+        // reason that had nothing to do with badges. A guard whose scope is a function of whether
+        // the thing it guards exists proves nothing about it. The two claims that are actually
+        // checkable are above, and are named rather than numbered:
+        //   BssItemWiringTest.theBadgePackageIsGoneAndNoCodeInTheTreeNamesABadge
+        //       - the directory does not exist, and no file in src/main names a badge class
+        //   BssConfigPrefixBindingTest.theBadgePrefixIsNoLongerRegistered
+        //       - the config prefix is gone and badge.yml is not shipped
+        // The badge provider being registered from the initializer is the half the whole-package
+        // count above covers, and `BssItemWiringTest.noServiceThePlayerInitializerReadsAnyLonger`
+        // covers the other: the initializer reads no module service, so it registers nothing.
     }
 
     /**
      * The effect provider specifically, named — because "two calls in the constructor" would pass
-     * just as well if the second were something else, and the badge slice already shows what a
-     * fourth registration looks like when it arrives.
+     * just as well if the second were something else. The badge slice is what a registration
+     * <em>outside</em> that constructor looks like when it arrives; that system is removed, so the
+     * whole-package count above is what would notice a fourth.
      */
     @Test
     void theSecondRegistrationIsTheEffectsOwnProvider() {
@@ -170,7 +193,7 @@ class BssEffectWiringTest {
      * of a carrier that has been deleted; it is now "the module holds it as a field
      * {@code effectService} AND nothing outside the module reads it" — which is the same rule in the
      * only terms the new carrier can be held to, and is the claim
-     * {@link dev.matswuuu.simulator.beeswarm.item.BssItemWiringTest#exactlyOneServiceThePlayerInitializerReadsIsTheBadgeService()}
+     * {@link dev.matswuuu.simulator.beeswarm.item.BssItemWiringTest#noServiceThePlayerInitializerReadsAnyLonger()}
      * enforces mechanically over the whole inventory.
      *
      * <p>The field itself is not the lie: {@code postInit()} schedules {@code expireAllOnline} off

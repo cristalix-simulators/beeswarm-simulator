@@ -54,10 +54,10 @@ import java.util.function.Predicate;
  * {@code (COLLECT_ABILITY, token.getName(), 1L)} and {@code (COLLECT_ABILITY, EMPTY_KEY, 1L)} — a
  * per-ability count and a total. Neither has a producer here: {@code
  * CollectionProgressBridge}'s class comment is the long argument that {@code ResourceRequirement} reads
- * a <em>balance</em> and that this platform has no {@code COLLECT_ABILITY} resource, and
- * {@code configs/README.md}'s badge section already records {@code COLLECT_ABILITY} as one of the nine
- * badge requirements with no producer. {@code quest/} is frozen for this slice in any case, and
- * inventing a {@code abilities-collected} resource would be inventing a balance number.
+ * a <em>balance</em> and that this platform has no {@code COLLECT_ABILITY} resource. The badge
+ * catalogue used to declare a {@code COLLECT_ABILITY} requirement counting the same thing and was
+ * removed with the badge system; {@code quest/} is frozen for this slice in any case, and inventing
+ * an {@code abilities-collected} resource would be inventing a balance number.
  *
  * <h2>Nothing schedules {@link #tick}, and that is the deliberate finding</h2>
  *

@@ -2,7 +2,6 @@ package dev.matswuuu.simulator.beeswarm;
 
 import dev.matswuuu.simulator.SimulatorModule;
 import dev.matswuuu.simulator.beeswarm.ability.AbilityService;
-import dev.matswuuu.simulator.beeswarm.badge.BssBadgeService;
 import dev.matswuuu.simulator.beeswarm.bubble.BubbleCollectPollenListener;
 import dev.matswuuu.simulator.beeswarm.bubble.BubbleGatherListener;
 import dev.matswuuu.simulator.beeswarm.bubble.BubbleService;
@@ -161,17 +160,26 @@ import java.util.function.Consumer;
  * <p>It is enforced in four assertions, all in {@code BssItemWiringTest}, and three of them are
  * mechanical rather than textual:
  * <ul>
- *   <li>{@code theModuleIsTheBundleAndHoldsExactlyTheThreeServicesTheRecordHeld} — the block at the
- *       top of this class is the complete inventory of what the game hands out, and a fourth service
+ *   <li>{@code theModuleIsTheBundleAndHoldsTheTwoServicesThatSurvive} — the block at the
+ *       top of this class is the complete inventory of what the game hands out, and a third service
  *       has to be named in the test that says so;</li>
- *   <li>{@code exactlyOneServiceThePlayerInitializerReadsIsTheBadgeService} — the initializer is the
+ *   <li>{@code noServiceThePlayerInitializerReadsAnyLonger} — the initializer is the
  *       only class in {@code src/main} holding a reference to this module, so "which services can
- *       the player reach" has an exact answer rather than a hopeful one;</li>
+ *       the player reach" has an exact answer rather than a hopeful one. It used to have one reader,
+ *       the badge service, and it has none since the badge system was removed;</li>
  *   <li>{@code theOnlyServiceTheModuleHoldsWithNoReaderIsTheEquipment} — every field this class
  *       declares is swept for a read, and one unread field is the named exception below;</li>
  *   <li>{@code thereIsNoGameServicesRecordLeftAndNoCodeNamesIt} — the carrier is gone, and a comment
  *       explaining that it is gone is not a reference to it.</li>
  * </ul>
+ *
+ * <p><b>The badge service was the third member of that block and is gone</b>, along with the whole
+ * subsystem it served — package, config prefix, the catalogue, the per-player badge map and the
+ * {@code StatProvider} that made its bonuses reach {@code getStatValue}. Two of its claims outlived
+ * it and are corrected in place rather than deleted, because they are about what remains: it was the
+ * only service any class read off this module, and its per-player {@code StatProvider} was the only
+ * registration outside {@code BeeSwarmPlayer}'s constructor. Both are now zero, and both are still
+ * asserted.
  *
  * <p>None of that is available by reflection: {@code Class.forName} on this class throws
  * {@code NoClassDefFoundError: ru/cristalix/core/commander/Command} on the test classpath, because
@@ -272,13 +280,14 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
     // own class comment stated the rule the rest of this repository argues from: a service is only
     // reachable if something reads it, because a field nothing reads is a lie the compiler cannot
     // catch. The record is gone and the rule is the class comment above, but the rule did not
-    // change, so the three components it declared are three fields here instead. Keeping them in one
-    // block, in the record's old declaration order, is what makes "the bee controller, the
-    // equipment and the badge service, and nothing else" checkable with a person's eyes — which is
-    // the property BssItemWiringTest asserts mechanically.
+    // change, so the components it declared are fields here instead. The third of them, the badge
+    // service, went with the badge system and the block is two fields now; keeping them in one
+    // block, in the record's old declaration order, is what makes "the bee controller and the
+    // equipment, and nothing else" checkable with a person's eyes — which is the property
+    // BssItemWiringTest asserts mechanically.
     //
-    // All three are assigned in registerBeans() and none is set in the constructor, because nothing
-    // may be built before registerBeans() — see the three overrides below for which hook runs when.
+    // Both are assigned in registerBeans() and neither is set in the constructor, because nothing
+    // may be built before registerBeans() — see the two overrides below for which hook runs when.
     // ------------------------------------------------------------------------------------------
 
     /**
@@ -308,37 +317,6 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      * @see BssEquipment
      */
     private BssEquipment equipmentService;
-
-    /**
-     * The badge catalogue, and the one service the player initializer reads.
-     *
-     * <p>It could have been built in the composition root and left there, the way
-     * {@link AbilityService} is — a statement with no assignment. It could not: the badge
-     * <em>bonuses</em> reach {@code getStatValue} through a per-player {@code StatProvider}, and the
-     * platform's only per-player hook is {@code SimulatorPlayerInitializer.initializeData}, which
-     * takes this module. So the service is reachable from exactly one place, exactly once, and this
-     * field plus {@link #badgeService()} is how.
-     *
-     * @see #badgeService()
-     * @see BssBadgeService
-     */
-    private BssBadgeService badgeService;
-
-    /**
-     * The badge catalogue, for the one caller outside this file.
-     *
-     * <p>{@link BeeSwarmPlayerInitializer} lives in the {@code player} package and calls this on
-     * every login, which is what makes {@link #badgeService} a service rather than a field nothing
-     * reads. {@code BssBadgeService.register} is called on every login, so a promotion on a player's
-     * second session reaches their stat value.
-     *
-     * <p>Public because that caller is in another package, and a getter rather than a public field so
-     * the field's mutability stays inside this class — the same split {@link #effectService()} makes,
-     * one package down.
-     */
-    public BssBadgeService badgeService() {
-        return this.badgeService;
-    }
 
     /**
      * {@link #getPlayerService()}'s return value, kept under its concrete type.
@@ -2013,20 +1991,6 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
         // before it has a caller.
         new PassiveAbilityService(messageService, Bukkit::getPlayer);
 
-        // The badge catalogue, and the ONE service in this file whose reader is another class:
-        // BeeSwarmPlayerInitializer.initializeData. It is assigned to a field here rather than left as
-        // a statement like AbilityService above because the badge BONUSES reach getStatValue through
-        // a per-player StatProvider, and the platform's only per-player hook is that initializer -
-        // which is constructed with THIS module. So a reader exists and the field is how it is
-        // reached. See the class comment for what makes this one a component and the other eight
-        // statements in this method not one.
-        //
-        // BssBadgeService's constructor is where configs/badge.yml's structural invariants are
-        // checked: the two per-rank lists are indexed off by one against each other and a wrong
-        // size binds, validates, and grants a NEIGHBOURING rank's bonus forever. A boot failure
-        // naming the badge is the difference between a config defect and a balance bug.
-        this.badgeService = new BssBadgeService(configModule.getBadgeConfig());
-
         // The field-effect executor, FieldEffectManager, and a statement with no assignment for this
         // class's reason: its three callers in the monolith were the dice and glitter use handlers,
         // and neither item family is ported (`item/` is frozen for this wave and
@@ -2060,18 +2024,26 @@ public class BeeSwarmSimulatorModule extends SimulatorModule<BeeSwarmConfigModul
      *
      * <p>That first argument <b>is</b> the bundle: the initializer used to take a {@code GameServices}
      * record, and the record used to be this class's job, so the initializer now takes the module
-     * itself and reads the one service it needs off {@link #badgeService()}. Nothing else about the
-     * call changed — the arity is the same twenty-one, the game-specific argument is still first,
-     * and the platform block is untouched.
+     * itself. Nothing else about the call changed — the arity is the same twenty-one, the
+     * game-specific argument is still first, and the platform block is untouched.
      *
-     * <p><b>No {@code requireNonNull} here any more, and that is the one deliberate loss.</b> The
+     * <p><b>It reads nothing off the module today, and that is the badge system's last trace here.</b>
+     * The initializer's only reader of a game service was
+     * {@code module.badgeService().register(player)}, and it is gone, so the initializer no longer
+     * overrides {@code initializeData} at all. The argument is still passed for two reasons, both
+     * deliberate: it is the seam this file's class comment describes — a later wave that needs a game
+     * service on login reads it off the module and this constructor gains no parameter — and
+     * dropping it would move the arity a surviving test pins as a fact about the platform's own
+     * constructor. {@code BssItemWiringTest.noServiceThePlayerInitializerReadsAnyLonger} is the
+     * assertion that says the reader set is empty, so a service reachable through this hook cannot
+     * arrive without being named.
+     *
+     * <p><b>No {@code requireNonNull} here, and that is the one deliberate loss.</b> The
      * bundle used to be a handoff between two methods and {@code Objects.requireNonNull} on it turned
      * "someone moved the assignment out of {@code registerBeans()}" into a failure at boot. Passing
      * {@code this} cannot be null — the hook is an instance method — so the initializer receives a
-     * module whose fields may be unset and calls {@code badgeService()} during a login instead. The
-     * ordering is not weakened: {@code postInit()} still refuses to schedule against a null
-     * {@link #effectService}, and {@link BssBadgeWiringTest} asserts the initializer reads the field
-     * rather than a copy it was handed at construction.
+     * module whose fields may be unset. The ordering is not weakened: {@code postInit()} still
+     * refuses to schedule against a null {@link #effectService}.
      */
     @Override
     protected SimulatorPlayerInitializer<?> getPlayerInitializer() {

@@ -1,6 +1,5 @@
 package dev.matswuuu.simulator.beeswarm.player;
 
-import dev.matswuuu.simulator.beeswarm.badge.BssBadgeData;
 import dev.matswuuu.simulator.beeswarm.effect.BssEffectMap;
 import dev.matswuuu.simulator.beeswarm.effect.BssEffectService;
 import dev.matswuuu.simulator.beeswarm.effect.BssEffectStatProvider;
@@ -28,8 +27,7 @@ import java.util.UUID;
 
 /**
  * The player, holding the two things Wave 1 actually plays with: the pollen a bee is carrying, and
- * the bees themselves — plus the honey, which is no longer a field, and the badges, which arrived
- * with Task 24.
+ * the bees themselves — plus the honey, which is no longer a field.
  *
  * <p>Everything else the monolith's {@code User} carried - donations, boosters, quest progress,
  * settings beyond the platform's - is <b>not</b> here. The donate currency and the booster state
@@ -104,15 +102,17 @@ import java.util.UUID;
  * other half of the same contract — {@code getStatValue} caches its composed value, so a provider
  * that can change without the provider set changing needs the cache dropped by hand.
  *
- * <p><b>The badge provider is the one Beeswarm stat source that is <em>not</em> registered here,
- * and the constructor's own comment says why.</b> It needs the badge catalogue, which is a config
- * prefix, and this constructor is reached from {@code BeeSwarmPlayerDocument.createPlayer} with
- * nothing but a UUID.
+ * <p><b>The effect provider is the third and last one this class registers.</b> It needs no
+ * catalogue — only this player — so the constructor is sufficient, and it is the one place that
+ * runs exactly once per player and has the map to read. Its state is {@link #effects}, which is the
+ * monolith's {@code User.effects}.
  *
- * <p><b>The effect provider is the fourth, and it is registered here for the badge's reason
- * inverted.</b> An effect needs no catalogue — only this player — so the constructor is sufficient,
- * and it is the one place that runs exactly once per player and has the map to read. Its state is
- * {@link #effects}, which is the monolith's {@code User.effects}.
+ * <p><b>A fourth registration would not be possible from here, and the constructor's own comment
+ * says why.</b> A {@code StatProvider} needing anything this constructor cannot reach — a config
+ * prefix, above all — has to be registered from {@code SimulatorPlayerInitializer.initializeData},
+ * because {@code SimulatorPlayer} offers no other caller-shaped hook. That was the badge system's
+ * shape until it was removed; nothing in {@code src/main} registers a provider outside this
+ * constructor now, and {@code BssEffectWiringTest} asserts the count.
  */
 @Slf4j
 @Data
@@ -145,36 +145,13 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
     private final List<BeeEntry> bees = new ArrayList<>();
 
     /**
-     * Badge progress, keyed by badge name, and the badge service's per-player state.
-     *
-     * <p>The monolith's {@code User.badges} — a {@code Map<String, BadgeData>} on the player, and
-     * the only place a badge's rank and progress lived there too. Persisted by
-     * {@link BeeSwarmPlayerDocument} beside the pollen and the bees.
-     *
-     * <p><b>It is a counter, and that is a design decision this slice had to make before writing
-     * anything.</b> Every one of the twenty-three badges counts a monotonically accumulating
-     * quantity, and the platform's only state-derived requirement mechanism reads a
-     * <em>balance</em> — a badge driven that way reopens the moment the player spends the currency.
-     * The same reasoning is why Task 4 declared {@code honey-earned} beside {@code honey}, and it
-     * is why no counter resource is declared here: this map <em>is</em> the counter, and the one
-     * requirement whose counter already exists as a platform resource
-     * ({@code makehoney}'s) reads the same number.
-     * {@link dev.matswuuu.simulator.beeswarm.badge.BssBadgeService} has the argument in full.
-     *
-     * <p>Final, and a {@code LinkedHashMap}, for {@link #bees}'s reason — the document refills it in
-     * place rather than replacing it, and insertion order is the catalogue's order, so a menu
-     * listing the badges does not have to sort them.
-     */
-    private final Map<String, BssBadgeData> badges = new LinkedHashMap<>();
-
-    /**
      * The player's running effects — the monolith's {@code User.effects}, an {@code EffectMap} on
      * the player and the only place an effect lived there.
      *
-     * <p>On the player rather than in a service, and that is the same decision {@link #bees} and
-     * {@link #badges} record: this is per-player state the document has to refill, so it belongs
-     * beside them. A service holding {@code Map<UUID, BssEffectMap>} would be a second owner of the
-     * same thing with no second writer.
+     * <p>On the player rather than in a service, and that is the same decision {@link #bees}
+     * records: this is per-player state the document has to refill, so it belongs beside it. A
+     * service holding {@code Map<UUID, BssEffectMap>} would be a second owner of the same thing with
+     * no second writer.
      *
      * <p>Initialised with the <b>system clock</b>, and it does not hold a clock at all — see
      * {@link BssEffectMap}'s class comment for the two doors time comes through instead, and
@@ -232,7 +209,7 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
      * {@code CelebrationEasterManager.NAME}, where it is the celebration's name rather than a map
      * key.
      *
-     * <p>A {@link LinkedHashSet} for {@link #badges}' reason: the document refills it in place
+     * <p>A {@link LinkedHashSet} for {@link #structureCooldowns}' reason: the document refills it in place
      * rather than replacing it, so the set instance is the live one. The order is block-key order,
      * which nothing reads — {@code onFound} only asks {@code size()} and {@code contains}.
      */
@@ -244,21 +221,20 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
         // `inventory`. This is the third and last of them. Read lazily - the equipment map is
         // restored from the document after this constructor, in BeeSwarmPlayerDocument.read().
         //
-        // The badge provider is NOT registered here, and the asymmetry is load-bearing: it needs the
-        // badge catalogue, which is a registered config prefix, and a player's constructor is
-        // reached from BeeSwarmPlayerDocument.createPlayer with nothing but a UUID. It is
-        // registered by BssBadgeService.register from SimulatorPlayerInitializer.initializeData
-        // instead, which is the platform's own per-player hook and the one the composition root
-        // exists to reach.
+        // Nothing needing more than this player can be registered here, and the shape that could
+        // not - a StatProvider built from a config prefix - was the badge system's, registered from
+        // SimulatorPlayerInitializer.initializeData until it was removed. This constructor is
+        // reached from BeeSwarmPlayerDocument.createPlayer with nothing but a UUID, so a config
+        // prefix is not reachable from it.
         registerStatProvider(() -> getInventory().getEquippedStats());
 
-        // The EFFECT provider, the fourth and final one. Here rather than from
-        // initializeData for the badge's reason inverted: an effect needs no config, only this
-        // player, so the constructor is enough - and this is the only place that runs exactly once
-        // per player and has the map to read. Registering one per effect would accumulate for the
-        // life of the player, because SimulatorPlayer keeps its providers in a Set and offers no
-        // unregisterStatProvider; read off the resolved 1.0.0-SNAPSHOT jar with javap -p, which is
-        // where BssEffectStatProvider's class comment records it too.
+        // The EFFECT provider, the third and final one. Here rather than from initializeData
+        // because an effect needs no config, only this player, so the constructor is enough - and
+        // this is the only place that runs exactly once per player and has the map to read.
+        // Registering one per effect would accumulate for the life of the player, because
+        // SimulatorPlayer keeps its providers in a Set and offers no unregisterStatProvider; read
+        // off the resolved 1.0.0-SNAPSHOT jar with javap -p, which is where
+        // BssEffectStatProvider's class comment records it too.
         //
         // A lambda and not a BssEffectStatProvider instance, for the reason the line above is a
         // lambda: nothing is read at registration time, and the effect map is still empty.

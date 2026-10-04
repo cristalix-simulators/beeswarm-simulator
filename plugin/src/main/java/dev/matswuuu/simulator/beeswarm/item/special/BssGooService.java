@@ -15,7 +15,7 @@ import java.util.Objects;
  * has no counterpart for. Those are listed under "What is not here" and each says which subsystem
  * owes it, because the goo is the one thing in this slice that a later wave genuinely needs.
  *
- * <h2>Why this class exists at all, and why it is the answer to the badge question</h2>
+ * <h2>Why this class exists at all: it is the only writer of a state the funnel reads</h2>
  *
  * <p>{@link FlowerStateKey#GOO} has existed since Wave 1 with <b>nothing that can put it in the
  * map</b> — the key set was ported and the three {@code FlowerStateData} subclasses were not, and
@@ -25,14 +25,16 @@ import java.util.Objects;
  * {@code containsState(GOO)} since Wave 1 and paid {@code GOO} and {@code GOO_CONVERSION} on it,
  * and that branch has been unreachable: nothing in the tree could set the state it tests for.
  *
- * <p>So this is the class that makes that branch live, and it is the reason the {@code goo} badge
- * is worth anything. The monolith's {@code GamePlayerCollectPollenEventListener} fired
+ * <p>So this is the class that makes that branch live. The monolith reached the same branch from
+ * two directions: {@code GooService} wrote the state, and
+ * {@code GamePlayerCollectPollenEventListener} fired
  * {@code UserCompleteTaskEvent(COLLECT_GOO, pollen)} from inside
- * {@code if (flowerBlock.containsState(FlowerStateKey.GOO))}, so the badge counts <b>pollen
- * collected from a goo flower</b> — a delta, not a balance and not a count of gumdrops. The
- * producer of the state is this class and the two abilities that call it; the producer of the
- * badge is the collection funnel, which is a frozen package. See
- * {@link BssSpecialItemHandler#useGumdrops} for what that means for the badge and what it does not.
+ * {@code if (flowerBlock.containsState(FlowerStateKey.GOO))} — so the goo counted <b>pollen
+ * collected from a goo flower</b>, a delta rather than a balance and rather than a count of
+ * gumdrops. Only the writer half is here; the second half lived in the badge catalogue, which is
+ * gone. What survives it is the branch: {@code PollenManager} pays {@code GOO} and
+ * {@code GOO_CONVERSION} on a state something can finally set. See
+ * {@link BssSpecialItemHandler#useGumdrops} for the second producer's arithmetic.
  *
  * <h2>Every rate the goo pays is read bare, and that is the monolith's own arithmetic</h2>
  *
@@ -142,14 +144,13 @@ public final class BssGooService {
     }
 
     /**
-     * Whether a flower currently carries goo — the predicate the collection funnel and the badge
-     * both key on, named so neither has to spell the enum constant.
+     * Whether a flower currently carries goo — the predicate the collection funnel keys on, named so
+     * it does not have to spell the enum constant.
      *
      * <p>It is a one-line delegate and it earns its place: {@link FlowerStateKey#GOO} appears in
      * three files and this is the only one of them that is about goo <em>as goo</em> rather than as
-     * a state key. {@code BssSpecialItemWiringTest} asserts the goo state and the badge's
-     * {@code COLLECT_GOO} requirement agree on this name, which is the claim the badge's existence
-     * rests on.
+     * a state key. {@code BssSpecialItemWiringTest} asserts that the goo state is producible and
+     * that {@code PollenManager}'s branch reads the key this predicate tests.
      */
     public static boolean isGoo(FlowerBlock flower) {
         return flower != null && flower.containsState(FlowerStateKey.GOO);

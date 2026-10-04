@@ -22,7 +22,7 @@ import java.util.Collection;
  * player: a slow leak, a set that grows without bound, and — worse — a stat read whose cost grows
  * with every potion ever drunk. That is the reason the provider lives in the constructor and reads
  * the player's map <b>lazily</b> on every call, and it is the same arrangement
- * {@link dev.matswuuu.simulator.beeswarm.badge.BssBadgeStatProvider} and
+ * {@link dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInventory#getEquippedStats()} and
  * {@link dev.matswuuu.simulator.beeswarm.item.BssEquipment} arrived at independently.
  *
  * <p>What this class does <em>not</em> do is invalidate anything. The provider is read on a
@@ -32,8 +32,9 @@ import java.util.Collection;
  *
  * <h2>What it hands back, and why it is not copies</h2>
  *
- * <p>The containers' own {@link Stat} instances, for {@link dev.matswuuu.simulator.beeswarm.badge.
- * BssBadgeStatProvider}'s reason: {@code SimulatorPlayer.getStatValue} only ever calls
+ * <p>The containers' own {@link Stat} instances, for
+ * {@link dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInventory#getEquippedStats()}'s
+ * reason: {@code SimulatorPlayer.getStatValue} only ever calls
  * {@code providerStat.getValue()} on them, and copying per read would allocate on every stat-screen
  * refresh for no gain. The instances are already private to the containers — {@link BssEffect}'s
  * {@code toContainer()} copies them — so nothing shared is exposed.

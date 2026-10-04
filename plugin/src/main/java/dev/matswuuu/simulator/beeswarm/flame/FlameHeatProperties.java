@@ -71,7 +71,7 @@ import java.util.List;
  * name whose values <em>repeated that same name</em> — so the key was documentation, and a config
  * that misspelled it would have granted a buff under a name nothing reads. Every other stat-granting
  * config in this repository writes a list of {@code {type, name, value}} entries for exactly that
- * reason ({@code modifier.yml}, {@code armor.yml}, {@code amulet.yml}, {@code badge.yml}), and this
+ * reason ({@code modifier.yml}, {@code armor.yml}, {@code amulet.yml}), and this
  * one does the same.
  *
  * <p>{@code BssEffectContainer.getBuffs()} is still a {@code Map<String, Stat>} because the effect

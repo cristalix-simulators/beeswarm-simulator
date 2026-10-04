@@ -3,10 +3,12 @@ package dev.matswuuu.simulator.beeswarm.player.persistence;
 import dev.matswuuu.simulator.beeswarm.item.BssTestConfigs;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
+import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.game.GameObjectService;
 import dev.matswuuu.simulator.game.resource.GameResource;
 import dev.matswuuu.simulator.game.resource.GameResourceFactory;
 import dev.matswuuu.simulator.number.BigNumber;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.util.UUID;
@@ -21,6 +23,29 @@ class BeeSwarmPlayerDocumentTest {
 
     private static final UUID ID = UUID.randomUUID();
     private static final double EPSILON = 1e-9;
+
+    /**
+     * The one global registration {@code SimulatorModule.preInit()} owns and a unit test cannot run.
+     *
+     * <p><b>This class used to inherit it by accident, and the accident was load-bearing.</b>
+     * {@code SimulatorPlayerInventory.getSection} resolves an item's section through
+     * {@code GameObject.REGISTRY.getSubtype(item.getClass())} - a <b>static</b> registry - and gets
+     * {@code null} for a class nothing has registered, so {@code addItem} throws
+     * {@code NullPointerException: Cannot invoke "String.hashCode()" because <local2> is null}, a
+     * message that names nothing. {@code BssShopTest} and {@code CollectionProgressBridgeTest} each
+     * register it in their own {@code @BeforeAll} for this same reason, and
+     * {@link #aPlayerHoldingABalanceWritesNoHoneyFieldButKeepsTheBalance()} passed here only because
+     * one of those two happened to run first. Removing an unrelated test class is enough to change
+     * JUnit's class order and expose it: this slice deleted {@code BssBadgeWiringTest} and the
+     * failure appeared with a stack trace pointing at a balance nobody had touched.
+     *
+     * <p>So the dependency is now declared rather than inherited. Nothing about the assertions
+     * changed; this makes the class runnable on its own, which is what it was never able to do.
+     */
+    @BeforeAll
+    static void registerTheResourceObjectType() {
+        GameObject.REGISTRY.registerSubtype(GameResource.TYPE, GameResource.class);
+    }
 
     /**
      * A resource catalogue, built once for the class. {@code SimulatorPlayerInitializer} does this
@@ -102,6 +127,41 @@ class BeeSwarmPlayerDocumentTest {
                     "BeeSwarmPlayerDocument declares a honey field again. Honey is a GameResource "
                             + "in the platform's inventory document since the shop landed, and a "
                             + "second copy here is a number nothing can spend");
+        }
+    }
+
+    /**
+     * The third store is gone, and this is the assertion that says so.
+     *
+     * <p><b>The second field ever removed from this document, and the first removal's test is the
+     * model.</b> {@link #thereIsNoHoneyFieldOnThisDocumentAnymore()} did it for a number the
+     * platform can see; this does it for a map of per-player progress nothing reads any more.
+     * Reflected rather than swept from source, for that reason too: a declared field is a
+     * {@code getBadges()} the compiler can see, whatever its name.
+     *
+     * <p><b>Documents already written keep their {@code badges} subtree, and that is the decision.</b>
+     * There is no migration step and none is needed: this class's own header records that
+     * {@code FAIL_ON_UNKNOWN_PROPERTIES} is off on the plugin's mapper, so a stored
+     * {@code {"badges": {...}}} is read as an absent key and ignored — the identical claim
+     * {@code honey} has carried since the shop wave removed it, and the identical good failure. A
+     * player whose stored document still names twenty-three badges logs in, finds no badge anything
+     * reads, and plays the game they had already earned.
+     *
+     * <p>The write side is where the bytes go, not whether anything breaks. Whether the stale key
+     * outlives the next save depends on how {@code ru.cristalix.core}'s {@code PlayerDataService}
+     * applies a whole-document serialisation, which is a server-only artifact {@code AGENTS.md}
+     * forbids on this test classpath and which therefore cannot be asserted here. It is not a
+     * correctness question either way: the key is unreadable by construction, since this class
+     * declares no property for it.
+     */
+    @Test
+    void thereIsNoBadgesFieldOnThisDocumentAnymore() {
+        for (var field : BeeSwarmPlayerDocument.class.getDeclaredFields()) {
+            assertNotEquals("badges", field.getName(),
+                    "BeeSwarmPlayerDocument declares a badges field again. The badge system was "
+                            + "removed - package, config prefix, catalogue, the StatProvider that "
+                            + "granted its bonuses and the per-player map on BeeSwarmPlayer - so a "
+                            + "second copy here is a store of progress nothing can promote");
         }
     }
 

@@ -37,9 +37,10 @@ import java.util.Map;
  *
  * <h2>Who calls {@code validate()}, and the honest answer</h2>
  *
- * <p><b>Nothing yet, and this is recorded rather than hidden.</b> {@code BssBadgeService} calls
- * {@code BssBadgeConfig.validate()} from its own constructor, and {@code BssBadgeService} is built
- * in {@code registerBeans()}; there is no mob equivalent because no mob subsystem is wired — that
+ * <p><b>Nothing yet, and this is recorded rather than hidden.</b> The badge service used to call
+ * {@code BssBadgeConfig.validate()} from its own constructor, and it was built in
+ * {@code registerBeans()}; it was the only game config to do so, and it is gone with the badge
+ * system. There is no mob equivalent because no mob subsystem is wired — that
  * is the finding this slice exists to establish, and it is spelled out in
  * {@link dev.matswuuu.simulator.beeswarm.entity.mob.EnemyMobService}'s class comment and in
  * {@code BssEnemyMobWiringTest}. So the constraints below that {@code reload()} enforces (the
@@ -67,7 +68,7 @@ public class EnemyMobConfiguration {
      *
      * <p>A {@code List} and not a {@code Map<String, ?>}: {@link #getMobsByName()} builds the index
      * on demand, and a bound map would make {@code mob.yml}'s array bind into something the bean
-     * never stored — the same argument {@code BssBadgeConfig#getBadgesByName()} makes.
+     * never stored — the same argument {@code BssBeeTypeConfig#getBeeTypesByName()} makes.
      */
     @NotEmpty
     private List<@Valid @NotNull BssEnemyMobDefinition> mobs = Collections.emptyList();

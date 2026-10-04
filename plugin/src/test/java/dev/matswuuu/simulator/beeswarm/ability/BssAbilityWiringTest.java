@@ -80,7 +80,8 @@ class BssAbilityWiringTest {
         // one was not an assertion about the rule at all. It was
         // `module.contains("new GameServices(beeController, new BssEquipment(...))")`, which pinned
         // the record's ARITY: Task 24 added `badges`, the assertion failed, and the rule still held
-        // - the badge service has a reader and AbilityService still did not. Rewritten to ask
+        // - the badge service had a reader and AbilityService still did not. (The badge system has
+        // since been removed, so nothing has a reader through the initializer now.) Rewritten to ask
         // whether `AbilityService` was named as a component anywhere, which failed only when one
         // was. This asks instead whether the module declares a FIELD of that type, which is what the
         // rule is about now that the bundle is the module: an inventory of field names and types,

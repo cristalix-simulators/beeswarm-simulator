@@ -1,6 +1,5 @@
 package dev.matswuuu.simulator.beeswarm.player.persistence;
 
-import dev.matswuuu.simulator.beeswarm.badge.BssBadgeData;
 import dev.matswuuu.simulator.beeswarm.effect.BssEffectContainerDocument;
 import dev.matswuuu.simulator.beeswarm.effect.BssEffectMap;
 import dev.matswuuu.simulator.beeswarm.effect.BssEffectService;
@@ -25,7 +24,8 @@ import java.util.stream.Collectors;
 
 /**
  * What Beeswarm adds to the platform's player document: the pollen, the bees, the equipment, the
- * socketed item modifiers, the badges and the running effects.
+ * socketed item modifiers, the running effects, the structure cooldowns and the found easter
+ * bunnies.
  *
  * <p>The base {@code SimulatorPlayerDocument} owns the id, inventory, settings, donate, statistics,
  * quest/shop/battle-pass stores and the aura/pet selection; {@link #write} and {@link #read} delegate
@@ -83,14 +83,28 @@ import java.util.stream.Collectors;
  * writes in place, so aliasing them would put the live object in a save - and would install, on
  * read, a map the running player already holds entries in.
  *
- * <p><b>{@code badges} is copied for that same reason and one more.</b> It is the live map
- * {@code BssBadgeService.record} mutates in place on every promotion, and it is read on every
- * {@code getStatValue} cache miss through {@code BssBadgeStatProvider} — so a document aliasing it
- * would be holding the same object a running player is writing to, and {@code read} would install a
- * map the player already had values in. {@link BssBadgeData#copy()} gives each entry its own.
- * Declared as a {@code Map} and filled as a {@link LinkedHashMap} for
- * {@link dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInventory}'s reason: Jackson builds
- * the setter's argument from the declared type, and the runtime type is restored here.
+ * <h2>And the badge map that was here is gone</h2>
+ *
+ * <p>The badge system was removed, and with it this document's {@code badges} field — the third
+ * store this class has lost, the second of them a removal rather than an addition.
+ * {@link BeeSwarmPlayerDocumentTest#thereIsNoBadgesFieldOnThisDocumentAnymore()} is the assertion,
+ * and it is deliberately the shape of the honey removal's: no migration, no data step, no guard in
+ * {@link #read()}.
+ *
+ * <p><b>Documents already written keep their {@code badges} subtree, and that is the whole
+ * decision.</b> Jackson is configured by the plugin's own {@code ObjectMapperModule} without
+ * {@code FAIL_ON_UNKNOWN_PROPERTIES}, so a stored {@code {"badges": {...}}} is read as an absent key
+ * and ignored — the identical claim {@link #honey} carried for its own removal, and the identical
+ * good failure: a player whose stored document still names twenty-three badges logs in and plays
+ * the game they had already earned. Whether the stale key survives their next save depends on how
+ * {@code ru.cristalix.core}'s {@code PlayerDataService} applies a whole-document serialisation, which
+ * is a server-only artifact {@code AGENTS.md} forbids on the test classpath; it is not a
+ * correctness question either way, because the key is unreadable by construction.
+ *
+ * <p><b>What it cost, stated rather than hidden.</b> Every badge sat at {@code JUNIOR} with a
+ * progress of zero for the whole life of the system — no production caller of
+ * {@code BssBadgeService.record} ever existed, only two lines in a javadoc example — so no player
+ * had a rank or a bonus to lose. See {@code task-65-remove-badges-report.md} for the full audit.
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -117,8 +131,6 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
      * {@link #read} installs a fresh {@link EnumMap}.
      */
     private Map<EquipmentSlot, AttachedItemModifiers> itemModifiers = new EnumMap<>(EquipmentSlot.class);
-
-    private Map<String, BssBadgeData> badges = new LinkedHashMap<>();
 
     /**
      * The player's running, <em>saveable</em> effects, one row per container.
@@ -219,13 +231,10 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
             copy.setSlots(new LinkedHashMap<>(attached.getSlots()));
             this.itemModifiers.put(slot, copy);
         });
-        Map<String, BssBadgeData> snapshot = new LinkedHashMap<>();
-        simulatorPlayer.getBadges().forEach((name, badge) -> snapshot.put(name, badge.copy()));
-        this.badges = snapshot;
         // `persisted()`, not `values()`: an unsaved effect is real for this session and must not
         // come back on the next login. Each row is a fresh document holding its own StatDocuments,
-        // so a save can never alias the live container's Stat instances - the same reason the bees,
-        // the equipment map and the badges are all copied here.
+        // so a save can never alias the live container's Stat instances - the same reason the bees
+        // and the equipment map are both copied here.
         this.effects = BssEffectContainerDocument.fromAll(simulatorPlayer.getEffects().persisted());
         // Copied rather than handed over: the player's map is live and the document's is not, so an
         // alias would let a save observe a press that happened after it was taken. The values are
@@ -245,9 +254,13 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
      * rather than leave the key absent. The initialiser only covers an <em>absent</em> key, so this
      * guard is the other half. {@code equipment} gets the same guard for the same reason, and it
      * matters more: a null here would throw NPE out of {@code new EnumMap<>(null)} on the next
-     * equip rather than at load, which is a worse place to find out. {@code badges} is the same
-     * shape, and it is the reason a player saved by a build from before this slice comes back with
-     * an empty badge map rather than an NPE on the first promotion.
+     * equip rather than at load, which is a worse place to find out.
+     *
+     * <p><b>No field here needs a {@code null} guard for the badge map, because there is no badge
+     * map.</b> A document written before the badge system existed carries no such key at all, and
+     * one written before it was removed carries a key this class no longer declares — which Jackson
+     * reads as an absent key rather than as a null, because {@code FAIL_ON_UNKNOWN_PROPERTIES} is
+     * off. The class comment says so at length; there is nothing here to guard.
      */
     @Override
     public BeeSwarmPlayer read() {
@@ -284,10 +297,6 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
             });
         }
         player.getInventory().setItemModifiers(restored);
-        player.getBadges().clear();
-        if (this.badges != null) {
-            this.badges.forEach((name, badge) -> player.getBadges().put(name, badge.copy()));
-        }
         // Refilled in place rather than replaced, for #bees' reason and `effects` being final: a
         // fresh BssEffectMap would be the same document's map and the player's is the live one.
         player.getEffects().clear();

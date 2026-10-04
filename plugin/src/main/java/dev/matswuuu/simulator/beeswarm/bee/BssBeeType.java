@@ -21,9 +21,8 @@ import java.util.List;
  * <p>It is <b>not</b> a {@link dev.matswuuu.simulator.game.GameObjectDefinition} and the config that
  * holds these is <b>not</b> a {@link dev.matswuuu.simulator.game.GameObjectConfig}: a bee type is not
  * an item, nothing grants one, nothing buys one, and it has no texture, display name or description.
- * {@link dev.matswuuu.simulator.beeswarm.badge.BssBadgeConfig} is the sibling shape — a game config
- * that is not registered with {@code gameObjectService} — and {@code BssAmuletConfig} is the
- * contrast.
+ * {@code BssSpecialItemConfig} is the sibling shape — a game config that is not registered with
+ * {@code gameObjectService} — and {@code BssAmuletConfig} is the contrast.
  *
  * <h2>Seven of the monolith's nine fields are here, and the two that are not are named</h2>
  *

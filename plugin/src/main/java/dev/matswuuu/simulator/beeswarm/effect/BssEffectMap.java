@@ -189,8 +189,8 @@ public class BssEffectMap {
      * carried by the data rather than by a condition that could be forgotten.
      *
      * <p>The {@link Stat} instances are the containers' own, not copies, for
-     * {@link dev.matswuuu.simulator.beeswarm.badge.BssBadgeStatProvider}'s reason:
-     * {@code getStatValue} only reads {@code getValue()} on them.
+     * {@link dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInventory#getEquippedStats()}'s
+     * reason: {@code getStatValue} only reads {@code getValue()} on them.
      */
     public Collection<Stat> activeStats() {
         List<Stat> stats = new ArrayList<>();
