@@ -121,19 +121,34 @@ class BssFlameWiringTest {
         // wants named: it is the only sweep in the file that PAYS anything, so a version of it that
         // died silently would freeze every sprout in the game and the log would say nothing.
         //
-        // The NINTH is the ant challenge sweep, added by the ant-challenge slice, and this is the
-        // SECOND time the count and the list have had to move together - which is the point of the
-        // list. The ninth is the ant challenge's AntChallengeInfoUpdateScheduled, and it is the
-        // second sweep that pays (a finished challenge's reward band), so the same silent death
-        // would leave every expired challenge in its PlayerAntChallengeData state forever with no
-        // reward, no teleport back to spawn and no end packet. Renamed to NINE and extended below.
-        assertEquals(9, count(module, "SafeScheduler.scheduleRepeating("),
-                "nine sweeps: the effect expiry and the sprinkler from earlier slices, the flame "
+        // The NINTH was the ant challenge sweep, added by the ant-challenge slice, and that was the
+        // second time the count and the list had to move together - which is the point of the list.
+        // The ant challenge's AntChallengeInfoUpdateScheduled is the second sweep that pays (a
+        // finished challenge's reward band), so the same silent death would leave every expired
+        // challenge in its PlayerAntChallengeData state forever with no reward, no teleport back to
+        // spawn and no end packet.
+        //
+        // The TENTH is the celebration sweep, and it is the THIRD time these two have moved together.
+        // It is the mirror image of the ant challenge's failure mode and the reason it is named
+        // rather than counted: the sweep only ADDS and REMOVES, so a version that died silently
+        // would leave the easter bunnies standing forever after their window closed, and the end
+        // sweep is the only thing that would ever take them down. One dead task, permanent NPCs,
+        // nothing in the server output. It is also the THIRD sweep that pays (the certain egg a
+        // player who finds every bunny gets).
+        //
+        // NOT WEAKENED, and the reason is the list rather than the number. "One of these scheduled
+        // twice" is still covered and more sharply, because each name must APPEAR exactly once
+        // rather than merely be counted - so the two properties can no longer trade places, and the
+        // final assertion below also requires that every sweep passes a TASK_NAME constant, so a
+        // tenth could not be satisfied by renaming an existing one.
+        assertEquals(10, count(module, "SafeScheduler.scheduleRepeating("),
+                "ten sweeps: the effect expiry and the sprinkler from earlier slices, the flame "
                         + "and the bubble from slice 38, the phenomenon sweep from slice 39, the "
                         + "walking-passive sweep from slice 40, the flower-state expiry sweep "
-                        + "from the field unfreeze, the sprout sweep from the sprout slice, and "
-                        + "the ant challenge sweep from the ant-challenge slice. "
-                        + "A tenth would be a sweep this test has never "
+                        + "from the field unfreeze, the sprout sweep from the sprout slice, the "
+                        + "ant challenge sweep from the ant-challenge slice, and the celebration "
+                        + "sweep from the celebration slice. "
+                        + "An eleventh would be a sweep this test has never "
                         + "heard of; one of these scheduled twice would pay every flame twice, "
                         + "because Bukkit runs two independent timers.\n" + module);
         //
@@ -151,7 +166,8 @@ class BssFlameWiringTest {
                 "WalkingPassiveService.TASK_NAME",
                 "FieldService.STATE_SWEEP_TASK_NAME",
                 "SproutService.TASK_NAME",
-                "AntChallengeService.TASK_NAME");
+                "AntChallengeService.TASK_NAME",
+                "CelebrationService.TASK_NAME");
         int named = 0;
         for (String identifier : taskNameIdentifiers) {
             int occurrences = count(module, identifier);

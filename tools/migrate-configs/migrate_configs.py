@@ -1854,6 +1854,38 @@ RULES: tuple[Rule, ...] = (
          "readers are the mob spawn listener and the lawnmower task, neither ported because nothing "
          "spawns ants. Grants NO stat, so the prefix stays out of "
          "ConfigResourcesTest.STAT_REFERENCING_PREFIXES"),
+    # Task 63, the celebration slice. `deferred | later` -> `migrated | 63`, and it is the FOURTH of
+    # the eleven `deferred | later` files the ant-challenge slice left behind that now has a
+    # subsystem on this platform - and the first of them that was never an arena event at all.
+    #
+    # The target is the migration tool's OWN already-reserved prefix, verbatim: this file declared the
+    # key path `beeswarm.celebration.easter`, the tool derives a target from a file's key path, so
+    # `simulator.beeswarm.celebration.easter` was already reserved and nothing had to be invented.
+    #
+    # Three keys, three values, and NO re-keying of any of them - the monolith wrote `name`,
+    # `startDate` and `endDate` in camelCase and this platform binds camelCase. The two
+    # `@DateTimeFormat(iso = ISO.DATE)` annotations that used to sit on the dates are gone with
+    # nothing replacing them: Jackson reads java.time.LocalDate as ISO-8601, which is what ISO.DATE
+    # told Spring to read too. The values stay quoted because the monolith quoted them.
+    #
+    # Grants NO stat, so the prefix stays OUT of
+    # `ConfigResourcesTest.STAT_REFERENCING_PREFIXES` - it holds a name and two dates and no Stat
+    # leaf anywhere, and the certain egg the celebration PAYS is a GameObject that
+    # `BssCertainEggConfig` generates from `simulator.beeswarm.bee` rather than from any file.
+    #
+    # THE DATES ARE IN THE PAST (`2025-04-19` to `2025-05-04`), which is why `migrated` and not
+    # `partial`: every value the file declared is carried, and the window having closed is the
+    # monolith's own state rather than anything left behind. It is also why
+    # `CelebrationService` takes a clock - with the real calendar no branch of the sweep is reachable,
+    # so the test that proves the window opens on the day AFTER `startDate` has to inject a date.
+    Rule("celebration", _path_is("beeswarm/celebration/easter.yml"),
+         "simulator.beeswarm.celebration.easter", "migrated", "63",
+         "name `easter` and the two dates, verbatim and unquoted-safe; no key re-keyed and no "
+         "@DateTimeFormat survives because Jackson reads ISO-8601 LocalDate itself. Grants NO stat, "
+         "so the prefix is out of ConfigResourcesTest.STAT_REFERENCING_PREFIXES. THE SHIPPED WINDOW "
+         "CLOSED IN MAY 2025 and is carried unchanged, so the subsystem is dormant on a server "
+         "started today and an operator moves the dates; that is also why CelebrationService takes "
+         "an injected clock, because with the real calendar no branch of its sweep is reachable"),
     # ---- Later: no prefix at all, because the subsystem does not exist ------------------
     Rule("bounding-boxes", _path_is("beeswarm/structure/structure.yml", "beeswarm/sprout/sprout-structure.yml",
                                      "beeswarm/item/equipable/sprinkler/sprinkler-structure.yml"),

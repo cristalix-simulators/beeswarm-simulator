@@ -12,6 +12,7 @@ import dev.matswuuu.simulator.beeswarm.config.ConfigResourcesTest;
 import dev.matswuuu.simulator.beeswarm.donate.DonateCatalogue;
 import dev.matswuuu.simulator.beeswarm.entity.mob.enemy.EnemyMobConfiguration;
 import dev.matswuuu.simulator.beeswarm.challenge.ant.config.AntChallengeConfig;
+import dev.matswuuu.simulator.beeswarm.celebration.configuration.EasterCelebrationConfiguration;
 import dev.matswuuu.simulator.beeswarm.field.FieldConfig;
 import dev.matswuuu.simulator.beeswarm.field.sprout.config.SproutConfig;
 import dev.matswuuu.simulator.beeswarm.flame.FlameConfiguration;
@@ -711,6 +712,27 @@ public final class BssTestConfigs {
      */
     public static ConfigSupplier<AntChallengeConfig> challengeConfig() {
         return supplier(AntChallengeConfig.class, "simulator.beeswarm.challenge.ant");
+    }
+
+    /**
+     * The easter celebration's window, on the prefix the migration tool had already reserved for the
+     * monolith's {@code beeswarm/celebration/easter.yml} — {@code simulator.beeswarm.celebration.easter}.
+     *
+     * <p>The celebration slice's one recipe, and the reason it is here rather than in the celebration
+     * package is {@link #challengeConfig()}'s: one recipe per prefix, all built the same way.
+     *
+     * <p><b>This recipe is not only a binding, and that is what makes it worth a test.</b> The shipped
+     * dates are the monolith's and they closed in May 2025, so a test that drove
+     * {@code CelebrationService} against {@link java.time.LocalDate#now()} could only ever reach the
+     * dormant branch. The recipe hands over the bound window so
+     * {@code CelebrationServiceTest} can assert the numbers <em>and</em> drive every sweep branch by
+     * handing the service a clock — and asserting the shipped window is in the past is itself an
+     * assertion worth making, so the test can fail loudly if an operator moves the dates and nobody
+     * updates the slice's report.
+     */
+    public static ConfigSupplier<EasterCelebrationConfiguration> celebrationConfig() {
+        return supplier(EasterCelebrationConfiguration.class,
+                "simulator.beeswarm.celebration.easter");
     }
 
     private static <T> ConfigSupplier<T> supplier(Class<T> configClass, String prefix) {

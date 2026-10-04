@@ -15,8 +15,11 @@ import lombok.EqualsAndHashCode;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -157,6 +160,29 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
      */
     private Map<String, Long> structureCooldowns = new LinkedHashMap<>();
 
+    /**
+     * The blocks of every easter bunny the player has found, as {@code Location.toBlockKey()} longs.
+     * The monolith's {@code User.celebrationDataMap.get("easter").found}, flattened — see
+     * {@link dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer#getCelebrationBunniesFound()}
+     * for why the polymorphic map became one set.
+     *
+     * <p><b>Added by the celebration slice, and it is a plain addition rather than a migration</b>,
+     * for {@link #structureCooldowns}' reason: a document written before this slice has no such key
+     * and {@link #read()} installs an empty set, so the player simply has found no bunnies yet —
+     * which is the good failure, and the safe one. It is the safe one because the reward
+     * {@link dev.matswuuu.simulator.beeswarm.celebration.easter.CelebrationEasterManager} grants on
+     * completing the set is keyed off the set being complete, so an empty one means the player can
+     * still earn it rather than has already earned it.
+     *
+     * <p>Copied for {@link #structureCooldowns}' reason: the player's set is live and the document's
+     * is not, so an alias would let a save observe a click that happened after it was taken. The
+     * values are immutable {@code Long}s, so a shallow copy of the entries is a deep copy. The
+     * {@code null} guard in {@link #read()} is for the other direction, where Jackson can hand this
+     * document a null — {@code @Data} generates a public setter, so a stored
+     * {@code {"celebrationBunniesFound": null}} calls it rather than leaving the key absent.
+     */
+    private Set<Long> celebrationBunniesFound = new LinkedHashSet<>();
+
     @Override
     protected BeeSwarmPlayer createPlayer(UUID playerId) {
         return new BeeSwarmPlayer(playerId);
@@ -207,6 +233,10 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
         // the player's field is final and initialised - the guards in #read are for the other
         // direction, where Jackson can hand this document a null.
         this.structureCooldowns = new LinkedHashMap<>(simulatorPlayer.getStructureCooldowns());
+        // Copied for structureCooldowns' reason: the player's set is live, so an alias would let a
+        // save observe a bunny click that happened after the save was taken. Immutable Long values,
+        // so a shallow copy of the entries is a deep copy.
+        this.celebrationBunniesFound = new LinkedHashSet<>(simulatorPlayer.getCelebrationBunniesFound());
     }
 
     /**
@@ -279,6 +309,16 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
                     player.getStructureCooldowns().put(id, deadline);
                 }
             });
+        }
+        // AND THEN the found-bunny set, for structureCooldowns' reason and with the same in-place
+        // refill: the player's set is final and is the live one. Cleared first so a document that
+        // carries no rows leaves the player with an empty set rather than whatever the constructor
+        // had - the same sequence the cooldowns above run.
+        player.getCelebrationBunniesFound().clear();
+        if (this.celebrationBunniesFound != null) {
+            this.celebrationBunniesFound.stream()
+                    .filter(Objects::nonNull)
+                    .forEach(key -> player.getCelebrationBunniesFound().add(key));
         }
         return player;
     }

@@ -191,7 +191,17 @@ public class ConfigResourcesTest {
     }
 
     /** The prefixes that can grant or roll a stat, and so must agree with {@code simulator.stat}. */
-    private static final List<String> STAT_REFERENCING_PREFIXES = List.of(
+    /**
+     * Public since the celebration slice, which asserts from the other side that its own prefix is
+     * <b>absent</b> — and an absence nobody can check is a claim rather than a decision.
+     *
+     * <p>{@link #everyStatReferencingPrefixAgreesWithSimulatorStat()} FAILS a listed prefix that the
+     * collector's walk finds no {@code Stat} reference in, so listing one that grants nothing turns
+     * coverage into a build failure. That is the correct trade and it means "is this prefix listed"
+     * is only ever asked in the negative from outside this class, which needs the list to be
+     * readable.
+     */
+    public static final List<String> STAT_REFERENCING_PREFIXES = List.of(
             "simulator.booster",
             "simulator.aura",
             "simulator.pet",

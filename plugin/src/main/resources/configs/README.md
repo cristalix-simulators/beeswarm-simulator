@@ -414,9 +414,30 @@ maps, not as a guarantee the config makes; a `texts:` entry like the `placeholde
 start it, so keep the id one the tower will never send.
 
 The name says `placeholder` because that is what it is, and a production config reading
-`type: placeholder` is more useful than one that reads like a real event. The monolith's real events
-are in-game (celebration/easter, challenge/ant) and belong to **Wave 3**: add the real subtype beside
-this one then, and delete this class and its entry.
+`type: placeholder` is more useful than one that reads like a real event.
+
+**Neither of the monolith's two in-game "events" belongs here, and this paragraph used to say the
+opposite.** It read "the monolith's real events are in-game (celebration/easter, challenge/ant) and
+belong to **Wave 3**: add the real subtype beside this one then, and delete this class and its
+entry." That was wrong before either subsystem was ported, and it is now wrong in a way a reader can
+act on — `celebration/easter` and `challenge/ant` are both **ported**, and neither is an
+`EventProperties`:
+
+- **`challenge/ant`** became `AntChallengeService`, a self-contained twenty-second round game with its
+  own arena, its own `AntChallengeService.TASK_NAME` sweep and its own client payloads. It has no
+  `EventProperties` subtype and never will: it is not scheduled by `EventService` and `getNextEvent()`
+  cannot resolve it. Porting it did not and could not touch this file.
+- **`celebration/easter`** became `CelebrationService` plus `CelebrationEasterManager` — a
+  server-wide seasonal hunt that stands Wada rabbit NPCs at map points and pays a certain egg to
+  whoever finds them all. It has **no arena, no world, no min/max players, no time window and no
+  duration**, so four of this entry's seven required keys have nothing to carry, and
+  `EventStartPayload`-ing it would mean inventing all of them.
+
+So the placeholder entry stays, and the class stays with it. What Wave 3 would actually have to bring
+is an `EventProperties` subtype for a **tower-scheduled arena event**, and the first thing that would
+have to be built is the arena — which is why `simulation.minPlayers`/`maxPlayers` are 1 here and
+`minDuration`/`maxDuration` are absent. **Delete this paragraph's old claim, not this entry**, and
+delete the class and the entry together when a real tower event exists.
 
 ### What is proven, and what is not
 
@@ -2461,13 +2482,14 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | deferred | 2 | 10 |
 | deferred | 3 | 1 |
 | deferred | 4 | 20 |
-| deferred | later | 14 |
+| deferred | later | 13 |
 | dropped | 1 | 6 |
 | migrated | 1 | 3 |
 | migrated | 2 | 44 |
 | migrated | 3 | 14 |
 | migrated | 54 | 8 |
 | migrated | 56 | 1 |
+| migrated | 63 | 1 |
 | partial | 1 | 2 |
 | partial | 2 | 1 |
 | partial | 3 | 9 |
@@ -2510,7 +2532,7 @@ Every file in the monolith's `configs/` tree, its key path in that tree, the pre
 | `beeswarm/bee/beeType.yml` | `beeswarm.bee` | `simulator.beeswarm.bee` | migrated | 2 | all 37 bee types, every name, colour, rarity and all three numbers verbatim; passives: (empty in the class and in every entry), abilities: (a per-bee probability roll whose consumer is the unported ServerBeeAbilityHandler) and giftedBonus: (~30 Stats only a gifted bee could read, and no bee on this platform can be gifted) are dropped, each for a stated reason. The three numbers are boxed Integer + @NotNull + @PositiveOrZero because baby carries a real `damage: 0` and a primitive cannot tell an absent key from a zero. This is what retired UnportedBeeProduction and UnportedBeeGatherAmount, the two seams that threw on every hive payout and every completed flight |
 | `beeswarm/beeswarm.yml` | `beeswarm` | `simulator.beeswarm` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/bubble.yml` | `beeswarm.bubble` | `simulator.beeswarm.bubble` | migrated | 3 | all six keys, unchanged, and none of them a stat - so this prefix is deliberately NOT in ConfigResourcesTest's STAT_REFERENCING_PREFIXES, since that test fails a listed prefix yielding zero references. The mirror image of flame.yml's pollen-per-color and a much wider patches-collect (29 is not a square, so it is a radius-2 disc of thirteen plus four axis blocks at distance three, against a flame's five). gifted-blue-bee-multiplier is carried and never applied because ServerBee.isGifted() is a constant false; no spawn-probability-multiplier key is here either, because that is a phenomenon-side field carried on BubbleService at 1. lifetime 4s is the only key not verbatim: it becomes PT4S, because Spring's relaxed Duration shorthand does not parse here and configs/event.yml's PT1H already shows the spelling that does |
-| `beeswarm/celebration/easter.yml` | `beeswarm.celebration.easter` | `simulator.beeswarm.celebration.easter` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
+| `beeswarm/celebration/easter.yml` | `beeswarm.celebration.easter` | `simulator.beeswarm.celebration.easter` | migrated | 63 | name `easter` and the two dates, verbatim and unquoted-safe; no key re-keyed and no @DateTimeFormat survives because Jackson reads ISO-8601 LocalDate itself. Grants NO stat, so the prefix is out of ConfigResourcesTest.STAT_REFERENCING_PREFIXES. THE SHIPPED WINDOW CLOSED IN MAY 2025 and is carried unchanged, so the subsystem is dormant on a server started today and an operator moves the dates; that is also why CelebrationService takes an injected clock, because with the real calendar no branch of its sweep is reachable |
 | `beeswarm/challenge/ant.yml` | `challenge.ant` | `simulator.beeswarm.challenge.ant` | migrated | 56 | the one monolith file under the bare `challenge.ant` key, on the CHILD prefix the tool had already reserved; 5m -> PT5M and `type:` dropped from all 18 reward rows because both ITEM and AMULET are a GameObject here. Every number verbatim: lawnmowerRound 6, requirementPerRound 2000, five wave keys with their 13 counts, five reward bands with 18 rows. The 5 amulet rows state no range and no probability, which is the monolith's min=1 default and its getProbability() zero-means-one sentinel, so min/max/probability are written out as 1/1/1.0. NOT carried: `antsJson`, which a setter filled with Class.forName over ant entity classes that do not exist and held as raw GSON JsonObjects - the NAMES it keyed are the six ant kinds in `waves`, and those are carried; and antField/lawnmowerArea, which the monolith derived from fieldService.getField('ant') and AntChallengeService reads from configs/field.yml instead. `waves` and `lawnmowerRound` are carried with NO reader: their only readers are the mob spawn listener and the lawnmower task, neither ported because nothing spawns ants. Grants NO stat, so the prefix stays out of ConfigResourcesTest.STAT_REFERENCING_PREFIXES |
 | `beeswarm/discord.yml` | `beeswarm.discord` | `simulator.beeswarm.discord` | deferred | later | no registered prefix: the subsystem this configures does not exist on this platform yet |
 | `beeswarm/flame.yml` | `beeswarm.flame` | `simulator.beeswarm.flame` | migrated | 3 | all nine keys, unchanged. This is the only GAME prefix that grants a stat - flame-heat's two buffs, which the monolith shipped COMMENTED OUT and which therefore came from a Java field initialiser typed `percentage` against a simulator.stat that declares RED_POLLEN and BEE_ATTACK `flat`; written out as `type: flat` here, unchanged in value, because Stat.canMerge compares getClass() and a mismatched class is dropped with no log and no throw. The flame's red-bee-multiplier and gifted-red-bee-multiplier were carried and read by nothing for three slices - their spawn path's producer needs PlayerCollectPollenEvent, which the then-frozen PollenManager never fired - and both now have a reader, because PollenManager fires that notification as a flattened Consumer<PollenCollection> on its own exact line; gifted-red-bee-multiplier is still never applied, because ServerBee.isGifted() is a constant false. Two more re-keyings and neither changes a number: `lifetime: 4s` and `duration: 3s` become PT4S and PT3S, because Spring's relaxed Duration shorthand does not parse here and configs/event.yml's PT1H already shows the spelling that does; and `buffs`, which the monolith wrote as a MAP keyed by stat name whose values repeated that name, becomes the LIST of {type, name, value} every other stat-granting config in configs/ is, so there is exactly one place a buff's name comes from |

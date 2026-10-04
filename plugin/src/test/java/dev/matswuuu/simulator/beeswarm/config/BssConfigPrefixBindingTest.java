@@ -82,13 +82,21 @@ class BssConfigPrefixBindingTest {
     /**
      * The number of prefixes {@code BeeSwarmConfigModule} registers: 23 {@code wada.*} (from the
      * Wada config modules {@code BaseConfigModule} constructs), 31 platform
-     * ({@code ConfigModule}'s 27 plus {@code BaseConfigModule}'s 4), and 43 game.
+     * ({@code ConfigModule}'s 27 plus {@code BaseConfigModule}'s 4), and 44 game.
+     *
+     * <p><b>43 -> 44 game, and 97 -> 98 total, on the celebration slice.</b> The one is
+     * {@code simulator.beeswarm.celebration.easter}, the migration tool's own already-reserved
+     * target for the monolith's {@code beeswarm/celebration/easter.yml}. It is on this list
+     * because the failure message below asks for the set to be re-read rather than the number
+     * adjusted, and a prefix this walk never visits is exactly the hole the walk exists to
+     * close. {@code configs/celebration.yml} binds and validates under
+     * {@code ConfigResourcesTest.everyRegisteredConfigPrefixValidates} for the same reason.
      *
      * <p>Pinned so the walk below cannot quietly stop covering prefixes. {@link #everyRegisteredPrefixBindsItsTopLevelKeys()}
      * is otherwise satisfied by an empty prefix list, which is the vacuity this project has been
      * bitten by repeatedly.
      */
-    private static final int PREFIX_COUNT = 97;
+    private static final int PREFIX_COUNT = 98;
 
     /**
      * Prefixes whose config class cannot be reflected on at all from this test classpath, because

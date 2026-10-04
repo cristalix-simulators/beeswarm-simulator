@@ -394,7 +394,24 @@ class BssAntChallengeWiringTest {
                         dev.matswuuu.simulator.beeswarm.BssChannel.ANT_CHALLENGE_DATA_UPDATE))));
     }
 
-    /** The composition root's own class comment still describes the service bundle it holds. */
+    /**
+     * The composition root's "and last of the thirteen" comment has moved on, because the last sweep
+     * is no longer this one.
+     *
+     * <p>This guard existed before the celebration slice and the ant-challenge sweep was its
+     * subject: the claim "the THIRTEENTH and last of the thirteen this file schedules" had to be
+     * re-asserted by each slice that added a task after it. The celebration slice adds one, so the
+     * claim has to move again — <b>and this is the fourth time this exact guard has been the right
+     * thing to update rather than delete</b>, which is the strongest possible argument for its
+     * existence: a comment outliving its code is this repository's most reliable defect class, and
+     * the cheapest defence is a test that fails when one does.
+     *
+     * <p><b>What changed and what did not.</b> The ant challenge's ordinal is gone rather than
+     * renumbered, because "the thirteen" was <em>already</em> wrong before this slice and guessing
+     * what it was counting is not a thing a comment should do; the arithmetic is recorded on the
+     * module's {@code celebrationService} field instead. What is asserted here is the claim that
+     * matters and is checkable: <b>the sweep scheduled last claims to be last</b>.
+     */
     @Test
     void theModuleSweepCountCommentIsNotStale() {
         String module = moduleSource();
@@ -404,8 +421,22 @@ class BssAntChallengeWiringTest {
                         "\"and last task this file schedules\" was true for eight slices and this one "
                                 + "makes it false again. A comment that outlives its code is this "
                                 + "repository's most reliable defect class\n" + module),
-                () -> assertTrue(module.contains("the THIRTEENTH and last of the thirteen this file schedules"),
-                        "and the new task says so, as the other twelve do"));
+                () -> assertFalse(module.contains("and last of the thirteen this file schedules"),
+                        "the ant challenge's claim to be the last sweep, which was true until the "
+                                + "celebration slice added a tenth to this file. It is removed rather "
+                                + "than renumbered because the thirteen was already wrong\n" + module),
+                () -> assertTrue(module.contains("and the TENTH and last of the ten this file schedules"),
+                        "and the celebration sweep - the one scheduled last here - says so. Ten is "
+                                + "the number of scheduleRepeating calls in this file, which is what "
+                                + "BssFlameWiringTest asserts and what it counts\n" + module),
+                // The count itself, so "the last one claims to be last" cannot be satisfied by prose
+                // alone while the scheduling order says otherwise.
+                () -> assertTrue(
+                        module.indexOf("CelebrationService.TASK_NAME")
+                                > module.indexOf("AntChallengeService.TASK_NAME"),
+                        "and the celebration sweep really is scheduled after the ant challenge one, "
+                                + "which is what makes its comment the last claim rather than just a "
+                                + "claim\n" + module));
     }
 
     // ------------------------------------------------------------------ helpers

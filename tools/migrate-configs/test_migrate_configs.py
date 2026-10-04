@@ -560,7 +560,24 @@ class ClassificationTest(unittest.TestCase):
         # `simulator.beeswarm.item.base.other` - which the tool derives from the file's KEY PATH
         # (`item` -> `base` -> `other`) and not from its name, and its own `document_keys` docstring
         # quotes this file as the example of that rule.
-        self.assertEqual(statuses["migrated"], 70)
+        #
+        #   beeswarm/celebration/easter.yml   deferred -> migrated   +1 migrated
+        #
+        # Task 63 moved ONE file, `beeswarm/celebration/easter.yml`, off the `game` catch-all's
+        # `deferred | later` and onto `migrated`, at the tool's OWN already-reserved prefix
+        # `simulator.beeswarm.celebration.easter` (the file declared the key path
+        # `beeswarm.celebration.easter`, and the tool derives its target from exactly that). It is
+        # `migrated` and not `partial` because every value the file declared - a name and two dates -
+        # is carried, and the shipped window having CLOSED in May 2025 is the monolith's own state
+        # rather than anything this slice left behind.
+        #
+        # It is worth naming what it is NOT: an arena event. `configs/event.yml` still carries the
+        # `placeholder` EventProperties and still should - the celebration is a server-wide seasonal
+        # NPC hunt with no arena, no world and no reward band, so it is not an `EventProperties` and
+        # replacing the placeholder with it would have been the wrong subsystem entirely.
+        #
+        # 70 + 1 = 71.
+        self.assertEqual(statuses["migrated"], 71)
         self.assertEqual(statuses["partial"], 13)
         self.assertEqual(statuses["reconciled"], 2)
         self.assertEqual(statuses["dropped"], 6)
@@ -570,7 +587,7 @@ class ClassificationTest(unittest.TestCase):
         # numbers and a reader who had to work out which one was the real story. Pinning the
         # DECIDED set and deriving the rest means exactly one number can drift, and it is the one
         # the breakdown above is written to explain.
-        self.assertEqual(statuses["deferred"], 136 - 70 - 13 - 2 - 6)
+        self.assertEqual(statuses["deferred"], 136 - 71 - 13 - 2 - 6)
 
     def test_the_structure_rule_moves_six_files_and_not_the_seventh(self):
         # The same shape as the mob rule's, and the same reason: `beeswarm/structure/` holds SEVEN

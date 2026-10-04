@@ -12,8 +12,23 @@
 # eventId "placeholder" would actually start this entry, so keep the id one the tower will
 # never send.
 #
-# The monolith's real events are in-game (celebration/easter, challenge/ant) and belong to
-# Wave 3 - replace this entry then. See configs/README.md and the class javadoc.
+# AND NEITHER OF THE MONOLITH'S TWO IN-GAME "EVENTS" BELONGS HERE. This file used to say they did -
+# "The monolith's real events are in-game (celebration/easter, challenge/ant) and belong to Wave 3 -
+# replace this entry then" - which was wrong before either was ported and is now wrong in a way a
+# reader can act on, because BOTH are ported and neither is an EventProperties:
+#
+#   celebration/easter  CelebrationService + CelebrationEasterManager. A server-wide seasonal hunt
+#                       that stands Wada rabbit NPCs at `easter-bunny` map points and pays a
+#                       certain egg to whoever finds them all. No arena, no world, no min/max
+#                       players, no time window, no duration - so four of this entry's seven
+#                       required keys have nothing to carry.
+#   challenge/ant       AntChallengeService. Self-contained, twenty-second rounds, its own sweep,
+#                       its own client payloads. Never scheduled by EventService, so getNextEvent()
+#                       cannot resolve it.
+#
+# So this entry stays, and so does the class. What Wave 3 must bring is an EventProperties subtype
+# for a TOWER-scheduled arena event, and the first thing to build is the arena. Delete this note and
+# the class and this entry TOGETHER, when that exists. See configs/README.md and the class javadoc.
 simulator:
   event:
     events:

@@ -1,0 +1,110 @@
+# The easter celebration's dates. The monolith's beeswarm/celebration/easter.yml at e08774ee, copied
+# as a document: three keys, three values, nothing added or removed.
+#
+#   beeswarm.celebration.easter  ->  simulator.beeswarm.celebration.easter
+#
+# The prefix is the one tools/migrate-configs had ALREADY RESERVED for this file - the tool derives a
+# target from a document's key path, and this one declared exactly that path - so the tree is the
+# monolith's own `beeswarm: celebration: easter:` with the root renamed, the same shape every other
+# file in this directory has.
+#
+# No re-keying of any key. The monolith wrote `name`, `startDate` and `endDate` in camelCase, this
+# platform's Jackson binding is camelCase, and the two `@DateTimeFormat(iso = ISO.DATE)` annotations
+# that used to sit on the two dates are gone with nothing replacing them: Jackson reads java.time
+# LocalDate as ISO-8601, which is what ISO.DATE told Spring to read too. The values stay quoted
+# because the monolith quoted them.
+#
+# ONE CELEBRATION EXISTS, and the file is a prefix rather than a list. The monolith bound one
+# @ConfigurationProperties bean and Spring collected every Celebration into the service's
+# constructor; on this platform ConfigurationService.registerConfig(Class, String) binds one class at
+# one prefix and returns no collection, so BeeSwarmSimulatorModule hands CelebrationService the list
+# it registered - one element, this bean. A second celebration is a second file, a second prefix and
+# a second line in registerBeans(); nothing below this file changes.
+#
+# # THE DATES ARE IN THE PAST, SO THIS SUBSYSTEM IS DORMANT AS SHIPPED
+#
+# `2025-04-19` to `2025-05-04` is the monolith's window and it closed in May 2025. CelebrationService's
+# range test is `startDate.isBefore(today) && endDate.isAfter(today)`, so on a server started in 2026
+# it can never pass: no bunnies, no messages, no egg, and the sweep logs nothing.
+#
+# That is carried deliberately and NOT corrected. Moving a date is an unrequested balance edit, and an
+# operator moves the window. The consequence for review is that THIS FILE CANNOT DEMONSTRATE THE
+# FAMILY END TO END - CelebrationServiceTest drives every branch through an injected clock instead, and
+# that is why the clock is a seam. To see bunnies, edit the two dates below; nothing else about the
+# subsystem is switched off.
+#
+# # THE WINDOW IS 15 DAYS, NOT 16, AND THE FIRST DAY IS NOT THE START DAY
+#
+# Both tests in the sweep are strict `isBefore`/`isAfter` comparisons against LocalDate.now(), so:
+#
+#   - the bunnies do NOT appear on `startDate`; they appear on the day after, because the test is
+#     `startDate.isBefore(today)` and on the start date that is false;
+#   - they ARE still there on all of `endDate`, and are swept away on the day after, because the end
+#     test is `endDate.isBefore(today)`.
+#
+# So the hunting window is [start + 1, end + 1) in days - fifteen for this pair. This asymmetry is the
+# monolith's own and is preserved rather than tidied into a half-open interval.
+#
+# # THE SWEEP RUNS EVERY MINUTE AND THAT BUYS ALMOST NOTHING
+#
+# CelebrationService is the monolith's @Scheduled(fixedRate = 1, TimeUnit.MINUTES) at 1200 ticks,
+# scheduled through SafeScheduler from postInit(). Every comparison is against a LocalDate, so the
+# only thing the minute resolution buys is that the sweep lands on a minute boundary: there are two
+# possible transitions per day, one start and one end, and each is noticed within sixty seconds of
+# local midnight. A celebration is never started or ended early and can be at most a minute late.
+#
+# # THE SERVER BOOTING INSIDE THE WINDOW STARTS THE CELEBRATION, AND THAT IS SAFE
+#
+# The active set holds NAMES and lives in memory only, so a server started inside the window finds it
+# empty, falls into the "not active" branch and announces a start on its first sweep. Nothing records
+# that a player already found the bunnies, so a server restarted inside the window re-stands them -
+# and because the found-bunny set is persisted on the player's document, a player who clicks again
+# is told "you have found this one before" and the certain-egg-easter is NOT paid twice. This is the
+# monolith's behaviour: its User.celebrationDataMap was an equally persistent Mongo field.
+#
+# # THE REWARD IS certain-egg-easter, AND THE EGG EXISTS
+#
+# CelebrationEasterManager grants `certain-egg-easter`, which is this project's name for the
+# monolith's ItemName.CERTAIN_EGG_EASTER. The thirty-seven certain eggs are declared by NO config
+# file - BssCertainEggConfig computes one per bee type from simulator.beeswarm.bee - and
+# configs/bee.yml declares an `easter` bee type, so certain-egg-easter is a real GameObject here.
+#
+# # WHERE THE BUNNIES STAND IS A MAP DECISION, NOT A CONFIG ONE
+#
+# The monolith stood a bunny at every world point named `easter-bunny`
+# (GameWorldService.getAllPoints("easter-bunny")), centring it with .add(0.5, 0, 0.5). There is no
+# config key for that and none is invented here: the points live in the map files, the composition
+# root resolves them over every game world and hands CelebrationEasterManager the locations. Whether
+# any shipped map declares an `easter-bunny` point CANNOT BE CHECKED FROM HERE - the same map-level
+# unknown configs/event.yml records for its `event-text` and `event-portal` objects. With no such
+# point the celebration still starts and logs "placed 0 of 0 bunnies", which is a start with no
+# bunnies rather than a crash.
+#
+# # THE FOUR MESSAGES ARE RUSSIAN, AND THAT IS THE MONOLITH'S OWN TEXT
+#
+# localization/celebration/easter/en_US.json at e08774ee - DESPITE THE FILE NAME, every value in it is
+# Russian - carries the two `alert` lines (Wada hotbar) and the two `notification` lines (vanilla
+# chat). This project has no i18n layer (AGENTS.md: user-facing strings are hardcoded literals), so
+# all four are carried byte for byte as literals in CelebrationEasterManager rather than translated.
+# The same call BssTreat.getExtraDescription() made with its "§6Связь" line, for the same reason: a
+# player on a non-Russian server sees Russian, and a text pass owns it. Translating here would have
+# been a silent change to what a player reads.
+#
+# There is no `texture` and no `localized-name` to carry, because the monolith's file declared none.
+# The bunny's nameplate is a resource-pack font glyph, not a string - CelebrationEasterManager's
+# CUSTOM_NAME is the escape \uE320, which is I18N's only use of that code point in the whole tree. The three
+# textures the monolith's ability side used are listed here so the asset side can find them:
+#   resources/textures/effect/ability/easter/easter-bunny-{brown,black,gold}.png
+#   resources/textures/item/egg/certain-egg-easter.png
+simulator:
+  beeswarm:
+    celebration:
+      easter:
+        # The id CelebrationService holds the celebration under, and the key the player's found-bunny
+        # set is filed under. Two copies of this string in the monolith and no check that they agree;
+        # CelebrationEasterManager.NAME is the constant both sides now read.
+        name: "easter"
+        # Inclusive-exclusive: the first sweep that can start is the day AFTER this date.
+        startDate: "2025-04-19"
+        # Inclusive: the celebration is still up on this date and ends on the day after.
+        endDate: "2025-05-04"
