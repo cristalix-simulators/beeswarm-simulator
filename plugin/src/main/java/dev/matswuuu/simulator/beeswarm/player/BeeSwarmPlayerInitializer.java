@@ -12,11 +12,13 @@ import dev.matswuuu.simulator.game.pet.PetService;
 import dev.matswuuu.simulator.game.resource.config.GameResourceConfig;
 import dev.matswuuu.simulator.guide.GuideService;
 import dev.matswuuu.simulator.leaderboard.LeaderboardService;
+import dev.matswuuu.simulator.notification.GameNotificationService;
 import dev.matswuuu.simulator.notification.NotificationService;
 import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
 import dev.matswuuu.simulator.player.SimulatorPlayerService;
 import dev.matswuuu.simulator.quest.QuestService;
 import dev.matswuuu.simulator.rebirth.RebirthService;
+import dev.matswuuu.simulator.rebirth.talent.TalentService;
 import dev.matswuuu.simulator.resourcepack.ResourcePackService;
 import dev.matswuuu.simulator.settings.PlayerSettingsService;
 import dev.matswuuu.simulator.stat.StatService;
@@ -38,7 +40,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
                                      PerkService perkService,
                                      EventService eventService,
                                      PlayerSettingsService settingsService,
-                                     NotificationService notificationService,
+                                     GameNotificationService notificationService,
                                      VisualObjectService visualObjectService,
                                      ConfigSupplier<GameResourceConfig> resourceConfig,
                                      GuideService guideService,
@@ -46,6 +48,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
                                      QuestService questService,
                                      BoosterService boosterService,
                                      RebirthService rebirthService,
+                                     TalentService talentService,
                                      VipService vipService,
                                      ChatService chatService,
                                      LeaderboardService leaderboardService) {
@@ -69,6 +72,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
                 questService,
                 boosterService,
                 rebirthService,
+                talentService,
                 vipService,
                 chatService,
                 leaderboardService

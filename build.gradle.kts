@@ -22,6 +22,15 @@ allprojects {
                 password = getValue("REPO_PASSWORD")
             }
         }
+        maven {
+            url = uri("https://maven.google.com")
+        }
+    }
+
+    configurations.configureEach {
+        resolutionStrategy {
+            cacheChangingModulesFor(0, "seconds")
+        }
     }
 
     dependencies {
@@ -41,7 +50,7 @@ allprojects {
 
         jar {
             duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-            exclude("META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA")
+            exclude("META-INF/*.SF", "META-INF/*.DSA","META-INF/*.RSA")
             from(configurations.runtimeClasspath.get().map { if (it.isDirectory) it else zipTree(it) })
         }
     }
@@ -49,8 +58,8 @@ allprojects {
 
 fun getValue(key: String): String {
     return providers.gradleProperty(key)
-            .map { it.split(",") }.get()
-            .firstNotNullOfOrNull {
-                    key -> System.getenv(key) ?: findProperty(key) as? String
-            } ?: throw IllegalArgumentException("Value not found for keys: keys")
+        .map { it.split(",") }.get()
+        .firstNotNullOfOrNull {
+                key -> System.getenv(key) ?: findProperty(key) as? String
+        } ?: throw IllegalArgumentException("Value not found for keys: keys")
 }

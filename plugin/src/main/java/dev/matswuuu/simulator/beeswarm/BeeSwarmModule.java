@@ -45,6 +45,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 questService,
                 boosterService,
                 rebirthService,
+                talentService,
                 vipService,
                 chatService,
                 leaderboardService

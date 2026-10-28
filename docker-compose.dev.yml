@@ -73,108 +73,108 @@ services:
 #      resources:
 #        limits:
 #          memory: 2560M
-
-  event-server:
-    container_name: beeswarm-dev-event
-    restart: unless-stopped
-    ports:
-      - "43150:43150"
-    networks:
-      - beeswarm-simulator-dev-network
-    environment:
-      SERVER_PORT: 50150
-      REALM_TYPE: YASE
-      REALM_ID: 1
-      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
-      CONFIG_GIT_BRANCH: beeswarm-dev
-      MONGO_PLAYER_COLLECTION: beeswarm-players-dev
-      MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-dev
-      PROFILE: dev
-      SIMULATOR_NAMESPACE: mtsw-simulator-dev
-      LOKI_APP: beeswarm-simulator-dev
-      MULTIARENA_SERVER: true
-      DISABLE_AUTO_HELPER: true
-      JVM_OPTS: >
-        -Xms2048M
-        -Xmx2048M
-    volumes:
-      - ./event-server/plugins:/server/plugins
-      - ./event-server/mods:/server/mods
-    deploy:
-      resources:
-        limits:
-          memory: 2560M
-
-  event-service:
-    container_name: beeswarm-dev-event-service
-    restart: unless-stopped
-    networks:
-      - beeswarm-simulator-dev-network
-    environment:
-      REALM_TYPE: YASA
-      REALM_ID: 1000
-      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
-      CONFIG_GIT_BRANCH: beeswarm-dev
-      MONGO_PLAYER_COLLECTION: beeswarm-players-dev
-      MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-dev
-      PROFILE: dev
-      SIMULATOR_NAMESPACE: mtsw-simulator-dev
-      LOKI_APP: beeswarm-simulator-dev
-      JVM_OPTS: >
-        -Xms128M
-        -Xmx128M
-    volumes:
-      - ./event-service/app.jar:/app/app.jar
-    deploy:
-      resources:
-        limits:
-          memory: 512M
-
-  booster-service:
-    container_name: beeswarm-dev-booster-service
-    restart: unless-stopped
-    networks:
-      - beeswarm-simulator-dev-network
-    environment:
-      REALM_TYPE: YASB
-      REALM_ID: 1001
-      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
-      CONFIG_GIT_BRANCH: beeswarm-dev
-      MONGO_PLAYER_COLLECTION: beeswarm-players-dev
-      MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-dev
-      PROFILE: dev
-      SIMULATOR_NAMESPACE: mtsw-simulator-dev
-      LOKI_APP: beeswarm-simulator-dev
-      JVM_OPTS: >
-        -Xms128M
-        -Xmx128M
-    deploy:
-      resources:
-        limits:
-          memory: 256M
-
-  bot-service:
-    container_name: beeswarm-dev-bot-service
-    restart: unless-stopped
-    networks:
-      - beeswarm-simulator-dev-network
-    environment:
-      REALM_TYPE: YASC
-      REALM_ID: 1002
-      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
-      CONFIG_GIT_BRANCH: beeswarm-dev
-      MONGO_PLAYER_COLLECTION: beeswarm-players-dev
-      MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-dev
-      PROFILE: dev
-      SIMULATOR_NAMESPACE: mtsw-simulator-dev
-      LOKI_APP: beeswarm-simulator-dev
-      JVM_OPTS: >
-        -Xms128M
-        -Xmx128M
-    deploy:
-      resources:
-        limits:
-          memory: 256M
+#
+#  event-server:
+#    container_name: beeswarm-dev-event
+#    restart: unless-stopped
+#    ports:
+#      - "43150:43150"
+#    networks:
+#      - beeswarm-simulator-dev-network
+#    environment:
+#      SERVER_PORT: 50150
+#      REALM_TYPE: YASE
+#      REALM_ID: 1
+#      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
+#      CONFIG_GIT_BRANCH: beeswarm-dev
+#      MONGO_PLAYER_COLLECTION: beeswarm-players-dev
+#      MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-dev
+#      PROFILE: dev
+#      SIMULATOR_NAMESPACE: mtsw-simulator-dev
+#      LOKI_APP: beeswarm-simulator-dev
+#      MULTIARENA_SERVER: true
+#      DISABLE_AUTO_HELPER: true
+#      JVM_OPTS: >
+#        -Xms2048M
+#        -Xmx2048M
+#    volumes:
+#      - ./event-server/plugins:/server/plugins
+#      - ./event-server/mods:/server/mods
+#    deploy:
+#      resources:
+#        limits:
+#          memory: 2560M
+#
+#  event-service:
+#    container_name: beeswarm-dev-event-service
+#    restart: unless-stopped
+#    networks:
+#      - beeswarm-simulator-dev-network
+#    environment:
+#      REALM_TYPE: YASA
+#      REALM_ID: 1000
+#      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
+#      CONFIG_GIT_BRANCH: beeswarm-dev
+#      MONGO_PLAYER_COLLECTION: beeswarm-players-dev
+#      MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-dev
+#      PROFILE: dev
+#      SIMULATOR_NAMESPACE: mtsw-simulator-dev
+#      LOKI_APP: beeswarm-simulator-dev
+#      JVM_OPTS: >
+#        -Xms128M
+#        -Xmx128M
+#    volumes:
+#      - ./event-service/app.jar:/app/app.jar
+#    deploy:
+#      resources:
+#        limits:
+#          memory: 512M
+#
+#  booster-service:
+#    container_name: beeswarm-dev-booster-service
+#    restart: unless-stopped
+#    networks:
+#      - beeswarm-simulator-dev-network
+#    environment:
+#      REALM_TYPE: YASB
+#      REALM_ID: 1001
+#      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
+#      CONFIG_GIT_BRANCH: beeswarm-dev
+#      MONGO_PLAYER_COLLECTION: beeswarm-players-dev
+#      MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-dev
+#      PROFILE: dev
+#      SIMULATOR_NAMESPACE: mtsw-simulator-dev
+#      LOKI_APP: beeswarm-simulator-dev
+#      JVM_OPTS: >
+#        -Xms128M
+#        -Xmx128M
+#    deploy:
+#      resources:
+#        limits:
+#          memory: 256M
+#
+#  bot-service:
+#    container_name: beeswarm-dev-bot-service
+#    restart: unless-stopped
+#    networks:
+#      - beeswarm-simulator-dev-network
+#    environment:
+#      REALM_TYPE: YASC
+#      REALM_ID: 1002
+#      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
+#      CONFIG_GIT_BRANCH: beeswarm-dev
+#      MONGO_PLAYER_COLLECTION: beeswarm-players-dev
+#      MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-dev
+#      PROFILE: dev
+#      SIMULATOR_NAMESPACE: mtsw-simulator-dev
+#      LOKI_APP: beeswarm-simulator-dev
+#      JVM_OPTS: >
+#        -Xms128M
+#        -Xmx128M
+#    deploy:
+#      resources:
+#        limits:
+#          memory: 256M
 
 networks:
   beeswarm-simulator-dev-network:

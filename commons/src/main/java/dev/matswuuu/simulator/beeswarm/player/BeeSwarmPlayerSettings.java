@@ -10,7 +10,4 @@ import lombok.ToString;
 @Data
 public class BeeSwarmPlayerSettings extends SimulatorPlayerSettings {
 
-    private boolean enableAutoSell = true;
-    private boolean enableAutoMerge = true;
-
 }

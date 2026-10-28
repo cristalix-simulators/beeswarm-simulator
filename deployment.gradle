@@ -2,6 +2,7 @@ apply plugin: "org.hidetake.ssh"
 
 
 import groovy.io.FileType
+import org.gradle.internal.logging.progress.ProgressLoggerFactory
 
 import java.text.DecimalFormat
 
@@ -46,69 +47,104 @@ static String getPathSize(File path) {
     return "${format.format(mb)} MB"
 }
 
-// Names only. The VALUES are resolved lazily inside resolveSshHost(), because this file is
-// applied from allprojects { apply { from(...) } }, so anything evaluated at the top level runs
-// at CONFIGURATION time on EVERY Gradle invocation — a plain `./gradlew build` included. That is
-// why these are single-element alias lists in gradle.properties: getValue's
-// `if (value == null && keys.length == 1) value = keys[0]` fallback is what lets an ordinary build
-// configure without SSH credentials in the environment. Widening any alias to a second entry
-// removes that fallback and breaks configuration for everyone, not just uploads — a regression
-// that shipped once as b8eb9c63 and was reverted in 35afa35a.
-ext.sshEnvironmentNames = ["dev", "test", "prod"]
+ext.sshHosts = [
+        dev: [
+                host: getValue("SSH_HOST"),
+                user: getValue("SSH_USER"),
+                passphrase: getValue("SSH_PASSPHRASE"),
+                identity: file(getValue("SSH_IDENTITY")),
+                dest: getValue("SSH_DEST") + "/dev"
+        ],
+        test: [
+                host: getValue("SSH_HOST"),
+                user: getValue("SSH_USER"),
+                passphrase: getValue("SSH_PASSPHRASE"),
+                identity: file(getValue("SSH_IDENTITY")),
+                dest: getValue("SSH_DEST") + "/test"
+        ],
+        prod: [
+                host: getValue("SSH_HOST"),
+                user: getValue("SSH_USER"),
+                passphrase: getValue("SSH_PASSPHRASE"),
+                identity: file(getValue("SSH_IDENTITY")),
+                dest: getValue("SSH_DEST") + "/prod"
+        ]
+]
 
-ext.resolveSshHost = { environment ->
-    [
-            host: getValue("SSH_HOST"),
-            user: getValue("SSH_USER"),
-            passphrase: getValue("SSH_PASSPHRASE"),
-            identity: file(getValue("SSH_IDENTITY")),
-            dest: getValue("SSH_DEST") + "/" + environment
-    ]
+ssh {
+    remotes {
+        sshHosts.each { name, cfg ->
+            delegate."$name" {
+                host = cfg.host
+                user = cfg.user
+                passphrase = cfg.passphrase
+                identity = cfg.identity
+            }
+        }
+    }
 }
 
-// No static remotes: the values are not known until an upload task runs. Each task configures
-// the connection itself, inside doLast, so a missing credential fails the UPLOAD and not the
-// build.
-
-sshEnvironmentNames.each { name ->
+sshHosts.each { name, cfg ->
     tasks.register("uploadTo${name.capitalize()}") {
         group = "deployment"
         dependsOn("build")
-        // Only a project that declares ext.sourcePath/ext.outputPath has a deployable artifact.
-        // The task is still registered everywhere so `./gradlew tasks --group deployment` lists a
-        // stable set, but on any other project it fails with a message rather than with
-        // "Cannot get property 'sourcePath' ... as it does not exist", which is what it used to do.
-        onlyIf {
-            def hasArtifact = project.ext.has("sourcePath") && project.ext.has("outputPath")
-            if (!hasArtifact) {
-                logger.lifecycle("Skipping :${project.name}:uploadTo${name.capitalize()} — " +
-                        "it declares no ext.sourcePath/ext.outputPath, so it has nothing to deploy.")
-            }
-            hasArtifact
-        }
         doLast {
-            // Resolved HERE, not at configuration time. A missing SSH credential now fails this
-            // upload and nothing else, which is what the previous eager form could not do.
-            def cfg = project.ext.resolveSshHost(name)
             def from = project.layout.buildDirectory.file("libs/${project.ext.sourcePath}").get().asFile
             def into = "${cfg.dest}/${project.ext.outputPath}"
             logger.lifecycle("Uploading from '${from}' to '${into}'. Size: ${getFileSize(from)}")
 
+            def progressLogger = services.get(ProgressLoggerFactory).newOperation("uploadTo${name.capitalize()}")
+            progressLogger.start("Uploading ${from.name}", "Uploading ${from.name}")
+
             ssh.run {
-                // The ssh plugin wants a named remote rather than an ad-hoc session, so register
-                // one per execution. Done inside doLast because that is when cfg is known.
-                // create() RETURNS the Remote; looking it up by name afterwards yields null and
-                // Groovy cannot resolve session(null, closure) against the four overloads.
-                def remote = remotes.create(name) {
-                    host = cfg.host
-                    user = cfg.user
-                    passphrase = cfg.passphrase
-                    identity = cfg.identity
-                }
-                session(remote) {
-                    put from: from, into: into
+                session(ssh.remotes[name]) {
+                    sftp {
+                        def channel = delegate.@channel
+                        def monitorType = channel.class.classLoader.loadClass("com.jcraft.jsch.SftpProgressMonitor")
+
+                        long total = 0
+                        long sent = 0
+                        long startTime = 0
+                        long lastReport = 0
+                        int lastLoggedPercent = -1
+
+                        def monitor = [
+                                init : { int op, String src, String dest, long max ->
+                                    total = max > 0 ? max : from.length()
+                                    startTime = System.currentTimeMillis()
+                                },
+                                count: { long count ->
+                                    sent += count
+                                    long now = System.currentTimeMillis()
+                                    int percent = total > 0 ? (int) (sent * 100 / total) : 0
+
+                                    if (now - lastReport >= 200 || sent >= total) {
+                                        lastReport = now
+                                        double seconds = Math.max(now - startTime, 1) / 1000d
+                                        double speed = sent / 1024d / 1024d / seconds
+                                        progressLogger.progress(String.format("%s: %d%% (%.2f / %.2f MB, %.2f MB/s)",
+                                                from.name, percent, sent / 1024d / 1024d, total / 1024d / 1024d, speed))
+                                    }
+
+                                    // Also emit plain log lines so progress is visible in plain consoles / CI
+                                    if (percent.intdiv(10) > lastLoggedPercent.intdiv(10)) {
+                                        lastLoggedPercent = percent
+                                        logger.lifecycle("Upload progress: ${percent}%")
+                                    }
+                                    true
+                                },
+                                end  : {
+                                    double seconds = (System.currentTimeMillis() - startTime) / 1000d
+                                    logger.lifecycle(String.format("Upload finished in %.1fs", seconds))
+                                }
+                        ].asType(monitorType)
+
+                        channel.put(from.absolutePath, into, monitor, channel.OVERWRITE)
+                    }
                 }
             }
+
+            progressLogger.completed()
         }
     }
 
@@ -116,13 +152,11 @@ sshEnvironmentNames.each { name ->
         tasks.register("uploadDockerFilesTo${name.capitalize()}") {
             group = "deployment"
             doLast {
-                def cfg = project.ext.resolveSshHost(name)
                 def dockerAssets = [
                         rootProject.file("docker-compose.yml"),
                         rootProject.file("docker-compose.dev.yml"),
                         rootProject.file("docker-compose.test.yml"),
-                        rootProject.file("docker-compose.prod.yml"),
-                        rootProject.file("alloy")
+                        rootProject.file("docker-compose.prod.yml")
                 ]
 
                 logger.lifecycle("Uploading Docker assets to '${cfg.dest}'")
@@ -131,13 +165,7 @@ sshEnvironmentNames.each { name ->
                 }
 
                 ssh.run {
-                    def remote = remotes.create(name) {
-                        host = cfg.host
-                        user = cfg.user
-                        passphrase = cfg.passphrase
-                        identity = cfg.identity
-                    }
-                    session(remote) {
+                    session(ssh.remotes[name]) {
                         dockerAssets.each { asset ->
                             put from: asset, into: cfg.dest
                         }

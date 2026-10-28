@@ -4,7 +4,7 @@ plugins {
 
 ext {
     set("sourcePath", "${name}-${version}.jar")
-    set("outputPath", "event-server/plugins/Simulator-plugin.jar")
+    set("outputPath", "event-server/plugins/app-plugin.jar")
     set("dockerName", "event-server")
 }
 
@@ -19,15 +19,12 @@ java {
 dependencies {
     implementation(project(":plugin"))
     implementation(project(":event-commons"))
-    implementation("dev.matswuuu.simulator:event-plugin:1.0.0-SNAPSHOT") {
+    implementation(rootProject.libs.simulator.event.plugin) {
         exclude(group = "ru.cristalix.core", module = "custom-blocks")
     }
-    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.4")
-    // diamondpaper (Bukkit API) is provided-scope transitively; tests need it at runtime, because
-    // RespawnableEntityDefinition's `mob` default initialises AlienMobType, whose enum constants hold
-    // constructor references to the NMS mobs. Runtime-only: no test source references NMS.
-    testRuntimeOnly("gg.cristalix:diamondpaper:1.5.4")
+    testImplementation(rootProject.libs.junit.jupiter)
+    testRuntimeOnly(rootProject.libs.junit.platform.launcher)
+    testRuntimeOnly(rootProject.libs.diamondpaper)
 }
 
 tasks {
@@ -43,6 +40,10 @@ tasks {
     }
 
     compileJava {
+        dependsOn("clean")
+    }
+
+    processResources {
         dependsOn("clean")
     }
 
