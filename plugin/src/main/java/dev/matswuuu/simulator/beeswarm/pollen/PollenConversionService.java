@@ -15,13 +15,13 @@ public class PollenConversionService {
      * player's bag and turns it into honey, scaled by the player's conversion multiplier.
      *
      * <pre>
-     * taken = min(convertionAmount, currentPollen)
+     * taken = min(conversionAmount, currentPollen)
      * honey = taken * conversionMultiplier
      * </pre>
      *
      * {@code taken} is subtracted from the {@code pollen} resource and {@code honey} is credited
-     * to the {@code honey} resource. When the bag holds at least {@code convertionAmount}, this
-     * is exactly {@code honey = convertionAmount * conversionMultiplier}; when it holds less, the
+     * to the {@code honey} resource. When the bag holds at least {@code conversionAmount}, this
+     * is exactly {@code honey = conversionAmount * conversionMultiplier}; when it holds less, the
      * bee converts only what is left. If the bag is empty ({@code currentPollen <= 0}), nothing
      * happens.
      *
@@ -34,7 +34,7 @@ public class PollenConversionService {
             return;
         }
 
-        BigNumber taken = bee.getConvertionAmount().atMost(currentPollen);
+        BigNumber taken = bee.getConversionAmount().atMost(currentPollen);
         BigNumber honey = taken.multiply(simulatorPlayer.getStatValue(BeeSwarmStats.CONVERSION_MULTIPLIER));
 
         simulatorPlayer.subtractResource(POLLEN_RESOURCE, taken);

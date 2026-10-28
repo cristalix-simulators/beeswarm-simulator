@@ -21,7 +21,7 @@ public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefini
     @NotNull
     private Rarity rarity;
     @NotNull
-    private BigNumber convertionAmount;
+    private BigNumber conversionAmount;
 
     @Override
     public String getName() {

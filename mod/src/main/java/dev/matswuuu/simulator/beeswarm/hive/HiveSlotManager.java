@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.hive;
 
+import dev.matswuuu.message.MessageService;
 import dev.matswuuu.simulator.visual.VisualManager;
 import gg.cristalix.enginex.render.context.type.WorldContext;
 import lombok.Getter;
@@ -12,6 +13,19 @@ public class HiveSlotManager implements VisualManager<HiveSlotData, HiveSlot> {
 
     @Getter
     private final Map<UUID, HiveSlot> slots = new HashMap<>();
+    @Getter
+    private final HiveSlotMenu menu = new HiveSlotMenu();
+
+    @Override
+    public void init() {
+        MessageService.registerListener(
+                OpenHiveSlotMenuPayload.class, OpenHiveSlotMenuPayload.CHANNEL,
+                payload -> {
+                    menu.setSlot(payload.getSlotId(), payload.getOccupantBee());
+                    menu.open();
+                }
+        );
+    }
 
     @Override
     public String getType() {

@@ -23,7 +23,7 @@ public class BeeFactory implements GameObjectFactory<BeeDefinition, Bee> {
         if (definition.supports(bee)) {
             bee.setDisplayName(definition.getDisplayName());
             bee.setRarity(definition.getRarity());
-            bee.setConvertionAmount(definition.getConvertionAmount());
+            bee.setConversionAmount(definition.getConversionAmount());
         }
     }
 

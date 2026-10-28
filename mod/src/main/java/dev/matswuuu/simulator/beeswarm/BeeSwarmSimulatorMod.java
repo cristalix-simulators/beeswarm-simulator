@@ -8,7 +8,6 @@ import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotData;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotManager;
-import dev.matswuuu.simulator.beeswarm.hive.HiveSlotMenuManager;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.visual.VisualObjectService;
 
@@ -29,7 +28,6 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         GameObject.REGISTRY.registerSubtype(RandomBeeEgg.TYPE, RandomBeeEgg.class);
 
         HiveSlotManager hiveSlotManager = registerBean(new HiveSlotManager());
-        registerBean(new HiveSlotMenuManager());
 
         VisualObjectService visualObjectService = getBean(VisualObjectService.class);
         visualObjectService.registerVisualType(HiveSlotData.TYPE, HiveSlotData.class);
