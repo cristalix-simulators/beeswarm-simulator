@@ -5,6 +5,7 @@ import dev.matswuuu.simulator.battlepass.BattlePassService;
 import dev.matswuuu.simulator.beeswarm.equipment.Equipment;
 import dev.matswuuu.simulator.beeswarm.equipment.EquipmentType;
 import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentDefinition;
+import dev.matswuuu.simulator.beeswarm.hive.HiveSlotService;
 import dev.matswuuu.simulator.booster.BoosterService;
 import dev.matswuuu.simulator.chat.ChatService;
 import dev.matswuuu.simulator.event.EventService;
@@ -36,6 +37,8 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
 
     public static final String BIND_CATEGORY = "BeeSwarm";
 
+    private final HiveSlotService hiveSlotService;
+
     public BeeSwarmPlayerInitializer(SimulatorWorldService worldService,
                                      SimulatorPlayerService<?> playerService,
                                      ResourcePackService resourcePackService,
@@ -57,7 +60,8 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
                                      TalentService talentService,
                                      VipService vipService,
                                      ChatService chatService,
-                                     LeaderboardService leaderboardService) {
+                                     LeaderboardService leaderboardService,
+                                     HiveSlotService hiveSlotService) {
         super(
                 BIND_CATEGORY,
                 worldService,
@@ -83,12 +87,14 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
                 chatService,
                 leaderboardService
         );
+        this.hiveSlotService = hiveSlotService;
     }
 
     @Override
     public void initializeData(BeeSwarmPlayer simulatorPlayer) {
         super.initializeData(simulatorPlayer);
         restoreEquipment(simulatorPlayer);
+        hiveSlotService.initializeSlots(simulatorPlayer);
     }
 
     private void restoreEquipment(BeeSwarmPlayer simulatorPlayer) {

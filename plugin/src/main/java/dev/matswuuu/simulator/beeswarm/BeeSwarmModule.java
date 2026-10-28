@@ -15,6 +15,7 @@ import dev.matswuuu.simulator.beeswarm.equipment.tool.listener.ToolListener;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.persistent.ToolDocument;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
+import dev.matswuuu.simulator.beeswarm.hive.HiveSlotService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
 import dev.matswuuu.simulator.beeswarm.pollen.PollenService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInitializer;
@@ -28,6 +29,8 @@ import org.bukkit.plugin.Plugin;
 import tools.jackson.databind.ObjectMapper;
 
 public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
+
+    private HiveSlotService hiveSlotService;
 
     public BeeSwarmModule(Plugin plugin,
                           ObjectMapper objectMapper,
@@ -64,7 +67,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 talentService,
                 vipService,
                 chatService,
-                leaderboardService
+                leaderboardService,
+                hiveSlotService
         );
     }
 
@@ -94,6 +98,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         FieldService fieldService = new FieldService(worldService, flowerService, configModule.getFieldConfig());
 
         new ToolListener(new ToolService(fieldService, new PollenService()));
+
+        this.hiveSlotService = new HiveSlotService(visualObjectService, worldService, gameObjectService, configModule.getHiveSlotConfig());
     }
 
     @Override

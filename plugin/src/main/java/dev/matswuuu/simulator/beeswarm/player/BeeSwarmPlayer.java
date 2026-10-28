@@ -2,6 +2,7 @@ package dev.matswuuu.simulator.beeswarm.player;
 
 import dev.matswuuu.simulator.beeswarm.equipment.Equipment;
 import dev.matswuuu.simulator.beeswarm.equipment.EquipmentType;
+import dev.matswuuu.simulator.beeswarm.hive.HiveSlot;
 import dev.matswuuu.simulator.beeswarm.player.persistent.BeeSwarmPlayerDocument;
 import dev.matswuuu.simulator.player.SimulatorPlayer;
 import dev.matswuuu.simulator.player.SimulatorPlayerInventory;
@@ -11,7 +12,9 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 @EqualsAndHashCode(callSuper = true)
@@ -24,6 +27,7 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
      * by {@code BeeSwarmPlayerInitializer.initializeData}.
      */
     private final Map<EquipmentType, String> pendingEquipmentNames = new EnumMap<>(EquipmentType.class);
+    private final Map<Integer, HiveSlot> hiveSlots = new HashMap<>();
 
     public BeeSwarmPlayer(UUID id) {
         super(id);
@@ -50,6 +54,10 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
         Map<EquipmentType, String> names = new EnumMap<>(pendingEquipmentNames);
         equipment.forEach((type, item) -> names.put(type, item.getName()));
         return names;
+    }
+
+    public Optional<HiveSlot> getHiveSlot(int slotId) {
+        return Optional.ofNullable(hiveSlots.get(slotId));
     }
 
     @Override

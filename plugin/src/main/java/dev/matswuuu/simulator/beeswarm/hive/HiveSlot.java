@@ -1,59 +1,11 @@
 package dev.matswuuu.simulator.beeswarm.hive;
 
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
-import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
-import dev.matswuuu.simulator.util.MessageUtils;
-import dev.matswuuu.simulator.visual.RotatableWorldObject;
-import dev.matswuuu.simulator.visual.VisualObjectData;
-import dev.matswuuu.simulator.visual.VisualViewer;
-import dev.matswuuu.simulator.visual.WorldVisualObject;
-import dev.matswuuu.simulator.visual.display.model.ModelDisplay;
-import lombok.Setter;
-import org.bukkit.Location;
+import lombok.Data;
 
-import java.util.function.Function;
-import java.util.function.Predicate;
+@Data
+public class HiveSlot {
 
-@Setter
-public class HiveSlot extends WorldVisualObject implements RotatableWorldObject {
-
-    private final HiveSlotData data;
-    private Function<BeeSwarmPlayer, Bee> occupantProvider = player -> null;
-    private Predicate<BeeSwarmPlayer> availableProvider = player -> true;
-
-    public HiveSlot(Location location) {
-        this.data = new HiveSlotData();
-        super(location);
-        data.setId(getId());
-        setLocationAndRotation(location);
-    }
-
-    @Override
-    public VisualObjectData serialize(VisualViewer visualViewer) {
-        BeeSwarmPlayer player = (BeeSwarmPlayer) visualViewer;
-        HiveSlotData data = this.data.copy();
-        data.setOccupant(occupantProvider.apply(player));
-        data.setAvailable(availableProvider.test(player));
-        return data;
-    }
-
-    @Override
-    public void setLocation(Location location) {
-        super.setLocation(location);
-        data.setPos(MessageUtils.toArray(location));
-    }
-
-    @Override
-    public void setRotation(double[] rotation) {
-        data.setRotation(rotation);
-    }
-
-    public void setModelDisplay(ModelDisplay modelDisplay) {
-        data.setSlotModelDisplay(modelDisplay);
-    }
-
-    public void setSlotId(int slotId) {
-        data.setSlotId(slotId);
-    }
+    private Bee bee;
 
 }

@@ -6,6 +6,7 @@ import dev.matswuuu.simulator.beeswarm.bee.config.BeeConfig;
 import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentConfig;
 import dev.matswuuu.simulator.beeswarm.field.config.FieldConfig;
 import dev.matswuuu.simulator.beeswarm.flower.config.FlowerConfig;
+import dev.matswuuu.simulator.beeswarm.hive.config.HiveSlotConfig;
 import dev.matswuuu.simulator.config.ConfigModule;
 import lombok.Getter;
 import tools.jackson.databind.ObjectMapper;
@@ -29,6 +30,7 @@ public class BeeSwarmConfigModule extends ConfigModule {
     private ConfigSupplier<EquipmentConfig> equipmentConfig;
     private ConfigSupplier<FlowerConfig> flowerConfig;
     private ConfigSupplier<FieldConfig> fieldConfig;
+    private ConfigSupplier<HiveSlotConfig> hiveSlotConfig;
 
     public BeeSwarmConfigModule(ObjectMapper objectMapper) {
         super(objectMapper);
@@ -47,6 +49,7 @@ public class BeeSwarmConfigModule extends ConfigModule {
         this.equipmentConfig = service.registerConfig(EquipmentConfig.class, "simulator.beeswarm.equipment");
         this.flowerConfig = service.registerConfig(FlowerConfig.class, "simulator.beeswarm.flower");
         this.fieldConfig = service.registerConfig(FieldConfig.class, "simulator.beeswarm.field");
+        this.hiveSlotConfig = service.registerConfig(HiveSlotConfig.class, "simulator.beeswarm.hive");
     }
 
 }
