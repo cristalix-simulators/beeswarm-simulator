@@ -5,6 +5,13 @@ import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.bee.BeeFactory;
 import dev.matswuuu.simulator.beeswarm.bee.persistent.BeeDocument;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
+import dev.matswuuu.simulator.beeswarm.egg.EggService;
+import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEgg;
+import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEggFactory;
+import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEgg;
+import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEggFactory;
+import dev.matswuuu.simulator.beeswarm.egg.persistent.RandomBeeEggDocument;
+import dev.matswuuu.simulator.beeswarm.egg.persistent.SpecificBeeEggDocument;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.ApparelFactory;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.persistent.ApparelDocument;
@@ -15,6 +22,7 @@ import dev.matswuuu.simulator.beeswarm.equipment.tool.listener.ToolListener;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.persistent.ToolDocument;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
+import dev.matswuuu.simulator.beeswarm.hive.HiveSlotMenu;
 import dev.matswuuu.simulator.beeswarm.hive.HivePollenConversionService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
@@ -87,15 +95,22 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         GameObject.REGISTRY.registerSubtype(Bee.TYPE, Bee.class);
         GameObject.REGISTRY.registerSubtype(Apparel.TYPE, Apparel.class);
         GameObject.REGISTRY.registerSubtype(Tool.TYPE, Tool.class);
+        GameObject.REGISTRY.registerSubtype(SpecificBeeEgg.TYPE, SpecificBeeEgg.class);
+        GameObject.REGISTRY.registerSubtype(RandomBeeEgg.TYPE, RandomBeeEgg.class);
         GameObjectDocument.REGISTRY.registerSubtype(Bee.TYPE, BeeDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(Apparel.TYPE, ApparelDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(Tool.TYPE, ToolDocument.class);
+        GameObjectDocument.REGISTRY.registerSubtype(SpecificBeeEgg.TYPE, SpecificBeeEggDocument.class);
+        GameObjectDocument.REGISTRY.registerSubtype(RandomBeeEgg.TYPE, RandomBeeEggDocument.class);
 
         gameObjectService.registerConfig(configModule.getBeeConfig());
         registerStatConfig(configModule.getEquipmentConfig());
+        gameObjectService.registerConfig(configModule.getBeeEggConfig());
         gameObjectService.registerFactory(new BeeFactory());
         gameObjectService.registerFactory(new ApparelFactory(statService));
         gameObjectService.registerFactory(new ToolFactory(statService));
+        gameObjectService.registerFactory(new SpecificBeeEggFactory());
+        gameObjectService.registerFactory(new RandomBeeEggFactory());
 
         FlowerService flowerService = new FlowerService(configModule.getFlowerConfig());
         FieldService fieldService = new FieldService(worldService, flowerService, configModule.getFieldConfig());
@@ -105,7 +120,10 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
 
         new ToolListener(toolService);
 
+        EggService eggService = new EggService(gameObjectService);
+
         this.hiveSlotService = new HiveSlotService(visualObjectService, worldService, gameObjectService, configModule.getHiveSlotConfig());
+        HiveSlotMenu hiveSlotMenu = new HiveSlotMenu(messageService);
         PollenConversionService pollenConversionService = new PollenConversionService();
         HivePollenConversionService hivePollenConversionService = new HivePollenConversionService(
                 worldService, pollenConversionService, configModule.getHiveSlotConfig());

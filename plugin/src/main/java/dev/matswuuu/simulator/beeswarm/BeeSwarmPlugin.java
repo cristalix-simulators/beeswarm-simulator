@@ -4,6 +4,12 @@ import dev.matswuuu.simulator.SimulatorPlugin;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.bee.persistent.BeeDocument;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
+import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEgg;
+import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEgg;
+import dev.matswuuu.simulator.beeswarm.egg.config.RandomBeeEggDefinition;
+import dev.matswuuu.simulator.beeswarm.egg.config.SpecificBeeEggDefinition;
+import dev.matswuuu.simulator.beeswarm.egg.persistent.RandomBeeEggDocument;
+import dev.matswuuu.simulator.beeswarm.egg.persistent.SpecificBeeEggDocument;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.config.ApparelDefinition;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.persistent.ApparelDocument;
@@ -40,13 +46,19 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(Bee.class, Bee.TYPE),
                             new NamedType(Apparel.class, Apparel.TYPE),
                             new NamedType(Tool.class, Tool.TYPE),
+                            new NamedType(SpecificBeeEgg.class, SpecificBeeEgg.TYPE),
+                            new NamedType(RandomBeeEgg.class, RandomBeeEgg.TYPE),
 
                             new NamedType(ApparelDefinition.class, Apparel.TYPE),
                             new NamedType(ToolDefinition.class, Tool.TYPE),
+                            new NamedType(SpecificBeeEggDefinition.class, SpecificBeeEgg.TYPE),
+                            new NamedType(RandomBeeEggDefinition.class, RandomBeeEgg.TYPE),
 
                             new NamedType(BeeDocument.class, Bee.TYPE),
                             new NamedType(ApparelDocument.class, Apparel.TYPE),
                             new NamedType(ToolDocument.class, Tool.TYPE),
+                            new NamedType(SpecificBeeEggDocument.class, SpecificBeeEgg.TYPE),
+                            new NamedType(RandomBeeEggDocument.class, RandomBeeEgg.TYPE),
 
                             new NamedType(ViciousBeeProperties.class, ViciousBeeMetadata.TYPE),
                             new NamedType(ViciousBeePlayerMetadata.class, ViciousBeeMetadata.TYPE)
