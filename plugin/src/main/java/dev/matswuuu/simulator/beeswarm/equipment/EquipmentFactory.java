@@ -31,7 +31,7 @@ public abstract class EquipmentFactory<P extends EquipmentDefinition, T extends 
 
         T equipment = newEquipment();
         equipment.setName(definition.getName());
-        equipment.setStats(definition.getStats().random(luck));
+        equipment.setRawStats(definition.getStats().random(luck));
         normalize(definition, equipment);
         return equipment;
     }

@@ -7,8 +7,12 @@ import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.config.ApparelDefinition;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.persistent.ApparelDocument;
+import dev.matswuuu.simulator.beeswarm.equipment.tool.StaticToolDigPattern;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
+import dev.matswuuu.simulator.beeswarm.equipment.tool.ToolDigPattern;
+import dev.matswuuu.simulator.beeswarm.equipment.tool.config.StaticToolDigPatternDeserializer;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.config.ToolDefinition;
+import dev.matswuuu.simulator.beeswarm.equipment.tool.config.ToolDigPatternMixin;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.persistent.ToolDocument;
 import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeeMetadata;
 import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeePlayerMetadata;
@@ -18,6 +22,7 @@ import dev.matswuuu.simulator.jackson.ObjectMapperModule;
 import dev.matswuuu.simulator.wada.WadaModule;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.jsontype.NamedType;
+import tools.jackson.databind.module.SimpleModule;
 
 public class BeeSwarmPlugin extends SimulatorPlugin {
 
@@ -25,6 +30,12 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
     public void init() {
         ObjectMapperModule mapperModule = registerModule(new ObjectMapperModule())
                 .configure(builder -> {
+                    SimpleModule module = new SimpleModule();
+                    module.addDeserializer(StaticToolDigPattern.class, new StaticToolDigPatternDeserializer());
+                    builder.addModule(module);
+
+                    builder.addMixIn(ToolDigPattern.class, ToolDigPatternMixin.class);
+
                     builder.registerSubtypes(
                             new NamedType(Bee.class, Bee.TYPE),
                             new NamedType(Apparel.class, Apparel.TYPE),

@@ -19,7 +19,7 @@ public abstract class Equipment implements GameObject, HasStats {
     private String displayName;
     private String description;
     private ItemDisplay itemDisplay;
-    private Set<Stat> stats = new LinkedHashSet<>();
+    private Set<Stat> rawStats = new LinkedHashSet<>();
 
     public abstract EquipmentType getEquipmentType();
 
@@ -50,12 +50,12 @@ public abstract class Equipment implements GameObject, HasStats {
 
     @Override
     public Collection<Stat> getStats() {
-        return stats;
+        return rawStats;
     }
 
     @Override
     public Collection<Stat> getRawStats() {
-        return stats;
+        return rawStats;
     }
 
 }

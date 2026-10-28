@@ -14,7 +14,7 @@ public class Tool extends Equipment {
     public static final String TYPE = "tool";
 
     private Duration cooldown;
-    private int radius;
+    private ToolDigPattern digPattern;
 
     @Override
     public EquipmentType getEquipmentType() {

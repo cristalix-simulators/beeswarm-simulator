@@ -3,8 +3,8 @@ package dev.matswuuu.simulator.beeswarm.equipment.tool.config;
 import dev.matswuuu.simulator.beeswarm.equipment.EquipmentType;
 import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentDefinition;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
+import dev.matswuuu.simulator.beeswarm.equipment.tool.ToolDigPattern;
 import dev.matswuuu.simulator.game.GameObject;
-import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -23,10 +23,10 @@ public class ToolDefinition extends EquipmentDefinition {
     @DurationMin(millis = 1)
     private Duration cooldown;
     /**
-     * Collect radius in blocks around the targeted flower.
+     * Blocks dug by one swing, relative to the targeted flower.
      */
-    @Min(0)
-    private int radius;
+    @NotNull
+    private ToolDigPattern digPattern;
 
     @Override
     public EquipmentType getEquipmentType() {

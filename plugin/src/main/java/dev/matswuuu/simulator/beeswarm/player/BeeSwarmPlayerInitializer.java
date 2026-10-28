@@ -2,6 +2,9 @@ package dev.matswuuu.simulator.beeswarm.player;
 
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.simulator.battlepass.BattlePassService;
+import dev.matswuuu.simulator.beeswarm.equipment.Equipment;
+import dev.matswuuu.simulator.beeswarm.equipment.EquipmentType;
+import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentDefinition;
 import dev.matswuuu.simulator.booster.BoosterService;
 import dev.matswuuu.simulator.chat.ChatService;
 import dev.matswuuu.simulator.event.EventService;
@@ -25,6 +28,9 @@ import dev.matswuuu.simulator.stat.StatService;
 import dev.matswuuu.simulator.vip.VipService;
 import dev.matswuuu.simulator.visual.VisualObjectService;
 import dev.matswuuu.simulator.world.SimulatorWorldService;
+
+import java.util.List;
+import java.util.Map;
 
 public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwarmPlayer> {
 
@@ -82,6 +88,19 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
     @Override
     public void initializeData(BeeSwarmPlayer simulatorPlayer) {
         super.initializeData(simulatorPlayer);
+        restoreEquipment(simulatorPlayer);
+    }
+
+    private void restoreEquipment(BeeSwarmPlayer simulatorPlayer) {
+        Map<EquipmentType, String> pending = simulatorPlayer.getPendingEquipmentNames();
+        for (String name : List.copyOf(pending.values())) {
+            gameObjectService.<Equipment, EquipmentDefinition>getDefinition(name)
+                    .ifPresent(definition -> {
+                        Equipment equipment = gameObjectService.create(definition, simulatorPlayer);
+                        simulatorPlayer.setEquipment(equipment);
+                    });
+        }
+        pending.clear();
     }
 
     @Override

@@ -26,7 +26,7 @@ public abstract class EquipmentDocument<T extends Equipment> extends GameObjectD
     @Override
     protected void bind(T object) {
         object.setName(getName());
-        object.setStats(getStats().stream()
+        object.setRawStats(getStats().stream()
                 .map(StatDocument::to)
                 .collect(Collectors.toSet()));
     }

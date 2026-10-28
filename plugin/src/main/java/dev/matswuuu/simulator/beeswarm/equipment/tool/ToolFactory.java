@@ -25,7 +25,7 @@ public class ToolFactory extends EquipmentFactory<ToolDefinition, Tool> {
         super.normalize(definition, tool);
         if (definition.supports(tool)) {
             tool.setCooldown(definition.getCooldown());
-            tool.setRadius(definition.getRadius());
+            tool.setDigPattern(definition.getDigPattern());
         }
     }
 

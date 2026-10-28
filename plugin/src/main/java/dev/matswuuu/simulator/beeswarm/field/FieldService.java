@@ -14,10 +14,15 @@ import org.bukkit.block.Block;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 public class FieldService {
 
     private final Map<String, Field> fields = new HashMap<>();
+    /**
+     * key = bukkit block key
+     */
+    private final Long2ObjectMap<Flower> flowers = new Long2ObjectOpenHashMap<>();
     private final SimulatorWorldService worldService;
     private final FlowerService flowerService;
     private final ConfigSupplier<FieldConfig> fieldConfig;
@@ -35,18 +40,24 @@ public class FieldService {
         WorldZone zone = worldService.requireZone(fieldDefinition.getZone());
         WeightedRandomPicker<String> flowerPicker = new WeightedRandomPicker<>(fieldDefinition.getFlowers());
 
-        Long2ObjectMap<Flower> flowers = new Long2ObjectOpenHashMap<>();
+        Long2ObjectMap<Flower> fieldFlowers = new Long2ObjectOpenHashMap<>();
         for (Block block : zone.getBlocks()) {
-            flowers.put(block.getBlockKey(), flowerService.createFlower(flowerPicker.pick()));
+            Flower flower = flowerService.createFlower(flowerPicker.pick());
+            fieldFlowers.put(block.getBlockKey(), flower);
         }
 
         Field field = Field.builder()
                 .name(fieldDefinition.getName())
                 .displayName(fieldDefinition.getDisplayName())
                 .zone(zone)
-                .flowers(flowers)
+                .flowers(fieldFlowers)
                 .build();
         fields.put(field.getName(), field);
+        flowers.putAll(fieldFlowers);
+    }
+
+    public Optional<Flower> getFlower(Block block) {
+        return Optional.ofNullable(flowers.get(block.getBlockKey()));
     }
 
 }

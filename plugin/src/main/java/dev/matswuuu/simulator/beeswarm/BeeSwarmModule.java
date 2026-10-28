@@ -10,10 +10,13 @@ import dev.matswuuu.simulator.beeswarm.equipment.apparel.ApparelFactory;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.persistent.ApparelDocument;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.ToolFactory;
+import dev.matswuuu.simulator.beeswarm.equipment.tool.ToolService;
+import dev.matswuuu.simulator.beeswarm.equipment.tool.listener.ToolListener;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.persistent.ToolDocument;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
+import dev.matswuuu.simulator.beeswarm.pollen.PollenService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInitializer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
 import dev.matswuuu.simulator.game.GameObject;
@@ -88,7 +91,9 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         gameObjectService.registerFactory(new ToolFactory(statService));
 
         FlowerService flowerService = new FlowerService(configModule.getFlowerConfig());
-        new FieldService(worldService, flowerService, configModule.getFieldConfig());
+        FieldService fieldService = new FieldService(worldService, flowerService, configModule.getFieldConfig());
+
+        new ToolListener(new ToolService(fieldService, new PollenService()));
     }
 
     @Override
