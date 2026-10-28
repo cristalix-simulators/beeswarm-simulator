@@ -1,6 +1,7 @@
 package dev.matswuuu.simulator.beeswarm.bee;
 
 import dev.matswuuu.simulator.game.GameObject;
+import dev.matswuuu.simulator.number.BigNumber;
 import lombok.Data;
 
 @Data
@@ -10,6 +11,7 @@ public class Bee implements GameObject {
 
     private String name;
     private String displayName;
+    private BigNumber convertionAmount;
 
     @Override
     public String getName() {

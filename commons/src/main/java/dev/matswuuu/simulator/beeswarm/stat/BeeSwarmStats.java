@@ -10,5 +10,6 @@ public class BeeSwarmStats {
     public final String CRITICAL_CHANCE = "critical-chance";
     public final String CRITICAL_POWER = "critical-power";
     public final String INSTANT_CONVERSION = "instant-conversion";
+    public final String CONVERSION_MULTIPLIER = "conversion-multiplier";
 
 }
