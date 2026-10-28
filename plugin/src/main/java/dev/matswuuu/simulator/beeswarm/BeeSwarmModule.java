@@ -1,10 +1,23 @@
 package dev.matswuuu.simulator.beeswarm;
 
 import dev.matswuuu.simulator.SimulatorModule;
+import dev.matswuuu.simulator.beeswarm.bee.Bee;
+import dev.matswuuu.simulator.beeswarm.bee.BeeFactory;
+import dev.matswuuu.simulator.beeswarm.bee.persistent.BeeDocument;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
+import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
+import dev.matswuuu.simulator.beeswarm.equipment.apparel.ApparelFactory;
+import dev.matswuuu.simulator.beeswarm.equipment.apparel.persistent.ApparelDocument;
+import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
+import dev.matswuuu.simulator.beeswarm.equipment.tool.ToolFactory;
+import dev.matswuuu.simulator.beeswarm.equipment.tool.persistent.ToolDocument;
+import dev.matswuuu.simulator.beeswarm.field.FieldService;
+import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInitializer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
+import dev.matswuuu.simulator.game.GameObject;
+import dev.matswuuu.simulator.game.persistent.GameObjectDocument;
 import dev.matswuuu.simulator.player.SimulatorPlayerFactory;
 import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
 import dev.matswuuu.simulator.player.SimulatorPlayerService;
@@ -60,6 +73,22 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     @Override
     protected void registerBeans() {
         super.registerBeans();
+
+        GameObject.REGISTRY.registerSubtype(Bee.TYPE, Bee.class);
+        GameObject.REGISTRY.registerSubtype(Apparel.TYPE, Apparel.class);
+        GameObject.REGISTRY.registerSubtype(Tool.TYPE, Tool.class);
+        GameObjectDocument.REGISTRY.registerSubtype(Bee.TYPE, BeeDocument.class);
+        GameObjectDocument.REGISTRY.registerSubtype(Apparel.TYPE, ApparelDocument.class);
+        GameObjectDocument.REGISTRY.registerSubtype(Tool.TYPE, ToolDocument.class);
+
+        gameObjectService.registerConfig(configModule.getBeeConfig());
+        registerStatConfig(configModule.getEquipmentConfig());
+        gameObjectService.registerFactory(new BeeFactory());
+        gameObjectService.registerFactory(new ApparelFactory(statService));
+        gameObjectService.registerFactory(new ToolFactory(statService));
+
+        FlowerService flowerService = new FlowerService(configModule.getFlowerConfig());
+        new FieldService(worldService, flowerService, configModule.getFieldConfig());
     }
 
     @Override

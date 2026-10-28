@@ -1,11 +1,23 @@
 package dev.matswuuu.simulator.beeswarm;
 
 import dev.matswuuu.simulator.SimulatorPlugin;
+import dev.matswuuu.simulator.beeswarm.bee.Bee;
+import dev.matswuuu.simulator.beeswarm.bee.persistent.BeeDocument;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
+import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
+import dev.matswuuu.simulator.beeswarm.equipment.apparel.config.ApparelDefinition;
+import dev.matswuuu.simulator.beeswarm.equipment.apparel.persistent.ApparelDocument;
+import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
+import dev.matswuuu.simulator.beeswarm.equipment.tool.config.ToolDefinition;
+import dev.matswuuu.simulator.beeswarm.equipment.tool.persistent.ToolDocument;
+import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeeMetadata;
+import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeePlayerMetadata;
+import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeeProperties;
 import dev.matswuuu.simulator.database.MongoModule;
 import dev.matswuuu.simulator.jackson.ObjectMapperModule;
 import dev.matswuuu.simulator.wada.WadaModule;
 import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.jsontype.NamedType;
 
 public class BeeSwarmPlugin extends SimulatorPlugin {
 
@@ -13,7 +25,21 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
     public void init() {
         ObjectMapperModule mapperModule = registerModule(new ObjectMapperModule())
                 .configure(builder -> {
+                    builder.registerSubtypes(
+                            new NamedType(Bee.class, Bee.TYPE),
+                            new NamedType(Apparel.class, Apparel.TYPE),
+                            new NamedType(Tool.class, Tool.TYPE),
 
+                            new NamedType(ApparelDefinition.class, Apparel.TYPE),
+                            new NamedType(ToolDefinition.class, Tool.TYPE),
+
+                            new NamedType(BeeDocument.class, Bee.TYPE),
+                            new NamedType(ApparelDocument.class, Apparel.TYPE),
+                            new NamedType(ToolDocument.class, Tool.TYPE),
+
+                            new NamedType(ViciousBeeProperties.class, ViciousBeeMetadata.TYPE),
+                            new NamedType(ViciousBeePlayerMetadata.class, ViciousBeeMetadata.TYPE)
+                    );
                 });
         ObjectMapper objectMapper = mapperModule.buildMapper();
 

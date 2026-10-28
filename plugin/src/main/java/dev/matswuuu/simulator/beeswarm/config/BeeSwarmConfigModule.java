@@ -2,8 +2,12 @@ package dev.matswuuu.simulator.beeswarm.config;
 
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.config.ConfigurationService;
+import dev.matswuuu.simulator.beeswarm.bee.config.BeeConfig;
+import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentConfig;
+import dev.matswuuu.simulator.beeswarm.field.config.FieldConfig;
+import dev.matswuuu.simulator.beeswarm.flower.config.FlowerConfig;
 import dev.matswuuu.simulator.config.ConfigModule;
-import dev.matswuuu.simulator.guide.config.GuideConfig;
+import lombok.Getter;
 import tools.jackson.databind.ObjectMapper;
 
 import java.nio.file.FileSystems;
@@ -11,14 +15,20 @@ import java.nio.file.Path;
 import java.nio.file.PathMatcher;
 import java.util.function.Predicate;
 
+@Getter
 public class BeeSwarmConfigModule extends ConfigModule {
 
     private static final PathMatcher ROOT_MATCHER =
-            FileSystems.getDefault().getPathMatcher("glob:**/*");
+            FileSystems.getDefault().getPathMatcher("glob:git/*/*");
     private static final PathMatcher PATH_MATCHER =
-            FileSystems.getDefault().getPathMatcher("glob:**/beeswarm/**");
+            FileSystems.getDefault().getPathMatcher("glob:git/*/beeswarm/**");
     private static final PathMatcher EVENT_MATCHER =
-            FileSystems.getDefault().getPathMatcher("glob:**/beeswarm/event/**");
+            FileSystems.getDefault().getPathMatcher("glob:git/*/beeswarm/event/**");
+
+    private ConfigSupplier<BeeConfig> beeConfig;
+    private ConfigSupplier<EquipmentConfig> equipmentConfig;
+    private ConfigSupplier<FlowerConfig> flowerConfig;
+    private ConfigSupplier<FieldConfig> fieldConfig;
 
     public BeeSwarmConfigModule(ObjectMapper objectMapper) {
         super(objectMapper);
@@ -26,12 +36,17 @@ public class BeeSwarmConfigModule extends ConfigModule {
 
     @Override
     public Predicate<Path> getConfigFilter() {
-        return path -> ROOT_MATCHER.matches(path) || (PATH_MATCHER.matches(path) && !EVENT_MATCHER.matches(path));
+        return path -> ROOT_MATCHER.matches(path)
+                || (PATH_MATCHER.matches(path) && !EVENT_MATCHER.matches(path));
     }
 
     @Override
     protected void registerConfigs(ConfigurationService service) {
         super.registerConfigs(service);
+        this.beeConfig = service.registerConfig(BeeConfig.class, "simulator.beeswarm.bee");
+        this.equipmentConfig = service.registerConfig(EquipmentConfig.class, "simulator.beeswarm.equipment");
+        this.flowerConfig = service.registerConfig(FlowerConfig.class, "simulator.beeswarm.flower");
+        this.fieldConfig = service.registerConfig(FieldConfig.class, "simulator.beeswarm.field");
     }
 
 }

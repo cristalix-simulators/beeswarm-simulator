@@ -7,7 +7,6 @@ x-defaults: &defaults
   environment:
     TOWER_IP: tower.c7x.dev
     TOWER_PORT: 8587
-#    CORE_MOD_DELIVERY: true
 
 services:
   queue-server:
@@ -19,7 +18,6 @@ services:
       - ${HOME}/maps_cache:/home/root/maps_cache
       - ./queue-server/dumps:/server/dumps
       - ./queue-server/crash_logs:/server/crash_logs
-      - ./queue-server/logs:/server/logs
     cap_add:
       - SYS_PTRACE
 
@@ -32,7 +30,6 @@ services:
       - ${HOME}/maps_cache:/home/root/maps_cache
       - ./game-server/dumps:/server/dumps
       - ./game-server/crash_logs:/server/crash_logs
-      - ./game-server/logs:/server/logs
     cap_add:
       - SYS_PTRACE
 
@@ -45,37 +42,16 @@ services:
       - ${HOME}/maps_cache:/home/root/maps_cache
       - ./event-server/dumps:/server/dumps
       - ./event-server/crash_logs:/server/crash_logs
-      - ./event-server/logs:/server/logs
     cap_add:
       - SYS_PTRACE
 
-  event-service:
+  core-service:
     <<: *defaults
-    image: registry.gitlab.com/matswuuu_cristalix/simulators/core/event-service:latest
+    image: registry.gitlab.com/matswuuu_cristalix/simulators/core/simulator-service:latest
     secrets:
       - app_secrets
     volumes:
-      - ./event-service/dumps:/dumps
-    cap_add:
-      - SYS_PTRACE
-
-  booster-service:
-    <<: *defaults
-    image: registry.gitlab.com/matswuuu_cristalix/simulators/core/booster-service:latest
-    secrets:
-      - app_secrets
-    volumes:
-      - ./booster-service/dumps:/dumps
-    cap_add:
-      - SYS_PTRACE
-
-  bot-service:
-    <<: *defaults
-    image: registry.gitlab.com/matswuuu_cristalix/simulators/core/bot-service:latest
-    secrets:
-      - app_secrets
-    volumes:
-      - ./bot-service/dumps:/dumps
+      - ./simulator-service/dumps:/dumps
     cap_add:
       - SYS_PTRACE
 
