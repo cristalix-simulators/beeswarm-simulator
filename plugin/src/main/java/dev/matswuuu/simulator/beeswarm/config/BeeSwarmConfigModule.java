@@ -8,6 +8,7 @@ import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentConfig;
 import dev.matswuuu.simulator.beeswarm.field.config.FieldConfig;
 import dev.matswuuu.simulator.beeswarm.flower.config.FlowerConfig;
 import dev.matswuuu.simulator.beeswarm.hive.config.HiveSlotConfig;
+import dev.matswuuu.simulator.beeswarm.royaljelly.config.RoyalJellyConfig;
 import dev.matswuuu.simulator.beeswarm.treat.config.TreatConfig;
 import dev.matswuuu.simulator.config.ConfigModule;
 import lombok.Getter;
@@ -32,6 +33,7 @@ public class BeeSwarmConfigModule extends ConfigModule {
     private ConfigSupplier<EquipmentConfig> equipmentConfig;
     private ConfigSupplier<BeeEggConfig> beeEggConfig;
     private ConfigSupplier<TreatConfig> treatConfig;
+    private ConfigSupplier<RoyalJellyConfig> royalJellyConfig;
     private ConfigSupplier<FlowerConfig> flowerConfig;
     private ConfigSupplier<FieldConfig> fieldConfig;
     private ConfigSupplier<HiveSlotConfig> hiveSlotConfig;
@@ -53,6 +55,7 @@ public class BeeSwarmConfigModule extends ConfigModule {
         this.equipmentConfig = service.registerConfig(EquipmentConfig.class, "simulator.beeswarm.equipment");
         this.beeEggConfig = service.registerConfig(BeeEggConfig.class, "simulator.beeswarm.egg");
         this.treatConfig = service.registerConfig(TreatConfig.class, "simulator.beeswarm.treat");
+        this.royalJellyConfig = service.registerConfig(RoyalJellyConfig.class, "simulator.beeswarm.royal-jelly");
         this.flowerConfig = service.registerConfig(FlowerConfig.class, "simulator.beeswarm.flower");
         this.fieldConfig = service.registerConfig(FieldConfig.class, "simulator.beeswarm.field");
         this.hiveSlotConfig = service.registerConfig(HiveSlotConfig.class, "simulator.beeswarm.hive");

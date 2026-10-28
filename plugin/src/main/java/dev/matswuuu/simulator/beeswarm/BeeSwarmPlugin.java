@@ -23,6 +23,9 @@ import dev.matswuuu.simulator.beeswarm.equipment.tool.persistent.ToolDocument;
 import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeeMetadata;
 import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeePlayerMetadata;
 import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeeProperties;
+import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
+import dev.matswuuu.simulator.beeswarm.royaljelly.config.RoyalJellyDefinition;
+import dev.matswuuu.simulator.beeswarm.royaljelly.persistent.RoyalJellyDocument;
 import dev.matswuuu.simulator.beeswarm.treat.Treat;
 import dev.matswuuu.simulator.beeswarm.treat.config.TreatDefinition;
 import dev.matswuuu.simulator.beeswarm.treat.persistent.TreatDocument;
@@ -52,12 +55,14 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(SpecificBeeEgg.class, SpecificBeeEgg.TYPE),
                             new NamedType(RandomBeeEgg.class, RandomBeeEgg.TYPE),
                             new NamedType(Treat.class, Treat.TYPE),
+                            new NamedType(RoyalJelly.class, RoyalJelly.TYPE),
 
                             new NamedType(ApparelDefinition.class, Apparel.TYPE),
                             new NamedType(ToolDefinition.class, Tool.TYPE),
                             new NamedType(SpecificBeeEggDefinition.class, SpecificBeeEgg.TYPE),
                             new NamedType(RandomBeeEggDefinition.class, RandomBeeEgg.TYPE),
                             new NamedType(TreatDefinition.class, Treat.TYPE),
+                            new NamedType(RoyalJellyDefinition.class, RoyalJelly.TYPE),
 
                             new NamedType(BeeDocument.class, Bee.TYPE),
                             new NamedType(ApparelDocument.class, Apparel.TYPE),
@@ -65,6 +70,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(SpecificBeeEggDocument.class, SpecificBeeEgg.TYPE),
                             new NamedType(RandomBeeEggDocument.class, RandomBeeEgg.TYPE),
                             new NamedType(TreatDocument.class, Treat.TYPE),
+                            new NamedType(RoyalJellyDocument.class, RoyalJelly.TYPE),
 
                             new NamedType(ViciousBeeProperties.class, ViciousBeeMetadata.TYPE),
                             new NamedType(ViciousBeePlayerMetadata.class, ViciousBeeMetadata.TYPE)
