@@ -17,6 +17,7 @@ public class Bee implements GameObject, HasRarity {
     private String displayName;
     private Rarity rarity;
     private BigNumber conversionAmount;
+    private BigNumber xp;
 
     @Override
     public String getName() {

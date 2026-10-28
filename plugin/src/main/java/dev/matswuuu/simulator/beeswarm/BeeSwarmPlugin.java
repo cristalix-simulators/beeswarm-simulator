@@ -23,6 +23,9 @@ import dev.matswuuu.simulator.beeswarm.equipment.tool.persistent.ToolDocument;
 import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeeMetadata;
 import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeePlayerMetadata;
 import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeeProperties;
+import dev.matswuuu.simulator.beeswarm.treat.Treat;
+import dev.matswuuu.simulator.beeswarm.treat.config.TreatDefinition;
+import dev.matswuuu.simulator.beeswarm.treat.persistent.TreatDocument;
 import dev.matswuuu.simulator.database.MongoModule;
 import dev.matswuuu.simulator.jackson.ObjectMapperModule;
 import dev.matswuuu.simulator.wada.WadaModule;
@@ -48,17 +51,20 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(Tool.class, Tool.TYPE),
                             new NamedType(SpecificBeeEgg.class, SpecificBeeEgg.TYPE),
                             new NamedType(RandomBeeEgg.class, RandomBeeEgg.TYPE),
+                            new NamedType(Treat.class, Treat.TYPE),
 
                             new NamedType(ApparelDefinition.class, Apparel.TYPE),
                             new NamedType(ToolDefinition.class, Tool.TYPE),
                             new NamedType(SpecificBeeEggDefinition.class, SpecificBeeEgg.TYPE),
                             new NamedType(RandomBeeEggDefinition.class, RandomBeeEgg.TYPE),
+                            new NamedType(TreatDefinition.class, Treat.TYPE),
 
                             new NamedType(BeeDocument.class, Bee.TYPE),
                             new NamedType(ApparelDocument.class, Apparel.TYPE),
                             new NamedType(ToolDocument.class, Tool.TYPE),
                             new NamedType(SpecificBeeEggDocument.class, SpecificBeeEgg.TYPE),
                             new NamedType(RandomBeeEggDocument.class, RandomBeeEgg.TYPE),
+                            new NamedType(TreatDocument.class, Treat.TYPE),
 
                             new NamedType(ViciousBeeProperties.class, ViciousBeeMetadata.TYPE),
                             new NamedType(ViciousBeePlayerMetadata.class, ViciousBeeMetadata.TYPE)

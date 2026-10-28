@@ -2,6 +2,7 @@ package dev.matswuuu.simulator.beeswarm.bee;
 
 import dev.matswuuu.simulator.beeswarm.bee.config.BeeDefinition;
 import dev.matswuuu.simulator.game.GameObjectFactory;
+import dev.matswuuu.simulator.number.BigNumber;
 
 public class BeeFactory implements GameObjectFactory<BeeDefinition, Bee> {
 
@@ -14,6 +15,7 @@ public class BeeFactory implements GameObjectFactory<BeeDefinition, Bee> {
     public Bee create(BeeDefinition definition) {
         Bee bee = new Bee();
         bee.setName(definition.getName());
+        bee.setXp(BigNumber.ZERO);
         normalize(definition, bee);
         return bee;
     }
