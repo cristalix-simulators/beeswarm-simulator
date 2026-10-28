@@ -1,14 +1,16 @@
 stages:
   - build
+  #  - generate
   - push
+  - sync
 
 variables:
   GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
   GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+  TARGET_REPO_GIT_URL: "https://github.com/username/target-repo.git"
+  TARGET_REPO_TOKEN: ""
+  CI_DEPLOY_KEY: ""
 
-# NOTE: the image ships only JDK 25, but commons/event-commons/mod/event-mod require a
-# Java 8 toolchain. The Foojay resolver applied in settings.gradle.kts auto-provisions it.
-# .gradle/jdks is cached below so that JDK 8 is downloaded once, not on every job.
 .gradle-cache:
   cache:
     key:
@@ -24,6 +26,18 @@ variables:
       - .gradle/jdks
       - .m2/
     policy: pull-push
+#
+#generate-schemas:
+#  stage: generate
+#  image: gradle:9-jdk25
+#  extends: .gradle-cache
+#  script:
+#    - chmod +x ./gradlew
+#    - ./gradlew :plugin:generateSchemas --no-daemon --parallel
+#  artifacts:
+#    paths:
+#      - plugin/alien-simulator.schema.json
+#    expire_in: 1 day
 
 build:
   stage: build
@@ -32,9 +46,6 @@ build:
   script:
     - chmod +x ./gradlew
     - ./gradlew :plugin:shadowJar :event-plugin:shadowJar :mod:bundle :event-mod:bundle --no-daemon --parallel
-  # The push jobs only assemble a runtime image, so the deployable jars travel as
-  # artifacts. The *-thin.jar is an intermediate consumed by event-plugin, and
-  # mod/event-mod also emit a *-raw-*.jar input for the bundler; none are deployable.
   artifacts:
     paths:
       - plugin/build/libs/plugin-*.jar
@@ -46,16 +57,82 @@ build:
       - event-plugin/build/libs/*-thin.jar
     expire_in: 1 day
 
+pull-dependencies:
+  stage: build
+  image: maven:3.9-eclipse-temurin-25-alpine
+  extends: .gradle-cache
+  script:
+    - |
+      set -eu
+
+      : "${C7X_USERNAME:?FATAL: C7X_USERNAME is missing}"
+      : "${C7X_PASSWORD:?FATAL: C7X_PASSWORD is missing}"
+
+      mkdir -p /root/.m2 "$CI_PROJECT_DIR/libs"
+
+      # Escape XML special characters in credentials.
+      xml_escape() {
+        printf '%s' "$1" |
+          sed \
+            -e 's/\&/\&amp;/g' \
+            -e 's/</\&lt;/g' \
+            -e 's/>/\&gt;/g' \
+            -e 's/"/\&quot;/g' \
+            -e "s/'/\&apos;/g"
+      }
+
+      username=$(xml_escape "$C7X_USERNAME")
+      password=$(xml_escape "$C7X_PASSWORD")
+
+      umask 077
+      cat > /root/.m2/settings.xml <<EOF
+      <settings>
+        <servers>
+          <server>
+            <id>c7x-repo</id>
+            <username>${username}</username>
+            <password>${password}</password>
+          </server>
+        </servers>
+      </settings>
+      EOF
+
+      for attempt in 1 2 3; do
+        echo "==> Resolving and copying Maven dependencies (attempt ${attempt}/3)"
+
+        if mvn \
+          -B \
+          -ntp \
+          -f docker/plugin/runtime-dependencies.pom \
+          dependency:resolve \
+          dependency:copy-dependencies \
+          -DoutputDirectory="$CI_PROJECT_DIR/libs" \
+          -DstripVersion=true; then
+          echo "==> Dependencies downloaded successfully"
+          exit 0
+        fi
+
+        if [ "$attempt" -lt 3 ]; then
+          echo "==> Attempt ${attempt} failed; retrying in 10 seconds"
+          sleep 10
+        fi
+      done
+
+      echo "FATAL: Maven dependency resolution failed after 3 attempts" >&2
+      exit 1
+
+  artifacts:
+    paths:
+      - libs/
+    expire_in: 1 day
+
 .docker-build: &docker-build
   stage: push
   image: docker:28
   services:
     - name: docker:28-dind
-      command: ["--tls=false"]
+      command: [ "--tls=false" ]
   variables:
-    # The docker:28 image bakes in DOCKER_TLS_CERTDIR=/certs, which would make the dind
-    # service listen on TLS 2376 while the client dials plaintext 2375. Pin plain TCP on
-    # both ends so the two always agree.
     DOCKER_HOST: tcp://docker:2375
     DOCKER_TLS_CERTDIR: ""
   before_script:
@@ -66,16 +143,17 @@ push-game-server:
   needs:
     - job: build
       artifacts: true
+    - job: pull-dependencies
+      artifacts: true
   script:
     - docker build
       -t $CI_REGISTRY_IMAGE/game-server:latest
+      -t $CI_REGISTRY_IMAGE/$CI_COMMIT_SHORT_SHA:latest
       -f docker/plugin/Dockerfile
       --build-arg MODULE=plugin
       --build-arg MOD=mod
-      --build-arg REPO_ID=c7x-repo
-      --secret id=repo_user,env=C7X_USERNAME
-      --secret id=repo_password,env=C7X_PASSWORD
       .
+    - docker push $CI_REGISTRY_IMAGE/$CI_COMMIT_SHORT_SHA:latest
     - docker push $CI_REGISTRY_IMAGE/game-server:latest
 
 push-event-server:
@@ -83,14 +161,33 @@ push-event-server:
   needs:
     - job: build
       artifacts: true
+    - job: pull-dependencies
+      artifacts: true
   script:
     - docker build
       -t $CI_REGISTRY_IMAGE/event-server:latest
+      -t $CI_REGISTRY_IMAGE/$CI_COMMIT_SHORT_SHA:latest
       -f docker/plugin/Dockerfile
       --build-arg MODULE=event-plugin
       --build-arg MOD=event-mod
-      --build-arg REPO_ID=c7x-repo
-      --secret id=repo_user,env=C7X_USERNAME
-      --secret id=repo_password,env=C7X_PASSWORD
       .
+    - docker push $CI_REGISTRY_IMAGE/$CI_COMMIT_SHORT_SHA:latest
     - docker push $CI_REGISTRY_IMAGE/event-server:latest
+
+sync:
+  stage: sync
+  image: alpine:latest
+  interruptible: false
+  variables:
+    GIT_STRATEGY: none
+  before_script:
+    - apk add --no-cache git
+  script:
+    - git clone --branch main --single-branch "$CI_REPOSITORY_URL" source
+    - cd source
+    - git remote add destination "https://oauth2:${SYNC_DESTINATION_TOKEN}@${SYNC_DESTINATION_URL#https://}"
+    - git fetch destination main/remotes/destination/main
+    - EXPECTED_COMMIT=$(git rev-parse refs/remotes/destination/main)
+    - git push --force-with-lease="refs/heads/main:${EXPECTED_COMMIT}" destination HEAD
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE != "merge_request_event"'
