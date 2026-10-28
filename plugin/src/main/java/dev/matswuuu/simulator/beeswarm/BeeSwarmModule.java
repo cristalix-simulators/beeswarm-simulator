@@ -15,8 +15,10 @@ import dev.matswuuu.simulator.beeswarm.equipment.tool.listener.ToolListener;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.persistent.ToolDocument;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
+import dev.matswuuu.simulator.beeswarm.hive.HivePollenConversionService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
+import dev.matswuuu.simulator.beeswarm.pollen.PollenConversionService;
 import dev.matswuuu.simulator.beeswarm.pollen.PollenService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInitializer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
@@ -25,6 +27,7 @@ import dev.matswuuu.simulator.game.persistent.GameObjectDocument;
 import dev.matswuuu.simulator.player.SimulatorPlayerFactory;
 import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
 import dev.matswuuu.simulator.player.SimulatorPlayerService;
+import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 import tools.jackson.databind.ObjectMapper;
 
@@ -97,9 +100,17 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         FlowerService flowerService = new FlowerService(configModule.getFlowerConfig());
         FieldService fieldService = new FieldService(worldService, flowerService, configModule.getFieldConfig());
 
-        new ToolListener(new ToolService(fieldService, new PollenService()));
+        PollenService pollenService = new PollenService();
+        ToolService toolService = new ToolService(fieldService, pollenService);
+
+        new ToolListener(toolService);
 
         this.hiveSlotService = new HiveSlotService(visualObjectService, worldService, gameObjectService, configModule.getHiveSlotConfig());
+        PollenConversionService pollenConversionService = new PollenConversionService();
+        HivePollenConversionService hivePollenConversionService = new HivePollenConversionService(
+                worldService, pollenConversionService, configModule.getHiveSlotConfig());
+        Bukkit.getScheduler().runTaskTimer(plugin, hivePollenConversionService::tick,
+                HivePollenConversionService.TICKS_INTERVAL, HivePollenConversionService.TICKS_INTERVAL);
     }
 
     @Override
