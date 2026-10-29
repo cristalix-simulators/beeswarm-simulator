@@ -21,7 +21,7 @@ public class HiveSlotManager implements VisualManager<HiveSlotData, HiveSlot> {
         MessageService.registerListener(
                 OpenHiveSlotMenuPayload.class, OpenHiveSlotMenuPayload.CHANNEL,
                 payload -> {
-                    menu.setSlot(payload.getSlotId(), payload.getOccupantBee());
+                    menu.setSlot(payload);
                     menu.open();
                 }
         );

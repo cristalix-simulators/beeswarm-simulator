@@ -2,6 +2,7 @@ package dev.matswuuu.simulator.beeswarm.player;
 
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.simulator.battlepass.BattlePassService;
+import dev.matswuuu.simulator.beeswarm.bee.BeeService;
 import dev.matswuuu.simulator.beeswarm.equipment.Equipment;
 import dev.matswuuu.simulator.beeswarm.equipment.EquipmentType;
 import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentDefinition;
@@ -38,6 +39,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
     public static final String BIND_CATEGORY = "BeeSwarm";
 
     private final HiveSlotService hiveSlotService;
+    private final BeeService beeService;
 
     public BeeSwarmPlayerInitializer(SimulatorWorldService worldService,
                                      SimulatorPlayerService<?> playerService,
@@ -61,7 +63,8 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
                                      VipService vipService,
                                      ChatService chatService,
                                      LeaderboardService leaderboardService,
-                                     HiveSlotService hiveSlotService) {
+                                     HiveSlotService hiveSlotService,
+                                     BeeService beeService) {
         super(
                 BIND_CATEGORY,
                 worldService,
@@ -88,6 +91,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
                 leaderboardService
         );
         this.hiveSlotService = hiveSlotService;
+        this.beeService = beeService;
     }
 
     @Override
@@ -95,6 +99,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
         super.initializeData(simulatorPlayer);
         restoreEquipment(simulatorPlayer);
         hiveSlotService.initializeSlots(simulatorPlayer);
+        beeService.initializeBees(simulatorPlayer);
     }
 
     private void restoreEquipment(BeeSwarmPlayer simulatorPlayer) {

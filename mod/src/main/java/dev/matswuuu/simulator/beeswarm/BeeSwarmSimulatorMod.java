@@ -1,6 +1,7 @@
 package dev.matswuuu.simulator.beeswarm;
 
 import dev.matswuuu.simulator.SimulatorMod;
+import dev.matswuuu.simulator.SimulatorTexture;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEgg;
 import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEgg;
@@ -8,8 +9,17 @@ import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotData;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotManager;
+import dev.matswuuu.simulator.element.HudService;
 import dev.matswuuu.simulator.game.GameObject;
+import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.player.hud.*;
+import dev.matswuuu.simulator.tutorial.TutorialSequence;
+import dev.matswuuu.simulator.tutorial.TutorialService;
+import dev.matswuuu.simulator.tutorial.handler.UITutorialHintHandler;
+import dev.matswuuu.simulator.tutorial.hint.UIHintElement;
 import dev.matswuuu.simulator.visual.VisualObjectService;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.render.context.type.Overlay;
 
 public class BeeSwarmSimulatorMod extends SimulatorMod {
 
@@ -32,6 +42,70 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         VisualObjectService visualObjectService = getBean(VisualObjectService.class);
         visualObjectService.registerVisualType(HiveSlotData.TYPE, HiveSlotData.class);
         visualObjectService.registerManager(hiveSlotManager);
+    }
+
+    @Override
+    public void init() {
+        super.init();
+        HudService hudService = getBean(HudService.class);
+        TutorialService tutorialService = getBean(TutorialService.class);
+        initMainHud(hudService, tutorialService);
+        initTopHud(hudService);
+    }
+
+    private void initMainHud(HudService hudService, TutorialService tutorialService) {
+        ValueElement<Object> pollenElement = new ProgressValueElement<>("pollen", "\uE3C7", "Пыльца");
+        ValueElement<Object> honeyElement = new StaticValueElement<>("honey", "\uE32B", "Мед");
+
+        MainHud mainHud = hudService.getMainHud()
+                .addBindElement(OPEN_WORLD_TELEPORT, SimulatorTexture.WORLD_BIND)
+                .addBindElement(OPEN_INVENTORY, SimulatorTexture.INVENTORY_BIND)
+                .addValueElement(0, pollenElement)
+                .addValueElement(1, honeyElement);
+
+        UIHintElement pollenHint = new UIHintElement("ethereum")
+                .setText("todo: setText")
+                .setTextOriginAndAlign(Relative.BOTTOM, Relative.TOP)
+                .follow(pollenElement.asElement());
+        UIHintElement honeyHint = new UIHintElement("money")
+                .setText("todo: setText")
+                .setTextOriginAndAlign(Relative.BOTTOM, Relative.TOP)
+                .follow(honeyElement.asElement());
+        UIHintElement inventoryBindHint = new UIHintElement("inventory-bind")
+                .setText("todo: setText")
+                .setTextOriginAndAlign(Relative.LEFT, Relative.RIGHT)
+                .follow(mainHud.getBind2());
+        UIHintElement worldBindHint = new UIHintElement("world-bind")
+                .setText("todo: setText")
+                .setTextOriginAndAlign(Relative.RIGHT, Relative.LEFT)
+                .follow(mainHud.getBind1());
+        Overlay.add(pollenHint, honeyHint, inventoryBindHint, worldBindHint);
+
+        TutorialSequence sequence = new TutorialSequence("bee-swarm.main-hud");
+        sequence.addHint(pollenHint, honeyHint, inventoryBindHint, worldBindHint);
+        mainHud.addTutorialSequence(sequence);
+
+        tutorialService.registerHintHandler("main-hud", new UITutorialHintHandler(hudService::getMainHud));
+
+        hudService.registerHudUpdater("pollen", BigNumber.class,
+                data -> mainHud.updateText("pollen", ValueElement.NUMBER.apply(data)));
+        hudService.registerHudUpdater("honey", BigNumber.class,
+                data -> mainHud.updateText("honey", data, ValueElement.NUMBER, ValueElement.NUMBER_DIFF));
+    }
+
+    private void initTopHud(HudService hudService) {
+        TopHud topHud = hudService.getTopHud()
+                .addValueElements(
+                        new StaticValueElement<>("playtime", "\uE0C3", "AlienI18n.HUD_PLAYTIME", true),
+                        new StaticValueElement<>("top", "\uE120", "todo: setText", true)
+                )
+                .addValueElements(
+                        new StaticValueElement<>("location", "\uE1F0", "todo: setText", true)
+                );
+
+        hudService.registerHudUpdater("playtime", String.class, data -> topHud.updateText("playtime", data));
+        hudService.registerHudUpdater("top", String.class, data -> topHud.updateText("top", data));
+        hudService.registerHudUpdater("location", String.class, data -> topHud.updateText("location", data));
     }
 
 }

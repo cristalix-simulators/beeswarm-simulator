@@ -4,12 +4,17 @@ import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.rare.HasRarity;
 import dev.matswuuu.simulator.rare.Rarity;
+import dev.matswuuu.simulator.stat.HasStats;
+import dev.matswuuu.simulator.stat.Stat;
 import lombok.Data;
 
+import java.util.Collection;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 @Data
-public class Bee implements GameObject, HasRarity {
+public class Bee implements GameObject, HasRarity, HasStats {
 
     public static final String TYPE = "bee";
 
@@ -18,6 +23,8 @@ public class Bee implements GameObject, HasRarity {
     private Rarity rarity;
     private BigNumber conversionAmount;
     private BigNumber xp;
+    private int level;
+    private Set<Stat> rawStats = new LinkedHashSet<>();
 
     @Override
     public String getName() {
@@ -47,6 +54,16 @@ public class Bee implements GameObject, HasRarity {
     @Override
     public Rarity getRarity() {
         return rarity;
+    }
+
+    @Override
+    public Collection<Stat> getStats() {
+        return rawStats;
+    }
+
+    @Override
+    public Collection<Stat> getRawStats() {
+        return rawStats;
     }
 
 }

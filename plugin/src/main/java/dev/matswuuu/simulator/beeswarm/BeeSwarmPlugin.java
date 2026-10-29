@@ -23,6 +23,7 @@ import dev.matswuuu.simulator.beeswarm.equipment.tool.persistent.ToolDocument;
 import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeeMetadata;
 import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeePlayerMetadata;
 import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeeProperties;
+import dev.matswuuu.simulator.beeswarm.player.persistent.BeeSwarmPlayerSettingsDocument;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
 import dev.matswuuu.simulator.beeswarm.royaljelly.config.RoyalJellyDefinition;
 import dev.matswuuu.simulator.beeswarm.royaljelly.persistent.RoyalJellyDocument;
@@ -49,6 +50,8 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                     builder.addMixIn(ToolDigPattern.class, ToolDigPatternMixin.class);
 
                     builder.registerSubtypes(
+                            new NamedType(BeeSwarmPlayerSettingsDocument.class, "beeswarm"),
+
                             new NamedType(Bee.class, Bee.TYPE),
                             new NamedType(Apparel.class, Apparel.TYPE),
                             new NamedType(Tool.class, Tool.TYPE),

@@ -12,13 +12,17 @@ import dev.matswuuu.simulator.game.GameObjectConfig;
 import dev.matswuuu.simulator.game.GameObjectService;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.player.SimulatorPlayerInventory;
+import dev.matswuuu.simulator.random.IntRange;
 import dev.matswuuu.simulator.rare.Rarity;
+import dev.matswuuu.simulator.stat.StatService;
+import dev.matswuuu.simulator.stat.range.StatRangeSet;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -49,7 +53,7 @@ class RoyalJellyServiceTest {
         when(supplier.get()).thenReturn(config);
 
         GameObjectService gameObjectService = new GameObjectService();
-        gameObjectService.registerFactory(new BeeFactory());
+        gameObjectService.registerFactory(new BeeFactory(mock(StatService.class)));
         gameObjectService.registerConfig(supplier);
         royalJellyService = new RoyalJellyService(new BeeSwarmPlayerService(null, null), gameObjectService);
 
@@ -228,7 +232,15 @@ class RoyalJellyServiceTest {
         definition.setName(name);
         definition.setDisplayName(name);
         definition.setRarity(rarity);
+        definition.setStats(noStats());
         return definition;
+    }
+
+    private static StatRangeSet noStats() {
+        StatRangeSet stats = new StatRangeSet();
+        stats.setCount(new IntRange());
+        stats.setStats(Set.of());
+        return stats;
     }
 
 }

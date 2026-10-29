@@ -1,6 +1,7 @@
 package dev.matswuuu.simulator.beeswarm.hive;
 
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
+import dev.matswuuu.simulator.number.BigNumber;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -14,5 +15,6 @@ public class OpenHiveSlotMenuPayload {
 
     private int slotId;
     private Bee occupantBee;
+    private BigNumber nextLevelXp;
 
 }

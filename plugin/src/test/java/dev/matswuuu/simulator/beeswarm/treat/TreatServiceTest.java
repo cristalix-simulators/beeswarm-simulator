@@ -1,6 +1,7 @@
 package dev.matswuuu.simulator.beeswarm.treat;
 
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
+import dev.matswuuu.simulator.beeswarm.bee.BeeService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlot;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
@@ -26,7 +27,7 @@ class TreatServiceTest {
     @BeforeEach
     void setUp() {
         GameObject.REGISTRY.registerSubtype(Treat.TYPE, Treat.class);
-        treatService = new TreatService(new BeeSwarmPlayerService(null, null));
+        treatService = new TreatService(new BeeSwarmPlayerService(null, null), new BeeService());
         player = new BeeSwarmPlayer(UUID.randomUUID());
 
         bee = bee();

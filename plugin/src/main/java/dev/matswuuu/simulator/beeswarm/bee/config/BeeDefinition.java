@@ -5,6 +5,9 @@ import dev.matswuuu.simulator.game.GameObjectDefinition;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.rare.HasRarityDefinition;
 import dev.matswuuu.simulator.rare.Rarity;
+import dev.matswuuu.simulator.stat.HasStatsDefinition;
+import dev.matswuuu.simulator.stat.range.StatRangeSet;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
@@ -12,7 +15,7 @@ import lombok.Data;
 import java.util.List;
 
 @Data
-public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefinition {
+public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefinition, HasStatsDefinition {
 
     @NotBlank
     private String name;
@@ -22,6 +25,9 @@ public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefini
     private Rarity rarity;
     @NotNull
     private BigNumber conversionAmount;
+    @Valid
+    @NotNull
+    private StatRangeSet stats;
 
     @Override
     public String getName() {
@@ -46,6 +52,11 @@ public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefini
     @Override
     public Rarity getRarity() {
         return rarity;
+    }
+
+    @Override
+    public StatRangeSet getStats() {
+        return stats;
     }
 
 }

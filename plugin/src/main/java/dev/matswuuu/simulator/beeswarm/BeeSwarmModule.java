@@ -3,6 +3,7 @@ package dev.matswuuu.simulator.beeswarm;
 import dev.matswuuu.simulator.SimulatorModule;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.bee.BeeFactory;
+import dev.matswuuu.simulator.beeswarm.bee.BeeService;
 import dev.matswuuu.simulator.beeswarm.bee.persistent.BeeDocument;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
 import dev.matswuuu.simulator.beeswarm.egg.EggService;
@@ -50,6 +51,7 @@ import tools.jackson.databind.ObjectMapper;
 public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
 
     private HiveSlotService hiveSlotService;
+    private BeeService beeService;
 
     public BeeSwarmModule(Plugin plugin,
                           ObjectMapper objectMapper,
@@ -87,7 +89,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 vipService,
                 chatService,
                 leaderboardService,
-                hiveSlotService
+                hiveSlotService,
+                beeService
         );
     }
 
@@ -120,7 +123,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         gameObjectService.registerConfig(configModule.getBeeEggConfig());
         gameObjectService.registerConfig(configModule.getTreatConfig());
         gameObjectService.registerConfig(configModule.getRoyalJellyConfig());
-        gameObjectService.registerFactory(new BeeFactory());
+        gameObjectService.registerFactory(new BeeFactory(statService));
         gameObjectService.registerFactory(new ApparelFactory(statService));
         gameObjectService.registerFactory(new ToolFactory(statService));
         gameObjectService.registerFactory(new SpecificBeeEggFactory());
@@ -137,11 +140,12 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         new ToolListener(toolService);
 
         EggService eggService = new EggService(gameObjectService);
-        TreatService treatService = new TreatService((BeeSwarmPlayerService) playerService);
+        this.beeService = new BeeService();
+        TreatService treatService = new TreatService((BeeSwarmPlayerService) playerService, beeService);
         RoyalJellyService royalJellyService = new RoyalJellyService((BeeSwarmPlayerService) playerService, gameObjectService);
 
         this.hiveSlotService = new HiveSlotService(visualObjectService, worldService, gameObjectService, configModule.getHiveSlotConfig());
-        HiveSlotMenu hiveSlotMenu = new HiveSlotMenu(messageService);
+        HiveSlotMenu hiveSlotMenu = new HiveSlotMenu(messageService, beeService);
         PollenConversionService pollenConversionService = new PollenConversionService();
         HivePollenConversionService hivePollenConversionService = new HivePollenConversionService(
                 worldService, pollenConversionService, configModule.getHiveSlotConfig());

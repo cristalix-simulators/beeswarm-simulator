@@ -1,6 +1,7 @@
 package dev.matswuuu.simulator.beeswarm.treat;
 
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
+import dev.matswuuu.simulator.beeswarm.bee.BeeService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
 import dev.matswuuu.simulator.number.BigNumber;
@@ -8,9 +9,11 @@ import dev.matswuuu.simulator.number.BigNumber;
 public class TreatService {
 
     private final BeeSwarmPlayerService playerService;
+    private final BeeService beeService;
 
-    public TreatService(BeeSwarmPlayerService playerService) {
+    public TreatService(BeeSwarmPlayerService playerService, BeeService beeService) {
         this.playerService = playerService;
+        this.beeService = beeService;
     }
 
     /**
@@ -31,7 +34,10 @@ public class TreatService {
      * @param treatQuantity   how many treats to feed
      * @return whether the bee was fed
      */
-    public boolean feedBee(BeeSwarmPlayer simulatorPlayer, Bee bee, Treat treat, BigNumber treatQuantity) {
+    public boolean feedBee(BeeSwarmPlayer simulatorPlayer,
+                           Bee bee,
+                           Treat treat,
+                           BigNumber treatQuantity) {
         BigNumber fed = treatQuantity.floor();
         if (fed.lessThanOrEqual(BigNumber.ZERO)) {
             return false;
@@ -41,7 +47,7 @@ public class TreatService {
         }
 
         playerService.takeItem(simulatorPlayer, treat, fed);
-        bee.setXp(bee.getXp().add(treat.getXp().multiply(fed)));
+        beeService.addBeeXp(simulatorPlayer, bee, treat.getXp().multiply(fed));
         return true;
     }
 
