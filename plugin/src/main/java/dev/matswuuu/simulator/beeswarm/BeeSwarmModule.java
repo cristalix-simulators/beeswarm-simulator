@@ -90,7 +90,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 chatService,
                 leaderboardService,
                 hiveSlotService,
-                beeService
+                beeService,
+                configModule.getEquipmentConfig()
         );
     }
 

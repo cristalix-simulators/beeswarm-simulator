@@ -55,7 +55,8 @@ public class HiveSlotService {
         for (SimulatorWorld simulatorWorld : worldService.getWorlds()) {
             simulatorWorld.getMap().getPoints(HiveSlotDefinition.SPAWN_POINT).stream()
                     .sorted(
-                            Comparator.<WorldPoint>comparingDouble(point -> point.getLocation().getX())
+                            Comparator.<WorldPoint>comparingDouble(point -> point.getLocation().getY())
+                                    .thenComparingDouble(point -> point.getLocation().getX())
                                     .thenComparingDouble(point -> point.getLocation().getZ())
                     )
                     .forEach(this::addSlot);
@@ -114,7 +115,8 @@ public class HiveSlotService {
             String worldId = cell.getRowKey();
             String id = cell.getColumnKey();
             for (int index = 0; index < count; index++) {
-                simulatorPlayer.getHiveSlots().putIfAbsent(getSlotId(worldId, id, index), new HiveSlot());
+                int slotId = getSlotId(worldId, id, index);
+                simulatorPlayer.getHiveSlots().putIfAbsent(slotId, new HiveSlot());
             }
         });
 

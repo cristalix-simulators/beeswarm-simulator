@@ -22,11 +22,6 @@ import java.util.UUID;
 public class BeeSwarmPlayer extends SimulatorPlayer {
 
     private final Map<EquipmentType, Equipment> equipment = new EnumMap<>(EquipmentType.class);
-    /**
-     * Equipment names loaded from the document and not yet resolved into {@link Equipment}
-     * by {@code BeeSwarmPlayerInitializer.initializeData}.
-     */
-    private final Map<EquipmentType, String> pendingEquipmentNames = new EnumMap<>(EquipmentType.class);
     private final Map<Integer, HiveSlot> hiveSlots = new HashMap<>();
 
     public BeeSwarmPlayer(UUID id) {
@@ -46,14 +41,7 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
 
     public void setEquipment(Equipment equipment) {
         this.equipment.put(equipment.getEquipmentType(), equipment);
-        pendingEquipmentNames.remove(equipment.getEquipmentType());
         invalidateStatCache();
-    }
-
-    public Map<EquipmentType, String> getEquipmentNames() {
-        Map<EquipmentType, String> names = new EnumMap<>(pendingEquipmentNames);
-        equipment.forEach((type, item) -> names.put(type, item.getName()));
-        return names;
     }
 
     public Optional<HiveSlot> getHiveSlot(int slotId) {

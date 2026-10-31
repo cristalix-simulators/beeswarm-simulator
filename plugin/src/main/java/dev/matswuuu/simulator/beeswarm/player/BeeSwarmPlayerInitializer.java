@@ -4,8 +4,7 @@ import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.simulator.battlepass.BattlePassService;
 import dev.matswuuu.simulator.beeswarm.bee.BeeService;
 import dev.matswuuu.simulator.beeswarm.equipment.Equipment;
-import dev.matswuuu.simulator.beeswarm.equipment.EquipmentType;
-import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentDefinition;
+import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentConfig;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotService;
 import dev.matswuuu.simulator.booster.BoosterService;
 import dev.matswuuu.simulator.chat.ChatService;
@@ -31,15 +30,13 @@ import dev.matswuuu.simulator.vip.VipService;
 import dev.matswuuu.simulator.visual.VisualObjectService;
 import dev.matswuuu.simulator.world.SimulatorWorldService;
 
-import java.util.List;
-import java.util.Map;
-
 public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwarmPlayer> {
 
     public static final String BIND_CATEGORY = "BeeSwarm";
 
     private final HiveSlotService hiveSlotService;
     private final BeeService beeService;
+    private final ConfigSupplier<EquipmentConfig> equipmentConfig;
 
     public BeeSwarmPlayerInitializer(SimulatorWorldService worldService,
                                      SimulatorPlayerService<?> playerService,
@@ -64,7 +61,8 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
                                      ChatService chatService,
                                      LeaderboardService leaderboardService,
                                      HiveSlotService hiveSlotService,
-                                     BeeService beeService) {
+                                     BeeService beeService,
+                                     ConfigSupplier<EquipmentConfig> equipmentConfig) {
         super(
                 BIND_CATEGORY,
                 worldService,
@@ -92,26 +90,29 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
         );
         this.hiveSlotService = hiveSlotService;
         this.beeService = beeService;
+        this.equipmentConfig = equipmentConfig;
     }
 
     @Override
     public void initializeData(BeeSwarmPlayer simulatorPlayer) {
         super.initializeData(simulatorPlayer);
-        restoreEquipment(simulatorPlayer);
+        gameObjectService.normalize(simulatorPlayer.getEquipment().values());
+        initializeEquipment(simulatorPlayer);
         hiveSlotService.initializeSlots(simulatorPlayer);
         beeService.initializeBees(simulatorPlayer);
+        simulatorPlayer.invalidateStatCache();
     }
 
-    private void restoreEquipment(BeeSwarmPlayer simulatorPlayer) {
-        Map<EquipmentType, String> pending = simulatorPlayer.getPendingEquipmentNames();
-        for (String name : List.copyOf(pending.values())) {
-            gameObjectService.<Equipment, EquipmentDefinition>getDefinition(name)
+    private void initializeEquipment(BeeSwarmPlayer simulatorPlayer) {
+        EquipmentConfig config = equipmentConfig.get();
+        for (String name : config.getInitialEquipment()) {
+            config.getDefinition(name)
+                    .filter(definition -> simulatorPlayer.getEquipment(definition.getEquipmentType()) == null)
                     .ifPresent(definition -> {
                         Equipment equipment = gameObjectService.create(definition, simulatorPlayer);
                         simulatorPlayer.setEquipment(equipment);
                     });
         }
-        pending.clear();
     }
 
     @Override

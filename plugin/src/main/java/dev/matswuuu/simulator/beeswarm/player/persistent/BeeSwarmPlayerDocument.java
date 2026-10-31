@@ -1,8 +1,11 @@
 package dev.matswuuu.simulator.beeswarm.player.persistent;
 
+import dev.matswuuu.simulator.beeswarm.equipment.Equipment;
 import dev.matswuuu.simulator.beeswarm.equipment.EquipmentType;
+import dev.matswuuu.simulator.beeswarm.equipment.persistent.EquipmentDocument;
 import dev.matswuuu.simulator.beeswarm.hive.persistent.HiveSlotDocument;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.game.persistent.GameObjectDocument;
 import dev.matswuuu.simulator.player.persistence.SimulatorPlayerDocument;
 import dev.matswuuu.simulator.settings.persistence.PlayerSettingsDocument;
 import lombok.Data;
@@ -20,7 +23,7 @@ import java.util.UUID;
 @Data
 public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlayer> {
 
-    private Map<EquipmentType, String> equipment = new EnumMap<>(EquipmentType.class);
+    private Map<EquipmentType, EquipmentDocument<?>> equipment = new EnumMap<>(EquipmentType.class);
     private List<HiveSlotDocument> hiveSlots = new ArrayList<>();
 
     @Override
@@ -36,7 +39,10 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
     @Override
     public void write(BeeSwarmPlayer player) {
         super.write(player);
-        setEquipment(player.getEquipmentNames());
+        Map<EquipmentType, EquipmentDocument<?>> equipmentDocuments = new EnumMap<>(EquipmentType.class);
+        player.getEquipment().forEach((type, item) ->
+                equipmentDocuments.put(type, GameObjectDocument.<Equipment, EquipmentDocument<Equipment>>from(item)));
+        setEquipment(equipmentDocuments);
         setHiveSlots(player.getHiveSlots().entrySet().stream()
                 .map(entry -> HiveSlotDocument.from(entry.getKey(), entry.getValue()))
                 .toList());
@@ -46,7 +52,8 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
     public BeeSwarmPlayer read() {
         BeeSwarmPlayer player = super.read();
         if (equipment != null) {
-            player.getPendingEquipmentNames().putAll(equipment);
+            equipment.values().forEach(document ->
+                    player.setEquipment(GameObjectDocument.to(document)));
         }
         if (hiveSlots != null) {
             hiveSlots.forEach(document ->
