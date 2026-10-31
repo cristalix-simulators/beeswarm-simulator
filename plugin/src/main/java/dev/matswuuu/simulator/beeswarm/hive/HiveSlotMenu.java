@@ -30,14 +30,12 @@ public class HiveSlotMenu {
 
         HiveSlot hiveSlot = ownedSlot.get();
         Bee occupantBee = hiveSlot.getBee();
+        BigNumber nextLevelXp = beeService.getLevelXp(occupantBee.getLevel() + 1);
 
         var payload = new OpenHiveSlotMenuPayload();
         payload.setSlotId(slotId);
-        if (occupantBee != null) {
-            payload.setOccupantBee(occupantBee);
-            BigNumber nextLevelXp = beeService.getLevelXp(occupantBee.getLevel() + 1);
-            payload.setNextLevelXp(nextLevelXp);
-        }
+        payload.setOccupantBee(occupantBee);
+        payload.setNextLevelXp(nextLevelXp);
 
         messageService.send(simulatorPlayer.getPlayer(), OpenHiveSlotMenuPayload.CHANNEL, payload);
     }

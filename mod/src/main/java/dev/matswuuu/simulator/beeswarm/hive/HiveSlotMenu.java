@@ -92,26 +92,22 @@ public class HiveSlotMenu extends AbstractMenu {
         this.slotId = payload.getSlotId();
         this.occupantBee = payload.getOccupantBee();
 
-        if (occupantBee != null) {
-            display.apply(occupantBee);
-            nameText.setValue(occupantBee.getDisplayName());
-            levelText.setValue(String.format("Уровень %s", occupantBee.getLevel()));
+        display.apply(occupantBee);
+        nameText.setValue(occupantBee.getDisplayName());
+        levelText.setValue(String.format("Уровень %s", occupantBee.getLevel()));
 
-            BigNumber xp = occupantBee.getXp();
-            BigNumber nextLevelXp = payload.getNextLevelXp();
-            xpText.setValue(String.format("%s/%s",
-                    xp.getFormatted(),
-                    nextLevelXp.getFormatted())
-            );
-            xpText.setTooltip(String.format("%s/%s",
-                    xp.getFormattedWithDots(),
-                    nextLevelXp.getFormattedWithDots())
-            );
-            xpProgressBar.setProgressInstant(xp.divide(nextLevelXp).toDouble());
-            statsLayout.setStats(occupantBee.getStats());
-        } else {
-
-        }
+        BigNumber xp = occupantBee.getXp();
+        BigNumber nextLevelXp = payload.getNextLevelXp();
+        xpText.setValue(String.format("%s/%s",
+                xp.getFormatted(),
+                nextLevelXp.getFormatted())
+        );
+        xpText.setTooltip(String.format("%s/%s",
+                xp.getFormattedWithDots(),
+                nextLevelXp.getFormattedWithDots())
+        );
+        xpProgressBar.setProgressInstant(xp.divide(nextLevelXp).toDouble());
+        statsLayout.setStats(occupantBee.getStats());
     }
 
 }
