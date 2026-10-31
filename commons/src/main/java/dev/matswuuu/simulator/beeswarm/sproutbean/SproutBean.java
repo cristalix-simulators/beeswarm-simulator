@@ -7,9 +7,6 @@ import dev.matswuuu.simulator.visual.display.Display;
 import dev.matswuuu.simulator.visual.display.texture.TextureDisplay;
 import lombok.Data;
 
-import java.util.HashSet;
-import java.util.Set;
-
 @Data
 public class SproutBean implements GameObject, CountableItem {
 
@@ -19,8 +16,6 @@ public class SproutBean implements GameObject, CountableItem {
     private String displayName;
     private String description;
     private TextureDisplay textureDisplay;
-    /** Rewards rolled when the sprout bean is harvested. */
-    private Set<SproutReward> rewards = new HashSet<>();
     private BigNumber quantity;
 
     @Override

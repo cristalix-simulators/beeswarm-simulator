@@ -1,0 +1,37 @@
+package dev.matswuuu.simulator.beeswarm.sprout.config;
+
+import dev.matswuuu.simulator.beeswarm.sproutbean.SproutReward;
+import dev.matswuuu.simulator.random.BigNumberRange;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+import lombok.NonNull;
+
+import java.util.Map;
+import java.util.Set;
+
+@Data
+public class SproutDefinition {
+
+    @NotBlank
+    private String name;
+    @Min(0)
+    @Max(1)
+    private double spawnProbability;
+    @Valid
+    @NotEmpty
+    private Set<@NotNull SproutReward> rewards;
+    /**
+     * Additional rewards rolled on top of {@link #rewards}, keyed by field name.
+     */
+    @Valid
+    @NotNull
+    private Map<@NotBlank String, Set<@NotNull SproutReward>> fieldRewards;
+    @NotNull
+    private BigNumberRange health;
+
+}

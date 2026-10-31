@@ -38,6 +38,7 @@ import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJellyFactory;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJellyService;
 import dev.matswuuu.simulator.beeswarm.royaljelly.persistent.RoyalJellyDocument;
+import dev.matswuuu.simulator.beeswarm.sprout.SproutService;
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBean;
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBeanFactory;
 import dev.matswuuu.simulator.beeswarm.sproutbean.persistent.SproutBeanDocument;
@@ -166,6 +167,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         ToolService toolService = new ToolService(fieldService, flowerService);
 
         EggService eggService = new EggService(gameObjectService);
+        SproutService sproutService = new SproutService(configModule.getSproutConfig());
         this.beeService = new BeeService();
         TreatService treatService = new TreatService((BeeSwarmPlayerService) playerService, beeService);
         RoyalJellyService royalJellyService = new RoyalJellyService((BeeSwarmPlayerService) playerService, gameObjectService);

@@ -26,7 +26,6 @@ public class SproutBeanFactory implements GameObjectFactory<SproutBeanDefinition
             sproutBean.setDisplayName(definition.getDisplayName());
             sproutBean.setDescription(definition.getDescription());
             sproutBean.setTextureDisplay(definition.getTextureDisplay());
-            sproutBean.setRewards(definition.getRewards());
         }
     }
 
