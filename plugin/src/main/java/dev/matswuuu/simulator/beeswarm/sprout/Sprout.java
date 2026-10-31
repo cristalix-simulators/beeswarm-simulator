@@ -14,5 +14,7 @@ public class Sprout {
     private Set<SproutReward> rewards = new HashSet<>();
     /** Remaining health of the sprout. */
     private BigNumber health;
+    /** Epoch millis at which the sprout is removed. */
+    private long removeTimeMillis;
 
 }

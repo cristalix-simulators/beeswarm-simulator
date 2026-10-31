@@ -11,9 +11,15 @@ import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotData;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotManager;
+import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
 import dev.matswuuu.simulator.beeswarm.settings.BeeSwarmSettingsPage;
+import dev.matswuuu.simulator.beeswarm.sprout.glossary.SproutGlossaryPage;
+import dev.matswuuu.simulator.beeswarm.sprout.glossary.SproutGlossaryMenuPayload;
+import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBean;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmService;
+import dev.matswuuu.simulator.beeswarm.treat.Treat;
 import dev.matswuuu.simulator.element.HudService;
+import dev.matswuuu.simulator.glossary.GlossaryMenuManager;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.player.InventoryMenu;
@@ -42,9 +48,15 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         GameObject.REGISTRY.registerSubtype(Tool.TYPE, Tool.class);
         GameObject.REGISTRY.registerSubtype(SpecificBeeEgg.TYPE, SpecificBeeEgg.class);
         GameObject.REGISTRY.registerSubtype(RandomBeeEgg.TYPE, RandomBeeEgg.class);
+        GameObject.REGISTRY.registerSubtype(Treat.TYPE, Treat.class);
+        GameObject.REGISTRY.registerSubtype(RoyalJelly.TYPE, RoyalJelly.class);
+        GameObject.REGISTRY.registerSubtype(SproutBean.TYPE, SproutBean.class);
 
         HiveSlotManager hiveSlotManager = registerBean(new HiveSlotManager());
         registerBean(new BeeSwarmService());
+
+        getBean(GlossaryMenuManager.class).getMenu().registerPage(
+                SproutGlossaryMenuPayload.CATEGORY, SproutGlossaryPage::new);
 
         VisualObjectService visualObjectService = getBean(VisualObjectService.class);
         visualObjectService.registerVisualType(HiveSlotData.TYPE, HiveSlotData.class);
@@ -103,7 +115,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         hudService.registerHudUpdater("pollen", JsonObject.class, data -> {
             BigNumber value = JsonUtils.GSON.fromJson(data.get("value"), BigNumber.class);
             BigNumber capacity = JsonUtils.GSON.fromJson(data.get("capacity"), BigNumber.class);
-            mainHud.updateText("pollen", ValueElement.NUMBER.apply(value) + " / " + ValueElement.NUMBER.apply(capacity));
+            mainHud.updateText("pollen", ValueElement.NUMBER.apply(value) + " из " + ValueElement.NUMBER.apply(capacity));
         });
         hudService.registerHudUpdater("honey", BigNumber.class,
                 data -> mainHud.updateText("honey", data, ValueElement.NUMBER, ValueElement.NUMBER_DIFF));

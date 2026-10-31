@@ -39,6 +39,8 @@ import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJellyFactory;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJellyService;
 import dev.matswuuu.simulator.beeswarm.royaljelly.persistent.RoyalJellyDocument;
 import dev.matswuuu.simulator.beeswarm.sprout.SproutService;
+import dev.matswuuu.simulator.beeswarm.sprout.glossary.SproutGlossaryItemsPayloadListener;
+import dev.matswuuu.simulator.beeswarm.sprout.glossary.SproutGlossaryMenuPayload;
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBean;
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBeanFactory;
 import dev.matswuuu.simulator.beeswarm.sproutbean.persistent.SproutBeanDocument;
@@ -53,6 +55,7 @@ import dev.matswuuu.simulator.beeswarm.treat.persistent.TreatDocument;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.game.persistent.GameObjectDocument;
 import dev.matswuuu.simulator.game.resource.GameResource;
+import dev.matswuuu.simulator.glossary.GlossaryCategory;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.player.SimulatorPlayerFactory;
 import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
@@ -168,6 +171,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
 
         EggService eggService = new EggService(gameObjectService);
         SproutService sproutService = new SproutService(configModule.getSproutConfig());
+        glossaryService.addCategory(new GlossaryCategory(
+                SproutGlossaryMenuPayload.CATEGORY, "Проростки", null));
         this.beeService = new BeeService();
         TreatService treatService = new TreatService((BeeSwarmPlayerService) playerService, beeService);
         RoyalJellyService royalJellyService = new RoyalJellyService((BeeSwarmPlayerService) playerService, gameObjectService);
@@ -202,6 +207,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     protected void registerMessageListeners() {
         super.registerMessageListeners();
         messageService.registerListener(new ClickHiveSlotPayloadListener(hiveSlotMenu));
+        messageService.registerListener(new SproutGlossaryItemsPayloadListener(messageService, configModule.getSproutConfig(), gameObjectService));
         messageService.registerListener(new PlayerSettingsUpdatePayloadListener<>(settingsService, BeeSwarmPlayerSettings.class));
     }
 

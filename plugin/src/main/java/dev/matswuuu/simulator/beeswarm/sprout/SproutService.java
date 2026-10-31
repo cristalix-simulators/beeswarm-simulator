@@ -53,6 +53,7 @@ public class SproutService {
     public Sprout generate(SproutDefinition definition, Field field) {
         Sprout sprout = new Sprout();
         sprout.setHealth(definition.getHealth().random());
+        sprout.setRemoveTimeMillis(System.currentTimeMillis() + definition.getLifetime().toMillis());
 
         Set<SproutReward> rewards = new HashSet<>(definition.getRewards());
         Set<SproutReward> fieldRewards = definition.getFieldRewards().get(field.getName());

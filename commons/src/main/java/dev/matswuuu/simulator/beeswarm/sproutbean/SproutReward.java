@@ -1,6 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.sproutbean;
 
-import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.random.BigNumberRange;
 import lombok.Data;
 
 @Data
@@ -12,7 +12,7 @@ public class SproutReward {
      * Probability of rolling this reward, within [0, 1].
      */
     private double probability;
-    /** Quantity of the granted item. */
-    private BigNumber quantity;
+    /** Quantity range of the granted item. */
+    private BigNumberRange quantity;
 
 }

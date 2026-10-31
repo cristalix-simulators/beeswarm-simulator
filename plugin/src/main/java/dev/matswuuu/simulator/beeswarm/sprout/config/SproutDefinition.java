@@ -2,6 +2,7 @@ package dev.matswuuu.simulator.beeswarm.sprout.config;
 
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutReward;
 import dev.matswuuu.simulator.random.BigNumberRange;
+import dev.matswuuu.simulator.visual.display.texture.TextureDisplay;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -11,6 +12,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.NonNull;
 
+import java.time.Duration;
 import java.util.Map;
 import java.util.Set;
 
@@ -19,6 +21,11 @@ public class SproutDefinition {
 
     @NotBlank
     private String name;
+    @NotBlank
+    private String displayName;
+    @Valid
+    @NotNull
+    private TextureDisplay textureDisplay;
     @Min(0)
     @Max(1)
     private double spawnProbability;
@@ -33,5 +40,7 @@ public class SproutDefinition {
     private Map<@NotBlank String, Set<@NotNull SproutReward>> fieldRewards;
     @NotNull
     private BigNumberRange health;
+    @NotNull
+    private Duration lifetime;
 
 }
