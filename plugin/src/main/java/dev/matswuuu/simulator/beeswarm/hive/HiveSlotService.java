@@ -3,9 +3,12 @@ package dev.matswuuu.simulator.beeswarm.hive;
 import com.google.common.collect.HashBasedTable;
 import com.google.common.collect.Table;
 import dev.matswuuu.config.ConfigSupplier;
+import dev.matswuuu.simulator.beeswarm.bee.Bee;
+import dev.matswuuu.simulator.beeswarm.bee.config.BeeDefinition;
 import dev.matswuuu.simulator.beeswarm.hive.config.HiveSlotConfig;
 import dev.matswuuu.simulator.beeswarm.hive.config.HiveSlotDefinition;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.game.GameObjectDefinition;
 import dev.matswuuu.simulator.game.GameObjectService;
 import dev.matswuuu.simulator.util.TableUtils;
 import dev.matswuuu.simulator.visual.VisualObjectService;
@@ -52,6 +55,8 @@ public class HiveSlotService {
     }
 
     private void init(HiveSlotConfig config) {
+        requireBeeDefinition(config.getInitBeeName());
+
         for (SimulatorWorld simulatorWorld : worldService.getWorlds()) {
             simulatorWorld.getMap().getPoints(HiveSlotDefinition.SPAWN_POINT).stream()
                     .sorted(
@@ -110,19 +115,33 @@ public class HiveSlotService {
                 .findFirst();
     }
 
+    private BeeDefinition requireBeeDefinition(String beeName) {
+        GameObjectDefinition<?> definition = gameObjectService.requireDefinition(beeName);
+        if (!(definition instanceof BeeDefinition beeDefinition)) {
+            throw new IllegalStateException("Definition is not a bee: %s".formatted(beeName));
+        }
+        return beeDefinition;
+    }
+
     public void initializeSlots(BeeSwarmPlayer simulatorPlayer) {
         removeStaleSlots(simulatorPlayer);
 
-        int count = hiveSlotConfig.get().getInitialSlotsCount();
+        HiveSlotConfig config = hiveSlotConfig.get();
+        int count = config.getInitialSlotsCount();
+        BeeDefinition initBeeDefinition = requireBeeDefinition(config.getInitBeeName());
         slots.cellSet().forEach(cell -> {
             String worldId = cell.getRowKey();
             String id = cell.getColumnKey();
             for (int index = 0; index < count; index++) {
                 int slotId = getSlotId(worldId, id, index);
-                if (simulatorPlayer.getHiveSlots().putIfAbsent(slotId, new HiveSlot()) == null) {
-                    log.info("Initialized hive slot. playerId={}, worldId={}, id={}, index={}, slotId={}",
-                            simulatorPlayer.getId(), worldId, id, index, slotId);
-                }
+                if (simulatorPlayer.getHiveSlots().containsKey(slotId)) continue;
+
+                HiveSlot slot = new HiveSlot();
+                Bee bee = gameObjectService.create(initBeeDefinition, simulatorPlayer);
+                slot.setBee(bee);
+                simulatorPlayer.getHiveSlots().put(slotId, slot);
+                log.info("Initialized hive slot. playerId={}, worldId={}, id={}, index={}, slotId={}, bee={}",
+                        simulatorPlayer.getId(), worldId, id, index, slotId, bee.getName());
             }
         });
 

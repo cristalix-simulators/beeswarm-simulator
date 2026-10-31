@@ -71,11 +71,11 @@ public class HiveSlotMenu extends AbstractMenu {
 
         this.xpProgressBar = new ProgressBar()
                 .setCarveSize(2)
-                .setColor(Palette.GRAY_DARK)
+                .setColor(AbstractMenu.BACKGROUND_COLOR)
                 .setSize(new V3(X, 10));
         xpProgressBar.getBar()
                 .setSizeY(8)
-                .setColor(Palette.GREEN);
+                .setColor(AbstractMenu.SUCCESS);
 
         return new VerticalLayout()
                 .setSpacing(8)

@@ -21,6 +21,11 @@ public class HiveSlotConfig {
     @Min(0)
     private int initialSlotsCount;
     /**
+     * Name of the bee definition used to populate every newly created slot.
+     */
+    @NotBlank
+    private String initBeeName;
+    /**
      * Names of the world zones where hive bees convert the standing player's pollen into honey.
      */
     @NotNull
