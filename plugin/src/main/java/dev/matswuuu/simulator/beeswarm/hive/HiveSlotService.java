@@ -99,6 +99,9 @@ public class HiveSlotService {
         visualObjectService.addVisualObjects(model);
         TableUtils.listAdd(slots, worldId, id, model);
         models.put(slotId, model);
+
+        log.info("Added hive slot. worldId={}, id={}, index={}, slotId={}, location={}",
+                worldId, id, index, slotId, location.toVector());
     }
 
     public Optional<HiveSlotDefinition> getSlotDefinition(String id) {
@@ -116,9 +119,15 @@ public class HiveSlotService {
             String id = cell.getColumnKey();
             for (int index = 0; index < count; index++) {
                 int slotId = getSlotId(worldId, id, index);
-                simulatorPlayer.getHiveSlots().putIfAbsent(slotId, new HiveSlot());
+                if (simulatorPlayer.getHiveSlots().putIfAbsent(slotId, new HiveSlot()) == null) {
+                    log.info("Initialized hive slot. playerId={}, worldId={}, id={}, index={}, slotId={}",
+                            simulatorPlayer.getId(), worldId, id, index, slotId);
+                }
             }
         });
+
+        log.info("Initialized hive slots. playerId={}, initialCount={}, totalSlots={}",
+                simulatorPlayer.getId(), count, simulatorPlayer.getHiveSlots().size());
 
         for (HiveSlot slot : simulatorPlayer.getHiveSlots().values()) {
             if (slot.getBee() != null) {

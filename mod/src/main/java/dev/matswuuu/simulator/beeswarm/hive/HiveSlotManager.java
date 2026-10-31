@@ -1,13 +1,18 @@
 package dev.matswuuu.simulator.beeswarm.hive;
 
 import dev.matswuuu.message.MessageService;
+import dev.matswuuu.simulator.util.CooldownUtils;
 import dev.matswuuu.simulator.visual.VisualManager;
+import dev.xdark.clientapi.event.input.MousePress;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.math.boundingbox.util.BoundingBoxUtil;
 import gg.cristalix.enginex.render.context.type.WorldContext;
 import lombok.Getter;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 public class HiveSlotManager implements VisualManager<HiveSlotData, HiveSlot> {
 
@@ -16,8 +21,26 @@ public class HiveSlotManager implements VisualManager<HiveSlotData, HiveSlot> {
     @Getter
     private final HiveSlotMenu menu = new HiveSlotMenu();
 
+    private HiveSlot getHoveredSlot() {
+        return (HiveSlot) BoundingBoxUtil.getClosestVisibleElement(slots.values());
+    }
+
     @Override
     public void init() {
+        Enginex.registerEvent(MousePress.class, event -> {
+            if (Enginex.getScreen() != null) return;
+            if (event.getState()) return;
+            if (event.getButton() != 1) return;
+
+            HiveSlot hoveredSlot = getHoveredSlot();
+            if (hoveredSlot == null || !hoveredSlot.getData().isAvailable()) return;
+
+            CooldownUtils.execute("hive-slot-click", () -> {
+                ClickHiveSlotPayload payload = new ClickHiveSlotPayload(hoveredSlot.getData().getSlotId());
+                MessageService.get().sendJson(ClickHiveSlotPayload.CHANNEL, payload);
+            }, 500, TimeUnit.MILLISECONDS);
+        });
+
         MessageService.registerListener(
                 OpenHiveSlotMenuPayload.class, OpenHiveSlotMenuPayload.CHANNEL,
                 payload -> {
