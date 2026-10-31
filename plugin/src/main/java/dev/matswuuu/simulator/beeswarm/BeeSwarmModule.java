@@ -38,6 +38,9 @@ import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJellyFactory;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJellyService;
 import dev.matswuuu.simulator.beeswarm.royaljelly.persistent.RoyalJellyDocument;
+import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBean;
+import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBeanFactory;
+import dev.matswuuu.simulator.beeswarm.sproutbean.persistent.SproutBeanDocument;
 import dev.matswuuu.simulator.beeswarm.stat.BeeSwarmStats;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmService;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmSettingsHandler;
@@ -129,6 +132,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         GameObject.REGISTRY.registerSubtype(RandomBeeEgg.TYPE, RandomBeeEgg.class);
         GameObject.REGISTRY.registerSubtype(Treat.TYPE, Treat.class);
         GameObject.REGISTRY.registerSubtype(RoyalJelly.TYPE, RoyalJelly.class);
+        GameObject.REGISTRY.registerSubtype(SproutBean.TYPE, SproutBean.class);
         GameObjectDocument.REGISTRY.registerSubtype(Bee.TYPE, BeeDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(Apparel.TYPE, ApparelDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(Tool.TYPE, ToolDocument.class);
@@ -136,12 +140,14 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         GameObjectDocument.REGISTRY.registerSubtype(RandomBeeEgg.TYPE, RandomBeeEggDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(Treat.TYPE, TreatDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(RoyalJelly.TYPE, RoyalJellyDocument.class);
+        GameObjectDocument.REGISTRY.registerSubtype(SproutBean.TYPE, SproutBeanDocument.class);
 
         gameObjectService.registerConfig(configModule.getBeeConfig());
         registerStatConfig(configModule.getEquipmentConfig());
         gameObjectService.registerConfig(configModule.getBeeEggConfig());
         gameObjectService.registerConfig(configModule.getTreatConfig());
         gameObjectService.registerConfig(configModule.getRoyalJellyConfig());
+        gameObjectService.registerConfig(configModule.getSproutBeanConfig());
         gameObjectService.registerFactory(new BeeFactory(statService));
         gameObjectService.registerFactory(new ApparelFactory(statService));
         gameObjectService.registerFactory(new ToolFactory(statService));
@@ -149,6 +155,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         gameObjectService.registerFactory(new RandomBeeEggFactory());
         gameObjectService.registerFactory(new TreatFactory());
         gameObjectService.registerFactory(new RoyalJellyFactory());
+        gameObjectService.registerFactory(new SproutBeanFactory());
 
         PollenService pollenService = new PollenService();
         FlowerService flowerService = new FlowerService(configModule.getFlowerConfig(), pollenService);
