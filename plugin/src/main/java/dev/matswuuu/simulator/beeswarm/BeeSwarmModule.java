@@ -19,7 +19,6 @@ import dev.matswuuu.simulator.beeswarm.equipment.apparel.persistent.ApparelDocum
 import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.ToolFactory;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.ToolService;
-import dev.matswuuu.simulator.beeswarm.equipment.tool.listener.ToolListener;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.persistent.ToolDocument;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
@@ -132,13 +131,13 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         gameObjectService.registerFactory(new TreatFactory());
         gameObjectService.registerFactory(new RoyalJellyFactory());
 
-        FlowerService flowerService = new FlowerService(configModule.getFlowerConfig());
-        FieldService fieldService = new FieldService(worldService, flowerService, configModule.getFieldConfig());
-
         PollenService pollenService = new PollenService();
-        ToolService toolService = new ToolService(fieldService, pollenService);
+        FlowerService flowerService = new FlowerService(configModule.getFlowerConfig(), pollenService);
+        FieldService fieldService = new FieldService(worldService, flowerService, configModule.getFieldConfig());
+        Bukkit.getScheduler().runTaskTimer(plugin, fieldService::respawnFlowers,
+                FieldService.RESPAWN_TICKS_INTERVAL, FieldService.RESPAWN_TICKS_INTERVAL);
 
-        new ToolListener(toolService);
+        ToolService toolService = new ToolService(fieldService, flowerService);
 
         EggService eggService = new EggService(gameObjectService);
         this.beeService = new BeeService();

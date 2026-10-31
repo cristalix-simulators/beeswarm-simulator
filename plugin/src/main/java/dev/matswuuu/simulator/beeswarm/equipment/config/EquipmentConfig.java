@@ -37,7 +37,7 @@ public class EquipmentConfig implements GameObjectConfig {
                 .findFirst();
     }
 
-    @AssertTrue(message = "Initial equipment must reference known equipment, at most one per equipment type")
+    @AssertTrue(message = "Initial equipment must reference known equipment")
     public boolean isInitialEquipmentValid() {
         Map<String, EquipmentDefinition> definitions = equipment.stream()
                 .collect(Collectors.toMap(EquipmentDefinition::getName, Function.identity(), (a, _) -> a));

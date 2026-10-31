@@ -18,6 +18,8 @@ import java.util.Optional;
 
 public class FieldService {
 
+    public static final long RESPAWN_TICKS_INTERVAL = 20;
+
     private final Map<String, Field> fields = new HashMap<>();
     /**
      * key = bukkit block key
@@ -41,9 +43,12 @@ public class FieldService {
         WeightedRandomPicker<String> flowerPicker = new WeightedRandomPicker<>(fieldDefinition.getFlowers());
 
         Long2ObjectMap<Flower> fieldFlowers = new Long2ObjectOpenHashMap<>();
-        for (Block block : zone.getBlocks()) {
-            Flower flower = flowerService.createFlower(flowerPicker.pick());
+        zone.forEachBlock(block -> {
+            Flower flower = flowerService.createFlower(flowerPicker.pick(), block);
             fieldFlowers.put(block.getBlockKey(), flower);
+        });
+        if (fieldFlowers.isEmpty()) {
+            throw new IllegalStateException("Field %s has no flowers".formatted(fieldDefinition.getName()));
         }
 
         Field field = Field.builder()
@@ -56,8 +61,20 @@ public class FieldService {
         flowers.putAll(fieldFlowers);
     }
 
-    public Optional<Flower> getFlower(Block block) {
+    public Optional<Field> getField(String name) {
+        return Optional.ofNullable(fields.get(name));
+    }
+
+    public Optional<Flower> getFieldFlower(Block block) {
         return Optional.ofNullable(flowers.get(block.getBlockKey()));
+    }
+
+    public void respawnFlowers() {
+        for (Flower flower : flowers.values()) {
+            if (flower.isReadyToRespawn()) {
+                flowerService.respawnFlower(flower);
+            }
+        }
     }
 
 }

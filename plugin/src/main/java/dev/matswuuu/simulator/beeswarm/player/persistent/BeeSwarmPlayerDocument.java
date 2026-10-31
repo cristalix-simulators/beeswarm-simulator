@@ -2,6 +2,7 @@ package dev.matswuuu.simulator.beeswarm.player.persistent;
 
 import dev.matswuuu.simulator.beeswarm.equipment.Equipment;
 import dev.matswuuu.simulator.beeswarm.equipment.EquipmentType;
+import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
 import dev.matswuuu.simulator.beeswarm.equipment.persistent.EquipmentDocument;
 import dev.matswuuu.simulator.beeswarm.hive.persistent.HiveSlotDocument;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
@@ -17,6 +18,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
@@ -39,10 +41,11 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
     @Override
     public void write(BeeSwarmPlayer player) {
         super.write(player);
-        Map<EquipmentType, EquipmentDocument<?>> equipmentDocuments = new EnumMap<>(EquipmentType.class);
-        player.getEquipment().forEach((type, item) ->
-                equipmentDocuments.put(type, GameObjectDocument.<Equipment, EquipmentDocument<Equipment>>from(item)));
-        setEquipment(equipmentDocuments);
+        setEquipment(player.getEquipment().entrySet().stream()
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        e -> GameObjectDocument.<Equipment, EquipmentDocument<Equipment>>from(e.getValue()))
+                ));
         setHiveSlots(player.getHiveSlots().entrySet().stream()
                 .map(entry -> HiveSlotDocument.from(entry.getKey(), entry.getValue()))
                 .toList());
@@ -52,8 +55,13 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
     public BeeSwarmPlayer read() {
         BeeSwarmPlayer player = super.read();
         if (equipment != null) {
-            equipment.values().forEach(document ->
-                    player.setEquipment(GameObjectDocument.to(document)));
+            equipment.forEach((type, document) -> {
+                Equipment item = GameObjectDocument.to(document);
+                if (item instanceof Apparel apparel) {
+                    apparel.setEquipmentType(type);
+                }
+                player.setEquipment(item);
+            });
         }
         if (hiveSlots != null) {
             hiveSlots.forEach(document ->

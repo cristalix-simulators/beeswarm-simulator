@@ -4,6 +4,7 @@ import dev.matswuuu.simulator.beeswarm.flower.Flower;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.stat.BeeSwarmStats;
 import dev.matswuuu.simulator.number.BigNumber;
+import gg.cristalix.wada.Wada;
 
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -11,6 +12,12 @@ public class PollenService {
 
     private static final String POLLEN_RESOURCE = "pollen";
     private static final String HONEY_RESOURCE = "honey";
+
+    private void showVisuals(BeeSwarmPlayer simulatorPlayer,
+                             BigNumber pollen,
+                             BigNumber honey) {
+
+    }
 
     /**
      * Harvests a flower: rolls a critical hit, instantly converts part of the collected pollen
@@ -53,6 +60,8 @@ public class PollenService {
 
         simulatorPlayer.addResource(POLLEN_RESOURCE, finalPollen);
         simulatorPlayer.addResource(HONEY_RESOURCE, honey);
+
+        showVisuals(simulatorPlayer, finalPollen, honey);
     }
 
 }

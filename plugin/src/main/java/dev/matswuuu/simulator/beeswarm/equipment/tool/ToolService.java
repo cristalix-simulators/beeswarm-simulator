@@ -2,26 +2,36 @@ package dev.matswuuu.simulator.beeswarm.equipment.tool;
 
 import dev.matswuuu.simulator.beeswarm.equipment.EquipmentType;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
+import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
-import dev.matswuuu.simulator.beeswarm.pollen.PollenService;
+import net.minecraft.server.v1_12_R1.MinecraftServer;
+import net.minecraft.server.v1_12_R1.PacketPlayInArmAnimation;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
+import ru.cristalix.core.tinyprotocol.ProtocolInjector;
 
 public class ToolService {
 
     private final FieldService fieldService;
-    private final PollenService pollenService;
+    private final FlowerService flowerService;
 
-    public ToolService(FieldService fieldService, PollenService pollenService) {
+    public ToolService(FieldService fieldService, FlowerService flowerService) {
         this.fieldService = fieldService;
-        this.pollenService = pollenService;
+        this.flowerService = flowerService;
+
+        ProtocolInjector.getInstance().register(PacketPlayInArmAnimation.class, event -> {
+            Player player = event.getPlayer();
+            MinecraftServer.SERVER.postToMainThread(() -> dig(player.getBungeePlayer()));
+        }, 0);
     }
 
     public void dig(BeeSwarmPlayer simulatorPlayer) {
-        Tool tool = simulatorPlayer.getEquipment(EquipmentType.TOOL);
+        Tool tool = simulatorPlayer.<Tool>getEquipment(EquipmentType.TOOL).orElse(null);
+        if (tool == null) return;
+
         Player player = simulatorPlayer.getPlayer();
-        Block standingBlock = player.getLocation().getBlock().getRelative(BlockFace.DOWN);
+        Block standingBlock = player.getLocation().getBlock();
         int quarterTurns = getQuarterTurns(player.getLocation().getYaw());
 
         for (double[] offset : tool.getDigPattern().getBlockOffsets()) {
@@ -29,8 +39,8 @@ public class ToolService {
             int offsetX = (int) rotated[0];
             int offsetZ = (int) rotated[1];
             Block relative = standingBlock.getRelative(offsetX, 0, offsetZ);
-            fieldService.getFlower(relative)
-                    .ifPresent(flower -> pollenService.addPollen(simulatorPlayer, flower));
+            fieldService.getFieldFlower(relative)
+                    .ifPresent(flower -> flowerService.collectFlower(simulatorPlayer, flower));
         }
     }
 

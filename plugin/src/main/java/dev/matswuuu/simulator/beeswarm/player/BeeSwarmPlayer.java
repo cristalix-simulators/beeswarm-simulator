@@ -35,8 +35,8 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
     }
 
     @SuppressWarnings("unchecked")
-    public <T extends Equipment> T getEquipment(EquipmentType type) {
-        return (T) equipment.get(type);
+    public <T extends Equipment> Optional<T> getEquipment(EquipmentType type) {
+        return Optional.ofNullable((T) equipment.get(type));
     }
 
     public void setEquipment(Equipment equipment) {

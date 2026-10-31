@@ -3,27 +3,48 @@ package dev.matswuuu.simulator.beeswarm.flower;
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.simulator.beeswarm.flower.config.FlowerConfig;
 import dev.matswuuu.simulator.beeswarm.flower.config.FlowerDefinition;
+import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.beeswarm.pollen.PollenService;
+import org.bukkit.Material;
+import org.bukkit.block.Block;
 
 public class FlowerService {
 
     private final ConfigSupplier<FlowerConfig> flowerConfig;
+    private final PollenService pollenService;
 
-    public FlowerService(ConfigSupplier<FlowerConfig> flowerConfig) {
+    public FlowerService(ConfigSupplier<FlowerConfig> flowerConfig, PollenService pollenService) {
         this.flowerConfig = flowerConfig;
+        this.pollenService = pollenService;
     }
 
-    public Flower createFlower(String flowerName) {
+    public Flower createFlower(String flowerName, Block block) {
         FlowerDefinition flowerDefinition = flowerConfig.get().getFlowers().stream()
                 .filter(definition -> definition.getName().equals(flowerName))
                 .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Unknown flower: " + flowerName));
-        return Flower.builder()
+                .orElseThrow(() -> new IllegalArgumentException("Unknown flower: %s".formatted(flowerName)));
+        Flower flower = Flower.builder()
                 .name(flowerDefinition.getName())
                 .harvestValue(flowerDefinition.getHarvestValue())
                 .blockMaterial(flowerDefinition.getBlockMaterial())
                 .blockData(flowerDefinition.getBlockData())
-                .respawnTime(flowerDefinition.getRespawnTime())
+                .respawnTimeMillis(flowerDefinition.getRespawnTime().toMillis())
+                .block(block)
                 .build();
+
+        respawnFlower(flower);
+        return flower;
+    }
+
+    public void collectFlower(BeeSwarmPlayer simulatorPlayer, Flower flower) {
+        pollenService.addPollen(simulatorPlayer, flower);
+        flower.setNextRespawnTime(System.currentTimeMillis() + flower.getRespawnTimeMillis());
+        flower.getBlock().setTypeAndDataFast(Material.AIR.getId(), (byte) 0);
+    }
+
+    public void respawnFlower(Flower flower) {
+        flower.setNextRespawnTime(0);
+        flower.getBlock().setTypeAndDataFast(flower.getBlockMaterial().getId(), flower.getBlockData());
     }
 
 }
