@@ -47,6 +47,12 @@ bundle {
         "jakarta.**"
     )
     dontNote = listOf("jakarta.**")
+
+    keep {
+        // Inlined into a caller, BeeMotion's code would lose strictfp, and with it the guarantee
+        // that the client computes the same poses as the server.
+        clazz("dev.matswuuu.simulator.beeswarm.swarm.BeeMotion", allowObfuscation = true)
+    }
 }
 
 dependencies {

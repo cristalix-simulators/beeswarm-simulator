@@ -7,6 +7,8 @@ import dev.matswuuu.simulator.rare.HasRarityDefinition;
 import dev.matswuuu.simulator.rare.Rarity;
 import dev.matswuuu.simulator.stat.HasStatsDefinition;
 import dev.matswuuu.simulator.stat.range.StatRangeSet;
+import dev.matswuuu.simulator.visual.display.Display;
+import dev.matswuuu.simulator.visual.display.model.ModelDisplay;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -28,6 +30,11 @@ public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefini
     @Valid
     @NotNull
     private StatRangeSet stats;
+    /**
+     * The model the bee is drawn with while it follows its owner. A bee without one still
+     * follows on the server but is not drawn.
+     */
+    private ModelDisplay modelDisplay;
 
     @Override
     public String getName() {
@@ -47,6 +54,11 @@ public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefini
     @Override
     public List<String> getExtraDescription() {
         return HasRarityDefinition.super.getExtraDescription();
+    }
+
+    @Override
+    public Display getDisplay() {
+        return modelDisplay;
     }
 
     @Override

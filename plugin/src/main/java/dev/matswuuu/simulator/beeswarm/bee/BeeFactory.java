@@ -44,6 +44,7 @@ public class BeeFactory implements GameObjectFactory<BeeDefinition, Bee> {
     public void normalize(BeeDefinition definition, Bee bee) {
         if (definition.supports(bee)) {
             bee.setDisplayName(definition.getDisplayName());
+            bee.setModelDisplay(definition.getModelDisplay());
             bee.setRarity(definition.getRarity());
             bee.setConversionAmount(definition.getConversionAmount());
             statService.normalize(bee, definition.getStats());

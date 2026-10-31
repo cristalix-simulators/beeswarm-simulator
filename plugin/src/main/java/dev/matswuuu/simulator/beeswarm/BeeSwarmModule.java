@@ -37,6 +37,8 @@ import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJellyFactory;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJellyService;
 import dev.matswuuu.simulator.beeswarm.royaljelly.persistent.RoyalJellyDocument;
 import dev.matswuuu.simulator.beeswarm.stat.BeeSwarmStats;
+import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmService;
+import dev.matswuuu.simulator.beeswarm.swarm.command.BeeSwarmDebugCommand;
 import dev.matswuuu.simulator.beeswarm.treat.Treat;
 import dev.matswuuu.simulator.beeswarm.treat.TreatFactory;
 import dev.matswuuu.simulator.beeswarm.treat.TreatService;
@@ -50,6 +52,8 @@ import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
 import dev.matswuuu.simulator.player.SimulatorPlayerService;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
+import ru.cristalix.core.CoreApi;
+import ru.cristalix.core.commander.IBukkitCommanderService;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.Map;
@@ -58,6 +62,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
 
     private HiveSlotService hiveSlotService;
     private BeeService beeService;
+    private BeeSwarmService beeSwarmService;
 
     private HiveSlotMenu hiveSlotMenu;
 
@@ -99,6 +104,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 leaderboardService,
                 hiveSlotService,
                 beeService,
+                beeSwarmService,
                 configModule.getEquipmentConfig()
         );
     }
@@ -161,6 +167,10 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         Bukkit.getScheduler().runTaskTimer(plugin, hivePollenConversionService::tick,
                 HivePollenConversionService.TICKS_INTERVAL, HivePollenConversionService.TICKS_INTERVAL);
 
+        this.beeSwarmService = new BeeSwarmService();
+        Bukkit.getScheduler().runTaskTimer(plugin, beeSwarmService::tick,
+                BeeSwarmService.TICKS_INTERVAL, BeeSwarmService.TICKS_INTERVAL);
+
         hudService.<BeeSwarmPlayer>registerDataProvider("pollen", simulatorPlayer -> Map.of(
                 "value", simulatorPlayer.getResource("pollen")
                         .map(GameResource::getValue)
@@ -178,6 +188,13 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     protected void registerMessageListeners() {
         super.registerMessageListeners();
         messageService.registerListener(new ClickHiveSlotPayloadListener(hiveSlotMenu));
+    }
+
+    @Override
+    protected void registerCommands() {
+        super.registerCommands();
+        IBukkitCommanderService commanderService = CoreApi.get().getService(IBukkitCommanderService.class);
+        commanderService.registerCommand(new BeeSwarmDebugCommand(beeSwarmService));
     }
 
 }

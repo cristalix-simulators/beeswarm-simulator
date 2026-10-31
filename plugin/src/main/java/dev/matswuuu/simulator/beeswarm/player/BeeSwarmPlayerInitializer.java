@@ -6,6 +6,7 @@ import dev.matswuuu.simulator.beeswarm.bee.BeeService;
 import dev.matswuuu.simulator.beeswarm.equipment.Equipment;
 import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentConfig;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotService;
+import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmService;
 import dev.matswuuu.simulator.booster.BoosterService;
 import dev.matswuuu.simulator.chat.ChatService;
 import dev.matswuuu.simulator.event.EventService;
@@ -36,6 +37,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
 
     private final HiveSlotService hiveSlotService;
     private final BeeService beeService;
+    private final BeeSwarmService beeSwarmService;
     private final ConfigSupplier<EquipmentConfig> equipmentConfig;
 
     public BeeSwarmPlayerInitializer(SimulatorWorldService worldService,
@@ -62,6 +64,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
                                      LeaderboardService leaderboardService,
                                      HiveSlotService hiveSlotService,
                                      BeeService beeService,
+                                     BeeSwarmService beeSwarmService,
                                      ConfigSupplier<EquipmentConfig> equipmentConfig) {
         super(
                 BIND_CATEGORY,
@@ -90,6 +93,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
         );
         this.hiveSlotService = hiveSlotService;
         this.beeService = beeService;
+        this.beeSwarmService = beeSwarmService;
         this.equipmentConfig = equipmentConfig;
     }
 
@@ -123,6 +127,15 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
     @Override
     public void initializeMods(BeeSwarmPlayer simulatorPlayer) {
         super.initializeMods(simulatorPlayer);
+        if (simulatorPlayer.isModsLoaded()) {
+            beeSwarmService.addSwarm(simulatorPlayer);
+        }
+    }
+
+    @Override
+    public void destroy(BeeSwarmPlayer simulatorPlayer) {
+        super.destroy(simulatorPlayer);
+        beeSwarmService.removeSwarm(simulatorPlayer);
     }
 
 }
