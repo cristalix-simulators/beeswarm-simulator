@@ -8,8 +8,6 @@ import dev.xdark.clientapi.entity.FakeEntityArmorStand;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import dev.xdark.clientapi.world.World;
 import gg.cristalix.enginex.Enginex;
-import gg.cristalix.enginex.transfer.ModTransfer;
-import io.netty.buffer.ByteBufInputStream;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -44,15 +42,17 @@ public class BeeSwarmService implements Bean {
 
     @Override
     public void init() {
-        MessageService.registerListener(ModTransfer.class, BeeClockPayload.CHANNEL, transfer -> {
-            BeeClockPayload payload = BeeClockPayload.read(new ByteBufInputStream(transfer.getBuffer()));
-            clock.onServerTick(payload.getTick(), System.nanoTime());
-        });
-        MessageService.registerListener(ModTransfer.class, BeeSwarmPayload.CHANNEL, transfer -> {
-            BeeSwarmPayload payload = BeeSwarmPayload.read(new ByteBufInputStream(transfer.getBuffer()));
-            clock.onServerTick(payload.getTick(), System.nanoTime());
-            setSwarm(payload.getBees());
-        });
+        MessageService.registerListener(
+                BeeClockPayload.class, BeeClockPayload.CHANNEL,
+                payload -> clock.onServerTick(payload.getTick(), System.nanoTime())
+        );
+        MessageService.registerListener(
+                BeeSwarmPayload.class, BeeSwarmPayload.CHANNEL,
+                payload -> {
+                    clock.onServerTick(payload.getTick(), System.nanoTime());
+                    setSwarm(payload.getBees());
+                }
+        );
         Enginex.registerEvent(GameLoop.class, event -> render());
     }
 

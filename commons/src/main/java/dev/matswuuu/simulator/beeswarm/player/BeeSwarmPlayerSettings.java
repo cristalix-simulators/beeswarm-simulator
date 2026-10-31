@@ -10,4 +10,10 @@ import lombok.ToString;
 @Data
 public class BeeSwarmPlayerSettings extends SimulatorPlayerSettings {
 
+    /**
+     * Hides the player's bees. Visual only: the server keeps tracking where every bee is, and
+     * nothing in the game logic changes.
+     */
+    private boolean hideBees;
+
 }

@@ -28,6 +28,8 @@ import dev.matswuuu.simulator.beeswarm.hive.HiveSlotService;
 import dev.matswuuu.simulator.beeswarm.hive.listener.ClickHiveSlotPayloadListener;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
+import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerSettings;
+import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
 import dev.matswuuu.simulator.beeswarm.pollen.PollenConversionService;
 import dev.matswuuu.simulator.beeswarm.pollen.PollenService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInitializer;
@@ -38,6 +40,7 @@ import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJellyService;
 import dev.matswuuu.simulator.beeswarm.royaljelly.persistent.RoyalJellyDocument;
 import dev.matswuuu.simulator.beeswarm.stat.BeeSwarmStats;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmService;
+import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmSettingsHandler;
 import dev.matswuuu.simulator.beeswarm.swarm.command.BeeSwarmDebugCommand;
 import dev.matswuuu.simulator.beeswarm.treat.Treat;
 import dev.matswuuu.simulator.beeswarm.treat.TreatFactory;
@@ -50,6 +53,7 @@ import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.player.SimulatorPlayerFactory;
 import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
 import dev.matswuuu.simulator.player.SimulatorPlayerService;
+import dev.matswuuu.simulator.settings.listener.PlayerSettingsUpdatePayloadListener;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 import ru.cristalix.core.CoreApi;
@@ -167,7 +171,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         Bukkit.getScheduler().runTaskTimer(plugin, hivePollenConversionService::tick,
                 HivePollenConversionService.TICKS_INTERVAL, HivePollenConversionService.TICKS_INTERVAL);
 
-        this.beeSwarmService = new BeeSwarmService();
+        this.beeSwarmService = new BeeSwarmService(messageService);
+        settingsService.registerUpdateHandler(new BeeSwarmSettingsHandler(beeSwarmService));
         Bukkit.getScheduler().runTaskTimer(plugin, beeSwarmService::tick,
                 BeeSwarmService.TICKS_INTERVAL, BeeSwarmService.TICKS_INTERVAL);
 
@@ -188,6 +193,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     protected void registerMessageListeners() {
         super.registerMessageListeners();
         messageService.registerListener(new ClickHiveSlotPayloadListener(hiveSlotMenu));
+        messageService.registerListener(new PlayerSettingsUpdatePayloadListener<>(settingsService, BeeSwarmPlayerSettings.class));
     }
 
     @Override

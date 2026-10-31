@@ -11,10 +11,13 @@ import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotData;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotManager;
+import dev.matswuuu.simulator.beeswarm.settings.BeeSwarmSettingsPage;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmService;
 import dev.matswuuu.simulator.element.HudService;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.player.InventoryMenu;
+import dev.matswuuu.simulator.player.InventoryMenuManager;
 import dev.matswuuu.simulator.player.hud.*;
 import dev.matswuuu.simulator.tutorial.TutorialSequence;
 import dev.matswuuu.simulator.tutorial.TutorialService;
@@ -55,6 +58,12 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         TutorialService tutorialService = getBean(TutorialService.class);
         initMainHud(hudService, tutorialService);
         initTopHud(hudService);
+        initInventory();
+    }
+
+    private void initInventory() {
+        InventoryMenu inventoryMenu = getBean(InventoryMenuManager.class).getInventoryMenu();
+        inventoryMenu.addPage(new BeeSwarmSettingsPage(inventoryMenu));
     }
 
     private void initMainHud(HudService hudService, TutorialService tutorialService) {

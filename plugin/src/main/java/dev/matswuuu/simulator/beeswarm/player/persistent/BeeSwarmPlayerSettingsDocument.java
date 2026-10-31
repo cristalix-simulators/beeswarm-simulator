@@ -12,14 +12,19 @@ import lombok.ToString;
 @Data
 public class BeeSwarmPlayerSettingsDocument extends PlayerSettingsDocument<BeeSwarmPlayerSettings> {
 
+    private boolean hideBees;
+
     @Override
     public PlayerSettingsDocument<BeeSwarmPlayerSettings> write(BeeSwarmPlayerSettings settings) {
-        return super.write(settings);
+        super.write(settings);
+        setHideBees(settings.isHideBees());
+        return this;
     }
 
     @Override
     public BeeSwarmPlayerSettings read(SimulatorPlayer simulatorPlayer) {
         BeeSwarmPlayerSettings settings = super.read(simulatorPlayer);
+        settings.setHideBees(isHideBees());
         return settings;
     }
 
