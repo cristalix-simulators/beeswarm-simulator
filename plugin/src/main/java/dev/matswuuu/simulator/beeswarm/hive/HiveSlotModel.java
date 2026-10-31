@@ -56,4 +56,8 @@ public class HiveSlotModel extends WorldVisualObject implements RotatableWorldOb
         data.setSlotId(slotId);
     }
 
+    public void setDisplayName(String displayName) {
+        data.setDisplayName(displayName);
+    }
+
 }

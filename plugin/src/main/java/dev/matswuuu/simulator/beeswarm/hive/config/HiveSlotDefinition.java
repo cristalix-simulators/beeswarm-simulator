@@ -12,6 +12,11 @@ public class HiveSlotDefinition {
 
     @NotBlank
     private String id;
+    /**
+     * Supports the {@code %index%} (1-based) placeholder.
+     */
+    @NotBlank
+    private String displayName;
     @NotNull
     private ModelDisplay modelDisplay;
 

@@ -97,6 +97,7 @@ public class HiveSlotService {
         HiveSlotModel model = new HiveSlotModel(location);
         model.setModelDisplay(slotDefinition.getModelDisplay());
         model.setSlotId(slotId);
+        model.setDisplayName(getDisplayName(slotDefinition, index));
         model.setOccupantProvider(viewer -> viewer.getHiveSlot(slotId)
                 .map(HiveSlot::getBee)
                 .orElse(null));
@@ -107,6 +108,11 @@ public class HiveSlotService {
 
         log.info("Added hive slot. worldId={}, id={}, index={}, slotId={}, location={}",
                 worldId, id, index, slotId, location.toVector());
+    }
+
+    private static String getDisplayName(HiveSlotDefinition slotDefinition, int index) {
+        return slotDefinition.getDisplayName()
+                .replace("%index%", String.valueOf(index + 1));
     }
 
     public Optional<HiveSlotDefinition> getSlotDefinition(String id) {

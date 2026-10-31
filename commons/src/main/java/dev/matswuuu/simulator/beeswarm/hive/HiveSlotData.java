@@ -17,6 +17,7 @@ public class HiveSlotData implements VisualObjectData {
     private ModelDisplay slotModelDisplay;
     private double[] pos;
     private double[] rotation = {};
+    private String displayName;
 
     private Bee occupant;
     private boolean available;
@@ -43,6 +44,7 @@ public class HiveSlotData implements VisualObjectData {
         data.setSlotModelDisplay(getSlotModelDisplay());
         data.setPos(getPos());
         data.setRotation(getRotation());
+        data.setDisplayName(getDisplayName());
         return data;
     }
 
