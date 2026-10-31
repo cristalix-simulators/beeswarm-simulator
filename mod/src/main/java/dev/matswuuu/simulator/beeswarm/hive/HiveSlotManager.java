@@ -52,7 +52,7 @@ public class HiveSlotManager implements VisualManager<HiveSlotData, HiveSlot> {
             Text slotText = new Text(hoveredData.getDisplayName())
                     .setFont(Font.MINECRAFT_FIVE)
                     .setOriginAndAlign(Relative.CENTER);
-            Text footerText = new Text(hoveredData.isAvailable() ? "\uE3FF §7Открыть" : "§cСлот недоступен")
+            Text footerText = new Text(hoveredData.isAvailable() ? "\uE3FF §7Открыть" : "\uE34F §cСлот недоступен")
                     .setOriginAndAlign(Relative.CENTER);
 
             Bee occupant = hoveredData.getOccupant();

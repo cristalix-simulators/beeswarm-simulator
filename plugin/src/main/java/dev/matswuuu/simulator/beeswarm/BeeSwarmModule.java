@@ -26,6 +26,7 @@ import dev.matswuuu.simulator.beeswarm.hive.HiveSlotMenu;
 import dev.matswuuu.simulator.beeswarm.hive.HivePollenConversionService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotService;
 import dev.matswuuu.simulator.beeswarm.hive.listener.ClickHiveSlotPayloadListener;
+import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
 import dev.matswuuu.simulator.beeswarm.pollen.PollenConversionService;
 import dev.matswuuu.simulator.beeswarm.pollen.PollenService;
@@ -35,18 +36,23 @@ import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJellyFactory;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJellyService;
 import dev.matswuuu.simulator.beeswarm.royaljelly.persistent.RoyalJellyDocument;
+import dev.matswuuu.simulator.beeswarm.stat.BeeSwarmStats;
 import dev.matswuuu.simulator.beeswarm.treat.Treat;
 import dev.matswuuu.simulator.beeswarm.treat.TreatFactory;
 import dev.matswuuu.simulator.beeswarm.treat.TreatService;
 import dev.matswuuu.simulator.beeswarm.treat.persistent.TreatDocument;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.game.persistent.GameObjectDocument;
+import dev.matswuuu.simulator.game.resource.GameResource;
+import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.player.SimulatorPlayerFactory;
 import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
 import dev.matswuuu.simulator.player.SimulatorPlayerService;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 import tools.jackson.databind.ObjectMapper;
+
+import java.util.Map;
 
 public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
 
@@ -154,6 +160,13 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 worldService, pollenConversionService, configModule.getHiveSlotConfig());
         Bukkit.getScheduler().runTaskTimer(plugin, hivePollenConversionService::tick,
                 HivePollenConversionService.TICKS_INTERVAL, HivePollenConversionService.TICKS_INTERVAL);
+
+        hudService.<BeeSwarmPlayer>registerDataProvider("pollen", simulatorPlayer -> Map.of(
+                "value", simulatorPlayer.getResource("pollen")
+                        .map(GameResource::getValue)
+                        .orElse(BigNumber.ZERO),
+                "capacity", simulatorPlayer.getStatValue(BeeSwarmStats.CAPACITY)
+        ));
     }
 
     @Override

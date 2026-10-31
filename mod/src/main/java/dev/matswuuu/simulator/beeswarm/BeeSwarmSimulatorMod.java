@@ -1,5 +1,7 @@
 package dev.matswuuu.simulator.beeswarm;
 
+import com.google.gson.JsonObject;
+import dev.matswuuu.message.JsonUtils;
 import dev.matswuuu.simulator.SimulatorMod;
 import dev.matswuuu.simulator.SimulatorTexture;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
@@ -87,8 +89,11 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
 
         tutorialService.registerHintHandler("main-hud", new UITutorialHintHandler(hudService::getMainHud));
 
-        hudService.registerHudUpdater("pollen", BigNumber.class,
-                data -> mainHud.updateText("pollen", ValueElement.NUMBER.apply(data)));
+        hudService.registerHudUpdater("pollen", JsonObject.class, data -> {
+            BigNumber value = JsonUtils.GSON.fromJson(data.get("value"), BigNumber.class);
+            BigNumber capacity = JsonUtils.GSON.fromJson(data.get("capacity"), BigNumber.class);
+            mainHud.updateText("pollen", ValueElement.NUMBER.apply(value) + " / " + ValueElement.NUMBER.apply(capacity));
+        });
         hudService.registerHudUpdater("honey", BigNumber.class,
                 data -> mainHud.updateText("honey", data, ValueElement.NUMBER, ValueElement.NUMBER_DIFF));
     }
