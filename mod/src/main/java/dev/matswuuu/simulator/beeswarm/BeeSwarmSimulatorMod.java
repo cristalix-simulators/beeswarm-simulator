@@ -79,7 +79,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
     }
 
     private void initMainHud(HudService hudService, TutorialService tutorialService) {
-        ValueElement<Object> pollenElement = new ProgressValueElement<>("pollen", "\uE3C7", "Пыльца");
+        ValueElement<Object> pollenElement = new ProgressValueElement<>("pollen", "\uE3C7", "Пыльца / Емкость");
         ValueElement<Object> honeyElement = new StaticValueElement<>("honey", "\uE32B", "Мед");
 
         MainHud mainHud = hudService.getMainHud()

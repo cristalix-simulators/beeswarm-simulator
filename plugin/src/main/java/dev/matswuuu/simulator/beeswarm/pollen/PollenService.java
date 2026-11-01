@@ -5,18 +5,37 @@ import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.stat.BeeSwarmStats;
 import dev.matswuuu.simulator.number.BigNumber;
 import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.component.alert.data.CursorMessage;
 
+import java.time.Duration;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class PollenService {
 
     private static final String POLLEN_RESOURCE = "pollen";
     private static final String HONEY_RESOURCE = "honey";
+    private static final long MERGE_WINDOW = Duration.ofSeconds(3).toMillis();
+
+    private final Map<UUID, VisualData> playerVisuals = new HashMap<>();
 
     private void showVisuals(BeeSwarmPlayer simulatorPlayer,
                              BigNumber pollen,
                              BigNumber honey) {
-
+        VisualData visualData = playerVisuals.computeIfAbsent(simulatorPlayer.getId(), _ -> new VisualData());
+        if (visualData.shouldMerge()) {
+            visualData.merge(pollen, honey);
+        } else if (!visualData.isEmpty()) {
+            CursorMessage cursorMessage = CursorMessage.builder()
+                    .messages(
+                            "§6+ §r\uE32B §6%s".formatted(visualData.honey.getFormatted()),
+                            "§6+ §r\uE3C7 §6%s".formatted(visualData.pollen.getFormatted())
+                    )
+                    .build();
+            Wada.get().getAlertManager().sendCursorMessage(cursorMessage, simulatorPlayer.getPlayer());
+        }
     }
 
     /**
@@ -50,7 +69,7 @@ public class PollenService {
         boolean critical = ThreadLocalRandom.current().nextDouble() <= criticalChance;
 
         BigNumber pollen = flower.getHarvestValue()
-                .multiply(simulatorPlayer.getStatValue(BeeSwarmStats.POLLEN));
+                .multiply(simulatorPlayer.getStatValue(BeeSwarmStats.POLLEN).add(1));
         if (critical) {
             pollen = pollen.multiply(simulatorPlayer.getStatValue(BeeSwarmStats.CRITICAL_POWER));
         }
@@ -62,6 +81,33 @@ public class PollenService {
         simulatorPlayer.addResource(HONEY_RESOURCE, honey);
 
         showVisuals(simulatorPlayer, finalPollen, honey);
+    }
+
+    private static class VisualData {
+
+        private BigNumber pollen;
+        private BigNumber honey;
+        private long updateTime;
+
+        public VisualData() {
+            this.pollen = BigNumber.ZERO;
+            this.honey = BigNumber.ZERO;
+            this.updateTime = System.currentTimeMillis();
+        }
+
+        public boolean shouldMerge() {
+            return System.currentTimeMillis() < updateTime + MERGE_WINDOW;
+        }
+
+        public boolean isEmpty() {
+            return pollen.equals(BigNumber.ZERO) && honey.equals(BigNumber.ZERO);
+        }
+
+        public void merge(BigNumber pollen, BigNumber honey) {
+            this.pollen = this.pollen.add(pollen);
+            this.honey = this.honey.add(honey);
+        }
+
     }
 
 }

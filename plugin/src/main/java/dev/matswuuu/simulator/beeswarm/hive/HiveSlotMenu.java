@@ -36,7 +36,6 @@ public class HiveSlotMenu {
         payload.setSlotId(slotId);
         payload.setOccupantBee(occupantBee);
         payload.setNextLevelXp(nextLevelXp);
-
         messageService.send(simulatorPlayer.getPlayer(), OpenHiveSlotMenuPayload.CHANNEL, payload);
     }
 
