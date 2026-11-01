@@ -46,6 +46,10 @@ class FieldGatheringTest {
 
     private static final double GATHER_RADIUS = 6;
     /**
+     * What the bees of every test gather at most from one flower.
+     */
+    private static final BigNumber GATHER_AMOUNT = new BigNumber(2);
+    /**
      * Longer than any test runs, so a collected flower stays gone.
      */
     private static final long GROW_BACK_MILLIS = 60_000;
@@ -129,13 +133,13 @@ class FieldGatheringTest {
         while (tick < leaveTick) {
             step(field);
         }
-        verify(flowerService, never()).collectFlower(any(), any());
+        verify(flowerService, never()).collectFlower(any(), any(), any());
         assertTrue(flower.isAlive());
 
         step(field);
 
-        verify(flowerService).collectFlower(owner, flower);
-        verify(pollenService).addPollen(owner, flower);
+        verify(flowerService).collectFlower(eq(owner), eq(flower), eq(GATHER_AMOUNT));
+        verify(pollenService).addPollen(eq(owner), eq(flower), eq(GATHER_AMOUNT));
         assertFalse(flower.isAlive(), "gone until it grows back");
     }
 
@@ -155,9 +159,9 @@ class FieldGatheringTest {
                 .toList();
         assertEquals(visited.size(), Set.copyOf(visited).size(), "no flower visited twice");
         for (Flower flower : visited) {
-            verify(flowerService).collectFlower(owner, flower);
+            verify(flowerService).collectFlower(eq(owner), eq(flower), eq(GATHER_AMOUNT));
         }
-        verify(flowerService, times(visited.size())).collectFlower(any(), any());
+        verify(flowerService, times(visited.size())).collectFlower(any(), any(), any());
     }
 
     @Test
@@ -177,7 +181,7 @@ class FieldGatheringTest {
             step(null);
         }
 
-        verify(flowerService, times(1)).collectFlower(any(), any());
+        verify(flowerService, times(1)).collectFlower(any(), any(), any());
         assertTrue(unfinished.isAlive(), "the flower it did not finish is left alone");
         assertEquals(Anchor.FOLLOW, last(lastFlight(0)).getAnchor());
         assertFalse(gathering.hasTrips());
@@ -194,7 +198,7 @@ class FieldGatheringTest {
         assertEquals(2, flown.get(0).size());
         assertEquals(Anchor.FOLLOW, last(lastFlight(0)).getAnchor());
         assertFalse(gathering.hasTrips());
-        verify(flowerService, never()).collectFlower(any(), any());
+        verify(flowerService, never()).collectFlower(any(), any(), any());
     }
 
     @Test
@@ -217,7 +221,7 @@ class FieldGatheringTest {
         doAnswer(_ -> {
             freeSpace[0] = BigNumber.ZERO;
             return null;
-        }).when(pollenService).addPollen(eq(owner), any());
+        }).when(pollenService).addPollen(eq(owner), any(), any());
         fillField(8);
         addBees(1);
 
@@ -239,7 +243,7 @@ class FieldGatheringTest {
             step(field);
         }
 
-        verify(flowerService, never()).collectFlower(any(), any());
+        verify(flowerService, never()).collectFlower(any(), any(), any());
         assertTrue(flower.isAlive());
         assertEquals(Anchor.FOLLOW, last(lastFlight(0)).getAnchor(), "nothing to bring to the bag");
     }
@@ -299,7 +303,7 @@ class FieldGatheringTest {
             step(field);
         }
 
-        verify(flowerService, never()).collectFlower(any(), any());
+        verify(flowerService, never()).collectFlower(any(), any(), any());
         assertEquals(Anchor.FOLLOW, last(lastFlight(0)).getAnchor(), "nothing to bring to the bag");
     }
 
@@ -359,6 +363,7 @@ class FieldGatheringTest {
         for (int slotId = 0; slotId < count; slotId++) {
             Bee bee = new Bee();
             bee.setName("basic-bee");
+            bee.setGatherAmount(GATHER_AMOUNT);
             HiveSlot slot = new HiveSlot();
             slot.setBee(bee);
             slots.put(slotId, slot);

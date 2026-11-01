@@ -23,7 +23,9 @@ public class Bee implements GameObject, HasRarity, HasStats {
     private String name;
     private String displayName;
     private Rarity rarity;
+    private BigNumber gatherAmount;
     private BigNumber conversionAmount;
+    private BigNumber damage;
     private BigNumber xp;
     private int level;
     private Set<Stat> rawStats = new LinkedHashSet<>();

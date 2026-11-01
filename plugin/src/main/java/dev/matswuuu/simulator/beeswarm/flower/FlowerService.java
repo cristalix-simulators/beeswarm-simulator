@@ -5,6 +5,7 @@ import dev.matswuuu.simulator.beeswarm.flower.config.FlowerConfig;
 import dev.matswuuu.simulator.beeswarm.flower.config.FlowerDefinition;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.pollen.PollenService;
+import dev.matswuuu.simulator.number.BigNumber;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 
@@ -37,7 +38,15 @@ public class FlowerService {
     }
 
     public void collectFlower(BeeSwarmPlayer simulatorPlayer, Flower flower) {
-        pollenService.addPollen(simulatorPlayer, flower);
+        collectFlower(simulatorPlayer, flower, null);
+    }
+
+    /**
+     * @param gatherAmount the most pollen to take from the flower, {@code null} for no cap, as the
+     *                     player's tool harvests
+     */
+    public void collectFlower(BeeSwarmPlayer simulatorPlayer, Flower flower, BigNumber gatherAmount) {
+        pollenService.addPollen(simulatorPlayer, flower, gatherAmount);
         flower.setNextRespawnTime(System.currentTimeMillis() + flower.getRespawnTimeMillis());
         flower.getBlock().setTypeAndDataFast(Material.AIR.getId(), (byte) 0);
     }

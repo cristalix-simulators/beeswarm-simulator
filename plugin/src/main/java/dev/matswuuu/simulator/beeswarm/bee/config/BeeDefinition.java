@@ -25,8 +25,25 @@ public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefini
     private String displayName;
     @NotNull
     private Rarity rarity;
+    /**
+     * The most pollen the bee takes from one flower: it gathers the flower's harvest value, capped
+     * at this amount. The pollen stat and a critical hit scale the result up afterwards, so this
+     * caps the base harvest rather than the pollen that ends up in the bag. What the owner's tool
+     * harvests is not capped.
+     */
+    @NotNull
+    private BigNumber gatherAmount;
+    /**
+     * The most pollen the bee takes out of the bag on one conversion trip. A bee with more pollen in
+     * the bag than this leaves the rest for the other bees.
+     */
     @NotNull
     private BigNumber conversionAmount;
+    /**
+     * The damage the bee deals in combat. Nothing reads it yet: it is wired to the bee only.
+     */
+    @NotNull
+    private BigNumber damage;
     @Valid
     @NotNull
     private StatRangeSet stats;

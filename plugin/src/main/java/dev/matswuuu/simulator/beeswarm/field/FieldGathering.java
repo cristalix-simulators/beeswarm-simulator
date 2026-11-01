@@ -33,9 +33,10 @@ import java.util.random.RandomGenerator;
  * one to two seconds, hops on to another flower, and after two to five flowers flies to the bag on
  * the owner's back. It sets off again straight from the bag while the owner stays on a field and the
  * bag has room, and rejoins the swarm otherwise. A bee leaving a flower collects it the way the
- * owner's tool does, with {@link FlowerService#collectFlower}: the pollen goes into the bag and the
- * flower is gone until it grows back. Bees only pick flowers in bloom that no other bee of the swarm
- * has picked, and while the bag is full they neither set off nor collect.
+ * owner's tool does, with {@link FlowerService#collectFlower}: the pollen the bee gathers, up to its
+ * gather amount, goes into the bag and the flower is gone until it grows back. Bees only pick
+ * flowers in bloom that no other bee of the swarm has picked, and while the bag is full they neither
+ * set off nor collect.
  *
  * <p>A trip is planned one leg at a time: the next flower is picked as the bee leaves the last one,
  * around where the owner is then, so the bees keep up with an owner walking across the field. Each
@@ -170,7 +171,7 @@ class FieldGathering {
                              Field field,
                              List<BeeFlight> flights) {
         if (trip.flower.isAlive() && hasRoom()) {
-            flowerService.collectFlower(swarm.getOwner(), trip.flower);
+            flowerService.collectFlower(swarm.getOwner(), trip.flower, trip.bee.getGatherAmount());
             trip.collected = true;
         }
 
