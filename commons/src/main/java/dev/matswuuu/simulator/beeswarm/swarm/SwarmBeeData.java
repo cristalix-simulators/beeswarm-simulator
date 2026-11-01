@@ -25,5 +25,10 @@ public class SwarmBeeData {
      * The bee's model, or {@code null} if it has none and is not drawn.
      */
     private ModelDisplay modelDisplay;
+    /**
+     * The animation of {@link #modelDisplay} the bee plays while it gathers pollen on a flower, or
+     * {@code null} to keep playing the model's own.
+     */
+    private String gatherAnimation;
 
 }

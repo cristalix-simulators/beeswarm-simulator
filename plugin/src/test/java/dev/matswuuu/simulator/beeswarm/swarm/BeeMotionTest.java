@@ -2,6 +2,9 @@ package dev.matswuuu.simulator.beeswarm.swarm;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -64,6 +67,23 @@ class BeeMotionTest {
                     + Math.pow(after[1] - before[1], 2)
                     + Math.pow(after[2] - before[2], 2));
             assertTrue(step < 0.01, "tick=" + tick + ", step=" + step);
+        }
+    }
+
+    @Test
+    void staysOnTheFlowerItGathersOn() {
+        double[] flower = {10.5, 64.5, -3.5};
+        BeeFlight flight = new BeeFlight(1, List.of(
+                new BeeWaypoint(100, BeeWaypoint.Anchor.FOLLOW, null),
+                new BeeWaypoint(110, BeeWaypoint.Anchor.FLOWER, flower),
+                new BeeWaypoint(140, BeeWaypoint.Anchor.FLOWER, flower)
+        ));
+
+        double[] pose = new double[3];
+        for (double tick = 110; tick <= 200; tick += 2.5) {
+            // The owner walking away does not drag the bee off its flower.
+            BeeMotion.fly(flight, SEED, 3, tick, tick - 110, 64, 0, 90, pose);
+            assertArrayEquals(flower, pose, "tick=" + tick);
         }
     }
 

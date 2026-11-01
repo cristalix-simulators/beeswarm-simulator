@@ -10,7 +10,9 @@ import dev.matswuuu.simulator.world.SimulatorWorldService;
 import dev.matswuuu.world.zone.WorldZone;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import org.bukkit.Location;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -21,6 +23,11 @@ import java.util.Optional;
 public class FieldService {
 
     public static final long RESPAWN_TICKS_INTERVAL = 20;
+    /**
+     * How many blocks below a player's feet a field still counts as under them, so a player jumping
+     * on a field stays on it.
+     */
+    private static final int STANDING_DEPTH = 2;
 
     private final Map<String, Field> fields = new HashMap<>();
     /**
@@ -74,6 +81,23 @@ public class FieldService {
 
     public Optional<Flower> getFieldFlower(Block block) {
         return Optional.ofNullable(flowers.get(block.getBlockKey()));
+    }
+
+    /**
+     * @return the field whose flowers grow in the block at the location or in one of the
+     * {@value #STANDING_DEPTH} blocks below it, which is the field a player there stands on
+     */
+    public Optional<Field> getFieldAt(Location location) {
+        Block block = location.getBlock();
+        for (int depth = 0; depth <= STANDING_DEPTH; depth++) {
+            Block below = block.getRelative(BlockFace.DOWN, depth);
+            for (Field field : fields.values()) {
+                if (field.getZone().contains(below)) {
+                    return Optional.of(field);
+                }
+            }
+        }
+        return Optional.empty();
     }
 
     public void respawnFlowers() {

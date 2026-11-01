@@ -4,6 +4,8 @@ import dev.xdark.clientapi.entity.FakeEntityArmorStand;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.Objects;
+
 /**
  * A bee of the player's swarm as the client draws it: a fake armor stand carrying the bee's model.
  *
@@ -15,8 +17,13 @@ import lombok.Setter;
  * <p>On a flight the armor stand is where the flight puts the bee, because the server acts the
  * moment the bee gets somewhere. Only the gap a new flight opens, to where the bee was drawn, closes
  * over a moment instead of making the bee jump.
+ *
+ * <p>The model plays its own animation, except while the bee gathers pollen on a flower, when it
+ * plays the bee's gather animation instead.
  */
 class SwarmBee {
+
+    private static final String ANIMATION_TAG = "animation";
 
     /**
      * Kept clear of the channels {@link BeeMotion} draws from.
@@ -61,6 +68,10 @@ class SwarmBee {
     private double gapX;
     private double gapY;
     private double gapZ;
+    /**
+     * The animation in the armor stand's NBT, {@code null} if it has none.
+     */
+    private String animation;
 
     SwarmBee(SwarmBeeData data, int index) {
         this.data = data;
@@ -73,11 +84,15 @@ class SwarmBee {
         return entity != null;
     }
 
+    /**
+     * @param entity a new armor stand, spawned playing the model's own animation
+     */
     void attach(FakeEntityArmorStand entity, double x, double y, double z) {
         this.entity = entity;
         this.x = x;
         this.y = y;
         this.z = z;
+        this.animation = data.getModelDisplay().getAnimation();
     }
 
     /**
@@ -145,6 +160,27 @@ class SwarmBee {
         y = targetY + gapY;
         z = targetZ + gapZ;
         place(previousX, previousZ, spinSpeed, frameSeconds);
+    }
+
+    /**
+     * Plays the gather animation while the bee gathers pollen, if it has one, and the model's own
+     * animation otherwise. The NBT is only written when the animation changes.
+     *
+     * @param gathering whether the bee is gathering, see {@link BeeFlight#isGathering}
+     */
+    void animate(boolean gathering) {
+        String gatherAnimation = data.getGatherAnimation();
+        String next = gathering && gatherAnimation != null ? gatherAnimation : data.getModelDisplay().getAnimation();
+        if (Objects.equals(next, animation)) return;
+
+        animation = next;
+        entity.updateCustomNbt(nbt -> {
+            if (next == null) {
+                nbt.remove(ANIMATION_TAG);
+            } else {
+                nbt.put(ANIMATION_TAG, next);
+            }
+        });
     }
 
     /**

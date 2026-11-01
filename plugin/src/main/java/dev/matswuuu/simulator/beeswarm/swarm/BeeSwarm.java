@@ -22,6 +22,18 @@ import java.util.stream.Collectors;
  */
 public class BeeSwarm {
 
+    /**
+     * Blocks a bee covers per tick on average.
+     */
+    private static final double FLIGHT_SPEED = 0.4;
+    private static final int MIN_FLIGHT_TICKS = 8;
+    private static final int MAX_FLIGHT_TICKS = 60;
+    /**
+     * A bee farther than the longest flight covers from where it is going, as after a teleport, is
+     * put there at once instead of crossing the map.
+     */
+    private static final double MAX_FLIGHT_DISTANCE = FLIGHT_SPEED * MAX_FLIGHT_TICKS;
+
     @Getter
     private final BeeSwarmPlayer owner;
     private final long seed;
@@ -71,7 +83,8 @@ public class BeeSwarm {
         return new SwarmBeeData(
                 slotId,
                 BeeRandom.hash(seed, slotId),
-                model != null && model.isValid() ? model : null
+                model != null && model.isValid() ? model : null,
+                bee.getGatherAnimation()
         );
     }
 
@@ -168,6 +181,54 @@ public class BeeSwarm {
                 ownerLocation.getY() + offset[1],
                 ownerLocation.getZ() + offset[2]
         );
+    }
+
+    /**
+     * Plans the bee's flight from where it is now back into the swarm.
+     *
+     * @param anchor what the bee is at: the bag, which keeps moving with the owner until the bee
+     *               leaves it, or a fixed point
+     * @return the flight, or empty if the bee has left the swarm
+     */
+    public Optional<BeeFlight> flyBack(int slotId, BeeWaypoint.Anchor anchor, int tick, Location ownerLocation) {
+        OptionalInt index = indexOf(slotId);
+        if (index.isEmpty()) return Optional.empty();
+
+        Location from = locate(index.getAsInt(), ownerLocation, tick);
+        double distance = distance(from, locateFollowing(index.getAsInt(), ownerLocation, tick));
+        if (distance > MAX_FLIGHT_DISTANCE) {
+            return Optional.of(new BeeFlight(slotId, List.of(new BeeWaypoint(tick, BeeWaypoint.Anchor.FOLLOW, null))));
+        }
+
+        double[] point = anchor == BeeWaypoint.Anchor.BAG ? null : new double[]{from.getX(), from.getY(), from.getZ()};
+        return Optional.of(new BeeFlight(slotId, List.of(
+                new BeeWaypoint(tick, anchor, point),
+                new BeeWaypoint(tick + flightTicks(distance), BeeWaypoint.Anchor.FOLLOW, null)
+        )));
+    }
+
+    /**
+     * @return how many ticks a bee takes to fly from one point to the other
+     */
+    public static int flightTicks(Location from, Location to) {
+        return flightTicks(distance(from, to));
+    }
+
+    /**
+     * @return the tick a bee leaving one point at the given tick reaches the other, which is that
+     * same tick if the other point is farther than the longest flight covers
+     */
+    public static int arrivalTick(int tick, Location from, Location to) {
+        double distance = distance(from, to);
+        return distance > MAX_FLIGHT_DISTANCE ? tick : tick + flightTicks(distance);
+    }
+
+    private static int flightTicks(double distance) {
+        return Math.clamp((long) Math.ceil(distance / FLIGHT_SPEED), MIN_FLIGHT_TICKS, MAX_FLIGHT_TICKS);
+    }
+
+    private static double distance(Location from, Location to) {
+        return from.toVector().distance(to.toVector());
     }
 
 }

@@ -95,6 +95,16 @@ class BeeSwarmTest {
         assertTrue(swarm.getBeeLocation(7, ownerLocation, 1234).isEmpty());
     }
 
+    @Test
+    void timesFlightsByDistance() {
+        Location from = new Location(null, 0, 64, 0);
+
+        assertEquals(108, BeeSwarm.arrivalTick(100, from, new Location(null, 1, 64, 0)), "the shortest flight");
+        assertEquals(113, BeeSwarm.arrivalTick(100, from, new Location(null, 5, 64, 0)));
+        assertEquals(100, BeeSwarm.arrivalTick(100, from, new Location(null, 30, 64, 0)), "too far to fly");
+        assertEquals(60, BeeSwarm.flightTicks(from, new Location(null, 30, 64, 0)), "the longest flight");
+    }
+
     private static HiveSlot slot(Bee bee) {
         HiveSlot slot = new HiveSlot();
         slot.setBee(bee);

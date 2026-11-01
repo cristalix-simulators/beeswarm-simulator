@@ -59,8 +59,7 @@ public class PollenService {
      * @param flower          the harvested flower
      */
     public void addPollen(BeeSwarmPlayer simulatorPlayer, Flower flower) {
-        BigNumber capacity = simulatorPlayer.getStatValue(BeeSwarmStats.CAPACITY);
-        BigNumber freeSpace = capacity.subtract(simulatorPlayer.requireResource(POLLEN_RESOURCE).getValue());
+        BigNumber freeSpace = getFreeSpace(simulatorPlayer);
         if (freeSpace.lessThanOrEqual(BigNumber.ZERO)) {
             return;
         }
@@ -83,20 +82,29 @@ public class PollenService {
         showVisuals(simulatorPlayer, finalPollen, honey);
     }
 
+    /**
+     * @return {@code capacity - currentPollen}: how much more pollen the player's bag takes, zero or
+     * less once it is full
+     */
+    public BigNumber getFreeSpace(BeeSwarmPlayer simulatorPlayer) {
+        return simulatorPlayer.getStatValue(BeeSwarmStats.CAPACITY)
+                .subtract(simulatorPlayer.requireResource(POLLEN_RESOURCE).getValue());
+    }
+
     private static class VisualData {
 
+        private final long initTime;
         private BigNumber pollen;
         private BigNumber honey;
-        private long updateTime;
 
         public VisualData() {
+            this.initTime = System.currentTimeMillis();
             this.pollen = BigNumber.ZERO;
             this.honey = BigNumber.ZERO;
-            this.updateTime = System.currentTimeMillis();
         }
 
         public boolean shouldMerge() {
-            return System.currentTimeMillis() < updateTime + MERGE_WINDOW;
+            return System.currentTimeMillis() < initTime + MERGE_WINDOW;
         }
 
         public boolean isEmpty() {

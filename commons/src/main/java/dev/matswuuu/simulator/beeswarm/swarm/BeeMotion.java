@@ -13,7 +13,8 @@ import java.util.List;
  * evaluated, and a client that starts late computes the current pose directly.
  *
  * <p>A bee follows its owner ({@link #follow}) unless the server sent it on a {@link BeeFlight}
- * ({@link #fly}), which is how bees fly to the owner's bag and into the hive to convert pollen.
+ * ({@link #fly}), which is how bees hop between flowers to gather pollen, and fly to the owner's bag
+ * and into the hive to convert it.
  *
  * <p>The client runs Java 8 and the server Java 25, so the class is {@code strictfp} and uses
  * {@link StrictMath} only: {@code Math.sin} and friends may differ in the last bit between the two.

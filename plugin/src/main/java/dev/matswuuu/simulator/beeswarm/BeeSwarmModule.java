@@ -20,6 +20,7 @@ import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.ToolFactory;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.ToolService;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.persistent.ToolDocument;
+import dev.matswuuu.simulator.beeswarm.field.FieldPollenGatheringService;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotMenu;
@@ -194,6 +195,11 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 configModule.getHiveSlotConfig());
         Bukkit.getScheduler().runTaskTimer(plugin, hivePollenConversionService::tick,
                 HivePollenConversionService.TICKS_INTERVAL, HivePollenConversionService.TICKS_INTERVAL);
+
+        FieldPollenGatheringService fieldPollenGatheringService =
+                new FieldPollenGatheringService(fieldService, beeSwarmService, flowerService, pollenService);
+        Bukkit.getScheduler().runTaskTimer(plugin, fieldPollenGatheringService::tick,
+                FieldPollenGatheringService.TICKS_INTERVAL, FieldPollenGatheringService.TICKS_INTERVAL);
 
         hudService.<BeeSwarmPlayer>registerDataProvider("pollen", simulatorPlayer -> Map.of(
                 "value", simulatorPlayer.getResource("pollen")

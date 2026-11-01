@@ -1,0 +1,60 @@
+package dev.matswuuu.simulator.beeswarm.swarm;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+/**
+ * Where a bee flies instead of following its owner, as the server planned it.
+ *
+ * <p>The bee is at each waypoint at that waypoint's tick and moves between consecutive ones along
+ * the path {@link BeeMotion#fly} gives. Before the first waypoint it waits at the first, and after
+ * the last it stays at the last, so a flight ending at {@link BeeWaypoint.Anchor#FOLLOW} hands the
+ * bee back to the swarm, while one ending anywhere else holds it there until the next flight.
+ */
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class BeeFlight {
+
+    /**
+     * The hive slot the bee lives in, which identifies it in the swarm.
+     */
+    private int slotId;
+    private List<BeeWaypoint> waypoints = new ArrayList<>();
+
+    /**
+     * @param tick the server tick, fractional on the client
+     * @return whether the flight has handed the bee back to the swarm by then
+     */
+    public boolean isFinished(double tick) {
+        if (waypoints.isEmpty()) return true;
+
+        BeeWaypoint last = waypoints.get(waypoints.size() - 1);
+        return last.getAnchor() == BeeWaypoint.Anchor.FOLLOW && tick >= last.getTick();
+    }
+
+    /**
+     * @param tick the server tick, fractional on the client
+     * @return whether the bee is gathering pollen then: staying on a flower, between two
+     * {@link BeeWaypoint.Anchor#FLOWER} waypoints at the same point. Hopping from one flower to the
+     * next is not gathering, and neither is waiting on the last waypoint for the next flight.
+     */
+    public boolean isGathering(double tick) {
+        for (int next = 1; next < waypoints.size(); next++) {
+            BeeWaypoint from = waypoints.get(next - 1);
+            BeeWaypoint to = waypoints.get(next);
+            if (tick < from.getTick() || tick >= to.getTick()) continue;
+
+            return from.getAnchor() == BeeWaypoint.Anchor.FLOWER
+                    && to.getAnchor() == BeeWaypoint.Anchor.FLOWER
+                    && Arrays.equals(from.getPoint(), to.getPoint());
+        }
+        return false;
+    }
+
+}

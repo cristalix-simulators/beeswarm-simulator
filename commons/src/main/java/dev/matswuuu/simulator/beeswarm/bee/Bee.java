@@ -28,6 +28,7 @@ public class Bee implements GameObject, HasRarity, HasStats {
     private int level;
     private Set<Stat> rawStats = new LinkedHashSet<>();
     private ModelDisplay modelDisplay;
+    private String gatherAnimation;
 
     @Override
     public String getName() {

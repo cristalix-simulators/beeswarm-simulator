@@ -35,6 +35,11 @@ public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefini
      * follows on the server but is not drawn.
      */
     private ModelDisplay modelDisplay;
+    /**
+     * The animation of {@link #modelDisplay} the bee plays while it gathers pollen on a flower. A bee
+     * without one keeps playing the model's own animation there.
+     */
+    private String gatherAnimation;
 
     @Override
     public String getName() {
