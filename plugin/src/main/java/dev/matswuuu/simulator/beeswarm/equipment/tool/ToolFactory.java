@@ -7,7 +7,7 @@ import dev.matswuuu.simulator.stat.StatService;
 public class ToolFactory extends EquipmentFactory<ToolDefinition, Tool> {
 
     public ToolFactory(StatService statService) {
-        super(statService);
+        super();
     }
 
     @Override

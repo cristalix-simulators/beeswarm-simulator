@@ -2,18 +2,12 @@ package dev.matswuuu.simulator.beeswarm.equipment;
 
 import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentDefinition;
 import dev.matswuuu.simulator.game.GameObjectFactory;
-import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.player.SimulatorPlayer;
-import dev.matswuuu.simulator.stat.StatService;
-import dev.matswuuu.simulator.stat.Stats;
 
 public abstract class EquipmentFactory<P extends EquipmentDefinition, T extends Equipment>
         implements GameObjectFactory<P, T> {
 
-    private final StatService statService;
-
-    protected EquipmentFactory(StatService statService) {
-        this.statService = statService;
+    protected EquipmentFactory() {
     }
 
     protected abstract T newEquipment();
@@ -25,13 +19,8 @@ public abstract class EquipmentFactory<P extends EquipmentDefinition, T extends 
 
     @Override
     public T create(P definition, SimulatorPlayer simulatorPlayer) {
-        double luck = simulatorPlayer == null
-                ? 0
-                : simulatorPlayer.getStatValue(Stats.LUCK, BigNumber.ZERO).toDouble();
-
         T equipment = newEquipment();
         equipment.setName(definition.getName());
-        equipment.setRawStats(definition.getStats().random(luck));
         normalize(definition, equipment);
         return equipment;
     }
@@ -42,7 +31,7 @@ public abstract class EquipmentFactory<P extends EquipmentDefinition, T extends 
             equipment.setDisplayName(definition.getDisplayName());
             equipment.setDescription(definition.getDescription());
             equipment.setItemDisplay(definition.getItemDisplay());
-            statService.normalize(equipment, definition.getStats());
+            equipment.setRawStats(definition.getStats().random());
         }
     }
 

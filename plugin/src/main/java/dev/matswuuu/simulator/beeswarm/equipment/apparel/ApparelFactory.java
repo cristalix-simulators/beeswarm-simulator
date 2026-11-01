@@ -7,7 +7,7 @@ import dev.matswuuu.simulator.stat.StatService;
 public class ApparelFactory extends EquipmentFactory<ApparelDefinition, Apparel> {
 
     public ApparelFactory(StatService statService) {
-        super(statService);
+        super();
     }
 
     @Override

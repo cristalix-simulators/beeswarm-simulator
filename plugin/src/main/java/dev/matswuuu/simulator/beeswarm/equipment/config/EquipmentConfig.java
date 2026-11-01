@@ -31,12 +31,6 @@ public class EquipmentConfig implements GameObjectConfig {
         return equipment;
     }
 
-    public Optional<EquipmentDefinition> getDefinition(String name) {
-        return equipment.stream()
-                .filter(definition -> definition.getName().equals(name))
-                .findFirst();
-    }
-
     @AssertTrue(message = "Initial equipment must reference known equipment")
     public boolean isInitialEquipmentValid() {
         Map<String, EquipmentDefinition> definitions = equipment.stream()

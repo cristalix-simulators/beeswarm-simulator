@@ -54,7 +54,8 @@ public class PollenConversionService {
      * @param pollen          the pollen the bee took, see {@link #takePollen}
      */
     public void makeHoney(BeeSwarmPlayer simulatorPlayer, BigNumber pollen) {
-        BigNumber honey = pollen.multiply(simulatorPlayer.getStatValue(BeeSwarmStats.CONVERSION_MULTIPLIER));
+        BigNumber conversionMultiplier = simulatorPlayer.getStatValue(BeeSwarmStats.CONVERSION_MULTIPLIER).add(1);
+        BigNumber honey = pollen.multiply(conversionMultiplier);
         simulatorPlayer.addResource(HONEY_RESOURCE, honey);
     }
 

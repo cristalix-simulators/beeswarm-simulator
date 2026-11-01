@@ -5,12 +5,14 @@ import dev.matswuuu.simulator.battlepass.BattlePassService;
 import dev.matswuuu.simulator.beeswarm.bee.BeeService;
 import dev.matswuuu.simulator.beeswarm.equipment.Equipment;
 import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentConfig;
+import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentDefinition;
 import dev.matswuuu.simulator.beeswarm.hive.HivePollenConversionService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotService;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmService;
 import dev.matswuuu.simulator.booster.BoosterService;
 import dev.matswuuu.simulator.chat.ChatService;
 import dev.matswuuu.simulator.event.EventService;
+import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.game.GameObjectService;
 import dev.matswuuu.simulator.game.aura.AuraService;
 import dev.matswuuu.simulator.game.perk.PerkService;
@@ -112,14 +114,9 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
     }
 
     private void initializeEquipment(BeeSwarmPlayer simulatorPlayer) {
-        EquipmentConfig config = equipmentConfig.get();
-        for (String name : config.getInitialEquipment()) {
-            config.getDefinition(name)
-                    .filter(definition -> simulatorPlayer.getEquipment(definition.getEquipmentType()) == null)
-                    .ifPresent(definition -> {
-                        Equipment equipment = gameObjectService.create(definition, simulatorPlayer);
-                        simulatorPlayer.setEquipment(equipment);
-                    });
+        for (String name : equipmentConfig.get().getInitialEquipment()) {
+            Equipment equipment = gameObjectService.create(name);
+            simulatorPlayer.setEquipment(equipment);
         }
     }
 
@@ -131,9 +128,9 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
     @Override
     public void initializeMods(BeeSwarmPlayer simulatorPlayer) {
         super.initializeMods(simulatorPlayer);
-        if (simulatorPlayer.isModsLoaded()) {
-            beeSwarmService.addSwarm(simulatorPlayer);
-        }
+        if (!simulatorPlayer.isModsLoaded()) return;
+
+        beeSwarmService.addSwarm(simulatorPlayer);
     }
 
     /**

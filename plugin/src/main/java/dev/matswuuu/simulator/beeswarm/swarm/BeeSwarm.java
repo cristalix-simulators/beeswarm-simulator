@@ -25,9 +25,9 @@ public class BeeSwarm {
     /**
      * Blocks a bee covers per tick on average.
      */
-    private static final double FLIGHT_SPEED = 0.4;
+    private static final double FLIGHT_SPEED = 0.2;
     private static final int MIN_FLIGHT_TICKS = 8;
-    private static final int MAX_FLIGHT_TICKS = 60;
+    private static final int MAX_FLIGHT_TICKS = 480;
     /**
      * A bee farther than the longest flight covers from where it is going, as after a teleport, is
      * put there at once instead of crossing the map.
