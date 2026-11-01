@@ -29,15 +29,13 @@ public class SproutDefinition {
     @Min(0)
     @Max(1)
     private double spawnProbability;
-    @Valid
     @NotEmpty
-    private Set<@NotNull SproutReward> rewards;
+    private Set<@NotNull @Valid SproutReward> rewards;
     /**
      * Additional rewards rolled on top of {@link #rewards}, keyed by field name.
      */
-    @Valid
     @NotNull
-    private Map<@NotBlank String, Set<@NotNull SproutReward>> fieldRewards;
+    private Map<@NotBlank String, @NotEmpty Set<@NotNull @Valid SproutReward>> fieldRewards;
     @NotNull
     private BigNumberRange health;
     @NotNull

@@ -1,6 +1,7 @@
 package dev.matswuuu.simulator.beeswarm.field;
 
 import dev.matswuuu.simulator.beeswarm.flower.Flower;
+import dev.matswuuu.simulator.visual.display.texture.TextureDisplay;
 import dev.matswuuu.world.zone.WorldZone;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import lombok.Builder;
@@ -14,6 +15,7 @@ public class Field {
 
     private final String name;
     private final String displayName;
+    private final TextureDisplay textureDisplay;
     private final WorldZone zone;
     /**
      * key = bukkit block key

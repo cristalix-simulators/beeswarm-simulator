@@ -12,6 +12,8 @@ import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import org.bukkit.block.Block;
 
+import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -54,6 +56,7 @@ public class FieldService {
         Field field = Field.builder()
                 .name(fieldDefinition.getName())
                 .displayName(fieldDefinition.getDisplayName())
+                .textureDisplay(fieldDefinition.getTextureDisplay())
                 .zone(zone)
                 .flowers(fieldFlowers)
                 .build();
@@ -63,6 +66,10 @@ public class FieldService {
 
     public Optional<Field> getField(String name) {
         return Optional.ofNullable(fields.get(name));
+    }
+
+    public Collection<Field> getFields() {
+        return Collections.unmodifiableCollection(fields.values());
     }
 
     public Optional<Flower> getFieldFlower(Block block) {

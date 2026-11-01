@@ -1,8 +1,8 @@
 package dev.matswuuu.simulator.beeswarm.sprout.glossary;
 
+import dev.matswuuu.simulator.beeswarm.sprout.glossary.SproutGlossaryMenuPayload.FieldData;
 import dev.matswuuu.simulator.beeswarm.sprout.glossary.SproutGlossaryMenuPayload.SproutRewardData;
 import dev.matswuuu.simulator.element.CompoundDisplay;
-import dev.matswuuu.simulator.element.StatsLayout;
 import dev.matswuuu.simulator.element.menu.AbstractMenu;
 import dev.matswuuu.simulator.element.tooltip.Tooltip;
 import dev.matswuuu.simulator.glossary.GlossaryMenuPayload;
@@ -12,60 +12,59 @@ import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.random.BigNumberRange;
 import dev.matswuuu.simulator.util.NumberUtils;
 import dev.matswuuu.simulator.util.TimeUtils;
+import dev.matswuuu.simulator.visual.display.Display;
 import dev.xdark.clientapi.render.font.Font;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.element.AbstractElement;
 import gg.cristalix.enginex.element.Container;
 import gg.cristalix.enginex.element.Rectangle;
 import gg.cristalix.enginex.element.Text;
-import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
+import gg.cristalix.enginex.element.carved.CarvedRectangle;
+import gg.cristalix.enginex.element.layout.LayoutPriority;
+import gg.cristalix.enginex.element.layout.type.GridLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.mask.Mask;
 import gg.cristalix.enginex.event.element.LayoutRescaleEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 public class SproutGlossaryPage extends GlossaryPage {
 
     private static final int INSET = 14;
     private static final int CONTENT_WIDTH = 766 - 2 * INSET;
-    private static final int REWARD_CELL_WIDTH = 370;
     private static final int REWARD_CELL_HEIGHT = 64;
 
     private final Text spawnProbabilityText = new Text();
     private final Text healthText = new Text();
     private final Text lifetimeText = new Text();
-    private final VerticalLayout rewardsGrid = new VerticalLayout();
-    private final AbstractElement<?> rewardsBlock;
-    private final VerticalLayout fieldRewardsGrid = new VerticalLayout();
-    private final AbstractElement<?> fieldRewardsBlock;
+    private final GridLayout rewardsGrid = new GridLayout(LayoutPriority.HORIZONTAL, -1, 2, 10);
+    private final VerticalLayout fieldRewardsGrid = new VerticalLayout(14);
+
+    private Map<String, FieldData> fields;
 
     public SproutGlossaryPage(String pageId) {
         super(pageId);
 
         VerticalLayout characteristics = new VerticalLayout()
                 .addChild(
-                        createRow(0, "\uE1CF Шанс появления", spawnProbabilityText),
-                        createRow(1, "\uE1A6 Здоровье", healthText),
-                        createRow(2, "\uE0C3 Время жизни", lifetimeText)
+                        createRow(0, "\uE1C0 Шанс появления", spawnProbabilityText),
+                        createRow(1, "\uE19A Здоровье", healthText),
+                        createRow(2, "\uE0C4 Время жизни", lifetimeText)
                 );
 
         rightScroll.addChild(createBlock("Характеристики", characteristics));
-        rewardsBlock = addHiddenBlock("Награды", rewardsGrid);
-        fieldRewardsBlock = addHiddenBlock("Дополнительные награды на полях", fieldRewardsGrid);
+        addHiddenBlock("Награды", rewardsGrid);
+        addHiddenBlock("Дополнительные награды на полях", fieldRewardsGrid);
     }
 
-    private AbstractElement<?> addHiddenBlock(String title, VerticalLayout content) {
-        AbstractElement<?> block = createBlock(title, content);
-        block.setEnabled(false);
+    private void addHiddenBlock(String title, AbstractElement<?> content) {
+        AbstractElement<?> block = AbstractMenu.getBlock(title, CONTENT_WIDTH, content)
+                .setInset(14)
+                .setColor(AbstractMenu.BACKGROUND_COLOR);
         rightScroll.addChild(block);
-        return block;
     }
 
     private static AbstractElement<?> createBlock(String title, VerticalLayout content) {
@@ -86,53 +85,54 @@ public class SproutGlossaryPage extends GlossaryPage {
 
     private void updateRewards(Set<SproutRewardData> rewards) {
         rewardsGrid.clearChildren();
-
-        boolean hasRewards = rewards != null && !rewards.isEmpty();
-        if (hasRewards) {
-            addRewardRows(rewardsGrid, rewards);
-        }
-
-        rewardsBlock.setEnabled(hasRewards);
+        addRewards(rewardsGrid, rewards);
+        rewardsGrid.setEnabled(rewardsGrid.hasChildren());
     }
 
     private void updateFieldRewards(Map<String, Set<SproutRewardData>> fieldRewards) {
         fieldRewardsGrid.clearChildren();
 
-        boolean hasRewards = fieldRewards != null && !fieldRewards.isEmpty();
-        if (hasRewards) {
-            for (Map.Entry<String, Set<SproutRewardData>> entry : fieldRewards.entrySet()) {
-                fieldRewardsGrid.addChild(new Text(entry.getKey())
-                        .setFont(Font.MINECRAFT_FIVE)
-                        .setScale(1.0));
-                addRewardRows(fieldRewardsGrid, entry.getValue());
-            }
+        for (Map.Entry<String, Set<SproutRewardData>> entry : fieldRewards.entrySet()) {
+            FieldData field = fields.get(entry.getKey());
+
+            CompoundDisplay fieldDisplayElement = new CompoundDisplay()
+                    .setSize(new V3(32, 32))
+                    .apply(field.getDisplay());
+            Text fieldNameText = new Text(field.getDisplayName())
+                    .setFont(Font.MINECRAFT_FIVE)
+                    .setScale(1.16)
+                    .setPos(new V3(fieldDisplayElement.getPosX() + fieldDisplayElement.getSizeX() + 10, 0));
+            Container fieldHeader = new Container()
+                    .setSize(new V3(CONTENT_WIDTH, 32))
+                    .addChild(fieldDisplayElement, fieldNameText);
+
+            GridLayout rewardsGrid = new GridLayout(LayoutPriority.HORIZONTAL, -1, 2, 10);
+            addRewards(rewardsGrid, entry.getValue());
+            Enginex.sendChatMessage(entry);
+            fieldRewardsGrid.addChild(new VerticalLayout()
+                    .setSpacing(10)
+                    .addChild(fieldHeader, rewardsGrid));
         }
 
-        fieldRewardsBlock.setEnabled(hasRewards);
+        fieldRewardsGrid.setEnabled(fieldRewardsGrid.hasChildren());
     }
 
-    private static void addRewardRows(VerticalLayout grid, Collection<SproutRewardData> rewards) {
-        List<SproutRewardData> list = new ArrayList<>(rewards);
-        for (int i = 0; i < list.size(); i += 2) {
-            AbstractElement<?> second = i + 1 < list.size()
-                    ? createRewardCell(list.get(i + 1))
-                    : new Container().setSize(new V3(REWARD_CELL_WIDTH, REWARD_CELL_HEIGHT));
-
-            grid.addChild(new HorizontalLayout()
-                    .setSpacing(INSET)
-                    .addChild(createRewardCell(list.get(i)), second));
-        }
+    private void addRewards(GridLayout layout, Collection<SproutRewardData> rewards) {
+        rewards.stream()
+                .sorted(Comparator.comparingDouble(SproutRewardData::getProbability).reversed())
+                .forEach(reward -> layout.addChild(createRewardCell(reward)));
     }
 
     private static AbstractElement<?> createRewardCell(SproutRewardData reward) {
         CompoundDisplay display = new CompoundDisplay()
                 .setSize(new V3(48, 48))
-                .setPos(new V3(8, 8))
+                .setPos(new V3(8, 0))
+                .setOriginAndAlign(Relative.LEFT)
                 .apply(reward.getItem());
 
         Text nameText = new Text(reward.getItem().getDisplayName())
                 .setFont(Font.MINECRAFT_FIVE);
-        Text quantityText = new Text(range(reward.getQuantity()));
+        Text quantityText = new Text(range(reward.getQuantity()) + "шт");
         Text probabilityText = new Text(NumberUtils.formatPercent(reward.getProbability()) + "%")
                 .setPos(new V3(-8, 0))
                 .setOriginAndAlign(Relative.RIGHT);
@@ -142,8 +142,8 @@ public class SproutGlossaryPage extends GlossaryPage {
                 .setPos(new V3(64, 8))
                 .addChild(nameText, quantityText);
 
-        Rectangle ceil = new Rectangle()
-                .setSize(new V3(REWARD_CELL_WIDTH, REWARD_CELL_HEIGHT))
+        CarvedRectangle ceil = new CarvedRectangle()
+                .setSize(new V3((CONTENT_WIDTH - 10) / 2D, REWARD_CELL_HEIGHT))
                 .setColor(AbstractMenu.ROW_BACKGROUND)
                 .addChild(display, infoLayout, probabilityText);
         Tooltip.add(ceil, () -> Tooltip.update(reward.getItem()));
@@ -191,8 +191,9 @@ public class SproutGlossaryPage extends GlossaryPage {
 
     @Override
     protected List<ObjectData> extractObjects(GlossaryMenuPayload response) {
-        List<SproutGlossaryMenuPayload.SproutObjectData> items = ((SproutGlossaryMenuPayload) response).getSproutObjects();
-        return items == null ? null : new ArrayList<>(items);
+        SproutGlossaryMenuPayload payload = (SproutGlossaryMenuPayload) response;
+        this.fields = payload.getFields();
+        return new ArrayList<>(payload.getSproutObjects());
     }
 
     @Override
@@ -202,7 +203,6 @@ public class SproutGlossaryPage extends GlossaryPage {
         }
 
         SproutGlossaryMenuPayload.SproutObjectData sprout = (SproutGlossaryMenuPayload.SproutObjectData) objectData;
-
         spawnProbabilityText.setValue(NumberUtils.formatPercent(sprout.getSpawnProbability()) + "%");
         healthText.setValue(range(sprout.getHealth()));
         lifetimeText.setValue(TimeUtils.formatDuration(TimeUnit.MILLISECONDS, sprout.getLifetimeMillis()));
@@ -211,10 +211,16 @@ public class SproutGlossaryPage extends GlossaryPage {
     }
 
     private static String range(BigNumberRange range) {
-        return String.format(
-                "от %s§r до %s§r",
-                range.getMin().getFormatted(), range.getMax().getFormatted()
-        );
+        BigNumber min = range.getMin();
+        BigNumber max = range.getMax();
+        if (min.equals(max)) {
+            return String.format("%s§r", min.getFormatted());
+        } else {
+            return String.format(
+                    "от %s§r до %s§r",
+                    min.getFormatted(), max.getFormatted()
+            );
+        }
     }
 
 }

@@ -4,6 +4,7 @@ import dev.matswuuu.simulator.beeswarm.sproutbean.SproutReward;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.glossary.GlossaryMenuPayload;
 import dev.matswuuu.simulator.random.BigNumberRange;
+import dev.matswuuu.simulator.visual.display.Display;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -22,6 +23,7 @@ public class SproutGlossaryMenuPayload extends GlossaryMenuPayload {
     public static final String RESPONSE_SPROUT_GLOSSARY = "bss:res-gl-sprout";
 
     private List<SproutObjectData> sproutObjects;
+    private Map<String, FieldData> fields;
 
     @Data
     @NoArgsConstructor
@@ -43,6 +45,15 @@ public class SproutGlossaryMenuPayload extends GlossaryMenuPayload {
         private GameObject item;
         private double probability;
         private BigNumberRange quantity;
+
+    }
+
+    @Data
+    @NoArgsConstructor
+    public static class FieldData {
+
+        private String displayName;
+        private Display display;
 
     }
 

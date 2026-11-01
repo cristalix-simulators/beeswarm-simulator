@@ -23,19 +23,19 @@ class BeeMotionTest {
         assertEquals(-3677692746721775708L, BeeRandom.hash(42L, 7));
 
         assertPose(0L, 0, 0.0,
-                0x3FF8C098DB7EEC4EL, 0x3FFF59B9C40359B8L, 0xBFC0D42579E4E3DDL);
+                0x3FF8C098DB7EEC4EL, 0L, 0xBFC0D42579E4E3DDL);
         assertPose(123456789L, 3, 1000.0,
-                0x3FFCE265E9CA6FE2L, 0x3FE9EABE506BE3F0L, 0x3FC222A077957FC2L);
+                0x3FFCE265E9CA6FE2L, 0L, 0x3FC222A077957FC2L);
         assertPose(-987654321012345L, 17, 123456.25,
-                0xBFF75448F77BC8BCL, 0x3FFC24FAA50EE235L, 0x3FF9B812E7C98474L);
+                0xBFF75448F77BC8BCL, 0L, 0x3FF9B812E7C98474L);
         assertPose(Long.MAX_VALUE, 49, 2.0E9 + 0.5,
-                0xC007C8A5A871D78BL, 0x3FECB529972EA609L, 0x4005B249652ADD07L);
+                0xC007C8A5A871D78BL, 0L, 0x4005B249652ADD07L);
         assertPose(-3677692746721775708L, 7, 77777.75,
-                0xC000233259C643DFL, 0x3FD801C1AAD2B7C9L, 0x3FC7B899D709168FL);
+                0xC000233259C643DFL, 0L, 0x3FC7B899D709168FL);
     }
 
     @Test
-    void staysInItsRingAroundTheOwner() {
+    void staysInItsRingLevelWithTheOwnersFeet() {
         double[] pose = new double[3];
         for (int index = 0; index < 50; index++) {
             long seed = BeeRandom.hash(SEED, index);
@@ -46,8 +46,7 @@ class BeeMotionTest {
                 double distance = Math.hypot(pose[0], pose[2]);
                 assertTrue(Math.abs(distance - radius) <= MAX_HORIZONTAL_DRIFT,
                         "index=" + index + ", tick=" + tick + ", distance=" + distance);
-                assertTrue(pose[1] >= 0.35 && pose[1] < 2.25,
-                        "index=" + index + ", tick=" + tick + ", height=" + pose[1]);
+                assertEquals(0, pose[1], "index=" + index + ", tick=" + tick);
             }
         }
     }

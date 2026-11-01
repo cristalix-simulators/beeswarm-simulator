@@ -74,6 +74,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     private HiveSlotService hiveSlotService;
     private BeeService beeService;
     private BeeSwarmService beeSwarmService;
+    private FieldService fieldService;
 
     private HiveSlotMenu hiveSlotMenu;
 
@@ -163,7 +164,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
 
         PollenService pollenService = new PollenService();
         FlowerService flowerService = new FlowerService(configModule.getFlowerConfig(), pollenService);
-        FieldService fieldService = new FieldService(worldService, flowerService, configModule.getFieldConfig());
+        this.fieldService = new FieldService(worldService, flowerService, configModule.getFieldConfig());
         Bukkit.getScheduler().runTaskTimer(plugin, fieldService::respawnFlowers,
                 FieldService.RESPAWN_TICKS_INTERVAL, FieldService.RESPAWN_TICKS_INTERVAL);
 
@@ -207,7 +208,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     protected void registerMessageListeners() {
         super.registerMessageListeners();
         messageService.registerListener(new ClickHiveSlotPayloadListener(hiveSlotMenu));
-        messageService.registerListener(new SproutGlossaryItemsPayloadListener(messageService, configModule.getSproutConfig(), gameObjectService));
+        messageService.registerListener(new SproutGlossaryItemsPayloadListener(messageService, configModule.getSproutConfig(), fieldService, gameObjectService));
         messageService.registerListener(new PlayerSettingsUpdatePayloadListener<>(settingsService, BeeSwarmPlayerSettings.class));
     }
 

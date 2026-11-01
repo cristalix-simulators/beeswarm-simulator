@@ -3,6 +3,8 @@ package dev.matswuuu.simulator.beeswarm.sprout.glossary;
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.message.MessageService;
 import dev.matswuuu.message.PayloadListener;
+import dev.matswuuu.simulator.beeswarm.field.Field;
+import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.sprout.config.SproutConfig;
 import dev.matswuuu.simulator.beeswarm.sprout.config.SproutDefinition;
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutReward;
@@ -14,12 +16,7 @@ import dev.matswuuu.simulator.stat.range.StatRangeSet;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class SproutGlossaryItemsPayloadListener
@@ -27,15 +24,18 @@ public class SproutGlossaryItemsPayloadListener
 
     private final MessageService messageService;
     private final ConfigSupplier<SproutConfig> sproutConfig;
+    private final FieldService fieldService;
     private final GameObjectService gameObjectService;
 
     public SproutGlossaryItemsPayloadListener(
             MessageService messageService,
             ConfigSupplier<SproutConfig> sproutConfig,
+            FieldService fieldService,
             GameObjectService gameObjectService
     ) {
         this.messageService = messageService;
         this.sproutConfig = sproutConfig;
+        this.fieldService = fieldService;
         this.gameObjectService = gameObjectService;
     }
 
@@ -50,10 +50,11 @@ public class SproutGlossaryItemsPayloadListener
         response.setCategory(SproutGlossaryMenuPayload.CATEGORY);
         response.setOffset(request.getOffset());
         response.setSproutObjects(new ArrayList<>());
+        response.setFields(new LinkedHashMap<>());
 
         List<SproutDefinition> definitions = sproutConfig.get().getSprouts()
                 .stream()
-                .sorted((a, b) -> a.getName().compareTo(b.getName()))
+                .sorted(Comparator.comparing(SproutDefinition::getName))
                 .toList();
         response.setTotal(definitions.size());
 
@@ -71,6 +72,9 @@ public class SproutGlossaryItemsPayloadListener
             items.add(toSprout(definitions.get(i)));
         }
         response.setSproutObjects(items);
+
+        response.setFields(fieldService.getFields().stream()
+                .collect(Collectors.toMap(Field::getName, this::toField)));
 
         messageService.send(
                 player,
@@ -106,6 +110,13 @@ public class SproutGlossaryItemsPayloadListener
         }
         data.setFieldRewards(fieldRewards);
 
+        return data;
+    }
+
+    private SproutGlossaryMenuPayload.FieldData toField(Field field) {
+        SproutGlossaryMenuPayload.FieldData data = new SproutGlossaryMenuPayload.FieldData();
+        data.setDisplayName(field.getDisplayName());
+        data.setDisplay(field.getTextureDisplay());
         return data;
     }
 

@@ -26,19 +26,17 @@ public strictfp class BeeMotion {
      * The radius grows with {@code sqrt(index)}, so a new bee never moves the others.
      */
     private final double RADIUS_STEP = 0.3;
-    private final double MIN_HEIGHT = 0.6;
-    private final double HEIGHT_RANGE = 1.4;
     /**
      * The whole ring turns once a minute.
      */
     private final double ORBIT_SPEED = 2 * Math.PI / 1200;
     private final double MAX_DRIFT = 0.5;
-    private final double MAX_BOB = 0.25;
     private final double MIN_DRIFT_PERIOD = 40;
     private final double MAX_DRIFT_PERIOD = 100;
 
     /**
-     * Writes where a following bee is relative to its owner's feet.
+     * Writes where a following bee is relative to its owner's feet. Bees fly level with the
+     * owner's feet, so the y offset is always zero.
      *
      * @param seed  the bee's seed
      * @param index the bee's place in the swarm
@@ -48,10 +46,9 @@ public strictfp class BeeMotion {
     public void follow(long seed, int index, double tick, double[] out) {
         double radius = MIN_RADIUS + RADIUS_STEP * StrictMath.sqrt(index + 0.5);
         double angle = index * GOLDEN_ANGLE + ORBIT_SPEED * tick;
-        double height = MIN_HEIGHT + HEIGHT_RANGE * BeeRandom.unit(seed, 0);
 
         out[0] = radius * StrictMath.cos(angle) + drift(seed, 0, MAX_DRIFT, tick);
-        out[1] = height + drift(seed, 1, MAX_BOB, tick);
+        out[1] = 0;
         out[2] = radius * StrictMath.sin(angle) + drift(seed, 2, MAX_DRIFT, tick);
     }
 

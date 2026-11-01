@@ -7,8 +7,9 @@ import lombok.Setter;
 /**
  * A bee of the player's swarm as the client draws it: a fake armor stand carrying the bee's model.
  *
- * <p>The armor stand eases towards the point {@link BeeMotion} gives instead of jumping to it, so
- * the swarm trails its owner rather than moving rigidly with them. The easing is client-only: the
+ * <p>The armor stand eases horizontally towards the point {@link BeeMotion} gives instead of jumping
+ * to it, so the swarm trails its owner rather than moving rigidly with them, while its height always
+ * matches the owner's feet exactly. The easing is client-only: the
  * server answers with the exact point, and the two meet whenever the owner stands still.
  */
 class SwarmBee {
@@ -78,17 +79,17 @@ class SwarmBee {
         double previousX = x;
         double previousZ = z;
 
+        // Height is never eased: bees stay level with the owner's feet even mid-jump.
+        y = targetY;
+
         double dx = targetX - x;
-        double dy = targetY - y;
         double dz = targetZ - z;
-        if (dx * dx + dy * dy + dz * dz > SNAP_DISTANCE_SQUARED) {
+        if (dx * dx + dz * dz > SNAP_DISTANCE_SQUARED) {
             x = targetX;
-            y = targetY;
             z = targetZ;
         } else {
             double progress = 1 - Math.exp(-frameSeconds / lagSeconds);
             x += dx * progress;
-            y += dy * progress;
             z += dz * progress;
         }
 
