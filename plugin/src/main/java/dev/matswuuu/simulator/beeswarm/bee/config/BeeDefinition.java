@@ -14,7 +14,9 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 
 @Data
 public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefinition, HasStatsDefinition {
@@ -57,6 +59,11 @@ public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefini
      * without one keeps playing the model's own animation there.
      */
     private String gatherAnimation;
+    /**
+     * The abilities the bee can spawn.
+     */
+    @NotNull
+    private Set<@Valid @NotNull BeeAbilityProperties> abilities = Collections.emptySet();
 
     @Override
     public String getName() {
