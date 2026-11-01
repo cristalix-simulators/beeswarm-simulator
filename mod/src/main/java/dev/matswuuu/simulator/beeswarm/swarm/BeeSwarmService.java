@@ -11,16 +11,19 @@ import gg.cristalix.enginex.Enginex;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 /**
  * Draws the player's own bees, which exist on the server only as data.
  *
- * <p>The server sends the roster ({@link BeeSwarmPayload}) and its tick ({@link BeeClockPayload}),
- * never positions. Every frame each bee is placed where {@link BeeMotion} puts it relative to the
- * player at the tick {@link BeeClock} estimates, which is where the server believes it is.
+ * <p>The server sends the roster ({@link BeeSwarmPayload}), its tick ({@link BeeClockPayload}) and
+ * the flights of bees it sends somewhere ({@link BeeFlightPayload}), never a stream of positions.
+ * Every frame each bee is placed where {@link BeeMotion} puts it relative to the player at the tick
+ * {@link BeeClock} estimates, which is where the server believes it is.
  */
 public class BeeSwarmService implements Bean {
 
@@ -34,7 +37,11 @@ public class BeeSwarmService implements Bean {
     private static final double MAX_FRAME_SECONDS = 0.25;
 
     private final BeeClock clock = new BeeClock();
-    private final double[] offset = new double[3];
+    private final double[] position = new double[3];
+    /**
+     * key = slot id
+     */
+    private final Map<Integer, BeeFlight> flights = new HashMap<>();
     private List<SwarmBee> bees = new ArrayList<>();
     private World world;
     private long lastFrameNanos;
@@ -53,6 +60,13 @@ public class BeeSwarmService implements Bean {
                     setSwarm(payload.getBees());
                 }
         );
+        MessageService.registerListener(
+                BeeFlightPayload.class, BeeFlightPayload.CHANNEL,
+                payload -> {
+                    clock.onServerTick(payload.getTick(), System.nanoTime());
+                    setFlights(payload.getFlights());
+                }
+        );
         Enginex.registerEvent(GameLoop.class, event -> render());
     }
 
@@ -60,11 +74,12 @@ public class BeeSwarmService implements Bean {
     public void destroy() {
         bees.forEach(SwarmBee::remove);
         bees = new ArrayList<>();
+        flights.clear();
     }
 
     /**
      * Keeps the armor stand of every bee whose slot and model did not change, so a roster update
-     * does not make the whole swarm blink.
+     * does not make the whole swarm blink. Flights of bees that left the swarm are dropped.
      */
     private void setSwarm(List<SwarmBeeData> roster) {
         Map<Integer, SwarmBee> previous = new HashMap<>();
@@ -73,8 +88,10 @@ public class BeeSwarmService implements Bean {
         }
 
         List<SwarmBee> next = new ArrayList<>(roster.size());
+        Set<Integer> slotIds = new HashSet<>();
         for (int index = 0; index < roster.size(); index++) {
             SwarmBeeData data = roster.get(index);
+            slotIds.add(data.getSlotId());
             SwarmBee bee = previous.remove(data.getSlotId());
             if (bee != null && bee.getData().equals(data)) {
                 bee.setIndex(index);
@@ -89,6 +106,23 @@ public class BeeSwarmService implements Bean {
 
         previous.values().forEach(SwarmBee::remove);
         bees = next;
+        flights.keySet().retainAll(slotIds);
+    }
+
+    /**
+     * Ignores flights of bees not in the swarm, such as ones sent just before the bees were hidden.
+     */
+    private void setFlights(List<BeeFlight> received) {
+        Set<Integer> slotIds = new HashSet<>();
+        for (SwarmBee bee : bees) {
+            slotIds.add(bee.getData().getSlotId());
+        }
+
+        for (BeeFlight flight : received) {
+            if (slotIds.contains(flight.getSlotId())) {
+                flights.put(flight.getSlotId(), flight);
+            }
+        }
     }
 
     private void render() {
@@ -110,20 +144,50 @@ public class BeeSwarmService implements Bean {
         double ownerX = player.getPrevX() + (player.getX() - player.getPrevX()) * partialTicks;
         double ownerY = player.getPrevY() + (player.getY() - player.getPrevY()) * partialTicks;
         double ownerZ = player.getPrevZ() + (player.getZ() - player.getPrevZ()) * partialTicks;
+        double ownerYaw = getBodyYaw(player, partialTicks);
 
         for (SwarmBee bee : bees) {
-            ModelDisplay model = bee.getData().getModelDisplay();
+            SwarmBeeData data = bee.getData();
+            BeeFlight flight = flights.get(data.getSlotId());
+            if (flight != null && flight.isFinished(tick)) {
+                flights.remove(data.getSlotId());
+                flight = null;
+            }
+
+            ModelDisplay model = data.getModelDisplay();
             if (model == null) continue;
 
-            BeeMotion.follow(bee.getData().getSeed(), bee.getIndex(), tick, offset);
-            double x = ownerX + offset[0];
-            double y = ownerY + offset[1];
-            double z = ownerZ + offset[2];
+            if (flight == null) {
+                BeeMotion.follow(data.getSeed(), bee.getIndex(), tick, position);
+                position[0] += ownerX;
+                position[1] += ownerY;
+                position[2] += ownerZ;
+            } else {
+                BeeMotion.fly(flight, data.getSeed(), bee.getIndex(), tick, ownerX, ownerY, ownerZ, ownerYaw, position);
+            }
+
+            double x = position[0];
+            double y = position[1];
+            double z = position[2];
             if (!bee.hasEntity()) {
                 bee.attach(spawnEntity(currentWorld, model, x, y, z), x, y, z);
             }
-            bee.moveTowards(x, y, z, frameSeconds);
+            if (flight == null) {
+                bee.moveTowards(x, y, z, frameSeconds);
+            } else {
+                bee.fly(flight, x, y, z, BeeMotion.spinSpeed(flight, tick), frameSeconds);
+            }
         }
+    }
+
+    /**
+     * The way the player's body faces this frame, which is what the bag on their back turns with.
+     * Interpolated the way the game draws it, across ±180° the short way round.
+     */
+    private static double getBodyYaw(EntityPlayerSP player, float partialTicks) {
+        double previous = player.getPrevRenderYawOffset();
+        double turn = ((player.getRenderYawOffset() - previous) % 360 + 540) % 360 - 180;
+        return previous + turn * partialTicks;
     }
 
     private FakeEntityArmorStand spawnEntity(World world, ModelDisplay model, double x, double y, double z) {

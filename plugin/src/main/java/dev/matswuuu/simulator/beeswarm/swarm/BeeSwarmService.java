@@ -20,7 +20,7 @@ import java.util.concurrent.ThreadLocalRandom;
  * Keeps each player's bees following them, and answers where every bee is.
  *
  * <p>Bees are not entities. The owner's client draws them and moves them with {@link BeeMotion},
- * the same function {@link #getBeeLocation} evaluates here, so the server never sends a position.
+ * the same function {@link #getBeeLocation} evaluates here, so the server never streams positions.
  * Every {@link BeeClockPayload#INTERVAL_TICKS} ticks the client gets what it cannot derive itself:
  * a {@link BeeSwarmPayload} if the roster changed, a {@link BeeClockPayload} otherwise. Both carry
  * the server tick. The swarm is also sent when the client's mods load.
@@ -28,6 +28,12 @@ import java.util.concurrent.ThreadLocalRandom;
  * <p>Following bees are placed relative to the owner, and each side uses its own view of where the
  * owner is, so the two agree while the owner stands still and drift apart by at most the owner's
  * movement during one network delay. Nobody but the owner sees a player's bees.
+ *
+ * <p>A bee the server sends somewhere, such as to convert pollen at the hive, gets a
+ * {@link BeeFlight}, sent in a {@link BeeFlightPayload} the tick it is planned. Its waypoints carry
+ * their ticks, so both sides move the bee in step, and the server acts at a waypoint's tick exactly
+ * when the owner sees the bee reach it. The bag on the owner's back turns with the owner's yaw,
+ * which the client takes from the body and the server from the head.
  *
  * <p>Hiding bees ({@link BeeSwarmPlayerSettings#isHideBees()}) is a roster of zero bees: the server
  * keeps tracking every bee, only the drawing stops.
@@ -94,10 +100,24 @@ public class BeeSwarmService {
                 .flatMap(swarm -> swarm.getBeeLocation(slotId, player.getLocation(), MinecraftServer.currentTick));
     }
 
+    /**
+     * Sends bees of the swarm on new flights, which replace whatever flights they had, and tells the
+     * owner's client.
+     */
+    public void fly(BeeSwarm swarm, int tick, List<BeeFlight> flights) {
+        if (flights.isEmpty()) return;
+
+        flights.forEach(swarm::setFlight);
+        if (!swarm.getOwner().<BeeSwarmPlayerSettings>getSettings().isHideBees()) {
+            send(swarm, BeeFlightPayload.CHANNEL, new BeeFlightPayload(tick, flights));
+        }
+    }
+
     public void tick() {
         int tick = MinecraftServer.currentTick;
         if (tick % BeeClockPayload.INTERVAL_TICKS == 0) {
             for (BeeSwarm swarm : swarms.values()) {
+                swarm.removeFinishedFlights(tick);
                 if (swarm.refresh()) {
                     sendSwarm(swarm, tick);
                 } else {
@@ -130,9 +150,18 @@ public class BeeSwarmService {
         sendSwarm(swarm, tick, swarm.getOwner().<BeeSwarmPlayerSettings>getSettings().isHideBees());
     }
 
+    /**
+     * Sends the roster, followed by every flight still under way, since a client that missed them
+     * would draw those bees following.
+     */
     private void sendSwarm(BeeSwarm swarm, int tick, boolean hideBees) {
         List<SwarmBeeData> bees = hideBees ? List.of() : swarm.getBees();
         send(swarm, BeeSwarmPayload.CHANNEL, new BeeSwarmPayload(tick, bees));
+
+        swarm.removeFinishedFlights(tick);
+        if (!hideBees && !swarm.getFlights().isEmpty()) {
+            send(swarm, BeeFlightPayload.CHANNEL, new BeeFlightPayload(tick, List.copyOf(swarm.getFlights())));
+        }
     }
 
     private void sendClock(BeeSwarm swarm, int tick) {

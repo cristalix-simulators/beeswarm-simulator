@@ -55,23 +55,15 @@ use `sourcePath` for the local artifact and `outputPath` for the remote destinat
   (`equipment`) is written down in the module's class comment. Do not add a field
   to reach a service whose reader is already a platform registry.
 - **Jackson 3.** Import `tools.jackson.databind.*`, never `com.fasterxml.*`.
-- **No i18n layer.** User-facing strings are hardcoded literals.
-- **Configs** live in `plugin/src/main/resources/configs/` and are loaded by
-  `ClasspathConfigProvider`. Keys are paths inside a merged tree, not filenames.
 - **Channel strings** are `"bss:<name>"` and must not be renamed. The one
   exception is `BssChannel.CLIENT_INFO`, which is `"mtsw:info"` — frozen from
   the monolith and just as unrenameable, so do not "fix" it to a `bss:` prefix.
 - **Never** call the Bukkit API from the injected `executor`; it is a
   virtual-thread pool for I/O and database writes only.
-- **Every scheduled task** goes through `SafeScheduler`, because Bukkit
-  permanently cancels a repeating task that throws. *(`SafeScheduler` lives in
-  this repo, not in simulator-core. `guard` is the Bukkit-free, unit-tested part;
-  `scheduleRepeating` needs a live server, so schedule from the main thread and
-  never from the injected `executor`.)*
 
 ## Test
 
-JUnit 5 + Mockito on the `plugin` module.
+No tests
 
 ```sh
 ./gradlew :plugin:test

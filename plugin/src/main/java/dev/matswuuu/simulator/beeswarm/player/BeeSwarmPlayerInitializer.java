@@ -5,6 +5,7 @@ import dev.matswuuu.simulator.battlepass.BattlePassService;
 import dev.matswuuu.simulator.beeswarm.bee.BeeService;
 import dev.matswuuu.simulator.beeswarm.equipment.Equipment;
 import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentConfig;
+import dev.matswuuu.simulator.beeswarm.hive.HivePollenConversionService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotService;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmService;
 import dev.matswuuu.simulator.booster.BoosterService;
@@ -38,6 +39,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
     private final HiveSlotService hiveSlotService;
     private final BeeService beeService;
     private final BeeSwarmService beeSwarmService;
+    private final HivePollenConversionService hivePollenConversionService;
     private final ConfigSupplier<EquipmentConfig> equipmentConfig;
 
     public BeeSwarmPlayerInitializer(SimulatorWorldService worldService,
@@ -65,6 +67,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
                                      HiveSlotService hiveSlotService,
                                      BeeService beeService,
                                      BeeSwarmService beeSwarmService,
+                                     HivePollenConversionService hivePollenConversionService,
                                      ConfigSupplier<EquipmentConfig> equipmentConfig) {
         super(
                 BIND_CATEGORY,
@@ -94,6 +97,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
         this.hiveSlotService = hiveSlotService;
         this.beeService = beeService;
         this.beeSwarmService = beeSwarmService;
+        this.hivePollenConversionService = hivePollenConversionService;
         this.equipmentConfig = equipmentConfig;
     }
 
@@ -132,9 +136,13 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
         }
     }
 
+    /**
+     * Runs on quit before the player is saved, so the pollen their bees carry is back in the bag.
+     */
     @Override
     public void destroy(BeeSwarmPlayer simulatorPlayer) {
         super.destroy(simulatorPlayer);
+        hivePollenConversionService.stop(simulatorPlayer);
         beeSwarmService.removeSwarm(simulatorPlayer);
     }
 

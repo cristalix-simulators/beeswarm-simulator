@@ -7,10 +7,14 @@ import lombok.Setter;
 /**
  * A bee of the player's swarm as the client draws it: a fake armor stand carrying the bee's model.
  *
- * <p>The armor stand eases horizontally towards the point {@link BeeMotion} gives instead of jumping
- * to it, so the swarm trails its owner rather than moving rigidly with them, while its height always
- * matches the owner's feet exactly. The easing is client-only: the
- * server answers with the exact point, and the two meet whenever the owner stands still.
+ * <p>While following, the armor stand eases horizontally towards the point {@link BeeMotion} gives
+ * instead of jumping to it, so the swarm trails its owner rather than moving rigidly with them,
+ * while its height always matches the owner's feet exactly. The easing is client-only: the server
+ * answers with the exact point, and the two meet whenever the owner stands still.
+ *
+ * <p>On a flight the armor stand is where the flight puts the bee, because the server acts the
+ * moment the bee gets somewhere. Only the gap a new flight opens, to where the bee was drawn, closes
+ * over a moment instead of making the bee jump.
  */
 class SwarmBee {
 
@@ -21,6 +25,11 @@ class SwarmBee {
     private static final double MIN_LAG_SECONDS = 0.12;
     private static final double MAX_LAG_SECONDS = 0.3;
     private static final double TURN_LAG_SECONDS = 0.15;
+    /**
+     * How fast the gap a new flight opens closes: by a factor of e in this time.
+     */
+    private static final double CATCH_UP_SECONDS = 0.1;
+    private static final double TICKS_PER_SECOND = 20;
     /**
      * Farther than this, the owner teleported, so easing would only drag the bee across the map.
      */
@@ -42,6 +51,16 @@ class SwarmBee {
      * Never wrapped, so the head does not spin round when it crosses ±180°.
      */
     private double yaw;
+    /**
+     * The flight the bee was last placed on, {@code null} while it follows.
+     */
+    private BeeFlight flight;
+    /**
+     * Where the armor stand is minus where the flight puts the bee.
+     */
+    private double gapX;
+    private double gapY;
+    private double gapZ;
 
     SwarmBee(SwarmBeeData data, int index) {
         this.data = data;
@@ -78,6 +97,7 @@ class SwarmBee {
     void moveTowards(double targetX, double targetY, double targetZ, double frameSeconds) {
         double previousX = x;
         double previousZ = z;
+        flight = null;
 
         // Height is never eased: bees stay level with the owner's feet even mid-jump.
         y = targetY;
@@ -93,12 +113,54 @@ class SwarmBee {
             z += dz * progress;
         }
 
-        double movedX = x - previousX;
-        double movedZ = z - previousZ;
-        if (movedX * movedX + movedZ * movedZ > MIN_TURN_DISTANCE_SQUARED) {
-            double targetYaw = Math.toDegrees(Math.atan2(-movedX, movedZ));
-            double turn = ((targetYaw - yaw) % 360 + 540) % 360 - 180;
-            yaw += turn * (1 - Math.exp(-frameSeconds / TURN_LAG_SECONDS));
+        place(previousX, previousZ, 0, frameSeconds);
+    }
+
+    /**
+     * @param flight    the flight the target comes from, told apart from the last one by identity
+     * @param spinSpeed degrees per tick the bee turns about itself, see {@link BeeMotion#spinSpeed}
+     */
+    void fly(BeeFlight flight, double targetX, double targetY, double targetZ, double spinSpeed, double frameSeconds) {
+        double previousX = x;
+        double previousZ = z;
+
+        if (flight != this.flight) {
+            this.flight = flight;
+            gapX = x - targetX;
+            gapY = y - targetY;
+            gapZ = z - targetZ;
+            if (gapX * gapX + gapY * gapY + gapZ * gapZ > SNAP_DISTANCE_SQUARED) {
+                gapX = 0;
+                gapY = 0;
+                gapZ = 0;
+            }
+        } else {
+            double decay = Math.exp(-frameSeconds / CATCH_UP_SECONDS);
+            gapX *= decay;
+            gapY *= decay;
+            gapZ *= decay;
+        }
+
+        x = targetX + gapX;
+        y = targetY + gapY;
+        z = targetZ + gapZ;
+        place(previousX, previousZ, spinSpeed, frameSeconds);
+    }
+
+    /**
+     * Spins the head, or turns it towards where the bee moved, and moves the armor stand.
+     */
+    private void place(double previousX, double previousZ, double spinSpeed, double frameSeconds) {
+        if (spinSpeed != 0) {
+            yaw += spinSpeed * TICKS_PER_SECOND * frameSeconds;
+        } else {
+            double movedX = x - previousX;
+            double movedZ = z - previousZ;
+            if (movedX * movedX + movedZ * movedZ > MIN_TURN_DISTANCE_SQUARED) {
+                double targetYaw = Math.toDegrees(Math.atan2(-movedX, movedZ));
+                double turn = ((targetYaw - yaw) % 360 + 540) % 360 - 180;
+                yaw += turn * (1 - Math.exp(-frameSeconds / TURN_LAG_SECONDS));
+            }
         }
 
         entity.teleport(x, y, z);

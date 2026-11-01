@@ -1,44 +1,84 @@
 package dev.matswuuu.simulator.beeswarm.pollen;
 
-import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.stat.BeeSwarmStats;
 import dev.matswuuu.simulator.number.BigNumber;
 
+/**
+ * Turns the pollen in a player's bag into honey, one bee's load at a time: a bee takes pollen from
+ * the bag, and the honey is made once the bee has finished converting it.
+ */
 public class PollenConversionService {
 
     private static final String POLLEN_RESOURCE = "pollen";
     private static final String HONEY_RESOURCE = "honey";
 
+    public BigNumber getPollen(BeeSwarmPlayer simulatorPlayer) {
+        return simulatorPlayer.requireResource(POLLEN_RESOURCE).getValue();
+    }
+
     /**
-     * Converts pollen into honey: the bee takes up to its conversion amount of pollen from the
-     * player's bag and turns it into honey, scaled by the player's conversion multiplier.
+     * A bee takes pollen out of the player's bag to convert it.
      *
      * <pre>
-     * taken = min(conversionAmount, currentPollen)
-     * honey = taken * conversionMultiplier
+     * taken = min(amount, currentPollen)
      * </pre>
      *
-     * {@code taken} is subtracted from the {@code pollen} resource and {@code honey} is credited
-     * to the {@code honey} resource. When the bag holds at least {@code conversionAmount}, this
-     * is exactly {@code honey = conversionAmount * conversionMultiplier}; when it holds less, the
-     * bee converts only what is left. If the bag is empty ({@code currentPollen <= 0}), nothing
-     * happens.
+     * {@code taken} is subtracted from the {@code pollen} resource. If the bag is empty
+     * ({@code currentPollen <= 0}), nothing is taken.
      *
-     * @param simulatorPlayer the player whose pollen is converted
-     * @param bee             the converting bee
+     * @param simulatorPlayer the player whose bag the pollen is taken from
+     * @param amount          how much the bee takes at most, normally its conversion amount
+     * @return the pollen taken, zero if none
      */
-    public void convertPollen(BeeSwarmPlayer simulatorPlayer, Bee bee) {
-        BigNumber currentPollen = simulatorPlayer.requireResource(POLLEN_RESOURCE).getValue();
-        if (currentPollen.lessThanOrEqual(BigNumber.ZERO)) {
-            return;
+    public BigNumber takePollen(BeeSwarmPlayer simulatorPlayer, BigNumber amount) {
+        BigNumber taken = amount.atMost(getPollen(simulatorPlayer));
+        if (taken.lessThanOrEqual(BigNumber.ZERO)) {
+            return BigNumber.ZERO;
         }
 
-        BigNumber taken = bee.getConversionAmount().atMost(currentPollen);
-        BigNumber honey = taken.multiply(simulatorPlayer.getStatValue(BeeSwarmStats.CONVERSION_MULTIPLIER));
-
         simulatorPlayer.subtractResource(POLLEN_RESOURCE, taken);
+        return taken;
+    }
+
+    /**
+     * Turns pollen a bee took into honey, scaled by the player's conversion multiplier.
+     *
+     * <pre>
+     * honey = pollen * conversionMultiplier
+     * </pre>
+     *
+     * {@code honey} is credited to the {@code honey} resource.
+     *
+     * @param simulatorPlayer the player the honey is credited to
+     * @param pollen          the pollen the bee took, see {@link #takePollen}
+     */
+    public void makeHoney(BeeSwarmPlayer simulatorPlayer, BigNumber pollen) {
+        BigNumber honey = pollen.multiply(simulatorPlayer.getStatValue(BeeSwarmStats.CONVERSION_MULTIPLIER));
         simulatorPlayer.addResource(HONEY_RESOURCE, honey);
+    }
+
+    /**
+     * Puts pollen a bee took but never converted back into the player's bag.
+     *
+     * <pre>
+     * free     = capacity - currentPollen
+     * returned = min(pollen, free)
+     * </pre>
+     *
+     * {@code returned} is credited to the {@code pollen} resource. The bag never exceeds its
+     * capacity: pollen that no longer fits is discarded, as it is when harvesting.
+     *
+     * @param simulatorPlayer the player whose bag the pollen goes back into
+     * @param pollen          the pollen the bee took, see {@link #takePollen}
+     */
+    public void returnPollen(BeeSwarmPlayer simulatorPlayer, BigNumber pollen) {
+        BigNumber freeSpace = simulatorPlayer.getStatValue(BeeSwarmStats.CAPACITY)
+                .subtract(getPollen(simulatorPlayer));
+        BigNumber returned = pollen.atMost(freeSpace);
+        if (returned.greaterThan(BigNumber.ZERO)) {
+            simulatorPlayer.addResource(POLLEN_RESOURCE, returned);
+        }
     }
 
 }

@@ -34,6 +34,10 @@ public class HiveSlotService {
      * key = slot id
      */
     private final Map<Integer, HiveSlotModel> models = new HashMap<>();
+    /**
+     * key = slot id
+     */
+    private final Map<Integer, Location> conversionPoints = new HashMap<>();
     private final VisualObjectService visualObjectService;
     private final SimulatorWorldService worldService;
     private final GameObjectService gameObjectService;
@@ -105,6 +109,8 @@ public class HiveSlotService {
         visualObjectService.addVisualObjects(model);
         TableUtils.listAdd(slots, worldId, id, model);
         models.put(slotId, model);
+        double[] beeOffset = slotDefinition.getBeeOffset();
+        conversionPoints.put(slotId, location.clone().add(beeOffset[0], beeOffset[1], beeOffset[2]));
 
         log.info("Added hive slot. worldId={}, id={}, index={}, slotId={}, location={}",
                 worldId, id, index, slotId, location.toVector());
@@ -113,6 +119,14 @@ public class HiveSlotService {
     private static String getDisplayName(HiveSlotDefinition slotDefinition, int index) {
         return slotDefinition.getDisplayName()
                 .replace("%index%", String.valueOf(index + 1));
+    }
+
+    /**
+     * @return where a bee converting pollen spins in the slot, or empty if no slot on the map has
+     * that id
+     */
+    public Optional<Location> getConversionPoint(int slotId) {
+        return Optional.ofNullable(conversionPoints.get(slotId)).map(Location::clone);
     }
 
     public Optional<HiveSlotDefinition> getSlotDefinition(String id) {

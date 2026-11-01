@@ -118,6 +118,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 hiveSlotService,
                 beeService,
                 beeSwarmService,
+                hivePollenConversionService,
                 configModule.getEquipmentConfig()
         );
     }
@@ -181,16 +182,18 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
 
         this.hiveSlotService = new HiveSlotService(visualObjectService, worldService, gameObjectService, configModule.getHiveSlotConfig());
         this.hiveSlotMenu = new HiveSlotMenu(messageService, beeService);
-        PollenConversionService pollenConversionService = new PollenConversionService();
-        this.hivePollenConversionService = new HivePollenConversionService(
-                worldService, pollenConversionService, hudService, configModule.getHiveSlotConfig());
-        Bukkit.getScheduler().runTaskTimer(plugin, hivePollenConversionService::tick,
-                HivePollenConversionService.TICKS_INTERVAL, HivePollenConversionService.TICKS_INTERVAL);
 
         this.beeSwarmService = new BeeSwarmService(messageService);
         settingsService.registerUpdateHandler(new BeeSwarmSettingsHandler(beeSwarmService));
         Bukkit.getScheduler().runTaskTimer(plugin, beeSwarmService::tick,
                 BeeSwarmService.TICKS_INTERVAL, BeeSwarmService.TICKS_INTERVAL);
+
+        PollenConversionService pollenConversionService = new PollenConversionService();
+        this.hivePollenConversionService = new HivePollenConversionService(
+                worldService, beeSwarmService, hiveSlotService, pollenConversionService, hudService,
+                configModule.getHiveSlotConfig());
+        Bukkit.getScheduler().runTaskTimer(plugin, hivePollenConversionService::tick,
+                HivePollenConversionService.TICKS_INTERVAL, HivePollenConversionService.TICKS_INTERVAL);
 
         hudService.<BeeSwarmPlayer>registerDataProvider("pollen", simulatorPlayer -> Map.of(
                 "value", simulatorPlayer.getResource("pollen")
