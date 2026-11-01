@@ -3,16 +3,19 @@ package dev.matswuuu.simulator.beeswarm.hive;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.element.CompoundDisplay;
 import dev.matswuuu.simulator.element.StatsLayout;
+import dev.matswuuu.simulator.element.block.BlockElement;
 import dev.matswuuu.simulator.element.menu.AbstractMenu;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.xdark.clientapi.render.font.Font;
-import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.AbstractElement;
 import gg.cristalix.enginex.element.Container;
+import gg.cristalix.enginex.element.Rectangle;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.carved.ProgressBar;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
+import gg.cristalix.enginex.element.mask.Mask;
+import gg.cristalix.enginex.event.element.LayoutRescaleEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 import lombok.Getter;
@@ -26,7 +29,7 @@ public class HiveSlotMenu extends AbstractMenu {
     private Text levelText;
     private Text xpText;
     private ProgressBar xpProgressBar;
-    private StatsLayout statsLayout;
+    private VerticalLayout characteristicsLayout;
 
     @Getter
     private int slotId;
@@ -36,12 +39,12 @@ public class HiveSlotMenu extends AbstractMenu {
     public HiveSlotMenu() {
         AbstractElement<?> topBlock = topBlock();
         AbstractElement<?> xpBlock = xpBlock();
-        AbstractElement<?> statsBlock = statsBlock();
+        AbstractElement<?> characteristicsBlock = characteristicsBlock();
         VerticalLayout layout = new VerticalLayout()
                 .setInset(14)
                 .setSpacing(14)
                 .setColor(AbstractMenu.BACKGROUND_COLOR)
-                .addChild(topBlock, xpBlock, statsBlock);
+                .addChild(topBlock, xpBlock, characteristicsBlock);
 
         getRootElement()
                 .addChild(layout);
@@ -82,10 +85,32 @@ public class HiveSlotMenu extends AbstractMenu {
                 .addChild(textContainer, xpProgressBar);
     }
 
-    private AbstractElement<?> statsBlock() {
-        this.statsLayout = new StatsLayout();
-        statsLayout.setMaxWidth(X);
-        return statsLayout;
+    private AbstractElement<?> characteristicsBlock() {
+        this.characteristicsLayout = new VerticalLayout();
+
+        Mask mask = new Mask()
+                .setOutlineColor(AbstractMenu.outlineColor(AbstractMenu.BACKGROUND_COLOR))
+                .addChild(characteristicsLayout);
+        characteristicsLayout.registerEvent(LayoutRescaleEvent.class,
+                event -> mask.setSize(characteristicsLayout.getSize()));
+
+        return AbstractMenu.getBlock("Характеристики", X, mask);
+    }
+
+    private void addCharacteristics(String displayName, String displayValue) {
+        int index = characteristicsLayout.getChildCount();
+
+        Text keyText = new Text(displayName)
+                .setPos(new V3(8, 0))
+                .setOriginAndAlign(Relative.LEFT);
+        Text valueText = new Text(displayValue)
+                .setPos(new V3(-8, 0))
+                .setOriginAndAlign(Relative.RIGHT);
+        Rectangle row = new Rectangle()
+                .setSize(new V3(characteristicsLayout.getSizeX(), 32))
+                .setColor(index % 2 == 0 ? AbstractMenu.ROW_BACKGROUND : AbstractMenu.ROW_BACKGROUND_ALTERNATE)
+                .addChild(keyText, valueText);
+        characteristicsLayout.addChild(row);
     }
 
     public void setSlot(OpenHiveSlotMenuPayload payload) {
@@ -107,7 +132,12 @@ public class HiveSlotMenu extends AbstractMenu {
                 nextLevelXp.getFormattedWithDots())
         );
         xpProgressBar.setProgressInstant(xp.divide(nextLevelXp).toDouble());
-        statsLayout.setStats(occupantBee.getStats());
+
+        characteristicsLayout.clearChildren();
+        addCharacteristics("Редкость", occupantBee.getRarity().getDisplayName());
+        addCharacteristics("Добыча", occupantBee.getGatherAmount().getFormatted());
+        addCharacteristics("Конвертация", occupantBee.getConversionAmount().getFormatted());
+        addCharacteristics("Урон", occupantBee.getDamage().getFormatted());
     }
 
 }

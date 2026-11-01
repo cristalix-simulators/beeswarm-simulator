@@ -9,6 +9,8 @@ import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.entity.Player;
 
+import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -70,6 +72,10 @@ public class BeeSwarmService {
 
     public Optional<BeeSwarm> getSwarm(BeeSwarmPlayer simulatorPlayer) {
         return Optional.ofNullable(swarms.get(simulatorPlayer.getId()));
+    }
+
+    public Collection<BeeSwarm> getSwarms() {
+        return Collections.unmodifiableCollection(swarms.values());
     }
 
     /**

@@ -4,6 +4,9 @@ import dev.matswuuu.simulator.SimulatorModule;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.bee.BeeFactory;
 import dev.matswuuu.simulator.beeswarm.bee.BeeService;
+import dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbilityService;
+import dev.matswuuu.simulator.beeswarm.bee.ability.GatheringAbilityStateProvider;
+import dev.matswuuu.simulator.beeswarm.bee.ability.IdlingAbilityStateProvider;
 import dev.matswuuu.simulator.beeswarm.bee.persistent.BeeDocument;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
 import dev.matswuuu.simulator.beeswarm.egg.EggService;
@@ -77,6 +80,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     private BeeSwarmService beeSwarmService;
     private FieldService fieldService;
     private HivePollenConversionService hivePollenConversionService;
+    private BeeAbilityService beeAbilityService;
 
     private HiveSlotMenu hiveSlotMenu;
 
@@ -120,6 +124,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 beeService,
                 beeSwarmService,
                 hivePollenConversionService,
+                beeAbilityService,
                 configModule.getEquipmentConfig()
         );
     }
@@ -188,6 +193,14 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         settingsService.registerUpdateHandler(new BeeSwarmSettingsHandler(beeSwarmService));
         Bukkit.getScheduler().runTaskTimer(plugin, beeSwarmService::tick,
                 BeeSwarmService.TICKS_INTERVAL, BeeSwarmService.TICKS_INTERVAL);
+
+        this.beeAbilityService = new BeeAbilityService(
+                configModule.getBeeConfig(), gameObjectService, beeSwarmService, zoneIntersectionService,
+                visualObjectService);
+        beeAbilityService.registerStateProvider(new GatheringAbilityStateProvider());
+        beeAbilityService.registerStateProvider(new IdlingAbilityStateProvider());
+        Bukkit.getScheduler().runTaskTimer(plugin, beeAbilityService::tick,
+                BeeAbilityService.TICKS_INTERVAL, BeeAbilityService.TICKS_INTERVAL);
 
         PollenConversionService pollenConversionService = new PollenConversionService();
         this.hivePollenConversionService = new HivePollenConversionService(

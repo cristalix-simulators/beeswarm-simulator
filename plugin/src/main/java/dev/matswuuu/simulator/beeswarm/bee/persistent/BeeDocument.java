@@ -17,7 +17,6 @@ import java.util.stream.Collectors;
 public class BeeDocument extends GameObjectDocument<Bee> {
 
     private BigNumberDocument xp;
-    private Set<StatDocument<?>> stats;
 
     @Override
     protected Bee read() {
@@ -28,20 +27,12 @@ public class BeeDocument extends GameObjectDocument<Bee> {
     protected void write(Bee object) {
         super.write(object);
         setXp(BigNumberDocument.from(object.getXp()));
-        setStats(object.getRawStats().stream()
-                .map(StatDocument::from)
-                .collect(Collectors.toSet()));
     }
 
     @Override
     protected void bind(Bee object) {
         object.setName(getName());
         object.setXp(getXp() == null ? BigNumber.ZERO : BigNumberDocument.to(getXp()));
-        if (getStats() != null) {
-            object.setRawStats(getStats().stream()
-                    .map(StatDocument::to)
-                    .collect(Collectors.toCollection(LinkedHashSet::new)));
-        }
     }
 
 }

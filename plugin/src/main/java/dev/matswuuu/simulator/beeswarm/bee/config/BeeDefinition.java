@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Set;
 
 @Data
-public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefinition, HasStatsDefinition {
+public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefinition {
 
     @NotBlank
     private String name;
@@ -93,11 +93,6 @@ public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefini
     @Override
     public Rarity getRarity() {
         return rarity;
-    }
-
-    @Override
-    public StatRangeSet getStats() {
-        return stats;
     }
 
 }

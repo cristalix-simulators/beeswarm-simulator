@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Set;
 
 @Data
-public class Bee implements GameObject, HasRarity, HasStats {
+public class Bee implements GameObject, HasRarity {
 
     public static final String TYPE = "bee";
 
@@ -28,7 +28,6 @@ public class Bee implements GameObject, HasRarity, HasStats {
     private BigNumber damage;
     private BigNumber xp;
     private int level;
-    private Set<Stat> rawStats = new LinkedHashSet<>();
     private ModelDisplay modelDisplay;
     private String gatherAnimation;
 
@@ -65,16 +64,6 @@ public class Bee implements GameObject, HasRarity, HasStats {
     @Override
     public Rarity getRarity() {
         return rarity;
-    }
-
-    @Override
-    public Collection<Stat> getStats() {
-        return rawStats;
-    }
-
-    @Override
-    public Collection<Stat> getRawStats() {
-        return rawStats;
     }
 
 }

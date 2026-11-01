@@ -1,6 +1,7 @@
 package dev.matswuuu.simulator.beeswarm.swarm;
 
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
+import dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbilityState;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.visual.display.model.ModelDisplay;
 import lombok.Getter;
@@ -44,6 +45,10 @@ public class BeeSwarm {
      */
     private final Map<Integer, BeeFlight> flights = new HashMap<>();
     /**
+     * key = slot id
+     */
+    private final Map<Integer, BeeAbilityState> abilityStates = new HashMap<>();
+    /**
      * Whether the owner sees where the server puts each bee.
      */
     @Getter
@@ -58,7 +63,7 @@ public class BeeSwarm {
     /**
      * Rebuilds the roster from the owner's hive slots: every slot holding a bee, ordered by slot id.
      * A bee's seed depends on its slot only, so it keeps flying the same way when other slots change.
-     * The flights of bees that left the swarm are dropped.
+     * The flights and ability states of bees that left the swarm are dropped.
      *
      * @return whether the roster changed
      */
@@ -75,6 +80,7 @@ public class BeeSwarm {
                 .map(SwarmBeeData::getSlotId)
                 .collect(Collectors.toSet());
         flights.keySet().retainAll(slotIds);
+        abilityStates.keySet().retainAll(slotIds);
         return true;
     }
 
@@ -113,6 +119,13 @@ public class BeeSwarm {
      */
     public void setFlight(BeeFlight flight) {
         flights.put(flight.getSlotId(), flight);
+    }
+
+    /**
+     * @return the ability cooldowns of the bee in the slot, created empty on first use
+     */
+    public BeeAbilityState getAbilityState(int slotId) {
+        return abilityStates.computeIfAbsent(slotId, _ -> new BeeAbilityState());
     }
 
     /**
