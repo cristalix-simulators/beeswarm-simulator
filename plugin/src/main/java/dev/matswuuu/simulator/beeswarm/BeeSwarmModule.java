@@ -75,6 +75,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     private BeeService beeService;
     private BeeSwarmService beeSwarmService;
     private FieldService fieldService;
+    private HivePollenConversionService hivePollenConversionService;
 
     private HiveSlotMenu hiveSlotMenu;
 
@@ -181,8 +182,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         this.hiveSlotService = new HiveSlotService(visualObjectService, worldService, gameObjectService, configModule.getHiveSlotConfig());
         this.hiveSlotMenu = new HiveSlotMenu(messageService, beeService);
         PollenConversionService pollenConversionService = new PollenConversionService();
-        HivePollenConversionService hivePollenConversionService = new HivePollenConversionService(
-                worldService, pollenConversionService, configModule.getHiveSlotConfig());
+        this.hivePollenConversionService = new HivePollenConversionService(
+                worldService, pollenConversionService, hudService, configModule.getHiveSlotConfig());
         Bukkit.getScheduler().runTaskTimer(plugin, hivePollenConversionService::tick,
                 HivePollenConversionService.TICKS_INTERVAL, HivePollenConversionService.TICKS_INTERVAL);
 
