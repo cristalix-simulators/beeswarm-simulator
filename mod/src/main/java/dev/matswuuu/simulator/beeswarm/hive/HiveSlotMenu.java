@@ -2,10 +2,9 @@ package dev.matswuuu.simulator.beeswarm.hive;
 
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.element.CompoundDisplay;
-import dev.matswuuu.simulator.element.StatsLayout;
-import dev.matswuuu.simulator.element.block.BlockElement;
 import dev.matswuuu.simulator.element.menu.AbstractMenu;
 import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.util.NumberUtils;
 import dev.xdark.clientapi.render.font.Font;
 import gg.cristalix.enginex.element.AbstractElement;
 import gg.cristalix.enginex.element.Container;
@@ -22,12 +21,12 @@ import lombok.Getter;
 
 public class HiveSlotMenu extends AbstractMenu {
 
-    private static final double X = 500;
+    private static final double X = 622 - 28;
 
     private CompoundDisplay display;
     private Text nameText;
     private Text levelText;
-    private Text xpText;
+    private Text xpPercentText;
     private ProgressBar xpProgressBar;
     private VerticalLayout characteristicsLayout;
 
@@ -38,13 +37,12 @@ public class HiveSlotMenu extends AbstractMenu {
 
     public HiveSlotMenu() {
         AbstractElement<?> topBlock = topBlock();
-        AbstractElement<?> xpBlock = xpBlock();
         AbstractElement<?> characteristicsBlock = characteristicsBlock();
         VerticalLayout layout = new VerticalLayout()
                 .setInset(14)
                 .setSpacing(14)
                 .setColor(AbstractMenu.BACKGROUND_COLOR)
-                .addChild(topBlock, xpBlock, characteristicsBlock);
+                .addChild(topBlock, characteristicsBlock);
 
         getRootElement()
                 .addChild(layout);
@@ -58,31 +56,30 @@ public class HiveSlotMenu extends AbstractMenu {
                 .setFont(Font.MINECRAFT_FIVE)
                 .setClientAutoSkip(80)
                 .setScale(2);
-        return new HorizontalLayout()
-                .setSpacing(28)
-                .addChild(display, nameText);
-    }
 
-    private AbstractElement<?> xpBlock() {
         this.levelText = new Text()
                 .setOriginAndAlign(Relative.LEFT);
-        this.xpText = new Text()
+        this.xpPercentText = new Text()
                 .setOriginAndAlign(Relative.RIGHT);
         Container textContainer = new Container()
-                .setSize(new V3(X, 16))
-                .addChild(levelText, xpText);
+                .setSize(new V3(X - display.getSizeX() - 28, 16))
+                .addChild(levelText, xpPercentText);
 
         this.xpProgressBar = new ProgressBar()
-                .setCarveSize(2)
-                .setColor(AbstractMenu.BACKGROUND_COLOR)
-                .setSize(new V3(X, 10));
-        xpProgressBar.getBar()
-                .setSizeY(8)
-                .setColor(AbstractMenu.SUCCESS);
+                .setSize(new V3(textContainer.getSizeX(), 24));
 
-        return new VerticalLayout()
+        VerticalLayout xpLayout = new VerticalLayout()
                 .setSpacing(8)
+                .setOriginAndAlign(Relative.BOTTOM_LEFT)
                 .addChild(textContainer, xpProgressBar);
+
+        VerticalLayout right = new VerticalLayout()
+                .setSpacing(28)
+                .addChild(nameText, xpLayout);
+
+        return new HorizontalLayout()
+                .setSpacing(28)
+                .addChild(display, right);
     }
 
     private AbstractElement<?> characteristicsBlock() {
@@ -119,19 +116,21 @@ public class HiveSlotMenu extends AbstractMenu {
 
         display.apply(occupantBee);
         nameText.setValue(occupantBee.getDisplayName());
-        levelText.setValue(String.format("Уровень %s", occupantBee.getLevel()));
 
         BigNumber xp = occupantBee.getXp();
         BigNumber nextLevelXp = payload.getNextLevelXp();
-        xpText.setValue(String.format("%s/%s",
+        double xpProgress = xp.divide(nextLevelXp).toDouble();
+        levelText.setValue(String.format("Уровень %s", occupantBee.getLevel()));
+        xpPercentText.setValue(NumberUtils.formatPercent(xpProgress) + "%");
+        xpProgressBar.setProgressInstant(xpProgress);
+        xpProgressBar.setText(String.format("%s / %s",
                 xp.getFormatted(),
-                nextLevelXp.getFormatted())
-        );
-        xpText.setTooltip(String.format("%s/%s",
+                nextLevelXp.getFormatted()
+        ));
+        xpProgressBar.setTooltip(String.format("%s / %s",
                 xp.getFormattedWithDots(),
-                nextLevelXp.getFormattedWithDots())
-        );
-        xpProgressBar.setProgressInstant(xp.divide(nextLevelXp).toDouble());
+                nextLevelXp.getFormattedWithDots()
+        ));
 
         characteristicsLayout.clearChildren();
         addCharacteristics("Редкость", occupantBee.getRarity().getDisplayName());

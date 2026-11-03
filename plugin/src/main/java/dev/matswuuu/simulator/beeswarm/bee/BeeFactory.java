@@ -20,10 +20,6 @@ public class BeeFactory implements GameObjectFactory<BeeDefinition, Bee> {
 
     @Override
     public Bee create(BeeDefinition definition, SimulatorPlayer simulatorPlayer) {
-        double luck = simulatorPlayer == null
-                ? 0
-                : simulatorPlayer.getStatValue(Stats.LUCK, BigNumber.ZERO).toDouble();
-
         Bee bee = new Bee();
         bee.setName(definition.getName());
         bee.setXp(BigNumber.ZERO);
