@@ -37,7 +37,6 @@ import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
 import dev.matswuuu.simulator.beeswarm.pollen.PollenConversionService;
 import dev.matswuuu.simulator.beeswarm.pollen.PollenService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInitializer;
-import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJellyFactory;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJellyService;
@@ -161,7 +160,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         gameObjectService.registerConfig(configModule.getTreatConfig());
         gameObjectService.registerConfig(configModule.getRoyalJellyConfig());
         gameObjectService.registerConfig(configModule.getSproutBeanConfig());
-        gameObjectService.registerFactory(new BeeFactory(statService));
+        gameObjectService.registerFactory(new BeeFactory());
         gameObjectService.registerFactory(new ApparelFactory(statService));
         gameObjectService.registerFactory(new ToolFactory(statService));
         gameObjectService.registerFactory(new SpecificBeeEggFactory());

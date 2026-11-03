@@ -4,16 +4,9 @@ import dev.matswuuu.simulator.beeswarm.bee.config.BeeDefinition;
 import dev.matswuuu.simulator.game.GameObjectFactory;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.player.SimulatorPlayer;
-import dev.matswuuu.simulator.stat.StatService;
 import dev.matswuuu.simulator.stat.Stats;
 
 public class BeeFactory implements GameObjectFactory<BeeDefinition, Bee> {
-
-    private final StatService statService;
-
-    public BeeFactory(StatService statService) {
-        this.statService = statService;
-    }
 
     @Override
     public Class<?> getDefinitionType() {
@@ -35,7 +28,6 @@ public class BeeFactory implements GameObjectFactory<BeeDefinition, Bee> {
         bee.setName(definition.getName());
         bee.setXp(BigNumber.ZERO);
         bee.setLevel(1);
-        bee.setRawStats(definition.getStats().random(luck));
         normalize(definition, bee);
         return bee;
     }
@@ -50,7 +42,6 @@ public class BeeFactory implements GameObjectFactory<BeeDefinition, Bee> {
             bee.setGatherAmount(definition.getGatherAmount());
             bee.setConversionAmount(definition.getConversionAmount());
             bee.setDamage(definition.getDamage());
-            statService.normalize(bee, definition.getStats());
         }
     }
 

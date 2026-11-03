@@ -107,7 +107,7 @@ public class HiveSlotMenu extends AbstractMenu {
                 .setPos(new V3(-8, 0))
                 .setOriginAndAlign(Relative.RIGHT);
         Rectangle row = new Rectangle()
-                .setSize(new V3(characteristicsLayout.getSizeX(), 32))
+                .setSize(new V3(X, 32))
                 .setColor(index % 2 == 0 ? AbstractMenu.ROW_BACKGROUND : AbstractMenu.ROW_BACKGROUND_ALTERNATE)
                 .addChild(keyText, valueText);
         characteristicsLayout.addChild(row);

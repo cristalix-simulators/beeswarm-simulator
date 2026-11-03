@@ -16,7 +16,7 @@ public class BeeClockPayload {
     /**
      * Ticks between two heartbeats.
      */
-    public static final int INTERVAL_TICKS = 10;
+    public static final int INTERVAL_TICKS = 30;
 
     private int tick;
 
