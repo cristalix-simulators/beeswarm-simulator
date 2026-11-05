@@ -158,13 +158,25 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         GameObjectDocument.REGISTRY.registerSubtype(RoyalJelly.TYPE, RoyalJellyDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(SproutBean.TYPE, SproutBeanDocument.class);
 
+        this.beeSwarmService = new BeeSwarmService(messageService);
+        settingsService.registerUpdateHandler(new BeeSwarmSettingsHandler(beeSwarmService));
+        Bukkit.getScheduler().runTaskTimer(plugin, beeSwarmService::tick,
+                BeeSwarmService.TICKS_INTERVAL, BeeSwarmService.TICKS_INTERVAL);
+
+        this.beeAbilityService = new BeeAbilityService(
+                configModule.getBeeConfig(), beeSwarmService, zoneIntersectionService, visualObjectService);
+        beeAbilityService.registerStateProvider(new GatheringAbilityStateProvider());
+        beeAbilityService.registerStateProvider(new IdlingAbilityStateProvider());
+        Bukkit.getScheduler().runTaskTimer(plugin, beeAbilityService::tick,
+                BeeAbilityService.TICKS_INTERVAL, BeeAbilityService.TICKS_INTERVAL);
+
         gameObjectService.registerConfig(configModule.getBeeConfig());
         registerStatConfig(configModule.getEquipmentConfig());
         gameObjectService.registerConfig(configModule.getBeeEggConfig());
         gameObjectService.registerConfig(configModule.getTreatConfig());
         gameObjectService.registerConfig(configModule.getRoyalJellyConfig());
         gameObjectService.registerConfig(configModule.getSproutBeanConfig());
-        gameObjectService.registerFactory(new BeeFactory());
+        gameObjectService.registerFactory(new BeeFactory(beeAbilityService));
         gameObjectService.registerFactory(new ApparelFactory(statService));
         gameObjectService.registerFactory(new ToolFactory(statService));
         gameObjectService.registerFactory(new SpecificBeeEggFactory());
@@ -191,19 +203,6 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
 
         this.hiveSlotService = new HiveSlotService(visualObjectService, worldService, gameObjectService, configModule.getHiveSlotConfig());
         this.hiveSlotMenu = new HiveSlotMenu(messageService, beeService);
-
-        this.beeSwarmService = new BeeSwarmService(messageService);
-        settingsService.registerUpdateHandler(new BeeSwarmSettingsHandler(beeSwarmService));
-        Bukkit.getScheduler().runTaskTimer(plugin, beeSwarmService::tick,
-                BeeSwarmService.TICKS_INTERVAL, BeeSwarmService.TICKS_INTERVAL);
-
-        this.beeAbilityService = new BeeAbilityService(
-                configModule.getBeeConfig(), gameObjectService, beeSwarmService, zoneIntersectionService,
-                visualObjectService);
-        beeAbilityService.registerStateProvider(new GatheringAbilityStateProvider());
-        beeAbilityService.registerStateProvider(new IdlingAbilityStateProvider());
-        Bukkit.getScheduler().runTaskTimer(plugin, beeAbilityService::tick,
-                BeeAbilityService.TICKS_INTERVAL, BeeAbilityService.TICKS_INTERVAL);
 
         PollenConversionService pollenConversionService = new PollenConversionService();
         this.hivePollenConversionService = new HivePollenConversionService(

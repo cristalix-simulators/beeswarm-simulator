@@ -10,7 +10,6 @@ import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarm;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmService;
 import dev.matswuuu.simulator.beeswarm.swarm.SwarmBeeData;
-import dev.matswuuu.simulator.game.GameObjectService;
 import dev.matswuuu.simulator.visual.VisualObjectService;
 import dev.matswuuu.simulator.visual.worlddisplay.WorldDisplay;
 import dev.matswuuu.simulator.world.zone.ZoneIntersectionService;
@@ -38,8 +37,8 @@ import java.util.random.RandomGenerator;
  * Has the bees of every swarm spawn their abilities as tokens next to their owner, and applies an
  * ability through its {@link BeeAbilityHandler} when the owner walks into its token.
  *
- * <p>A bee rolls each of its abilities once per cooldown window
- * ({@link BeeAbilityProperties#getSpawnCooldown()}) while it is in a state matching one of the
+ * <p>A bee rolls each of its {@link Bee#getAbilities() abilities} once per cooldown window
+ * ({@link BeeAbility#getSpawnCooldown()}) while it is in a state matching one of the
  * ability's {@link BeeAbility#getSpawnTypes() spawn types}, as told by the
  * {@link AbilityStateProvider}s. The cooldown restarts after every roll, successful or not. A spawn
  * type without a provider never matches.
@@ -62,42 +61,63 @@ public class BeeAbilityService {
      */
     private static final int GROUND_SCAN_DEPTH = 4;
 
-    private final GameObjectService gameObjectService;
+    private final Map<AbilitySpawnType, AbilityStateProvider> stateProviders = new EnumMap<>(AbilitySpawnType.class);
+    private final Map<Class<? extends BeeAbility>, BeeAbilityHandler<?>> handlers = new HashMap<>();
+    private final ConfigSupplier<BeeConfig> beeConfig;
     private final BeeSwarmService beeSwarmService;
     private final ZoneIntersectionService zoneIntersectionService;
     private final VisualObjectService visualObjectService;
-    private final Map<AbilitySpawnType, AbilityStateProvider> stateProviders = new EnumMap<>(AbilitySpawnType.class);
-    private final Map<Class<? extends BeeAbility>, BeeAbilityHandler<?>> handlers = new HashMap<>();
+
     /**
      * Used on the main thread only.
      */
     private final RandomGenerator random = new SplittableRandom();
     /**
-     * key = ability name
-     */
-    private final Map<String, BeeAbility> abilities = new HashMap<>();
-    /**
      * key = owner id, then token id
      */
     private final Map<UUID, Map<UUID, AbilityToken>> tokens = new HashMap<>();
-    /**
-     * Names of the abilities already warned about having no handler, so the warning is logged once
-     * per config load.
-     */
-    private final Set<String> warnedNoHandler = new HashSet<>();
 
     public BeeAbilityService(ConfigSupplier<BeeConfig> beeConfig,
-                             GameObjectService gameObjectService,
                              BeeSwarmService beeSwarmService,
                              ZoneIntersectionService zoneIntersectionService,
                              VisualObjectService visualObjectService) {
-        this.gameObjectService = gameObjectService;
+        this.beeConfig = beeConfig;
         this.beeSwarmService = beeSwarmService;
         this.zoneIntersectionService = zoneIntersectionService;
         this.visualObjectService = visualObjectService;
 
-        loadAbilities(beeConfig.get());
-        beeConfig.onReload(this::loadAbilities);
+        validateAbilities(beeConfig.get());
+        beeConfig.onReload(BeeAbilityService::validateAbilities);
+    }
+
+    private static void validateAbilities(BeeConfig config) {
+        Set<String> names = new HashSet<>();
+        for (BeeAbilityDefinition ability : config.getAbilities()) {
+            if (!names.add(ability.getName())) {
+                log.warn("Duplicate bee ability name. abilityName={}", ability.getName());
+            }
+        }
+
+        for (BeeDefinition definition : config.getBees()) {
+            for (BeeAbilityProperties properties : definition.getAbilities()) {
+                if (!names.contains(properties.getName())) {
+                    log.warn("Bee references unknown ability. beeName={}, abilityName={}",
+                            definition.getName(), properties.getName());
+                }
+            }
+        }
+    }
+
+    /**
+     * @return the ability definition with the given name, the first one if the name is duplicated
+     */
+    public Optional<BeeAbilityDefinition> getDefinition(String name) {
+        for (BeeAbilityDefinition definition : beeConfig.get().getAbilities()) {
+            if (definition.getName().equals(name)) {
+                return Optional.of(definition);
+            }
+        }
+        return Optional.empty();
     }
 
     /**
@@ -111,25 +131,6 @@ public class BeeAbilityService {
 
     public <T extends BeeAbility> void registerHandler(Class<T> type, BeeAbilityHandler<T> handler) {
         handlers.put(type, handler);
-    }
-
-    private void loadAbilities(BeeConfig config) {
-        abilities.clear();
-        warnedNoHandler.clear();
-        for (BeeAbility ability : config.getAbilities()) {
-            if (abilities.putIfAbsent(ability.getName(), ability) != null) {
-                log.warn("Duplicate bee ability name. abilityName={}", ability.getName());
-            }
-        }
-
-        for (BeeDefinition definition : config.getBees()) {
-            for (BeeAbilityProperties properties : definition.getAbilities()) {
-                if (!abilities.containsKey(properties.getName())) {
-                    log.warn("Bee references unknown ability. beeName={}, abilityName={}",
-                            definition.getName(), properties.getName());
-                }
-            }
-        }
     }
 
     /**
@@ -176,19 +177,14 @@ public class BeeAbilityService {
             Bee bee = owner.getHiveSlot(slotId).map(HiveSlot::getBee).orElse(null);
             if (bee == null) continue;
 
-            Optional<BeeDefinition> definition = gameObjectService.getDefinition(bee.getName());
-            if (definition.isEmpty()) continue;
-
             BeeAbilityState state = swarm.getAbilityState(slotId);
-            for (BeeAbilityProperties properties : definition.get().getAbilities()) {
-                BeeAbility ability = abilities.get(properties.getName());
-                if (ability == null) continue;
+            for (BeeAbility ability : bee.getAbilities()) {
                 if (!state.isReady(ability.getName(), tick)) continue;
                 if (!isInSpawnState(ability, swarm, slotId, tick)) continue;
 
-                state.setReadyTick(ability.getName(), afterTicks(tick, properties.getSpawnCooldown()));
-                if (!hasHandler(ability)) continue;
-                if (random.nextDouble() < properties.getProbability()) {
+                state.setReadyTick(ability.getName(), afterTicks(tick, ability.getSpawnCooldown()));
+                if (getHandler(ability) == null) continue;
+                if (random.nextDouble() < ability.getProbability()) {
                     spawn(swarm, slotId, bee, ability, ownerLocation, tick);
                 }
             }
@@ -252,19 +248,6 @@ public class BeeAbilityService {
             }
         }
         return feetY;
-    }
-
-    /**
-     * @return whether the ability has a handler, warning once per ability name if it has none
-     */
-    private boolean hasHandler(BeeAbility ability) {
-        if (getHandler(ability) != null) return true;
-
-        if (warnedNoHandler.add(ability.getName())) {
-            log.warn("No handler for bee ability, so it never spawns. abilityName={}, abilityType={}",
-                    ability.getName(), ability.getClass().getName());
-        }
-        return false;
     }
 
     /**

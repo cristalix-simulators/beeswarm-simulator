@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.bee;
 
+import dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbility;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.rare.HasRarity;
@@ -11,6 +12,7 @@ import dev.matswuuu.simulator.visual.display.model.ModelDisplay;
 import lombok.Data;
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -30,6 +32,7 @@ public class Bee implements GameObject, HasRarity {
     private int level;
     private ModelDisplay modelDisplay;
     private String gatherAnimation;
+    private List<BeeAbility> abilities = Collections.emptyList();
 
     @Override
     public String getName() {

@@ -13,7 +13,7 @@ import java.time.Duration;
 public class BeeAbilityProperties {
 
     /**
-     * The name of the {@link dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbility} the bee can spawn.
+     * The name of the {@link dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbilityDefinition} the bee can spawn.
      */
     @NotBlank
     private String name;

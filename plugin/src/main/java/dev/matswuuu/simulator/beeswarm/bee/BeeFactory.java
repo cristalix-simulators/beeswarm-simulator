@@ -1,12 +1,16 @@
 package dev.matswuuu.simulator.beeswarm.bee;
 
+import dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbilityService;
 import dev.matswuuu.simulator.beeswarm.bee.config.BeeDefinition;
 import dev.matswuuu.simulator.game.GameObjectFactory;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.player.SimulatorPlayer;
-import dev.matswuuu.simulator.stat.Stats;
+import lombok.RequiredArgsConstructor;
 
+@RequiredArgsConstructor
 public class BeeFactory implements GameObjectFactory<BeeDefinition, Bee> {
+
+    private final BeeAbilityService beeAbilityService;
 
     @Override
     public Class<?> getDefinitionType() {
@@ -38,6 +42,12 @@ public class BeeFactory implements GameObjectFactory<BeeDefinition, Bee> {
             bee.setGatherAmount(definition.getGatherAmount());
             bee.setConversionAmount(definition.getConversionAmount());
             bee.setDamage(definition.getDamage());
+            bee.setAbilities(definition.getAbilities().stream()
+                    .flatMap(properties -> beeAbilityService
+                            .getDefinition(properties.getName())
+                            .map(abilityDefinition -> abilityDefinition.build(properties))
+                            .stream())
+                    .toList());
         }
     }
 

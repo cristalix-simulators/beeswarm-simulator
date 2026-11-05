@@ -1,6 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.bee.config;
 
-import dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbilityDefinition;
 import dev.matswuuu.simulator.game.GameObjectConfig;
 import dev.matswuuu.simulator.game.GameObjectDefinition;
 import jakarta.validation.Valid;
@@ -21,7 +21,7 @@ public class BeeConfig implements GameObjectConfig {
      * The abilities bees can spawn, referred to by name from {@link BeeDefinition#getAbilities()}.
      */
     @NotNull
-    private Set<@Valid @NotNull BeeAbility> abilities = Set.of();
+    private Set<@Valid @NotNull BeeAbilityDefinition> abilities = Set.of();
 
     @Override
     public Collection<? extends GameObjectDefinition<?>> getDefinitions() {
