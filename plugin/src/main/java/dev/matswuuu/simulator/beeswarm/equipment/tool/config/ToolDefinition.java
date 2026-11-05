@@ -3,7 +3,7 @@ package dev.matswuuu.simulator.beeswarm.equipment.tool.config;
 import dev.matswuuu.simulator.beeswarm.equipment.EquipmentType;
 import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentDefinition;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
-import dev.matswuuu.simulator.beeswarm.equipment.tool.ToolDigPattern;
+import dev.matswuuu.simulator.beeswarm.flower.pattern.CollectPattern;
 import dev.matswuuu.simulator.game.GameObject;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
@@ -26,7 +26,7 @@ public class ToolDefinition extends EquipmentDefinition {
      * Blocks dug by one swing, relative to the targeted flower.
      */
     @NotNull
-    private ToolDigPattern digPattern;
+    private CollectPattern digPattern;
 
     @Override
     public EquipmentType getEquipmentType() {

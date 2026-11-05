@@ -2,6 +2,8 @@ package dev.matswuuu.simulator.beeswarm;
 
 import dev.matswuuu.simulator.SimulatorPlugin;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
+import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.persistent.BeeDocument;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
 import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEgg;
@@ -13,16 +15,16 @@ import dev.matswuuu.simulator.beeswarm.egg.persistent.SpecificBeeEggDocument;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.config.ApparelDefinition;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.persistent.ApparelDocument;
-import dev.matswuuu.simulator.beeswarm.equipment.tool.StaticToolDigPattern;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
-import dev.matswuuu.simulator.beeswarm.equipment.tool.ToolDigPattern;
-import dev.matswuuu.simulator.beeswarm.equipment.tool.config.StaticToolDigPatternDeserializer;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.config.ToolDefinition;
-import dev.matswuuu.simulator.beeswarm.equipment.tool.config.ToolDigPatternMixin;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.persistent.ToolDocument;
 import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeeMetadata;
 import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeePlayerMetadata;
 import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeeProperties;
+import dev.matswuuu.simulator.beeswarm.flower.pattern.CollectPattern;
+import dev.matswuuu.simulator.beeswarm.flower.pattern.StaticCollectPattern;
+import dev.matswuuu.simulator.beeswarm.flower.pattern.config.CollectPatternMixin;
+import dev.matswuuu.simulator.beeswarm.flower.pattern.config.StaticCollectPatternDeserializer;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotData;
 import dev.matswuuu.simulator.beeswarm.player.persistent.BeeSwarmPlayerSettingsDocument;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
@@ -48,10 +50,10 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
         ObjectMapperModule mapperModule = registerModule(new ObjectMapperModule())
                 .configure(builder -> {
                     SimpleModule module = new SimpleModule();
-                    module.addDeserializer(StaticToolDigPattern.class, new StaticToolDigPatternDeserializer());
+                    module.addDeserializer(StaticCollectPattern.class, new StaticCollectPatternDeserializer());
                     builder.addModule(module);
 
-                    builder.addMixIn(ToolDigPattern.class, ToolDigPatternMixin.class);
+                    builder.addMixIn(CollectPattern.class, CollectPatternMixin.class);
 
                     builder.registerSubtypes(
                             new NamedType(BeeSwarmPlayerSettingsDocument.class, "beeswarm"),
@@ -74,6 +76,8 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(TreatDefinition.class, Treat.TYPE),
                             new NamedType(RoyalJellyDefinition.class, RoyalJelly.TYPE),
                             new NamedType(SproutBeanDefinition.class, SproutBean.TYPE),
+
+                            new NamedType(BombAbilityDefinition.class, BombAbility.TYPE),
 
                             new NamedType(BeeDocument.class, Bee.TYPE),
                             new NamedType(ApparelDocument.class, Apparel.TYPE),

@@ -46,8 +46,24 @@ public class FlowerService {
      * @param gatherAmount the most pollen to take from the flower, {@code null} for no cap, as the
      *                     player's tool harvests
      */
-    public void collectFlower(BeeSwarmPlayer simulatorPlayer, Flower flower, BigNumber gatherAmount) {
-        pollenService.addPollen(simulatorPlayer, flower, gatherAmount);
+    public void collectFlower(BeeSwarmPlayer simulatorPlayer,
+                              Flower flower,
+                              BigNumber gatherAmount) {
+        collectFlower(simulatorPlayer, flower, gatherAmount, 1);
+    }
+
+    /**
+     * @param gatherAmount the most pollen to take from the flower, {@code null} for no cap
+     * @param multiplier   the share of the taken pollen the player gets, as a bomb ability collects
+     *                     part of it per flower color
+     */
+    public void collectFlower(BeeSwarmPlayer simulatorPlayer,
+                              Flower flower,
+                              BigNumber gatherAmount,
+                              double multiplier) {
+        if (!flower.isAlive()) return;
+
+        pollenService.addPollen(simulatorPlayer, flower, gatherAmount, multiplier);
         flower.setNextRespawnTime(System.currentTimeMillis() + flower.getRespawnTimeMillis());
         flower.getBlock().setTypeAndDataFast(Material.AIR.getId(), (byte) 0);
     }

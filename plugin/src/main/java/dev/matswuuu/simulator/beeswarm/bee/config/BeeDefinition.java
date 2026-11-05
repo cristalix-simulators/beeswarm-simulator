@@ -49,9 +49,6 @@ public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefini
      */
     @NotNull
     private BigNumber damage;
-    @Valid
-    @NotNull
-    private StatRangeSet stats;
     /**
      * The model the bee is drawn with while it follows its owner. A bee without one still
      * follows on the server but is not drawn.

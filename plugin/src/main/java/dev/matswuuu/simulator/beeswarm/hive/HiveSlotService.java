@@ -129,6 +129,16 @@ public class HiveSlotService {
         return Optional.ofNullable(conversionPoints.get(slotId)).map(Location::clone);
     }
 
+    /**
+     * Re-sends the slot's visual to the player, e.g. after its bee's level changed.
+     */
+    public void updateSlotVisual(BeeSwarmPlayer simulatorPlayer, int slotId) {
+        HiveSlotModel model = models.get(slotId);
+        if (model == null) return;
+
+        visualObjectService.updateViewers(simulatorPlayer, model);
+    }
+
     public Optional<HiveSlotDefinition> getSlotDefinition(String id) {
         return hiveSlotConfig.get().getSlots().stream()
                 .filter(slotDefinition -> slotDefinition.getId().equals(id))

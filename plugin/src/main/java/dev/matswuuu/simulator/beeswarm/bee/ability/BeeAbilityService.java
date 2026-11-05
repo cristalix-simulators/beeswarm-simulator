@@ -75,7 +75,7 @@ public class BeeAbilityService {
     /**
      * key = owner id, then token id
      */
-    private final Map<UUID, Map<UUID, AbilityToken>> tokens = new HashMap<>();
+    private final Map<UUID, Map<UUID, AbilityToken<?>>> tokens = new HashMap<>();
 
     public BeeAbilityService(ConfigSupplier<BeeConfig> beeConfig,
                              BeeSwarmService beeSwarmService,
@@ -159,9 +159,9 @@ public class BeeAbilityService {
     }
 
     private void removeExpiredTokens(int tick) {
-        List<AbilityToken> expired = new ArrayList<>();
-        for (Map<UUID, AbilityToken> ownerTokens : tokens.values()) {
-            for (AbilityToken token : ownerTokens.values()) {
+        List<AbilityToken<?>> expired = new ArrayList<>();
+        for (Map<UUID, AbilityToken<?>> ownerTokens : tokens.values()) {
+            for (AbilityToken<?> token : ownerTokens.values()) {
                 if (token.getExpireTick() <= tick) {
                     expired.add(token);
                 }
@@ -205,13 +205,33 @@ public class BeeAbilityService {
         Optional<Location> beeLocation = swarm.getBeeLocation(slotId, ownerLocation, tick);
         if (beeLocation.isEmpty()) return;
 
-        UUID ownerId = swarm.getOwner().getId();
-        UUID tokenId = UUID.randomUUID();
         World world = ownerLocation.getWorld();
         double x = beeLocation.get().getX();
         double z = beeLocation.get().getZ();
         Location point = new Location(world, x, groundY(world, x, ownerLocation.getY(), z), z);
+        spawn(swarm.getOwner().getId(), slotId, bee, ability, point, tick);
+    }
 
+    /**
+     * Spawns a token of the bee's ability on the ground under the location, skipping the probability
+     * roll and the cooldown, as an admin command does.
+     *
+     * @param slotId the hive slot of the bee
+     * @return whether the token spawned: an ability without a registered handler never does
+     */
+    public boolean spawnAt(BeeSwarmPlayer owner, int slotId, Bee bee, BeeAbility ability, Location location) {
+        if (getHandler(ability) == null) return false;
+
+        World world = location.getWorld();
+        double x = location.getX();
+        double z = location.getZ();
+        Location point = new Location(world, x, groundY(world, x, location.getY(), z), z);
+        spawn(owner.getId(), slotId, bee, ability, point, MinecraftServer.currentTick);
+        return true;
+    }
+
+    private void spawn(UUID ownerId, int slotId, Bee bee, BeeAbility ability, Location point, int tick) {
+        UUID tokenId = UUID.randomUUID();
         String zoneName = AbilityTokenZoneListener.zoneName(tokenId);
         Cube zone = new Cube(zoneName, null,
                 point.clone().add(-TOKEN_HALF_WIDTH, 0, -TOKEN_HALF_WIDTH),
@@ -223,7 +243,7 @@ public class BeeAbilityService {
         display.setModelDisplay(ability.getModelDisplay());
         display.getWhoCanView().add(ownerId);
 
-        AbilityToken token = new AbilityToken(tokenId, ownerId, slotId, bee, ability, display, zoneListener,
+        AbilityToken<?> token = new AbilityToken<>(tokenId, ownerId, slotId, bee, ability, point.clone(), display, zoneListener,
                 afterTicks(tick, ability.getTokenLifetime()));
         tokens.computeIfAbsent(ownerId, _ -> new HashMap<>()).put(tokenId, token);
         visualObjectService.addVisualObjects(display);
@@ -254,18 +274,19 @@ public class BeeAbilityService {
      * Runs from inside the zone transition of the token's zone, which tolerates the zone being
      * removed meanwhile.
      */
+    @SuppressWarnings("unchecked")
     private void collect(UUID ownerId, UUID tokenId, BeeSwarmPlayer simulatorPlayer) {
-        Map<UUID, AbilityToken> ownerTokens = tokens.get(ownerId);
-        AbilityToken token = ownerTokens == null ? null : ownerTokens.get(tokenId);
+        Map<UUID, AbilityToken<?>> ownerTokens = tokens.get(ownerId);
+        AbilityToken<?> token = ownerTokens == null ? null : ownerTokens.get(tokenId);
         if (token == null) return;
 
         removeToken(token);
-        BeeAbility ability = token.getAbility();
-        BeeAbilityHandler<BeeAbility> handler = getHandler(ability);
+        BeeAbilityHandler<BeeAbility> handler = getHandler(token.getAbility());
         // Cannot happen: a token only spawns with a handler, and handlers are never unregistered.
         if (handler == null) return;
 
-        handler.onCollect(simulatorPlayer, token.getBee(), ability);
+        // Safe: the handler is looked up by the class of the token's own ability.
+        handler.onCollect(simulatorPlayer, (AbilityToken<BeeAbility>) token);
     }
 
     @SuppressWarnings("unchecked")
@@ -277,14 +298,14 @@ public class BeeAbilityService {
      * Despawns every token of the player, as when they leave the server.
      */
     public void removeTokens(BeeSwarmPlayer simulatorPlayer) {
-        Map<UUID, AbilityToken> ownerTokens = tokens.get(simulatorPlayer.getId());
+        Map<UUID, AbilityToken<?>> ownerTokens = tokens.get(simulatorPlayer.getId());
         if (ownerTokens == null) return;
 
         List.copyOf(ownerTokens.values()).forEach(this::removeToken);
     }
 
-    private void removeToken(AbilityToken token) {
-        Map<UUID, AbilityToken> ownerTokens = tokens.get(token.getOwnerId());
+    private void removeToken(AbilityToken<?> token) {
+        Map<UUID, AbilityToken<?>> ownerTokens = tokens.get(token.getOwnerId());
         if (ownerTokens == null || ownerTokens.remove(token.getId()) == null) return;
         if (ownerTokens.isEmpty()) {
             tokens.remove(token.getOwnerId());

@@ -7,6 +7,9 @@ import dev.matswuuu.simulator.beeswarm.bee.BeeService;
 import dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbilityService;
 import dev.matswuuu.simulator.beeswarm.bee.ability.GatheringAbilityStateProvider;
 import dev.matswuuu.simulator.beeswarm.bee.ability.IdlingAbilityStateProvider;
+import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbilityHandler;
+import dev.matswuuu.simulator.beeswarm.bee.ability.command.SpawnBeeAbilityCommand;
 import dev.matswuuu.simulator.beeswarm.bee.persistent.BeeDocument;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
 import dev.matswuuu.simulator.beeswarm.egg.EggService;
@@ -192,6 +195,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 FieldService.RESPAWN_TICKS_INTERVAL, FieldService.RESPAWN_TICKS_INTERVAL);
 
         ToolService toolService = new ToolService(fieldService, flowerService);
+        beeAbilityService.registerHandler(BombAbility.class, new BombAbilityHandler(fieldService, flowerService));
 
         EggService eggService = new EggService(gameObjectService);
         SproutService sproutService = new SproutService(configModule.getSproutConfig());
@@ -238,7 +242,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         super.registerMessageListeners();
         messageService.registerListener(new ClickHiveSlotPayloadListener(hiveSlotMenu));
         messageService.registerListener(new TreatPreviewPayloadListener(messageService, beeService, treatService));
-        messageService.registerListener(new FeedTreatPayloadListener(treatService, hiveSlotMenu));
+        messageService.registerListener(new FeedTreatPayloadListener(treatService, hiveSlotMenu, hiveSlotService));
         messageService.registerListener(new SproutGlossaryItemsPayloadListener(messageService, configModule.getSproutConfig(), fieldService, gameObjectService));
         messageService.registerListener(new PlayerSettingsUpdatePayloadListener<>(settingsService, BeeSwarmPlayerSettings.class));
         messageService.registerListener(new RequestLoadHiveItemsPayloadListener(inventoryMenu));
@@ -249,6 +253,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         super.registerCommands();
         IBukkitCommanderService commanderService = CoreApi.get().getService(IBukkitCommanderService.class);
         commanderService.registerCommand(new BeeSwarmDebugCommand(beeSwarmService));
+        commanderService.registerCommand(new SpawnBeeAbilityCommand(beeSwarmService, beeAbilityService));
     }
 
 }

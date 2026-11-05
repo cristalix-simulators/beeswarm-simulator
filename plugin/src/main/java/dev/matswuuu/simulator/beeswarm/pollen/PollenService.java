@@ -50,7 +50,7 @@ public class PollenService {
      * <pre>
      * free     = capacity - currentPollen
      * critical = random[0, 1) &lt;= criticalChance
-     * gathered = min(harvestValue, gatherAmount)
+     * gathered = min(harvestValue, gatherAmount) * multiplier
      * pollen   = gathered * pollenStat * (critical ? criticalPower : 1)
      * honey    = pollen * instantConversion
      * added    = min(pollen - honey, free)
@@ -65,8 +65,12 @@ public class PollenService {
      * @param flower          the harvested flower
      * @param gatherAmount    the most pollen to take from the flower's harvest value, {@code null}
      *                        for no cap, as the player's tool harvests
+     * @param multiplier      the share of the gathered pollen that is collected, {@code 1} for all of it
      */
-    public void addPollen(BeeSwarmPlayer simulatorPlayer, Flower flower, BigNumber gatherAmount) {
+    public void addPollen(BeeSwarmPlayer simulatorPlayer,
+                          Flower flower,
+                          BigNumber gatherAmount,
+                          double multiplier) {
         BigNumber freeSpace = getFreeSpace(simulatorPlayer);
         if (freeSpace.lessThanOrEqual(BigNumber.ZERO)) {
             return;
@@ -78,6 +82,9 @@ public class PollenService {
         BigNumber gathered = gatherAmount == null
                 ? flower.getHarvestValue()
                 : flower.getHarvestValue().atMost(gatherAmount);
+        if (multiplier != 1) {
+            gathered = gathered.multiply(multiplier);
+        }
         BigNumber pollen = gathered.multiply(simulatorPlayer.getStatValue(BeeSwarmStats.POLLEN).add(1));
         if (critical) {
             pollen = pollen.multiply(simulatorPlayer.getStatValue(BeeSwarmStats.CRITICAL_POWER));

@@ -1,15 +1,15 @@
-package dev.matswuuu.simulator.beeswarm.equipment.tool;
+package dev.matswuuu.simulator.beeswarm.flower.pattern;
 
 import java.util.Collections;
 import java.util.Set;
 
-public class StaticToolDigPattern extends ToolDigPattern {
+public class StaticCollectPattern extends CollectPattern {
 
     public static final String TYPE = "static";
 
     private final Set<double[]> blockOffsets;
 
-    public StaticToolDigPattern(Set<double[]> blockOffsets) {
+    public StaticCollectPattern(Set<double[]> blockOffsets) {
         this.blockOffsets = Collections.unmodifiableSet(blockOffsets);
     }
 

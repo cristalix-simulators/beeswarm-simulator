@@ -1,11 +1,14 @@
 package dev.matswuuu.simulator.beeswarm.hive;
 
+import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.element.WorldCompoundDisplay;
 import dev.matswuuu.simulator.util.MessageUtils;
 import dev.matswuuu.simulator.visual.VisualObject;
 import dev.matswuuu.simulator.visual.display.model.ModelDisplay;
 import gg.cristalix.enginex.element.AbstractElement;
+import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.model.type.WorldBedrockModel;
+import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 import lombok.Getter;
 
@@ -13,6 +16,7 @@ import java.util.UUID;
 
 public class HiveSlot extends AbstractElement<HiveSlot> implements VisualObject {
 
+    private final Text levelText;
     private WorldBedrockModel slotModel;
 
     @Getter
@@ -20,7 +24,11 @@ public class HiveSlot extends AbstractElement<HiveSlot> implements VisualObject 
 
     public HiveSlot(HiveSlotData data) {
         this.data = data;
+        this.levelText = new Text()
+                .setOrigin(Relative.BOTTOM_RIGHT)
+                .setPos(new V3(4.75, -2.75, -2.2));
         setOrigin(new V3(0.5, 0, 0.5));
+        addChild(levelText);
     }
 
     @Override
@@ -35,6 +43,13 @@ public class HiveSlot extends AbstractElement<HiveSlot> implements VisualObject 
         setSize(new V3(1, 1, 1));
 
         updateSlotModel();
+        updateLevelText();
+    }
+
+    private void updateLevelText() {
+        Bee occupant = data.getOccupant();
+        levelText.setEnabled(occupant != null);
+        levelText.setValue(occupant == null ? "" : String.valueOf(occupant.getLevel()));
     }
 
     private void updateSlotModel() {

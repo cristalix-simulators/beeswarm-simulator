@@ -1,6 +1,6 @@
-package dev.matswuuu.simulator.beeswarm.equipment.tool.config;
+package dev.matswuuu.simulator.beeswarm.flower.pattern.config;
 
-import dev.matswuuu.simulator.beeswarm.equipment.tool.StaticToolDigPattern;
+import dev.matswuuu.simulator.beeswarm.flower.pattern.StaticCollectPattern;
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.JsonParser;
 import tools.jackson.databind.DeserializationContext;
@@ -13,7 +13,8 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Reads a static dig pattern drawn as a rectangle of {@code +} (dug) and {@code -} (skipped) cells.
+ * Reads a static collect pattern drawn as a rectangle of {@code +} (collected) and {@code -} (skipped)
+ * cells, as a tool's {@code digPattern} or a bomb ability's {@code collectPattern}.
  * <pre>
  * digPattern:
  *   type: static
@@ -25,24 +26,24 @@ import java.util.Set;
  * {@code pattern} may also be a single multi-line string. Columns map to X and rows to Z, and the
  * origin is the center of the rectangle, so an even side yields half-block offsets.
  */
-public class StaticToolDigPatternDeserializer extends ValueDeserializer<StaticToolDigPattern> {
+public class StaticCollectPatternDeserializer extends ValueDeserializer<StaticCollectPattern> {
 
     public static final String PATTERN_PROPERTY = "pattern";
     public static final char INCLUDED = '+';
     public static final char EXCLUDED = '-';
 
     @Override
-    public StaticToolDigPattern deserialize(JsonParser p, DeserializationContext ctxt) throws JacksonException {
+    public StaticCollectPattern deserialize(JsonParser p, DeserializationContext ctxt) throws JacksonException {
         JsonNode node = ctxt.readTree(p);
         JsonNode patternNode = node == null ? null : node.get(PATTERN_PROPERTY);
 
         if (patternNode == null || patternNode.isNull()) {
-            return ctxt.reportInputMismatch(StaticToolDigPattern.class,
+            return ctxt.reportInputMismatch(StaticCollectPattern.class,
                     "Missing '%s' property", PATTERN_PROPERTY);
         }
 
         List<String> rows = readRows(ctxt, patternNode);
-        return new StaticToolDigPattern(parse(ctxt, rows));
+        return new StaticCollectPattern(parse(ctxt, rows));
     }
 
     private static List<String> readRows(DeserializationContext ctxt, JsonNode patternNode) {
@@ -58,18 +59,18 @@ public class StaticToolDigPatternDeserializer extends ValueDeserializer<StaticTo
         } else if (patternNode.isArray()) {
             for (JsonNode rowNode : patternNode) {
                 if (!rowNode.isString()) {
-                    return ctxt.reportInputMismatch(StaticToolDigPattern.class,
+                    return ctxt.reportInputMismatch(StaticCollectPattern.class,
                             "Pattern rows must be strings, got %s", rowNode.getNodeType());
                 }
                 rows.add(rowNode.asString().trim());
             }
         } else {
-            return ctxt.reportInputMismatch(StaticToolDigPattern.class,
+            return ctxt.reportInputMismatch(StaticCollectPattern.class,
                     "Pattern must be a string or an array of strings, got %s", patternNode.getNodeType());
         }
 
         if (rows.isEmpty()) {
-            return ctxt.reportInputMismatch(StaticToolDigPattern.class, "Pattern must not be empty");
+            return ctxt.reportInputMismatch(StaticCollectPattern.class, "Pattern must not be empty");
         }
         return rows;
     }
@@ -84,7 +85,7 @@ public class StaticToolDigPatternDeserializer extends ValueDeserializer<StaticTo
         for (int z = 0; z < height; z++) {
             String row = rows.get(z);
             if (row.length() != width) {
-                return ctxt.reportInputMismatch(StaticToolDigPattern.class,
+                return ctxt.reportInputMismatch(StaticCollectPattern.class,
                         "Pattern must be a rectangle: row %d has %d cells, expected %d", z, row.length(), width);
             }
 
@@ -93,7 +94,7 @@ public class StaticToolDigPatternDeserializer extends ValueDeserializer<StaticTo
                 if (cell == INCLUDED) {
                     offsets.add(new double[]{x - centerX, z - centerZ});
                 } else if (cell != EXCLUDED) {
-                    return ctxt.reportInputMismatch(StaticToolDigPattern.class,
+                    return ctxt.reportInputMismatch(StaticCollectPattern.class,
                             "Unexpected '%s' at row %d, column %d: only '%s' and '%s' are allowed",
                             cell, z, x, INCLUDED, EXCLUDED);
                 }
@@ -101,7 +102,7 @@ public class StaticToolDigPatternDeserializer extends ValueDeserializer<StaticTo
         }
 
         if (offsets.isEmpty()) {
-            return ctxt.reportInputMismatch(StaticToolDigPattern.class,
+            return ctxt.reportInputMismatch(StaticCollectPattern.class,
                     "Pattern must contain at least one '%s'", INCLUDED);
         }
         return offsets;

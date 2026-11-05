@@ -1,6 +1,5 @@
 package dev.matswuuu.simulator.beeswarm.bee.ability;
 
-import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 
 /**
@@ -9,8 +8,8 @@ import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 public interface BeeAbilityHandler<T extends BeeAbility> {
 
     /**
-     * @param bee the bee that spawned the token
+     * @param token the collected token, already despawned
      */
-    void onCollect(BeeSwarmPlayer simulatorPlayer, Bee bee, T ability);
+    void onCollect(BeeSwarmPlayer simulatorPlayer, AbilityToken<T> token);
 
 }

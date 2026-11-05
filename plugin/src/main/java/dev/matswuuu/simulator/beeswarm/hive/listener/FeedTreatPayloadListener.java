@@ -5,6 +5,7 @@ import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.hive.FeedTreatPayload;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlot;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotMenu;
+import dev.matswuuu.simulator.beeswarm.hive.HiveSlotService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.treat.Treat;
 import dev.matswuuu.simulator.beeswarm.treat.TreatService;
@@ -17,10 +18,14 @@ public class FeedTreatPayloadListener implements PayloadListener<FeedTreatPayloa
 
     private final TreatService treatService;
     private final HiveSlotMenu hiveSlotMenu;
+    private final HiveSlotService hiveSlotService;
 
-    public FeedTreatPayloadListener(TreatService treatService, HiveSlotMenu hiveSlotMenu) {
+    public FeedTreatPayloadListener(TreatService treatService,
+                                    HiveSlotMenu hiveSlotMenu,
+                                    HiveSlotService hiveSlotService) {
         this.treatService = treatService;
         this.hiveSlotMenu = hiveSlotMenu;
+        this.hiveSlotService = hiveSlotService;
     }
 
     @Override
@@ -39,7 +44,9 @@ public class FeedTreatPayloadListener implements PayloadListener<FeedTreatPayloa
                 .orElseThrow(() -> new IllegalStateException("Bee not found"));
         Treat treat = simulatorPlayer.getInventory().<Treat>getItem(payload.getTreatName())
                 .orElseThrow(() -> new IllegalStateException("Treat not found"));
-        treatService.feedBee(simulatorPlayer, bee, treat, quantity);
+        if (treatService.feedBee(simulatorPlayer, bee, treat, quantity)) {
+            hiveSlotService.updateSlotVisual(simulatorPlayer, slotId);
+        }
         hiveSlotMenu.open(simulatorPlayer, slotId);
     }
 
