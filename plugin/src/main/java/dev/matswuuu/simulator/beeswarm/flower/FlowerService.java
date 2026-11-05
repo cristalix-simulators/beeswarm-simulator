@@ -26,6 +26,7 @@ public class FlowerService {
                 .orElseThrow(() -> new IllegalArgumentException("Unknown flower: %s".formatted(flowerName)));
         Flower flower = Flower.builder()
                 .name(flowerDefinition.getName())
+                .color(flowerDefinition.getColor())
                 .harvestValue(flowerDefinition.getHarvestValue())
                 .blockMaterial(flowerDefinition.getBlockMaterial())
                 .blockData(flowerDefinition.getBlockData())

@@ -39,6 +39,7 @@ public class BeeFactory implements GameObjectFactory<BeeDefinition, Bee> {
             bee.setModelDisplay(definition.getModelDisplay());
             bee.setGatherAnimation(definition.getGatherAnimation());
             bee.setRarity(definition.getRarity());
+            bee.setColor(definition.getColor());
             bee.setGatherAmount(definition.getGatherAmount());
             bee.setConversionAmount(definition.getConversionAmount());
             bee.setDamage(definition.getDamage());

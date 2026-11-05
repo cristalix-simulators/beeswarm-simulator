@@ -1,6 +1,7 @@
 package dev.matswuuu.simulator.beeswarm.bee.config;
 
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
+import dev.matswuuu.simulator.beeswarm.bee.BeeColor;
 import dev.matswuuu.simulator.game.GameObjectDefinition;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.rare.HasRarityDefinition;
@@ -27,6 +28,8 @@ public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefini
     private String displayName;
     @NotNull
     private Rarity rarity;
+    @NotNull
+    private BeeColor color;
     /**
      * The most pollen the bee takes from one flower: it gathers the flower's harvest value, capped
      * at this amount. The pollen stat and a critical hit scale the result up afterwards, so this

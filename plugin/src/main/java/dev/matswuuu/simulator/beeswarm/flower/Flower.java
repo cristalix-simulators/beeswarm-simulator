@@ -11,6 +11,7 @@ import org.bukkit.block.Block;
 public class Flower {
 
     private final String name;
+    private final FlowerColor color;
     private final BigNumber harvestValue;
     private final Material blockMaterial;
     private final byte blockData;

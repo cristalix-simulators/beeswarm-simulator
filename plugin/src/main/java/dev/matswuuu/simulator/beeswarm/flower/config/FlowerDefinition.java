@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.flower.config;
 
+import dev.matswuuu.simulator.beeswarm.flower.FlowerColor;
 import dev.matswuuu.simulator.number.BigNumber;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -15,6 +16,8 @@ public class FlowerDefinition {
 
     @NotBlank
     private String name;
+    @NotNull
+    private FlowerColor color;
     @NotNull
     private BigNumber harvestValue;
     @NotNull
