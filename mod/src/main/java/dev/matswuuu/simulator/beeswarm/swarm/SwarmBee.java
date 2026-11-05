@@ -41,7 +41,18 @@ class SwarmBee {
      * Farther than this, the owner teleported, so easing would only drag the bee across the map.
      */
     private static final double SNAP_DISTANCE_SQUARED = 8 * 8;
-    private static final double MIN_TURN_DISTANCE_SQUARED = 1.0E-8;
+    /**
+     * Blocks per second a bee must move horizontally to turn towards where it moves. The drift of a
+     * following bee peaks at about 2.4, and its heading turns all the way round with every loop of
+     * the drift, so slower motion would keep the bee spinning on the spot.
+     */
+    private static final double MIN_TURN_SPEED = 3;
+    /**
+     * Degrees per second a bee turns towards where it moves at most. Easing alone turns it faster the
+     * more it has left to turn, about 1200 a second for an about-face, so a bee setting off in a new
+     * direction would whip round.
+     */
+    private static final double MAX_TURN_SPEED = 360;
 
     @Getter
     private final SwarmBeeData data;
@@ -55,7 +66,8 @@ class SwarmBee {
     private double y;
     private double z;
     /**
-     * Never wrapped, so the head does not spin round when it crosses ±180°.
+     * Kept within [-180°, 180°), so the float handed to the armor stand keeps its precision however
+     * many times the bee spins.
      */
     private double yaw;
     /**
@@ -184,23 +196,37 @@ class SwarmBee {
     }
 
     /**
-     * Spins the head, or turns it towards where the bee moved, and moves the armor stand.
+     * Spins the bee, or turns it towards where it moved, and moves the armor stand.
      */
     private void place(double previousX, double previousZ, double spinSpeed, double frameSeconds) {
         if (spinSpeed != 0) {
             yaw += spinSpeed * TICKS_PER_SECOND * frameSeconds;
-        } else {
+        } else if (frameSeconds > 0) {
             double movedX = x - previousX;
             double movedZ = z - previousZ;
-            if (movedX * movedX + movedZ * movedZ > MIN_TURN_DISTANCE_SQUARED) {
+            double minDistance = MIN_TURN_SPEED * frameSeconds;
+            if (movedX * movedX + movedZ * movedZ > minDistance * minDistance) {
                 double targetYaw = Math.toDegrees(Math.atan2(-movedX, movedZ));
                 double turn = ((targetYaw - yaw) % 360 + 540) % 360 - 180;
-                yaw += turn * (1 - Math.exp(-frameSeconds / TURN_LAG_SECONDS));
+                double eased = turn * (1 - Math.exp(-frameSeconds / TURN_LAG_SECONDS));
+                double maxTurn = MAX_TURN_SPEED * frameSeconds;
+                yaw += Math.max(-maxTurn, Math.min(maxTurn, eased));
             }
         }
 
+        yaw = ((yaw % 360) + 540) % 360 - 180;
+        float drawnYaw = (float) yaw;
+
+        // The model turns with the armor stand's body, and only its Head bone with the head yaw. The
+        // stand copies its body yaw from its own yaw once a tick and draws the body turning from the
+        // previous body yaw, so every one of them is set: with the head yaw alone, the body swung back
+        // to the stand's spawn yaw on every frame of the tick, and the bee jerked.
+        entity.setYaw(drawnYaw);
         entity.teleport(x, y, z);
-        entity.setRotationYawHead((float) yaw);
+        entity.setPrevRenderYawOffset(drawnYaw);
+        entity.setRenderYawOffset(drawnYaw);
+        entity.setPrevRotationYawHead(drawnYaw);
+        entity.setRotationYawHead(drawnYaw);
     }
 
 }

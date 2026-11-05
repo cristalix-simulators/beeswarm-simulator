@@ -5,6 +5,7 @@ import dev.matswuuu.simulator.element.WorldCompoundDisplay;
 import dev.matswuuu.simulator.util.MessageUtils;
 import dev.matswuuu.simulator.visual.VisualObject;
 import dev.matswuuu.simulator.visual.display.model.ModelDisplay;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.element.AbstractElement;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.model.type.WorldBedrockModel;
@@ -25,8 +26,10 @@ public class HiveSlot extends AbstractElement<HiveSlot> implements VisualObject 
     public HiveSlot(HiveSlotData data) {
         this.data = data;
         this.levelText = new Text()
-                .setOrigin(Relative.BOTTOM_RIGHT)
-                .setPos(new V3(4.75, -2.75, -2.2));
+                .setScale(0.16)
+                .setPos(new V3(-4, -4, 8))
+                .setOrigin(new V3(0.5, 0.5, 0.5))
+                .setRotation(new V3(0, 180, 0));
         setOrigin(new V3(0.5, 0, 0.5));
         addChild(levelText);
     }
@@ -46,12 +49,6 @@ public class HiveSlot extends AbstractElement<HiveSlot> implements VisualObject 
         updateLevelText();
     }
 
-    private void updateLevelText() {
-        Bee occupant = data.getOccupant();
-        levelText.setEnabled(occupant != null);
-        levelText.setValue(occupant == null ? "" : String.valueOf(occupant.getLevel()));
-    }
-
     private void updateSlotModel() {
         if (slotModel != null) {
             removeChild(slotModel);
@@ -63,6 +60,12 @@ public class HiveSlot extends AbstractElement<HiveSlot> implements VisualObject 
 
         this.slotModel = WorldCompoundDisplay.createModel(modelDisplay);
         addChild(slotModel);
+    }
+
+    private void updateLevelText() {
+        Bee occupant = data.getOccupant();
+        levelText.setEnabled(occupant != null);
+        levelText.setValue(occupant == null ? "" : String.valueOf(occupant.getLevel()));
     }
 
     @Override

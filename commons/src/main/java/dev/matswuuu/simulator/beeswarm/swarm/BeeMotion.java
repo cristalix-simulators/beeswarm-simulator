@@ -66,7 +66,7 @@ public strictfp class BeeMotion {
     /**
      * Degrees per tick a converting bee turns at halfway through its spin.
      */
-    private final double SPIN_SPEED = 30;
+    private final double SPIN_SPEED = 10;
 
     /**
      * Writes where a following bee is relative to its owner's feet. Bees fly level with the
