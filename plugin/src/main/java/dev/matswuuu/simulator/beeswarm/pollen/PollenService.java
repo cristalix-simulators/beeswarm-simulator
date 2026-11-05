@@ -8,9 +8,7 @@ import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.alert.data.CursorMessage;
 
 import java.time.Duration;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class PollenService {
@@ -27,14 +25,21 @@ public class PollenService {
         VisualData visualData = playerVisuals.computeIfAbsent(simulatorPlayer.getId(), _ -> new VisualData());
         if (visualData.shouldMerge()) {
             visualData.merge(pollen, honey);
-        } else if (!visualData.isEmpty()) {
-            CursorMessage cursorMessage = CursorMessage.builder()
-                    .messages(
-                            "§6+ §r\uE32B §6%s".formatted(visualData.honey.getFormatted()),
-                            "§6+ §r\uE3C7 §6%s".formatted(visualData.pollen.getFormatted())
-                    )
-                    .build();
-            Wada.get().getAlertManager().sendCursorMessage(cursorMessage, simulatorPlayer.getPlayer());
+        } else {
+            List<String> messages = new ArrayList<>();
+            if (visualData.pollen.greaterThanOrEqual(1)) {
+                messages.add("§6+ §r\uE3C7 §6%s".formatted(visualData.pollen.getFormatted()));
+            }
+            if (visualData.honey.greaterThanOrEqual(1)) {
+                messages.add("§6+ §r\uE32B §6%s".formatted(visualData.honey.getFormatted()));
+            }
+
+            if (!messages.isEmpty()) {
+                CursorMessage cursorMessage = CursorMessage.builder()
+                        .messages(messages.toArray(String[]::new))
+                        .build();
+                Wada.get().getAlertManager().sendCursorMessage(cursorMessage, simulatorPlayer.getPlayer());
+            }
         }
     }
 
@@ -110,10 +115,6 @@ public class PollenService {
 
         public boolean shouldMerge() {
             return System.currentTimeMillis() < initTime + MERGE_WINDOW;
-        }
-
-        public boolean isEmpty() {
-            return pollen.equals(BigNumber.ZERO) && honey.equals(BigNumber.ZERO);
         }
 
         public void merge(BigNumber pollen, BigNumber honey) {

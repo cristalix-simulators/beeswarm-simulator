@@ -1,19 +1,27 @@
 package dev.matswuuu.simulator.beeswarm.hive;
 
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
+import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEgg;
+import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEgg;
+import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
+import dev.matswuuu.simulator.beeswarm.treat.Treat;
 import dev.matswuuu.simulator.element.CompoundDisplay;
 import dev.matswuuu.simulator.element.menu.AbstractMenu;
 import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.player.inventory.InventoryLoadStrategy;
+import dev.matswuuu.simulator.player.inventory.InventoryModal;
 import dev.matswuuu.simulator.util.NumberUtils;
 import dev.xdark.clientapi.render.font.Font;
 import gg.cristalix.enginex.element.AbstractElement;
 import gg.cristalix.enginex.element.Container;
 import gg.cristalix.enginex.element.Rectangle;
 import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.carved.ProgressBar;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.mask.Mask;
+import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import gg.cristalix.enginex.event.element.LayoutRescaleEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
@@ -22,6 +30,8 @@ import lombok.Getter;
 public class HiveSlotMenu extends AbstractMenu {
 
     private static final double X = 622 - 28;
+
+    private final InventoryModal inventoryModal;
 
     private CompoundDisplay display;
     private Text nameText;
@@ -38,15 +48,43 @@ public class HiveSlotMenu extends AbstractMenu {
     public HiveSlotMenu() {
         AbstractElement<?> topBlock = topBlock();
         AbstractElement<?> characteristicsBlock = characteristicsBlock();
+        AbstractElement<?> applyItemButton = applyItemButton();
         VerticalLayout layout = new VerticalLayout()
                 .setInset(14)
                 .setSpacing(14)
                 .setColor(AbstractMenu.BACKGROUND_COLOR)
-                .addChild(topBlock, characteristicsBlock);
+                .addChild(topBlock, characteristicsBlock, applyItemButton);
+
+        TreatModal treatModal = new TreatModal();
+        InventoryModal inventoryModal = new InventoryModal()
+                .setTitle("Применить предмет")
+                .setLoadStrategy(InventoryLoadStrategy.ofTypes(
+                        Treat.TYPE,
+                        RoyalJelly.TYPE,
+                        RandomBeeEgg.TYPE,
+                        SpecificBeeEgg.TYPE
+                ))
+                .setOnItemClick(item -> {
+                    if (item instanceof Treat) {
+                        treatModal.setTreat(slotId, (Treat) item);
+                        treatModal.open();
+                    }
+                });
+        treatModal.setOnConfirm(inventoryModal::refresh);
+        this.inventoryModal = inventoryModal;
+        addModals(inventoryModal, treatModal);
 
         getRootElement()
                 .addChild(layout);
         setHeader("Слот улья");
+    }
+
+    private AbstractElement<?> applyItemButton() {
+        Button button = new Button("Применить предмет")
+                .setButtonColor(AbstractMenu.PRIMARY_BUTTON)
+                .setSize(new V3(X, 38));
+        button.registerEvent(ButtonLeftActionEvent.class, event -> inventoryModal.open());
+        return button;
     }
 
     private AbstractElement<?> topBlock() {
@@ -66,6 +104,7 @@ public class HiveSlotMenu extends AbstractMenu {
                 .addChild(levelText, xpPercentText);
 
         this.xpProgressBar = new ProgressBar()
+                .setCarveSize(2)
                 .setSize(new V3(textContainer.getSizeX(), 24));
 
         VerticalLayout xpLayout = new VerticalLayout()
@@ -133,10 +172,10 @@ public class HiveSlotMenu extends AbstractMenu {
         ));
 
         characteristicsLayout.clearChildren();
-        addCharacteristics("Редкость", occupantBee.getRarity().getDisplayName());
-        addCharacteristics("Добыча", occupantBee.getGatherAmount().getFormatted());
-        addCharacteristics("Конвертация", occupantBee.getConversionAmount().getFormatted());
-        addCharacteristics("Урон", occupantBee.getDamage().getFormatted());
+        addCharacteristics("\uE34C Редкость", occupantBee.getRarity().getDisplayName());
+        addCharacteristics("\uE3C7 Добыча", occupantBee.getGatherAmount().getFormatted());
+        addCharacteristics("\uE0BE Конвертация", occupantBee.getConversionAmount().getFormatted());
+        addCharacteristics("\uE145 Урон", occupantBee.getDamage().getFormatted());
     }
 
 }

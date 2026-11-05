@@ -47,8 +47,15 @@ public class TreatService {
         }
 
         playerService.takeItem(simulatorPlayer, treat, fed);
-        beeService.addBeeXp(simulatorPlayer, bee, treat.getXp().multiply(fed));
+        beeService.addBeeXp(simulatorPlayer, bee, getFeedXp(treat, fed));
         return true;
+    }
+
+    /**
+     * @return the xp {@link #feedBee} grants for {@code treatQuantity} treats: {@code treat.xp * floor(treatQuantity)}
+     */
+    public BigNumber getFeedXp(Treat treat, BigNumber treatQuantity) {
+        return treat.getXp().multiply(treatQuantity.floor());
     }
 
 }

@@ -31,6 +31,13 @@ public class BeeService {
         return BeeCalculator.levelXp(level);
     }
 
+    /**
+     * @return the level the bee would have with {@code xp}, without changing the bee
+     */
+    public int getLevel(BeeSwarmPlayer simulatorPlayer, BigNumber xp) {
+        return BeeCalculator.level(simulatorPlayer, xp);
+    }
+
     public void updateBee(BeeSwarmPlayer simulatorPlayer, Bee bee) {
         bee.setLevel(BeeCalculator.level(simulatorPlayer, bee));
     }

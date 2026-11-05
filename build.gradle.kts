@@ -1,6 +1,6 @@
 plugins {
     java
-    id("org.hidetake.ssh") version "2.12.0"
+    alias(libs.plugins.deployment)
 }
 
 allprojects {
@@ -9,7 +9,6 @@ allprojects {
 
     apply {
         plugin("java")
-        from("${rootProject.projectDir}/deployment.gradle")
     }
 
     repositories {

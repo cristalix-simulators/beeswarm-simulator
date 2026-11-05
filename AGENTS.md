@@ -19,10 +19,9 @@ project on the `dev.matswuuu.simulator` platform.
 | `plugin` | 25 | ShadowJar | `BeeSwarmPlugin` | `plugin-<version>.jar` |
 | `mod` | 8 | Cristalix Bundler | `BeeSwarmSimulatorMod` | `mod-bundle-<version>.jar` |
 
-The deploy name is separate: each deployable module's `ext.outputPath` in its
-`build.gradle.kts` places it as `game-server/plugins/Simulator-plugin.jar`
-and `game-server/mods/Simulator-mod.jar`. `deployment.gradle` and the Dockerfile
-use `sourcePath` for the local artifact and `outputPath` for the remote destination.
+The deploy name is separate: each deployable module's `deployment { }` block in its
+`build.gradle.kts` names the artifact (the `bundle` or `shadowJar` output) and its
+`remotePath`, `game-server/plugins/app-plugin.jar` or `game-server/mods/Simulator-mod.jar`.
 
 ## Build
 
@@ -58,6 +57,9 @@ use `sourcePath` for the local artifact and `outputPath` for the remote destinat
 - **Channel strings** are `"bss:<name>"` and must not be renamed. The one
   exception is `BssChannel.CLIENT_INFO`, which is `"mtsw:info"` — frozen from
   the monolith and just as unrenameable, so do not "fix" it to a `bss:` prefix.
+- **Channel names are at most 20 characters**, prefix included (`bss:` counts
+  toward the limit). Abbreviate new names in the existing style, e.g.
+  `bss:req-gl-sprout` / `bss:res-gl-sprout` for request/response pairs.
 - **Never** call the Bukkit API from the injected `executor`; it is a
   virtual-thread pool for I/O and database writes only.
 
@@ -71,23 +73,20 @@ No tests
 
 ## Deployment
 
-`deployment.gradle` is applied to every project from the root `build.gradle.kts`,
-and it resolves its SSH settings at **configuration** time — `ext.sshHosts` is a
-top-level statement, not a lazy lookup. `./gradlew tasks`, `./gradlew build` and
-the CI `build` job all evaluate it. A missing SSH value therefore fails every
-Gradle invocation, not just an upload.
+Uploads come from the `dev.matswuuu.deployment` plugin
+(`~/IdeaProjects/cristalix/deployment-plugin`), applied to the root project and to
+each deployable module. `./gradlew uploadTo{Dev,Test,Prod}` builds and uploads every
+module; `:mod:uploadToDev` uploads one. `uploadDockerFilesTo{Dev,Test,Prod}` uploads
+the docker-compose files.
 
-**`SSH_HOST` and `SSH_DEST` in `gradle.properties` must stay single-element.**
-`getValue` falls back to the literal string only when the alias list has exactly
-one entry, so `SSH_HOST=BEESWARM_SIMULATOR_HOST` configures cleanly with nothing
-in the environment. Widening either to a two-element alias list removes that
-fallback and makes the build unbuildable whenever the alias is unset. This
-regression shipped once and was reverted in `35afa35a`; do not reintroduce it.
-
-The consequence is deliberate: an upload task run without those aliases set
-targets the literal host name and fails to connect, which is loud. Note that
-`gradle.properties` is listed in `.gitignore` but is tracked, so the values
-travel with the repository even though the file is nominally ignored.
+SSH settings are read only when an upload runs, so a missing value fails that
+upload and nothing else. Each `SSH_*` Gradle property names the environment
+variable or Gradle property that holds the value. With exactly one alias and
+nothing set, the alias itself is used, so an unset `SSH_HOST=BEESWARM_SIMULATOR_HOST`
+fails to connect, loudly. Host keys are checked against `~/.ssh/known_hosts`
+(override with `SSH_KNOWN_HOSTS`). Note that `gradle.properties` is listed in
+`.gitignore` but is tracked, so the values travel with the repository even though
+the file is nominally ignored.
 
 `BEESWARM_SIMULATOR_HOST` and `BEESWARM_SIMULATOR_DEST` are **not** defined in
 this environment or in `~/.gradle/gradle.properties`, so

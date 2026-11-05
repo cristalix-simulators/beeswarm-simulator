@@ -13,7 +13,14 @@ public class BeeCalculator {
      * The bee's level: {@code floor(bee.xp / 1000)}.
      */
     public int level(BeeSwarmPlayer simulatorPlayer, Bee bee) {
-        return bee.getXp().divide(XP_PER_LEVEL).floor().atLeast(new BigNumber(1)).toInt();
+        return level(simulatorPlayer, bee.getXp());
+    }
+
+    /**
+     * The level a bee with {@code xp} would have: {@code floor(xp / 1000)}.
+     */
+    public int level(BeeSwarmPlayer simulatorPlayer, BigNumber xp) {
+        return xp.divide(XP_PER_LEVEL).floor().atLeast(new BigNumber(1)).toInt();
     }
 
     /**

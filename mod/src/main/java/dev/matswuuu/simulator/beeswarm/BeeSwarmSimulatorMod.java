@@ -11,6 +11,7 @@ import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotData;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotManager;
+import dev.matswuuu.simulator.beeswarm.inventory.HiveItemsPage;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
 import dev.matswuuu.simulator.beeswarm.settings.BeeSwarmSettingsPage;
 import dev.matswuuu.simulator.beeswarm.sprout.glossary.SproutGlossaryPage;
@@ -75,6 +76,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
 
     private void initInventory() {
         InventoryMenu inventoryMenu = getBean(InventoryMenuManager.class).getInventoryMenu();
+        inventoryMenu.addPage(new HiveItemsPage(inventoryMenu));
         inventoryMenu.addPage(new BeeSwarmSettingsPage(inventoryMenu));
     }
 

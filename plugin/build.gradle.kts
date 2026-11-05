@@ -1,12 +1,16 @@
 plugins {
     `java-library`
     id("com.gradleup.shadow") version "9.2.2"
+    id("dev.matswuuu.deployment")
 }
 
 ext {
-    set("sourcePath", "${name}-${version}.jar")
-    set("outputPath", "game-server/plugins/app-plugin.jar")
     set("dockerName", "game-server")
+}
+
+deployment {
+    artifact = tasks.named<com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar>("shadowJar").flatMap { it.archiveFile }
+    remotePath = "game-server/plugins/app-plugin.jar"
 }
 
 java {
@@ -39,7 +43,7 @@ dependencies {
 
 tasks {
     named<com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar>("shadowJar") {
-        archiveFileName.set(ext.get("sourcePath") as String)
+        archiveFileName.set("${project.name}-${project.version}.jar")
         archiveClassifier.set("")
         mergeServiceFiles()
 

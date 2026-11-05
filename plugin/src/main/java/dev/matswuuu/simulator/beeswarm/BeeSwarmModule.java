@@ -30,10 +30,13 @@ import dev.matswuuu.simulator.beeswarm.hive.HiveSlotMenu;
 import dev.matswuuu.simulator.beeswarm.hive.HivePollenConversionService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotService;
 import dev.matswuuu.simulator.beeswarm.hive.listener.ClickHiveSlotPayloadListener;
+import dev.matswuuu.simulator.beeswarm.hive.listener.FeedTreatPayloadListener;
+import dev.matswuuu.simulator.beeswarm.hive.listener.TreatPreviewPayloadListener;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerSettings;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
+import dev.matswuuu.simulator.beeswarm.player.listener.RequestLoadHiveItemsPayloadListener;
 import dev.matswuuu.simulator.beeswarm.pollen.PollenConversionService;
 import dev.matswuuu.simulator.beeswarm.pollen.PollenService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInitializer;
@@ -80,6 +83,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     private FieldService fieldService;
     private HivePollenConversionService hivePollenConversionService;
     private BeeAbilityService beeAbilityService;
+    private TreatService treatService;
 
     private HiveSlotMenu hiveSlotMenu;
 
@@ -182,7 +186,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         glossaryService.addCategory(new GlossaryCategory(
                 SproutGlossaryMenuPayload.CATEGORY, "Проростки", null));
         this.beeService = new BeeService();
-        TreatService treatService = new TreatService((BeeSwarmPlayerService) playerService, beeService);
+        this.treatService = new TreatService((BeeSwarmPlayerService) playerService, beeService);
         RoyalJellyService royalJellyService = new RoyalJellyService((BeeSwarmPlayerService) playerService, gameObjectService);
 
         this.hiveSlotService = new HiveSlotService(visualObjectService, worldService, gameObjectService, configModule.getHiveSlotConfig());
@@ -219,6 +223,10 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                         .orElse(BigNumber.ZERO),
                 "capacity", simulatorPlayer.getStatValue(BeeSwarmStats.CAPACITY)
         ));
+        hudService.<BeeSwarmPlayer>registerDataProvider("honey", simulatorPlayer ->
+                simulatorPlayer.getResource("honey")
+                        .map(GameResource::getValue)
+                        .orElse(BigNumber.ZERO));
     }
 
     @Override
@@ -230,8 +238,11 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     protected void registerMessageListeners() {
         super.registerMessageListeners();
         messageService.registerListener(new ClickHiveSlotPayloadListener(hiveSlotMenu));
+        messageService.registerListener(new TreatPreviewPayloadListener(messageService, beeService, treatService));
+        messageService.registerListener(new FeedTreatPayloadListener(treatService, hiveSlotMenu));
         messageService.registerListener(new SproutGlossaryItemsPayloadListener(messageService, configModule.getSproutConfig(), fieldService, gameObjectService));
         messageService.registerListener(new PlayerSettingsUpdatePayloadListener<>(settingsService, BeeSwarmPlayerSettings.class));
+        messageService.registerListener(new RequestLoadHiveItemsPayloadListener(inventoryMenu));
     }
 
     @Override
