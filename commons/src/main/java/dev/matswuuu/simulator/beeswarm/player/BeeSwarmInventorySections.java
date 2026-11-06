@@ -10,4 +10,9 @@ public class BeeSwarmInventorySections {
      */
     public final String HIVE_ITEMS = "hive-items";
 
+    /**
+     * Apparel and tools. Doubles as the inventory page id.
+     */
+    public final String EQUIPMENT = "equipment";
+
 }

@@ -43,6 +43,7 @@ import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerSettings;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
+import dev.matswuuu.simulator.beeswarm.player.listener.RequestLoadEquipmentPayloadListener;
 import dev.matswuuu.simulator.beeswarm.player.listener.RequestLoadHiveItemsPayloadListener;
 import dev.matswuuu.simulator.beeswarm.pollen.PollenConversionService;
 import dev.matswuuu.simulator.beeswarm.pollen.PollenService;
@@ -255,6 +256,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         messageService.registerListener(new SproutGlossaryItemsPayloadListener(messageService, configModule.getSproutConfig(), fieldService, gameObjectService));
         messageService.registerListener(new PlayerSettingsUpdatePayloadListener<>(settingsService, BeeSwarmPlayerSettings.class));
         messageService.registerListener(new RequestLoadHiveItemsPayloadListener(inventoryMenu));
+        messageService.registerListener(new RequestLoadEquipmentPayloadListener(inventoryMenu));
     }
 
     @Override

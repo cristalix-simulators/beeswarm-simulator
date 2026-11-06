@@ -1,9 +1,11 @@
 package dev.matswuuu.simulator.beeswarm.equipment;
 
+import com.google.gson.annotations.SerializedName;
+
 public enum EquipmentType {
-    HAT,
-    BAG,
-    BELT,
-    BOOTS,
-    TOOL
+    @SerializedName("HAT") HAT,
+    @SerializedName("BAG") BAG,
+    @SerializedName("BELT") BELT,
+    @SerializedName("BOOTS") BOOTS,
+    @SerializedName("TOOL") TOOL
 }

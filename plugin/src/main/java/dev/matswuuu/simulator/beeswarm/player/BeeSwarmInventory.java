@@ -4,6 +4,8 @@ import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
 import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEgg;
 import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEgg;
+import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
+import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
 import dev.matswuuu.simulator.beeswarm.treat.Treat;
 import dev.matswuuu.simulator.game.GameObject;
@@ -19,10 +21,16 @@ public class BeeSwarmInventory extends SimulatorPlayerInventory {
             SpecificBeeEgg.TYPE,
             RoyalJelly.TYPE
     );
+    private static final Set<String> EQUIPMENT_TYPES = Set.of(
+            Apparel.TYPE,
+            Tool.TYPE
+    );
 
     @Override
     public String getSection(String itemType) {
-        return HIVE_ITEM_TYPES.contains(itemType) ? BeeSwarmInventorySections.HIVE_ITEMS : super.getSection(itemType);
+        if (HIVE_ITEM_TYPES.contains(itemType)) return BeeSwarmInventorySections.HIVE_ITEMS;
+        if (EQUIPMENT_TYPES.contains(itemType)) return BeeSwarmInventorySections.EQUIPMENT;
+        return super.getSection(itemType);
     }
 
     /**

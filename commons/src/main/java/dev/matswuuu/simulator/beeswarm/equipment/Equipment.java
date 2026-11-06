@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.equipment;
 
+import com.google.gson.annotations.SerializedName;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.stat.HasStats;
 import dev.matswuuu.simulator.stat.Stat;
@@ -15,10 +16,15 @@ import java.util.Set;
 @Data
 public abstract class Equipment implements GameObject, HasStats {
 
+    @SerializedName("name")
     private String name;
+    @SerializedName("displayName")
     private String displayName;
+    @SerializedName("description")
     private String description;
+    @SerializedName("itemDisplay")
     private ItemDisplay itemDisplay;
+    @SerializedName("rawStats")
     private Set<Stat> rawStats = new LinkedHashSet<>();
 
     public abstract EquipmentType getEquipmentType();
