@@ -14,11 +14,14 @@ public class EquipmentShopHandler implements ShopHandler<BeeSwarmPlayer> {
 
     private final BeeSwarmPlayerService playerService;
     private final GameObjectService gameObjectService;
+    private final EquipmentService equipmentService;
 
     public EquipmentShopHandler(BeeSwarmPlayerService playerService,
-                                GameObjectService gameObjectService) {
+                                GameObjectService gameObjectService,
+                                EquipmentService equipmentService) {
         this.playerService = playerService;
         this.gameObjectService = gameObjectService;
+        this.equipmentService = equipmentService;
     }
 
     @Override
@@ -59,11 +62,7 @@ public class EquipmentShopHandler implements ShopHandler<BeeSwarmPlayer> {
             }
         }
 
-        if (bought == null) {
-            return false;
-        }
-
-        simulatorPlayer.setEquipment(bought);
+        equipmentService.equip(simulatorPlayer, bought);
         return true;
     }
 
