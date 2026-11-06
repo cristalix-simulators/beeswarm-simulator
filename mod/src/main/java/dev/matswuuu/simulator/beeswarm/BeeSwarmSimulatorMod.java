@@ -9,6 +9,7 @@ import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEgg;
 import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEgg;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
+import dev.matswuuu.simulator.beeswarm.flower.pattern.CollectPattern;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotData;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotManager;
 import dev.matswuuu.simulator.beeswarm.inventory.HiveItemsPage;
@@ -30,6 +31,7 @@ import dev.matswuuu.simulator.tutorial.TutorialSequence;
 import dev.matswuuu.simulator.tutorial.TutorialService;
 import dev.matswuuu.simulator.tutorial.handler.UITutorialHintHandler;
 import dev.matswuuu.simulator.tutorial.hint.UIHintElement;
+import dev.matswuuu.simulator.util.MessageUtils;
 import dev.matswuuu.simulator.visual.VisualObjectService;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.render.context.type.Overlay;
@@ -52,6 +54,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         GameObject.REGISTRY.registerSubtype(Treat.TYPE, Treat.class);
         GameObject.REGISTRY.registerSubtype(RoyalJelly.TYPE, RoyalJelly.class);
         GameObject.REGISTRY.registerSubtype(SproutBean.TYPE, SproutBean.class);
+        MessageUtils.registerDeserializer(CollectPattern.REGISTRY);
 
         HiveSlotManager hiveSlotManager = registerBean(new HiveSlotManager());
         registerBean(new BeeSwarmService());

@@ -100,6 +100,8 @@ public class HiveSlotService {
 
         HiveSlotModel model = new HiveSlotModel(location);
         model.setModelDisplay(slotDefinition.getModelDisplay());
+        model.setBeeTextures(slotDefinition.getBeeTextures());
+        model.setEmptyTexture(slotDefinition.getEmptyTexture());
         model.setSlotId(slotId);
         model.setDisplayName(getDisplayName(slotDefinition, index));
         model.setOccupantProvider(viewer -> viewer.getHiveSlot(slotId)

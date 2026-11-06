@@ -11,6 +11,7 @@ import dev.matswuuu.simulator.visual.display.model.ModelDisplay;
 import lombok.Setter;
 import org.bukkit.Location;
 
+import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
@@ -20,6 +21,12 @@ public class HiveSlotModel extends WorldVisualObject implements RotatableWorldOb
     private final HiveSlotData data;
     private Function<BeeSwarmPlayer, Bee> occupantProvider = _ -> null;
     private Predicate<BeeSwarmPlayer> availableProvider = _ -> true;
+    private ModelDisplay modelDisplay;
+    /**
+     * key = bee name
+     */
+    private Map<String, String> beeTextures = Map.of();
+    private String emptyTexture;
 
     public HiveSlotModel(Location location) {
         this.data = new HiveSlotData();
@@ -32,7 +39,9 @@ public class HiveSlotModel extends WorldVisualObject implements RotatableWorldOb
     public VisualObjectData serialize(VisualViewer visualViewer) {
         BeeSwarmPlayer player = (BeeSwarmPlayer) visualViewer;
         HiveSlotData data = this.data.copy();
-        data.setOccupant(occupantProvider.apply(player));
+        Bee occupant = occupantProvider.apply(player);
+        data.setOccupant(occupant);
+        data.setSlotModelDisplay(getModelDisplay(occupant));
         data.setAvailable(availableProvider.test(player));
         return data;
     }
@@ -48,8 +57,19 @@ public class HiveSlotModel extends WorldVisualObject implements RotatableWorldOb
         data.setRotation(rotation);
     }
 
-    public void setModelDisplay(ModelDisplay modelDisplay) {
-        data.setSlotModelDisplay(modelDisplay);
+    private ModelDisplay getModelDisplay(Bee occupant) {
+        if (modelDisplay == null) return null;
+
+        String texture = occupant == null ? null : beeTextures.get(occupant.getName());
+        if (texture == null || texture.isBlank()) {
+            texture = emptyTexture;
+        }
+        if (texture == null) return modelDisplay;
+
+        ModelDisplay display = modelDisplay.copy();
+        display.setSize(modelDisplay.getSize().clone());
+        display.setTexturePath(texture);
+        return display;
     }
 
     public void setSlotId(int slotId) {

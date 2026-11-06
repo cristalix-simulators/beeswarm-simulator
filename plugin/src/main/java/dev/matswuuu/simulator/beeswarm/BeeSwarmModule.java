@@ -13,12 +13,14 @@ import dev.matswuuu.simulator.beeswarm.bee.ability.command.SpawnBeeAbilityComman
 import dev.matswuuu.simulator.beeswarm.bee.persistent.BeeDocument;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
 import dev.matswuuu.simulator.beeswarm.egg.EggService;
+import dev.matswuuu.simulator.beeswarm.egg.EggShopHandler;
 import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEgg;
 import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEggFactory;
 import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEgg;
 import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEggFactory;
 import dev.matswuuu.simulator.beeswarm.egg.persistent.RandomBeeEggDocument;
 import dev.matswuuu.simulator.beeswarm.egg.persistent.SpecificBeeEggDocument;
+import dev.matswuuu.simulator.beeswarm.equipment.EquipmentShopHandler;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.ApparelFactory;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.persistent.ApparelDocument;
@@ -187,6 +189,9 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         gameObjectService.registerFactory(new TreatFactory());
         gameObjectService.registerFactory(new RoyalJellyFactory());
         gameObjectService.registerFactory(new SproutBeanFactory());
+
+        shopService.registerShopHandler(new EquipmentShopHandler((BeeSwarmPlayerService) playerService, gameObjectService));
+        shopService.registerShopHandler(new EggShopHandler((BeeSwarmPlayerService) playerService, gameObjectService));
 
         PollenService pollenService = new PollenService();
         FlowerService flowerService = new FlowerService(configModule.getFlowerConfig(), pollenService);
