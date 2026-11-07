@@ -28,7 +28,9 @@ import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.player.InventoryMenu;
 import dev.matswuuu.simulator.player.InventoryMenuManager;
+import dev.matswuuu.simulator.player.OtherItemsPage;
 import dev.matswuuu.simulator.player.hud.*;
+import dev.matswuuu.simulator.player.notification.NotificationHistoryPage;
 import dev.matswuuu.simulator.shop.ShopMenuManager;
 import dev.matswuuu.simulator.tutorial.TutorialSequence;
 import dev.matswuuu.simulator.tutorial.TutorialService;
@@ -85,6 +87,8 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         InventoryMenu inventoryMenu = getBean(InventoryMenuManager.class).getInventoryMenu();
         inventoryMenu.addPage(new HiveItemsPage(inventoryMenu));
         inventoryMenu.addPage(new EquipmentPage(inventoryMenu));
+        inventoryMenu.addPage(new OtherItemsPage(inventoryMenu));
+        inventoryMenu.addPage(new NotificationHistoryPage(inventoryMenu));
         inventoryMenu.addPage(new BeeSwarmSettingsPage(inventoryMenu));
     }
 
