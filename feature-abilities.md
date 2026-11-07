@@ -1,7 +1,8 @@
 # Feature: bee abilities
 
 Ideas for bee abilities that can be built on the current ability system, each one drawn with an
-effect wada already ships. Nothing here is implemented except `bomb`; the rest is a backlog.
+effect wada already ships. Nothing here is implemented except `bomb` and `buff`; the rest is a
+backlog.
 
 ## How an ability works today
 
@@ -46,7 +47,7 @@ Several abilities need the same missing pieces; build each once:
 | Piece | Needed by | Notes |
 |---|---|---|
 | Pattern collect helper | bomb, all bomb variants, scythe, tornado | Extract the bomb's "offsets → alive field flowers → `collectFlower`" loop so variants reuse it. |
-| Timed buff | haste, focus, melody, inspire, … | Nothing grants a stat for a while yet. Needs a per-player expiring stat source (a `StatProvider` or modifier list) that is recalculated on expiry and is runtime only. |
+| Timed buff | haste, focus, melody, inspire, … | **Done:** `BuffService` (`buff/`), one `StatProvider` per player, ticked every 5 ticks, runtime only. Stats are recalculated on apply and on expiry. |
 | Delayed / repeated task | tornado, rain cloud, sprinkle | `Bukkit.getScheduler()` on the main thread, cancelled when the player quits (hook `BeeAbilityService.removeTokens`). |
 | Field lookup | rain cloud, guardian | `FieldService.getFieldAt(location)` already exists. |
 | `ATTACKING` state provider | spike, impale, ice | Needs the combat side of the swarm first. |
@@ -115,11 +116,18 @@ Instantly regrows every collected flower in the pattern (resets `nextRespawnTime
 - Effect: `ParticleShape.GROVE` or `LOTUS` on the ground, `WadaParticle.BLOOM` above regrown
   flowers. On fields of one color, `CHERRY` / `PETALS` look closer to the flower.
 
-## Needs the timed buff
+## Timed buffs
 
-Every buff ability has `stat`, `value`, `duration` and optionally `maxStacks`; stacking refreshes
-the duration. Play a lasting shape anchored to the player (`play(effect, player, player)`) and stop
-its handle when the buff ends.
+### Buff (`buff`) — implemented
+
+`stats` (stat name → bonus per stack), `duration` and `maxStacks` (default `1`). Every collect while
+the buff lasts adds a stack, up to `maxStacks`, and restarts the duration. A buff is keyed by
+ability name, so different buff abilities add up. Spawns while `GATHERING` or `IDLING`. Plays
+`ParticleShape.BUFF` on the owner. Example: `configs/beeswarm/abilities/buff.yml`.
+
+Most rows below are now pure `buff` config. Only haste (walk speed, not a stat) and the effects in
+the table still need code. A lasting shape per buff would need the handle stored in `BuffService`
+and stopped on expiry.
 
 | Ability | Buff | Effect |
 |---|---|---|

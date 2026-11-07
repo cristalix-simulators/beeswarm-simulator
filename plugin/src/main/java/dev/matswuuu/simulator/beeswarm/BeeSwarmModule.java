@@ -9,6 +9,9 @@ import dev.matswuuu.simulator.beeswarm.bee.ability.GatheringAbilityStateProvider
 import dev.matswuuu.simulator.beeswarm.bee.ability.IdlingAbilityStateProvider;
 import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbilityHandler;
+import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbilityHandler;
+import dev.matswuuu.simulator.beeswarm.buff.BuffService;
 import dev.matswuuu.simulator.beeswarm.bee.ability.command.SpawnBeeAbilityCommand;
 import dev.matswuuu.simulator.beeswarm.bee.persistent.BeeDocument;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
@@ -92,6 +95,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     private FieldService fieldService;
     private HivePollenConversionService hivePollenConversionService;
     private BeeAbilityService beeAbilityService;
+    private BuffService buffService;
     private TreatService treatService;
     private EquipmentService equipmentService;
 
@@ -138,6 +142,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 beeSwarmService,
                 hivePollenConversionService,
                 beeAbilityService,
+                buffService,
                 configModule.getEquipmentConfig()
         );
     }
@@ -179,6 +184,11 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         beeAbilityService.registerStateProvider(new IdlingAbilityStateProvider());
         Bukkit.getScheduler().runTaskTimer(plugin, beeAbilityService::tick,
                 BeeAbilityService.TICKS_INTERVAL, BeeAbilityService.TICKS_INTERVAL);
+
+        this.buffService = new BuffService();
+        Bukkit.getScheduler().runTaskTimer(plugin, buffService::tick,
+                BuffService.TICKS_INTERVAL, BuffService.TICKS_INTERVAL);
+        beeAbilityService.registerHandler(BuffAbility.class, new BuffAbilityHandler(statService, buffService));
 
         gameObjectService.registerConfig(configModule.getBeeConfig());
         registerStatConfig(configModule.getEquipmentConfig());

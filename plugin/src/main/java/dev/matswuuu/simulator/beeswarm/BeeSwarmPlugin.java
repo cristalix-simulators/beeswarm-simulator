@@ -4,6 +4,8 @@ import dev.matswuuu.simulator.SimulatorPlugin;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbilityDefinition;
+import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.persistent.BeeDocument;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
 import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEgg;
@@ -78,6 +80,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(SproutBeanDefinition.class, SproutBean.TYPE),
 
                             new NamedType(BombAbilityDefinition.class, BombAbility.TYPE),
+                            new NamedType(BuffAbilityDefinition.class, BuffAbility.TYPE),
 
                             new NamedType(BeeDocument.class, Bee.TYPE),
                             new NamedType(ApparelDocument.class, Apparel.TYPE),
