@@ -13,6 +13,12 @@ public class PollenConversionService {
     private static final String POLLEN_RESOURCE = "pollen";
     private static final String HONEY_RESOURCE = "honey";
 
+    private final PollenService pollenService;
+
+    public PollenConversionService(PollenService pollenService) {
+        this.pollenService = pollenService;
+    }
+
     public BigNumber getPollen(BeeSwarmPlayer simulatorPlayer) {
         return simulatorPlayer.requireResource(POLLEN_RESOURCE).getValue();
     }
@@ -63,7 +69,7 @@ public class PollenConversionService {
      * Puts pollen a bee took but never converted back into the player's bag.
      *
      * <pre>
-     * free     = capacity - currentPollen
+     * free     = capacity * (1 + capacityMultiplier) - currentPollen
      * returned = min(pollen, free)
      * </pre>
      *
@@ -74,8 +80,7 @@ public class PollenConversionService {
      * @param pollen          the pollen the bee took, see {@link #takePollen}
      */
     public void returnPollen(BeeSwarmPlayer simulatorPlayer, BigNumber pollen) {
-        BigNumber freeSpace = simulatorPlayer.getStatValue(BeeSwarmStats.CAPACITY)
-                .subtract(getPollen(simulatorPlayer));
+        BigNumber freeSpace = pollenService.getFreeSpace(simulatorPlayer);
         BigNumber returned = pollen.atMost(freeSpace);
         if (returned.greaterThan(BigNumber.ZERO)) {
             simulatorPlayer.addResource(POLLEN_RESOURCE, returned);

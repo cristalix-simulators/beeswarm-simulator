@@ -25,6 +25,7 @@ import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEgg;
 import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEggFactory;
 import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEgg;
 import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEggFactory;
+import dev.matswuuu.simulator.beeswarm.egg.config.GeneratedSpecificBeeEggConfig;
 import dev.matswuuu.simulator.beeswarm.egg.persistent.RandomBeeEggDocument;
 import dev.matswuuu.simulator.beeswarm.egg.persistent.SpecificBeeEggDocument;
 import dev.matswuuu.simulator.beeswarm.equipment.EquipmentService;
@@ -66,7 +67,6 @@ import dev.matswuuu.simulator.beeswarm.sprout.glossary.SproutGlossaryMenuPayload
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBean;
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBeanFactory;
 import dev.matswuuu.simulator.beeswarm.sproutbean.persistent.SproutBeanDocument;
-import dev.matswuuu.simulator.beeswarm.stat.BeeSwarmStats;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmService;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmSettingsHandler;
 import dev.matswuuu.simulator.beeswarm.swarm.command.BeeSwarmDebugCommand;
@@ -198,6 +198,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         gameObjectService.registerConfig(configModule.getBeeConfig());
         registerStatConfig(configModule.getEquipmentConfig());
         gameObjectService.registerConfig(configModule.getBeeEggConfig());
+        gameObjectService.registerConfig(new GeneratedSpecificBeeEggConfig(
+                configModule.getBeeConfig(), configModule.getBeeEggConfig()));
         gameObjectService.registerConfig(configModule.getTreatConfig());
         gameObjectService.registerConfig(configModule.getRoyalJellyConfig());
         gameObjectService.registerConfig(configModule.getSproutBeanConfig());
@@ -237,7 +239,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         this.hiveSlotService = new HiveSlotService(visualObjectService, worldService, gameObjectService, configModule.getHiveSlotConfig());
         this.hiveSlotMenu = new HiveSlotMenu(messageService, beeService);
 
-        PollenConversionService pollenConversionService = new PollenConversionService();
+        PollenConversionService pollenConversionService = new PollenConversionService(pollenService);
         this.hivePollenConversionService = new HivePollenConversionService(
                 worldService, beeSwarmService, hiveSlotService, pollenConversionService, hudService,
                 configModule.getHiveSlotConfig());
@@ -253,7 +255,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 "value", simulatorPlayer.getResource("pollen")
                         .map(GameResource::getValue)
                         .orElse(BigNumber.ZERO),
-                "capacity", simulatorPlayer.getStatValue(BeeSwarmStats.CAPACITY)
+                "capacity", pollenService.getCapacity(simulatorPlayer)
         ));
         hudService.<BeeSwarmPlayer>registerDataProvider("honey", simulatorPlayer ->
                 simulatorPlayer.getResource("honey")

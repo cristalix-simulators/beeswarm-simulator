@@ -48,7 +48,7 @@ public class PollenService {
      * into honey and puts the rest into the player's bag.
      *
      * <pre>
-     * free     = capacity - currentPollen
+     * free     = capacity * (1 + capacityMultiplier) - currentPollen
      * critical = random[0, 1) &lt;= criticalChance
      * gathered = min(harvestValue, gatherAmount) * multiplier
      * pollen   = gathered * pollenStat * (critical ? criticalPower : 1)
@@ -100,11 +100,29 @@ public class PollenService {
     }
 
     /**
-     * @return {@code capacity - currentPollen}: how much more pollen the player's bag takes, zero or
-     * less once it is full
+     * The player's bag capacity, scaled by the {@code capacity-multiplier} stat.
+     *
+     * <pre>
+     * effectiveCapacity = capacity * (1 + capacityMultiplier)
+     * </pre>
+     *
+     * {@code capacity} is a flat amount and the multiplier a share of it, so a player without the
+     * multiplier keeps the plain stat value.
+     *
+     * @param simulatorPlayer the player whose capacity is read
+     * @return the pollen the player's bag holds at most
+     */
+    public BigNumber getCapacity(BeeSwarmPlayer simulatorPlayer) {
+        BigNumber capacityMultiplier = simulatorPlayer.getStatValue(BeeSwarmStats.CAPACITY_MULTIPLIER).add(1);
+        return simulatorPlayer.getStatValue(BeeSwarmStats.CAPACITY).multiply(capacityMultiplier);
+    }
+
+    /**
+     * @return {@code capacity * (1 + capacityMultiplier) - currentPollen}: how much more pollen the
+     * player's bag takes, zero or less once it is full
      */
     public BigNumber getFreeSpace(BeeSwarmPlayer simulatorPlayer) {
-        return simulatorPlayer.getStatValue(BeeSwarmStats.CAPACITY)
+        return getCapacity(simulatorPlayer)
                 .subtract(simulatorPlayer.requireResource(POLLEN_RESOURCE).getValue());
     }
 
