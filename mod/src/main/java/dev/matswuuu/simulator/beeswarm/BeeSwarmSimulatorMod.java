@@ -12,6 +12,8 @@ import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
 import dev.matswuuu.simulator.beeswarm.flower.pattern.CollectPattern;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotData;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotManager;
+import dev.matswuuu.simulator.beeswarm.buffitem.BuffItem;
+import dev.matswuuu.simulator.beeswarm.inventory.BeeSwarmOtherItemsPage;
 import dev.matswuuu.simulator.beeswarm.inventory.EquipmentPage;
 import dev.matswuuu.simulator.beeswarm.inventory.HiveItemsPage;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
@@ -28,7 +30,6 @@ import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.player.InventoryMenu;
 import dev.matswuuu.simulator.player.InventoryMenuManager;
-import dev.matswuuu.simulator.player.OtherItemsPage;
 import dev.matswuuu.simulator.player.hud.*;
 import dev.matswuuu.simulator.player.notification.NotificationHistoryPage;
 import dev.matswuuu.simulator.shop.ShopMenuManager;
@@ -59,6 +60,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         GameObject.REGISTRY.registerSubtype(Treat.TYPE, Treat.class);
         GameObject.REGISTRY.registerSubtype(RoyalJelly.TYPE, RoyalJelly.class);
         GameObject.REGISTRY.registerSubtype(SproutBean.TYPE, SproutBean.class);
+        GameObject.REGISTRY.registerSubtype(BuffItem.TYPE, BuffItem.class);
         MessageUtils.registerDeserializer(CollectPattern.REGISTRY);
 
         HiveSlotManager hiveSlotManager = registerBean(new HiveSlotManager());
@@ -87,7 +89,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         InventoryMenu inventoryMenu = getBean(InventoryMenuManager.class).getInventoryMenu();
         inventoryMenu.addPage(new HiveItemsPage(inventoryMenu));
         inventoryMenu.addPage(new EquipmentPage(inventoryMenu));
-        inventoryMenu.addPage(new OtherItemsPage(inventoryMenu));
+        inventoryMenu.addPage(new BeeSwarmOtherItemsPage(inventoryMenu));
         inventoryMenu.addPage(new NotificationHistoryPage(inventoryMenu));
         inventoryMenu.addPage(new BeeSwarmSettingsPage(inventoryMenu));
     }

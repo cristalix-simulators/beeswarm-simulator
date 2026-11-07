@@ -7,6 +7,9 @@ import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.persistent.BeeDocument;
+import dev.matswuuu.simulator.beeswarm.buffitem.BuffItem;
+import dev.matswuuu.simulator.beeswarm.buffitem.config.BuffItemDefinition;
+import dev.matswuuu.simulator.beeswarm.buffitem.persistent.BuffItemDocument;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
 import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEgg;
 import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEgg;
@@ -70,6 +73,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(Treat.class, Treat.TYPE),
                             new NamedType(RoyalJelly.class, RoyalJelly.TYPE),
                             new NamedType(SproutBean.class, SproutBean.TYPE),
+                            new NamedType(BuffItem.class, BuffItem.TYPE),
 
                             new NamedType(ApparelDefinition.class, Apparel.TYPE),
                             new NamedType(ToolDefinition.class, Tool.TYPE),
@@ -78,6 +82,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(TreatDefinition.class, Treat.TYPE),
                             new NamedType(RoyalJellyDefinition.class, RoyalJelly.TYPE),
                             new NamedType(SproutBeanDefinition.class, SproutBean.TYPE),
+                            new NamedType(BuffItemDefinition.class, BuffItem.TYPE),
 
                             new NamedType(BombAbilityDefinition.class, BombAbility.TYPE),
                             new NamedType(BuffAbilityDefinition.class, BuffAbility.TYPE),
@@ -90,6 +95,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(TreatDocument.class, Treat.TYPE),
                             new NamedType(RoyalJellyDocument.class, RoyalJelly.TYPE),
                             new NamedType(SproutBeanDocument.class, SproutBean.TYPE),
+                            new NamedType(BuffItemDocument.class, BuffItem.TYPE),
 
                             new NamedType(ViciousBeeProperties.class, ViciousBeeMetadata.TYPE),
                             new NamedType(ViciousBeePlayerMetadata.class, ViciousBeeMetadata.TYPE)
