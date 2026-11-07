@@ -10,7 +10,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-import lombok.NonNull;
 
 import java.time.Duration;
 import java.util.Map;
@@ -29,6 +28,15 @@ public class SproutDefinition {
     @Min(0)
     @Max(1)
     private double spawnProbability;
+    /**
+     * The zone whose non-air blocks are copied into the center of the field the sprout spawns on.
+     */
+    @NotBlank
+    private String templateZone;
+    @NotNull
+    private BigNumberRange health;
+    @NotNull
+    private Duration lifetime;
     @NotEmpty
     private Set<@NotNull @Valid SproutReward> rewards;
     /**
@@ -36,9 +44,5 @@ public class SproutDefinition {
      */
     @NotNull
     private Map<@NotBlank String, @NotEmpty Set<@NotNull @Valid SproutReward>> fieldRewards;
-    @NotNull
-    private BigNumberRange health;
-    @NotNull
-    private Duration lifetime;
 
 }

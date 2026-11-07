@@ -18,6 +18,11 @@ public class PollenService {
     private static final long MERGE_WINDOW = Duration.ofSeconds(3).toMillis();
 
     private final Map<UUID, VisualData> playerVisuals = new HashMap<>();
+    private final List<PollenCollectListener> listeners = new ArrayList<>();
+
+    public void register(PollenCollectListener listener) {
+        listeners.add(listener);
+    }
 
     private void showVisuals(BeeSwarmPlayer simulatorPlayer,
                              BigNumber pollen,
@@ -97,6 +102,10 @@ public class PollenService {
         simulatorPlayer.addResource(HONEY_RESOURCE, honey);
 
         showVisuals(simulatorPlayer, finalPollen, honey);
+
+        for (PollenCollectListener listener : listeners) {
+            listener.onCollect(simulatorPlayer, pollen, finalPollen, honey);
+        }
     }
 
     /**

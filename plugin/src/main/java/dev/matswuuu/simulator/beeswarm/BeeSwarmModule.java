@@ -66,6 +66,7 @@ import dev.matswuuu.simulator.beeswarm.sprout.glossary.SproutGlossaryItemsPayloa
 import dev.matswuuu.simulator.beeswarm.sprout.glossary.SproutGlossaryMenuPayload;
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBean;
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBeanFactory;
+import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBeanUseItemHandler;
 import dev.matswuuu.simulator.beeswarm.sproutbean.persistent.SproutBeanDocument;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmService;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmSettingsHandler;
@@ -102,6 +103,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     private TreatService treatService;
     private EquipmentService equipmentService;
     private BuffService buffService;
+    private SproutService sproutService;
 
     private HiveSlotMenu hiveSlotMenu;
 
@@ -229,7 +231,9 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         beeAbilityService.registerHandler(BombAbility.class, new BombAbilityHandler(fieldService, flowerService));
 
         EggService eggService = new EggService(gameObjectService);
-        SproutService sproutService = new SproutService(configModule.getSproutConfig());
+        SproutService sproutService = new SproutService(configModule.getSproutConfig(), worldService, fieldService);
+        this.sproutService = sproutService;
+        pollenService.register(sproutService);
         glossaryService.addCategory(new GlossaryCategory(
                 SproutGlossaryMenuPayload.CATEGORY, "Проростки", null));
         this.beeService = new BeeService();
@@ -281,6 +285,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         messageService.registerListener(new EquipmentSelectableItemUpdateListener(equipmentService));
         messageService.registerListener(new UseBuffItemHandler(
                 (BeeSwarmPlayerService) playerService, messageService, buffService, gameObjectService));
+        messageService.registerListener(new SproutBeanUseItemHandler(
+                (BeeSwarmPlayerService) playerService, messageService, sproutService, fieldService));
     }
 
     @Override
