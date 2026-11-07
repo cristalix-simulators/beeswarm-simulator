@@ -90,9 +90,10 @@ public class SproutService implements PollenCollectListener {
         var picker = new WeightedRandomPicker<>(
                 sproutConfig.get().getSprouts(), SproutDefinition::getSpawnProbability);
         SproutDefinition definition = picker.pick();
-        pasteStructure(definition, field);
+        Set<Location> blocks = pasteStructure(definition, field);
 
         Sprout sprout = generate(definition, field);
+        sprout.setBlocks(blocks);
         sprouts.put(field.getName(), sprout);
         spawnHealthBar(definition, field, sprout);
 
@@ -107,6 +108,7 @@ public class SproutService implements PollenCollectListener {
      */
     public Sprout generate(SproutDefinition definition, Field field) {
         Sprout sprout = new Sprout();
+        sprout.setName(definition.getName());
         sprout.setHealth(definition.getHealth().random());
         sprout.setMaxHealth(sprout.getHealth());
         sprout.setRemoveTimeMillis(System.currentTimeMillis() + definition.getLifetime().toMillis());
@@ -133,6 +135,16 @@ public class SproutService implements PollenCollectListener {
      */
     public Optional<Sprout> getSprout(Field field) {
         return Optional.ofNullable(sprouts.get(field.getName()));
+    }
+
+    /**
+     * The planted sprout whose structure contains the block, if any.
+     */
+    public Optional<Sprout> getSprout(Block block) {
+        Location location = block.getLocation();
+        return sprouts.values().stream()
+                .filter(sprout -> sprout.getBlocks().contains(location))
+                .findFirst();
     }
 
     /**
@@ -209,9 +221,11 @@ public class SproutService implements PollenCollectListener {
      * the template are skipped, so they do not carve the field.
      *
      * <p>The field zone is used only for its center: larger templates may reach past the field.
+     *
+     * @return the locations of the pasted blocks
      */
     @SuppressWarnings("deprecation")
-    private void pasteStructure(SproutDefinition definition, Field field) {
+    private Set<Location> pasteStructure(SproutDefinition definition, Field field) {
         WorldZone fieldZone = field.getZone();
         Block fieldCenter = fieldZone.getCenter().getBlock();
         int fieldX = fieldCenter.getX();
@@ -224,6 +238,7 @@ public class SproutService implements PollenCollectListener {
         int baseY = WorldVectors.floor(templateZone.getMinVector().getY());
         int midZ = templateCenter.getZ();
 
+        Set<Location> pasted = new HashSet<>();
         templateZone.forEachBlock(block -> {
             Material material = block.getType();
             if (material == Material.AIR) {
@@ -236,7 +251,9 @@ public class SproutService implements PollenCollectListener {
                     fieldZ + block.getZ() - midZ
             );
             target.setTypeAndDataFast(material.getId(), block.getData());
+            pasted.add(target.getLocation());
         });
+        return pasted;
     }
 
 }

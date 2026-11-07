@@ -64,6 +64,7 @@ import dev.matswuuu.simulator.beeswarm.royaljelly.persistent.RoyalJellyDocument;
 import dev.matswuuu.simulator.beeswarm.sprout.SproutService;
 import dev.matswuuu.simulator.beeswarm.sprout.glossary.SproutGlossaryItemsPayloadListener;
 import dev.matswuuu.simulator.beeswarm.sprout.glossary.SproutGlossaryMenuPayload;
+import dev.matswuuu.simulator.beeswarm.sprout.listener.PlayerInteractSproutEventListener;
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBean;
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBeanFactory;
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBeanUseItemHandler;
@@ -86,6 +87,7 @@ import dev.matswuuu.simulator.player.SimulatorPlayerService;
 import dev.matswuuu.simulator.settings.listener.PlayerSettingsUpdatePayloadListener;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
+import org.bukkit.plugin.PluginManager;
 import ru.cristalix.core.CoreApi;
 import ru.cristalix.core.commander.IBukkitCommanderService;
 import tools.jackson.databind.ObjectMapper;
@@ -270,6 +272,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     @Override
     protected void registerEventListeners() {
         super.registerEventListeners();
+        PluginManager pluginManager = plugin.getServer().getPluginManager();
+        pluginManager.registerEvents(new PlayerInteractSproutEventListener(sproutService, glossaryMenu), plugin);
     }
 
     @Override
