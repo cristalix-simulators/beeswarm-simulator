@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.swarm;
 
+import com.google.gson.annotations.SerializedName;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -18,6 +19,7 @@ public class BeeClockPayload {
      */
     public static final int INTERVAL_TICKS = 30;
 
+    @SerializedName("tick")
     private int tick;
 
 }

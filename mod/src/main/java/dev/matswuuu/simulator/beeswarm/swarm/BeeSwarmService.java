@@ -175,9 +175,9 @@ public class BeeSwarmService implements Bean {
             if (flight == null) {
                 bee.moveTowards(x, y, z, frameSeconds);
             } else {
-                bee.fly(flight, x, y, z, BeeMotion.spinSpeed(flight, tick), frameSeconds);
+                bee.fly(flight, x, y, z, frameSeconds);
             }
-            bee.animate(flight != null && flight.isGathering(tick));
+            bee.animate(flight != null && flight.isGathering(tick), flight != null && flight.isConverting(tick));
         }
     }
 

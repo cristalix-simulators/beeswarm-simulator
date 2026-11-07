@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.royaljelly;
 
+import com.google.gson.annotations.SerializedName;
 import dev.matswuuu.simulator.game.CountableItem;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.number.BigNumber;
@@ -16,14 +17,20 @@ public class RoyalJelly implements GameObject, CountableItem {
 
     public static final String TYPE = "royal-jelly";
 
+    @SerializedName("name")
     private String name;
+    @SerializedName("displayName")
     private String displayName;
+    @SerializedName("description")
     private String description;
+    @SerializedName("textureDisplay")
     private TextureDisplay textureDisplay;
     /**
      * Probability of rolling a bee of each rarity, within [0, 1].
      */
+    @SerializedName("probabilities")
     private Map<Rarity, Double> probabilities = new EnumMap<>(Rarity.class);
+    @SerializedName("quantity")
     private BigNumber quantity;
 
     @Override

@@ -12,4 +12,6 @@ public interface EquipmentListener<T extends Equipment> {
 
     void onEquip(BeeSwarmPlayer simulatorPlayer, T equipment);
 
+    void onUnequip(BeeSwarmPlayer simulatorPlayer, T equipment);
+
 }

@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.swarm;
 
+import com.google.gson.annotations.SerializedName;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -15,12 +16,15 @@ public class BeeWaypoint {
     /**
      * The server tick the bee is here.
      */
+    @SerializedName("tick")
     private int tick;
+    @SerializedName("anchor")
     private Anchor anchor;
     /**
      * World coordinates of a {@link Anchor#HIVE}, {@link Anchor#FLOWER} or {@link Anchor#POINT}
      * waypoint, {@code null} for the others, which move with the owner.
      */
+    @SerializedName("point")
     private double[] point;
 
     public enum Anchor {
@@ -28,23 +32,24 @@ public class BeeWaypoint {
         /**
          * The bee's place in the swarm, see {@link BeeMotion#follow}.
          */
-        FOLLOW,
+        @SerializedName("FOLLOW") FOLLOW,
         /**
          * The bag on the owner's back, see {@link BeeMotion#bag}.
          */
-        BAG,
+        @SerializedName("BAG") BAG,
         /**
-         * Inside the bee's hive slot, where it spins while it converts.
+         * Inside the bee's hive slot, where it plays its conversion animation while it converts, see
+         * {@link BeeFlight#isConverting}.
          */
-        HIVE,
+        @SerializedName("HIVE") HIVE,
         /**
          * On a flower, where the bee gathers pollen while it stays, see {@link BeeFlight#isGathering}.
          */
-        FLOWER,
+        @SerializedName("FLOWER") FLOWER,
         /**
          * Wherever the bee was when the server called it back.
          */
-        POINT
+        @SerializedName("POINT") POINT
 
     }
 

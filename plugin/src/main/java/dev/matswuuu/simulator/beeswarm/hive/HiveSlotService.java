@@ -124,7 +124,7 @@ public class HiveSlotService {
     }
 
     /**
-     * @return where a bee converting pollen spins in the slot, or empty if no slot on the map has
+     * @return where a bee converting pollen stays in the slot, or empty if no slot on the map has
      * that id
      */
     public Optional<Location> getConversionPoint(int slotId) {

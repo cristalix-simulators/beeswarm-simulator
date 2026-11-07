@@ -11,6 +11,7 @@ import dev.matswuuu.simulator.number.BigNumber;
 import lombok.Getter;
 import org.bukkit.Location;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -24,17 +25,17 @@ import java.util.random.RandomGenerator;
  * One player's bees converting the pollen in their bag while the player stands in a conversion zone.
  *
  * <p>Every bee makes its own trips: it flies to the owner's bag, takes up to its conversion amount
- * of pollen, flies into its hive slot and spins there for two to four seconds, and only then is the
- * honey credited. It sets off again straight from the hive, or flies back to the owner once the bag
+ * of pollen, flies into its hive slot and plays its conversion animation there for the bee's
+ * conversion animation duration, and only then is the honey credited. It sets off again straight from the hive, or flies back to the owner once the bag
  * is empty. The pollen of a trip is promised to the bee when it sets off, so no more bees set off
  * than the bag can serve.
  *
  * <p>Each trip is planned in full when it starts and becomes the bee's {@link BeeFlight}. The pollen
- * is taken the tick the flight leaves the bag and the honey credited the tick it stops spinning, so
+ * is taken the tick the flight leaves the bag and the honey credited the tick its animation ends, so
  * the bag and the honey change when the owner sees the bees do it.
  *
  * <p>{@link #stop} calls every bee back at once. A bee that has not finished converting puts its
- * pollen back into the bag: crediting the honey would reward walking out mid-spin, and losing the
+ * pollen back into the bag: crediting the honey would reward walking out mid-conversion, and losing the
  * pollen would punish it.
  */
 class HiveConversion {
@@ -48,8 +49,7 @@ class HiveConversion {
      * How long a bee stays at the bag taking the pollen.
      */
     private static final int TAKE_TICKS = 6;
-    private static final int MIN_SPIN_TICKS = 40;
-    private static final int MAX_SPIN_TICKS = 80;
+    private static final long MILLIS_PER_TICK = 50;
 
     @Getter
     private final BeeSwarm swarm;
@@ -175,7 +175,7 @@ class HiveConversion {
     }
 
     /**
-     * Plans a trip from where the bee is now: to the bag, then into its hive slot to spin.
+     * Plans a trip from where the bee is now: to the bag, then into its hive slot to convert.
      *
      * @param start     where the bee is, as the flight's first waypoint
      * @param available the most pollen the bee may be promised
@@ -191,7 +191,8 @@ class HiveConversion {
         Optional<Location> hivePoint = hiveSlotService.getConversionPoint(slotId)
                 .filter(point -> Objects.equals(point.getWorld(), ownerLocation.getWorld()));
         BigNumber conversionAmount = bee.getConversionAmount();
-        if (index.isEmpty() || hivePoint.isEmpty() || conversionAmount == null) {
+        Duration conversionDuration = bee.getConversionAnimationDuration();
+        if (index.isEmpty() || hivePoint.isEmpty() || conversionAmount == null || conversionDuration == null) {
             return Optional.empty();
         }
 
@@ -207,7 +208,7 @@ class HiveConversion {
         int bagTick = tick + BeeSwarm.flightTicks(from, bag);
         int takeTick = bagTick + TAKE_TICKS;
         int hiveTick = takeTick + BeeSwarm.flightTicks(bag, hive);
-        int doneTick = hiveTick + random.nextInt(MIN_SPIN_TICKS, MAX_SPIN_TICKS + 1);
+        int doneTick = hiveTick + toTicks(conversionDuration);
 
         trips.put(slotId, new Trip(bee, promised, takeTick, doneTick, hiveCoordinates));
         return Optional.of(new BeeFlight(slotId, List.of(
@@ -236,6 +237,15 @@ class HiveConversion {
     private Bee getBee(int slotId) {
         HiveSlot slot = swarm.getOwner().getHiveSlots().get(slotId);
         return slot == null ? null : slot.getBee();
+    }
+
+    /**
+     * @return the duration in ticks, rounded up to a whole tick and at least one, so the bee always
+     * stays in its slot long enough for the client to play the animation
+     */
+    private static int toTicks(Duration duration) {
+        long ticks = Math.ceilDiv(duration.toMillis(), MILLIS_PER_TICK);
+        return (int) Math.clamp(ticks, 1, Integer.MAX_VALUE / 2);
     }
 
     private static final class Trip {

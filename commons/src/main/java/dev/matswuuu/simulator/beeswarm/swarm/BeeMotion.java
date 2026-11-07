@@ -63,10 +63,6 @@ public strictfp class BeeMotion {
      */
     private final double ARC_PER_BLOCK = 0.15;
     private final double MAX_ARC = 1.0;
-    /**
-     * Degrees per tick a converting bee turns at halfway through its spin.
-     */
-    private final double SPIN_SPEED = 10;
 
     /**
      * Writes where a following bee is relative to its owner's feet. Bees fly level with the
@@ -174,28 +170,6 @@ public strictfp class BeeMotion {
             out[2] = fromZ + dz * eased;
         }
         out[1] = fromY + dy * eased + arc;
-    }
-
-    /**
-     * @param flight the bee's flight
-     * @param tick   the server tick, fractional on the client
-     * @return how many degrees per tick the bee turns about itself: it spins while it stays in its
-     * hive slot, speeding up and slowing down smoothly, and does not otherwise
-     */
-    public double spinSpeed(BeeFlight flight, double tick) {
-        List<BeeWaypoint> waypoints = flight.getWaypoints();
-        for (int next = 1; next < waypoints.size(); next++) {
-            BeeWaypoint from = waypoints.get(next - 1);
-            BeeWaypoint to = waypoints.get(next);
-            if (tick < from.getTick() || tick >= to.getTick()) continue;
-            if (from.getAnchor() != BeeWaypoint.Anchor.HIVE || to.getAnchor() != BeeWaypoint.Anchor.HIVE) {
-                return 0;
-            }
-
-            double progress = (tick - from.getTick()) / (to.getTick() - from.getTick());
-            return SPIN_SPEED * StrictMath.sin(Math.PI * progress);
-        }
-        return 0;
     }
 
     /**

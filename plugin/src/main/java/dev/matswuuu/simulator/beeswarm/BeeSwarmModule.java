@@ -43,6 +43,7 @@ import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerSettings;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
+import dev.matswuuu.simulator.beeswarm.player.listener.EquipmentSelectableItemUpdateListener;
 import dev.matswuuu.simulator.beeswarm.player.listener.RequestLoadEquipmentPayloadListener;
 import dev.matswuuu.simulator.beeswarm.player.listener.RequestLoadHiveItemsPayloadListener;
 import dev.matswuuu.simulator.beeswarm.pollen.PollenConversionService;
@@ -92,6 +93,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     private HivePollenConversionService hivePollenConversionService;
     private BeeAbilityService beeAbilityService;
     private TreatService treatService;
+    private EquipmentService equipmentService;
 
     private HiveSlotMenu hiveSlotMenu;
 
@@ -193,7 +195,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         gameObjectService.registerFactory(new RoyalJellyFactory());
         gameObjectService.registerFactory(new SproutBeanFactory());
 
-        EquipmentService equipmentService = new EquipmentService();
+        this.equipmentService = new EquipmentService();
         equipmentService.registerListener(new ToolEquipmentListener());
         shopService.registerShopHandler(new EquipmentShopHandler((BeeSwarmPlayerService) playerService, gameObjectService, equipmentService));
         shopService.registerShopHandler(new EggShopHandler((BeeSwarmPlayerService) playerService, gameObjectService));
@@ -257,6 +259,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         messageService.registerListener(new PlayerSettingsUpdatePayloadListener<>(settingsService, BeeSwarmPlayerSettings.class));
         messageService.registerListener(new RequestLoadHiveItemsPayloadListener(inventoryMenu));
         messageService.registerListener(new RequestLoadEquipmentPayloadListener(inventoryMenu));
+        messageService.registerListener(new EquipmentSelectableItemUpdateListener(equipmentService));
     }
 
     @Override

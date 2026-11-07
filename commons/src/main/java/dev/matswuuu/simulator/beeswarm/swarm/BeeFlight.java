@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.swarm;
 
+import com.google.gson.annotations.SerializedName;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -24,7 +25,9 @@ public class BeeFlight {
     /**
      * The hive slot the bee lives in, which identifies it in the swarm.
      */
+    @SerializedName("slotId")
     private int slotId;
+    @SerializedName("waypoints")
     private List<BeeWaypoint> waypoints = new ArrayList<>();
 
     /**
@@ -53,6 +56,22 @@ public class BeeFlight {
             return from.getAnchor() == BeeWaypoint.Anchor.FLOWER
                     && to.getAnchor() == BeeWaypoint.Anchor.FLOWER
                     && Arrays.equals(from.getPoint(), to.getPoint());
+        }
+        return false;
+    }
+
+    /**
+     * @param tick the server tick, fractional on the client
+     * @return whether the bee is converting pollen then: staying in its hive slot, between two
+     * {@link BeeWaypoint.Anchor#HIVE} waypoints
+     */
+    public boolean isConverting(double tick) {
+        for (int next = 1; next < waypoints.size(); next++) {
+            BeeWaypoint from = waypoints.get(next - 1);
+            BeeWaypoint to = waypoints.get(next);
+            if (tick < from.getTick() || tick >= to.getTick()) continue;
+
+            return from.getAnchor() == BeeWaypoint.Anchor.HIVE && to.getAnchor() == BeeWaypoint.Anchor.HIVE;
         }
         return false;
     }

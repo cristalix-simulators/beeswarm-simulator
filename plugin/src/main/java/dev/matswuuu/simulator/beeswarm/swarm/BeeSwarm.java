@@ -90,7 +90,8 @@ public class BeeSwarm {
                 slotId,
                 BeeRandom.hash(seed, slotId),
                 model != null && model.isValid() ? model : null,
-                bee.getGatherAnimation()
+                bee.getGatherAnimation(),
+                bee.getConversionAnimation()
         );
     }
 

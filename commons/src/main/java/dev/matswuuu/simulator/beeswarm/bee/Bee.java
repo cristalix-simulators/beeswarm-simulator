@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.bee;
 
+import com.google.gson.annotations.SerializedName;
 import dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbility;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.number.BigNumber;
@@ -11,6 +12,7 @@ import dev.matswuuu.simulator.visual.display.Display;
 import dev.matswuuu.simulator.visual.display.model.ModelDisplay;
 import lombok.Data;
 
+import java.time.Duration;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashSet;
@@ -22,17 +24,33 @@ public class Bee implements GameObject, HasRarity {
 
     public static final String TYPE = "bee";
 
+    @SerializedName("name")
     private String name;
+    @SerializedName("displayName")
     private String displayName;
+    @SerializedName("rarity")
     private Rarity rarity;
+    @SerializedName("color")
     private BeeColor color;
+    @SerializedName("gatherAmount")
     private BigNumber gatherAmount;
+    @SerializedName("conversionAmount")
     private BigNumber conversionAmount;
+    @SerializedName("damage")
     private BigNumber damage;
+    @SerializedName("xp")
     private BigNumber xp;
+    @SerializedName("level")
     private int level;
+    @SerializedName("modelDisplay")
     private ModelDisplay modelDisplay;
+    @SerializedName("gatherAnimation")
     private String gatherAnimation;
+    @SerializedName("conversionAnimation")
+    private String conversionAnimation;
+    @SerializedName("conversionAnimationDuration")
+    private Duration conversionAnimationDuration;
+    @SerializedName("abilities")
     private List<BeeAbility> abilities = Collections.emptyList();
 
     @Override

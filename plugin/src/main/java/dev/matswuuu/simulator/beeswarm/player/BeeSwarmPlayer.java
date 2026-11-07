@@ -39,9 +39,28 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
         return Optional.ofNullable((T) equipment.get(type));
     }
 
+    /**
+     * Puts the equipment into its slot and marks it selected, unmarking the piece it replaces.
+     */
     public void setEquipment(Equipment equipment) {
-        this.equipment.put(equipment.getEquipmentType(), equipment);
+        Equipment previous = this.equipment.put(equipment.getEquipmentType(), equipment);
+        if (previous != null && previous != equipment) {
+            previous.setSelected(false);
+        }
+        equipment.setSelected(true);
         invalidateStatCache();
+    }
+
+    /**
+     * Empties the slot and unmarks the piece that was in it.
+     */
+    public Optional<Equipment> removeEquipment(EquipmentType type) {
+        Equipment removed = equipment.remove(type);
+        if (removed != null) {
+            removed.setSelected(false);
+            invalidateStatCache();
+        }
+        return Optional.ofNullable(removed);
     }
 
     public Optional<HiveSlot> getHiveSlot(int slotId) {

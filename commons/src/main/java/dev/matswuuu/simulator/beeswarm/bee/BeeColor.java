@@ -1,9 +1,11 @@
 package dev.matswuuu.simulator.beeswarm.bee;
 
+import com.google.gson.annotations.SerializedName;
+
 public enum BeeColor {
 
-    RED,
-    BLUE,
-    COLORLESS
+    @SerializedName("RED") RED,
+    @SerializedName("BLUE") BLUE,
+    @SerializedName("COLORLESS") COLORLESS
 
 }

@@ -1,7 +1,7 @@
 package dev.matswuuu.simulator.beeswarm.equipment;
 
 import com.google.gson.annotations.SerializedName;
-import dev.matswuuu.simulator.game.GameObject;
+import dev.matswuuu.simulator.game.IdentifiableGameObject;
 import dev.matswuuu.simulator.stat.HasStats;
 import dev.matswuuu.simulator.stat.Stat;
 import dev.matswuuu.simulator.visual.display.Display;
@@ -12,10 +12,13 @@ import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 
 @Data
-public abstract class Equipment implements GameObject, HasStats {
+public abstract class Equipment implements IdentifiableGameObject, HasStats {
 
+    @SerializedName("id")
+    private UUID id;
     @SerializedName("name")
     private String name;
     @SerializedName("displayName")
@@ -26,8 +29,18 @@ public abstract class Equipment implements GameObject, HasStats {
     private ItemDisplay itemDisplay;
     @SerializedName("rawStats")
     private Set<Stat> rawStats = new LinkedHashSet<>();
+    /**
+     * Whether this is the piece the player wears in its slot.
+     */
+    @SerializedName("selected")
+    private boolean selected;
 
     public abstract EquipmentType getEquipmentType();
+
+    @Override
+    public UUID getId() {
+        return id;
+    }
 
     @Override
     public String getName() {

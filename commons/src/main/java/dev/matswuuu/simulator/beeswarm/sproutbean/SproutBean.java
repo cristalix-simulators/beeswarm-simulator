@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.sproutbean;
 
+import com.google.gson.annotations.SerializedName;
 import dev.matswuuu.simulator.game.CountableItem;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.number.BigNumber;
@@ -12,10 +13,15 @@ public class SproutBean implements GameObject, CountableItem {
 
     public static final String TYPE = "sprout-bean";
 
+    @SerializedName("name")
     private String name;
+    @SerializedName("displayName")
     private String displayName;
+    @SerializedName("description")
     private String description;
+    @SerializedName("textureDisplay")
     private TextureDisplay textureDisplay;
+    @SerializedName("quantity")
     private BigNumber quantity;
 
     @Override

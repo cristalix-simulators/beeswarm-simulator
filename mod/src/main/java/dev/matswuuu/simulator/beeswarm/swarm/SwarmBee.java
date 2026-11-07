@@ -19,7 +19,8 @@ import java.util.Objects;
  * over a moment instead of making the bee jump.
  *
  * <p>The model plays its own animation, except while the bee gathers pollen on a flower, when it
- * plays the bee's gather animation instead.
+ * plays the bee's gather animation instead, and while it converts pollen in its hive slot, when it
+ * plays the bee's conversion animation.
  */
 class SwarmBee {
 
@@ -36,7 +37,6 @@ class SwarmBee {
      * How fast the gap a new flight opens closes: by a factor of e in this time.
      */
     private static final double CATCH_UP_SECONDS = 0.1;
-    private static final double TICKS_PER_SECOND = 20;
     /**
      * Farther than this, the owner teleported, so easing would only drag the bee across the map.
      */
@@ -67,7 +67,7 @@ class SwarmBee {
     private double z;
     /**
      * Kept within [-180°, 180°), so the float handed to the armor stand keeps its precision however
-     * many times the bee spins.
+     * many times the bee turns.
      */
     private double yaw;
     /**
@@ -140,14 +140,13 @@ class SwarmBee {
             z += dz * progress;
         }
 
-        place(previousX, previousZ, 0, frameSeconds);
+        place(previousX, previousZ, frameSeconds);
     }
 
     /**
-     * @param flight    the flight the target comes from, told apart from the last one by identity
-     * @param spinSpeed degrees per tick the bee turns about itself, see {@link BeeMotion#spinSpeed}
+     * @param flight the flight the target comes from, told apart from the last one by identity
      */
-    void fly(BeeFlight flight, double targetX, double targetY, double targetZ, double spinSpeed, double frameSeconds) {
+    void fly(BeeFlight flight, double targetX, double targetY, double targetZ, double frameSeconds) {
         double previousX = x;
         double previousZ = z;
 
@@ -171,18 +170,28 @@ class SwarmBee {
         x = targetX + gapX;
         y = targetY + gapY;
         z = targetZ + gapZ;
-        place(previousX, previousZ, spinSpeed, frameSeconds);
+        place(previousX, previousZ, frameSeconds);
     }
 
     /**
-     * Plays the gather animation while the bee gathers pollen, if it has one, and the model's own
-     * animation otherwise. The NBT is only written when the animation changes.
+     * Plays the gather animation while the bee gathers pollen and the conversion animation while it
+     * converts pollen in its hive slot, if it has them, and the model's own animation otherwise. The
+     * NBT is only written when the animation changes.
      *
-     * @param gathering whether the bee is gathering, see {@link BeeFlight#isGathering}
+     * @param gathering  whether the bee is gathering, see {@link BeeFlight#isGathering}
+     * @param converting whether the bee is converting, see {@link BeeFlight#isConverting}
      */
-    void animate(boolean gathering) {
+    void animate(boolean gathering, boolean converting) {
         String gatherAnimation = data.getGatherAnimation();
-        String next = gathering && gatherAnimation != null ? gatherAnimation : data.getModelDisplay().getAnimation();
+        String conversionAnimation = data.getConversionAnimation();
+        String next;
+        if (gathering && gatherAnimation != null) {
+            next = gatherAnimation;
+        } else if (converting && conversionAnimation != null) {
+            next = conversionAnimation;
+        } else {
+            next = data.getModelDisplay().getAnimation();
+        }
         if (Objects.equals(next, animation)) return;
 
         animation = next;
@@ -196,12 +205,10 @@ class SwarmBee {
     }
 
     /**
-     * Spins the bee, or turns it towards where it moved, and moves the armor stand.
+     * Turns the bee towards where it moved and moves the armor stand.
      */
-    private void place(double previousX, double previousZ, double spinSpeed, double frameSeconds) {
-        if (spinSpeed != 0) {
-            yaw += spinSpeed * TICKS_PER_SECOND * frameSeconds;
-        } else if (frameSeconds > 0) {
+    private void place(double previousX, double previousZ, double frameSeconds) {
+        if (frameSeconds > 0) {
             double movedX = x - previousX;
             double movedZ = z - previousZ;
             double minDistance = MIN_TURN_SPEED * frameSeconds;

@@ -26,9 +26,9 @@ bundle {
     asyncModLoad = true
     modVersion = version.toString()
 
-    annotateSerializedNames = true
+    annotateSerializedNames = false
 
-    obfuscate = true
+    obfuscate = false
     shrink = true
     optimizationPasses = 10
 

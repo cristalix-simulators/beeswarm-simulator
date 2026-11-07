@@ -14,7 +14,9 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
+import org.hibernate.validator.constraints.time.DurationMin;
 
+import java.time.Duration;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
@@ -58,7 +60,19 @@ public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefini
      * The animation of {@link #modelDisplay} the bee plays while it gathers pollen on a flower. A bee
      * without one keeps playing the model's own animation there.
      */
-    private String gatherAnimation;
+    private String gatherAnimation = "gather";
+    /**
+     * The animation of {@link #modelDisplay} the bee plays in its hive slot while it converts pollen.
+     * A bee without one keeps playing the model's own animation there.
+     */
+    private String conversionAnimation = "convert";
+    /**
+     * How long the bee stays in its hive slot playing {@link #conversionAnimation} before the honey
+     * is credited.
+     */
+    @NotNull
+    @DurationMin(millis = 1)
+    private Duration conversionAnimationDuration = Duration.ofSeconds(3);
     /**
      * The abilities the bee can spawn.
      */

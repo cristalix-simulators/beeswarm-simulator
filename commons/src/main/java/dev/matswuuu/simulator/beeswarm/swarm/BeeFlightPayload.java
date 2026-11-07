@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.swarm;
 
+import com.google.gson.annotations.SerializedName;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -25,7 +26,9 @@ public class BeeFlightPayload {
     /**
      * The server tick when the flights were sent, so it also sets the client's clock.
      */
+    @SerializedName("tick")
     private int tick;
+    @SerializedName("flights")
     private List<BeeFlight> flights = new ArrayList<>();
 
 }

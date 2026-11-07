@@ -35,6 +35,9 @@ import dev.matswuuu.simulator.vip.VipService;
 import dev.matswuuu.simulator.visual.VisualObjectService;
 import dev.matswuuu.simulator.world.SimulatorWorldService;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwarmPlayer> {
 
     public static final String BIND_CATEGORY = "BeeSwarm";
@@ -117,11 +120,55 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
         simulatorPlayer.invalidateStatCache();
     }
 
+    /**
+     * Equips the selected equipment of the inventory, one piece per slot. Legacy saves kept the
+     * equipped pieces apart from the inventory: those are matched to an owned piece by name, or
+     * added to the inventory. Initial equipment the player does not own yet is added and equipped
+     * if its slot is empty; owning it already means an empty slot was the player's choice.
+     */
     private void initializeEquipment(BeeSwarmPlayer simulatorPlayer) {
-        for (String name : equipmentConfig.get().getInitialEquipment()) {
-            Equipment equipment = gameObjectService.create(name);
-            simulatorPlayer.setEquipment(equipment);
+        List<Equipment> legacy = new ArrayList<>(simulatorPlayer.getEquipment().values());
+
+        List<Equipment> owned = simulatorPlayer.getInventory()
+                .getItems(BeeSwarmInventorySections.EQUIPMENT, Equipment.class);
+        for (Equipment equipment : owned) {
+            if (!equipment.isSelected()) continue;
+            if (isSlotTaken(simulatorPlayer, equipment)) {
+                equipment.setSelected(false);
+            } else {
+                simulatorPlayer.setEquipment(equipment);
+            }
         }
+
+        for (Equipment equipment : legacy) {
+            if (isSlotTaken(simulatorPlayer, equipment)) continue;
+            Equipment match = owned.stream()
+                    .filter(item -> item.getName().equals(equipment.getName()))
+                    .findFirst()
+                    .orElse(null);
+            if (match == null) {
+                addEquipment(simulatorPlayer, equipment);
+            } else {
+                simulatorPlayer.setEquipment(match);
+            }
+        }
+
+        for (String name : equipmentConfig.get().getInitialEquipment()) {
+            if (simulatorPlayer.getInventory().getItem(BeeSwarmInventorySections.EQUIPMENT, name).isPresent()) continue;
+            Equipment equipment = gameObjectService.create(name);
+            if (isSlotTaken(simulatorPlayer, equipment)) continue;
+            addEquipment(simulatorPlayer, equipment);
+        }
+    }
+
+    private boolean isSlotTaken(BeeSwarmPlayer simulatorPlayer, Equipment equipment) {
+        return simulatorPlayer.getEquipment(equipment.getEquipmentType()).isPresent();
+    }
+
+    @SuppressWarnings("unchecked")
+    private void addEquipment(BeeSwarmPlayer simulatorPlayer, Equipment equipment) {
+        ((SimulatorPlayerService<BeeSwarmPlayer>) playerService).addItem(simulatorPlayer, equipment);
+        simulatorPlayer.setEquipment(equipment);
     }
 
     @Override

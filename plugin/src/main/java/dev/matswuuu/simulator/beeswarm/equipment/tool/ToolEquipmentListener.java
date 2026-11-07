@@ -9,7 +9,7 @@ import org.bukkit.inventory.PlayerInventory;
 
 /**
  * Fills every hotbar slot with the item of the equipped tool, so the player holds it whichever slot
- * is selected.
+ * is selected, and empties the hotbar when the tool is taken off.
  */
 public class ToolEquipmentListener implements EquipmentListener<Tool> {
 
@@ -24,6 +24,14 @@ public class ToolEquipmentListener implements EquipmentListener<Tool> {
         PlayerInventory inventory = player.getInventory();
         for (int slot = 0; slot < HOTBAR_SIZE; slot++) {
             inventory.setItem(slot, item.clone());
+        }
+    }
+
+    @Override
+    public void onUnequip(BeeSwarmPlayer simulatorPlayer, Tool tool) {
+        PlayerInventory inventory = simulatorPlayer.getPlayer().getInventory();
+        for (int slot = 0; slot < HOTBAR_SIZE; slot++) {
+            inventory.setItem(slot, null);
         }
     }
 

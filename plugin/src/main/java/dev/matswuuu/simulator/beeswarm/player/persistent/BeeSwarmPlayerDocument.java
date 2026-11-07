@@ -18,14 +18,13 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.stream.Collectors;
+
 
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
 @Data
 public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlayer> {
 
-    private Map<EquipmentType, EquipmentDocument<?>> equipment = new EnumMap<>(EquipmentType.class);
     private List<HiveSlotDocument> hiveSlots = new ArrayList<>();
 
     @Override
@@ -41,11 +40,6 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
     @Override
     public void write(BeeSwarmPlayer player) {
         super.write(player);
-        setEquipment(player.getEquipment().entrySet().stream()
-                .collect(Collectors.toMap(
-                        Map.Entry::getKey,
-                        e -> GameObjectDocument.<Equipment, EquipmentDocument<Equipment>>from(e.getValue()))
-                ));
         setHiveSlots(player.getHiveSlots().entrySet().stream()
                 .map(entry -> HiveSlotDocument.from(entry.getKey(), entry.getValue()))
                 .toList());
@@ -54,15 +48,6 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
     @Override
     public BeeSwarmPlayer read() {
         BeeSwarmPlayer player = super.read();
-        if (equipment != null) {
-            equipment.forEach((type, document) -> {
-                Equipment item = GameObjectDocument.to(document);
-                if (item instanceof Apparel apparel) {
-                    apparel.setEquipmentType(type);
-                }
-                player.setEquipment(item);
-            });
-        }
         if (hiveSlots != null) {
             hiveSlots.forEach(document ->
                     player.getHiveSlots().put(document.getSlotId(), HiveSlotDocument.to(document)));

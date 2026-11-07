@@ -36,7 +36,7 @@ public class HiveSlotDefinition {
     @NotEmpty
     private Map<@NotBlank String, @NotBlank String> beeTextures;
     /**
-     * Where a bee converting pollen spins in the slot: x, y and z in blocks from the slot's point
+     * Where a bee converting pollen stays in the slot: x, y and z in blocks from the slot's point
      * on the map.
      */
     @NotNull

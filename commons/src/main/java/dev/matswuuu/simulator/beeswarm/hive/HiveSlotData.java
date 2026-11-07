@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.hive;
 
+import com.google.gson.annotations.SerializedName;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.visual.VisualObjectData;
 import dev.matswuuu.simulator.visual.display.model.ModelDisplay;
@@ -12,14 +13,22 @@ public class HiveSlotData implements VisualObjectData {
 
     public static final String TYPE = "hive-slot";
 
+    @SerializedName("id")
     private UUID id;
+    @SerializedName("slotId")
     private int slotId;
+    @SerializedName("slotModelDisplay")
     private ModelDisplay slotModelDisplay;
+    @SerializedName("pos")
     private double[] pos;
+    @SerializedName("rotation")
     private double[] rotation = {};
+    @SerializedName("displayName")
     private String displayName;
 
+    @SerializedName("occupant")
     private Bee occupant;
+    @SerializedName("available")
     private boolean available;
 
     @Override

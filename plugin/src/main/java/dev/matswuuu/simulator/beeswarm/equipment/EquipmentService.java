@@ -34,4 +34,22 @@ public class EquipmentService {
         }
     }
 
+    /**
+     * Empties the slot of the equipment if it is the piece worn there, notifies the player, then
+     * every listener that supports it.
+     */
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    public void unequip(BeeSwarmPlayer simulatorPlayer, Equipment equipment) {
+        EquipmentType type = equipment.getEquipmentType();
+        if (simulatorPlayer.getEquipment(type).orElse(null) != equipment) return;
+
+        simulatorPlayer.removeEquipment(type);
+        NotificationService.success(simulatorPlayer, "§aВы сняли %s", equipment.getDisplayName());
+        for (EquipmentListener listener : listeners) {
+            if (listener.supports(equipment)) {
+                listener.onUnequip(simulatorPlayer, equipment);
+            }
+        }
+    }
+
 }
