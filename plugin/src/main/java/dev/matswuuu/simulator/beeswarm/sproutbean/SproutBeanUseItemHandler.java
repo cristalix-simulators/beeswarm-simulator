@@ -14,7 +14,7 @@ import java.util.Optional;
 
 /**
  * Plants a used {@link SproutBean} on the field the player stands on: the sprout that grows out of
- * it is rolled by {@link SproutService#spawnSprout(SproutBean, Field)} — every use plants one bean
+ * it is rolled by {@link SproutService#spawnSprout(SproutBean, Field, java.util.UUID)} — every use plants one bean
  * and spawns one sprout.
  *
  * <p>A use is refused, and nothing is taken, when the player is not standing on a field.
@@ -46,7 +46,7 @@ public class SproutBeanUseItemHandler extends UseItemHandler<BeeSwarmPlayer, Spr
             return BigNumber.ZERO;
         }
 
-        sproutService.spawnSprout(item, field.get());
+        sproutService.spawnSprout(item, field.get(), simulatorPlayer.getId());
         return new BigNumber(1);
     }
 

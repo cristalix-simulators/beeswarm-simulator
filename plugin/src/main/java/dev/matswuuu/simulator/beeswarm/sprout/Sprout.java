@@ -6,7 +6,9 @@ import gg.cristalix.wada.component.reactiveprogress.data.type.WorldReactiveProgr
 import lombok.Data;
 import org.bukkit.Location;
 
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
@@ -28,5 +30,9 @@ public class Sprout {
     private WorldReactiveProgress healthBar;
     /** Epoch millis at which the sprout is removed. */
     private long removeTimeMillis;
+    /** Id of the player who planted the sprout, or {@code null} when nobody did. */
+    private UUID summonerId;
+    /** Total damage dealt to the sprout, keyed by the id of the player who dealt it. */
+    private Map<UUID, BigNumber> damageByPlayer = new HashMap<>();
 
 }

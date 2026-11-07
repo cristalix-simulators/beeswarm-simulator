@@ -4,12 +4,17 @@ import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.simulator.beeswarm.field.Field;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
 import dev.matswuuu.simulator.beeswarm.pollen.PollenCollectListener;
 import dev.matswuuu.simulator.beeswarm.sprout.config.SproutConfig;
 import dev.matswuuu.simulator.beeswarm.sprout.config.SproutDefinition;
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBean;
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutReward;
+import dev.matswuuu.simulator.game.CountableItem;
+import dev.matswuuu.simulator.game.GameObject;
+import dev.matswuuu.simulator.game.GameObjectService;
 import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.player.SimulatorPlayer;
 import dev.matswuuu.simulator.util.CooldownUtils;
 import dev.matswuuu.simulator.util.WeightedRandomPicker;
 import dev.matswuuu.simulator.world.SimulatorWorldService;
@@ -17,7 +22,6 @@ import dev.matswuuu.world.WorldVectors;
 import dev.matswuuu.world.zone.WorldZone;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.color.palette.Palette;
-import gg.cristalix.wada.component.reactiveprogress.IReactiveProgressManager;
 import gg.cristalix.wada.component.reactiveprogress.data.type.WorldReactiveProgress;
 import gg.cristalix.wada.math.V3;
 import org.bukkit.Location;
@@ -27,9 +31,12 @@ import org.bukkit.entity.Player;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
 
 public class SproutService implements PollenCollectListener {
@@ -37,7 +44,8 @@ public class SproutService implements PollenCollectListener {
     private final ConfigSupplier<SproutConfig> sproutConfig;
     private final SimulatorWorldService worldService;
     private final FieldService fieldService;
-    private final IReactiveProgressManager progressManager = Wada.get().getReactiveProgressManager();
+    private final BeeSwarmPlayerService playerService;
+    private final GameObjectService gameObjectService;
 
     /**
      * key = field name. The sprout that is currently planted on the field, if any; a new spawn
@@ -47,10 +55,14 @@ public class SproutService implements PollenCollectListener {
 
     public SproutService(ConfigSupplier<SproutConfig> sproutConfig,
                          SimulatorWorldService worldService,
-                         FieldService fieldService) {
+                         FieldService fieldService,
+                         BeeSwarmPlayerService playerService,
+                         GameObjectService gameObjectService) {
         this.sproutConfig = sproutConfig;
         this.worldService = worldService;
         this.fieldService = fieldService;
+        this.playerService = playerService;
+        this.gameObjectService = gameObjectService;
     }
 
     @Override
@@ -61,7 +73,7 @@ public class SproutService implements PollenCollectListener {
         Player player = simulatorPlayer.getPlayer();
         fieldService.getFieldAt(player.getLocation())
                 .flatMap(this::getSprout)
-                .ifPresent(sprout -> damage(sprout, pollen));
+                .ifPresent(sprout -> damage(sprout, simulatorPlayer.getId(), pollen));
     }
 
     public Optional<SproutDefinition> getSproutDefinition(String name) {
@@ -80,9 +92,10 @@ public class SproutService implements PollenCollectListener {
      * with {@link SproutDefinition#getSpawnProbability()} as its weight, and the pasted structure
      * comes from {@link #pasteStructure(SproutDefinition, Field)}.
      *
+     * @param summonerId id of the player who planted the bean, or {@code null} when nobody did
      * @throws IllegalStateException if a sprout is already planted on the field
      */
-    public Sprout spawnSprout(SproutBean bean, Field field) {
+    public Sprout spawnSprout(SproutBean bean, Field field, UUID summonerId) {
         if (sprouts.containsKey(field.getName())) {
             throw new IllegalStateException("A sprout is already planted on field: %s".formatted(field.getName()));
         }
@@ -90,12 +103,15 @@ public class SproutService implements PollenCollectListener {
         var picker = new WeightedRandomPicker<>(
                 sproutConfig.get().getSprouts(), SproutDefinition::getSpawnProbability);
         SproutDefinition definition = picker.pick();
-        Set<Location> blocks = pasteStructure(definition, field);
-
         Sprout sprout = generate(definition, field);
+        sprout.setSummonerId(summonerId);
+
+        Set<Location> blocks = pasteStructure(definition, field);
         sprout.setBlocks(blocks);
-        sprouts.put(field.getName(), sprout);
+
         spawnHealthBar(definition, field, sprout);
+
+        sprouts.put(field.getName(), sprout);
 
         return sprout;
     }
@@ -127,7 +143,7 @@ public class SproutService implements PollenCollectListener {
      */
     public void removeSprout(Field field) {
         Sprout sprout = sprouts.remove(field.getName());
-        progressManager.remove(sprout.getHealthBar());
+        Wada.get().getReactiveProgressManager().remove(sprout.getHealthBar());
     }
 
     /**
@@ -148,42 +164,114 @@ public class SproutService implements PollenCollectListener {
     }
 
     /**
-     * Updates the sprout's health and syncs its health bar. Removes the sprout when its health
-     * reaches zero or below.
+     * Updates the sprout's health and syncs its health bar. Removes the sprout and grants its
+     * rewards when its health reaches zero or below.
      */
     public void setHealth(Sprout sprout, BigNumber health) {
         sprout.setHealth(health);
         if (health.lessThanOrEqual(BigNumber.ZERO)) {
             removeSprout(sprout);
+            grantRewards(sprout);
             return;
         }
 
         CooldownUtils.execute(sprout.getId().toString(), () -> {
             WorldReactiveProgress bar = sprout.getHealthBar();
-            progressManager.setProgress(bar, sprout.getHealth().toDouble(), sprout.getMaxHealth().toDouble());
-            progressManager.setText(bar, sprout.getHealth().getFormatted() + " / " + sprout.getMaxHealth().getFormatted());
+            Wada.get().getReactiveProgressManager()
+                    .setProgress(bar, sprout.getHealth().toDouble(), sprout.getMaxHealth().toDouble());
+            Wada.get().getReactiveProgressManager()
+                    .setText(bar, sprout.getHealth().getFormatted() + " / " + sprout.getMaxHealth().getFormatted());
         }, 1, TimeUnit.SECONDS);
     }
 
     private void removeSprout(Sprout sprout) {
         sprouts.values().removeIf(value -> value == sprout);
         if (sprout.getHealthBar() != null) {
-            progressManager.remove(sprout.getHealthBar());
+            Wada.get().getReactiveProgressManager().remove(sprout.getHealthBar());
         }
     }
 
     /**
-     * Damages the sprout by {@code amount} and syncs its health bar.
+     * Damages the sprout by {@code amount} on behalf of the player and syncs its health bar. Only the
+     * damage the sprout could still take is credited to the player.
      */
-    public void damage(Sprout sprout, BigNumber amount) {
-        if (sprout.getHealth().lessThanOrEqual(BigNumber.ZERO)) {
+    public void damage(Sprout sprout, UUID damagerId, BigNumber amount) {
+        BigNumber health = sprout.getHealth();
+        if (health.lessThanOrEqual(BigNumber.ZERO)) {
             return;
         }
-        BigNumber newHealth = sprout.getHealth().subtract(amount);
-        if (newHealth.lessThan(BigNumber.ZERO)) {
-            newHealth = BigNumber.ZERO;
+        BigNumber dealt = amount.atMost(health);
+        sprout.getDamageByPlayer().merge(damagerId, dealt, BigNumber::add);
+        setHealth(sprout, health.subtract(dealt));
+    }
+
+    /**
+     * Grants the rewards of the defeated sprout to its {@link SproutConfig#getRewardedDamagers()} top
+     * damage dealers. Each of them rolls the sprout's rewards independently;
+     * {@link SproutConfig#getSummonerShare()} of every rolled quantity goes to the summoner and the
+     * rest to the damage dealer.
+     *
+     * <p>Without a summoner, or with one who is offline, the damage dealer keeps the whole quantity.
+     * An offline damage dealer's part is lost, but the summoner still gets their share of it.
+     */
+    private void grantRewards(Sprout sprout) {
+        SproutConfig config = sproutConfig.get();
+        List<UUID> topDamagers = sprout.getDamageByPlayer().entrySet().stream()
+                .sorted(Map.Entry.<UUID, BigNumber>comparingByValue().reversed())
+                .limit(config.getRewardedDamagers())
+                .map(Map.Entry::getKey)
+                .toList();
+        BeeSwarmPlayer summoner = sprout.getSummonerId() == null
+                ? null : SimulatorPlayer.get(sprout.getSummonerId());
+
+        for (UUID damagerId : topDamagers) {
+            BeeSwarmPlayer damager = SimulatorPlayer.get(damagerId);
+            for (SproutReward reward : sprout.getRewards()) {
+                if (ThreadLocalRandom.current().nextDouble() >= reward.getProbability()) {
+                    continue;
+                }
+
+                BigNumber quantity = reward.getQuantity().random();
+                BigNumber summonerQuantity = summoner == null
+                        ? BigNumber.ZERO : summonerShare(quantity, config.getSummonerShare());
+                grantReward(damager, reward.getItemName(), quantity.subtract(summonerQuantity));
+                grantReward(summoner, reward.getItemName(), summonerQuantity);
+            }
         }
-        setHealth(sprout, newHealth);
+    }
+
+    /**
+     * {@code shareFraction} of the quantity, rounded to a whole unit at random so that rewards of a
+     * single item are shared too: the fraction is the chance of rounding up.
+     */
+    private BigNumber summonerShare(BigNumber quantity, double shareFraction) {
+        double share = quantity.toDouble() * shareFraction;
+        double whole = Math.floor(share);
+        if (ThreadLocalRandom.current().nextDouble() < share - whole) {
+            whole++;
+        }
+        return new BigNumber(whole);
+    }
+
+    private void grantReward(BeeSwarmPlayer simulatorPlayer, String itemName, BigNumber quantity) {
+        if (simulatorPlayer == null || quantity.lessThan(1)) {
+            return;
+        }
+
+        GameObject item = gameObjectService.create(itemName, simulatorPlayer);
+        if (item instanceof CountableItem countableItem) {
+            countableItem.setQuantity(quantity);
+            playerService.addItem(simulatorPlayer, item);
+            return;
+        }
+
+        long count = quantity.toLong();
+        for (long i = 0; i < count; i++) {
+            GameObject single = i == 0 ? item : gameObjectService.create(itemName, simulatorPlayer);
+            if (!playerService.addItem(simulatorPlayer, single)) {
+                return;
+            }
+        }
     }
 
     /**
@@ -210,7 +298,7 @@ public class SproutService implements PollenCollectListener {
                 .scale(4)
                 .size(new V3(530, 72))
                 .build();
-        progressManager.add(bar);
+        Wada.get().getReactiveProgressManager().add(bar);
         sprout.setHealthBar(bar);
     }
 
