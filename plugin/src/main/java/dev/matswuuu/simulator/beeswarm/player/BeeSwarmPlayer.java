@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.player;
 
+import dev.matswuuu.simulator.beeswarm.buff.Buff;
 import dev.matswuuu.simulator.beeswarm.equipment.Equipment;
 import dev.matswuuu.simulator.beeswarm.equipment.EquipmentType;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlot;
@@ -23,6 +24,10 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
 
     private final Map<EquipmentType, Equipment> equipment = new EnumMap<>(EquipmentType.class);
     private final Map<Integer, HiveSlot> hiveSlots = new HashMap<>();
+    /**
+     * key = buff name. Runtime only.
+     */
+    private final Map<String, Buff> buffs = new HashMap<>();
 
     public BeeSwarmPlayer(UUID id) {
         super(id);
@@ -32,6 +37,39 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
                         .flatMap(item -> item.getStats().stream())
                         .toList()
         );
+        registerStatProvider(() ->
+                buffs.values().stream()
+                        .flatMap(buff -> buff.stats().stream())
+                        .toList()
+        );
+    }
+
+    public Optional<Buff> getBuff(String name) {
+        return Optional.ofNullable(buffs.get(name));
+    }
+
+    /**
+     * Puts the buff under its name, replacing the one the player had, and recalculates the stats.
+     */
+    public void putBuff(String name, Buff buff) {
+        buffs.put(name, buff);
+        invalidateStatCache();
+    }
+
+    /**
+     * Removes the buffs that ended by the given time and recalculates the stats if any did.
+     */
+    public void removeExpiredBuffs(long now) {
+        if (buffs.values().removeIf(buff -> buff.isExpired(now))) {
+            invalidateStatCache();
+        }
+    }
+
+    /**
+     * Drops every buff without recalculating the stats, as when the player leaves the server.
+     */
+    public void clearBuffs() {
+        buffs.clear();
     }
 
     @SuppressWarnings("unchecked")

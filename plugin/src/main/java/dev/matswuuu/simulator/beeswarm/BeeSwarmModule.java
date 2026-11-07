@@ -95,7 +95,6 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     private FieldService fieldService;
     private HivePollenConversionService hivePollenConversionService;
     private BeeAbilityService beeAbilityService;
-    private BuffService buffService;
     private TreatService treatService;
     private EquipmentService equipmentService;
 
@@ -142,7 +141,6 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 beeSwarmService,
                 hivePollenConversionService,
                 beeAbilityService,
-                buffService,
                 configModule.getEquipmentConfig()
         );
     }
@@ -185,7 +183,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         Bukkit.getScheduler().runTaskTimer(plugin, beeAbilityService::tick,
                 BeeAbilityService.TICKS_INTERVAL, BeeAbilityService.TICKS_INTERVAL);
 
-        this.buffService = new BuffService();
+        BuffService buffService = new BuffService();
         Bukkit.getScheduler().runTaskTimer(plugin, buffService::tick,
                 BuffService.TICKS_INTERVAL, BuffService.TICKS_INTERVAL);
         beeAbilityService.registerHandler(BuffAbility.class, new BuffAbilityHandler(statService, buffService));

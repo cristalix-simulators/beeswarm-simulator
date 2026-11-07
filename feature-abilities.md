@@ -47,7 +47,7 @@ Several abilities need the same missing pieces; build each once:
 | Piece | Needed by | Notes |
 |---|---|---|
 | Pattern collect helper | bomb, all bomb variants, scythe, tornado | Extract the bomb's "offsets → alive field flowers → `collectFlower`" loop so variants reuse it. |
-| Timed buff | haste, focus, melody, inspire, … | **Done:** `BuffService` (`buff/`), one `StatProvider` per player, ticked every 5 ticks, runtime only. Stats are recalculated on apply and on expiry. |
+| Timed buff | haste, focus, melody, inspire, … | **Done:** `BuffService` (`buff/`), buffs stored on `BeeSwarmPlayer` with its own `StatProvider`, expiry by `System.currentTimeMillis()` checked every 5 ticks, runtime only. Stats are recalculated on apply and on expiry. |
 | Delayed / repeated task | tornado, rain cloud, sprinkle | `Bukkit.getScheduler()` on the main thread, cancelled when the player quits (hook `BeeAbilityService.removeTokens`). |
 | Field lookup | rain cloud, guardian | `FieldService.getFieldAt(location)` already exists. |
 | `ATTACKING` state provider | spike, impale, ice | Needs the combat side of the swarm first. |
@@ -126,7 +126,7 @@ ability name, so different buff abilities add up. Spawns while `GATHERING` or `I
 `ParticleShape.BUFF` on the owner. Example: `configs/beeswarm/abilities/buff.yml`.
 
 Most rows below are now pure `buff` config. Only haste (walk speed, not a stat) and the effects in
-the table still need code. A lasting shape per buff would need the handle stored in `BuffService`
+the table still need code. A lasting shape per buff would need the handle stored in `Buff`
 and stopped on expiry.
 
 | Ability | Buff | Effect |
