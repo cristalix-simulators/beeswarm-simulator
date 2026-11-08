@@ -12,4 +12,10 @@ public interface BeeAbilityHandler<T extends BeeAbility> {
      */
     void onCollect(BeeSwarmPlayer simulatorPlayer, AbilityToken<T> token);
 
+    /**
+     * Stops whatever the player's collected abilities still run, as when they leave the server.
+     */
+    default void stop(BeeSwarmPlayer simulatorPlayer) {
+    }
+
 }

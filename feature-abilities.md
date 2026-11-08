@@ -1,7 +1,7 @@
 # Feature: bee abilities
 
 Ideas for bee abilities that can be built on the current ability system, each one drawn with an
-effect wada already ships. Nothing here is implemented except `bomb` and `buff`; the rest is a
+effect wada already ships. Nothing here is implemented except `bomb`, `buff` and `beam-storm`; the rest is a
 backlog.
 
 ## How an ability works today
@@ -48,7 +48,7 @@ Several abilities need the same missing pieces; build each once:
 |---|---|---|
 | Pattern collect helper | bomb, all bomb variants, scythe, tornado | Extract the bomb's "offsets → alive field flowers → `collectFlower`" loop so variants reuse it. |
 | Timed buff | haste, focus, melody, inspire, … | **Done:** `BuffService` (`buff/`), buffs stored on `BeeSwarmPlayer` with its own `StatProvider`, expiry by `System.currentTimeMillis()` checked every 5 ticks, runtime only. Stats are recalculated on apply and on expiry. |
-| Delayed / repeated task | tornado, rain cloud, sprinkle | `Bukkit.getScheduler()` on the main thread, cancelled when the player quits (hook `BeeAbilityService.removeTokens`). |
+| Delayed / repeated task | tornado, rain cloud, sprinkle | **Done** for beam storm: `Bukkit.getScheduler()` on the main thread, cancelled in `BeeAbilityHandler.stop(player)`, which `BeeAbilityService.removePlayer` calls on quit. |
 | Field lookup | rain cloud, guardian | `FieldService.getFieldAt(location)` already exists. |
 | `ATTACKING` state provider | spike, impale, ice | Needs the combat side of the swarm first. |
 
@@ -195,7 +195,7 @@ The plugin already has empty packages for some of these (`bee/ability/spike`, `i
 | `triangulation` | bonus pollen if three marks are collected in a row | `ParticleShape.STAR` / `CONSTELLATION` |
 | `heartwave` | heals / buffs, expanding wave | `ParticleShape.PULSE` colored pink + `HEARTS` |
 | `water`, `tsunami` | big directional collect | `ParticleShape.WATER_SPLASH`; tsunami as a moving `WAVE` |
-| `beamstorm` | random beams collect single flowers around the player | `ParticleShape.BEAM` per flower, `WadaParticle.SHINE` |
+| `beamstorm` | **Implemented** (`beam-storm`): `beamCount` beams, one per `beamInterval`, each hits a random alive flower of the field the token was collected on (nothing happens if collected off a field) and collects `collectPattern` around it at the `flowerColors` share. Example: `configs/beeswarm/abilities/beam-storm.yml` | `ParticleShape.BEAM` per hit flower, `WadaParticle.SHINE` |
 | `bearmorph` | timed transformation buff | `ParticleShape.TELEPORT` on start and end, `POOF` |
 | `easterbunny` | event: drops eggs/treats | `ParticleShape.CONFETTI_BLAST` + `WadaParticle.EGGS` |
 

@@ -7,6 +7,8 @@ import dev.matswuuu.simulator.beeswarm.bee.BeeService;
 import dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbilityService;
 import dev.matswuuu.simulator.beeswarm.bee.ability.GatheringAbilityStateProvider;
 import dev.matswuuu.simulator.beeswarm.bee.ability.IdlingAbilityStateProvider;
+import dev.matswuuu.simulator.beeswarm.bee.ability.beamstorm.BeamStormAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.beamstorm.BeamStormAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbility;
@@ -231,6 +233,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
 
         ToolService toolService = new ToolService(fieldService, flowerService);
         beeAbilityService.registerHandler(BombAbility.class, new BombAbilityHandler(fieldService, flowerService));
+        beeAbilityService.registerHandler(BeamStormAbility.class,
+                new BeamStormAbilityHandler(plugin, fieldService, flowerService));
 
         EggService eggService = new EggService(gameObjectService);
         SproutService sproutService = new SproutService(configModule.getSproutConfig(), worldService, fieldService,

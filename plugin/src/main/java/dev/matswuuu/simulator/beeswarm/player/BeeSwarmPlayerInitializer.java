@@ -191,7 +191,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
     public void destroy(BeeSwarmPlayer simulatorPlayer) {
         super.destroy(simulatorPlayer);
         hivePollenConversionService.stop(simulatorPlayer);
-        beeAbilityService.removeTokens(simulatorPlayer);
+        beeAbilityService.removePlayer(simulatorPlayer);
         simulatorPlayer.clearBuffs();
         beeSwarmService.removeSwarm(simulatorPlayer);
     }

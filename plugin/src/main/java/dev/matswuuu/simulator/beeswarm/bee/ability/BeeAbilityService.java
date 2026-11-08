@@ -295,9 +295,12 @@ public class BeeAbilityService {
     }
 
     /**
-     * Despawns every token of the player, as when they leave the server.
+     * Despawns every token of the player and stops their running abilities through
+     * {@link BeeAbilityHandler#stop(BeeSwarmPlayer)}, as when they leave the server.
      */
-    public void removeTokens(BeeSwarmPlayer simulatorPlayer) {
+    public void removePlayer(BeeSwarmPlayer simulatorPlayer) {
+        handlers.values().forEach(handler -> handler.stop(simulatorPlayer));
+
         Map<UUID, AbilityToken<?>> ownerTokens = tokens.get(simulatorPlayer.getId());
         if (ownerTokens == null) return;
 
