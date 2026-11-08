@@ -43,6 +43,9 @@ import dev.matswuuu.simulator.beeswarm.flower.pattern.config.StaticCollectPatter
 import dev.matswuuu.simulator.beeswarm.gumdrop.Gumdrop;
 import dev.matswuuu.simulator.beeswarm.gumdrop.config.GumdropDefinition;
 import dev.matswuuu.simulator.beeswarm.gumdrop.persistent.GumdropDocument;
+import dev.matswuuu.simulator.beeswarm.instantconverter.InstantConverter;
+import dev.matswuuu.simulator.beeswarm.instantconverter.config.InstantConverterDefinition;
+import dev.matswuuu.simulator.beeswarm.instantconverter.persistent.InstantConverterDocument;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotData;
 import dev.matswuuu.simulator.beeswarm.player.persistent.BeeSwarmPlayerSettingsDocument;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
@@ -94,6 +97,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(Gumdrop.class, Gumdrop.TYPE),
                             new NamedType(AntPass.class, AntPass.TYPE),
                             new NamedType(Ticket.class, Ticket.TYPE),
+                            new NamedType(InstantConverter.class, InstantConverter.TYPE),
 
                             new NamedType(ApparelDefinition.class, Apparel.TYPE),
                             new NamedType(ToolDefinition.class, Tool.TYPE),
@@ -106,6 +110,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(GumdropDefinition.class, Gumdrop.TYPE),
                             new NamedType(AntPassDefinition.class, AntPass.TYPE),
                             new NamedType(TicketDefinition.class, Ticket.TYPE),
+                            new NamedType(InstantConverterDefinition.class, InstantConverter.TYPE),
 
                             new NamedType(BombAbilityDefinition.class, BombAbility.TYPE),
                             new NamedType(BuffAbilityDefinition.class, BuffAbility.TYPE),
@@ -125,6 +130,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(GumdropDocument.class, Gumdrop.TYPE),
                             new NamedType(AntPassDocument.class, AntPass.TYPE),
                             new NamedType(TicketDocument.class, Ticket.TYPE),
+                            new NamedType(InstantConverterDocument.class, InstantConverter.TYPE),
 
                             new NamedType(ViciousBeeProperties.class, ViciousBeeMetadata.TYPE),
                             new NamedType(ViciousBeePlayerMetadata.class, ViciousBeeMetadata.TYPE)

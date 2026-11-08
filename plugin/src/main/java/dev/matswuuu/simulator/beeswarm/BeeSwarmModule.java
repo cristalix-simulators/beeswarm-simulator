@@ -54,6 +54,10 @@ import dev.matswuuu.simulator.beeswarm.gumdrop.GumdropFactory;
 import dev.matswuuu.simulator.beeswarm.gumdrop.GumdropService;
 import dev.matswuuu.simulator.beeswarm.gumdrop.GumdropUseItemHandler;
 import dev.matswuuu.simulator.beeswarm.gumdrop.persistent.GumdropDocument;
+import dev.matswuuu.simulator.beeswarm.instantconverter.InstantConverter;
+import dev.matswuuu.simulator.beeswarm.instantconverter.InstantConverterFactory;
+import dev.matswuuu.simulator.beeswarm.instantconverter.InstantConverterUseItemHandler;
+import dev.matswuuu.simulator.beeswarm.instantconverter.persistent.InstantConverterDocument;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotMenu;
 import dev.matswuuu.simulator.beeswarm.hive.HivePollenConversionService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotService;
@@ -130,6 +134,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     private SproutService sproutService;
     private EggService eggService;
     private GumdropService gumdropService;
+    private PollenConversionService pollenConversionService;
 
     private HiveSlotMenu hiveSlotMenu;
 
@@ -199,6 +204,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         GameObject.REGISTRY.registerSubtype(Gumdrop.TYPE, Gumdrop.class);
         GameObject.REGISTRY.registerSubtype(AntPass.TYPE, AntPass.class);
         GameObject.REGISTRY.registerSubtype(Ticket.TYPE, Ticket.class);
+        GameObject.REGISTRY.registerSubtype(InstantConverter.TYPE, InstantConverter.class);
         GameObjectDocument.REGISTRY.registerSubtype(Bee.TYPE, BeeDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(Apparel.TYPE, ApparelDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(Tool.TYPE, ToolDocument.class);
@@ -211,6 +217,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         GameObjectDocument.REGISTRY.registerSubtype(Gumdrop.TYPE, GumdropDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(AntPass.TYPE, AntPassDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(Ticket.TYPE, TicketDocument.class);
+        GameObjectDocument.REGISTRY.registerSubtype(InstantConverter.TYPE, InstantConverterDocument.class);
 
         this.beeSwarmService = new BeeSwarmService(messageService);
         settingsService.registerUpdateHandler(new BeeSwarmSettingsHandler(beeSwarmService));
@@ -241,6 +248,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         gameObjectService.registerConfig(configModule.getGooConfig());
         gameObjectService.registerConfig(configModule.getAntPassConfig());
         gameObjectService.registerConfig(configModule.getTicketConfig());
+        gameObjectService.registerConfig(configModule.getInstantConverterConfig());
         gameObjectService.registerFactory(new BeeFactory(beeAbilityService));
         gameObjectService.registerFactory(new ApparelFactory(statService));
         gameObjectService.registerFactory(new ToolFactory(statService));
@@ -253,6 +261,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         gameObjectService.registerFactory(new GumdropFactory());
         gameObjectService.registerFactory(new AntPassFactory());
         gameObjectService.registerFactory(new TicketFactory());
+        gameObjectService.registerFactory(new InstantConverterFactory());
 
         this.equipmentService = new EquipmentService();
         equipmentService.registerListener(new ToolEquipmentListener());
@@ -308,7 +317,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         this.hiveSlotService = new HiveSlotService(visualObjectService, worldService, gameObjectService, configModule.getHiveSlotConfig());
         this.hiveSlotMenu = new HiveSlotMenu(messageService, beeService);
 
-        PollenConversionService pollenConversionService = new PollenConversionService(pollenService);
+        this.pollenConversionService = new PollenConversionService(pollenService);
         this.hivePollenConversionService = new HivePollenConversionService(
                 worldService, beeSwarmService, hiveSlotService, pollenConversionService, hudService,
                 configModule.getHiveSlotConfig());
@@ -369,6 +378,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 (BeeSwarmPlayerService) playerService, messageService, sproutService, fieldService));
         messageService.registerListener(new GumdropUseItemHandler(
                 (BeeSwarmPlayerService) playerService, messageService, gumdropService, fieldService));
+        messageService.registerListener(new InstantConverterUseItemHandler(
+                (BeeSwarmPlayerService) playerService, messageService, pollenConversionService));
     }
 
     @Override

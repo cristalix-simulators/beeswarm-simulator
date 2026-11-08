@@ -16,6 +16,7 @@ import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
 import dev.matswuuu.simulator.beeswarm.flower.pattern.CollectPattern;
 import dev.matswuuu.simulator.beeswarm.gumdrop.Gumdrop;
+import dev.matswuuu.simulator.beeswarm.instantconverter.InstantConverter;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotData;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotManager;
 import dev.matswuuu.simulator.beeswarm.buffitem.BuffItem;
@@ -73,6 +74,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         GameObject.REGISTRY.registerSubtype(Gumdrop.TYPE, Gumdrop.class);
         GameObject.REGISTRY.registerSubtype(AntPass.TYPE, AntPass.class);
         GameObject.REGISTRY.registerSubtype(Ticket.TYPE, Ticket.class);
+        GameObject.REGISTRY.registerSubtype(InstantConverter.TYPE, InstantConverter.class);
         MessageUtils.registerDeserializer(CollectPattern.REGISTRY);
 
         HiveSlotManager hiveSlotManager = registerBean(new HiveSlotManager());

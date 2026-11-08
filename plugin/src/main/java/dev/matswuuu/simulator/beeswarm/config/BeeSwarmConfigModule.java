@@ -11,6 +11,7 @@ import dev.matswuuu.simulator.beeswarm.field.config.FieldConfig;
 import dev.matswuuu.simulator.beeswarm.flower.config.FlowerConfig;
 import dev.matswuuu.simulator.beeswarm.flower.state.goo.config.GooConfig;
 import dev.matswuuu.simulator.beeswarm.hive.config.HiveSlotConfig;
+import dev.matswuuu.simulator.beeswarm.instantconverter.config.InstantConverterConfig;
 import dev.matswuuu.simulator.beeswarm.royaljelly.config.RoyalJellyConfig;
 import dev.matswuuu.simulator.beeswarm.sprout.config.SproutConfig;
 import dev.matswuuu.simulator.beeswarm.sproutbean.config.SproutBeanConfig;
@@ -44,6 +45,7 @@ public class BeeSwarmConfigModule extends ConfigModule {
     private ConfigSupplier<BuffItemConfig> buffItemConfig;
     private ConfigSupplier<AntPassConfig> antPassConfig;
     private ConfigSupplier<TicketConfig> ticketConfig;
+    private ConfigSupplier<InstantConverterConfig> instantConverterConfig;
     private ConfigSupplier<SproutConfig> sproutConfig;
     private ConfigSupplier<FlowerConfig> flowerConfig;
     private ConfigSupplier<GooConfig> gooConfig;
@@ -72,6 +74,8 @@ public class BeeSwarmConfigModule extends ConfigModule {
         this.buffItemConfig = service.registerConfig(BuffItemConfig.class, "simulator.beeswarm.buff-item");
         this.antPassConfig = service.registerConfig(AntPassConfig.class, "simulator.beeswarm.ant-pass");
         this.ticketConfig = service.registerConfig(TicketConfig.class, "simulator.beeswarm.ticket");
+        this.instantConverterConfig = service.registerConfig(InstantConverterConfig.class,
+                "simulator.beeswarm.instant-converter");
         this.sproutConfig = service.registerConfig(SproutConfig.class, "simulator.beeswarm.sprout");
         this.flowerConfig = service.registerConfig(FlowerConfig.class, "simulator.beeswarm.flower");
         this.gooConfig = service.registerConfig(GooConfig.class, "simulator.beeswarm.goo");

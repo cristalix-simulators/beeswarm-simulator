@@ -8,7 +8,9 @@ import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooFlowerState;
 import dev.matswuuu.simulator.beeswarm.flower.state.goo.config.GooConfig;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.stat.BeeSwarmStats;
+import dev.matswuuu.simulator.notification.NotificationService;
 import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.util.CooldownUtils;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.alert.data.CursorMessage;
 import lombok.SneakyThrows;
@@ -23,6 +25,7 @@ public class PollenService {
     private static final String POLLEN_RESOURCE = "pollen";
     private static final String HONEY_RESOURCE = "honey";
     private static final long MERGE_WINDOW = 800;
+    private static final long BAG_FULL_COOLDOWN_SECONDS = 3;
 
     private final Cache<UUID, VisualData> playerVisuals = CacheBuilder.newBuilder()
             .expireAfterWrite(30, TimeUnit.SECONDS)
@@ -82,7 +85,8 @@ public class PollenService {
      * A flower is gooed while it has a {@link GooFlowerState}.
      * {@code added} is credited to the {@code pollen} resource and {@code honey} to the
      * {@code honey} resource. The bag never exceeds its capacity: overflow pollen is discarded.
-     * If the bag is already full ({@code free <= 0}), nothing is collected, honey included.
+     * If the bag is already full ({@code free <= 0}), nothing is collected, honey included, and the
+     * player is notified at most once per {@value #BAG_FULL_COOLDOWN_SECONDS} seconds.
      * Honey is not reduced when the bag only partially fits the remaining pollen.
      *
      * @param simulatorPlayer the harvesting player
@@ -97,6 +101,10 @@ public class PollenService {
                           double multiplier) {
         BigNumber freeSpace = getFreeSpace(simulatorPlayer);
         if (freeSpace.lessThanOrEqual(BigNumber.ZERO)) {
+            CooldownUtils.execute(simulatorPlayer.getId() + "-bag-full",
+                    () -> NotificationService.fail(simulatorPlayer, "§cВаш рюкзак заполнен!"),
+                    BAG_FULL_COOLDOWN_SECONDS, TimeUnit.SECONDS
+            );
             return;
         }
 
