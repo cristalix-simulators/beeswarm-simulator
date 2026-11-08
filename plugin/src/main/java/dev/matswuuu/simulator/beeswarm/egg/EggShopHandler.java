@@ -50,15 +50,9 @@ public class EggShopHandler implements ShopHandler<BeeSwarmPlayer> {
                                    ShopProduct product,
                                    BigNumber amount) {
         BeeEgg egg = product.getGameObject();
-        long quantity = totalQuantity(product, amount);
-        for (long i = 0; i < quantity; i++) {
-            BeeEgg playerEgg = gameObjectService.create(egg.getName());
-            if (!playerService.addItem(simulatorPlayer, playerEgg)) {
-                return false;
-            }
-        }
-
-        return true;
+        BeeEgg playerEgg = gameObjectService.create(egg.getName());
+        playerEgg.setQuantity(new BigNumber(totalQuantity(product, amount)));
+        return playerService.addItem(simulatorPlayer, playerEgg);
     }
 
     private long totalQuantity(ShopProduct product, BigNumber amount) {
