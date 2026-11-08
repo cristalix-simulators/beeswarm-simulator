@@ -8,6 +8,7 @@ import dev.matswuuu.simulator.beeswarm.egg.config.BeeEggConfig;
 import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentConfig;
 import dev.matswuuu.simulator.beeswarm.field.config.FieldConfig;
 import dev.matswuuu.simulator.beeswarm.flower.config.FlowerConfig;
+import dev.matswuuu.simulator.beeswarm.flower.state.goo.config.GooConfig;
 import dev.matswuuu.simulator.beeswarm.hive.config.HiveSlotConfig;
 import dev.matswuuu.simulator.beeswarm.royaljelly.config.RoyalJellyConfig;
 import dev.matswuuu.simulator.beeswarm.sprout.config.SproutConfig;
@@ -41,6 +42,7 @@ public class BeeSwarmConfigModule extends ConfigModule {
     private ConfigSupplier<BuffItemConfig> buffItemConfig;
     private ConfigSupplier<SproutConfig> sproutConfig;
     private ConfigSupplier<FlowerConfig> flowerConfig;
+    private ConfigSupplier<GooConfig> gooConfig;
     private ConfigSupplier<FieldConfig> fieldConfig;
     private ConfigSupplier<HiveSlotConfig> hiveSlotConfig;
 
@@ -66,6 +68,7 @@ public class BeeSwarmConfigModule extends ConfigModule {
         this.buffItemConfig = service.registerConfig(BuffItemConfig.class, "simulator.beeswarm.buff-item");
         this.sproutConfig = service.registerConfig(SproutConfig.class, "simulator.beeswarm.sprout");
         this.flowerConfig = service.registerConfig(FlowerConfig.class, "simulator.beeswarm.flower");
+        this.gooConfig = service.registerConfig(GooConfig.class, "simulator.beeswarm.goo");
         this.fieldConfig = service.registerConfig(FieldConfig.class, "simulator.beeswarm.field");
         this.hiveSlotConfig = service.registerConfig(HiveSlotConfig.class, "simulator.beeswarm.hive");
     }

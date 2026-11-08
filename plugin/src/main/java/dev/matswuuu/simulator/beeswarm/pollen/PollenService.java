@@ -2,7 +2,10 @@ package dev.matswuuu.simulator.beeswarm.pollen;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
+import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.simulator.beeswarm.flower.Flower;
+import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooFlowerState;
+import dev.matswuuu.simulator.beeswarm.flower.state.goo.config.GooConfig;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.stat.BeeSwarmStats;
 import dev.matswuuu.simulator.number.BigNumber;
@@ -25,6 +28,11 @@ public class PollenService {
             .expireAfterWrite(30, TimeUnit.SECONDS)
             .build();
     private final List<PollenCollectListener> listeners = new ArrayList<>();
+    private final ConfigSupplier<GooConfig> gooConfig;
+
+    public PollenService(ConfigSupplier<GooConfig> gooConfig) {
+        this.gooConfig = gooConfig;
+    }
 
     public void register(PollenCollectListener listener) {
         listeners.add(listener);
@@ -66,10 +74,12 @@ public class PollenService {
      * critical = random[0, 1) &lt;= criticalChance
      * gathered = min(harvestValue, gatherAmount) * multiplier
      * pollen   = gathered * pollenStat * (critical ? criticalPower : 1)
-     * honey    = pollen * instantConversion
+     * goo      = gooed ? baseGooConversion + gooConversion : 0
+     * honey    = min(pollen * (instantConversion + goo), pollen)
      * added    = min(pollen - honey, free)
      * </pre>
      *
+     * A flower is gooed while it has a {@link GooFlowerState}.
      * {@code added} is credited to the {@code pollen} resource and {@code honey} to the
      * {@code honey} resource. The bag never exceeds its capacity: overflow pollen is discarded.
      * If the bag is already full ({@code free <= 0}), nothing is collected, honey included.
@@ -105,6 +115,11 @@ public class PollenService {
         }
 
         BigNumber honey = pollen.multiply(simulatorPlayer.getStatValue(BeeSwarmStats.INSTANT_CONVERSION));
+        if (flower.hasState(GooFlowerState.class)) {
+            BigNumber gooConversion = simulatorPlayer.getStatValue(BeeSwarmStats.GOO_CONVERSION, BigNumber.ZERO)
+                    .add(gooConfig.get().getBaseGooConversion());
+            honey = honey.add(pollen.multiply(gooConversion)).atMost(pollen);
+        }
         BigNumber finalPollen = pollen.subtract(honey).atMost(freeSpace);
 
         simulatorPlayer.addResource(POLLEN_RESOURCE, finalPollen);

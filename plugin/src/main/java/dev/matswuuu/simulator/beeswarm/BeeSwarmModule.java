@@ -43,6 +43,8 @@ import dev.matswuuu.simulator.beeswarm.equipment.tool.persistent.ToolDocument;
 import dev.matswuuu.simulator.beeswarm.field.FieldPollenGatheringService;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
+import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooFlowerState;
+import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooFlowerStateHandler;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotMenu;
 import dev.matswuuu.simulator.beeswarm.hive.HivePollenConversionService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotService;
@@ -227,8 +229,12 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         shopService.registerShopHandler(new EquipmentShopHandler((BeeSwarmPlayerService) playerService, gameObjectService, equipmentService));
         shopService.registerShopHandler(new EggShopHandler((BeeSwarmPlayerService) playerService, gameObjectService));
 
-        PollenService pollenService = new PollenService();
+        PollenService pollenService = new PollenService(configModule.getGooConfig());
         FlowerService flowerService = new FlowerService(configModule.getFlowerConfig(), pollenService);
+        flowerService.registerStateHandler(GooFlowerState.class,
+                new GooFlowerStateHandler(configModule.getGooConfig()));
+        Bukkit.getScheduler().runTaskTimer(plugin, flowerService::tickStates,
+                FlowerService.STATE_TICKS_INTERVAL, FlowerService.STATE_TICKS_INTERVAL);
         this.fieldService = new FieldService(worldService, flowerService, configModule.getFieldConfig());
         Bukkit.getScheduler().runTaskTimer(plugin, fieldService::respawnFlowers,
                 FieldService.RESPAWN_TICKS_INTERVAL, FieldService.RESPAWN_TICKS_INTERVAL);
