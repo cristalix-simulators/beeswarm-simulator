@@ -4,12 +4,15 @@ import dev.matswuuu.simulator.beeswarm.equipment.EquipmentType;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.util.CooldownUtils;
 import net.minecraft.server.v1_12_R1.MinecraftServer;
 import net.minecraft.server.v1_12_R1.PacketPlayInArmAnimation;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 import ru.cristalix.core.tinyprotocol.ProtocolInjector;
+
+import java.util.concurrent.TimeUnit;
 
 public class ToolService {
 
@@ -30,18 +33,20 @@ public class ToolService {
         Tool tool = simulatorPlayer.<Tool>getEquipment(EquipmentType.TOOL).orElse(null);
         if (tool == null) return;
 
-        Player player = simulatorPlayer.getPlayer();
-        Block standingBlock = player.getLocation().getBlock();
-        int quarterTurns = getQuarterTurns(player.getLocation().getYaw());
+        CooldownUtils.execute(simulatorPlayer.getId() + "-tool-dig", () -> {
+            Player player = simulatorPlayer.getPlayer();
+            Block standingBlock = player.getLocation().getBlock();
+            int quarterTurns = getQuarterTurns(player.getLocation().getYaw());
 
-        for (double[] offset : tool.getDigPattern().getBlockOffsets()) {
-            double[] rotated = rotate(offset, quarterTurns);
-            int offsetX = (int) rotated[0];
-            int offsetZ = (int) rotated[1];
-            Block relative = standingBlock.getRelative(offsetX, 0, offsetZ);
-            fieldService.getFieldFlower(relative)
-                    .ifPresent(flower -> flowerService.collectFlower(simulatorPlayer, flower));
-        }
+            for (double[] offset : tool.getDigPattern().getBlockOffsets()) {
+                double[] rotated = rotate(offset, quarterTurns);
+                int offsetX = (int) rotated[0];
+                int offsetZ = (int) rotated[1];
+                Block relative = standingBlock.getRelative(offsetX, 0, offsetZ);
+                fieldService.getFieldFlower(relative)
+                        .ifPresent(flower -> flowerService.collectFlower(simulatorPlayer, flower));
+            }
+        }, tool.getCooldown().toMillis(), TimeUnit.MILLISECONDS);
     }
 
     /**

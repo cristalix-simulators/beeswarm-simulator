@@ -28,12 +28,7 @@ import dev.matswuuu.simulator.beeswarm.buffitem.persistent.BuffItemDocument;
 import dev.matswuuu.simulator.beeswarm.bee.ability.command.SpawnBeeAbilityCommand;
 import dev.matswuuu.simulator.beeswarm.bee.persistent.BeeDocument;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
-import dev.matswuuu.simulator.beeswarm.egg.EggService;
-import dev.matswuuu.simulator.beeswarm.egg.EggShopHandler;
-import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEgg;
-import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEggFactory;
-import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEgg;
-import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEggFactory;
+import dev.matswuuu.simulator.beeswarm.egg.*;
 import dev.matswuuu.simulator.beeswarm.egg.config.SpecificBeeEggProvider;
 import dev.matswuuu.simulator.beeswarm.egg.persistent.RandomBeeEggDocument;
 import dev.matswuuu.simulator.beeswarm.egg.persistent.SpecificBeeEggDocument;
@@ -257,9 +252,18 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         this.equipmentService = new EquipmentService();
         equipmentService.registerListener(new ToolEquipmentListener());
         shopService.registerShopHandler(new EquipmentShopHandler((BeeSwarmPlayerService) playerService, gameObjectService, equipmentService));
-        shopService.registerShopHandler(new EggShopHandler((BeeSwarmPlayerService) playerService, gameObjectService));
-        shopService.registerShopHandler(new CountableItemShopHandler((BeeSwarmPlayerService) playerService,
-                gameObjectService, Set.of(AntPass.class, Ticket.class)));
+        shopService.registerShopHandler(new CountableItemShopHandler(
+                (BeeSwarmPlayerService) playerService,
+                gameObjectService,
+                Set.of(
+                        AntPass.class,
+                        Ticket.class,
+                        BeeEgg.class,
+                        Treat.class,
+                        SproutBean.class,
+                        RoyalJelly.class
+                )
+        ));
 
         PollenService pollenService = new PollenService(configModule.getGooConfig());
         FlowerService flowerService = new FlowerService(configModule.getFlowerConfig(), pollenService);

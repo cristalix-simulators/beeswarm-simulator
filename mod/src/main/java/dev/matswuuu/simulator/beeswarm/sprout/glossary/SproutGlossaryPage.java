@@ -101,14 +101,14 @@ public class SproutGlossaryPage extends GlossaryPage {
             Text fieldNameText = new Text(field.getDisplayName())
                     .setFont(Font.MINECRAFT_FIVE)
                     .setScale(1.16)
-                    .setPos(new V3(fieldDisplayElement.getPosX() + fieldDisplayElement.getSizeX() + 10, 0));
+                    .setPos(new V3(fieldDisplayElement.getPosX() + fieldDisplayElement.getSizeX() + 10, 0))
+                    .setOriginAndAlign(Relative.CENTER);
             Container fieldHeader = new Container()
                     .setSize(new V3(CONTENT_WIDTH, 32))
                     .addChild(fieldDisplayElement, fieldNameText);
 
             GridLayout rewardsGrid = new GridLayout(LayoutPriority.HORIZONTAL, -1, 2, 10);
             addRewards(rewardsGrid, entry.getValue());
-            Enginex.sendChatMessage(entry);
             fieldRewardsGrid.addChild(new VerticalLayout()
                     .setSpacing(10)
                     .addChild(fieldHeader, rewardsGrid));

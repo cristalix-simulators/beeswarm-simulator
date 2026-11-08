@@ -114,7 +114,6 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
     public void initializeData(BeeSwarmPlayer simulatorPlayer) {
         super.initializeData(simulatorPlayer);
         gameObjectService.normalize(simulatorPlayer.getEquipment().values());
-        initializeEquipment(simulatorPlayer);
         hiveSlotService.initializeSlots(simulatorPlayer);
         beeService.initializeBees(simulatorPlayer);
         simulatorPlayer.invalidateStatCache();
@@ -174,6 +173,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
     @Override
     public void initializePlayer(BeeSwarmPlayer simulatorPlayer) {
         super.initializePlayer(simulatorPlayer);
+        initializeEquipment(simulatorPlayer);
     }
 
     @Override
