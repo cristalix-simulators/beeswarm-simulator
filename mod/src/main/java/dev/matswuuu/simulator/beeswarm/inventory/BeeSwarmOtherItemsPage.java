@@ -1,6 +1,7 @@
 package dev.matswuuu.simulator.beeswarm.inventory;
 
 import dev.matswuuu.simulator.beeswarm.buffitem.BuffItem;
+import dev.matswuuu.simulator.beeswarm.gumdrop.Gumdrop;
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBean;
 import dev.matswuuu.simulator.element.confirmation.ConfirmationElement;
 import dev.matswuuu.simulator.game.GameObject;
@@ -12,7 +13,8 @@ import dev.matswuuu.simulator.player.SelectableItemElement;
 import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
 
 /**
- * The core "other" page, where a click on a {@link BuffItem} uses one of it.
+ * The core "other" page, where a click on a {@link BuffItem}, {@link SproutBean} or {@link Gumdrop}
+ * uses one of it.
  */
 public class BeeSwarmOtherItemsPage extends OtherItemsPage {
 
@@ -27,6 +29,9 @@ public class BeeSwarmOtherItemsPage extends OtherItemsPage {
             element.registerEvent(ButtonLeftActionEvent.class,
                     event -> useItem(gameObject, new BigNumber(1)));
         } else if (gameObject instanceof SproutBean) {
+            element.registerEvent(ButtonLeftActionEvent.class,
+                    event -> useItem(gameObject, new BigNumber(1)));
+        } else if (gameObject instanceof Gumdrop) {
             element.registerEvent(ButtonLeftActionEvent.class,
                     event -> useItem(gameObject, new BigNumber(1)));
         }

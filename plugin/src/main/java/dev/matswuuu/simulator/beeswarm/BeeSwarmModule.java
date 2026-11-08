@@ -45,6 +45,11 @@ import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
 import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooFlowerState;
 import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooFlowerStateHandler;
+import dev.matswuuu.simulator.beeswarm.gumdrop.Gumdrop;
+import dev.matswuuu.simulator.beeswarm.gumdrop.GumdropFactory;
+import dev.matswuuu.simulator.beeswarm.gumdrop.GumdropService;
+import dev.matswuuu.simulator.beeswarm.gumdrop.GumdropUseItemHandler;
+import dev.matswuuu.simulator.beeswarm.gumdrop.persistent.GumdropDocument;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotMenu;
 import dev.matswuuu.simulator.beeswarm.hive.HivePollenConversionService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotService;
@@ -112,6 +117,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     private BuffService buffService;
     private SproutService sproutService;
     private EggService eggService;
+    private GumdropService gumdropService;
 
     private HiveSlotMenu hiveSlotMenu;
 
@@ -178,6 +184,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         GameObject.REGISTRY.registerSubtype(RoyalJelly.TYPE, RoyalJelly.class);
         GameObject.REGISTRY.registerSubtype(SproutBean.TYPE, SproutBean.class);
         GameObject.REGISTRY.registerSubtype(BuffItem.TYPE, BuffItem.class);
+        GameObject.REGISTRY.registerSubtype(Gumdrop.TYPE, Gumdrop.class);
         GameObjectDocument.REGISTRY.registerSubtype(Bee.TYPE, BeeDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(Apparel.TYPE, ApparelDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(Tool.TYPE, ToolDocument.class);
@@ -187,6 +194,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         GameObjectDocument.REGISTRY.registerSubtype(RoyalJelly.TYPE, RoyalJellyDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(SproutBean.TYPE, SproutBeanDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(BuffItem.TYPE, BuffItemDocument.class);
+        GameObjectDocument.REGISTRY.registerSubtype(Gumdrop.TYPE, GumdropDocument.class);
 
         this.beeSwarmService = new BeeSwarmService(messageService);
         settingsService.registerUpdateHandler(new BeeSwarmSettingsHandler(beeSwarmService));
@@ -214,6 +222,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         gameObjectService.registerConfig(configModule.getRoyalJellyConfig());
         gameObjectService.registerConfig(configModule.getSproutBeanConfig());
         gameObjectService.registerConfig(configModule.getBuffItemConfig());
+        gameObjectService.registerConfig(configModule.getGooConfig());
         gameObjectService.registerFactory(new BeeFactory(beeAbilityService));
         gameObjectService.registerFactory(new ApparelFactory(statService));
         gameObjectService.registerFactory(new ToolFactory(statService));
@@ -223,6 +232,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         gameObjectService.registerFactory(new RoyalJellyFactory());
         gameObjectService.registerFactory(new SproutBeanFactory());
         gameObjectService.registerFactory(new BuffItemFactory(statService));
+        gameObjectService.registerFactory(new GumdropFactory());
 
         this.equipmentService = new EquipmentService();
         equipmentService.registerListener(new ToolEquipmentListener());
@@ -243,6 +253,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         beeAbilityService.registerHandler(BombAbility.class, new BombAbilityHandler(fieldService, flowerService));
         beeAbilityService.registerHandler(BeamStormAbility.class,
                 new BeamStormAbilityHandler(plugin, fieldService, flowerService));
+        this.gumdropService = new GumdropService(plugin, flowerService);
 
         this.eggService = new EggService((BeeSwarmPlayerService) playerService, gameObjectService);
         SproutService sproutService = new SproutService(configModule.getSproutConfig(), worldService, fieldService,
@@ -305,6 +316,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 (BeeSwarmPlayerService) playerService, messageService, buffService, gameObjectService));
         messageService.registerListener(new SproutBeanUseItemHandler(
                 (BeeSwarmPlayerService) playerService, messageService, sproutService, fieldService));
+        messageService.registerListener(new GumdropUseItemHandler(
+                (BeeSwarmPlayerService) playerService, messageService, gumdropService, fieldService));
     }
 
     @Override

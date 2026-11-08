@@ -5,6 +5,7 @@ import dev.matswuuu.simulator.beeswarm.flower.Flower;
 import dev.matswuuu.simulator.beeswarm.flower.state.FlowerStateHandler;
 import dev.matswuuu.simulator.beeswarm.flower.state.goo.config.GooBlockType;
 import dev.matswuuu.simulator.beeswarm.flower.state.goo.config.GooConfig;
+import dev.matswuuu.simulator.util.RandomUtils;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 
@@ -26,14 +27,16 @@ public class GooFlowerStateHandler implements FlowerStateHandler<GooFlowerState>
     @Override
     public void onStart(GooFlowerState flowerState) {
         List<GooBlockType> blockTypes = gooConfig.get().getBlockTypes();
-        GooBlockType blockType = blockTypes.get(ThreadLocalRandom.current().nextInt(blockTypes.size()));
-        getUnderBlock(flowerState.getFlower()).setTypeAndDataFast(blockType.getMaterial().getId(), blockType.getData());
+        GooBlockType blockType = RandomUtils.choice(blockTypes);
+        getUnderBlock(flowerState.getFlower())
+                .setTypeAndDataFast(blockType.getMaterial().getId(), blockType.getData());
     }
 
     @Override
     public void onRemove(GooFlowerState flowerState) {
         Flower flower = flowerState.getFlower();
-        getUnderBlock(flower).setTypeAndDataFast(flower.getUnderBlockMaterial().getId(), flower.getUnderBlockData());
+        getUnderBlock(flower)
+                .setTypeAndDataFast(flower.getUnderBlockMaterial().getId(), flower.getUnderBlockData());
     }
 
     private static Block getUnderBlock(Flower flower) {
