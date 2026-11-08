@@ -5,6 +5,8 @@ import dev.matswuuu.simulator.Bean;
 import dev.matswuuu.simulator.visual.display.model.ModelDisplay;
 import dev.xdark.clientapi.entity.EntityPlayerSP;
 import dev.xdark.clientapi.entity.FakeEntityArmorStand;
+import dev.xdark.clientapi.entity.FakeEntityLiving;
+import dev.xdark.clientapi.entity.FakeEntityLivingBase;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import dev.xdark.clientapi.world.World;
 import gg.cristalix.enginex.Enginex;
@@ -191,13 +193,13 @@ public class BeeSwarmService implements Bean {
         return previous + turn * partialTicks;
     }
 
-    private FakeEntityArmorStand spawnEntity(World world, ModelDisplay model, double x, double y, double z) {
-        FakeEntityArmorStand entity = Enginex.getClientApi().entityProvider().newFakeArmorStand(world);
+    private FakeEntityLivingBase spawnEntity(World world, ModelDisplay model, double x, double y, double z) {
+        FakeEntityLivingBase entity = Enginex.getClientApi().entityProvider().newFakeArmorStand(world);
         entity.setEntityId(nextEntityId--);
         entity.setUniqueId(UUID.randomUUID());
         entity.setNoGravity(true);
         entity.setInvisible(true);
-        entity.setSmall(true);
+//        entity.setSmall(true);
         entity.setSize(0.3F, 0.3F);
         entity.updateCustomNbt(nbt -> {
             nbt.put("bedrockModel2", model.getPath());

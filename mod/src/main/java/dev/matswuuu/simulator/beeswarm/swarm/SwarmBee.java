@@ -1,6 +1,10 @@
 package dev.matswuuu.simulator.beeswarm.swarm;
 
+import dev.xdark.clientapi.entity.FakeEntity;
 import dev.xdark.clientapi.entity.FakeEntityArmorStand;
+import dev.xdark.clientapi.entity.FakeEntityLiving;
+import dev.xdark.clientapi.entity.FakeEntityLivingBase;
+import gg.cristalix.enginex.Enginex;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -61,7 +65,7 @@ class SwarmBee {
     @Setter
     private int index;
 
-    private FakeEntityArmorStand entity;
+    private FakeEntityLivingBase entity;
     private double x;
     private double y;
     private double z;
@@ -99,7 +103,7 @@ class SwarmBee {
     /**
      * @param entity a new armor stand, spawned playing the model's own animation
      */
-    void attach(FakeEntityArmorStand entity, double x, double y, double z) {
+    void attach(FakeEntityLivingBase entity, double x, double y, double z) {
         this.entity = entity;
         this.x = x;
         this.y = y;
