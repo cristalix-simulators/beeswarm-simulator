@@ -2,6 +2,8 @@ package dev.matswuuu.simulator.beeswarm.sprout.config;
 
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutReward;
 import dev.matswuuu.simulator.random.BigNumberRange;
+import dev.matswuuu.simulator.rare.HasRarityDefinition;
+import dev.matswuuu.simulator.rare.Rarity;
 import dev.matswuuu.simulator.visual.display.texture.TextureDisplay;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
@@ -16,7 +18,7 @@ import java.util.Map;
 import java.util.Set;
 
 @Data
-public class SproutDefinition {
+public class SproutDefinition implements HasRarityDefinition {
 
     @NotBlank
     private String name;
@@ -25,6 +27,8 @@ public class SproutDefinition {
     @Valid
     @NotNull
     private TextureDisplay textureDisplay;
+    @NotNull
+    private Rarity rarity;
     @Min(0)
     @Max(1)
     private double spawnProbability;
@@ -44,5 +48,10 @@ public class SproutDefinition {
      */
     @NotNull
     private Map<@NotBlank String, @NotEmpty Set<@NotNull @Valid SproutReward>> fieldRewards;
+
+    @Override
+    public Rarity getRarity() {
+        return rarity;
+    }
 
 }

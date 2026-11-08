@@ -1,16 +1,20 @@
 package dev.matswuuu.simulator.beeswarm.sprout;
 
+import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.util.PlayerUtils;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.scoreboard.IScoreboardManager;
 import gg.cristalix.wada.component.scoreboard.data.Scoreboard;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import ru.cristalix.core.permissions.IPermissionService;
 
-import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.IntSupplier;
 
 /**
@@ -30,8 +34,8 @@ public class SproutDamageScoreboard {
     private final Sprout sprout;
     private final String header;
     private final IntSupplier rewardedDamagers;
-    /** Names of the damage dealers, remembered while they are online so they stay shown after they leave. */
-    private final Map<UUID, String> names = new HashMap<>();
+    /** Names of the damage dealers, filled asynchronously from their permission contexts. */
+    private final Map<UUID, String> names = new ConcurrentHashMap<>();
 
     private Scoreboard scoreboard;
     private List<Map.Entry<UUID, BigNumber>> ranking = List.of();
@@ -51,21 +55,17 @@ public class SproutDamageScoreboard {
      * Marks the ranking as changed after the player dealt damage to the sprout, and adds a line for
      * a new damage dealer if there is room for one.
      */
-    public void onDamage(UUID damagerId) {
-        names.computeIfAbsent(damagerId, id -> {
-            Player player = Bukkit.getPlayer(id);
-            return player == null ? null : player.getName();
-        });
-        rankingDirty = true;
+    public void onDamage(BeeSwarmPlayer damager) {
+        String displayName = PlayerUtils.getDisplayName(damager.getPlayer());
+        names.put(damager.getId(), displayName);
+        this.rankingDirty = true;
 
         int lineCount = Math.min(sprout.getDamageByPlayer().size(), SHOWN_DAMAGERS);
-        if (lineCount > scoreboard.getLines().size()) {
-            rebuild(lineCount);
-        }
+        rebuild(lineCount);
     }
 
     /**
-     * The remembered name of the damage dealer, or {@code "?"} if they were never seen online.
+     * The name of the damage dealer, or {@code "?"} while it is still loading or if it failed to load.
      */
     public String getName(UUID damagerId) {
         return names.getOrDefault(damagerId, "?");

@@ -18,6 +18,7 @@ import dev.matswuuu.simulator.notification.NotificationService;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.player.SimulatorPlayer;
 import dev.matswuuu.simulator.util.CooldownUtils;
+import dev.matswuuu.simulator.util.NumberUtils;
 import dev.matswuuu.simulator.util.WeightedRandomPicker;
 import dev.matswuuu.simulator.world.SimulatorWorldService;
 import dev.matswuuu.simulator.world.zone.ZoneIntersectionService;
@@ -86,7 +87,7 @@ public class SproutService implements PollenCollectListener {
         Player player = simulatorPlayer.getPlayer();
         fieldService.getFieldAt(player.getLocation())
                 .flatMap(this::getSprout)
-                .ifPresent(sprout -> damage(sprout, simulatorPlayer.getId(), pollen));
+                .ifPresent(sprout -> damage(sprout, simulatorPlayer, pollen));
     }
 
     public Optional<SproutDefinition> getSproutDefinition(String name) {
@@ -215,15 +216,15 @@ public class SproutService implements PollenCollectListener {
      * Damages the sprout by {@code amount} on behalf of the player and syncs its health bar. Only the
      * damage the sprout could still take is credited to the player.
      */
-    public void damage(Sprout sprout, UUID damagerId, BigNumber amount) {
+    public void damage(Sprout sprout, BeeSwarmPlayer damager, BigNumber amount) {
         BigNumber health = sprout.getHealth();
         if (health.lessThanOrEqual(BigNumber.ZERO)) {
             return;
         }
         BigNumber dealt = amount.atMost(health);
-        sprout.getDamageByPlayer().merge(damagerId, dealt, BigNumber::add);
+        sprout.getDamageByPlayer().merge(damager.getId(), dealt, BigNumber::add);
         if (sprout.getDamageScoreboard() != null) {
-            sprout.getDamageScoreboard().onDamage(damagerId);
+            sprout.getDamageScoreboard().onDamage(damager);
         }
         setHealth(sprout, health.subtract(dealt));
     }
@@ -266,19 +267,19 @@ public class SproutService implements PollenCollectListener {
 
         BigNumber maxHealth = sprout.getMaxHealth();
         SproutDamageScoreboard scoreboard = sprout.getDamageScoreboard();
-        String displayName = getSproutDefinition(sprout.getName())
-                .map(SproutDefinition::getDisplayName)
-                .orElse(sprout.getName());
+        SproutDefinition sproutDefinition = requireSproutDefinition(sprout.getName());
 
         StringJoiner top = new StringJoiner("\n");
-        List<Map.Entry<UUID, BigNumber>> topDamagers = sprout.getTopDamagers(3);
+        List<Map.Entry<UUID, BigNumber>> topDamagers =
+                sprout.getTopDamagers(sproutConfig.get().getRewardedDamagers());
         for (int i = 0; i < topDamagers.size(); i++) {
             Map.Entry<UUID, BigNumber> entry = topDamagers.get(i);
-            top.add(String.format("§f%d. %s §7- §e%s §7(%.1f%%)",
+            top.add(String.format("§f%d. %s §7- §a%s §7(%s%%)",
                     i + 1,
                     scoreboard.getName(entry.getKey()),
                     entry.getValue().getFormatted(),
-                    percent(entry.getValue(), maxHealth)));
+                    NumberUtils.formatPercent(entry.getValue().divide(maxHealth).toDouble())
+            ));
         }
 
         for (Map.Entry<UUID, BigNumber> entry : damageByPlayer.entrySet()) {
@@ -288,25 +289,18 @@ public class SproutService implements PollenCollectListener {
             }
 
             String message = String.format(
-                    "§aРосток «%s§a» побеждён!\n§eЛучшие игроки:\n%s\n§fВаш урон: §e%s §7(%.1f%%)",
-                    displayName,
+                    "§7Росток §a«%s%s»§7 побеждён!\nЛучшие игроки:\n%s\n§fВаш урон: §a%s §7(%s%%)",
+                    sproutDefinition.getRarity().getTextColor(),
+                    sproutDefinition.getDisplayName(),
                     top,
                     entry.getValue().getFormatted(),
-                    percent(entry.getValue(), maxHealth));
-            NotificationService.send(damager, new Notification()
+                    NumberUtils.formatPercent(entry.getValue().divide(maxHealth).toDouble())
+            );
+            Notification notification = new Notification()
                     .setMessage(message)
-                    .setStoreInHistory(true));
+                    .setStoreInHistory(true);
+            NotificationService.send(damager, notification);
         }
-    }
-
-    /**
-     * The part's share of the total, in percent.
-     */
-    private static double percent(BigNumber part, BigNumber total) {
-        if (total.lessThanOrEqual(BigNumber.ZERO)) {
-            return 0;
-        }
-        return part.divide(total).toDouble() * 100;
     }
 
     /**
@@ -364,6 +358,7 @@ public class SproutService implements PollenCollectListener {
                 .text(sprout.getHealth().getFormatted() + " / " + sprout.getMaxHealth().getFormatted())
                 .color(Palette.GREEN)
                 .lookAtPlayer(true)
+                .progressAnimated(false)
                 .scale(4)
                 .size(new V3(530, 72))
                 .build();
