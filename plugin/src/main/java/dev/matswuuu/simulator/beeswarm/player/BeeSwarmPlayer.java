@@ -14,6 +14,7 @@ import lombok.EqualsAndHashCode;
 
 import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -25,9 +26,9 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
     private final Map<EquipmentType, Equipment> equipment = new EnumMap<>(EquipmentType.class);
     private final Map<Integer, HiveSlot> hiveSlots = new HashMap<>();
     /**
-     * key = buff name. Runtime only.
+     * key = buff name, in the order the player got them. Runtime only.
      */
-    private final Map<String, Buff> buffs = new HashMap<>();
+    private final Map<String, Buff> buffs = new LinkedHashMap<>();
 
     public BeeSwarmPlayer(UUID id) {
         super(id);

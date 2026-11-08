@@ -53,7 +53,8 @@ public class UseBuffItemHandler extends UseItemHandler<BeeSwarmPlayer, BuffItem>
         int used = (int) Math.min(room, Math.min(quantity.toDouble(), item.getQuantity().toDouble()));
 
         for (int i = 0; i < used; i++) {
-            buffService.apply(simulatorPlayer, item.getName(), item.getStats(), item.getDuration(), maxStacks);
+            buffService.apply(simulatorPlayer, item.getName(), item.getDisplayName(), item.getTextureDisplay(),
+                    item.getStats(), item.getDuration(), maxStacks);
         }
         return new BigNumber(used);
     }

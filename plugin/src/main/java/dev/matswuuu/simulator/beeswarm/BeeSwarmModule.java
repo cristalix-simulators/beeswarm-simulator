@@ -20,6 +20,7 @@ import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.bee.ability.tokenlink.TokenLinkAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.tokenlink.TokenLinkAbilityHandler;
+import dev.matswuuu.simulator.beeswarm.buff.BuffHudPayload;
 import dev.matswuuu.simulator.beeswarm.buff.BuffService;
 import dev.matswuuu.simulator.beeswarm.buffitem.BuffItem;
 import dev.matswuuu.simulator.beeswarm.buffitem.BuffItemFactory;
@@ -355,6 +356,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 simulatorPlayer.getResource("honey")
                         .map(GameResource::getValue)
                         .orElse(BigNumber.ZERO));
+        hudService.<BeeSwarmPlayer>registerDataProvider(BuffHudPayload.KEY, buffService::createHudPayload);
         hudService.registerDataProvider("top", simulatorPlayer ->
                 leaderboardService.getLeaderboard("lb-total-honey")
                         .map(leaderboard -> "#" + (leaderboard.getPlayerRank(simulatorPlayer.getId()) + 1))

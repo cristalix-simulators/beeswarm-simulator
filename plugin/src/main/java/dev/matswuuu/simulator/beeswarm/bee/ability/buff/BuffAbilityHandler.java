@@ -46,6 +46,8 @@ public class BuffAbilityHandler implements BeeAbilityHandler<BuffAbility> {
         buffService.apply(
                 simulatorPlayer,
                 ability.getName(),
+                ability.getDisplayName(),
+                ability.getModelDisplay(),
                 stackStats,
                 ability.getDuration(),
                 ability.getMaxStacks()
