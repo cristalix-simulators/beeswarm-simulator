@@ -46,6 +46,7 @@ import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotMenu;
 import dev.matswuuu.simulator.beeswarm.hive.HivePollenConversionService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotService;
+import dev.matswuuu.simulator.beeswarm.hive.listener.ApplyEggPayloadListener;
 import dev.matswuuu.simulator.beeswarm.hive.listener.ClickHiveSlotPayloadListener;
 import dev.matswuuu.simulator.beeswarm.hive.listener.FeedTreatPayloadListener;
 import dev.matswuuu.simulator.beeswarm.hive.listener.TreatPreviewPayloadListener;
@@ -108,6 +109,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     private EquipmentService equipmentService;
     private BuffService buffService;
     private SproutService sproutService;
+    private EggService eggService;
 
     private HiveSlotMenu hiveSlotMenu;
 
@@ -236,7 +238,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         beeAbilityService.registerHandler(BeamStormAbility.class,
                 new BeamStormAbilityHandler(plugin, fieldService, flowerService));
 
-        EggService eggService = new EggService(gameObjectService);
+        this.eggService = new EggService((BeeSwarmPlayerService) playerService, gameObjectService);
         SproutService sproutService = new SproutService(configModule.getSproutConfig(), worldService, fieldService,
                 (BeeSwarmPlayerService) playerService, gameObjectService, zoneIntersectionService);
         this.sproutService = sproutService;
@@ -287,6 +289,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         messageService.registerListener(new ClickHiveSlotPayloadListener(hiveSlotMenu));
         messageService.registerListener(new TreatPreviewPayloadListener(messageService, beeService, treatService));
         messageService.registerListener(new FeedTreatPayloadListener(treatService, hiveSlotMenu, hiveSlotService));
+        messageService.registerListener(new ApplyEggPayloadListener(eggService, hiveSlotMenu, hiveSlotService));
         messageService.registerListener(new SproutGlossaryItemsPayloadListener(messageService, configModule.getSproutConfig(), fieldService, gameObjectService));
         messageService.registerListener(new PlayerSettingsUpdatePayloadListener<>(settingsService, BeeSwarmPlayerSettings.class));
         messageService.registerListener(new RequestLoadHiveItemsPayloadListener(inventoryMenu));

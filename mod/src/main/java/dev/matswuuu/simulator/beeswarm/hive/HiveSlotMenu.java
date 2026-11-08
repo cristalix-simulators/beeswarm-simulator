@@ -1,6 +1,8 @@
 package dev.matswuuu.simulator.beeswarm.hive;
 
+import dev.matswuuu.message.MessageService;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
+import dev.matswuuu.simulator.beeswarm.egg.BeeEgg;
 import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEgg;
 import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEgg;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
@@ -68,6 +70,8 @@ public class HiveSlotMenu extends AbstractMenu {
                     if (item instanceof Treat) {
                         treatModal.setTreat(slotId, (Treat) item);
                         treatModal.open();
+                    } else if (item instanceof BeeEgg) {
+                        confirmApplyEgg((BeeEgg) item);
                     }
                 });
         treatModal.setOnConfirm(inventoryModal::refresh);
@@ -77,6 +81,19 @@ public class HiveSlotMenu extends AbstractMenu {
         getRootElement()
                 .addChild(layout);
         setHeader("Слот улья");
+    }
+
+    private void confirmApplyEgg(BeeEgg egg) {
+        int targetSlotId = slotId;
+        String message = String.format("Применить %s§r? §cТекущая пчела в слоте будет заменена!",
+                egg.getDisplayNameColor() + egg.getDisplayName());
+        confirm(message, confirmed -> {
+            if (!confirmed) return;
+
+            MessageService.get().sendJson(ApplyEggPayload.CHANNEL,
+                    new ApplyEggPayload(targetSlotId, egg.getName()));
+            inventoryModal.refresh();
+        });
     }
 
     private AbstractElement<?> applyItemButton() {
