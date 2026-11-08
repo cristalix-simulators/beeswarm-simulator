@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import dev.matswuuu.message.JsonUtils;
 import dev.matswuuu.simulator.SimulatorMod;
 import dev.matswuuu.simulator.SimulatorTexture;
+import dev.matswuuu.simulator.beeswarm.antpass.AntPass;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkZoneData;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkZoneManager;
@@ -27,6 +28,7 @@ import dev.matswuuu.simulator.beeswarm.sprout.glossary.SproutGlossaryPage;
 import dev.matswuuu.simulator.beeswarm.sprout.glossary.SproutGlossaryMenuPayload;
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBean;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmService;
+import dev.matswuuu.simulator.beeswarm.ticket.Ticket;
 import dev.matswuuu.simulator.beeswarm.treat.Treat;
 import dev.matswuuu.simulator.element.HudService;
 import dev.matswuuu.simulator.glossary.GlossaryMenuManager;
@@ -66,6 +68,8 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         GameObject.REGISTRY.registerSubtype(SproutBean.TYPE, SproutBean.class);
         GameObject.REGISTRY.registerSubtype(BuffItem.TYPE, BuffItem.class);
         GameObject.REGISTRY.registerSubtype(Gumdrop.TYPE, Gumdrop.class);
+        GameObject.REGISTRY.registerSubtype(AntPass.TYPE, AntPass.class);
+        GameObject.REGISTRY.registerSubtype(Ticket.TYPE, Ticket.class);
         MessageUtils.registerDeserializer(CollectPattern.REGISTRY);
 
         HiveSlotManager hiveSlotManager = registerBean(new HiveSlotManager());

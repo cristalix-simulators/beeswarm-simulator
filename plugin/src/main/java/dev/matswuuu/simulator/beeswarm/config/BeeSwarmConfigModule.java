@@ -2,6 +2,7 @@ package dev.matswuuu.simulator.beeswarm.config;
 
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.config.ConfigurationService;
+import dev.matswuuu.simulator.beeswarm.antpass.config.AntPassConfig;
 import dev.matswuuu.simulator.beeswarm.bee.config.BeeConfig;
 import dev.matswuuu.simulator.beeswarm.buffitem.config.BuffItemConfig;
 import dev.matswuuu.simulator.beeswarm.egg.config.BeeEggConfig;
@@ -13,6 +14,7 @@ import dev.matswuuu.simulator.beeswarm.hive.config.HiveSlotConfig;
 import dev.matswuuu.simulator.beeswarm.royaljelly.config.RoyalJellyConfig;
 import dev.matswuuu.simulator.beeswarm.sprout.config.SproutConfig;
 import dev.matswuuu.simulator.beeswarm.sproutbean.config.SproutBeanConfig;
+import dev.matswuuu.simulator.beeswarm.ticket.config.TicketConfig;
 import dev.matswuuu.simulator.beeswarm.treat.config.TreatConfig;
 import dev.matswuuu.simulator.config.ConfigModule;
 import lombok.Getter;
@@ -40,6 +42,8 @@ public class BeeSwarmConfigModule extends ConfigModule {
     private ConfigSupplier<RoyalJellyConfig> royalJellyConfig;
     private ConfigSupplier<SproutBeanConfig> sproutBeanConfig;
     private ConfigSupplier<BuffItemConfig> buffItemConfig;
+    private ConfigSupplier<AntPassConfig> antPassConfig;
+    private ConfigSupplier<TicketConfig> ticketConfig;
     private ConfigSupplier<SproutConfig> sproutConfig;
     private ConfigSupplier<FlowerConfig> flowerConfig;
     private ConfigSupplier<GooConfig> gooConfig;
@@ -66,6 +70,8 @@ public class BeeSwarmConfigModule extends ConfigModule {
         this.royalJellyConfig = service.registerConfig(RoyalJellyConfig.class, "simulator.beeswarm.royal-jelly");
         this.sproutBeanConfig = service.registerConfig(SproutBeanConfig.class, "simulator.beeswarm.sprout-bean");
         this.buffItemConfig = service.registerConfig(BuffItemConfig.class, "simulator.beeswarm.buff-item");
+        this.antPassConfig = service.registerConfig(AntPassConfig.class, "simulator.beeswarm.ant-pass");
+        this.ticketConfig = service.registerConfig(TicketConfig.class, "simulator.beeswarm.ticket");
         this.sproutConfig = service.registerConfig(SproutConfig.class, "simulator.beeswarm.sprout");
         this.flowerConfig = service.registerConfig(FlowerConfig.class, "simulator.beeswarm.flower");
         this.gooConfig = service.registerConfig(GooConfig.class, "simulator.beeswarm.goo");

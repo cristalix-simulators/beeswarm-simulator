@@ -1,6 +1,9 @@
 package dev.matswuuu.simulator.beeswarm;
 
 import dev.matswuuu.simulator.SimulatorPlugin;
+import dev.matswuuu.simulator.beeswarm.antpass.AntPass;
+import dev.matswuuu.simulator.beeswarm.antpass.config.AntPassDefinition;
+import dev.matswuuu.simulator.beeswarm.antpass.persistent.AntPassDocument;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.bee.ability.beamstorm.BeamStormAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.beamstorm.BeamStormAbilityDefinition;
@@ -48,6 +51,9 @@ import dev.matswuuu.simulator.beeswarm.royaljelly.persistent.RoyalJellyDocument;
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBean;
 import dev.matswuuu.simulator.beeswarm.sproutbean.config.SproutBeanDefinition;
 import dev.matswuuu.simulator.beeswarm.sproutbean.persistent.SproutBeanDocument;
+import dev.matswuuu.simulator.beeswarm.ticket.Ticket;
+import dev.matswuuu.simulator.beeswarm.ticket.config.TicketDefinition;
+import dev.matswuuu.simulator.beeswarm.ticket.persistent.TicketDocument;
 import dev.matswuuu.simulator.beeswarm.treat.Treat;
 import dev.matswuuu.simulator.beeswarm.treat.config.TreatDefinition;
 import dev.matswuuu.simulator.beeswarm.treat.persistent.TreatDocument;
@@ -86,6 +92,8 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(SproutBean.class, SproutBean.TYPE),
                             new NamedType(BuffItem.class, BuffItem.TYPE),
                             new NamedType(Gumdrop.class, Gumdrop.TYPE),
+                            new NamedType(AntPass.class, AntPass.TYPE),
+                            new NamedType(Ticket.class, Ticket.TYPE),
 
                             new NamedType(ApparelDefinition.class, Apparel.TYPE),
                             new NamedType(ToolDefinition.class, Tool.TYPE),
@@ -96,6 +104,8 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(SproutBeanDefinition.class, SproutBean.TYPE),
                             new NamedType(BuffItemDefinition.class, BuffItem.TYPE),
                             new NamedType(GumdropDefinition.class, Gumdrop.TYPE),
+                            new NamedType(AntPassDefinition.class, AntPass.TYPE),
+                            new NamedType(TicketDefinition.class, Ticket.TYPE),
 
                             new NamedType(BombAbilityDefinition.class, BombAbility.TYPE),
                             new NamedType(BuffAbilityDefinition.class, BuffAbility.TYPE),
@@ -113,6 +123,8 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(SproutBeanDocument.class, SproutBean.TYPE),
                             new NamedType(BuffItemDocument.class, BuffItem.TYPE),
                             new NamedType(GumdropDocument.class, Gumdrop.TYPE),
+                            new NamedType(AntPassDocument.class, AntPass.TYPE),
+                            new NamedType(TicketDocument.class, Ticket.TYPE),
 
                             new NamedType(ViciousBeeProperties.class, ViciousBeeMetadata.TYPE),
                             new NamedType(ViciousBeePlayerMetadata.class, ViciousBeeMetadata.TYPE)

@@ -13,7 +13,8 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * The scoreboard of a planted {@link Sprout}: its top {@value #SHOWN_DAMAGERS} damage dealers with the
+ * The scoreboard of a planted {@link Sprout}: the time left until it is removed, its current and
+ * maximum health, and its top {@value #SHOWN_DAMAGERS} damage dealers with the
  * damage each of them dealt. The numbers of the places that will be rewarded when the sprout is
  * defeated are green.
  *
@@ -72,12 +73,29 @@ public class SproutDamageScoreboard {
 
     private Scoreboard build(String header) {
         Scoreboard.Builder builder = Scoreboard.builder()
-                .header(header);
+                .header(header)
+                .dynamicLineRight("\uE19A Здоровье", this::health)
+                .dynamicLineRight("\uE0C4 Время", this::timeLeft)
+                .empty();
         for (int i = 0; i < SHOWN_DAMAGERS; i++) {
             int place = i;
             builder.dynamicLine(() -> left(place), () -> right(place));
         }
         return builder.build();
+    }
+
+    private String timeLeft() {
+        long seconds = Math.max(0, sprout.getRemoveTimeMillis() - System.currentTimeMillis()) / 1000;
+        long hours = seconds / 3600;
+        long minutes = seconds % 3600 / 60;
+        long secs = seconds % 60;
+        return hours > 0
+                ? "§e%d:%02d:%02d".formatted(hours, minutes, secs)
+                : "§e%02d:%02d".formatted(minutes, secs);
+    }
+
+    private String health() {
+        return "§c%s §7/ §c%s".formatted(sprout.getHealth().getFormatted(), sprout.getMaxHealth().getFormatted());
     }
 
     private List<Map.Entry<UUID, BigNumber>> getRanking() {

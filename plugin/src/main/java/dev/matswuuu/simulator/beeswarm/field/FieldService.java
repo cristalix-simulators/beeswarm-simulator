@@ -11,6 +11,7 @@ import dev.matswuuu.world.zone.WorldZone;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 
@@ -53,12 +54,15 @@ public class FieldService {
 
         Long2ObjectMap<Flower> fieldFlowers = new Long2ObjectOpenHashMap<>();
         zone.forEachBlock(block -> {
+            if (block.getType() != Material.AIR) return;
+
             Flower flower = flowerService.createFlower(flowerPicker.pick(), block);
             fieldFlowers.put(block.getBlockKey(), flower);
         });
-        if (fieldFlowers.isEmpty()) {
-            throw new IllegalStateException("Field %s has no flowers".formatted(fieldDefinition.getName()));
-        }
+//        if (fieldFlowers.isEmpty()) {
+//            throw new IllegalStateException("Field %s has no flowers. zone=%s"
+//                    .formatted(fieldDefinition.getName(), zone));
+//        }
 
         Field field = Field.builder()
                 .name(fieldDefinition.getName())
