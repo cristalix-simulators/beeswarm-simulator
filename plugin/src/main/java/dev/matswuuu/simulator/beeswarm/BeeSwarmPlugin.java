@@ -8,6 +8,8 @@ import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbilityDefinition;
+import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.persistent.BeeDocument;
 import dev.matswuuu.simulator.beeswarm.buffitem.BuffItem;
 import dev.matswuuu.simulator.beeswarm.buffitem.config.BuffItemDefinition;
@@ -94,6 +96,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(BombAbilityDefinition.class, BombAbility.TYPE),
                             new NamedType(BuffAbilityDefinition.class, BuffAbility.TYPE),
                             new NamedType(BeamStormAbilityDefinition.class, BeamStormAbility.TYPE),
+                            new NamedType(MarkAbilityDefinition.class, MarkAbility.TYPE),
 
                             new NamedType(BeeDocument.class, Bee.TYPE),
                             new NamedType(ApparelDocument.class, Apparel.TYPE),

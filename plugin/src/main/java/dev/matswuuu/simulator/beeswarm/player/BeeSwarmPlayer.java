@@ -57,6 +57,15 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
     }
 
     /**
+     * Removes the buff with the name and recalculates the stats if the player had it.
+     */
+    public void removeBuff(String name) {
+        if (buffs.remove(name) != null) {
+            invalidateStatCache();
+        }
+    }
+
+    /**
      * Removes the buffs that ended by the given time and recalculates the stats if any did.
      */
     public void removeExpiredBuffs(long now) {

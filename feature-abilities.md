@@ -1,8 +1,8 @@
 # Feature: bee abilities
 
 Ideas for bee abilities that can be built on the current ability system, each one drawn with an
-effect wada already ships. Nothing here is implemented except `bomb`, `buff` and `beam-storm`; the rest is a
-backlog.
+effect wada already ships. Nothing here is implemented except `bomb`, `buff`, `beam-storm` and `mark`; the rest is
+a backlog.
 
 ## How an ability works today
 
@@ -189,7 +189,7 @@ The plugin already has empty packages for some of these (`bee/ability/spike`, `i
 | Package | Idea | Effect |
 |---|---|---|
 | `goo` | covers the pattern with goo: flowers in it give more pollen for a while | `WadaParticle.SLIME` / `CARAMEL` on the ground, `ParticleShape.FAIRY_RING` tinted amber |
-| `mark` | marks a spot; the player's gathering inside it gets a stat bonus | `ParticleShape.RUNE_CIRCLE` (lasting, on the ground) |
+| `mark` | **Implemented** (`mark`, migrated from the legacy pollen mark): on collect, a mark `size` wide and 3 high is placed on a random flower of the field the token lies on (at the token if off a field) for `duration` + `perLevelDuration` × bee level. While the owner stands in it they get `stats`, one stack per overlapping mark of the same ability, up to `maxStacks`. Checked every 5 ticks; the buff is removed on leaving. Example: `configs/beeswarm/abilities/mark.yml` | No wada: the server sends `MarkAddPayload` (`bss:mark-add`) and the mod's `MarkService` draws it raw, ported from the legacy client: a pulsing octagon outline (white, green while the player is inside) and an armor stand with `markModelDisplay` |
 | `boost` | short timed buff (see the table above) | `ParticleShape.BUFF` |
 | `tokenlink` | collects every other ability token of the owner at once | `ParticleShape.PICKUP` at the player, `SpawnZone.line(token)` sparkles from each token |
 | `triangulation` | bonus pollen if three marks are collected in a row | `ParticleShape.STAR` / `CONSTELLATION` |
