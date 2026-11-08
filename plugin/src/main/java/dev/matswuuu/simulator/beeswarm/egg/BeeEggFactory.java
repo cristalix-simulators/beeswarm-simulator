@@ -24,6 +24,7 @@ public abstract class BeeEggFactory<P extends BeeEggDefinition, T extends BeeEgg
             egg.setDisplayName(definition.getDisplayName());
             egg.setDescription(definition.getDescription());
             egg.setTextureDisplay(definition.getTextureDisplay());
+            egg.setRarity(definition.getRarity());
         }
     }
 

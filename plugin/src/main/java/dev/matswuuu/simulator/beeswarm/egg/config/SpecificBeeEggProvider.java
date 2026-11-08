@@ -55,6 +55,7 @@ public class SpecificBeeEggProvider extends GameObjectProvider {
         SpecificBeeEggDefinition definition = new SpecificBeeEggDefinition();
         definition.setName(eggName);
         definition.setBeeName(bee.getName());
+        definition.setRarity(bee.getRarity());
         definition.setDisplayName("Яйцо «%s»".formatted(bee.getDisplayName()));
         definition.setDescription("Из него вылупится %s".formatted(bee.getDisplayName()));
         definition.setTextureDisplay(eggDisplay(eggName));

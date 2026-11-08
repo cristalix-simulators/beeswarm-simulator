@@ -211,7 +211,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         gameObjectService.registerFactory(new BeeFactory(beeAbilityService));
         gameObjectService.registerFactory(new ApparelFactory(statService));
         gameObjectService.registerFactory(new ToolFactory(statService));
-        gameObjectService.registerFactory(new SpecificBeeEggFactory());
+        gameObjectService.registerFactory(new SpecificBeeEggFactory(gameObjectService));
         gameObjectService.registerFactory(new RandomBeeEggFactory());
         gameObjectService.registerFactory(new TreatFactory());
         gameObjectService.registerFactory(new RoyalJellyFactory());
