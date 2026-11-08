@@ -7,9 +7,13 @@ import dev.matswuuu.simulator.beeswarm.bee.config.BeeConfig;
 import dev.matswuuu.simulator.beeswarm.bee.config.BeeDefinition;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlot;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.beeswarm.requirement.config.CollectBeeAbilityRequirement;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarm;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmService;
 import dev.matswuuu.simulator.beeswarm.swarm.SwarmBeeData;
+import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.requirement.RequirementService;
+import dev.matswuuu.simulator.requirement.listener.RequirementListener;
 import dev.matswuuu.simulator.visual.VisualObjectService;
 import dev.matswuuu.simulator.visual.worlddisplay.WorldDisplay;
 import dev.matswuuu.simulator.world.zone.ZoneIntersectionService;
@@ -68,6 +72,7 @@ public class BeeAbilityService {
     private final BeeSwarmService beeSwarmService;
     private final ZoneIntersectionService zoneIntersectionService;
     private final VisualObjectService visualObjectService;
+    private final RequirementService requirementService;
 
     /**
      * Used on the main thread only.
@@ -81,11 +86,13 @@ public class BeeAbilityService {
     public BeeAbilityService(ConfigSupplier<BeeConfig> beeConfig,
                              BeeSwarmService beeSwarmService,
                              ZoneIntersectionService zoneIntersectionService,
-                             VisualObjectService visualObjectService) {
+                             VisualObjectService visualObjectService,
+                             RequirementService requirementService) {
         this.beeConfig = beeConfig;
         this.beeSwarmService = beeSwarmService;
         this.zoneIntersectionService = zoneIntersectionService;
         this.visualObjectService = visualObjectService;
+        this.requirementService = requirementService;
 
         validateAbilities(beeConfig.get());
         beeConfig.onReload(BeeAbilityService::validateAbilities);
@@ -288,6 +295,14 @@ public class BeeAbilityService {
 
         // Safe: the handler is looked up by the class of the token's own ability.
         handler.onCollect(simulatorPlayer, (AbilityToken<BeeAbility>) token);
+        requirementService.callListeners(
+                simulatorPlayer,
+                CollectBeeAbilityRequirement.class,
+                new RequirementListener.Context(Map.of(
+                        CollectBeeAbilityRequirement.QUANTITY, new BigNumber(1),
+                        CollectBeeAbilityRequirement.ABILITY_NAME, token.getAbility().getName()
+                ))
+        );
         return token;
     }
 

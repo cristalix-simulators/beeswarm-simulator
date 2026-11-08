@@ -39,7 +39,7 @@ public class FlowerService {
     }
 
     @SuppressWarnings("deprecation")
-    public Flower createFlower(String flowerName, Block block) {
+    public Flower createFlower(String flowerName, String fieldName, Block block) {
         FlowerDefinition flowerDefinition = flowerConfig.get().getFlowers().stream()
                 .filter(definition -> definition.getName().equals(flowerName))
                 .findFirst()
@@ -47,6 +47,7 @@ public class FlowerService {
         Block underBlock = block.getRelative(BlockFace.DOWN);
         Flower flower = Flower.builder()
                 .name(flowerDefinition.getName())
+                .fieldName(fieldName)
                 .color(flowerDefinition.getColor())
                 .harvestValue(flowerDefinition.getHarvestValue())
                 .blockMaterial(flowerDefinition.getBlockMaterial())

@@ -48,6 +48,11 @@ import dev.matswuuu.simulator.beeswarm.instantconverter.config.InstantConverterD
 import dev.matswuuu.simulator.beeswarm.instantconverter.persistent.InstantConverterDocument;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotData;
 import dev.matswuuu.simulator.beeswarm.player.persistent.BeeSwarmPlayerSettingsDocument;
+import dev.matswuuu.simulator.beeswarm.requirement.config.CollectBeeAbilityRequirement;
+import dev.matswuuu.simulator.beeswarm.requirement.config.CollectPollenRequirement;
+import dev.matswuuu.simulator.beeswarm.requirement.config.FeedBeeRequirement;
+import dev.matswuuu.simulator.beeswarm.requirement.config.KillMobRequirement;
+import dev.matswuuu.simulator.beeswarm.requirement.config.MakeHoneyRequirement;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
 import dev.matswuuu.simulator.beeswarm.royaljelly.config.RoyalJellyDefinition;
 import dev.matswuuu.simulator.beeswarm.royaljelly.persistent.RoyalJellyDocument;
@@ -133,7 +138,13 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(InstantConverterDocument.class, InstantConverter.TYPE),
 
                             new NamedType(ViciousBeeProperties.class, ViciousBeeMetadata.TYPE),
-                            new NamedType(ViciousBeePlayerMetadata.class, ViciousBeeMetadata.TYPE)
+                            new NamedType(ViciousBeePlayerMetadata.class, ViciousBeeMetadata.TYPE),
+
+                            new NamedType(CollectPollenRequirement.class, "collect-pollen"),
+                            new NamedType(MakeHoneyRequirement.class, "make-honey"),
+                            new NamedType(CollectBeeAbilityRequirement.class, "collect-bee-ability"),
+                            new NamedType(FeedBeeRequirement.class, "feed-bee"),
+                            new NamedType(KillMobRequirement.class, "kill-mob")
                     );
                 });
         ObjectMapper objectMapper = mapperModule.buildMapper();

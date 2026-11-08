@@ -7,9 +7,13 @@ import dev.matswuuu.simulator.beeswarm.flower.Flower;
 import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooFlowerState;
 import dev.matswuuu.simulator.beeswarm.flower.state.goo.config.GooConfig;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.beeswarm.requirement.config.CollectPollenRequirement;
+import dev.matswuuu.simulator.beeswarm.requirement.config.MakeHoneyRequirement;
 import dev.matswuuu.simulator.beeswarm.stat.BeeSwarmStats;
 import dev.matswuuu.simulator.notification.NotificationService;
 import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.requirement.RequirementService;
+import dev.matswuuu.simulator.requirement.listener.RequirementListener;
 import dev.matswuuu.simulator.util.CooldownUtils;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.alert.data.CursorMessage;
@@ -32,9 +36,11 @@ public class PollenService {
             .build();
     private final List<PollenCollectListener> listeners = new ArrayList<>();
     private final ConfigSupplier<GooConfig> gooConfig;
+    private final RequirementService requirementService;
 
-    public PollenService(ConfigSupplier<GooConfig> gooConfig) {
+    public PollenService(ConfigSupplier<GooConfig> gooConfig, RequirementService requirementService) {
         this.gooConfig = gooConfig;
+        this.requirementService = requirementService;
     }
 
     public void register(PollenCollectListener listener) {
@@ -89,6 +95,10 @@ public class PollenService {
      * player is notified at most once per {@value #BAG_FULL_COOLDOWN_SECONDS} seconds.
      * Honey is not reduced when the bag only partially fits the remaining pollen.
      *
+     * <p>{@code added + honey} is credited to {@link CollectPollenRequirement}, so pollen converted on
+     * the spot counts as collected and discarded overflow does not, and {@code honey} to
+     * {@link MakeHoneyRequirement}.
+     *
      * @param simulatorPlayer the harvesting player
      * @param flower          the harvested flower
      * @param gatherAmount    the most pollen to take from the flower's harvest value, {@code null}
@@ -134,9 +144,37 @@ public class PollenService {
         simulatorPlayer.addResource(HONEY_RESOURCE, honey);
 
         showVisuals(simulatorPlayer, finalPollen, honey);
+        creditRequirements(simulatorPlayer, flower, finalPollen, honey);
 
         for (PollenCollectListener listener : listeners) {
             listener.onCollect(simulatorPlayer, pollen, finalPollen, honey);
+        }
+    }
+
+    private void creditRequirements(BeeSwarmPlayer simulatorPlayer,
+                                    Flower flower,
+                                    BigNumber finalPollen,
+                                    BigNumber honey) {
+        BigNumber collected = finalPollen.add(honey);
+        if (collected.greaterThan(BigNumber.ZERO)) {
+            requirementService.callListeners(
+                    simulatorPlayer,
+                    CollectPollenRequirement.class,
+                    new RequirementListener.Context(Map.of(
+                            CollectPollenRequirement.QUANTITY, collected,
+                            CollectPollenRequirement.COLOR, flower.getColor(),
+                            CollectPollenRequirement.FIELD_NAME, flower.getFieldName()
+                    ))
+            );
+        }
+        if (honey.greaterThan(BigNumber.ZERO)) {
+            requirementService.callListeners(
+                    simulatorPlayer,
+                    MakeHoneyRequirement.class,
+                    new RequirementListener.Context(Map.of(
+                            MakeHoneyRequirement.QUANTITY, honey
+                    ))
+            );
         }
     }
 

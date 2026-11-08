@@ -4,16 +4,25 @@ import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.bee.BeeService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
+import dev.matswuuu.simulator.beeswarm.requirement.config.FeedBeeRequirement;
 import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.requirement.RequirementService;
+import dev.matswuuu.simulator.requirement.listener.RequirementListener;
+
+import java.util.Map;
 
 public class TreatService {
 
     private final BeeSwarmPlayerService playerService;
     private final BeeService beeService;
+    private final RequirementService requirementService;
 
-    public TreatService(BeeSwarmPlayerService playerService, BeeService beeService) {
+    public TreatService(BeeSwarmPlayerService playerService,
+                        BeeService beeService,
+                        RequirementService requirementService) {
         this.playerService = playerService;
         this.beeService = beeService;
+        this.requirementService = requirementService;
     }
 
     /**
@@ -24,7 +33,8 @@ public class TreatService {
      * bee.xp += treat.xp * fed
      * </pre>
      *
-     * {@code fed} treats are taken from the inventory stack. Nothing changes and {@code false} is
+     * {@code fed} treats are taken from the inventory stack and credited to
+     * {@link FeedBeeRequirement}. Nothing changes and {@code false} is
      * returned when {@code fed} is not positive, the bee is not in one of the player's hive slots,
      * the treat is not in the player's inventory, or the stack holds fewer than {@code fed} treats.
      *
@@ -48,6 +58,14 @@ public class TreatService {
 
         playerService.takeItem(simulatorPlayer, treat, fed);
         beeService.addBeeXp(simulatorPlayer, bee, getFeedXp(treat, fed));
+        requirementService.callListeners(
+                simulatorPlayer,
+                FeedBeeRequirement.class,
+                new RequirementListener.Context(Map.of(
+                        FeedBeeRequirement.QUANTITY, fed,
+                        FeedBeeRequirement.TREAT_NAME, treat.getName()
+                ))
+        );
         return true;
     }
 

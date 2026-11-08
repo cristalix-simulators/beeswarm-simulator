@@ -1,8 +1,13 @@
 package dev.matswuuu.simulator.beeswarm.pollen;
 
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.beeswarm.requirement.config.MakeHoneyRequirement;
 import dev.matswuuu.simulator.beeswarm.stat.BeeSwarmStats;
 import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.requirement.RequirementService;
+import dev.matswuuu.simulator.requirement.listener.RequirementListener;
+
+import java.util.Map;
 
 /**
  * Turns the pollen in a player's bag into honey, one bee's load at a time: a bee takes pollen from
@@ -14,9 +19,11 @@ public class PollenConversionService {
     private static final String HONEY_RESOURCE = "honey";
 
     private final PollenService pollenService;
+    private final RequirementService requirementService;
 
-    public PollenConversionService(PollenService pollenService) {
+    public PollenConversionService(PollenService pollenService, RequirementService requirementService) {
         this.pollenService = pollenService;
+        this.requirementService = requirementService;
     }
 
     public BigNumber getPollen(BeeSwarmPlayer simulatorPlayer) {
@@ -54,7 +61,7 @@ public class PollenConversionService {
      * honey = pollen * conversionMultiplier
      * </pre>
      *
-     * {@code honey} is credited to the {@code honey} resource.
+     * {@code honey} is credited to the {@code honey} resource and to {@link MakeHoneyRequirement}.
      *
      * @param simulatorPlayer the player the honey is credited to
      * @param pollen          the pollen the bee took, see {@link #takePollen}
@@ -63,6 +70,15 @@ public class PollenConversionService {
         BigNumber conversionMultiplier = simulatorPlayer.getStatValue(BeeSwarmStats.CONVERSION_MULTIPLIER).add(1);
         BigNumber honey = pollen.multiply(conversionMultiplier);
         simulatorPlayer.addResource(HONEY_RESOURCE, honey);
+        if (honey.greaterThan(BigNumber.ZERO)) {
+            requirementService.callListeners(
+                    simulatorPlayer,
+                    MakeHoneyRequirement.class,
+                    new RequirementListener.Context(Map.of(
+                            MakeHoneyRequirement.QUANTITY, honey
+                    ))
+            );
+        }
     }
 
     /**

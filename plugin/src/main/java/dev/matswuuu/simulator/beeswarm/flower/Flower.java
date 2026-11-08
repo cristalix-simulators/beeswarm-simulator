@@ -21,6 +21,10 @@ import java.util.Optional;
 public class Flower {
 
     private final String name;
+    /**
+     * The name of the field the flower grows on.
+     */
+    private final String fieldName;
     private final FlowerColor color;
     private final BigNumber harvestValue;
     private final Material blockMaterial;

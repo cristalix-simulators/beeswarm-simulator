@@ -56,7 +56,7 @@ public class FieldService {
         zone.forEachBlock(block -> {
             if (block.getType() != Material.AIR) return;
 
-            Flower flower = flowerService.createFlower(flowerPicker.pick(), block);
+            Flower flower = flowerService.createFlower(flowerPicker.pick(), fieldDefinition.getName(), block);
             fieldFlowers.put(block.getBlockKey(), flower);
         });
 //        if (fieldFlowers.isEmpty()) {

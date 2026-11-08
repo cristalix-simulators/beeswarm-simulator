@@ -75,6 +75,16 @@ import dev.matswuuu.simulator.beeswarm.player.listener.RequestLoadHiveItemsPaylo
 import dev.matswuuu.simulator.beeswarm.pollen.PollenConversionService;
 import dev.matswuuu.simulator.beeswarm.pollen.PollenService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerInitializer;
+import dev.matswuuu.simulator.beeswarm.requirement.handler.CollectBeeAbilityRequirementHandler;
+import dev.matswuuu.simulator.beeswarm.requirement.handler.CollectPollenRequirementHandler;
+import dev.matswuuu.simulator.beeswarm.requirement.handler.FeedBeeRequirementHandler;
+import dev.matswuuu.simulator.beeswarm.requirement.handler.KillMobRequirementHandler;
+import dev.matswuuu.simulator.beeswarm.requirement.handler.MakeHoneyRequirementHandler;
+import dev.matswuuu.simulator.beeswarm.requirement.listener.CollectBeeAbilityRequirementListener;
+import dev.matswuuu.simulator.beeswarm.requirement.listener.CollectPollenRequirementListener;
+import dev.matswuuu.simulator.beeswarm.requirement.listener.FeedBeeRequirementListener;
+import dev.matswuuu.simulator.beeswarm.requirement.listener.KillMobRequirementListener;
+import dev.matswuuu.simulator.beeswarm.requirement.listener.MakeHoneyRequirementListener;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJellyFactory;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJellyService;
@@ -98,15 +108,18 @@ import dev.matswuuu.simulator.beeswarm.treat.Treat;
 import dev.matswuuu.simulator.beeswarm.treat.TreatFactory;
 import dev.matswuuu.simulator.beeswarm.treat.TreatService;
 import dev.matswuuu.simulator.beeswarm.treat.persistent.TreatDocument;
+import dev.matswuuu.simulator.battlepass.BattlePassRequirementContext;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.game.persistent.GameObjectDocument;
 import dev.matswuuu.simulator.game.resource.GameResource;
 import dev.matswuuu.simulator.glossary.GlossaryCategory;
+import dev.matswuuu.simulator.guide.GuideRequirementContext;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.player.SimulatorPlayerFactory;
 import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
 import dev.matswuuu.simulator.player.SimulatorPlayerService;
 import dev.matswuuu.simulator.player.statistics.StatisticsKey;
+import dev.matswuuu.simulator.quest.QuestRequirementContext;
 import dev.matswuuu.simulator.settings.listener.PlayerSettingsUpdatePayloadListener;
 import dev.matswuuu.simulator.util.TimeUtils;
 import org.bukkit.Bukkit;
@@ -225,7 +238,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 BeeSwarmService.TICKS_INTERVAL, BeeSwarmService.TICKS_INTERVAL);
 
         this.beeAbilityService = new BeeAbilityService(
-                configModule.getBeeConfig(), beeSwarmService, zoneIntersectionService, visualObjectService);
+                configModule.getBeeConfig(), beeSwarmService, zoneIntersectionService, visualObjectService,
+                requirementService);
         beeAbilityService.registerStateProvider(new GatheringAbilityStateProvider());
         beeAbilityService.registerStateProvider(new IdlingAbilityStateProvider());
         Bukkit.getScheduler().runTaskTimer(plugin, beeAbilityService::tick,
@@ -279,7 +293,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 )
         ));
 
-        PollenService pollenService = new PollenService(configModule.getGooConfig());
+        PollenService pollenService = new PollenService(configModule.getGooConfig(), requirementService);
         FlowerService flowerService = new FlowerService(configModule.getFlowerConfig(), pollenService);
         flowerService.registerStateHandler(GooFlowerState.class,
                 new GooFlowerStateHandler(configModule.getGooConfig()));
@@ -311,13 +325,13 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         glossaryService.addCategory(new GlossaryCategory(
                 SproutGlossaryMenuPayload.CATEGORY, "Проростки", null));
         this.beeService = new BeeService();
-        this.treatService = new TreatService((BeeSwarmPlayerService) playerService, beeService);
+        this.treatService = new TreatService((BeeSwarmPlayerService) playerService, beeService, requirementService);
         RoyalJellyService royalJellyService = new RoyalJellyService((BeeSwarmPlayerService) playerService, gameObjectService);
 
         this.hiveSlotService = new HiveSlotService(visualObjectService, worldService, gameObjectService, configModule.getHiveSlotConfig());
         this.hiveSlotMenu = new HiveSlotMenu(messageService, beeService);
 
-        this.pollenConversionService = new PollenConversionService(pollenService);
+        this.pollenConversionService = new PollenConversionService(pollenService, requirementService);
         this.hivePollenConversionService = new HivePollenConversionService(
                 worldService, beeSwarmService, hiveSlotService, pollenConversionService, hudService,
                 configModule.getHiveSlotConfig());
@@ -328,6 +342,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 new FieldPollenGatheringService(fieldService, beeSwarmService, flowerService, pollenService);
         Bukkit.getScheduler().runTaskTimer(plugin, fieldPollenGatheringService::tick,
                 FieldPollenGatheringService.TICKS_INTERVAL, FieldPollenGatheringService.TICKS_INTERVAL);
+
+        registerRequirements();
 
         hudService.<BeeSwarmPlayer>registerDataProvider("pollen", simulatorPlayer -> Map.of(
                 "value", simulatorPlayer.getResource("pollen")
@@ -350,6 +366,60 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         );
         hudService.registerDataProvider("location",
                 simulatorPlayer -> simulatorPlayer.getCurrentWorld().getDisplayName());
+    }
+
+    private void registerRequirements() {
+        requirementService.registerHandler(new CollectPollenRequirementHandler(fieldService) {{
+            addDelegate(QuestRequirementContext.HANDLER);
+            addDelegate(GuideRequirementContext.HANDLER);
+            addDelegate(BattlePassRequirementContext.HANDLER);
+        }});
+        requirementService.registerHandler(new MakeHoneyRequirementHandler() {{
+            addDelegate(QuestRequirementContext.HANDLER);
+            addDelegate(GuideRequirementContext.HANDLER);
+            addDelegate(BattlePassRequirementContext.HANDLER);
+        }});
+        requirementService.registerHandler(new CollectBeeAbilityRequirementHandler(beeAbilityService) {{
+            addDelegate(QuestRequirementContext.HANDLER);
+            addDelegate(GuideRequirementContext.HANDLER);
+            addDelegate(BattlePassRequirementContext.HANDLER);
+        }});
+        requirementService.registerHandler(new FeedBeeRequirementHandler(configModule.getTreatConfig()) {{
+            addDelegate(QuestRequirementContext.HANDLER);
+            addDelegate(GuideRequirementContext.HANDLER);
+            addDelegate(BattlePassRequirementContext.HANDLER);
+        }});
+        requirementService.registerHandler(new KillMobRequirementHandler() {{
+            addDelegate(QuestRequirementContext.HANDLER);
+            addDelegate(GuideRequirementContext.HANDLER);
+            addDelegate(BattlePassRequirementContext.HANDLER);
+        }});
+
+        requirementService.registerListener(new CollectPollenRequirementListener(requirementService) {{
+            addDelegate(questRequirementDelegateListener);
+            addDelegate(battlePassRequirementDelegateListener);
+            addDelegate(guideRequirementDelegateListener);
+        }});
+        requirementService.registerListener(new MakeHoneyRequirementListener(requirementService) {{
+            addDelegate(questRequirementDelegateListener);
+            addDelegate(battlePassRequirementDelegateListener);
+            addDelegate(guideRequirementDelegateListener);
+        }});
+        requirementService.registerListener(new CollectBeeAbilityRequirementListener(requirementService) {{
+            addDelegate(questRequirementDelegateListener);
+            addDelegate(battlePassRequirementDelegateListener);
+            addDelegate(guideRequirementDelegateListener);
+        }});
+        requirementService.registerListener(new FeedBeeRequirementListener(requirementService) {{
+            addDelegate(questRequirementDelegateListener);
+            addDelegate(battlePassRequirementDelegateListener);
+            addDelegate(guideRequirementDelegateListener);
+        }});
+        requirementService.registerListener(new KillMobRequirementListener(requirementService) {{
+            addDelegate(questRequirementDelegateListener);
+            addDelegate(battlePassRequirementDelegateListener);
+            addDelegate(guideRequirementDelegateListener);
+        }});
     }
 
     @Override
