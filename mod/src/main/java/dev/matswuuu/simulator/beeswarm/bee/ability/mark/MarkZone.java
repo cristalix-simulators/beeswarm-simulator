@@ -26,14 +26,23 @@ import java.util.UUID;
  * One mark drawn as a pulsing regular polygon outline on the ground with its model standing in the
  * middle.
  *
- * <p>The outline pulses in brightness around the {@link #setColor(Color) color} it is given.
+ * <p>The outline pulses between the {@link #setColor(Color) color} it is given and a dimmer shade of
+ * it, since a full-brightness color such as white cannot get any brighter.
  */
 public class MarkZone extends AbstractElement<MarkZone> implements VisualObject {
 
     private static final int ANGLES = 8;
     private static final double PULSE_SECONDS = 0.5;
     private static final double PULSE_BRIGHTNESS = 0.3;
-    private static final float LINE_WIDTH = 1.5F;
+    /**
+     * In blocks.
+     */
+    private static final double OUTLINE_WIDTH = 0.15;
+    /**
+     * How far the outline floats above the ground, in blocks, so it does not z-fight with it.
+     */
+    private static final double OUTLINE_LIFT = 0.02;
+    private static final double PIXELS_PER_BLOCK = 16;
     private static final V3 BOTTOM_CENTER = new V3(0.5, 0, 0.5);
 
     private WorldBedrockModel model;
@@ -101,7 +110,7 @@ public class MarkZone extends AbstractElement<MarkZone> implements VisualObject 
         if (removed) return;
 
         Animation.play(this, "pulse", PULSE_SECONDS, EasingFunc.EASE_OUT_QUAD,
-                (element, progress) -> applyBrightness(1 + PULSE_BRIGHTNESS * progress)
+                (element, progress) -> applyBrightness(1 - PULSE_BRIGHTNESS * progress)
         ).onComplete(element -> animateIn());
     }
 
@@ -109,7 +118,7 @@ public class MarkZone extends AbstractElement<MarkZone> implements VisualObject 
         if (removed) return;
 
         Animation.play(this, "pulse", PULSE_SECONDS, EasingFunc.EASE_OUT_QUAD,
-                (element, progress) -> applyBrightness(1 + PULSE_BRIGHTNESS - PULSE_BRIGHTNESS * progress)
+                (element, progress) -> applyBrightness(1 - PULSE_BRIGHTNESS + PULSE_BRIGHTNESS * progress)
         ).onComplete(element -> animateOut());
     }
 
@@ -121,44 +130,56 @@ public class MarkZone extends AbstractElement<MarkZone> implements VisualObject 
         );
     }
 
+    /**
+     * @param size in blocks; stored in the world context's pixels, so the origin, the model's align
+     *             and the culling box all use the same units
+     */
     @Override
     public MarkZone setSize(V3 size) {
-        super.setSize(size);
-        setRenderSize(size.multiply(16));
+        V3 pixelSize = size.multiply(PIXELS_PER_BLOCK);
+        super.setSize(pixelSize);
+        setRenderSize(pixelSize);
         return this;
     }
 
+    /**
+     * Draws the outline as a flat ring with a width in blocks: GL lines are measured in screen
+     * pixels, get notched corners when wide and are capped by many drivers.
+     */
     @Override
     public void render(double partialTicks, double mouseX, double mouseY) {
         currentColor.apply(getAbsoluteAlpha());
 
         GlStateManager.disableTexture2D();
         GlStateManager.disableCull();
-        GlStateManager.translate(0, -0.05, 0);
+        GlStateManager.enableBlend();
+        GlStateManager.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
         GlStateManager.doPolygonOffset(-3.0F, -3.0F);
         GlStateManager.enablePolygonOffset();
-        GL11.glLineWidth(LINE_WIDTH * 16);
 
-        double radiusX = size.getX() / 2;
-        double radiusZ = size.getZ() / 2;
+        double centerX = size.getX() / 2;
+        double centerZ = size.getZ() / 2;
+        double halfWidth = OUTLINE_WIDTH * PIXELS_PER_BLOCK / 2;
+        // The world context flips Y, so up is negative here
+        double y = -OUTLINE_LIFT * PIXELS_PER_BLOCK;
 
         Tessellator tessellator = Enginex.getTessellator();
         BufferBuilder buffer = tessellator.getBufferBuilder();
-        buffer.begin(GL11.GL_LINE_LOOP, DefaultVertexFormats.POSITION);
-        for (int i = 0; i < ANGLES; i++) {
+        buffer.begin(GL11.GL_TRIANGLE_STRIP, DefaultVertexFormats.POSITION);
+        for (int i = 0; i <= ANGLES; i++) {
             double angle = 2 * Math.PI * i / ANGLES;
-            double x = Math.cos(angle) * radiusX;
-            double z = Math.sin(angle) * radiusZ;
-            buffer.pos(x * 16, 0, z * 16).endVertex();
+            double cos = Math.cos(angle);
+            double sin = Math.sin(angle);
+            buffer.pos(centerX + cos * (centerX + halfWidth), y, centerZ + sin * (centerZ + halfWidth)).endVertex();
+            buffer.pos(centerX + cos * (centerX - halfWidth), y, centerZ + sin * (centerZ - halfWidth)).endVertex();
         }
         tessellator.draw();
 
         Palette.WHITE.apply();
-        GL11.glLineWidth(1);
-        GlStateManager.enableCull();
-        GlStateManager.enableTexture2D();
         GlStateManager.doPolygonOffset(0, 0);
         GlStateManager.disablePolygonOffset();
+        GlStateManager.enableCull();
+        GlStateManager.enableTexture2D();
     }
 
 }
