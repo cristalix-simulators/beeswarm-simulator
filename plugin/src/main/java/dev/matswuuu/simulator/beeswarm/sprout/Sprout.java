@@ -8,6 +8,7 @@ import org.bukkit.Location;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -34,5 +35,20 @@ public class Sprout {
     private UUID summonerId;
     /** Total damage dealt to the sprout, keyed by the id of the player who dealt it. */
     private Map<UUID, BigNumber> damageByPlayer = new HashMap<>();
+    /** The scoreboard of the top damage dealers, shown to the players on the sprout's field. */
+    private SproutDamageScoreboard damageScoreboard;
+    /** Tracks the players on the sprout's field. */
+    private SproutZoneListener zoneListener;
+
+    /**
+     * The damage dealers with the most damage dealt, highest first, at most {@code limit} of them.
+     */
+    public List<Map.Entry<UUID, BigNumber>> getTopDamagers(int limit) {
+        return damageByPlayer.entrySet().stream()
+                .sorted(Map.Entry.<UUID, BigNumber>comparingByValue().reversed())
+                .limit(limit)
+                .map(entry -> Map.entry(entry.getKey(), entry.getValue()))
+                .toList();
+    }
 
 }

@@ -234,7 +234,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
 
         EggService eggService = new EggService(gameObjectService);
         SproutService sproutService = new SproutService(configModule.getSproutConfig(), worldService, fieldService,
-                (BeeSwarmPlayerService) playerService, gameObjectService);
+                (BeeSwarmPlayerService) playerService, gameObjectService, zoneIntersectionService);
         this.sproutService = sproutService;
         pollenService.register(sproutService);
         glossaryService.addCategory(new GlossaryCategory(

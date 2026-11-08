@@ -13,12 +13,18 @@ import dev.matswuuu.simulator.beeswarm.sproutbean.SproutReward;
 import dev.matswuuu.simulator.game.CountableItem;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.game.GameObjectService;
+import dev.matswuuu.simulator.notification.Notification;
+import dev.matswuuu.simulator.notification.NotificationService;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.player.SimulatorPlayer;
 import dev.matswuuu.simulator.util.CooldownUtils;
 import dev.matswuuu.simulator.util.WeightedRandomPicker;
 import dev.matswuuu.simulator.world.SimulatorWorldService;
+import dev.matswuuu.simulator.world.zone.ZoneIntersectionService;
 import dev.matswuuu.world.WorldVectors;
+import dev.matswuuu.world.zone.Cube;
+import dev.matswuuu.world.zone.Cylinder;
+import dev.matswuuu.world.zone.Polygon;
 import dev.matswuuu.world.zone.WorldZone;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.color.palette.Palette;
@@ -35,17 +41,22 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.StringJoiner;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
 
 public class SproutService implements PollenCollectListener {
 
+    /** How many blocks the field's zone is raised by for tracking the players on the sprout's field. */
+    private static final double ZONE_EXTRA_HEIGHT = 10;
+
     private final ConfigSupplier<SproutConfig> sproutConfig;
     private final SimulatorWorldService worldService;
     private final FieldService fieldService;
     private final BeeSwarmPlayerService playerService;
     private final GameObjectService gameObjectService;
+    private final ZoneIntersectionService zoneIntersectionService;
 
     /**
      * key = field name. The sprout that is currently planted on the field, if any; a new spawn
@@ -57,12 +68,14 @@ public class SproutService implements PollenCollectListener {
                          SimulatorWorldService worldService,
                          FieldService fieldService,
                          BeeSwarmPlayerService playerService,
-                         GameObjectService gameObjectService) {
+                         GameObjectService gameObjectService,
+                         ZoneIntersectionService zoneIntersectionService) {
         this.sproutConfig = sproutConfig;
         this.worldService = worldService;
         this.fieldService = fieldService;
         this.playerService = playerService;
         this.gameObjectService = gameObjectService;
+        this.zoneIntersectionService = zoneIntersectionService;
     }
 
     @Override
@@ -110,6 +123,7 @@ public class SproutService implements PollenCollectListener {
         sprout.setBlocks(blocks);
 
         spawnHealthBar(definition, field, sprout);
+        spawnDamageScoreboard(definition, field, sprout);
 
         sprouts.put(field.getName(), sprout);
 
@@ -139,11 +153,13 @@ public class SproutService implements PollenCollectListener {
     }
 
     /**
-     * Removes the sprout planted on the field and its health bar, if any.
+     * Removes the sprout planted on the field, its health bar and its damage scoreboard, if any.
      */
     public void removeSprout(Field field) {
-        Sprout sprout = sprouts.remove(field.getName());
-        Wada.get().getReactiveProgressManager().remove(sprout.getHealthBar());
+        Sprout sprout = sprouts.get(field.getName());
+        if (sprout != null) {
+            removeSprout(sprout);
+        }
     }
 
     /**
@@ -172,23 +188,27 @@ public class SproutService implements PollenCollectListener {
         if (health.lessThanOrEqual(BigNumber.ZERO)) {
             removeSprout(sprout);
             grantRewards(sprout);
+            notifyDefeat(sprout);
             return;
         }
 
         CooldownUtils.execute(sprout.getId().toString(), () -> {
             WorldReactiveProgress bar = sprout.getHealthBar();
-            Wada.get().getReactiveProgressManager()
-                    .setProgress(bar, sprout.getHealth().toDouble(), sprout.getMaxHealth().toDouble());
-            Wada.get().getReactiveProgressManager()
-                    .setText(bar, sprout.getHealth().getFormatted() + " / " + sprout.getMaxHealth().getFormatted());
+            String text = sprout.getHealth().getFormatted() + " / " + sprout.getMaxHealth().getFormatted();
+            double progress = sprout.getHealth().toDouble();
+            double maxProgress = sprout.getMaxHealth().toDouble();
+            Wada.get().getReactiveProgressManager().setProgress(bar, progress, maxProgress, text);
         }, 1, TimeUnit.SECONDS);
     }
 
     private void removeSprout(Sprout sprout) {
         sprouts.values().removeIf(value -> value == sprout);
-        if (sprout.getHealthBar() != null) {
-            Wada.get().getReactiveProgressManager().remove(sprout.getHealthBar());
+        for (Location location : sprout.getBlocks()) {
+            location.getBlock().setTypeAndDataFast(Material.AIR.getId(), (byte) 0);
         }
+        Wada.get().getReactiveProgressManager().remove(sprout.getHealthBar());
+        zoneIntersectionService.removeListener(sprout.getZoneListener());
+        sprout.getDamageScoreboard().remove();
     }
 
     /**
@@ -202,6 +222,9 @@ public class SproutService implements PollenCollectListener {
         }
         BigNumber dealt = amount.atMost(health);
         sprout.getDamageByPlayer().merge(damagerId, dealt, BigNumber::add);
+        if (sprout.getDamageScoreboard() != null) {
+            sprout.getDamageScoreboard().onDamage(damagerId);
+        }
         setHealth(sprout, health.subtract(dealt));
     }
 
@@ -216,9 +239,7 @@ public class SproutService implements PollenCollectListener {
      */
     private void grantRewards(Sprout sprout) {
         SproutConfig config = sproutConfig.get();
-        List<UUID> topDamagers = sprout.getDamageByPlayer().entrySet().stream()
-                .sorted(Map.Entry.<UUID, BigNumber>comparingByValue().reversed())
-                .limit(config.getRewardedDamagers())
+        List<UUID> topDamagers = sprout.getTopDamagers(config.getRewardedDamagers()).stream()
                 .map(Map.Entry::getKey)
                 .toList();
         BeeSwarmPlayer summoner = sprout.getSummonerId() == null
@@ -238,6 +259,54 @@ public class SproutService implements PollenCollectListener {
                 grantReward(summoner, reward.getItemName(), summonerQuantity);
             }
         }
+    }
+
+    private void notifyDefeat(Sprout sprout) {
+        Map<UUID, BigNumber> damageByPlayer = sprout.getDamageByPlayer();
+
+        BigNumber maxHealth = sprout.getMaxHealth();
+        SproutDamageScoreboard scoreboard = sprout.getDamageScoreboard();
+        String displayName = getSproutDefinition(sprout.getName())
+                .map(SproutDefinition::getDisplayName)
+                .orElse(sprout.getName());
+
+        StringJoiner top = new StringJoiner("\n");
+        List<Map.Entry<UUID, BigNumber>> topDamagers = sprout.getTopDamagers(3);
+        for (int i = 0; i < topDamagers.size(); i++) {
+            Map.Entry<UUID, BigNumber> entry = topDamagers.get(i);
+            top.add(String.format("§f%d. %s §7- §e%s §7(%.1f%%)",
+                    i + 1,
+                    scoreboard.getName(entry.getKey()),
+                    entry.getValue().getFormatted(),
+                    percent(entry.getValue(), maxHealth)));
+        }
+
+        for (Map.Entry<UUID, BigNumber> entry : damageByPlayer.entrySet()) {
+            BeeSwarmPlayer damager = SimulatorPlayer.get(entry.getKey());
+            if (damager == null) {
+                continue;
+            }
+
+            String message = String.format(
+                    "§aРосток «%s§a» побеждён!\n§eЛучшие игроки:\n%s\n§fВаш урон: §e%s §7(%.1f%%)",
+                    displayName,
+                    top,
+                    entry.getValue().getFormatted(),
+                    percent(entry.getValue(), maxHealth));
+            NotificationService.send(damager, new Notification()
+                    .setMessage(message)
+                    .setStoreInHistory(true));
+        }
+    }
+
+    /**
+     * The part's share of the total, in percent.
+     */
+    private static double percent(BigNumber part, BigNumber total) {
+        if (total.lessThanOrEqual(BigNumber.ZERO)) {
+            return 0;
+        }
+        return part.divide(total).toDouble() * 100;
     }
 
     /**
@@ -300,6 +369,45 @@ public class SproutService implements PollenCollectListener {
                 .build();
         Wada.get().getReactiveProgressManager().add(bar);
         sprout.setHealthBar(bar);
+    }
+
+    /**
+     * Creates the damage scoreboard of the just-planted sprout and shows it to the players on the
+     * field: it appears when they walk onto the field and disappears when they walk off it. The
+     * field's zone is raised by {@value #ZONE_EXTRA_HEIGHT} blocks so players jumping or standing on
+     * the sprout still count as on the field.
+     */
+    private void spawnDamageScoreboard(SproutDefinition definition, Field field, Sprout sprout) {
+        SproutDamageScoreboard scoreboard = new SproutDamageScoreboard(
+                sprout, definition.getDisplayName(), () -> sproutConfig.get().getRewardedDamagers());
+        sprout.setDamageScoreboard(scoreboard);
+
+        WorldZone zone = raiseTop(field.getZone(), ZONE_EXTRA_HEIGHT);
+        SproutZoneListener zoneListener = new SproutZoneListener(zone, sprout.getId(), scoreboard);
+        sprout.setZoneListener(zoneListener);
+        zoneIntersectionService.addListener(zoneListener);
+    }
+
+    /**
+     * A copy of the zone whose top is raised by {@code height}. A sphere has no top to raise, so it
+     * becomes a cube of its raised bounds. The vectors are copied, not shifted: {@code V3#add}
+     * mutates, and the field's own zone must stay as it is.
+     */
+    private static WorldZone raiseTop(WorldZone zone, double height) {
+        return switch (zone) {
+            case Cylinder cylinder -> new Cylinder(cylinder.getName(), cylinder.getTag(), cylinder.getWorld(),
+                    cylinder.getBaseCenterVector(), cylinder.getRadius(),
+                    cylinder.getMinY(), cylinder.getMaxY() + height);
+            case Polygon polygon -> new Polygon(polygon.getName(), polygon.getTag(), polygon.getWorld(),
+                    polygon.getVertexVectors(), polygon.getMinY(), polygon.getMaxY() + height);
+            default -> {
+                ru.cristalix.core.math.V3 min = zone.getMinVector();
+                ru.cristalix.core.math.V3 max = zone.getMaxVector();
+                yield new Cube(zone.getName(), zone.getTag(), zone.getWorld(),
+                        new ru.cristalix.core.math.V3(min.getX(), min.getY(), min.getZ()),
+                        new ru.cristalix.core.math.V3(max.getX(), max.getY() + height, max.getZ()));
+            }
+        };
     }
 
     /**
