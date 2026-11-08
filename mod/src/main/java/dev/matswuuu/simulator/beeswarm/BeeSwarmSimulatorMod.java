@@ -121,6 +121,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         MainHud mainHud = hudService.getMainHud()
                 .addBindElement(OPEN_WORLD_TELEPORT, SimulatorTexture.WORLD_BIND)
                 .addBindElement(OPEN_INVENTORY, SimulatorTexture.INVENTORY_BIND)
+                .addHealthBar()
                 .addValueElement(1, pollenElement)
                 .addValueElement(1, honeyElement);
 
