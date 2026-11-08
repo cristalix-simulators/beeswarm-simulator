@@ -27,8 +27,8 @@ import java.util.Set;
  * <pre>
  * - type: mark
  *   markModelDisplay:
- *     path: bedrock/pets/pet.model
- *     texturePath: texture
+ *     path: bedrock/beeswarm/mark.model
+ *     texturePath: pollen-mark
  *   size: 7
  *   duration: PT7S
  *   perLevelDuration: PT0.2S
