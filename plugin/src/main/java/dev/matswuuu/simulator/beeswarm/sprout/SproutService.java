@@ -274,7 +274,7 @@ public class SproutService implements PollenCollectListener {
                 sprout.getTopDamagers(sproutConfig.get().getRewardedDamagers());
         for (int i = 0; i < topDamagers.size(); i++) {
             Map.Entry<UUID, BigNumber> entry = topDamagers.get(i);
-            top.add(String.format("§f%d. %s §7- §a%s §7(%s%%)",
+            top.add(String.format("§7%d. %s §7- §a%s §7(%s%%)",
                     i + 1,
                     scoreboard.getName(entry.getKey()),
                     entry.getValue().getFormatted(),
@@ -289,7 +289,7 @@ public class SproutService implements PollenCollectListener {
             }
 
             String message = String.format(
-                    "§7Росток §a«%s%s»§7 побеждён!\nЛучшие игроки:\n%s\n§fВаш урон: §a%s §7(%s%%)",
+                    "§7Росток %s«%s»§7 побеждён!\n§7Топ по урону:\n%s\n\n§7Ваш урон: §a%s §7(%s%%)",
                     sproutDefinition.getRarity().getTextColor(),
                     sproutDefinition.getDisplayName(),
                     top,
@@ -374,7 +374,10 @@ public class SproutService implements PollenCollectListener {
      */
     private void spawnDamageScoreboard(SproutDefinition definition, Field field, Sprout sprout) {
         SproutDamageScoreboard scoreboard = new SproutDamageScoreboard(
-                sprout, definition.getDisplayName(), () -> sproutConfig.get().getRewardedDamagers());
+                sprout,
+                definition.getDisplayName(),
+                sproutConfig.get().getRewardedDamagers()
+        );
         sprout.setDamageScoreboard(scoreboard);
 
         WorldZone zone = raiseTop(field.getZone(), ZONE_EXTRA_HEIGHT);
