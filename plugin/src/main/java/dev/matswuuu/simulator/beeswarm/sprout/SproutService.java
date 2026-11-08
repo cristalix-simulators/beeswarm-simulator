@@ -19,6 +19,7 @@ import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.player.SimulatorPlayer;
 import dev.matswuuu.simulator.util.CooldownUtils;
 import dev.matswuuu.simulator.util.NumberUtils;
+import dev.matswuuu.simulator.util.PlayerUtils;
 import dev.matswuuu.simulator.util.WeightedRandomPicker;
 import dev.matswuuu.simulator.world.SimulatorWorldService;
 import dev.matswuuu.simulator.world.zone.ZoneIntersectionService;
@@ -127,8 +128,21 @@ public class SproutService implements PollenCollectListener {
         spawnDamageScoreboard(definition, field, sprout);
 
         sprouts.put(field.getName(), sprout);
+        notifySpawn(definition, field, summonerId);
 
         return sprout;
+    }
+
+    private void notifySpawn(SproutDefinition definition, Field field, UUID summonerId) {
+        BeeSwarmPlayer summoner = summonerId == null ? null : SimulatorPlayer.get(summonerId);
+        String sproutName = definition.getRarity().getTextColor() + definition.getDisplayName();
+        if (summoner == null || summoner.getPlayer() == null) {
+            NotificationService.broadcast("§7На поле §e%s§7 вырос росток «%s§7»!",
+                    field.getDisplayName(), sproutName);
+        } else {
+            NotificationService.broadcast("§7%s§7 посадил росток %s§7 на поле «§e%s§7»!",
+                    PlayerUtils.getDisplayName(summoner.getPlayer()), sproutName, field.getDisplayName());
+        }
     }
 
     /**

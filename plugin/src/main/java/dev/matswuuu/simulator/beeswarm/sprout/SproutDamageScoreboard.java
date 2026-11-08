@@ -102,7 +102,7 @@ public class SproutDamageScoreboard {
         if (place >= ranking.size()) {
             return "";
         }
-        return "%s".formatted(ranking.get(place).getValue().getFormatted());
+        return ranking.get(place).getValue().getFormatted();
     }
 
 }
