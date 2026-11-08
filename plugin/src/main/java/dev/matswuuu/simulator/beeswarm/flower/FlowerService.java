@@ -20,6 +20,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
+@Slf4j
 public class FlowerService {
 
     public static final long STATE_TICKS_INTERVAL = 20;
@@ -124,9 +125,16 @@ public class FlowerService {
      */
     public void tickStates() {
         long now = System.currentTimeMillis();
-        activeStates.stream()
+        List<FlowerState> expiredStates = activeStates.stream()
                 .filter(state -> state.getRemoveTime() <= now)
-                .forEach(this::removeState);
+                .toList();
+        for (FlowerState state : expiredStates) {
+            try {
+                removeState(state);
+            } catch (RuntimeException e) {
+                log.warn("Failed to remove flower state. type={}", state.getClass().getSimpleName(), e);
+            }
+        }
     }
 
     /**
