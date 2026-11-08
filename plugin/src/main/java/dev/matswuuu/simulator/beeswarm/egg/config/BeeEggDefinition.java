@@ -3,7 +3,7 @@ package dev.matswuuu.simulator.beeswarm.egg.config;
 import dev.matswuuu.simulator.beeswarm.egg.BeeEgg;
 import dev.matswuuu.simulator.game.GameObjectDefinition;
 import dev.matswuuu.simulator.visual.display.Display;
-import dev.matswuuu.simulator.visual.display.item.BukkitItemDisplay;
+import dev.matswuuu.simulator.visual.display.texture.TextureDisplay;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -20,7 +20,7 @@ public abstract class BeeEggDefinition implements GameObjectDefinition<BeeEgg> {
     private String description;
     @Valid
     @NotNull
-    private BukkitItemDisplay itemDisplay;
+    private TextureDisplay textureDisplay;
 
     @Override
     public String getName() {
@@ -39,7 +39,7 @@ public abstract class BeeEggDefinition implements GameObjectDefinition<BeeEgg> {
 
     @Override
     public Display getDisplay() {
-        return itemDisplay;
+        return textureDisplay;
     }
 
 }

@@ -21,7 +21,7 @@ public abstract class BeeEggFactory<P extends BeeEggDefinition, T extends BeeEgg
         if (definition.supports(egg)) {
             egg.setDisplayName(definition.getDisplayName());
             egg.setDescription(definition.getDescription());
-            egg.setItemDisplay(definition.getItemDisplay());
+            egg.setTextureDisplay(definition.getTextureDisplay());
         }
     }
 

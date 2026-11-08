@@ -65,12 +65,19 @@ public class FlowerService {
 
         pollenService.addPollen(simulatorPlayer, flower, gatherAmount, multiplier);
         flower.setNextRespawnTime(System.currentTimeMillis() + flower.getRespawnTimeMillis());
-        flower.getBlock().setTypeAndDataFast(Material.AIR.getId(), (byte) 0);
+
+        Block block = flower.getBlock();
+        if (block.getType() == flower.getBlockMaterial()) {
+            block.setTypeAndDataFast(Material.AIR.getId(), (byte) 0);
+        }
     }
 
     public void respawnFlower(Flower flower) {
         flower.setNextRespawnTime(0);
-        flower.getBlock().setTypeAndDataFast(flower.getBlockMaterial().getId(), flower.getBlockData());
+        Block block = flower.getBlock();
+        if (block.getType() == Material.AIR) {
+            block.setTypeAndDataFast(flower.getBlockMaterial().getId(), flower.getBlockData());
+        }
     }
 
 }

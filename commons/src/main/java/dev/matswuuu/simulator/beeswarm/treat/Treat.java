@@ -8,6 +8,9 @@ import dev.matswuuu.simulator.visual.display.Display;
 import dev.matswuuu.simulator.visual.display.texture.TextureDisplay;
 import lombok.Data;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Data
 public class Treat implements GameObject, CountableItem {
 
@@ -41,6 +44,13 @@ public class Treat implements GameObject, CountableItem {
 
     @Override
     public String getDescription() {
+        return description;
+    }
+
+    @Override
+    public List<String> getExtraDescription() {
+        List<String> description = new ArrayList<>();
+        description.add(String.format("Опыт пчелы §a%s", xp.getFormatted()));
         return description;
     }
 

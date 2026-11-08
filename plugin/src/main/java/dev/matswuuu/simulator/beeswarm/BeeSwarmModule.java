@@ -25,7 +25,7 @@ import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEgg;
 import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEggFactory;
 import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEgg;
 import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEggFactory;
-import dev.matswuuu.simulator.beeswarm.egg.config.GeneratedSpecificBeeEggConfig;
+import dev.matswuuu.simulator.beeswarm.egg.config.SpecificBeeEggProvider;
 import dev.matswuuu.simulator.beeswarm.egg.persistent.RandomBeeEggDocument;
 import dev.matswuuu.simulator.beeswarm.egg.persistent.SpecificBeeEggDocument;
 import dev.matswuuu.simulator.beeswarm.equipment.EquipmentService;
@@ -202,7 +202,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         gameObjectService.registerConfig(configModule.getBeeConfig());
         registerStatConfig(configModule.getEquipmentConfig());
         gameObjectService.registerConfig(configModule.getBeeEggConfig());
-        gameObjectService.registerConfig(new GeneratedSpecificBeeEggConfig(
+        gameObjectService.registerProvider(new SpecificBeeEggProvider(
                 configModule.getBeeConfig(), configModule.getBeeEggConfig()));
         gameObjectService.registerConfig(configModule.getTreatConfig());
         gameObjectService.registerConfig(configModule.getRoyalJellyConfig());

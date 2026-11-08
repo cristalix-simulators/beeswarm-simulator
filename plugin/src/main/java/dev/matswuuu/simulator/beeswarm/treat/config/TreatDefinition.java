@@ -10,6 +10,9 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Data
 public class TreatDefinition implements GameObjectDefinition<Treat> {
 
@@ -37,6 +40,13 @@ public class TreatDefinition implements GameObjectDefinition<Treat> {
 
     @Override
     public String getDescription() {
+        return description;
+    }
+
+    @Override
+    public List<String> getExtraDescription() {
+        List<String> description = new ArrayList<>();
+        description.add(String.format("Опыт пчелы §a%s", xp.getFormatted()));
         return description;
     }
 

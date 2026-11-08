@@ -3,7 +3,7 @@ package dev.matswuuu.simulator.beeswarm.egg;
 import com.google.gson.annotations.SerializedName;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.visual.display.Display;
-import dev.matswuuu.simulator.visual.display.item.ItemDisplay;
+import dev.matswuuu.simulator.visual.display.texture.TextureDisplay;
 import lombok.Data;
 
 @Data
@@ -15,8 +15,8 @@ public abstract class BeeEgg implements GameObject {
     private String displayName;
     @SerializedName("description")
     private String description;
-    @SerializedName("itemDisplay")
-    private ItemDisplay itemDisplay;
+    @SerializedName("textureDisplay")
+    private TextureDisplay textureDisplay;
 
     @Override
     public String getName() {
@@ -35,7 +35,7 @@ public abstract class BeeEgg implements GameObject {
 
     @Override
     public Display getDisplay() {
-        return itemDisplay;
+        return textureDisplay;
     }
 
 }
