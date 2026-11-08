@@ -102,7 +102,9 @@ import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.player.SimulatorPlayerFactory;
 import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
 import dev.matswuuu.simulator.player.SimulatorPlayerService;
+import dev.matswuuu.simulator.player.statistics.StatisticsKey;
 import dev.matswuuu.simulator.settings.listener.PlayerSettingsUpdatePayloadListener;
+import dev.matswuuu.simulator.util.TimeUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.PluginManager;
@@ -112,6 +114,7 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
 public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
 
@@ -327,6 +330,17 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 simulatorPlayer.getResource("honey")
                         .map(GameResource::getValue)
                         .orElse(BigNumber.ZERO));
+        hudService.registerDataProvider("top", simulatorPlayer ->
+                leaderboardService.getLeaderboard("lb-total-honey")
+                        .map(leaderboard -> "#" + (leaderboard.getPlayerRank(simulatorPlayer.getId()) + 1))
+                        .orElse("#?")
+        );
+        hudService.registerDataProvider(StatisticsKey.PLAYTIME, simulatorPlayer ->
+                TimeUtils.formatDuration(TimeUnit.MILLISECONDS,
+                        simulatorPlayer.getStatistic(StatisticsKey.PLAYTIME).toLong())
+        );
+        hudService.registerDataProvider("location",
+                simulatorPlayer -> simulatorPlayer.getCurrentWorld().getDisplayName());
     }
 
     @Override
