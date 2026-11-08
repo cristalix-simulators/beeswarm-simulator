@@ -26,6 +26,8 @@ import dev.matswuuu.simulator.beeswarm.buffitem.BuffItemFactory;
 import dev.matswuuu.simulator.beeswarm.buffitem.UseBuffItemHandler;
 import dev.matswuuu.simulator.beeswarm.buffitem.persistent.BuffItemDocument;
 import dev.matswuuu.simulator.beeswarm.bee.ability.command.SpawnBeeAbilityCommand;
+import dev.matswuuu.simulator.beeswarm.bee.glossary.BeeGlossaryItemsPayloadListener;
+import dev.matswuuu.simulator.beeswarm.bee.glossary.BeeGlossaryMenuPayload;
 import dev.matswuuu.simulator.beeswarm.bee.persistent.BeeDocument;
 import dev.matswuuu.simulator.beeswarm.config.BeeSwarmConfigModule;
 import dev.matswuuu.simulator.beeswarm.egg.*;
@@ -293,6 +295,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         this.sproutService = sproutService;
         pollenService.register(sproutService);
         glossaryService.addCategory(new GlossaryCategory(
+                BeeGlossaryMenuPayload.CATEGORY, "Пчёлы", null));
+        glossaryService.addCategory(new GlossaryCategory(
                 SproutGlossaryMenuPayload.CATEGORY, "Проростки", null));
         this.beeService = new BeeService();
         this.treatService = new TreatService((BeeSwarmPlayerService) playerService, beeService);
@@ -339,6 +343,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         messageService.registerListener(new TreatPreviewPayloadListener(messageService, beeService, treatService));
         messageService.registerListener(new FeedTreatPayloadListener(treatService, hiveSlotMenu, hiveSlotService));
         messageService.registerListener(new ApplyEggPayloadListener(eggService, hiveSlotMenu, hiveSlotService));
+        messageService.registerListener(new BeeGlossaryItemsPayloadListener(messageService, configModule.getBeeConfig(), beeAbilityService));
         messageService.registerListener(new SproutGlossaryItemsPayloadListener(messageService, configModule.getSproutConfig(), fieldService, gameObjectService));
         messageService.registerListener(new PlayerSettingsUpdatePayloadListener<>(settingsService, BeeSwarmPlayerSettings.class));
         messageService.registerListener(new RequestLoadHiveItemsPayloadListener(inventoryMenu));

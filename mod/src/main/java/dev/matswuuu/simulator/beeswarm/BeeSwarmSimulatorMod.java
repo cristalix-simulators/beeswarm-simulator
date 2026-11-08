@@ -8,6 +8,8 @@ import dev.matswuuu.simulator.beeswarm.antpass.AntPass;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkZoneData;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkZoneManager;
+import dev.matswuuu.simulator.beeswarm.bee.glossary.BeeGlossaryMenuPayload;
+import dev.matswuuu.simulator.beeswarm.bee.glossary.BeeGlossaryPage;
 import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEgg;
 import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEgg;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
@@ -45,6 +47,7 @@ import dev.matswuuu.simulator.tutorial.handler.UITutorialHintHandler;
 import dev.matswuuu.simulator.tutorial.hint.UIHintElement;
 import dev.matswuuu.simulator.util.MessageUtils;
 import dev.matswuuu.simulator.visual.VisualObjectService;
+import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.render.context.type.Overlay;
 
@@ -77,6 +80,8 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         MarkZoneManager markZoneManager = registerBean(new MarkZoneManager());
         registerBean(new LineRenderer());
 
+        getBean(GlossaryMenuManager.class).getMenu().registerPage(
+                BeeGlossaryMenuPayload.CATEGORY, BeeGlossaryPage::new);
         getBean(GlossaryMenuManager.class).getMenu().registerPage(
                 SproutGlossaryMenuPayload.CATEGORY, SproutGlossaryPage::new);
         getBean(ShopMenuManager.class).getMenu().registerInfoElement(Tool.TYPE, new ToolShopInfoElement());
@@ -144,7 +149,14 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         hudService.registerHudUpdater("pollen", JsonObject.class, data -> {
             BigNumber value = JsonUtils.GSON.fromJson(data.get("value"), BigNumber.class);
             BigNumber capacity = JsonUtils.GSON.fromJson(data.get("capacity"), BigNumber.class);
-            mainHud.updateText("pollen", ValueElement.NUMBER.apply(value) + " из " + ValueElement.NUMBER.apply(capacity));
+            mainHud.getValueElement("pollen")
+                    .map(element -> (ProgressValueElement<?>) element)
+                    .ifPresent(element -> {
+                        double progress = value.divide(capacity).toDouble();
+                        element.setProgressInstant(progress);
+                        element.getBar().setColor(progress >= 1 ? Palette.RED : Palette.BLUE);
+                        element.updateValue(ValueElement.NUMBER.apply(value) + " из " + ValueElement.NUMBER.apply(capacity));
+                    });
         });
         hudService.registerHudUpdater("honey", BigNumber.class,
                 data -> mainHud.updateText("honey", data, ValueElement.NUMBER, ValueElement.NUMBER_DIFF));
