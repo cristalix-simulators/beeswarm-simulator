@@ -8,10 +8,12 @@ import dev.matswuuu.simulator.beeswarm.flower.Flower;
 import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.color.palette.Palette;
 import gg.cristalix.wada.component.particle.IParticleManager;
 import gg.cristalix.wada.component.particle.data.SpawnZone;
 import gg.cristalix.wada.component.particle.data.preset.WadaParticle;
 import gg.cristalix.wada.component.particle.data.shape.ParticleShape;
+import gg.cristalix.wada.component.particle.data.shape.ShapeEffect;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
@@ -43,8 +45,6 @@ import java.util.random.RandomGenerator;
 public class BeamStormAbilityHandler implements BeeAbilityHandler<BeamStormAbility> {
 
     private static final double BLOCK_HALF_WIDTH = 0.5;
-    private static final int SHINE_COUNT = 8;
-    private static final double SHINE_RADIUS = 0.5;
 
     private final Plugin plugin;
     private final FieldService fieldService;
@@ -99,9 +99,13 @@ public class BeamStormAbilityHandler implements BeeAbilityHandler<BeamStormAbili
         }
 
         Location location = targetBlock.getLocation().add(BLOCK_HALF_WIDTH, 0, BLOCK_HALF_WIDTH);
-        IParticleManager particleManager = Wada.get().getParticleManager();
-        particleManager.play(ParticleShape.BEAM.create(), location, player);
-        particleManager.spawn(WadaParticle.SHINE, location, SHINE_COUNT, SpawnZone.circle(SHINE_RADIUS), player);
+        ShapeEffect effect = ParticleShape.BEAM.create()
+                .color(Palette.YELLOW)
+                .height(256)
+                .speed(1.5)
+                .density(0.7)
+                .durationTicks((int) (ability.getBeamInterval().toMillis() / 50));
+        Wada.get().getParticleManager().play(effect, location, player);
     }
 
     /**
