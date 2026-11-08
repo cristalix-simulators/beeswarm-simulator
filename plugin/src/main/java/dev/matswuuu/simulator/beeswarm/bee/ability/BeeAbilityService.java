@@ -31,6 +31,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.SplittableRandom;
 import java.util.UUID;
+import java.util.function.Predicate;
 import java.util.random.RandomGenerator;
 
 /**
@@ -275,18 +276,43 @@ public class BeeAbilityService {
      * removed meanwhile.
      */
     @SuppressWarnings("unchecked")
-    private void collect(UUID ownerId, UUID tokenId, BeeSwarmPlayer simulatorPlayer) {
+    private AbilityToken<?> collect(UUID ownerId, UUID tokenId, BeeSwarmPlayer simulatorPlayer) {
         Map<UUID, AbilityToken<?>> ownerTokens = tokens.get(ownerId);
         AbilityToken<?> token = ownerTokens == null ? null : ownerTokens.get(tokenId);
-        if (token == null) return;
+        if (token == null) return null;
 
         removeToken(token);
         BeeAbilityHandler<BeeAbility> handler = getHandler(token.getAbility());
         // Cannot happen: a token only spawns with a handler, and handlers are never unregistered.
-        if (handler == null) return;
+        if (handler == null) return token;
 
         // Safe: the handler is looked up by the class of the token's own ability.
         handler.onCollect(simulatorPlayer, (AbilityToken<BeeAbility>) token);
+        return token;
+    }
+
+    /**
+     * Collects every token of the player matching the filter, as if they walked into each one.
+     *
+     * <p>A token collected meanwhile by the handler of another one is skipped. Main thread only.
+     *
+     * @return the collected tokens, in no particular order
+     */
+    public List<AbilityToken<?>> collectTokens(BeeSwarmPlayer simulatorPlayer, Predicate<AbilityToken<?>> filter) {
+        UUID ownerId = simulatorPlayer.getId();
+        Map<UUID, AbilityToken<?>> ownerTokens = tokens.get(ownerId);
+        if (ownerTokens == null) return List.of();
+
+        List<AbilityToken<?>> collected = new ArrayList<>();
+        for (AbilityToken<?> token : List.copyOf(ownerTokens.values())) {
+            if (!filter.test(token)) continue;
+
+            AbilityToken<?> collectedToken = collect(ownerId, token.getId(), simulatorPlayer);
+            if (collectedToken != null) {
+                collected.add(collectedToken);
+            }
+        }
+        return collected;
     }
 
     @SuppressWarnings("unchecked")

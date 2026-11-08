@@ -19,6 +19,7 @@ import dev.matswuuu.simulator.beeswarm.buffitem.BuffItem;
 import dev.matswuuu.simulator.beeswarm.inventory.BeeSwarmOtherItemsPage;
 import dev.matswuuu.simulator.beeswarm.inventory.EquipmentPage;
 import dev.matswuuu.simulator.beeswarm.inventory.HiveItemsPage;
+import dev.matswuuu.simulator.beeswarm.line.LineRenderer;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
 import dev.matswuuu.simulator.beeswarm.settings.BeeSwarmSettingsPage;
 import dev.matswuuu.simulator.beeswarm.shop.ToolShopInfoElement;
@@ -70,6 +71,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         HiveSlotManager hiveSlotManager = registerBean(new HiveSlotManager());
         registerBean(new BeeSwarmService());
         MarkZoneManager markZoneManager = registerBean(new MarkZoneManager());
+        registerBean(new LineRenderer());
 
         getBean(GlossaryMenuManager.class).getMenu().registerPage(
                 SproutGlossaryMenuPayload.CATEGORY, SproutGlossaryPage::new);

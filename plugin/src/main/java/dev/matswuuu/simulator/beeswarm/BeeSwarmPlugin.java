@@ -10,6 +10,8 @@ import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbilityDefinition;
+import dev.matswuuu.simulator.beeswarm.bee.ability.tokenlink.TokenLinkAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.tokenlink.TokenLinkAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkZoneData;
 import dev.matswuuu.simulator.beeswarm.bee.persistent.BeeDocument;
 import dev.matswuuu.simulator.beeswarm.buffitem.BuffItem;
@@ -99,6 +101,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(BuffAbilityDefinition.class, BuffAbility.TYPE),
                             new NamedType(BeamStormAbilityDefinition.class, BeamStormAbility.TYPE),
                             new NamedType(MarkAbilityDefinition.class, MarkAbility.TYPE),
+                            new NamedType(TokenLinkAbilityDefinition.class, TokenLinkAbility.TYPE),
 
                             new NamedType(BeeDocument.class, Bee.TYPE),
                             new NamedType(ApparelDocument.class, Apparel.TYPE),

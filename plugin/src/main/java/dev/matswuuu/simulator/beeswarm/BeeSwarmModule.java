@@ -15,6 +15,8 @@ import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbilityHandler;
+import dev.matswuuu.simulator.beeswarm.bee.ability.tokenlink.TokenLinkAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.tokenlink.TokenLinkAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.buff.BuffService;
 import dev.matswuuu.simulator.beeswarm.buffitem.BuffItem;
 import dev.matswuuu.simulator.beeswarm.buffitem.BuffItemFactory;
@@ -259,6 +261,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         beeAbilityService.registerHandler(MarkAbility.class, markAbilityHandler);
         Bukkit.getScheduler().runTaskTimer(plugin, markAbilityHandler::tick,
                 MarkAbilityHandler.TICKS_INTERVAL, MarkAbilityHandler.TICKS_INTERVAL);
+        beeAbilityService.registerHandler(TokenLinkAbility.class,
+                new TokenLinkAbilityHandler(beeAbilityService, messageService));
         this.gumdropService = new GumdropService(plugin, flowerService);
 
         this.eggService = new EggService((BeeSwarmPlayerService) playerService, gameObjectService);
