@@ -1,36 +1,45 @@
 package dev.matswuuu.simulator.beeswarm.pollen;
 
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.simulator.beeswarm.flower.Flower;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.stat.BeeSwarmStats;
 import dev.matswuuu.simulator.number.BigNumber;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.alert.data.CursorMessage;
+import lombok.SneakyThrows;
 
 import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.TimeUnit;
 
 public class PollenService {
 
     private static final String POLLEN_RESOURCE = "pollen";
     private static final String HONEY_RESOURCE = "honey";
-    private static final long MERGE_WINDOW = Duration.ofSeconds(3).toMillis();
+    private static final long MERGE_WINDOW = 800;
 
-    private final Map<UUID, VisualData> playerVisuals = new HashMap<>();
+    private final Cache<UUID, VisualData> playerVisuals = CacheBuilder.newBuilder()
+            .expireAfterWrite(30, TimeUnit.SECONDS)
+            .build();
     private final List<PollenCollectListener> listeners = new ArrayList<>();
 
     public void register(PollenCollectListener listener) {
         listeners.add(listener);
     }
 
+    @SneakyThrows
     private void showVisuals(BeeSwarmPlayer simulatorPlayer,
                              BigNumber pollen,
                              BigNumber honey) {
-        VisualData visualData = playerVisuals.computeIfAbsent(simulatorPlayer.getId(), _ -> new VisualData());
+        VisualData visualData = playerVisuals.get(simulatorPlayer.getId(), VisualData::new);
         if (visualData.shouldMerge()) {
             visualData.merge(pollen, honey);
         } else {
+            playerVisuals.invalidate(simulatorPlayer.getId());
+
             List<String> messages = new ArrayList<>();
             if (visualData.pollen.greaterThanOrEqual(1)) {
                 messages.add("§6+ §r\uE3C7 §6%s".formatted(visualData.pollen.getFormatted()));
