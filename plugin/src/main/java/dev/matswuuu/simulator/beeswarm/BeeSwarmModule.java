@@ -255,7 +255,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         beeAbilityService.registerHandler(BombAbility.class, new BombAbilityHandler(fieldService, flowerService));
         beeAbilityService.registerHandler(BeamStormAbility.class,
                 new BeamStormAbilityHandler(plugin, fieldService, flowerService));
-        MarkAbilityHandler markAbilityHandler = new MarkAbilityHandler(fieldService, statService, messageService);
+        MarkAbilityHandler markAbilityHandler = new MarkAbilityHandler(fieldService, statService, visualObjectService);
         beeAbilityService.registerHandler(MarkAbility.class, markAbilityHandler);
         Bukkit.getScheduler().runTaskTimer(plugin, markAbilityHandler::tick,
                 MarkAbilityHandler.TICKS_INTERVAL, MarkAbilityHandler.TICKS_INTERVAL);

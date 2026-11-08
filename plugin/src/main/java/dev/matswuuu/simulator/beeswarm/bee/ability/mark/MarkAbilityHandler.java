@@ -1,6 +1,5 @@
 package dev.matswuuu.simulator.beeswarm.bee.ability.mark;
 
-import dev.matswuuu.message.MessageService;
 import dev.matswuuu.simulator.beeswarm.bee.ability.AbilityToken;
 import dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.buff.Buff;
@@ -10,6 +9,7 @@ import dev.matswuuu.simulator.beeswarm.flower.Flower;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.stat.Stat;
 import dev.matswuuu.simulator.stat.StatService;
+import dev.matswuuu.simulator.visual.VisualObjectService;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -31,7 +31,7 @@ import java.util.random.RandomGenerator;
  * <p>A mark covers {@link MarkAbility#getSize() size} blocks around its flower on x and z and
  * {@value #MARK_HEIGHT} blocks up from it. It lasts {@link MarkAbility#getDuration() duration} plus
  * {@link MarkAbility#getPerLevelDuration() perLevelDuration} per level of the bee that spawned it.
- * The owner's client draws it from a {@link MarkAddPayload}; the server keeps no visuals.
+ * It is drawn as a {@link MarkZoneModel}, seen by the owner only, until it expires.
  *
  * <p>Every {@value #TICKS_INTERVAL} ticks, the owner gets one buff per mark ability, named after it,
  * with one stack per mark of that ability they stand in, up to
@@ -48,7 +48,7 @@ public class MarkAbilityHandler implements BeeAbilityHandler<MarkAbility> {
 
     private final FieldService fieldService;
     private final StatService statService;
-    private final MessageService messageService;
+    private final VisualObjectService visualObjectService;
 
     /**
      * Used on the main thread only.
@@ -65,10 +65,10 @@ public class MarkAbilityHandler implements BeeAbilityHandler<MarkAbility> {
 
     public MarkAbilityHandler(FieldService fieldService,
                               StatService statService,
-                              MessageService messageService) {
+                              VisualObjectService visualObjectService) {
         this.fieldService = fieldService;
         this.statService = statService;
-        this.messageService = messageService;
+        this.visualObjectService = visualObjectService;
     }
 
     @Override
@@ -78,21 +78,17 @@ public class MarkAbilityHandler implements BeeAbilityHandler<MarkAbility> {
 
         MarkAbility ability = token.getAbility();
         Location center = pickCenter(token.getLocation());
+        center.setYaw(random.nextFloat() * 360);
         long lifetime = ability.getDuration().toMillis()
                 + ability.getPerLevelDuration().toMillis() * token.getBee().getLevel();
         long expireTime = System.currentTimeMillis() + lifetime;
 
-        Mark mark = new Mark(simulatorPlayer, ability, center, ability.getSize() / 2, expireTime);
-        marks.computeIfAbsent(simulatorPlayer.getId(), _ -> new ArrayList<>()).add(mark);
+        MarkZoneModel model = new MarkZoneModel(center, ability.getSize(), MARK_HEIGHT, ability.getMarkModelDisplay());
+        model.getWhoCanView().add(simulatorPlayer.getId());
+        visualObjectService.addVisualObjects(model);
 
-        MarkAddPayload payload = new MarkAddPayload(
-                new double[]{center.getX(), center.getY(), center.getZ()},
-                ability.getSize(),
-                MARK_HEIGHT,
-                ability.getMarkModelDisplay(),
-                lifetime
-        );
-        messageService.send(player, MarkAddPayload.CHANNEL, payload);
+        Mark mark = new Mark(simulatorPlayer, ability, center, ability.getSize() / 2, expireTime, model);
+        marks.computeIfAbsent(simulatorPlayer.getId(), _ -> new ArrayList<>()).add(mark);
 
         updateBuffs(simulatorPlayer, player, marks.get(simulatorPlayer.getId()));
     }
@@ -135,7 +131,11 @@ public class MarkAbilityHandler implements BeeAbilityHandler<MarkAbility> {
             return;
         }
 
-        ownerMarks.removeIf(mark -> mark.expireTime <= now);
+        ownerMarks.removeIf(mark -> {
+            if (mark.expireTime > now) return false;
+            visualObjectService.removeVisualObjects(mark.model);
+            return true;
+        });
         updateBuffs(simulatorPlayer, player, ownerMarks);
         if (ownerMarks.isEmpty()) {
             marks.remove(simulatorPlayer.getId());
@@ -193,7 +193,10 @@ public class MarkAbilityHandler implements BeeAbilityHandler<MarkAbility> {
 
     @Override
     public void stop(BeeSwarmPlayer simulatorPlayer) {
-        marks.remove(simulatorPlayer.getId());
+        List<Mark> ownerMarks = marks.remove(simulatorPlayer.getId());
+        if (ownerMarks != null) {
+            ownerMarks.forEach(mark -> visualObjectService.removeVisualObjects(mark.model));
+        }
 
         Map<String, Integer> applied = appliedStacks.remove(simulatorPlayer.getId());
         if (applied != null) {
@@ -214,17 +217,20 @@ public class MarkAbilityHandler implements BeeAbilityHandler<MarkAbility> {
          * The epoch millis the mark disappears at.
          */
         private final long expireTime;
+        private final MarkZoneModel model;
 
         private Mark(BeeSwarmPlayer simulatorPlayer,
                      MarkAbility ability,
                      Location center,
                      double halfSize,
-                     long expireTime) {
+                     long expireTime,
+                     MarkZoneModel model) {
             this.simulatorPlayer = simulatorPlayer;
             this.ability = ability;
             this.center = center;
             this.halfSize = halfSize;
             this.expireTime = expireTime;
+            this.model = model;
         }
 
         private boolean contains(Location location) {

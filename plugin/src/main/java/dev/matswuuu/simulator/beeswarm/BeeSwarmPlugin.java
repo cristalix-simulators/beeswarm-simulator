@@ -10,6 +10,7 @@ import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbilityDefinition;
+import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkZoneData;
 import dev.matswuuu.simulator.beeswarm.bee.persistent.BeeDocument;
 import dev.matswuuu.simulator.beeswarm.buffitem.BuffItem;
 import dev.matswuuu.simulator.beeswarm.buffitem.config.BuffItemDefinition;
@@ -71,6 +72,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(BeeSwarmPlayerSettingsDocument.class, "beeswarm"),
 
                             new NamedType(HiveSlotData.class, HiveSlotData.TYPE),
+                            new NamedType(MarkZoneData.class, MarkZoneData.TYPE),
 
                             new NamedType(Bee.class, Bee.TYPE),
                             new NamedType(Apparel.class, Apparel.TYPE),

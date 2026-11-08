@@ -5,7 +5,8 @@ import dev.matswuuu.message.JsonUtils;
 import dev.matswuuu.simulator.SimulatorMod;
 import dev.matswuuu.simulator.SimulatorTexture;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
-import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkService;
+import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkZoneData;
+import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkZoneManager;
 import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEgg;
 import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEgg;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
@@ -68,7 +69,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
 
         HiveSlotManager hiveSlotManager = registerBean(new HiveSlotManager());
         registerBean(new BeeSwarmService());
-        registerBean(new MarkService());
+        MarkZoneManager markZoneManager = registerBean(new MarkZoneManager());
 
         getBean(GlossaryMenuManager.class).getMenu().registerPage(
                 SproutGlossaryMenuPayload.CATEGORY, SproutGlossaryPage::new);
@@ -77,6 +78,8 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         VisualObjectService visualObjectService = getBean(VisualObjectService.class);
         visualObjectService.registerVisualType(HiveSlotData.TYPE, HiveSlotData.class);
         visualObjectService.registerManager(hiveSlotManager);
+        visualObjectService.registerVisualType(MarkZoneData.TYPE, MarkZoneData.class);
+        visualObjectService.registerManager(markZoneManager);
     }
 
     @Override
