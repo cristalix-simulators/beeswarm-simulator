@@ -18,6 +18,7 @@ import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.layout.LayoutPriority;
 import gg.cristalix.enginex.element.layout.type.GridLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
+import gg.cristalix.enginex.event.tick.PreTickEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 
@@ -34,12 +35,16 @@ public class ToolShopInfoElement extends ShopInfoElement {
     private static final Color SKIPPED_COLOR = AbstractMenu.SURFACE_DIM;
     private static final double CELL_SIZE = 14;
     private static final double CELL_SPACING = 2;
+    private static final long UPDATE_INTERVAL = 1000;
 
     private final Text descriptionText;
     private final StatsLayout statsLayout;
     private final EntryLayout characteristicsLayout;
     private final Rectangle[][] patternCells = new Rectangle[FIELD_SIZE][FIELD_SIZE];
     private final BlockElement<?> patternBlock;
+
+    private Tool tool;
+    private long nextUpdate;
 
     public ToolShopInfoElement() {
         double maxWidth = getSizeX();
@@ -79,18 +84,30 @@ public class ToolShopInfoElement extends ShopInfoElement {
                 .addChild(descriptionText, statsLayout, characteristicsLayout, patternBlock);
 
         addChild(layout);
+
+        registerEvent(PreTickEvent.class, event -> {
+            long now = System.currentTimeMillis();
+            if (nextUpdate > now) return;
+            this.nextUpdate = now + UPDATE_INTERVAL;
+
+            updatePattern();
+        });
     }
 
     @Override
     public void select(ShopProduct product) {
         super.select(product);
-        Tool tool = product.getGameObject();
+        this.tool = product.getGameObject();
 
         descriptionText.setValue(tool.getDescription());
         statsLayout.setStats(tool.getStats());
         characteristicsLayout.clearEntries()
                 .addEntry("Перезарядка копания", TimeUtils.formatDurationAs(tool.getCooldown(), TimeUnit.MILLISECONDS));
 
+        updatePattern();
+    }
+
+    private void updatePattern() {
         CollectPattern digPattern = tool.getDigPattern();
         boolean[][] collected = getCollectedCells(digPattern.getBlockOffsets());
         for (int z = 0; z < FIELD_SIZE; z++) {

@@ -9,8 +9,10 @@ import java.util.Set;
  */
 public abstract class CollectPattern {
 
-    public static final TypeRegistry<CollectPattern> REGISTRY = new TypeRegistry<>(CollectPattern.class, map ->
-            map.put(StaticCollectPattern.TYPE, StaticCollectPattern.class));
+    public static final TypeRegistry<CollectPattern> REGISTRY = new TypeRegistry<>(CollectPattern.class, map -> {
+        map.put(StaticCollectPattern.TYPE, StaticCollectPattern.class);
+        map.put(RandomCollectPattern.TYPE, RandomCollectPattern.class);
+    });
 
     /**
      * Block offsets relative to the collect origin, each one an {@code {x, z}} pair.

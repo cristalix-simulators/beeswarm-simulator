@@ -5,13 +5,14 @@ import dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.flower.Flower;
 import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
-import dev.matswuuu.simulator.beeswarm.flower.pattern.CollectPattern;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.particle.data.shape.ParticleShape;
 import gg.cristalix.wada.component.particle.data.shape.ShapeEffect;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
+
+import java.util.Set;
 
 /**
  * Collects the flowers of the bomb's {@link BombAbility#getCollectPattern() pattern} around the
@@ -36,23 +37,24 @@ public class BombAbilityHandler implements BeeAbilityHandler<BombAbility> {
         BombAbility ability = token.getAbility();
         Player player = simulatorPlayer.getPlayer();
         Block standingBlock = player.getLocation().getBlock();
-        for (double[] offset : ability.getCollectPattern().getBlockOffsets()) {
+        Set<double[]> offsets = ability.getCollectPattern().getBlockOffsets();
+        for (double[] offset : offsets) {
             Block relative = standingBlock.getRelative((int) offset[0], 0, (int) offset[1]);
             fieldService.getFieldFlower(relative)
                     .ifPresent(flower -> collect(simulatorPlayer, flower, ability));
         }
 
         ShapeEffect shockwave = ParticleShape.SHOCKWAVE.create()
-                .radius(getRadius(ability.getCollectPattern()));
+                .radius(getRadius(offsets));
         Wada.get().getParticleManager().play(shockwave, token.getLocation(), player);
     }
 
     /**
      * @return the distance from the pattern's origin to the far edge of its farthest block
      */
-    private static double getRadius(CollectPattern pattern) {
+    private static double getRadius(Set<double[]> offsets) {
         double radius = 0;
-        for (double[] offset : pattern.getBlockOffsets()) {
+        for (double[] offset : offsets) {
             radius = Math.max(radius, Math.hypot(offset[0], offset[1]));
         }
         return radius + BLOCK_HALF_WIDTH;
