@@ -9,6 +9,7 @@ import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentConfig;
 import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentDefinition;
 import dev.matswuuu.simulator.beeswarm.hive.HivePollenConversionService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotService;
+import dev.matswuuu.simulator.beeswarm.mob.MobService;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmService;
 import dev.matswuuu.simulator.booster.BoosterService;
 import dev.matswuuu.simulator.chat.ChatService;
@@ -47,6 +48,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
     private final BeeSwarmService beeSwarmService;
     private final HivePollenConversionService hivePollenConversionService;
     private final BeeAbilityService beeAbilityService;
+    private final MobService mobService;
     private final ConfigSupplier<EquipmentConfig> equipmentConfig;
 
     public BeeSwarmPlayerInitializer(SimulatorWorldService worldService,
@@ -76,6 +78,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
                                      BeeSwarmService beeSwarmService,
                                      HivePollenConversionService hivePollenConversionService,
                                      BeeAbilityService beeAbilityService,
+                                     MobService mobService,
                                      ConfigSupplier<EquipmentConfig> equipmentConfig) {
         super(
                 BIND_CATEGORY,
@@ -107,6 +110,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
         this.beeSwarmService = beeSwarmService;
         this.hivePollenConversionService = hivePollenConversionService;
         this.beeAbilityService = beeAbilityService;
+        this.mobService = mobService;
         this.equipmentConfig = equipmentConfig;
     }
 
@@ -116,6 +120,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
         gameObjectService.normalize(simulatorPlayer.getEquipment().values());
         hiveSlotService.initializeSlots(simulatorPlayer);
         beeService.initializeBees(simulatorPlayer);
+        mobService.initMobs(simulatorPlayer);
         simulatorPlayer.invalidateStatCache();
     }
 
@@ -191,6 +196,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
     public void destroy(BeeSwarmPlayer simulatorPlayer) {
         super.destroy(simulatorPlayer);
         hivePollenConversionService.stop(simulatorPlayer);
+        mobService.despawnAll(simulatorPlayer);
         beeAbilityService.removePlayer(simulatorPlayer);
         simulatorPlayer.clearBuffs();
         beeSwarmService.removeSwarm(simulatorPlayer);

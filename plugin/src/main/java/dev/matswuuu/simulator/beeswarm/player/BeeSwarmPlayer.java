@@ -4,6 +4,7 @@ import dev.matswuuu.simulator.beeswarm.buff.Buff;
 import dev.matswuuu.simulator.beeswarm.equipment.Equipment;
 import dev.matswuuu.simulator.beeswarm.equipment.EquipmentType;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlot;
+import dev.matswuuu.simulator.beeswarm.mob.Mob;
 import dev.matswuuu.simulator.beeswarm.player.persistent.BeeSwarmPlayerDocument;
 import dev.matswuuu.simulator.player.SimulatorPlayer;
 import dev.matswuuu.simulator.player.SimulatorPlayerInventory;
@@ -29,6 +30,12 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
      * key = buff name, in the order the player got them. Runtime only.
      */
     private final Map<String, Buff> buffs = new LinkedHashMap<>();
+    /**
+     * key = mob id. The player's own copies of the mobs. Until
+     * {@link dev.matswuuu.simulator.beeswarm.mob.MobService#initMobs} runs, only the id and health
+     * loaded from the database are set.
+     */
+    private final Map<String, Mob> mobs = new HashMap<>();
 
     public BeeSwarmPlayer(UUID id) {
         super(id);
@@ -113,6 +120,10 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
 
     public Optional<HiveSlot> getHiveSlot(int slotId) {
         return Optional.ofNullable(hiveSlots.get(slotId));
+    }
+
+    public Optional<Mob> getMob(String id) {
+        return Optional.ofNullable(mobs.get(id));
     }
 
     @Override

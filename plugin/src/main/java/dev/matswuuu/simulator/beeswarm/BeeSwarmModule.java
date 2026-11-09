@@ -66,6 +66,8 @@ import dev.matswuuu.simulator.beeswarm.hive.listener.ApplyEggPayloadListener;
 import dev.matswuuu.simulator.beeswarm.hive.listener.ClickHiveSlotPayloadListener;
 import dev.matswuuu.simulator.beeswarm.hive.listener.FeedTreatPayloadListener;
 import dev.matswuuu.simulator.beeswarm.hive.listener.TreatPreviewPayloadListener;
+import dev.matswuuu.simulator.beeswarm.mob.MobService;
+import dev.matswuuu.simulator.beeswarm.mob.config.MobConfig;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerFactory;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerSettings;
@@ -149,6 +151,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     private EggService eggService;
     private GumdropService gumdropService;
     private PollenConversionService pollenConversionService;
+    private MobService mobService;
 
     private HiveSlotMenu hiveSlotMenu;
 
@@ -193,6 +196,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 beeSwarmService,
                 hivePollenConversionService,
                 beeAbilityService,
+                mobService,
                 configModule.getEquipmentConfig()
         );
     }
@@ -321,6 +325,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 (BeeSwarmPlayerService) playerService, gameObjectService, zoneIntersectionService);
         this.sproutService = sproutService;
         pollenService.register(sproutService);
+        enrichRewards(configModule.getMobConfig(), MobConfig::getMobs);
+        this.mobService = new MobService(configModule.getMobConfig(), worldService, zoneIntersectionService);
         glossaryService.addCategory(new GlossaryCategory(
                 BeeGlossaryMenuPayload.CATEGORY, "Пчёлы", null));
         glossaryService.addCategory(new GlossaryCategory(

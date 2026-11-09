@@ -5,6 +5,8 @@ import dev.matswuuu.simulator.beeswarm.equipment.EquipmentType;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
 import dev.matswuuu.simulator.beeswarm.equipment.persistent.EquipmentDocument;
 import dev.matswuuu.simulator.beeswarm.hive.persistent.HiveSlotDocument;
+import dev.matswuuu.simulator.beeswarm.mob.Mob;
+import dev.matswuuu.simulator.beeswarm.mob.persistent.MobDocument;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.game.persistent.GameObjectDocument;
 import dev.matswuuu.simulator.player.persistence.SimulatorPlayerDocument;
@@ -26,6 +28,7 @@ import java.util.UUID;
 public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlayer> {
 
     private List<HiveSlotDocument> hiveSlots = new ArrayList<>();
+    private List<MobDocument> mobs = new ArrayList<>();
 
     @Override
     protected BeeSwarmPlayer createPlayer(UUID playerId) {
@@ -43,6 +46,10 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
         setHiveSlots(player.getHiveSlots().entrySet().stream()
                 .map(entry -> HiveSlotDocument.from(entry.getKey(), entry.getValue()))
                 .toList());
+        setMobs(player.getMobs().values().stream()
+                .filter(Mob::isSaveHealth)
+                .map(MobDocument::from)
+                .toList());
     }
 
     @Override
@@ -51,6 +58,9 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
         if (hiveSlots != null) {
             hiveSlots.forEach(document ->
                     player.getHiveSlots().put(document.getSlotId(), HiveSlotDocument.to(document)));
+        }
+        if (mobs != null) {
+            mobs.forEach(document -> player.getMobs().put(document.getId(), MobDocument.to(document)));
         }
         return player;
     }
