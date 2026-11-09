@@ -11,23 +11,31 @@ import lombok.Getter;
 import org.bukkit.Location;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalInt;
+import java.util.Set;
 import java.util.random.RandomGenerator;
 
 /**
  * One player's bees attacking the mobs spawned for that player.
  *
  * <p>Every bee makes its own trips: it picks the nearest mob around the owner it can damage, see
- * {@link MobService#findTarget}, flies up to a point beside it and plays its attack animation there
- * for the bee's attack animation duration, and only then does the strike land, so the duration is the
- * bee's attack cooldown. It moves on to another point around the mob and attacks again, two to five
- * times, then rejoins the swarm. A bee whose level is below the mob's cannot damage it, so it never
- * sets off for it.
+ * {@link MobService#findTarget}, flies up to its own spot beside it and plays its attack animation
+ * there for the bee's attack animation duration, and only then does the strike land, so the duration
+ * is the bee's attack cooldown. It stays on its spot and attacks again, two to five times, then
+ * rejoins the swarm. A bee whose level is below the mob's cannot damage it, so it never sets off for
+ * it.
+ *
+ * <p>The bees attacking a mob surround it. Each takes the lowest spot number no other bee attacking
+ * that mob holds, and spot {@code n} sits {@code n} golden angles round the mob, a little farther out
+ * and higher up the larger {@code n} is, so any number of bees is spread evenly around it and nobody
+ * moves when a bee joins or leaves.
  *
  * <p>A trip is planned one strike at a time, and each strike becomes the bee's {@link BeeFlight},
  * which holds the bee beside the mob until the next strike replaces it. The damage is dealt the tick
@@ -44,16 +52,29 @@ class MobCombat {
     private static final int MIN_STRIKES = 2;
     private static final int MAX_STRIKES = 5;
     /**
-     * How far from the side of the mob, horizontally, a bee attacks.
+     * {@code π(3 − √5)}: neighbouring spots around a mob sit a golden angle apart, so any number of
+     * bees is spread evenly around it.
+     */
+    private static final double GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
+    /**
+     * {@code (√5 − 1) / 2}: spreads the heights of the spots evenly the same way.
+     */
+    private static final double GOLDEN_FRACTION = (Math.sqrt(5) - 1) / 2;
+    /**
+     * How far from the side of the mob, horizontally, the first spot is.
      */
     private static final double ATTACK_DISTANCE = 0.5;
+    /**
+     * The spots move out with {@code sqrt(spot)} by this much, so a crowd of bees does not overlap.
+     */
+    private static final double SPOT_DISTANCE_STEP = 0.25;
     /**
      * How high up the mob, as a share of its height, a bee attacks.
      */
     private static final double ATTACK_HEIGHT = 0.6;
     /**
-     * How much higher than {@link #ATTACK_HEIGHT} a bee may attack, so the bees around a mob do not
-     * all line up.
+     * How much higher than {@link #ATTACK_HEIGHT} a spot may be, so the bees around a mob do not all
+     * line up.
      */
     private static final double MAX_ATTACK_LIFT = 0.4;
 
@@ -140,7 +161,8 @@ class MobCombat {
             if (target.isEmpty()) continue;
 
             Mob mob = target.get();
-            Trip trip = new Trip(bee, mob, mob.getEntity(), random.nextInt(MIN_STRIKES, MAX_STRIKES + 1));
+            MobEntity entity = mob.getEntity();
+            Trip trip = new Trip(bee, mob, entity, freeSpot(entity), random.nextInt(MIN_STRIKES, MAX_STRIKES + 1));
             trips.put(slotId, trip);
             BeeWaypoint start = new BeeWaypoint(tick, Anchor.FOLLOW, null);
             flights.add(toMob(slotId, trip, start, index, tick, ownerLocation));
@@ -148,33 +170,59 @@ class MobCombat {
     }
 
     /**
-     * Plans the strike from where the bee is now: to a random point beside the mob, where it plays its
-     * attack animation until the strike lands.
+     * @return the lowest spot around the mob's spawn that no bee attacking it holds
+     */
+    private int freeSpot(MobEntity entity) {
+        Set<Integer> taken = new HashSet<>();
+        for (Trip trip : trips.values()) {
+            if (trip.entity == entity) {
+                taken.add(trip.spot);
+            }
+        }
+        int spot = 0;
+        while (taken.contains(spot)) {
+            spot++;
+        }
+        return spot;
+    }
+
+    /**
+     * Plans the strike from where the bee is now: to its spot beside the mob, unless it is there
+     * already, where it plays its attack animation until the strike lands.
      *
      * @param start where the bee is, as the flight's first waypoint
      */
     private BeeFlight toMob(int slotId, Trip trip, BeeWaypoint start, int index, int tick, Location ownerLocation) {
-        Mob mob = trip.mob;
-        Location center = trip.entity.getLocation();
-        double angle = random.nextDouble(2 * Math.PI);
-        double distance = mob.getWidth() / 2.0 + ATTACK_DISTANCE;
-        double[] point = {
-                center.getX() + Math.cos(angle) * distance,
-                center.getY() + mob.getHeight() * ATTACK_HEIGHT + random.nextDouble(MAX_ATTACK_LIFT),
-                center.getZ() + Math.sin(angle) * distance
-        };
-
-        Location from = swarm.locate(index, ownerLocation, tick);
-        Location to = new Location(center.getWorld(), point[0], point[1], point[2]);
-        int arriveTick = BeeSwarm.arrivalTick(tick, from, to);
+        double[] point = spotPoint(trip);
+        int arriveTick = tick;
+        List<BeeWaypoint> waypoints = new ArrayList<>(List.of(start));
+        if (!Arrays.equals(point, trip.attackPoint)) {
+            Location from = swarm.locate(index, ownerLocation, tick);
+            Location to = new Location(ownerLocation.getWorld(), point[0], point[1], point[2]);
+            arriveTick = BeeSwarm.arrivalTick(tick, from, to);
+            waypoints.add(new BeeWaypoint(arriveTick, Anchor.MOB, point));
+        }
 
         trip.attackPoint = point;
         trip.strikeTick = arriveTick + BeeSwarm.animationTicks(trip.bee.getAttackAnimationDuration());
-        return new BeeFlight(slotId, List.of(
-                start,
-                new BeeWaypoint(arriveTick, Anchor.MOB, point),
-                new BeeWaypoint(trip.strikeTick, Anchor.MOB, point)
-        ));
+        waypoints.add(new BeeWaypoint(trip.strikeTick, Anchor.MOB, point));
+        return new BeeFlight(slotId, List.copyOf(waypoints));
+    }
+
+    /**
+     * @return where the trip's spot around the mob is, from where the mob is now
+     */
+    private static double[] spotPoint(Trip trip) {
+        Mob mob = trip.mob;
+        Location center = trip.entity.getLocation();
+        double angle = trip.spot * GOLDEN_ANGLE;
+        double distance = mob.getWidth() / 2.0 + ATTACK_DISTANCE + SPOT_DISTANCE_STEP * Math.sqrt(trip.spot);
+        double lift = MAX_ATTACK_LIFT * ((trip.spot * GOLDEN_FRACTION) % 1);
+        return new double[]{
+                center.getX() + Math.cos(angle) * distance,
+                center.getY() + mob.getHeight() * ATTACK_HEIGHT + lift,
+                center.getZ() + Math.sin(angle) * distance
+        };
     }
 
     /**
@@ -204,11 +252,15 @@ class MobCombat {
          */
         private final MobEntity entity;
         /**
+         * The bee's spot around the mob, see {@link #spotPoint}.
+         */
+        private final int spot;
+        /**
          * Strikes the bee lands before it rejoins the swarm, the one it is making included.
          */
         private int strikesLeft;
         /**
-         * Where the bee makes its strike.
+         * Where the bee makes its strike, {@code null} until it heads for its spot.
          */
         private double[] attackPoint;
         /**
@@ -216,10 +268,11 @@ class MobCombat {
          */
         private int strikeTick;
 
-        private Trip(Bee bee, Mob mob, MobEntity entity, int strikesLeft) {
+        private Trip(Bee bee, Mob mob, MobEntity entity, int spot, int strikesLeft) {
             this.bee = bee;
             this.mob = mob;
             this.entity = entity;
+            this.spot = spot;
             this.strikesLeft = strikesLeft;
         }
 
