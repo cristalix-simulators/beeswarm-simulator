@@ -1,8 +1,7 @@
 package dev.matswuuu.simulator.beeswarm.sprout.glossary;
 
 import com.google.gson.annotations.SerializedName;
-import dev.matswuuu.simulator.beeswarm.sproutbean.SproutReward;
-import dev.matswuuu.simulator.game.GameObject;
+import dev.matswuuu.simulator.beeswarm.glossary.GlossaryRewardData;
 import dev.matswuuu.simulator.glossary.GlossaryMenuPayload;
 import dev.matswuuu.simulator.random.BigNumberRange;
 import dev.matswuuu.simulator.visual.display.Display;
@@ -40,22 +39,9 @@ public class SproutGlossaryMenuPayload extends GlossaryMenuPayload {
         @SerializedName("health")
         private BigNumberRange health;
         @SerializedName("rewards")
-        private Set<SproutRewardData> rewards;
+        private Set<GlossaryRewardData> rewards;
         @SerializedName("fieldRewards")
-        private Map<String, Set<SproutRewardData>> fieldRewards;
-
-    }
-
-    @Data
-    @NoArgsConstructor
-    public static class SproutRewardData {
-
-        @SerializedName("item")
-        private GameObject item;
-        @SerializedName("probability")
-        private double probability;
-        @SerializedName("quantity")
-        private BigNumberRange quantity;
+        private Map<String, Set<GlossaryRewardData>> fieldRewards;
 
     }
 

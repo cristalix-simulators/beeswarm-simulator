@@ -25,6 +25,8 @@ import dev.matswuuu.simulator.beeswarm.inventory.BeeSwarmOtherItemsPage;
 import dev.matswuuu.simulator.beeswarm.inventory.EquipmentPage;
 import dev.matswuuu.simulator.beeswarm.inventory.HiveItemsPage;
 import dev.matswuuu.simulator.beeswarm.line.LineRenderer;
+import dev.matswuuu.simulator.beeswarm.mob.glossary.MobGlossaryMenuPayload;
+import dev.matswuuu.simulator.beeswarm.mob.glossary.MobGlossaryPage;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
 import dev.matswuuu.simulator.beeswarm.settings.BeeSwarmSettingsPage;
 import dev.matswuuu.simulator.beeswarm.shop.ToolShopInfoElement;
@@ -88,6 +90,8 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
                 BeeGlossaryMenuPayload.CATEGORY, BeeGlossaryPage::new);
         getBean(GlossaryMenuManager.class).getMenu().registerPage(
                 SproutGlossaryMenuPayload.CATEGORY, SproutGlossaryPage::new);
+        getBean(GlossaryMenuManager.class).getMenu().registerPage(
+                MobGlossaryMenuPayload.CATEGORY, MobGlossaryPage::new);
         getBean(ShopMenuManager.class).getMenu().registerInfoElement(Tool.TYPE, new ToolShopInfoElement());
 
         VisualObjectService visualObjectService = getBean(VisualObjectService.class);

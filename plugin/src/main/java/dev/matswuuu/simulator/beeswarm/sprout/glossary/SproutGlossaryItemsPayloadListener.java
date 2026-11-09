@@ -5,6 +5,7 @@ import dev.matswuuu.message.MessageService;
 import dev.matswuuu.message.PayloadListener;
 import dev.matswuuu.simulator.beeswarm.field.Field;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
+import dev.matswuuu.simulator.beeswarm.glossary.GlossaryRewardData;
 import dev.matswuuu.simulator.beeswarm.sprout.config.SproutConfig;
 import dev.matswuuu.simulator.beeswarm.sprout.config.SproutDefinition;
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutReward;
@@ -102,7 +103,7 @@ public class SproutGlossaryItemsPayloadListener
         data.setRewards(definition.getRewards().stream()
                 .map(this::toReward)
                 .collect(Collectors.toSet()));
-        Map<String, Set<SproutGlossaryMenuPayload.SproutRewardData>> fieldRewards = new LinkedHashMap<>();
+        Map<String, Set<GlossaryRewardData>> fieldRewards = new LinkedHashMap<>();
         for (Map.Entry<String, Set<SproutReward>> entry : definition.getFieldRewards().entrySet()) {
             fieldRewards.put(entry.getKey(), entry.getValue().stream()
                     .map(this::toReward)
@@ -120,8 +121,8 @@ public class SproutGlossaryItemsPayloadListener
         return data;
     }
 
-    private SproutGlossaryMenuPayload.SproutRewardData toReward(SproutReward reward) {
-        SproutGlossaryMenuPayload.SproutRewardData data = new SproutGlossaryMenuPayload.SproutRewardData();
+    private GlossaryRewardData toReward(SproutReward reward) {
+        GlossaryRewardData data = new GlossaryRewardData();
         data.setItem(gameObjectService.create(reward.getItemName()));
         data.setProbability(reward.getProbability());
         data.setQuantity(reward.getQuantity());
