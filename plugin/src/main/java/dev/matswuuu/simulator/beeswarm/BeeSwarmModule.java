@@ -330,8 +330,6 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         enrichRewards(configModule.getMobConfig(), MobConfig::getMobs);
         this.mobService = new MobService(configModule.getMobConfig(), worldService, zoneIntersectionService,
                 rewardService, requirementService);
-        Bukkit.getScheduler().runTaskTimer(plugin, mobService::respawnMobs,
-                MobService.RESPAWN_TICKS_INTERVAL, MobService.RESPAWN_TICKS_INTERVAL);
         MobCombatService mobCombatService = new MobCombatService(beeSwarmService, mobService);
         Bukkit.getScheduler().runTaskTimer(plugin, mobCombatService::tick,
                 MobCombatService.TICKS_INTERVAL, MobCombatService.TICKS_INTERVAL);

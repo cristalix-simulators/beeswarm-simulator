@@ -75,7 +75,7 @@ public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefini
      */
     @NotNull
     @DurationMin(millis = 1)
-    private Duration conversionAnimationDuration = Duration.ofSeconds(3);
+    private Duration conversionAnimationDuration = Duration.ofMillis(800);
     /**
      * The animation of {@link #modelDisplay} the bee plays beside a mob while it attacks it. A bee
      * without one keeps playing the model's own animation there.

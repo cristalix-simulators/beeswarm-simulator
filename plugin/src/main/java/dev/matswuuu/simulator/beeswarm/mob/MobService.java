@@ -8,16 +8,13 @@ import dev.matswuuu.simulator.beeswarm.mob.config.MobDefinition;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.requirement.config.KillMobRequirement;
 import dev.matswuuu.simulator.number.BigNumber;
-import dev.matswuuu.simulator.player.SimulatorPlayer;
 import dev.matswuuu.simulator.requirement.RequirementService;
 import dev.matswuuu.simulator.requirement.listener.RequirementListener;
 import dev.matswuuu.simulator.reward.RewardService;
 import dev.matswuuu.simulator.world.SimulatorWorldService;
 import dev.matswuuu.simulator.world.zone.ZoneIntersectionService;
 import lombok.extern.slf4j.Slf4j;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -33,8 +30,8 @@ import java.util.Optional;
  *
  * <p>The player's bees fight the mobs, see {@link MobCombatService}. A bee cannot damage a mob of a
  * higher level than its own. A killed mob gives its rewards, counts towards
- * {@link KillMobRequirement} and comes back after its respawn interval, if the player is in its
- * spawn zone then, or the next time they walk into it otherwise.
+ * {@link KillMobRequirement} and comes back the next time the player walks into its spawn zone
+ * after its respawn interval has passed. Standing in the zone does not bring it back.
  *
  * <p>The zone listeners are registered once, when the service is created: a config reload does not
  * add or remove spawn zones.
@@ -42,7 +39,6 @@ import java.util.Optional;
 @Slf4j
 public class MobService {
 
-    public static final long RESPAWN_TICKS_INTERVAL = 20;
     /**
      * How far from the player, in blocks, their bees pick the mobs they attack.
      */
@@ -54,9 +50,10 @@ public class MobService {
     private final RequirementService requirementService;
 
     /**
-     * Registers a zone listener for the spawn zone of each configured mob.
+     * Checks the spawn zone and spawn point of each configured mob and registers a zone listener for
+     * each spawn zone.
      *
-     * @throws IllegalStateException if a spawn zone does not exist
+     * @throws IllegalStateException if a spawn zone or spawn point does not exist
      */
     public MobService(ConfigSupplier<MobConfig> mobConfig,
                       SimulatorWorldService worldService,
@@ -71,6 +68,9 @@ public class MobService {
         /* key = spawn zone name, value = ids of the mobs spawning in it */
         Map<String, List<String>> mobIdsByZone = new LinkedHashMap<>();
         for (MobDefinition definition : mobConfig.get().getMobs()) {
+            worldService.requireZone(definition.getSpawnZone());
+            worldService.requireLocation(definition.getSpawnPoint());
+
             mobIdsByZone.computeIfAbsent(definition.getSpawnZone(), _ -> new ArrayList<>())
                     .add(definition.getId());
         }
@@ -164,31 +164,6 @@ public class MobService {
      */
     public void despawnAll(BeeSwarmPlayer simulatorPlayer) {
         simulatorPlayer.getMobs().values().forEach(this::despawn);
-    }
-
-    /**
-     * Spawns the mobs whose respawn interval has passed for every player standing in their spawn
-     * zone. The players outside get them from the zone listener when they walk in.
-     */
-    public void respawnMobs() {
-        long now = System.currentTimeMillis();
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            BeeSwarmPlayer simulatorPlayer = SimulatorPlayer.get(player.getUniqueId());
-            if (simulatorPlayer == null) continue;
-
-            for (Mob mob : simulatorPlayer.getMobs().values()) {
-                // A mob without a spawn zone is still the one loaded from the database, before initMobs.
-                if (mob.getEntity() == null && mob.getRespawnAt() != 0 && !mob.isRespawning(now)
-                        && mob.getSpawnZone() != null && mob.getSpawnZone().contains(player)) {
-                    try {
-                        spawn(simulatorPlayer, mob);
-                    } catch (Exception exception) {
-                        log.error("Failed to respawn mob. playerId={}, mobId={}",
-                                simulatorPlayer.getId(), mob.getId(), exception);
-                    }
-                }
-            }
-        }
     }
 
     /**
