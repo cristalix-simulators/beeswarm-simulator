@@ -47,7 +47,10 @@ public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefini
     @NotNull
     private BigNumber conversionAmount;
     /**
-     * The damage the bee deals in combat. Nothing reads it yet: it is wired to the bee only.
+     * The damage the bee deals to a mob with each strike, see
+     * {@link dev.matswuuu.simulator.beeswarm.mob.MobService#hit}. A strike lands once the bee has
+     * played {@link #attackAnimation} for {@link #attackAnimationDuration}. A bee cannot damage a mob
+     * of a higher level than its own.
      */
     @NotNull
     private BigNumber damage;
@@ -73,6 +76,18 @@ public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefini
     @NotNull
     @DurationMin(millis = 1)
     private Duration conversionAnimationDuration = Duration.ofSeconds(3);
+    /**
+     * The animation of {@link #modelDisplay} the bee plays beside a mob while it attacks it. A bee
+     * without one keeps playing the model's own animation there.
+     */
+    private String attackAnimation = "attack";
+    /**
+     * How long the bee stays beside a mob playing {@link #attackAnimation} before its strike lands,
+     * which makes it the bee's attack cooldown.
+     */
+    @NotNull
+    @DurationMin(millis = 1)
+    private Duration attackAnimationDuration = Duration.ofSeconds(1);
     /**
      * The abilities the bee can spawn.
      */

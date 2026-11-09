@@ -50,6 +50,10 @@ public class Bee implements GameObject, HasRarity {
     private String conversionAnimation;
     @SerializedName("conversionAnimationDuration")
     private Duration conversionAnimationDuration;
+    @SerializedName("attackAnimation")
+    private String attackAnimation;
+    @SerializedName("attackAnimationDuration")
+    private Duration attackAnimationDuration;
     @SerializedName("abilities")
     private List<BeeAbility> abilities = Collections.emptyList();
 

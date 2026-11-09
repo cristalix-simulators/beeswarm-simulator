@@ -178,21 +178,26 @@ class SwarmBee {
     }
 
     /**
-     * Plays the gather animation while the bee gathers pollen and the conversion animation while it
-     * converts pollen in its hive slot, if it has them, and the model's own animation otherwise. The
-     * NBT is only written when the animation changes.
+     * Plays the gather animation while the bee gathers pollen, the conversion animation while it
+     * converts pollen in its hive slot and the attack animation while it attacks a mob, if it has
+     * them, and the model's own animation otherwise. The NBT is only written when the animation
+     * changes.
      *
      * @param gathering  whether the bee is gathering, see {@link BeeFlight#isGathering}
      * @param converting whether the bee is converting, see {@link BeeFlight#isConverting}
+     * @param attacking  whether the bee is attacking, see {@link BeeFlight#isAttacking}
      */
-    void animate(boolean gathering, boolean converting) {
+    void animate(boolean gathering, boolean converting, boolean attacking) {
         String gatherAnimation = data.getGatherAnimation();
         String conversionAnimation = data.getConversionAnimation();
+        String attackAnimation = data.getAttackAnimation();
         String next;
         if (gathering && gatherAnimation != null) {
             next = gatherAnimation;
         } else if (converting && conversionAnimation != null) {
             next = conversionAnimation;
+        } else if (attacking && attackAnimation != null) {
+            next = attackAnimation;
         } else {
             next = data.getModelDisplay().getAnimation();
         }

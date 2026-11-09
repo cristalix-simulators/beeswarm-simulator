@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.Location;
 
+import java.time.Duration;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
@@ -34,6 +35,7 @@ public class BeeSwarm {
      * put there at once instead of crossing the map.
      */
     private static final double MAX_FLIGHT_DISTANCE = FLIGHT_SPEED * MAX_FLIGHT_TICKS;
+    private static final long MILLIS_PER_TICK = 50;
 
     @Getter
     private final BeeSwarmPlayer owner;
@@ -91,7 +93,8 @@ public class BeeSwarm {
                 BeeRandom.hash(seed, slotId),
                 model != null && model.isValid() ? model : null,
                 bee.getGatherAnimation(),
-                bee.getConversionAnimation()
+                bee.getConversionAnimation(),
+                bee.getAttackAnimation()
         );
     }
 
@@ -235,6 +238,15 @@ public class BeeSwarm {
     public static int arrivalTick(int tick, Location from, Location to) {
         double distance = distance(from, to);
         return distance > MAX_FLIGHT_DISTANCE ? tick : tick + flightTicks(distance);
+    }
+
+    /**
+     * @return the duration of an animation in ticks, rounded up to a whole tick and at least one, so
+     * a bee always stays long enough for the client to play it
+     */
+    public static int animationTicks(Duration duration) {
+        long ticks = Math.ceilDiv(duration.toMillis(), MILLIS_PER_TICK);
+        return Math.clamp(ticks, 1, Integer.MAX_VALUE / 2);
     }
 
     private static int flightTicks(double distance) {

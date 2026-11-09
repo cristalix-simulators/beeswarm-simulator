@@ -62,6 +62,25 @@ public class BeeFlight {
 
     /**
      * @param tick the server tick, fractional on the client
+     * @return whether the bee is attacking a mob then: staying beside it, between two
+     * {@link BeeWaypoint.Anchor#MOB} waypoints at the same point. Moving from one point around the mob
+     * to the next is not attacking.
+     */
+    public boolean isAttacking(double tick) {
+        for (int next = 1; next < waypoints.size(); next++) {
+            BeeWaypoint from = waypoints.get(next - 1);
+            BeeWaypoint to = waypoints.get(next);
+            if (tick < from.getTick() || tick >= to.getTick()) continue;
+
+            return from.getAnchor() == BeeWaypoint.Anchor.MOB
+                    && to.getAnchor() == BeeWaypoint.Anchor.MOB
+                    && Arrays.equals(from.getPoint(), to.getPoint());
+        }
+        return false;
+    }
+
+    /**
+     * @param tick the server tick, fractional on the client
      * @return whether the bee is converting pollen then: staying in its hive slot, between two
      * {@link BeeWaypoint.Anchor#HIVE} waypoints
      */

@@ -179,7 +179,11 @@ public class BeeSwarmService implements Bean {
             } else {
                 bee.fly(flight, x, y, z, frameSeconds);
             }
-            bee.animate(flight != null && flight.isGathering(tick), flight != null && flight.isConverting(tick));
+            bee.animate(
+                    flight != null && flight.isGathering(tick),
+                    flight != null && flight.isConverting(tick),
+                    flight != null && flight.isAttacking(tick)
+            );
         }
     }
 

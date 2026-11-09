@@ -1,6 +1,7 @@
 package dev.matswuuu.simulator.beeswarm.field;
 
 import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
+import dev.matswuuu.simulator.beeswarm.mob.MobService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.pollen.PollenService;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarm;
@@ -31,6 +32,7 @@ public class FieldPollenGatheringService {
     private final BeeSwarmService beeSwarmService;
     private final FlowerService flowerService;
     private final PollenService pollenService;
+    private final MobService mobService;
     /**
      * Used on the main thread only.
      */
@@ -43,11 +45,13 @@ public class FieldPollenGatheringService {
     public FieldPollenGatheringService(FieldService fieldService,
                                        BeeSwarmService beeSwarmService,
                                        FlowerService flowerService,
-                                       PollenService pollenService) {
+                                       PollenService pollenService,
+                                       MobService mobService) {
         this.fieldService = fieldService;
         this.beeSwarmService = beeSwarmService;
         this.flowerService = flowerService;
         this.pollenService = pollenService;
+        this.mobService = mobService;
     }
 
     /**
@@ -104,7 +108,7 @@ public class FieldPollenGatheringService {
         if (simulatorPlayer == null) return;
 
         beeSwarmService.getSwarm(simulatorPlayer).ifPresent(swarm ->
-                gatherings.put(playerId, new FieldGathering(swarm, flowerService, pollenService, random)));
+                gatherings.put(playerId, new FieldGathering(swarm, flowerService, pollenService, mobService, random)));
     }
 
 }

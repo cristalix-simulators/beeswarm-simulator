@@ -21,8 +21,9 @@ public class BeeWaypoint {
     @SerializedName("anchor")
     private Anchor anchor;
     /**
-     * World coordinates of a {@link Anchor#HIVE}, {@link Anchor#FLOWER} or {@link Anchor#POINT}
-     * waypoint, {@code null} for the others, which move with the owner.
+     * World coordinates of a {@link Anchor#HIVE}, {@link Anchor#FLOWER},
+     * {@link Anchor#MOB} or {@link Anchor#POINT} waypoint, {@code null} for the
+     * others, which move with the owner.
      */
     @SerializedName("point")
     private double[] point;
@@ -32,24 +33,36 @@ public class BeeWaypoint {
         /**
          * The bee's place in the swarm, see {@link BeeMotion#follow}.
          */
-        @SerializedName("FOLLOW") FOLLOW,
+        @SerializedName("FOLLOW")
+        FOLLOW,
         /**
          * The bag on the owner's back, see {@link BeeMotion#bag}.
          */
-        @SerializedName("BAG") BAG,
+        @SerializedName("BAG")
+        BAG,
         /**
-         * Inside the bee's hive slot, where it plays its conversion animation while it converts, see
-         * {@link BeeFlight#isConverting}.
+         * Inside the bee's hive slot, where it plays its conversion animation
+         * while it converts, see {@link BeeFlight#isConverting}.
          */
-        @SerializedName("HIVE") HIVE,
+        @SerializedName("HIVE")
+        HIVE,
         /**
-         * On a flower, where the bee gathers pollen while it stays, see {@link BeeFlight#isGathering}.
+         * On a flower, where the bee gathers pollen while it stays, see
+         * {@link BeeFlight#isGathering}.
          */
-        @SerializedName("FLOWER") FLOWER,
+        @SerializedName("FLOWER")
+        FLOWER,
+        /**
+         * Beside a mob, where the bee plays its attack animation while it
+         * stays, see {@link BeeFlight#isAttacking}.
+         */
+        @SerializedName("MOB")
+        MOB,
         /**
          * Wherever the bee was when the server called it back.
          */
-        @SerializedName("POINT") POINT
+        @SerializedName("POINT")
+        POINT
 
     }
 

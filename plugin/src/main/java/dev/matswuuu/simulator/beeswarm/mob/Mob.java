@@ -36,7 +36,19 @@ public class Mob {
 
     /** Remaining health of the mob. */
     private double health;
+    /**
+     * Epoch millis the mob killed last respawns at, {@code 0} if it has not been killed since it
+     * last spawned.
+     */
+    private long respawnAt;
     /** The fake entity of the mob while it is spawned for the player, otherwise {@code null}. */
     private MobEntity entity;
+
+    /**
+     * @return whether the mob was killed and its respawn interval has not passed by {@code now}
+     */
+    public boolean isRespawning(long now) {
+        return respawnAt > now;
+    }
 
 }

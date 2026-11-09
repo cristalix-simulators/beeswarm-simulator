@@ -49,7 +49,6 @@ class HiveConversion {
      * How long a bee stays at the bag taking the pollen.
      */
     private static final int TAKE_TICKS = 6;
-    private static final long MILLIS_PER_TICK = 50;
 
     @Getter
     private final BeeSwarm swarm;
@@ -208,7 +207,7 @@ class HiveConversion {
         int bagTick = tick + BeeSwarm.flightTicks(from, bag);
         int takeTick = bagTick + TAKE_TICKS;
         int hiveTick = takeTick + BeeSwarm.flightTicks(bag, hive);
-        int doneTick = hiveTick + toTicks(conversionDuration);
+        int doneTick = hiveTick + BeeSwarm.animationTicks(conversionDuration);
 
         trips.put(slotId, new Trip(bee, promised, takeTick, doneTick, hiveCoordinates));
         return Optional.of(new BeeFlight(slotId, List.of(
@@ -237,15 +236,6 @@ class HiveConversion {
     private Bee getBee(int slotId) {
         HiveSlot slot = swarm.getOwner().getHiveSlots().get(slotId);
         return slot == null ? null : slot.getBee();
-    }
-
-    /**
-     * @return the duration in ticks, rounded up to a whole tick and at least one, so the bee always
-     * stays in its slot long enough for the client to play the animation
-     */
-    private static int toTicks(Duration duration) {
-        long ticks = Math.ceilDiv(duration.toMillis(), MILLIS_PER_TICK);
-        return (int) Math.clamp(ticks, 1, Integer.MAX_VALUE / 2);
     }
 
     private static final class Trip {

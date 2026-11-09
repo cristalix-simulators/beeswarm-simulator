@@ -4,6 +4,7 @@ import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.flower.Flower;
 import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlot;
+import dev.matswuuu.simulator.beeswarm.mob.MobService;
 import dev.matswuuu.simulator.beeswarm.pollen.PollenService;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeFlight;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarm;
@@ -46,6 +47,10 @@ import java.util.random.RandomGenerator;
  * <p>Once the owner steps off the field, every bee headed to or gathering on a flower turns back at
  * once: to the bag if it collected a flower this trip, straight into the swarm otherwise. The
  * gathering lasts until the last of them is back.
+ *
+ * <p>Fighting comes first: a bee that has a mob around the owner to attack, see
+ * {@link MobService#findTarget}, does not set off, and one on a trip heads home instead of hopping to
+ * its next flower or setting off again from the bag, so it is free for the mob once it is back.
  */
 class FieldGathering {
 
@@ -75,16 +80,22 @@ class FieldGathering {
     private final BeeSwarm swarm;
     private final FlowerService flowerService;
     private final PollenService pollenService;
+    private final MobService mobService;
     private final RandomGenerator random;
     /**
      * key = slot id
      */
     private final Map<Integer, Trip> trips = new HashMap<>();
 
-    FieldGathering(BeeSwarm swarm, FlowerService flowerService, PollenService pollenService, RandomGenerator random) {
+    FieldGathering(BeeSwarm swarm,
+                   FlowerService flowerService,
+                   PollenService pollenService,
+                   MobService mobService,
+                   RandomGenerator random) {
         this.swarm = swarm;
         this.flowerService = flowerService;
         this.pollenService = pollenService;
+        this.mobService = mobService;
         this.random = random;
     }
 
@@ -151,7 +162,7 @@ class FieldGathering {
             if (random.nextDouble() >= DEPART_CHANCE) continue;
 
             Bee bee = getBee(slotId);
-            if (bee == null) continue;
+            if (bee == null || hasMobTarget(bee, ownerLocation)) continue;
 
             BeeWaypoint start = new BeeWaypoint(tick, Anchor.FOLLOW, null);
             setOff(slotId, bee, start, index, tick, ownerLocation, field).ifPresent(flights::add);
@@ -161,7 +172,7 @@ class FieldGathering {
     /**
      * The bee is done on its flower: it collects the flower, unless someone got there first or the
      * bag is full, then hops to the next one near the owner, or heads home once it has visited its
-     * flowers, the owner left the field or the bag is full.
+     * flowers, the owner left the field, the bag is full or the bee has a mob to attack.
      */
     private void leaveFlower(int slotId,
                              Trip trip,
@@ -176,7 +187,7 @@ class FieldGathering {
         }
 
         BeeWaypoint start = new BeeWaypoint(tick, Anchor.FLOWER, flowerPoint(trip.flower));
-        if (trip.flowersLeft > 0 && field != null && hasRoom()) {
+        if (trip.flowersLeft > 0 && field != null && hasRoom() && !hasMobTarget(trip.bee, ownerLocation)) {
             Optional<Flower> next = pickFlower(field, ownerLocation);
             if (next.isPresent()) {
                 trip.flowersLeft--;
@@ -189,7 +200,7 @@ class FieldGathering {
 
     /**
      * The bee leaves the bag and sets off on a new trip straight from there while the owner is on a
-     * field and the bag has room, or rejoins the swarm otherwise.
+     * field, the bag has room and the bee has no mob to attack, or rejoins the swarm otherwise.
      */
     private void leaveBag(int slotId,
                           Trip trip,
@@ -201,7 +212,7 @@ class FieldGathering {
         trips.remove(slotId);
 
         BeeWaypoint bag = new BeeWaypoint(tick, Anchor.BAG, null);
-        Optional<BeeFlight> next = field != null && hasRoom()
+        Optional<BeeFlight> next = field != null && hasRoom() && !hasMobTarget(trip.bee, ownerLocation)
                 ? setOff(slotId, trip.bee, bag, index, tick, ownerLocation, field)
                 : Optional.empty();
         if (next.isEmpty()) {
@@ -316,6 +327,13 @@ class FieldGathering {
      */
     private boolean hasRoom() {
         return pollenService.getFreeSpace(swarm.getOwner()).greaterThan(BigNumber.ZERO);
+    }
+
+    /**
+     * @return whether the bee has a mob around the owner to attack, which it leaves gathering for
+     */
+    private boolean hasMobTarget(Bee bee, Location ownerLocation) {
+        return mobService.findTarget(swarm.getOwner(), bee, ownerLocation).isPresent();
     }
 
     private Bee getBee(int slotId) {

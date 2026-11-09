@@ -7,6 +7,7 @@ import dev.matswuuu.simulator.beeswarm.antpass.persistent.AntPassDocument;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.bee.BeeFactory;
 import dev.matswuuu.simulator.beeswarm.bee.BeeService;
+import dev.matswuuu.simulator.beeswarm.bee.ability.AttackingAbilityStateProvider;
 import dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbilityService;
 import dev.matswuuu.simulator.beeswarm.bee.ability.GatheringAbilityStateProvider;
 import dev.matswuuu.simulator.beeswarm.bee.ability.IdlingAbilityStateProvider;
@@ -66,6 +67,7 @@ import dev.matswuuu.simulator.beeswarm.hive.listener.ApplyEggPayloadListener;
 import dev.matswuuu.simulator.beeswarm.hive.listener.ClickHiveSlotPayloadListener;
 import dev.matswuuu.simulator.beeswarm.hive.listener.FeedTreatPayloadListener;
 import dev.matswuuu.simulator.beeswarm.hive.listener.TreatPreviewPayloadListener;
+import dev.matswuuu.simulator.beeswarm.mob.MobCombatService;
 import dev.matswuuu.simulator.beeswarm.mob.MobService;
 import dev.matswuuu.simulator.beeswarm.mob.config.MobConfig;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
@@ -326,7 +328,14 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         this.sproutService = sproutService;
         pollenService.register(sproutService);
         enrichRewards(configModule.getMobConfig(), MobConfig::getMobs);
-        this.mobService = new MobService(configModule.getMobConfig(), worldService, zoneIntersectionService);
+        this.mobService = new MobService(configModule.getMobConfig(), worldService, zoneIntersectionService,
+                rewardService, requirementService);
+        Bukkit.getScheduler().runTaskTimer(plugin, mobService::respawnMobs,
+                MobService.RESPAWN_TICKS_INTERVAL, MobService.RESPAWN_TICKS_INTERVAL);
+        MobCombatService mobCombatService = new MobCombatService(beeSwarmService, mobService);
+        Bukkit.getScheduler().runTaskTimer(plugin, mobCombatService::tick,
+                MobCombatService.TICKS_INTERVAL, MobCombatService.TICKS_INTERVAL);
+        beeAbilityService.registerStateProvider(new AttackingAbilityStateProvider(mobCombatService));
         glossaryService.addCategory(new GlossaryCategory(
                 BeeGlossaryMenuPayload.CATEGORY, "Пчёлы", null));
         glossaryService.addCategory(new GlossaryCategory(
@@ -346,7 +355,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 HivePollenConversionService.TICKS_INTERVAL, HivePollenConversionService.TICKS_INTERVAL);
 
         FieldPollenGatheringService fieldPollenGatheringService =
-                new FieldPollenGatheringService(fieldService, beeSwarmService, flowerService, pollenService);
+                new FieldPollenGatheringService(fieldService, beeSwarmService, flowerService, pollenService, mobService);
         Bukkit.getScheduler().runTaskTimer(plugin, fieldPollenGatheringService::tick,
                 FieldPollenGatheringService.TICKS_INTERVAL, FieldPollenGatheringService.TICKS_INTERVAL);
 

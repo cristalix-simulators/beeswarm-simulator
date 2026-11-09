@@ -41,5 +41,11 @@ public class SwarmBeeData {
      */
     @SerializedName("conversionAnimation")
     private String conversionAnimation;
+    /**
+     * The animation of {@link #modelDisplay} the bee plays beside a mob while it attacks it, or
+     * {@code null} to keep playing the model's own.
+     */
+    @SerializedName("attackAnimation")
+    private String attackAnimation;
 
 }

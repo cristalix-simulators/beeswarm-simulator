@@ -9,8 +9,8 @@ import lombok.EqualsAndHashCode;
 /**
  * Kill a number of mobs, optionally of one kind.
  *
- * <p>Nothing reports a kill yet, so this requirement cannot progress until a mob service calls the
- * requirement listeners with {@link #QUANTITY} and {@link #MOB_NAME}.
+ * <p>{@link dev.matswuuu.simulator.beeswarm.mob.MobService} reports every kill with
+ * {@link #QUANTITY} and {@link #MOB_NAME}, which is the id of the mob in the mob config.
  */
 @EqualsAndHashCode(callSuper = true)
 @Data
@@ -27,7 +27,7 @@ public class KillMobRequirement extends Requirement {
     public static final String MOB_NAME = "killMobName";
 
     /**
-     * The name of the mob that counts. Null means any mob.
+     * The id of the mob that counts. Null means any mob.
      */
     private String mobName;
     @Valid
