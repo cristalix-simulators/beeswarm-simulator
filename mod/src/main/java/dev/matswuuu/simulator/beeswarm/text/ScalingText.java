@@ -15,26 +15,38 @@ import gg.cristalix.enginex.math.V3;
 import gg.cristalix.enginex.render.context.type.WorldContext;
 import org.lwjgl.opengl.GL11;
 
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * A text shown in the world once: it faces the camera, floats up and keeps the same on-screen size at
  * any distance ({@link VisualUtils#registerDistanceScale}), then fades out and removes itself. Unlike
- * a visual object it has no id, nothing tracks it and the server cannot update or remove it.
+ * a visual object it has no id and the server cannot update it, but tagged texts can be removed
+ * early with {@link #removeTagged}.
  */
 public class ScalingText extends Text {
 
+    /**
+     * key = tag. The tagged texts still shown.
+     */
+    private static final Map<String, Set<ScalingText>> TAGGED = new HashMap<>();
+
     private final World startWorld = Enginex.getWorld();
+    private final String tag;
     private double animationScale;
 
-    private ScalingText(V3 pos, String value) {
+    private ScalingText(V3 pos, String value, String tag) {
+        this.tag = tag;
         setOrigin(new V3(0.5, 0.5, 0.5));
         setValue(value);
         setPos(pos);
 
         registerEvent(PreTickEvent.class, event -> {
             if (!Objects.equals(startWorld, Enginex.getWorld())) {
-                WorldContext.remove(this);
+                remove();
             }
         });
         registerEvent(PreRenderEvent.class, event -> GL11.glDepthFunc(GL11.GL_ALWAYS));
@@ -48,16 +60,50 @@ public class ScalingText extends Text {
         Animation.play(this, "scale", 0.3, (element, progress) -> animationScale = progress)
                 .playAfter(1, (element, progress) -> {})
                 .playAfter(0.3, (element, progress) -> animationScale = 1 - progress)
-                .onComplete(WorldContext::remove);
+                .onComplete(element -> remove());
+    }
+
+    private void remove() {
+        WorldContext.remove(this);
+        if (tag == null) return;
+
+        Set<ScalingText> texts = TAGGED.get(tag);
+        if (texts != null && texts.remove(this) && texts.isEmpty()) {
+            TAGGED.remove(tag);
+        }
     }
 
     /**
      * Shows the text at the position until it fades out.
      */
     public static void show(V3 pos, String value) {
-        ScalingText text = new ScalingText(pos, value);
+        show(pos, value, null);
+    }
+
+    /**
+     * Shows the text at the position until it fades out or, if tagged, until
+     * {@link #removeTagged} removes its tag.
+     */
+    public static void show(V3 pos, String value, String tag) {
+        ScalingText text = new ScalingText(pos, value, tag);
+        if (tag != null) {
+            TAGGED.computeIfAbsent(tag, key -> new HashSet<>()).add(text);
+        }
         text.playAnimation();
         WorldContext.add(text);
+    }
+
+    /**
+     * Removes every still shown text with the tag at once, without fading it out.
+     */
+    public static void removeTagged(String tag) {
+        Set<ScalingText> texts = TAGGED.remove(tag);
+        if (texts == null) return;
+
+        for (ScalingText text : texts) {
+            Animation.stop(text);
+            WorldContext.remove(text);
+        }
     }
 
     @Override

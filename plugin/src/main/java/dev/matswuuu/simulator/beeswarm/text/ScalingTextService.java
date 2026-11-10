@@ -36,8 +36,16 @@ public class ScalingTextService {
      * Shows the text at the location to the player with the next {@link #tick()}.
      */
     public void show(BeeSwarmPlayer simulatorPlayer, Location location, String text) {
+        show(simulatorPlayer, location, text, null);
+    }
+
+    /**
+     * Shows the tagged text at the location to the player with the next {@link #tick()}. The client
+     * first removes the texts with the same tag it still shows, see {@link ScalingTextData#getTag()}.
+     */
+    public void show(BeeSwarmPlayer simulatorPlayer, Location location, String text, String tag) {
         pending.computeIfAbsent(simulatorPlayer.getId(), _ -> new ArrayList<>())
-                .add(new ScalingTextData(MessageUtils.toArray(location), text));
+                .add(new ScalingTextData(MessageUtils.toArray(location), text, tag));
     }
 
     /**

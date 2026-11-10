@@ -24,5 +24,12 @@ public class ScalingTextData {
      */
     @SerializedName("text")
     private String text;
+    /**
+     * Texts that share a tag replace each other: before showing the texts of a message, the client
+     * removes every still shown text with a tag found in it. {@code null} for an untagged text that
+     * is never removed early.
+     */
+    @SerializedName("tag")
+    private String tag;
 
 }

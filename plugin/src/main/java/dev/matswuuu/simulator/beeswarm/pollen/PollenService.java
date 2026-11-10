@@ -34,6 +34,7 @@ public class PollenService {
     private static final long MERGE_WINDOW = 800;
     private static final long POLLEN_TEXT_MERGE_WINDOW = 1000;
     private static final int MAX_POLLEN_TEXT_GROUPS = 5;
+    private static final String POLLEN_TEXT_TAG = "pollen";
     private static final long BAG_FULL_COOLDOWN_SECONDS = 3;
     /**
      * How high above the bottom of the flower block, in blocks, the collected pollen text appears.
@@ -94,7 +95,7 @@ public class PollenService {
      * Collects the pollen put into the bag for {@value #POLLEN_TEXT_MERGE_WINDOW} ms, then shows it
      * over the flowers split into a random number of randomly composed groups, one text per group.
      * A group holds pollen of one flower color and is tinted with it. A group that rounds down to
-     * nothing is not shown.
+     * nothing is not shown. The new texts replace the pollen texts the client still shows.
      */
     @SneakyThrows
     private void showPollenText(BeeSwarmPlayer simulatorPlayer, Flower flower, BigNumber pollen) {
@@ -104,7 +105,7 @@ public class PollenService {
             for (PollenTextData.Entry group : textData.group()) {
                 if (group.pollen().lessThan(1)) continue;
                 String text = "%s+%s".formatted(group.color().getTextColor(), group.pollen().getFormatted());
-                scalingTextService.show(simulatorPlayer, group.location(), text);
+                scalingTextService.show(simulatorPlayer, group.location(), text, POLLEN_TEXT_TAG);
             }
             textData = playerPollenTexts.get(simulatorPlayer.getId(), PollenTextData::new);
         }
