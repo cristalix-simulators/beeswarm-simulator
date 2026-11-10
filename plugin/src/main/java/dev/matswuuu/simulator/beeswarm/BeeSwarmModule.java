@@ -457,7 +457,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         messageService.registerListener(new ApplyEggPayloadListener(eggService, hiveSlotMenu, hiveSlotService));
         messageService.registerListener(new BeeGlossaryItemsPayloadListener(messageService, configModule.getBeeConfig(), beeAbilityService));
         messageService.registerListener(new SproutGlossaryItemsPayloadListener(messageService, configModule.getSproutConfig(), fieldService, gameObjectService));
-        messageService.registerListener(new MobGlossaryItemsPayloadListener(messageService, configModule.getMobConfig(), gameObjectService));
+        messageService.registerListener(new MobGlossaryItemsPayloadListener(messageService, configModule.getMobConfig(), gameObjectService, worldService));
         messageService.registerListener(new PlayerSettingsUpdatePayloadListener<>(settingsService, BeeSwarmPlayerSettings.class));
         messageService.registerListener(new RequestLoadHiveItemsPayloadListener(inventoryMenu));
         messageService.registerListener(new RequestLoadEquipmentPayloadListener(inventoryMenu));

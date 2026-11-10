@@ -12,6 +12,8 @@ import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.random.IntRange;
 import dev.matswuuu.simulator.reward.config.GameObjectReward;
 import dev.matswuuu.simulator.stat.range.StatRangeSet;
+import dev.matswuuu.simulator.world.SimulatorWorld;
+import dev.matswuuu.simulator.world.SimulatorWorldService;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
@@ -26,15 +28,18 @@ public class MobGlossaryItemsPayloadListener
     private final MessageService messageService;
     private final ConfigSupplier<MobConfig> mobConfig;
     private final GameObjectService gameObjectService;
+    private final SimulatorWorldService worldService;
 
     public MobGlossaryItemsPayloadListener(
             MessageService messageService,
             ConfigSupplier<MobConfig> mobConfig,
-            GameObjectService gameObjectService
+            GameObjectService gameObjectService,
+            SimulatorWorldService worldService
     ) {
         this.messageService = messageService;
         this.mobConfig = mobConfig;
         this.gameObjectService = gameObjectService;
+        this.worldService = worldService;
     }
 
     @Override
@@ -84,6 +89,9 @@ public class MobGlossaryItemsPayloadListener
         data.setName(definition.getId());
         data.setDisplayName(definition.getDisplayName());
         data.setDisplay(definition.getModelDisplay());
+        data.setLocation(worldService.getWorld(worldService.requireLocation(definition.getSpawnPoint()).getWorld())
+                .map(SimulatorWorld::getDisplayName)
+                .orElse(""));
         data.setAvailable(true);
 
         StatRangeSet emptyStats = new StatRangeSet();
