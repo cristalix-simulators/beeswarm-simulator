@@ -4,6 +4,7 @@ import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.simulator.beeswarm.flower.Flower;
+import dev.matswuuu.simulator.beeswarm.flower.FlowerColor;
 import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooFlowerState;
 import dev.matswuuu.simulator.beeswarm.flower.state.goo.config.GooConfig;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
@@ -31,6 +32,8 @@ public class PollenService {
     private static final String POLLEN_RESOURCE = "pollen";
     private static final String HONEY_RESOURCE = "honey";
     private static final long MERGE_WINDOW = 800;
+    private static final long POLLEN_TEXT_MERGE_WINDOW = 1000;
+    private static final int MAX_POLLEN_TEXT_GROUPS = 5;
     private static final long BAG_FULL_COOLDOWN_SECONDS = 3;
     /**
      * How high above the bottom of the flower block, in blocks, the collected pollen text appears.
@@ -38,6 +41,9 @@ public class PollenService {
     private static final double POLLEN_TEXT_HEIGHT = 1;
 
     private final Cache<UUID, VisualData> playerVisuals = CacheBuilder.newBuilder()
+            .expireAfterWrite(30, TimeUnit.SECONDS)
+            .build();
+    private final Cache<UUID, PollenTextData> playerPollenTexts = CacheBuilder.newBuilder()
             .expireAfterWrite(30, TimeUnit.SECONDS)
             .build();
     private final List<PollenCollectListener> listeners = new ArrayList<>();
@@ -81,6 +87,31 @@ public class PollenService {
                         .build();
                 Wada.get().getAlertManager().sendCursorMessage(cursorMessage, simulatorPlayer.getPlayer());
             }
+        }
+    }
+
+    /**
+     * Collects the pollen put into the bag for {@value #POLLEN_TEXT_MERGE_WINDOW} ms, then shows it
+     * over the flowers split into a random number of randomly composed groups, one text per group.
+     * A group holds pollen of one flower color and is tinted with it. A group that rounds down to
+     * nothing is not shown.
+     */
+    @SneakyThrows
+    private void showPollenText(BeeSwarmPlayer simulatorPlayer, Flower flower, BigNumber pollen) {
+        PollenTextData textData = playerPollenTexts.get(simulatorPlayer.getId(), PollenTextData::new);
+        if (!textData.shouldMerge()) {
+            playerPollenTexts.invalidate(simulatorPlayer.getId());
+            for (PollenTextData.Entry group : textData.group()) {
+                if (group.pollen().lessThan(1)) continue;
+                String text = "%s+%s".formatted(group.color().getTextColor(), group.pollen().getFormatted());
+                scalingTextService.show(simulatorPlayer, group.location(), text);
+            }
+            textData = playerPollenTexts.get(simulatorPlayer.getId(), PollenTextData::new);
+        }
+
+        if (pollen.greaterThan(BigNumber.ZERO)) {
+            Location location = flower.getBlock().getLocation().add(0.5, POLLEN_TEXT_HEIGHT, 0.5);
+            textData.merge(location, flower.getColor(), pollen);
         }
     }
 
@@ -162,16 +193,6 @@ public class PollenService {
         }
     }
 
-    /**
-     * Shows the pollen put into the bag over the flower, unless it rounds down to nothing.
-     */
-    private void showPollenText(BeeSwarmPlayer simulatorPlayer, Flower flower, BigNumber pollen) {
-        if (pollen.lessThan(1)) return;
-
-        Location location = flower.getBlock().getLocation().add(0.5, POLLEN_TEXT_HEIGHT, 0.5);
-        scalingTextService.show(simulatorPlayer, location, "§6+%s".formatted(pollen.getFormatted()));
-    }
-
     private void creditRequirements(BeeSwarmPlayer simulatorPlayer,
                                     Flower flower,
                                     BigNumber finalPollen,
@@ -245,6 +266,65 @@ public class PollenService {
         public void merge(BigNumber pollen, BigNumber honey) {
             this.pollen = this.pollen.add(pollen);
             this.honey = this.honey.add(honey);
+        }
+
+    }
+
+    private static class PollenTextData {
+
+        private final long initTime = System.currentTimeMillis();
+        private final List<Entry> entries = new ArrayList<>();
+
+        public boolean shouldMerge() {
+            return System.currentTimeMillis() < initTime + POLLEN_TEXT_MERGE_WINDOW;
+        }
+
+        public void merge(Location location, FlowerColor color, BigNumber pollen) {
+            entries.add(new Entry(location, color, pollen));
+        }
+
+        /**
+         * Splits the collected entries into a random number, at most
+         * {@value #MAX_POLLEN_TEXT_GROUPS}, of non-empty groups with random members of one flower
+         * color each. Every collected color gets at least one group. Each group is shown over the
+         * flower of one of its members.
+         */
+        public List<Entry> group() {
+            if (entries.isEmpty()) return List.of();
+
+            ThreadLocalRandom random = ThreadLocalRandom.current();
+            List<Entry> shuffled = new ArrayList<>(entries);
+            Collections.shuffle(shuffled, random);
+
+            Map<FlowerColor, List<Integer>> colorGroups = new EnumMap<>(FlowerColor.class);
+            List<Entry> groups = new ArrayList<>();
+            List<Entry> rest = new ArrayList<>();
+            for (Entry entry : shuffled) {
+                if (colorGroups.containsKey(entry.color())) {
+                    rest.add(entry);
+                } else {
+                    colorGroups.put(entry.color(), new ArrayList<>(List.of(groups.size())));
+                    groups.add(entry);
+                }
+            }
+
+            int maxGroups = Math.clamp(shuffled.size(), groups.size(), MAX_POLLEN_TEXT_GROUPS);
+            int groupCount = random.nextInt(groups.size(), maxGroups + 1);
+            for (Entry entry : rest) {
+                List<Integer> indices = colorGroups.get(entry.color());
+                if (groups.size() < groupCount) {
+                    indices.add(groups.size());
+                    groups.add(entry);
+                } else {
+                    int index = indices.get(random.nextInt(indices.size()));
+                    Entry group = groups.get(index);
+                    groups.set(index, new Entry(group.location(), group.color(), group.pollen().add(entry.pollen())));
+                }
+            }
+            return groups;
+        }
+
+        private record Entry(Location location, FlowerColor color, BigNumber pollen) {
         }
 
     }

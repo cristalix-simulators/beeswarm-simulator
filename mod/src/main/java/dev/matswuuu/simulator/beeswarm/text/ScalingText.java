@@ -2,12 +2,20 @@ package dev.matswuuu.simulator.beeswarm.text;
 
 import dev.matswuuu.simulator.util.VisualUtils;
 import dev.xdark.clientapi.render.font.Font;
+import dev.xdark.clientapi.world.World;
 import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.animation.Animation;
 import gg.cristalix.enginex.animation.easing.EasingFunc;
 import gg.cristalix.enginex.animation.simple.SimpleAnimation;
 import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.event.tick.PostRenderEvent;
+import gg.cristalix.enginex.event.tick.PreRenderEvent;
+import gg.cristalix.enginex.event.tick.PreTickEvent;
 import gg.cristalix.enginex.math.V3;
 import gg.cristalix.enginex.render.context.type.WorldContext;
+import org.lwjgl.opengl.GL11;
+
+import java.util.Objects;
 
 /**
  * A text shown in the world once: it faces the camera, floats up and keeps the same on-screen size at
@@ -16,24 +24,31 @@ import gg.cristalix.enginex.render.context.type.WorldContext;
  */
 public class ScalingText extends Text {
 
-    /**
-     * How long the text is fully visible, in seconds.
-     */
-    private static final double SHOW_SECONDS = 0.8;
-    /**
-     * How long the text takes to fade out after {@link #SHOW_SECONDS}, in seconds.
-     */
-    private static final double FADE_SECONDS = 0.4;
+    private final World startWorld = Enginex.getWorld();
+    private double animationScale;
 
     private ScalingText(V3 pos, String value) {
-        setFont(Font.MINECRAFT_TEN_V2);
-        setLineHeight(14);
         setOrigin(new V3(0.5, 0.5, 0.5));
         setValue(value);
         setPos(pos);
 
+        registerEvent(PreTickEvent.class, event -> {
+            if (!Objects.equals(startWorld, Enginex.getWorld())) {
+                WorldContext.remove(this);
+            }
+        });
+        registerEvent(PreRenderEvent.class, event -> GL11.glDepthFunc(GL11.GL_ALWAYS));
+        registerEvent(PostRenderEvent.class, event -> GL11.glDepthFunc(GL11.GL_LEQUAL));
+
         VisualUtils.registerRotation(this);
-        VisualUtils.registerDistanceScale(this);
+        VisualUtils.registerDistanceScale(this, distance -> distance * 0.05 * animationScale);
+    }
+
+    private void playAnimation() {
+        Animation.play(this, "scale", 0.3, (element, progress) -> animationScale = progress)
+                .playAfter(1, (element, progress) -> {})
+                .playAfter(0.3, (element, progress) -> animationScale = 1 - progress)
+                .onComplete(WorldContext::remove);
     }
 
     /**
@@ -41,10 +56,8 @@ public class ScalingText extends Text {
      */
     public static void show(V3 pos, String value) {
         ScalingText text = new ScalingText(pos, value);
+        text.playAnimation();
         WorldContext.add(text);
-        Enginex.getTimerManager().after(SHOW_SECONDS, task -> SimpleAnimation
-                .playAlpha(text, 0, FADE_SECONDS, EasingFunc.LINEAR)
-                .onComplete(WorldContext::remove));
     }
 
     @Override
