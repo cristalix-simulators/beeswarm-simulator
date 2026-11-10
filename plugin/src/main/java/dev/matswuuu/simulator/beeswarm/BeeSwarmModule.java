@@ -112,6 +112,7 @@ import dev.matswuuu.simulator.beeswarm.sproutbean.persistent.SproutBeanDocument;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmService;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmSettingsHandler;
 import dev.matswuuu.simulator.beeswarm.swarm.command.BeeSwarmDebugCommand;
+import dev.matswuuu.simulator.beeswarm.text.ScalingTextService;
 import dev.matswuuu.simulator.beeswarm.ticket.Ticket;
 import dev.matswuuu.simulator.beeswarm.ticket.TicketFactory;
 import dev.matswuuu.simulator.beeswarm.ticket.persistent.TicketDocument;
@@ -306,7 +307,10 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 )
         ));
 
-        PollenService pollenService = new PollenService(configModule.getGooConfig(), requirementService);
+        ScalingTextService scalingTextService = new ScalingTextService(messageService);
+        Bukkit.getScheduler().runTaskTimer(plugin, scalingTextService::tick,
+                ScalingTextService.TICKS_INTERVAL, ScalingTextService.TICKS_INTERVAL);
+        PollenService pollenService = new PollenService(configModule.getGooConfig(), requirementService, scalingTextService);
         FlowerService flowerService = new FlowerService(configModule.getFlowerConfig(), pollenService);
         flowerService.registerStateHandler(GooFlowerState.class,
                 new GooFlowerStateHandler(configModule.getGooConfig()));
@@ -338,7 +342,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         pollenService.register(sproutService);
         enrichRewards(configModule.getMobConfig(), MobConfig::getMobs);
         this.mobService = new MobService(configModule.getMobConfig(), worldService, zoneIntersectionService,
-                rewardService, requirementService, visualObjectService);
+                rewardService, requirementService, visualObjectService, scalingTextService);
         MobCombatService mobCombatService = new MobCombatService(beeSwarmService, mobService);
         Bukkit.getScheduler().runTaskTimer(plugin, mobCombatService::tick,
                 MobCombatService.TICKS_INTERVAL, MobCombatService.TICKS_INTERVAL);

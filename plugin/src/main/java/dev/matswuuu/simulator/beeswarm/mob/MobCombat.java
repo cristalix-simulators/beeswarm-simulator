@@ -25,12 +25,12 @@ import java.util.random.RandomGenerator;
 /**
  * One player's bees attacking the mobs spawned for that player.
  *
- * <p>Every bee makes its own trips: it picks the nearest mob around the owner it can damage, see
- * {@link MobService#findTarget}, flies up to its own spot beside it and plays its attack animation
- * there for the bee's attack animation duration, and only then does the strike land, so the duration
- * is the bee's attack cooldown. It stays on its spot and attacks again, two to five times, then
- * rejoins the swarm. A bee whose level is below the mob's cannot damage it, so it never sets off for
- * it.
+ * <p>Every bee makes its own trips: it picks the nearest mob around the owner it can damage, or the
+ * nearest one at all if there is none, see {@link MobService#findTarget}, flies up to its own spot
+ * beside it and plays its attack animation there for the bee's attack animation duration, and only
+ * then does the strike land, so the duration is the bee's attack cooldown. It stays on its spot and
+ * attacks again, two to five times, then rejoins the swarm. A bee whose level is below the mob's
+ * cannot damage it: its strikes miss.
  *
  * <p>The bees attacking a mob surround it. Each takes the lowest spot number no other bee attacking
  * that mob holds, and spot {@code n} sits {@code n} golden angles round the mob, a little farther out
@@ -136,7 +136,8 @@ class MobCombat {
         }
         if (tick < trip.strikeTick) return;
 
-        boolean killed = mobService.hit(swarm.getOwner(), trip.mob, trip.bee);
+        Location beeLocation = swarm.locate(index.getAsInt(), ownerLocation, tick);
+        boolean killed = mobService.hit(swarm.getOwner(), trip.mob, trip.bee, beeLocation);
         if (!killed && --trip.strikesLeft > 0) {
             BeeWaypoint start = new BeeWaypoint(tick, Anchor.MOB, trip.attackPoint);
             flights.add(toMob(slotId, trip, start, index.getAsInt(), tick, ownerLocation));

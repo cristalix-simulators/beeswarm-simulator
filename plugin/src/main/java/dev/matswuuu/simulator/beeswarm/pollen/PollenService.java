@@ -10,6 +10,7 @@ import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.requirement.config.CollectPollenRequirement;
 import dev.matswuuu.simulator.beeswarm.requirement.config.MakeHoneyRequirement;
 import dev.matswuuu.simulator.beeswarm.stat.BeeSwarmStats;
+import dev.matswuuu.simulator.beeswarm.text.ScalingTextService;
 import dev.matswuuu.simulator.notification.NotificationService;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.requirement.RequirementService;
@@ -18,6 +19,7 @@ import dev.matswuuu.simulator.util.CooldownUtils;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.alert.data.CursorMessage;
 import lombok.SneakyThrows;
+import org.bukkit.Location;
 
 import java.time.Duration;
 import java.util.*;
@@ -30,6 +32,10 @@ public class PollenService {
     private static final String HONEY_RESOURCE = "honey";
     private static final long MERGE_WINDOW = 800;
     private static final long BAG_FULL_COOLDOWN_SECONDS = 3;
+    /**
+     * How high above the bottom of the flower block, in blocks, the collected pollen text appears.
+     */
+    private static final double POLLEN_TEXT_HEIGHT = 1;
 
     private final Cache<UUID, VisualData> playerVisuals = CacheBuilder.newBuilder()
             .expireAfterWrite(30, TimeUnit.SECONDS)
@@ -37,10 +43,14 @@ public class PollenService {
     private final List<PollenCollectListener> listeners = new ArrayList<>();
     private final ConfigSupplier<GooConfig> gooConfig;
     private final RequirementService requirementService;
+    private final ScalingTextService scalingTextService;
 
-    public PollenService(ConfigSupplier<GooConfig> gooConfig, RequirementService requirementService) {
+    public PollenService(ConfigSupplier<GooConfig> gooConfig,
+                         RequirementService requirementService,
+                         ScalingTextService scalingTextService) {
         this.gooConfig = gooConfig;
         this.requirementService = requirementService;
+        this.scalingTextService = scalingTextService;
     }
 
     public void register(PollenCollectListener listener) {
@@ -144,11 +154,22 @@ public class PollenService {
         simulatorPlayer.addResource(HONEY_RESOURCE, honey);
 
         showVisuals(simulatorPlayer, finalPollen, honey);
+        showPollenText(simulatorPlayer, flower, finalPollen);
         creditRequirements(simulatorPlayer, flower, finalPollen, honey);
 
         for (PollenCollectListener listener : listeners) {
             listener.onCollect(simulatorPlayer, pollen, finalPollen, honey);
         }
+    }
+
+    /**
+     * Shows the pollen put into the bag over the flower, unless it rounds down to nothing.
+     */
+    private void showPollenText(BeeSwarmPlayer simulatorPlayer, Flower flower, BigNumber pollen) {
+        if (pollen.lessThan(1)) return;
+
+        Location location = flower.getBlock().getLocation().add(0.5, POLLEN_TEXT_HEIGHT, 0.5);
+        scalingTextService.show(simulatorPlayer, location, "§6+%s".formatted(pollen.getFormatted()));
     }
 
     private void creditRequirements(BeeSwarmPlayer simulatorPlayer,

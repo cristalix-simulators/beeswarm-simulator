@@ -50,7 +50,7 @@ public class BeeDefinition implements GameObjectDefinition<Bee>, HasRarityDefini
      * The damage the bee deals to a mob with each strike, see
      * {@link dev.matswuuu.simulator.beeswarm.mob.MobService#hit}. A strike lands once the bee has
      * played {@link #attackAnimation} for {@link #attackAnimationDuration}. A bee cannot damage a mob
-     * of a higher level than its own.
+     * of a higher level than its own: its strikes miss.
      */
     @NotNull
     private BigNumber damage;

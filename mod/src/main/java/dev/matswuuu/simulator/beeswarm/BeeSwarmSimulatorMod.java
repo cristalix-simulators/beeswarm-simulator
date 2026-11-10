@@ -36,6 +36,7 @@ import dev.matswuuu.simulator.beeswarm.sprout.glossary.SproutGlossaryPage;
 import dev.matswuuu.simulator.beeswarm.sprout.glossary.SproutGlossaryMenuPayload;
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBean;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmService;
+import dev.matswuuu.simulator.beeswarm.text.ScalingTextService;
 import dev.matswuuu.simulator.beeswarm.ticket.Ticket;
 import dev.matswuuu.simulator.beeswarm.treat.Treat;
 import dev.matswuuu.simulator.element.HudService;
@@ -88,6 +89,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         EnemyRespawnTextManager enemyRespawnTextManager = registerBean(new EnemyRespawnTextManager());
         registerBean(new LineRenderer());
         registerBean(new BuffHudManager());
+        registerBean(new ScalingTextService());
 
         getBean(GlossaryMenuManager.class).getMenu().registerPage(
                 BeeGlossaryMenuPayload.CATEGORY, BeeGlossaryPage::new);

@@ -7,6 +7,7 @@ import dev.matswuuu.simulator.beeswarm.mob.config.MobConfig;
 import dev.matswuuu.simulator.beeswarm.mob.config.MobDefinition;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.requirement.config.KillMobRequirement;
+import dev.matswuuu.simulator.beeswarm.text.ScalingTextService;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.requirement.RequirementService;
 import dev.matswuuu.simulator.requirement.listener.RequirementListener;
@@ -31,7 +32,8 @@ import java.util.Optional;
  * its spawn zone. Only the player can see their copy.
  *
  * <p>The player's bees fight the mobs, see {@link MobCombatService}. A bee cannot damage a mob of a
- * higher level than its own. A killed mob gives its rewards, counts towards
+ * higher level than its own: its strikes miss. Every strike shows the player the damage dealt, or
+ * {@value #MISS_TEXT} for a miss, over the striking bee. A killed mob gives its rewards, counts towards
  * {@link KillMobRequirement} and comes back the next time the player walks into its spawn zone
  * after its respawn interval has passed. Standing in the zone does not bring it back. Until then,
  * the player sees a countdown over its spawn point.
@@ -50,12 +52,18 @@ public class MobService {
      * How far above the top of the mob, in blocks, its respawn countdown floats.
      */
     private static final double RESPAWN_TEXT_LIFT = 0.5;
+    /**
+     * How far above the striking bee, in blocks, the text of a strike appears.
+     */
+    private static final double HIT_TEXT_LIFT = 0.3;
+    private static final String MISS_TEXT = "§7промах";
 
     private final ConfigSupplier<MobConfig> mobConfig;
     private final SimulatorWorldService worldService;
     private final RewardService rewardService;
     private final RequirementService requirementService;
     private final VisualObjectService visualObjectService;
+    private final ScalingTextService scalingTextService;
     /**
      * key = mob id, value = the respawn countdown of the mob, shared by every player
      */
@@ -72,12 +80,14 @@ public class MobService {
                       ZoneIntersectionService zoneIntersectionService,
                       RewardService rewardService,
                       RequirementService requirementService,
-                      VisualObjectService visualObjectService) {
+                      VisualObjectService visualObjectService,
+                      ScalingTextService scalingTextService) {
         this.mobConfig = mobConfig;
         this.worldService = worldService;
         this.rewardService = rewardService;
         this.requirementService = requirementService;
         this.visualObjectService = visualObjectService;
+        this.scalingTextService = scalingTextService;
 
         /* key = spawn zone name, value = ids of the mobs spawning in it */
         Map<String, List<String>> mobIdsByZone = new LinkedHashMap<>();
@@ -198,27 +208,40 @@ public class MobService {
     }
 
     /**
-     * @return whether the bee can damage the mob: a bee cannot damage a mob of a higher level than
-     * its own, and a bee without damage or an attack cooldown cannot damage anything
+     * @return whether the bee attacks mobs at all: a bee without damage or an attack cooldown does not
      */
-    public boolean canDamage(Bee bee, Mob mob) {
+    public boolean canAttack(Bee bee) {
         BigNumber damage = bee.getDamage();
-        return bee.getLevel() >= mob.getLevel()
-                && damage != null && damage.greaterThan(BigNumber.ZERO)
+        return damage != null && damage.greaterThan(BigNumber.ZERO)
                 && bee.getAttackAnimationDuration() != null;
     }
 
     /**
+     * @return whether the bee can damage the mob: it {@link #canAttack attacks} and the mob's level is
+     * not higher than its own
+     */
+    public boolean canDamage(Bee bee, Mob mob) {
+        return canAttack(bee) && bee.getLevel() >= mob.getLevel();
+    }
+
+    /**
+     * Picks the mob the bee attacks: the nearest one it can damage, or, if there is none, the nearest
+     * one at all, which its strikes miss.
+     *
      * @param ownerLocation where the player stands
-     * @return the spawned mob of the player nearest to them, within reach of their bees, that the bee
-     * can damage, or empty if there is none
+     * @return the spawned mob of the player within reach of their bees that the bee attacks, or empty
+     * if there is none or the bee does not {@link #canAttack attack}
      */
     public Optional<Mob> findTarget(BeeSwarmPlayer simulatorPlayer, Bee bee, Location ownerLocation) {
+        if (!canAttack(bee)) return Optional.empty();
+
+        Mob nearestDamageable = null;
+        double nearestDamageableDistance = TARGET_RADIUS * TARGET_RADIUS;
         Mob nearest = null;
         double nearestDistance = TARGET_RADIUS * TARGET_RADIUS;
         for (Mob mob : simulatorPlayer.getMobs().values()) {
             MobEntity entity = mob.getEntity();
-            if (entity == null || !canDamage(bee, mob)) continue;
+            if (entity == null) continue;
 
             Location location = entity.getLocation();
             if (!Objects.equals(location.getWorld(), ownerLocation.getWorld())) continue;
@@ -228,22 +251,35 @@ public class MobService {
                 nearest = mob;
                 nearestDistance = distance;
             }
+            if (distance <= nearestDamageableDistance && canDamage(bee, mob)) {
+                nearestDamageable = mob;
+                nearestDamageableDistance = distance;
+            }
         }
-        return Optional.ofNullable(nearest);
+        return Optional.ofNullable(nearestDamageable != null ? nearestDamageable : nearest);
     }
 
     /**
      * The bee strikes the player's mob, dealing its damage, and kills the mob if that takes the last
-     * of its health. Nothing happens if the mob is not spawned or the bee cannot damage it.
+     * of its health. The strike of a bee whose level is below the mob's misses. Nothing happens if the
+     * mob is not spawned or the bee does not {@link #canAttack attack}.
      *
+     * @param beeLocation where the bee is as the strike lands, which the text of the strike appears over
      * @return whether the strike killed the mob
      */
-    public boolean hit(BeeSwarmPlayer simulatorPlayer, Mob mob, Bee bee) {
+    public boolean hit(BeeSwarmPlayer simulatorPlayer, Mob mob, Bee bee, Location beeLocation) {
         MobEntity entity = mob.getEntity();
-        if (entity == null || !canDamage(bee, mob)) {
+        if (entity == null || !canAttack(bee)) {
             return false;
         }
 
+        Location textLocation = beeLocation.clone().add(0, HIT_TEXT_LIFT, 0);
+        if (!canDamage(bee, mob)) {
+            scalingTextService.show(simulatorPlayer, textLocation, MISS_TEXT);
+            return false;
+        }
+
+        scalingTextService.show(simulatorPlayer, textLocation, "§c" + bee.getDamage().getFormatted());
         mob.setHealth(Math.max(0, mob.getHealth() - bee.getDamage().toDouble()));
         if (mob.getHealth() > 0) {
             entity.updateHealth();
