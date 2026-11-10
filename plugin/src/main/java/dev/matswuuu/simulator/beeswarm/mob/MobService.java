@@ -11,8 +11,10 @@ import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.requirement.RequirementService;
 import dev.matswuuu.simulator.requirement.listener.RequirementListener;
 import dev.matswuuu.simulator.reward.RewardService;
+import dev.matswuuu.simulator.visual.VisualObjectService;
 import dev.matswuuu.simulator.world.SimulatorWorldService;
 import dev.matswuuu.simulator.world.zone.ZoneIntersectionService;
+import dev.matswuuu.world.zone.WorldZone;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.Location;
 
@@ -31,10 +33,11 @@ import java.util.Optional;
  * <p>The player's bees fight the mobs, see {@link MobCombatService}. A bee cannot damage a mob of a
  * higher level than its own. A killed mob gives its rewards, counts towards
  * {@link KillMobRequirement} and comes back the next time the player walks into its spawn zone
- * after its respawn interval has passed. Standing in the zone does not bring it back.
+ * after its respawn interval has passed. Standing in the zone does not bring it back. Until then,
+ * the player sees a countdown over its spawn point.
  *
- * <p>The zone listeners are registered once, when the service is created: a config reload does not
- * add or remove spawn zones.
+ * <p>The zone listeners and respawn countdowns are registered once, when the service is created: a
+ * config reload does not add or remove spawn zones or countdowns.
  */
 @Slf4j
 public class MobService {
@@ -43,15 +46,24 @@ public class MobService {
      * How far from the player, in blocks, their bees pick the mobs they attack.
      */
     static final double TARGET_RADIUS = 16;
+    /**
+     * How far above the top of the mob, in blocks, its respawn countdown floats.
+     */
+    private static final double RESPAWN_TEXT_LIFT = 0.5;
 
     private final ConfigSupplier<MobConfig> mobConfig;
     private final SimulatorWorldService worldService;
     private final RewardService rewardService;
     private final RequirementService requirementService;
+    private final VisualObjectService visualObjectService;
+    /**
+     * key = mob id, value = the respawn countdown of the mob, shared by every player
+     */
+    private final Map<String, EnemyRespawnText> respawnTexts = new HashMap<>();
 
     /**
-     * Checks the spawn zone and spawn point of each configured mob and registers a zone listener for
-     * each spawn zone.
+     * Checks the spawn zone and spawn point of each configured mob, registers a zone listener for
+     * each spawn zone and a respawn countdown for each mob.
      *
      * @throws IllegalStateException if a spawn zone or spawn point does not exist
      */
@@ -59,11 +71,13 @@ public class MobService {
                       SimulatorWorldService worldService,
                       ZoneIntersectionService zoneIntersectionService,
                       RewardService rewardService,
-                      RequirementService requirementService) {
+                      RequirementService requirementService,
+                      VisualObjectService visualObjectService) {
         this.mobConfig = mobConfig;
         this.worldService = worldService;
         this.rewardService = rewardService;
         this.requirementService = requirementService;
+        this.visualObjectService = visualObjectService;
 
         /* key = spawn zone name, value = ids of the mobs spawning in it */
         Map<String, List<String>> mobIdsByZone = new LinkedHashMap<>();
@@ -73,11 +87,18 @@ public class MobService {
 
             mobIdsByZone.computeIfAbsent(definition.getSpawnZone(), _ -> new ArrayList<>())
                     .add(definition.getId());
+
+
+            Location location = this.worldService.requireLocation(definition.getSpawnPoint()).clone().add(0, RESPAWN_TEXT_LIFT, 0);
+            EnemyRespawnText respawnText = new EnemyRespawnText(
+                    location, definition.getId(), definition.getDisplayName(), definition.getLevel());
+            respawnTexts.put(definition.getId(), respawnText);
         }
+        visualObjectService.addVisualObjects(respawnTexts.values());
 
         mobIdsByZone.forEach((zoneName, mobIds) -> {
-            MobZoneListener listener = new MobZoneListener(
-                    zoneName, worldService.requireZone(zoneName), mobIds, this);
+            WorldZone zone = worldService.requireZone(zoneName);
+            MobZoneListener listener = new MobZoneListener(zoneName, zone, mobIds, this);
             zoneIntersectionService.addListener(listener);
         });
     }
@@ -167,6 +188,16 @@ public class MobService {
     }
 
     /**
+     * Sends the player the time left on the mob's respawn countdown, if they are viewing it.
+     */
+    private void updateRespawnText(BeeSwarmPlayer simulatorPlayer, Mob mob) {
+        EnemyRespawnText text = respawnTexts.get(mob.getId());
+        if (text != null) {
+            visualObjectService.updateViewers(simulatorPlayer, text);
+        }
+    }
+
+    /**
      * @return whether the bee can damage the mob: a bee cannot damage a mob of a higher level than
      * its own, and a bee without damage or an attack cooldown cannot damage anything
      */
@@ -232,6 +263,7 @@ public class MobService {
         despawn(mob);
         mob.setHealth(0);
         mob.setRespawnAt(System.currentTimeMillis() + mob.getRespawnInterval().toMillis());
+        updateRespawnText(simulatorPlayer, mob);
 
         rewardService.reward(mob.getRewards(), simulatorPlayer);
         requirementService.callListeners(
