@@ -2,6 +2,7 @@ package dev.matswuuu.simulator.beeswarm.bee.ability.buff;
 
 import com.google.gson.annotations.SerializedName;
 import dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbility;
+import dev.matswuuu.simulator.visual.display.texture.TextureDisplay;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -19,6 +20,11 @@ public class BuffAbility extends BeeAbility {
 
     public static final String TYPE = "buff";
 
+    /**
+     * The icon the buff HUD shows for the buff.
+     */
+    @SerializedName("buffTextureDisplay")
+    private TextureDisplay buffTextureDisplay;
     /**
      * key = stat name, value = the bonus one stack gives, in the stat's own units.
      */

@@ -5,6 +5,8 @@ import dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.config.BeeAbilityProperties;
 import dev.matswuuu.simulator.visual.display.model.ModelDisplay;
+import dev.matswuuu.simulator.visual.display.texture.TextureDisplay;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -29,6 +31,8 @@ import java.util.Set;
  *   markModelDisplay:
  *     path: bedrock/beeswarm/mark.model
  *     texturePath: pollen-mark
+ *   buffTextureDisplay:
+ *     path: ...
  *   size: 7
  *   duration: PT7S
  *   perLevelDuration: PT0.2S
@@ -49,6 +53,12 @@ public class MarkAbilityDefinition extends BeeAbilityDefinition {
      */
     @NotNull
     private ModelDisplay markModelDisplay;
+    /**
+     * The icon the buff HUD shows for the buff of the mark.
+     */
+    @Valid
+    @NotNull
+    private TextureDisplay buffTextureDisplay;
     /**
      * The width of the square the mark covers on x and z, in blocks, centered on its flower.
      */
@@ -86,6 +96,7 @@ public class MarkAbilityDefinition extends BeeAbilityDefinition {
     public BeeAbility build(BeeAbilityProperties properties) {
         MarkAbility ability = copyTo(new MarkAbility(), properties);
         ability.setMarkModelDisplay(markModelDisplay);
+        ability.setBuffTextureDisplay(buffTextureDisplay);
         ability.setSize(size);
         ability.setDuration(duration);
         ability.setPerLevelDuration(perLevelDuration);

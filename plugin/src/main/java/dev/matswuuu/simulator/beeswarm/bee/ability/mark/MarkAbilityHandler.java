@@ -173,7 +173,7 @@ public class MarkAbilityHandler implements BeeAbilityHandler<MarkAbility> {
                 applied.put(name, stacks);
                 // Never expires on its own: the buff is removed when the owner leaves the marks.
                 simulatorPlayer.putBuff(name, Buff.permanent(
-                        ability.getDisplayName(), ability.getModelDisplay(), stacks, createStats(ability, stacks)));
+                        ability.getDisplayName(), ability.getBuffTextureDisplay(), stacks, createStats(ability, stacks)));
             }
         }
 

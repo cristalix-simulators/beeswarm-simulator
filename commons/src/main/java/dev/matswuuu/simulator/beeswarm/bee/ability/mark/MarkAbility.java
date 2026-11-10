@@ -3,6 +3,7 @@ package dev.matswuuu.simulator.beeswarm.bee.ability.mark;
 import com.google.gson.annotations.SerializedName;
 import dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbility;
 import dev.matswuuu.simulator.visual.display.model.ModelDisplay;
+import dev.matswuuu.simulator.visual.display.texture.TextureDisplay;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -26,6 +27,11 @@ public class MarkAbility extends BeeAbility {
      */
     @SerializedName("markModelDisplay")
     private ModelDisplay markModelDisplay;
+    /**
+     * The icon the buff HUD shows for the buff of the mark.
+     */
+    @SerializedName("buffTextureDisplay")
+    private TextureDisplay buffTextureDisplay;
     /**
      * The width of the square the mark covers on x and z, in blocks, centered on its flower.
      */

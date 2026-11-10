@@ -4,6 +4,8 @@ import dev.matswuuu.simulator.beeswarm.bee.ability.AbilitySpawnType;
 import dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.config.BeeAbilityProperties;
+import dev.matswuuu.simulator.visual.display.texture.TextureDisplay;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
@@ -23,6 +25,8 @@ import java.util.Set;
  * the duration.
  * <pre>
  * - type: buff
+ *   buffTextureDisplay:
+ *     path: ...
  *   stats:
  *     pollen: 0.1
  *     critical-chance: 0.02
@@ -37,6 +41,12 @@ public class BuffAbilityDefinition extends BeeAbilityDefinition {
 
     private static final Set<AbilitySpawnType> SPAWN_TYPES = Set.of(AbilitySpawnType.GATHERING, AbilitySpawnType.IDLING);
 
+    /**
+     * The icon the buff HUD shows for the buff.
+     */
+    @Valid
+    @NotNull
+    private TextureDisplay buffTextureDisplay;
     /**
      * key = stat name, value = the bonus one stack gives, in the stat's own units.
      */
@@ -62,6 +72,7 @@ public class BuffAbilityDefinition extends BeeAbilityDefinition {
     @Override
     public BeeAbility build(BeeAbilityProperties properties) {
         BuffAbility ability = copyTo(new BuffAbility(), properties);
+        ability.setBuffTextureDisplay(buffTextureDisplay);
         ability.setStats(Map.copyOf(stats));
         ability.setDuration(duration);
         ability.setMaxStacks(maxStacks);
