@@ -1,8 +1,8 @@
 # Feature: bee abilities
 
 Ideas for bee abilities that can be built on the current ability system, each one drawn with an
-effect wada already ships. Nothing here is implemented except `bomb`, `buff`, `beam-storm`, `mark` and
-`token-link`; the rest is a backlog.
+effect wada already ships. Nothing here is implemented except `bomb`, `buff`, `beam-storm`, `mark`,
+`token-link`, `glob` and `gumdrop-barrage`; the rest is a backlog.
 
 ## How an ability works today
 
@@ -189,6 +189,8 @@ The plugin already has empty packages for some of these (`bee/ability/spike`, `i
 | Package | Idea | Effect |
 |---|---|---|
 | `goo` | covers the pattern with goo: flowers in it give more pollen for a while | `WadaParticle.SLIME` / `CARAMEL` on the ground, `ParticleShape.FAIRY_RING` tinted amber |
+| `glob` | **Implemented** (`glob`): spawns while `GATHERING`; on collect, `GooService.spawnBlob` covers a random blob up to `blobRadius` around the flower nearest to the token with goo for `gooDuration`. Nothing happens if the token lies off a field | `splashParticle` (default `WadaParticle.SLIME`) at the blob's center |
+| `gumdropbarrage` | **Implemented** (`gumdrop-barrage`): spawns while `GATHERING`; on collect, `GooService.drop` drops free gumdrops around the owner with the same fields as a gumdrop item (`count`, `spreadRadius`, `blobRadius`, `gooDuration`, `fallHeight`, `fallTime`, `dropInterval`, `textures`, `size`, `splashParticle`). Nothing happens if the owner is off a field | Falling `CustomEffect` gumdrops, `splashParticle` where each one lands |
 | `mark` | **Implemented** (`mark`, migrated from the legacy pollen mark): on collect, a mark `size` wide and 3 high is placed on a random flower of the field the token lies on (at the token if off a field) for `duration` + `perLevelDuration` × bee level. While the owner stands in it they get `stats`, one stack per overlapping mark of the same ability, up to `maxStacks`. Checked every 5 ticks; the buff is removed on leaving. Example: `configs/beeswarm/abilities/mark.yml` | No wada: each mark is a `MarkZoneModel` visual object (`MarkZoneData`, type `mark-zone`), owner only, removed by the server on expiry. The mod's `MarkZone` draws it raw, ported from the legacy client: a pulsing octagon outline (white, green while the player is inside) with the `markModelDisplay` model as a child |
 | `boost` | short timed buff (see the table above) | `ParticleShape.BUFF` |
 | `tokenlink` | **Implemented** (`token-link`, migrated from the legacy token link): spawns while `GATHERING` or `IDLING`; on collect, every other token of the owner is collected through `BeeAbilityService.collectTokens`, each applied by its own handler, except other token links. No fields of its own. Example: `configs/beeswarm/abilities/token-link.yml` | No wada: a white line, 3 px wide, from the token link to each collected token for 1.5 s, sent as a `LinesPayload` (`bss:lines`) to the owner only. The mod's `LineRenderer` draws lines raw in `RenderPass`, ported from the legacy client's `LineDrawer`, and any handler can reuse it |

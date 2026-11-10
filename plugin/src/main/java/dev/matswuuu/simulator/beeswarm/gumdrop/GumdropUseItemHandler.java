@@ -3,6 +3,7 @@ package dev.matswuuu.simulator.beeswarm.gumdrop;
 import dev.matswuuu.message.MessageService;
 import dev.matswuuu.simulator.beeswarm.field.Field;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
+import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
 import dev.matswuuu.simulator.game.UseItemHandler;
@@ -13,21 +14,21 @@ import java.util.Optional;
 
 /**
  * Drops the gumdrops of a used {@link Gumdrop} on the field the player stands on through
- * {@link GumdropService}. Every use takes one item.
+ * {@link GooService}. Every use takes one item.
  *
  * <p>A use is refused, and nothing is taken, when the player is not standing on a field.
  */
 public class GumdropUseItemHandler extends UseItemHandler<BeeSwarmPlayer, Gumdrop> {
 
-    private final GumdropService gumdropService;
+    private final GooService gooService;
     private final FieldService fieldService;
 
     public GumdropUseItemHandler(BeeSwarmPlayerService playerService,
                                  MessageService messageService,
-                                 GumdropService gumdropService,
+                                 GooService gooService,
                                  FieldService fieldService) {
         super(playerService, messageService);
-        this.gumdropService = gumdropService;
+        this.gooService = gooService;
         this.fieldService = fieldService;
     }
 
@@ -40,7 +41,7 @@ public class GumdropUseItemHandler extends UseItemHandler<BeeSwarmPlayer, Gumdro
             return BigNumber.ZERO;
         }
 
-        gumdropService.drop(simulatorPlayer, field.get(), item);
+        gooService.drop(simulatorPlayer, field.get(), item);
         return new BigNumber(1);
     }
 

@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Data
-public class Gumdrop implements GameObject, CountableItem {
+public class Gumdrop implements GameObject, CountableItem, GumdropDrop {
 
     public static final String TYPE = "gumdrop";
 

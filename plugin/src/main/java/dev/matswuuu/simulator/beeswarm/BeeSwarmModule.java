@@ -15,6 +15,10 @@ import dev.matswuuu.simulator.beeswarm.bee.ability.beamstorm.BeamStormAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.beamstorm.BeamStormAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbilityHandler;
+import dev.matswuuu.simulator.beeswarm.bee.ability.glob.GlobAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.glob.GlobAbilityHandler;
+import dev.matswuuu.simulator.beeswarm.bee.ability.gumdropbarrage.GumdropBarrageAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.gumdropbarrage.GumdropBarrageAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbility;
@@ -51,9 +55,9 @@ import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
 import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooFlowerState;
 import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooFlowerStateHandler;
+import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooService;
 import dev.matswuuu.simulator.beeswarm.gumdrop.Gumdrop;
 import dev.matswuuu.simulator.beeswarm.gumdrop.GumdropFactory;
-import dev.matswuuu.simulator.beeswarm.gumdrop.GumdropService;
 import dev.matswuuu.simulator.beeswarm.gumdrop.GumdropUseItemHandler;
 import dev.matswuuu.simulator.beeswarm.gumdrop.persistent.GumdropDocument;
 import dev.matswuuu.simulator.beeswarm.instantconverter.InstantConverter;
@@ -153,7 +157,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     private BuffService buffService;
     private SproutService sproutService;
     private EggService eggService;
-    private GumdropService gumdropService;
+    private GooService gooService;
     private PollenConversionService pollenConversionService;
     private MobService mobService;
 
@@ -322,7 +326,10 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 MarkAbilityHandler.TICKS_INTERVAL, MarkAbilityHandler.TICKS_INTERVAL);
         beeAbilityService.registerHandler(TokenLinkAbility.class,
                 new TokenLinkAbilityHandler(beeAbilityService, messageService));
-        this.gumdropService = new GumdropService(plugin, flowerService);
+        this.gooService = new GooService(plugin, flowerService);
+        beeAbilityService.registerHandler(GlobAbility.class, new GlobAbilityHandler(fieldService, gooService));
+        beeAbilityService.registerHandler(GumdropBarrageAbility.class,
+                new GumdropBarrageAbilityHandler(fieldService, gooService));
 
         this.eggService = new EggService((BeeSwarmPlayerService) playerService, gameObjectService);
         SproutService sproutService = new SproutService(configModule.getSproutConfig(), worldService, fieldService,
@@ -336,12 +343,9 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         Bukkit.getScheduler().runTaskTimer(plugin, mobCombatService::tick,
                 MobCombatService.TICKS_INTERVAL, MobCombatService.TICKS_INTERVAL);
         beeAbilityService.registerStateProvider(new AttackingAbilityStateProvider(mobCombatService));
-        glossaryService.addCategory(new GlossaryCategory(
-                BeeGlossaryMenuPayload.CATEGORY, "Пчёлы", null));
-        glossaryService.addCategory(new GlossaryCategory(
-                SproutGlossaryMenuPayload.CATEGORY, "Проростки", null));
-        glossaryService.addCategory(new GlossaryCategory(
-                MobGlossaryMenuPayload.CATEGORY, "Мобы", null));
+        glossaryService.addCategory(new GlossaryCategory(BeeGlossaryMenuPayload.CATEGORY, "Пчёлы", null));
+        glossaryService.addCategory(new GlossaryCategory(SproutGlossaryMenuPayload.CATEGORY, "Ростки", null));
+        glossaryService.addCategory(new GlossaryCategory(MobGlossaryMenuPayload.CATEGORY, "Мобы", null));
         this.beeService = new BeeService();
         this.treatService = new TreatService((BeeSwarmPlayerService) playerService, beeService, requirementService);
         RoyalJellyService royalJellyService = new RoyalJellyService((BeeSwarmPlayerService) playerService, gameObjectService);
@@ -467,7 +471,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         messageService.registerListener(new SproutBeanUseItemHandler(
                 (BeeSwarmPlayerService) playerService, messageService, sproutService, fieldService));
         messageService.registerListener(new GumdropUseItemHandler(
-                (BeeSwarmPlayerService) playerService, messageService, gumdropService, fieldService));
+                (BeeSwarmPlayerService) playerService, messageService, gooService, fieldService));
         messageService.registerListener(new InstantConverterUseItemHandler(
                 (BeeSwarmPlayerService) playerService, messageService, pollenConversionService));
     }

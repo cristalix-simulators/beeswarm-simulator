@@ -1,10 +1,10 @@
-package dev.matswuuu.simulator.beeswarm.gumdrop;
+package dev.matswuuu.simulator.beeswarm.flower.state.goo;
 
 import dev.matswuuu.simulator.beeswarm.field.Field;
 import dev.matswuuu.simulator.beeswarm.flower.Flower;
 import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
 import dev.matswuuu.simulator.beeswarm.flower.state.FlowerState;
-import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooFlowerState;
+import dev.matswuuu.simulator.beeswarm.gumdrop.GumdropDrop;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.util.TimeUtils;
 import gg.cristalix.wada.Wada;
@@ -27,19 +27,19 @@ import java.util.SplittableRandom;
 import java.util.random.RandomGenerator;
 
 /**
- * Drops gumdrops on a field and covers the flowers around each one with goo once it lands. Runs on
- * the main thread.
+ * Covers the flowers of a field with goo, in irregular blobs. Runs on the main thread.
  *
- * <p>A gumdrop is a Wada particle falling onto a random flower within
- * {@link Gumdrop#getSpreadRadius() spreadRadius} of the user; gumdrops of one use land on
- * distinct flowers while there are enough of them. On landing, a splash plays and every flower of
- * the field in an irregular blob around the landing flower gets a {@link GooFlowerState}. A flower
- * whose goo already lasts longer keeps it.
+ * <p>A blob is spawned either directly, or where a gumdrop lands. A gumdrop is a Wada particle falling
+ * onto a random flower within {@link GumdropDrop#getSpreadRadius() spreadRadius} of the player;
+ * gumdrops of one drop land on distinct flowers while there are enough of them.
  *
- * <p>Only the user sees the gumdrops and splashes, though everyone sees the goo. Gumdrops keep
- * falling and spread their goo after their user leaves, unseen.
+ * <p>When a blob spawns, a splash plays and every flower of the field in an irregular blob around the
+ * center flower gets a {@link GooFlowerState}. A flower whose goo already lasts longer keeps it.
+ *
+ * <p>Only the player sees the gumdrops and splashes, though everyone sees the goo. Gumdrops keep
+ * falling and spread their goo after their player leaves, unseen.
  */
-public class GumdropService {
+public class GooService {
 
     private static final double BLOCK_HALF_WIDTH = 0.5;
     /**
@@ -67,25 +67,38 @@ public class GumdropService {
      */
     private final RandomGenerator random = new SplittableRandom();
 
-    public GumdropService(Plugin plugin, FlowerService flowerService) {
+    public GooService(Plugin plugin, FlowerService flowerService) {
         this.plugin = plugin;
         this.flowerService = flowerService;
     }
 
     /**
-     * Drops the item's gumdrops on the field around the online player, one every
-     * {@link Gumdrop#getDropInterval() dropInterval}, the first one on the next tick.
+     * Drops gumdrops on the field around the online player, one every
+     * {@link GumdropDrop#getDropInterval() dropInterval}, the first one on the next tick.
      */
-    public void drop(BeeSwarmPlayer simulatorPlayer, Field field, Gumdrop gumdrop) {
+    public void drop(BeeSwarmPlayer simulatorPlayer, Field field, GumdropDrop drop) {
         List<Flower> targets = pickTargets(simulatorPlayer.getPlayer().getLocation(), field,
-                gumdrop.getCount(), gumdrop.getSpreadRadius());
-        long fallTicks = TimeUtils.toTicks(gumdrop.getFallTime());
-        long intervalTicks = TimeUtils.toTicks(gumdrop.getDropInterval());
+                drop.getCount(), drop.getSpreadRadius());
+        long fallTicks = TimeUtils.toTicks(drop.getFallTime());
+        long intervalTicks = TimeUtils.toTicks(drop.getDropInterval());
         for (int i = 0; i < targets.size(); i++) {
             Flower target = targets.get(i);
             Bukkit.getScheduler().runTaskLater(plugin,
-                    () -> fall(simulatorPlayer, target, field, gumdrop, fallTicks), i * intervalTicks);
+                    () -> fall(simulatorPlayer, target, field, drop, fallTicks), i * intervalTicks);
         }
+    }
+
+    /**
+     * Spawns a goo blob at once around the flower of the field nearest to the origin.
+     *
+     * @param splashParticle played at the blob's center, seen by the player only
+     */
+    public void spawnBlob(BeeSwarmPlayer simulatorPlayer, Field field, Location origin,
+                          double blobRadius, Duration gooDuration, WadaParticle splashParticle) {
+        Flower center = getNearest(origin, field);
+        if (center == null) return;
+
+        spawnBlob(simulatorPlayer, center, field, blobRadius, gooDuration, splashParticle);
     }
 
     /**
@@ -95,19 +108,15 @@ public class GumdropService {
     private List<Flower> pickTargets(Location origin, Field field, int count, double radius) {
         double radiusSquared = radius * radius;
         List<Flower> candidates = new ArrayList<>();
-        Flower nearest = null;
-        double nearestSquared = Double.MAX_VALUE;
         for (Flower flower : field.getFlowers().values()) {
-            double distanceSquared = horizontalDistanceSquared(origin, flower.getBlock());
-            if (distanceSquared <= radiusSquared) {
+            if (horizontalDistanceSquared(origin, flower.getBlock()) <= radiusSquared) {
                 candidates.add(flower);
-            }
-            if (distanceSquared < nearestSquared) {
-                nearest = flower;
-                nearestSquared = distanceSquared;
             }
         }
         if (candidates.isEmpty()) {
+            Flower nearest = getNearest(origin, field);
+            if (nearest == null) return List.of();
+
             candidates.add(nearest);
         }
 
@@ -119,19 +128,35 @@ public class GumdropService {
         return targets;
     }
 
-    private void fall(BeeSwarmPlayer simulatorPlayer, Flower target, Field field, Gumdrop gumdrop, long fallTicks) {
-        Location start = getLandingLocation(target).add(0, gumdrop.getFallHeight(), 0);
+    /**
+     * @return the flower of the field nearest to the origin, or {@code null} if the field has none
+     */
+    private static Flower getNearest(Location origin, Field field) {
+        Flower nearest = null;
+        double nearestSquared = Double.MAX_VALUE;
+        for (Flower flower : field.getFlowers().values()) {
+            double distanceSquared = horizontalDistanceSquared(origin, flower.getBlock());
+            if (distanceSquared < nearestSquared) {
+                nearest = flower;
+                nearestSquared = distanceSquared;
+            }
+        }
+        return nearest;
+    }
+
+    private void fall(BeeSwarmPlayer simulatorPlayer, Flower target, Field field, GumdropDrop drop, long fallTicks) {
+        Location start = getLandingLocation(target).add(0, drop.getFallHeight(), 0);
         CustomEffect effect = new CustomEffect.Builder()
-                .texture(gumdrop.getTextures().toArray(String[]::new))
+                .texture(drop.getTextures().toArray(String[]::new))
                 .color(
                         Palette.PURPLE,
                         Palette.PURPLE_LIGHT,
                         Palette.GREEN,
                         Palette.GREEN_LIGHT
                 )
-                .size(gumdrop.getSize())
+                .size(drop.getSize())
                 .velocity(0, 0)
-                .gravity(getGravity(gumdrop.getFallHeight(), fallTicks))
+                .gravity(getGravity(drop.getFallHeight(), fallTicks))
                 .rotationZ(0, 360)
                 .lifeTicks((int) fallTicks + REST_TICKS)
                 .lookAtPlayer(true)
@@ -142,7 +167,8 @@ public class GumdropService {
             Wada.get().getParticleManager().spawn(effect, start, 1, player);
         }
 
-        Bukkit.getScheduler().runTaskLater(plugin, () -> land(simulatorPlayer, target, field, gumdrop), fallTicks);
+        Bukkit.getScheduler().runTaskLater(plugin, () -> spawnBlob(simulatorPlayer, target, field,
+                drop.getBlobRadius(), drop.getGooDuration(), WadaParticle.valueOf(drop.getSplashParticle())), fallTicks);
     }
 
     /**
@@ -153,15 +179,15 @@ public class GumdropService {
         return 2 * height / (ticks * (ticks + 1));
     }
 
-    private void land(BeeSwarmPlayer simulatorPlayer, Flower target, Field field, Gumdrop gumdrop) {
+    private void spawnBlob(BeeSwarmPlayer simulatorPlayer, Flower center, Field field,
+                           double blobRadius, Duration gooDuration, WadaParticle splashParticle) {
         Player player = simulatorPlayer.getPlayer();
         if (player != null) {
-            Wada.get().getParticleManager().spawn(WadaParticle.valueOf(gumdrop.getSplashParticle()),
-                    getLandingLocation(target), player);
+            Wada.get().getParticleManager().spawn(splashParticle, getLandingLocation(center), player);
         }
 
-        long removeTime = System.currentTimeMillis() + gumdrop.getGooDuration().toMillis();
-        for (Flower flower : getBlob(target, field, gumdrop.getBlobRadius())) {
+        long removeTime = System.currentTimeMillis() + gooDuration.toMillis();
+        for (Flower flower : getBlob(center, field, blobRadius)) {
             long currentRemoveTime = flower.getState(GooFlowerState.class)
                     .map(FlowerState::getRemoveTime)
                     .orElse(0L);

@@ -7,6 +7,10 @@ import dev.matswuuu.simulator.beeswarm.antpass.persistent.AntPassDocument;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.bee.ability.beamstorm.BeamStormAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.beamstorm.BeamStormAbilityDefinition;
+import dev.matswuuu.simulator.beeswarm.bee.ability.glob.GlobAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.glob.GlobAbilityDefinition;
+import dev.matswuuu.simulator.beeswarm.bee.ability.gumdropbarrage.GumdropBarrageAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.gumdropbarrage.GumdropBarrageAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbility;
@@ -122,6 +126,8 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(BeamStormAbilityDefinition.class, BeamStormAbility.TYPE),
                             new NamedType(MarkAbilityDefinition.class, MarkAbility.TYPE),
                             new NamedType(TokenLinkAbilityDefinition.class, TokenLinkAbility.TYPE),
+                            new NamedType(GlobAbilityDefinition.class, GlobAbility.TYPE),
+                            new NamedType(GumdropBarrageAbilityDefinition.class, GumdropBarrageAbility.TYPE),
 
                             new NamedType(BeeDocument.class, Bee.TYPE),
                             new NamedType(ApparelDocument.class, Apparel.TYPE),
