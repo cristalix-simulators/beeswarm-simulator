@@ -9,6 +9,7 @@ import dev.matswuuu.simulator.beeswarm.sprout.SproutService;
 import dev.matswuuu.simulator.game.UseItemHandler;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.notification.NotificationService;
+import dev.matswuuu.simulator.requirement.RequirementService;
 
 import java.util.Optional;
 
@@ -26,9 +27,10 @@ public class SproutBeanUseItemHandler extends UseItemHandler<BeeSwarmPlayer, Spr
 
     public SproutBeanUseItemHandler(BeeSwarmPlayerService playerService,
                                     MessageService messageService,
+                                    RequirementService requirementService,
                                     SproutService sproutService,
                                     FieldService fieldService) {
-        super(playerService, messageService);
+        super(playerService, messageService, requirementService);
         this.sproutService = sproutService;
         this.fieldService = fieldService;
     }

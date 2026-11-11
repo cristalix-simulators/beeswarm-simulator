@@ -28,5 +28,7 @@ public final class BeeSwarmI18n {
     public static final String REQUIREMENT_FEED_BEE_TREAT = "i18n.simulator.beeswarm.requirement.feed_bee_treat";
     public static final String REQUIREMENT_KILL_MOB = "i18n.simulator.beeswarm.requirement.kill_mob";
     public static final String REQUIREMENT_KILL_MOB_SPECIFIC = "i18n.simulator.beeswarm.requirement.kill_mob_specific";
+    public static final String REQUIREMENT_DESTROY_SPROUT = "i18n.simulator.beeswarm.requirement.destroy_sprout";
+    public static final String REQUIREMENT_DESTROY_SPROUT_SPECIFIC = "i18n.simulator.beeswarm.requirement.destroy_sprout_specific";
 
 }

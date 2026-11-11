@@ -72,7 +72,9 @@ import dev.matswuuu.simulator.beeswarm.hive.listener.ClickHiveSlotPayloadListene
 import dev.matswuuu.simulator.beeswarm.hive.listener.FeedTreatPayloadListener;
 import dev.matswuuu.simulator.beeswarm.hive.listener.TreatPreviewPayloadListener;
 import dev.matswuuu.simulator.beeswarm.mob.MobCombatService;
+import dev.matswuuu.simulator.beeswarm.mob.MobPursuitService;
 import dev.matswuuu.simulator.beeswarm.mob.MobService;
+import dev.matswuuu.simulator.beeswarm.mob.PlayerHealthService;
 import dev.matswuuu.simulator.beeswarm.mob.config.MobConfig;
 import dev.matswuuu.simulator.beeswarm.mob.glossary.MobGlossaryItemsPayloadListener;
 import dev.matswuuu.simulator.beeswarm.mob.glossary.MobGlossaryMenuPayload;
@@ -90,11 +92,13 @@ import dev.matswuuu.simulator.beeswarm.requirement.handler.CollectBeeAbilityRequ
 import dev.matswuuu.simulator.beeswarm.requirement.handler.CollectPollenRequirementHandler;
 import dev.matswuuu.simulator.beeswarm.requirement.handler.FeedBeeRequirementHandler;
 import dev.matswuuu.simulator.beeswarm.requirement.handler.KillMobRequirementHandler;
+import dev.matswuuu.simulator.beeswarm.requirement.handler.DestroySproutRequirementHandler;
 import dev.matswuuu.simulator.beeswarm.requirement.handler.MakeHoneyRequirementHandler;
 import dev.matswuuu.simulator.beeswarm.requirement.listener.CollectBeeAbilityRequirementListener;
 import dev.matswuuu.simulator.beeswarm.requirement.listener.CollectPollenRequirementListener;
 import dev.matswuuu.simulator.beeswarm.requirement.listener.FeedBeeRequirementListener;
 import dev.matswuuu.simulator.beeswarm.requirement.listener.KillMobRequirementListener;
+import dev.matswuuu.simulator.beeswarm.requirement.listener.DestroySproutRequirementListener;
 import dev.matswuuu.simulator.beeswarm.requirement.listener.MakeHoneyRequirementListener;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJellyFactory;
@@ -337,7 +341,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
 
         this.eggService = new EggService((BeeSwarmPlayerService) playerService, gameObjectService);
         SproutService sproutService = new SproutService(configModule.getSproutConfig(), worldService, fieldService,
-                (BeeSwarmPlayerService) playerService, gameObjectService, zoneIntersectionService);
+                (BeeSwarmPlayerService) playerService, gameObjectService, zoneIntersectionService, requirementService);
         this.sproutService = sproutService;
         pollenService.register(sproutService);
         enrichRewards(configModule.getMobConfig(), MobConfig::getMobs);
@@ -347,6 +351,12 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         Bukkit.getScheduler().runTaskTimer(plugin, mobCombatService::tick,
                 MobCombatService.TICKS_INTERVAL, MobCombatService.TICKS_INTERVAL);
         beeAbilityService.registerStateProvider(new AttackingAbilityStateProvider(mobCombatService));
+        PlayerHealthService playerHealthService = new PlayerHealthService(configModule.getMobConfig(), worldService);
+        Bukkit.getScheduler().runTaskTimer(plugin, playerHealthService::tick,
+                PlayerHealthService.TICKS_INTERVAL, PlayerHealthService.TICKS_INTERVAL);
+        MobPursuitService mobPursuitService = new MobPursuitService(playerHealthService);
+        Bukkit.getScheduler().runTaskTimer(plugin, mobPursuitService::tick,
+                MobPursuitService.TICKS_INTERVAL, MobPursuitService.TICKS_INTERVAL);
         glossaryService.addCategory(new GlossaryCategory(BeeGlossaryMenuPayload.CATEGORY, "Пчёлы", null));
         glossaryService.addCategory(new GlossaryCategory(SproutGlossaryMenuPayload.CATEGORY, "Ростки", null));
         glossaryService.addCategory(new GlossaryCategory(MobGlossaryMenuPayload.CATEGORY, "Мобы", null));
@@ -416,7 +426,12 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
             addDelegate(GuideRequirementContext.HANDLER);
             addDelegate(BattlePassRequirementContext.HANDLER);
         }});
-        requirementService.registerHandler(new KillMobRequirementHandler() {{
+        requirementService.registerHandler(new KillMobRequirementHandler(mobService) {{
+            addDelegate(QuestRequirementContext.HANDLER);
+            addDelegate(GuideRequirementContext.HANDLER);
+            addDelegate(BattlePassRequirementContext.HANDLER);
+        }});
+        requirementService.registerHandler(new DestroySproutRequirementHandler(configModule.getSproutConfig()) {{
             addDelegate(QuestRequirementContext.HANDLER);
             addDelegate(GuideRequirementContext.HANDLER);
             addDelegate(BattlePassRequirementContext.HANDLER);
@@ -447,6 +462,11 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
             addDelegate(battlePassRequirementDelegateListener);
             addDelegate(guideRequirementDelegateListener);
         }});
+        requirementService.registerListener(new DestroySproutRequirementListener(requirementService) {{
+            addDelegate(questRequirementDelegateListener);
+            addDelegate(battlePassRequirementDelegateListener);
+            addDelegate(guideRequirementDelegateListener);
+        }});
     }
 
     @Override
@@ -471,13 +491,13 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         messageService.registerListener(new RequestLoadEquipmentPayloadListener(inventoryMenu));
         messageService.registerListener(new EquipmentSelectableItemUpdateListener(equipmentService));
         messageService.registerListener(new UseBuffItemHandler(
-                (BeeSwarmPlayerService) playerService, messageService, buffService, gameObjectService));
+                (BeeSwarmPlayerService) playerService, messageService, requirementService, buffService, gameObjectService));
         messageService.registerListener(new SproutBeanUseItemHandler(
-                (BeeSwarmPlayerService) playerService, messageService, sproutService, fieldService));
+                (BeeSwarmPlayerService) playerService, messageService, requirementService, sproutService, fieldService));
         messageService.registerListener(new GumdropUseItemHandler(
-                (BeeSwarmPlayerService) playerService, messageService, gooService, fieldService));
+                (BeeSwarmPlayerService) playerService, messageService, requirementService, gooService, fieldService));
         messageService.registerListener(new InstantConverterUseItemHandler(
-                (BeeSwarmPlayerService) playerService, messageService, pollenConversionService));
+                (BeeSwarmPlayerService) playerService, messageService, requirementService, pollenConversionService));
     }
 
     @Override

@@ -38,8 +38,12 @@ public class MobDefinition implements HasRewards {
     private float height;
     @Positive
     private double maxHealth;
+    /** Health a strike takes from the player, see {@link MobConfig#getPlayerMaxHealth()}. */
     @Min(0)
     private double damage;
+    /** The time between two strikes of the mob at the player. */
+    @NotNull
+    private Duration attackInterval = Duration.ofSeconds(1);
     @Valid
     @NotNull
     private EntityModelDisplay modelDisplay;

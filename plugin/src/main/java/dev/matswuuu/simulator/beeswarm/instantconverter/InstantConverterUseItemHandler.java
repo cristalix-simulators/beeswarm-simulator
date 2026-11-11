@@ -7,6 +7,7 @@ import dev.matswuuu.simulator.beeswarm.pollen.PollenConversionService;
 import dev.matswuuu.simulator.game.UseItemHandler;
 import dev.matswuuu.simulator.notification.NotificationService;
 import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.requirement.RequirementService;
 
 /**
  * Converts all the pollen in the player's bag into honey at once through
@@ -20,8 +21,9 @@ public class InstantConverterUseItemHandler extends UseItemHandler<BeeSwarmPlaye
 
     public InstantConverterUseItemHandler(BeeSwarmPlayerService playerService,
                                           MessageService messageService,
+                                          RequirementService requirementService,
                                           PollenConversionService pollenConversionService) {
-        super(playerService, messageService);
+        super(playerService, messageService, requirementService);
         this.pollenConversionService = pollenConversionService;
     }
 

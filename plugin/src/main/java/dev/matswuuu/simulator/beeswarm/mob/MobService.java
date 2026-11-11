@@ -31,7 +31,8 @@ import java.util.Optional;
  * Gives every player their own copy of each configured mob and spawns it for them while they are in
  * its spawn zone. Only the player can see their copy.
  *
- * <p>The player's bees fight the mobs, see {@link MobCombatService}. A bee cannot damage a mob of a
+ * <p>A spawned mob chases the player and strikes them, see {@link MobPursuitService}, and the
+ * player's bees fight the mobs, see {@link MobCombatService}. A bee cannot damage a mob of a
  * higher level than its own: its strikes miss. Every strike shows the player the damage dealt, or
  * {@value #MISS_TEXT} for a miss, over the striking bee. A killed mob gives its rewards, counts towards
  * {@link KillMobRequirement} and comes back the next time the player walks into its spawn zone
@@ -44,10 +45,6 @@ import java.util.Optional;
 @Slf4j
 public class MobService {
 
-    /**
-     * How far from the player, in blocks, their bees pick the mobs they attack.
-     */
-    static final double TARGET_RADIUS = 16;
     /**
      * How far above the top of the mob, in blocks, its respawn countdown floats.
      */
@@ -113,6 +110,17 @@ public class MobService {
         });
     }
 
+    public Optional<MobDefinition> getMobDefinition(String mobId) {
+        return mobConfig.get().getMobs().stream()
+                .filter(mobDefinition -> mobDefinition.getId().equals(mobId))
+                .findFirst();
+    }
+
+    public MobDefinition requireMobDefinition(String mobId) {
+        return getMobDefinition(mobId)
+                .orElseThrow(() -> new IllegalStateException("No mob definition found for: %s".formatted(mobId)));
+    }
+
     /**
      * Replaces the mobs loaded from the database with the player's copy of every configured mob. A
      * mob with {@code saveHealth} keeps the health it was loaded with, any other starts with its
@@ -141,6 +149,7 @@ public class MobService {
                 .height(definition.getHeight())
                 .maxHealth(definition.getMaxHealth())
                 .damage(definition.getDamage())
+                .attackInterval(definition.getAttackInterval())
                 .modelDisplay(definition.getModelDisplay())
                 .level(definition.getLevel())
                 .respawnInterval(definition.getRespawnInterval())
@@ -225,20 +234,18 @@ public class MobService {
     }
 
     /**
-     * Picks the mob the bee attacks: the nearest one it can damage, or, if there is none, the nearest
-     * one at all, which its strikes miss.
+     * Picks the mob the bee attacks: the one nearest to the player, however far it is and even if
+     * its level is above the bee's, in which case the bee's strikes miss.
      *
      * @param ownerLocation where the player stands
-     * @return the spawned mob of the player within reach of their bees that the bee attacks, or empty
-     * if there is none or the bee does not {@link #canAttack attack}
+     * @return the spawned mob of the player that the bee attacks, or empty if none is spawned or the
+     * bee does not {@link #canAttack attack}
      */
     public Optional<Mob> findTarget(BeeSwarmPlayer simulatorPlayer, Bee bee, Location ownerLocation) {
         if (!canAttack(bee)) return Optional.empty();
 
-        Mob nearestDamageable = null;
-        double nearestDamageableDistance = TARGET_RADIUS * TARGET_RADIUS;
         Mob nearest = null;
-        double nearestDistance = TARGET_RADIUS * TARGET_RADIUS;
+        double nearestDistance = Double.MAX_VALUE;
         for (Mob mob : simulatorPlayer.getMobs().values()) {
             MobEntity entity = mob.getEntity();
             if (entity == null) continue;
@@ -247,16 +254,12 @@ public class MobService {
             if (!Objects.equals(location.getWorld(), ownerLocation.getWorld())) continue;
 
             double distance = location.distanceSquared(ownerLocation);
-            if (distance <= nearestDistance) {
+            if (distance < nearestDistance) {
                 nearest = mob;
                 nearestDistance = distance;
             }
-            if (distance <= nearestDamageableDistance && canDamage(bee, mob)) {
-                nearestDamageable = mob;
-                nearestDamageableDistance = distance;
-            }
         }
-        return Optional.ofNullable(nearestDamageable != null ? nearestDamageable : nearest);
+        return Optional.ofNullable(nearest);
     }
 
     /**

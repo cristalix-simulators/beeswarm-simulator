@@ -36,6 +36,11 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
      * loaded from the database are set.
      */
     private final Map<String, Mob> mobs = new HashMap<>();
+    /**
+     * Health the mobs took from the player that has not regenerated yet, so {@code 0} is full health,
+     * see {@link dev.matswuuu.simulator.beeswarm.mob.PlayerHealthService}. Runtime only.
+     */
+    private double damageTaken;
 
     public BeeSwarmPlayer(UUID id) {
         super(id);

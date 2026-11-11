@@ -56,6 +56,7 @@ import dev.matswuuu.simulator.beeswarm.requirement.config.CollectBeeAbilityRequi
 import dev.matswuuu.simulator.beeswarm.requirement.config.CollectPollenRequirement;
 import dev.matswuuu.simulator.beeswarm.requirement.config.FeedBeeRequirement;
 import dev.matswuuu.simulator.beeswarm.requirement.config.KillMobRequirement;
+import dev.matswuuu.simulator.beeswarm.requirement.config.DestroySproutRequirement;
 import dev.matswuuu.simulator.beeswarm.requirement.config.MakeHoneyRequirement;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
 import dev.matswuuu.simulator.beeswarm.royaljelly.config.RoyalJellyDefinition;
@@ -150,7 +151,8 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(MakeHoneyRequirement.class, "make-honey"),
                             new NamedType(CollectBeeAbilityRequirement.class, "collect-bee-ability"),
                             new NamedType(FeedBeeRequirement.class, "feed-bee"),
-                            new NamedType(KillMobRequirement.class, "kill-mob")
+                            new NamedType(KillMobRequirement.class, "kill-mob"),
+                            new NamedType(DestroySproutRequirement.class, "destroy-sprout")
                     );
                 });
         ObjectMapper objectMapper = mapperModule.buildMapper();

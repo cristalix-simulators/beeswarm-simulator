@@ -26,6 +26,7 @@ public class Mob {
     private final float height;
     private final double maxHealth;
     private final double damage;
+    private final Duration attackInterval;
     private final EntityModelDisplay modelDisplay;
     private final int level;
     private final Duration respawnInterval;

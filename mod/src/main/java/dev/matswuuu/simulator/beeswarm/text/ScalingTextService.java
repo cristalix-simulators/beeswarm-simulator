@@ -19,16 +19,10 @@ public class ScalingTextService implements Bean {
 
     private void onTexts(ScalingTextsPayload payload) {
         if (payload.getTexts() == null) return;
-
-        Set<String> tags = new HashSet<>();
         for (ScalingTextData data : payload.getTexts()) {
-            if (data != null && data.getTag() != null && tags.add(data.getTag())) {
-                ScalingText.removeTagged(data.getTag());
-            }
+            ScalingText.removeTagged(data.getTag());
         }
-
         for (ScalingTextData data : payload.getTexts()) {
-            if (data == null || data.getPos() == null || data.getText() == null) continue;
             ScalingText.show(MessageUtils.from(data.getPos()), data.getText(), data.getTag());
         }
     }

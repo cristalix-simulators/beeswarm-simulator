@@ -10,6 +10,7 @@ import dev.matswuuu.simulator.game.GameObjectService;
 import dev.matswuuu.simulator.game.UseItemHandler;
 import dev.matswuuu.simulator.notification.NotificationService;
 import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.requirement.RequirementService;
 
 import java.util.Optional;
 
@@ -29,9 +30,10 @@ public class UseBuffItemHandler extends UseItemHandler<BeeSwarmPlayer, BuffItem>
 
     public UseBuffItemHandler(BeeSwarmPlayerService playerService,
                               MessageService messageService,
+                              RequirementService requirementService,
                               BuffService buffService,
                               GameObjectService gameObjectService) {
-        super(playerService, messageService);
+        super(playerService, messageService, requirementService);
         this.buffService = buffService;
         this.gameObjectService = gameObjectService;
     }

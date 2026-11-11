@@ -9,6 +9,7 @@ import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
 import dev.matswuuu.simulator.game.UseItemHandler;
 import dev.matswuuu.simulator.notification.NotificationService;
 import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.requirement.RequirementService;
 
 import java.util.Optional;
 
@@ -25,9 +26,10 @@ public class GumdropUseItemHandler extends UseItemHandler<BeeSwarmPlayer, Gumdro
 
     public GumdropUseItemHandler(BeeSwarmPlayerService playerService,
                                  MessageService messageService,
+                                 RequirementService requirementService,
                                  GooService gooService,
                                  FieldService fieldService) {
-        super(playerService, messageService);
+        super(playerService, messageService, requirementService);
         this.gooService = gooService;
         this.fieldService = fieldService;
     }

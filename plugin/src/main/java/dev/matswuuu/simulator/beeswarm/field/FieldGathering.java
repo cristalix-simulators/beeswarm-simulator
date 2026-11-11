@@ -48,7 +48,7 @@ import java.util.random.RandomGenerator;
  * once: to the bag if it collected a flower this trip, straight into the swarm otherwise. The
  * gathering lasts until the last of them is back.
  *
- * <p>Fighting comes first: a bee that has a mob around the owner to attack, see
+ * <p>Fighting comes first: a bee that has a mob spawned for the owner to attack, see
  * {@link MobService#findTarget}, does not set off, and one on a trip heads home instead of hopping to
  * its next flower or setting off again from the bag, so it is free for the mob once it is back.
  */
@@ -330,7 +330,7 @@ class FieldGathering {
     }
 
     /**
-     * @return whether the bee has a mob around the owner to attack, which it leaves gathering for
+     * @return whether the bee has a mob spawned for the owner to attack, which it leaves gathering for
      */
     private boolean hasMobTarget(Bee bee, Location ownerLocation) {
         return mobService.findTarget(swarm.getOwner(), bee, ownerLocation).isPresent();

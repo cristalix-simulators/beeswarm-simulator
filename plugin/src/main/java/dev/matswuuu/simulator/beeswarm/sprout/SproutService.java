@@ -6,6 +6,7 @@ import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
 import dev.matswuuu.simulator.beeswarm.pollen.PollenCollectListener;
+import dev.matswuuu.simulator.beeswarm.requirement.config.DestroySproutRequirement;
 import dev.matswuuu.simulator.beeswarm.sprout.config.SproutConfig;
 import dev.matswuuu.simulator.beeswarm.sprout.config.SproutDefinition;
 import dev.matswuuu.simulator.beeswarm.sproutbean.SproutBean;
@@ -17,6 +18,8 @@ import dev.matswuuu.simulator.notification.Notification;
 import dev.matswuuu.simulator.notification.NotificationService;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.player.SimulatorPlayer;
+import dev.matswuuu.simulator.requirement.RequirementService;
+import dev.matswuuu.simulator.requirement.listener.RequirementListener;
 import dev.matswuuu.simulator.util.CooldownUtils;
 import dev.matswuuu.simulator.util.NumberUtils;
 import dev.matswuuu.simulator.util.PlayerUtils;
@@ -59,6 +62,7 @@ public class SproutService implements PollenCollectListener {
     private final BeeSwarmPlayerService playerService;
     private final GameObjectService gameObjectService;
     private final ZoneIntersectionService zoneIntersectionService;
+    private final RequirementService requirementService;
 
     /**
      * key = field name. The sprout that is currently planted on the field, if any; a new spawn
@@ -71,13 +75,15 @@ public class SproutService implements PollenCollectListener {
                          FieldService fieldService,
                          BeeSwarmPlayerService playerService,
                          GameObjectService gameObjectService,
-                         ZoneIntersectionService zoneIntersectionService) {
+                         ZoneIntersectionService zoneIntersectionService,
+                         RequirementService requirementService) {
         this.sproutConfig = sproutConfig;
         this.worldService = worldService;
         this.fieldService = fieldService;
         this.playerService = playerService;
         this.gameObjectService = gameObjectService;
         this.zoneIntersectionService = zoneIntersectionService;
+        this.requirementService = requirementService;
     }
 
     @Override
@@ -195,8 +201,8 @@ public class SproutService implements PollenCollectListener {
     }
 
     /**
-     * Updates the sprout's health and syncs its health bar. Removes the sprout and grants its
-     * rewards when its health reaches zero or below.
+     * Updates the sprout's health and syncs its health bar. Removes the sprout, grants its rewards
+     * and counts it towards {@link DestroySproutRequirement} when its health reaches zero or below.
      */
     public void setHealth(Sprout sprout, BigNumber health) {
         sprout.setHealth(health);
@@ -204,6 +210,7 @@ public class SproutService implements PollenCollectListener {
             removeSprout(sprout);
             grantRewards(sprout);
             notifyDefeat(sprout);
+            creditDestroy(sprout);
             return;
         }
 
@@ -273,6 +280,28 @@ public class SproutService implements PollenCollectListener {
                 grantReward(damager, reward.getItemName(), quantity.subtract(summonerQuantity));
                 grantReward(summoner, reward.getItemName(), summonerQuantity);
             }
+        }
+    }
+
+    /**
+     * Counts the destroyed sprout towards {@link DestroySproutRequirement} for every online player
+     * who damaged it.
+     */
+    private void creditDestroy(Sprout sprout) {
+        for (UUID damagerId : sprout.getDamageByPlayer().keySet()) {
+            BeeSwarmPlayer damager = SimulatorPlayer.get(damagerId);
+            if (damager == null) {
+                continue;
+            }
+
+            requirementService.callListeners(
+                    damager,
+                    DestroySproutRequirement.class,
+                    new RequirementListener.Context(Map.of(
+                            DestroySproutRequirement.QUANTITY, new BigNumber(1),
+                            DestroySproutRequirement.SPROUT_NAME, sprout.getName()
+                    ))
+            );
         }
     }
 
