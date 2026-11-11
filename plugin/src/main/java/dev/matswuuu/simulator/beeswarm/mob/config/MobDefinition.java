@@ -38,7 +38,7 @@ public class MobDefinition implements HasRewards {
     private float height;
     @Positive
     private double maxHealth;
-    /** Health a strike takes from the player, see {@link MobConfig#getPlayerMaxHealth()}. */
+    /** Damage a strike deals to the player, in vanilla health points: {@code 2} is one heart. */
     @Min(0)
     private double damage;
     /** The time between two strikes of the mob at the player. */

@@ -72,9 +72,7 @@ import dev.matswuuu.simulator.beeswarm.hive.listener.ClickHiveSlotPayloadListene
 import dev.matswuuu.simulator.beeswarm.hive.listener.FeedTreatPayloadListener;
 import dev.matswuuu.simulator.beeswarm.hive.listener.TreatPreviewPayloadListener;
 import dev.matswuuu.simulator.beeswarm.mob.MobCombatService;
-import dev.matswuuu.simulator.beeswarm.mob.MobPursuitService;
 import dev.matswuuu.simulator.beeswarm.mob.MobService;
-import dev.matswuuu.simulator.beeswarm.mob.PlayerHealthService;
 import dev.matswuuu.simulator.beeswarm.mob.config.MobConfig;
 import dev.matswuuu.simulator.beeswarm.mob.glossary.MobGlossaryItemsPayloadListener;
 import dev.matswuuu.simulator.beeswarm.mob.glossary.MobGlossaryMenuPayload;
@@ -351,12 +349,9 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         Bukkit.getScheduler().runTaskTimer(plugin, mobCombatService::tick,
                 MobCombatService.TICKS_INTERVAL, MobCombatService.TICKS_INTERVAL);
         beeAbilityService.registerStateProvider(new AttackingAbilityStateProvider(mobCombatService));
-        PlayerHealthService playerHealthService = new PlayerHealthService(configModule.getMobConfig(), worldService);
-        Bukkit.getScheduler().runTaskTimer(plugin, playerHealthService::tick,
-                PlayerHealthService.TICKS_INTERVAL, PlayerHealthService.TICKS_INTERVAL);
-        MobPursuitService mobPursuitService = new MobPursuitService(playerHealthService);
-        Bukkit.getScheduler().runTaskTimer(plugin, mobPursuitService::tick,
-                MobPursuitService.TICKS_INTERVAL, MobPursuitService.TICKS_INTERVAL);
+        Bukkit.getScheduler().runTaskTimer(plugin, mobService::tick,
+                MobService.TICKS_INTERVAL, MobService.TICKS_INTERVAL);
+        Bukkit.getPluginManager().registerEvents(mobService, plugin);
         glossaryService.addCategory(new GlossaryCategory(BeeGlossaryMenuPayload.CATEGORY, "Пчёлы", null));
         glossaryService.addCategory(new GlossaryCategory(SproutGlossaryMenuPayload.CATEGORY, "Ростки", null));
         glossaryService.addCategory(new GlossaryCategory(MobGlossaryMenuPayload.CATEGORY, "Мобы", null));

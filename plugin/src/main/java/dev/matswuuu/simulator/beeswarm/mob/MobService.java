@@ -7,6 +7,8 @@ import dev.matswuuu.simulator.beeswarm.mob.config.MobConfig;
 import dev.matswuuu.simulator.beeswarm.mob.config.MobDefinition;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.requirement.config.KillMobRequirement;
+import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarm;
+import dev.matswuuu.simulator.player.SimulatorPlayer;
 import dev.matswuuu.simulator.beeswarm.text.ScalingTextService;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.requirement.RequirementService;
@@ -17,7 +19,16 @@ import dev.matswuuu.simulator.world.SimulatorWorldService;
 import dev.matswuuu.simulator.world.zone.ZoneIntersectionService;
 import dev.matswuuu.world.zone.WorldZone;
 import lombok.extern.slf4j.Slf4j;
+import net.minecraft.server.v1_12_R1.MinecraftServer;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -31,8 +42,14 @@ import java.util.Optional;
  * Gives every player their own copy of each configured mob and spawns it for them while they are in
  * its spawn zone. Only the player can see their copy.
  *
- * <p>A spawned mob chases the player and strikes them, see {@link MobPursuitService}, and the
- * player's bees fight the mobs, see {@link MobCombatService}. A bee cannot damage a mob of a
+ * <p>A spawned mob chases the player, see {@link #tick()}: it walks towards them at its speed, finding
+ * its way round obstacles, until they are within its reach. There it stops, faces the player and
+ * strikes them every {@link Mob#getAttackInterval()}, each strike dealing {@link Mob#getDamage()} to
+ * the player's own health with {@link Player#damage(double)}. A player who dies of it is sent to the
+ * spawn of their world with full health instead, which takes them out of the spawn zone and so
+ * despawns the mob.
+ *
+ * <p>The player's bees fight the mobs, see {@link MobCombatService}. A bee cannot damage a mob of a
  * higher level than its own: its strikes miss. Every strike shows the player the damage dealt, or
  * {@value #MISS_TEXT} for a miss, over the striking bee. A killed mob gives its rewards, counts towards
  * {@link KillMobRequirement} and comes back the next time the player walks into its spawn zone
@@ -43,7 +60,33 @@ import java.util.Optional;
  * config reload does not add or remove spawn zones or countdowns.
  */
 @Slf4j
-public class MobService {
+public class MobService implements Listener {
+
+    public static final long TICKS_INTERVAL = 1;
+
+    /**
+     * How far from the side of the mob, horizontally, the player is within its reach.
+     */
+    private static final double REACH = 1.5;
+    /**
+     * How far above the top of the mob, or below its feet, the player's feet are still within its
+     * reach.
+     */
+    private static final double VERTICAL_REACH = 1;
+    /**
+     * The least ticks between two searches for a path by the same mob.
+     */
+    private static final int PATH_INTERVAL_TICKS = 10;
+    /**
+     * How far, in blocks, the player moves from where a walking mob is heading before it looks for a
+     * new path.
+     */
+    private static final double PATH_TARGET_TOLERANCE = 1;
+    /**
+     * How long after a mob killed the player they are sent to the spawn, in ticks: not from within
+     * the death itself.
+     */
+    private static final int DEATH_TELEPORT_DELAY_TICKS = 1;
 
     /**
      * How far above the top of the mob, in blocks, its respawn countdown floats.
@@ -65,6 +108,15 @@ public class MobService {
      * key = mob id, value = the respawn countdown of the mob, shared by every player
      */
     private final Map<String, EnemyRespawnText> respawnTexts = new HashMap<>();
+    /**
+     * The player a mob is striking right now, {@code null} outside {@link #strike}. The damage and
+     * death events of the strike are fired from within it.
+     */
+    private Player struck;
+    /**
+     * Whether the strike under way killed {@link #struck}.
+     */
+    private boolean struckDied;
 
     /**
      * Checks the spawn zone and spawn point of each configured mob, registers a zone listener for
@@ -214,6 +266,118 @@ public class MobService {
         if (text != null) {
             visualObjectService.updateViewers(simulatorPlayer, text);
         }
+    }
+
+    /**
+     * Moves the chase of every spawned mob on by a tick.
+     *
+     * <p>A failure is contained to its player, so it does not stall everyone else's mobs.
+     */
+    public void tick() {
+        int tick = MinecraftServer.currentTick;
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            BeeSwarmPlayer simulatorPlayer = SimulatorPlayer.get(player.getUniqueId());
+            if (simulatorPlayer == null) continue;
+
+            try {
+                for (Mob mob : simulatorPlayer.getMobs().values()) {
+                    // A player who died is on their way to the spawn: the other mobs do not strike them.
+                    if (pursue(player, mob, tick)) break;
+                }
+            } catch (Exception exception) {
+                log.error("Failed to move mobs. playerId={}", simulatorPlayer.getId(), exception);
+            }
+        }
+    }
+
+    /**
+     * @return whether the mob killed the player
+     */
+    private boolean pursue(Player player, Mob mob, int tick) {
+        MobEntity entity = mob.getEntity();
+        if (entity == null) return false;
+
+        Location playerLocation = player.getLocation();
+        Location location = entity.getLocation();
+        if (!Objects.equals(location.getWorld(), playerLocation.getWorld())) return false;
+
+        if (isWithinReach(mob, location, playerLocation)) {
+            entity.stopMoving();
+            entity.lookAt(playerLocation);
+            if (mob.getDamage() <= 0 || tick < entity.getNextAttackTick()) return false;
+
+            entity.setNextAttackTick(tick + BeeSwarm.animationTicks(mob.getAttackInterval()));
+            entity.playSwing();
+            return strike(player, mob);
+        }
+
+        // No path leads to a player in mid-air: the mob keeps the one it has until they land.
+        if (mob.getSpeed() <= 0 || tick < entity.getNextPathTick() || !player.isOnGround()) return false;
+
+        // Still on its way to where the player is, give or take: the path it has will do.
+        Location pathTarget = entity.getPathTarget();
+        if (entity.getNavigator().isActive() && pathTarget != null
+                && pathTarget.distanceSquared(playerLocation) <= PATH_TARGET_TOLERANCE * PATH_TARGET_TOLERANCE) {
+            return false;
+        }
+
+        entity.setNextPathTick(tick + PATH_INTERVAL_TICKS);
+        entity.setPathTarget(playerLocation.clone());
+        entity.moveTo(playerLocation, mob.getSpeed());
+        return false;
+    }
+
+    private static boolean isWithinReach(Mob mob, Location location, Location playerLocation) {
+        double reach = mob.getWidth() / 2.0 + REACH;
+        double dx = playerLocation.getX() - location.getX();
+        double dz = playerLocation.getZ() - location.getZ();
+        double dy = playerLocation.getY() - location.getY();
+        return dx * dx + dz * dz <= reach * reach
+                && dy >= -VERTICAL_REACH && dy <= mob.getHeight() + VERTICAL_REACH;
+    }
+
+    /**
+     * Deals the mob's damage to the player.
+     *
+     * @return whether it killed the player
+     */
+    private boolean strike(Player player, Mob mob) {
+        struck = player;
+        struckDied = false;
+        try {
+            player.damage(mob.getDamage());
+            return struckDied;
+        } finally {
+            struck = null;
+        }
+    }
+
+    /**
+     * Lets the strike of a mob through. Everything else that damages a player stays cancelled by
+     * simulator-core, which is why this runs after it.
+     */
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onEntityDamage(EntityDamageEvent event) {
+        if (struck != null && event.getEntity() == struck) {
+            event.setCancelled(false);
+        }
+    }
+
+    /**
+     * A player killed by a mob does not die: they get their health back and are sent to the spawn of
+     * the world they are in.
+     */
+    @EventHandler
+    public void onPlayerDeath(PlayerDeathEvent event) {
+        Player player = event.getEntity();
+        if (player != struck) return;
+
+        struckDied = true;
+        event.setCancelled(true);
+        player.setHealth(player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue());
+        worldService.teleport(player.getBungeePlayer(), worldService.requireWorld(player.getWorld()),
+                DEATH_TELEPORT_DELAY_TICKS);
+        log.debug("Player killed by a mob. playerId={}", player.getUniqueId());
     }
 
     /**
