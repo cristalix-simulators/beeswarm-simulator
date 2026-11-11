@@ -8,6 +8,7 @@ import dev.matswuuu.simulator.beeswarm.mob.config.MobDefinition;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.requirement.config.KillMobRequirement;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarm;
+import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmService;
 import dev.matswuuu.simulator.player.SimulatorPlayer;
 import dev.matswuuu.simulator.beeswarm.text.ScalingTextService;
 import dev.matswuuu.simulator.number.BigNumber;
@@ -45,9 +46,9 @@ import java.util.Optional;
  * <p>A spawned mob chases the player, see {@link #tick()}: it walks towards them at its speed, finding
  * its way round obstacles, until they are within its reach. There it stops, faces the player and
  * strikes them every {@link Mob#getAttackInterval()}, each strike dealing {@link Mob#getDamage()} to
- * the player's own health with {@link Player#damage(double)}. A player who dies of it is sent to the
- * spawn of their world with full health instead, which takes them out of the spawn zone and so
- * despawns the mob.
+ * the player's own health with {@link Player#damage(double)}. A player who dies of it gets their
+ * health back instead: their mobs despawn, and they are sent to the spawn of their world with all
+ * their bees, see {@link #onKilled}.
  *
  * <p>The player's bees fight the mobs, see {@link MobCombatService}. A bee cannot damage a mob of a
  * higher level than its own: its strikes miss. Every strike shows the player the damage dealt, or
@@ -82,11 +83,6 @@ public class MobService implements Listener {
      * new path.
      */
     private static final double PATH_TARGET_TOLERANCE = 1;
-    /**
-     * How long after a mob killed the player they are sent to the spawn, in ticks: not from within
-     * the death itself.
-     */
-    private static final int DEATH_TELEPORT_DELAY_TICKS = 1;
 
     /**
      * How far above the top of the mob, in blocks, its respawn countdown floats.
@@ -346,10 +342,25 @@ public class MobService implements Listener {
         struckDied = false;
         try {
             player.damage(mob.getDamage());
-            return struckDied;
         } finally {
             struck = null;
         }
+        if (struckDied) {
+            onKilled(player);
+        }
+        return struckDied;
+    }
+
+    /**
+     * Ends the fight of a player a mob killed: despawns their mobs and sends them to the spawn of the
+     * world they are in, which takes their bees along at once, see {@link BeeSwarmService#recall}.
+     * Runs once the strike is over rather than from within the death itself.
+     */
+    private void onKilled(Player player) {
+        BeeSwarmPlayer simulatorPlayer = player.getBungeePlayer();
+        despawnAll(simulatorPlayer);
+        worldService.teleport(simulatorPlayer, worldService.requireWorld(player.getWorld()));
+        log.debug("Player killed by a mob. playerId={}", simulatorPlayer.getId());
     }
 
     /**
@@ -364,8 +375,8 @@ public class MobService implements Listener {
     }
 
     /**
-     * A player killed by a mob does not die: they get their health back and are sent to the spawn of
-     * the world they are in.
+     * A player killed by a mob does not die: they get their health back, and {@link #onKilled} takes
+     * them out of the fight.
      */
     @EventHandler
     public void onPlayerDeath(PlayerDeathEvent event) {
@@ -375,9 +386,6 @@ public class MobService implements Listener {
         struckDied = true;
         event.setCancelled(true);
         player.setHealth(player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue());
-        worldService.teleport(player.getBungeePlayer(), worldService.requireWorld(player.getWorld()),
-                DEATH_TELEPORT_DELAY_TICKS);
-        log.debug("Player killed by a mob. playerId={}", player.getUniqueId());
     }
 
     /**

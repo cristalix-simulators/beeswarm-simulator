@@ -3,11 +3,16 @@ package dev.matswuuu.simulator.beeswarm.swarm;
 import dev.matswuuu.message.MessageService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerSettings;
+import dev.matswuuu.simulator.player.SimulatorPlayer;
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.server.v1_12_R1.MinecraftServer;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerTeleportEvent;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -43,7 +48,7 @@ import java.util.concurrent.ThreadLocalRandom;
  * <p>There is no event for hive slot changes, so the roster is compared on every heartbeat.
  */
 @Slf4j
-public class BeeSwarmService {
+public class BeeSwarmService implements Listener {
 
     public static final long TICKS_INTERVAL = 1;
     private static final int DEBUG_INTERVAL_TICKS = 2;
@@ -117,6 +122,34 @@ public class BeeSwarmService {
         if (!swarm.getOwner().<BeeSwarmPlayerSettings>getSettings().isHideBees()) {
             send(swarm, BeeFlightPayload.CHANNEL, new BeeFlightPayload(tick, flights));
         }
+    }
+
+    /**
+     * A player who teleports takes all their bees along, see {@link #recall}.
+     */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onPlayerTeleport(PlayerTeleportEvent event) {
+        BeeSwarmPlayer simulatorPlayer = SimulatorPlayer.get(event.getPlayer().getUniqueId());
+        if (simulatorPlayer != null) {
+            recall(simulatorPlayer);
+        }
+    }
+
+    /**
+     * Puts every flying bee of the player back into their swarm at once, wherever it was. The swarm
+     * moves with the player, so this holds whether they have moved yet or not. Whatever sent a bee
+     * off sees it back in the swarm and plans from there.
+     */
+    public void recall(BeeSwarmPlayer simulatorPlayer) {
+        getSwarm(simulatorPlayer).ifPresent(swarm -> {
+            int tick = MinecraftServer.currentTick;
+            List<BeeFlight> flights = swarm.getBees().stream()
+                    .map(SwarmBeeData::getSlotId)
+                    .filter(slotId -> swarm.isFlying(slotId, tick))
+                    .map(slotId -> new BeeFlight(slotId, List.of(new BeeWaypoint(tick, BeeWaypoint.Anchor.FOLLOW, null))))
+                    .toList();
+            fly(swarm, tick, flights);
+        });
     }
 
     public void tick() {

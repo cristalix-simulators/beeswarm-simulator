@@ -76,7 +76,7 @@ public class PollenService {
 
             List<String> messages = new ArrayList<>();
             if (visualData.pollen.greaterThanOrEqual(1)) {
-                messages.add("§6+ §r\uE3C7 §6%s".formatted(visualData.pollen.getFormatted()));
+                messages.add("+ \uE3C7 %s".formatted(visualData.pollen.getFormatted()));
             }
             if (visualData.honey.greaterThanOrEqual(1)) {
                 messages.add("§6+ §r\uE32B §6%s".formatted(visualData.honey.getFormatted()));

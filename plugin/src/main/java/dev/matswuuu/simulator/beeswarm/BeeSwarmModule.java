@@ -250,6 +250,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
 
         this.beeSwarmService = new BeeSwarmService(messageService);
         settingsService.registerUpdateHandler(new BeeSwarmSettingsHandler(beeSwarmService));
+        Bukkit.getPluginManager().registerEvents(beeSwarmService, plugin);
         Bukkit.getScheduler().runTaskTimer(plugin, beeSwarmService::tick,
                 BeeSwarmService.TICKS_INTERVAL, BeeSwarmService.TICKS_INTERVAL);
 
