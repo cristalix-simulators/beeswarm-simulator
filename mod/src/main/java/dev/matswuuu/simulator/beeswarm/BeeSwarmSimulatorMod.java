@@ -43,6 +43,7 @@ import dev.matswuuu.simulator.element.HudService;
 import dev.matswuuu.simulator.glossary.GlossaryMenuManager;
 import dev.matswuuu.simulator.game.GameObject;
 import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.player.ExternalPage;
 import dev.matswuuu.simulator.player.InventoryMenu;
 import dev.matswuuu.simulator.player.InventoryMenuManager;
 import dev.matswuuu.simulator.player.hud.*;
@@ -125,6 +126,8 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         inventoryMenu.addPage(new BeeSwarmOtherItemsPage(inventoryMenu));
         inventoryMenu.addPage(new NotificationHistoryPage(inventoryMenu));
         inventoryMenu.addPage(new BeeSwarmSettingsPage(inventoryMenu));
+        inventoryMenu.addPage(ExternalPage.RANK.apply(inventoryMenu));
+        inventoryMenu.addPage(ExternalPage.BATTLE_PASS.apply(inventoryMenu));
     }
 
     private void initMainHud(HudService hudService, TutorialService tutorialService) {

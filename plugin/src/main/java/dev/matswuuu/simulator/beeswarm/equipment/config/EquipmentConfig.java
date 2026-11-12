@@ -1,6 +1,5 @@
 package dev.matswuuu.simulator.beeswarm.equipment.config;
 
-import dev.matswuuu.simulator.beeswarm.equipment.EquipmentType;
 import dev.matswuuu.simulator.game.GameObjectConfig;
 import dev.matswuuu.simulator.game.GameObjectDefinition;
 import jakarta.validation.Valid;

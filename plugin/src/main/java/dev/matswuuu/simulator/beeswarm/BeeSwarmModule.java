@@ -134,6 +134,7 @@ import dev.matswuuu.simulator.player.SimulatorPlayerInitializer;
 import dev.matswuuu.simulator.player.SimulatorPlayerService;
 import dev.matswuuu.simulator.player.statistics.StatisticsKey;
 import dev.matswuuu.simulator.quest.QuestRequirementContext;
+import dev.matswuuu.simulator.rank.RankRequirementContext;
 import dev.matswuuu.simulator.settings.listener.PlayerSettingsUpdatePayloadListener;
 import dev.matswuuu.simulator.util.TimeUtils;
 import org.bukkit.Bukkit;
@@ -202,6 +203,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 vipService,
                 chatService,
                 leaderboardService,
+                rankService,
                 hiveSlotService,
                 beeService,
                 beeSwarmService,
@@ -406,62 +408,74 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
             addDelegate(QuestRequirementContext.HANDLER);
             addDelegate(GuideRequirementContext.HANDLER);
             addDelegate(BattlePassRequirementContext.HANDLER);
+            addDelegate(RankRequirementContext.HANDLER);
         }});
         requirementService.registerHandler(new MakeHoneyRequirementHandler() {{
             addDelegate(QuestRequirementContext.HANDLER);
             addDelegate(GuideRequirementContext.HANDLER);
             addDelegate(BattlePassRequirementContext.HANDLER);
+            addDelegate(RankRequirementContext.HANDLER);
         }});
         requirementService.registerHandler(new CollectBeeAbilityRequirementHandler(beeAbilityService) {{
             addDelegate(QuestRequirementContext.HANDLER);
             addDelegate(GuideRequirementContext.HANDLER);
             addDelegate(BattlePassRequirementContext.HANDLER);
+            addDelegate(RankRequirementContext.HANDLER);
         }});
         requirementService.registerHandler(new FeedBeeRequirementHandler(configModule.getTreatConfig()) {{
             addDelegate(QuestRequirementContext.HANDLER);
             addDelegate(GuideRequirementContext.HANDLER);
             addDelegate(BattlePassRequirementContext.HANDLER);
+            addDelegate(RankRequirementContext.HANDLER);
         }});
         requirementService.registerHandler(new KillMobRequirementHandler(mobService) {{
             addDelegate(QuestRequirementContext.HANDLER);
             addDelegate(GuideRequirementContext.HANDLER);
             addDelegate(BattlePassRequirementContext.HANDLER);
+            addDelegate(RankRequirementContext.HANDLER);
         }});
         requirementService.registerHandler(new DestroySproutRequirementHandler(configModule.getSproutConfig()) {{
             addDelegate(QuestRequirementContext.HANDLER);
             addDelegate(GuideRequirementContext.HANDLER);
             addDelegate(BattlePassRequirementContext.HANDLER);
+            addDelegate(RankRequirementContext.HANDLER);
         }});
 
         requirementService.registerListener(new CollectPollenRequirementListener(requirementService) {{
             addDelegate(questRequirementDelegateListener);
             addDelegate(battlePassRequirementDelegateListener);
             addDelegate(guideRequirementDelegateListener);
+            addDelegate(rankRequirementDelegateListener);
         }});
         requirementService.registerListener(new MakeHoneyRequirementListener(requirementService) {{
             addDelegate(questRequirementDelegateListener);
             addDelegate(battlePassRequirementDelegateListener);
             addDelegate(guideRequirementDelegateListener);
+            addDelegate(rankRequirementDelegateListener);
         }});
         requirementService.registerListener(new CollectBeeAbilityRequirementListener(requirementService) {{
             addDelegate(questRequirementDelegateListener);
             addDelegate(battlePassRequirementDelegateListener);
             addDelegate(guideRequirementDelegateListener);
+            addDelegate(rankRequirementDelegateListener);
         }});
         requirementService.registerListener(new FeedBeeRequirementListener(requirementService) {{
             addDelegate(questRequirementDelegateListener);
             addDelegate(battlePassRequirementDelegateListener);
             addDelegate(guideRequirementDelegateListener);
+            addDelegate(rankRequirementDelegateListener);
         }});
         requirementService.registerListener(new KillMobRequirementListener(requirementService) {{
             addDelegate(questRequirementDelegateListener);
             addDelegate(battlePassRequirementDelegateListener);
             addDelegate(guideRequirementDelegateListener);
+            addDelegate(rankRequirementDelegateListener);
         }});
         requirementService.registerListener(new DestroySproutRequirementListener(requirementService) {{
             addDelegate(questRequirementDelegateListener);
             addDelegate(battlePassRequirementDelegateListener);
             addDelegate(guideRequirementDelegateListener);
+            addDelegate(rankRequirementDelegateListener);
         }});
     }
 
