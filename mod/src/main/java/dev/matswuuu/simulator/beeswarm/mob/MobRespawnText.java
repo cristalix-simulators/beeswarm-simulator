@@ -19,18 +19,18 @@ import java.util.concurrent.TimeUnit;
  * Shows the name and level of a killed mob and counts down the time left until it can respawn, and
  * hides itself once it is up.
  */
-public class EnemyRespawnText extends VerticalLayout implements VisualObject {
+public class MobRespawnText extends VerticalLayout implements VisualObject {
 
     private final Text text;
 
     @Getter
-    private EnemyRespawnTextData data;
+    private MobRespawnTextData data;
     /**
      * {@link TimeUtil#monotonicMillis()} the mob can respawn at.
      */
     private long respawnAt;
 
-    public EnemyRespawnText(EnemyRespawnTextData data) {
+    public MobRespawnText(MobRespawnTextData data) {
         setInset(14);
         setSpacing(14);
         setOutline(16.65);
@@ -53,7 +53,7 @@ public class EnemyRespawnText extends VerticalLayout implements VisualObject {
         return data.getId();
     }
 
-    public void applyData(EnemyRespawnTextData data) {
+    public void applyData(MobRespawnTextData data) {
         this.data = data;
         this.respawnAt = TimeUtil.monotonicMillis() + data.getMillisLeft();
         setPos(MessageUtils.from(data.getPos()));
@@ -68,8 +68,10 @@ public class EnemyRespawnText extends VerticalLayout implements VisualObject {
             return;
         }
 
-        text.setValue(data.getDisplayName() + " §7Ур. " + data.getLevel() + "\n"
-                + TimeUtils.formatDuration(TimeUnit.MILLISECONDS, millisLeft));
+        text.setValue(String.format("%s §7Ур. %d\n%s",
+                data.getDisplayName(),
+                data.getLevel(),
+                TimeUtils.formatDuration(TimeUnit.MILLISECONDS, millisLeft)));
 
         V3 textSize = text.getSize();
         setSize(new V3(textSize.getX() + 8, textSize.getY() + 8, 0).multiply(getScale()));

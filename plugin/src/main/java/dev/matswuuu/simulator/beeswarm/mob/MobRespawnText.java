@@ -12,13 +12,13 @@ import org.bukkit.Location;
  * shared by every player; each viewer sees the time left on their own copy of the mob, and the
  * client hides it while there is none.
  */
-public class EnemyRespawnText extends WorldVisualObject {
+public class MobRespawnText extends WorldVisualObject {
 
     private final String mobId;
     private final String displayName;
     private final int level;
 
-    public EnemyRespawnText(Location location, String mobId, String displayName, int level) {
+    public MobRespawnText(Location location, String mobId, String displayName, int level) {
         super(location);
         this.mobId = mobId;
         this.displayName = displayName;
@@ -35,7 +35,7 @@ public class EnemyRespawnText extends WorldVisualObject {
                 ? simulatorPlayer.getMob(mobId).map(Mob::getRespawnAt).orElse(0L)
                 : 0;
 
-        EnemyRespawnTextData data = new EnemyRespawnTextData();
+        MobRespawnTextData data = new MobRespawnTextData();
         data.setId(getId());
         data.setPos(MessageUtils.toArray(location));
         data.setDisplayName(displayName);

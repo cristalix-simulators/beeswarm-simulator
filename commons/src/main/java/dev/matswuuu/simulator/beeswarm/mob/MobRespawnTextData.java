@@ -11,7 +11,7 @@ import java.util.UUID;
  * mob's owner only.
  */
 @Data
-public class EnemyRespawnTextData implements VisualObjectData {
+public class MobRespawnTextData implements VisualObjectData {
 
     public static final String TYPE = "enemy-respawn-text";
 

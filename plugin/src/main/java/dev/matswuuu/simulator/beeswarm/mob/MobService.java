@@ -103,7 +103,7 @@ public class MobService implements Listener {
     /**
      * key = mob id, value = the respawn countdown of the mob, shared by every player
      */
-    private final Map<String, EnemyRespawnText> respawnTexts = new HashMap<>();
+    private final Map<String, MobRespawnText> respawnTexts = new HashMap<>();
     /**
      * The player a mob is striking right now, {@code null} outside {@link #strike}. The damage and
      * death events of the strike are fired from within it.
@@ -145,7 +145,7 @@ public class MobService implements Listener {
 
 
             Location location = this.worldService.requireLocation(definition.getSpawnPoint()).clone().add(0, RESPAWN_TEXT_LIFT, 0);
-            EnemyRespawnText respawnText = new EnemyRespawnText(
+            MobRespawnText respawnText = new MobRespawnText(
                     location, definition.getId(), definition.getDisplayName(), definition.getLevel());
             respawnTexts.put(definition.getId(), respawnText);
         }
@@ -258,7 +258,7 @@ public class MobService implements Listener {
      * Sends the player the time left on the mob's respawn countdown, if they are viewing it.
      */
     private void updateRespawnText(BeeSwarmPlayer simulatorPlayer, Mob mob) {
-        EnemyRespawnText text = respawnTexts.get(mob.getId());
+        MobRespawnText text = respawnTexts.get(mob.getId());
         if (text != null) {
             visualObjectService.updateViewers(simulatorPlayer, text);
         }

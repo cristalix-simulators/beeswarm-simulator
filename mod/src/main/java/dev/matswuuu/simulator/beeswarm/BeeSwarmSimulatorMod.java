@@ -25,8 +25,8 @@ import dev.matswuuu.simulator.beeswarm.inventory.BeeSwarmOtherItemsPage;
 import dev.matswuuu.simulator.beeswarm.inventory.EquipmentPage;
 import dev.matswuuu.simulator.beeswarm.inventory.HiveItemsPage;
 import dev.matswuuu.simulator.beeswarm.line.LineRenderer;
-import dev.matswuuu.simulator.beeswarm.mob.EnemyRespawnTextData;
-import dev.matswuuu.simulator.beeswarm.mob.EnemyRespawnTextManager;
+import dev.matswuuu.simulator.beeswarm.mob.MobRespawnTextData;
+import dev.matswuuu.simulator.beeswarm.mob.MobRespawnTextManager;
 import dev.matswuuu.simulator.beeswarm.mob.glossary.MobGlossaryMenuPayload;
 import dev.matswuuu.simulator.beeswarm.mob.glossary.MobGlossaryPage;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
@@ -87,7 +87,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         HiveSlotManager hiveSlotManager = registerBean(new HiveSlotManager());
         registerBean(new BeeSwarmService());
         MarkZoneManager markZoneManager = registerBean(new MarkZoneManager());
-        EnemyRespawnTextManager enemyRespawnTextManager = registerBean(new EnemyRespawnTextManager());
+        MobRespawnTextManager mobRespawnTextManager = registerBean(new MobRespawnTextManager());
         registerBean(new LineRenderer());
         registerBean(new BuffHudManager());
         registerBean(new ScalingTextService());
@@ -105,8 +105,8 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         visualObjectService.registerManager(hiveSlotManager);
         visualObjectService.registerVisualType(MarkZoneData.TYPE, MarkZoneData.class);
         visualObjectService.registerManager(markZoneManager);
-        visualObjectService.registerVisualType(EnemyRespawnTextData.TYPE, EnemyRespawnTextData.class);
-        visualObjectService.registerManager(enemyRespawnTextManager);
+        visualObjectService.registerVisualType(MobRespawnTextData.TYPE, MobRespawnTextData.class);
+        visualObjectService.registerManager(mobRespawnTextManager);
     }
 
     @Override
