@@ -141,6 +141,19 @@ public class BeeSwarm {
     }
 
     /**
+     * @return whether the bee in the slot is flying back into the swarm: on a flight that ends at
+     * {@link BeeWaypoint.Anchor#FOLLOW} and has not handed it back yet. Nothing holds such a bee, so
+     * it is free to be sent somewhere else from where it is.
+     */
+    public boolean isReturning(int slotId, double tick) {
+        BeeFlight flight = flights.get(slotId);
+        if (flight == null || flight.isFinished(tick)) return false;
+
+        List<BeeWaypoint> waypoints = flight.getWaypoints();
+        return waypoints.get(waypoints.size() - 1).getAnchor() == BeeWaypoint.Anchor.FOLLOW;
+    }
+
+    /**
      * Forgets the flights that have handed their bees back to the swarm.
      */
     public void removeFinishedFlights(double tick) {

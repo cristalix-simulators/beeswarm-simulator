@@ -85,7 +85,7 @@ public class MobService implements Listener {
      * How far, in blocks, the player moves from where a walking mob is heading before it looks for a
      * new path.
      */
-    private static final double PATH_TARGET_TOLERANCE = 1;
+    private static final double PATH_TARGET_TOLERANCE = 3;
 
     /**
      * How far above the top of the mob, in blocks, its respawn countdown floats.
@@ -149,7 +149,11 @@ public class MobService implements Listener {
 
             Location location = this.worldService.requireLocation(definition.getSpawnPoint()).clone().add(0, RESPAWN_TEXT_LIFT, 0);
             MobRespawnText respawnText = new MobRespawnText(
-                    location, definition.getId(), definition.getDisplayName(), definition.getLevel());
+                    location,
+                    definition.getId(),
+                    definition.getDisplayName(),
+                    definition.getLevel()
+            );
             respawnTexts.put(definition.getId(), respawnText);
         }
         visualObjectService.addVisualObjects(respawnTexts.values());

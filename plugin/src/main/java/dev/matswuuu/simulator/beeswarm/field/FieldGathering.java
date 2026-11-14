@@ -49,8 +49,8 @@ import java.util.random.RandomGenerator;
  * gathering lasts until the last of them is back.
  *
  * <p>Fighting comes first: a bee that has a mob spawned for the owner to attack, see
- * {@link MobService#findTarget}, does not set off, and one on a trip heads home instead of hopping to
- * its next flower or setting off again from the bag, so it is free for the mob once it is back.
+ * {@link MobService#findTarget}, does not set off, and one on a trip drops it at once, wherever it
+ * is, and turns back into the swarm, where the mob combat sends it straight off to the mob.
  */
 class FieldGathering {
 
@@ -134,6 +134,13 @@ class FieldGathering {
         OptionalInt index = swarm.indexOf(slotId);
         if (index.isEmpty() || getBee(slotId) != trip.bee) {
             // The bee was taken out of its slot or swapped for another one mid-trip.
+            trips.remove(slotId);
+            swarm.flyBack(slotId, Anchor.POINT, tick, ownerLocation).ifPresent(flights::add);
+            return;
+        }
+        if (hasMobTarget(trip.bee, ownerLocation)) {
+            // Fighting comes first: the bee drops its trip wherever it is, without collecting the
+            // flower it is on, and turns back, so the mob combat takes it over from there.
             trips.remove(slotId);
             swarm.flyBack(slotId, Anchor.POINT, tick, ownerLocation).ifPresent(flights::add);
             return;

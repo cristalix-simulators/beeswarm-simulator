@@ -45,7 +45,7 @@ class MobCombat {
 
     /**
      * Chance per tick that a following bee sets off, so the swarm leaves in a trickle rather than
-     * all at once.
+     * all at once. A bee flying back into the swarm sets off at once instead.
      */
     private static final double DEPART_CHANCE = 0.2;
     /**
@@ -156,8 +156,14 @@ class MobCombat {
         List<SwarmBeeData> bees = swarm.getBees();
         for (int index = 0; index < bees.size(); index++) {
             int slotId = bees.get(index).getSlotId();
-            if (trips.containsKey(slotId) || swarm.isFlying(slotId, tick)) continue;
-            if (random.nextDouble() >= DEPART_CHANCE) continue;
+            if (trips.containsKey(slotId)) continue;
+
+            // A bee flying back into the swarm, as one that just dropped its gathering, turns to the
+            // mob at once from where it is. Following bees leave in a trickle, and a bee held
+            // anywhere else, as in its hive slot, is left alone.
+            boolean returning = swarm.isReturning(slotId, tick);
+            if (!returning && swarm.isFlying(slotId, tick)) continue;
+            if (!returning && random.nextDouble() >= DEPART_CHANCE) continue;
 
             Bee bee = getBee(slotId);
             if (bee == null) continue;
@@ -165,11 +171,18 @@ class MobCombat {
             Optional<Mob> target = mobService.findTarget(swarm.getOwner(), bee, ownerLocation);
             if (target.isEmpty()) continue;
 
+            BeeWaypoint start;
+            if (returning) {
+                Location location = swarm.locate(index, ownerLocation, tick);
+                start = new BeeWaypoint(tick, Anchor.POINT, new double[]{location.getX(), location.getY(), location.getZ()});
+            } else {
+                start = new BeeWaypoint(tick, Anchor.FOLLOW, null);
+            }
+
             Mob mob = target.get();
             MobEntity entity = mob.getEntity();
             Trip trip = new Trip(bee, mob, entity, freeSpot(entity));
             trips.put(slotId, trip);
-            BeeWaypoint start = new BeeWaypoint(tick, Anchor.FOLLOW, null);
             flights.add(toMob(slotId, trip, start, index, tick, ownerLocation));
         }
     }

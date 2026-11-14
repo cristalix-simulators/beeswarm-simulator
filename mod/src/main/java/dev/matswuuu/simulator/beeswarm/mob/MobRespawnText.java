@@ -2,6 +2,7 @@ package dev.matswuuu.simulator.beeswarm.mob;
 
 import dev.matswuuu.simulator.util.MessageUtils;
 import dev.matswuuu.simulator.util.TimeUtils;
+import dev.matswuuu.simulator.util.VisualUtils;
 import dev.matswuuu.simulator.visual.VisualObject;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
@@ -45,6 +46,7 @@ public class MobRespawnText extends VerticalLayout implements VisualObject {
                 .setOriginAndAlign(Relative.CENTER);
         addChild(text);
 
+        VisualUtils.registerRotation(this);
         registerEvent(PreTickEvent.class, event -> updateText());
         applyData(data);
     }
@@ -69,7 +71,7 @@ public class MobRespawnText extends VerticalLayout implements VisualObject {
             return;
         }
 
-        text.setValue(String.format("%s §7Ур. %d\n%s",
+        text.setValue(String.format("%s §7Ур. %d\n\uE0C4 %s",
                 data.getDisplayName(),
                 data.getLevel(),
                 TimeUtils.formatDuration(TimeUnit.MILLISECONDS, millisLeft)));
