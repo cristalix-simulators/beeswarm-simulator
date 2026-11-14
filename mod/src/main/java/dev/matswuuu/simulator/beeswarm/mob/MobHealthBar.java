@@ -10,6 +10,7 @@ import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.carved.ProgressBar;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
+import gg.cristalix.enginex.event.tick.PreTickEvent;
 import gg.cristalix.enginex.event.tick.PreTransformEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
@@ -60,6 +61,7 @@ public class MobHealthBar extends VerticalLayout {
         addChild(text, healthBar);
 
         VisualUtils.registerRotation(this);
+        registerEvent(PreTickEvent.class, event -> follow());
         registerEvent(PreTransformEvent.class, event -> follow());
         update();
     }

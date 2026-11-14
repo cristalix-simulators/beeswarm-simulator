@@ -1,6 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.mob;
 
-import dev.matswuuu.simulator.Bean;
+import dev.matswuuu.simulator.visual.VisualManager;
 import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.entity.EntityLivingBase;
 import dev.xdark.clientapi.event.entity.EntityDataChange;
@@ -16,11 +16,17 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 
 /**
- * Draws a {@link MobHealthBar} over every mob entity in the world: a living entity whose custom NBT
- * carries {@link MobNbt#DISPLAY_NAME}. The server sends nothing else for it; the bars follow the
- * entities' own lifecycle.
+ * Draws everything the client shows for mobs: their health bars and the respawn countdowns of the
+ * player's killed mobs.
+ *
+ * <h2>Health bars</h2>
+ *
+ * <p>A {@link MobHealthBar} is drawn over every mob entity in the world: a living entity whose
+ * custom NBT carries {@link MobNbt#DISPLAY_NAME}. The server sends nothing else for it; the bars
+ * follow the entities' own lifecycle.
  *
  * <ul>
  *     <li>{@link EntitySpawn} adds the bar of a mob entity.</li>
@@ -33,13 +39,19 @@ import java.util.Objects;
  *
  * <p>A bar whose entity is no longer in the current world, as after a world change that despawns
  * nothing, is removed on the next game loop.
+ *
+ * <h2>Respawn countdowns</h2>
+ *
+ * <p>As the {@link VisualManager} of {@link MobRespawnTextData}, this draws a {@link MobRespawnText}
+ * for each one while the server shows it.
  */
-public class MobHealthBarManager implements Bean {
+public class MobManager implements VisualManager<MobRespawnTextData, MobRespawnText> {
 
     /**
      * key = entity id
      */
     private final Map<Integer, MobHealthBar> bars = new HashMap<>();
+    private final Map<UUID, MobRespawnText> respawnTexts = new HashMap<>();
 
     @Override
     public void init() {
@@ -49,29 +61,57 @@ public class MobHealthBarManager implements Bean {
             if (world == null) return;
 
             for (Entity entity : world.getLoadedEntityList()) {
-                sync(entity);
+                syncHealthBar(entity);
             }
         });
 
-        Enginex.registerEvent(EntitySpawn.class, event -> sync(event.getEntity()));
-        Enginex.registerEvent(EntityDataChange.class, event -> sync(event.getEntity()));
-        Enginex.registerEvent(EntityDespawn.class, event -> remove(event.getEntity().getEntityId()));
-        Enginex.registerEvent(GameLoop.class, event -> removeStale());
+        Enginex.registerEvent(EntitySpawn.class, event -> syncHealthBar(event.getEntity()));
+        Enginex.registerEvent(EntityDataChange.class, event -> syncHealthBar(event.getEntity()));
+        Enginex.registerEvent(EntityDespawn.class, event -> removeHealthBar(event.getEntity().getEntityId()));
+        Enginex.registerEvent(GameLoop.class, event -> removeStaleHealthBars());
     }
 
     @Override
     public void destroy() {
         for (Integer entityId : new ArrayList<>(bars.keySet())) {
-            remove(entityId);
+            removeHealthBar(entityId);
         }
+    }
+
+    @Override
+    public String getType() {
+        return MobRespawnTextData.TYPE;
+    }
+
+    @Override
+    public MobRespawnText getVisualObject(UUID id) {
+        return respawnTexts.get(id);
+    }
+
+    @Override
+    public void add(MobRespawnTextData data) {
+        MobRespawnText text = new MobRespawnText(data);
+        respawnTexts.put(data.getId(), text);
+        WorldContext.add(text);
+    }
+
+    @Override
+    public void remove(MobRespawnText text) {
+        respawnTexts.remove(text.getObjectId());
+        WorldContext.remove(text);
+    }
+
+    @Override
+    public void update(MobRespawnText text, MobRespawnTextData data) {
+        text.applyData(data);
     }
 
     /**
      * Adds, updates or removes the bar of the entity to match whether it is a mob entity now.
      */
-    private void sync(Entity entity) {
+    private void syncHealthBar(Entity entity) {
         if (!isMob(entity)) {
-            remove(entity.getEntityId());
+            removeHealthBar(entity.getEntityId());
             return;
         }
 
@@ -82,20 +122,20 @@ public class MobHealthBarManager implements Bean {
         }
 
         // An entity id the client reuses for a new entity replaces the bar of the old one.
-        remove(entity.getEntityId());
+        removeHealthBar(entity.getEntityId());
         bar = new MobHealthBar((EntityLivingBase) entity);
         bars.put(entity.getEntityId(), bar);
         WorldContext.add(bar);
     }
 
-    private void remove(int entityId) {
+    private void removeHealthBar(int entityId) {
         MobHealthBar bar = bars.remove(entityId);
         if (bar != null) {
             WorldContext.remove(bar);
         }
     }
 
-    private void removeStale() {
+    private void removeStaleHealthBars() {
         if (bars.isEmpty()) return;
 
         World world = Enginex.getWorld();
