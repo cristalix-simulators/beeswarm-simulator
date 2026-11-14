@@ -31,4 +31,10 @@ public final class BeeSwarmI18n {
     public static final String REQUIREMENT_DESTROY_SPROUT = "i18n.simulator.beeswarm.requirement.destroy_sprout";
     public static final String REQUIREMENT_DESTROY_SPROUT_SPECIFIC = "i18n.simulator.beeswarm.requirement.destroy_sprout_specific";
 
+    // Vicious bee event
+
+    public static final String VICIOUS_BEE_STATISTICS_DAMAGE_DEALT = "i18n.simulator.beeswarm.event.vicious_bee.statistics.damage_dealt";
+    public static final String VICIOUS_BEE_SPAWN_TOAST = "i18n.simulator.beeswarm.event.vicious_bee.spawn_toast";
+    public static final String VICIOUS_BEE_DEFEATED_TOAST = "i18n.simulator.beeswarm.event.vicious_bee.defeated_toast";
+
 }

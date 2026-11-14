@@ -50,6 +50,8 @@ import dev.matswuuu.simulator.beeswarm.equipment.tool.ToolEquipmentListener;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.ToolFactory;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.ToolService;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.persistent.ToolDocument;
+import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeeMetadata;
+import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeePlayerMetadataProvider;
 import dev.matswuuu.simulator.beeswarm.field.FieldPollenGatheringService;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
@@ -356,6 +358,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         Bukkit.getScheduler().runTaskTimer(plugin, mobService::tick,
                 MobService.TICKS_INTERVAL, MobService.TICKS_INTERVAL);
         Bukkit.getPluginManager().registerEvents(mobService, plugin);
+        eventService.registerMetadataProvider(ViciousBeeMetadata.TYPE, new ViciousBeePlayerMetadataProvider());
         glossaryService.addCategory(new GlossaryCategory(BeeGlossaryMenuPayload.CATEGORY, "Пчёлы", null));
         glossaryService.addCategory(new GlossaryCategory(SproutGlossaryMenuPayload.CATEGORY, "Ростки", null));
         glossaryService.addCategory(new GlossaryCategory(MobGlossaryMenuPayload.CATEGORY, "Мобы", null));

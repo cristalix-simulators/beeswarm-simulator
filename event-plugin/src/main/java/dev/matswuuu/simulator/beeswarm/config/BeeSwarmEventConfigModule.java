@@ -16,11 +16,11 @@ import java.util.function.Predicate;
 public class BeeSwarmEventConfigModule extends EventConfigModule {
 
     private static final PathMatcher ROOT_MATCHER =
-            FileSystems.getDefault().getPathMatcher("glob:**/*");
+            FileSystems.getDefault().getPathMatcher("glob:git/*/*");
     private static final PathMatcher EVENT_MATCHER =
-            FileSystems.getDefault().getPathMatcher("glob:**/beeswarm/event/**");
+            FileSystems.getDefault().getPathMatcher("glob:git/*/beeswarm/event/**");
     private static final PathMatcher EVENT_JSON_MATCHER =
-            FileSystems.getDefault().getPathMatcher("glob:**/beeswarm/event.json");
+            FileSystems.getDefault().getPathMatcher("glob:git/*/beeswarm/event.json");
 
     public BeeSwarmEventConfigModule(ObjectMapper objectMapper) {
         super(

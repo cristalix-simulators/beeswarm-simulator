@@ -58,6 +58,7 @@ bundle {
 
 dependencies {
     implementation(project(":commons"))
+    implementation(project(":mod-commons"))
     implementation(rootProject.libs.simulator.mod)
     implementation(rootProject.libs.simulator.pet.mod)
     implementation(rootProject.libs.simulator.aura.mod)

@@ -18,6 +18,11 @@ project on the `dev.matswuuu.simulator` platform.
 | `commons` | 8 | plain library | — | `commons-<version>.jar` |
 | `plugin` | 25 | ShadowJar | `BeeSwarmPlugin` | `plugin-<version>.jar` |
 | `mod` | 8 | Cristalix Bundler | `BeeSwarmSimulatorMod` | `mod-bundle-<version>.jar` |
+| `mod-commons` | 8 | plain library | — | `mod-commons-<version>.jar` |
+
+`mod-commons` holds client code shared by `mod` and `event-mod` (the bee swarm renderer, mob
+health bars, scaling texts). It only compiles against `commons` and the simulator mod; the mods
+that depend on it bundle both.
 
 The deploy name is separate: each deployable module's `deployment { }` block in its
 `build.gradle.kts` names the artifact (the `bundle` or `shadowJar` output) and its

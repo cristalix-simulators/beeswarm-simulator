@@ -33,7 +33,7 @@ plugins {
 }
 
 rootProject.name = "beeswarm-simulator"
-listOf("plugin", "mod", "commons")
+listOf("plugin", "mod", "mod-commons", "commons")
     .filter { file(it).isDirectory }
     .forEach { include(it) }
 

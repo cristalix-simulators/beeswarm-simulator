@@ -12,6 +12,7 @@ public class ViciousBeePlayer extends EventPlayer {
 
     public ViciousBeePlayer(UUID id) {
         super(id);
+        registerStatistics(ViciousBeeStatisticsKey.DAMAGE_DEALT);
     }
 
 }

@@ -4,6 +4,7 @@ import dev.matswuuu.simulator.beeswarm.config.BeeSwarmEventConfigModule;
 import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeeMetadata;
 import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeePlayerMetadata;
 import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeeProperties;
+import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeeSpikeData;
 import dev.matswuuu.simulator.event.EventPlugin;
 import dev.matswuuu.simulator.jackson.ObjectMapperModule;
 import dev.matswuuu.simulator.wada.WadaModule;
@@ -18,7 +19,8 @@ public class BeeSwarmEventPlugin extends EventPlugin {
                 .configure(builder -> {
                     builder.registerSubtypes(
                             new NamedType(ViciousBeeProperties.class, ViciousBeeMetadata.TYPE),
-                            new NamedType(ViciousBeePlayerMetadata.class, ViciousBeeMetadata.TYPE)
+                            new NamedType(ViciousBeePlayerMetadata.class, ViciousBeeMetadata.TYPE),
+                            new NamedType(ViciousBeeSpikeData.class, ViciousBeeSpikeData.TYPE)
                     );
                 });
         ObjectMapper objectMapper = mapperModule.buildMapper();
