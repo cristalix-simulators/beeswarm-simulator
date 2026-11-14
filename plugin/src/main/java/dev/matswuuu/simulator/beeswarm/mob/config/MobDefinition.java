@@ -12,6 +12,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.Data;
 import org.bukkit.entity.EntityType;
+import org.hibernate.validator.constraints.time.DurationMin;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -41,12 +42,27 @@ public class MobDefinition implements HasRewards {
     /** Damage a strike deals to the player, in vanilla health points: {@code 2} is one heart. */
     @Min(0)
     private double damage;
-    /** The time between two strikes of the mob at the player. */
-    @NotNull
-    private Duration attackInterval = Duration.ofSeconds(1);
     @Valid
     @NotNull
     private EntityModelDisplay modelDisplay;
+    /**
+     * The animation of {@link #modelDisplay} the mob plays while it walks towards the player. A mob
+     * without one keeps playing the model's own animation while it walks.
+     */
+    private String walkAnimation;
+    /**
+     * The animation of {@link #modelDisplay} the mob plays when it strikes the player. A mob without
+     * one keeps playing the model's own animation while it strikes.
+     */
+    private String attackAnimation;
+    /**
+     * How long the mob plays {@link #attackAnimation} after each strike before it goes back to the
+     * model's own animation, or to {@link #walkAnimation} if it is walking by then. It is also the
+     * time between two strikes of the mob at the player.
+     */
+    @NotNull
+    @DurationMin(millis = 1)
+    private Duration attackAnimationDuration = Duration.ofSeconds(1);
     @Min(1)
     private int level = 1;
     @NotNull

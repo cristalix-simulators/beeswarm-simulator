@@ -45,8 +45,11 @@ import java.util.Optional;
  *
  * <p>A spawned mob chases the player, see {@link #tick()}: it walks towards them at its speed, finding
  * its way round obstacles, until they are within its reach. There it stops, faces the player and
- * strikes them every {@link Mob#getAttackInterval()}, each strike dealing {@link Mob#getDamage()} to
- * the player's own health with {@link Player#damage(double)}. A player who dies of it gets their
+ * strikes them every {@link Mob#getAttackAnimationDuration()}, each strike dealing
+ * {@link Mob#getDamage()} to the player's own health with {@link Player#damage(double)}. The mob plays
+ * its {@link Mob#getWalkAnimation() walk animation} while it walks and its
+ * {@link Mob#getAttackAnimation() attack animation} for the same duration after each strike, see
+ * {@link MobEntity#updateAnimation}. A player who dies of it gets their
  * health back instead: their mobs despawn, and they are sent to the spawn of their world with all
  * their bees, see {@link #onKilled}.
  *
@@ -197,8 +200,10 @@ public class MobService implements Listener {
                 .height(definition.getHeight())
                 .maxHealth(definition.getMaxHealth())
                 .damage(definition.getDamage())
-                .attackInterval(definition.getAttackInterval())
                 .modelDisplay(definition.getModelDisplay())
+                .walkAnimation(definition.getWalkAnimation())
+                .attackAnimation(definition.getAttackAnimation())
+                .attackAnimationDuration(definition.getAttackAnimationDuration())
                 .level(definition.getLevel())
                 .respawnInterval(definition.getRespawnInterval())
                 .spawnZone(worldService.requireZone(definition.getSpawnZone()))
@@ -277,8 +282,14 @@ public class MobService implements Listener {
 
             try {
                 for (Mob mob : simulatorPlayer.getMobs().values()) {
+                    boolean killed = pursue(player, mob, tick);
+                    // A killed player's mobs are despawned by now, so this only reaches a living one.
+                    MobEntity entity = mob.getEntity();
+                    if (entity != null) {
+                        entity.updateAnimation(tick);
+                    }
                     // A player who died is on their way to the spawn: the other mobs do not strike them.
-                    if (pursue(player, mob, tick)) break;
+                    if (killed) break;
                 }
             } catch (Exception exception) {
                 log.error("Failed to move mobs. playerId={}", simulatorPlayer.getId(), exception);
@@ -302,8 +313,9 @@ public class MobService implements Listener {
             entity.lookAt(playerLocation);
             if (mob.getDamage() <= 0 || tick < entity.getNextAttackTick()) return false;
 
-            entity.setNextAttackTick(tick + BeeSwarm.animationTicks(mob.getAttackInterval()));
+            entity.setNextAttackTick(tick + BeeSwarm.animationTicks(mob.getAttackAnimationDuration()));
             entity.playSwing();
+            entity.playAttack(tick);
             return strike(player, mob);
         }
 

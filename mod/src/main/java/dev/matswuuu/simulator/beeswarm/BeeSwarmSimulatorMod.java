@@ -25,6 +25,7 @@ import dev.matswuuu.simulator.beeswarm.inventory.BeeSwarmOtherItemsPage;
 import dev.matswuuu.simulator.beeswarm.inventory.EquipmentPage;
 import dev.matswuuu.simulator.beeswarm.inventory.HiveItemsPage;
 import dev.matswuuu.simulator.beeswarm.line.LineRenderer;
+import dev.matswuuu.simulator.beeswarm.mob.MobHealthBarManager;
 import dev.matswuuu.simulator.beeswarm.mob.MobRespawnTextData;
 import dev.matswuuu.simulator.beeswarm.mob.MobRespawnTextManager;
 import dev.matswuuu.simulator.beeswarm.mob.glossary.MobGlossaryMenuPayload;
@@ -88,6 +89,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         registerBean(new BeeSwarmService());
         MarkZoneManager markZoneManager = registerBean(new MarkZoneManager());
         MobRespawnTextManager mobRespawnTextManager = registerBean(new MobRespawnTextManager());
+        registerBean(new MobHealthBarManager());
         registerBean(new LineRenderer());
         registerBean(new BuffHudManager());
         registerBean(new ScalingTextService());

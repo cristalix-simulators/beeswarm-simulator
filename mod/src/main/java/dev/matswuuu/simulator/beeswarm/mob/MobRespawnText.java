@@ -3,6 +3,7 @@ package dev.matswuuu.simulator.beeswarm.mob;
 import dev.matswuuu.simulator.util.MessageUtils;
 import dev.matswuuu.simulator.util.TimeUtils;
 import dev.matswuuu.simulator.visual.VisualObject;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
