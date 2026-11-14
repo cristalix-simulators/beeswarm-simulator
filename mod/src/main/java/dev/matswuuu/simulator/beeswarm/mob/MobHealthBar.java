@@ -1,20 +1,26 @@
 package dev.matswuuu.simulator.beeswarm.mob;
 
 import dev.matswuuu.simulator.number.BigNumber;
+import dev.matswuuu.simulator.util.NumberUtils;
 import dev.matswuuu.simulator.util.VisualUtils;
 import dev.xdark.clientapi.entity.EntityLivingBase;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import dev.xdark.clientapi.nbt.NBTTagCompound;
+import dev.xdark.clientapi.render.font.Font;
 import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.color.palette.MinecraftColor;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.carved.ProgressBar;
+import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
+import gg.cristalix.enginex.event.element.LayoutRescaleEvent;
 import gg.cristalix.enginex.event.tick.PreTickEvent;
 import gg.cristalix.enginex.event.tick.PreTransformEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 import gg.cristalix.enginex.math.util.MathUtil;
+import gg.cristalix.enginex.util.TextUtil;
 import lombok.Getter;
 
 /**
@@ -28,37 +34,77 @@ public class MobHealthBar extends VerticalLayout {
      * How far above the top of the entity's hitbox, in blocks, the bar floats.
      */
     private static final double LIFT = 0.3;
-    private static final V3 BAR_SIZE = new V3(120, 12);
 
     @Getter
     private final EntityLivingBase entity;
-    private final Text text;
+    private final Text displayNameText;
+    private final Text levelText;
+    private final Text healthText;
+    private final Text healthPercentText;
     private final ProgressBar healthBar;
 
     public MobHealthBar(EntityLivingBase entity) {
         this.entity = entity;
 
-        setInset(10);
+        this.levelText = new Text()
+                .setFont(Font.MINECRAFT_FIVE)
+                .setShadow(true)
+                .setPosZ(-0.02);
+        VerticalLayout levelLayout = new VerticalLayout()
+                .setInset(8)
+                .setOutline(16.65)
+                .setColor(Palette.WORLD_GRAY)
+                .addChild(levelText);
+
+        this.displayNameText = new Text()
+                .setFont(Font.MINECRAFT_FIVE)
+                .setShadow(true)
+                .setPosZ(-0.02);
+        VerticalLayout displayNameLayout = new VerticalLayout()
+                .setInset(8)
+                .setCarveSize(2)
+                .setOutline(0)
+                .setColor(Palette.BLACK_28)
+                .addChild(displayNameText);
+
+        this.healthText = new Text()
+                .setFont(Font.MINECRAFT_FIVE)
+                .setShadow(true)
+                .setPos(new V3(4, 0, -0.05))
+                .setOriginAndAlign(Relative.LEFT);
+        this.healthPercentText = new Text()
+                .setFont(Font.MINECRAFT_FIVE)
+                .setShadow(true)
+                .setColor(MinecraftColor.MINECRAFT_7)
+                .setPos(new V3(-4, 0, -0.05))
+                .setOriginAndAlign(Relative.RIGHT);
+        this.healthBar = new ProgressBar()
+                .setCarveSize(2)
+                .setColor(Palette.WORLD_GRAY)
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(healthText, healthPercentText);
+        healthBar.getBar()
+                .setColor(Palette.RED)
+                .setOutline(16.65)
+                .setPosZ(-0.01);
+
+        HorizontalLayout topLayout = new HorizontalLayout()
+                .setSpacing(10)
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(levelLayout, displayNameLayout);
+        topLayout.registerEvent(LayoutRescaleEvent.class, event -> {
+            double textWidth = TextUtil.getTextWidth(healthText.getText())
+                    + TextUtil.getTextWidth(healthPercentText.getText())
+                    + 100;
+            healthBar.setSize(new V3(Math.max(topLayout.getSizeX(), textWidth), 24));
+        });
+
         setSpacing(8);
-        setOutline(16.65);
         setScale(0.16);
-        setColor(Palette.WORLD_GRAY);
         // Local -Y points up in a world context: the bottom of the bar sits at its position.
         setOrigin(0.5, 1, 0.5);
         setWorldRenderDistance(16);
-
-        this.text = new Text()
-                .setPos(new V3(0, 0, -0.02))
-                .setOriginAndAlign(Relative.CENTER);
-        this.healthBar = new ProgressBar(1, 0, Palette.RED)
-                .setCarveSize(2)
-                .setChangeSpeed(1)
-                .setSize(BAR_SIZE)
-                .setColor(Palette.BLACK_28)
-                .setOriginAndAlign(Relative.CENTER);
-        healthBar.getBar().setPosZ(-0.01);
-        healthBar.getTextElement().setPosZ(-0.02);
-        addChild(text, healthBar);
+        addChild(topLayout, healthBar);
 
         VisualUtils.registerRotation(this);
         registerEvent(PreTickEvent.class, event -> follow());
@@ -71,14 +117,17 @@ public class MobHealthBar extends VerticalLayout {
      */
     public void update() {
         NBTTagCompound nbt = entity.getCustomNbt();
-        double maxHealth = nbt.getDouble(MobNbt.MAX_HEALTH);
-        double health = Math.max(0, entity.getHealth());
+        BigNumber maxHealth = new BigNumber(nbt.getDouble(MobNbt.MAX_HEALTH));
+        BigNumber health = new BigNumber(entity.getHealth()).atLeast(BigNumber.ZERO);
 
-        text.setValue(String.format("%s §7Ур. %d", nbt.getString(MobNbt.DISPLAY_NAME), nbt.getInteger(MobNbt.LEVEL)));
-        healthBar.setProgress(maxHealth > 0 ? Math.min(1, health / maxHealth) : 0);
-        healthBar.setText(String.format("%s / %s",
-                new BigNumber(Math.ceil(health)).getFormatted(),
-                new BigNumber(Math.ceil(maxHealth)).getFormatted()));
+        displayNameText.setValue(nbt.getString(MobNbt.DISPLAY_NAME));
+        levelText.setValue(String.valueOf(nbt.getInteger(MobNbt.LEVEL)));
+
+        double progress = health.divide(maxHealth).toDouble();
+        healthBar.setProgress(progress);
+        healthText.setValue(String.format("\uE19A %s / %s",
+                health.getFormatted(), maxHealth.getFormatted()));
+        healthPercentText.setValue(NumberUtils.formatPercent(progress) + "%");
     }
 
     /**
