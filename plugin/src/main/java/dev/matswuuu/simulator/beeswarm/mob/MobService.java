@@ -9,12 +9,17 @@ import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.requirement.config.KillMobRequirement;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarm;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmService;
+import dev.matswuuu.simulator.game.GameObject;
+import dev.matswuuu.simulator.game.GameObjectService;
 import dev.matswuuu.simulator.player.SimulatorPlayer;
+import dev.matswuuu.simulator.player.hud.HudService;
 import dev.matswuuu.simulator.beeswarm.text.ScalingTextService;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.requirement.RequirementService;
 import dev.matswuuu.simulator.requirement.listener.RequirementListener;
+import dev.matswuuu.simulator.reward.GivenReward;
 import dev.matswuuu.simulator.reward.RewardService;
+import dev.matswuuu.simulator.reward.config.GameObjectReward;
 import dev.matswuuu.simulator.visual.VisualObjectService;
 import dev.matswuuu.simulator.world.SimulatorWorldService;
 import dev.matswuuu.simulator.world.zone.ZoneIntersectionService;
@@ -55,7 +60,8 @@ import java.util.Optional;
  *
  * <p>The player's bees fight the mobs, see {@link MobCombatService}. A bee cannot damage a mob of a
  * higher level than its own: its strikes miss. Every strike shows the player the damage dealt, or
- * {@value #MISS_TEXT} for a miss, over the striking bee. A killed mob gives its rewards, counts towards
+ * {@value #MISS_TEXT} for a miss, over the striking bee. A killed mob gives its rewards, shows the player
+ * the items it dropped where it died, counts towards
  * {@link KillMobRequirement} and comes back the next time the player walks into its spawn zone
  * after its respawn interval has passed. Standing in the zone does not bring it back. Until then,
  * the player sees a countdown over its spawn point.
@@ -96,10 +102,16 @@ public class MobService implements Listener {
      */
     private static final double HIT_TEXT_LIFT = 0.3;
     private static final String MISS_TEXT = "§7промах";
+    /**
+     * How far above the top of a killed mob, in blocks, the items it dropped are shown.
+     */
+    private static final double REWARD_PICKUP_LIFT = 0.3;
 
     private final ConfigSupplier<MobConfig> mobConfig;
     private final SimulatorWorldService worldService;
     private final RewardService rewardService;
+    private final GameObjectService gameObjectService;
+    private final HudService hudService;
     private final RequirementService requirementService;
     private final VisualObjectService visualObjectService;
     private final ScalingTextService scalingTextService;
@@ -127,12 +139,16 @@ public class MobService implements Listener {
                       SimulatorWorldService worldService,
                       ZoneIntersectionService zoneIntersectionService,
                       RewardService rewardService,
+                      GameObjectService gameObjectService,
+                      HudService hudService,
                       RequirementService requirementService,
                       VisualObjectService visualObjectService,
                       ScalingTextService scalingTextService) {
         this.mobConfig = mobConfig;
         this.worldService = worldService;
         this.rewardService = rewardService;
+        this.gameObjectService = gameObjectService;
+        this.hudService = hudService;
         this.requirementService = requirementService;
         this.visualObjectService = visualObjectService;
         this.scalingTextService = scalingTextService;
@@ -487,12 +503,14 @@ public class MobService implements Listener {
      * kill towards {@link KillMobRequirement}.
      */
     private void kill(BeeSwarmPlayer simulatorPlayer, Mob mob) {
+        Location deathLocation = mob.getEntity().getLocation().clone().add(0, mob.getHeight() + REWARD_PICKUP_LIFT, 0);
         despawn(mob);
         mob.setHealth(0);
         mob.setRespawnAt(System.currentTimeMillis() + mob.getRespawnInterval().toMillis());
         updateRespawnText(simulatorPlayer, mob);
 
-        rewardService.reward(mob.getRewards(), simulatorPlayer);
+        List<GivenReward> givenRewards = rewardService.reward(mob.getRewards(), simulatorPlayer);
+        showRewardPickups(simulatorPlayer, deathLocation, givenRewards);
         requirementService.callListeners(
                 simulatorPlayer,
                 KillMobRequirement.class,
@@ -502,6 +520,19 @@ public class MobService implements Listener {
                 ))
         );
         log.debug("Mob killed. playerId={}, mobId={}", simulatorPlayer.getId(), mob.getId());
+    }
+
+    /**
+     * Shows the player each game object the mob dropped, with the amount given, where the mob died.
+     * Rewards that are not game objects, such as stats, have no item to show and are skipped.
+     */
+    private void showRewardPickups(BeeSwarmPlayer simulatorPlayer, Location location, List<GivenReward> givenRewards) {
+        for (GivenReward givenReward : givenRewards) {
+            if (!(givenReward.reward() instanceof GameObjectReward reward)) continue;
+
+            GameObject item = gameObjectService.create(reward.getName());
+            hudService.showWorldItemPickup(simulatorPlayer, location, item, givenReward.times());
+        }
     }
 
 }
