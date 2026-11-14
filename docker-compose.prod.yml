@@ -23,6 +23,7 @@ services:
       # No replacement URL is known. See docs/superpowers/plans/2026-09-29-beeswarm-waves-0-1-plan.md (Task 3 follow-up).
       CONFIG_GIT_URL: https://gitlab.com/Cristalix/butowka/matswuuu/nnnights/configs.git
       CONFIG_GIT_BRANCH: dev
+      CONFIG_DIR: beeswarm
       DB_COLLECTION: beeswarm-players-prod
       JVM_OPTS: >
         -Xms1G

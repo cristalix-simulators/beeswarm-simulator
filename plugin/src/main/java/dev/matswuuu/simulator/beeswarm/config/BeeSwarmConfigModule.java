@@ -18,11 +18,11 @@ import dev.matswuuu.simulator.beeswarm.sprout.config.SproutConfig;
 import dev.matswuuu.simulator.beeswarm.sproutbean.config.SproutBeanConfig;
 import dev.matswuuu.simulator.beeswarm.ticket.config.TicketConfig;
 import dev.matswuuu.simulator.beeswarm.treat.config.TreatConfig;
+import dev.matswuuu.simulator.config.ConfigDirectory;
 import dev.matswuuu.simulator.config.ConfigModule;
 import lombok.Getter;
 import tools.jackson.databind.ObjectMapper;
 
-import java.nio.file.FileSystems;
 import java.nio.file.Path;
 import java.nio.file.PathMatcher;
 import java.util.function.Predicate;
@@ -30,12 +30,7 @@ import java.util.function.Predicate;
 @Getter
 public class BeeSwarmConfigModule extends ConfigModule {
 
-    private static final PathMatcher ROOT_MATCHER =
-            FileSystems.getDefault().getPathMatcher("glob:git/*/*");
-    private static final PathMatcher PATH_MATCHER =
-            FileSystems.getDefault().getPathMatcher("glob:git/*/beeswarm/**");
-    private static final PathMatcher EVENT_MATCHER =
-            FileSystems.getDefault().getPathMatcher("glob:git/*/beeswarm/event/**");
+    private final Predicate<Path> filter;
 
     private ConfigSupplier<BeeConfig> beeConfig;
     private ConfigSupplier<EquipmentConfig> equipmentConfig;
@@ -56,12 +51,16 @@ public class BeeSwarmConfigModule extends ConfigModule {
 
     public BeeSwarmConfigModule(ObjectMapper objectMapper) {
         super(objectMapper);
+        String configDir = ConfigDirectory.require();
+        PathMatcher configDirMatcher = ConfigDirectory.matcher(configDir);
+        PathMatcher eventMatcher = ConfigDirectory.matcher(configDir, "event/**");
+        this.filter = path -> ConfigDirectory.rootMatcher().matches(path)
+                || (configDirMatcher.matches(path) && !eventMatcher.matches(path));
     }
 
     @Override
     public Predicate<Path> getConfigFilter() {
-        return path -> ROOT_MATCHER.matches(path)
-                || (PATH_MATCHER.matches(path) && !EVENT_MATCHER.matches(path));
+        return filter;
     }
 
     @Override
@@ -76,8 +75,7 @@ public class BeeSwarmConfigModule extends ConfigModule {
         this.buffItemConfig = service.registerConfig(BuffItemConfig.class, "simulator.beeswarm.buff-item");
         this.antPassConfig = service.registerConfig(AntPassConfig.class, "simulator.beeswarm.ant-pass");
         this.ticketConfig = service.registerConfig(TicketConfig.class, "simulator.beeswarm.ticket");
-        this.instantConverterConfig = service.registerConfig(InstantConverterConfig.class,
-                "simulator.beeswarm.instant-converter");
+        this.instantConverterConfig = service.registerConfig(InstantConverterConfig.class, "simulator.beeswarm.instant-converter");
         this.sproutConfig = service.registerConfig(SproutConfig.class, "simulator.beeswarm.sprout");
         this.flowerConfig = service.registerConfig(FlowerConfig.class, "simulator.beeswarm.flower");
         this.gooConfig = service.registerConfig(GooConfig.class, "simulator.beeswarm.goo");

@@ -31,6 +31,7 @@ services:
       REALM_ID: 9000
       CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
       CONFIG_GIT_BRANCH: test
+      CONFIG_DIR: beeswarm
       MONGO_PLAYER_COLLECTION: beeswarm-players-test
       MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-test
       PROFILE: test
@@ -60,6 +61,7 @@ services:
       REALM_ID: 1
       CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
       CONFIG_GIT_BRANCH: test
+      CONFIG_DIR: beeswarm
       MONGO_PLAYER_COLLECTION: beeswarm-players-test
       MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-test
       PROFILE: test
@@ -94,6 +96,7 @@ services:
       REALM_ID: 2
       CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
       CONFIG_GIT_BRANCH: test
+      CONFIG_DIR: beeswarm
       MONGO_PLAYER_COLLECTION: beeswarm-players-test
       MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-test
       PROFILE: test
@@ -124,6 +127,7 @@ services:
       REALM_ID: 100
       CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
       CONFIG_GIT_BRANCH: test
+      CONFIG_DIR: beeswarm
       MONGO_PLAYER_COLLECTION: beeswarm-players-test
       MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-test
       PROFILE: test
@@ -148,6 +152,7 @@ services:
       REALM_ID: 500
       CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
       CONFIG_GIT_BRANCH: test
+      CONFIG_DIR: beeswarm
       MONGO_PLAYER_COLLECTION: beeswarm-players-test
       MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-test
       PROFILE: test
@@ -170,6 +175,7 @@ services:
       REALM_ID: 501
       CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
       CONFIG_GIT_BRANCH: test
+      CONFIG_DIR: beeswarm
       MONGO_PLAYER_COLLECTION: beeswarm-players-test
       MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-test
       PROFILE: test
@@ -192,6 +198,7 @@ services:
       REALM_ID: 502
       CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/simulators/configs.git
       CONFIG_GIT_BRANCH: test
+      CONFIG_DIR: beeswarm
       MONGO_PLAYER_COLLECTION: beeswarm-players-test
       MONGO_PRODUCTION_STATS_COLLECTION: beeswarm-stats-test
       PROFILE: test
