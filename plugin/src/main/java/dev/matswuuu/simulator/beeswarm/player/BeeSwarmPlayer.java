@@ -13,9 +13,11 @@ import dev.matswuuu.simulator.player.persistence.SimulatorPlayerDocument;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -36,6 +38,11 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
      * loaded from the database are set.
      */
     private final Map<String, Mob> mobs = new HashMap<>();
+    /**
+     * The mobs a minigame summoned for the player, see
+     * {@link dev.matswuuu.simulator.beeswarm.mob.MobService#summon}. Runtime only.
+     */
+    private final List<Mob> summonedMobs = new ArrayList<>();
 
     public BeeSwarmPlayer(UUID id) {
         super(id);
@@ -124,6 +131,17 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
 
     public Optional<Mob> getMob(String id) {
         return Optional.ofNullable(mobs.get(id));
+    }
+
+    /**
+     * @return a snapshot of the player's own copies of the world's mobs followed by the mobs
+     * summoned for them, safe to iterate while either changes
+     */
+    public List<Mob> getAllMobs() {
+        List<Mob> all = new ArrayList<>(mobs.size() + summonedMobs.size());
+        all.addAll(mobs.values());
+        all.addAll(summonedMobs);
+        return all;
     }
 
     @Override

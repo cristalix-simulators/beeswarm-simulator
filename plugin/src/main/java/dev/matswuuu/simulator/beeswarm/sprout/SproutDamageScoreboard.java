@@ -3,6 +3,7 @@ package dev.matswuuu.simulator.beeswarm.sprout;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.util.PlayerUtils;
+import dev.matswuuu.simulator.util.TimeUtils;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.scoreboard.data.Scoreboard;
 import org.bukkit.entity.Player;
@@ -11,6 +12,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 /**
  * The scoreboard of a planted {@link Sprout}: the time left until it is removed, its current and
@@ -85,13 +87,7 @@ public class SproutDamageScoreboard {
     }
 
     private String timeLeft() {
-        long seconds = Math.max(0, sprout.getRemoveTimeMillis() - System.currentTimeMillis()) / 1000;
-        long hours = seconds / 3600;
-        long minutes = seconds % 3600 / 60;
-        long secs = seconds % 60;
-        return hours > 0
-                ? "§e%d:%02d:%02d".formatted(hours, minutes, secs)
-                : "§e%02d:%02d".formatted(minutes, secs);
+        return "§e" + TimeUtils.formatClock(TimeUnit.MILLISECONDS, sprout.getRemoveTimeMillis() - System.currentTimeMillis());
     }
 
     private String health() {

@@ -29,6 +29,8 @@ import net.minecraft.server.v1_12_R1.MinecraftServer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -43,6 +45,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * Gives every player their own copy of each configured mob and spawns it for them while they are in
@@ -65,6 +68,10 @@ import java.util.Optional;
  * {@link KillMobRequirement} and comes back the next time the player walks into its spawn zone
  * after its respawn interval has passed. Standing in the zone does not bring it back. Until then,
  * the player sees a countdown over its spawn point.
+ *
+ * <p>A minigame can also {@link #summon} mobs of its own for a player. They fight and get fought like
+ * any other mob, and may {@link MobBehavior#WANDER wander} rather than chase, but they have no spawn
+ * zone or respawn: a killed one is gone for good, and {@link MobKillListener}s hear of it.
  *
  * <p>The zone listeners and respawn countdowns are registered once, when the service is created: a
  * config reload does not add or remove spawn zones or countdowns.
@@ -92,6 +99,11 @@ public class MobService implements Listener {
      * new path.
      */
     private static final double PATH_TARGET_TOLERANCE = 3;
+    /**
+     * How many random points of its wander zone a wandering mob tries before it gives up on finding a
+     * spot for this tick.
+     */
+    private static final int WANDER_ATTEMPTS = 8;
 
     /**
      * How far above the top of the mob, in blocks, its respawn countdown floats.
@@ -119,6 +131,7 @@ public class MobService implements Listener {
      * key = mob id, value = the respawn countdown of the mob, shared by every player
      */
     private final Map<String, MobRespawnText> respawnTexts = new HashMap<>();
+    private final List<MobKillListener> killListeners = new ArrayList<>();
     /**
      * The player a mob is striking right now, {@code null} outside {@link #strike}. The damage and
      * death events of the strike are fired from within it.
@@ -179,6 +192,10 @@ public class MobService implements Listener {
             MobZoneListener listener = new MobZoneListener(zoneName, zone, mobIds, this);
             zoneIntersectionService.addListener(listener);
         });
+    }
+
+    public void registerKillListener(MobKillListener listener) {
+        killListeners.add(listener);
     }
 
     public Optional<MobDefinition> getMobDefinition(String mobId) {
@@ -273,10 +290,48 @@ public class MobService implements Listener {
     }
 
     /**
-     * Despawns every mob of the player, as when they leave the server.
+     * Spawns a mob of a minigame's own for the player at the location, with its maximum health. It
+     * fights the player and their bees like any other mob until it is killed or
+     * {@link #dismiss dismissed}, and has no spawn zone or respawn.
+     *
+     * @param mob a mob built for the player alone, not one of their copies of the world's mobs
+     */
+    public void summon(BeeSwarmPlayer simulatorPlayer, Mob mob, Location location) {
+        mob.setRespawnAt(0);
+        mob.setHealth(mob.getMaxHealth());
+        MobEntity entity = new MobEntity(FakeEntityAPI.getInstance(), mob, simulatorPlayer.getId(), location);
+        entity.spawn();
+        mob.setEntity(entity);
+        simulatorPlayer.getSummonedMobs().add(mob);
+    }
+
+    /**
+     * Despawns a {@link #summon summoned} mob for good, if it is still around.
+     */
+    public void dismiss(BeeSwarmPlayer simulatorPlayer, Mob mob) {
+        removeSummoned(simulatorPlayer, mob);
+        despawn(mob);
+    }
+
+    /**
+     * Mobs compare by value, so two summoned mobs of the same kind could be equal: this removes the
+     * very one given.
+     *
+     * @return whether the mob was summoned for the player
+     */
+    private static boolean removeSummoned(BeeSwarmPlayer simulatorPlayer, Mob mob) {
+        return simulatorPlayer.getSummonedMobs().removeIf(summoned -> summoned == mob);
+    }
+
+    /**
+     * Despawns every mob of the player, and dismisses the ones summoned for them, as when they leave
+     * the server.
      */
     public void despawnAll(BeeSwarmPlayer simulatorPlayer) {
         simulatorPlayer.getMobs().values().forEach(this::despawn);
+        for (Mob mob : List.copyOf(simulatorPlayer.getSummonedMobs())) {
+            dismiss(simulatorPlayer, mob);
+        }
     }
 
     /**
@@ -301,8 +356,10 @@ public class MobService implements Listener {
             if (simulatorPlayer == null) continue;
 
             try {
-                for (Mob mob : simulatorPlayer.getMobs().values()) {
-                    boolean killed = pursue(player, mob, tick);
+                for (Mob mob : simulatorPlayer.getAllMobs()) {
+                    boolean killed = mob.getBehavior() == MobBehavior.WANDER
+                            ? wander(player, mob, tick)
+                            : pursue(player, mob, tick);
                     // A killed player's mobs are despawned by now, so this only reaches a living one.
                     MobEntity entity = mob.getEntity();
                     if (entity != null) {
@@ -355,6 +412,62 @@ public class MobService implements Listener {
         return false;
     }
 
+    /**
+     * Moves a {@link MobBehavior#WANDER wandering} mob on: it heads for a random spot of its wander
+     * zone whenever it has none, and strikes the player in passing, without stopping, while they are
+     * within its reach.
+     *
+     * @return whether the mob killed the player
+     */
+    private boolean wander(Player player, Mob mob, int tick) {
+        MobEntity entity = mob.getEntity();
+        if (entity == null) return false;
+
+        Location location = entity.getLocation();
+        Location playerLocation = player.getLocation();
+        if (Objects.equals(location.getWorld(), playerLocation.getWorld())
+                && isWithinReach(mob, location, playerLocation)
+                && mob.getDamage() > 0 && tick >= entity.getNextAttackTick()) {
+            entity.setNextAttackTick(tick + BeeSwarm.animationTicks(mob.getAttackAnimationDuration()));
+            entity.playSwing();
+            entity.playAttack(tick);
+            if (strike(player, mob)) return true;
+        }
+
+        WorldZone zone = mob.getWanderZone();
+        if (zone == null || mob.getSpeed() <= 0) return false;
+        if (entity.getNavigator().isActive() || tick < entity.getNextPathTick()) return false;
+
+        entity.setNextPathTick(tick + PATH_INTERVAL_TICKS);
+        randomPoint(zone).ifPresent(target -> entity.moveTo(target, mob.getSpeed()));
+        return false;
+    }
+
+    /**
+     * @return the center of the bottom of a random block of the zone a mob can stand in: one that is
+     * not solid, over one that is. Empty if {@value #WANDER_ATTEMPTS} random columns of the zone have
+     * none, as they may for a zone that is not a box.
+     */
+    public static Optional<Location> randomPoint(WorldZone zone) {
+        Location min = zone.getMin();
+        Location max = zone.getMax();
+        int minY = (int) Math.floor(min.getY());
+        int maxY = (int) Math.floor(max.getY());
+        ThreadLocalRandom random = ThreadLocalRandom.current();
+        for (int attempt = 0; attempt < WANDER_ATTEMPTS; attempt++) {
+            int x = (int) Math.floor(min.getX() + random.nextDouble() * Math.max(0, max.getX() - min.getX()));
+            int z = (int) Math.floor(min.getZ() + random.nextDouble() * Math.max(0, max.getZ() - min.getZ()));
+            for (int y = minY; y <= maxY; y++) {
+                Block block = zone.getWorld().getBlockAt(x, y, z);
+                if (zone.contains(block) && !block.getType().isSolid()
+                        && block.getRelative(BlockFace.DOWN).getType().isSolid()) {
+                    return Optional.of(block.getLocation().add(0.5, 0, 0.5));
+                }
+            }
+        }
+        return Optional.empty();
+    }
+
     private static boolean isWithinReach(Mob mob, Location location, Location playerLocation) {
         double reach = mob.getWidth() / 2.0 + REACH;
         double dx = playerLocation.getX() - location.getX();
@@ -370,10 +483,24 @@ public class MobService implements Listener {
      * @return whether it killed the player
      */
     private boolean strike(Player player, Mob mob) {
+        return damage(player, mob.getDamage());
+    }
+
+    /**
+     * Deals damage to the player's own health the way a mob's strike does, for the hazards of the
+     * fight that are not mobs themselves. Damage simulator-core would cancel gets through, and a
+     * player it kills is taken out of the fight instead of dying, see {@link #onKilled}.
+     *
+     * @param amount in vanilla health points: {@code 2} is one heart
+     * @return whether it killed the player
+     */
+    public boolean damage(Player player, double amount) {
+        if (amount <= 0) return false;
+
         struck = player;
         struckDied = false;
         try {
-            player.damage(mob.getDamage());
+            player.damage(amount);
         } finally {
             struck = null;
         }
@@ -448,9 +575,21 @@ public class MobService implements Listener {
     public Optional<Mob> findTarget(BeeSwarmPlayer simulatorPlayer, Bee bee, Location ownerLocation) {
         if (!canAttack(bee)) return Optional.empty();
 
-        Mob nearest = null;
-        double nearestDistance = Double.MAX_VALUE;
-        for (Mob mob : simulatorPlayer.getMobs().values()) {
+        Mob nearest = nearest(simulatorPlayer.getMobs().values(), ownerLocation, null);
+        nearest = nearest(simulatorPlayer.getSummonedMobs(), ownerLocation, nearest);
+        return Optional.ofNullable(nearest);
+    }
+
+    /**
+     * @param nearest the nearest mob found so far, {@code null} for none
+     * @return the spawned mob of {@code mobs} nearer to the location than {@code nearest}, or
+     * {@code nearest} if none is
+     */
+    private static Mob nearest(Iterable<Mob> mobs, Location ownerLocation, Mob nearest) {
+        double nearestDistance = nearest == null
+                ? Double.MAX_VALUE
+                : nearest.getEntity().getLocation().distanceSquared(ownerLocation);
+        for (Mob mob : mobs) {
             MobEntity entity = mob.getEntity();
             if (entity == null) continue;
 
@@ -463,7 +602,7 @@ public class MobService implements Listener {
                 nearestDistance = distance;
             }
         }
-        return Optional.ofNullable(nearest);
+        return nearest;
     }
 
     /**
@@ -499,15 +638,19 @@ public class MobService implements Listener {
     }
 
     /**
-     * Despawns the mob until its respawn interval passes, gives the player its rewards and counts the
-     * kill towards {@link KillMobRequirement}.
+     * Despawns the mob until its respawn interval passes, or for good if it was
+     * {@link #summon summoned}, gives the player its rewards, counts the kill towards
+     * {@link KillMobRequirement} and tells the {@link MobKillListener}s.
      */
     private void kill(BeeSwarmPlayer simulatorPlayer, Mob mob) {
         Location deathLocation = mob.getEntity().getLocation().clone().add(0, mob.getHeight() + REWARD_PICKUP_LIFT, 0);
         despawn(mob);
         mob.setHealth(0);
-        mob.setRespawnAt(System.currentTimeMillis() + mob.getRespawnInterval().toMillis());
-        updateRespawnText(simulatorPlayer, mob);
+        boolean summoned = removeSummoned(simulatorPlayer, mob);
+        if (!summoned) {
+            mob.setRespawnAt(System.currentTimeMillis() + mob.getRespawnInterval().toMillis());
+            updateRespawnText(simulatorPlayer, mob);
+        }
 
         List<GivenReward> givenRewards = rewardService.reward(mob.getRewards(), simulatorPlayer);
         showRewardPickups(simulatorPlayer, deathLocation, givenRewards);
@@ -519,7 +662,15 @@ public class MobService implements Listener {
                         KillMobRequirement.MOB_NAME, mob.getId()
                 ))
         );
-        log.debug("Mob killed. playerId={}, mobId={}", simulatorPlayer.getId(), mob.getId());
+        for (MobKillListener listener : killListeners) {
+            try {
+                listener.onKill(simulatorPlayer, mob, summoned);
+            } catch (Exception exception) {
+                log.error("Mob kill listener failed. playerId={}, mobId={}",
+                        simulatorPlayer.getId(), mob.getId(), exception);
+            }
+        }
+        log.debug("Mob killed. playerId={}, mobId={}, summoned={}", simulatorPlayer.getId(), mob.getId(), summoned);
     }
 
     /**

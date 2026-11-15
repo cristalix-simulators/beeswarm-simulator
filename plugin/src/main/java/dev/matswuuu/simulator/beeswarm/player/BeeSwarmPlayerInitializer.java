@@ -9,6 +9,7 @@ import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentConfig;
 import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentDefinition;
 import dev.matswuuu.simulator.beeswarm.hive.HivePollenConversionService;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotService;
+import dev.matswuuu.simulator.beeswarm.antchallenge.AntChallengeService;
 import dev.matswuuu.simulator.beeswarm.mob.MobService;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarmService;
 import dev.matswuuu.simulator.booster.BoosterService;
@@ -51,6 +52,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
     private final HivePollenConversionService hivePollenConversionService;
     private final BeeAbilityService beeAbilityService;
     private final MobService mobService;
+    private final AntChallengeService antChallengeService;
     private final ConfigSupplier<EquipmentConfig> equipmentConfig;
 
     public BeeSwarmPlayerInitializer(SimulatorWorldService worldService,
@@ -82,6 +84,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
                                      HivePollenConversionService hivePollenConversionService,
                                      BeeAbilityService beeAbilityService,
                                      MobService mobService,
+                                     AntChallengeService antChallengeService,
                                      ConfigSupplier<EquipmentConfig> equipmentConfig) {
         super(
                 BIND_CATEGORY,
@@ -115,6 +118,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
         this.hivePollenConversionService = hivePollenConversionService;
         this.beeAbilityService = beeAbilityService;
         this.mobService = mobService;
+        this.antChallengeService = antChallengeService;
         this.equipmentConfig = equipmentConfig;
     }
 
@@ -200,6 +204,8 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
     public void destroy(BeeSwarmPlayer simulatorPlayer) {
         super.destroy(simulatorPlayer);
         hivePollenConversionService.stop(simulatorPlayer);
+        // Before the mobs despawn, so the challenge clears its own ants and pays out while the player is here.
+        antChallengeService.destroy(simulatorPlayer);
         mobService.despawnAll(simulatorPlayer);
         beeAbilityService.removePlayer(simulatorPlayer);
         simulatorPlayer.clearBuffs();

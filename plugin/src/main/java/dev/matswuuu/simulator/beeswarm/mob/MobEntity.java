@@ -2,7 +2,7 @@ package dev.matswuuu.simulator.beeswarm.mob;
 
 import dev.matswuuu.fakeentity.FakeEntityAPI;
 import dev.matswuuu.fakeentity.entity.SimpleFakeLivingEntity;
-import dev.matswuuu.simulator.beeswarm.mob.config.MobDefinition;
+import dev.matswuuu.simulator.beeswarm.mob.config.BaseMobDefinition;
 import dev.matswuuu.simulator.beeswarm.swarm.BeeSwarm;
 import dev.matswuuu.simulator.util.ModelDisplayUtils;
 import lombok.Getter;
@@ -53,12 +53,13 @@ public class MobEntity extends SimpleFakeLivingEntity {
     private String animation;
 
     public MobEntity(FakeEntityAPI api, Mob mob, UUID ownerId, Location location) {
-        super(api, MobDefinition.requireType(mob.getEntityTypeId()), location);
+        super(api, BaseMobDefinition.requireType(mob.getEntityTypeId()), location);
         this.mob = mob;
         this.ownerId = ownerId;
 
         setVisibility(player -> ownerId.equals(player.getUniqueId()));
         setSilent(true);
+        setMovementType(mob.getMovementType());
         setSpeed(mob.getSpeed());
         setMaxHealth((float) mob.getMaxHealth());
         setDimensions(mob.getWidth(), mob.getHeight());

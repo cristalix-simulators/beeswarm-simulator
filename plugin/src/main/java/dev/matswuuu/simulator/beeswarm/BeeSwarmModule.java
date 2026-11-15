@@ -1,6 +1,9 @@
 package dev.matswuuu.simulator.beeswarm;
 
 import dev.matswuuu.simulator.SimulatorModule;
+import dev.matswuuu.simulator.beeswarm.antchallenge.AntChallengeService;
+import dev.matswuuu.simulator.beeswarm.antchallenge.config.AntChallengeConfig;
+import dev.matswuuu.simulator.beeswarm.antchallenge.listener.PlayerFlexibleNpcInteractAntChallengeListener;
 import dev.matswuuu.simulator.beeswarm.antpass.AntPass;
 import dev.matswuuu.simulator.beeswarm.antpass.AntPassFactory;
 import dev.matswuuu.simulator.beeswarm.antpass.persistent.AntPassDocument;
@@ -166,6 +169,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     private GooService gooService;
     private PollenConversionService pollenConversionService;
     private MobService mobService;
+    private AntChallengeService antChallengeService;
 
     private HiveSlotMenu hiveSlotMenu;
 
@@ -212,6 +216,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 hivePollenConversionService,
                 beeAbilityService,
                 mobService,
+                antChallengeService,
                 configModule.getEquipmentConfig()
         );
     }
@@ -358,6 +363,13 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         Bukkit.getScheduler().runTaskTimer(plugin, mobService::tick,
                 MobService.TICKS_INTERVAL, MobService.TICKS_INTERVAL);
         Bukkit.getPluginManager().registerEvents(mobService, plugin);
+        enrichRewards(configModule.getAntChallengeConfig(), AntChallengeConfig::getRewards);
+        this.antChallengeService = new AntChallengeService(configModule.getAntChallengeConfig(), worldService,
+                fieldService, mobService, (BeeSwarmPlayerService) playerService, rewardService);
+        pollenService.register(antChallengeService);
+        mobService.registerKillListener(antChallengeService);
+        Bukkit.getScheduler().runTaskTimer(plugin, antChallengeService::tick,
+                AntChallengeService.TICKS_INTERVAL, AntChallengeService.TICKS_INTERVAL);
         eventService.registerMetadataProvider(ViciousBeeMetadata.TYPE, new ViciousBeePlayerMetadataProvider());
         glossaryService.addCategory(new GlossaryCategory(BeeGlossaryMenuPayload.CATEGORY, "Пчёлы", null));
         glossaryService.addCategory(new GlossaryCategory(SproutGlossaryMenuPayload.CATEGORY, "Ростки", null));
@@ -488,6 +500,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         super.registerEventListeners();
         PluginManager pluginManager = plugin.getServer().getPluginManager();
         pluginManager.registerEvents(new PlayerInteractSproutEventListener(sproutService, glossaryMenu), plugin);
+        pluginManager.registerEvents(new PlayerFlexibleNpcInteractAntChallengeListener(antChallengeService), plugin);
     }
 
     @Override

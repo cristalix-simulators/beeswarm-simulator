@@ -48,6 +48,7 @@ public class PollenService {
             .expireAfterWrite(30, TimeUnit.SECONDS)
             .build();
     private final List<PollenCollectListener> listeners = new ArrayList<>();
+    private final List<PollenInterceptor> interceptors = new ArrayList<>();
     private final ConfigSupplier<GooConfig> gooConfig;
     private final RequirementService requirementService;
     private final ScalingTextService scalingTextService;
@@ -62,6 +63,10 @@ public class PollenService {
 
     public void register(PollenCollectListener listener) {
         listeners.add(listener);
+    }
+
+    public void register(PollenInterceptor interceptor) {
+        interceptors.add(interceptor);
     }
 
     @SneakyThrows
@@ -137,6 +142,9 @@ public class PollenService {
      * player is notified at most once per {@value #BAG_FULL_COOLDOWN_SECONDS} seconds.
      * Honey is not reduced when the bag only partially fits the remaining pollen.
      *
+     * <p>A {@link PollenInterceptor} that takes {@code pollen} first, full bag or not, leaves nothing
+     * for the bag, honey or requirements: only the pollen text over the flower is shown.
+     *
      * <p>{@code added + honey} is credited to {@link CollectPollenRequirement}, so pollen converted on
      * the spot counts as collected and discarded overflow does not, and {@code honey} to
      * {@link MakeHoneyRequirement}.
@@ -151,15 +159,6 @@ public class PollenService {
                           Flower flower,
                           BigNumber gatherAmount,
                           double multiplier) {
-        BigNumber freeSpace = getFreeSpace(simulatorPlayer);
-        if (freeSpace.lessThanOrEqual(BigNumber.ZERO)) {
-            CooldownUtils.execute(simulatorPlayer.getId() + "-bag-full",
-                    () -> NotificationService.fail(simulatorPlayer, "§cВаш рюкзак заполнен!"),
-                    BAG_FULL_COOLDOWN_SECONDS, TimeUnit.SECONDS
-            );
-            return;
-        }
-
         double criticalChance = simulatorPlayer.getStatValue(BeeSwarmStats.CRITICAL_CHANCE).toDouble();
         boolean critical = ThreadLocalRandom.current().nextDouble() <= criticalChance;
 
@@ -172,6 +171,23 @@ public class PollenService {
         BigNumber pollen = gathered.multiply(simulatorPlayer.getStatValue(BeeSwarmStats.POLLEN).add(1));
         if (critical) {
             pollen = pollen.multiply(simulatorPlayer.getStatValue(BeeSwarmStats.CRITICAL_POWER));
+        }
+
+        // An interceptor, such as a minigame on the field, takes the pollen whether the bag is full or not.
+        for (PollenInterceptor interceptor : interceptors) {
+            if (interceptor.intercept(simulatorPlayer, flower, pollen)) {
+                showPollenText(simulatorPlayer, flower, pollen);
+                return;
+            }
+        }
+
+        BigNumber freeSpace = getFreeSpace(simulatorPlayer);
+        if (freeSpace.lessThanOrEqual(BigNumber.ZERO)) {
+            CooldownUtils.execute(simulatorPlayer.getId() + "-bag-full",
+                    () -> NotificationService.fail(simulatorPlayer, "§cВаш рюкзак заполнен!"),
+                    BAG_FULL_COOLDOWN_SECONDS, TimeUnit.SECONDS
+            );
+            return;
         }
 
         BigNumber honey = pollen.multiply(simulatorPlayer.getStatValue(BeeSwarmStats.INSTANT_CONVERSION));

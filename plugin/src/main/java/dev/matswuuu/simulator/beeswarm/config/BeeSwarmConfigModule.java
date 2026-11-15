@@ -2,6 +2,7 @@ package dev.matswuuu.simulator.beeswarm.config;
 
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.config.ConfigurationService;
+import dev.matswuuu.simulator.beeswarm.antchallenge.config.AntChallengeConfig;
 import dev.matswuuu.simulator.beeswarm.antpass.config.AntPassConfig;
 import dev.matswuuu.simulator.beeswarm.bee.config.BeeConfig;
 import dev.matswuuu.simulator.beeswarm.buffitem.config.BuffItemConfig;
@@ -48,6 +49,7 @@ public class BeeSwarmConfigModule extends ConfigModule {
     private ConfigSupplier<FieldConfig> fieldConfig;
     private ConfigSupplier<HiveSlotConfig> hiveSlotConfig;
     private ConfigSupplier<MobConfig> mobConfig;
+    private ConfigSupplier<AntChallengeConfig> antChallengeConfig;
 
     public BeeSwarmConfigModule(ObjectMapper objectMapper) {
         super(objectMapper);
@@ -82,6 +84,7 @@ public class BeeSwarmConfigModule extends ConfigModule {
         this.fieldConfig = service.registerConfig(FieldConfig.class, "simulator.beeswarm.field");
         this.hiveSlotConfig = service.registerConfig(HiveSlotConfig.class, "simulator.beeswarm.hive");
         this.mobConfig = service.registerConfig(MobConfig.class, "simulator.beeswarm.mob");
+        this.antChallengeConfig = service.registerConfig(AntChallengeConfig.class, "simulator.beeswarm.ant-challenge");
     }
 
 }
