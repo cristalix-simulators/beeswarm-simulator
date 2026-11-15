@@ -25,6 +25,6 @@ public abstract class PassiveAbility {
     @SerializedName("displayName")
     private String displayName;
     @SerializedName("cooldown")
-    private Duration cooldown;
+    private Duration cooldown = Duration.ZERO;
 
 }

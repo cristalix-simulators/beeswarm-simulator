@@ -179,8 +179,12 @@ public class GooService {
         return 2 * height / (ticks * (ticks + 1));
     }
 
-    private void spawnBlob(BeeSwarmPlayer simulatorPlayer, Flower center, Field field,
-                           double blobRadius, Duration gooDuration, WadaParticle splashParticle) {
+    private void spawnBlob(BeeSwarmPlayer simulatorPlayer,
+                           Flower center,
+                           Field field,
+                           double blobRadius,
+                           Duration gooDuration,
+                           WadaParticle splashParticle) {
         Player player = simulatorPlayer.getPlayer();
         if (player != null) {
             Wada.get().getParticleManager().spawn(splashParticle, getLandingLocation(center), player);
@@ -188,12 +192,23 @@ public class GooService {
 
         long removeTime = System.currentTimeMillis() + gooDuration.toMillis();
         for (Flower flower : getBlob(center, field, blobRadius)) {
-            long currentRemoveTime = flower.getState(GooFlowerState.class)
-                    .map(FlowerState::getRemoveTime)
-                    .orElse(0L);
-            if (currentRemoveTime < removeTime) {
-                flowerService.applyState(flower, new GooFlowerState(removeTime));
-            }
+            cover(flower, removeTime);
+        }
+    }
+
+    /**
+     * Covers the flower with goo for {@code gooDuration}, unless its goo already lasts longer.
+     */
+    public void cover(Flower flower, Duration gooDuration) {
+        cover(flower, System.currentTimeMillis() + gooDuration.toMillis());
+    }
+
+    private void cover(Flower flower, long removeTime) {
+        long currentRemoveTime = flower.getState(GooFlowerState.class)
+                .map(FlowerState::getRemoveTime)
+                .orElse(0L);
+        if (currentRemoveTime < removeTime) {
+            flowerService.applyState(flower, new GooFlowerState(removeTime));
         }
     }
 

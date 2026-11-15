@@ -138,6 +138,17 @@ public class BeeSwarmPlayer extends SimulatorPlayer implements PassiveAbilityHol
                 .findFirst();
     }
 
+    /**
+     * @return the passive abilities of the given type of every worn piece of equipment
+     */
+    public <T extends PassiveAbility> List<T> getPassiveAbilities(Class<T> type) {
+        return equipment.values().stream()
+                .flatMap(item -> item.getPassiveAbilities().stream())
+                .filter(type::isInstance)
+                .map(type::cast)
+                .toList();
+    }
+
     public Optional<HiveSlot> getHiveSlot(int slotId) {
         return Optional.ofNullable(hiveSlots.get(slotId));
     }

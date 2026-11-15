@@ -64,6 +64,8 @@ import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
 import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooFlowerState;
 import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooFlowerStateHandler;
 import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooService;
+import dev.matswuuu.simulator.beeswarm.passive.listener.GatherWalkPassiveAbilityListener;
+import dev.matswuuu.simulator.beeswarm.passive.listener.GooTrailPassiveAbilityListener;
 import dev.matswuuu.simulator.beeswarm.gumdrop.Gumdrop;
 import dev.matswuuu.simulator.beeswarm.gumdrop.GumdropFactory;
 import dev.matswuuu.simulator.beeswarm.gumdrop.GumdropUseItemHandler;
@@ -354,6 +356,10 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         beeAbilityService.registerHandler(GlobAbility.class, new GlobAbilityHandler(fieldService, gooService));
         beeAbilityService.registerHandler(GumdropBarrageAbility.class,
                 new GumdropBarrageAbilityHandler(fieldService, gooService));
+        Bukkit.getPluginManager().registerEvents(
+                new GatherWalkPassiveAbilityListener(fieldService, flowerService), plugin);
+        Bukkit.getPluginManager().registerEvents(
+                new GooTrailPassiveAbilityListener(fieldService, gooService), plugin);
 
         this.eggService = new EggService((BeeSwarmPlayerService) playerService, gameObjectService);
         SproutService sproutService = new SproutService(configModule.getSproutConfig(), worldService, fieldService,
