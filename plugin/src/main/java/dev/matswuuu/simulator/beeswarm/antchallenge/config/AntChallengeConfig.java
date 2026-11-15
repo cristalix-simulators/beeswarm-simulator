@@ -49,11 +49,6 @@ public class AntChallengeConfig {
     private List<@Valid @NotNull AntDoorDefinition> doors;
     @NotEmpty
     private List<@Valid @NotNull AntChallengeRewardTier> rewards;
-    /**
-     * The name of the map point the board of a try floats at, at its adjusted location.
-     */
-    @NotBlank
-    private String boardPoint = "ant-ch-board";
 
     /**
      * @return {@code requiredPollen * round}: the pollen the round asks for

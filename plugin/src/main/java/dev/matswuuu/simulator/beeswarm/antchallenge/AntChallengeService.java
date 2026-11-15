@@ -1,7 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.antchallenge;
 
 import dev.matswuuu.config.ConfigSupplier;
-import dev.matswuuu.message.MessageService;
 import dev.matswuuu.simulator.beeswarm.antchallenge.config.AntChallengeConfig;
 import dev.matswuuu.simulator.beeswarm.antchallenge.config.AntChallengeRewardTier;
 import dev.matswuuu.simulator.beeswarm.antchallenge.config.AntDefinition;
@@ -83,11 +82,6 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
      * a jumping player stays in the challenge.
      */
     private static final double FIELD_HEIGHT = 8;
-    /**
-     * How often, in ticks, the board of a try is sent again if its state changed. Pollen comes in
-     * every tick, so this keeps it to a few messages a second.
-     */
-    private static final int BOARD_TICKS_INTERVAL = 5;
     private static final Counting COUNTING = Counting.builder()
             .messages("§e3", "§62", "§c1", "§cСТАРТ!")
             .build();
@@ -98,12 +92,12 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
     private final MobService mobService;
     private final BeeSwarmPlayerService playerService;
     private final RewardService rewardService;
-    private final AntChallengeBoardSender board;
     /**
-     * key = player id. Changed on the main thread only; concurrent so {@link #getSession} may be read
-     * from other threads.
+     * key = player id. Changed on the main thread only; concurrent because the scoreboard reads it
+     * from Wada's.
      */
     private final Map<UUID, AntChallengeSession> sessions = new ConcurrentHashMap<>();
+    private final AntChallengeScoreboard scoreboard = new AntChallengeScoreboard(this::getSession);
 
     /** The zone of the challenge's field. Set by {@link #init}. */
     private WorldZone fieldZone;
@@ -113,11 +107,6 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
      * Where a player starting a try is taken to: the middle of the field. Set by {@link #init}.
      */
     private Location startPoint;
-    /**
-     * Where the middle of a try's board floats: the adjusted location of
-     * {@link AntChallengeConfig#getBoardPoint()}. Set by {@link #init}.
-     */
-    private double[] boardPos;
     /** The doors of the challenge resolved against the map. Set by {@link #init}. */
     private List<AntDoor> doors;
 
@@ -132,15 +121,13 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
                                FieldService fieldService,
                                MobService mobService,
                                BeeSwarmPlayerService playerService,
-                               RewardService rewardService,
-                               MessageService messageService) {
+                               RewardService rewardService) {
         this.config = config;
         this.worldService = worldService;
         this.fieldService = fieldService;
         this.mobService = mobService;
         this.playerService = playerService;
         this.rewardService = rewardService;
-        this.board = new AntChallengeBoardSender(messageService);
 
         init(config.get());
         config.onReload(this::init);
@@ -185,15 +172,14 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
                 fieldZone,
                 floorY,
                 now + challengeConfig.getDuration().toMillis(),
-                boardPos,
                 new AntDoorsState(doors),
                 new AntFireTrail(fieldService)
         );
         sessions.put(simulatorPlayer.getId(), session);
 
         Wada.get().getCountingManager().show(COUNTING, player);
+        scoreboard.show(player);
         startRound(simulatorPlayer, session, 1);
-        board.show(player, session);
         log.debug("Ant challenge started. playerId={}", simulatorPlayer.getId());
     }
 
@@ -215,9 +201,7 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
         session.getDoors().clear(player, challengeConfig.getLawnmower());
         session.getFireTrail().clear(player);
         if (player != null) {
-            board.hide(player);
-        } else {
-            board.forget(simulatorPlayer.getId());
+            scoreboard.hide(player);
         }
 
         int points = session.getPoints();
@@ -265,7 +249,6 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
             if (simulatorPlayer == null || player == null) {
                 // The quit hook missed it: there is nobody left to clean up for.
                 sessions.remove(session.getPlayerId());
-                board.forget(session.getPlayerId());
                 continue;
             }
 
@@ -288,10 +271,6 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
                         .tick(player, session.getRound(), tick, challengeConfig.getLawnmower(), mobService);
                 if (!killed) {
                     session.getFireTrail().tick(player, session.getAnts(), tick, mobService);
-                }
-
-                if (tick % BOARD_TICKS_INTERVAL == 0) {
-                    board.update(player, session);
                 }
             } catch (Exception exception) {
                 log.error("Failed to move the ant challenge. playerId={}", session.getPlayerId(), exception);
@@ -428,10 +407,8 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
      * very middle has no flower. Nothing changes unless all of them resolve. A try under way keeps
      * the field and doors it started with.
      *
-     * <p>The board point is resolved here too, see {@link AntChallengeConfig#getBoardPoint()}.
-     *
-     * @throws IllegalStateException if the field, a door or the board point is missing, the field has
-     *                               no flowers or a door does not face the field
+     * @throws IllegalStateException if the field or a door is missing, the field has no flowers or a
+     *                               door does not face the field
      */
     private void init(AntChallengeConfig challengeConfig) {
         Field field = fieldService.getField(challengeConfig.getField())
@@ -459,12 +436,9 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
             doors.add(AntDoor.resolve(definition, doorZone, fieldZone, floorY, challengeConfig.getLawnmower()));
         }
 
-        Location boardLocation = worldService.requireLocation(challengeConfig.getBoardPoint());
-
         this.fieldZone = fieldZone;
         this.floorY = floorY;
         this.startPoint = startPoint;
-        this.boardPos = new double[]{boardLocation.getX(), boardLocation.getY(), boardLocation.getZ()};
         this.doors = List.copyOf(doors);
     }
 

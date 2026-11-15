@@ -365,7 +365,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         Bukkit.getPluginManager().registerEvents(mobService, plugin);
         enrichRewards(configModule.getAntChallengeConfig(), AntChallengeConfig::getRewards);
         this.antChallengeService = new AntChallengeService(configModule.getAntChallengeConfig(), worldService,
-                fieldService, mobService, (BeeSwarmPlayerService) playerService, rewardService, messageService);
+                fieldService, mobService, (BeeSwarmPlayerService) playerService, rewardService);
         pollenService.register(antChallengeService);
         mobService.registerKillListener(antChallengeService);
         Bukkit.getScheduler().runTaskTimer(plugin, antChallengeService::tick,

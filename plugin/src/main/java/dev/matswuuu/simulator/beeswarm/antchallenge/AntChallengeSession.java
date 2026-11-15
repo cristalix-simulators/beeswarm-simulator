@@ -26,9 +26,6 @@ public class AntChallengeSession {
     private final int floorY;
     /** Epoch millis the challenge ends at, unless the player leaves the field first. */
     private final long endsAt;
-    /** Where the middle of the try's board floats over the field: x, y, z. */
-    @Getter(AccessLevel.PACKAGE)
-    private final double[] boardPos;
     @Getter(AccessLevel.PACKAGE)
     private final AntDoorsState doors;
     @Getter(AccessLevel.PACKAGE)
@@ -52,14 +49,12 @@ public class AntChallengeSession {
                         WorldZone fieldZone,
                         int floorY,
                         long endsAt,
-                        double[] boardPos,
                         AntDoorsState doors,
                         AntFireTrail fireTrail) {
         this.playerId = playerId;
         this.fieldZone = fieldZone;
         this.floorY = floorY;
         this.endsAt = endsAt;
-        this.boardPos = boardPos.clone();
         this.doors = doors;
         this.fireTrail = fireTrail;
     }
