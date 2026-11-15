@@ -1,6 +1,8 @@
 package dev.matswuuu.simulator.beeswarm.equipment;
 
 import com.google.gson.annotations.SerializedName;
+import dev.matswuuu.simulator.beeswarm.passive.HasPassiveAbilities;
+import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
 import dev.matswuuu.simulator.game.IdentifiableGameObject;
 import dev.matswuuu.simulator.stat.HasStats;
 import dev.matswuuu.simulator.stat.Stat;
@@ -9,13 +11,14 @@ import dev.matswuuu.simulator.visual.display.item.ItemDisplay;
 import lombok.Data;
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
 @Data
-public abstract class Equipment implements IdentifiableGameObject, HasStats {
+public abstract class Equipment implements IdentifiableGameObject, HasStats, HasPassiveAbilities {
 
     @SerializedName("id")
     private UUID id;
@@ -29,6 +32,11 @@ public abstract class Equipment implements IdentifiableGameObject, HasStats {
     private ItemDisplay itemDisplay;
     @SerializedName("rawStats")
     private Set<Stat> rawStats = new LinkedHashSet<>();
+    /**
+     * The abilities that work while the equipment is worn.
+     */
+    @SerializedName("passiveAbilities")
+    private List<PassiveAbility> passiveAbilities = Collections.emptyList();
     /**
      * Whether this is the piece the player wears in its slot.
      */

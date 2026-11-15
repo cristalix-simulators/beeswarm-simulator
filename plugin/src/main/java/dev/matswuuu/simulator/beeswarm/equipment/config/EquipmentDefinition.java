@@ -2,6 +2,7 @@ package dev.matswuuu.simulator.beeswarm.equipment.config;
 
 import dev.matswuuu.simulator.beeswarm.equipment.Equipment;
 import dev.matswuuu.simulator.beeswarm.equipment.EquipmentType;
+import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
 import dev.matswuuu.simulator.game.GameObjectDefinition;
 import dev.matswuuu.simulator.stat.HasStatsDefinition;
 import dev.matswuuu.simulator.stat.range.StatRangeSet;
@@ -12,6 +13,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
+import java.util.Collections;
 import java.util.List;
 
 @Data
@@ -29,6 +31,11 @@ public abstract class EquipmentDefinition implements GameObjectDefinition<Equipm
     @Valid
     @NotNull
     private StatRangeSet stats;
+    /**
+     * The abilities that work while the equipment is worn.
+     */
+    @NotNull
+    private List<@Valid @NotNull PassiveAbility> passiveAbilities = Collections.emptyList();
 
     public abstract EquipmentType getEquipmentType();
 

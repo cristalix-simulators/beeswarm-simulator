@@ -44,6 +44,8 @@ import dev.matswuuu.simulator.beeswarm.flower.pattern.CollectPattern;
 import dev.matswuuu.simulator.beeswarm.flower.pattern.StaticCollectPattern;
 import dev.matswuuu.simulator.beeswarm.flower.pattern.config.CollectPatternMixin;
 import dev.matswuuu.simulator.beeswarm.flower.pattern.config.StaticCollectPatternDeserializer;
+import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
+import dev.matswuuu.simulator.beeswarm.passive.config.PassiveAbilityMixin;
 import dev.matswuuu.simulator.beeswarm.gumdrop.Gumdrop;
 import dev.matswuuu.simulator.beeswarm.gumdrop.config.GumdropDefinition;
 import dev.matswuuu.simulator.beeswarm.gumdrop.persistent.GumdropDocument;
@@ -90,6 +92,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                     builder.addModule(module);
 
                     builder.addMixIn(CollectPattern.class, CollectPatternMixin.class);
+                    builder.addMixIn(PassiveAbility.class, PassiveAbilityMixin.class);
 
                     builder.registerSubtypes(
                             new NamedType(BeeSwarmPlayerSettingsDocument.class, "beeswarm"),

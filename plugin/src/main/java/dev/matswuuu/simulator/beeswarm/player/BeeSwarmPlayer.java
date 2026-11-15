@@ -5,6 +5,8 @@ import dev.matswuuu.simulator.beeswarm.equipment.Equipment;
 import dev.matswuuu.simulator.beeswarm.equipment.EquipmentType;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlot;
 import dev.matswuuu.simulator.beeswarm.mob.Mob;
+import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
+import dev.matswuuu.simulator.beeswarm.passive.PassiveAbilityHolder;
 import dev.matswuuu.simulator.beeswarm.player.persistent.BeeSwarmPlayerDocument;
 import dev.matswuuu.simulator.player.SimulatorPlayer;
 import dev.matswuuu.simulator.player.SimulatorPlayerInventory;
@@ -24,7 +26,7 @@ import java.util.UUID;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class BeeSwarmPlayer extends SimulatorPlayer {
+public class BeeSwarmPlayer extends SimulatorPlayer implements PassiveAbilityHolder {
 
     private final Map<EquipmentType, Equipment> equipment = new EnumMap<>(EquipmentType.class);
     private final Map<Integer, HiveSlot> hiveSlots = new HashMap<>();
@@ -123,6 +125,17 @@ public class BeeSwarmPlayer extends SimulatorPlayer {
             invalidateStatCache();
         }
         return Optional.ofNullable(removed);
+    }
+
+    /**
+     * Looks the ability up among the passive abilities of every worn piece of equipment.
+     */
+    @Override
+    public Optional<PassiveAbility> getPassiveAbility(String abilityName) {
+        return equipment.values().stream()
+                .flatMap(item -> item.getPassiveAbilities().stream())
+                .filter(ability -> ability.getName().equals(abilityName))
+                .findFirst();
     }
 
     public Optional<HiveSlot> getHiveSlot(int slotId) {
