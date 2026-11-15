@@ -10,6 +10,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.NonNull;
 
+import java.time.Duration;
 import java.util.Collections;
 import java.util.Set;
 
@@ -28,5 +29,11 @@ public class SproutConfig {
     /** Names of the fields sprouts cannot be planted on. */
     @NotNull
     private Set<@NotBlank String> disallowedFields = Collections.emptySet();
+    /**
+     * How often a sprout grows by itself, without a summoner, on a random allowed field that has
+     * no sprout yet.
+     */
+    @NotNull
+    private Duration randomSpawnInterval;
 
 }

@@ -72,6 +72,8 @@ public class SproutService implements PollenCollectListener {
      * replaces the one already there.
      */
     private final Map<String, Sprout> sprouts = new HashMap<>();
+    /** Epoch millis of the next {@link SproutConfig#getRandomSpawnInterval() random spawn}. */
+    private long nextRandomSpawnMillis;
 
     public SproutService(ConfigSupplier<SproutConfig> sproutConfig,
                          SimulatorWorldService worldService,
@@ -102,9 +104,42 @@ public class SproutService implements PollenCollectListener {
 
     /**
      * Removes every sprout whose lifetime is over, without rewards, and tells all players it withered.
+     * Then spawns a random sprout once {@link SproutConfig#getRandomSpawnInterval()} has passed.
      */
     public void tick() {
         long now = System.currentTimeMillis();
+        removeExpired(now);
+        tickRandomSpawn(now);
+    }
+
+    /**
+     * Spawns a sprout without a summoner on a random allowed field that has no sprout yet, every
+     * {@link SproutConfig#getRandomSpawnInterval()}. The first spawn comes one interval after startup;
+     * when every allowed field is taken, the spawn is skipped until the next interval.
+     */
+    private void tickRandomSpawn(long now) {
+        long interval = sproutConfig.get().getRandomSpawnInterval().toMillis();
+        if (nextRandomSpawnMillis == 0) {
+            nextRandomSpawnMillis = now + interval;
+            return;
+        }
+        if (now < nextRandomSpawnMillis) {
+            return;
+        }
+        nextRandomSpawnMillis = now + interval;
+
+        List<Field> candidates = fieldService.getFields().stream()
+                .filter(this::isAllowedField)
+                .filter(field -> !sprouts.containsKey(field.getName()))
+                .toList();
+        if (candidates.isEmpty()) {
+            return;
+        }
+        Field field = candidates.get(ThreadLocalRandom.current().nextInt(candidates.size()));
+        spawnSprout(null, field, null);
+    }
+
+    private void removeExpired(long now) {
         List<Map.Entry<String, Sprout>> expired = sprouts.entrySet().stream()
                 .filter(entry -> entry.getValue().getRemoveTimeMillis() <= now)
                 .toList();
@@ -150,6 +185,7 @@ public class SproutService implements PollenCollectListener {
      * with {@link SproutDefinition#getSpawnProbability()} as its weight, and the pasted structure
      * comes from {@link #pasteStructure(SproutDefinition, Field)}.
      *
+     * @param bean       the planted bean, or {@code null} for a sprout that grew by itself
      * @param summonerId id of the player who planted the bean, or {@code null} when nobody did
      * @throws IllegalStateException if sprouts cannot be planted on the field, or one is already planted on it
      */
