@@ -84,7 +84,9 @@ import dev.matswuuu.simulator.beeswarm.hive.listener.RollRoyalJellyPayloadListen
 import dev.matswuuu.simulator.beeswarm.hive.listener.RoyalJellyPreviewPayloadListener;
 import dev.matswuuu.simulator.beeswarm.hive.listener.TreatPreviewPayloadListener;
 import dev.matswuuu.simulator.beeswarm.mob.MobCombatService;
+import dev.matswuuu.simulator.beeswarm.mob.MobEntityProvider;
 import dev.matswuuu.simulator.beeswarm.mob.MobService;
+import dev.matswuuu.simulator.beeswarm.mob.MobWorldEntity;
 import dev.matswuuu.simulator.beeswarm.mob.config.MobConfig;
 import dev.matswuuu.simulator.beeswarm.mob.glossary.MobGlossaryItemsPayloadListener;
 import dev.matswuuu.simulator.beeswarm.mob.glossary.MobGlossaryMenuPayload;
@@ -265,6 +267,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         GameObjectDocument.REGISTRY.registerSubtype(Ticket.TYPE, TicketDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(InstantConverter.TYPE, InstantConverterDocument.class);
         WorldEntity.REGISTRY.registerSubtype(FieldWorldEntity.TYPE, FieldWorldEntity.class);
+        WorldEntity.REGISTRY.registerSubtype(MobWorldEntity.TYPE, MobWorldEntity.class);
 
         this.beeSwarmService = new BeeSwarmService(messageService);
         settingsService.registerUpdateHandler(new BeeSwarmSettingsHandler(beeSwarmService));
@@ -341,6 +344,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         Bukkit.getScheduler().runTaskTimer(plugin, fieldService::respawnFlowers,
                 FieldService.RESPAWN_TICKS_INTERVAL, FieldService.RESPAWN_TICKS_INTERVAL);
         worldService.registerEntityProvider(new FieldEntityProvider(fieldService));
+        worldService.registerEntityProvider(new MobEntityProvider(configModule.getMobConfig(), worldService));
 
         ToolService toolService = new ToolService(fieldService, flowerService);
         beeAbilityService.registerHandler(BombAbility.class, new BombAbilityHandler(fieldService, flowerService));

@@ -30,6 +30,7 @@ import dev.matswuuu.simulator.beeswarm.inventory.HiveItemsPage;
 import dev.matswuuu.simulator.beeswarm.line.LineRenderer;
 import dev.matswuuu.simulator.beeswarm.mob.MobManager;
 import dev.matswuuu.simulator.beeswarm.field.FieldWorldEntity;
+import dev.matswuuu.simulator.beeswarm.mob.MobWorldEntity;
 import dev.matswuuu.simulator.game.GameObjectDefinition;
 import dev.matswuuu.simulator.world.WorldEntity;
 import dev.matswuuu.simulator.beeswarm.mob.MobRespawnTextData;
@@ -90,6 +91,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         GameObject.REGISTRY.registerSubtype(Ticket.TYPE, Ticket.class);
         GameObject.REGISTRY.registerSubtype(InstantConverter.TYPE, InstantConverter.class);
         WorldEntity.REGISTRY.registerSubtype(FieldWorldEntity.TYPE, FieldWorldEntity.class);
+        WorldEntity.REGISTRY.registerSubtype(MobWorldEntity.TYPE, MobWorldEntity.class);
         MessageUtils.registerDeserializer(CollectPattern.REGISTRY);
         MessageUtils.registerDeserializer(PassiveAbility.REGISTRY);
 
