@@ -1,53 +1,69 @@
 package dev.matswuuu.simulator.beeswarm.antchallenge;
 
-import dev.matswuuu.simulator.util.TimeUtils;
-import gg.cristalix.wada.Wada;
-import gg.cristalix.wada.component.scoreboard.data.Scoreboard;
+import dev.matswuuu.message.MessageService;
 import org.bukkit.entity.Player;
 
-import java.util.Optional;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
-import java.util.function.Function;
 
 /**
- * The scoreboard of the ant challenge, shown to every player taking it: their round, the pollen the
- * round asks for, their points and the time left. One scoreboard serves everyone, each viewer seeing
- * their own challenge; Wada re-renders its lines every second.
+ * The scoreboard of the ant challenge, shown to every player taking it: their round, their points,
+ * the time left and the pollen the round asks for. The client renders it, see
+ * {@link UpdateAntChallengeDataPayload}; this side only sends the state when it changes, and the
+ * client counts the time down by itself.
  */
 final class AntChallengeScoreboard {
 
-    private static final String HEADER = "§cМуравьиное испытание";
+    private final MessageService messageService;
+    /**
+     * The last state sent, key = player id. Used on the main thread only.
+     */
+    private final Map<UUID, UpdateAntChallengeDataPayload> sent = new HashMap<>();
 
-    private final Function<UUID, Optional<AntChallengeSession>> sessions;
-    private final Scoreboard scoreboard;
-
-    AntChallengeScoreboard(Function<UUID, Optional<AntChallengeSession>> sessions) {
-        this.sessions = sessions;
-        this.scoreboard = Scoreboard.builder()
-                .header(HEADER)
-                .dynamicLineRight("Раунд", (Player player) -> line(player, session -> "§e" + session.getRound()))
-                .dynamicLineRight("Пыльца", (Player player) -> line(player, session ->
-                        "§e%s §7/ §e%s".formatted(session.getCollected().getFormatted(), session.getRequired().getFormatted())))
-                .dynamicLineRight("Очки", (Player player) -> line(player, session -> "§a" + session.getPoints()))
-                .dynamicLineRight(" Время", (Player player) -> line(player, AntChallengeScoreboard::timeLeft))
-                .build();
+    AntChallengeScoreboard(MessageService messageService) {
+        this.messageService = messageService;
     }
 
-    void show(Player player) {
-        Wada.get().getScoreboardManager().show(scoreboard, player);
+    void show(Player player, AntChallengeSession session) {
+        UpdateAntChallengeDataPayload payload = build(session);
+        sent.put(player.getUniqueId(), payload);
+        messageService.send(player, UpdateAntChallengeDataPayload.CHANNEL, payload);
+    }
+
+    /**
+     * Sends the player the state of their try, if it changed since it was last sent.
+     */
+    void update(Player player, AntChallengeSession session) {
+        UpdateAntChallengeDataPayload payload = build(session);
+        if (payload.equals(sent.get(player.getUniqueId()))) return;
+
+        sent.put(player.getUniqueId(), payload);
+        messageService.send(player, UpdateAntChallengeDataPayload.CHANNEL, payload);
     }
 
     void hide(Player player) {
-        Wada.get().getScoreboardManager().remove(scoreboard, player);
+        sent.remove(player.getUniqueId());
+        messageService.send(player, UpdateAntChallengeDataPayload.CHANNEL, UpdateAntChallengeDataPayload.inactive());
     }
 
-    private String line(Player player, Function<AntChallengeSession, String> line) {
-        return sessions.apply(player.getUniqueId()).map(line).orElse("");
+    /**
+     * Drops what was sent to a player who is gone, without sending anything.
+     */
+    void forget(UUID playerId) {
+        sent.remove(playerId);
     }
 
-    private static String timeLeft(AntChallengeSession session) {
-        return "§e" + TimeUtils.formatClock(TimeUnit.MILLISECONDS, session.getMillisLeft(System.currentTimeMillis()));
+    private static UpdateAntChallengeDataPayload build(AntChallengeSession session) {
+        return new UpdateAntChallengeDataPayload(
+                true,
+                System.currentTimeMillis(),
+                session.getEndsAt(),
+                session.getRound(),
+                session.getPoints(),
+                session.getCollected(),
+                session.getRequired()
+        );
     }
 
 }

@@ -1,6 +1,7 @@
 package dev.matswuuu.simulator.beeswarm.antchallenge;
 
 import dev.matswuuu.config.ConfigSupplier;
+import dev.matswuuu.message.MessageService;
 import dev.matswuuu.simulator.beeswarm.antchallenge.config.AntChallengeConfig;
 import dev.matswuuu.simulator.beeswarm.antchallenge.config.AntChallengeRewardTier;
 import dev.matswuuu.simulator.beeswarm.antchallenge.config.AntDefinition;
@@ -82,6 +83,11 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
      * a jumping player stays in the challenge.
      */
     private static final double FIELD_HEIGHT = 8;
+    /**
+     * How often, in ticks, the scoreboard of a try is sent again if its state changed. Pollen comes in
+     * every tick, so this keeps it to a few messages a second.
+     */
+    private static final int SCOREBOARD_TICKS_INTERVAL = 5;
     private static final Counting COUNTING = Counting.builder()
             .messages("§e3", "§62", "§c1", "§cСТАРТ!")
             .build();
@@ -92,12 +98,12 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
     private final MobService mobService;
     private final BeeSwarmPlayerService playerService;
     private final RewardService rewardService;
+    private final AntChallengeScoreboard scoreboard;
     /**
-     * key = player id. Changed on the main thread only; concurrent because the scoreboard reads it
-     * from Wada's.
+     * key = player id. Changed on the main thread only; concurrent so {@link #getSession} may be read
+     * from other threads.
      */
     private final Map<UUID, AntChallengeSession> sessions = new ConcurrentHashMap<>();
-    private final AntChallengeScoreboard scoreboard = new AntChallengeScoreboard(this::getSession);
 
     /** The zone of the challenge's field. Set by {@link #init}. */
     private WorldZone fieldZone;
@@ -121,13 +127,15 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
                                FieldService fieldService,
                                MobService mobService,
                                BeeSwarmPlayerService playerService,
-                               RewardService rewardService) {
+                               RewardService rewardService,
+                               MessageService messageService) {
         this.config = config;
         this.worldService = worldService;
         this.fieldService = fieldService;
         this.mobService = mobService;
         this.playerService = playerService;
         this.rewardService = rewardService;
+        this.scoreboard = new AntChallengeScoreboard(messageService);
 
         init(config.get());
         config.onReload(this::init);
@@ -178,8 +186,8 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
         sessions.put(simulatorPlayer.getId(), session);
 
         Wada.get().getCountingManager().show(COUNTING, player);
-        scoreboard.show(player);
         startRound(simulatorPlayer, session, 1);
+        scoreboard.show(player, session);
         log.debug("Ant challenge started. playerId={}", simulatorPlayer.getId());
     }
 
@@ -204,6 +212,8 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
         session.getFireTrail().clear(player);
         if (player != null) {
             scoreboard.hide(player);
+        } else {
+            scoreboard.forget(simulatorPlayer.getId());
         }
 
         int points = session.getPoints();
@@ -251,6 +261,7 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
             if (simulatorPlayer == null || player == null) {
                 // The quit hook missed it: there is nobody left to clean up for.
                 sessions.remove(session.getPlayerId());
+                scoreboard.forget(session.getPlayerId());
                 continue;
             }
 
@@ -276,6 +287,10 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
                 }
                 if (!killed) {
                     session.getFireTrail().tick(player, session.getAnts(), tick, mobService);
+                }
+
+                if (tick % SCOREBOARD_TICKS_INTERVAL == 0) {
+                    scoreboard.update(player, session);
                 }
             } catch (Exception exception) {
                 log.error("Failed to move the ant challenge. playerId={}", session.getPlayerId(), exception);

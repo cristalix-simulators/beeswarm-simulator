@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import dev.matswuuu.message.JsonUtils;
 import dev.matswuuu.simulator.SimulatorMod;
 import dev.matswuuu.simulator.SimulatorTexture;
+import dev.matswuuu.simulator.beeswarm.antchallenge.AntChallengeManager;
 import dev.matswuuu.simulator.beeswarm.antpass.AntPass;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkZoneData;
@@ -91,6 +92,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         registerBean(new LineRenderer());
         registerBean(new BuffHudManager());
         registerBean(new ScalingTextService());
+        registerBean(new AntChallengeManager());
 
         getBean(GlossaryMenuManager.class).getMenu().registerPage(
                 BeeGlossaryMenuPayload.CATEGORY, BeeGlossaryPage::new);
