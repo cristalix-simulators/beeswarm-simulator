@@ -109,14 +109,25 @@ public class SproutService implements PollenCollectListener {
     }
 
     /**
+     * Whether sprouts can be planted on the field, that is, it is not one of
+     * {@link SproutConfig#getDisallowedFields()}.
+     */
+    public boolean isAllowedField(Field field) {
+        return !sproutConfig.get().getDisallowedFields().contains(field.getName());
+    }
+
+    /**
      * Spawns a sprout for the field, planted from the sprout bean. The definition is picked at random
      * with {@link SproutDefinition#getSpawnProbability()} as its weight, and the pasted structure
      * comes from {@link #pasteStructure(SproutDefinition, Field)}.
      *
      * @param summonerId id of the player who planted the bean, or {@code null} when nobody did
-     * @throws IllegalStateException if a sprout is already planted on the field
+     * @throws IllegalStateException if sprouts cannot be planted on the field, or one is already planted on it
      */
     public Sprout spawnSprout(SproutBean bean, Field field, UUID summonerId) {
+        if (!isAllowedField(field)) {
+            throw new IllegalStateException("Sprouts cannot be planted on field: %s".formatted(field.getName()));
+        }
         if (sprouts.containsKey(field.getName())) {
             throw new IllegalStateException("A sprout is already planted on field: %s".formatted(field.getName()));
         }

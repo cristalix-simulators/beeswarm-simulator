@@ -18,7 +18,9 @@ import java.util.Optional;
  * it is rolled by {@link SproutService#spawnSprout(SproutBean, Field, java.util.UUID)} — every use plants one bean
  * and spawns one sprout.
  *
- * <p>A use is refused, and nothing is taken, when the player is not standing on a field.
+ * <p>A use is refused, and nothing is taken, when the player is not standing on a field, the field
+ * is one of {@link dev.matswuuu.simulator.beeswarm.sprout.config.SproutConfig#getDisallowedFields()},
+ * or a sprout already grows on it.
  */
 public class SproutBeanUseItemHandler extends UseItemHandler<BeeSwarmPlayer, SproutBean> {
 
@@ -41,6 +43,10 @@ public class SproutBeanUseItemHandler extends UseItemHandler<BeeSwarmPlayer, Spr
         if (field.isEmpty()) {
             NotificationService.fail(simulatorPlayer, "§cИспользовать «%s» можно, только стоя на цветочном поле!",
                     item.getDisplayName());
+            return BigNumber.ZERO;
+        }
+        if (!sproutService.isAllowedField(field.get())) {
+            NotificationService.fail(simulatorPlayer, "§cНа этом поле нельзя посадить росток!");
             return BigNumber.ZERO;
         }
         if (sproutService.getSprout(field.get()).isPresent()) {

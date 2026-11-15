@@ -4,10 +4,13 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.NonNull;
 
+import java.util.Collections;
 import java.util.Set;
 
 @Data
@@ -22,5 +25,8 @@ public class SproutConfig {
     @DecimalMin("0")
     @DecimalMax("1")
     private double summonerShare;
+    /** Names of the fields sprouts cannot be planted on. */
+    @NotNull
+    private Set<@NotBlank String> disallowedFields = Collections.emptySet();
 
 }

@@ -87,10 +87,10 @@ public class SproutGlossaryPage extends GlossaryPage {
             Text fieldNameText = new Text(field.getDisplayName())
                     .setFont(Font.MINECRAFT_FIVE)
                     .setScale(1.16)
-                    .setPos(new V3(fieldDisplayElement.getPosX() + fieldDisplayElement.getSizeX() + 10, 0))
-                    .setOriginAndAlign(Relative.CENTER);
+                    .setPos(new V3(fieldDisplayElement.getPosX() + fieldDisplayElement.getSizeX() + 10, 0));
             Container fieldHeader = new Container()
                     .setSize(new V3(CONTENT_WIDTH, 32))
+                    .setOriginAndAlign(Relative.CENTER)
                     .addChild(fieldDisplayElement, fieldNameText);
 
             GlossaryRewardLayout rewardsLayout = new GlossaryRewardLayout(CONTENT_WIDTH);
