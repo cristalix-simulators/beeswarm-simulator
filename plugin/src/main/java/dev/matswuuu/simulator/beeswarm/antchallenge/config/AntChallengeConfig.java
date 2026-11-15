@@ -49,6 +49,12 @@ public class AntChallengeConfig {
     private List<@Valid @NotNull AntDoorDefinition> doors;
     @NotEmpty
     private List<@Valid @NotNull AntChallengeRewardTier> rewards;
+    /**
+     * How high above the floor of the field, in blocks, the board of a try floats, over the middle
+     * of the field.
+     */
+    @PositiveOrZero
+    private double boardHeight = 6;
 
     /**
      * @return {@code requiredPollen * round}: the pollen the round asks for

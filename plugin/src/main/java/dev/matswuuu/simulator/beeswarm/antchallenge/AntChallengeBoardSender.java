@@ -8,12 +8,12 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * The scoreboard of the ant challenge, shown to every player taking it: their round, their points,
- * the time left and the pollen the round asks for. The client renders it, see
- * {@link UpdateAntChallengeDataPayload}; this side only sends the state when it changes, and the
- * client counts the time down by itself.
+ * Feeds the ant challenge board, which floats over the challenge's field for every player taking
+ * it: their round, their points, the time left and the pollen the round asks for. The client draws
+ * it, see {@link UpdateAntChallengeDataPayload}; this side only sends the state when it changes,
+ * and the client counts the time down by itself.
  */
-final class AntChallengeScoreboard {
+final class AntChallengeBoardSender {
 
     private final MessageService messageService;
     /**
@@ -21,7 +21,7 @@ final class AntChallengeScoreboard {
      */
     private final Map<UUID, UpdateAntChallengeDataPayload> sent = new HashMap<>();
 
-    AntChallengeScoreboard(MessageService messageService) {
+    AntChallengeBoardSender(MessageService messageService) {
         this.messageService = messageService;
     }
 
@@ -57,6 +57,7 @@ final class AntChallengeScoreboard {
     private static UpdateAntChallengeDataPayload build(AntChallengeSession session) {
         return new UpdateAntChallengeDataPayload(
                 true,
+                session.getBoardPos().clone(),
                 System.currentTimeMillis(),
                 session.getEndsAt(),
                 session.getRound(),

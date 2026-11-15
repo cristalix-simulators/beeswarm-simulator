@@ -84,10 +84,10 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
      */
     private static final double FIELD_HEIGHT = 8;
     /**
-     * How often, in ticks, the scoreboard of a try is sent again if its state changed. Pollen comes in
+     * How often, in ticks, the board of a try is sent again if its state changed. Pollen comes in
      * every tick, so this keeps it to a few messages a second.
      */
-    private static final int SCOREBOARD_TICKS_INTERVAL = 5;
+    private static final int BOARD_TICKS_INTERVAL = 5;
     private static final Counting COUNTING = Counting.builder()
             .messages("§e3", "§62", "§c1", "§cСТАРТ!")
             .build();
@@ -98,7 +98,7 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
     private final MobService mobService;
     private final BeeSwarmPlayerService playerService;
     private final RewardService rewardService;
-    private final AntChallengeScoreboard scoreboard;
+    private final AntChallengeBoardSender board;
     /**
      * key = player id. Changed on the main thread only; concurrent so {@link #getSession} may be read
      * from other threads.
@@ -113,6 +113,11 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
      * Where a player starting a try is taken to: the middle of the field. Set by {@link #init}.
      */
     private Location startPoint;
+    /**
+     * Where the middle of a try's board floats: {@link AntChallengeConfig#getBoardHeight()} over the
+     * middle of the field. Set by {@link #init}.
+     */
+    private double[] boardPos;
     /** The doors of the challenge resolved against the map. Set by {@link #init}. */
     private List<AntDoor> doors;
 
@@ -135,7 +140,7 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
         this.mobService = mobService;
         this.playerService = playerService;
         this.rewardService = rewardService;
-        this.scoreboard = new AntChallengeScoreboard(messageService);
+        this.board = new AntChallengeBoardSender(messageService);
 
         init(config.get());
         config.onReload(this::init);
@@ -180,6 +185,7 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
                 fieldZone,
                 floorY,
                 now + challengeConfig.getDuration().toMillis(),
+                boardPos,
                 doors.stream().map(AntDoorState::new).toList(),
                 new AntFireTrail(fieldService)
         );
@@ -187,7 +193,7 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
 
         Wada.get().getCountingManager().show(COUNTING, player);
         startRound(simulatorPlayer, session, 1);
-        scoreboard.show(player, session);
+        board.show(player, session);
         log.debug("Ant challenge started. playerId={}", simulatorPlayer.getId());
     }
 
@@ -211,9 +217,9 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
         }
         session.getFireTrail().clear(player);
         if (player != null) {
-            scoreboard.hide(player);
+            board.hide(player);
         } else {
-            scoreboard.forget(simulatorPlayer.getId());
+            board.forget(simulatorPlayer.getId());
         }
 
         int points = session.getPoints();
@@ -261,7 +267,7 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
             if (simulatorPlayer == null || player == null) {
                 // The quit hook missed it: there is nobody left to clean up for.
                 sessions.remove(session.getPlayerId());
-                scoreboard.forget(session.getPlayerId());
+                board.forget(session.getPlayerId());
                 continue;
             }
 
@@ -289,8 +295,8 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
                     session.getFireTrail().tick(player, session.getAnts(), tick, mobService);
                 }
 
-                if (tick % SCOREBOARD_TICKS_INTERVAL == 0) {
-                    scoreboard.update(player, session);
+                if (tick % BOARD_TICKS_INTERVAL == 0) {
+                    board.update(player, session);
                 }
             } catch (Exception exception) {
                 log.error("Failed to move the ant challenge. playerId={}", session.getPlayerId(), exception);
@@ -459,6 +465,7 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
         this.fieldZone = fieldZone;
         this.floorY = floorY;
         this.startPoint = startPoint;
+        this.boardPos = new double[]{center.getX(), floorY + challengeConfig.getBoardHeight(), center.getZ()};
         this.doors = List.copyOf(doors);
     }
 
