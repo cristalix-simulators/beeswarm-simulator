@@ -87,7 +87,7 @@ public class SproutDamageScoreboard {
     }
 
     private String timeLeft() {
-        return "§e" + TimeUtils.formatClock(TimeUnit.MILLISECONDS, sprout.getRemoveTimeMillis() - System.currentTimeMillis());
+        return TimeUtils.formatClock(TimeUnit.MILLISECONDS, sprout.getRemoveTimeMillis() - System.currentTimeMillis());
     }
 
     private String health() {
