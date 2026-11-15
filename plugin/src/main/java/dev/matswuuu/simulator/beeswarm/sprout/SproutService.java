@@ -219,7 +219,7 @@ public class SproutService implements PollenCollectListener {
         BeeSwarmPlayer summoner = summonerId == null ? null : SimulatorPlayer.get(summonerId);
         String sproutName = definition.getRarity().getTextColor() + definition.getDisplayName();
         if (summoner == null || summoner.getPlayer() == null) {
-            NotificationService.broadcast("§7На поле §e%s§7 вырос росток «%s§7»!",
+            NotificationService.broadcast("§7На поле §e«%s»§7 вырос росток «%s§7»!",
                     field.getDisplayName(), sproutName);
         } else {
             NotificationService.broadcast("§7%s§7 посадил росток %s§7 на поле «§e%s§7»!",

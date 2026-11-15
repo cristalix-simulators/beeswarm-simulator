@@ -4,6 +4,8 @@ import com.google.gson.JsonObject;
 import dev.matswuuu.message.JsonUtils;
 import dev.matswuuu.simulator.SimulatorMod;
 import dev.matswuuu.simulator.SimulatorTexture;
+import dev.matswuuu.simulator.aura.Aura;
+import dev.matswuuu.simulator.aura.AuraDefinition;
 import dev.matswuuu.simulator.beeswarm.antpass.AntPass;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkZoneData;
@@ -28,6 +30,7 @@ import dev.matswuuu.simulator.beeswarm.inventory.HiveItemsPage;
 import dev.matswuuu.simulator.beeswarm.line.LineRenderer;
 import dev.matswuuu.simulator.beeswarm.mob.MobManager;
 import dev.matswuuu.simulator.beeswarm.field.FieldWorldEntity;
+import dev.matswuuu.simulator.game.GameObjectDefinition;
 import dev.matswuuu.simulator.world.WorldEntity;
 import dev.matswuuu.simulator.beeswarm.mob.MobRespawnTextData;
 import dev.matswuuu.simulator.beeswarm.mob.glossary.MobGlossaryMenuPayload;
@@ -72,6 +75,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
     @Override
     protected void registerBeans() {
         super.registerBeans();
+        GameObject.REGISTRY.registerSubtype(Aura.TYPE, Aura.class);
         GameObject.REGISTRY.registerSubtype(Bee.TYPE, Bee.class);
         GameObject.REGISTRY.registerSubtype(Apparel.TYPE, Apparel.class);
         GameObject.REGISTRY.registerSubtype(Tool.TYPE, Tool.class);
@@ -88,6 +92,8 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         WorldEntity.REGISTRY.registerSubtype(FieldWorldEntity.TYPE, FieldWorldEntity.class);
         MessageUtils.registerDeserializer(CollectPattern.REGISTRY);
         MessageUtils.registerDeserializer(PassiveAbility.REGISTRY);
+
+        GameObjectDefinition.REGISTRY.registerSubtype(Aura.TYPE, AuraDefinition.class);
 
         HiveSlotManager hiveSlotManager = registerBean(new HiveSlotManager());
         registerBean(new BeeSwarmService());
