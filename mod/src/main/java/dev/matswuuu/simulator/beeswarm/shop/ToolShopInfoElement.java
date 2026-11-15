@@ -41,7 +41,6 @@ public class ToolShopInfoElement extends ShopInfoElement {
     private final StatsLayout statsLayout;
     private final EntryLayout characteristicsLayout;
     private final Rectangle[][] patternCells = new Rectangle[FIELD_SIZE][FIELD_SIZE];
-    private final BlockElement<?> patternBlock;
 
     private Tool tool;
     private long nextUpdate;
@@ -77,7 +76,7 @@ public class ToolShopInfoElement extends ShopInfoElement {
         Container gridContainer = new Container()
                 .setSize(new V3(maxWidth, patternGrid.getSizeY()))
                 .addChild(patternGrid);
-        this.patternBlock = AbstractMenu.getBlock("Область сбора", maxWidth, gridContainer);
+        BlockElement<?> patternBlock = AbstractMenu.getBlock("Область сбора", maxWidth, gridContainer);
 
         VerticalLayout layout = new VerticalLayout()
                 .setSpacing(14)

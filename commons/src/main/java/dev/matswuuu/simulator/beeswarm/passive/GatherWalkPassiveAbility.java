@@ -5,6 +5,9 @@ import dev.matswuuu.simulator.number.BigNumber;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Collects the flower its owner walks on.
  */
@@ -19,5 +22,12 @@ public class GatherWalkPassiveAbility extends PassiveAbility {
      */
     @SerializedName("gatherAmount")
     private BigNumber gatherAmount;
+
+    @Override
+    public List<String> getExtraDescription() {
+        List<String> description = new ArrayList<>();
+        description.add(String.format("Сбор с цветка §a%s", gatherAmount.getFormatted()));
+        return description;
+    }
 
 }
