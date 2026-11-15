@@ -5,6 +5,7 @@ import com.google.common.collect.Multimap;
 import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEgg;
 import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEgg;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
+import dev.matswuuu.simulator.beeswarm.equipment.sprinkler.Sprinkler;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
 import dev.matswuuu.simulator.beeswarm.royaljelly.RoyalJelly;
 import dev.matswuuu.simulator.beeswarm.treat.Treat;
@@ -23,7 +24,8 @@ public class BeeSwarmInventory extends SimulatorPlayerInventory {
     );
     private static final Set<String> EQUIPMENT_TYPES = Set.of(
             Apparel.TYPE,
-            Tool.TYPE
+            Tool.TYPE,
+            Sprinkler.TYPE
     );
 
     @Override

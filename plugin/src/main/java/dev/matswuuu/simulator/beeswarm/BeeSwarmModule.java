@@ -48,6 +48,12 @@ import dev.matswuuu.simulator.beeswarm.equipment.EquipmentShopHandler;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.ApparelFactory;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.persistent.ApparelDocument;
+import dev.matswuuu.simulator.beeswarm.equipment.sprinkler.Sprinkler;
+import dev.matswuuu.simulator.beeswarm.equipment.sprinkler.SprinklerEquipmentListener;
+import dev.matswuuu.simulator.beeswarm.equipment.sprinkler.SprinklerFactory;
+import dev.matswuuu.simulator.beeswarm.equipment.sprinkler.SprinklerService;
+import dev.matswuuu.simulator.beeswarm.equipment.sprinkler.command.PlaceSprinklerCommand;
+import dev.matswuuu.simulator.beeswarm.equipment.sprinkler.persistent.SprinklerDocument;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.ToolEquipmentListener;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.ToolFactory;
@@ -180,6 +186,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     private PollenConversionService pollenConversionService;
     private MobService mobService;
     private AntChallengeService antChallengeService;
+    private SprinklerService sprinklerService;
 
     private HiveSlotMenu hiveSlotMenu;
 
@@ -243,6 +250,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         GameObject.REGISTRY.registerSubtype(Bee.TYPE, Bee.class);
         GameObject.REGISTRY.registerSubtype(Apparel.TYPE, Apparel.class);
         GameObject.REGISTRY.registerSubtype(Tool.TYPE, Tool.class);
+        GameObject.REGISTRY.registerSubtype(Sprinkler.TYPE, Sprinkler.class);
         GameObject.REGISTRY.registerSubtype(SpecificBeeEgg.TYPE, SpecificBeeEgg.class);
         GameObject.REGISTRY.registerSubtype(RandomBeeEgg.TYPE, RandomBeeEgg.class);
         GameObject.REGISTRY.registerSubtype(Treat.TYPE, Treat.class);
@@ -256,6 +264,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         GameObjectDocument.REGISTRY.registerSubtype(Bee.TYPE, BeeDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(Apparel.TYPE, ApparelDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(Tool.TYPE, ToolDocument.class);
+        GameObjectDocument.REGISTRY.registerSubtype(Sprinkler.TYPE, SprinklerDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(SpecificBeeEgg.TYPE, SpecificBeeEggDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(RandomBeeEgg.TYPE, RandomBeeEggDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(Treat.TYPE, TreatDocument.class);
@@ -304,6 +313,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         gameObjectService.registerFactory(new BeeFactory(beeAbilityService));
         gameObjectService.registerFactory(new ApparelFactory(statService));
         gameObjectService.registerFactory(new ToolFactory(statService));
+        gameObjectService.registerFactory(new SprinklerFactory());
         gameObjectService.registerFactory(new SpecificBeeEggFactory(gameObjectService));
         gameObjectService.registerFactory(new RandomBeeEggFactory());
         gameObjectService.registerFactory(new TreatFactory());
@@ -347,6 +357,10 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         worldService.registerEntityProvider(new MobEntityProvider(configModule.getMobConfig(), worldService));
 
         ToolService toolService = new ToolService(fieldService, flowerService);
+        this.sprinklerService = new SprinklerService(fieldService, flowerService, visualObjectService);
+        equipmentService.registerListener(new SprinklerEquipmentListener(sprinklerService));
+        Bukkit.getScheduler().runTaskTimer(plugin, sprinklerService::tick,
+                SprinklerService.TICKS_INTERVAL, SprinklerService.TICKS_INTERVAL);
         beeAbilityService.registerHandler(BombAbility.class, new BombAbilityHandler(fieldService, flowerService));
         beeAbilityService.registerHandler(BeamStormAbility.class,
                 new BeamStormAbilityHandler(plugin, fieldService, flowerService));
@@ -555,6 +569,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         IBukkitCommanderService commanderService = CoreApi.get().getService(IBukkitCommanderService.class);
         commanderService.registerCommand(new BeeSwarmDebugCommand(beeSwarmService));
         commanderService.registerCommand(new SpawnBeeAbilityCommand(beeSwarmService, beeAbilityService));
+        commanderService.registerCommand(new PlaceSprinklerCommand(sprinklerService));
     }
 
 }

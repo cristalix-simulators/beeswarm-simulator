@@ -15,6 +15,9 @@ import dev.matswuuu.simulator.beeswarm.bee.glossary.BeeGlossaryPage;
 import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEgg;
 import dev.matswuuu.simulator.beeswarm.egg.SpecificBeeEgg;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
+import dev.matswuuu.simulator.beeswarm.equipment.sprinkler.Sprinkler;
+import dev.matswuuu.simulator.beeswarm.equipment.sprinkler.SprinklerData;
+import dev.matswuuu.simulator.beeswarm.equipment.sprinkler.SprinklerManager;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
 import dev.matswuuu.simulator.beeswarm.flower.pattern.CollectPattern;
 import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
@@ -55,6 +58,7 @@ import dev.matswuuu.simulator.player.InventoryMenu;
 import dev.matswuuu.simulator.player.InventoryMenuManager;
 import dev.matswuuu.simulator.player.hud.*;
 import dev.matswuuu.simulator.player.notification.NotificationHistoryPage;
+import dev.matswuuu.simulator.settings.KeyBind;
 import dev.matswuuu.simulator.shop.ShopMenuManager;
 import dev.matswuuu.simulator.tutorial.TutorialSequence;
 import dev.matswuuu.simulator.tutorial.TutorialService;
@@ -62,15 +66,29 @@ import dev.matswuuu.simulator.tutorial.handler.UITutorialHintHandler;
 import dev.matswuuu.simulator.tutorial.hint.UIHintElement;
 import dev.matswuuu.simulator.util.MessageUtils;
 import dev.matswuuu.simulator.visual.VisualObjectService;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.render.context.type.Overlay;
+import org.lwjgl.input.Keyboard;
 
 public class BeeSwarmSimulatorMod extends SimulatorMod {
+
+    public static KeyBind PLACE_SPRINKLER;
 
     @Override
     public String getBindCategory() {
         return "BeeSwarm Simulator";
+    }
+
+    @Override
+    protected void registerBinds() {
+        super.registerBinds();
+        PLACE_SPRINKLER = KeyBind.of(
+                "Поставить разбрызгиватель",
+                Keyboard.KEY_R,
+                () -> Enginex.getChat().sendChatMessage("/place-sprinkler")
+        );
     }
 
     @Override
@@ -80,6 +98,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         GameObject.REGISTRY.registerSubtype(Bee.TYPE, Bee.class);
         GameObject.REGISTRY.registerSubtype(Apparel.TYPE, Apparel.class);
         GameObject.REGISTRY.registerSubtype(Tool.TYPE, Tool.class);
+        GameObject.REGISTRY.registerSubtype(Sprinkler.TYPE, Sprinkler.class);
         GameObject.REGISTRY.registerSubtype(SpecificBeeEgg.TYPE, SpecificBeeEgg.class);
         GameObject.REGISTRY.registerSubtype(RandomBeeEgg.TYPE, RandomBeeEgg.class);
         GameObject.REGISTRY.registerSubtype(Treat.TYPE, Treat.class);
@@ -100,6 +119,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         HiveSlotManager hiveSlotManager = registerBean(new HiveSlotManager());
         registerBean(new BeeSwarmService());
         MarkZoneManager markZoneManager = registerBean(new MarkZoneManager());
+        SprinklerManager sprinklerManager = registerBean(new SprinklerManager());
         MobManager mobManager = registerBean(new MobManager());
         registerBean(new LineRenderer());
         registerBean(new BuffHudManager());
@@ -118,6 +138,8 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         visualObjectService.registerManager(hiveSlotManager);
         visualObjectService.registerVisualType(MarkZoneData.TYPE, MarkZoneData.class);
         visualObjectService.registerManager(markZoneManager);
+        visualObjectService.registerVisualType(SprinklerData.TYPE, SprinklerData.class);
+        visualObjectService.registerManager(sprinklerManager);
         visualObjectService.registerVisualType(MobRespawnTextData.TYPE, MobRespawnTextData.class);
         visualObjectService.registerManager(mobManager);
     }

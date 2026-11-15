@@ -21,9 +21,9 @@ public class ApparelDefinition extends EquipmentDefinition {
         return equipmentType;
     }
 
-    @AssertTrue(message = "Apparel cannot be of equipment type TOOL")
+    @AssertTrue(message = "Apparel cannot be of equipment type TOOL or SPRINKLER")
     public boolean isApparelType() {
-        return equipmentType != EquipmentType.TOOL;
+        return equipmentType != EquipmentType.TOOL && equipmentType != EquipmentType.SPRINKLER;
     }
 
     @Override

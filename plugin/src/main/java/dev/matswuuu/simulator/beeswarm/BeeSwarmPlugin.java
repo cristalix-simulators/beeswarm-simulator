@@ -34,6 +34,10 @@ import dev.matswuuu.simulator.beeswarm.egg.persistent.SpecificBeeEggDocument;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.config.ApparelDefinition;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.persistent.ApparelDocument;
+import dev.matswuuu.simulator.beeswarm.equipment.sprinkler.Sprinkler;
+import dev.matswuuu.simulator.beeswarm.equipment.sprinkler.SprinklerData;
+import dev.matswuuu.simulator.beeswarm.equipment.sprinkler.config.SprinklerDefinition;
+import dev.matswuuu.simulator.beeswarm.equipment.sprinkler.persistent.SprinklerDocument;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.config.ToolDefinition;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.persistent.ToolDocument;
@@ -100,6 +104,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
 
                             new NamedType(HiveSlotData.class, HiveSlotData.TYPE),
                             new NamedType(MarkZoneData.class, MarkZoneData.TYPE),
+                            new NamedType(SprinklerData.class, SprinklerData.TYPE),
                             new NamedType(MobRespawnTextData.class, MobRespawnTextData.TYPE),
 
                             new NamedType(FieldWorldEntity.class, FieldWorldEntity.TYPE),
@@ -108,6 +113,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(Bee.class, Bee.TYPE),
                             new NamedType(Apparel.class, Apparel.TYPE),
                             new NamedType(Tool.class, Tool.TYPE),
+                            new NamedType(Sprinkler.class, Sprinkler.TYPE),
                             new NamedType(SpecificBeeEgg.class, SpecificBeeEgg.TYPE),
                             new NamedType(RandomBeeEgg.class, RandomBeeEgg.TYPE),
                             new NamedType(Treat.class, Treat.TYPE),
@@ -121,6 +127,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
 
                             new NamedType(ApparelDefinition.class, Apparel.TYPE),
                             new NamedType(ToolDefinition.class, Tool.TYPE),
+                            new NamedType(SprinklerDefinition.class, Sprinkler.TYPE),
                             new NamedType(SpecificBeeEggDefinition.class, SpecificBeeEgg.TYPE),
                             new NamedType(RandomBeeEggDefinition.class, RandomBeeEgg.TYPE),
                             new NamedType(TreatDefinition.class, Treat.TYPE),
@@ -143,6 +150,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(BeeDocument.class, Bee.TYPE),
                             new NamedType(ApparelDocument.class, Apparel.TYPE),
                             new NamedType(ToolDocument.class, Tool.TYPE),
+                            new NamedType(SprinklerDocument.class, Sprinkler.TYPE),
                             new NamedType(SpecificBeeEggDocument.class, SpecificBeeEgg.TYPE),
                             new NamedType(RandomBeeEggDocument.class, RandomBeeEgg.TYPE),
                             new NamedType(TreatDocument.class, Treat.TYPE),
