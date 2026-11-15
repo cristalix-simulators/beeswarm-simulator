@@ -114,8 +114,8 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
      */
     private Location startPoint;
     /**
-     * Where the middle of a try's board floats: {@link AntChallengeConfig#getBoardHeight()} over the
-     * middle of the field. Set by {@link #init}.
+     * Where the middle of a try's board floats: the adjusted location of
+     * {@link AntChallengeConfig#getBoardPoint()}. Set by {@link #init}.
      */
     private double[] boardPos;
     /** The doors of the challenge resolved against the map. Set by {@link #init}. */
@@ -433,8 +433,10 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
      * very middle has no flower. Nothing changes unless all of them resolve. A try under way keeps
      * the field and doors it started with.
      *
-     * @throws IllegalStateException if the field or a door is missing, the field has no flowers or a
-     *                               door does not face the field
+     * <p>The board point is resolved here too, see {@link AntChallengeConfig#getBoardPoint()}.
+     *
+     * @throws IllegalStateException if the field, a door or the board point is missing, the field has
+     *                               no flowers or a door does not face the field
      */
     private void init(AntChallengeConfig challengeConfig) {
         Field field = fieldService.getField(challengeConfig.getField())
@@ -462,10 +464,12 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
             doors.add(AntDoor.resolve(definition, doorZone, fieldZone, floorY, challengeConfig.getLawnmower()));
         }
 
+        Location boardLocation = worldService.requireLocation(challengeConfig.getBoardPoint());
+
         this.fieldZone = fieldZone;
         this.floorY = floorY;
         this.startPoint = startPoint;
-        this.boardPos = new double[]{center.getX(), floorY + challengeConfig.getBoardHeight(), center.getZ()};
+        this.boardPos = new double[]{boardLocation.getX(), boardLocation.getY(), boardLocation.getZ()};
         this.doors = List.copyOf(doors);
     }
 

@@ -50,11 +50,10 @@ public class AntChallengeConfig {
     @NotEmpty
     private List<@Valid @NotNull AntChallengeRewardTier> rewards;
     /**
-     * How high above the floor of the field, in blocks, the board of a try floats, over the middle
-     * of the field.
+     * The name of the map point the board of a try floats at, at its adjusted location.
      */
-    @PositiveOrZero
-    private double boardHeight = 6;
+    @NotBlank
+    private String boardPoint = "ant-ch-board";
 
     /**
      * @return {@code requiredPollen * round}: the pollen the round asks for
