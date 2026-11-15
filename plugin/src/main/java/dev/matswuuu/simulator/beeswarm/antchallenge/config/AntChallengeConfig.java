@@ -13,8 +13,8 @@ import java.util.*;
  * The ant challenge: a minigame on its own field. A try costs an ant pass and lasts
  * {@link #duration}, or until the player leaves the field. Collecting the pollen a round asks for
  * starts the next one, which asks for more, see {@link #getRequiredPollen}. Rounds summon
- * {@link #waves} of ants, which score points when killed, and from a door's activation round on
- * lawnmowers drive out of it across the field. The points scored pick the {@link #rewards} tier.
+ * {@link #waves} of ants, which score points when killed, and from the lawnmower's activation round
+ * on lawnmowers drive out of randomly picked {@link #doors} across the field. The points scored pick the {@link #rewards} tier.
  */
 @Data
 public class AntChallengeConfig {

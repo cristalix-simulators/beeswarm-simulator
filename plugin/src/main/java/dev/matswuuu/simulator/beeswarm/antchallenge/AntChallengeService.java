@@ -57,10 +57,10 @@ import java.util.concurrent.ThreadLocalRandom;
  *     <li><b>Ants.</b> Every round summons the waves due in it, see {@link #startRound}. The ants are
  *     {@link MobService#summon summoned mobs}: the player's bees fight them, and each one killed
  *     scores its points, see {@link #onKill}.</li>
- *     <li><b>Doors.</b> From its activation round on, each door blinks red and then lets a lawnmower
- *     out, which drives straight across the field and hurts the player it runs into, see
- *     {@link AntDoorState}. The higher the round, the faster the door blinks and the faster the
- *     lawnmower drives.</li>
+ *     <li><b>Doors.</b> All doors open in the lawnmower's activation round. From then on, after each
+ *     cooldown a door picked at random blinks red and then lets a lawnmower out, which drives
+ *     straight across the field and hurts the player it runs into, see {@link AntDoorsState}. The
+ *     higher the round, the faster the door blinks and the faster the lawnmower drives.</li>
  * </ul>
  *
  * <p>Pollen collected on the challenge field outside of a try is lost, as it always was.
@@ -186,7 +186,7 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
                 floorY,
                 now + challengeConfig.getDuration().toMillis(),
                 boardPos,
-                doors.stream().map(AntDoorState::new).toList(),
+                new AntDoorsState(doors),
                 new AntFireTrail(fieldService)
         );
         sessions.put(simulatorPlayer.getId(), session);
@@ -212,9 +212,7 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
             mobService.dismiss(simulatorPlayer, ant);
         }
         session.getAnts().clear();
-        for (AntDoorState door : session.getDoors()) {
-            door.clear(player, challengeConfig.getLawnmower());
-        }
+        session.getDoors().clear(player, challengeConfig.getLawnmower());
         session.getFireTrail().clear(player);
         if (player != null) {
             board.hide(player);
@@ -286,11 +284,8 @@ public class AntChallengeService implements PollenInterceptor, MobKillListener {
                 }
 
                 // A player killed by a hazard is on their way off the field: the others leave them be.
-                boolean killed = false;
-                for (AntDoorState door : session.getDoors()) {
-                    killed = door.tick(player, session.getRound(), tick, challengeConfig.getLawnmower(), mobService);
-                    if (killed) break;
-                }
+                boolean killed = session.getDoors()
+                        .tick(player, session.getRound(), tick, challengeConfig.getLawnmower(), mobService);
                 if (!killed) {
                     session.getFireTrail().tick(player, session.getAnts(), tick, mobService);
                 }

@@ -14,9 +14,10 @@ import org.hibernate.validator.constraints.time.DurationMin;
 import java.time.Duration;
 
 /**
- * The lawnmower of the ant challenge and the warning its doors give. A door blinks red for
- * {@link #warningDuration}, faster the higher the round, then a lawnmower drives out of it straight
- * across the field and hurts the player if it runs into them.
+ * The lawnmower of the ant challenge and the warning its doors give. From {@link #activationRound}
+ * on, a door picked at random blinks red for {@link #warningDuration}, faster the higher the round,
+ * then a lawnmower drives out of it straight across the field and hurts the player if it runs into
+ * them. The doors then rest for a cooldown between {@link #minCooldown} and {@link #maxCooldown}.
  */
 @Data
 public class LawnmowerDefinition {
@@ -37,6 +38,12 @@ public class LawnmowerDefinition {
     private double length = 1;
     @Positive
     private double height = 1;
+    /**
+     * The first round the doors open in, all of them at once. From then on, a door picked at random
+     * lets the lawnmower out each time the cooldown is over.
+     */
+    @Min(1)
+    private int activationRound = 1;
     /** Damage the lawnmower deals to a player it runs into, once per drive, in vanilla health points. */
     @Min(0)
     private double damage;
@@ -58,10 +65,10 @@ public class LawnmowerDefinition {
     /** The block data of {@link #blinkMaterial}: {@code 14} is red for stained clay and wool. */
     @Min(0)
     private int blinkData = 14;
-    /** The least time a door rests after its lawnmower is gone, or after it opens. */
+    /** The least time the doors rest after a lawnmower is gone, or after they open. */
     @NotNull
     private Duration minCooldown = Duration.ofSeconds(3);
-    /** The most time a door rests after its lawnmower is gone, or after it opens. */
+    /** The most time the doors rest after a lawnmower is gone, or after they open. */
     @NotNull
     private Duration maxCooldown = Duration.ofSeconds(8);
 

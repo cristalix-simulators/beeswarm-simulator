@@ -1,15 +1,15 @@
 package dev.matswuuu.simulator.beeswarm.antchallenge.config;
 
 import jakarta.validation.constraints.AssertTrue;
-import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import org.bukkit.block.BlockFace;
 
 /**
- * A door of the ant challenge: the lawnmower drives out of it. From {@link #activationRound} on, it
- * rests, blinks red, lets a lawnmower out and rests again for as long as the challenge lasts.
+ * A door of the ant challenge: the lawnmower drives out of it. All doors open in the same round,
+ * {@link LawnmowerDefinition#getActivationRound()}, and from then on a door picked at random blinks
+ * red and lets a lawnmower out each time the doors' cooldown is over.
  */
 @Data
 public class AntDoorDefinition {
@@ -26,9 +26,6 @@ public class AntDoorDefinition {
      */
     @NotNull
     private BlockFace direction;
-    /** The first round the door opens in. */
-    @Min(1)
-    private int activationRound = 1;
 
     @AssertTrue(message = "direction must be NORTH, SOUTH, EAST or WEST")
     public boolean isCardinalDirection() {

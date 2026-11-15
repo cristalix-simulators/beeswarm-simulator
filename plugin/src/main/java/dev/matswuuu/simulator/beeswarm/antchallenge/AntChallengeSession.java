@@ -9,7 +9,6 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.util.IdentityHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -31,7 +30,7 @@ public class AntChallengeSession {
     @Getter(AccessLevel.PACKAGE)
     private final double[] boardPos;
     @Getter(AccessLevel.PACKAGE)
-    private final List<AntDoorState> doors;
+    private final AntDoorsState doors;
     @Getter(AccessLevel.PACKAGE)
     private final AntFireTrail fireTrail;
     /**
@@ -54,14 +53,14 @@ public class AntChallengeSession {
                         int floorY,
                         long endsAt,
                         double[] boardPos,
-                        List<AntDoorState> doors,
+                        AntDoorsState doors,
                         AntFireTrail fireTrail) {
         this.playerId = playerId;
         this.fieldZone = fieldZone;
         this.floorY = floorY;
         this.endsAt = endsAt;
         this.boardPos = boardPos.clone();
-        this.doors = List.copyOf(doors);
+        this.doors = doors;
         this.fireTrail = fireTrail;
     }
 
