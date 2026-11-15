@@ -26,6 +26,9 @@ import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbilityHandler;
+import dev.matswuuu.simulator.beeswarm.bee.ability.pulse.BluePulseAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.pulse.PulseAbilityHandler;
+import dev.matswuuu.simulator.beeswarm.bee.ability.pulse.RedPulseAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.tokenlink.TokenLinkAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.tokenlink.TokenLinkAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.buff.BuffHudPayload;
@@ -370,6 +373,10 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 MarkAbilityHandler.TICKS_INTERVAL, MarkAbilityHandler.TICKS_INTERVAL);
         beeAbilityService.registerHandler(TokenLinkAbility.class,
                 new TokenLinkAbilityHandler(beeAbilityService, messageService));
+        beeAbilityService.registerHandler(RedPulseAbility.class,
+                new PulseAbilityHandler<>(plugin, beeSwarmService, fieldService, flowerService, messageService));
+        beeAbilityService.registerHandler(BluePulseAbility.class,
+                new PulseAbilityHandler<>(plugin, beeSwarmService, fieldService, flowerService, messageService));
         this.gooService = new GooService(plugin, flowerService);
         beeAbilityService.registerHandler(GlobAbility.class, new GlobAbilityHandler(fieldService, gooService));
         beeAbilityService.registerHandler(GumdropBarrageAbility.class,

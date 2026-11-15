@@ -10,6 +10,7 @@ import dev.matswuuu.simulator.beeswarm.antpass.AntPass;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkZoneData;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkZoneManager;
+import dev.matswuuu.simulator.beeswarm.bee.ability.pulse.PulseRenderer;
 import dev.matswuuu.simulator.beeswarm.bee.glossary.BeeGlossaryMenuPayload;
 import dev.matswuuu.simulator.beeswarm.bee.glossary.BeeGlossaryPage;
 import dev.matswuuu.simulator.beeswarm.egg.RandomBeeEgg;
@@ -117,11 +118,12 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         GameObjectDefinition.REGISTRY.registerSubtype(Aura.TYPE, AuraDefinition.class);
 
         HiveSlotManager hiveSlotManager = registerBean(new HiveSlotManager());
-        registerBean(new BeeSwarmService());
+        BeeSwarmService beeSwarmService = registerBean(new BeeSwarmService());
         MarkZoneManager markZoneManager = registerBean(new MarkZoneManager());
         SprinklerManager sprinklerManager = registerBean(new SprinklerManager());
         MobManager mobManager = registerBean(new MobManager());
         registerBean(new LineRenderer());
+        registerBean(new PulseRenderer(beeSwarmService));
         registerBean(new BuffHudManager());
         registerBean(new ScalingTextService());
 

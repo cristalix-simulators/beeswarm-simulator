@@ -17,6 +17,10 @@ import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbilityDefinition;
+import dev.matswuuu.simulator.beeswarm.bee.ability.pulse.BluePulseAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.pulse.BluePulseAbilityDefinition;
+import dev.matswuuu.simulator.beeswarm.bee.ability.pulse.RedPulseAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.pulse.RedPulseAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.ability.tokenlink.TokenLinkAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.tokenlink.TokenLinkAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkZoneData;
@@ -146,6 +150,8 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(TokenLinkAbilityDefinition.class, TokenLinkAbility.TYPE),
                             new NamedType(GlobAbilityDefinition.class, GlobAbility.TYPE),
                             new NamedType(GumdropBarrageAbilityDefinition.class, GumdropBarrageAbility.TYPE),
+                            new NamedType(RedPulseAbilityDefinition.class, RedPulseAbility.TYPE),
+                            new NamedType(BluePulseAbilityDefinition.class, BluePulseAbility.TYPE),
 
                             new NamedType(BeeDocument.class, Bee.TYPE),
                             new NamedType(ApparelDocument.class, Apparel.TYPE),

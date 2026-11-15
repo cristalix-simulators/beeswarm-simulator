@@ -101,6 +101,21 @@ class SwarmBee {
     }
 
     /**
+     * Where the armor stand was last placed, meaningful only {@link #hasEntity() with one}.
+     */
+    double getX() {
+        return x;
+    }
+
+    double getY() {
+        return y;
+    }
+
+    double getZ() {
+        return z;
+    }
+
+    /**
      * @param entity a new armor stand, spawned playing the model's own animation
      */
     void attach(FakeEntityLivingBase entity, double x, double y, double z) {

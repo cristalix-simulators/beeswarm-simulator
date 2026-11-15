@@ -80,6 +80,24 @@ public class BeeSwarmService implements Bean {
     }
 
     /**
+     * Where the bee in the slot is drawn, at its feet, as of the last frame. Render thread only.
+     *
+     * @return {@code false} if the slot holds no drawn bee, leaving {@code out} unchanged
+     */
+    public boolean getBeePosition(int slotId, double[] out) {
+        for (SwarmBee bee : bees) {
+            if (bee.getData().getSlotId() != slotId) continue;
+            if (!bee.hasEntity()) return false;
+
+            out[0] = bee.getX();
+            out[1] = bee.getY();
+            out[2] = bee.getZ();
+            return true;
+        }
+        return false;
+    }
+
+    /**
      * Keeps the armor stand of every bee whose slot and model did not change, so a roster update
      * does not make the whole swarm blink. Flights of bees that left the swarm are dropped.
      */
