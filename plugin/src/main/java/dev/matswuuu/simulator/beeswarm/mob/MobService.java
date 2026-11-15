@@ -108,7 +108,7 @@ public class MobService implements Listener {
     /**
      * How far above the top of the mob, in blocks, its respawn countdown floats.
      */
-    private static final double RESPAWN_TEXT_LIFT = 0.5;
+    private static final double RESPAWN_TEXT_LIFT = 2;
     /**
      * How far above the striking bee, in blocks, the text of a strike appears.
      */
@@ -117,7 +117,7 @@ public class MobService implements Listener {
     /**
      * How far above the top of a killed mob, in blocks, the items it dropped are shown.
      */
-    private static final double REWARD_PICKUP_LIFT = 0.3;
+    private static final double REWARD_PICKUP_LIFT = 1;
 
     private final ConfigSupplier<MobConfig> mobConfig;
     private final SimulatorWorldService worldService;

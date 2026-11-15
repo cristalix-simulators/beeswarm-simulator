@@ -58,6 +58,7 @@ public class HiveSlotMenu extends AbstractMenu {
                 .addChild(topBlock, characteristicsBlock, applyItemButton);
 
         TreatModal treatModal = new TreatModal();
+        RoyalJellyModal royalJellyModal = new RoyalJellyModal();
         InventoryModal inventoryModal = new InventoryModal()
                 .setTitle("Применить предмет")
                 .setLoadStrategy(InventoryLoadStrategy.ofTypes(
@@ -70,13 +71,17 @@ public class HiveSlotMenu extends AbstractMenu {
                     if (item instanceof Treat) {
                         treatModal.setTreat(slotId, (Treat) item);
                         treatModal.open();
+                    } else if (item instanceof RoyalJelly) {
+                        royalJellyModal.setRoyalJelly(slotId, (RoyalJelly) item);
+                        royalJellyModal.open();
                     } else if (item instanceof BeeEgg) {
                         confirmApplyEgg((BeeEgg) item);
                     }
                 });
         treatModal.setOnConfirm(inventoryModal::refresh);
+        royalJellyModal.setOnConfirm(inventoryModal::refresh);
         this.inventoryModal = inventoryModal;
-        addModals(inventoryModal, treatModal);
+        addModals(inventoryModal, treatModal, royalJellyModal);
 
         getRootElement()
                 .addChild(layout);
@@ -85,7 +90,7 @@ public class HiveSlotMenu extends AbstractMenu {
 
     private void confirmApplyEgg(BeeEgg egg) {
         int targetSlotId = slotId;
-        String message = String.format("Применить %s§r? §cТекущая пчела в слоте будет заменена!",
+        String message = String.format("Применить %s§r? §cТекущая пчела в слоте будет заменена, и ее уровень пропадет!",
                 egg.getDisplayNameColor() + egg.getDisplayName());
         confirm(message, confirmed -> {
             if (!confirmed) return;

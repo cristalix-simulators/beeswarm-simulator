@@ -78,6 +78,8 @@ import dev.matswuuu.simulator.beeswarm.hive.HiveSlotService;
 import dev.matswuuu.simulator.beeswarm.hive.listener.ApplyEggPayloadListener;
 import dev.matswuuu.simulator.beeswarm.hive.listener.ClickHiveSlotPayloadListener;
 import dev.matswuuu.simulator.beeswarm.hive.listener.FeedTreatPayloadListener;
+import dev.matswuuu.simulator.beeswarm.hive.listener.RollRoyalJellyPayloadListener;
+import dev.matswuuu.simulator.beeswarm.hive.listener.RoyalJellyPreviewPayloadListener;
 import dev.matswuuu.simulator.beeswarm.hive.listener.TreatPreviewPayloadListener;
 import dev.matswuuu.simulator.beeswarm.mob.MobCombatService;
 import dev.matswuuu.simulator.beeswarm.mob.MobService;
@@ -165,6 +167,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     private HivePollenConversionService hivePollenConversionService;
     private BeeAbilityService beeAbilityService;
     private TreatService treatService;
+    private RoyalJellyService royalJellyService;
     private EquipmentService equipmentService;
     private BuffService buffService;
     private SproutService sproutService;
@@ -381,7 +384,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         glossaryService.addCategory(new GlossaryCategory(MobGlossaryMenuPayload.CATEGORY, "Мобы", null));
         this.beeService = new BeeService();
         this.treatService = new TreatService((BeeSwarmPlayerService) playerService, beeService, requirementService);
-        RoyalJellyService royalJellyService = new RoyalJellyService((BeeSwarmPlayerService) playerService, gameObjectService);
+        this.royalJellyService = new RoyalJellyService((BeeSwarmPlayerService) playerService, gameObjectService);
 
         this.hiveSlotService = new HiveSlotService(visualObjectService, worldService, gameObjectService, configModule.getHiveSlotConfig());
         this.hiveSlotMenu = new HiveSlotMenu(messageService, beeService);
@@ -515,6 +518,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         messageService.registerListener(new TreatPreviewPayloadListener(messageService, beeService, treatService));
         messageService.registerListener(new FeedTreatPayloadListener(treatService, hiveSlotMenu, hiveSlotService));
         messageService.registerListener(new ApplyEggPayloadListener(eggService, hiveSlotMenu, hiveSlotService));
+        messageService.registerListener(new RoyalJellyPreviewPayloadListener(messageService, royalJellyService));
+        messageService.registerListener(new RollRoyalJellyPayloadListener(royalJellyService, hiveSlotMenu, hiveSlotService));
         messageService.registerListener(new BeeGlossaryItemsPayloadListener(messageService, configModule.getBeeConfig(), beeAbilityService));
         messageService.registerListener(new SproutGlossaryItemsPayloadListener(messageService, configModule.getSproutConfig(), fieldService, gameObjectService));
         messageService.registerListener(new MobGlossaryItemsPayloadListener(messageService, configModule.getMobConfig(), gameObjectService, worldService));
