@@ -51,6 +51,7 @@ import dev.matswuuu.simulator.beeswarm.instantconverter.InstantConverter;
 import dev.matswuuu.simulator.beeswarm.instantconverter.config.InstantConverterDefinition;
 import dev.matswuuu.simulator.beeswarm.instantconverter.persistent.InstantConverterDocument;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotData;
+import dev.matswuuu.simulator.beeswarm.field.FieldWorldEntity;
 import dev.matswuuu.simulator.beeswarm.mob.MobRespawnTextData;
 import dev.matswuuu.simulator.beeswarm.player.persistent.BeeSwarmPlayerSettingsDocument;
 import dev.matswuuu.simulator.beeswarm.requirement.config.CollectBeeAbilityRequirement;
@@ -96,6 +97,8 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(HiveSlotData.class, HiveSlotData.TYPE),
                             new NamedType(MarkZoneData.class, MarkZoneData.TYPE),
                             new NamedType(MobRespawnTextData.class, MobRespawnTextData.TYPE),
+
+                            new NamedType(FieldWorldEntity.class, FieldWorldEntity.TYPE),
 
                             new NamedType(Bee.class, Bee.TYPE),
                             new NamedType(Apparel.class, Apparel.TYPE),

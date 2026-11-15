@@ -55,8 +55,11 @@ import dev.matswuuu.simulator.beeswarm.equipment.tool.ToolService;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.persistent.ToolDocument;
 import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeeMetadata;
 import dev.matswuuu.simulator.beeswarm.event.viciousbee.ViciousBeePlayerMetadataProvider;
+import dev.matswuuu.simulator.beeswarm.field.FieldEntityProvider;
 import dev.matswuuu.simulator.beeswarm.field.FieldPollenGatheringService;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
+import dev.matswuuu.simulator.beeswarm.field.FieldWorldEntity;
+import dev.matswuuu.simulator.world.WorldEntity;
 import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
 import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooFlowerState;
 import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooFlowerStateHandler;
@@ -256,6 +259,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         GameObjectDocument.REGISTRY.registerSubtype(AntPass.TYPE, AntPassDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(Ticket.TYPE, TicketDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(InstantConverter.TYPE, InstantConverterDocument.class);
+        WorldEntity.REGISTRY.registerSubtype(FieldWorldEntity.TYPE, FieldWorldEntity.class);
 
         this.beeSwarmService = new BeeSwarmService(messageService);
         settingsService.registerUpdateHandler(new BeeSwarmSettingsHandler(beeSwarmService));
@@ -331,6 +335,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         this.fieldService = new FieldService(worldService, flowerService, configModule.getFieldConfig());
         Bukkit.getScheduler().runTaskTimer(plugin, fieldService::respawnFlowers,
                 FieldService.RESPAWN_TICKS_INTERVAL, FieldService.RESPAWN_TICKS_INTERVAL);
+        worldService.registerEntityProvider(new FieldEntityProvider(fieldService));
 
         ToolService toolService = new ToolService(fieldService, flowerService);
         beeAbilityService.registerHandler(BombAbility.class, new BombAbilityHandler(fieldService, flowerService));

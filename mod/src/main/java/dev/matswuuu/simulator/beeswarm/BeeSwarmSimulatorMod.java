@@ -26,6 +26,8 @@ import dev.matswuuu.simulator.beeswarm.inventory.EquipmentPage;
 import dev.matswuuu.simulator.beeswarm.inventory.HiveItemsPage;
 import dev.matswuuu.simulator.beeswarm.line.LineRenderer;
 import dev.matswuuu.simulator.beeswarm.mob.MobManager;
+import dev.matswuuu.simulator.beeswarm.field.FieldWorldEntity;
+import dev.matswuuu.simulator.world.WorldEntity;
 import dev.matswuuu.simulator.beeswarm.mob.MobRespawnTextData;
 import dev.matswuuu.simulator.beeswarm.mob.glossary.MobGlossaryMenuPayload;
 import dev.matswuuu.simulator.beeswarm.mob.glossary.MobGlossaryPage;
@@ -82,6 +84,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         GameObject.REGISTRY.registerSubtype(AntPass.TYPE, AntPass.class);
         GameObject.REGISTRY.registerSubtype(Ticket.TYPE, Ticket.class);
         GameObject.REGISTRY.registerSubtype(InstantConverter.TYPE, InstantConverter.class);
+        WorldEntity.REGISTRY.registerSubtype(FieldWorldEntity.TYPE, FieldWorldEntity.class);
         MessageUtils.registerDeserializer(CollectPattern.REGISTRY);
 
         HiveSlotManager hiveSlotManager = registerBean(new HiveSlotManager());
