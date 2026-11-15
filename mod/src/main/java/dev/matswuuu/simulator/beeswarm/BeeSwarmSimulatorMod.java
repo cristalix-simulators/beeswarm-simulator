@@ -85,7 +85,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
     protected void registerBinds() {
         super.registerBinds();
         PLACE_SPRINKLER = KeyBind.of(
-                "Поставить разбрызгиватель",
+                "Поставить поливалку",
                 Keyboard.KEY_R,
                 () -> Enginex.getChat().sendChatMessage("/place-sprinkler")
         );

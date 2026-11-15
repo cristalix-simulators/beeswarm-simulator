@@ -92,7 +92,7 @@ public class EquipmentPage extends SelectablePage<Equipment> {
             case TOOL:
                 return "Инструменты";
             case SPRINKLER:
-                return "Разбрызгиватели";
+                return "Поливалки";
             default:
                 return type.name();
         }
