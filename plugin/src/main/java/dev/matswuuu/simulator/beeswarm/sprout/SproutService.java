@@ -53,6 +53,9 @@ import java.util.concurrent.TimeUnit;
 
 public class SproutService implements PollenCollectListener {
 
+    /** How often {@link #tick()} checks for sprouts whose lifetime is over. */
+    public static final long TICKS_INTERVAL = 20;
+
     /** How many blocks the field's zone is raised by for tracking the players on the sprout's field. */
     private static final double ZONE_EXTRA_HEIGHT = 10;
 
@@ -95,6 +98,32 @@ public class SproutService implements PollenCollectListener {
         fieldService.getFieldAt(player.getLocation())
                 .flatMap(this::getSprout)
                 .ifPresent(sprout -> damage(sprout, simulatorPlayer, pollen));
+    }
+
+    /**
+     * Removes every sprout whose lifetime is over, without rewards, and tells all players it withered.
+     */
+    public void tick() {
+        long now = System.currentTimeMillis();
+        List<Map.Entry<String, Sprout>> expired = sprouts.entrySet().stream()
+                .filter(entry -> entry.getValue().getRemoveTimeMillis() <= now)
+                .toList();
+        for (Map.Entry<String, Sprout> entry : expired) {
+            Sprout sprout = entry.getValue();
+            removeSprout(sprout);
+            notifyExpire(sprout, entry.getKey());
+        }
+    }
+
+    private void notifyExpire(Sprout sprout, String fieldName) {
+        String fieldDisplayName = fieldService.getField(fieldName)
+                .map(Field::getDisplayName)
+                .orElse(fieldName);
+        String sproutName = getSproutDefinition(sprout.getName())
+                .map(definition -> definition.getRarity().getTextColor() + definition.getDisplayName())
+                .orElse(sprout.getName());
+        NotificationService.broadcast("§7Росток «%s§7» на поле «§e%s§7» завял!",
+                sproutName, fieldDisplayName);
     }
 
     public Optional<SproutDefinition> getSproutDefinition(String name) {

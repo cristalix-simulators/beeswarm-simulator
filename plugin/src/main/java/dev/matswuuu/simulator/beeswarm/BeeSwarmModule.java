@@ -360,6 +360,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 (BeeSwarmPlayerService) playerService, gameObjectService, zoneIntersectionService, requirementService);
         this.sproutService = sproutService;
         pollenService.register(sproutService);
+        Bukkit.getScheduler().runTaskTimer(plugin, sproutService::tick,
+                SproutService.TICKS_INTERVAL, SproutService.TICKS_INTERVAL);
         enrichRewards(configModule.getMobConfig(), MobConfig::getMobs);
         this.mobService = new MobService(configModule.getMobConfig(), worldService, zoneIntersectionService,
                 rewardService, gameObjectService, hudService, requirementService, visualObjectService,
