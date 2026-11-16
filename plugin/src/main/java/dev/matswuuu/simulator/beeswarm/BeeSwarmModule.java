@@ -28,6 +28,8 @@ import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.bee.ability.lightningstrike.LightningStrikeAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.lightningstrike.LightningStrikeAbilityHandler;
+import dev.matswuuu.simulator.beeswarm.bee.ability.tornado.TornadoAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.tornado.TornadoAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.bee.ability.pulse.BluePulseAbility;
@@ -388,6 +390,11 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         beeAbilityService.registerHandler(ElectricFieldAbility.class, electricFieldAbilityHandler);
         Bukkit.getScheduler().runTaskTimer(plugin, electricFieldAbilityHandler::tick,
                 ElectricFieldAbilityHandler.TICKS_INTERVAL, ElectricFieldAbilityHandler.TICKS_INTERVAL);
+        TornadoAbilityHandler tornadoAbilityHandler =
+                new TornadoAbilityHandler(fieldService, flowerService, beeAbilityService);
+        beeAbilityService.registerHandler(TornadoAbility.class, tornadoAbilityHandler);
+        Bukkit.getScheduler().runTaskTimer(plugin, tornadoAbilityHandler::tick,
+                TornadoAbilityHandler.TICKS_INTERVAL, TornadoAbilityHandler.TICKS_INTERVAL);
         this.gooService = new GooService(plugin, flowerService);
         beeAbilityService.registerHandler(GlobAbility.class, new GlobAbilityHandler(fieldService, gooService));
         beeAbilityService.registerHandler(GumdropBarrageAbility.class,

@@ -19,6 +19,8 @@ import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.ability.lightningstrike.LightningStrikeAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.lightningstrike.LightningStrikeAbilityDefinition;
+import dev.matswuuu.simulator.beeswarm.bee.ability.tornado.TornadoAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.tornado.TornadoAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.ability.pulse.BluePulseAbility;
@@ -158,6 +160,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(BluePulseAbilityDefinition.class, BluePulseAbility.TYPE),
                             new NamedType(LightningStrikeAbilityDefinition.class, LightningStrikeAbility.TYPE),
                             new NamedType(ElectricFieldAbilityDefinition.class, ElectricFieldAbility.TYPE),
+                            new NamedType(TornadoAbilityDefinition.class, TornadoAbility.TYPE),
 
                             new NamedType(BeeDocument.class, Bee.TYPE),
                             new NamedType(ApparelDocument.class, Apparel.TYPE),

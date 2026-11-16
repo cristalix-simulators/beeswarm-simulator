@@ -2,8 +2,8 @@
 
 Ideas for bee abilities that can be built on the current ability system, each one drawn with an
 effect wada already ships. Nothing here is implemented except `bomb`, `buff`, `beam-storm`, `mark`,
-`token-link`, `glob`, `gumdrop-barrage`, `red-pulse`, `blue-pulse`, `lightning-strike` and
-`electric-field`; the rest is a backlog.
+`token-link`, `glob`, `gumdrop-barrage`, `red-pulse`, `blue-pulse`, `lightning-strike`,
+`electric-field` and `tornado`; the rest is a backlog.
 
 ## How an ability works today
 
@@ -158,13 +158,21 @@ and stopped on expiry.
 
 ## Needs delayed / repeated tasks
 
-### Tornado (`tornado`)
+### Tornado (`tornado`) — implemented
 
-A moving collect pattern: every `interval` for `duration`, collects the pattern around a point
-that drifts toward random flowers of the current field.
+Spawns while `GATHERING`. On collect, a tornado appears where the token lies (nothing happens off a
+field) and for `duration` travels at `speed` blocks per second toward a random alive flower of that
+field, then on to another one. Every `collectInterval` (the first time right away) it collects
+`collectPattern` around itself, every alive field flower of any color for its harvest value capped at
+`pollenAmount` × (1 + `pollenPerLevelPercent` / 100 × bee level), as lightning strike does. Every
+tick, every token of the owner within `tokenRadius` of it is collected through
+`BeeAbilityService.collectTokens`; a tornado token summons another tornado. Tornadoes are removed on
+expiry, when the owner leaves or changes world. Spawned by `windy-bee`. Example:
+`configs/beeswarm/abilities/tornado.yml`.
 
-- Effect: `ParticleShape.TORNADO` played at the point and re-played as it moves (or
-  `VORTEX`), `WadaParticle.LEAVES` / `POLLEN` sucked in.
+- Effect: a `TornadoEntity` (`SimpleFakeLivingEntity`, owner only, `entityTypeId`, default armor
+  stand) drawn with the `tornadoModelDisplay` entity model, moved by `TornadoAbilityHandler` every
+  tick, plus a small `WadaParticle.DANDELION` puff on each collect.
 
 ### Rain cloud (`rain-cloud`)
 
