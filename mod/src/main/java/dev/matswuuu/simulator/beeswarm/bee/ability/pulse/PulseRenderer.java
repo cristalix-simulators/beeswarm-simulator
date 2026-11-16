@@ -25,28 +25,68 @@ import java.util.concurrent.ConcurrentLinkedQueue;
  * Draws the pulses the server fires ({@link PulsePayload}) hopping between the player's own bees, with
  * raw GL in {@link RenderPass}, like {@code LineRenderer}.
  *
- * <p>A pulse is an additive glow: a soft halo around a bright core that always faces the camera, a
- * fading trail behind it and a ring flash spreading on the ground plane at every bee it hits. Red
- * pulses glow red, blue pulses blue.
+ * <p>Everything is drawn as flat, hard-edged square pixels, the way Minecraft's own particles look: the
+ * orb is a small camera-facing pixel-art sprite with a white core, the trail is a row of square
+ * particles that shrink a pixel at a time as they age, and every bee it hits gets a ring of pixels
+ * rasterized on the ground plane and a sparkle whose arms shrink away. Fades go in steps rather than
+ * smoothly: sprites lose their outer layers of pixels, and alpha moves in quarters. Red pulses glow
+ * red, blue pulses blue.
  */
 public class PulseRenderer implements Bean {
 
-    private static final int DISC_SEGMENTS = 16;
-    private static final double HALO_RADIUS = 0.45;
-    private static final double CORE_RADIUS = 0.14;
     /**
-     * How much of the way to white the core is.
+     * The size of one pixel, in blocks.
      */
-    private static final double CORE_WHITENESS = 0.65;
-    private static final float TRAIL_GLOW_WIDTH = 9;
-    private static final float TRAIL_CORE_WIDTH = 3;
+    private static final double PIXEL = 0.1;
+    /**
+     * How many steps alpha fades in.
+     */
+    private static final int ALPHA_STEPS = 4;
+    /**
+     * The orb sprite. Digits are layers, {@code 1} the white core, higher ones further out; {@code .}
+     * is empty.
+     */
+    private static final int[][] ORB = parseSprite(
+            "..4444..",
+            ".433334.",
+            "43222234",
+            "43211234",
+            "43211234",
+            "43222234",
+            ".433334.",
+            "..4444.."
+    );
+    private static final int ORB_LAYERS = 4;
+    /**
+     * The sparkle at a hit bee, in the same format as {@link #ORB}.
+     */
+    private static final int[][] SPARKLE = parseSprite(
+            "....3....",
+            "....3....",
+            "....2....",
+            "...212...",
+            "332111233",
+            "...212...",
+            "....2....",
+            "....3....",
+            "....3...."
+    );
+    private static final int SPARKLE_LAYERS = 3;
+    private static final double SPARKLE_PIXEL = PIXEL * 1.5;
+    /**
+     * How much of the way to white each layer is, by layer.
+     */
+    private static final double[] LAYER_WHITENESS = {0.75, 0.35, 0, 0};
+    /**
+     * How opaque each layer is, by layer.
+     */
+    private static final double[] LAYER_ALPHA = {1, 0.9, 0.75, 0.45};
+    /**
+     * Trail particle sizes in pixels, from newest to oldest.
+     */
+    private static final int[] TRAIL_SIZES = {3, 2, 1};
     private static final double FLASH_START_RADIUS = 0.15;
     private static final double FLASH_END_RADIUS = 1.3;
-    /**
-     * In blocks.
-     */
-    private static final double FLASH_WIDTH = 0.12;
-    private static final double BURST_RADIUS = 0.8;
 
     private final BeeSwarmService beeSwarmService;
     /**
@@ -58,7 +98,7 @@ public class PulseRenderer implements Bean {
      */
     private final List<Pulse> pulses = new ArrayList<>();
     /**
-     * The camera's right and up directions this frame, which the glow discs are drawn across.
+     * The camera's right and up directions this frame, which the sprites are drawn across.
      */
     private final double[] right = new double[3];
     private final double[] up = new double[3];
@@ -134,24 +174,24 @@ public class PulseRenderer implements Bean {
         GlStateManager.disableTexture2D();
         GlStateManager.disableLighting();
         GlStateManager.disableCull();
-        // The glow fades to a zero alpha, which the alpha test would cut off in a hard edge.
+        // Faint outer layers would be cut off by the alpha test.
         GlStateManager.disableAlpha();
         GlStateManager.enableBlend();
         GlStateManager.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE);
         GlStateManager.depthMask(false);
-        GlStateManager.shadeModel(GL11.GL_SMOOTH);
+        GlStateManager.shadeModel(GL11.GL_FLAT);
 
         Tessellator tessellator = Enginex.getTessellator();
         BufferBuilder buffer = tessellator.getBufferBuilder();
+        buffer.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
         for (Pulse pulse : pulses) {
-            drawTrail(tessellator, buffer, pulse, now);
-            drawFlashes(tessellator, buffer, pulse, now);
-            drawOrb(tessellator, buffer, pulse);
+            drawTrail(buffer, pulse, now);
+            drawFlashes(buffer, pulse, now);
+            drawOrb(buffer, pulse);
         }
+        tessellator.draw();
 
         Palette.WHITE.apply();
-        GlStateManager.glLineWidth(1);
-        GlStateManager.shadeModel(GL11.GL_FLAT);
         GlStateManager.depthMask(true);
         GlStateManager.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
         GlStateManager.disableBlend();
@@ -162,7 +202,7 @@ public class PulseRenderer implements Bean {
     }
 
     /**
-     * Works out two directions across the camera's view from where the viewer looks, so a disc drawn
+     * Works out two directions across the camera's view from where the viewer looks, so a sprite drawn
      * across them faces the camera. Third person views look along the same line, so they work too.
      */
     private void updateCameraAxes(Entity viewer, float partialTicks) {
@@ -185,98 +225,161 @@ public class PulseRenderer implements Bean {
         up[2] = right[0] * lookY - right[1] * lookX;
     }
 
-    private void drawOrb(Tessellator tessellator, BufferBuilder buffer, Pulse pulse) {
+    /**
+     * The orb loses its outer layers of pixels as it fades, so it shrinks in steps at the last bee.
+     */
+    private void drawOrb(BufferBuilder buffer, Pulse pulse) {
         double brightness = pulse.getBrightness();
         if (brightness <= 0) return;
 
+        int layers = (int) Math.ceil(brightness * ORB_LAYERS);
         double[] head = pulse.getHead();
-        // Shrinks as it fades, so it does not just turn see-through at the last bee.
-        double scale = 0.4 + 0.6 * brightness;
-        drawDisc(tessellator, buffer, head[0], head[1], head[2], HALO_RADIUS * scale,
-                pulse.getRed(), pulse.getGreen(), pulse.getBlue(), 0.55 * brightness);
-        drawDisc(tessellator, buffer, head[0], head[1], head[2], CORE_RADIUS * scale,
-                whiten(pulse.getRed()), whiten(pulse.getGreen()), whiten(pulse.getBlue()), brightness);
-    }
-
-    private static float whiten(float channel) {
-        return (float) (channel + (1 - channel) * CORE_WHITENESS);
+        drawSprite(buffer, pulse, ORB, layers, PIXEL, head[0], head[1], head[2], 1);
     }
 
     /**
-     * A camera-facing disc, fully opaque in the middle and see-through at the rim.
+     * Square particles that drop a pixel of size and step towards the bee's color as they age.
      */
-    private void drawDisc(Tessellator tessellator, BufferBuilder buffer, double x, double y, double z,
-                          double radius, float red, float green, float blue, double alpha) {
-        buffer.begin(GL11.GL_TRIANGLE_FAN, DefaultVertexFormats.POSITION_COLOR);
-        color(buffer.pos(x, y, z), red, green, blue, alpha).endVertex();
-        for (int segment = 0; segment <= DISC_SEGMENTS; segment++) {
-            double angle = 2 * Math.PI * segment / DISC_SEGMENTS;
-            double cos = Math.cos(angle) * radius;
-            double sin = Math.sin(angle) * radius;
-            color(buffer.pos(
-                    x + right[0] * cos + up[0] * sin,
-                    y + right[1] * cos + up[1] * sin,
-                    z + right[2] * cos + up[2] * sin
-            ), red, green, blue, 0).endVertex();
-        }
-        tessellator.draw();
-    }
-
-    /**
-     * A wide faint line under a thin bright one, both fading towards the trail's old end.
-     */
-    private void drawTrail(Tessellator tessellator, BufferBuilder buffer, Pulse pulse, long now) {
-        if (pulse.getTrail().size() < 2) return;
-
-        drawTrailLine(tessellator, buffer, pulse, now, TRAIL_GLOW_WIDTH, 0.35,
-                pulse.getRed(), pulse.getGreen(), pulse.getBlue());
-        drawTrailLine(tessellator, buffer, pulse, now, TRAIL_CORE_WIDTH, 0.9,
-                whiten(pulse.getRed()), whiten(pulse.getGreen()), whiten(pulse.getBlue()));
-    }
-
-    private void drawTrailLine(Tessellator tessellator, BufferBuilder buffer, Pulse pulse, long now,
-                               float width, double alpha, float red, float green, float blue) {
-        GlStateManager.glLineWidth(width);
-        buffer.begin(GL11.GL_LINE_STRIP, DefaultVertexFormats.POSITION_COLOR);
+    private void drawTrail(BufferBuilder buffer, Pulse pulse, long now) {
         for (Pulse.TrailPoint point : pulse.getTrail()) {
             double age = Math.min(1, (now - point.getTime()) / (double) Pulse.TRAIL_MILLIS);
-            color(buffer.pos(point.getX(), point.getY(), point.getZ()), red, green, blue, alpha * (1 - age))
-                    .endVertex();
+            int step = Math.min(TRAIL_SIZES.length - 1, (int) (age * TRAIL_SIZES.length));
+            double whiteness = LAYER_WHITENESS[Math.min(step + 1, LAYER_WHITENESS.length - 1)];
+            double alpha = stepAlpha(0.85 * (1 - age));
+            if (alpha <= 0) continue;
+
+            double size = TRAIL_SIZES[step] * PIXEL;
+            billboardQuad(buffer, point.getX(), point.getY(), point.getZ(), -size / 2, -size / 2, size,
+                    whiten(pulse.getRed(), whiteness), whiten(pulse.getGreen(), whiteness),
+                    whiten(pulse.getBlue(), whiteness), alpha);
         }
-        tessellator.draw();
     }
 
     /**
-     * A ring spreading flat around the hit bee, plus a burst of glow at the bee that dies out faster.
+     * A ring of pixels rasterized flat around the hit bee, plus a sparkle at the bee that dies out
+     * faster.
      */
-    private void drawFlashes(Tessellator tessellator, BufferBuilder buffer, Pulse pulse, long now) {
+    private void drawFlashes(BufferBuilder buffer, Pulse pulse, long now) {
         for (Pulse.Flash flash : pulse.getFlashes()) {
             double progress = Math.min(1, (now - flash.getTime()) / (double) Pulse.FLASH_MILLIS);
             double eased = 1 - (1 - progress) * (1 - progress);
             double radius = FLASH_START_RADIUS + (FLASH_END_RADIUS - FLASH_START_RADIUS) * eased;
-            double alpha = 1 - progress;
-
-            buffer.begin(GL11.GL_TRIANGLE_STRIP, DefaultVertexFormats.POSITION_COLOR);
-            for (int segment = 0; segment <= DISC_SEGMENTS * 2; segment++) {
-                double angle = Math.PI * segment / DISC_SEGMENTS;
-                double cos = Math.cos(angle);
-                double sin = Math.sin(angle);
-                color(buffer.pos(flash.getX() + cos * (radius + FLASH_WIDTH), flash.getY(),
-                                flash.getZ() + sin * (radius + FLASH_WIDTH)),
-                        pulse.getRed(), pulse.getGreen(), pulse.getBlue(), 0).endVertex();
-                color(buffer.pos(flash.getX() + cos * radius, flash.getY(), flash.getZ() + sin * radius),
-                        whiten(pulse.getRed()), whiten(pulse.getGreen()), whiten(pulse.getBlue()), alpha)
-                        .endVertex();
+            double alpha = stepAlpha(1 - progress);
+            if (alpha > 0) {
+                drawRing(buffer, pulse, flash, radius, alpha);
             }
-            tessellator.draw();
 
             double burst = 1 - Math.min(1, progress * 2);
             if (burst > 0) {
-                drawDisc(tessellator, buffer, flash.getX(), flash.getY(), flash.getZ(),
-                        BURST_RADIUS * (0.5 + 0.5 * eased), pulse.getRed(), pulse.getGreen(), pulse.getBlue(),
-                        0.6 * burst);
+                int layers = (int) Math.ceil(burst * SPARKLE_LAYERS);
+                drawSprite(buffer, pulse, SPARKLE, layers, SPARKLE_PIXEL,
+                        flash.getX(), flash.getY(), flash.getZ(), 0.8);
             }
         }
+    }
+
+    /**
+     * Fills the grid cells a circle of the radius passes through, a bright cell thick, with a fainter
+     * cell of the bee's color just outside it.
+     */
+    private void drawRing(BufferBuilder buffer, Pulse pulse, Pulse.Flash flash, double radius, double alpha) {
+        double radiusCells = radius / PIXEL;
+        int extent = (int) Math.ceil(radiusCells) + 2;
+        double whiteness = LAYER_WHITENESS[0];
+        float coreRed = whiten(pulse.getRed(), whiteness);
+        float coreGreen = whiten(pulse.getGreen(), whiteness);
+        float coreBlue = whiten(pulse.getBlue(), whiteness);
+        double outerAlpha = stepAlpha(alpha * 0.5);
+
+        for (int cellX = -extent; cellX <= extent; cellX++) {
+            for (int cellZ = -extent; cellZ <= extent; cellZ++) {
+                double offset = Math.sqrt(cellX * cellX + cellZ * cellZ) - radiusCells;
+                if (Math.abs(offset) <= 0.5) {
+                    groundQuad(buffer, flash, cellX, cellZ, coreRed, coreGreen, coreBlue, alpha);
+                } else if (offset > 0.5 && offset <= 1.5 && outerAlpha > 0) {
+                    groundQuad(buffer, flash, cellX, cellZ,
+                            pulse.getRed(), pulse.getGreen(), pulse.getBlue(), outerAlpha);
+                }
+            }
+        }
+    }
+
+    private static void groundQuad(BufferBuilder buffer, Pulse.Flash flash, int cellX, int cellZ,
+                                   float red, float green, float blue, double alpha) {
+        double minX = flash.getX() + (cellX - 0.5) * PIXEL;
+        double minZ = flash.getZ() + (cellZ - 0.5) * PIXEL;
+        double y = flash.getY();
+        color(buffer.pos(minX, y, minZ), red, green, blue, alpha).endVertex();
+        color(buffer.pos(minX, y, minZ + PIXEL), red, green, blue, alpha).endVertex();
+        color(buffer.pos(minX + PIXEL, y, minZ + PIXEL), red, green, blue, alpha).endVertex();
+        color(buffer.pos(minX + PIXEL, y, minZ), red, green, blue, alpha).endVertex();
+    }
+
+    /**
+     * Draws a camera-facing sprite centred on the point, only the layers up to {@code layers}.
+     */
+    private void drawSprite(BufferBuilder buffer, Pulse pulse, int[][] sprite, int layers, double pixel,
+                            double x, double y, double z, double alpha) {
+        int rows = sprite.length;
+        for (int row = 0; row < rows; row++) {
+            int[] cells = sprite[row];
+            for (int column = 0; column < cells.length; column++) {
+                int layer = cells[column];
+                if (layer == 0 || layer > layers) continue;
+
+                double whiteness = LAYER_WHITENESS[layer - 1];
+                double u = (column - cells.length / 2.0) * pixel;
+                double v = (rows / 2.0 - row - 1) * pixel;
+                billboardQuad(buffer, x, y, z, u, v, pixel,
+                        whiten(pulse.getRed(), whiteness), whiten(pulse.getGreen(), whiteness),
+                        whiten(pulse.getBlue(), whiteness), LAYER_ALPHA[layer - 1] * alpha);
+            }
+        }
+    }
+
+    /**
+     * A camera-facing square whose bottom left corner is {@code u} right and {@code v} up of the point.
+     */
+    private void billboardQuad(BufferBuilder buffer, double x, double y, double z, double u, double v,
+                               double size, float red, float green, float blue, double alpha) {
+        vertex(buffer, x, y, z, u, v, red, green, blue, alpha);
+        vertex(buffer, x, y, z, u + size, v, red, green, blue, alpha);
+        vertex(buffer, x, y, z, u + size, v + size, red, green, blue, alpha);
+        vertex(buffer, x, y, z, u, v + size, red, green, blue, alpha);
+    }
+
+    private void vertex(BufferBuilder buffer, double x, double y, double z, double u, double v,
+                        float red, float green, float blue, double alpha) {
+        color(buffer.pos(
+                x + right[0] * u + up[0] * v,
+                y + right[1] * u + up[1] * v,
+                z + right[2] * u + up[2] * v
+        ), red, green, blue, alpha).endVertex();
+    }
+
+    private static float whiten(float channel, double whiteness) {
+        return (float) (channel + (1 - channel) * whiteness);
+    }
+
+    /**
+     * Rounds alpha up to the next of {@link #ALPHA_STEPS} steps, so fades flicker down in steps.
+     */
+    private static double stepAlpha(double alpha) {
+        if (alpha <= 0) return 0;
+        return Math.ceil(alpha * ALPHA_STEPS) / ALPHA_STEPS;
+    }
+
+    private static int[][] parseSprite(String... rows) {
+        int[][] sprite = new int[rows.length][];
+        for (int row = 0; row < rows.length; row++) {
+            String line = rows[row];
+            sprite[row] = new int[line.length()];
+            for (int column = 0; column < line.length(); column++) {
+                char cell = line.charAt(column);
+                sprite[row][column] = cell == '.' ? 0 : cell - '0';
+            }
+        }
+        return sprite;
     }
 
     private static BufferBuilder color(BufferBuilder buffer, float red, float green, float blue, double alpha) {

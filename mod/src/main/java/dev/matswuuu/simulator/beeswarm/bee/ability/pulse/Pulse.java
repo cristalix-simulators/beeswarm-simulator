@@ -29,6 +29,10 @@ class Pulse {
      */
     private static final double HOP_ARC_HEIGHT = 0.6;
     static final long TRAIL_MILLIS = 220;
+    /**
+     * How far apart trail points are, squared, in blocks.
+     */
+    private static final double TRAIL_SPACING_SQUARED = 0.12 * 0.12;
     static final long FLASH_MILLIS = 450;
     static final long FADE_MILLIS = 300;
 
@@ -113,7 +117,9 @@ class Pulse {
             head[1] += arc;
         }
 
-        if (brightness > 0) {
+        // Trail points are dropped a fixed distance apart, so each one stays put in the world, like
+        // a particle, instead of the squares sliding along as the head moves.
+        if (brightness > 0 && (trail.isEmpty() || trail.peekFirst().distanceSquared(head) >= TRAIL_SPACING_SQUARED)) {
             trail.addFirst(new TrailPoint(head[0], head[1], head[2], now));
         }
         while (!trail.isEmpty() && now - trail.peekLast().getTime() > TRAIL_MILLIS) {
@@ -161,6 +167,13 @@ class Pulse {
             this.y = y;
             this.z = z;
             this.time = time;
+        }
+
+        double distanceSquared(double[] point) {
+            double dx = point[0] - x;
+            double dy = point[1] - y;
+            double dz = point[2] - z;
+            return dx * dx + dy * dy + dz * dz;
         }
 
     }
