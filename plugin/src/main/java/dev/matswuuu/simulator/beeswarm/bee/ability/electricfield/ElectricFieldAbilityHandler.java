@@ -32,7 +32,7 @@ import java.util.UUID;
  * {@link ElectricFieldAbility#getRadius() radius} of where they stand is collected through
  * {@link BeeAbilityService#collectTokens}, each applied by its own handler, except other electric
  * fields, so a field cannot keep itself up. A small lightning bolt strikes each collected token, and
- * electric sparks outline the field, all seen by the owner only.
+ * electric sparks outline the field as an octagon, all seen by the owner only.
  *
  * <p>On collect, the owner gets a buff of the field's {@link ElectricFieldAbility#getStats() stats}
  * through {@link BuffService}, named after the ability and lasting as long as the field; collecting
@@ -48,7 +48,11 @@ public class ElectricFieldAbilityHandler implements BeeAbilityHandler<ElectricFi
     private static final int MINI_STRIKE_DURATION_TICKS = 6;
     private static final int MINI_STRIKE_SPARKS = 6;
     private static final double MINI_STRIKE_SPARK_RADIUS = 0.4;
-    private static final int OUTLINE_SPARKS_PER_BLOCK = 1;
+    private static final int OUTLINE_SPARKS_PER_BLOCK = 2;
+    /**
+     * How many sides the polygon that outlines the field has.
+     */
+    private static final int OUTLINE_SIDES = 8;
     /**
      * How high above the owner's feet the field outline is drawn.
      */
@@ -142,9 +146,29 @@ public class ElectricFieldAbilityHandler implements BeeAbilityHandler<ElectricFi
             playMiniStrike(particleManager, player, token.getLocation());
         }
 
-        int sparks = Math.max(1, (int) Math.ceil(2 * Math.PI * radius * OUTLINE_SPARKS_PER_BLOCK));
-        particleManager.spawn(WadaParticle.ELECTRIC, center.clone().add(0, OUTLINE_HEIGHT, 0), sparks,
-                SpawnZone.circle(radius), player);
+        playOutline(particleManager, player, center, radius);
+    }
+
+    /**
+     * Draws the field border as a regular {@value #OUTLINE_SIDES}-gon inscribed in the field circle,
+     * one spark line per edge. It is rotated by half a side so its edges face the axes.
+     */
+    private static void playOutline(IParticleManager particleManager, Player player, Location center, double radius) {
+        Location origin = center.clone().add(0, OUTLINE_HEIGHT, 0);
+        double edgeLength = 2 * radius * Math.sin(Math.PI / OUTLINE_SIDES);
+        int sparksPerEdge = Math.max(1, (int) Math.ceil(edgeLength * OUTLINE_SPARKS_PER_BLOCK));
+
+        Location from = outlineVertex(origin, radius, 0);
+        for (int i = 1; i <= OUTLINE_SIDES; i++) {
+            Location to = outlineVertex(origin, radius, i);
+            particleManager.spawn(WadaParticle.ELECTRIC, from, sparksPerEdge, SpawnZone.line(to), player);
+            from = to;
+        }
+    }
+
+    private static Location outlineVertex(Location origin, double radius, int index) {
+        double angle = 2 * Math.PI * (index + 0.5) / OUTLINE_SIDES;
+        return origin.clone().add(radius * Math.cos(angle), 0, radius * Math.sin(angle));
     }
 
     private static boolean isInside(Location location, Location center, double radiusSquared) {

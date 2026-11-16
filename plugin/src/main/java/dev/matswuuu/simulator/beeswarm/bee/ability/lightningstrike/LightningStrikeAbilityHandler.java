@@ -34,7 +34,7 @@ public class LightningStrikeAbilityHandler implements BeeAbilityHandler<Lightnin
 
     private static final double BLOCK_HALF_WIDTH = 0.5;
     private static final double LIGHTNING_HEIGHT = 24;
-    private static final int LIGHTNING_DURATION_TICKS = 10;
+    private static final int LIGHTNING_DURATION_TICKS = 20;
     private static final int SPARKS_PER_BLOCK = 4;
 
     private final FieldService fieldService;
