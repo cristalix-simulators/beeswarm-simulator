@@ -10,6 +10,7 @@ import dev.matswuuu.simulator.beeswarm.antpass.AntPass;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkZoneData;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkZoneManager;
+import dev.matswuuu.simulator.beeswarm.bee.ability.electricfield.ElectricFieldRenderer;
 import dev.matswuuu.simulator.beeswarm.bee.ability.pulse.PulseRenderer;
 import dev.matswuuu.simulator.beeswarm.bee.glossary.BeeGlossaryMenuPayload;
 import dev.matswuuu.simulator.beeswarm.bee.glossary.BeeGlossaryPage;
@@ -68,6 +69,7 @@ import dev.matswuuu.simulator.tutorial.hint.UIHintElement;
 import dev.matswuuu.simulator.util.MessageUtils;
 import dev.matswuuu.simulator.visual.VisualObjectService;
 import gg.cristalix.enginex.Enginex;
+import gg.cristalix.particle.system.ParticleSystem;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.render.context.type.Overlay;
@@ -95,6 +97,8 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
     @Override
     protected void registerBeans() {
         super.registerBeans();
+        // Before any bean spawns particles: the pool every particle system draws from.
+        ParticleSystem.initialize(this);
         GameObject.REGISTRY.registerSubtype(Aura.TYPE, Aura.class);
         GameObject.REGISTRY.registerSubtype(Bee.TYPE, Bee.class);
         GameObject.REGISTRY.registerSubtype(Apparel.TYPE, Apparel.class);
@@ -124,6 +128,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         MobManager mobManager = registerBean(new MobManager());
         registerBean(new LineRenderer());
         registerBean(new PulseRenderer(beeSwarmService));
+        registerBean(new ElectricFieldRenderer());
         registerBean(new BuffHudManager());
         registerBean(new ScalingTextService());
 

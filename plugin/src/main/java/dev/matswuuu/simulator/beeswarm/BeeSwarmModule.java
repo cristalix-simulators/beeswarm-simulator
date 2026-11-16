@@ -386,7 +386,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         beeAbilityService.registerHandler(LightningStrikeAbility.class,
                 new LightningStrikeAbilityHandler(fieldService, flowerService));
         ElectricFieldAbilityHandler electricFieldAbilityHandler =
-                new ElectricFieldAbilityHandler(beeAbilityService, statService, buffService);
+                new ElectricFieldAbilityHandler(beeAbilityService, messageService, statService, buffService);
         beeAbilityService.registerHandler(ElectricFieldAbility.class, electricFieldAbilityHandler);
         Bukkit.getScheduler().runTaskTimer(plugin, electricFieldAbilityHandler::tick,
                 ElectricFieldAbilityHandler.TICKS_INTERVAL, ElectricFieldAbilityHandler.TICKS_INTERVAL);

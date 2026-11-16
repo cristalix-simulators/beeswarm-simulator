@@ -62,6 +62,7 @@ dependencies {
     implementation(rootProject.libs.simulator.mod)
     implementation(rootProject.libs.simulator.pet.mod)
     implementation(rootProject.libs.simulator.aura.mod)
+    implementation(rootProject.libs.particle.system)
 }
 
 tasks {

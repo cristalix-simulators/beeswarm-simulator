@@ -8,6 +8,7 @@ diamondpaper = "1.5.4"
 bukkit-api = "1.17.0"
 wada = "4.8.8"
 wada-addons = "0.0.51"
+particle-system = "2.2.1"
 
 gson = "2.13.2"
 jackson = "3.1.1"
@@ -67,6 +68,7 @@ diamondpaper = { group = "gg.cristalix", name = "diamondpaper", version.ref = "d
 bukkit-api = { group = "ru.cristalix.core", name = "bukkit-api", version.ref = "bukkit-api" }
 wada = { group = "gg.cristalix", name = "wada", version.ref = "wada" }
 wada-addons = { group = "dev.matswuuu.wada", name = "addons", version.ref = "wada-addons" }
+particle-system = { group = "gg.cristalix", name = "particle-system", version.ref = "particle-system" }
 
 junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junit-jupiter" }
 junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform-launcher", version.ref = "junit-platform-launcher" }
