@@ -37,15 +37,11 @@ public class BombAbilityHandler implements BeeAbilityHandler<BombAbility> {
         BombAbility ability = token.getAbility();
         Player player = simulatorPlayer.getPlayer();
         Block standingBlock = player.getLocation().getBlock();
-        Set<double[]> offsets = ability.getCollectPattern().getBlockOffsets();
-        for (double[] offset : offsets) {
-            Block relative = standingBlock.getRelative((int) offset[0], 0, (int) offset[1]);
-            fieldService.getFieldFlower(relative)
-                    .ifPresent(flower -> collect(simulatorPlayer, flower, ability));
-        }
+        fieldService.forEachPatternFlower(standingBlock, ability.getCollectPattern(),
+                flower -> collect(simulatorPlayer, flower, ability));
 
         ShapeEffect shockwave = ParticleShape.SHOCKWAVE.create()
-                .radius(getRadius(offsets));
+                .radius(getRadius(ability.getCollectPattern().getBlockOffsets()));
         Wada.get().getParticleManager().play(shockwave, token.getLocation(), player);
     }
 

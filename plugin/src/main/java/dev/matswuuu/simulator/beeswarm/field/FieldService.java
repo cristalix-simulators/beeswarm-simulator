@@ -5,6 +5,7 @@ import dev.matswuuu.simulator.beeswarm.field.config.FieldConfig;
 import dev.matswuuu.simulator.beeswarm.field.config.FieldDefinition;
 import dev.matswuuu.simulator.beeswarm.flower.Flower;
 import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
+import dev.matswuuu.simulator.beeswarm.flower.pattern.CollectPattern;
 import dev.matswuuu.simulator.util.WeightedRandomPicker;
 import dev.matswuuu.simulator.world.SimulatorWorldService;
 import dev.matswuuu.world.zone.WorldZone;
@@ -20,6 +21,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Consumer;
 
 public class FieldService {
 
@@ -85,6 +87,59 @@ public class FieldService {
 
     public Optional<Flower> getFieldFlower(Block block) {
         return Optional.ofNullable(flowers.get(block.getBlockKey()));
+    }
+
+    /**
+     * Runs the action for every field flower, alive or not, in the pattern's blocks around the
+     * center on the center's level. The pattern is not rotated, i.e. it faces {@link BlockFace#NORTH}.
+     */
+    public void forEachPatternFlower(Block center, CollectPattern pattern, Consumer<Flower> action) {
+        forEachPatternFlower(center, pattern, BlockFace.NORTH, action);
+    }
+
+    /**
+     * Runs the action for every field flower, alive or not, in the pattern's blocks around the
+     * center on the center's level, the pattern rotated to the facing. The unrotated pattern faces
+     * north, i.e. its top row is in front.
+     *
+     * @param facing {@link BlockFace#NORTH}, {@link BlockFace#EAST}, {@link BlockFace#SOUTH} or
+     *               {@link BlockFace#WEST}
+     * @throws IllegalArgumentException if the facing is not a cardinal direction
+     */
+    public void forEachPatternFlower(Block center,
+                                     CollectPattern pattern,
+                                     BlockFace facing,
+                                     Consumer<Flower> action) {
+        int quarterTurns = getQuarterTurns(facing);
+        for (double[] offset : pattern.getBlockOffsets()) {
+            double[] rotated = rotate(offset, quarterTurns);
+            Block relative = center.getRelative((int) rotated[0], 0, (int) rotated[1]);
+            getFieldFlower(relative).ifPresent(action);
+        }
+    }
+
+    /**
+     * @return clockwise quarter turns from north
+     */
+    private static int getQuarterTurns(BlockFace facing) {
+        return switch (facing) {
+            case NORTH -> 0;
+            case EAST -> 1;
+            case SOUTH -> 2;
+            case WEST -> 3;
+            default -> throw new IllegalArgumentException("Not a cardinal facing: %s".formatted(facing));
+        };
+    }
+
+    private static double[] rotate(double[] offset, int quarterTurns) {
+        double x = offset[0];
+        double z = offset[1];
+        return switch (quarterTurns) {
+            case 1 -> new double[]{-z, x};
+            case 2 -> new double[]{-x, -z};
+            case 3 -> new double[]{z, -x};
+            default -> new double[]{x, z};
+        };
     }
 
     /**

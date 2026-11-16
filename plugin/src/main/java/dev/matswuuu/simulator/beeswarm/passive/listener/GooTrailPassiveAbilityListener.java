@@ -24,11 +24,8 @@ public class GooTrailPassiveAbilityListener extends PassiveAbilityMoveListener<G
 
     @Override
     protected void apply(BeeSwarmPlayer simulatorPlayer, Block standingBlock, GooTrailPassiveAbility ability) {
-        for (double[] offset : ability.getCollectPattern().getBlockOffsets()) {
-            Block relative = standingBlock.getRelative((int) offset[0], 0, (int) offset[1]);
-            fieldService.getFieldFlower(relative)
-                    .ifPresent(flower -> gooService.cover(flower, ability.getLifetime()));
-        }
+        fieldService.forEachPatternFlower(standingBlock, ability.getCollectPattern(),
+                flower -> gooService.cover(flower, ability.getLifetime()));
     }
 
 }

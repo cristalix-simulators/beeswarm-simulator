@@ -170,10 +170,7 @@ public class PulseAbilityHandler<T extends PulseAbility> implements BeeAbilityHa
         Block center = findFlowerBlock(location.get().getBlock());
         if (center == null) return;
 
-        for (double[] offset : pulse.ability.getCollectPattern().getBlockOffsets()) {
-            Block relative = center.getRelative((int) offset[0], 0, (int) offset[1]);
-            fieldService.getFieldFlower(relative).ifPresent(flower -> collect(pulse, flower));
-        }
+        fieldService.forEachPatternFlower(center, pulse.ability.getCollectPattern(), flower -> collect(pulse, flower));
     }
 
     /**

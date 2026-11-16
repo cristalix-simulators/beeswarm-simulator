@@ -200,12 +200,8 @@ public class TornadoAbilityHandler implements BeeAbilityHandler<TornadoAbility> 
     }
 
     private void collectPattern(Tornado tornado, Player player, Location location) {
-        Block center = location.getBlock();
-        for (double[] offset : tornado.ability.getCollectPattern().getBlockOffsets()) {
-            Block relative = center.getRelative((int) offset[0], 0, (int) offset[1]);
-            fieldService.getFieldFlower(relative)
-                    .ifPresent(flower -> flowerService.collectFlower(tornado.simulatorPlayer, flower, tornado.gatherAmount));
-        }
+        fieldService.forEachPatternFlower(location.getBlock(), tornado.ability.getCollectPattern(),
+                flower -> flowerService.collectFlower(tornado.simulatorPlayer, flower, tornado.gatherAmount));
 
         Wada.get().getParticleManager().spawn(WadaParticle.DANDELION, location, DUST_PARTICLES,
                 SpawnZone.circle(DUST_RADIUS), player);

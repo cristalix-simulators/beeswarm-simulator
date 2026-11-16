@@ -52,14 +52,11 @@ public class LightningStrikeAbilityHandler implements BeeAbilityHandler<Lightnin
         LightningStrikeAbility ability = token.getAbility();
         BigNumber gatherAmount = ability.getPollenAmount(token.getBee().getLevel());
         Block center = token.getLocation().getBlock();
-        Set<double[]> offsets = ability.getCollectPattern().getBlockOffsets();
-        for (double[] offset : offsets) {
-            Block relative = center.getRelative((int) offset[0], 0, (int) offset[1]);
-            fieldService.getFieldFlower(relative)
-                    .ifPresent(flower -> flowerService.collectFlower(simulatorPlayer, flower, gatherAmount));
-        }
+        fieldService.forEachPatternFlower(center, ability.getCollectPattern(),
+                flower -> flowerService.collectFlower(simulatorPlayer, flower, gatherAmount));
 
-        playEffects(player, center.getLocation().add(BLOCK_HALF_WIDTH, 0, BLOCK_HALF_WIDTH), getRadius(offsets));
+        playEffects(player, center.getLocation().add(BLOCK_HALF_WIDTH, 0, BLOCK_HALF_WIDTH),
+                getRadius(ability.getCollectPattern().getBlockOffsets()));
     }
 
     private static void playEffects(Player player, Location location, double radius) {

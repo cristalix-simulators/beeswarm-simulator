@@ -92,11 +92,8 @@ public class BeamStormAbilityHandler implements BeeAbilityHandler<BeamStormAbili
         if (target == null) return;
 
         Block targetBlock = target.getBlock();
-        for (double[] offset : ability.getCollectPattern().getBlockOffsets()) {
-            Block relative = targetBlock.getRelative((int) offset[0], 0, (int) offset[1]);
-            fieldService.getFieldFlower(relative)
-                    .ifPresent(flower -> collect(simulatorPlayer, flower, ability));
-        }
+        fieldService.forEachPatternFlower(targetBlock, ability.getCollectPattern(),
+                flower -> collect(simulatorPlayer, flower, ability));
 
         Location location = targetBlock.getLocation().add(BLOCK_HALF_WIDTH, 0, BLOCK_HALF_WIDTH);
         ShapeEffect effect = ParticleShape.BEAM.create()

@@ -36,36 +36,22 @@ public class ToolService {
         CooldownUtils.execute(simulatorPlayer.getId() + "-tool-dig", () -> {
             Player player = simulatorPlayer.getPlayer();
             Block standingBlock = player.getLocation().getBlock();
-            int quarterTurns = getQuarterTurns(player.getLocation().getYaw());
-
-            for (double[] offset : tool.getDigPattern().getBlockOffsets()) {
-                double[] rotated = rotate(offset, quarterTurns);
-                int offsetX = (int) rotated[0];
-                int offsetZ = (int) rotated[1];
-                Block relative = standingBlock.getRelative(offsetX, 0, offsetZ);
-                fieldService.getFieldFlower(relative)
-                        .ifPresent(flower -> flowerService.collectFlower(simulatorPlayer, flower));
-            }
+            BlockFace facing = getFacing(player.getLocation().getYaw());
+            fieldService.forEachPatternFlower(standingBlock, tool.getDigPattern(), facing,
+                    flower -> flowerService.collectFlower(simulatorPlayer, flower));
         }, tool.getCooldown().toMillis(), TimeUnit.MILLISECONDS);
     }
 
     /**
-     * Clockwise quarter turns from north, snapped to the nearest cardinal direction.
-     * The unrotated pattern faces north, i.e. its top row is in front of the player.
+     * @return the cardinal direction nearest to the yaw
      */
-    private static int getQuarterTurns(float yaw) {
+    private static BlockFace getFacing(float yaw) {
         // Minecraft yaw: 0 = south, 90 = west, 180 = north, 270 = east
-        return Math.floorMod(Math.round(yaw / 90f) + 2, 4);
-    }
-
-    private static double[] rotate(double[] offset, int quarterTurns) {
-        double x = offset[0];
-        double z = offset[1];
-        return switch (quarterTurns) {
-            case 1 -> new double[]{-z, x};
-            case 2 -> new double[]{-x, -z};
-            case 3 -> new double[]{z, -x};
-            default -> new double[]{x, z};
+        return switch (Math.floorMod(Math.round(yaw / 90f), 4)) {
+            case 1 -> BlockFace.WEST;
+            case 2 -> BlockFace.NORTH;
+            case 3 -> BlockFace.EAST;
+            default -> BlockFace.SOUTH;
         };
     }
 
