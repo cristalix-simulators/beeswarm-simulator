@@ -12,7 +12,7 @@ public class BeeSwarmMod extends SimulatorMod {
 
     @Override
     public String getBindCategory() {
-        return "BeeSwarm Simulator";
+        return "BeeSwarm";
     }
 
     @Override

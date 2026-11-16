@@ -38,7 +38,7 @@ public class ViciousBeePlayerInitializer extends EventPlayerInitializer<ViciousB
                                        VisualObjectService visualObjectService,
                                        ObjectMapper objectMapper,
                                        Consumer<ViciousBeePlayer> swarmInitializer) {
-        super("BeeSwarm Simulator", worldService, visualObjectService);
+        super("BeeSwarm", worldService, visualObjectService);
         this.objectMapper = objectMapper;
         this.swarmInitializer = swarmInitializer;
     }
