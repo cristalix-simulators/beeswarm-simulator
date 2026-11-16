@@ -2,7 +2,8 @@
 
 Ideas for bee abilities that can be built on the current ability system, each one drawn with an
 effect wada already ships. Nothing here is implemented except `bomb`, `buff`, `beam-storm`, `mark`,
-`token-link`, `glob` and `gumdrop-barrage`; the rest is a backlog.
+`token-link`, `glob`, `gumdrop-barrage`, `red-pulse`, `blue-pulse`, `lightning-strike` and
+`electric-field`; the rest is a backlog.
 
 ## How an ability works today
 
@@ -116,6 +117,22 @@ Instantly regrows every collected flower in the pattern (resets `nextRespawnTime
 - Effect: `ParticleShape.GROVE` or `LOTUS` on the ground, `WadaParticle.BLOOM` above regrown
   flowers. On fields of one color, `CHERRY` / `PETALS` look closer to the flower.
 
+### Pulse (`red-pulse`, `blue-pulse`) — implemented
+
+Spawns while `GATHERING`. On collect, a pulse hops from the token to random swarm bees of its color
+(`RedPulseAbility` → `BeeColor.RED`, `BluePulseAbility` → `BeeColor.BLUE`), each within `hopRange`
+of where the pulse is and each at most once, up to `maxHops`. The route is planned on collect from
+where the bees are then. One bee is hit every `hopInterval`; a hit collects `collectPattern` around
+the flower under the bee at the `flowerColors` share × `1 + perLevelBonus × level` of the bee that
+spawned the token. Nothing happens without a bee of the color in range of the token. One generic
+`PulseAbilityHandler` is registered once per subclass. Example: `configs/beeswarm/abilities/pulse.yml`,
+spawned by `crimson-bee` (red) and `cobalt-bee` (blue).
+
+- Effect: no wada. The route goes to the owner as a `PulsePayload` (`bss:pulse`: color, start, slot
+  ids, hop millis). The mod's `PulseRenderer` draws it in `RenderPass` with raw additive GL: a
+  camera-facing glowing orb that arcs to where each bee is drawn this frame (read from
+  `BeeSwarmService.getBeePosition`), a fading trail, and a ring flash on every hit.
+
 ## Timed buffs
 
 ### Buff (`buff`) — implemented
@@ -198,6 +215,8 @@ The plugin already has empty packages for some of these (`bee/ability/spike`, `i
 | `heartwave` | heals / buffs, expanding wave | `ParticleShape.PULSE` colored pink + `HEARTS` |
 | `water`, `tsunami` | big directional collect | `ParticleShape.WATER_SPLASH`; tsunami as a moving `WAVE` |
 | `beamstorm` | **Implemented** (`beam-storm`): `beamCount` beams, one per `beamInterval`, each hits a random alive flower of the field the token was collected on (nothing happens if collected off a field) and collects `collectPattern` around it at the `flowerColors` share. Example: `configs/beeswarm/abilities/beam-storm.yml` | `ParticleShape.BEAM` per hit flower, `WadaParticle.SHINE` |
+| `lightningstrike` | **Implemented** (`lightning-strike`): spawns while `GATHERING`; on collect, lightning strikes where the token lies (not where the owner stands) and collects `collectPattern` around it, every alive field flower of any color for its harvest value capped at `pollenAmount` × (1 + `pollenPerLevelPercent` / 100 × bee level), the same cap a tool's `gatherAmount` applies (`FlowerService.collectFlower(player, flower, gatherAmount)`). Example: `configs/beeswarm/abilities/lightning-strike.yml` | `ParticleShape.LIGHTNING_STRIKE` tinted light blue, `SHOCKWAVE` as wide as the pattern, `WadaParticle.ELECTRIC` in `SpawnZone.circle` |
+| `electricfield` | **Implemented** (`electric-field`): spawns while `GATHERING` or `IDLING`; on collect, the owner gets an electric field of `radius` for `duration`, one per owner (collecting another one restarts it). Every 5 ticks every other token of the owner within `radius` is collected through `BeeAbilityService.collectTokens`, except other electric fields so a field cannot keep itself up. The owner also gets a `BuffService` buff of `stats` lasting `duration`, up to `maxStacks`. Example: `configs/beeswarm/abilities/electric-field.yml` | Light blue `SHOCKWAVE` on start, `WadaParticle.ELECTRIC` ring around the owner every 5 ticks, a mini `LIGHTNING_STRIKE` (4 blocks high) + sparks at each collected token |
 | `bearmorph` | timed transformation buff | `ParticleShape.TELEPORT` on start and end, `POOF` |
 | `easterbunny` | event: drops eggs/treats | `ParticleShape.CONFETTI_BLAST` + `WadaParticle.EGGS` |
 

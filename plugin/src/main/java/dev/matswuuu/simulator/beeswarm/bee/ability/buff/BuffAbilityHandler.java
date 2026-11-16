@@ -22,7 +22,6 @@ import java.util.Optional;
  * it again while the buff lasts adds a stack and restarts the duration. A stat missing from
  * {@code stat.yml} is skipped. A buff burst plays on the owner, seen by them only.
  */
-@Slf4j
 public class BuffAbilityHandler implements BeeAbilityHandler<BuffAbility> {
 
     private final StatService statService;

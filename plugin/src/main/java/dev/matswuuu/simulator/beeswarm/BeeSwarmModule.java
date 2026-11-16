@@ -18,12 +18,16 @@ import dev.matswuuu.simulator.beeswarm.bee.ability.beamstorm.BeamStormAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.beamstorm.BeamStormAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbilityHandler;
+import dev.matswuuu.simulator.beeswarm.bee.ability.electricfield.ElectricFieldAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.electricfield.ElectricFieldAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.bee.ability.glob.GlobAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.glob.GlobAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.bee.ability.gumdropbarrage.GumdropBarrageAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.gumdropbarrage.GumdropBarrageAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbilityHandler;
+import dev.matswuuu.simulator.beeswarm.bee.ability.lightningstrike.LightningStrikeAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.lightningstrike.LightningStrikeAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbilityHandler;
 import dev.matswuuu.simulator.beeswarm.bee.ability.pulse.BluePulseAbility;
@@ -377,6 +381,13 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 new PulseAbilityHandler<>(plugin, beeSwarmService, fieldService, flowerService, messageService));
         beeAbilityService.registerHandler(BluePulseAbility.class,
                 new PulseAbilityHandler<>(plugin, beeSwarmService, fieldService, flowerService, messageService));
+        beeAbilityService.registerHandler(LightningStrikeAbility.class,
+                new LightningStrikeAbilityHandler(fieldService, flowerService));
+        ElectricFieldAbilityHandler electricFieldAbilityHandler =
+                new ElectricFieldAbilityHandler(beeAbilityService, statService, buffService);
+        beeAbilityService.registerHandler(ElectricFieldAbility.class, electricFieldAbilityHandler);
+        Bukkit.getScheduler().runTaskTimer(plugin, electricFieldAbilityHandler::tick,
+                ElectricFieldAbilityHandler.TICKS_INTERVAL, ElectricFieldAbilityHandler.TICKS_INTERVAL);
         this.gooService = new GooService(plugin, flowerService);
         beeAbilityService.registerHandler(GlobAbility.class, new GlobAbilityHandler(fieldService, gooService));
         beeAbilityService.registerHandler(GumdropBarrageAbility.class,

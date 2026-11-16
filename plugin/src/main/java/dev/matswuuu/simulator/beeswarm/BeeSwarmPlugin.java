@@ -7,6 +7,8 @@ import dev.matswuuu.simulator.beeswarm.antpass.persistent.AntPassDocument;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.bee.ability.beamstorm.BeamStormAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.beamstorm.BeamStormAbilityDefinition;
+import dev.matswuuu.simulator.beeswarm.bee.ability.electricfield.ElectricFieldAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.electricfield.ElectricFieldAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.ability.glob.GlobAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.glob.GlobAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.ability.gumdropbarrage.GumdropBarrageAbility;
@@ -15,6 +17,8 @@ import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.bomb.BombAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.buff.BuffAbilityDefinition;
+import dev.matswuuu.simulator.beeswarm.bee.ability.lightningstrike.LightningStrikeAbility;
+import dev.matswuuu.simulator.beeswarm.bee.ability.lightningstrike.LightningStrikeAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbility;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkAbilityDefinition;
 import dev.matswuuu.simulator.beeswarm.bee.ability.pulse.BluePulseAbility;
@@ -152,6 +156,8 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(GumdropBarrageAbilityDefinition.class, GumdropBarrageAbility.TYPE),
                             new NamedType(RedPulseAbilityDefinition.class, RedPulseAbility.TYPE),
                             new NamedType(BluePulseAbilityDefinition.class, BluePulseAbility.TYPE),
+                            new NamedType(LightningStrikeAbilityDefinition.class, LightningStrikeAbility.TYPE),
+                            new NamedType(ElectricFieldAbilityDefinition.class, ElectricFieldAbility.TYPE),
 
                             new NamedType(BeeDocument.class, Bee.TYPE),
                             new NamedType(ApparelDocument.class, Apparel.TYPE),
