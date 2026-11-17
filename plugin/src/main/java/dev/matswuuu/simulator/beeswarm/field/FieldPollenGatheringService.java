@@ -21,7 +21,9 @@ import java.util.random.RandomGenerator;
 
 /**
  * Has the bees of every player standing on a field gather pollen from its flowers, see
- * {@link FieldGathering}, and brings them back when the player steps off it.
+ * {@link FieldGathering}, and brings them back when the player steps off it. Every tick it also
+ * records the field each player stands on, see {@link BeeSwarmPlayer#setStandingField}, before
+ * gathering, so field-bound buffs count on the pollen of that same tick.
  */
 @Slf4j
 public class FieldPollenGatheringService {
@@ -65,8 +67,14 @@ public class FieldPollenGatheringService {
         int tick = MinecraftServer.currentTick;
         Map<UUID, Field> standing = new HashMap<>();
         for (Player player : Bukkit.getOnlinePlayers()) {
-            fieldService.getFieldAt(player.getLocation())
-                    .ifPresent(field -> standing.put(player.getUniqueId(), field));
+            Field field = fieldService.getFieldAt(player.getLocation()).orElse(null);
+            if (field != null) {
+                standing.put(player.getUniqueId(), field);
+            }
+            BeeSwarmPlayer simulatorPlayer = player.getBungeePlayer();
+            if (simulatorPlayer != null) {
+                simulatorPlayer.setStandingField(field == null ? null : field.getName());
+            }
         }
 
         for (UUID playerId : standing.keySet()) {

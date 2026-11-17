@@ -60,6 +60,9 @@ import dev.matswuuu.simulator.beeswarm.flower.pattern.config.CollectPatternMixin
 import dev.matswuuu.simulator.beeswarm.flower.pattern.config.StaticCollectPatternDeserializer;
 import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
 import dev.matswuuu.simulator.beeswarm.passive.config.PassiveAbilityMixin;
+import dev.matswuuu.simulator.beeswarm.glitter.Glitter;
+import dev.matswuuu.simulator.beeswarm.glitter.config.GlitterDefinition;
+import dev.matswuuu.simulator.beeswarm.glitter.persistent.GlitterDocument;
 import dev.matswuuu.simulator.beeswarm.gumdrop.Gumdrop;
 import dev.matswuuu.simulator.beeswarm.gumdrop.config.GumdropDefinition;
 import dev.matswuuu.simulator.beeswarm.gumdrop.persistent.GumdropDocument;
@@ -130,6 +133,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(RoyalJelly.class, RoyalJelly.TYPE),
                             new NamedType(SproutBean.class, SproutBean.TYPE),
                             new NamedType(BuffItem.class, BuffItem.TYPE),
+                            new NamedType(Glitter.class, Glitter.TYPE),
                             new NamedType(Gumdrop.class, Gumdrop.TYPE),
                             new NamedType(AntPass.class, AntPass.TYPE),
                             new NamedType(Ticket.class, Ticket.TYPE),
@@ -144,6 +148,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(RoyalJellyDefinition.class, RoyalJelly.TYPE),
                             new NamedType(SproutBeanDefinition.class, SproutBean.TYPE),
                             new NamedType(BuffItemDefinition.class, BuffItem.TYPE),
+                            new NamedType(GlitterDefinition.class, Glitter.TYPE),
                             new NamedType(GumdropDefinition.class, Gumdrop.TYPE),
                             new NamedType(AntPassDefinition.class, AntPass.TYPE),
                             new NamedType(TicketDefinition.class, Ticket.TYPE),
@@ -172,6 +177,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
                             new NamedType(RoyalJellyDocument.class, RoyalJelly.TYPE),
                             new NamedType(SproutBeanDocument.class, SproutBean.TYPE),
                             new NamedType(BuffItemDocument.class, BuffItem.TYPE),
+                            new NamedType(GlitterDocument.class, Glitter.TYPE),
                             new NamedType(GumdropDocument.class, Gumdrop.TYPE),
                             new NamedType(AntPassDocument.class, AntPass.TYPE),
                             new NamedType(TicketDocument.class, Ticket.TYPE),

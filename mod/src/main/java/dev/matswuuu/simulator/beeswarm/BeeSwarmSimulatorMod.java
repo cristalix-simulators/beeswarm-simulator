@@ -23,6 +23,8 @@ import dev.matswuuu.simulator.beeswarm.equipment.sprinkler.SprinklerManager;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
 import dev.matswuuu.simulator.beeswarm.flower.pattern.CollectPattern;
 import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
+import dev.matswuuu.simulator.beeswarm.glitter.Glitter;
+import dev.matswuuu.simulator.beeswarm.glitter.GlitterRenderer;
 import dev.matswuuu.simulator.beeswarm.gumdrop.Gumdrop;
 import dev.matswuuu.simulator.beeswarm.instantconverter.InstantConverter;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotData;
@@ -110,6 +112,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         GameObject.REGISTRY.registerSubtype(RoyalJelly.TYPE, RoyalJelly.class);
         GameObject.REGISTRY.registerSubtype(SproutBean.TYPE, SproutBean.class);
         GameObject.REGISTRY.registerSubtype(BuffItem.TYPE, BuffItem.class);
+        GameObject.REGISTRY.registerSubtype(Glitter.TYPE, Glitter.class);
         GameObject.REGISTRY.registerSubtype(Gumdrop.TYPE, Gumdrop.class);
         GameObject.REGISTRY.registerSubtype(AntPass.TYPE, AntPass.class);
         GameObject.REGISTRY.registerSubtype(Ticket.TYPE, Ticket.class);
@@ -129,6 +132,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         registerBean(new LineRenderer());
         registerBean(new PulseRenderer(beeSwarmService));
         registerBean(new ElectricFieldRenderer());
+        registerBean(new GlitterRenderer());
         registerBean(new BuffHudManager());
         registerBean(new ScalingTextService());
 

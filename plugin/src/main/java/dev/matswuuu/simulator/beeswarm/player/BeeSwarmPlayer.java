@@ -14,6 +14,7 @@ import dev.matswuuu.simulator.player.SimulatorPlayerSettings;
 import dev.matswuuu.simulator.player.persistence.SimulatorPlayerDocument;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -21,6 +22,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -45,6 +47,12 @@ public class BeeSwarmPlayer extends SimulatorPlayer implements PassiveAbilityHol
      * {@link dev.matswuuu.simulator.beeswarm.mob.MobService#summon}. Runtime only.
      */
     private final List<Mob> summonedMobs = new ArrayList<>();
+    /**
+     * The name of the field the player stands on, or {@code null} if none. Decides which
+     * field-bound buffs count. Runtime only.
+     */
+    @EqualsAndHashCode.Exclude
+    private @Nullable String standingField;
 
     public BeeSwarmPlayer(UUID id) {
         super(id);
@@ -56,9 +64,26 @@ public class BeeSwarmPlayer extends SimulatorPlayer implements PassiveAbilityHol
         );
         registerStatProvider(() ->
                 buffs.values().stream()
+                        .filter(buff -> buff.isActive(standingField))
                         .flatMap(buff -> buff.stats().stream())
                         .toList()
         );
+    }
+
+    /**
+     * Sets the field the player stands on and recalculates the stats if a field-bound buff starts
+     * or stops counting.
+     *
+     * @param standingField the name of the field, or {@code null} if the player stands on none
+     */
+    public void setStandingField(@Nullable String standingField) {
+        String previous = this.standingField;
+        if (Objects.equals(previous, standingField)) return;
+
+        this.standingField = standingField;
+        if (buffs.values().stream().anyMatch(buff -> buff.dependsOn(previous, standingField))) {
+            invalidateStatCache();
+        }
     }
 
     public Optional<Buff> getBuff(String name) {

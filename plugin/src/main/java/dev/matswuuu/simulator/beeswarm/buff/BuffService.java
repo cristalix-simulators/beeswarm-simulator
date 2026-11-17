@@ -5,19 +5,22 @@ import dev.matswuuu.simulator.stat.Stat;
 import dev.matswuuu.simulator.visual.display.Display;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.Nullable;
 
 import java.time.Duration;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * Applies and expires the timed stat buffs kept on {@link BeeSwarmPlayer}.
  *
  * <p>A buff is known by name. Applying a buff the player already has adds a stack, up to its max
  * stacks, and restarts its duration; its stats are the stats of one stack times the stacks. When a
- * buff ends, its stats are recalculated. Buffs are runtime only and are dropped when the player
- * leaves.
+ * buff ends, its stats are recalculated. A buff bound to a field only counts while the player
+ * stands on it, see {@link BeeSwarmPlayer#setStandingField}. Buffs are runtime only and are dropped
+ * when the player leaves.
  */
 public class BuffService {
 
@@ -40,8 +43,33 @@ public class BuffService {
                       Collection<Stat> stackStats,
                       Duration duration,
                       int maxStacks) {
+        apply(simulatorPlayer, name, displayName, display, stackStats, duration, maxStacks, null);
+    }
+
+    /**
+     * Gives the player the buff, or adds a stack to the one they have and restarts its duration.
+     * A buff bound to a field only counts while the player stands on it; applying it with another
+     * field moves it there and starts over from one stack.
+     *
+     * @param displayName the name the buff HUD shows
+     * @param display     the icon the buff HUD shows
+     * @param stackStats  the stats one stack gives, which must be registered on
+     *                    the player
+     * @param maxStacks   the most stacks the buff reaches, at least {@code 1}
+     * @param field       the name of the field the buff only counts on, or {@code null} if it
+     *                    counts everywhere
+     */
+    public void apply(BeeSwarmPlayer simulatorPlayer,
+                      String name,
+                      String displayName,
+                      Display display,
+                      Collection<Stat> stackStats,
+                      Duration duration,
+                      int maxStacks,
+                      @Nullable String field) {
         // The stats of a buff applied anew may differ after a config reload.
         int stacks = simulatorPlayer.getBuff(name)
+                .filter(buff -> Objects.equals(buff.field(), field))
                 .map(buff -> Math.clamp(maxStacks, 1, buff.stacks() + 1))
                 .orElse(1);
 
@@ -54,7 +82,7 @@ public class BuffService {
                 .toList();
 
         long expireTime = System.currentTimeMillis() + duration.toMillis();
-        simulatorPlayer.putBuff(name, new Buff(displayName, display, stacks, duration, expireTime, stats));
+        simulatorPlayer.putBuff(name, new Buff(displayName, display, stacks, duration, expireTime, stats, field));
     }
 
     /**
