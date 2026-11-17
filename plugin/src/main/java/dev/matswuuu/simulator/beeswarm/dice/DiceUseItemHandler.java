@@ -3,16 +3,14 @@ package dev.matswuuu.simulator.beeswarm.dice;
 import dev.matswuuu.message.MessageService;
 import dev.matswuuu.simulator.beeswarm.buff.BuffService;
 import dev.matswuuu.simulator.beeswarm.field.Field;
-import dev.matswuuu.simulator.beeswarm.field.FieldBoostPayload;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
+import dev.matswuuu.simulator.beeswarm.field.boost.FieldBoostService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
 import dev.matswuuu.simulator.game.UseItemHandler;
 import dev.matswuuu.simulator.notification.NotificationService;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.requirement.RequirementService;
-import dev.matswuuu.simulator.util.MessageUtils;
-import dev.matswuuu.world.zone.WorldZone;
 
 import java.util.Collections;
 import java.util.List;
@@ -28,26 +26,27 @@ import java.util.stream.Collectors;
  * the fields, stats and duration of the previous roll of any dice instead of stacking. Every use
  * takes one item.
  *
- * <p>The player's client sprinkles glitter over the boosted fields for as long as the buff lasts,
- * see {@link FieldBoostPayload}.
+ * <p>The player sees glitter over the boosted fields for as long as the buff lasts, see
+ * {@link FieldBoostService}.
  *
  * <p>A use is refused, and nothing is taken, when the player has access to no field.
  */
 public class DiceUseItemHandler extends UseItemHandler<BeeSwarmPlayer, Dice> {
 
-    private final MessageService messageService;
     private final BuffService buffService;
     private final FieldService fieldService;
+    private final FieldBoostService fieldBoostService;
 
     public DiceUseItemHandler(BeeSwarmPlayerService playerService,
                               MessageService messageService,
                               RequirementService requirementService,
                               BuffService buffService,
-                              FieldService fieldService) {
+                              FieldService fieldService,
+                              FieldBoostService fieldBoostService) {
         super(playerService, messageService, requirementService);
-        this.messageService = messageService;
         this.buffService = buffService;
         this.fieldService = fieldService;
+        this.fieldBoostService = fieldBoostService;
     }
 
     @Override
@@ -77,15 +76,7 @@ public class DiceUseItemHandler extends UseItemHandler<BeeSwarmPlayer, Dice> {
                 1,
                 standing -> fieldNames.contains(standing.getStandingField())
         );
-
-        List<FieldBoostPayload.Zone> zones = rolled.stream()
-                .map(field -> {
-                    WorldZone zone = field.getZone();
-                    return new FieldBoostPayload.Zone(MessageUtils.toArray(zone.getMin()), MessageUtils.toArray(zone.getMax()));
-                })
-                .toList();
-        messageService.send(simulatorPlayer.getPlayer(), FieldBoostPayload.CHANNEL,
-                new FieldBoostPayload(Dice.BUFF_NAME, zones, item.getDuration().toMillis()));
+        fieldBoostService.show(simulatorPlayer, Dice.BUFF_NAME, rolled, item.getDuration());
 
         NotificationService.success(simulatorPlayer, "§aВыпали поля: §f%s", fieldDisplayNames);
         return new BigNumber(1);

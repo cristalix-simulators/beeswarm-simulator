@@ -25,7 +25,6 @@ import dev.matswuuu.simulator.beeswarm.flower.pattern.CollectPattern;
 import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
 import dev.matswuuu.simulator.beeswarm.dice.Dice;
 import dev.matswuuu.simulator.beeswarm.glitter.Glitter;
-import dev.matswuuu.simulator.beeswarm.glitter.GlitterRenderer;
 import dev.matswuuu.simulator.beeswarm.gumdrop.Gumdrop;
 import dev.matswuuu.simulator.beeswarm.instantconverter.InstantConverter;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotData;
@@ -37,6 +36,8 @@ import dev.matswuuu.simulator.beeswarm.inventory.EquipmentPage;
 import dev.matswuuu.simulator.beeswarm.inventory.HiveItemsPage;
 import dev.matswuuu.simulator.beeswarm.line.LineRenderer;
 import dev.matswuuu.simulator.beeswarm.mob.MobManager;
+import dev.matswuuu.simulator.beeswarm.field.FieldBoostData;
+import dev.matswuuu.simulator.beeswarm.field.FieldBoostManager;
 import dev.matswuuu.simulator.beeswarm.field.FieldWorldEntity;
 import dev.matswuuu.simulator.beeswarm.mob.MobWorldEntity;
 import dev.matswuuu.simulator.game.GameObjectDefinition;
@@ -134,7 +135,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         registerBean(new LineRenderer());
         registerBean(new PulseRenderer(beeSwarmService));
         registerBean(new ElectricFieldRenderer());
-        registerBean(new GlitterRenderer());
+        FieldBoostManager fieldBoostManager = registerBean(new FieldBoostManager());
         registerBean(new BuffHudManager());
         registerBean(new ScalingTextService());
 
@@ -151,6 +152,8 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         visualObjectService.registerManager(hiveSlotManager);
         visualObjectService.registerVisualType(MarkZoneData.TYPE, MarkZoneData.class);
         visualObjectService.registerManager(markZoneManager);
+        visualObjectService.registerVisualType(FieldBoostData.TYPE, FieldBoostData.class);
+        visualObjectService.registerManager(fieldBoostManager);
         visualObjectService.registerVisualType(SprinklerData.TYPE, SprinklerData.class);
         visualObjectService.registerManager(sprinklerManager);
         visualObjectService.registerVisualType(MobRespawnTextData.TYPE, MobRespawnTextData.class);

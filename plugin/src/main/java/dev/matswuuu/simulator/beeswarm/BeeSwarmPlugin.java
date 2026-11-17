@@ -61,6 +61,7 @@ import dev.matswuuu.simulator.beeswarm.flower.pattern.config.StaticCollectPatter
 import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
 import dev.matswuuu.simulator.beeswarm.passive.config.PassiveAbilityMixin;
 import dev.matswuuu.simulator.beeswarm.dice.Dice;
+import dev.matswuuu.simulator.beeswarm.field.FieldBoostData;
 import dev.matswuuu.simulator.beeswarm.dice.config.DiceDefinition;
 import dev.matswuuu.simulator.beeswarm.dice.persistent.DiceDocument;
 import dev.matswuuu.simulator.beeswarm.glitter.Glitter;
@@ -120,6 +121,7 @@ public class BeeSwarmPlugin extends SimulatorPlugin {
 
                             new NamedType(HiveSlotData.class, HiveSlotData.TYPE),
                             new NamedType(MarkZoneData.class, MarkZoneData.TYPE),
+                            new NamedType(FieldBoostData.class, FieldBoostData.TYPE),
                             new NamedType(SprinklerData.class, SprinklerData.TYPE),
                             new NamedType(MobRespawnTextData.class, MobRespawnTextData.TYPE),
 

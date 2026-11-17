@@ -82,6 +82,7 @@ import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooService;
 import dev.matswuuu.simulator.beeswarm.passive.listener.GatherWalkPassiveAbilityListener;
 import dev.matswuuu.simulator.beeswarm.passive.listener.GooTrailPassiveAbilityListener;
 import dev.matswuuu.simulator.beeswarm.dice.Dice;
+import dev.matswuuu.simulator.beeswarm.field.boost.FieldBoostService;
 import dev.matswuuu.simulator.beeswarm.dice.DiceFactory;
 import dev.matswuuu.simulator.beeswarm.dice.DiceUseItemHandler;
 import dev.matswuuu.simulator.beeswarm.dice.persistent.DiceDocument;
@@ -204,6 +205,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     private MobService mobService;
     private AntChallengeService antChallengeService;
     private SprinklerService sprinklerService;
+    private FieldBoostService fieldBoostService;
 
     private HiveSlotMenu hiveSlotMenu;
 
@@ -382,6 +384,10 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 FieldService.RESPAWN_TICKS_INTERVAL, FieldService.RESPAWN_TICKS_INTERVAL);
         worldService.registerEntityProvider(new FieldEntityProvider(fieldService));
         worldService.registerEntityProvider(new MobEntityProvider(configModule.getMobConfig(), worldService));
+
+        this.fieldBoostService = new FieldBoostService(visualObjectService);
+        Bukkit.getScheduler().runTaskTimer(plugin, fieldBoostService::tick,
+                FieldBoostService.TICKS_INTERVAL, FieldBoostService.TICKS_INTERVAL);
 
         ToolService toolService = new ToolService(fieldService, flowerService);
         this.sprinklerService = new SprinklerService(fieldService, flowerService, visualObjectService);
@@ -599,9 +605,11 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         messageService.registerListener(new UseBuffItemHandler(
                 (BeeSwarmPlayerService) playerService, messageService, requirementService, buffService, gameObjectService));
         messageService.registerListener(new GlitterUseItemHandler(
-                (BeeSwarmPlayerService) playerService, messageService, requirementService, buffService, fieldService));
+                (BeeSwarmPlayerService) playerService, messageService, requirementService, buffService, fieldService,
+                fieldBoostService));
         messageService.registerListener(new DiceUseItemHandler(
-                (BeeSwarmPlayerService) playerService, messageService, requirementService, buffService, fieldService));
+                (BeeSwarmPlayerService) playerService, messageService, requirementService, buffService, fieldService,
+                fieldBoostService));
         messageService.registerListener(new SproutBeanUseItemHandler(
                 (BeeSwarmPlayerService) playerService, messageService, requirementService, sproutService, fieldService));
         messageService.registerListener(new GumdropUseItemHandler(
