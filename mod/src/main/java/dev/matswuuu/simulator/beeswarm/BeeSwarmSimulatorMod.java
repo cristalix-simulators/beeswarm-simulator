@@ -27,6 +27,7 @@ import dev.matswuuu.simulator.beeswarm.dice.Dice;
 import dev.matswuuu.simulator.beeswarm.glitter.Glitter;
 import dev.matswuuu.simulator.beeswarm.gumdrop.Gumdrop;
 import dev.matswuuu.simulator.beeswarm.instantconverter.InstantConverter;
+import dev.matswuuu.simulator.beeswarm.instantconverter.InstantConverterMenuManager;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotData;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotManager;
 import dev.matswuuu.simulator.beeswarm.buff.BuffHudManager;
@@ -138,6 +139,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         FieldBoostManager fieldBoostManager = registerBean(new FieldBoostManager());
         registerBean(new BuffHudManager());
         registerBean(new ScalingTextService());
+        registerBean(new InstantConverterMenuManager());
 
         getBean(GlossaryMenuManager.class).getMenu().registerPage(
                 BeeGlossaryMenuPayload.CATEGORY, BeeGlossaryPage::new);

@@ -52,6 +52,11 @@ public class BeeSwarmPlayer extends SimulatorPlayer implements PassiveAbilityHol
      */
     @EqualsAndHashCode.Exclude
     private @Nullable String standingField;
+    /**
+     * key = converter zone id, value = epoch millis until which the player cannot convert at that
+     * zone, see {@link dev.matswuuu.simulator.beeswarm.instantconverter.InstantConverterService}. Saved.
+     */
+    private final Map<String, Long> instantConverterCooldownEnds = new HashMap<>();
 
     public BeeSwarmPlayer(UUID id) {
         super(id);

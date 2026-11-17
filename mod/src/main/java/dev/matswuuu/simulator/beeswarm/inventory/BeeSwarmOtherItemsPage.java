@@ -41,8 +41,14 @@ public class BeeSwarmOtherItemsPage extends OtherItemsPage {
             element.registerEvent(ButtonLeftActionEvent.class,
                     event -> useItem(gameObject, new BigNumber(1)));
         } else if (gameObject instanceof InstantConverter) {
-            element.registerEvent(ButtonLeftActionEvent.class,
-                    event -> useItem(gameObject, new BigNumber(1)));
+            element.registerEvent(ButtonLeftActionEvent.class, event ->
+                menu.useItem(
+                        gameObject.getName(),
+                        new BigNumber(1),
+                        this::refresh,
+                        () -> {}
+                )
+            );
         }
         return element;
     }

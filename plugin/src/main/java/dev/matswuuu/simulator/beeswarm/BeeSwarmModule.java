@@ -96,7 +96,11 @@ import dev.matswuuu.simulator.beeswarm.gumdrop.GumdropUseItemHandler;
 import dev.matswuuu.simulator.beeswarm.gumdrop.persistent.GumdropDocument;
 import dev.matswuuu.simulator.beeswarm.instantconverter.InstantConverter;
 import dev.matswuuu.simulator.beeswarm.instantconverter.InstantConverterFactory;
+import dev.matswuuu.simulator.beeswarm.instantconverter.InstantConverterMenu;
+import dev.matswuuu.simulator.beeswarm.instantconverter.InstantConverterService;
 import dev.matswuuu.simulator.beeswarm.instantconverter.InstantConverterUseItemHandler;
+import dev.matswuuu.simulator.beeswarm.instantconverter.listener.InstantConvertPayloadListener;
+import dev.matswuuu.simulator.beeswarm.instantconverter.listener.PlayerZoneCollisionInstantConverterListener;
 import dev.matswuuu.simulator.beeswarm.instantconverter.persistent.InstantConverterDocument;
 import dev.matswuuu.simulator.beeswarm.hive.HiveSlotMenu;
 import dev.matswuuu.simulator.beeswarm.hive.HivePollenConversionService;
@@ -201,13 +205,14 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     private SproutService sproutService;
     private EggService eggService;
     private GooService gooService;
-    private PollenConversionService pollenConversionService;
     private MobService mobService;
     private AntChallengeService antChallengeService;
     private SprinklerService sprinklerService;
     private FieldBoostService fieldBoostService;
+    private InstantConverterService instantConverterService;
 
     private HiveSlotMenu hiveSlotMenu;
+    private InstantConverterMenu instantConverterMenu;
 
     public BeeSwarmModule(Plugin plugin,
                           ObjectMapper objectMapper,
@@ -464,7 +469,11 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         this.hiveSlotService = new HiveSlotService(visualObjectService, worldService, gameObjectService, configModule.getHiveSlotConfig());
         this.hiveSlotMenu = new HiveSlotMenu(messageService, beeService);
 
-        this.pollenConversionService = new PollenConversionService(pollenService, requirementService);
+        PollenConversionService pollenConversionService = new PollenConversionService(pollenService, requirementService);
+        this.instantConverterService = new InstantConverterService((BeeSwarmPlayerService) playerService,
+                gameObjectService, pollenConversionService, requirementService,
+                configModule.getInstantConverterConfig());
+        this.instantConverterMenu = new InstantConverterMenu(messageService, instantConverterService);
         this.hivePollenConversionService = new HivePollenConversionService(
                 worldService, beeSwarmService, hiveSlotService, pollenConversionService, hudService,
                 configModule.getHiveSlotConfig());
@@ -584,6 +593,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         PluginManager pluginManager = plugin.getServer().getPluginManager();
         pluginManager.registerEvents(new PlayerInteractSproutEventListener(sproutService, glossaryMenu), plugin);
         pluginManager.registerEvents(new PlayerFlexibleNpcInteractAntChallengeListener(antChallengeService), plugin);
+        pluginManager.registerEvents(
+                new PlayerZoneCollisionInstantConverterListener(instantConverterMenu), plugin);
     }
 
     @Override
@@ -615,7 +626,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         messageService.registerListener(new GumdropUseItemHandler(
                 (BeeSwarmPlayerService) playerService, messageService, requirementService, gooService, fieldService));
         messageService.registerListener(new InstantConverterUseItemHandler(
-                (BeeSwarmPlayerService) playerService, messageService, requirementService, pollenConversionService));
+                (BeeSwarmPlayerService) playerService, messageService, requirementService, instantConverterMenu));
+        messageService.registerListener(new InstantConvertPayloadListener(instantConverterService));
     }
 
     @Override

@@ -67,8 +67,26 @@ public class PollenConversionService {
      * @param pollen          the pollen the bee took, see {@link #takePollen}
      */
     public void makeHoney(BeeSwarmPlayer simulatorPlayer, BigNumber pollen) {
+        addHoney(simulatorPlayer, getHoney(simulatorPlayer, pollen));
+    }
+
+    /**
+     * The honey {@link #makeHoney} would make from the pollen, without making it.
+     *
+     * <pre>
+     * honey = pollen * (1 + conversionMultiplier)
+     * </pre>
+     */
+    public BigNumber getHoney(BeeSwarmPlayer simulatorPlayer, BigNumber pollen) {
         BigNumber conversionMultiplier = simulatorPlayer.getStatValue(BeeSwarmStats.CONVERSION_MULTIPLIER).add(1);
-        BigNumber honey = pollen.multiply(conversionMultiplier);
+        return pollen.multiply(conversionMultiplier);
+    }
+
+    /**
+     * Credits honey that is already converted, e.g. {@link #getHoney} with a bonus applied, to the
+     * {@code honey} resource and to {@link MakeHoneyRequirement}.
+     */
+    public void addHoney(BeeSwarmPlayer simulatorPlayer, BigNumber honey) {
         simulatorPlayer.addResource(HONEY_RESOURCE, honey);
         if (honey.greaterThan(BigNumber.ZERO)) {
             requirementService.callListeners(

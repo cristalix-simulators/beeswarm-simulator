@@ -17,9 +17,11 @@ import lombok.ToString;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 
 @ToString(callSuper = true)
@@ -29,6 +31,7 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
 
     private List<HiveSlotDocument> hiveSlots = new ArrayList<>();
     private List<MobDocument> mobs = new ArrayList<>();
+    private Map<String, Long> instantConverterCooldownEnds = new HashMap<>();
 
     @Override
     protected BeeSwarmPlayer createPlayer(UUID playerId) {
@@ -50,6 +53,11 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
                 .filter(Mob::isSaveHealth)
                 .map(MobDocument::from)
                 .toList());
+        long now = System.currentTimeMillis();
+        // Expired cooldowns are dropped instead of being saved forever
+        setInstantConverterCooldownEnds(player.getInstantConverterCooldownEnds().entrySet().stream()
+                .filter(entry -> entry.getValue() > now)
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue)));
     }
 
     @Override
@@ -61,6 +69,9 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
         }
         if (mobs != null) {
             mobs.forEach(document -> player.getMobs().put(document.getId(), MobDocument.to(document)));
+        }
+        if (instantConverterCooldownEnds != null) {
+            player.getInstantConverterCooldownEnds().putAll(instantConverterCooldownEnds);
         }
         return player;
     }
