@@ -1,11 +1,13 @@
 package dev.matswuuu.simulator.beeswarm.buff;
 
+import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.stat.Stat;
 import dev.matswuuu.simulator.visual.display.Display;
 import org.jetbrains.annotations.Nullable;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.function.Predicate;
 
 /**
  * An active timed buff of a player.
@@ -16,8 +18,10 @@ import java.util.List;
  *                    if it never expires on its own
  * @param expireTime  the epoch millis the buff ends at
  * @param stats       the stats of all stacks together
- * @param field       the name of the field the stats only count on while the player stands on it,
- *                    or {@code null} if they count everywhere
+ * @param condition   when the stats count, tested every time the player's stats are calculated, or
+ *                    {@code null} if they always count. The stats are only recalculated when
+ *                    something the condition reads tells the player to, such as
+ *                    {@link BeeSwarmPlayer#setStandingField}
  */
 public record Buff(String displayName,
                    Display display,
@@ -25,10 +29,10 @@ public record Buff(String displayName,
                    Duration duration,
                    long expireTime,
                    List<Stat> stats,
-                   @Nullable String field) {
+                   @Nullable Predicate<BeeSwarmPlayer> condition) {
 
     /**
-     * Creates a buff whose stats count everywhere.
+     * Creates a buff whose stats always count.
      */
     public Buff(String displayName,
                 Display display,
@@ -54,20 +58,15 @@ public record Buff(String displayName,
         return expireTime == Long.MAX_VALUE;
     }
 
-    /**
-     * @param standingField the name of the field the player stands on, or {@code null} if none
-     * @return whether the stats count for a player standing there
-     */
-    public boolean isActive(@Nullable String standingField) {
-        return field == null || field.equals(standingField);
+    public boolean isConditional() {
+        return condition != null;
     }
 
     /**
-     * @return whether the stats start or stop counting when the player moves from one field to
-     * another, given the two differ
+     * @return whether the stats count for the player now
      */
-    public boolean dependsOn(@Nullable String fromField, @Nullable String toField) {
-        return field != null && (field.equals(fromField) || field.equals(toField));
+    public boolean isActive(BeeSwarmPlayer simulatorPlayer) {
+        return condition == null || condition.test(simulatorPlayer);
     }
 
 }

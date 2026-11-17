@@ -18,8 +18,8 @@ import java.util.Optional;
 
 /**
  * Boosts the field the player stands on with a used {@link Glitter}: the player gets a buff of its
- * stats through {@link BuffService}, named after the item, bound to the field and shown with the
- * field's texture. It never stacks: a use restarts the duration, and a use on another field moves
+ * stats through {@link BuffService}, named after the item, that only counts while they stand on the
+ * field, see {@link BeeSwarmPlayer#getStandingField()}, and shown with the field's texture. It never stacks: a use restarts the duration, and a use on another field moves
  * the buff there. Every use takes one item.
  *
  * <p>The player's client sprinkles glitter over the field for as long as the buff lasts, see
@@ -55,6 +55,7 @@ public class GlitterUseItemHandler extends UseItemHandler<BeeSwarmPlayer, Glitte
         }
 
         Field boosted = field.get();
+        String fieldName = boosted.getName();
         buffService.apply(
                 simulatorPlayer,
                 item.getName(),
@@ -63,7 +64,7 @@ public class GlitterUseItemHandler extends UseItemHandler<BeeSwarmPlayer, Glitte
                 item.getStats(),
                 item.getDuration(),
                 1,
-                boosted.getName()
+                standing -> fieldName.equals(standing.getStandingField())
         );
 
         WorldZone zone = boosted.getZone();

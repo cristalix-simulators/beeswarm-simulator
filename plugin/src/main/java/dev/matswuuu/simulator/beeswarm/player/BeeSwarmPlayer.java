@@ -48,8 +48,7 @@ public class BeeSwarmPlayer extends SimulatorPlayer implements PassiveAbilityHol
      */
     private final List<Mob> summonedMobs = new ArrayList<>();
     /**
-     * The name of the field the player stands on, or {@code null} if none. Decides which
-     * field-bound buffs count. Runtime only.
+     * The name of the field the player stands on, or {@code null} if none. Runtime only.
      */
     @EqualsAndHashCode.Exclude
     private @Nullable String standingField;
@@ -64,24 +63,23 @@ public class BeeSwarmPlayer extends SimulatorPlayer implements PassiveAbilityHol
         );
         registerStatProvider(() ->
                 buffs.values().stream()
-                        .filter(buff -> buff.isActive(standingField))
+                        .filter(buff -> buff.isActive(this))
                         .flatMap(buff -> buff.stats().stream())
                         .toList()
         );
     }
 
     /**
-     * Sets the field the player stands on and recalculates the stats if a field-bound buff starts
-     * or stops counting.
+     * Sets the field the player stands on. When it changes, the stats are recalculated if the
+     * player has a buff with a condition, as it may read the field.
      *
      * @param standingField the name of the field, or {@code null} if the player stands on none
      */
     public void setStandingField(@Nullable String standingField) {
-        String previous = this.standingField;
-        if (Objects.equals(previous, standingField)) return;
+        if (Objects.equals(this.standingField, standingField)) return;
 
         this.standingField = standingField;
-        if (buffs.values().stream().anyMatch(buff -> buff.dependsOn(previous, standingField))) {
+        if (buffs.values().stream().anyMatch(Buff::isConditional)) {
             invalidateStatCache();
         }
     }
