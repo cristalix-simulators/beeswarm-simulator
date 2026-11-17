@@ -81,6 +81,10 @@ import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooFlowerStateHandler;
 import dev.matswuuu.simulator.beeswarm.flower.state.goo.GooService;
 import dev.matswuuu.simulator.beeswarm.passive.listener.GatherWalkPassiveAbilityListener;
 import dev.matswuuu.simulator.beeswarm.passive.listener.GooTrailPassiveAbilityListener;
+import dev.matswuuu.simulator.beeswarm.dice.Dice;
+import dev.matswuuu.simulator.beeswarm.dice.DiceFactory;
+import dev.matswuuu.simulator.beeswarm.dice.DiceUseItemHandler;
+import dev.matswuuu.simulator.beeswarm.dice.persistent.DiceDocument;
 import dev.matswuuu.simulator.beeswarm.glitter.Glitter;
 import dev.matswuuu.simulator.beeswarm.glitter.GlitterFactory;
 import dev.matswuuu.simulator.beeswarm.glitter.GlitterUseItemHandler;
@@ -271,6 +275,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         GameObject.REGISTRY.registerSubtype(SproutBean.TYPE, SproutBean.class);
         GameObject.REGISTRY.registerSubtype(BuffItem.TYPE, BuffItem.class);
         GameObject.REGISTRY.registerSubtype(Glitter.TYPE, Glitter.class);
+        GameObject.REGISTRY.registerSubtype(Dice.TYPE, Dice.class);
         GameObject.REGISTRY.registerSubtype(Gumdrop.TYPE, Gumdrop.class);
         GameObject.REGISTRY.registerSubtype(AntPass.TYPE, AntPass.class);
         GameObject.REGISTRY.registerSubtype(Ticket.TYPE, Ticket.class);
@@ -286,6 +291,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         GameObjectDocument.REGISTRY.registerSubtype(SproutBean.TYPE, SproutBeanDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(BuffItem.TYPE, BuffItemDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(Glitter.TYPE, GlitterDocument.class);
+        GameObjectDocument.REGISTRY.registerSubtype(Dice.TYPE, DiceDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(Gumdrop.TYPE, GumdropDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(AntPass.TYPE, AntPassDocument.class);
         GameObjectDocument.REGISTRY.registerSubtype(Ticket.TYPE, TicketDocument.class);
@@ -322,6 +328,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         gameObjectService.registerConfig(configModule.getSproutBeanConfig());
         gameObjectService.registerConfig(configModule.getBuffItemConfig());
         gameObjectService.registerConfig(configModule.getGlitterConfig());
+        gameObjectService.registerConfig(configModule.getDiceConfig());
         gameObjectService.registerConfig(configModule.getGooConfig());
         gameObjectService.registerConfig(configModule.getAntPassConfig());
         gameObjectService.registerConfig(configModule.getTicketConfig());
@@ -337,6 +344,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         gameObjectService.registerFactory(new SproutBeanFactory());
         gameObjectService.registerFactory(new BuffItemFactory(statService));
         gameObjectService.registerFactory(new GlitterFactory(statService));
+        gameObjectService.registerFactory(new DiceFactory(statService));
         gameObjectService.registerFactory(new GumdropFactory());
         gameObjectService.registerFactory(new AntPassFactory());
         gameObjectService.registerFactory(new TicketFactory());
@@ -355,7 +363,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                         Treat.class,
                         SproutBean.class,
                         RoyalJelly.class,
-                        Glitter.class
+                        Glitter.class,
+                        Dice.class
                 )
         ));
 
@@ -590,6 +599,8 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         messageService.registerListener(new UseBuffItemHandler(
                 (BeeSwarmPlayerService) playerService, messageService, requirementService, buffService, gameObjectService));
         messageService.registerListener(new GlitterUseItemHandler(
+                (BeeSwarmPlayerService) playerService, messageService, requirementService, buffService, fieldService));
+        messageService.registerListener(new DiceUseItemHandler(
                 (BeeSwarmPlayerService) playerService, messageService, requirementService, buffService, fieldService));
         messageService.registerListener(new SproutBeanUseItemHandler(
                 (BeeSwarmPlayerService) playerService, messageService, requirementService, sproutService, fieldService));

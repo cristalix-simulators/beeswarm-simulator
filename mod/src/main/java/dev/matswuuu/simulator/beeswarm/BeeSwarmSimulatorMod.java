@@ -23,6 +23,7 @@ import dev.matswuuu.simulator.beeswarm.equipment.sprinkler.SprinklerManager;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
 import dev.matswuuu.simulator.beeswarm.flower.pattern.CollectPattern;
 import dev.matswuuu.simulator.beeswarm.passive.PassiveAbility;
+import dev.matswuuu.simulator.beeswarm.dice.Dice;
 import dev.matswuuu.simulator.beeswarm.glitter.Glitter;
 import dev.matswuuu.simulator.beeswarm.glitter.GlitterRenderer;
 import dev.matswuuu.simulator.beeswarm.gumdrop.Gumdrop;
@@ -113,6 +114,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         GameObject.REGISTRY.registerSubtype(SproutBean.TYPE, SproutBean.class);
         GameObject.REGISTRY.registerSubtype(BuffItem.TYPE, BuffItem.class);
         GameObject.REGISTRY.registerSubtype(Glitter.TYPE, Glitter.class);
+        GameObject.REGISTRY.registerSubtype(Dice.TYPE, Dice.class);
         GameObject.REGISTRY.registerSubtype(Gumdrop.TYPE, Gumdrop.class);
         GameObject.REGISTRY.registerSubtype(AntPass.TYPE, AntPass.class);
         GameObject.REGISTRY.registerSubtype(Ticket.TYPE, Ticket.class);

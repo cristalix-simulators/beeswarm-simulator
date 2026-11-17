@@ -1,6 +1,7 @@
 package dev.matswuuu.simulator.beeswarm.inventory;
 
 import dev.matswuuu.simulator.beeswarm.buffitem.BuffItem;
+import dev.matswuuu.simulator.beeswarm.dice.Dice;
 import dev.matswuuu.simulator.beeswarm.glitter.Glitter;
 import dev.matswuuu.simulator.beeswarm.gumdrop.Gumdrop;
 import dev.matswuuu.simulator.beeswarm.instantconverter.InstantConverter;
@@ -15,8 +16,8 @@ import dev.matswuuu.simulator.player.SelectableItemElement;
 import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
 
 /**
- * The core "other" page, where a click on a {@link BuffItem}, {@link Glitter}, {@link SproutBean},
- * {@link Gumdrop} or {@link InstantConverter} uses one of it.
+ * The core "other" page, where a click on a {@link BuffItem}, {@link Glitter}, {@link Dice},
+ * {@link SproutBean}, {@link Gumdrop} or {@link InstantConverter} uses one of it.
  */
 public class BeeSwarmOtherItemsPage extends OtherItemsPage {
 
@@ -30,7 +31,7 @@ public class BeeSwarmOtherItemsPage extends OtherItemsPage {
         if (gameObject instanceof BuffItem) {
             element.registerEvent(ButtonLeftActionEvent.class,
                     event -> useItem(gameObject, new BigNumber(1)));
-        } else if (gameObject instanceof Glitter) {
+        } else if (gameObject instanceof Glitter || gameObject instanceof Dice) {
             element.registerEvent(ButtonLeftActionEvent.class,
                     event -> useItem(gameObject, new BigNumber(1)));
         } else if (gameObject instanceof SproutBean) {

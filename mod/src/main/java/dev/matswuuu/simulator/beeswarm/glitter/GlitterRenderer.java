@@ -2,6 +2,7 @@ package dev.matswuuu.simulator.beeswarm.glitter;
 
 import dev.matswuuu.message.MessageService;
 import dev.matswuuu.simulator.Bean;
+import dev.matswuuu.simulator.beeswarm.dice.DicePayload;
 import dev.xdark.clientapi.entity.EntityPlayerSP;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.math.MutableV3;
@@ -16,6 +17,9 @@ import gg.cristalix.particle.system.values.RandomIntValue;
 import gg.cristalix.particle.system.values.StableDoubleValue;
 import gg.cristalix.particle.system.zone.IParticleZone;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.concurrent.ConcurrentHashMap;
@@ -30,10 +34,10 @@ import static gg.cristalix.particle.system.texture.ParticleTextures.GLITTER_6;
 import static gg.cristalix.particle.system.texture.ParticleTextures.GLITTER_7;
 
 /**
- * Sprinkles glitter over the fields the player boosted ({@link GlitterPayload}) with a
- * {@link ParticleSystem}: every tick while a glitter lasts, {@value #PARTICLES_PER_TICK} sparkles
- * spawn at random over the field zone's bounds, just above its flowers, and slowly float up. One
- * glitter per name; a new payload replaces it.
+ * Sprinkles glitter over the fields the player boosted ({@link GlitterPayload}, or several at once
+ * with {@link DicePayload}) with a {@link ParticleSystem}: every tick while a boost lasts,
+ * {@value #PARTICLES_PER_TICK} sparkles spawn at random over each field zone's bounds, just above
+ * its flowers, and slowly float up. One boost per name; a new payload replaces all its fields.
  *
  * <p>The sparkles are the ones the field boost of the old monolith drew.
  */
@@ -71,7 +75,7 @@ public class GlitterRenderer implements Bean {
     private final MutableV3 center = new MutableV3();
 
     /**
-     * key = glitter name. Written from the payload thread, read on the tick thread.
+     * key = glitter or dice buff name. Written from the payload thread, read on the tick thread.
      */
     private final Map<String, ActiveGlitter> glitters = new ConcurrentHashMap<>();
 
@@ -80,6 +84,7 @@ public class GlitterRenderer implements Bean {
         WorldContext.add(particleSystem);
         particleSystem.addTask(new SpawnTask());
         MessageService.registerListener(GlitterPayload.class, GlitterPayload.CHANNEL, this::onGlitter);
+        MessageService.registerListener(DicePayload.class, DicePayload.CHANNEL, this::onDice);
     }
 
     @Override
@@ -97,15 +102,39 @@ public class GlitterRenderer implements Bean {
             return;
         }
 
+        glitters.put(payload.getName(), new ActiveGlitter(
+                Collections.singletonList(createArea(min, max)),
+                System.currentTimeMillis() + payload.getDurationMillis()
+        ));
+    }
+
+    private void onDice(DicePayload payload) {
+        List<DicePayload.Zone> zones = payload.getZones();
+        if (payload.getDurationMillis() <= 0 || zones == null || zones.isEmpty()) {
+            glitters.remove(payload.getName());
+            return;
+        }
+
+        List<Area> areas = new ArrayList<>(zones.size());
+        for (DicePayload.Zone zone : zones) {
+            if (zone == null || zone.getMin() == null || zone.getMax() == null) continue;
+            areas.add(createArea(zone.getMin(), zone.getMax()));
+        }
+        glitters.put(payload.getName(), new ActiveGlitter(
+                areas,
+                System.currentTimeMillis() + payload.getDurationMillis()
+        ));
+    }
+
+    private static Area createArea(double[] min, double[] max) {
         double sizeX = max[0] - min[0];
         double sizeZ = max[2] - min[2];
-        glitters.put(payload.getName(), new ActiveGlitter(
+        return new Area(
                 new FlatBoxZone(sizeX, sizeZ),
                 min[0] + sizeX / 2,
                 min[1] + HEIGHT,
-                min[2] + sizeZ / 2,
-                System.currentTimeMillis() + payload.getDurationMillis()
-        ));
+                min[2] + sizeZ / 2
+        );
     }
 
     private void spawn() {
@@ -118,29 +147,44 @@ public class GlitterRenderer implements Bean {
         if (player == null) return;
 
         for (ActiveGlitter glitter : glitters.values()) {
-            double dx = player.getX() - glitter.x;
-            double dz = player.getZ() - glitter.z;
-            if (dx * dx + dz * dz > VIEW_DISTANCE * VIEW_DISTANCE) continue;
+            for (Area area : glitter.areas) {
+                double dx = player.getX() - area.x;
+                double dz = player.getZ() - area.z;
+                if (dx * dx + dz * dz > VIEW_DISTANCE * VIEW_DISTANCE) continue;
 
-            center.set(glitter.x, glitter.y, glitter.z);
-            particleSystem.spawnParticles(sparkle, glitter.zone, center, PARTICLES_PER_TICK);
+                center.set(area.x, area.y, area.z);
+                particleSystem.spawnParticles(sparkle, area.zone, center, PARTICLES_PER_TICK);
+            }
         }
     }
 
+    /**
+     * The fields one glitter or dice sprinkles, which all end together.
+     */
     private static final class ActiveGlitter {
+
+        private final List<Area> areas;
+        private final long endTime;
+
+        private ActiveGlitter(List<Area> areas, long endTime) {
+            this.areas = areas;
+            this.endTime = endTime;
+        }
+
+    }
+
+    private static final class Area {
 
         private final FlatBoxZone zone;
         private final double x;
         private final double y;
         private final double z;
-        private final long endTime;
 
-        private ActiveGlitter(FlatBoxZone zone, double x, double y, double z, long endTime) {
+        private Area(FlatBoxZone zone, double x, double y, double z) {
             this.zone = zone;
             this.x = x;
             this.y = y;
             this.z = z;
-            this.endTime = endTime;
         }
 
     }

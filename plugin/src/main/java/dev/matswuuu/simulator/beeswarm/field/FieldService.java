@@ -6,6 +6,7 @@ import dev.matswuuu.simulator.beeswarm.field.config.FieldDefinition;
 import dev.matswuuu.simulator.beeswarm.flower.Flower;
 import dev.matswuuu.simulator.beeswarm.flower.FlowerService;
 import dev.matswuuu.simulator.beeswarm.flower.pattern.CollectPattern;
+import dev.matswuuu.simulator.player.SimulatorPlayer;
 import dev.matswuuu.simulator.util.WeightedRandomPicker;
 import dev.matswuuu.simulator.world.SimulatorWorldService;
 import dev.matswuuu.world.zone.WorldZone;
@@ -16,9 +17,11 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -83,6 +86,24 @@ public class FieldService {
 
     public Collection<Field> getFields() {
         return Collections.unmodifiableCollection(fields.values());
+    }
+
+    /**
+     * @return the fields in the worlds the player has access to, i.e. whose requirements they
+     * completed, see {@link SimulatorWorldService#isAvailable}. A field outside every simulator
+     * world is never available.
+     */
+    public List<Field> getAvailableFields(SimulatorPlayer simulatorPlayer) {
+        List<Field> available = new ArrayList<>();
+        for (Field field : fields.values()) {
+            boolean accessible = worldService.getWorld(field.getZone().getWorld())
+                    .filter(world -> worldService.isAvailable(simulatorPlayer, world))
+                    .isPresent();
+            if (accessible) {
+                available.add(field);
+            }
+        }
+        return available;
     }
 
     public Optional<Flower> getFieldFlower(Block block) {
