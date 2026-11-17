@@ -10,14 +10,11 @@ import dev.matswuuu.simulator.util.NumberUtils;
 import dev.matswuuu.simulator.util.TimeUtils;
 import gg.cristalix.enginex.element.AbstractElement;
 import gg.cristalix.enginex.element.Container;
-import gg.cristalix.enginex.element.Rectangle;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
-import gg.cristalix.enginex.element.mask.Mask;
 import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
-import gg.cristalix.enginex.event.element.LayoutRescaleEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 
@@ -35,39 +32,57 @@ import java.util.concurrent.TimeUnit;
  */
 public class InstantConverterMenu extends AbstractMenu {
 
-    private static final double X = 420;
+    private static final double X = 450;
 
-    private final VerticalLayout conversionLayout;
+    private final Text pollenText;
+    private final Text honeyText;
+    private final Text bonusText;
     private final ResourceLayout priceLayout;
-    private final Text freeText;
     private final Container priceContainer;
     private final Text statusText;
+    private final Container statusContainer;
     private final Button confirmButton;
 
     private String itemName;
     private boolean canConvert;
 
     public InstantConverterMenu() {
-        this.conversionLayout = new VerticalLayout();
-        Mask conversionMask = new Mask()
-                .setOutlineColor(AbstractMenu.outlineColor(AbstractMenu.BACKGROUND_COLOR))
+        this.pollenText = new Text()
+                .setScale(2)
+                .setTooltip("Пыльца");
+        Text arrowText = new Text("\uE430")
+                .setScale(3);
+        this.honeyText = new Text()
+                .setScale(2)
+                .setTooltip("Мед");
+        HorizontalLayout conversionLayout = new HorizontalLayout()
+                .setSpacing(18)
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(pollenText, arrowText, honeyText);
+        Container conversionLineContainer = new Container()
+                .setSize(new V3(X, conversionLayout.getSizeY()))
                 .addChild(conversionLayout);
-        conversionLayout.registerEvent(LayoutRescaleEvent.class,
-                event -> conversionMask.setSize(conversionLayout.getSize()));
-        AbstractElement<?> conversionBlock = AbstractMenu.getBlock("Конвертация", X, conversionMask);
+
+        this.bonusText = new Text()
+                .setOriginAndAlign(Relative.CENTER);
+        Container bonusContainer = new Container()
+                .setSize(new V3(X, 16))
+                .addChild(bonusText);
+
+        AbstractElement<?> conversionBlock = new VerticalLayout()
+                .setSpacing(14)
+                .addChild(conversionLineContainer, bonusContainer);
 
         this.priceLayout = new ResourceLayout();
         priceLayout.setOriginAndAlign(Relative.CENTER);
-        this.freeText = new Text("§aБесплатно")
-                .setOriginAndAlign(Relative.CENTER);
         this.priceContainer = new Container()
                 .setSize(new V3(X, 32))
-                .addChild(priceLayout, freeText);
+                .addChild(priceLayout);
         AbstractElement<?> priceBlock = AbstractMenu.getBlock("Стоимость", X, priceContainer);
 
         this.statusText = new Text()
-                .setOriginAndAlign(Relative.CENTER);
-        Container statusContainer = new Container()
+                .setClientAutoSkip((X - 28 )/ 2);
+        this.statusContainer = new Container()
                 .setSize(new V3(X, 16))
                 .addChild(statusText);
 
@@ -96,48 +111,34 @@ public class InstantConverterMenu extends AbstractMenu {
     public void setConversion(OpenInstantConverterMenuPayload payload) {
         this.itemName = payload.getItemName();
 
-        BigNumber pollen = payload.getPollen() == null ? BigNumber.ZERO : payload.getPollen();
-        BigNumber honey = payload.getHoney() == null ? BigNumber.ZERO : payload.getHoney();
-        conversionLayout.clearChildren();
-        addRow(" Пыльца", pollen.getFormatted());
-        addRow(" Мёд", String.format("§a+%s", honey.getFormatted()));
-        addRow(" Бонус мёда", String.format("§e+%s%%", NumberUtils.formatPercent(payload.getBonusHoneyPercent())));
+        BigNumber pollen = payload.getPollen();
+        BigNumber honey = payload.getHoney();
+        pollenText.setValue(pollen.getFormatted() + " \uE3C7");
+        honeyText.setValue("§6" + honey.getFormatted() + " §r\uE32C");
+        bonusText.setValue(String.format("§7Дополнительный мед §a%s%%",
+                NumberUtils.formatPercent(payload.getBonusHoneyPercent())));
 
-        List<GameObject> price = payload.getPrice() == null ? Collections.<GameObject>emptyList() : payload.getPrice();
-        List<GameObject> balance = payload.getBalance() == null ? Collections.<GameObject>emptyList() : payload.getBalance();
-        boolean free = price.isEmpty();
-        priceLayout.setEnabled(!free);
-        freeText.setEnabled(free);
+        List<GameObject> price = payload.getPrice();
+        List<GameObject> balance = payload.getBalance();
         priceLayout.setResources(InstantConverterMenu.<InstantConverter>countables(price),
                 InstantConverterMenu.<InstantConverter>countables(balance));
 
         boolean hasPollen = pollen.greaterThan(BigNumber.ZERO);
         long cooldownLeftMillis = payload.getCooldownLeftMillis();
+        boolean canAfford = canAfford(price, balance);
+        this.canConvert = hasPollen && cooldownLeftMillis <= 0 && canAfford;
+
         if (cooldownLeftMillis > 0) {
-            statusText.setValue(String.format("§cПерезарядка: §f%s",
+            statusText.setValue(String.format("§cПерезарядка: %s",
                     TimeUtils.formatDuration(TimeUnit.MILLISECONDS, cooldownLeftMillis)));
         } else if (!hasPollen) {
             statusText.setValue("§cВ вашем рюкзаке нет пыльцы для конвертации!");
+        } else if (!canAfford) {
+            statusText.setValue("§cНедостаточно ресурсов!");
         }
-        statusText.setEnabled(cooldownLeftMillis > 0 || !hasPollen);
-        this.canConvert = hasPollen && cooldownLeftMillis <= 0 && canAfford(price, balance);
+
+        statusContainer.setEnabled(cooldownLeftMillis > 0 || !hasPollen);
         confirmButton.setActiveInstant(canConvert);
-    }
-
-    private void addRow(String displayName, String displayValue) {
-        int index = conversionLayout.getChildCount();
-
-        Text keyText = new Text(displayName)
-                .setPos(new V3(8, 0))
-                .setOriginAndAlign(Relative.LEFT);
-        Text valueText = new Text(displayValue)
-                .setPos(new V3(-8, 0))
-                .setOriginAndAlign(Relative.RIGHT);
-        Rectangle row = new Rectangle()
-                .setSize(new V3(X, 32))
-                .setColor(index % 2 == 0 ? AbstractMenu.ROW_BACKGROUND : AbstractMenu.ROW_BACKGROUND_ALTERNATE)
-                .addChild(keyText, valueText);
-        conversionLayout.addChild(row);
     }
 
     private void confirm() {

@@ -156,7 +156,8 @@ public class InstantConverterService {
     }
 
     private BigNumber getHoney(BeeSwarmPlayer simulatorPlayer, BigNumber pollen, double bonusHoneyPercent) {
-        return pollenConversionService.getHoney(simulatorPlayer, pollen).multiply(1 + bonusHoneyPercent);
+        return pollenConversionService.getHoney(simulatorPlayer, pollen)
+                .multiply(1 + bonusHoneyPercent);
     }
 
     /**
