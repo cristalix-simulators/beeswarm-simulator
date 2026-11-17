@@ -3,6 +3,7 @@ package dev.matswuuu.simulator.beeswarm.glitter;
 import dev.matswuuu.message.MessageService;
 import dev.matswuuu.simulator.beeswarm.buff.BuffService;
 import dev.matswuuu.simulator.beeswarm.field.Field;
+import dev.matswuuu.simulator.beeswarm.field.FieldBoostPayload;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
@@ -14,6 +15,7 @@ import dev.matswuuu.simulator.util.MessageUtils;
 import dev.matswuuu.world.zone.WorldZone;
 import org.bukkit.entity.Player;
 
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -23,7 +25,7 @@ import java.util.Optional;
  * the buff there. Every use takes one item.
  *
  * <p>The player's client sprinkles glitter over the field for as long as the buff lasts, see
- * {@link GlitterPayload}.
+ * {@link FieldBoostPayload}.
  *
  * <p>A use is refused, and nothing is taken, when the player is not standing on a field.
  */
@@ -68,10 +70,9 @@ public class GlitterUseItemHandler extends UseItemHandler<BeeSwarmPlayer, Glitte
         );
 
         WorldZone zone = boosted.getZone();
-        messageService.send(player, GlitterPayload.CHANNEL, new GlitterPayload(
+        messageService.send(player, FieldBoostPayload.CHANNEL, new FieldBoostPayload(
                 item.getName(),
-                MessageUtils.toArray(zone.getMin()),
-                MessageUtils.toArray(zone.getMax()),
+                List.of(new FieldBoostPayload.Zone(MessageUtils.toArray(zone.getMin()), MessageUtils.toArray(zone.getMax()))),
                 item.getDuration().toMillis()
         ));
         return new BigNumber(1);

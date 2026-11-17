@@ -3,6 +3,7 @@ package dev.matswuuu.simulator.beeswarm.dice;
 import dev.matswuuu.message.MessageService;
 import dev.matswuuu.simulator.beeswarm.buff.BuffService;
 import dev.matswuuu.simulator.beeswarm.field.Field;
+import dev.matswuuu.simulator.beeswarm.field.FieldBoostPayload;
 import dev.matswuuu.simulator.beeswarm.field.FieldService;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
@@ -28,7 +29,7 @@ import java.util.stream.Collectors;
  * takes one item.
  *
  * <p>The player's client sprinkles glitter over the boosted fields for as long as the buff lasts,
- * see {@link DicePayload}.
+ * see {@link FieldBoostPayload}.
  *
  * <p>A use is refused, and nothing is taken, when the player has access to no field.
  */
@@ -77,14 +78,14 @@ public class DiceUseItemHandler extends UseItemHandler<BeeSwarmPlayer, Dice> {
                 standing -> fieldNames.contains(standing.getStandingField())
         );
 
-        List<DicePayload.Zone> zones = rolled.stream()
+        List<FieldBoostPayload.Zone> zones = rolled.stream()
                 .map(field -> {
                     WorldZone zone = field.getZone();
-                    return new DicePayload.Zone(MessageUtils.toArray(zone.getMin()), MessageUtils.toArray(zone.getMax()));
+                    return new FieldBoostPayload.Zone(MessageUtils.toArray(zone.getMin()), MessageUtils.toArray(zone.getMax()));
                 })
                 .toList();
-        messageService.send(simulatorPlayer.getPlayer(), DicePayload.CHANNEL,
-                new DicePayload(Dice.BUFF_NAME, zones, item.getDuration().toMillis()));
+        messageService.send(simulatorPlayer.getPlayer(), FieldBoostPayload.CHANNEL,
+                new FieldBoostPayload(Dice.BUFF_NAME, zones, item.getDuration().toMillis()));
 
         NotificationService.success(simulatorPlayer, "§aВыпали поля: §f%s", fieldDisplayNames);
         return new BigNumber(1);

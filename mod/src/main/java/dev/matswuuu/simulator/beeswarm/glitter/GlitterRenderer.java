@@ -2,7 +2,7 @@ package dev.matswuuu.simulator.beeswarm.glitter;
 
 import dev.matswuuu.message.MessageService;
 import dev.matswuuu.simulator.Bean;
-import dev.matswuuu.simulator.beeswarm.dice.DicePayload;
+import dev.matswuuu.simulator.beeswarm.field.FieldBoostPayload;
 import dev.xdark.clientapi.entity.EntityPlayerSP;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.math.MutableV3;
@@ -18,7 +18,6 @@ import gg.cristalix.particle.system.values.StableDoubleValue;
 import gg.cristalix.particle.system.zone.IParticleZone;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -34,8 +33,8 @@ import static gg.cristalix.particle.system.texture.ParticleTextures.GLITTER_6;
 import static gg.cristalix.particle.system.texture.ParticleTextures.GLITTER_7;
 
 /**
- * Sprinkles glitter over the fields the player boosted ({@link GlitterPayload}, or several at once
- * with {@link DicePayload}) with a {@link ParticleSystem}: every tick while a boost lasts,
+ * Sprinkles glitter over the fields the player boosted ({@link FieldBoostPayload}) with a
+ * {@link ParticleSystem}: every tick while a boost lasts,
  * {@value #PARTICLES_PER_TICK} sparkles spawn at random over each field zone's bounds, just above
  * its flowers, and slowly float up. One boost per name; a new payload replaces all its fields.
  *
@@ -75,7 +74,7 @@ public class GlitterRenderer implements Bean {
     private final MutableV3 center = new MutableV3();
 
     /**
-     * key = glitter or dice buff name. Written from the payload thread, read on the tick thread.
+     * key = boost buff name, see {@link FieldBoostPayload#getName()}. Written from the payload thread, read on the tick thread.
      */
     private final Map<String, ActiveGlitter> glitters = new ConcurrentHashMap<>();
 
@@ -83,8 +82,7 @@ public class GlitterRenderer implements Bean {
     public void init() {
         WorldContext.add(particleSystem);
         particleSystem.addTask(new SpawnTask());
-        MessageService.registerListener(GlitterPayload.class, GlitterPayload.CHANNEL, this::onGlitter);
-        MessageService.registerListener(DicePayload.class, DicePayload.CHANNEL, this::onDice);
+        MessageService.registerListener(FieldBoostPayload.class, FieldBoostPayload.CHANNEL, this::onFieldBoost);
     }
 
     @Override
@@ -94,32 +92,20 @@ public class GlitterRenderer implements Bean {
         WorldContext.remove(particleSystem);
     }
 
-    private void onGlitter(GlitterPayload payload) {
-        double[] min = payload.getMin();
-        double[] max = payload.getMax();
-        if (payload.getDurationMillis() <= 0 || min == null || max == null) {
+    private void onFieldBoost(FieldBoostPayload payload) {
+        List<FieldBoostPayload.Zone> zones = payload.getZones();
+        List<Area> areas = new ArrayList<>(zones == null ? 0 : zones.size());
+        if (zones != null) {
+            for (FieldBoostPayload.Zone zone : zones) {
+                if (zone == null || zone.getMin() == null || zone.getMax() == null) continue;
+                areas.add(createArea(zone.getMin(), zone.getMax()));
+            }
+        }
+        if (payload.getDurationMillis() <= 0 || areas.isEmpty()) {
             glitters.remove(payload.getName());
             return;
         }
 
-        glitters.put(payload.getName(), new ActiveGlitter(
-                Collections.singletonList(createArea(min, max)),
-                System.currentTimeMillis() + payload.getDurationMillis()
-        ));
-    }
-
-    private void onDice(DicePayload payload) {
-        List<DicePayload.Zone> zones = payload.getZones();
-        if (payload.getDurationMillis() <= 0 || zones == null || zones.isEmpty()) {
-            glitters.remove(payload.getName());
-            return;
-        }
-
-        List<Area> areas = new ArrayList<>(zones.size());
-        for (DicePayload.Zone zone : zones) {
-            if (zone == null || zone.getMin() == null || zone.getMax() == null) continue;
-            areas.add(createArea(zone.getMin(), zone.getMax()));
-        }
         glitters.put(payload.getName(), new ActiveGlitter(
                 areas,
                 System.currentTimeMillis() + payload.getDurationMillis()
