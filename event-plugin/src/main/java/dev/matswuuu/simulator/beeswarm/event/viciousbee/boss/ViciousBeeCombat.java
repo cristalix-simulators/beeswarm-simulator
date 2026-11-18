@@ -51,11 +51,11 @@ class ViciousBeeCombat {
     /**
      * How far from the side of the vicious bee, horizontally, the first spot is.
      */
-    private static final double ATTACK_DISTANCE = 0.5;
+    private static final double ATTACK_DISTANCE = 0.15;
     /**
      * The spots move out with {@code sqrt(spot)} by this much, so a crowd of bees does not overlap.
      */
-    private static final double SPOT_DISTANCE_STEP = 0.25;
+    private static final double SPOT_DISTANCE_STEP = 0.15;
     /**
      * How high up the vicious bee, as a share of its height, a bee attacks.
      */

@@ -41,6 +41,11 @@ public class BeeSwarmService implements Bean {
 
     private final BeeClock clock = new BeeClock();
     private final double[] position = new double[3];
+    private final double[] mobPosition = new double[3];
+    /**
+     * The x and z an attacking bee faces, see {@link #locateTarget}.
+     */
+    private final double[] faceAt = new double[2];
     /**
      * key = slot id
      */
@@ -205,20 +210,41 @@ public class BeeSwarmService implements Bean {
             if (!bee.hasEntity()) {
                 bee.attach(spawnEntity(currentWorld, model, x, y, z), x, y, z);
             }
+            BeeWaypoint attack = flight == null ? null : flight.attackWaypoint(tick);
             if (flight == null) {
                 bee.moveTowards(x, y, z, frameSeconds);
             } else {
-                bee.fly(flight, x, y, z, frameSeconds);
+                bee.fly(flight, x, y, z, frameSeconds, attack != null && locateTarget(attack) ? faceAt : null);
             }
             bee.animate(
                     flight != null && flight.isGathering(tick),
                     flight != null && flight.isConverting(tick),
-                    flight != null && flight.isAttacking(tick)
+                    attack != null
             );
         }
 
         entityPositions.keySet().retainAll(trackedThisFrame);
         trackedThisFrame.clear();
+    }
+
+    /**
+     * Writes the x and z of the mob a bee attacks from the waypoint it stays at into
+     * {@link #faceAt}: where the mob is drawn, or where it stood when the strike was planned.
+     *
+     * @return {@code false} if the waypoint does not tell where the mob is
+     */
+    private boolean locateTarget(BeeWaypoint waypoint) {
+        double[] origin = waypoint.getOrigin();
+        if (origin == null) return false;
+
+        if (locateEntity(waypoint.getEntityId(), mobPosition)) {
+            faceAt[0] = mobPosition[0];
+            faceAt[1] = mobPosition[2];
+        } else {
+            faceAt[0] = origin[0];
+            faceAt[1] = origin[2];
+        }
+        return true;
     }
 
     /**

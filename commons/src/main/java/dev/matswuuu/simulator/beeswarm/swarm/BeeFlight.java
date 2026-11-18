@@ -67,16 +67,28 @@ public class BeeFlight {
      * to the next is not attacking.
      */
     public boolean isAttacking(double tick) {
+        return attackWaypoint(tick) != null;
+    }
+
+    /**
+     * Not a bean getter, so Jackson does not write it as a property.
+     *
+     * @param tick the server tick, fractional on the client
+     * @return the waypoint the bee stays at beside the mob it is {@link #isAttacking attacking} then,
+     * or {@code null} if it is not attacking
+     */
+    public BeeWaypoint attackWaypoint(double tick) {
         for (int next = 1; next < waypoints.size(); next++) {
             BeeWaypoint from = waypoints.get(next - 1);
             BeeWaypoint to = waypoints.get(next);
             if (tick < from.getTick() || tick >= to.getTick()) continue;
 
-            return from.getAnchor() == BeeWaypoint.Anchor.MOB
+            boolean attacking = from.getAnchor() == BeeWaypoint.Anchor.MOB
                     && to.getAnchor() == BeeWaypoint.Anchor.MOB
                     && Arrays.equals(from.getPoint(), to.getPoint());
+            return attacking ? from : null;
         }
-        return false;
+        return null;
     }
 
     /**

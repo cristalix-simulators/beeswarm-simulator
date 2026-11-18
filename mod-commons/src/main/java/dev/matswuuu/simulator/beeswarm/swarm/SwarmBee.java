@@ -20,7 +20,8 @@ import java.util.Objects;
  *
  * <p>On a flight the armor stand is where the flight puts the bee, because the server acts the
  * moment the bee gets somewhere. Only the gap a new flight opens, to where the bee was drawn, closes
- * over a moment instead of making the bee jump.
+ * over a moment instead of making the bee jump. A bee attacking a mob faces the mob rather than
+ * where it moves.
  *
  * <p>The model plays its own animation, except while the bee gathers pollen on a flower, when it
  * plays the bee's gather animation instead, and while it converts pollen in its hive slot, when it
@@ -164,8 +165,10 @@ class SwarmBee {
 
     /**
      * @param flight the flight the target comes from, told apart from the last one by identity
+     * @param faceAt the x and z the bee turns to face, as the mob it attacks, or {@code null} to
+     *               turn towards where it moves
      */
-    void fly(BeeFlight flight, double targetX, double targetY, double targetZ, double frameSeconds) {
+    void fly(BeeFlight flight, double targetX, double targetY, double targetZ, double frameSeconds, double[] faceAt) {
         double previousX = x;
         double previousZ = z;
 
@@ -189,7 +192,23 @@ class SwarmBee {
         x = targetX + gapX;
         y = targetY + gapY;
         z = targetZ + gapZ;
-        place(previousX, previousZ, frameSeconds);
+        if (faceAt == null) {
+            place(previousX, previousZ, frameSeconds);
+        } else {
+            face(faceAt[0], faceAt[1], frameSeconds);
+        }
+    }
+
+    /**
+     * Turns the bee towards the point and moves the armor stand.
+     */
+    private void face(double faceX, double faceZ, double frameSeconds) {
+        double dx = faceX - x;
+        double dz = faceZ - z;
+        if (frameSeconds > 0 && dx * dx + dz * dz > 1.0E-6) {
+            turnTowards(Math.toDegrees(Math.atan2(-dx, dz)), frameSeconds);
+        }
+        apply();
     }
 
     /**
@@ -237,14 +256,27 @@ class SwarmBee {
             double movedZ = z - previousZ;
             double minDistance = MIN_TURN_SPEED * frameSeconds;
             if (movedX * movedX + movedZ * movedZ > minDistance * minDistance) {
-                double targetYaw = Math.toDegrees(Math.atan2(-movedX, movedZ));
-                double turn = ((targetYaw - yaw) % 360 + 540) % 360 - 180;
-                double eased = turn * (1 - Math.exp(-frameSeconds / TURN_LAG_SECONDS));
-                double maxTurn = MAX_TURN_SPEED * frameSeconds;
-                yaw += Math.max(-maxTurn, Math.min(maxTurn, eased));
+                turnTowards(Math.toDegrees(Math.atan2(-movedX, movedZ)), frameSeconds);
             }
         }
+        apply();
+    }
 
+    /**
+     * Eases the yaw towards the target yaw, the short way round and no faster than
+     * {@link #MAX_TURN_SPEED}.
+     */
+    private void turnTowards(double targetYaw, double frameSeconds) {
+        double turn = ((targetYaw - yaw) % 360 + 540) % 360 - 180;
+        double eased = turn * (1 - Math.exp(-frameSeconds / TURN_LAG_SECONDS));
+        double maxTurn = MAX_TURN_SPEED * frameSeconds;
+        yaw += Math.max(-maxTurn, Math.min(maxTurn, eased));
+    }
+
+    /**
+     * Moves the armor stand to where the bee is, facing its yaw.
+     */
+    private void apply() {
         yaw = ((yaw % 360) + 540) % 360 - 180;
         float drawnYaw = (float) yaw;
 
