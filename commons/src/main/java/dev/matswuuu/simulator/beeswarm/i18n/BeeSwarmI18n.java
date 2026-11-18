@@ -87,6 +87,14 @@ public final class BeeSwarmI18n {
     public static final String BLENDER_MENU_SPEEDUP_BUTTON = "i18n.simulator.beeswarm.blender.menu.speedup_button";
     public static final String BLENDER_MENU_CLAIM_BUTTON = "i18n.simulator.beeswarm.blender.menu.claim_button";
     public static final String BLENDER_MENU_CANCEL_BUTTON = "i18n.simulator.beeswarm.blender.menu.cancel_button";
+    /**
+     * Args: item display name, the speedup price as text.
+     */
+    public static final String BLENDER_MENU_SPEEDUP_CONFIRM = "i18n.simulator.beeswarm.blender.menu.speedup_confirm";
+    /**
+     * Args: item display name, how many unfinished items are cancelled.
+     */
+    public static final String BLENDER_MENU_CANCEL_CONFIRM = "i18n.simulator.beeswarm.blender.menu.cancel_confirm";
 
     // Vicious bee event
 

@@ -389,9 +389,7 @@ public class BlenderMenu extends AbstractMenu {
         double totalMillis = quantity.toDouble() * duration;
 
         boolean complete = craft.isComplete() || elapsed >= totalMillis;
-        BigNumber crafted = complete
-                ? quantity
-                : new BigNumber((double) elapsed / duration).floor().atMost(quantity);
+        BigNumber crafted = getCrafted();
         long leftMillis = complete ? 0 : (long) Math.min(Long.MAX_VALUE, totalMillis - elapsed);
         double progress = complete ? 1 : Math.min(1, elapsed / totalMillis);
         craftProgressBar.setProgressInstant(progress);
@@ -402,7 +400,7 @@ public class BlenderMenu extends AbstractMenu {
         this.craftProgressKey = key;
 
         craftProgressText.setValue(SimulatorI18n.of(BeeSwarmI18n.BLENDER_MENU_CRAFT_PROGRESS,
-                craft.getItem().getDisplayName(), crafted.getFormatted(), quantity.getFormatted()));
+                crafted.getFormatted(), quantity.getFormatted()));
         craftProgressBar.setText(complete
                 ? BeeSwarmI18n.BLENDER_MENU_COMPLETE
                 : TimeUtils.formatDuration(TimeUnit.MILLISECONDS, Math.max(1_000, leftMillis)));
@@ -426,11 +424,30 @@ public class BlenderMenu extends AbstractMenu {
         waitForServer();
     }
 
+    /**
+     * @return how many items of {@link #craft} are finished by now, counted locally
+     */
+    private BigNumber getCrafted() {
+        BigNumber quantity = craft.getQuantity();
+        long duration = Math.max(1, craft.getCraftDurationMillis());
+        long elapsed = craft.getElapsedMillis() + (System.currentTimeMillis() - craftReceivedAt);
+        if (craft.isComplete() || elapsed >= quantity.toDouble() * duration) return quantity;
+        return new BigNumber((double) elapsed / duration).floor().atMost(quantity);
+    }
+
     private void speedup() {
         if (craft == null || waitingForServer) return;
 
-        MessageService.get().sendJson(BlenderSpeedupPayload.CHANNEL, new BlenderSpeedupPayload(craft.getItemName()));
-        waitForServer();
+        // The craft the player confirms is the one they saw, even if a refresh lands meanwhile
+        String itemName = craft.getItemName();
+        String message = SimulatorI18n.of(BeeSwarmI18n.BLENDER_MENU_SPEEDUP_CONFIRM,
+                craft.getItem().getDisplayName(), formatPrice(craft.getSpeedupPrice()));
+        confirm(message, confirmed -> {
+            if (!confirmed || waitingForServer) return;
+
+            MessageService.get().sendJson(BlenderSpeedupPayload.CHANNEL, new BlenderSpeedupPayload(itemName));
+            waitForServer();
+        });
     }
 
     private void claim() {
@@ -443,8 +460,29 @@ public class BlenderMenu extends AbstractMenu {
     private void cancel() {
         if (craft == null || waitingForServer) return;
 
-        MessageService.get().sendJson(BlenderCancelPayload.CHANNEL, new BlenderCancelPayload(craft.getItemName()));
-        waitForServer();
+        String itemName = craft.getItemName();
+        BigNumber unfinished = craft.getQuantity().subtract(getCrafted());
+        String message = SimulatorI18n.of(BeeSwarmI18n.BLENDER_MENU_CANCEL_CONFIRM,
+                craft.getItem().getDisplayName(), unfinished.getFormatted());
+        confirm(message, confirmed -> {
+            if (!confirmed || waitingForServer) return;
+
+            MessageService.get().sendJson(BlenderCancelPayload.CHANNEL, new BlenderCancelPayload(itemName));
+            waitForServer();
+        });
+    }
+
+    /**
+     * @return the countable items as {@code "name x quantity"}, comma separated
+     */
+    private static String formatPrice(List<GameObject> price) {
+        StringBuilder builder = new StringBuilder();
+        for (GameObject item : price) {
+            if (builder.length() > 0) builder.append("§r, ");
+            builder.append(item.getDisplayName()).append(" §fx")
+                    .append(((CountableItem) item).getQuantity().getFormatted());
+        }
+        return builder.toString();
     }
 
     /**
