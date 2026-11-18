@@ -7,7 +7,6 @@ import dev.matswuuu.simulator.game.GameObjectDefinition;
 import dev.matswuuu.simulator.stat.HasStatsDefinition;
 import dev.matswuuu.simulator.stat.range.StatRangeSet;
 import dev.matswuuu.simulator.visual.display.Display;
-import dev.matswuuu.simulator.visual.display.item.BukkitItemDisplay;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -27,7 +26,7 @@ public abstract class EquipmentDefinition implements GameObjectDefinition<Equipm
     private String description;
     @Valid
     @NotNull
-    private BukkitItemDisplay itemDisplay;
+    private Display display;
     @Valid
     @NotNull
     private StatRangeSet stats;
@@ -57,11 +56,6 @@ public abstract class EquipmentDefinition implements GameObjectDefinition<Equipm
     @Override
     public List<String> getExtraDescription() {
         return getDisplayStats();
-    }
-
-    @Override
-    public Display getDisplay() {
-        return itemDisplay;
     }
 
     @Override

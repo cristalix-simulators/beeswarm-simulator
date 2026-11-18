@@ -5,6 +5,8 @@ import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentDefinition;
 import dev.matswuuu.simulator.beeswarm.equipment.tool.Tool;
 import dev.matswuuu.simulator.beeswarm.flower.pattern.CollectPattern;
 import dev.matswuuu.simulator.game.GameObject;
+import dev.matswuuu.simulator.visual.display.item.ItemDisplay;
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -31,6 +33,11 @@ public class ToolDefinition extends EquipmentDefinition {
     @Override
     public EquipmentType getEquipmentType() {
         return EquipmentType.TOOL;
+    }
+
+    @AssertTrue(message = "Tool display must be an item")
+    public boolean isItemDisplay() {
+        return getDisplay() instanceof ItemDisplay;
     }
 
     @Override

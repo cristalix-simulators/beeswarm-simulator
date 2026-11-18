@@ -7,7 +7,6 @@ import dev.matswuuu.simulator.game.IdentifiableGameObject;
 import dev.matswuuu.simulator.stat.HasStats;
 import dev.matswuuu.simulator.stat.Stat;
 import dev.matswuuu.simulator.visual.display.Display;
-import dev.matswuuu.simulator.visual.display.item.ItemDisplay;
 import lombok.Data;
 
 import java.util.Collection;
@@ -28,8 +27,8 @@ public abstract class Equipment implements IdentifiableGameObject, HasStats, Has
     private String displayName;
     @SerializedName("description")
     private String description;
-    @SerializedName("itemDisplay")
-    private ItemDisplay itemDisplay;
+    @SerializedName("display")
+    private Display display;
     @SerializedName("rawStats")
     private Set<Stat> rawStats = new LinkedHashSet<>();
     /**
@@ -72,7 +71,7 @@ public abstract class Equipment implements IdentifiableGameObject, HasStats, Has
 
     @Override
     public Display getDisplay() {
-        return itemDisplay;
+        return display;
     }
 
     @Override

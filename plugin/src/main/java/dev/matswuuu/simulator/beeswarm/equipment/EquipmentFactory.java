@@ -33,7 +33,7 @@ public abstract class EquipmentFactory<P extends EquipmentDefinition, T extends 
         if (definition.supports(equipment)) {
             equipment.setDisplayName(definition.getDisplayName());
             equipment.setDescription(definition.getDescription());
-            equipment.setItemDisplay(definition.getItemDisplay());
+            equipment.setDisplay(definition.getDisplay());
             equipment.setRawStats(definition.getStats().random());
             equipment.setPassiveAbilities(definition.getPassiveAbilities());
         }

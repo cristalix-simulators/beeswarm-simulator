@@ -2,6 +2,7 @@ package dev.matswuuu.simulator.beeswarm.equipment.tool;
 
 import dev.matswuuu.simulator.beeswarm.equipment.listener.EquipmentListener;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
+import dev.matswuuu.simulator.visual.display.Display;
 import dev.matswuuu.simulator.visual.display.item.ItemDisplay;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -18,7 +19,10 @@ public class ToolEquipmentListener implements EquipmentListener<Tool> {
     @Override
     public void onEquip(BeeSwarmPlayer simulatorPlayer, Tool tool) {
         Player player = simulatorPlayer.getPlayer();
-        ItemDisplay itemDisplay = tool.getItemDisplay();
+        Display display = tool.getDisplay();
+        if (!(display instanceof ItemDisplay itemDisplay)) {
+            return;
+        }
         ItemStack item = itemDisplay.getItem();
 
         PlayerInventory inventory = player.getInventory();
