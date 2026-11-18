@@ -9,6 +9,7 @@ import lombok.Data;
 import org.hibernate.validator.constraints.time.DurationMin;
 
 import java.time.Duration;
+import java.util.Collections;
 import java.util.Map;
 
 /**
@@ -55,7 +56,7 @@ public class BlenderRecipe {
      * them instantly, by name. Empty if the recipe cannot be sped up.
      */
     @NotNull
-    private Map<@NotBlank String, @NotNull BigNumber> speedupPrice = Map.of();
+    private Map<@NotBlank String, @NotNull BigNumber> speedupPrice = Collections.emptyMap();
     /**
      * How many unfinished items one {@link #speedupPrice} finishes instantly.
      */

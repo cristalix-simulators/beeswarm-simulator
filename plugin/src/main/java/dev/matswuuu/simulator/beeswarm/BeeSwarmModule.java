@@ -604,8 +604,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         PluginManager pluginManager = plugin.getServer().getPluginManager();
         pluginManager.registerEvents(new PlayerInteractSproutEventListener(sproutService, glossaryMenu), plugin);
         pluginManager.registerEvents(new PlayerFlexibleNpcInteractAntChallengeListener(antChallengeService), plugin);
-        pluginManager.registerEvents(
-                new PlayerZoneCollisionInstantConverterListener(instantConverterMenu), plugin);
+        pluginManager.registerEvents(new PlayerZoneCollisionInstantConverterListener(instantConverterMenu), plugin);
         pluginManager.registerEvents(new PlayerZoneCollisionBlenderListener(blenderMenu), plugin);
     }
 

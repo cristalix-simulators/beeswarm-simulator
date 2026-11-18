@@ -28,7 +28,7 @@ public class BlenderRecipeData {
     @SerializedName("item")
     private GameObject item;
     /**
-     * How long crafting one item takes, in milliseconds.
+     * How long crafting one item takes.
      */
     @SerializedName("craftDurationMillis")
     private long craftDurationMillis;
