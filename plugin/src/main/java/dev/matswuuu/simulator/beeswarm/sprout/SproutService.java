@@ -40,6 +40,7 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -116,6 +117,9 @@ public class SproutService implements PollenCollectListener {
      * Spawns a sprout without a summoner on a random allowed field that has no sprout yet, every
      * {@link SproutConfig#getRandomSpawnInterval()}. The first spawn comes one interval after startup;
      * when every allowed field is taken, the spawn is skipped until the next interval.
+     *
+     * <p>Only definitions whose {@link SproutDefinition#getSpawnTime()} contains the current time of
+     * day of the field's world take part in the roll; when none does, the spawn is skipped too.
      */
     private void tickRandomSpawn(long now) {
         long interval = sproutConfig.get().getRandomSpawnInterval().toMillis();
@@ -136,7 +140,15 @@ public class SproutService implements PollenCollectListener {
             return;
         }
         Field field = candidates.get(ThreadLocalRandom.current().nextInt(candidates.size()));
-        spawnSprout(null, field, null);
+
+        long dayTime = Math.floorMod(field.getZone().getWorld().getTime(), 24000L);
+        List<SproutDefinition> definitions = sproutConfig.get().getSprouts().stream()
+                .filter(definition -> definition.canSpawnAt(dayTime))
+                .toList();
+        if (definitions.isEmpty()) {
+            return;
+        }
+        spawnSprout(definitions, field, null);
     }
 
     private void removeExpired(long now) {
@@ -190,6 +202,14 @@ public class SproutService implements PollenCollectListener {
      * @throws IllegalStateException if sprouts cannot be planted on the field, or one is already planted on it
      */
     public Sprout spawnSprout(SproutBean bean, Field field, UUID summonerId) {
+        return spawnSprout(sproutConfig.get().getSprouts(), field, summonerId);
+    }
+
+    /**
+     * Spawns a sprout for the field, picked at random from {@code definitions} with
+     * {@link SproutDefinition#getSpawnProbability()} as its weight.
+     */
+    private Sprout spawnSprout(Collection<SproutDefinition> definitions, Field field, UUID summonerId) {
         if (!isAllowedField(field)) {
             throw new IllegalStateException("Sprouts cannot be planted on field: %s".formatted(field.getName()));
         }
@@ -197,8 +217,7 @@ public class SproutService implements PollenCollectListener {
             throw new IllegalStateException("A sprout is already planted on field: %s".formatted(field.getName()));
         }
 
-        var picker = new WeightedRandomPicker<>(
-                sproutConfig.get().getSprouts(), SproutDefinition::getSpawnProbability);
+        var picker = new WeightedRandomPicker<>(definitions, SproutDefinition::getSpawnProbability);
         SproutDefinition definition = picker.pick();
         Sprout sprout = generate(definition, field);
         sprout.setSummonerId(summonerId);
