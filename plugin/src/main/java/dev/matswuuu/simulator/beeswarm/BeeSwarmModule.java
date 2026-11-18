@@ -267,6 +267,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 beeAbilityService,
                 mobService,
                 antChallengeService,
+                equipmentService,
                 configModule.getEquipmentConfig()
         );
     }

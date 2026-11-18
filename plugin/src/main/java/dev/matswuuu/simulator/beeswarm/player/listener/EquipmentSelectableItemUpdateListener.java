@@ -50,7 +50,7 @@ public class EquipmentSelectableItemUpdateListener implements PayloadListener<Se
         Equipment equipment = found.get();
         if (payload.isSelected() == equipment.isSelected()) return;
         if (payload.isSelected()) {
-            equipmentService.equip(simulatorPlayer, equipment);
+            equipmentService.equip(simulatorPlayer, equipment, false);
         } else {
             equipmentService.unequip(simulatorPlayer, equipment);
         }

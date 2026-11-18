@@ -5,6 +5,7 @@ import dev.matswuuu.simulator.battlepass.BattlePassService;
 import dev.matswuuu.simulator.beeswarm.bee.BeeService;
 import dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbilityService;
 import dev.matswuuu.simulator.beeswarm.equipment.Equipment;
+import dev.matswuuu.simulator.beeswarm.equipment.EquipmentService;
 import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentConfig;
 import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentDefinition;
 import dev.matswuuu.simulator.beeswarm.hive.HivePollenConversionService;
@@ -53,6 +54,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
     private final BeeAbilityService beeAbilityService;
     private final MobService mobService;
     private final AntChallengeService antChallengeService;
+    private final EquipmentService equipmentService;
     private final ConfigSupplier<EquipmentConfig> equipmentConfig;
 
     public BeeSwarmPlayerInitializer(SimulatorWorldService worldService,
@@ -85,6 +87,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
                                      BeeAbilityService beeAbilityService,
                                      MobService mobService,
                                      AntChallengeService antChallengeService,
+                                     EquipmentService equipmentService,
                                      ConfigSupplier<EquipmentConfig> equipmentConfig) {
         super(
                 BIND_CATEGORY,
@@ -119,6 +122,7 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
         this.beeAbilityService = beeAbilityService;
         this.mobService = mobService;
         this.antChallengeService = antChallengeService;
+        this.equipmentService = equipmentService;
         this.equipmentConfig = equipmentConfig;
     }
 
@@ -138,49 +142,34 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
      * added to the inventory. Initial equipment the player does not own yet is added and equipped
      * if its slot is empty; owning it already means an empty slot was the player's choice.
      */
+    @SuppressWarnings("unchecked")
     private void initializeEquipment(BeeSwarmPlayer simulatorPlayer) {
-        List<Equipment> legacy = new ArrayList<>(simulatorPlayer.getEquipment().values());
-
-        List<Equipment> owned = simulatorPlayer.getInventory()
+        List<Equipment> items = simulatorPlayer.getInventory()
                 .getItems(BeeSwarmInventorySections.EQUIPMENT, Equipment.class);
-        for (Equipment equipment : owned) {
+        for (Equipment equipment : items) {
             if (!equipment.isSelected()) continue;
             if (isSlotTaken(simulatorPlayer, equipment)) {
                 equipment.setSelected(false);
             } else {
-                simulatorPlayer.setEquipment(equipment);
-            }
-        }
-
-        for (Equipment equipment : legacy) {
-            if (isSlotTaken(simulatorPlayer, equipment)) continue;
-            Equipment match = owned.stream()
-                    .filter(item -> item.getName().equals(equipment.getName()))
-                    .findFirst()
-                    .orElse(null);
-            if (match == null) {
-                addEquipment(simulatorPlayer, equipment);
-            } else {
-                simulatorPlayer.setEquipment(match);
+                equipmentService.equip(simulatorPlayer, equipment, true);
             }
         }
 
         for (String name : equipmentConfig.get().getInitialEquipment()) {
-            if (simulatorPlayer.getInventory().getItem(BeeSwarmInventorySections.EQUIPMENT, name).isPresent()) continue;
+            if (simulatorPlayer.getInventory()
+                    .getItem(BeeSwarmInventorySections.EQUIPMENT, name).isPresent()) continue;
+
             Equipment equipment = gameObjectService.create(name);
-            if (isSlotTaken(simulatorPlayer, equipment)) continue;
-            addEquipment(simulatorPlayer, equipment);
+            ((SimulatorPlayerService<BeeSwarmPlayer>) playerService).addItem(simulatorPlayer, equipment);
+
+            if (!isSlotTaken(simulatorPlayer, equipment)) {
+                equipmentService.equip(simulatorPlayer, equipment, true);
+            }
         }
     }
 
     private boolean isSlotTaken(BeeSwarmPlayer simulatorPlayer, Equipment equipment) {
         return simulatorPlayer.getEquipment(equipment.getEquipmentType()).isPresent();
-    }
-
-    @SuppressWarnings("unchecked")
-    private void addEquipment(BeeSwarmPlayer simulatorPlayer, Equipment equipment) {
-        ((SimulatorPlayerService<BeeSwarmPlayer>) playerService).addItem(simulatorPlayer, equipment);
-        simulatorPlayer.setEquipment(equipment);
     }
 
     @Override

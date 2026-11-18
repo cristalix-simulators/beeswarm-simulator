@@ -24,9 +24,15 @@ public class EquipmentService {
      * listener that supports it.
      */
     @SuppressWarnings({"rawtypes", "unchecked"})
-    public void equip(BeeSwarmPlayer simulatorPlayer, Equipment equipment) {
+    public void equip(BeeSwarmPlayer simulatorPlayer,
+                      Equipment equipment,
+                      boolean silent) {
         simulatorPlayer.setEquipment(equipment);
-        NotificationService.success(simulatorPlayer, "§aВы экипировали %s", equipment.getDisplayName());
+
+        if (!silent) {
+            NotificationService.success(simulatorPlayer, "§aВы экипировали %s", equipment.getDisplayName());
+        }
+
         for (EquipmentListener listener : listeners) {
             if (listener.supports(equipment)) {
                 listener.onEquip(simulatorPlayer, equipment);

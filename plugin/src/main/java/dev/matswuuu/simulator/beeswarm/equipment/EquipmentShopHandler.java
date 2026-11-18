@@ -62,7 +62,7 @@ public class EquipmentShopHandler implements ShopHandler<BeeSwarmPlayer> {
             }
         }
 
-        equipmentService.equip(simulatorPlayer, bought);
+        equipmentService.equip(simulatorPlayer, bought, false);
         return true;
     }
 
