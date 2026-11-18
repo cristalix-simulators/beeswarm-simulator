@@ -4,7 +4,6 @@ import dev.matswuuu.message.MessageService;
 import dev.matswuuu.simulator.beeswarm.i18n.BeeSwarmI18n;
 import dev.matswuuu.simulator.element.CompoundDisplay;
 import dev.matswuuu.simulator.element.ResourceLayout;
-import dev.matswuuu.simulator.element.block.BlockElement;
 import dev.matswuuu.simulator.element.menu.AbstractMenu;
 import dev.matswuuu.simulator.element.amount.AmountInput;
 import dev.matswuuu.simulator.element.scroll.LazyVerticalScroll;
@@ -15,11 +14,11 @@ import dev.matswuuu.simulator.game.resource.GameResource;
 import dev.matswuuu.simulator.i18n.SimulatorI18n;
 import dev.matswuuu.simulator.number.BigNumber;
 import dev.matswuuu.simulator.util.TimeUtils;
+import dev.xdark.clientapi.render.font.Font;
 import gg.cristalix.enginex.element.AbstractElement;
-import gg.cristalix.enginex.element.Container;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.button.Button;
-import gg.cristalix.enginex.element.carved.ProgressBar;
+import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
@@ -41,34 +40,21 @@ import java.util.concurrent.TimeUnit;
 public class BlenderMenu extends AbstractMenu {
 
     private static final V3 ITEM_SIZE = new V3(68, 68);
-    private static final int COLUMNS = 5;
-    private static final int ROWS = 7;
-    private static final double RIGHT_X = 380;
+    private static final int COLUMNS = 4;
+    private static final int ROWS = 5;
+    private static final double WIDTH = 822;
     private static final double CRAFT_ICON = 48;
     private static final double BUTTON_Y = 38;
 
-    private final LazyVerticalScroll recipeScroll;
-    private final double width;
+    private LazyVerticalScroll recipeScroll;
 
-    private final CompoundDisplay recipeDisplay;
-    private final Text recipeNameText;
-    private final Text recipeDurationText;
-    private final ResourceLayout ingredientsLayout;
-    private final BlockElement<Container> speedupBlock;
-    private final ResourceLayout recipeSpeedupLayout;
-    private final AmountInput amountInput;
-    private final Text totalDurationText;
-    private final Button craftButton;
-
-    private final Text idleText;
-    private final VerticalLayout craftLayout;
-    private final CompoundDisplay craftDisplay;
-    private final Text craftNameText;
-    private final ProgressBar craftProgressBar;
-    private final ResourceLayout craftSpeedupLayout;
-    private final Text craftSpeedupText;
-    private final Button speedupButton;
-    private final Button claimButton;
+    private CompoundDisplay recipeDisplay;
+    private Text recipeNameText;
+    private ResourceLayout ingredientsLayout;
+    private AmountInput amountInput;
+    private Text craftDurationText;
+    private Text totalCraftDurationText;
+    private Button craftButton;
 
     private List<GameObject> balance = Collections.emptyList();
     private Recipe selected;
@@ -83,125 +69,84 @@ public class BlenderMenu extends AbstractMenu {
     private boolean waitingForServer;
 
     public BlenderMenu() {
+        AbstractElement<?> leftBlock = leftBlock();
+
+        double rightWidth = WIDTH - leftBlock.getSizeX() - 14;
+        double rightHeight = leftBlock.getSizeY();
+        AbstractElement<?> rightSelectionBlock = rightSelectionBlock(rightWidth, rightHeight);
+
+        HorizontalLayout layout = new HorizontalLayout()
+                .setSpacing(14)
+                .addChild(leftBlock, rightSelectionBlock);
+        getRootElement()
+                .addChild(layout);
+        setHeader(BeeSwarmI18n.BLENDER_MENU_TITLE);
+    }
+
+    private AbstractElement<?> leftBlock() {
         this.recipeScroll = new LazyVerticalScroll()
                 .setEmptyText(BeeSwarmI18n.BLENDER_MENU_RECIPES_EMPTY)
                 .setElementSize(ITEM_SIZE)
                 .setGrid(COLUMNS, ROWS)
                 .setSpacing(8);
         recipeScroll.setHasMoreData(() -> false);
-        AbstractElement<?> recipesBlock = AbstractMenu.getBlock(BeeSwarmI18n.BLENDER_MENU_RECIPES, recipeScroll.getSizeX(), recipeScroll);
-        this.width = recipeScroll.getSizeX() + 14 + RIGHT_X;
+
+        return new VerticalLayout()
+                .setInset(14)
+                .setSpacing(14)
+                .setColor(AbstractMenu.BACKGROUND_COLOR)
+                .addChild(recipeScroll);
+    }
+
+    private AbstractElement<?> rightSelectionBlock(double width, double height) {
+        double contentWidth = width - 28;
 
         this.recipeDisplay = new CompoundDisplay()
                 .setSize(new V3(64, 64));
         this.recipeNameText = new Text()
-                .setScale(1.5)
-                .setClientAutoSkip((RIGHT_X - 64 - 14) / 1.5);
-        this.recipeDurationText = new Text();
-        VerticalLayout recipeTextLayout = new VerticalLayout()
-                .setSpacing(10)
-                .setOriginAndAlign(Relative.LEFT)
-                .addChild(recipeNameText, recipeDurationText);
-        HorizontalLayout recipeHeader = new HorizontalLayout()
+                .setFont(Font.MINECRAFT_FIVE)
+                .setScale(1.55)
+                .setClientAutoSkip((width - 64 - 14) / 2 / 1.55);
+        HorizontalLayout nameLayout = new HorizontalLayout()
                 .setSpacing(14)
-                .addChild(recipeDisplay, recipeTextLayout);
+                .addChild(recipeDisplay, recipeNameText);
 
-        this.ingredientsLayout = new ResourceLayout();
-        ingredientsLayout.setOriginAndAlign(Relative.CENTER);
-        Container ingredientsContainer = new Container()
-                .setSize(new V3(RIGHT_X, 32))
-                .addChild(ingredientsLayout);
-        AbstractElement<?> ingredientsBlock = AbstractMenu.getBlock(BeeSwarmI18n.BLENDER_MENU_INGREDIENTS, RIGHT_X, ingredientsContainer);
+        this.ingredientsLayout = new ResourceLayout();;
 
-        this.recipeSpeedupLayout = new ResourceLayout();
-        recipeSpeedupLayout.setOriginAndAlign(Relative.CENTER);
-        Container recipeSpeedupContainer = new Container()
-                .setSize(new V3(RIGHT_X, 32))
-                .addChild(recipeSpeedupLayout);
-        this.speedupBlock = AbstractMenu.getBlock(BeeSwarmI18n.BLENDER_MENU_SPEEDUP, RIGHT_X, recipeSpeedupContainer);
+        this.craftDurationText = new Text();
+        this.totalCraftDurationText = new Text();
+        VerticalLayout craftDurationLayout = new VerticalLayout()
+                .setSpacing(10)
+                .addChild(craftDurationText, totalCraftDurationText);
+
+        VerticalLayout infoLayout = new VerticalLayout()
+                .setSpacing(14)
+                .setPos(new V3(14, 14))
+                .addChild(
+                        nameLayout,
+                        AbstractMenu.getBlock(BeeSwarmI18n.BLENDER_MENU_INGREDIENTS, contentWidth, ingredientsLayout),
+                        AbstractMenu.getBlock("время крафта", contentWidth, craftDurationLayout)
+                );
 
         this.amountInput = new AmountInput();
-        amountInput.setSize(new V3(RIGHT_X, BUTTON_Y));
+        amountInput.setSize(new V3(contentWidth, BUTTON_Y));
         amountInput.setChangeListener(amount -> updateRecipeCost());
-
-        this.totalDurationText = new Text()
-                .setOriginAndAlign(Relative.CENTER);
-        Container totalDurationContainer = new Container()
-                .setSize(new V3(RIGHT_X, 16))
-                .addChild(totalDurationText);
 
         this.craftButton = new Button(BeeSwarmI18n.BLENDER_MENU_START)
                 .setButtonColor(AbstractMenu.SUCCESS_BUTTON)
-                .setSize(new V3(RIGHT_X, BUTTON_Y));
+                .setSize(new V3(contentWidth, 38));
         craftButton.registerEvent(ButtonLeftActionEvent.class, event -> startCraft());
 
-        VerticalLayout recipeLayout = new VerticalLayout()
-                .setSpacing(14)
-                .addChild(recipeHeader, ingredientsBlock, speedupBlock, amountInput, totalDurationContainer, craftButton);
-
-        HorizontalLayout topLayout = new HorizontalLayout()
-                .setSpacing(14)
-                .addChild(recipesBlock, recipeLayout);
-
-        this.craftDisplay = new CompoundDisplay()
-                .setSize(new V3(CRAFT_ICON, CRAFT_ICON));
-        this.craftNameText = new Text()
-                .setClientAutoSkip(width - CRAFT_ICON - 14);
-        this.craftProgressBar = new ProgressBar()
-                .setCarveSize(2)
-                .setSize(new V3(width - CRAFT_ICON - 14, 24));
-        VerticalLayout craftTextLayout = new VerticalLayout()
-                .setSpacing(8)
-                .addChild(craftNameText, craftProgressBar);
-        HorizontalLayout craftHeader = new HorizontalLayout()
-                .setSpacing(14)
-                .addChild(craftDisplay, craftTextLayout);
-
-        this.craftSpeedupText = new Text(BeeSwarmI18n.BLENDER_MENU_SPEEDUP_PRICE)
-                .setOriginAndAlign(Relative.LEFT);
-        this.craftSpeedupLayout = new ResourceLayout();
-        craftSpeedupLayout.setOriginAndAlign(Relative.RIGHT);
-        Container craftSpeedupContainer = new Container()
-                .setSize(new V3(width, 32))
-                .addChild(craftSpeedupText, craftSpeedupLayout);
-
-        V3 buttonSize = new V3((width - 10) / 2, BUTTON_Y);
-        this.speedupButton = new Button(BeeSwarmI18n.BLENDER_MENU_SPEEDUP_BUTTON)
-                .setButtonColor(AbstractMenu.FEATURE_BUTTON)
-                .setSize(buttonSize);
-        speedupButton.registerEvent(ButtonLeftActionEvent.class, event -> speedup());
-        this.claimButton = new Button(BeeSwarmI18n.BLENDER_MENU_CLAIM_BUTTON)
-                .setButtonColor(AbstractMenu.SUCCESS_BUTTON)
-                .setSize(buttonSize);
-        claimButton.registerEvent(ButtonLeftActionEvent.class, event -> claim());
-        HorizontalLayout craftButtons = new HorizontalLayout()
+        VerticalLayout controlLayout = new VerticalLayout()
                 .setSpacing(10)
-                .addChild(speedupButton, claimButton);
+                .setPos(new V3(14, -14))
+                .setOriginAndAlign(Relative.BOTTOM_LEFT)
+                .addChild(amountInput, craftButton);
 
-        this.craftLayout = new VerticalLayout()
-                .setSpacing(10)
-                .addChild(craftHeader, craftSpeedupContainer, craftButtons);
-        this.idleText = new Text(BeeSwarmI18n.BLENDER_MENU_IDLE)
-                .setOriginAndAlign(Relative.CENTER);
-        // Advances the craft progress every frame; the text only changes when what it shows does
-        Container craftContainer = new Container() {
-            @Override
-            public void render(double partialTicks, double mouseX, double mouseY) {
-                updateCraftProgress();
-                super.render(partialTicks, mouseX, mouseY);
-            }
-        };
-        craftContainer.setSize(new V3(width, CRAFT_ICON + 32 + BUTTON_Y + 10 * 2))
-                .addChild(craftLayout, idleText);
-        AbstractElement<?> craftBlock = AbstractMenu.getBlock(BeeSwarmI18n.BLENDER_MENU_CURRENT_CRAFT, width, craftContainer);
-
-        VerticalLayout layout = new VerticalLayout()
-                .setInset(14)
-                .setSpacing(14)
+        return new CarvedRectangle()
                 .setColor(AbstractMenu.BACKGROUND_COLOR)
-                .addChild(topLayout, craftBlock);
-        getRootElement().addChild(layout);
-        setHeader(BeeSwarmI18n.BLENDER_MENU_TITLE);
+                .setSize(new V3(width, height))
+                .addChild(infoLayout, controlLayout);
     }
 
     public void setData(OpenBlenderMenuPayload payload) {
@@ -272,15 +217,13 @@ public class BlenderMenu extends AbstractMenu {
         BlenderRecipeData data = recipe.data;
         recipeDisplay.apply(data.getItem());
         recipeNameText.setValue(data.getItem().getDisplayName());
-        recipeDurationText.setValue(SimulatorI18n.of(BeeSwarmI18n.BLENDER_MENU_CRAFT_DURATION,
-                TimeUtils.formatDuration(TimeUnit.MILLISECONDS, data.getCraftDurationMillis())));
 
         boolean canSpeedup = data.getSpeedupPrice() != null && !data.getSpeedupPrice().isEmpty();
-        speedupBlock.getTitleElement().setTitle(canSpeedup
-                ? SimulatorI18n.of(BeeSwarmI18n.BLENDER_MENU_SPEEDUP_PER, data.getSpeedupQuantity().getFormatted())
-                : BeeSwarmI18n.BLENDER_MENU_SPEEDUP_UNAVAILABLE);
-        recipeSpeedupLayout.setResources(BlenderMenu.<GameResource>countables(
-                canSpeedup ? data.getSpeedupPrice() : Collections.<GameObject>emptyList()));
+//        speedupBlock.getTitleElement().setTitle(canSpeedup
+//                ? SimulatorI18n.of(BeeSwarmI18n.BLENDER_MENU_SPEEDUP_PER, data.getSpeedupQuantity().getFormatted())
+//                : BeeSwarmI18n.BLENDER_MENU_SPEEDUP_UNAVAILABLE);
+//        recipeSpeedupLayout.setResources(BlenderMenu.<GameResource>countables(
+//                canSpeedup ? data.getSpeedupPrice() : Collections.emptyList()));
 
         BigNumber max = recipe.getMaxCraftable(balance).atLeast(new BigNumber(1));
         amountInput.setMin(new BigNumber(1));
@@ -294,24 +237,18 @@ public class BlenderMenu extends AbstractMenu {
      * button with whether the player can start it.
      */
     private void updateRecipeCost() {
-        if (selected == null) {
-            recipeNameText.setValue("");
-            recipeDurationText.setValue("");
-            totalDurationText.setValue("");
-            ingredientsLayout.setResources(BlenderMenu.<GameResource>countables(Collections.emptyList()));
-            setCraftButton(BeeSwarmI18n.BLENDER_MENU_SELECT_RECIPE, false);
-            return;
-        }
-
         BigNumber amount = amountInput.getAmount();
         selected.scaleIngredients(amount);
         List<GameObject> ingredients = selected.data.getIngredients();
         ingredientsLayout.setResources(BlenderMenu.<GameResource>countables(ingredients),
                 BlenderMenu.<GameResource>countables(balance));
 
-        double totalMillis = amount.toDouble() * selected.data.getCraftDurationMillis();
-        totalDurationText.setValue(SimulatorI18n.of(BeeSwarmI18n.BLENDER_MENU_TOTAL_DURATION,
-                TimeUtils.formatDuration(TimeUnit.MILLISECONDS, (long) Math.min(totalMillis, Long.MAX_VALUE))));
+        long craftDurationMillis = selected.data.getCraftDurationMillis();
+        double totalMillis = amount.toDouble() * craftDurationMillis;
+        craftDurationText.setValue(SimulatorI18n.of(BeeSwarmI18n.BLENDER_MENU_CRAFT_DURATION,
+                TimeUtils.formatDuration(TimeUnit.MILLISECONDS, craftDurationMillis)));
+        totalCraftDurationText.setValue(SimulatorI18n.of(BeeSwarmI18n.BLENDER_MENU_TOTAL_DURATION,
+                TimeUtils.formatDuration(TimeUnit.MILLISECONDS, (long) totalMillis)));
 
         if (craft != null) {
             setCraftButton(BeeSwarmI18n.BLENDER_MENU_BUSY, false);
@@ -329,52 +266,50 @@ public class BlenderMenu extends AbstractMenu {
     }
 
     private void updateCraft() {
-        boolean hasCraft = craft != null;
-        craftLayout.setEnabled(hasCraft);
-        idleText.setEnabled(!hasCraft);
-        if (!hasCraft) return;
-
-        craftDisplay.apply(craft.getItem());
-        List<GameObject> speedupPrice = craft.getSpeedupPrice() == null
-                ? Collections.<GameObject>emptyList()
-                : craft.getSpeedupPrice();
-        craftSpeedupLayout.setResources(BlenderMenu.<GameResource>countables(speedupPrice),
-                BlenderMenu.<GameResource>countables(balance));
-        craftSpeedupText.setEnabled(!speedupPrice.isEmpty());
-        updateCraftProgress();
+//        boolean hasCraft = craft != null;
+//        craftLayout.setEnabled(hasCraft);
+//        idleText.setEnabled(!hasCraft);
+//        if (!hasCraft) return;
+//
+//        craftDisplay.apply(craft.getItem());
+//        List<GameObject> speedupPrice = craft.getSpeedupPrice();
+//        craftSpeedupLayout.setResources(BlenderMenu.<GameResource>countables(speedupPrice),
+//                BlenderMenu.<GameResource>countables(balance));
+//        craftSpeedupText.setEnabled(!speedupPrice.isEmpty());
+//        updateCraftProgress();
     }
 
     private void updateCraftProgress() {
-        if (craft == null) return;
-
-        BigNumber quantity = craft.getQuantity();
-        long duration = Math.max(1, craft.getCraftDurationMillis());
-        long elapsed = craft.getElapsedMillis() + (System.currentTimeMillis() - craftReceivedAt);
-        double totalMillis = quantity.toDouble() * duration;
-
-        boolean complete = craft.isComplete() || elapsed >= totalMillis;
-        BigNumber crafted = complete ? quantity : new BigNumber((double) elapsed / duration).atMost(quantity);
-        long leftMillis = complete ? 0 : (long) Math.min(Long.MAX_VALUE, totalMillis - elapsed);
-        double progress = complete ? 1 : Math.min(1, elapsed / totalMillis);
-        craftProgressBar.setProgressInstant(progress);
-
-        // Whole seconds are what the text shows, so it only changes when one passes
-        String key = crafted + ":" + (leftMillis + 999) / 1000 + ":" + waitingForServer;
-        if (key.equals(craftProgressKey)) return;
-        this.craftProgressKey = key;
-
-        craftNameText.setValue(SimulatorI18n.of(BeeSwarmI18n.BLENDER_MENU_CRAFT_PROGRESS,
-                craft.getItem().getDisplayName(), crafted.getFormatted(), quantity.getFormatted()));
-        craftProgressBar.setText(complete
-                ? BeeSwarmI18n.BLENDER_MENU_COMPLETE
-                : TimeUtils.formatDuration(TimeUnit.MILLISECONDS, Math.max(1_000, leftMillis)));
-
-        List<GameObject> speedupPrice = craft.getSpeedupPrice();
-        boolean canSpeedup = !complete && speedupPrice != null && !speedupPrice.isEmpty();
-        craftSpeedupLayout.setEnabled(canSpeedup);
-        craftSpeedupText.setEnabled(canSpeedup);
-        speedupButton.setActiveInstant(!waitingForServer && canSpeedup && canAfford(speedupPrice, balance));
-        claimButton.setActiveInstant(!waitingForServer && crafted.greaterThanOrEqual(1));
+//        if (craft == null) return;
+//
+//        BigNumber quantity = craft.getQuantity();
+//        long duration = Math.max(1, craft.getCraftDurationMillis());
+//        long elapsed = craft.getElapsedMillis() + (System.currentTimeMillis() - craftReceivedAt);
+//        double totalMillis = quantity.toDouble() * duration;
+//
+//        boolean complete = craft.isComplete() || elapsed >= totalMillis;
+//        BigNumber crafted = complete ? quantity : new BigNumber((double) elapsed / duration).atMost(quantity);
+//        long leftMillis = complete ? 0 : (long) Math.min(Long.MAX_VALUE, totalMillis - elapsed);
+//        double progress = complete ? 1 : Math.min(1, elapsed / totalMillis);
+//        craftProgressBar.setProgressInstant(progress);
+//
+//        // Whole seconds are what the text shows, so it only changes when one passes
+//        String key = crafted + ":" + (leftMillis + 999) / 1000 + ":" + waitingForServer;
+//        if (key.equals(craftProgressKey)) return;
+//        this.craftProgressKey = key;
+//
+//        craftNameText.setValue(SimulatorI18n.of(BeeSwarmI18n.BLENDER_MENU_CRAFT_PROGRESS,
+//                craft.getItem().getDisplayName(), crafted.getFormatted(), quantity.getFormatted()));
+//        craftProgressBar.setText(complete
+//                ? BeeSwarmI18n.BLENDER_MENU_COMPLETE
+//                : TimeUtils.formatDuration(TimeUnit.MILLISECONDS, Math.max(1_000, leftMillis)));
+//
+//        List<GameObject> speedupPrice = craft.getSpeedupPrice();
+//        boolean canSpeedup = !complete && speedupPrice != null && !speedupPrice.isEmpty();
+//        craftSpeedupLayout.setEnabled(canSpeedup);
+//        craftSpeedupText.setEnabled(canSpeedup);
+//        speedupButton.setActiveInstant(!waitingForServer && canSpeedup && canAfford(speedupPrice, balance));
+//        claimButton.setActiveInstant(!waitingForServer && crafted.greaterThanOrEqual(1));
     }
 
     private void startCraft() {
@@ -405,8 +340,8 @@ public class BlenderMenu extends AbstractMenu {
     private void waitForServer() {
         this.waitingForServer = true;
         craftButton.setActiveInstant(false);
-        speedupButton.setActiveInstant(false);
-        claimButton.setActiveInstant(false);
+//        speedupButton.setActiveInstant(false);
+//        claimButton.setActiveInstant(false);
     }
 
     private static boolean canAfford(List<GameObject> price, List<GameObject> balance) {
