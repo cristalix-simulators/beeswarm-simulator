@@ -12,7 +12,6 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -27,8 +26,8 @@ import java.util.random.RandomGenerator;
  *
  * <p>While the player is in the fight, every bee that attacks at all flies up to its own spot beside
  * the vicious bee and plays its attack animation there for the bee's attack animation duration, and
- * only then does the strike land. Each strike plans the next one from where the vicious bee has flown
- * to since. Spot {@code n} sits {@code n} golden angles round it, a little farther out and higher up
+ * only then does the strike land. The waypoints beside the vicious bee move with it, so the bee keeps
+ * to its spot as the vicious bee flies. Spot {@code n} sits {@code n} golden angles round it, a little farther out and higher up
  * the larger {@code n} is, so any number of bees is spread evenly around it.
  *
  * <p>Once the player is out of the fight, as while waiting to be reborn, or the vicious bee is dead,
@@ -74,11 +73,35 @@ class ViciousBeeCombat {
      * key = slot id
      */
     private final Map<Integer, Trip> trips = new HashMap<>();
+    /**
+     * The vicious bees the bees' waypoints move with, see {@link #locateEntity}. Kept a tick longer
+     * than their trips, so a bee leaving one flies back from beside it rather than from where it was
+     * when the strike was planned.
+     * <p>
+     * key = entity id
+     */
+    private final Map<Integer, ViciousBeeEntity> tracked = new HashMap<>();
 
     ViciousBeeCombat(EventBeeSwarm swarm, ViciousBeeService viciousBeeService, RandomGenerator random) {
         this.swarm = swarm;
         this.viciousBeeService = viciousBeeService;
         this.random = random;
+        swarm.setEntityTracker(this::locateEntity);
+    }
+
+    /**
+     * Tells the swarm where the vicious bee a bee strikes is now, so the bee stays beside it as it
+     * flies.
+     */
+    private boolean locateEntity(int entityId, double[] out) {
+        ViciousBeeEntity entity = tracked.get(entityId);
+        if (entity == null) return false;
+
+        Location location = entity.getLocation();
+        out[0] = location.getX();
+        out[1] = location.getY();
+        out[2] = location.getZ();
+        return true;
     }
 
     /**
@@ -90,6 +113,9 @@ class ViciousBeeCombat {
     List<BeeFlight> tick(int tick, Player owner) {
         Location ownerLocation = owner.getLocation();
         ViciousBeeEntity target = viciousBeeService.getTarget(owner).orElse(null);
+        // The flights planned last tick have replaced the ones that moved with vicious bees left since.
+        tracked.values().removeIf(entity -> trips.values().stream().noneMatch(trip -> trip.entity == entity));
+
         List<BeeFlight> flights = new ArrayList<>();
         for (int slotId : List.copyOf(trips.keySet())) {
             advance(slotId, tick, owner, ownerLocation, target, flights);
@@ -117,8 +143,7 @@ class ViciousBeeCombat {
             return;
         }
 
-        BeeWaypoint start = new BeeWaypoint(tick, Anchor.MOB, trip.attackPoint);
-        flights.add(toTarget(slotId, trip, start, index.getAsInt(), tick, ownerLocation));
+        flights.add(toTarget(slotId, trip, null, index.getAsInt(), tick, ownerLocation));
     }
 
     private void flyBack(int slotId, int tick, Location ownerLocation, List<BeeFlight> flights) {
@@ -151,6 +176,7 @@ class ViciousBeeCombat {
 
             Trip trip = new Trip(bee, target, freeSpot());
             trips.put(slotId, trip);
+            tracked.put(target.getEntityId(), target);
             flights.add(toTarget(slotId, trip, start, index, tick, ownerLocation));
         }
     }
@@ -172,32 +198,39 @@ class ViciousBeeCombat {
 
     /**
      * Plans the strike from where the bee is now: to its spot beside the vicious bee, unless it is
-     * there already, where it plays its attack animation until the strike lands.
+     * there already, where it plays its attack animation until the strike lands. Every waypoint
+     * beside the vicious bee moves with it, so the bee keeps to its spot as the vicious bee flies.
      *
-     * @param start where the bee is, as the flight's first waypoint
+     * @param start where the bee is, as the flight's first waypoint, unused for a bee that struck
+     *              the vicious bee already
      */
     private BeeFlight toTarget(int slotId, Trip trip, BeeWaypoint start, int index, int tick, Location ownerLocation) {
-        double[] point = spotPoint(trip);
+        Location center = trip.entity.getLocation();
+        double[] origin = {center.getX(), center.getY(), center.getZ()};
+        double[] point = spotPoint(trip, center);
+        int entityId = trip.entity.getEntityId();
         int arriveTick = tick;
-        List<BeeWaypoint> waypoints = new ArrayList<>(List.of(start));
-        if (!Arrays.equals(point, trip.attackPoint)) {
+        List<BeeWaypoint> waypoints = new ArrayList<>();
+        if (trip.attackPoint == null) {
             Location from = swarm.locate(index, ownerLocation, tick);
             Location to = new Location(ownerLocation.getWorld(), point[0], point[1], point[2]);
             arriveTick = AbstractBeeSwarm.arrivalTick(tick, from, to);
-            waypoints.add(new BeeWaypoint(arriveTick, Anchor.MOB, point));
+            waypoints.add(start);
         }
+        // A bee that struck already is at its spot, which has moved with the vicious bee since.
+        waypoints.add(BeeWaypoint.mob(arriveTick, point, entityId, origin));
 
         trip.attackPoint = point;
         trip.strikeTick = arriveTick + AbstractBeeSwarm.animationTicks(trip.bee.getAttackAnimationDuration());
-        waypoints.add(new BeeWaypoint(trip.strikeTick, Anchor.MOB, point));
+        waypoints.add(BeeWaypoint.mob(trip.strikeTick, point, entityId, origin));
         return new BeeFlight(slotId, List.copyOf(waypoints));
     }
 
     /**
-     * @return where the trip's spot around the vicious bee is, from where it is now
+     * @param center where the vicious bee is now
+     * @return where the trip's spot around the vicious bee is
      */
-    private double[] spotPoint(Trip trip) {
-        Location center = trip.entity.getLocation();
+    private double[] spotPoint(Trip trip, Location center) {
         double angle = trip.spot * GOLDEN_ANGLE;
         double distance = viciousBeeService.getWidth() / 2.0 + ATTACK_DISTANCE + SPOT_DISTANCE_STEP * Math.sqrt(trip.spot);
         double lift = MAX_ATTACK_LIFT * ((trip.spot * GOLDEN_FRACTION) % 1);

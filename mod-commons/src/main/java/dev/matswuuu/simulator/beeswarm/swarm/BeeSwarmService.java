@@ -3,6 +3,7 @@ package dev.matswuuu.simulator.beeswarm.swarm;
 import dev.matswuuu.message.MessageService;
 import dev.matswuuu.simulator.Bean;
 import dev.matswuuu.simulator.visual.display.model.ModelDisplay;
+import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.entity.EntityPlayerSP;
 import dev.xdark.clientapi.entity.FakeEntityArmorStand;
 import dev.xdark.clientapi.entity.FakeEntityLiving;
@@ -44,8 +45,19 @@ public class BeeSwarmService implements Bean {
      * key = slot id
      */
     private final Map<Integer, BeeFlight> flights = new HashMap<>();
+    /**
+     * Where each entity a flight's waypoints move with was last drawn, so a bee beside a mob that
+     * just despawned stays put until the server calls it back instead of jumping to where the strike
+     * was planned. Only entities asked for this frame are kept.
+     * <p>
+     * key = entity id
+     */
+    private final Map<Integer, double[]> entityPositions = new HashMap<>();
+    private final Set<Integer> trackedThisFrame = new HashSet<>();
+    private final EntityTracker entityTracker = this::locateEntity;
     private List<SwarmBee> bees = new ArrayList<>();
     private World world;
+    private float partialTicks;
     private long lastFrameNanos;
     private int nextEntityId = FIRST_ENTITY_ID;
 
@@ -160,7 +172,7 @@ public class BeeSwarmService implements Bean {
         lastFrameNanos = now;
 
         double tick = clock.now(now);
-        float partialTicks = Enginex.getRenderPartialTicks();
+        partialTicks = Enginex.getRenderPartialTicks();
         double ownerX = player.getPrevX() + (player.getX() - player.getPrevX()) * partialTicks;
         double ownerY = player.getPrevY() + (player.getY() - player.getPrevY()) * partialTicks;
         double ownerZ = player.getPrevZ() + (player.getZ() - player.getPrevZ()) * partialTicks;
@@ -183,7 +195,8 @@ public class BeeSwarmService implements Bean {
                 position[1] += ownerY;
                 position[2] += ownerZ;
             } else {
-                BeeMotion.fly(flight, data.getSeed(), bee.getIndex(), tick, ownerX, ownerY, ownerZ, ownerYaw, position);
+                BeeMotion.fly(flight, data.getSeed(), bee.getIndex(), tick, ownerX, ownerY, ownerZ, ownerYaw,
+                        entityTracker, position);
             }
 
             double x = position[0];
@@ -203,6 +216,34 @@ public class BeeSwarmService implements Bean {
                     flight != null && flight.isAttacking(tick)
             );
         }
+
+        entityPositions.keySet().retainAll(trackedThisFrame);
+        trackedThisFrame.clear();
+    }
+
+    /**
+     * Where an entity a flight's waypoints move with is drawn this frame, or was last drawn if it is
+     * gone from the world.
+     */
+    private boolean locateEntity(int entityId, double[] out) {
+        trackedThisFrame.add(entityId);
+        double[] known = entityPositions.get(entityId);
+        Entity entity = world == null ? null : world.getEntity(entityId);
+        if (entity != null) {
+            if (known == null) {
+                known = new double[3];
+                entityPositions.put(entityId, known);
+            }
+            known[0] = entity.getPrevX() + (entity.getX() - entity.getPrevX()) * partialTicks;
+            known[1] = entity.getPrevY() + (entity.getY() - entity.getPrevY()) * partialTicks;
+            known[2] = entity.getPrevZ() + (entity.getZ() - entity.getPrevZ()) * partialTicks;
+        }
+        if (known == null) return false;
+
+        out[0] = known[0];
+        out[1] = known[1];
+        out[2] = known[2];
+        return true;
     }
 
     /**

@@ -38,9 +38,21 @@ public abstract class AbstractBeeSwarm {
      * key = slot id
      */
     private final Map<Integer, BeeFlight> flights = new HashMap<>();
+    /**
+     * Where the entities the bees' tracking waypoints move with are, see {@link BeeMotion#fly}.
+     */
+    private EntityTracker entityTracker = EntityTracker.NONE;
 
     protected AbstractBeeSwarm(long seed) {
         this.seed = seed;
+    }
+
+    /**
+     * Sets what tells where the entities the bees strike are, as the combat that sends them there
+     * knows. Each swarm has a single one.
+     */
+    public void setEntityTracker(EntityTracker entityTracker) {
+        this.entityTracker = entityTracker;
     }
 
     public List<SwarmBeeData> getBees() {
@@ -155,7 +167,8 @@ public abstract class AbstractBeeSwarm {
 
         double[] position = new double[3];
         BeeMotion.fly(flight, bee.getSeed(), index, tick,
-                ownerLocation.getX(), ownerLocation.getY(), ownerLocation.getZ(), ownerLocation.getYaw(), position);
+                ownerLocation.getX(), ownerLocation.getY(), ownerLocation.getZ(), ownerLocation.getYaw(),
+                entityTracker, position);
         return new Location(ownerLocation.getWorld(), position[0], position[1], position[2]);
     }
 

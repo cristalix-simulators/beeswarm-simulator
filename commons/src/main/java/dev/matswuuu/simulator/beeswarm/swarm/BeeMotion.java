@@ -109,7 +109,9 @@ public strictfp class BeeMotion {
      * <p>Between two waypoints the bee eases out of the first and into the second, bowing upwards
      * the more ground the leg covers. Both ends are evaluated at the tick asked for, so a waypoint
      * that moves with the owner drags its legs along without a jump, and a leg between two such
-     * waypoints curves around the owner instead of cutting through them.
+     * waypoints curves around the owner instead of cutting through them. A waypoint beside a mob that
+     * {@link BeeWaypoint#tracksEntity() tracks} it moves with the mob the same way, so a bee keeps
+     * to the mob it strikes however the mob walks.
      *
      * @param flight   the bee's flight
      * @param seed     the bee's seed
@@ -119,10 +121,12 @@ public strictfp class BeeMotion {
      * @param ownerY   the y of the owner's feet
      * @param ownerZ   the z of the owner's feet
      * @param ownerYaw the owner's yaw in degrees
+     * @param entities where the entities tracking waypoints move with are now
      * @param out      receives the x, y and z coordinates
      */
     public void fly(BeeFlight flight, long seed, int index, double tick,
-                    double ownerX, double ownerY, double ownerZ, double ownerYaw, double[] out) {
+                    double ownerX, double ownerY, double ownerZ, double ownerYaw,
+                    EntityTracker entities, double[] out) {
         List<BeeWaypoint> waypoints = flight.getWaypoints();
         int next = 0;
         while (next < waypoints.size() && waypoints.get(next).getTick() <= tick) {
@@ -131,13 +135,13 @@ public strictfp class BeeMotion {
 
         BeeWaypoint from = waypoints.get(Math.max(next - 1, 0));
         BeeWaypoint to = waypoints.get(Math.min(next, waypoints.size() - 1));
-        locate(to, seed, index, tick, ownerX, ownerY, ownerZ, ownerYaw, out);
+        locate(to, seed, index, tick, ownerX, ownerY, ownerZ, ownerYaw, entities, out);
         if (from == to) return;
 
         double toX = out[0];
         double toY = out[1];
         double toZ = out[2];
-        locate(from, seed, index, tick, ownerX, ownerY, ownerZ, ownerYaw, out);
+        locate(from, seed, index, tick, ownerX, ownerY, ownerZ, ownerYaw, entities, out);
         double fromX = out[0];
         double fromY = out[1];
         double fromZ = out[2];
@@ -176,7 +180,8 @@ public strictfp class BeeMotion {
      * Writes where a waypoint is at the given tick, in world coordinates.
      */
     private void locate(BeeWaypoint waypoint, long seed, int index, double tick,
-                        double ownerX, double ownerY, double ownerZ, double ownerYaw, double[] out) {
+                        double ownerX, double ownerY, double ownerZ, double ownerYaw,
+                        EntityTracker entities, double[] out) {
         BeeWaypoint.Anchor anchor = waypoint.getAnchor();
         if (anchor == BeeWaypoint.Anchor.FOLLOW) {
             follow(seed, index, tick, out);
@@ -184,9 +189,17 @@ public strictfp class BeeMotion {
             bag(seed, ownerYaw, out);
         } else {
             double[] point = waypoint.getPoint();
-            out[0] = point[0];
-            out[1] = point[1];
-            out[2] = point[2];
+            double[] origin = waypoint.getOrigin();
+            if (origin != null && entities.locate(waypoint.getEntityId(), out)) {
+                // Shifted by however far the entity has moved since the point was planned.
+                out[0] += point[0] - origin[0];
+                out[1] += point[1] - origin[1];
+                out[2] += point[2] - origin[2];
+            } else {
+                out[0] = point[0];
+                out[1] = point[1];
+                out[2] = point[2];
+            }
             return;
         }
         out[0] += ownerX;

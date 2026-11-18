@@ -11,7 +11,6 @@ import lombok.Getter;
 import org.bukkit.Location;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -37,9 +36,10 @@ import java.util.random.RandomGenerator;
  * moves when a bee joins or leaves.
  *
  * <p>A trip is planned one strike at a time, and each strike becomes the bee's {@link BeeFlight},
- * which holds the bee beside the mob until the next strike replaces it, and takes the bee to where
- * the mob has moved to since the last one. The damage is dealt the tick the animation ends, as the
- * owner sees it. A bee whose mob dies or despawns flies back into the swarm from wherever it is.
+ * which holds the bee beside the mob until the next strike replaces it. Its waypoints beside the mob
+ * {@link BeeWaypoint#tracksEntity() move with the mob}, so the bee keeps to its spot as the mob
+ * walks, on the client and on the server alike. The damage is dealt the tick the animation ends, as
+ * the owner sees it. A bee whose mob dies or despawns flies back into the swarm from wherever it is.
  */
 class MobCombat {
 
@@ -83,11 +83,34 @@ class MobCombat {
      * key = slot id
      */
     private final Map<Integer, Trip> trips = new HashMap<>();
+    /**
+     * The mobs the bees' waypoints move with, see {@link #locateEntity}. Kept a tick longer than
+     * their trips, so a bee leaving a mob flies back from beside it rather than from where the mob
+     * stood when the strike was planned.
+     * <p>
+     * key = entity id
+     */
+    private final Map<Integer, MobEntity> tracked = new HashMap<>();
 
     MobCombat(BeeSwarm swarm, MobService mobService, RandomGenerator random) {
         this.swarm = swarm;
         this.mobService = mobService;
         this.random = random;
+        swarm.setEntityTracker(this::locateEntity);
+    }
+
+    /**
+     * Tells the swarm where a mob a bee strikes is now, so the bee stays beside it as it walks.
+     */
+    private boolean locateEntity(int entityId, double[] out) {
+        MobEntity entity = tracked.get(entityId);
+        if (entity == null) return false;
+
+        Location location = entity.getLocation();
+        out[0] = location.getX();
+        out[1] = location.getY();
+        out[2] = location.getZ();
+        return true;
     }
 
     /**
@@ -113,6 +136,9 @@ class MobCombat {
      * @return the flights planned this tick
      */
     List<BeeFlight> tick(int tick, Location ownerLocation) {
+        // The flights planned last tick have replaced the ones that moved with mobs left since.
+        tracked.values().removeIf(entity -> trips.values().stream().noneMatch(trip -> trip.entity == entity));
+
         List<BeeFlight> flights = new ArrayList<>();
         for (int slotId : List.copyOf(trips.keySet())) {
             advance(slotId, tick, ownerLocation, flights);
@@ -141,13 +167,12 @@ class MobCombat {
             return;
         }
 
-        BeeWaypoint start = new BeeWaypoint(tick, Anchor.MOB, trip.attackPoint);
+        BeeWaypoint start = BeeWaypoint.mob(tick, trip.attackPoint, trip.entity.getEntityId(), trip.origin);
         Mob mob = target.get();
         if (mob.getEntity() != trip.entity) {
             // Another mob is the nearest now: the bee gives up its spot here and takes one there.
             trips.remove(slotId);
-            trip = new Trip(trip.bee, mob, mob.getEntity(), freeSpot(mob.getEntity()));
-            trips.put(slotId, trip);
+            trip = startTrip(slotId, trip.bee, mob);
         }
         flights.add(toMob(slotId, trip, start, index.getAsInt(), tick, ownerLocation));
     }
@@ -179,12 +204,20 @@ class MobCombat {
                 start = new BeeWaypoint(tick, Anchor.FOLLOW, null);
             }
 
-            Mob mob = target.get();
-            MobEntity entity = mob.getEntity();
-            Trip trip = new Trip(bee, mob, entity, freeSpot(entity));
-            trips.put(slotId, trip);
+            Trip trip = startTrip(slotId, bee, target.get());
             flights.add(toMob(slotId, trip, start, index, tick, ownerLocation));
         }
+    }
+
+    /**
+     * Sends the bee in the slot to the mob, at the lowest free spot around it.
+     */
+    private Trip startTrip(int slotId, Bee bee, Mob mob) {
+        MobEntity entity = mob.getEntity();
+        Trip trip = new Trip(bee, mob, entity, freeSpot(entity));
+        trips.put(slotId, trip);
+        tracked.put(entity.getEntityId(), entity);
+        return trip;
     }
 
     /**
@@ -206,33 +239,40 @@ class MobCombat {
 
     /**
      * Plans the strike from where the bee is now: to its spot beside the mob, unless it is there
-     * already, where it plays its attack animation until the strike lands.
+     * already, where it plays its attack animation until the strike lands. Every waypoint beside the
+     * mob moves with it, so the bee keeps to its spot as the mob walks.
      *
      * @param start where the bee is, as the flight's first waypoint
      */
     private BeeFlight toMob(int slotId, Trip trip, BeeWaypoint start, int index, int tick, Location ownerLocation) {
-        double[] point = spotPoint(trip);
+        Location center = trip.entity.getLocation();
+        double[] origin = {center.getX(), center.getY(), center.getZ()};
+        double[] point = spotPoint(trip, center);
+        int entityId = trip.entity.getEntityId();
         int arriveTick = tick;
-        List<BeeWaypoint> waypoints = new ArrayList<>(List.of(start));
-        if (!Arrays.equals(point, trip.attackPoint)) {
+        List<BeeWaypoint> waypoints = new ArrayList<>();
+        if (trip.attackPoint == null) {
             Location from = swarm.locate(index, ownerLocation, tick);
             Location to = new Location(ownerLocation.getWorld(), point[0], point[1], point[2]);
             arriveTick = BeeSwarm.arrivalTick(tick, from, to);
-            waypoints.add(new BeeWaypoint(arriveTick, Anchor.MOB, point));
+            waypoints.add(start);
         }
+        // A bee that struck the mob already is at its spot, which has moved with the mob since.
+        waypoints.add(BeeWaypoint.mob(arriveTick, point, entityId, origin));
 
         trip.attackPoint = point;
+        trip.origin = origin;
         trip.strikeTick = arriveTick + BeeSwarm.animationTicks(trip.bee.getAttackAnimationDuration());
-        waypoints.add(new BeeWaypoint(trip.strikeTick, Anchor.MOB, point));
+        waypoints.add(BeeWaypoint.mob(trip.strikeTick, point, entityId, origin));
         return new BeeFlight(slotId, List.copyOf(waypoints));
     }
 
     /**
-     * @return where the trip's spot around the mob is, from where the mob is now
+     * @param center where the mob is now
+     * @return where the trip's spot around the mob is
      */
-    private static double[] spotPoint(Trip trip) {
+    private static double[] spotPoint(Trip trip, Location center) {
         Mob mob = trip.mob;
-        Location center = trip.entity.getLocation();
         double angle = trip.spot * GOLDEN_ANGLE;
         double distance = mob.getWidth() / 2.0 + ATTACK_DISTANCE + SPOT_DISTANCE_STEP * Math.sqrt(trip.spot);
         double lift = MAX_ATTACK_LIFT * ((trip.spot * GOLDEN_FRACTION) % 1);
@@ -265,6 +305,10 @@ class MobCombat {
          * Where the bee makes its strike, {@code null} until it heads for its spot.
          */
         private double[] attackPoint;
+        /**
+         * Where the mob stood when {@link #attackPoint} was worked out, {@code null} until then.
+         */
+        private double[] origin;
         /**
          * The tick the strike the bee is making lands, when its attack animation ends.
          */

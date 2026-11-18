@@ -27,6 +27,42 @@ public class BeeWaypoint {
      */
     @SerializedName("point")
     private double[] point;
+    /**
+     * The id of the entity a {@link Anchor#MOB} waypoint moves with, meaningful only with an
+     * {@link #origin}.
+     */
+    @SerializedName("entityId")
+    private int entityId;
+    /**
+     * Where the {@link #entityId entity} stood when {@link #point} was worked out, {@code null} for a
+     * waypoint that does not move with an entity. The waypoint is at {@link #point} shifted by
+     * however far the entity has moved from here since, see {@link BeeMotion#fly}.
+     */
+    @SerializedName("origin")
+    private double[] origin;
+
+    public BeeWaypoint(int tick, Anchor anchor, double[] point) {
+        this(tick, anchor, point, 0, null);
+    }
+
+    /**
+     * @param point    where the bee is beside the entity, in world coordinates
+     * @param entityId the entity the waypoint moves with
+     * @param origin   where the entity stands now, which {@code point} was worked out from
+     * @return a {@link Anchor#MOB} waypoint that moves with the entity
+     */
+    public static BeeWaypoint mob(int tick, double[] point, int entityId, double[] origin) {
+        return new BeeWaypoint(tick, Anchor.MOB, point, entityId, origin);
+    }
+
+    /**
+     * Not a bean getter, so Jackson does not write it as a property.
+     *
+     * @return whether the waypoint moves with an entity
+     */
+    public boolean tracksEntity() {
+        return origin != null;
+    }
 
     public enum Anchor {
 
