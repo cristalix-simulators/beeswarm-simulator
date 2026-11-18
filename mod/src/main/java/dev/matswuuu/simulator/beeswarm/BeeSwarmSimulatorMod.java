@@ -6,6 +6,7 @@ import dev.matswuuu.simulator.SimulatorMod;
 import dev.matswuuu.simulator.SimulatorTexture;
 import dev.matswuuu.simulator.aura.Aura;
 import dev.matswuuu.simulator.aura.AuraDefinition;
+import dev.matswuuu.simulator.aura.AuraPage;
 import dev.matswuuu.simulator.beeswarm.antpass.AntPass;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkZoneData;
@@ -176,6 +177,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         InventoryMenu inventoryMenu = getBean(InventoryMenuManager.class).getInventoryMenu();
         inventoryMenu.addPage(new HiveItemsPage(inventoryMenu));
         inventoryMenu.addPage(new EquipmentPage(inventoryMenu));
+        inventoryMenu.addPage(new AuraPage(inventoryMenu));
         inventoryMenu.addPage(new BeeSwarmOtherItemsPage(inventoryMenu));
         inventoryMenu.addPage(new NotificationHistoryPage(inventoryMenu));
         inventoryMenu.addPage(new BeeSwarmSettingsPage(inventoryMenu));
