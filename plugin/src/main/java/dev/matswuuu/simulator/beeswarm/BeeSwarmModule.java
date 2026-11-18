@@ -12,6 +12,7 @@ import dev.matswuuu.simulator.beeswarm.bee.BeeFactory;
 import dev.matswuuu.simulator.beeswarm.bee.BeeService;
 import dev.matswuuu.simulator.beeswarm.blender.BlenderMenu;
 import dev.matswuuu.simulator.beeswarm.blender.BlenderService;
+import dev.matswuuu.simulator.beeswarm.blender.listener.BlenderCancelPayloadListener;
 import dev.matswuuu.simulator.beeswarm.blender.listener.BlenderClaimPayloadListener;
 import dev.matswuuu.simulator.beeswarm.blender.listener.BlenderCraftPayloadListener;
 import dev.matswuuu.simulator.beeswarm.blender.listener.BlenderSpeedupPayloadListener;
@@ -642,6 +643,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         messageService.registerListener(new BlenderCraftPayloadListener(blenderService, blenderMenu));
         messageService.registerListener(new BlenderSpeedupPayloadListener(blenderService, blenderMenu));
         messageService.registerListener(new BlenderClaimPayloadListener(blenderService, blenderMenu));
+        messageService.registerListener(new BlenderCancelPayloadListener(blenderService, blenderMenu));
     }
 
     @Override

@@ -110,6 +110,24 @@ public class BlenderCraft {
     }
 
     /**
+     * Drops the unfinished items, keeping the finished ones. The partial progress of the next item
+     * is lost, so what is left is complete.
+     *
+     * @return how many items were dropped
+     */
+    public BigNumber cancelRemaining(long now) {
+        BigNumber crafted = getCrafted(now).floor();
+        BigNumber cancelled = quantity.subtract(crafted);
+        this.quantity = crafted;
+        double craftedMillis = crafted.toDouble() * craftDurationMillis;
+        this.progressMillis = craftedMillis >= Long.MAX_VALUE ? Long.MAX_VALUE : (long) craftedMillis;
+        if (isRunning()) {
+            this.resumedAt = now;
+        }
+        return cancelled;
+    }
+
+    /**
      * Takes {@code claimed} finished items out of the craft. The next item keeps the progress it
      * made, since exactly the time the claimed items took is taken off the banked time.
      *

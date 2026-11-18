@@ -49,6 +49,10 @@ public final class BeeSwarmI18n {
      * Args: item display name, quantity.
      */
     public static final String BLENDER_NOTIFICATION_CLAIMED = "i18n.simulator.beeswarm.blender.notification.claimed";
+    /**
+     * Args: item display name, cancelled quantity.
+     */
+    public static final String BLENDER_NOTIFICATION_CANCELLED = "i18n.simulator.beeswarm.blender.notification.cancelled";
 
     public static final String BLENDER_MENU_TITLE = "i18n.simulator.beeswarm.blender.menu.title";
     public static final String BLENDER_MENU_RECIPES = "i18n.simulator.beeswarm.blender.menu.recipes";
@@ -82,6 +86,7 @@ public final class BeeSwarmI18n {
     public static final String BLENDER_MENU_SPEEDUP_PRICE = "i18n.simulator.beeswarm.blender.menu.speedup_price";
     public static final String BLENDER_MENU_SPEEDUP_BUTTON = "i18n.simulator.beeswarm.blender.menu.speedup_button";
     public static final String BLENDER_MENU_CLAIM_BUTTON = "i18n.simulator.beeswarm.blender.menu.claim_button";
+    public static final String BLENDER_MENU_CANCEL_BUTTON = "i18n.simulator.beeswarm.blender.menu.cancel_button";
 
     // Vicious bee event
 

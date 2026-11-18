@@ -208,6 +208,55 @@ public class BlenderService {
     }
 
     /**
+     * Cancels the unfinished items of the running craft and refunds their ingredients at the
+     * recipe's current price, notifying the player of the outcome. The finished items stay in the
+     * blender to be claimed; the craft ends if there are none.
+     *
+     * @param itemName the item of the craft the player saw, so a stale menu cannot cancel another
+     *                 craft
+     * @return whether anything was cancelled
+     */
+    public boolean cancel(BeeSwarmPlayer simulatorPlayer, String itemName) {
+        BlenderCraft craft = simulatorPlayer.getBlenderCraft();
+        if (craft == null || !craft.getItemName().equals(itemName)) {
+            NotificationService.fail(simulatorPlayer, BeeSwarmI18n.BLENDER_NOTIFICATION_NOT_CRAFTING);
+            return false;
+        }
+
+        long now = System.currentTimeMillis();
+        if (craft.isComplete(now)) {
+            NotificationService.fail(simulatorPlayer, BeeSwarmI18n.BLENDER_NOTIFICATION_ALREADY_COMPLETE);
+            return false;
+        }
+
+        Optional<BlenderRecipe> recipe = getRecipe(itemName);
+        if (recipe.isEmpty()) {
+            NotificationService.fail(simulatorPlayer, BeeSwarmI18n.BLENDER_NOTIFICATION_RECIPE_NOT_FOUND);
+            return false;
+        }
+
+        BigNumber cancelled = craft.cancelRemaining(now);
+        if (craft.getQuantity().lessThan(1)) {
+            simulatorPlayer.setBlenderCraft(null);
+        }
+
+        Map<String, BigNumber> refund = multiply(recipe.get().getIngredients(), cancelled);
+        refund.forEach((name, quantity) -> {
+            if (!playerService.addItem(simulatorPlayer, createCountable(name, quantity))) {
+                log.warn("Could not refund blender ingredient. playerId={}, name={}, quantity={}",
+                        simulatorPlayer.getId(), name, quantity);
+            }
+        });
+
+        GameObjectDefinition<?> definition = gameObjectService.requireDefinition(itemName);
+        NotificationService.success(simulatorPlayer, SimulatorI18n.of(BeeSwarmI18n.BLENDER_NOTIFICATION_CANCELLED,
+                definition.getDisplayName(), cancelled.getFormatted()));
+        log.info("Cancelled blender craft. playerId={}, itemName={}, cancelled={}, left={}, refund={}",
+                simulatorPlayer.getId(), itemName, cancelled, craft.getQuantity(), refund);
+        return true;
+    }
+
+    /**
      * @return how many items were given
      */
     private BigNumber give(BeeSwarmPlayer simulatorPlayer, String itemName, BigNumber quantity) {
