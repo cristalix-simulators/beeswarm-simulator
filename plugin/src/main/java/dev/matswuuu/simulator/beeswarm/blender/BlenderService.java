@@ -3,6 +3,7 @@ package dev.matswuuu.simulator.beeswarm.blender;
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.simulator.beeswarm.blender.config.BlenderConfig;
 import dev.matswuuu.simulator.beeswarm.blender.config.BlenderRecipe;
+import dev.matswuuu.simulator.beeswarm.i18n.BeeSwarmI18n;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayer;
 import dev.matswuuu.simulator.beeswarm.player.BeeSwarmPlayerService;
 import dev.matswuuu.simulator.game.CountableItem;
@@ -89,19 +90,19 @@ public class BlenderService {
      */
     public boolean craft(BeeSwarmPlayer simulatorPlayer, String itemName, BigNumber quantity) {
         if (simulatorPlayer.getBlenderCraft() != null) {
-            NotificationService.fail(simulatorPlayer, "§cБлендер уже занят!");
+            NotificationService.fail(simulatorPlayer, BeeSwarmI18n.BLENDER_NOTIFICATION_BUSY);
             return false;
         }
 
         Optional<BlenderRecipe> recipe = getRecipe(itemName);
         if (recipe.isEmpty()) {
-            NotificationService.fail(simulatorPlayer, "§cРецепт не найден!");
+            NotificationService.fail(simulatorPlayer, BeeSwarmI18n.BLENDER_NOTIFICATION_RECIPE_NOT_FOUND);
             return false;
         }
 
         BigNumber wholeQuantity = quantity == null ? BigNumber.ZERO : quantity.floor();
         if (wholeQuantity.lessThan(1)) {
-            NotificationService.fail(simulatorPlayer, "§cНеверное количество!");
+            NotificationService.fail(simulatorPlayer, BeeSwarmI18n.BLENDER_NOTIFICATION_INVALID_QUANTITY);
             return false;
         }
 
@@ -117,7 +118,7 @@ public class BlenderService {
         simulatorPlayer.setBlenderCraft(craft);
 
         GameObjectDefinition<?> definition = gameObjectService.requireDefinition(itemName);
-        NotificationService.success(simulatorPlayer, String.format("§aБлендер начал готовить §f%s x%s§a!",
+        NotificationService.success(simulatorPlayer, SimulatorI18n.of(BeeSwarmI18n.BLENDER_NOTIFICATION_STARTED,
                 definition.getDisplayName(), wholeQuantity.getFormatted()));
         log.info("Started blender craft. playerId={}, itemName={}, quantity={}, craftDurationMillis={}",
                 simulatorPlayer.getId(), itemName, wholeQuantity, craftDurationMillis);
@@ -135,19 +136,19 @@ public class BlenderService {
     public boolean speedup(BeeSwarmPlayer simulatorPlayer, String itemName) {
         BlenderCraft craft = simulatorPlayer.getBlenderCraft();
         if (craft == null || !craft.getItemName().equals(itemName)) {
-            NotificationService.fail(simulatorPlayer, "§cБлендер ничего не готовит!");
+            NotificationService.fail(simulatorPlayer, BeeSwarmI18n.BLENDER_NOTIFICATION_NOT_CRAFTING);
             return false;
         }
 
         long now = System.currentTimeMillis();
         if (craft.isComplete(now)) {
-            NotificationService.fail(simulatorPlayer, "§cВсё уже готово!");
+            NotificationService.fail(simulatorPlayer, BeeSwarmI18n.BLENDER_NOTIFICATION_ALREADY_COMPLETE);
             return false;
         }
 
         Map<String, BigNumber> price = getSpeedupPrice(craft);
         if (price.isEmpty()) {
-            NotificationService.fail(simulatorPlayer, "§cЭтот крафт нельзя ускорить!");
+            NotificationService.fail(simulatorPlayer, BeeSwarmI18n.BLENDER_NOTIFICATION_SPEEDUP_UNAVAILABLE);
             return false;
         }
 
@@ -158,7 +159,7 @@ public class BlenderService {
         }
 
         craft.finish(now);
-        NotificationService.success(simulatorPlayer, "§aКрафт ускорен! Заберите предметы из блендера.");
+        NotificationService.success(simulatorPlayer, BeeSwarmI18n.BLENDER_NOTIFICATION_SPED_UP);
         log.info("Sped up blender craft. playerId={}, itemName={}, remaining={}, price={}",
                 simulatorPlayer.getId(), itemName, remaining, price);
         return true;
@@ -179,14 +180,14 @@ public class BlenderService {
     public boolean claim(BeeSwarmPlayer simulatorPlayer, String itemName) {
         BlenderCraft craft = simulatorPlayer.getBlenderCraft();
         if (craft == null || !craft.getItemName().equals(itemName)) {
-            NotificationService.fail(simulatorPlayer, "§cБлендер ничего не готовит!");
+            NotificationService.fail(simulatorPlayer, BeeSwarmI18n.BLENDER_NOTIFICATION_NOT_CRAFTING);
             return false;
         }
 
         long now = System.currentTimeMillis();
         BigNumber crafted = craft.getCrafted(now);
         if (crafted.lessThan(1)) {
-            NotificationService.fail(simulatorPlayer, "§cЕщё ничего не готово!");
+            NotificationService.fail(simulatorPlayer, BeeSwarmI18n.BLENDER_NOTIFICATION_NOTHING_READY);
             return false;
         }
 
@@ -199,7 +200,7 @@ public class BlenderService {
         }
 
         GameObjectDefinition<?> definition = gameObjectService.requireDefinition(itemName);
-        NotificationService.success(simulatorPlayer, String.format("§aВы забрали §f%s x%s §aиз блендера!",
+        NotificationService.success(simulatorPlayer, SimulatorI18n.of(BeeSwarmI18n.BLENDER_NOTIFICATION_CLAIMED,
                 definition.getDisplayName(), given.getFormatted()));
         log.info("Claimed blender craft. playerId={}, itemName={}, given={}, left={}",
                 simulatorPlayer.getId(), itemName, given, craft.getQuantity());
