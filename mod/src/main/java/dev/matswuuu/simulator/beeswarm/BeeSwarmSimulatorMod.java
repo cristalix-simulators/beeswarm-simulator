@@ -228,7 +228,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
             mainHud.getValueElement("pollen")
                     .map(element -> (ProgressValueElement<?>) element)
                     .ifPresent(element -> {
-                        double progress = value.divide(capacity).toDouble();
+                        double progress = capacity.lessThanOrEqual(0) ? 0 : value.divide(capacity).toDouble();
                         element.setProgressInstant(progress);
                         element.getBar().setColor(progress >= 1 ? Palette.RED : Palette.BLUE);
                         element.updateValue(ValueElement.NUMBER.apply(value) + " из " + ValueElement.NUMBER.apply(capacity));
