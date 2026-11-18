@@ -5,6 +5,7 @@ import dev.matswuuu.config.ConfigurationService;
 import dev.matswuuu.simulator.beeswarm.antchallenge.config.AntChallengeConfig;
 import dev.matswuuu.simulator.beeswarm.antpass.config.AntPassConfig;
 import dev.matswuuu.simulator.beeswarm.bee.config.BeeConfig;
+import dev.matswuuu.simulator.beeswarm.blender.config.BlenderConfig;
 import dev.matswuuu.simulator.beeswarm.buffitem.config.BuffItemConfig;
 import dev.matswuuu.simulator.beeswarm.egg.config.BeeEggConfig;
 import dev.matswuuu.simulator.beeswarm.equipment.config.EquipmentConfig;
@@ -47,6 +48,7 @@ public class BeeSwarmConfigModule extends ConfigModule {
     private ConfigSupplier<AntPassConfig> antPassConfig;
     private ConfigSupplier<TicketConfig> ticketConfig;
     private ConfigSupplier<InstantConverterConfig> instantConverterConfig;
+    private ConfigSupplier<BlenderConfig> blenderConfig;
     private ConfigSupplier<SproutConfig> sproutConfig;
     private ConfigSupplier<FlowerConfig> flowerConfig;
     private ConfigSupplier<GooConfig> gooConfig;
@@ -84,6 +86,7 @@ public class BeeSwarmConfigModule extends ConfigModule {
         this.antPassConfig = service.registerConfig(AntPassConfig.class, "simulator.beeswarm.ant-pass");
         this.ticketConfig = service.registerConfig(TicketConfig.class, "simulator.beeswarm.ticket");
         this.instantConverterConfig = service.registerConfig(InstantConverterConfig.class, "simulator.beeswarm.instant-converter");
+        this.blenderConfig = service.registerConfig(BlenderConfig.class, "simulator.beeswarm.blender");
         this.sproutConfig = service.registerConfig(SproutConfig.class, "simulator.beeswarm.sprout");
         this.flowerConfig = service.registerConfig(FlowerConfig.class, "simulator.beeswarm.flower");
         this.gooConfig = service.registerConfig(GooConfig.class, "simulator.beeswarm.goo");

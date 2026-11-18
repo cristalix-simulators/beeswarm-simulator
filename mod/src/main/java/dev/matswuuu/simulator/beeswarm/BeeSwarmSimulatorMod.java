@@ -9,6 +9,7 @@ import dev.matswuuu.simulator.aura.AuraDefinition;
 import dev.matswuuu.simulator.aura.AuraPage;
 import dev.matswuuu.simulator.beeswarm.antpass.AntPass;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
+import dev.matswuuu.simulator.beeswarm.blender.BlenderMenuManager;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkZoneData;
 import dev.matswuuu.simulator.beeswarm.bee.ability.mark.MarkZoneManager;
 import dev.matswuuu.simulator.beeswarm.bee.ability.electricfield.ElectricFieldRenderer;
@@ -141,6 +142,7 @@ public class BeeSwarmSimulatorMod extends SimulatorMod {
         registerBean(new BuffHudManager());
         registerBean(new ScalingTextService());
         registerBean(new InstantConverterMenuManager());
+        registerBean(new BlenderMenuManager());
 
         getBean(GlossaryMenuManager.class).getMenu().registerPage(
                 BeeGlossaryMenuPayload.CATEGORY, BeeGlossaryPage::new);

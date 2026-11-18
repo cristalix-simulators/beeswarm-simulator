@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.player.persistent;
 
+import dev.matswuuu.simulator.beeswarm.blender.persistent.BlenderCraftDocument;
 import dev.matswuuu.simulator.beeswarm.equipment.Equipment;
 import dev.matswuuu.simulator.beeswarm.equipment.EquipmentType;
 import dev.matswuuu.simulator.beeswarm.equipment.apparel.Apparel;
@@ -32,6 +33,7 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
     private List<HiveSlotDocument> hiveSlots = new ArrayList<>();
     private List<MobDocument> mobs = new ArrayList<>();
     private Map<String, Long> instantConverterCooldownEnds = new HashMap<>();
+    private BlenderCraftDocument blenderCraft;
 
     @Override
     protected BeeSwarmPlayer createPlayer(UUID playerId) {
@@ -58,6 +60,7 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
         setInstantConverterCooldownEnds(player.getInstantConverterCooldownEnds().entrySet().stream()
                 .filter(entry -> entry.getValue() > now)
                 .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue)));
+        setBlenderCraft(player.getBlenderCraft() == null ? null : BlenderCraftDocument.from(player.getBlenderCraft()));
     }
 
     @Override
@@ -72,6 +75,9 @@ public class BeeSwarmPlayerDocument extends SimulatorPlayerDocument<BeeSwarmPlay
         }
         if (instantConverterCooldownEnds != null) {
             player.getInstantConverterCooldownEnds().putAll(instantConverterCooldownEnds);
+        }
+        if (blenderCraft != null) {
+            player.setBlenderCraft(BlenderCraftDocument.to(blenderCraft));
         }
         return player;
     }

@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator.beeswarm.player;
 
+import dev.matswuuu.simulator.beeswarm.blender.BlenderCraft;
 import dev.matswuuu.simulator.beeswarm.buff.Buff;
 import dev.matswuuu.simulator.beeswarm.equipment.Equipment;
 import dev.matswuuu.simulator.beeswarm.equipment.EquipmentType;
@@ -57,6 +58,11 @@ public class BeeSwarmPlayer extends SimulatorPlayer implements PassiveAbilityHol
      * zone, see {@link dev.matswuuu.simulator.beeswarm.instantconverter.InstantConverterService}. Saved.
      */
     private final Map<String, Long> instantConverterCooldownEnds = new HashMap<>();
+    /**
+     * The running blender craft, or {@code null} if the blender is free, see
+     * {@link dev.matswuuu.simulator.beeswarm.blender.BlenderService}. Saved.
+     */
+    private @Nullable BlenderCraft blenderCraft;
 
     public BeeSwarmPlayer(UUID id) {
         super(id);

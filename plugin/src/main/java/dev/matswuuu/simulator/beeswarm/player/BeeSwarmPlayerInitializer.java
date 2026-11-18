@@ -187,6 +187,10 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
     public void initializePlayer(BeeSwarmPlayer simulatorPlayer) {
         super.initializePlayer(simulatorPlayer);
         initializeEquipment(simulatorPlayer);
+        // A blender craft only progresses while its player is online
+        if (simulatorPlayer.getBlenderCraft() != null) {
+            simulatorPlayer.getBlenderCraft().resume(System.currentTimeMillis());
+        }
     }
 
     @Override
@@ -210,6 +214,9 @@ public class BeeSwarmPlayerInitializer extends SimulatorPlayerInitializer<BeeSwa
         beeAbilityService.removePlayer(simulatorPlayer);
         simulatorPlayer.clearBuffs();
         beeSwarmService.removeSwarm(simulatorPlayer);
+        if (simulatorPlayer.getBlenderCraft() != null) {
+            simulatorPlayer.getBlenderCraft().pause(System.currentTimeMillis());
+        }
     }
 
 }

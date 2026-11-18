@@ -10,6 +10,12 @@ import dev.matswuuu.simulator.beeswarm.antpass.persistent.AntPassDocument;
 import dev.matswuuu.simulator.beeswarm.bee.Bee;
 import dev.matswuuu.simulator.beeswarm.bee.BeeFactory;
 import dev.matswuuu.simulator.beeswarm.bee.BeeService;
+import dev.matswuuu.simulator.beeswarm.blender.BlenderMenu;
+import dev.matswuuu.simulator.beeswarm.blender.BlenderService;
+import dev.matswuuu.simulator.beeswarm.blender.listener.BlenderClaimPayloadListener;
+import dev.matswuuu.simulator.beeswarm.blender.listener.BlenderCraftPayloadListener;
+import dev.matswuuu.simulator.beeswarm.blender.listener.BlenderSpeedupPayloadListener;
+import dev.matswuuu.simulator.beeswarm.blender.listener.PlayerZoneCollisionBlenderListener;
 import dev.matswuuu.simulator.beeswarm.bee.ability.AttackingAbilityStateProvider;
 import dev.matswuuu.simulator.beeswarm.bee.ability.BeeAbilityService;
 import dev.matswuuu.simulator.beeswarm.bee.ability.GatheringAbilityStateProvider;
@@ -210,9 +216,11 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
     private SprinklerService sprinklerService;
     private FieldBoostService fieldBoostService;
     private InstantConverterService instantConverterService;
+    private BlenderService blenderService;
 
     private HiveSlotMenu hiveSlotMenu;
     private InstantConverterMenu instantConverterMenu;
+    private BlenderMenu blenderMenu;
 
     public BeeSwarmModule(Plugin plugin,
                           ObjectMapper objectMapper,
@@ -474,6 +482,9 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
                 gameObjectService, pollenConversionService, requirementService,
                 configModule.getInstantConverterConfig());
         this.instantConverterMenu = new InstantConverterMenu(messageService, instantConverterService);
+        this.blenderService = new BlenderService((BeeSwarmPlayerService) playerService, gameObjectService,
+                configModule.getBlenderConfig());
+        this.blenderMenu = new BlenderMenu(messageService, blenderService);
         this.hivePollenConversionService = new HivePollenConversionService(
                 worldService, beeSwarmService, hiveSlotService, pollenConversionService, hudService,
                 configModule.getHiveSlotConfig());
@@ -595,6 +606,7 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         pluginManager.registerEvents(new PlayerFlexibleNpcInteractAntChallengeListener(antChallengeService), plugin);
         pluginManager.registerEvents(
                 new PlayerZoneCollisionInstantConverterListener(instantConverterMenu), plugin);
+        pluginManager.registerEvents(new PlayerZoneCollisionBlenderListener(blenderMenu), plugin);
     }
 
     @Override
@@ -628,6 +640,9 @@ public class BeeSwarmModule extends SimulatorModule<BeeSwarmConfigModule> {
         messageService.registerListener(new InstantConverterUseItemHandler(
                 (BeeSwarmPlayerService) playerService, messageService, requirementService, instantConverterMenu));
         messageService.registerListener(new InstantConvertPayloadListener(instantConverterService));
+        messageService.registerListener(new BlenderCraftPayloadListener(blenderService, blenderMenu));
+        messageService.registerListener(new BlenderSpeedupPayloadListener(blenderService, blenderMenu));
+        messageService.registerListener(new BlenderClaimPayloadListener(blenderService, blenderMenu));
     }
 
     @Override
