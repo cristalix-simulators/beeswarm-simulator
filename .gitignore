@@ -1,0 +1,57 @@
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### IntelliJ IDEA ###
+/.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+/beeswarm-resourcepack-bundler/cache
+/storage-link-helper/out.json
+gradle.properties
+# ...but gradle.properties IS tracked, and it must stay that way: SSH_HOST / SSH_DEST and
+# the deployment aliases live there, so the values travel with the repository (AGENTS.md).
+# A bare ignore rule plus a `git rm --cached` makes git re-ignore the recreated file, and
+# the values then vanish with no error anywhere. The negation below is last, so it wins,
+# and it is the same idiom line 3 already uses for the tracked gradle-wrapper.jar.
+!gradle.properties
+
+### Log files ###
+logs/
+
+### Python ###
+# tools/migrate-configs is a stdlib-only script; its bytecode is not source.
+__pycache__/
+*.py[cod]

@@ -1,0 +1,82 @@
+[versions]
+lombok = "1.18.44"
+annotations = "26.1.0"
+
+advanced-bundler = "1.0.0-SNAPSHOT"
+deployment = "1.0.0-SNAPSHOT"
+diamondpaper = "1.5.4"
+bukkit-api = "1.17.0"
+wada = "4.8.8"
+wada-addons = "0.0.51"
+particle-system = "2.2.1"
+
+gson = "2.13.2"
+jackson = "3.1.1"
+
+hibernate = "9.1.0.Final"
+
+classgraph = "4.8.184"
+jgit = "7.5.0.202512021534-r"
+lang3 = "3.20.0"
+commons-io = "2.21.0"
+guice = "7.0.0"
+mycila-guice-jsr250 = "6.0"
+jackson-module-guice = "3.1.1"
+guava = "33.5.0-jre"
+jakarta-inject = "2.0.1"
+javax-inject = "1"
+config = "1.0.0-SNAPSHOT"
+junit-jupiter = "5.11.4"
+junit-platform-launcher = "1.11.4"
+mockito-core = "5.14.2"
+simulator = "1.0.2-SNAPSHOT"
+
+[plugins]
+advanced-bundler = { id = "dev.matswuuu.bundler", version.ref = "advanced-bundler" }
+deployment = { id = "dev.matswuuu.deployment", version.ref = "deployment" }
+
+[libraries]
+lombok = { group = "org.projectlombok", name = "lombok", version.ref = "lombok" }
+annotations = { group = "org.jetbrains", name = "annotations", version.ref = "annotations" }
+
+gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
+jackson-yaml = { group = "tools.jackson.dataformat", name = "jackson-dataformat-yaml", version.ref = "jackson" }
+jackson-databind = { group = "tools.jackson.core", name = "jackson-databind", version.ref = "jackson" }
+jackson-guava = { group = "tools.jackson.datatype", name = "jackson-datatype-guava", version.ref = "jackson" }
+
+jakarta-validation = { group = "jakarta.validation", name = "jakarta.validation-api", version = "3.1.1" }
+jakarta-el = { group = "org.glassfish", name = "jakarta.el", version = "4.0.2" }
+hibernate-validator = { group = "org.hibernate.validator", name = "hibernate-validator", version.ref = "hibernate" }
+
+classgraph = { group = "io.github.classgraph", name = "classgraph", version.ref = "classgraph" }
+jgit = { group = "org.eclipse.jgit", name = "org.eclipse.jgit", version.ref = "jgit" }
+commons-io = { group = "commons-io", name = "commons-io", version.ref = "commons-io" }
+lang3 = { group = "org.apache.commons", name = "commons-lang3", version.ref = "lang3"}
+guice = { group = "com.google.inject", name = "guice", version.ref = "guice" }
+guice-assistedinject = { group = "com.google.inject.extensions", name = "guice-assistedinject", version.ref = "guice" }
+mycila-guice-jsr250 = { group = "com.mycila.guice.extensions", name = "mycila-guice-jsr250", version.ref = "mycila-guice-jsr250" }
+jackson-module-guice = { group = "tools.jackson.module", name = "jackson-module-guice", version.ref = "jackson-module-guice" }
+guava = { group = "com.google.guava", name = "guava", version.ref = "guava" }
+jakarta-inject = { group = "jakarta.inject", name = "jakarta.inject-api", version.ref = "jakarta-inject" }
+javax-inject = { group = "javax.inject", name = "javax.inject", version.ref = "javax-inject" }
+config-core = { group = "dev.matswuuu.config", name = "core", version.ref = "config" }
+config-bukkit = { group = "dev.matswuuu.config", name = "bukkit", version.ref = "config" }
+config-wada = { group = "dev.matswuuu.config", name = "wada", version.ref = "config" }
+
+
+diamondpaper = { group = "gg.cristalix", name = "diamondpaper", version.ref = "diamondpaper" }
+bukkit-api = { group = "ru.cristalix.core", name = "bukkit-api", version.ref = "bukkit-api" }
+wada = { group = "gg.cristalix", name = "wada", version.ref = "wada" }
+wada-addons = { group = "dev.matswuuu.wada", name = "addons", version.ref = "wada-addons" }
+particle-system = { group = "gg.cristalix", name = "particle-system", version.ref = "particle-system" }
+
+junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junit-jupiter" }
+junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform-launcher", version.ref = "junit-platform-launcher" }
+mockito-core = { group = "org.mockito", name = "mockito-core", version.ref = "mockito-core" }
+
+simulator-commons = { group = "dev.matswuuu.simulator", name = "commons", version.ref = "simulator" }
+simulator-plugin = { group = "dev.matswuuu.simulator", name = "plugin", version.ref = "simulator" }
+simulator-mod = { group = "dev.matswuuu.simulator", name = "mod", version.ref = "simulator" }
+simulator-pet-mod = { group = "dev.matswuuu.simulator", name = "pet-mod", version.ref = "simulator" }
+simulator-aura-mod = { group = "dev.matswuuu.simulator", name = "aura-mod", version.ref = "simulator" }
+simulator-event-plugin = { group = "dev.matswuuu.simulator", name = "event-plugin", version.ref = "simulator" }
